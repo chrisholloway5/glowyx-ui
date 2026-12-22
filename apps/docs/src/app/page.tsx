@@ -36,7 +36,7 @@ export default function Home() {
             <p className="text-muted-foreground">
               Import every component from one place and update them all with npm.
             </p>
-            <CodeBlock language="bash" code="npm install glowyx-ui" />
+            <CodeBlock lang="bash" code="npm install glowyx-ui" />
           </div>
           <div className="flex min-w-0 flex-col gap-3">
             <h3 className="font-semibold text-lg">Copy the source</h3>
@@ -44,7 +44,7 @@ export default function Home() {
               Own every line. The shadcn CLI copies a component into your project, ready to edit.
             </p>
             <CodeBlock
-              language="bash"
+              lang="bash"
               code="npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json"
             />
           </div>

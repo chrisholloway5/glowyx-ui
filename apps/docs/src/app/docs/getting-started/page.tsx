@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "../../../site/code-block";
+import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
 import { InlineCode, P, PageHeader, Section, SubHeading } from "../../../site/prose";
 
 export const metadata: Metadata = { title: "Getting started" };
-
-const REGISTRY = "https://chrisholloway5.github.io/glowyx-ui/r";
 
 const followSystem = `<script>
   const saved = localStorage.getItem("theme");
@@ -22,7 +21,7 @@ export default function GettingStarted() {
 
       <Section id="install-the-package" title="Install the package">
         <P>Glowyx UI needs React 18.2 or later.</P>
-        <CodeBlock language="bash" code="npm install glowyx-ui" />
+        <CodeBlock lang="bash" code="npm install glowyx-ui" />
 
         <SubHeading>With Tailwind CSS v4</SubHeading>
         <P>
@@ -30,18 +29,18 @@ export default function GettingStarted() {
           use, and your own classes can use the theme too, such as{" "}
           <InlineCode>bg-primary</InlineCode>.
         </P>
-        <CodeBlock language="css" code={'@import "tailwindcss";\n@import "glowyx-ui/theme.css";'} />
+        <CodeBlock lang="css" code={'@import "tailwindcss";\n@import "glowyx-ui/theme.css";'} />
 
         <SubHeading>Without Tailwind</SubHeading>
         <P>
           Import the prebuilt stylesheet once, for example in your root layout. It holds the theme
           and every class the components use, and it leaves your own base styles alone.
         </P>
-        <CodeBlock language="tsx" code={'import "glowyx-ui/styles.css";'} />
+        <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
 
         <SubHeading>Use a component</SubHeading>
         <CodeBlock
-          language="tsx"
+          lang="tsx"
           code={
             'import { Button } from "glowyx-ui";\n\nexport function SaveButton() {\n  return <Button>Save changes</Button>;\n}'
           }
@@ -53,20 +52,20 @@ export default function GettingStarted() {
           Every component is also a registry item. The CLI copies its source into your project,
           installs the packages it needs and points its imports at your own folders.
         </P>
-        <CodeBlock language="bash" code={`npx shadcn@latest add ${REGISTRY}/button.json`} />
+        <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY}/button.json`} />
         <P>
           To install by name, add the Glowyx registry to <InlineCode>components.json</InlineCode>:
         </P>
         <CodeBlock
-          language="json"
+          lang="json"
           code={`{\n  "registries": {\n    "@glowyx": "${REGISTRY}/{name}.json"\n  }\n}`}
         />
-        <CodeBlock language="bash" code="npx shadcn@latest add @glowyx/button @glowyx/dialog" />
+        <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/button @glowyx/dialog" />
         <P>
           Components use shadcn&apos;s token names, so they pick up the theme you already have. To
           use the Glowyx colours as well, add the theme:
         </P>
-        <CodeBlock language="bash" code="npx shadcn@latest add @glowyx/theme" />
+        <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/theme" />
       </Section>
 
       <Section id="dark-mode" title="Dark mode">
@@ -76,7 +75,7 @@ export default function GettingStarted() {
           choice saved in <InlineCode>localStorage</InlineCode>, run this in the page&apos;s head so
           it applies before the first paint:
         </P>
-        <CodeBlock language="html" code={followSystem} />
+        <CodeBlock lang="html" code={followSystem} />
       </Section>
 
       <Section id="reduced-motion" title="Reduced motion">
