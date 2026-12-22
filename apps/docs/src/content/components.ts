@@ -3,13 +3,16 @@ import type {
   ButtonOwnProps,
   CardPartProps,
   DialogContentProps,
+  FieldErrorProps,
+  FieldProps,
   GradientTextOwnProps,
   InputProps,
+  LabelProps,
 } from "glowyx-ui";
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
 const baseUi = (part: string) => `https://base-ui.com/react/components/${part}`;
-const renderNote = (element: "div" | "span") => ({
+const renderNote = (element: "div" | "span" | "label") => ({
   text: `Also takes any ${element} attribute. More on render in`,
   label: "Base UI's useRender",
   href: "https://base-ui.com/react/utils/use-render",
@@ -60,6 +63,40 @@ const inputProps = {
   render: renderRow,
   className: classNameRow,
 } satisfies Partial<PropDocs<InputProps>>;
+
+const labelProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<LabelProps>>;
+
+const fieldProps = {
+  invalid: {
+    type: "boolean",
+    description: "Marks the field invalid, so its control turns red and a FieldError can show.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Disables the control inside and dims its label.",
+  },
+  name: {
+    type: "string",
+    description: "The name the control's value is submitted under in a form.",
+  },
+  validationMode: {
+    type: '"onSubmit" | "onBlur" | "onChange"',
+    default: '"onSubmit"',
+    description: "When the field checks its constraints, such as required.",
+  },
+} satisfies Partial<PropDocs<FieldProps>>;
+
+const fieldErrorProps = {
+  match: {
+    type: 'boolean | "valueMissing" | "typeMismatch" | …',
+    description:
+      "Which failure shows this message: a constraint name, or true to always show it, for example while invalid is set.",
+  },
+} satisfies Partial<PropDocs<FieldErrorProps>>;
 
 const cardProps = {
   render: renderRow,
@@ -131,17 +168,59 @@ export const componentDocs: ComponentDoc[] = [
     description: "A text field with a visible focus ring and an invalid state.",
     category: "forms",
     registryName: "input",
-    imports: ["Input"],
+    imports: ["Field", "FieldLabel", "Input"],
     usage:
-      'export function EmailField() {\n  return (\n    <label className="grid gap-1.5 font-medium text-sm">\n      Email\n      <Input type="email" autoComplete="email" />\n    </label>\n  );\n}',
+      'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" autoComplete="email" />\n    </Field>\n  );\n}',
     examples: ["input-basic", "input-invalid"],
     props: [
       { component: "Input", rows: inputProps, inherits: everyPropOf("input", "Base UI Input") },
     ],
     accessibility:
-      "Give every input a visible label. When the value is wrong, set aria-invalid and point aria-describedby at the message, so screen readers read the problem too.",
+      "Give every input a visible label. Put it in a Field with a FieldLabel: the label names the input, and a FieldDescription or FieldError is read after it. See Field.",
     motion:
       "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
+  },
+  {
+    slug: "label",
+    title: "Label",
+    description: "A form label that dims when its control is disabled.",
+    category: "forms",
+    registryName: "label",
+    imports: ["Input", "Label"],
+    usage:
+      'export function NameInput() {\n  return (\n    <div className="grid gap-1.5">\n      <Label htmlFor="name">Name</Label>\n      <Input id="name" />\n    </div>\n  );\n}',
+    examples: ["label-basic"],
+    props: [
+      {
+        component: "Label",
+        rows: labelProps,
+        inherits: renderNote("label"),
+      },
+    ],
+    accessibility:
+      "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself.",
+  },
+  {
+    slug: "field",
+    title: "Field",
+    description:
+      "Wires a control to its label, description and error message, and groups controls in a fieldset.",
+    category: "forms",
+    registryName: "field",
+    imports: ["Field", "FieldDescription", "FieldLabel", "Input"],
+    usage:
+      'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" />\n      <FieldDescription>We send receipts here.</FieldDescription>\n    </Field>\n  );\n}',
+    examples: ["field-basic", "field-error", "field-fieldset"],
+    props: [
+      { component: "Field", rows: fieldProps, inherits: everyPropOf("field", "Base UI Field") },
+      {
+        component: "FieldError",
+        rows: fieldErrorProps,
+        inherits: everyPropOf("field", "Base UI Field"),
+      },
+    ],
+    accessibility:
+      "FieldLabel names the control. FieldDescription and FieldError are read after its name. FieldError shows when the field is invalid: set invalid from your own checks, or let a constraint such as required decide.",
   },
   {
     slug: "card",

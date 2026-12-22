@@ -5,10 +5,14 @@ import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
 import CardBasic from "./card-basic";
 import DialogBasic from "./dialog-basic";
+import FieldBasic from "./field-basic";
+import FieldErrorExample from "./field-error";
+import FieldFieldset from "./field-fieldset";
 import GradientTextBasic from "./gradient-text-basic";
 import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
+import LabelBasic from "./label-basic";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
@@ -18,8 +22,12 @@ export const examples: Record<string, ComponentType> = {
   "button-variants": ButtonVariants,
   "card-basic": CardBasic,
   "dialog-basic": DialogBasic,
+  "field-basic": FieldBasic,
+  "field-error": FieldErrorExample,
+  "field-fieldset": FieldFieldset,
   "gradient-text-basic": GradientTextBasic,
   "gradient-text-custom": GradientTextCustom,
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
+  "label-basic": LabelBasic,
 };
