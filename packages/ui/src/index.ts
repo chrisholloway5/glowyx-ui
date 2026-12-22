@@ -4,6 +4,16 @@ export {
   type ButtonProps,
   buttonVariants,
 } from "./components/ui/button.js";
+export {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  type CardPartProps,
+  CardTitle,
+} from "./components/ui/card.js";
 export { Input, type InputProps } from "./components/ui/input.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
