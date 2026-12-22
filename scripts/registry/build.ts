@@ -3,7 +3,7 @@
  * Writes <out>/r/<name>.json for every item in registry.json, plus <out>/r/registry.json.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { buildItem, type ManifestItem, parseTokens, registryPathFor, SRC_ROOT } from "./lib.ts";
 
@@ -15,7 +15,7 @@ const { values } = parseArgs({
   },
 });
 const baseUrl = (values["base-url"] ?? "").replace(/\/$/, "");
-const outDir = join(repo, values.out ?? "apps/docs/public", "r");
+const outDir = join(resolve(repo, values.out ?? "apps/docs/public"), "r");
 
 const read = (path: string) => readFileSync(join(repo, path), "utf8");
 const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] } & Record<

@@ -41,7 +41,7 @@
   },
   "overrides": [
     {
-      "includes": ["**/*.test.tsx", "apps/docs/src/examples/**"],
+      "includes": ["**/*.test.tsx", "apps/docs/src/examples/**", "scripts/registry/fixture/src/**"],
       "linter": {
         "rules": {
           "a11y": {
