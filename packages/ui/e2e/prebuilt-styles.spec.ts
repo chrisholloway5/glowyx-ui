@@ -55,6 +55,8 @@ function style(page: Page, testId: string) {
       fontSize: s.fontSize,
       height: box.height,
       margin: `${s.marginTop} ${s.marginBottom}`,
+      opacity: s.opacity,
+      padding: s.padding,
       paddingLeft: s.paddingLeft,
       textDecoration: s.textDecorationLine,
       width: box.width,
@@ -111,6 +113,20 @@ for (const [condition, host] of [
       for (const id of ["card-title", "card-description", "dialog-title", "dialog-description"]) {
         expect((await style(page, id)).margin, id).toBe("0px 0px");
       }
+    });
+
+    test("a fieldset draws no browser frame and fits its container", async ({ page }) => {
+      await open(page, host);
+      const fieldset = await style(page, "fieldset");
+      expect(fieldset.borderWidth).toBe("0px");
+      expect(fieldset.padding).toBe("0px");
+      expect(fieldset.margin).toBe("0px 0px");
+      expect(fieldset.width).toBeLessThanOrEqual(300);
+    });
+
+    test("a label around a disabled control is dimmed", async ({ page }) => {
+      await open(page, host);
+      expect((await style(page, "label-disabled")).opacity).toBe("0.5");
     });
 
     test("the dialog fits a 320px phone screen", async ({ page }) => {

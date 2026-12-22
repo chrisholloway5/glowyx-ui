@@ -19,13 +19,14 @@ export const Label = forwardRef<HTMLElement, LabelProps>(function Label(
   { render, className, ...props },
   ref,
 ) {
+  const own: Record<string, unknown> = {
+    "data-slot": "label",
+    className: cn(labelClasses, className),
+  };
   return useRender({
     defaultTagName: "label",
     render,
     ref,
-    props: mergeProps<"label">(
-      { "data-slot": "label", className: cn(labelClasses, className) },
-      props,
-    ),
+    props: mergeProps<"label">(own, props),
   });
 });

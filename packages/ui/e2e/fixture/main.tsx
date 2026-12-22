@@ -12,7 +12,12 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  Field,
+  FieldLabel,
+  Fieldset,
+  FieldsetLegend,
   Input,
+  Label,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -38,6 +43,18 @@ function App() {
       <div style={{ width: 300 }}>
         <Input data-testid="input" aria-label="Name" />
       </div>
+      <div style={{ width: 300 }}>
+        <Fieldset data-testid="fieldset">
+          <FieldsetLegend>Shipping address</FieldsetLegend>
+          <Field>
+            <FieldLabel>Street</FieldLabel>
+            <Input />
+          </Field>
+        </Fieldset>
+      </div>
+      <Label data-testid="label-disabled">
+        <input type="checkbox" disabled /> Subscribe
+      </Label>
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}
