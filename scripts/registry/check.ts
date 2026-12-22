@@ -59,6 +59,7 @@ try {
     items: { name: string; type: string }[];
   };
   const items = manifest.items.filter((item) => item.type !== "registry:theme");
+  const themes = manifest.items.filter((item) => item.type === "registry:theme");
 
   // 2. Serve it.
   server = await serveDir(registryOut, PORT);
@@ -95,11 +96,19 @@ try {
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
   );
 
+  // 5b. The theme goes in last, so the check above sees what the effects bring on their own.
+  // Its radius must land in :root, where it overrides the value shadcn init wrote.
+  const themeUrls = themes.map((item) => `${BASE_URL}/r/${item.name}.json`);
+  await run("npx", ["shadcn", "add", ...themeUrls, "--yes", "--overwrite"], app);
+  expectFile(app, "src/index.css", (text) =>
+    /:root\s*\{[^}]*--radius:\s*1rem;/.test(text) ? undefined : "has no --radius: 1rem in :root",
+  );
+
   // 6. The app type-checks and builds.
   await run("npx", ["tsc", "--noEmit"], app);
   await run("npx", ["vite", "build"], app);
 
-  console.log(`\nregistry check passed (${items.length} items)`);
+  console.log(`\nregistry check passed (${items.length + themes.length} items)`);
 } catch (error) {
   console.error(
     `\nregistry check failed: ${error instanceof Error ? error.message : String(error)}`,

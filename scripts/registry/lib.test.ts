@@ -90,14 +90,15 @@ describe("registry lib", () => {
     );
   });
 
-  it("parses light, dark and theme tokens", () => {
+  // The shadcn CLI writes cssVars.light into :root, where --radius takes effect; cssVars.theme
+  // goes into @theme inline, which the :root value from shadcn init overrides.
+  it("puts every :root token, radius included, in light", () => {
     const t = parseTokens(
       ":root{--radius:.75rem;--primary:oklch(0.5 0.2 280);}\n.dark{--primary:oklch(0.8 0.1 280);}",
     );
     expect(t).toEqual({
-      light: { primary: "oklch(0.5 0.2 280)" },
+      light: { radius: ".75rem", primary: "oklch(0.5 0.2 280)" },
       dark: { primary: "oklch(0.8 0.1 280)" },
-      theme: { radius: ".75rem" },
     });
   });
 
@@ -149,6 +150,7 @@ describe("registry lib", () => {
       { baseUrl: "https://x.test", tokens, pkgDeps: {}, read: () => "" },
     );
     expect(built.files).toEqual([]);
-    expect(built.cssVars).toEqual({ theme: tokens.theme, light: tokens.light, dark: tokens.dark });
+    expect(built.cssVars).toEqual({ light: tokens.light, dark: tokens.dark });
+    expect(built.cssVars?.light.radius).toBe("1rem");
   });
 });

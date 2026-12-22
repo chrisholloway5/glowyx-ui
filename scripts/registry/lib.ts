@@ -11,7 +11,6 @@ type TokenMap = Record<string, string>;
 export interface Tokens {
   light: TokenMap;
   dark: TokenMap;
-  theme: TokenMap;
 }
 
 export interface ManifestItem {
@@ -31,7 +30,7 @@ export interface RegistryItem {
   dependencies: string[];
   registryDependencies: string[];
   files: { path: string; type: string; content: string }[];
-  cssVars?: { theme?: TokenMap; light: TokenMap; dark: TokenMap };
+  cssVars?: { light: TokenMap; dark: TokenMap };
 }
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
@@ -106,17 +105,14 @@ function declarations(block: string): TokenMap {
   return out;
 }
 
-/** Splits tokens.css into light (`:root`), dark (`.dark`) and theme (`:root`-only, such as radius). */
+/**
+ * Splits tokens.css into light (`:root`) and dark (`.dark`). Light-only tokens such as radius
+ * stay in light: the shadcn CLI writes light into :root, where they take effect.
+ */
 export function parseTokens(css: string): Tokens {
-  const root = declarations(/:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
+  const light = declarations(/:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
   const dark = declarations(/\.dark\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
-  const light: TokenMap = {};
-  const theme: TokenMap = {};
-  for (const [name, value] of Object.entries(root)) {
-    if (name in dark) light[name] = value;
-    else theme[name] = value;
-  }
-  return { light, dark, theme };
+  return { light, dark };
 }
 
 const STATUS_USE =
@@ -190,7 +186,7 @@ export function buildItem(
     files,
   };
   if (item.type === "registry:theme") {
-    built.cssVars = { theme: ctx.tokens.theme, light: ctx.tokens.light, dark: ctx.tokens.dark };
+    built.cssVars = { light: ctx.tokens.light, dark: ctx.tokens.dark };
   } else if (usedVars) {
     built.cssVars = usedVars;
   }
