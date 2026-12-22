@@ -4,7 +4,7 @@
 Yes. It's MIT-licensed, so you can use it in personal and commercial projects. There's no paid tier.
 
 ### How is this different from shadcn/ui?
-shadcn/ui is copy-only and focuses on core components. Glowyx UI also offers an installable package, so you can skip the copying if you prefer updates. It adds a full set of animated effects. Copied Glint components use the same theme token names as shadcn, so the two mix well.
+shadcn/ui is copy-only and focuses on core components. Glowyx UI also offers an installable package, so you can skip the copying if you prefer updates. It adds a full set of animated effects. Copied Glowyx components use the same theme token names as shadcn, so the two mix well.
 
 ### How is it different from MUI?
 MUI is a package with its own styling system. Glowyx UI is built on Tailwind CSS and CSS variables, lets you copy and own any component, and includes animated effects.
