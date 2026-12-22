@@ -1,7 +1,7 @@
 # Glowyx UI — design
 
 Date: 2026-12-22
-Status: draft, awaiting owner approval
+Status: approved by the owner on 2026-12-22
 Name: **Glowyx UI** (npm `glowyx-ui`), chosen by the owner on 2026-12-22. See §10 for how it was picked.
 
 ## 1. Intent
