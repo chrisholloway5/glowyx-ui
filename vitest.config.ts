@@ -3,9 +3,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    // Off: stale entries after a package build or install twice made jest-dom's matchers vanish
-    // (23 "Invalid Chai property" failures until the cache was deleted). The suite is small.
-    fsModuleCache: false,
     projects: [
       {
         test: {
