@@ -1,0 +1,101 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./dialog.js";
+
+interface DemoProps {
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean, details: unknown) => void;
+  showCloseButton?: boolean;
+}
+
+function Demo({ defaultOpen, onOpenChange, showCloseButton }: DemoProps) {
+  return (
+    <Dialog defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      <DialogTrigger>Open</DialogTrigger>
+      <DialogContent showCloseButton={showCloseButton}>
+        <DialogHeader>
+          <DialogTitle>Edit profile</DialogTitle>
+          <DialogDescription>Change your name.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose>Done</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+describe("Dialog", () => {
+  it("opens from its trigger, named by its title and described by its description", async () => {
+    render(<Demo />);
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog", { name: "Edit profile" });
+    expect(dialog).toHaveAccessibleDescription("Change your name.");
+  });
+
+  it("moves focus inside and returns it to the trigger on Escape", async () => {
+    render(<Demo />);
+    const trigger = screen.getByRole("button", { name: "Open" });
+    await userEvent.click(trigger);
+    const dialog = await screen.findByRole("dialog");
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(trigger).toHaveFocus();
+  });
+
+  it("shows a 'Close' button by default and hides it when showCloseButton={false}", async () => {
+    const { unmount } = render(<Demo defaultOpen />);
+    expect(await screen.findByRole("button", { name: "Close" })).toBeInTheDocument();
+    unmount();
+    render(<Demo defaultOpen showCloseButton={false} />);
+    await screen.findByRole("dialog");
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  });
+
+  it("reports closing through onOpenChange", async () => {
+    const onOpenChange = vi.fn();
+    render(<Demo defaultOpen onOpenChange={onOpenChange} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+
+  it("renders nothing on the server while closed", () => {
+    expect(renderToString(<Demo />)).not.toContain("Edit profile");
+  });
+
+  it("has no axe violations when open", async () => {
+    render(<Demo defaultOpen />);
+    await screen.findByRole("dialog");
+    await expectNoA11yViolations(document.body);
+  });
+
+  it("renders DialogHeader and DialogFooter as another element through the render prop", () => {
+    render(
+      <>
+        <DialogHeader data-testid="header" render={<header />} className="extra" />
+        <DialogFooter data-testid="footer" render={<footer />} />
+      </>,
+    );
+    const header = screen.getByTestId("header");
+    const footer = screen.getByTestId("footer");
+    expect(header.tagName).toBe("HEADER");
+    expect(footer.tagName).toBe("FOOTER");
+    expect(header).toHaveAttribute("data-slot", "dialog-header");
+    expect(header).toHaveClass("flex", "extra");
+    expect(header).not.toHaveAttribute("render");
+    expect(footer).not.toHaveAttribute("render");
+  });
+});

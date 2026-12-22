@@ -1,0 +1,133 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { act, render, screen } from "@testing-library/react";
+import { interpolate, wcagContrast } from "culori";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it } from "vitest";
+import { triggerIntersection } from "../../../test/observers.js";
+import { GradientText } from "./gradient-text.js";
+
+function setVisibility(state: DocumentVisibilityState): void {
+  Object.defineProperty(document, "visibilityState", { value: state, configurable: true });
+  document.dispatchEvent(new Event("visibilitychange"));
+}
+
+/** `--name: value;` pairs inside `selector { … }` of the default theme. */
+function themeTokens(selector: string): Record<string, string> {
+  const css = readFileSync(join(import.meta.dirname, "..", "..", "styles", "tokens.css"), "utf8");
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const block = new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+  return Object.fromEntries(
+    [...block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2]]),
+  );
+}
+
+function colorsOf(el: HTMLElement): string {
+  return el.style.getPropertyValue("--glowyx-gradient-colors");
+}
+
+describe("GradientText", () => {
+  afterEach(() => {
+    Reflect.deleteProperty(document, "visibilityState");
+  });
+
+  it("keeps the words as ordinary text for screen readers", () => {
+    const { container } = render(
+      <p>
+        Build something <GradientText>brilliant</GradientText>
+      </p>,
+    );
+    // Exactly the words: the effect's <style> is hoisted to <head>, not left in the text.
+    expect(container.querySelector("p")?.textContent).toBe("Build something brilliant");
+    expect(screen.getByText("brilliant").tagName).toBe("SPAN");
+  });
+
+  it("defaults to the cobalt and coral glow tokens with fallbacks, looping back to the first", () => {
+    render(<GradientText data-testid="g">x</GradientText>);
+    expect(colorsOf(screen.getByTestId("g"))).toMatch(
+      /^color-mix\(in oklab, var\(--glow-1, .+\) 70%, var\(--foreground, .+\)\), color-mix\(in oklab, var\(--glow-2, .+\) 70%, var\(--foreground, .+\)\), color-mix\(in oklab, var\(--glow-1, .+\) 70%, var\(--foreground, .+\)\)$/,
+    );
+  });
+
+  it("keeps its default colours at 4.5:1 or more on the default background in both modes", () => {
+    render(<GradientText data-testid="g">x</GradientText>);
+    const value = colorsOf(screen.getByTestId("g"));
+    for (const [mode, tokens] of [
+      ["light", themeTokens(":root")],
+      ["dark", themeTokens(".dark")],
+    ] as const) {
+      const resolved = value.replace(/var\(--([\w-]+), oklch\([^)]*\)\)/g, (_, name: string) => {
+        const token = tokens[name];
+        if (!token) throw new Error(`--${name} missing from tokens.css`);
+        return token;
+      });
+      const mixes = [
+        ...resolved.matchAll(/color-mix\(in oklab, (oklch\([^)]*\)) (\d+)%, (oklch\([^)]*\))\)/g),
+      ];
+      expect(mixes).toHaveLength(3);
+      for (const [, glow, percent, ink] of mixes) {
+        const colour = interpolate([glow ?? "", ink ?? ""], "oklab")(1 - Number(percent) / 100);
+        const ratio = wcagContrast(colour, tokens.background ?? "");
+        expect(ratio, `${glow} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("uses custom colours", () => {
+    render(
+      <GradientText data-testid="g" colors={["red", "blue"]}>
+        x
+      </GradientText>,
+    );
+    expect(colorsOf(screen.getByTestId("g"))).toBe("red, blue, red");
+  });
+
+  it("sets the cycle length from speed", () => {
+    render(
+      <GradientText data-testid="g" speed={4}>
+        x
+      </GradientText>,
+    );
+    expect(screen.getByTestId("g").style.getPropertyValue("--glowyx-gradient-duration")).toBe("4s");
+  });
+
+  it("can be static", () => {
+    render(
+      <GradientText data-testid="g" animate={false}>
+        x
+      </GradientText>,
+    );
+    expect(screen.getByTestId("g")).toHaveAttribute("data-animate", "false");
+  });
+
+  it("pauses off-screen and while the tab is hidden", () => {
+    render(<GradientText data-testid="g">x</GradientText>);
+    const el = screen.getByTestId("g");
+    expect(el).toHaveAttribute("data-paused");
+    act(() => triggerIntersection(el, true));
+    expect(el).not.toHaveAttribute("data-paused");
+    act(() => setVisibility("hidden"));
+    expect(el).toHaveAttribute("data-paused");
+  });
+
+  it("opts out of animation under reduced motion", () => {
+    render(<GradientText data-testid="g">x</GradientText>);
+    expect(screen.getByTestId("g").className).toContain("motion-reduce:animate-none");
+    const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).toContain("prefers-reduced-motion: no-preference");
+  });
+
+  // React 18 escapes & < > " ' in a server-rendered <style>, and browsers do not decode them
+  // there: the rules would break and the text would not match on hydration.
+  it("keeps its CSS free of characters React 18 escapes", () => {
+    render(<GradientText>x</GradientText>);
+    const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).not.toMatch(/[&<>"']/);
+  });
+
+  it("server-renders without touching window", () => {
+    expect(() => renderToString(<GradientText>x</GradientText>)).not.toThrow();
+  });
+});

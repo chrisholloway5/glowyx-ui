@@ -1,0 +1,194 @@
+/**
+ * Pure functions that turn packages/ui source files into shadcn registry items.
+ * The registry and the npm package are built from the same files.
+ */
+import { posix } from "node:path";
+
+export const SRC_ROOT = "packages/ui/src";
+const NAMESPACE = "glowyx";
+
+type TokenMap = Record<string, string>;
+export interface Tokens {
+  light: TokenMap;
+  dark: TokenMap;
+}
+
+export interface ManifestItem {
+  name: string;
+  type: string;
+  title: string;
+  description: string;
+  files: { path: string; type: string }[];
+}
+
+export interface RegistryItem {
+  $schema: "https://ui.shadcn.com/schema/registry-item.json";
+  name: string;
+  type: string;
+  title: string;
+  description: string;
+  dependencies: string[];
+  registryDependencies: string[];
+  files: { path: string; type: string; content: string }[];
+  cssVars?: { light: TokenMap; dark: TokenMap };
+}
+
+/** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
+function folderFor(srcRelPath: string): "ui" | "hooks" | "lib" {
+  if (srcRelPath.startsWith("components/")) return "ui";
+  if (srcRelPath.startsWith("hooks/")) return "hooks";
+  if (srcRelPath.startsWith("lib/")) return "lib";
+  throw new Error(`No registry folder for ${srcRelPath}`);
+}
+
+/** `"components/effects/aurora.tsx"` → `"registry/glowyx/ui/aurora.tsx"`. */
+export function registryPathFor(srcRelPath: string): string {
+  return `registry/${NAMESPACE}/${folderFor(srcRelPath)}/${posix.basename(srcRelPath)}`;
+}
+
+const SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"']+)\2/g;
+
+function stem(path: string): string {
+  return posix.basename(path).replace(/\.(js|ts|tsx)$/, "");
+}
+
+/** The source-relative path a relative specifier in `srcRelPath` points at (extension dropped). */
+function resolveRelative(specifier: string, srcRelPath: string): string {
+  return posix.join(posix.dirname(srcRelPath), specifier).replace(/\.js$/, "");
+}
+
+/** Relative specifiers become `@/registry/glowyx/{ui|hooks|lib}/<name>`, which the shadcn CLI maps onto the user's aliases. */
+export function rewriteImports(source: string, srcRelPath: string): string {
+  return source.replace(SPECIFIER, (match, lead: string, quote: string, specifier: string) => {
+    if (!specifier.startsWith(".")) return match;
+    const target = resolveRelative(specifier, srcRelPath);
+    return `${lead}${quote}@/registry/${NAMESPACE}/${folderFor(target)}/${stem(target)}${quote}`;
+  });
+}
+
+function packageRoot(specifier: string): string {
+  const parts = specifier.split("/");
+  return specifier.startsWith("@") ? parts.slice(0, 2).join("/") : (parts[0] ?? specifier);
+}
+
+const PEERS = new Set(["react", "react-dom"]);
+
+/** npm packages (pinned to the package's ranges) and other registry items a source file imports. */
+export function collectDependencies(
+  source: string,
+  srcRelPath: string,
+  pkgDeps: Record<string, string>,
+): { dependencies: string[]; registryNames: string[] } {
+  const dependencies = new Set<string>();
+  const registryNames = new Set<string>();
+  for (const [, , , specifier] of source.matchAll(SPECIFIER)) {
+    if (!specifier) continue;
+    if (specifier.startsWith(".")) {
+      registryNames.add(stem(resolveRelative(specifier, srcRelPath)));
+      continue;
+    }
+    const root = packageRoot(specifier);
+    if (PEERS.has(root) || specifier.startsWith("node:")) continue;
+    const range = pkgDeps[root];
+    if (!range)
+      throw new Error(`${srcRelPath} imports "${root}", which glowyx-ui does not depend on`);
+    dependencies.add(`${root}@${range}`);
+  }
+  return { dependencies: [...dependencies].sort(), registryNames: [...registryNames].sort() };
+}
+
+function declarations(block: string): TokenMap {
+  const out: TokenMap = {};
+  for (const [, name, value] of block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
+    if (name && value) out[name] = value.trim();
+  }
+  return out;
+}
+
+/**
+ * Splits tokens.css into light (`:root`) and dark (`.dark`). Light-only tokens such as radius
+ * stay in light: the shadcn CLI writes light into :root, where they take effect.
+ */
+export function parseTokens(css: string): Tokens {
+  const light = declarations(/:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
+  const dark = declarations(/\.dark\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
+  return { light, dark };
+}
+
+const STATUS_USE =
+  /\b(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)-(success|warning|info)(-foreground)?\b/g;
+
+/** The tokens beyond shadcn's that a source needs, so installing it brings them along. */
+export function cssVarsFor(
+  source: string,
+  tokens: Tokens,
+): { light: TokenMap; dark: TokenMap } | undefined {
+  const names = new Set<string>();
+  if (/(?:--)?glow-\d/.test(source)) for (const n of ["glow-1", "glow-2", "glow-3"]) names.add(n);
+  for (const [, status] of source.matchAll(STATUS_USE)) {
+    if (status) {
+      names.add(status);
+      names.add(`${status}-foreground`);
+    }
+  }
+  if (names.size === 0) return undefined;
+  const pick = (map: TokenMap) =>
+    Object.fromEntries([...names].filter((n) => n in map).map((n) => [n, map[n] as string]));
+  return { light: pick(tokens.light), dark: pick(tokens.dark) };
+}
+
+export function buildItem(
+  item: ManifestItem,
+  ctx: {
+    baseUrl: string;
+    tokens: Tokens;
+    pkgDeps: Record<string, string>;
+    read: (path: string) => string;
+  },
+): RegistryItem {
+  const dependencies = new Set<string>();
+  const registryNames = new Set<string>();
+  let usedVars: { light: TokenMap; dark: TokenMap } | undefined;
+
+  const files = item.files.map((file) => {
+    if (!file.path.startsWith(`${SRC_ROOT}/`))
+      throw new Error(`${file.path} is outside ${SRC_ROOT}`);
+    const srcRel = file.path.slice(SRC_ROOT.length + 1);
+    const source = ctx.read(file.path);
+    const deps = collectDependencies(source, srcRel, ctx.pkgDeps);
+    for (const d of deps.dependencies) dependencies.add(d);
+    for (const n of deps.registryNames) registryNames.add(n);
+    const vars = cssVarsFor(source, ctx.tokens);
+    if (vars) {
+      usedVars = {
+        light: { ...usedVars?.light, ...vars.light },
+        dark: { ...usedVars?.dark, ...vars.dark },
+      };
+    }
+    return {
+      path: registryPathFor(srcRel),
+      type: file.type,
+      content: rewriteImports(source, srcRel),
+    };
+  });
+
+  // An item's own files reach each other directly; only other items are dependencies.
+  for (const file of item.files) registryNames.delete(stem(file.path));
+
+  const built: RegistryItem = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: item.name,
+    type: item.type,
+    title: item.title,
+    description: item.description,
+    dependencies: [...dependencies].sort(),
+    registryDependencies: [...registryNames].sort().map((n) => `${ctx.baseUrl}/r/${n}.json`),
+    files,
+  };
+  if (item.type === "registry:theme") {
+    built.cssVars = { light: ctx.tokens.light, dark: ctx.tokens.dark };
+  } else if (usedVars) {
+    built.cssVars = usedVars;
+  }
+  return built;
+}

@@ -1,0 +1,156 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildItem,
+  collectDependencies,
+  cssVarsFor,
+  type ManifestItem,
+  parseTokens,
+  registryPathFor,
+  rewriteImports,
+} from "./lib.ts";
+
+const tokens = parseTokens(
+  ":root{--background:oklch(1 0 0);--glow-1:oklch(0.6 0.2 265);--glow-2:oklch(0.7 0.2 30);--glow-3:oklch(0.9 0.2 95);--success:oklch(0.5 0.1 150);--success-foreground:oklch(1 0 0);--radius:1rem;}\n" +
+    ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);}",
+);
+
+describe("registry lib", () => {
+  it("maps source paths into the registry layout", () => {
+    expect(registryPathFor("components/ui/button.tsx")).toBe("registry/glowyx/ui/button.tsx");
+    expect(registryPathFor("components/effects/aurora.tsx")).toBe("registry/glowyx/ui/aurora.tsx");
+    expect(registryPathFor("hooks/use-in-view.ts")).toBe("registry/glowyx/hooks/use-in-view.ts");
+    expect(registryPathFor("lib/button-variants.ts")).toBe(
+      "registry/glowyx/lib/button-variants.ts",
+    );
+  });
+
+  it("rewrites imports of lib files to the lib alias", () => {
+    const src = 'import { buttonVariants } from "../../lib/button-variants.js";';
+    expect(rewriteImports(src, "components/ui/button.tsx")).toContain(
+      'from "@/registry/glowyx/lib/button-variants"',
+    );
+  });
+
+  it("does not list an item's own files as registry dependencies", () => {
+    const built = buildItem(
+      {
+        name: "button",
+        type: "registry:ui",
+        title: "Button",
+        description: "A button.",
+        files: [
+          { path: "packages/ui/src/components/ui/button.tsx", type: "registry:ui" },
+          { path: "packages/ui/src/lib/button-variants.ts", type: "registry:lib" },
+        ],
+      },
+      {
+        baseUrl: "https://x.test",
+        tokens,
+        pkgDeps: { cn: "^0.5.2", "class-variance-authority": "^0.7.1" },
+        read: (path) =>
+          path.endsWith("button.tsx")
+            ? 'import { buttonVariants } from "../../lib/button-variants.js";'
+            : 'import { cva } from "class-variance-authority";\nimport { cn } from "cn";',
+      },
+    );
+    expect(built.registryDependencies).toEqual([]);
+    expect(built.files.map((f) => f.path)).toEqual([
+      "registry/glowyx/ui/button.tsx",
+      "registry/glowyx/lib/button-variants.ts",
+    ]);
+    expect(built.dependencies).toEqual(["class-variance-authority@^0.7.1", "cn@^0.5.2"]);
+  });
+
+  it("rewrites relative imports to registry aliases", () => {
+    const src =
+      'import { buttonVariants } from "./button.js";\nimport { useInView } from "../../hooks/use-in-view.js";';
+    expect(rewriteImports(src, "components/ui/dialog.tsx")).toContain(
+      'from "@/registry/glowyx/ui/button"',
+    );
+    expect(rewriteImports(src, "components/effects/aurora.tsx")).toContain(
+      'from "@/registry/glowyx/hooks/use-in-view"',
+    );
+    expect(rewriteImports(src, "components/ui/dialog.tsx")).not.toContain(".js");
+  });
+
+  it("collects pinned npm deps and internal registry deps", () => {
+    const src =
+      'import * as React from "react";\nimport { Dialog } from "@base-ui/react/dialog";\nimport { cn } from "cn";\nimport { buttonVariants } from "./button.js";';
+    expect(
+      collectDependencies(src, "components/ui/dialog.tsx", {
+        "@base-ui/react": "^1.10.0",
+        cn: "^0.5.2",
+      }),
+    ).toEqual({ dependencies: ["@base-ui/react@^1.10.0", "cn@^0.5.2"], registryNames: ["button"] });
+  });
+
+  it("refuses an npm import the package does not declare", () => {
+    expect(() => collectDependencies('import x from "left-pad";', "hooks/x.ts", {})).toThrow(
+      /left-pad/,
+    );
+  });
+
+  // The shadcn CLI writes cssVars.light into :root, where --radius takes effect; cssVars.theme
+  // goes into @theme inline, which the :root value from shadcn init overrides.
+  it("puts every :root token, radius included, in light", () => {
+    const t = parseTokens(
+      ":root{--radius:.75rem;--primary:oklch(0.5 0.2 280);}\n.dark{--primary:oklch(0.8 0.1 280);}",
+    );
+    expect(t).toEqual({
+      light: { radius: ".75rem", primary: "oklch(0.5 0.2 280)" },
+      dark: { primary: "oklch(0.8 0.1 280)" },
+    });
+  });
+
+  it("adds glow tokens only for sources that use them", () => {
+    const vars = cssVarsFor('const c = "var(--glow-2, oklch(0.7 0.19 30))";', tokens);
+    expect(Object.keys(vars?.light ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);
+    expect(Object.keys(vars?.dark ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);
+    expect(
+      cssVarsFor('<button className="bg-primary text-primary-foreground" />', tokens),
+    ).toBeUndefined();
+  });
+
+  it("adds a status colour and its foreground when used as a Tailwind colour", () => {
+    const vars = cssVarsFor('<span className="bg-success text-success-foreground" />', tokens);
+    expect(vars?.light).toEqual({
+      success: "oklch(0.5 0.1 150)",
+      "success-foreground": "oklch(1 0 0)",
+    });
+  });
+
+  it("builds an item with absolute registryDependencies and rewritten content", () => {
+    const item: ManifestItem = {
+      name: "dialog",
+      type: "registry:ui",
+      title: "Dialog",
+      description: "A window over the page.",
+      files: [{ path: "packages/ui/src/components/ui/dialog.tsx", type: "registry:ui" }],
+    };
+    const built = buildItem(item, {
+      baseUrl: "https://x.test",
+      tokens,
+      pkgDeps: { "@base-ui/react": "^1.10.0", cn: "^0.5.2" },
+      read: () =>
+        '"use client";\nimport { Dialog as BaseDialog } from "@base-ui/react/dialog";\nimport { cn } from "cn";\nimport { buttonVariants } from "./button.js";\n',
+    });
+    expect(built.$schema).toBe("https://ui.shadcn.com/schema/registry-item.json");
+    expect(built.registryDependencies).toEqual(["https://x.test/r/button.json"]);
+    expect(built.dependencies).toEqual(["@base-ui/react@^1.10.0", "cn@^0.5.2"]);
+    const [file] = built.files;
+    expect(file?.path).toBe("registry/glowyx/ui/dialog.tsx");
+    expect(file?.content).toContain('from "@/registry/glowyx/ui/button"');
+    expect(file?.content).not.toContain("./button.js");
+    expect(built.cssVars).toBeUndefined();
+  });
+
+  it("builds the theme item from the tokens", () => {
+    const built = buildItem(
+      { name: "theme", type: "registry:theme", title: "Theme", description: "Tokens.", files: [] },
+      { baseUrl: "https://x.test", tokens, pkgDeps: {}, read: () => "" },
+    );
+    expect(built.files).toEqual([]);
+    expect(built.cssVars).toEqual({ light: tokens.light, dark: tokens.dark });
+    expect(built.cssVars?.light.radius).toBe("1rem");
+  });
+});

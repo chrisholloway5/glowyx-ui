@@ -127,7 +127,7 @@ These are recorded so the plan follows them. Each one is the builder's call, not
 - **Token names match shadcn's semantic names**, so copied components adopt a user's existing shadcn theme with no changes. The shadcn names are `background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `radius` and the `-foreground` pairs.
 - We add `success`, `warning` and `info` (+ foregrounds), plus `glow-1`, `glow-2` and `glow-3` for the effects' default colours. Registry items that use them ship them through the registry item's `cssVars`, and components also give each `var()` a fallback value, so an item still works if a token is missing.
 - Dark mode uses the `.dark` class on `<html>` (the shadcn convention). The docs explain how to follow the system setting.
-- The default theme's look is **the owner's call** (see §10).
+- The default theme's look was **the owner's call** and is settled: see §10 and the [visual-direction doc](2026-12-22-glowyx-ui-visual-direction.md).
 
 ### Component API style
 - Composable components expose shadcn-style named parts, such as `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`. Simple components are props-driven, such as `<Button variant="outline" size="sm">`.
@@ -266,8 +266,8 @@ Each milestone ends with everything green in CI and a short demo to the owner.
     - A web search found no product or company with the name.
   - **Follow-up:** the owner can reserve the npm name by publishing a `0.0.0` placeholder from their npm account. That also lets npm trusted publishing be configured ahead of 0.1.0.
 - **Repository:** `chrisholloway5/glowyx-ui` (renamed from `glint-ui`; GitHub redirects the old URL).
+- **Visual direction: settled.** See the [visual-direction doc](2026-12-22-glowyx-ui-visual-direction.md). On 2026-12-22 the owner chose Signal's colours (cobalt primary; cobalt, coral and sun glows) with Bloom's corners (`--radius: 1rem` and pill buttons). Type and shadows come from Signal: Archivo, with Archivo Expanded for display.
 
 ### Still to come
-- **Visual direction** of the default theme and docs site (milestone 0).
 - **npm account and publish go-ahead** (milestone 7).
 - **Custom domain** for the docs site (optional; GitHub Pages URL by default).

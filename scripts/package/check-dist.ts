@@ -1,0 +1,160 @@
+/**
+ * Verifies packages/ui/dist after a build. It only reads; it never fixes.
+ * Exits non-zero with one line per problem, or prints `dist ok (<n> files)`.
+ */
+import { spawnSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+
+const dist = join(import.meta.dirname, "..", "..", "packages", "ui", "dist");
+const problems: string[] = [];
+
+function walk(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+function rel(path: string): string {
+  return `dist/${relative(dist, path).split(sep).join("/")}`;
+}
+
+for (const required of ["index.js", "index.d.ts", "styles.css", "theme.css", "tokens.css"]) {
+  if (!existsSync(join(dist, required))) problems.push(`missing dist/${required}`);
+}
+
+const files = walk(dist);
+const scripts = files.filter((file) => file.endsWith(".js"));
+
+for (const file of scripts) {
+  const source = readFileSync(file, "utf8");
+  const path = rel(file);
+
+  if (
+    /^dist\/(components\/.+|hooks\/[^/]+)\.js$/.test(path) &&
+    !source.startsWith('"use client";')
+  ) {
+    problems.push(`${path} does not start with "use client";`);
+  }
+  // lib/ holds plain functions a server component may call, such as buttonVariants.
+  if (path.startsWith("dist/lib/") && source.startsWith('"use client";')) {
+    problems.push(`${path} starts with "use client", so server components could not call it`);
+  }
+
+  for (const [, specifier] of source.matchAll(/\bfrom\s*["']([^"']+)["']/g)) {
+    if (!specifier) continue;
+    if (specifier.startsWith("@/"))
+      problems.push(`${path} imports the source alias "${specifier}"`);
+    if (specifier.startsWith(".") && !specifier.endsWith(".js")) {
+      problems.push(`${path} imports "${specifier}" without a .js extension`);
+    }
+  }
+}
+
+// Prebuilt route: the utilities and both modes' tokens, without Tailwind's
+// preflight reset (its `*,:after,:before` rule), so the host page keeps its base styles.
+const styles = existsSync(join(dist, "styles.css"))
+  ? readFileSync(join(dist, "styles.css"), "utf8")
+  : "";
+if (styles) {
+  if (!styles.includes(".bg-primary{")) problems.push("dist/styles.css lacks .bg-primary");
+  if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
+  // Classes that only tests use (className overrides) must not ship.
+  if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
+  if (/\*\s*,\s*:?:after\s*,\s*:?:before/.test(styles)) {
+    problems.push("dist/styles.css contains Tailwind's preflight reset");
+  }
+}
+
+/**
+ * Tailwind route: compile `@import "tailwindcss"; @import "<dist>/theme.css";` as a
+ * Tailwind v4 app would. `source(none)` turns off scanning the app itself, so any
+ * component class in the output was found through theme.css's own `@source`.
+ */
+async function compileTailwindRoute(): Promise<string> {
+  const { compile } = await import("@tailwindcss/node");
+  const { Scanner } = await import("@tailwindcss/oxide");
+  const theme = join(dist, "theme.css").split(sep).join("/");
+  const input = `@import "tailwindcss" source(none);\n@import "${theme}";\n`;
+  const compiler = await compile(input, { base: join(dist, ".."), onDependency: () => {} });
+  const scanner = new Scanner({ sources: compiler.sources });
+  return compiler.build(scanner.scan());
+}
+
+if (existsSync(join(dist, "theme.css"))) {
+  const routed = await compileTailwindRoute();
+  if (!routed.includes(".bg-primary")) {
+    problems.push("theme.css route: Tailwind did not generate .bg-primary from dist");
+  }
+}
+
+// Public API: everything the docs' props tables and users import.
+const declared = new Set<string>();
+const indexTypes = existsSync(join(dist, "index.d.ts"))
+  ? readFileSync(join(dist, "index.d.ts"), "utf8")
+  : "";
+for (const [, names] of indexTypes.matchAll(/export\s*\{([^}]*)\}/g)) {
+  for (const name of (names ?? "").split(",")) declared.add(name.replace(/^\s*type\s+/, "").trim());
+}
+const api = [
+  "Button",
+  "buttonVariants",
+  "Input",
+  "Card",
+  "Dialog",
+  "DialogContent",
+  "GradientText",
+  "Aurora",
+  "useReducedMotion",
+  "useInView",
+  "usePageVisible",
+  "ButtonProps",
+  "ButtonOwnProps",
+  "InputProps",
+  "GradientTextOwnProps",
+  "AuroraOwnProps",
+];
+// buttonVariants must reach users from a directive-free module, or a Next.js server
+// component that styles a link with it would get an uncallable client reference.
+const indexJs = existsSync(join(dist, "index.js"))
+  ? readFileSync(join(dist, "index.js"), "utf8")
+  : "";
+const variantsExport =
+  /export\s*\{[^}]*\bbuttonVariants\b[^}]*\}\s*from\s*"\.\/lib\/button-variants\.js"/;
+if (indexJs && !variantsExport.test(indexJs)) {
+  problems.push("dist/index.js must export buttonVariants from ./lib/button-variants.js");
+}
+for (const name of api) {
+  if (indexTypes && !declared.has(name)) problems.push(`dist/index.d.ts does not export ${name}`);
+}
+
+// What npm would publish: dist and package.json, plus the README and LICENSE npm shows on the
+// package page and an MIT package must carry. Nothing else, such as sources or tests.
+const pack = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+  cwd: join(dist, ".."),
+  encoding: "utf8",
+  shell: process.platform === "win32",
+});
+const packed = new Set<string>(
+  pack.status === 0
+    ? (JSON.parse(pack.stdout) as { files: { path: string }[] }[])[0]?.files.map((f) => f.path)
+    : [],
+);
+if (pack.status !== 0) problems.push(`npm pack --dry-run failed: ${pack.stderr.trim()}`);
+for (const required of ["package.json", "README.md", "LICENSE"]) {
+  if (pack.status === 0 && !packed.has(required))
+    problems.push(`the npm tarball lacks ${required}`);
+}
+for (const path of packed) {
+  if (!/^(dist\/|package\.json$|README\.md$|LICENSE$)/.test(path)) {
+    problems.push(`the npm tarball should not contain ${path}`);
+  }
+}
+
+if (problems.length > 0) {
+  for (const problem of problems) console.error(problem);
+  process.exit(1);
+}
+console.log(`dist ok (${files.length} files)`);

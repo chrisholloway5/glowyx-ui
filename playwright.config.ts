@@ -1,0 +1,21 @@
+import { defineConfig, devices } from "@playwright/test";
+
+/**
+ * docs: smoke tests against the static docs export in apps/docs/out (built with an empty base path).
+ * package: the built package in an app without Tailwind (needs npm run build).
+ */
+export default defineConfig({
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? "github" : "list",
+  use: { baseURL: "http://127.0.0.1:4320", trace: "retain-on-failure" },
+  projects: [
+    { name: "docs", testDir: "apps/docs/e2e", use: { ...devices["Desktop Chrome"] } },
+    { name: "package", testDir: "packages/ui/e2e", use: { ...devices["Desktop Chrome"] } },
+  ],
+  webServer: {
+    command: "node scripts/docs/serve-out.ts",
+    port: 4320,
+    reuseExistingServer: !process.env.CI,
+  },
+});

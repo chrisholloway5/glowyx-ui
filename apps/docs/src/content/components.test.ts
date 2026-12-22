@@ -1,0 +1,88 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { examples } from "../examples/index";
+import { componentDocs } from "./components";
+import { nav } from "./nav";
+
+const docsRoot = join(import.meta.dirname, "..", "..");
+const registry = JSON.parse(readFileSync(join(docsRoot, "..", "..", "registry.json"), "utf8")) as {
+  items: { name: string; type: string }[];
+};
+
+describe("componentDocs", () => {
+  it("documents every registry item that is a component", () => {
+    const components = registry.items
+      .filter((item) => item.type === "registry:ui")
+      .map((item) => item.name)
+      .sort();
+    expect(componentDocs.map((doc) => doc.registryName).sort()).toEqual(components);
+  });
+
+  it("points every example key at a real file and component", () => {
+    for (const doc of componentDocs) {
+      expect(doc.examples.length, doc.slug).toBeGreaterThan(0);
+      for (const key of doc.examples) {
+        expect(key.startsWith(`${doc.slug}-`), key).toBe(true);
+        expect(examples[key], key).toBeTypeOf("function");
+        expect(existsSync(join(docsRoot, "src", "examples", `${key}.tsx`)), key).toBe(true);
+      }
+    }
+  });
+
+  it("uses every example file on exactly one page", () => {
+    const files = readdirSync(join(docsRoot, "src", "examples"))
+      .filter((file) => file.endsWith(".tsx"))
+      .map((file) => file.slice(0, -".tsx".length))
+      .sort();
+    expect(componentDocs.flatMap((doc) => doc.examples).sort()).toEqual(files);
+    expect(Object.keys(examples).sort()).toEqual(files);
+  });
+
+  it("uses unique slugs that match the registry names", () => {
+    const slugs = componentDocs.map((doc) => doc.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const doc of componentDocs) expect(doc.slug).toBe(doc.registryName);
+  });
+
+  it("gives every page at least one props table", () => {
+    for (const doc of componentDocs) {
+      expect(doc.props.length, doc.slug).toBeGreaterThan(0);
+      for (const table of doc.props)
+        expect(Object.keys(table.rows).length, doc.slug).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("nav", () => {
+  it("lists the guides first, each named like its page", () => {
+    expect(nav[0]).toEqual({
+      title: "Guides",
+      items: [{ title: "Getting started", href: "/docs/getting-started/" }],
+    });
+  });
+
+  it("lists every component page once, named like its page", () => {
+    for (const doc of componentDocs) {
+      const items = nav.flatMap((group) => group.items);
+      expect(items.filter((item) => item.href === `/docs/components/${doc.slug}/`)).toEqual([
+        { title: doc.title, href: `/docs/components/${doc.slug}/` },
+      ]);
+    }
+    const hrefs = nav.slice(1).flatMap((group) => group.items.map((item) => item.href));
+    expect(hrefs.sort()).toEqual(
+      componentDocs.map((doc) => `/docs/components/${doc.slug}/`).sort(),
+    );
+  });
+
+  it("groups components under the spec's category names, in the spec's order", () => {
+    expect(nav.map((group) => group.title)).toEqual([
+      "Guides",
+      "Forms and inputs",
+      "Data display",
+      "Overlays and feedback",
+      "Text effects",
+      "Background effects",
+    ]);
+  });
+});

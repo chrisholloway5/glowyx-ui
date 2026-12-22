@@ -1,0 +1,100 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { wcagContrast } from "culori";
+import { describe, expect, it } from "vitest";
+
+// jsdom replaces the global URL, which node:fs rejects, so read by directory path.
+const css = readFileSync(join(import.meta.dirname, "tokens.css"), "utf8");
+
+/** Read the `--name: value;` declarations inside the first `selector { … }` block. */
+function declarations(selector: string): Record<string, string> {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const block = new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`).exec(css);
+  if (!block?.[1]) throw new Error(`No ${selector} block in tokens.css`);
+  const result: Record<string, string> = {};
+  for (const [, name, value] of block[1].matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
+    if (name && value) result[name] = value.trim();
+  }
+  return result;
+}
+
+const modes = { light: declarations(":root"), dark: declarations(".dark") };
+
+const colourTokens = [
+  "background",
+  "foreground",
+  "card",
+  "card-foreground",
+  "popover",
+  "popover-foreground",
+  "primary",
+  "primary-foreground",
+  "secondary",
+  "secondary-foreground",
+  "muted",
+  "muted-foreground",
+  "accent",
+  "accent-foreground",
+  "destructive",
+  "destructive-foreground",
+  "border",
+  "input",
+  "ring",
+  "success",
+  "success-foreground",
+  "warning",
+  "warning-foreground",
+  "info",
+  "info-foreground",
+  "glow-1",
+  "glow-2",
+  "glow-3",
+] as const;
+
+const pairs = [
+  ["foreground", "background"],
+  ["card-foreground", "card"],
+  ["popover-foreground", "popover"],
+  ["primary-foreground", "primary"],
+  ["secondary-foreground", "secondary"],
+  ["muted-foreground", "background"],
+  ["muted-foreground", "muted"],
+  ["accent-foreground", "accent"],
+  ["destructive-foreground", "destructive"],
+  ["success-foreground", "success"],
+  ["warning-foreground", "warning"],
+  ["info-foreground", "info"],
+] as const;
+
+/**
+ * Colours that mark out a control or its state (WCAG 1.4.11, 3:1): the focus ring, the ring on
+ * a destructive button and an invalid field, and a field's border, on every surface they sit on.
+ */
+const nonTextPairs = ["ring", "destructive", "input"].flatMap((mark) =>
+  ["background", "card", "popover"].map((surface) => [mark, surface] as const),
+);
+
+describe("theme tokens", () => {
+  it.each(pairs)("%s on %s meets 4.5:1 in light and dark", (fg, bg) => {
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const ratio = wcagContrast(tokens[fg] ?? "", tokens[bg] ?? "");
+      expect(ratio, `${fg} on ${bg} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(nonTextPairs)("%s against %s meets 3:1 in light and dark", (mark, surface) => {
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const ratio = wcagContrast(tokens[mark] ?? "", tokens[surface] ?? "");
+      expect(ratio, `${mark} against ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("defines every token in both modes", () => {
+    for (const token of colourTokens) {
+      expect(modes.light[token], `--${token} in :root`).toMatch(/^oklch\(/);
+      expect(modes.dark[token], `--${token} in .dark`).toMatch(/^oklch\(/);
+    }
+    expect(modes.light.radius).toBe("1rem");
+    expect(modes.dark.radius).toBeUndefined();
+  });
+});

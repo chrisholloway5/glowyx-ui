@@ -1,0 +1,122 @@
+/**
+ * Installs every registry item into a fresh Vite app through the shadcn CLI, then
+ * type-checks and builds that app. Run: `node scripts/registry/check.ts [--keep]`.
+ */
+import { spawn, spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { serveDir } from "./serve.ts";
+
+const PORT = 4319;
+const BASE_URL = `http://127.0.0.1:${PORT}`;
+const here = import.meta.dirname;
+const keep = process.argv.includes("--keep");
+const isWindows = process.platform === "win32";
+
+/**
+ * Runs a command and waits for it. Async on purpose: the registry server lives in this
+ * process, and a blocking spawnSync would stop it answering the shadcn CLI.
+ */
+function run(command: string, args: string[], cwd: string): Promise<void> {
+  console.log(`\n$ ${command} ${args.join(" ")}`);
+  return new Promise((resolveRun, reject) => {
+    // No stdin, so nothing can wait on a prompt. npm and npx are .cmd shims on
+    // Windows, which only start through a shell.
+    const child = spawn(command, args, {
+      cwd,
+      stdio: ["ignore", "inherit", "inherit"],
+      shell: isWindows,
+    });
+    child.once("error", reject);
+    child.once("exit", (code) => {
+      if (code === 0) resolveRun();
+      else reject(new Error(`${command} ${args[0] ?? ""} exited with ${code}`));
+    });
+  });
+}
+
+function expectFile(app: string, path: string, check?: (text: string) => string | undefined): void {
+  const file = join(app, path);
+  if (!existsSync(file)) throw new Error(`${path} was not installed`);
+  const problem = check?.(readFileSync(file, "utf8"));
+  if (problem) throw new Error(`${path}: ${problem}`);
+}
+
+const registryOut = mkdtempSync(join(tmpdir(), "glowyx-registry-"));
+const app = mkdtempSync(join(tmpdir(), "glowyx-app-"));
+let server: { close(): Promise<void> } | undefined;
+
+try {
+  // 1. Build the registry with URLs that point at the local server.
+  const build = spawnSync(
+    process.execPath,
+    [join(here, "build.ts"), "--base-url", BASE_URL, "--out", registryOut],
+    { stdio: "inherit" },
+  );
+  if (build.status !== 0) throw new Error("registry build failed");
+  const manifest = JSON.parse(readFileSync(join(registryOut, "r", "registry.json"), "utf8")) as {
+    items: { name: string; type: string }[];
+  };
+  const items = manifest.items.filter((item) => item.type !== "registry:theme");
+  const themes = manifest.items.filter((item) => item.type === "registry:theme");
+
+  // 2. Serve it.
+  server = await serveDir(registryOut, PORT);
+
+  // 3. A fresh app with a plain shadcn theme and a custom `ui` alias.
+  cpSync(join(here, "fixture"), app, { recursive: true });
+  await run("npm", ["install", "--no-audit", "--no-fund"], app);
+
+  // 4. Install every item.
+  const urls = items.map((item) => `${BASE_URL}/r/${item.name}.json`);
+  await run("npx", ["shadcn", "add", ...urls, "--yes", "--overwrite"], app);
+
+  // 5. Files land on the user's aliases and bring the tokens they need.
+  expectFile(app, "src/ui/dialog.tsx", (text) => {
+    if (!text.includes('from "@/ui/button"')) return 'does not import "@/ui/button"';
+    if (text.includes("@/registry/")) return "still imports from @/registry/";
+    return undefined;
+  });
+  expectFile(app, "src/ui/aurora.tsx", (text) =>
+    text.includes('from "@/hooks/use-in-view"')
+      ? undefined
+      : 'does not import "@/hooks/use-in-view"',
+  );
+  expectFile(app, "src/ui/button.tsx", (text) =>
+    text.includes('from "@/lib/button-variants"')
+      ? undefined
+      : 'does not import "@/lib/button-variants"',
+  );
+  expectFile(app, "src/lib/button-variants.ts", (text) =>
+    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+  );
+  expectFile(app, "src/hooks/use-in-view.ts");
+  expectFile(app, "src/index.css", (text) =>
+    text.includes("--glow-1") ? undefined : "lacks --glow-1",
+  );
+
+  // 5b. The theme goes in last, so the check above sees what the effects bring on their own.
+  // Its radius must land in :root, where it overrides the value shadcn init wrote.
+  const themeUrls = themes.map((item) => `${BASE_URL}/r/${item.name}.json`);
+  await run("npx", ["shadcn", "add", ...themeUrls, "--yes", "--overwrite"], app);
+  expectFile(app, "src/index.css", (text) =>
+    /:root\s*\{[^}]*--radius:\s*1rem;/.test(text) ? undefined : "has no --radius: 1rem in :root",
+  );
+
+  // 6. The app type-checks and builds.
+  await run("npx", ["tsc", "--noEmit"], app);
+  await run("npx", ["vite", "build"], app);
+
+  console.log(`\nregistry check passed (${items.length + themes.length} items)`);
+} catch (error) {
+  console.error(
+    `\nregistry check failed: ${error instanceof Error ? error.message : String(error)}`,
+  );
+  if (keep) console.error(`app kept at ${app}`);
+  process.exitCode = 1;
+} finally {
+  await server?.close();
+  rmSync(registryOut, { recursive: true, force: true });
+  if (!keep) rmSync(app, { recursive: true, force: true });
+}

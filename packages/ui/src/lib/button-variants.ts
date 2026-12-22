@@ -1,0 +1,44 @@
+import { cva } from "class-variance-authority";
+
+/**
+ * Button classes for any element, such as a link that should look like a button.
+ * Kept free of "use client" so server components can call it.
+ */
+export const buttonVariants = cva(
+  [
+    "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    // A no-op under Tailwind's preflight; keeps a plain <a> in step with <Button> without it.
+    "box-border no-underline",
+    // Pill at the default radius; follows --radius down to square at 0.
+    "rounded-[calc(var(--radius)*4)] font-medium",
+    "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+    // The ring colour is set per variant, so the raw class string never carries two. The offset
+    // keeps the ring clear of a fill of nearly its colour.
+    "focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "data-disabled:cursor-not-allowed data-disabled:not-aria-busy:opacity-50 aria-busy:cursor-progress",
+    "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  ],
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:ring-ring",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring",
+        outline:
+          "border border-input bg-background text-foreground hover:bg-muted focus-visible:ring-ring",
+        ghost: "text-foreground hover:bg-muted focus-visible:ring-ring",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive",
+        link: "text-primary underline-offset-4 hover:underline focus-visible:ring-ring",
+      },
+      size: {
+        sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem]",
+        md: "h-10 gap-2 px-5 text-sm",
+        lg: "h-11 gap-2 px-6 text-base",
+        icon: "size-10 gap-2 text-sm",
+      },
+    },
+    defaultVariants: { variant: "default", size: "md" },
+  },
+);

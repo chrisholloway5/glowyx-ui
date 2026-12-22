@@ -1,0 +1,10 @@
+{
+  "//": "Typechecks against the package source, so it needs no build first. next build still checks against the built package.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "glowyx-ui": ["../../packages/ui/src/index.ts"]
+    }
+  }
+}
