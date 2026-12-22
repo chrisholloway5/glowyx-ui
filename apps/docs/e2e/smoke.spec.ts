@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { componentDocs } from "../src/content/components";
 
-const componentSlugs = ["button", "input", "card", "dialog", "gradient-text", "aurora"];
+const componentSlugs = componentDocs.map((doc) => doc.slug);
 
 for (const path of [
   "/",
@@ -61,7 +62,7 @@ for (const slug of componentSlugs) {
 test("the sidebar lists every component page and marks the current one", async ({ page }) => {
   await page.goto("/docs/components/dialog/");
   const sidebar = page.getByRole("navigation", { name: "Docs" });
-  for (const name of ["Button", "Input", "Card", "Dialog", "Gradient Text", "Aurora"]) {
+  for (const { title: name } of componentDocs) {
     await expect(sidebar.getByRole("link", { name, exact: true })).toBeVisible();
   }
   await expect(sidebar.getByRole("link", { name: "Dialog" })).toHaveAttribute(
