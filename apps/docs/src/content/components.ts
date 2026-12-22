@@ -72,7 +72,7 @@ const labelProps = {
 const fieldProps = {
   invalid: {
     type: "boolean",
-    description: "Marks the field invalid, so its control turns red and a FieldError can show.",
+    description: "Marks the field invalid: its control turns red and its FieldError shows.",
   },
   disabled: {
     type: "boolean",
@@ -92,9 +92,9 @@ const fieldProps = {
 
 const fieldErrorProps = {
   match: {
-    type: 'boolean | "valueMissing" | "typeMismatch" | …',
+    type: 'boolean | "valueMissing" | "typeMismatch" | \u2026',
     description:
-      "Which failure shows this message: a constraint name, or true to always show it, for example while invalid is set.",
+      "Without match, the error shows whenever its Field is invalid, whether from the invalid prop or a failed constraint. Give match a constraint name to show it for that failure only.",
   },
 } satisfies Partial<PropDocs<FieldErrorProps>>;
 

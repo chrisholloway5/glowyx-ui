@@ -3,25 +3,34 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import { cn } from "cn";
-import { forwardRef } from "react";
+import { createContext, forwardRef, useContext } from "react";
 import { labelClasses } from "./label.js";
 
 export type FieldProps = BaseField.Root.Props;
 
+// Private: lets FieldError follow its Field's `invalid` prop.
+const FieldInvalidContext = createContext(false);
+
 /** Wires the control inside it to its label, description and error message. */
 export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { className, ...props },
+  { className, invalid, ...props },
   ref,
 ) {
   return (
-    <BaseField.Root
-      ref={ref}
-      data-slot="field"
-      className={(state) =>
-        cn("flex flex-col gap-1.5", typeof className === "function" ? className(state) : className)
-      }
-      {...props}
-    />
+    <FieldInvalidContext.Provider value={invalid === true}>
+      <BaseField.Root
+        ref={ref}
+        data-slot="field"
+        invalid={invalid}
+        className={(state) =>
+          cn(
+            "flex flex-col gap-1.5",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
+        {...props}
+      />
+    </FieldInvalidContext.Provider>
   );
 });
 
@@ -70,14 +79,19 @@ export const FieldDescription = forwardRef<HTMLParagraphElement, FieldDescriptio
 
 export type FieldErrorProps = BaseField.Error.Props;
 
-/** Shows when the field is invalid. Give `match` a constraint name to show for that one only. */
+/**
+ * Without `match`, shows whenever its Field is invalid, whether from the `invalid` prop or a
+ * failed constraint. Give `match` a constraint name to show it for that failure only.
+ */
 export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function FieldError(
-  { className, ...props },
+  { className, match, ...props },
   ref,
 ) {
+  const fieldInvalid = useContext(FieldInvalidContext);
   return (
     <BaseField.Error
       ref={ref}
+      match={match ?? (fieldInvalid ? true : undefined)}
       data-slot="field-error"
       className={(state) =>
         cn(

@@ -5,7 +5,7 @@ export default function FieldErrorExample() {
     <Field invalid className="w-full max-w-sm">
       <FieldLabel>Email</FieldLabel>
       <Input type="email" autoComplete="email" defaultValue="ada@example" />
-      <FieldError match>Enter an email address, like you@example.com.</FieldError>
+      <FieldError>Enter an email address, like you@example.com.</FieldError>
     </Field>
   );
 }

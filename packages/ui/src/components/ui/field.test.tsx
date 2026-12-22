@@ -34,12 +34,23 @@ describe("Field", () => {
       <Field invalid>
         <FieldLabel>Email</FieldLabel>
         <Input />
-        <FieldError match>Enter an email address.</FieldError>
+        <FieldError>Enter an email address.</FieldError>
       </Field>,
     );
     const input = screen.getByRole("textbox", { name: "Email" });
     expect(input).toBeInvalid();
     expect(input).toHaveAccessibleDescription(expect.stringContaining("Enter an email address."));
+  });
+
+  it("an explicit match wins over the Field's invalid", () => {
+    render(
+      <Field invalid>
+        <FieldLabel>Name</FieldLabel>
+        <Input />
+        <FieldError match="valueMissing">Enter your name.</FieldError>
+      </Field>,
+    );
+    expect(screen.queryByText("Enter your name.")).toBeNull();
   });
 
   it("shows a constraint's FieldError once the control loses focus", async () => {
