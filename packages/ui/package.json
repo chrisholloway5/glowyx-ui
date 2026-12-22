@@ -1,0 +1,38 @@
+{
+  "name": "glowyx-ui",
+  "version": "0.0.0",
+  "description": "Accessible React components and animated effects. Install the package or copy the source.",
+  "license": "MIT",
+  "type": "module",
+  "author": "chrisholloway5",
+  "homepage": "https://chrisholloway5.github.io/glowyx-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisholloway5/glowyx-ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": "https://github.com/chrisholloway5/glowyx-ui/issues",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "tailwindcss",
+    "base-ui",
+    "shadcn",
+    "animation",
+    "accessibility"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^18.2 || ^19",
+    "react-dom": "^18.2 || ^19"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.95.0"
+  }
+}
