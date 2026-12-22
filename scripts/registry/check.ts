@@ -3,9 +3,9 @@
  * type-checks and builds that app. Run: `node scripts/registry/check.ts [--keep]`.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
@@ -103,6 +103,19 @@ try {
   expectFile(app, "src/index.css", (text) =>
     /:root\s*\{[^}]*--radius:\s*1rem;/.test(text) ? undefined : "has no --radius: 1rem in :root",
   );
+
+  // 5c. The fixture's main.tsx imports every installed file, so step 6 compiles all of them.
+  const main = readFileSync(join(app, "src/main.tsx"), "utf8");
+  for (const [dir, alias, extension] of [
+    ["src/ui", "@/ui", ".tsx"],
+    ["src/hooks", "@/hooks", ".ts"],
+  ] as const) {
+    for (const file of readdirSync(join(app, dir)).filter((name) => name.endsWith(extension))) {
+      const stem = basename(file, extension);
+      if (!main.includes(`from "${alias}/${stem}"`))
+        throw new Error(`src/main.tsx does not import ${alias}/${stem}`);
+    }
+  }
 
   // 6. The app type-checks and builds.
   await run("npx", ["tsc", "--noEmit"], app);
