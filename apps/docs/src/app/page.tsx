@@ -19,6 +19,12 @@ export default function Home() {
             <Link href="/docs/getting-started/" className={buttonVariants({ size: "lg" })}>
               Get started
             </Link>
+            <Link
+              href="/docs/components/button/"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              Browse components
+            </Link>
           </div>
         </div>
       </section>

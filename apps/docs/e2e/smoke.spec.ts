@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/docs/getting-started/"]) {
+const componentSlugs = ["button", "input", "card", "dialog", "gradient-text", "aurora"];
+
+for (const path of [
+  "/",
+  "/docs/getting-started/",
+  ...componentSlugs.map((slug) => `/docs/components/${slug}/`),
+]) {
   test(`${path} renders without console errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on("console", (message) => {
@@ -37,4 +43,92 @@ test("serves the copy registry", async ({ request }) => {
   const res = await request.get("/r/button.json");
   expect(res.ok()).toBe(true);
   expect((await res.json()).name).toBe("button");
+});
+
+for (const slug of componentSlugs) {
+  test(`/docs/components/${slug}/ shows a preview, install tabs and props`, async ({ page }) => {
+    await page.goto(`/docs/components/${slug}/`);
+    await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Preview" }).first()).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByRole("tab", { name: "CLI" })).toBeVisible();
+    await expect(page.getByRole("table", { name: /props/i }).first()).toBeVisible();
+  });
+}
+
+test("the sidebar lists every component page and marks the current one", async ({ page }) => {
+  await page.goto("/docs/components/dialog/");
+  const sidebar = page.getByRole("navigation", { name: "Docs" });
+  for (const name of ["Button", "Input", "Card", "Dialog", "Gradient Text", "Aurora"]) {
+    await expect(sidebar.getByRole("link", { name, exact: true })).toBeVisible();
+  }
+  await expect(sidebar.getByRole("link", { name: "Dialog" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
+test("install tabs switch with the arrow keys", async ({ page }) => {
+  await page.goto("/docs/components/button/");
+  const tablist = page.getByRole("tablist", { name: "Installation" });
+  await tablist.getByRole("tab", { name: "Package" }).click();
+  await page.keyboard.press("ArrowRight");
+  const cli = tablist.getByRole("tab", { name: "CLI" });
+  await expect(cli).toBeFocused();
+  await expect(cli).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel", { name: "CLI" })).toContainText(
+    "npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json",
+  );
+  await page.keyboard.press("End");
+  await expect(tablist.getByRole("tab", { name: "Manual" })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(tablist.getByRole("tab", { name: "Package" })).toBeFocused();
+});
+
+test("the code toggle shows an example's source", async ({ page }) => {
+  await page.goto("/docs/components/button/");
+  await page.getByRole("tab", { name: "Code" }).first().click();
+  await expect(page.getByRole("tabpanel", { name: "Code" }).first()).toContainText(
+    'from "glowyx-ui"',
+  );
+});
+
+test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/components/button/");
+  const usage = page.locator("#usage").locator("..");
+  await usage.getByRole("button", { name: "Copy" }).click();
+  await expect(usage.getByRole("status")).toHaveText("Copied");
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('import { Button } from "glowyx-ui";');
+});
+
+test("the Dialog example opens and closes with the keyboard", async ({ page }) => {
+  await page.goto("/docs/components/dialog/");
+  const trigger = page.getByRole("button", { name: "Edit profile" }).first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Edit profile" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/components/button/");
+  const sidebar = page.getByRole("navigation", { name: "Docs" });
+  const toggle = sidebar.getByRole("button", { name: "Browse docs" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(sidebar.getByRole("link", { name: "Dialog" })).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await sidebar.getByRole("link", { name: "Dialog" }).click();
+  await expect(page.locator("main h1")).toHaveText("Dialog");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });

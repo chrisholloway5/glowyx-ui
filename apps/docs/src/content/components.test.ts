@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
 import { componentDocs } from "./components";
+import { nav } from "./nav";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
 const registry = JSON.parse(readFileSync(join(docsRoot, "..", "..", "registry.json"), "utf8")) as {
@@ -50,5 +51,26 @@ describe("componentDocs", () => {
       for (const table of doc.props)
         expect(Object.keys(table.rows).length, doc.slug).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("nav", () => {
+  it("lists every component page once, after Getting started", () => {
+    expect(nav[0]?.title).toBe("Getting started");
+    const hrefs = nav.slice(1).flatMap((group) => group.items.map((item) => item.href));
+    expect(hrefs.sort()).toEqual(
+      componentDocs.map((doc) => `/docs/components/${doc.slug}/`).sort(),
+    );
+  });
+
+  it("groups components under the spec's category names, in the spec's order", () => {
+    expect(nav.map((group) => group.title)).toEqual([
+      "Getting started",
+      "Forms and inputs",
+      "Data display",
+      "Overlays and feedback",
+      "Text effects",
+      "Background effects",
+    ]);
   });
 });
