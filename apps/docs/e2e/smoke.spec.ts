@@ -132,3 +132,15 @@ test("on a phone the sidebar opens from a Browse docs button and closes after a 
   await expect(page.locator("main h1")).toHaveText("Dialog");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
+
+test("an open dialog covers the sticky site header", async ({ page }) => {
+  await page.goto("/docs/components/dialog/");
+  await page.getByRole("button", { name: "Edit profile" }).first().click();
+  await expect(page.getByRole("dialog", { name: "Edit profile" })).toBeVisible();
+  const covered = await page.evaluate(() => {
+    const box = document.querySelector("header")?.getBoundingClientRect();
+    if (!box) return false;
+    return !document.elementFromPoint(box.left + 8, box.top + 8)?.closest("header");
+  });
+  expect(covered).toBe(true);
+});
