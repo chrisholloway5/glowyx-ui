@@ -20,13 +20,27 @@ export const Dialog = BaseDialog.Root;
 
 export const DialogTrigger = forwardRef<HTMLButtonElement, BaseDialog.Trigger.Props>(
   function DialogTrigger({ className, ...props }, ref) {
-    return <BaseDialog.Trigger ref={ref} className={mergeClassName("", className)} {...props} />;
+    return (
+      <BaseDialog.Trigger
+        ref={ref}
+        data-slot="dialog-trigger"
+        className={mergeClassName("", className)}
+        {...props}
+      />
+    );
   },
 );
 
 export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>(
   function DialogClose({ className, ...props }, ref) {
-    return <BaseDialog.Close ref={ref} className={mergeClassName("", className)} {...props} />;
+    return (
+      <BaseDialog.Close
+        ref={ref}
+        data-slot="dialog-close"
+        className={mergeClassName("", className)}
+        {...props}
+      />
+    );
   },
 );
 
@@ -43,6 +57,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop
+        data-slot="dialog-overlay"
         className={cn(
           "fixed inset-0 bg-foreground/22 dark:bg-black/60",
           "transition-opacity duration-150 ease-out motion-reduce:transition-none",
@@ -51,9 +66,13 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
           "supports-[-webkit-touch-callout:none]:absolute",
         )}
       />
-      <BaseDialog.Viewport className="fixed inset-0 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6">
+      <BaseDialog.Viewport
+        data-slot="dialog-viewport"
+        className="fixed inset-0 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6"
+      >
         <BaseDialog.Popup
           ref={ref}
+          data-slot="dialog-content"
           className={mergeClassName(
             cn(
               "relative flex w-full max-w-lg flex-col gap-5 rounded-xl bg-popover p-6 text-popover-foreground outline-hidden",
@@ -68,6 +87,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
           {children}
           {showCloseButton && (
             <BaseDialog.Close
+              data-slot="dialog-close"
               aria-label="Close"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "icon" }),
@@ -120,6 +140,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, BaseDialog.Title.Props
     return (
       <BaseDialog.Title
         ref={ref}
+        data-slot="dialog-title"
         className={mergeClassName("font-semibold text-lg leading-snug tracking-tight", className)}
         {...props}
       />
@@ -132,6 +153,7 @@ export const DialogDescription = forwardRef<HTMLParagraphElement, BaseDialog.Des
     return (
       <BaseDialog.Description
         ref={ref}
+        data-slot="dialog-description"
         className={mergeClassName("text-muted-foreground text-sm", className)}
         {...props}
       />

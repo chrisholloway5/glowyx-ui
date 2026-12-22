@@ -1,15 +1,45 @@
 /*
  * Prebuilt route (`glowyx-ui/styles.css`) for apps without Tailwind:
- * the theme and every utility the components use. No preflight, so the
- * host page's own base styles are left alone. Only component and lib
+ * the theme and every utility the components use. Only component and lib
  * sources are scanned, never tests.
+ *
+ * Unlayered, so an ordinary unlayered reset on the host page cannot beat the
+ * utilities. No preflight, so the host page keeps its own base styles.
  */
-@layer theme, base, components, utilities;
-
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" source(none);
 @import "./theme.css";
 
 @source "../components";
 @source "../lib";
 @source not "../**/*.test.tsx";
+
+/*
+ * The part of Tailwind's preflight the components are drawn for, on their own
+ * elements only: every part carries data-slot. Zero specificity, so every
+ * utility, and any rule the host page writes, still wins.
+ */
+:where([data-slot]),
+:where([data-slot])::before,
+:where([data-slot])::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(button[data-slot], input[data-slot]) {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+
+:where(h1[data-slot], h2[data-slot], h3[data-slot], h4[data-slot], h5[data-slot], h6[data-slot]) {
+  font-size: inherit;
+  font-weight: inherit;
+}

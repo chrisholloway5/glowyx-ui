@@ -26,6 +26,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <BaseInput
       ref={ref}
+      data-slot="input"
       className={(state) =>
         cn(inputClasses, typeof className === "function" ? className(state) : className)
       }

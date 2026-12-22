@@ -38,6 +38,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   return (
     <BaseButton
       ref={ref}
+      data-slot="button"
       data-variant={variant}
       data-size={size}
       aria-busy={loading || undefined}

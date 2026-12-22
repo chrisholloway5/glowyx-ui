@@ -1,0 +1,67 @@
+// An app without Tailwind: the prebuilt-styles test bundles this against the built package and
+// loads it with glowyx-ui/styles.css and nothing else of ours.
+import {
+  Button,
+  buttonVariants,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Input,
+} from "glowyx-ui";
+import { createRoot } from "react-dom/client";
+
+function App() {
+  return (
+    <>
+      <Button data-testid="button-default">Save</Button>
+      <Button data-testid="button-ghost" variant="ghost">
+        Skip
+      </Button>
+      <Button data-testid="button-link" variant="link">
+        Learn more
+      </Button>
+      <Button data-testid="button-outline" variant="outline">
+        Cancel
+      </Button>
+      <Button data-testid="button-lg" size="lg">
+        Read the docs
+      </Button>
+      <a data-testid="link-button" href="#docs" className={buttonVariants({ size: "lg" })}>
+        Read the docs
+      </a>
+      <div style={{ width: 300 }}>
+        <Input data-testid="input" aria-label="Name" />
+      </div>
+      <Card>
+        <CardHeader>
+          {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}
+          <CardTitle data-testid="card-title" render={<h2 />}>
+            Plan
+          </CardTitle>
+          <CardDescription data-testid="card-description" render={<p />}>
+            For small teams.
+          </CardDescription>
+        </CardHeader>
+      </Card>
+      <Dialog defaultOpen>
+        <DialogContent data-testid="dialog">
+          <DialogHeader>
+            <DialogTitle data-testid="dialog-title">Edit profile</DialogTitle>
+            <DialogDescription data-testid="dialog-description">
+              Changes are saved when you close this.
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);

@@ -7,6 +7,8 @@ import { cva } from "class-variance-authority";
 export const buttonVariants = cva(
   [
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    // A no-op under Tailwind's preflight; keeps a plain <a> in step with <Button> without it.
+    "box-border no-underline",
     // Pill at the default radius; follows --radius down to square at 0.
     "rounded-[calc(var(--radius)*4)] font-medium",
     "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
