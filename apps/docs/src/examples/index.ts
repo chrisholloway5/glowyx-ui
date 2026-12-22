@@ -13,6 +13,8 @@ import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
 import LabelBasic from "./label-basic";
+import TextareaAutoGrow from "./textarea-auto-grow";
+import TextareaBasic from "./textarea-basic";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
@@ -30,4 +32,6 @@ export const examples: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
   "label-basic": LabelBasic,
+  "textarea-auto-grow": TextareaAutoGrow,
+  "textarea-basic": TextareaBasic,
 };

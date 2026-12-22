@@ -8,6 +8,8 @@ import type {
   GradientTextOwnProps,
   InputProps,
   LabelProps,
+  TextareaOwnProps,
+  TextareaProps,
 } from "glowyx-ui";
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
@@ -63,6 +65,30 @@ const inputProps = {
   render: renderRow,
   className: classNameRow,
 } satisfies Partial<PropDocs<InputProps>>;
+
+const textareaOwnProps: PropDocs<TextareaOwnProps> = {
+  autoGrow: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Grows with its content instead of scrolling, where the browser supports CSS field-sizing.",
+  },
+};
+
+const textareaProps = {
+  rows: {
+    type: "number",
+    description: "How many lines tall the field is before it scrolls or grows.",
+  },
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Called with the new value as the user types.",
+  },
+  "aria-invalid": {
+    type: "boolean",
+    description: "Marks the value as wrong: the border and focus ring turn red.",
+  },
+} satisfies Partial<PropDocs<TextareaProps>>;
 
 const labelProps = {
   render: renderRow,
@@ -177,6 +203,28 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Give every input a visible label. Put it in a Field with a FieldLabel: the label names the input, and a FieldDescription or FieldError is read after it. See Field.",
+    motion:
+      "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
+  },
+  {
+    slug: "textarea",
+    title: "Textarea",
+    description: "A multi-line text field that can grow with its content.",
+    category: "forms",
+    registryName: "textarea",
+    imports: ["Field", "FieldDescription", "FieldLabel", "Textarea"],
+    usage:
+      "export function MessageField() {\n  return (\n    <Field>\n      <FieldLabel>Message</FieldLabel>\n      <Textarea rows={4} />\n      <FieldDescription>We reply within one working day.</FieldDescription>\n    </Field>\n  );\n}",
+    examples: ["textarea-basic", "textarea-auto-grow"],
+    props: [
+      {
+        component: "Textarea",
+        rows: { ...textareaOwnProps, ...textareaProps },
+        inherits: everyPropOf("input", "Base UI Input"),
+      },
+    ],
+    accessibility:
+      "Label it like Input. autoGrow uses CSS field-sizing; in browsers without it, the field keeps its height and scrolls. Give it a max height so it cannot push the page down without limit.",
     motion:
       "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
   },

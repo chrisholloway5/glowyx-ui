@@ -12,6 +12,7 @@ import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
+import { Textarea } from "@/ui/textarea";
 import "./index.css";
 
 function App() {
@@ -35,6 +36,10 @@ function App() {
             <FieldLabel>Email</FieldLabel>
             <Input type="email" />
             <FieldDescription>We send receipts here.</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel>Message</FieldLabel>
+            <Textarea />
           </Field>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
