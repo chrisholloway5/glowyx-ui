@@ -1,0 +1,51 @@
+# Security policy
+
+## Supported versions
+
+Glint UI is in early development and has not had a stable release yet. Until 1.0, only the **latest published 0.x version** gets security fixes.
+
+| Version | Supported |
+|---------|-----------|
+| latest 0.x | ✅ |
+| older 0.x | ❌ |
+
+## Reporting a vulnerability
+
+**Please do not open a public issue for security problems.**
+
+Report it privately through GitHub instead:
+
+1. Go to the [Security tab](https://github.com/chrisholloway5/glint-ui/security) of this repository.
+2. Click **Report a vulnerability**.
+3. Describe the problem, the affected component or package version, and how to reproduce it.
+
+### What to expect
+
+- An acknowledgement within **3 working days**.
+- An assessment and a planned fix date within **10 working days**.
+- Credit in the release notes and the published advisory, unless you'd rather stay anonymous.
+
+If the report is confirmed, we fix it in a private branch, publish a patched version and then publish a GitHub Security Advisory.
+
+## Scope
+
+In scope:
+
+- The `glint-ui` npm package.
+- Components installed through the copy registry (`/r/*.json` on the docs site).
+- The docs site and this repository's GitHub Actions workflows.
+
+Out of scope:
+
+- Vulnerabilities in third-party dependencies that are already publicly known. Dependabot tracks these. Report them upstream, though a heads-up is still welcome.
+- Problems that need a compromised developer machine or a malicious browser extension.
+
+## How the project protects itself
+
+- Every GitHub Action is pinned to a full commit SHA.
+- Dependabot keeps those actions up to date.
+- Workflows run with read-only permissions by default.
+- Secret scanning with push protection is on.
+- CodeQL scans all code.
+- OpenSSF Scorecard checks the project's supply-chain practices every week.
+- Pull requests that add dependencies with known vulnerabilities are blocked by dependency review.

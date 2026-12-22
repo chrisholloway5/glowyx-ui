@@ -1,0 +1,62 @@
+# Contributing to Glint UI
+
+Thanks for wanting to help! Glint UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
+
+> **Early days:** the foundation is still being built (see the [roadmap](https://github.com/chrisholloway5/glint-ui/wiki/Roadmap)). The best ways to help right now are **ideas, component requests and feedback on the design**. Code contributions open up once the foundation lands.
+
+## Ways to help
+
+- **Star the repo** so others can find it.
+- **Request a component or effect:** [open a component request](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml).
+- **Report a bug:** [open a bug report](https://github.com/chrisholloway5/glint-ui/issues/new?template=bug_report.yml).
+- **Ask or discuss:** use [Discussions](https://github.com/chrisholloway5/glint-ui/discussions).
+- **Pick up an issue** labelled [`good first issue`](https://github.com/chrisholloway5/glint-ui/labels/good%20first%20issue) or [`help wanted`](https://github.com/chrisholloway5/glint-ui/labels/help%20wanted).
+
+## Ground rules
+
+- Be kind. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Write it fresh.** Don't copy code or distinctive visuals from other libraries, even ones with permissive licences. Familiar names like "Dialog" or "Marquee" are fine. Re-creating someone else's signature design is not.
+- **Accessibility is not optional.** Core components must work with a keyboard and a screen reader. A component that doesn't is a bug, not a polish item.
+- **Respect reduced motion.** Every animated effect must calm down when the user's system asks for reduced motion.
+- **Keep it light.** Don't add heavy dependencies, such as 3D or WebGL libraries, to the package.
+- **Server-rendering safe.** Never touch `window` or `document` when a module loads.
+
+## Development setup
+
+> These steps will work once the foundation lands.
+
+```bash
+git clone https://github.com/chrisholloway5/glint-ui.git
+cd glint-ui
+npm install
+npm run dev        # starts the docs site with live components
+npm test           # runs the test suite
+npm run lint       # lint + format check
+npm run typecheck
+```
+
+Requirements: Node.js 22 or newer and npm 10 or newer.
+
+## Making a change
+
+1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
+2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
+3. Make your change with tests. New components need:
+   - the component in `packages/ui/src/components/` (core) or `packages/ui/src/effects/` (effects)
+   - tests covering rendering, variants, keyboard use and an automated accessibility check
+   - a docs page with a live preview, examples and a props table
+   - a registry entry so the copy route works
+4. Add a changeset (`npx changeset`) describing the change for the changelog.
+5. Open a pull request and fill in the template. CI must be green.
+
+### Commit messages
+
+Short, present-tense summaries work best: `Add delay prop to Tooltip`, `Fix focus ring on Switch in dark mode`.
+
+## Reporting security issues
+
+Please **don't** open a public issue. See [SECURITY.md](SECURITY.md).
+
+## Licence
+
+By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).

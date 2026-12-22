@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in a component, effect, the package or the docs isn't working.
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! Please search [existing issues](https://github.com/chrisholloway5/glint-ui/issues) first.
+        **Security problems:** don't file them here. See [SECURITY.md](https://github.com/chrisholloway5/glint-ui/blob/main/SECURITY.md).
+  - type: input
+    id: component
+    attributes:
+      label: Component or area
+      placeholder: e.g. Dialog, Aurora, docs site, registry install
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: How did you install it?
+      options:
+        - npm package (glint-ui)
+        - Copied with the shadcn CLI
+        - Copied by hand from the docs
+        - Not applicable (docs site, repo)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: A link to a minimal reproduction (StackBlitz, CodeSandbox or a repo) is the fastest way to a fix.
+      placeholder: |
+        1. Render `<Dialog>` with …
+        2. Press Tab …
+        3. Focus leaves the dialog
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Glint UI version
+      placeholder: e.g. 0.1.0 (or the date you copied the component)
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: React version, framework (Next.js, Vite…), Tailwind version, browser and OS.
+      placeholder: React 19.3, Next.js 16.5 (App Router), Tailwind 4.3, Chrome 143, macOS
+  - type: checkboxes
+    id: a11y
+    attributes:
+      label: Accessibility
+      options:
+        - label: This is an accessibility problem (keyboard, screen reader, contrast or motion)

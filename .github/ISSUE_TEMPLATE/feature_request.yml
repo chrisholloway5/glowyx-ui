@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to an existing component, the theming system, the docs or the tooling.
+labels: ["enhancement", "needs triage"]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Component or area
+      placeholder: e.g. Select, theming, docs search, registry
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe what you're trying to do and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered

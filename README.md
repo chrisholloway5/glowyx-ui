@@ -1,14 +1,98 @@
+<div align="center">
+
 # Glint UI
 
-A free, open-source React component library: accessible everyday components plus eye-catching animated effects.
+**Accessible React components and eye-catching effects. Install the package or copy the source. Free and open source.**
 
-Use any component two ways:
+[![CI](https://github.com/chrisholloway5/glint-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glint-ui/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/chrisholloway5/glint-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glint-ui/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glint-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glint-ui)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-- **Install the package** and import it.
-- **Copy the source** into your project with the shadcn CLI and make it your own.
+[Roadmap](https://github.com/chrisholloway5/glint-ui/wiki/Roadmap) ·
+[Components](https://github.com/chrisholloway5/glint-ui/wiki/Component-Catalogue) ·
+[Wiki](https://github.com/chrisholloway5/glint-ui/wiki) ·
+[Discussions](https://github.com/chrisholloway5/glint-ui/discussions) ·
+[Request a component](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml)
 
-> **Status:** early development. The design is in [docs/superpowers/specs](docs/superpowers/specs/). Nothing is published to npm yet.
+</div>
+
+---
+
+> 🚧 **Early development.** Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
+
+## Why Glint UI?
+
+Most libraries make you choose between a **complete, consistent kit** you install and **eye-catching components** you copy and paste. Glint UI gives you both, from one codebase:
+
+- 🧱 **~39 everyday components:** buttons, form controls, dialogs, menus, tabs, tables, toasts and more.
+- ✨ **~21 animated effects:** text reveals, aurora and particle backgrounds, tilt and spotlight cards, marquees and a magnifying dock.
+- 📦 **Two ways to use every component:**
+  - **Install it:** `npm install glint-ui` and import. Works without Tailwind.
+  - **Copy it:** `npx shadcn add <url>` puts the source in your project to change as you like.
+- ♿ **Accessible by default:** built on [Base UI](https://base-ui.com), tested with axe, and aiming for WCAG 2.2 AA.
+- 🌗 **Themeable:** CSS variables, dark mode, and token names that match shadcn/ui, so copied components pick up your existing theme.
+- 🧘 **Motion with manners:** every effect respects reduced-motion settings and pauses when it's off-screen.
+- ⚡ **Light and server-rendering safe:** tree-shakeable, no 3D libraries, and works in Next.js App Router without extra setup.
+
+## Quick look
+
+> Coming with milestone 1: live previews, GIFs and a docs site with every component.
+
+```tsx
+import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle } from "glint-ui";
+import { GradientText, Aurora } from "glint-ui";
+import "glint-ui/styles.css";
+
+export function Hero() {
+  return (
+    <section className="relative">
+      <Aurora />
+      <h1>
+        Build something <GradientText>brilliant</GradientText>
+      </h1>
+      <Dialog>
+        <DialogTrigger render={<Button size="lg" />}>Get started</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Welcome!</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+```
+
+<sub>The API shown is the planned design and may change before 0.1.0.</sub>
+
+## Roadmap
+
+- [ ] **0. Look and feel:** default theme and docs-site design
+- [ ] **1. Foundation:** package, copy registry, docs site and CI, with the first 6 components
+- [ ] **2. Forms and inputs**
+- [ ] **3. Overlays and feedback**
+- [ ] **4. Navigation, layout and data display**
+- [ ] **5. Effects**
+- [ ] **6. Docs complete:** prop playgrounds, theme customiser, search
+- [ ] **7. First release:** `0.1.0` on npm
+
+Details are on the [Roadmap](https://github.com/chrisholloway5/glint-ui/wiki/Roadmap) page, and progress is tracked in [milestones](https://github.com/chrisholloway5/glint-ui/milestones).
+
+## Contributing
+
+Ideas, component requests and feedback are the most helpful things right now. See [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+- 💡 [Request a component or effect](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml)
+- 🐛 [Report a bug](https://github.com/chrisholloway5/glint-ui/issues/new?template=bug_report.yml)
+- 💬 [Ask a question](https://github.com/chrisholloway5/glint-ui/discussions)
+- 🔒 [Report a security issue privately](SECURITY.md)
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Free for personal and commercial use.
+
+<div align="center">
+
+**If Glint UI looks useful, a ⭐ helps other developers find it.**
+
+</div>

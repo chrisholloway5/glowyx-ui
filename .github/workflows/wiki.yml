@@ -1,0 +1,51 @@
+name: Wiki
+
+# The wiki's source lives in the wiki/ folder so changes go through pull requests.
+# This publishes it to the GitHub wiki whenever it changes on main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wiki/**"
+      - ".github/workflows/wiki.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish wiki
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sync wiki/ to the GitHub wiki
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.wiki.git"
+          if ! git clone --quiet --depth 1 "$url" wiki-remote 2>/dev/null; then
+            echo "::warning::The wiki isn't initialised yet. Open the Wiki tab, click 'Create the first page' and save it, then re-run this workflow."
+            exit 0
+          fi
+          rsync -a --delete --exclude .git wiki/ wiki-remote/
+          cd wiki-remote
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki is already up to date."
+            exit 0
+          fi
+          git commit --quiet -m "Sync wiki from ${SHA:0:7}"
+          git push --quiet
