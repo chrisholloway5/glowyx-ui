@@ -106,6 +106,16 @@ for (const [condition, host] of [
       expect(input.fontFamily).toContain("Georgia");
     });
 
+    test("the textarea fills its container, uses the page's font and draws its own border", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const textarea = await style(page, "textarea");
+      expect(textarea.width).toBe(300);
+      expect(textarea.fontFamily).toContain("Georgia");
+      expect(textarea.borderWidth).toBe("1px");
+    });
+
     test("titles and descriptions drawn as headings and paragraphs have no margins", async ({
       page,
     }) => {

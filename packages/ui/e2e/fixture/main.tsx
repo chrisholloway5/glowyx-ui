@@ -18,6 +18,7 @@ import {
   FieldsetLegend,
   Input,
   Label,
+  Textarea,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -42,6 +43,9 @@ function App() {
       </a>
       <div style={{ width: 300 }}>
         <Input data-testid="input" aria-label="Name" />
+      </div>
+      <div style={{ width: 300 }}>
+        <Textarea data-testid="textarea" aria-label="Message" />
       </div>
       <div style={{ width: 300 }}>
         <Fieldset data-testid="fieldset">
