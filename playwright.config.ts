@@ -8,7 +8,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: "http://localhost:4320", trace: "retain-on-failure" },
+  use: { baseURL: "http://127.0.0.1:4320", trace: "retain-on-failure" },
   projects: [
     { name: "docs", testDir: "apps/docs/e2e", use: { ...devices["Desktop Chrome"] } },
     { name: "package", testDir: "packages/ui/e2e", use: { ...devices["Desktop Chrome"] } },

@@ -1,5 +1,5 @@
 /** A tiny static file server for the registry check and the docs smoke tests. No dependencies. */
-import { readFile, stat } from "node:fs/promises";
+import { open } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
@@ -14,37 +14,53 @@ const TYPES: Record<string, string> = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-/** The file a URL path names inside `root`, or `undefined` if it would leave `root`. */
-function fileFor(root: string, urlPath: string): string | undefined {
-  let path: string;
+/** Loopback only: the server is for local checks, never for other machines on the network. */
+const HOST = "127.0.0.1";
+
+/** The URL path, decoded, with index.html for a folder; `undefined` if it cannot be decoded. */
+function urlPathOf(url: string): string | undefined {
   try {
-    path = decodeURIComponent(urlPath.split("?")[0] ?? "/");
+    const path = decodeURIComponent(url.split("?")[0] ?? "/");
+    return path.endsWith("/") ? `${path}index.html` : path;
   } catch {
     return undefined;
   }
-  if (path.endsWith("/")) path += "index.html";
-  const file = resolve(join(root, path));
-  return file === root || file.startsWith(root + sep) ? file : undefined;
 }
 
-export function serveDir(dir: string, port: number): Promise<{ close(): Promise<void> }> {
+export function serveDir(
+  dir: string,
+  port: number,
+): Promise<{ address: string; close(): Promise<void> }> {
   const root = resolve(dir);
   const server = createServer(async (req, res) => {
-    const file = fileFor(root, req.url ?? "/");
+    const notFound = () => {
+      res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+      res.end("Not found");
+    };
+    const path = urlPathOf(req.url ?? "/");
+    if (path === undefined) return notFound();
+    const file = resolve(join(root, path));
+    // Never outside root, however the path is spelled (.., %2e%2e, %2f).
+    if (!file.startsWith(root + sep)) return notFound();
+    // One handle for the check and the read, so the file cannot change between them.
+    const handle = await open(file, "r").catch(() => undefined);
+    if (!handle) return notFound();
     try {
-      if (!file || !(await stat(file)).isFile()) throw new Error("not a file");
-      const body = await readFile(file);
+      if (!(await handle.stat()).isFile()) return notFound();
+      const body = await handle.readFile();
       res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
       res.end(body);
     } catch {
-      res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
-      res.end("Not found");
+      notFound();
+    } finally {
+      await handle.close();
     }
   });
   return new Promise((resolveStart, reject) => {
     server.once("error", reject);
-    server.listen(port, () => {
+    server.listen(port, HOST, () => {
       resolveStart({
+        address: HOST,
         close: () => new Promise<void>((done) => server.close(() => done())),
       });
     });

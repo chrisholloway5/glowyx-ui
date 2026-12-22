@@ -1,12 +1,14 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { serveDir } from "./serve.ts";
 
 const port = 4398;
 const root = mkdtempSync(join(tmpdir(), "glowyx-serve-"));
-let server: { close(): Promise<void> };
+// A sibling of root with a file a traversal would reach, in a folder of its own.
+const outside = mkdtempSync(join(tmpdir(), "glowyx-outside-"));
+let server: Awaited<ReturnType<typeof serveDir>>;
 
 beforeAll(async () => {
   mkdirSync(join(root, "r"));
@@ -14,16 +16,17 @@ beforeAll(async () => {
   writeFileSync(join(root, "r", "button.json"), '{"name":"button"}');
   writeFileSync(join(root, "docs", "index.html"), "<h1>Docs</h1>");
   writeFileSync(join(root, "app.css"), "body{}");
-  writeFileSync(join(tmpdir(), "glowyx-outside.json"), "{}");
+  writeFileSync(join(outside, "secret.json"), "{}");
   server = await serveDir(root, port);
 });
 
 afterAll(async () => {
   await server.close();
   rmSync(root, { recursive: true, force: true });
+  rmSync(outside, { recursive: true, force: true });
 });
 
-const get = (path: string) => fetch(`http://localhost:${port}${path}`);
+const get = (path: string) => fetch(`http://127.0.0.1:${port}${path}`);
 
 describe("serveDir", () => {
   it("serves JSON with its content type", async () => {
@@ -48,7 +51,12 @@ describe("serveDir", () => {
   });
 
   it("never serves files outside its directory", async () => {
-    expect((await get("/..%2fglowyx-outside.json")).status).toBe(404);
-    expect((await get("/%2e%2e/glowyx-outside.json")).status).toBe(404);
+    const target = `${basename(outside)}/secret.json`;
+    expect((await get(`/..%2f${target}`)).status).toBe(404);
+    expect((await get(`/%2e%2e/${target}`)).status).toBe(404);
+  });
+
+  it("listens on the loopback address only", () => {
+    expect(server.address).toBe("127.0.0.1");
   });
 });

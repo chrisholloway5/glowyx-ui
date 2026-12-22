@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
-const BASE_URL = `http://localhost:${PORT}`;
+const BASE_URL = `http://127.0.0.1:${PORT}`;
 const here = import.meta.dirname;
 const keep = process.argv.includes("--keep");
 const isWindows = process.platform === "win32";

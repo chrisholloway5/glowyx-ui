@@ -4,4 +4,4 @@ import { serveDir } from "../registry/serve.ts";
 
 const out = join(import.meta.dirname, "..", "..", "apps", "docs", "out");
 await serveDir(out, 4320);
-console.log("docs: serving apps/docs/out on http://localhost:4320");
+console.log("docs: serving apps/docs/out on http://127.0.0.1:4320");
