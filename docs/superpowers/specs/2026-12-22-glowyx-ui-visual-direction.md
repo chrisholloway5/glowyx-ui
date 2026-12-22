@@ -37,7 +37,7 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 | `destructive` | `oklch(0.53 0.21 27)` | `oklch(0.67 0.2 27)` |
 | `destructive-foreground` | `oklch(0.99 0.004 27)` | `oklch(0.15 0.03 27)` |
 | `border` | `oklch(0.9 0.008 265)` | `oklch(0.3 0.012 265)` |
-| `input` | `oklch(0.85 0.01 265)` | `oklch(0.35 0.012 265)` |
+| `input` | `oklch(0.65 0.015 265)` | `oklch(0.52 0.015 265)` |
 | `ring` | `oklch(0.55 0.22 265)` | `oklch(0.7 0.16 265)` |
 | `success` | `oklch(0.5 0.13 150)` | `oklch(0.75 0.15 150)` |
 | `success-foreground` | `oklch(0.99 0.004 150)` | `oklch(0.18 0.04 150)` |
@@ -68,8 +68,20 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 
 - **Card:** a 1px `border` edge plus `0 1px 2px` of `foreground` at 6%.
 - **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%. In dark mode both use black instead (shadow at 50%, backdrop at 60%). A near-white `foreground` veil would light the page up behind the dialog and flip its depth.
-- **Focus:** a 3px ring of `ring` at 50%, always visible (`focus-visible:ring-[3px] ring-ring/50`).
+- **Focus:** a 3px ring of `ring` at full strength, always visible (`focus-visible:ring-[3px] focus-visible:ring-ring`), never with an opacity modifier. Button adds `ring-offset-2 ring-offset-background` to keep the ring clear of its fill.
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%.
+
+## Form controls
+
+- **Frames** look like Input: `h-10` (Textarea `min-h-20`), `rounded-md`, `border border-input`, `bg-background`, `px-3`, `shadow-xs`, `text-base sm:text-sm` and `placeholder:text-muted-foreground`.
+- **Focus:** a frame adds `border-ring` to the full-strength ring. A control drawn as a filled shape (Toggle, Checkbox, Radio, Switch, the Slider thumb) adds `ring-offset-2 ring-offset-background`, as Button does. A frame around a focused inner input uses `focus-within:`.
+- **Disabled:** `cursor-not-allowed opacity-50`.
+- **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%. Error text is `text-destructive text-sm`.
+- **Checked** (Checkbox, Radio, Switch): `bg-primary` and `border-primary`, with marks in `primary-foreground`.
+- **Pressed** (Toggle): `bg-accent text-accent-foreground border-accent-foreground`.
+- **Highlighted option** in a list: `bg-muted`, the hover colour of Button's ghost and outline variants.
+- **Motion:** state transitions take 150 ms and respect reduced motion.
+- **Overlays** (dialog, select and combobox popups) sit at `z-50`, so page chrome with a z-index cannot cover them.
 
 ## Type
 
