@@ -12,6 +12,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+[Docs](https://chrisholloway5.github.io/glowyx-ui/) ·
 [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
 [Components](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) ·
 [Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
@@ -22,7 +23,7 @@
 
 ---
 
-> 🚧 **Early development.** Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
+> 🚧 **Foundation live: 6 components.** Button, Input, Card, Dialog, Gradient Text and Aurora are in the [docs](https://chrisholloway5.github.io/glowyx-ui/) and the copy registry. Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
 
 ## Why Glowyx UI?
 
@@ -40,7 +41,7 @@ Most libraries make you choose between a **complete, consistent kit** you instal
 
 ## Quick look
 
-> Coming with milestone 1: live previews, GIFs and a docs site with every component.
+Every component has a live preview, its props and copy-ready code in the [docs](https://chrisholloway5.github.io/glowyx-ui/).
 
 ```tsx
 import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle } from "glowyx-ui";
@@ -49,7 +50,7 @@ import "glowyx-ui/styles.css";
 
 export function Hero() {
   return (
-    <section className="relative">
+    <section className="relative isolate overflow-hidden">
       <Aurora />
       <h1>
         Build something <GradientText>brilliant</GradientText>
@@ -65,12 +66,18 @@ export function Hero() {
 }
 ```
 
-<sub>The API shown is the planned design and may change before 0.1.0.</sub>
+Prefer to own the source? Copy any component into your project with the shadcn CLI:
+
+```bash
+npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
+```
+
+<sub>The API may change before 0.1.0.</sub>
 
 ## Roadmap
 
-- [ ] **0. Look and feel:** default theme and docs-site design
-- [ ] **1. Foundation:** package, copy registry, docs site and CI, with the first 6 components
+- [x] **0. Look and feel:** default theme and docs-site design
+- [x] **1. Foundation:** package, copy registry, docs site and CI, with the first 6 components
 - [ ] **2. Forms and inputs**
 - [ ] **3. Overlays and feedback**
 - [ ] **4. Navigation, layout and data display**

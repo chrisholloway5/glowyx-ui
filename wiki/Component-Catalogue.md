@@ -6,8 +6,8 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 
 | Component | What it is | Status |
 |---|---|---|
-| Button | Variants, sizes, icon-only, loading state | 🔲 |
-| Input | Text input with sizes and states | 🔲 |
+| Button | Variants, sizes, icon-only, loading state | ✅ |
+| Input | Text input with sizes and states | ✅ |
 | Textarea | Multi-line input, optional auto-grow | 🔲 |
 | Label | Accessible form label | 🔲 |
 | Field | Label + description + error message wrapper | 🔲 |
@@ -27,7 +27,7 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 |---|---|---|
 | Avatar | Image with fallback initials, plus groups | 🔲 |
 | Badge | Status and count labels | 🔲 |
-| Card | Content container with header, body and footer | 🔲 |
+| Card | Content container with header, body and footer | ✅ |
 | Table | Styled semantic table with sortable headers | 🔲 |
 | Kbd | Keyboard key hint | 🔲 |
 | Separator | Horizontal or vertical divider | 🔲 |
@@ -41,7 +41,7 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 |---|---|---|
 | Alert | Inline message: info, success, warning, error | 🔲 |
 | Toast | Temporary notifications with `toast()` | 🔲 |
-| Dialog | Modal window | 🔲 |
+| Dialog | Modal window | ✅ |
 | Alert Dialog | Confirmation that needs a decision | 🔲 |
 | Drawer | Panel sliding in from an edge | 🔲 |
 | Popover | Floating panel anchored to a trigger | 🔲 |
@@ -67,7 +67,7 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 |---|---|---|
 | Split Text | Letters or words reveal in sequence | 🔲 |
 | Blur Text | Text sharpens into focus | 🔲 |
-| Gradient Text | Animated gradient fill | 🔲 |
+| Gradient Text | Animated gradient fill | ✅ |
 | Typewriter | Types and deletes text | 🔲 |
 | Count Up | Numbers count to a value | 🔲 |
 | Scramble Text | Characters resolve out of noise | 🔲 |
@@ -78,7 +78,7 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 
 | Effect | What it does | Status |
 |---|---|---|
-| Aurora | Soft, slowly moving colour fields | 🔲 |
+| Aurora | Soft, slowly moving colour fields | ✅ |
 | Particles | Particle field with optional cursor interaction | 🔲 |
 | Grid Pattern | Dots or lines with animated highlights | 🔲 |
 | Waves | Layered animated waves | 🔲 |
