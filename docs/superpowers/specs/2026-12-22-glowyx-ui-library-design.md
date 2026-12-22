@@ -118,14 +118,14 @@ These are recorded so the plan follows them. Each one is the builder's call, not
 - **Language:** TypeScript, strict mode.
 - **React:** peer dependency `react` / `react-dom` `^18.2 || ^19`.
 - **Accessible behaviour:** `@base-ui/react` (v1.10 at time of writing). shadcn/ui made Base UI its default in July 2026, so it is what copy users will expect. Core components wrap Base UI parts and add our styling.
-- **Styling:** Tailwind CSS v4 utility classes inside components. Variants use `class-variance-authority`, and classes are merged with `clsx` + `tailwind-merge` via a `cn()` helper. This is the same toolset shadcn users already have.
+- **Styling:** Tailwind CSS v4 utility classes inside components. Variants use `class-variance-authority`, and classes are merged with `cn` from the [`cn`](https://www.npmjs.com/package/cn) package (shadcn's drop-in replacement for `clsx` + `tailwind-merge`). shadcn's own registry has used it since 2026, so copy users already have it. *(Amended 2026-12-22 during planning; this replaces `clsx` + `tailwind-merge`.)*
 - **Animation:** `motion` (Motion for React) where it earns its place. CSS keyframes, canvas 2D and plain WebGL are fine. No three.js, ogl or other 3D/WebGL libraries in v1.
 - **Icons:** `lucide-react` for any icons inside components, such as chevrons, check marks and close buttons.
 
 ### Theming
 - Theme values are **CSS variables**, with colours in OKLCH.
 - **Token names match shadcn's semantic names**, so copied components adopt a user's existing shadcn theme with no changes. The shadcn names are `background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `radius` and the `-foreground` pairs.
-- We add `success`, `warning` and `info` (+ foregrounds). Registry items that use them ship them through the registry item's `cssVars`.
+- We add `success`, `warning` and `info` (+ foregrounds), plus `glow-1`, `glow-2` and `glow-3` for the effects' default colours. Registry items that use them ship them through the registry item's `cssVars`, and components also give each `var()` a fallback value, so an item still works if a token is missing.
 - Dark mode uses the `.dark` class on `<html>` (the shadcn convention). The docs explain how to follow the system setting.
 - The default theme's look is **the owner's call** (see §10).
 
@@ -139,6 +139,7 @@ These are recorded so the plan follows them. Each one is the builder's call, not
 - Every component file that uses state, effects or event handlers starts with `"use client"`. Next.js App Router users never need to add it themselves.
 
 ### Effects rules
+- **Self-contained:** each effect ships its own `@keyframes` in a `<style>` element rendered with it. React 19 de-duplicates and hoists it via `href`/`precedence`. A copied effect file therefore works with no extra CSS. Under a strict Content Security Policy this needs `'unsafe-inline'` styles or a nonce, which the docs note. *(Added 2026-12-22 during planning.)*
 - **Reduced motion:** every effect honours `prefers-reduced-motion`. Text effects show the final text immediately. Backgrounds show a still frame or a slow opacity-only version. Interactive effects disable movement but keep the component usable.
 - **Pausing:** effects pause when off-screen (IntersectionObserver) and when the tab is hidden.
 - **Screen readers:** text effects keep the real text available to screen readers (the full string in the accessible name, decorative split spans `aria-hidden`). Background effects are `aria-hidden` and `pointer-events: none` unless interaction is the point.
@@ -151,8 +152,8 @@ npm workspaces monorepo. npm, because pnpm is not installed; switching later is 
 ```
 /
 ├─ packages/ui/            the library (source of truth for both routes)
-│  ├─ src/components/      one file per component where practical (shadcn-style flat files)
-│  ├─ src/effects/         effect components
+│  ├─ src/components/ui/       core components, one file each where practical
+│  ├─ src/components/effects/  effect components
 │  ├─ src/lib/utils.ts     cn() and small helpers
 │  ├─ src/hooks/           shared hooks (reduced motion, in-view, etc.)
 │  └─ src/styles/          theme tokens, base styles, Tailwind entry
@@ -169,12 +170,12 @@ npm workspaces monorepo. npm, because pnpm is not installed; switching later is 
   - `glowyx-ui`: all components
   - `glowyx-ui/styles.css`: a **prebuilt** stylesheet with tokens plus every utility the components use, for apps without Tailwind. It contains no global reset beyond what components need.
   - `glowyx-ui/theme.css`: tokens + Tailwind `@theme` mapping, for Tailwind v4 apps, which add `@source` for the package so Tailwind generates the classes itself.
-- Runtime dependencies are kept small: `@base-ui/react`, `motion`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`.
+- Runtime dependencies are kept small: `@base-ui/react`, `motion`, `class-variance-authority`, `cn`, `lucide-react`.
 
 ### Copy route
 - The registry uses the **shadcn registry format**. JSON items are built into the docs site and served at `https://<pages-url>/r/<name>.json`.
 - Users can run `npx shadcn add https://…/r/button.json`, or add a `@glowyx` namespace to their `components.json` and run `npx shadcn add @glowyx/button`.
-- **Requirement:** registry items are built from the same files as the package, with no hand-copied duplicates. Internal imports use the `@/components/…`, `@/lib/utils` and `@/hooks/…` aliases that the shadcn CLI rewrites to each user's own paths.
+- **Requirement:** registry items are built from the same files as the package, with no hand-copied duplicates. Package source uses relative imports. The registry build rewrites them to the `@/registry/glowyx/{ui,hooks,lib}/…` form that the shadcn CLI maps onto each user's own aliases; this is the convention shadcn's own registry uses. Effects are installed alongside the core components in the user's `ui` folder. *(Amended 2026-12-22 during planning.)*
 - Each item declares its npm `dependencies`, its `registryDependencies` (other Glowyx items it needs) and any `cssVars`.
 - **Acceptance check:** a script installs every registry item into a fresh Vite + Tailwind v4 + shadcn-initialised app, then type-checks and builds that app. The script runs in CI.
 
