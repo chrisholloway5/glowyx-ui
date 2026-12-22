@@ -10,6 +10,8 @@ import type {
   GradientTextOwnProps,
   InputProps,
   LabelProps,
+  RadioGroupItemProps,
+  RadioGroupProps,
   TextareaOwnProps,
   TextareaProps,
 } from "glowyx-ui";
@@ -179,6 +181,42 @@ const checkboxGroupProps = {
     description: "Every value in the group. A box with parent uses it to check them all.",
   },
 } satisfies Partial<PropDocs<CheckboxGroupProps>>;
+
+const radioGroupProps = {
+  value: {
+    type: "string",
+    description: "The value of the checked option. Use with onValueChange to control the group.",
+  },
+  defaultValue: {
+    type: "string",
+    description: "The value checked at the start, when you do not control the group.",
+  },
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Called with the new value when another option is checked.",
+  },
+  name: {
+    type: "string",
+    description: "The name the checked value is submitted under in a form.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops every option from being checked.",
+  },
+} satisfies Partial<PropDocs<RadioGroupProps>>;
+
+const radioGroupItemProps = {
+  value: {
+    type: "string",
+    description: "The value the group holds when this option is checked.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops this option from being checked.",
+  },
+} satisfies Partial<PropDocs<RadioGroupItemProps>>;
 
 const cardProps = {
   render: renderRow,
@@ -352,6 +390,45 @@ export const componentDocs: ComponentDoc[] = [
     keyboard: [{ keys: "Space", action: "Checks or unchecks the box." }],
     accessibility:
       "Name it with an enclosing Label or FieldLabel. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "radio-group",
+    title: "Radio Group",
+    description: "A set of options where only one can be chosen.",
+    category: "forms",
+    registryName: "radio-group",
+    imports: [
+      "Field",
+      "FieldItem",
+      "FieldLabel",
+      "Fieldset",
+      "FieldsetLegend",
+      "RadioGroup",
+      "RadioGroupItem",
+    ],
+    usage:
+      'export function PlanPicker() {\n  return (\n    <Field>\n      <Fieldset render={<RadioGroup name="plan" defaultValue="pro" />}>\n        <FieldsetLegend>Plan</FieldsetLegend>\n        <FieldItem>\n          <FieldLabel>\n            <RadioGroupItem value="starter" /> Starter\n          </FieldLabel>\n        </FieldItem>\n        <FieldItem>\n          <FieldLabel>\n            <RadioGroupItem value="pro" /> Pro\n          </FieldLabel>\n        </FieldItem>\n      </Fieldset>\n    </Field>\n  );\n}',
+    examples: ["radio-group-basic", "radio-group-description"],
+    props: [
+      {
+        component: "RadioGroup",
+        rows: radioGroupProps,
+        inherits: everyPropOf("radio-group", "Base UI Radio Group"),
+      },
+      {
+        component: "RadioGroupItem",
+        rows: radioGroupItemProps,
+        inherits: everyPropOf("radio-group", "Base UI Radio"),
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves into the group, to the checked option." },
+      { keys: "Arrow keys", action: "Move to the next or previous option and check it." },
+      { keys: "Space", action: "Checks the focused option." },
+    ],
+    accessibility:
+      "Name the group with a Fieldset's FieldsetLegend, and each option with an enclosing FieldLabel or Label.",
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
