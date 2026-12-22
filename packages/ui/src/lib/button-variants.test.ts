@@ -15,4 +15,12 @@ describe("buttonVariants", () => {
       expect(cn(buttonVariants({ variant, size })).split(" ").sort()).toEqual(raw);
     },
   );
+
+  // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on
+  // Destructive), so a gap in the page colour keeps it 3:1 against what sits next to it.
+  it.each(variants)("%s draws its focus ring clear of its fill", (variant) => {
+    const classes = buttonVariants({ variant }).split(" ");
+    expect(classes).toContain("focus-visible:ring-offset-2");
+    expect(classes).toContain("focus-visible:ring-offset-background");
+  });
 });
