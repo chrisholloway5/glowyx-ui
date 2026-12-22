@@ -1,0 +1,97 @@
+# Glowyx UI visual direction
+
+**Status:** chosen by the owner on 2026-12-22: **Signal's colours with Bloom's corners**.
+
+**In one sentence:** crisp cobalt on near-white paper, with coral and sun for the effects, set in generous rounded corners and pill-shaped buttons, so it is exact enough for tools and friendly enough for products.
+
+## Where it came from
+
+Milestone 0 showed the owner three directions, each in light and dark, with the same components drawn in each ([directions page](https://claude.ai/artifact/DBQCxo5vpEwK59dD8hRYmM)):
+
+- **Polar:** teal on frost, with Unbounded and Instrument Sans and 12px corners.
+- **Signal:** cobalt on near-white paper, with Archivo Expanded and Archivo and 4px corners.
+- **Bloom:** violet on lilac, with Gabarito and Onest, 16px corners and pill buttons.
+
+The owner took Signal's colours and Bloom's corners. Everything this sentence does not name comes from Signal, the base of the mix: its type and its shadows.
+
+## Colours
+
+Every token from the spec's theming section, in OKLCH. Task 3 copies these into `packages/ui/src/styles/tokens.css` exactly: light mode goes in `:root`, and dark mode in `.dark`.
+
+| Token | Light (`:root`) | Dark (`.dark`) |
+| --- | --- | --- |
+| `background` | `oklch(0.99 0.003 260)` | `oklch(0.15 0.01 265)` |
+| `foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
+| `card` | `oklch(1 0 0)` | `oklch(0.19 0.012 265)` |
+| `card-foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
+| `popover` | `oklch(1 0 0)` | `oklch(0.21 0.012 265)` |
+| `popover-foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
+| `primary` | `oklch(0.5 0.22 265)` | `oklch(0.7 0.16 265)` |
+| `primary-foreground` | `oklch(0.99 0.004 265)` | `oklch(0.15 0.03 265)` |
+| `secondary` | `oklch(0.95 0.01 265)` | `oklch(0.25 0.012 265)` |
+| `secondary-foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
+| `muted` | `oklch(0.955 0.006 265)` | `oklch(0.24 0.01 265)` |
+| `muted-foreground` | `oklch(0.47 0.02 265)` | `oklch(0.73 0.015 265)` |
+| `accent` | `oklch(0.94 0.04 30)` | `oklch(0.3 0.06 30)` |
+| `accent-foreground` | `oklch(0.42 0.14 30)` | `oklch(0.91 0.05 30)` |
+| `destructive` | `oklch(0.53 0.21 27)` | `oklch(0.67 0.2 27)` |
+| `destructive-foreground` | `oklch(0.99 0.004 27)` | `oklch(0.15 0.03 27)` |
+| `border` | `oklch(0.9 0.008 265)` | `oklch(0.3 0.012 265)` |
+| `input` | `oklch(0.85 0.01 265)` | `oklch(0.35 0.012 265)` |
+| `ring` | `oklch(0.55 0.22 265)` | `oklch(0.7 0.16 265)` |
+| `success` | `oklch(0.5 0.13 150)` | `oklch(0.75 0.15 150)` |
+| `success-foreground` | `oklch(0.99 0.004 150)` | `oklch(0.18 0.04 150)` |
+| `warning` | `oklch(0.84 0.16 85)` | `oklch(0.85 0.15 85)` |
+| `warning-foreground` | `oklch(0.26 0.05 70)` | `oklch(0.24 0.05 70)` |
+| `info` | `oklch(0.5 0.14 230)` | `oklch(0.73 0.12 230)` |
+| `info-foreground` | `oklch(0.99 0.004 230)` | `oklch(0.17 0.03 230)` |
+| `glow-1` | `oklch(0.58 0.22 265)` | `oklch(0.7 0.18 265)` |
+| `glow-2` | `oklch(0.7 0.19 30)` | `oklch(0.76 0.16 30)` |
+| `glow-3` | `oklch(0.87 0.16 95)` | `oklch(0.88 0.15 95)` |
+
+The three `glow-*` tokens are the effects' default colours: cobalt, coral and sun.
+
+## Shape
+
+- **`--radius: 1rem`** (16px), in `:root` only. It is the same in both modes.
+- The radius scale follows shadcn's: `--radius-sm` is `radius - 4px` (12px), `--radius-md` is `radius - 2px` (14px), `--radius-lg` is `radius` (16px) and `--radius-xl` is `radius + 4px` (20px).
+- **Buttons are pills.** Button's radius is `calc(var(--radius) * 4)`. That is a full pill at the default 1rem and at any radius from 0.375rem up, and it turns square at 0. So the radius token still controls buttons, which matters for users with their own theme and for the theme customiser.
+- **Inputs** use `rounded-md` (14px).
+- **Cards and dialogs** use `rounded-xl` (20px).
+- Small chips, such as badges, are pills too.
+
+## Shadows
+
+The shadows are quiet. Surfaces are separated by a 1px `border` line first and by shadow second.
+
+- **Card:** a 1px `border` edge plus `0 1px 2px` of `foreground` at 6%.
+- **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%.
+- **Focus:** a 3px ring of `ring` at 50%, always visible (`focus-visible:ring-[3px] ring-ring/50`).
+- **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%.
+
+## Type
+
+- **Archivo** (SIL Open Font License), a variable font with width and weight axes, from Google Fonts.
+  - **Display:** Archivo at width 125% (Archivo Expanded), weight 800, tracking -0.02em.
+  - **Interface:** Archivo at width 100%, weights 400 to 600.
+- The components do not ship a font. They inherit the page's font, so users keep their own. Archivo is for the docs site (loaded with `next/font/google`) and the social preview.
+
+## Contrast
+
+These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is 5.39:1 in light mode and 6.02:1 in dark mode. Task 3's contrast test checks these pairs.
+
+| Text on surface | Light | Dark |
+| --- | --- | --- |
+| `foreground` on `background` | 18.29:1 | 18.04:1 |
+| `card-foreground` on `card` | 18.82:1 | 16.93:1 |
+| `popover-foreground` on `popover` | 18.82:1 | 16.25:1 |
+| `primary-foreground` on `primary` | 6.20:1 | 7.21:1 |
+| `secondary-foreground` on `secondary` | 16.26:1 | 14.67:1 |
+| `muted-foreground` on `background` | 6.64:1 | 8.22:1 |
+| `muted-foreground` on `muted` | 5.99:1 | 6.88:1 |
+| `accent-foreground` on `accent` | 7.41:1 | 10.46:1 |
+| `destructive-foreground` on `destructive` | 5.71:1 | 6.02:1 |
+| `success-foreground` on `success` | 5.50:1 | 8.89:1 |
+| `warning-foreground` on `warning` | 9.49:1 | 10.39:1 |
+| `info-foreground` on `info` | 5.39:1 | 8.18:1 |
+
