@@ -21,7 +21,8 @@
     "format": "biome check --write .",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p scripts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm run registry:check && npm run docs:build && npm run test:e2e"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

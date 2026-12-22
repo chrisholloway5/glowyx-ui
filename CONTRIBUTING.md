@@ -23,16 +23,15 @@ Thanks for wanting to help! Glowyx UI is a free, open-source React component lib
 
 ## Development setup
 
-> These steps will work once the foundation lands.
-
 ```bash
 git clone https://github.com/chrisholloway5/glowyx-ui.git
 cd glowyx-ui
 npm install
-npm run dev        # starts the docs site with live components
+npm run docs:dev   # starts the docs site with live components
 npm test           # runs the test suite
 npm run lint       # lint + format check
 npm run typecheck
+npm run verify     # everything CI runs
 ```
 
 Requirements: Node.js 22 or newer and npm 10 or newer.
@@ -42,11 +41,11 @@ Requirements: Node.js 22 or newer and npm 10 or newer.
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
 3. Make your change with tests. New components need:
-   - the component in `packages/ui/src/components/` (core) or `packages/ui/src/effects/` (effects)
+   - the component in `packages/ui/src/components/` (core) or `packages/ui/src/components/effects/` (effects)
    - tests covering rendering, variants, keyboard use and an automated accessibility check
    - a docs page with a live preview, examples and a props table
    - a registry entry so the copy route works
-4. Add a changeset (`npx changeset`) describing the change for the changelog.
+4. Add a changeset (`npx changeset`) describing the change for the changelog (from milestone 7; skip it until then).
 5. Open a pull request and fill in the template. CI must be green.
 
 ### Commit messages
