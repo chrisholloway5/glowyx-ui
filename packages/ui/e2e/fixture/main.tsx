@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -56,6 +57,7 @@ function App() {
           </Field>
         </Fieldset>
       </div>
+      <Checkbox data-testid="checkbox" aria-label="Subscribe" />
       <Label data-testid="label-disabled">
         <input type="checkbox" disabled /> Subscribe
       </Label>

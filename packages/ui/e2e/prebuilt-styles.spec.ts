@@ -116,6 +116,14 @@ for (const [condition, host] of [
       expect(textarea.borderWidth).toBe("1px");
     });
 
+    test("a checkbox is a 16px box with its own border", async ({ page }) => {
+      await open(page, host);
+      const checkbox = await style(page, "checkbox");
+      expect(checkbox.width).toBe(16);
+      expect(checkbox.height).toBe(16);
+      expect(checkbox.borderWidth).toBe("1px");
+    });
+
     test("titles and descriptions drawn as headings and paragraphs have no margins", async ({
       page,
     }) => {
