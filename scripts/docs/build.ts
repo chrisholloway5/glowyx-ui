@@ -6,6 +6,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { flattenSegmentDirs } from "./flatten-segments.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const registryBaseUrl = process.env.REGISTRY_BASE_URL ?? "http://localhost:4320";
@@ -30,3 +31,6 @@ run(process.execPath, [
   "apps/docs/public",
 ]);
 run("npm", ["run", "build", "-w", "docs"]);
+
+const flattened = await flattenSegmentDirs(join(repo, "apps", "docs", "out"));
+if (flattened > 0) console.log(`\nflattened ${flattened} prefetch segment files`);
