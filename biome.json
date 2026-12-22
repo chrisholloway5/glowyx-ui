@@ -33,7 +33,10 @@
       "a11y": {
         "noLabelWithoutControl": {
           "level": "error",
-          "options": { "inputComponents": ["Input", "Textarea"], "labelComponents": ["Label"] }
+          "options": {
+            "inputComponents": ["Input", "Textarea", "Checkbox"],
+            "labelComponents": ["Label"]
+          }
         }
       }
     }

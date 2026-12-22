@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
@@ -41,6 +42,13 @@ function App() {
             <FieldLabel>Message</FieldLabel>
             <Textarea />
           </Field>
+          <Label>
+            <Checkbox /> Subscribe
+          </Label>
+          <CheckboxGroup aria-label="Toppings" allValues={["ham"]}>
+            <Checkbox aria-label="All toppings" parent />
+            <Checkbox aria-label="Ham" value="ham" />
+          </CheckboxGroup>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

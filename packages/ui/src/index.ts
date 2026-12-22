@@ -16,6 +16,12 @@ export {
   CardTitle,
 } from "./components/ui/card.js";
 export {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxGroupProps,
+  type CheckboxProps,
+} from "./components/ui/checkbox.js";
+export {
   Dialog,
   DialogClose,
   DialogContent,
