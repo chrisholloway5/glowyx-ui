@@ -1,8 +1,8 @@
-# Glint UI — design
+# Glowyx UI — design
 
 Date: 2026-12-22
 Status: draft, awaiting owner approval
-Working name: **Glint UI** (npm `glint-ui`, free on npm as of today). Placeholder until the owner picks the final name before the first npm publish.
+Name: **Glowyx UI** (npm `glowyx-ui`), chosen by the owner on 2026-12-22. See §10 for how it was picked.
 
 ## 1. Intent
 
@@ -13,7 +13,7 @@ A **free, open-source React component library for other developers**. It combine
 
 Developers can get every component **two ways**:
 
-1. **Install the package** (`npm install glint-ui`), import components and add one stylesheet. This route is for teams that want a consistent kit and updates.
+1. **Install the package** (`npm install glowyx-ui`), import components and add one stylesheet. This route is for teams that want a consistent kit and updates.
 2. **Copy the source code** into their own project with the shadcn CLI (`npx shadcn add <url>`), then change anything. This route is for Tailwind/shadcn developers who want to own the code.
 
 A public docs website shows every component live and documents both routes.
@@ -163,19 +163,19 @@ npm workspaces monorepo. npm, because pnpm is not installed; switching later is 
 ```
 
 ### Package route
-- Package name `glint-ui` (working name).
+- Package name `glowyx-ui`.
 - **ESM only**, with type declarations, built with modules preserved so `"use client"` directives survive and unused components are tree-shaken (`"sideEffects": ["*.css"]`).
 - Exports:
-  - `glint-ui`: all components
-  - `glint-ui/styles.css`: a **prebuilt** stylesheet with tokens plus every utility the components use, for apps without Tailwind. It contains no global reset beyond what components need.
-  - `glint-ui/theme.css`: tokens + Tailwind `@theme` mapping, for Tailwind v4 apps, which add `@source` for the package so Tailwind generates the classes itself.
+  - `glowyx-ui`: all components
+  - `glowyx-ui/styles.css`: a **prebuilt** stylesheet with tokens plus every utility the components use, for apps without Tailwind. It contains no global reset beyond what components need.
+  - `glowyx-ui/theme.css`: tokens + Tailwind `@theme` mapping, for Tailwind v4 apps, which add `@source` for the package so Tailwind generates the classes itself.
 - Runtime dependencies are kept small: `@base-ui/react`, `motion`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`.
 
 ### Copy route
 - The registry uses the **shadcn registry format**. JSON items are built into the docs site and served at `https://<pages-url>/r/<name>.json`.
-- Users can run `npx shadcn add https://…/r/button.json`, or add a `@glint` namespace to their `components.json` and run `npx shadcn add @glint/button`.
+- Users can run `npx shadcn add https://…/r/button.json`, or add a `@glowyx` namespace to their `components.json` and run `npx shadcn add @glowyx/button`.
 - **Requirement:** registry items are built from the same files as the package, with no hand-copied duplicates. Internal imports use the `@/components/…`, `@/lib/utils` and `@/hooks/…` aliases that the shadcn CLI rewrites to each user's own paths.
-- Each item declares its npm `dependencies`, its `registryDependencies` (other Glint items it needs) and any `cssVars`.
+- Each item declares its npm `dependencies`, its `registryDependencies` (other Glowyx items it needs) and any `cssVars`.
 - **Acceptance check:** a script installs every registry item into a fresh Vite + Tailwind v4 + shadcn-initialised app, then type-checks and builds that app. The script runs in CI.
 
 ### Docs site
@@ -210,7 +210,7 @@ npm workspaces monorepo. npm, because pnpm is not installed; switching later is 
   - Publishing needs the owner's npm account and go-ahead.
 
 ### Repository and authorship
-- Public GitHub repo `chrisholloway5/glint-ui`.
+- Public GitHub repo `chrisholloway5/glowyx-ui`.
 - Commits are authored as **chrisholloway5 only**, with no co-author lines. This is the owner's instruction.
 - The MIT licence copyright holder is chrisholloway5.
 - **Commit often:** one commit per logical step (a component, a config change, a docs page), pushed regularly. This is the owner's instruction.
@@ -251,12 +251,22 @@ Each milestone ends with everything green in CI and a short demo to the owner.
 - Test file layout, helper utilities and docs site internals.
 - Whether `registry.json` is generated from component metadata or kept by hand.
 
-## 10. Owner decisions still to come
+## 10. Owner decisions
 
-- **Final name: needed before milestone 1, not milestone 7.** (Raised by the design review on 2026-12-22.)
-  - **Why so early:** the docs site and copy registry go live at milestone 1 on GitHub Pages (`chrisholloway5.github.io/<repo>/r/…`), and users save those URLs in their `components.json`. GitHub redirects a renamed repo page but **not** its Pages site, so a later rename would break every saved registry URL. The milestone 0 mockups also show the name.
-  - **Why "Glint UI" should change:** another open-source project already called "Glint UI" (`gabbygab18/glint-ui`, active in December 2026) offers animated React components through the shadcn CLI, which is the same niche. The npm scope `@glint` also belongs to typed-ember's Glint, a TypeScript tool for Ember templates.
-  - **Options and plan:** names that were free on npm with no notable GitHub project on 2026-12-22 are Northlight UI (`northlight-ui`), Sheen UI (`sheen-ui`) and Starlit UI (`starlit-ui`). Once the owner picks one, rename the repo and all text before milestone 1. The owner can also reserve the npm name early by publishing a `0.0.0` placeholder, which needs their npm account and also lets npm trusted publishing be configured ahead of 0.1.0.
+### Settled
+- **Name: Glowyx UI** (`glowyx-ui`), chosen on 2026-12-22. The owner's rule is that the name **must be unique**: no other project may use it.
+  - **Why it had to be settled before milestone 1:** this was raised by the design review. The docs site and copy registry go live at milestone 1 on GitHub Pages (`chrisholloway5.github.io/glowyx-ui/r/…`), and users save those URLs in their `components.json`. GitHub redirects a renamed repo page but **not** its Pages site.
+  - **Rejected names:**
+    - "Glint UI": `gabbygab18/glint-ui` is the same niche, and the npm scope `@glint` belongs to typed-ember's Glint.
+    - "Northlight UI": `gyan3000/northlight-ui` is a React library planning the same npm name, and `@northlight/ui` is another UI framework.
+  - **Uniqueness check on 2026-12-22:**
+    - npm `glowyx` and `glowyx-ui` are unregistered.
+    - GitHub has 0 repositories and no user or organisation named Glowyx.
+    - A web search found no product or company with the name.
+  - **Follow-up:** the owner can reserve the npm name by publishing a `0.0.0` placeholder from their npm account. That also lets npm trusted publishing be configured ahead of 0.1.0.
+- **Repository:** `chrisholloway5/glowyx-ui` (renamed from `glint-ui`; GitHub redirects the old URL).
+
+### Still to come
 - **Visual direction** of the default theme and docs site (milestone 0).
 - **npm account and publish go-ahead** (milestone 7).
 - **Custom domain** for the docs site (optional; GitHub Pages URL by default).
