@@ -23,6 +23,7 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  type DialogPartProps,
   DialogTitle,
   DialogTrigger,
 } from "./components/ui/dialog.js";

@@ -81,4 +81,21 @@ describe("Dialog", () => {
     await screen.findByRole("dialog");
     await expectNoA11yViolations(document.body);
   });
+
+  it("renders DialogHeader and DialogFooter as another element through the render prop", () => {
+    render(
+      <>
+        <DialogHeader data-testid="header" render={<header />} className="extra" />
+        <DialogFooter data-testid="footer" render={<footer />} />
+      </>,
+    );
+    const header = screen.getByTestId("header");
+    const footer = screen.getByTestId("footer");
+    expect(header.tagName).toBe("HEADER");
+    expect(footer.tagName).toBe("FOOTER");
+    expect(header).toHaveAttribute("data-slot", "dialog-header");
+    expect(header).toHaveClass("flex", "extra");
+    expect(header).not.toHaveAttribute("render");
+    expect(footer).not.toHaveAttribute("render");
+  });
 });

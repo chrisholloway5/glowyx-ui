@@ -1,9 +1,11 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import { type ForwardedRef, forwardRef } from "react";
 import { buttonVariants } from "./button.js";
 
 type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
@@ -81,30 +83,34 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   );
 });
 
+/** Props of DialogHeader and DialogFooter: a `div`'s props plus Base UI's `render` prop. */
+export type DialogPartProps = Omit<useRender.ComponentProps<"div">, "ref">;
+
+function useDialogPart(
+  slot: string,
+  classes: string,
+  { render, className, ...props }: DialogPartProps,
+  ref: ForwardedRef<HTMLElement>,
+) {
+  const own: Record<string, unknown> = { "data-slot": slot, className: cn(classes, className) };
+  return useRender({ defaultTagName: "div", render, ref, props: mergeProps<"div">(own, props) });
+}
+
 /** Title and description, kept clear of the close button. */
-export const DialogHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
-  function DialogHeader({ className, ...props }, ref) {
-    return (
-      <div
-        ref={ref}
-        data-slot="dialog-header"
-        className={cn("flex flex-col gap-1.5 pr-10", className)}
-        {...props}
-      />
-    );
+export const DialogHeader = forwardRef<HTMLElement, DialogPartProps>(
+  function DialogHeader(props, ref) {
+    return useDialogPart("dialog-header", "flex flex-col gap-1.5 pr-10", props, ref);
   },
 );
 
 /** Actions, stacked on small screens with the main action on top, in a row from `sm` up. */
-export const DialogFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
-  function DialogFooter({ className, ...props }, ref) {
-    return (
-      <div
-        ref={ref}
-        data-slot="dialog-footer"
-        className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
-        {...props}
-      />
+export const DialogFooter = forwardRef<HTMLElement, DialogPartProps>(
+  function DialogFooter(props, ref) {
+    return useDialogPart(
+      "dialog-footer",
+      "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+      props,
+      ref,
     );
   },
 );
