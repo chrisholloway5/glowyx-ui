@@ -14,6 +14,7 @@ import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
+import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
 import { Textarea } from "@/ui/textarea";
 import "./index.css";
@@ -62,6 +63,10 @@ function App() {
           <Label>
             <Switch /> Airplane mode
           </Label>
+          <Slider defaultValue={40}>
+            <SliderLabel>Volume</SliderLabel>
+            <SliderValue />
+          </Slider>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

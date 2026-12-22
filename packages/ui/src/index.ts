@@ -57,6 +57,15 @@ export {
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/ui/radio-group.js";
+export {
+  Slider,
+  SliderLabel,
+  type SliderLabelProps,
+  type SliderOwnProps,
+  type SliderProps,
+  SliderValue,
+  type SliderValueProps,
+} from "./components/ui/slider.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   Textarea,

@@ -81,6 +81,9 @@ try {
   expectFile(app, "src/ui/field.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );
+  expectFile(app, "src/ui/slider.tsx", (text) =>
+    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+  );
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
       ? undefined
