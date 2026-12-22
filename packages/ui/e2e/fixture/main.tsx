@@ -21,6 +21,7 @@ import {
   Label,
   RadioGroup,
   RadioGroupItem,
+  Switch,
   Textarea,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
@@ -63,6 +64,7 @@ function App() {
       <RadioGroup aria-label="Plan" defaultValue="pro">
         <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
       </RadioGroup>
+      <Switch data-testid="switch" aria-label="Wi-Fi" />
       <Label data-testid="label-disabled">
         <input type="checkbox" disabled /> Subscribe
       </Label>

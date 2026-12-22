@@ -132,6 +132,13 @@ for (const [condition, host] of [
       expect(radio.borderWidth).toBe("1px");
     });
 
+    test("a switch keeps its 40 by 24 track", async ({ page }) => {
+      await open(page, host);
+      const toggle = await style(page, "switch");
+      expect(toggle.width).toBe(40);
+      expect(toggle.height).toBe(24);
+    });
+
     test("titles and descriptions drawn as headings and paragraphs have no margins", async ({
       page,
     }) => {
