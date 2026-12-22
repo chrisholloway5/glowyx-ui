@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
+import type { ReactNode } from "react";
+import { SiteHeader } from "../site/site-header";
+import { ThemeScript } from "../site/theme-script";
+import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: { default: "Glowyx UI", template: "%s | Glowyx UI" },
+  description:
+    "Free, accessible React components and animated effects. Install the package or copy the source.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    // The theme script sets the class before React hydrates.
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body className="min-h-dvh font-sans antialiased">
+        <a
+          href="#content"
+          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm outline-hidden focus-visible:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:transition-transform"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        {children}
+      </body>
+    </html>
+  );
+}
