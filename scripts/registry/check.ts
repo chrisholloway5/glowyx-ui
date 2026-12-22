@@ -82,6 +82,14 @@ try {
       ? undefined
       : 'does not import "@/hooks/use-in-view"',
   );
+  expectFile(app, "src/ui/button.tsx", (text) =>
+    text.includes('from "@/lib/button-variants"')
+      ? undefined
+      : 'does not import "@/lib/button-variants"',
+  );
+  expectFile(app, "src/lib/button-variants.ts", (text) =>
+    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+  );
   expectFile(app, "src/hooks/use-in-view.ts");
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",

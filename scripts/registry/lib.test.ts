@@ -19,6 +19,46 @@ describe("registry lib", () => {
     expect(registryPathFor("components/ui/button.tsx")).toBe("registry/glowyx/ui/button.tsx");
     expect(registryPathFor("components/effects/aurora.tsx")).toBe("registry/glowyx/ui/aurora.tsx");
     expect(registryPathFor("hooks/use-in-view.ts")).toBe("registry/glowyx/hooks/use-in-view.ts");
+    expect(registryPathFor("lib/button-variants.ts")).toBe(
+      "registry/glowyx/lib/button-variants.ts",
+    );
+  });
+
+  it("rewrites imports of lib files to the lib alias", () => {
+    const src = 'import { buttonVariants } from "../../lib/button-variants.js";';
+    expect(rewriteImports(src, "components/ui/button.tsx")).toContain(
+      'from "@/registry/glowyx/lib/button-variants"',
+    );
+  });
+
+  it("does not list an item's own files as registry dependencies", () => {
+    const built = buildItem(
+      {
+        name: "button",
+        type: "registry:ui",
+        title: "Button",
+        description: "A button.",
+        files: [
+          { path: "packages/ui/src/components/ui/button.tsx", type: "registry:ui" },
+          { path: "packages/ui/src/lib/button-variants.ts", type: "registry:lib" },
+        ],
+      },
+      {
+        baseUrl: "https://x.test",
+        tokens,
+        pkgDeps: { cn: "^0.5.2", "class-variance-authority": "^0.7.1" },
+        read: (path) =>
+          path.endsWith("button.tsx")
+            ? 'import { buttonVariants } from "../../lib/button-variants.js";'
+            : 'import { cva } from "class-variance-authority";\nimport { cn } from "cn";',
+      },
+    );
+    expect(built.registryDependencies).toEqual([]);
+    expect(built.files.map((f) => f.path)).toEqual([
+      "registry/glowyx/ui/button.tsx",
+      "registry/glowyx/lib/button-variants.ts",
+    ]);
+    expect(built.dependencies).toEqual(["class-variance-authority@^0.7.1", "cn@^0.5.2"]);
   });
 
   it("rewrites relative imports to registry aliases", () => {

@@ -15,28 +15,52 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "A button in six variants and four sizes, with a loading state that keeps focus.",
-      "files": [{ "path": "packages/ui/src/components/ui/button.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/ui/src/lib/button-variants.ts",
+          "type": "registry:lib"
+        }
+      ]
     },
     {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
       "description": "A text field with visible focus and invalid states.",
-      "files": [{ "path": "packages/ui/src/components/ui/input.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
       "description": "A surface for grouping related content, with header, title, description, action, content and footer parts.",
-      "files": [{ "path": "packages/ui/src/components/ui/card.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A window over the page that traps focus and returns it when it closes.",
-      "files": [{ "path": "packages/ui/src/components/ui/dialog.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "gradient-text",
@@ -44,7 +68,10 @@
       "title": "Gradient Text",
       "description": "Text painted with a slowly moving gradient that stays readable and still under reduced motion.",
       "files": [
-        { "path": "packages/ui/src/components/effects/gradient-text.tsx", "type": "registry:ui" }
+        {
+          "path": "packages/ui/src/components/effects/gradient-text.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -52,28 +79,48 @@
       "type": "registry:ui",
       "title": "Aurora",
       "description": "A drifting light background that pauses off-screen and stays still under reduced motion.",
-      "files": [{ "path": "packages/ui/src/components/effects/aurora.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/aurora.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "use-reduced-motion",
       "type": "registry:hook",
       "title": "useReducedMotion",
       "description": "Whether the user has asked their system for reduced motion.",
-      "files": [{ "path": "packages/ui/src/hooks/use-reduced-motion.ts", "type": "registry:hook" }]
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-reduced-motion.ts",
+          "type": "registry:hook"
+        }
+      ]
     },
     {
       "name": "use-in-view",
       "type": "registry:hook",
       "title": "useInView",
       "description": "Whether an element is on screen.",
-      "files": [{ "path": "packages/ui/src/hooks/use-in-view.ts", "type": "registry:hook" }]
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-in-view.ts",
+          "type": "registry:hook"
+        }
+      ]
     },
     {
       "name": "use-page-visible",
       "type": "registry:hook",
       "title": "usePageVisible",
       "description": "Whether the browser tab is visible.",
-      "files": [{ "path": "packages/ui/src/hooks/use-page-visible.ts", "type": "registry:hook" }]
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-page-visible.ts",
+          "type": "registry:hook"
+        }
+      ]
     }
   ]
 }

@@ -37,6 +37,10 @@ for (const file of scripts) {
   ) {
     problems.push(`${path} does not start with "use client";`);
   }
+  // lib/ holds plain functions a server component may call, such as buttonVariants.
+  if (path.startsWith("dist/lib/") && source.startsWith('"use client";')) {
+    problems.push(`${path} starts with "use client", so server components could not call it`);
+  }
 
   for (const [, specifier] of source.matchAll(/\bfrom\s*["']([^"']+)["']/g)) {
     if (!specifier) continue;
@@ -56,6 +60,8 @@ const styles = existsSync(join(dist, "styles.css"))
 if (styles) {
   if (!styles.includes(".bg-primary{")) problems.push("dist/styles.css lacks .bg-primary");
   if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
+  // Classes that only tests use (className overrides) must not ship.
+  if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
   if (/\*\s*,\s*:?:after\s*,\s*:?:before/.test(styles)) {
     problems.push("dist/styles.css contains Tailwind's preflight reset");
   }
@@ -109,6 +115,16 @@ const api = [
   "GradientTextOwnProps",
   "AuroraOwnProps",
 ];
+// buttonVariants must reach users from a directive-free module, or a Next.js server
+// component that styles a link with it would get an uncallable client reference.
+const indexJs = existsSync(join(dist, "index.js"))
+  ? readFileSync(join(dist, "index.js"), "utf8")
+  : "";
+const variantsExport =
+  /export\s*\{[^}]*\bbuttonVariants\b[^}]*\}\s*from\s*"\.\/lib\/button-variants\.js"/;
+if (indexJs && !variantsExport.test(indexJs)) {
+  problems.push("dist/index.js must export buttonVariants from ./lib/button-variants.js");
+}
 for (const name of api) {
   if (indexTypes && !declared.has(name)) problems.push(`dist/index.d.ts does not export ${name}`);
 }

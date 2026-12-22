@@ -35,9 +35,10 @@ export interface RegistryItem {
 }
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
-function folderFor(srcRelPath: string): "ui" | "hooks" {
+function folderFor(srcRelPath: string): "ui" | "hooks" | "lib" {
   if (srcRelPath.startsWith("components/")) return "ui";
   if (srcRelPath.startsWith("hooks/")) return "hooks";
+  if (srcRelPath.startsWith("lib/")) return "lib";
   throw new Error(`No registry folder for ${srcRelPath}`);
 }
 
@@ -57,7 +58,7 @@ function resolveRelative(specifier: string, srcRelPath: string): string {
   return posix.join(posix.dirname(srcRelPath), specifier).replace(/\.js$/, "");
 }
 
-/** Relative specifiers become `@/registry/glowyx/{ui|hooks}/<name>`, which the shadcn CLI maps onto the user's aliases. */
+/** Relative specifiers become `@/registry/glowyx/{ui|hooks|lib}/<name>`, which the shadcn CLI maps onto the user's aliases. */
 export function rewriteImports(source: string, srcRelPath: string): string {
   return source.replace(SPECIFIER, (match, lead: string, quote: string, specifier: string) => {
     if (!specifier.startsWith(".")) return match;
@@ -174,6 +175,9 @@ export function buildItem(
       content: rewriteImports(source, srcRel),
     };
   });
+
+  // An item's own files reach each other directly; only other items are dependencies.
+  for (const file of item.files) registryNames.delete(stem(file.path));
 
   const built: RegistryItem = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
