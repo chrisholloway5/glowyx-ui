@@ -1,6 +1,6 @@
 # Design principles
 
-Every Glint UI component follows these rules. A pull request that breaks one isn't ready to merge.
+Every Glowyx UI component follows these rules. A pull request that breaks one isn't ready to merge.
 
 ## 1. Accessible by default
 Core components are built on [Base UI](https://base-ui.com), which handles keyboard interaction, focus management and screen reader announcements. We test every component with an automated accessibility check and aim for WCAG 2.2 AA. Focus rings are always visible, and default theme text meets 4.5:1 contrast.

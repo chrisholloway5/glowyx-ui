@@ -1,4 +1,4 @@
-**Glint UI**
+**Glowyx UI**
 
 - [Home](Home)
 - [Roadmap](Roadmap)
@@ -10,6 +10,6 @@
 
 **Links**
 
-- [Repository](https://github.com/chrisholloway5/glint-ui)
-- [Discussions](https://github.com/chrisholloway5/glint-ui/discussions)
-- [Security](https://github.com/chrisholloway5/glint-ui/blob/main/SECURITY.md)
+- [Repository](https://github.com/chrisholloway5/glowyx-ui)
+- [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)
+- [Security](https://github.com/chrisholloway5/glowyx-ui/blob/main/SECURITY.md)

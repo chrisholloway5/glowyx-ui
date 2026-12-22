@@ -1,20 +1,20 @@
 <div align="center">
 
-# Glint UI
+# Glowyx UI
 
 **Accessible React components and eye-catching effects. Install the package or copy the source. Free and open source.**
 
-[![CI](https://github.com/chrisholloway5/glint-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glint-ui/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/chrisholloway5/glint-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glint-ui/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glint-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glint-ui)
+[![CI](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Roadmap](https://github.com/chrisholloway5/glint-ui/wiki/Roadmap) ·
-[Components](https://github.com/chrisholloway5/glint-ui/wiki/Component-Catalogue) ·
-[Wiki](https://github.com/chrisholloway5/glint-ui/wiki) ·
-[Discussions](https://github.com/chrisholloway5/glint-ui/discussions) ·
-[Request a component](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml)
+[Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
+[Components](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) ·
+[Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
+[Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions) ·
+[Request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml)
 
 </div>
 
@@ -22,14 +22,14 @@
 
 > 🚧 **Early development.** Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
 
-## Why Glint UI?
+## Why Glowyx UI?
 
-Most libraries make you choose between a **complete, consistent kit** you install and **eye-catching components** you copy and paste. Glint UI gives you both, from one codebase:
+Most libraries make you choose between a **complete, consistent kit** you install and **eye-catching components** you copy and paste. Glowyx UI gives you both, from one codebase:
 
 - 🧱 **~39 everyday components:** buttons, form controls, dialogs, menus, tabs, tables, toasts and more.
 - ✨ **~21 animated effects:** text reveals, aurora and particle backgrounds, tilt and spotlight cards, marquees and a magnifying dock.
 - 📦 **Two ways to use every component:**
-  - **Install it:** `npm install glint-ui` and import. Works without Tailwind.
+  - **Install it:** `npm install glowyx-ui` and import. Works without Tailwind.
   - **Copy it:** `npx shadcn add <url>` puts the source in your project to change as you like.
 - ♿ **Accessible by default:** built on [Base UI](https://base-ui.com), tested with axe, and aiming for WCAG 2.2 AA.
 - 🌗 **Themeable:** CSS variables, dark mode, and token names that match shadcn/ui, so copied components pick up your existing theme.
@@ -41,9 +41,9 @@ Most libraries make you choose between a **complete, consistent kit** you instal
 > Coming with milestone 1: live previews, GIFs and a docs site with every component.
 
 ```tsx
-import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle } from "glint-ui";
-import { GradientText, Aurora } from "glint-ui";
-import "glint-ui/styles.css";
+import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle } from "glowyx-ui";
+import { GradientText, Aurora } from "glowyx-ui";
+import "glowyx-ui/styles.css";
 
 export function Hero() {
   return (
@@ -76,15 +76,15 @@ export function Hero() {
 - [ ] **6. Docs complete:** prop playgrounds, theme customiser, search
 - [ ] **7. First release:** `0.1.0` on npm
 
-Details are on the [Roadmap](https://github.com/chrisholloway5/glint-ui/wiki/Roadmap) page, and progress is tracked in [milestones](https://github.com/chrisholloway5/glint-ui/milestones).
+Details are on the [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) page, and progress is tracked in [milestones](https://github.com/chrisholloway5/glowyx-ui/milestones).
 
 ## Contributing
 
 Ideas, component requests and feedback are the most helpful things right now. See [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-- 💡 [Request a component or effect](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml)
-- 🐛 [Report a bug](https://github.com/chrisholloway5/glint-ui/issues/new?template=bug_report.yml)
-- 💬 [Ask a question](https://github.com/chrisholloway5/glint-ui/discussions)
+- 💡 [Request a component or effect](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml)
+- 🐛 [Report a bug](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml)
+- 💬 [Ask a question](https://github.com/chrisholloway5/glowyx-ui/discussions)
 - 🔒 [Report a security issue privately](SECURITY.md)
 
 ## License
@@ -93,6 +93,6 @@ Ideas, component requests and feedback are the most helpful things right now. Se
 
 <div align="center">
 
-**If Glint UI looks useful, a ⭐ helps other developers find it.**
+**If Glowyx UI looks useful, a ⭐ helps other developers find it.**
 
 </div>

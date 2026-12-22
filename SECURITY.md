@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Glint UI is in early development and has not had a stable release yet. Until 1.0, only the **latest published 0.x version** gets security fixes.
+Glowyx UI is in early development and has not had a stable release yet. Until 1.0, only the **latest published 0.x version** gets security fixes.
 
 | Version | Supported |
 |---------|-----------|
@@ -15,7 +15,7 @@ Glint UI is in early development and has not had a stable release yet. Until 1.0
 
 Report it privately through GitHub instead:
 
-1. Go to the [Security tab](https://github.com/chrisholloway5/glint-ui/security) of this repository.
+1. Go to the [Security tab](https://github.com/chrisholloway5/glowyx-ui/security) of this repository.
 2. Click **Report a vulnerability**.
 3. Describe the problem, the affected component or package version, and how to reproduce it.
 
@@ -31,7 +31,7 @@ If the report is confirmed, we fix it in a private branch, publish a patched ver
 
 In scope:
 
-- The `glint-ui` npm package.
+- The `glowyx-ui` npm package.
 - Components installed through the copy registry (`/r/*.json` on the docs site).
 - The docs site and this repository's GitHub Actions workflows.
 

@@ -1,11 +1,11 @@
 name: Component or effect request
-description: Suggest a new component or animated effect for Glint UI.
+description: Suggest a new component or animated effect for Glowyx UI.
 labels: ["component request", "needs triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Requests shape the roadmap, and 👍 reactions on existing requests count as votes. Please check the [component catalogue](https://github.com/chrisholloway5/glint-ui/wiki/Component-Catalogue) and [open requests](https://github.com/chrisholloway5/glint-ui/issues?q=is%3Aissue+label%3A%22component+request%22) first.
+        Requests shape the roadmap, and 👍 reactions on existing requests count as votes. Please check the [component catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) and [open requests](https://github.com/chrisholloway5/glowyx-ui/issues?q=is%3Aissue+label%3A%22component+request%22) first.
   - type: dropdown
     id: kind
     attributes:

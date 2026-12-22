@@ -97,4 +97,4 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 | Click Burst | Particle burst on click | 🔲 |
 | Animated List | Items enter one by one | 🔲 |
 
-Missing something? [Request a component](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml).
+Missing something? [Request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).

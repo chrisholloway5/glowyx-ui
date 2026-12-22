@@ -4,10 +4,10 @@
 Yes. It's MIT-licensed, so you can use it in personal and commercial projects. There's no paid tier.
 
 ### How is this different from shadcn/ui?
-shadcn/ui is copy-only and focuses on core components. Glint UI also offers an installable package, so you can skip the copying if you prefer updates. It adds a full set of animated effects. Copied Glint components use the same theme token names as shadcn, so the two mix well.
+shadcn/ui is copy-only and focuses on core components. Glowyx UI also offers an installable package, so you can skip the copying if you prefer updates. It adds a full set of animated effects. Copied Glint components use the same theme token names as shadcn, so the two mix well.
 
 ### How is it different from MUI?
-MUI is a package with its own styling system. Glint UI is built on Tailwind CSS and CSS variables, lets you copy and own any component, and includes animated effects.
+MUI is a package with its own styling system. Glowyx UI is built on Tailwind CSS and CSS variables, lets you copy and own any component, and includes animated effects.
 
 ### Do I need Tailwind?
 Only for the copy route. The npm package ships a prebuilt stylesheet that works in any React app.
@@ -22,4 +22,4 @@ Core components are built on Base UI for keyboard and screen reader support and 
 It's in early development. Follow the [Roadmap](Roadmap), and ⭐ star or watch the repo to hear when 0.1.0 lands.
 
 ### Can I request a component?
-Please do: [open a component request](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml). 👍 reactions on existing requests count as votes.
+Please do: [open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml). 👍 reactions on existing requests count as votes.

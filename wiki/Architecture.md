@@ -3,7 +3,7 @@
 One codebase produces two things: an **npm package** and a **copy registry** for the shadcn CLI. The docs site shows both.
 
 ```
-glint-ui/
+glowyx-ui/
 ├─ packages/ui/          the library: the single source of truth
 │  ├─ src/components/    core components (one file each where practical)
 │  ├─ src/effects/       animated effects
@@ -31,13 +31,13 @@ glint-ui/
 ## Route 1: the npm package
 
 - ESM with type declarations. Modules are kept separate so tree-shaking and `"use client"` work.
-- `glint-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
-- `glint-ui/theme.css` holds tokens for Tailwind v4 apps, which point Tailwind at the package with `@source`.
+- `glowyx-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
+- `glowyx-ui/theme.css` holds tokens for Tailwind v4 apps, which point Tailwind at the package with `@source`.
 
 ## Route 2: the copy registry
 
 - Uses the shadcn registry format, served from the docs site at `/r/<name>.json`.
-- Items are built from the **same files** as the package. They declare their npm dependencies, other Glint items they need and any extra CSS variables.
+- Items are built from the **same files** as the package. They declare their npm dependencies, other Glowyx items they need and any extra CSS variables.
 - CI installs every item into a fresh app and builds it, so the copy route can't silently break.
 
 ## Automation

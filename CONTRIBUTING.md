@@ -1,16 +1,16 @@
-# Contributing to Glint UI
+# Contributing to Glowyx UI
 
-Thanks for wanting to help! Glint UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
+Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
-> **Early days:** the foundation is still being built (see the [roadmap](https://github.com/chrisholloway5/glint-ui/wiki/Roadmap)). The best ways to help right now are **ideas, component requests and feedback on the design**. Code contributions open up once the foundation lands.
+> **Early days:** the foundation is still being built (see the [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap)). The best ways to help right now are **ideas, component requests and feedback on the design**. Code contributions open up once the foundation lands.
 
 ## Ways to help
 
 - **Star the repo** so others can find it.
-- **Request a component or effect:** [open a component request](https://github.com/chrisholloway5/glint-ui/issues/new?template=component_request.yml).
-- **Report a bug:** [open a bug report](https://github.com/chrisholloway5/glint-ui/issues/new?template=bug_report.yml).
-- **Ask or discuss:** use [Discussions](https://github.com/chrisholloway5/glint-ui/discussions).
-- **Pick up an issue** labelled [`good first issue`](https://github.com/chrisholloway5/glint-ui/labels/good%20first%20issue) or [`help wanted`](https://github.com/chrisholloway5/glint-ui/labels/help%20wanted).
+- **Request a component or effect:** [open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
+- **Report a bug:** [open a bug report](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml).
+- **Ask or discuss:** use [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions).
+- **Pick up an issue** labelled [`good first issue`](https://github.com/chrisholloway5/glowyx-ui/labels/good%20first%20issue) or [`help wanted`](https://github.com/chrisholloway5/glowyx-ui/labels/help%20wanted).
 
 ## Ground rules
 
@@ -26,8 +26,8 @@ Thanks for wanting to help! Glint UI is a free, open-source React component libr
 > These steps will work once the foundation lands.
 
 ```bash
-git clone https://github.com/chrisholloway5/glint-ui.git
-cd glint-ui
+git clone https://github.com/chrisholloway5/glowyx-ui.git
+cd glowyx-ui
 npm install
 npm run dev        # starts the docs site with live components
 npm test           # runs the test suite

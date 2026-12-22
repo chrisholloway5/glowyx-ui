@@ -1,6 +1,6 @@
 # Roadmap
 
-Glint UI is built in milestones. Each one ends with everything passing in CI and a working demo. Progress is tracked in [GitHub milestones](https://github.com/chrisholloway5/glint-ui/milestones).
+Glowyx UI is built in milestones. Each one ends with everything passing in CI and a working demo. Progress is tracked in [GitHub milestones](https://github.com/chrisholloway5/glowyx-ui/milestones).
 
 | # | Milestone | What's in it |
 |---|---|---|
@@ -15,7 +15,7 @@ Glint UI is built in milestones. Each one ends with everything passing in CI and
 
 ## After 0.1.0
 
-These came up but are out of scope for the first release. 👍 the matching [component request](https://github.com/chrisholloway5/glint-ui/issues?q=label%3A%22component+request%22) to vote:
+These came up but are out of scope for the first release. 👍 the matching [component request](https://github.com/chrisholloway5/glowyx-ui/issues?q=label%3A%22component+request%22) to vote:
 
 - Date picker and calendar
 - Data grid with sorting, filtering and virtualisation
