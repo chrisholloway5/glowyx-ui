@@ -1,0 +1,217 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
+import { Field, FieldDescription } from "./field.js";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectLabel,
+  type SelectProps,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./select.js";
+
+const fruits = [
+  { value: "apple", label: "Apple" },
+  { value: "pear", label: "Pear" },
+];
+
+function Demo(props: Partial<SelectProps<string>>) {
+  return (
+    <Select items={fruits} {...props}>
+      <SelectLabel>Fruit</SelectLabel>
+      <SelectTrigger>
+        <SelectValue placeholder="Pick a fruit" />
+      </SelectTrigger>
+      <SelectContent>
+        {fruits.map((fruit) => (
+          <SelectItem key={fruit.value} value={fruit.value}>
+            {fruit.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+describe("Select", () => {
+  it("opens from its trigger and shows the chosen option's label", async () => {
+    render(<Demo />);
+    const trigger = screen.getByRole("combobox", { name: /Fruit/ });
+    expect(trigger).toHaveTextContent("Pick a fruit");
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole("option", { name: "Pear" }));
+    expect(trigger).toHaveTextContent("Pear");
+  });
+
+  it("opens and chooses with the keyboard", async () => {
+    render(<Demo />);
+    const trigger = screen.getByRole("combobox", { name: /Fruit/ });
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    await screen.findByRole("listbox");
+    await waitFor(() => expect(screen.getByRole("option", { name: "Apple" })).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(screen.getByRole("option", { name: "Pear" })).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(trigger).toHaveTextContent("Pear");
+  });
+
+  it("is controlled through value and onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(<Demo value="apple" onValueChange={onValueChange} />);
+    const trigger = screen.getByRole("combobox", { name: /Fruit/ });
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole("option", { name: "Pear" }));
+    expect(onValueChange).toHaveBeenCalledWith("pear", expect.anything());
+    expect(trigger).toHaveTextContent("Apple");
+  });
+
+  it("renders groups and separators", async () => {
+    render(
+      <Select items={fruits}>
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue placeholder="Pick a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectGroupLabel>Fruits</SelectGroupLabel>
+            <SelectItem value="apple">Apple</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectItem value="pear">Pear</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+    await userEvent.click(screen.getByRole("combobox", { name: "Fruit" }));
+    expect(await screen.findByRole("group", { name: "Fruits" })).toBeInTheDocument();
+  });
+
+  it("submits its value under its name in a native form", () => {
+    const { container } = render(
+      <form>
+        <Demo name="fruit" defaultValue="pear" />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(new FormData(form).get("fruit")).toBe("pear");
+  });
+
+  it("is named and described inside a Field", () => {
+    render(
+      <Field>
+        <Demo />
+        <FieldDescription>We ship it fresh.</FieldDescription>
+      </Field>,
+    );
+    expect(screen.getByRole("combobox", { name: /Fruit/ })).toHaveAccessibleDescription(
+      "We ship it fresh.",
+    );
+  });
+
+  it("Escape inside a Dialog closes the list but not the dialog", async () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Order</DialogTitle>
+          <Demo />
+        </DialogContent>
+      </Dialog>,
+    );
+    await userEvent.click(await screen.findByRole("combobox", { name: /Fruit/ }));
+    await screen.findByRole("listbox");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(screen.getByRole("dialog", { name: "Order" })).toBeInTheDocument();
+  });
+
+  it("renders no options on the server while closed", () => {
+    expect(renderToString(<Demo />)).not.toContain("Pear");
+  });
+
+  it("merges className last and forwards ref", async () => {
+    const triggerRef = createRef<HTMLButtonElement>();
+    const contentRef = createRef<HTMLDivElement>();
+    render(
+      <Select items={fruits}>
+        <SelectTrigger ref={triggerRef} aria-label="Fruit" className="w-48">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent ref={contentRef} className="w-64">
+          <SelectItem value="apple">Apple</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+    const trigger = screen.getByRole("combobox", { name: "Fruit" });
+    expect(triggerRef.current).toBe(trigger);
+    expect(trigger.className).toContain("w-48");
+    await userEvent.click(trigger);
+    const content = await screen.findByRole("listbox");
+    expect(contentRef.current).not.toBeNull();
+    expect(contentRef.current).toHaveAttribute("data-slot", "select-content");
+    expect(contentRef.current?.className).toContain("w-64");
+    expect(contentRef.current?.contains(content)).toBe(true);
+  });
+
+  it("puts data-slot on every part", async () => {
+    render(
+      <Select items={fruits} defaultValue="apple">
+        <SelectLabel>Fruit</SelectLabel>
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectGroupLabel>Fruits</SelectGroupLabel>
+            <SelectItem value="apple">Apple</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectItem value="pear">Pear</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+    await userEvent.click(screen.getByRole("combobox", { name: /Fruit/ }));
+    await screen.findByRole("listbox");
+    for (const slot of [
+      "select-label",
+      "select-trigger",
+      "select-value",
+      "select-icon",
+      "select-positioner",
+      "select-content",
+      "select-scroll-up-arrow",
+      "select-list",
+      "select-scroll-down-arrow",
+      "select-group",
+      "select-group-label",
+      "select-item",
+      "select-item-text",
+      "select-item-indicator",
+      "select-separator",
+    ]) {
+      expect(document.querySelector(`[data-slot=${slot}]`), slot).not.toBeNull();
+    }
+  });
+
+  it("has no axe violations", async () => {
+    render(
+      <>
+        <Demo />
+        <Demo disabled />
+      </>,
+    );
+    await expectNoA11yViolations(document.body);
+    await userEvent.click(screen.getAllByRole("combobox", { name: /Fruit/ })[0] as HTMLElement);
+    await screen.findByRole("listbox");
+    await expectNoA11yViolations(document.body);
+  });
+});

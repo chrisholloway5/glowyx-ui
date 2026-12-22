@@ -58,6 +58,23 @@ export {
   type RadioGroupProps,
 } from "./components/ui/radio-group.js";
 export {
+  Select,
+  SelectContent,
+  type SelectContentProps,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  type SelectItemProps,
+  SelectLabel,
+  type SelectLabelProps,
+  type SelectProps,
+  SelectSeparator,
+  SelectTrigger,
+  type SelectTriggerProps,
+  SelectValue,
+  type SelectValueProps,
+} from "./components/ui/select.js";
+export {
   Slider,
   SliderLabel,
   type SliderLabelProps,
