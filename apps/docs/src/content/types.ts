@@ -1,0 +1,57 @@
+export type Category =
+  | "forms"
+  | "data-display"
+  | "overlays"
+  | "navigation"
+  | "text-effects"
+  | "background-effects"
+  | "interactive-effects";
+
+/** Sidebar group names, in the order the spec lists the categories. */
+export const categoryTitles: Record<Category, string> = {
+  forms: "Forms and inputs",
+  "data-display": "Data display",
+  overlays: "Overlays and feedback",
+  navigation: "Navigation and layout",
+  "text-effects": "Text effects",
+  "background-effects": "Background effects",
+  "interactive-effects": "Interactive effects",
+};
+
+export interface PropRow {
+  type: string;
+  default?: string;
+  description: string;
+}
+
+/** One row per prop of `T`: a prop missing from the docs, or one `T` does not have, fails to compile. */
+export type PropDocs<T> = { [K in keyof Required<T>]: PropRow };
+
+export interface PropsTable {
+  /** The component the table is for, e.g. "Button". The table is captioned "<component> props". */
+  component: string;
+  rows: Record<string, PropRow>;
+  /** Where the props the table leaves out are documented: shown as "<text> <label>." with label linked. */
+  inherits?: { text: string; label: string; href: string };
+}
+
+export interface ComponentDoc {
+  slug: string;
+  title: string;
+  description: string;
+  category: Category;
+  /** Must exist in registry.json. */
+  registryName: string;
+  /** Names imported from "glowyx-ui" in the usage snippet. */
+  imports: string[];
+  /** The JSX of the usage snippet, after the import line. */
+  usage: string;
+  /** Keys of examples/index.ts. The first is the page's main preview. */
+  examples: string[];
+  props: PropsTable[];
+  keyboard?: { keys: string; action: string }[];
+  /** Accessibility notes shown under the keyboard table. */
+  accessibility?: string;
+  /** Effects and animated parts: reduced-motion behaviour and performance. */
+  motion?: string;
+}
