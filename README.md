@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src=".github/assets/social-preview.png" alt="Glowyx UI: accessible React components and animated effects" width="640">
+
 # Glowyx UI
 
 **Accessible React components and eye-catching effects. Install the package or copy the source. Free and open source.**
