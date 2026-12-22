@@ -1,4 +1,9 @@
 export {
+  GradientText,
+  type GradientTextOwnProps,
+  type GradientTextProps,
+} from "./components/effects/gradient-text.js";
+export {
   Button,
   type ButtonOwnProps,
   type ButtonProps,

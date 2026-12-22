@@ -51,6 +51,8 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 
 The three `glow-*` tokens are the effects' default colours: cobalt, coral and sun.
 
+**Gradient text** uses only cobalt and coral, each mixed 70% with `foreground` in OKLab: #2b4fb0 and #af4d44 in light mode (7.2:1 and 5.2:1), and light pastels in dark mode (9.8:1 and 10.9:1). The sun glow cannot be both readable and yellow on near-white (it is 1.4:1 raw, and olive at 3.0:1 once mixed), so it stays a background colour. A test pins the 4.5:1 floor.
+
 ## Shape
 
 - **`--radius: 1rem`** (16px), in `:root` only. It is the same in both modes.
