@@ -1,0 +1,37 @@
+"use client";
+
+import { Switch as BaseSwitch } from "@base-ui/react/switch";
+import { cn } from "cn";
+import { forwardRef } from "react";
+
+export type SwitchProps = BaseSwitch.Root.Props;
+
+export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseSwitch.Root
+      ref={ref}
+      data-slot="switch"
+      className={(state) =>
+        cn(
+          "peer inline-flex h-6 w-10 shrink-0 items-center rounded-[calc(var(--radius)*4)] bg-input p-0.5 shadow-xs",
+          "outline-hidden transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
+          "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "data-checked:bg-primary",
+          "aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+          "data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
+      {...props}
+    >
+      <BaseSwitch.Thumb
+        data-slot="switch-thumb"
+        className="pointer-events-none block size-5 rounded-[calc(var(--radius)*4)] bg-background shadow-xs transition-transform duration-150 motion-reduce:transition-none data-checked:translate-x-4 data-checked:bg-primary-foreground"
+      />
+    </BaseSwitch.Root>
+  );
+});

@@ -124,6 +124,8 @@ const api = [
   "RadioGroupProps",
   "RadioGroupItem",
   "RadioGroupItemProps",
+  "Switch",
+  "SwitchProps",
   "Label",
   "LabelProps",
   "Field",

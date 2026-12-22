@@ -57,6 +57,7 @@ export {
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/ui/radio-group.js";
+export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   Textarea,
   type TextareaOwnProps,
