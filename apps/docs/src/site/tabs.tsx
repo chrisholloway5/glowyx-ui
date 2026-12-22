@@ -51,7 +51,7 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
             tabIndex={index === selected ? 0 : -1}
             onClick={() => setSelected(index)}
             onKeyDown={onKeyDown}
-            className="inline-flex h-8 items-center rounded-full px-3.5 font-medium text-muted-foreground text-sm outline-hidden transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-xs aria-selected:shadow-foreground/6 motion-reduce:transition-none"
+            className="inline-flex h-8 items-center rounded-full px-3.5 font-medium text-muted-foreground text-sm outline-hidden transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-xs aria-selected:shadow-foreground/6 motion-reduce:transition-none"
           >
             {item.title}
           </button>
@@ -66,7 +66,7 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           hidden={index !== selected}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: the ARIA tabs pattern makes a panel focusable so keyboard users reach its content
           tabIndex={0}
-          className="min-w-0 rounded-lg outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="min-w-0 rounded-lg outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
         >
           {item.content}
         </div>

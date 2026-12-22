@@ -19,15 +19,15 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:ring-ring/50",
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:ring-ring",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring/50",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring",
         outline:
-          "border border-input bg-background text-foreground hover:bg-muted focus-visible:ring-ring/50",
-        ghost: "text-foreground hover:bg-muted focus-visible:ring-ring/50",
+          "border border-input bg-background text-foreground hover:bg-muted focus-visible:ring-ring",
+        ghost: "text-foreground hover:bg-muted focus-visible:ring-ring",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline focus-visible:ring-ring/50",
+          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive",
+        link: "text-primary underline-offset-4 hover:underline focus-visible:ring-ring",
       },
       size: {
         sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem]",

@@ -7,20 +7,20 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
         <Link
           href="/"
-          className="rounded-md font-extrabold font-stretch-expanded text-lg tracking-tight outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="rounded-md font-extrabold font-stretch-expanded text-lg tracking-tight outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
         >
           Glowyx UI
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1 text-sm">
           <Link
             href="/docs/getting-started/"
-            className="rounded-md px-3 py-2 text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="rounded-md px-3 py-2 text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             Docs
           </Link>
           <a
             href="https://github.com/chrisholloway5/glowyx-ui"
-            className="rounded-md px-3 py-2 text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="rounded-md px-3 py-2 text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             GitHub
           </a>

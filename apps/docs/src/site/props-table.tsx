@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
 
 const scroller =
-  "overflow-x-auto rounded-lg border border-border outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "overflow-x-auto rounded-lg border border-border outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
 const headCell = "border-border border-b px-4 py-2.5 font-medium text-muted-foreground";
 const cell = "border-border border-t px-4 py-3 align-top";
 const code = "font-mono text-code";
@@ -63,7 +63,7 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
           {table.inherits.text}{" "}
           <a
             href={table.inherits.href}
-            className="rounded-sm text-foreground underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="rounded-sm text-foreground underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             {table.inherits.label}
           </a>

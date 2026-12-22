@@ -66,11 +66,26 @@ const pairs = [
   ["info-foreground", "info"],
 ] as const;
 
+/**
+ * Colours that mark out a control or its state (WCAG 1.4.11, 3:1): the focus ring, the ring on
+ * a destructive button and an invalid field, and a field's border, on every surface they sit on.
+ */
+const nonTextPairs = ["ring", "destructive", "input"].flatMap((mark) =>
+  ["background", "card", "popover"].map((surface) => [mark, surface] as const),
+);
+
 describe("theme tokens", () => {
   it.each(pairs)("%s on %s meets 4.5:1 in light and dark", (fg, bg) => {
     for (const [mode, tokens] of Object.entries(modes)) {
       const ratio = wcagContrast(tokens[fg] ?? "", tokens[bg] ?? "");
       expect(ratio, `${fg} on ${bg} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(nonTextPairs)("%s against %s meets 3:1 in light and dark", (mark, surface) => {
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const ratio = wcagContrast(tokens[mark] ?? "", tokens[surface] ?? "");
+      expect(ratio, `${mark} against ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(3);
     }
   });
 
