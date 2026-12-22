@@ -213,6 +213,14 @@ npm workspaces monorepo. npm, because pnpm is not installed; switching later is 
 - Public GitHub repo `chrisholloway5/glint-ui`.
 - Commits are authored as **chrisholloway5 only**, with no co-author lines. This is the owner's instruction.
 - The MIT licence copyright holder is chrisholloway5.
+- **Commit often:** one commit per logical step (a component, a config change, a docs page), pushed regularly. This is the owner's instruction.
+- **Already set up** (2026-12-22):
+  - community files: code of conduct, contributing, security policy, support, issue forms (bug, feature, component request), PR template, CODEOWNERS
+  - GitHub Actions: CI, docs deploy to Pages, CodeQL (code + workflows), dependency review, OpenSSF Scorecard, wiki sync from `wiki/`. All actions are pinned to commit SHAs, and Dependabot updates them.
+  - repo settings: Discussions, topics, private vulnerability reporting, Dependabot alerts and fixes, a ruleset that blocks force-pushes to and deletion of `main`, read-only default workflow token
+  - labels, milestones 0–7 and a pinned roadmap issue
+
+  The CI and docs workflows skip their build steps until `package.json` / `apps/docs` exist, so the foundation milestone only needs to add the npm scripts they call: `lint`, `typecheck`, `test`, `build`, `registry:check`, `docs:build`. When the foundation lands, add the `npm` ecosystem to `.github/dependabot.yml`.
 
 ## 8. Build order (milestones)
 
@@ -245,7 +253,10 @@ Each milestone ends with everything green in CI and a short demo to the owner.
 
 ## 10. Owner decisions still to come
 
-- **Final name** (working name Glint UI / `glint-ui`), before the first npm publish. Renaming the GitHub repo is cheap; GitHub redirects the old URL.
+- **Final name: needed before milestone 1, not milestone 7.** (Raised by the design review on 2026-12-22.)
+  - **Why so early:** the docs site and copy registry go live at milestone 1 on GitHub Pages (`chrisholloway5.github.io/<repo>/r/…`), and users save those URLs in their `components.json`. GitHub redirects a renamed repo page but **not** its Pages site, so a later rename would break every saved registry URL. The milestone 0 mockups also show the name.
+  - **Why "Glint UI" should change:** another open-source project already called "Glint UI" (`gabbygab18/glint-ui`, active in December 2026) offers animated React components through the shadcn CLI, which is the same niche. The npm scope `@glint` also belongs to typed-ember's Glint, a TypeScript tool for Ember templates.
+  - **Options and plan:** names that were free on npm with no notable GitHub project on 2026-12-22 are Northlight UI (`northlight-ui`), Sheen UI (`sheen-ui`) and Starlit UI (`starlit-ui`). Once the owner picks one, rename the repo and all text before milestone 1. The owner can also reserve the npm name early by publishing a `0.0.0` placeholder, which needs their npm account and also lets npm trusted publishing be configured ahead of 0.1.0.
 - **Visual direction** of the default theme and docs site (milestone 0).
 - **npm account and publish go-ahead** (milestone 7).
 - **Custom domain** for the docs site (optional; GitHub Pages URL by default).
