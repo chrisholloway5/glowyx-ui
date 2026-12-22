@@ -124,6 +124,14 @@ for (const [condition, host] of [
       expect(checkbox.borderWidth).toBe("1px");
     });
 
+    test("a radio is a 16px circle with its own border", async ({ page }) => {
+      await open(page, host);
+      const radio = await style(page, "radio");
+      expect(radio.width).toBe(16);
+      expect(radio.height).toBe(16);
+      expect(radio.borderWidth).toBe("1px");
+    });
+
     test("titles and descriptions drawn as headings and paragraphs have no margins", async ({
       page,
     }) => {

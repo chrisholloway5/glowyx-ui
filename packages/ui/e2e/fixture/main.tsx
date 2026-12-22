@@ -19,6 +19,8 @@ import {
   FieldsetLegend,
   Input,
   Label,
+  RadioGroup,
+  RadioGroupItem,
   Textarea,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
@@ -58,6 +60,9 @@ function App() {
         </Fieldset>
       </div>
       <Checkbox data-testid="checkbox" aria-label="Subscribe" />
+      <RadioGroup aria-label="Plan" defaultValue="pro">
+        <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
+      </RadioGroup>
       <Label data-testid="label-disabled">
         <input type="checkbox" disabled /> Subscribe
       </Label>
