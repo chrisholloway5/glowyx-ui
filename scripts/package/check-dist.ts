@@ -2,6 +2,7 @@
  * Verifies packages/ui/dist after a build. It only reads; it never fixes.
  * Exits non-zero with one line per problem, or prints `dist ok (<n> files)`.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
@@ -127,6 +128,29 @@ if (indexJs && !variantsExport.test(indexJs)) {
 }
 for (const name of api) {
   if (indexTypes && !declared.has(name)) problems.push(`dist/index.d.ts does not export ${name}`);
+}
+
+// What npm would publish: dist and package.json, plus the README and LICENSE npm shows on the
+// package page and an MIT package must carry. Nothing else, such as sources or tests.
+const pack = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+  cwd: join(dist, ".."),
+  encoding: "utf8",
+  shell: process.platform === "win32",
+});
+const packed = new Set<string>(
+  pack.status === 0
+    ? (JSON.parse(pack.stdout) as { files: { path: string }[] }[])[0]?.files.map((f) => f.path)
+    : [],
+);
+if (pack.status !== 0) problems.push(`npm pack --dry-run failed: ${pack.stderr.trim()}`);
+for (const required of ["package.json", "README.md", "LICENSE"]) {
+  if (pack.status === 0 && !packed.has(required))
+    problems.push(`the npm tarball lacks ${required}`);
+}
+for (const path of packed) {
+  if (!/^(dist\/|package\.json$|README\.md$|LICENSE$)/.test(path)) {
+    problems.push(`the npm tarball should not contain ${path}`);
+  }
 }
 
 if (problems.length > 0) {
