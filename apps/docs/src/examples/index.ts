@@ -18,6 +18,8 @@ import InputInvalid from "./input-invalid";
 import LabelBasic from "./label-basic";
 import RadioGroupBasic from "./radio-group-basic";
 import RadioGroupDescription from "./radio-group-description";
+import SliderBasic from "./slider-basic";
+import SliderRange from "./slider-range";
 import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
 import TextareaAutoGrow from "./textarea-auto-grow";
@@ -44,6 +46,8 @@ export const examples: Record<string, ComponentType> = {
   "label-basic": LabelBasic,
   "radio-group-basic": RadioGroupBasic,
   "radio-group-description": RadioGroupDescription,
+  "slider-basic": SliderBasic,
+  "slider-range": SliderRange,
   "switch-basic": SwitchBasic,
   "switch-description": SwitchDescription,
   "textarea-auto-grow": TextareaAutoGrow,

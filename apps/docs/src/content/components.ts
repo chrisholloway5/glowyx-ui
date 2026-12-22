@@ -12,6 +12,8 @@ import type {
   LabelProps,
   RadioGroupItemProps,
   RadioGroupProps,
+  SliderOwnProps,
+  SliderProps,
   SwitchProps,
   TextareaOwnProps,
   TextareaProps,
@@ -243,6 +245,51 @@ const switchProps = {
     description: "Stops the switch from being turned on or off.",
   },
 } satisfies Partial<PropDocs<SwitchProps>>;
+
+const sliderOwnProps: PropDocs<SliderOwnProps> = {
+  thumbLabels: {
+    type: "string[]",
+    description:
+      "An accessible name for each thumb, in order. Needed for range sliders, and when there is no SliderLabel.",
+  },
+};
+
+const sliderProps = {
+  value: {
+    type: "number | number[]",
+    description:
+      "The value. An array makes a range, with one thumb per entry. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "number | number[]",
+    description: "The starting value, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: number | number[], details) => void",
+    description: "Called with the new value as the user drags or presses a key.",
+  },
+  min: { type: "number", default: "0", description: "The lowest value." },
+  max: { type: "number", default: "100", description: "The highest value." },
+  step: { type: "number", default: "1", description: "How far one arrow key press moves a thumb." },
+  largeStep: {
+    type: "number",
+    default: "10",
+    description: "How far Page Up and Page Down move a thumb.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: "How SliderValue and the thumbs' value text write a number, such as a currency.",
+  },
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description: "The direction the slider runs.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+} satisfies Partial<PropDocs<SliderProps>>;
 
 const cardProps = {
   render: renderRow,
@@ -478,6 +525,32 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "A switch changes a setting at once. For a choice saved with a form's submit button, use a Checkbox.",
     motion: "The thumb slides over 150 ms; with reduced motion it jumps.",
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    description: "Pick a value or a range by dragging or with the arrow keys.",
+    category: "forms",
+    registryName: "slider",
+    imports: ["Slider", "SliderLabel", "SliderValue"],
+    usage:
+      "export function Volume() {\n  return (\n    <Slider defaultValue={40}>\n      <SliderLabel>Volume</SliderLabel>\n      <SliderValue />\n    </Slider>\n  );\n}",
+    examples: ["slider-basic", "slider-range"],
+    props: [
+      {
+        component: "Slider",
+        rows: { ...sliderOwnProps, ...sliderProps },
+        inherits: everyPropOf("slider", "Base UI Slider"),
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Change the value by one step." },
+      { keys: "Page Up, Page Down", action: "Change it by largeStep, 10 by default." },
+      { keys: "Home, End", action: "Jump to the minimum or maximum." },
+    ],
+    accessibility:
+      "Name it with SliderLabel. Without a visible label, and for every thumb of a range, pass thumbLabels.",
+    motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
   },
   {
     slug: "card",
