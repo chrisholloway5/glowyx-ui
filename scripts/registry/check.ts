@@ -78,6 +78,9 @@ try {
     if (text.includes("@/registry/")) return "still imports from @/registry/";
     return undefined;
   });
+  expectFile(app, "src/ui/field.tsx", (text) =>
+    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+  );
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
       ? undefined

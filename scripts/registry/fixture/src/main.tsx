@@ -8,8 +8,10 @@ import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
+import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
+import { Label } from "@/ui/label";
 import "./index.css";
 
 function App() {
@@ -27,6 +29,13 @@ function App() {
         </CardHeader>
         <CardContent>
           <Input aria-label="Name" />
+          <Label htmlFor="nickname">Nickname</Label>
+          <Input id="nickname" />
+          <Field>
+            <FieldLabel>Email</FieldLabel>
+            <Input type="email" />
+            <FieldDescription>We send receipts here.</FieldDescription>
+          </Field>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

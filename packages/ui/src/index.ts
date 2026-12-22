@@ -27,7 +27,24 @@ export {
   DialogTitle,
   DialogTrigger,
 } from "./components/ui/dialog.js";
+export {
+  Field,
+  FieldDescription,
+  type FieldDescriptionProps,
+  FieldError,
+  type FieldErrorProps,
+  FieldItem,
+  type FieldItemProps,
+  FieldLabel,
+  type FieldLabelProps,
+  type FieldProps,
+  Fieldset,
+  FieldsetLegend,
+  type FieldsetLegendProps,
+  type FieldsetProps,
+} from "./components/ui/field.js";
 export { Input, type InputProps } from "./components/ui/input.js";
+export { Label, type LabelProps } from "./components/ui/label.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
 export { useReducedMotion } from "./hooks/use-reduced-motion.js";
