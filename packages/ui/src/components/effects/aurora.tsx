@@ -17,17 +17,17 @@ const defaultColors: [string, string, string] = [
 const baseDurations = [20, 27, 34] as const;
 
 const styles = [
-  "[data-glowyx-aurora]>[data-aurora-layer]{position:absolute;width:70%;height:70%;border-radius:50%;",
+  "[data-glowyx-aurora] [data-aurora-layer]{position:absolute;width:70%;height:70%;border-radius:50%;",
   "background:radial-gradient(closest-side,var(--glowyx-aurora-color),transparent);",
   "filter:blur(var(--glowyx-aurora-blur));opacity:.6;will-change:transform}",
-  "[data-glowyx-aurora]>[data-aurora-layer]:nth-child(1){left:-15%;top:-20%}",
-  "[data-glowyx-aurora]>[data-aurora-layer]:nth-child(2){right:-20%;top:5%;animation-direction:reverse}",
-  "[data-glowyx-aurora]>[data-aurora-layer]:nth-child(3){left:10%;bottom:-30%}",
+  "[data-glowyx-aurora] [data-aurora-layer]:nth-child(1){left:-15%;top:-20%}",
+  "[data-glowyx-aurora] [data-aurora-layer]:nth-child(2){right:-20%;top:5%;animation-direction:reverse}",
+  "[data-glowyx-aurora] [data-aurora-layer]:nth-child(3){left:10%;bottom:-30%}",
   "@keyframes glowyx-aurora-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}",
   "33%{transform:translate3d(12%,8%,0) scale(1.12)}66%{transform:translate3d(-10%,6%,0) scale(.92)}}",
-  "@media (prefers-reduced-motion: no-preference){[data-glowyx-aurora]>[data-aurora-layer]",
+  "@media (prefers-reduced-motion: no-preference){[data-glowyx-aurora] [data-aurora-layer]",
   "{animation:glowyx-aurora-drift var(--glowyx-aurora-duration) ease-in-out infinite}}",
-  "[data-glowyx-aurora][data-paused]>[data-aurora-layer]{animation-play-state:paused}",
+  "[data-glowyx-aurora][data-paused] [data-aurora-layer]{animation-play-state:paused}",
 ].join("");
 
 export interface AuroraOwnProps {

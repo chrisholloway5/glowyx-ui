@@ -17,7 +17,7 @@ const defaultColors = [
 
 const keyframes = [
   "@keyframes glowyx-gradient-pan{from{background-position:0% 50%}to{background-position:200% 50%}}",
-  '@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient][data-animate="true"]{animation:glowyx-gradient-pan var(--glowyx-gradient-duration) linear infinite}}',
+  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient][data-animate=true]{animation:glowyx-gradient-pan var(--glowyx-gradient-duration) linear infinite}}",
   "[data-glowyx-gradient][data-paused]{animation-play-state:paused}",
 ].join("");
 

@@ -118,6 +118,15 @@ describe("GradientText", () => {
     expect(css).toContain("prefers-reduced-motion: no-preference");
   });
 
+  // React 18 escapes & < > " ' in a server-rendered <style>, and browsers do not decode them
+  // there: the rules would break and the text would not match on hydration.
+  it("keeps its CSS free of characters React 18 escapes", () => {
+    render(<GradientText>x</GradientText>);
+    const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).not.toMatch(/[&<>"']/);
+  });
+
   it("server-renders without touching window", () => {
     expect(() => renderToString(<GradientText>x</GradientText>)).not.toThrow();
   });
