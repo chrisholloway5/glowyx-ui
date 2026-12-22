@@ -14,6 +14,17 @@ export {
   type CardPartProps,
   CardTitle,
 } from "./components/ui/card.js";
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  type DialogContentProps,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./components/ui/dialog.js";
 export { Input, type InputProps } from "./components/ui/input.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";

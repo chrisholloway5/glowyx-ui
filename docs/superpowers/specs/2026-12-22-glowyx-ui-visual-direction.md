@@ -65,7 +65,7 @@ The three `glow-*` tokens are the effects' default colours: cobalt, coral and su
 The shadows are quiet. Surfaces are separated by a 1px `border` line first and by shadow second.
 
 - **Card:** a 1px `border` edge plus `0 1px 2px` of `foreground` at 6%.
-- **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%.
+- **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%. In dark mode both use black instead (shadow at 50%, backdrop at 60%). A near-white `foreground` veil would light the page up behind the dialog and flip its depth.
 - **Focus:** a 3px ring of `ring` at 50%, always visible (`focus-visible:ring-[3px] ring-ring/50`).
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%.
 
