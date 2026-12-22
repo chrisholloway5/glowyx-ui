@@ -12,6 +12,15 @@ export default defineConfig({
           include: ["src/**/*.test.{ts,tsx}"],
         },
       },
+      {
+        test: {
+          name: "scripts",
+          root: "scripts",
+          environment: "node",
+          include: ["**/*.test.ts"],
+          exclude: ["**/node_modules/**", "registry/fixture/**"],
+        },
+      },
     ],
   },
 });

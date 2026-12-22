@@ -13,3 +13,4 @@ Thumbs.db
 *.log
 playwright-report/
 test-results/
+apps/docs/public/r/

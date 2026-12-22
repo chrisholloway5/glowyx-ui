@@ -1,0 +1,48 @@
+/**
+ * Builds the copy registry: `node scripts/registry/build.ts [--base-url <url>] [--out <dir>]`.
+ * Writes <out>/r/<name>.json for every item in registry.json, plus <out>/r/registry.json.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { buildItem, type ManifestItem, parseTokens, registryPathFor, SRC_ROOT } from "./lib.ts";
+
+const repo = join(import.meta.dirname, "..", "..");
+const { values } = parseArgs({
+  options: {
+    "base-url": { type: "string", default: "http://localhost:4319" },
+    out: { type: "string", default: "apps/docs/public" },
+  },
+});
+const baseUrl = (values["base-url"] ?? "").replace(/\/$/, "");
+const outDir = join(repo, values.out ?? "apps/docs/public", "r");
+
+const read = (path: string) => readFileSync(join(repo, path), "utf8");
+const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] } & Record<
+  string,
+  unknown
+>;
+const pkg = JSON.parse(read("packages/ui/package.json")) as {
+  dependencies: Record<string, string>;
+};
+const tokens = parseTokens(read(`${SRC_ROOT}/styles/tokens.css`));
+
+mkdirSync(outDir, { recursive: true });
+for (const item of manifest.items) {
+  const built = buildItem(item, { baseUrl, tokens, pkgDeps: pkg.dependencies, read });
+  writeFileSync(join(outDir, `${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`);
+}
+
+const index = {
+  ...manifest,
+  items: manifest.items.map((item) => ({
+    ...item,
+    files: item.files.map((file) => ({
+      ...file,
+      path: registryPathFor(file.path.slice(SRC_ROOT.length + 1)),
+    })),
+  })),
+};
+writeFileSync(join(outDir, "registry.json"), `${JSON.stringify(index, null, 2)}\n`);
+
+console.log(`registry: ${manifest.items.length} items → ${values.out}/r`);
