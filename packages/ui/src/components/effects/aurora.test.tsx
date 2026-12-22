@@ -1,0 +1,96 @@
+import { act, render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it } from "vitest";
+import { setReducedMotion, triggerIntersection } from "../../../test/observers.js";
+import { Aurora } from "./aurora.js";
+
+function setVisibility(state: DocumentVisibilityState): void {
+  Object.defineProperty(document, "visibilityState", { value: state, configurable: true });
+  document.dispatchEvent(new Event("visibilitychange"));
+}
+
+function layers(root: HTMLElement): HTMLElement[] {
+  return [...root.querySelectorAll<HTMLElement>("[data-aurora-layer]")];
+}
+
+describe("Aurora", () => {
+  afterEach(() => {
+    Reflect.deleteProperty(document, "visibilityState");
+  });
+
+  it("is decorative: hidden from assistive tech and ignores the pointer", () => {
+    render(<Aurora data-testid="a" />);
+    const a = screen.getByTestId("a");
+    expect(a).toHaveAttribute("aria-hidden", "true");
+    expect(a.className).toContain("pointer-events-none");
+  });
+
+  it("draws three layers in the glow colours by default, with fallbacks", () => {
+    render(<Aurora data-testid="a" />);
+    const all = layers(screen.getByTestId("a"));
+    expect(all).toHaveLength(3);
+    all.forEach((layer, i) => {
+      expect(layer.style.getPropertyValue("--glowyx-aurora-color")).toMatch(
+        new RegExp(`^var\\(--glow-${i + 1}, oklch\\(.+\\)\\)$`),
+      );
+    });
+  });
+
+  it("uses custom colours", () => {
+    render(<Aurora data-testid="a" colors={["red", "green", "blue"]} />);
+    const colours = layers(screen.getByTestId("a")).map((l) =>
+      l.style.getPropertyValue("--glowyx-aurora-color"),
+    );
+    expect(colours).toEqual(["red", "green", "blue"]);
+  });
+
+  it("is paused until it scrolls into view", () => {
+    render(<Aurora data-testid="a" />);
+    const a = screen.getByTestId("a");
+    expect(a).toHaveAttribute("data-paused");
+    act(() => triggerIntersection(a, true));
+    expect(a).not.toHaveAttribute("data-paused");
+  });
+
+  it("pauses while the tab is hidden", () => {
+    render(<Aurora data-testid="a" />);
+    const a = screen.getByTestId("a");
+    act(() => triggerIntersection(a, true));
+    act(() => setVisibility("hidden"));
+    expect(a).toHaveAttribute("data-paused");
+  });
+
+  it("only drifts when the user has not asked for reduced motion", () => {
+    setReducedMotion(true);
+    render(<Aurora />);
+    const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: no-preference\)\{[^@]*animation:glowyx-aurora-drift/,
+    );
+    expect(css).toContain("@keyframes glowyx-aurora-drift");
+  });
+
+  it("scales layer durations with speed", () => {
+    render(<Aurora data-testid="a" speed={2} />);
+    const [first] = layers(screen.getByTestId("a"));
+    expect(first?.style.getPropertyValue("--glowyx-aurora-duration")).toBe("10s");
+  });
+
+  it("sets the blur radius", () => {
+    render(<Aurora data-testid="a" blur={40} />);
+    expect(screen.getByTestId("a").style.getPropertyValue("--glowyx-aurora-blur")).toBe("40px");
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<Aurora ref={ref} data-testid="a" className="opacity-50" />);
+    const a = screen.getByTestId("a");
+    expect(ref.current).toBe(a);
+    expect(a.className).toContain("opacity-50");
+  });
+
+  it("server-renders paused without touching window", () => {
+    expect(renderToString(<Aurora />)).toContain("data-paused");
+  });
+});

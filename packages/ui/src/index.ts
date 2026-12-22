@@ -1,3 +1,4 @@
+export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
 export {
   GradientText,
   type GradientTextOwnProps,
