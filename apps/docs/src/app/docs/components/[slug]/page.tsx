@@ -44,7 +44,7 @@ export default async function ComponentPage({ params }: { params: Params }) {
   const usage = `${importStatement(doc.imports, "glowyx-ui")}\n\n${doc.usage}`;
 
   return (
-    <article className="flex flex-col gap-12">
+    <div className="flex flex-col gap-14">
       <div className="flex max-w-3xl flex-col gap-8">
         <PageHeader title={doc.title}>{doc.description}</PageHeader>
         {first ? <Preview exampleKey={first} label={`${doc.title} example`} /> : null}
@@ -90,6 +90,6 @@ export default async function ComponentPage({ params }: { params: Params }) {
           <P>{doc.motion}</P>
         </Section>
       ) : null}
-    </article>
+    </div>
   );
 }

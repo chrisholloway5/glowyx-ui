@@ -5,6 +5,11 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
+@theme {
+  /* Code reads best a step between text-xs and text-sm. */
+  --text-code: 0.8125rem;
+}
+
 :root {
   color-scheme: light;
 }

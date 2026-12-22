@@ -120,10 +120,7 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { component: "Button", rows: buttonProps, inherits: everyPropOf("button", "Base UI Button") },
     ],
-    keyboard: [
-      { keys: "Enter", action: "Activates the button." },
-      { keys: "Space", action: "Activates the button." },
-    ],
+    keyboard: [{ keys: "Enter or Space", action: "Activates the button." }],
     accessibility:
       'Renders a native button with type="button". While loading it stays focusable and sets aria-busy. To style a link like a button, put buttonVariants() on the link instead of rendering a Button as one.',
     motion: "The loading spinner stops turning when reduced motion is on.",
@@ -136,13 +133,15 @@ export const componentDocs: ComponentDoc[] = [
     registryName: "input",
     imports: ["Input"],
     usage:
-      'export function EmailField() {\n  return (\n    <label className="grid gap-1.5 text-sm">\n      Email\n      <Input type="email" autoComplete="email" />\n    </label>\n  );\n}',
+      'export function EmailField() {\n  return (\n    <label className="grid gap-1.5 font-medium text-sm">\n      Email\n      <Input type="email" autoComplete="email" />\n    </label>\n  );\n}',
     examples: ["input-basic", "input-invalid"],
     props: [
       { component: "Input", rows: inputProps, inherits: everyPropOf("input", "Base UI Input") },
     ],
     accessibility:
       "Give every input a visible label. When the value is wrong, set aria-invalid and point aria-describedby at the message, so screen readers read the problem too.",
+    motion:
+      "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
   },
   {
     slug: "card",

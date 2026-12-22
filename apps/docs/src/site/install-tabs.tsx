@@ -4,7 +4,7 @@ import Link from "next/link";
 import { importStatement } from "../content/snippets";
 import type { ComponentDoc } from "../content/types";
 import { CodeBlock } from "./code-block";
-import { P } from "./prose";
+import { InlineCode, P } from "./prose";
 import { Tabs } from "./tabs";
 
 export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
@@ -100,8 +100,7 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
               <P>
                 The CLI copies the source into your project, along with anything it builds on, and
                 installs its packages. Import it from where the CLI put it, such as{" "}
-                <code className="font-mono text-[0.875em]">@/components/ui/{doc.registryName}</code>
-                .
+                <InlineCode>@/components/ui/{doc.registryName}</InlineCode>.
               </P>
             </div>
           ),
@@ -109,10 +108,11 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
         {
           title: "Manual",
           content: (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
+              <ThemeNote />
               <P>
                 Install the packages, then copy each file into your project. The imports assume
-                shadcn&apos;s default <code className="font-mono text-[0.875em]">@/</code> aliases.
+                shadcn&apos;s default <InlineCode>@/</InlineCode> aliases.
               </P>
               <CodeBlock lang="bash" code={`npm install ${packages.join(" ")}`} />
               {files.map(([path, content]) => (

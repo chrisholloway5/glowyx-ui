@@ -55,8 +55,20 @@ describe("componentDocs", () => {
 });
 
 describe("nav", () => {
-  it("lists every component page once, after Getting started", () => {
-    expect(nav[0]?.title).toBe("Getting started");
+  it("lists the guides first, each named like its page", () => {
+    expect(nav[0]).toEqual({
+      title: "Guides",
+      items: [{ title: "Getting started", href: "/docs/getting-started/" }],
+    });
+  });
+
+  it("lists every component page once, named like its page", () => {
+    for (const doc of componentDocs) {
+      const items = nav.flatMap((group) => group.items);
+      expect(items.filter((item) => item.href === `/docs/components/${doc.slug}/`)).toEqual([
+        { title: doc.title, href: `/docs/components/${doc.slug}/` },
+      ]);
+    }
     const hrefs = nav.slice(1).flatMap((group) => group.items.map((item) => item.href));
     expect(hrefs.sort()).toEqual(
       componentDocs.map((doc) => `/docs/components/${doc.slug}/`).sort(),
@@ -65,7 +77,7 @@ describe("nav", () => {
 
   it("groups components under the spec's category names, in the spec's order", () => {
     expect(nav.map((group) => group.title)).toEqual([
-      "Getting started",
+      "Guides",
       "Forms and inputs",
       "Data display",
       "Overlays and feedback",

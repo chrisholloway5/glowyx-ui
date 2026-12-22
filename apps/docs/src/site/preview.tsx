@@ -16,7 +16,7 @@ export function Preview({ exampleKey, label }: { exampleKey: string; label: stri
         {
           title: "Preview",
           content: (
-            <div className="flex min-h-52 items-center justify-center rounded-xl border border-border bg-background p-6 sm:p-10">
+            <div className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10">
               <Example />
             </div>
           ),

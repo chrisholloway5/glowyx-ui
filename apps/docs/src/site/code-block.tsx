@@ -35,13 +35,13 @@ export async function CodeBlock({ code, lang, title }: CodeBlockProps) {
   return (
     <figure className="flex min-w-0 flex-col gap-2" style={codeColorVars}>
       {title ? (
-        <figcaption className="font-medium font-mono text-[0.8125rem] text-muted-foreground">
+        <figcaption className="font-medium font-mono text-code text-muted-foreground">
           {title}
         </figcaption>
       ) : null}
       <div className="relative">
         <div
-          className="font-mono text-[0.8125rem] leading-relaxed [&_pre:focus-visible]:ring-[3px] [&_pre:focus-visible]:ring-ring/50 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:py-3 [&_pre]:pr-14 [&_pre]:pl-4 [&_pre]:outline-hidden"
+          className="font-mono text-code leading-relaxed [&_pre:focus-visible]:ring-[3px] [&_pre:focus-visible]:ring-ring/50 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:py-3 [&_pre]:pr-14 [&_pre]:pl-4 [&_pre]:outline-hidden"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: shiki escapes the code; the source is this repo's own files
           dangerouslySetInnerHTML={{ __html: html }}
         />

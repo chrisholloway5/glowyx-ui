@@ -5,7 +5,7 @@ const scroller =
   "overflow-x-auto rounded-lg border border-border outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50";
 const headCell = "border-border border-b px-4 py-2.5 font-medium text-muted-foreground";
 const cell = "border-border border-t px-4 py-3 align-top";
-const code = "font-mono text-[0.8125rem]";
+const code = "font-mono text-code";
 
 /** A component's props, with the type and default of each, captioned "<component> props". */
 export function PropsTable({ table }: { table: PropsTableDoc }) {

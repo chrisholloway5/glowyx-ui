@@ -6,11 +6,11 @@ export interface NavGroup {
   items: { title: string; href: string }[];
 }
 
-/** The docs sidebar: "Getting started", then each category that has pages, in the spec's order. */
+/** The docs sidebar: the guides, then each category that has pages, in the spec's order. Items read like their page titles. */
 export const nav: NavGroup[] = [
   {
-    title: "Getting started",
-    items: [{ title: "Installation", href: "/docs/getting-started/" }],
+    title: "Guides",
+    items: [{ title: "Getting started", href: "/docs/getting-started/" }],
   },
   ...(Object.keys(categoryTitles) as Category[]).flatMap((category) => {
     const docs = componentDocs.filter((doc) => doc.category === category);

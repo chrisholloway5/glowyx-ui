@@ -1,6 +1,8 @@
 import { Aurora, buttonVariants, GradientText } from "glowyx-ui";
 import Link from "next/link";
 import { CodeBlock } from "../site/code-block";
+import { REGISTRY_URL } from "../site/install-tabs";
+import { SubHeading } from "../site/prose";
 
 export default function Home() {
   return (
@@ -8,7 +10,7 @@ export default function Home() {
       <section className="relative isolate overflow-hidden border-border border-b">
         <Aurora />
         <div className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-36">
-          <h1 className="max-w-4xl font-extrabold font-stretch-expanded text-5xl leading-[0.95] tracking-tight sm:text-7xl">
+          <h1 className="max-w-4xl font-extrabold font-stretch-expanded text-5xl leading-none tracking-tight sm:text-7xl">
             Build something <GradientText>brilliant</GradientText>
           </h1>
           <p className="max-w-2xl text-foreground text-lg sm:text-xl">
@@ -38,21 +40,18 @@ export default function Home() {
         </h2>
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="font-semibold text-lg">Install the package</h3>
+            <SubHeading>Install the package</SubHeading>
             <p className="text-muted-foreground">
               Import every component from one place and update them all with npm.
             </p>
             <CodeBlock lang="bash" code="npm install glowyx-ui" />
           </div>
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="font-semibold text-lg">Copy the source</h3>
+            <SubHeading>Copy the source</SubHeading>
             <p className="text-muted-foreground">
               Own every line. The shadcn CLI copies a component into your project, ready to edit.
             </p>
-            <CodeBlock
-              lang="bash"
-              code="npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json"
-            />
+            <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY_URL}/button.json`} />
           </div>
         </div>
       </section>

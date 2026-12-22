@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "cn";
+import { Button } from "glowyx-ui";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,12 +19,12 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
 
   return (
     <nav aria-label="Docs" className="text-sm">
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-10 w-full items-center justify-between rounded-md px-3 font-medium outline-hidden hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 md:hidden"
+        className="w-full justify-between px-3 md:hidden"
       >
         Browse docs
         <ChevronDown
@@ -33,7 +34,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
             open && "rotate-180",
           )}
         />
-      </button>
+      </Button>
       <div
         id={listId}
         className={cn("flex-col gap-6 pt-4 md:flex md:pt-0", open ? "flex" : "hidden")}

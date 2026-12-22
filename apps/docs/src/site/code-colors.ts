@@ -5,7 +5,8 @@ const coral = "color-mix(in oklab, var(--glow-2) 60%, var(--foreground))";
 /**
  * Colours for highlighted code, built from the theme tokens so they follow light and dark mode.
  * Keywords take the primary colour, values take a coral deepened toward the text colour, and
- * comments and punctuation recede. Each keeps 4.5:1 on `background` (code-colors.test.ts).
+ * comments and punctuation recede. Each keeps 4.5:1 on the code block's own background, the
+ * `background` entry here (code-colors.test.ts).
  */
 export const codeColors = {
   background: "var(--muted)",
