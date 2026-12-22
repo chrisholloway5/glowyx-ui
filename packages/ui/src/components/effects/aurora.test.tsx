@@ -37,6 +37,15 @@ describe("Aurora", () => {
     });
   });
 
+  // Its root is aria-hidden, so content inside it would vanish for screen readers too.
+  it("takes no children and keeps its layers if given some", () => {
+    // @ts-expect-error Aurora sits beside the content it lights, never around it.
+    render(<Aurora data-testid="a">Hello</Aurora>);
+    const a = screen.getByTestId("a");
+    expect(layers(a)).toHaveLength(3);
+    expect(a).not.toHaveTextContent("Hello");
+  });
+
   it("uses custom colours", () => {
     render(<Aurora data-testid="a" colors={["red", "green", "blue"]} />);
     const colours = layers(screen.getByTestId("a")).map((l) =>

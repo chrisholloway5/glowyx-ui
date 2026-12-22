@@ -39,7 +39,9 @@ export interface AuroraOwnProps {
   blur?: number;
 }
 
-export type AuroraProps = Omit<useRender.ComponentProps<"div">, "ref"> & AuroraOwnProps;
+/** No children: Aurora sits beside the content it lights, and its root is hidden from assistive tech. */
+export type AuroraProps = Omit<useRender.ComponentProps<"div">, "ref" | "children"> &
+  AuroraOwnProps;
 
 function seconds(value: number): string {
   return `${Number(value.toFixed(2))}s`;
@@ -91,6 +93,7 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
     defaultTagName: "div",
     render,
     ref: [forwardedRef, ref],
-    props: mergeProps<"div">(own, props),
+    // Own props last, so Aurora stays decorative and stray children cannot replace its layers.
+    props: mergeProps<"div">(props, own),
   });
 });
