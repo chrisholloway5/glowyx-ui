@@ -12,6 +12,7 @@ import type {
   LabelProps,
   RadioGroupItemProps,
   RadioGroupProps,
+  SwitchProps,
   TextareaOwnProps,
   TextareaProps,
 } from "glowyx-ui";
@@ -217,6 +218,31 @@ const radioGroupItemProps = {
     description: "Stops this option from being checked.",
   },
 } satisfies Partial<PropDocs<RadioGroupItemProps>>;
+
+const switchProps = {
+  checked: {
+    type: "boolean",
+    description: "Whether the switch is on. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the switch starts on, when you do not control it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called with the new state when the switch is turned on or off.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form. On submits as on.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops the switch from being turned on or off.",
+  },
+} satisfies Partial<PropDocs<SwitchProps>>;
 
 const cardProps = {
   render: renderRow,
@@ -430,6 +456,28 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Name the group with a Fieldset's FieldsetLegend, and each option with an enclosing FieldLabel or Label.",
     motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "switch",
+    title: "Switch",
+    description: "An on/off control for settings that take effect at once.",
+    category: "forms",
+    registryName: "switch",
+    imports: ["Label", "Switch"],
+    usage:
+      'export function AirplaneMode() {\n  return (\n    <Label>\n      <Switch name="airplane" /> Airplane mode\n    </Label>\n  );\n}',
+    examples: ["switch-basic", "switch-description"],
+    props: [
+      {
+        component: "Switch",
+        rows: switchProps,
+        inherits: everyPropOf("switch", "Base UI Switch"),
+      },
+    ],
+    keyboard: [{ keys: "Space", action: "Turns it on or off." }],
+    accessibility:
+      "A switch changes a setting at once. For a choice saved with a form's submit button, use a Checkbox.",
+    motion: "The thumb slides over 150 ms; with reduced motion it jumps.",
   },
   {
     slug: "card",
