@@ -2,6 +2,8 @@ import type {
   AuroraOwnProps,
   ButtonOwnProps,
   CardPartProps,
+  CheckboxGroupProps,
+  CheckboxProps,
   DialogContentProps,
   FieldErrorProps,
   FieldProps,
@@ -123,6 +125,60 @@ const fieldErrorProps = {
       "Without match, the error shows whenever its Field is invalid, whether from the invalid prop or a failed constraint. Give match a constraint name to show it for that failure only.",
   },
 } satisfies Partial<PropDocs<FieldErrorProps>>;
+
+const checkboxProps = {
+  checked: {
+    type: "boolean",
+    description: "Whether the box is checked. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the box starts checked, when you do not control it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called when the user checks or unchecks the box.",
+  },
+  indeterminate: {
+    type: "boolean",
+    default: "false",
+    description: "Shows a dash and is read as mixed. Use it for a box that stands for several.",
+  },
+  parent: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Inside a CheckboxGroup with allValues: checks every option, and is mixed while only some are.",
+  },
+  name: {
+    type: "string",
+    description: "The name its value is submitted under in a form.",
+  },
+  value: {
+    type: "string",
+    description: "Its value in a CheckboxGroup, and the value submitted when checked.",
+  },
+} satisfies Partial<PropDocs<CheckboxProps>>;
+
+const checkboxGroupProps = {
+  value: {
+    type: "string[]",
+    description: "The values of the checked boxes. Use with onValueChange to control the group.",
+  },
+  defaultValue: {
+    type: "string[]",
+    description: "The values checked at the start, when you do not control the group.",
+  },
+  onValueChange: {
+    type: "(value: string[], details) => void",
+    description: "Called when the checked boxes change.",
+  },
+  allValues: {
+    type: "string[]",
+    description: "Every value in the group. A box with parent uses it to check them all.",
+  },
+} satisfies Partial<PropDocs<CheckboxGroupProps>>;
 
 const cardProps = {
   render: renderRow,
@@ -269,6 +325,34 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "FieldLabel names the control. FieldDescription and FieldError are read after its name. FieldError shows when the field is invalid: set invalid from your own checks, or let a constraint such as required decide.",
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    description:
+      "A checkbox with an indeterminate state, and a group a parent checkbox can check all at once.",
+    category: "forms",
+    registryName: "checkbox",
+    imports: ["Checkbox", "Label"],
+    usage:
+      'export function EmailOptIn() {\n  return (\n    <Label>\n      <Checkbox name="updates" /> Email me about new components\n    </Label>\n  );\n}',
+    examples: ["checkbox-basic", "checkbox-group", "checkbox-description"],
+    props: [
+      {
+        component: "Checkbox",
+        rows: checkboxProps,
+        inherits: everyPropOf("checkbox", "Base UI Checkbox"),
+      },
+      {
+        component: "CheckboxGroup",
+        rows: checkboxGroupProps,
+        inherits: everyPropOf("checkbox-group", "Base UI Checkbox Group"),
+      },
+    ],
+    keyboard: [{ keys: "Space", action: "Checks or unchecks the box." }],
+    accessibility:
+      "Name it with an enclosing Label or FieldLabel. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
     slug: "card",
