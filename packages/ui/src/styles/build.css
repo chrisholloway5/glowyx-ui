@@ -1,0 +1,12 @@
+/*
+ * Prebuilt route (`glowyx-ui/styles.css`) for apps without Tailwind:
+ * the theme and every utility the components use. No preflight, so the
+ * host page's own base styles are left alone.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./theme.css";
+
+@source "../components";
