@@ -48,6 +48,71 @@ for (const file of scripts) {
   }
 }
 
+// Prebuilt route: the utilities and both modes' tokens, without Tailwind's
+// preflight reset (its `*,:after,:before` rule), so the host page keeps its base styles.
+const styles = existsSync(join(dist, "styles.css"))
+  ? readFileSync(join(dist, "styles.css"), "utf8")
+  : "";
+if (styles) {
+  if (!styles.includes(".bg-primary{")) problems.push("dist/styles.css lacks .bg-primary");
+  if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
+  if (/\*\s*,\s*:?:after\s*,\s*:?:before/.test(styles)) {
+    problems.push("dist/styles.css contains Tailwind's preflight reset");
+  }
+}
+
+/**
+ * Tailwind route: compile `@import "tailwindcss"; @import "<dist>/theme.css";` as a
+ * Tailwind v4 app would. `source(none)` turns off scanning the app itself, so any
+ * component class in the output was found through theme.css's own `@source`.
+ */
+async function compileTailwindRoute(): Promise<string> {
+  const { compile } = await import("@tailwindcss/node");
+  const { Scanner } = await import("@tailwindcss/oxide");
+  const theme = join(dist, "theme.css").split(sep).join("/");
+  const input = `@import "tailwindcss" source(none);\n@import "${theme}";\n`;
+  const compiler = await compile(input, { base: join(dist, ".."), onDependency: () => {} });
+  const scanner = new Scanner({ sources: compiler.sources });
+  return compiler.build(scanner.scan());
+}
+
+if (existsSync(join(dist, "theme.css"))) {
+  const routed = await compileTailwindRoute();
+  if (!routed.includes(".bg-primary")) {
+    problems.push("theme.css route: Tailwind did not generate .bg-primary from dist");
+  }
+}
+
+// Public API: everything the docs' props tables and users import.
+const declared = new Set<string>();
+const indexTypes = existsSync(join(dist, "index.d.ts"))
+  ? readFileSync(join(dist, "index.d.ts"), "utf8")
+  : "";
+for (const [, names] of indexTypes.matchAll(/export\s*\{([^}]*)\}/g)) {
+  for (const name of (names ?? "").split(",")) declared.add(name.replace(/^\s*type\s+/, "").trim());
+}
+const api = [
+  "Button",
+  "buttonVariants",
+  "Input",
+  "Card",
+  "Dialog",
+  "DialogContent",
+  "GradientText",
+  "Aurora",
+  "useReducedMotion",
+  "useInView",
+  "usePageVisible",
+  "ButtonProps",
+  "ButtonOwnProps",
+  "InputProps",
+  "GradientTextOwnProps",
+  "AuroraOwnProps",
+];
+for (const name of api) {
+  if (indexTypes && !declared.has(name)) problems.push(`dist/index.d.ts does not export ${name}`);
+}
+
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   process.exit(1);
