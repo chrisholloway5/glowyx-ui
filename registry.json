@@ -205,6 +205,18 @@
           "type": "registry:hook"
         }
       ]
+    },
+    {
+      "name": "popup-styles",
+      "type": "registry:lib",
+      "title": "Popup styles",
+      "description": "Shared classes for the Select and Combobox popups.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }
