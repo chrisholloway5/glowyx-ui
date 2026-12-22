@@ -13,6 +13,7 @@ import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
 import { Textarea } from "@/ui/textarea";
 import "./index.css";
 
@@ -49,6 +50,14 @@ function App() {
             <Checkbox aria-label="All toppings" parent />
             <Checkbox aria-label="Ham" value="ham" />
           </CheckboxGroup>
+          <RadioGroup aria-label="Plan" defaultValue="pro">
+            <Label>
+              <RadioGroupItem value="starter" /> Starter
+            </Label>
+            <Label>
+              <RadioGroupItem value="pro" /> Pro
+            </Label>
+          </RadioGroup>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

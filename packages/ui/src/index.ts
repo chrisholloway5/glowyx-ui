@@ -52,6 +52,12 @@ export {
 export { Input, type InputProps } from "./components/ui/input.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+} from "./components/ui/radio-group.js";
+export {
   Textarea,
   type TextareaOwnProps,
   type TextareaProps,
