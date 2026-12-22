@@ -139,6 +139,22 @@ for (const [condition, host] of [
       expect(toggle.height).toBe(24);
     });
 
+    test("a slider's thumb is a 20px circle on a 6px track", async ({ page }) => {
+      await open(page, host);
+      const size = (slot: string) =>
+        page
+          .getByTestId("slider")
+          .locator(`[data-slot=${slot}]`)
+          .evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            return { width: box.width, height: box.height };
+          });
+      const thumb = await size("slider-thumb");
+      expect(thumb.width).toBe(20);
+      expect(thumb.height).toBe(20);
+      expect((await size("slider-track")).height).toBe(6);
+    });
+
     test("titles and descriptions drawn as headings and paragraphs have no margins", async ({
       page,
     }) => {

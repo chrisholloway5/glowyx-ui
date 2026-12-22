@@ -21,6 +21,7 @@ import {
   Label,
   RadioGroup,
   RadioGroupItem,
+  Slider,
   Switch,
   Textarea,
 } from "glowyx-ui";
@@ -64,6 +65,9 @@ function App() {
       <RadioGroup aria-label="Plan" defaultValue="pro">
         <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
       </RadioGroup>
+      <div style={{ width: 300 }}>
+        <Slider data-testid="slider" defaultValue={50} thumbLabels={["Volume"]} />
+      </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
       <Label data-testid="label-disabled">
         <input type="checkbox" disabled /> Subscribe
