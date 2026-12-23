@@ -68,6 +68,9 @@ function App() {
       <Kbd data-testid="hidden-key" className="hidden">
         K
       </Kbd>
+      <Kbd data-testid="flex-key" className="flex h-8" style={{ width: 48 }}>
+        K
+      </Kbd>
       <Kbd data-testid="symbol">⌘R</Kbd>
       <Kbd data-testid="icon-key">
         {icon}

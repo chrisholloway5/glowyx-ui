@@ -182,9 +182,9 @@ test.describe("in normal colours", () => {
     expect(await corner(), "at no radius").toBe("0px");
   });
 
-  test("a key's text is centred, also in a taller key", async ({ page }) => {
+  test("a key's text is centred, also in a taller key and in one made flex", async ({ page }) => {
     await open(page);
-    for (const id of ["key", "tall-key"]) {
+    for (const id of ["key", "tall-key", "flex-key"]) {
       const off = await page.getByTestId(id).evaluate((el) => {
         const range = document.createRange();
         range.selectNodeContents(el);
