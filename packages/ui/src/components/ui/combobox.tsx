@@ -38,8 +38,19 @@ const iconButtonClasses = [
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
 
-/** Holds the value and the open state. Pass `items` to filter them as the user types. */
-export const Combobox = BaseCombobox.Root;
+function ComboboxRoot({
+  autoHighlight = true,
+  ...props
+}: BaseCombobox.Root.Props<unknown, boolean | undefined>) {
+  return <BaseCombobox.Root autoHighlight={autoHighlight} {...props} />;
+}
+
+/**
+ * Holds the value and the open state. Pass `items` to filter them as the user types. The first match
+ * is highlighted, so Enter takes it: `autoHighlight={false}` stops that.
+ */
+// The cast keeps Base UI's type parameters, which a component of our own would lose.
+export const Combobox = ComboboxRoot as typeof BaseCombobox.Root;
 export type ComboboxProps<Value = unknown> = BaseCombobox.Root.Props<Value>;
 
 export interface ComboboxInputProps extends BaseCombobox.Input.Props {

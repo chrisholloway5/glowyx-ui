@@ -41,14 +41,102 @@ function Demo(props: Partial<ComboboxProps<string>>) {
   );
 }
 
+/** A form that notes what each submit would send. */
+function Order({
+  onSend,
+  ...props
+}: Partial<ComboboxProps<string>> & { onSend: (fruit: unknown) => void }) {
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSend(new FormData(event.currentTarget).get("fruit"));
+      }}
+    >
+      <Demo name="fruit" {...props} />
+      <button type="submit">Order</button>
+    </form>
+  );
+}
+
 describe("Combobox", () => {
-  it("filters the options as the user types and chooses one with Enter", async () => {
+  it("filters the options as the user types, and the arrow keys go on from the first match", async () => {
     render(<Demo />);
     const input = screen.getByRole("combobox", { name: "Fruit" });
     await userEvent.type(input, "ap");
     expect(await screen.findAllByRole("option")).toHaveLength(2);
     await userEvent.keyboard("{ArrowDown}{Enter}");
-    expect(input).toHaveValue("Apple");
+    expect(input).toHaveValue("Apricot");
+  });
+
+  it("highlights the first match while the user types, and Enter takes it without submitting", async () => {
+    const onSend = vi.fn();
+    render(<Order onSend={onSend} />);
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.type(input, "ban");
+    expect(await screen.findByRole("option", { name: "Banana" })).toHaveAttribute(
+      "data-highlighted",
+    );
+    await userEvent.keyboard("{Enter}");
+    expect(input).toHaveValue("Banana");
+    expect(onSend).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Enter}");
+    expect(onSend).toHaveBeenCalledWith("Banana");
+  });
+
+  it("submits no value on Enter when nothing matches the text", async () => {
+    const onSend = vi.fn();
+    render(<Order onSend={onSend} />);
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.type(input, "kiwi");
+    await screen.findByText("No fruit found.");
+    await userEvent.keyboard("{Enter}");
+    expect(onSend).toHaveBeenCalledWith("");
+    await waitFor(() => expect(input).toHaveValue(""));
+  });
+
+  it("clears text that wasn't chosen when Tab leaves the field", async () => {
+    render(<Order onSend={vi.fn()} />);
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.type(input, "Banana");
+    await screen.findByRole("option", { name: "Banana" });
+    await userEvent.tab();
+    await waitFor(() => expect(input).toHaveValue(""));
+  });
+
+  it("goes back to the earlier choice when the text changed and nothing was chosen", async () => {
+    const onSend = vi.fn();
+    render(<Order onSend={onSend} defaultValue="Apple" />);
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.type(input, "x");
+    await screen.findByText("No fruit found.");
+    await userEvent.tab();
+    await waitFor(() => expect(input).toHaveValue("Apple"));
+    await userEvent.type(input, "x");
+    await screen.findByText("No fruit found.");
+    await userEvent.keyboard("{Enter}");
+    expect(onSend).toHaveBeenCalledWith("Apple");
+    await waitFor(() => expect(input).toHaveValue("Apple"));
+  });
+
+  it("highlights nothing by itself with autoHighlight={false}", async () => {
+    render(<Demo autoHighlight={false} />);
+    await userEvent.type(screen.getByRole("combobox", { name: "Fruit" }), "ban");
+    expect(await screen.findByRole("option", { name: "Banana" })).not.toHaveAttribute(
+      "data-highlighted",
+    );
+  });
+
+  it("closes the list with Escape, and clears the choice when Escape is pressed again", async () => {
+    render(<Demo defaultValue="Banana" />);
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.click(input);
+    await screen.findByRole("listbox");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(input).toHaveValue("Banana");
+    await userEvent.keyboard("{Escape}");
+    expect(input).toHaveValue("");
   });
 
   it("says so when nothing matches", async () => {

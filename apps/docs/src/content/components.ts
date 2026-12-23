@@ -932,6 +932,12 @@ const comboboxProps = {
     type: "(value: Value, details) => void",
     description: "Called with the new value when the user chooses an option.",
   },
+  autoHighlight: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Highlights the first match while the user types, so that Enter takes it. With false, Enter takes nothing until the arrow keys or the mouse have highlighted an option.",
+  },
   name: {
     type: "string",
     description: "The name the value is submitted under in a form.",
@@ -2243,8 +2249,16 @@ export const componentDocs: ComponentDoc[] = [
     keyboard: [
       { keys: "Typing", action: "Filters the options." },
       { keys: "Arrow Down or Arrow Up", action: "Opens the list and moves between options." },
-      { keys: "Enter", action: "Chooses the highlighted option." },
-      { keys: "Escape", action: "Closes the list." },
+      {
+        keys: "Enter",
+        action:
+          "Chooses the highlighted option: while typing, the first match. If nothing matches, the text is cleared and the form is submitted with an empty value, or with the earlier choice.",
+      },
+      {
+        keys: "Tab",
+        action: "Leaves the field. Text that wasn't chosen from the list is cleared.",
+      },
+      { keys: "Escape", action: "Closes the list. Pressed again, clears the choice." },
     ],
     accessibility:
       "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches.",
