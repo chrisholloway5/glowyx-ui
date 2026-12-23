@@ -5,6 +5,15 @@ import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/ui/alert-dialog";
 import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
@@ -125,6 +134,16 @@ function App() {
               <DialogTitle>Hello</DialogTitle>
             </DialogContent>
           </Dialog>
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button />}>Delete</AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogTitle>Delete this?</AlertDialogTitle>
+              <AlertDialogDescription>It can't be undone.</AlertDialogDescription>
+              <AlertDialogFooter>
+                <AlertDialogClose render={<Button />}>Cancel</AlertDialogClose>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>
