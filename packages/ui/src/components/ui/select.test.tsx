@@ -299,6 +299,46 @@ describe("Select", () => {
     expect(inputRef.current).toHaveValue("apple");
   });
 
+  it("shows, marks and submits objects, by the caller's functions or by their value and label", async () => {
+    const people = [
+      { id: 1, name: "Ada" },
+      { id: 2, name: "Grace" },
+    ];
+    render(
+      <Form>
+        <Select<{ id: number; name: string }>
+          name="fruit"
+          defaultValue={{ id: 2, name: "Grace" }}
+          itemToStringLabel={(person) => person.name}
+          itemToStringValue={(person) => String(person.id)}
+          isItemEqualToValue={(person, value) => person.id === value.id}
+        >
+          <SelectTrigger aria-label="Person">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {people.map((person) => (
+              <SelectItem key={person.id} value={person}>
+                {person.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select name="fruit" defaultValue={fruits[1]}>
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue />
+          </SelectTrigger>
+        </Select>
+      </Form>,
+    );
+    const person = screen.getByRole("combobox", { name: "Person" });
+    expect(person).toHaveTextContent(/^Grace$/);
+    expect(fruitTrigger()).toHaveTextContent(/^Pear$/);
+    expect(submitted()).toEqual(["2", "pear"]);
+    await userEvent.click(person);
+    expect(await screen.findByRole("option", { selected: true })).toHaveTextContent("Grace");
+  });
+
   it("is named and described inside a Field", () => {
     render(
       <Field>

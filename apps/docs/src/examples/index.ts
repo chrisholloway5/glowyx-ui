@@ -65,6 +65,8 @@ import ScrollAreaBasic from "./scroll-area-basic";
 import ScrollAreaHorizontal from "./scroll-area-horizontal";
 import SelectBasic from "./select-basic";
 import SelectGroups from "./select-groups";
+import SelectMultiple from "./select-multiple";
+import SelectObjects from "./select-objects";
 import SeparatorBasic from "./separator-basic";
 import SkeletonBasic from "./skeleton-basic";
 import SliderBasic from "./slider-basic";
@@ -161,6 +163,8 @@ export const examples: Record<string, ComponentType> = {
   "scroll-area-horizontal": ScrollAreaHorizontal,
   "select-basic": SelectBasic,
   "select-groups": SelectGroups,
+  "select-multiple": SelectMultiple,
+  "select-objects": SelectObjects,
   "separator-basic": SeparatorBasic,
   "skeleton-basic": SkeletonBasic,
   "slider-basic": SliderBasic,

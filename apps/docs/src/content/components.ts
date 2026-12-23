@@ -752,8 +752,30 @@ const selectProps = {
       "The starting value, when you do not control it. The Select goes back to it when its form resets.",
   },
   onValueChange: {
-    type: "(value: Value, details) => void",
+    type: "(value: Value | null, details) => void",
     description: "Called with the new value when the user chooses an option.",
+  },
+  multiple: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Lets the user choose several options. value, defaultValue and onValueChange then hold an array, the trigger lists the chosen labels, and each value is submitted under name.",
+  },
+  itemToStringLabel: {
+    type: "(value: Value) => string",
+    description:
+      "The text the trigger shows for a value that is an object. Without it the trigger shows JSON, unless the object is { value, label }: then it shows the label.",
+  },
+  itemToStringValue: {
+    type: "(value: Value) => string",
+    description:
+      "What a form submits for a value that is an object. Without it the form submits JSON, unless the object is { value, label }: then it submits the value.",
+  },
+  isItemEqualToValue: {
+    type: "(item: Value, value: Value) => boolean",
+    default: "Object.is",
+    description:
+      "Tells whether an option is the chosen one. Pass it when value or defaultValue is an object that equals an option but is not the same object, as after a second request to an API.",
   },
   name: {
     type: "string",
@@ -782,7 +804,11 @@ const selectContentProps = {
     description:
       "Lines the chosen option up with the trigger when opened with a mouse. Set false to open the list below the trigger.",
   },
-  side: sideRow("the list", "the trigger"),
+  side: {
+    ...sideRow("the list", "the trigger"),
+    description:
+      "Which side of the trigger the list opens on. Used when alignItemWithTrigger is false, or when the list can't line up with the trigger. A list opened by touch always uses it.",
+  },
   sideOffset: sideOffsetRow("the list", "the trigger"),
   collisionPadding: collisionPaddingRow("the list"),
   container: containerRow("the list"),
@@ -2154,7 +2180,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     usage:
       'const fruits = [\n  { value: "apple", label: "Apple" },\n  { value: "pear", label: "Pear" },\n];\n\nexport function FruitSelect() {\n  return (\n    <Select items={fruits}>\n      <SelectFieldLabel>Fruit</SelectFieldLabel>\n      <SelectTrigger>\n        <SelectValue placeholder="Pick a fruit" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit.value} value={fruit.value}>\n            {fruit.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}',
-    examples: ["select-basic", "select-groups"],
+    examples: ["select-basic", "select-groups", "select-multiple", "select-objects"],
     props: [
       {
         component: "Select",

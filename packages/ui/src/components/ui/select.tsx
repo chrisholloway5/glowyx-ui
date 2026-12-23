@@ -112,6 +112,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
 
 export type SelectValueProps = BaseSelect.Value.Props;
 
+/** The chosen option's label, or `placeholder` while nothing is chosen. Goes inside SelectTrigger. */
 export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(function SelectValue(
   { className, ...props },
   ref,
@@ -130,7 +131,6 @@ export interface SelectContentProps
   extends BaseSelect.Popup.Props,
     Pick<
       BaseSelect.Positioner.Props,
-      | "side"
       | "sideOffset"
       | "align"
       | "alignOffset"
@@ -138,8 +138,16 @@ export interface SelectContentProps
       | "collisionPadding"
       | "anchor"
     >,
-    Pick<BaseSelect.Portal.Props, "container"> {}
+    Pick<BaseSelect.Portal.Props, "container"> {
+  /**
+   * Which side of the trigger the list opens on. Used when `alignItemWithTrigger` is `false`, or
+   * when the list can't line up with the trigger. A list opened by touch always uses it. Default
+   * `"bottom"`.
+   */
+  side?: BaseSelect.Positioner.Props["side"] | undefined;
+}
 
+/** The list that opens. Opened with a mouse, it lines the chosen option up with the trigger. */
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
   {
     className,
@@ -241,6 +249,7 @@ export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(
 
 export type SelectGroupLabelProps = BaseSelect.GroupLabel.Props;
 
+/** Names a group of options. Must sit inside a SelectGroup. The field's own label is SelectFieldLabel. */
 export const SelectGroupLabel = forwardRef<HTMLDivElement, SelectGroupLabelProps>(
   function SelectGroupLabel({ className, ...props }, ref) {
     return (
