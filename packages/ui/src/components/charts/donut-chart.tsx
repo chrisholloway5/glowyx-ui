@@ -2,7 +2,6 @@
 
 import { cn } from "cn";
 import {
-  type CSSProperties,
   type ForwardedRef,
   forwardRef,
   type ReactNode,
@@ -15,6 +14,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   type ChartSeries,
   chartColors,
+  colorOf,
   type NumericKey,
   readValue,
   ringDashes,
@@ -122,8 +122,6 @@ function ringColors(
     return colors[(meetsFirst ? i + 1 : i) % colors.length] as string;
   });
 }
-
-const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
 
 /**
  * A name in the legend. A table column never gets narrower than its longest word, so below the

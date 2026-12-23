@@ -12,6 +12,7 @@ import type {
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   barFills,
+  colorOf,
   fitStride,
   indexAt,
   labelledIndices,
@@ -42,8 +43,6 @@ export interface ChartSeriesView {
   /** Already resolved: the series' own colour, or its default from the colour list. */
   color: string;
 }
-
-const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
 
 /** The series' line sample (lineDashes) or fill (barFills), aria-hidden. Its data-slot is "line-chart-swatch" or "bar-chart-swatch". */
 export function ChartSwatch({

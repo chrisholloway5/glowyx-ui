@@ -15,6 +15,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   barFills,
   type ChartSeries,
+  colorOf,
   type NumericKey,
   readValue,
   round,
@@ -111,7 +112,7 @@ function Bar({
         value === 0 && "border-0 forced-colors:border-0",
         className,
       )}
-      style={{ "--chart-color": series.color, ...style } as CSSProperties}
+      style={{ ...colorOf(series.color), ...style }}
     />
   );
 }

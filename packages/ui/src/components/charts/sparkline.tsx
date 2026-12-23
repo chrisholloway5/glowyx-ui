@@ -1,10 +1,11 @@
 "use client";
 
-import { type CSSProperties, forwardRef, useId } from "react";
+import { forwardRef, useId } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   areaPath,
   chartColors,
+  colorOf,
   linePath,
   readValue,
   round,
@@ -52,7 +53,7 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
   const joined = lines.filter((points) => points.length > 1);
   const line = joined.map((points) => linePath(points, "smooth")).join("");
   const glow = area ? joined.map((points) => areaPath(points, "smooth", 100)).join("") : "";
-  const colorStyle = { "--chart-color": color } as CSSProperties;
+  const colorStyle = colorOf(color);
   // A caller can also name it the way any element is named. Hidden, it would lose that name.
   const named = label || props["aria-label"] || props["aria-labelledby"];
 

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /** The keys of `T` whose values are numbers, `null` or `undefined`: what a series may read. */
 export type NumericKey<T> = {
   [K in keyof T]-?: T[K] extends number | null | undefined ? K : never;
@@ -294,6 +296,9 @@ export const chartColors = [
 export function seriesColor(color: string | undefined, index: number): string {
   return color ?? (chartColors[index % 5] as string);
 }
+
+/** The style that gives a mark its colour, which its classes read as --chart-color. */
+export const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
 
 /** stroke-dasharray by series: solid, "6 4", "2 3" (round caps), "12 4", "8 3 2 3". */
 export const lineDashes = ["", "6 4", "2 3", "12 4", "8 3 2 3"] as const;

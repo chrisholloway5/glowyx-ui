@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  type CSSProperties,
   type ForwardedRef,
   forwardRef,
   type ReactNode,
@@ -13,6 +12,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   areaPath,
   type ChartSeries,
+  colorOf,
   lineDashes,
   linePath,
   type NumericKey,
@@ -68,8 +68,6 @@ type ErasedProps = Omit<LineChartOwnProps<object>, "data" | "index" | "series"> 
     index: string;
     series: readonly LineChartSeries[];
   };
-
-const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
 
 function LineMarks({
   view,
