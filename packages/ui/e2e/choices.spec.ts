@@ -169,3 +169,164 @@ test("a checkbox stays square when the theme's corners are very round", async ({
   await open(page, { host: ":root { --radius: 2rem; }" });
   expect(await corner()).toBe(6);
 });
+
+/** A picture of one of the fixture's states, to compare with another. */
+const picture = async (page: Page, state: string) =>
+  (await page.getByTestId(state).screenshot()).toString("base64");
+
+/** The system colours that a page of this theme draws with, as computed styles give them. */
+const systemColours = (page: Page) =>
+  page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    const colour = (name: string) => {
+      probe.style.color = name;
+      return getComputedStyle(probe).color;
+    };
+    const names = ["Canvas", "CanvasText", "ButtonText", "GrayText", "Highlight", "HighlightText"];
+    const found = Object.fromEntries(names.map((name) => [name, colour(name)]));
+    probe.remove();
+    return found;
+  });
+
+/** What a control draws in: its fill, its border and what is inside it. */
+const drawn = (page: Page, state: string) =>
+  control(page, state).evaluate((el) => {
+    const {
+      backgroundColor: fill,
+      borderTopColor,
+      borderTopStyle,
+      borderTopWidth,
+    } = getComputedStyle(el);
+    const inside = el.querySelector("svg, [data-slot=radio-group-dot], [data-slot=switch-thumb]");
+    const mark = inside && getComputedStyle(inside);
+    return {
+      fill,
+      border: `${borderTopWidth} ${borderTopStyle} ${borderTopColor}`,
+      mark: inside?.localName === "svg" ? mark?.stroke : mark?.backgroundColor,
+      opacity: getComputedStyle(el).opacity,
+    };
+  });
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`in forced colours, ${colorScheme}`, () => {
+    test.use({
+      forcedColors: "active",
+      colorScheme,
+      reducedMotion: "reduce",
+      viewport: { width: 1000, height: 700 },
+    });
+
+    test("no two states of a control look the same", async ({ page }) => {
+      await open(page);
+      for (const mode of ["plain", "disabled", "invalid"]) {
+        for (const [a, b] of [
+          ["checkbox-off", "checkbox-on"],
+          ["checkbox-on", "checkbox-mixed"],
+          ["checkbox-off", "checkbox-mixed"],
+          ["radio-off", "radio-on"],
+          ["switch-off", "switch-on"],
+        ]) {
+          const pictures = [
+            await picture(page, `${a}-${mode}`),
+            await picture(page, `${b}-${mode}`),
+          ];
+          expect(pictures[0] === pictures[1], `${a} and ${b}, ${mode}`).toBe(false);
+        }
+      }
+      for (const kind of [
+        "checkbox-off",
+        "checkbox-on",
+        "checkbox-mixed",
+        "radio-off",
+        "radio-on",
+      ].concat("switch-off", "switch-on")) {
+        for (const mode of ["disabled", "invalid"]) {
+          const pictures = [
+            await picture(page, `${kind}-plain`),
+            await picture(page, `${kind}-${mode}`),
+          ];
+          expect(pictures[0] === pictures[1], `${kind}, ${mode}`).toBe(false);
+        }
+      }
+    });
+
+    test("a control draws in the system's colours, filled only when it is on", async ({ page }) => {
+      await open(page);
+      const c = await systemColours(page);
+      for (const kind of ["checkbox", "radio", "switch"]) {
+        const thumb = kind === "switch";
+        expect(await drawn(page, `${kind}-off-plain`), kind).toEqual({
+          fill: c.Canvas,
+          border: `1px solid ${c.CanvasText}`,
+          mark: thumb ? c.ButtonText : undefined,
+          opacity: "1",
+        });
+        expect(await drawn(page, `${kind}-on-plain`), kind).toEqual({
+          fill: c.Highlight,
+          border: `1px solid ${c.CanvasText}`,
+          mark: c.HighlightText,
+          opacity: "1",
+        });
+        expect(await drawn(page, `${kind}-off-disabled`), kind).toEqual({
+          fill: c.Canvas,
+          border: `1px solid ${c.GrayText}`,
+          mark: thumb ? c.GrayText : undefined,
+          opacity: "1",
+        });
+        expect(await drawn(page, `${kind}-on-disabled`), kind).toEqual({
+          fill: c.GrayText,
+          border: `1px solid ${c.GrayText}`,
+          mark: c.Canvas,
+          opacity: "1",
+        });
+        for (const state of ["off", "on"]) {
+          expect((await drawn(page, `${kind}-${state}-invalid`)).border, kind).toBe(
+            `2px dashed ${c.CanvasText}`,
+          );
+        }
+      }
+      expect(await drawn(page, "checkbox-mixed-plain")).toEqual(
+        await drawn(page, "checkbox-on-plain"),
+      );
+      expect(await drawn(page, "checkbox-mixed-disabled")).toEqual(
+        await drawn(page, "checkbox-on-disabled"),
+      );
+    });
+
+    test("a control that is on still shows the focus", async ({ page }) => {
+      await open(page);
+      const { Highlight, CanvasText } = await systemColours(page);
+      // Browsers differ in which of the two they outline with. The ring is a shadow: not drawn here.
+      for (const kind of ["checkbox-off", "checkbox-on", "radio-on", "switch-off", "switch-on"]) {
+        const target = control(page, `${kind}-plain`);
+        const before = await picture(page, `${kind}-plain`);
+        await page.keyboard.press("Shift");
+        await target.focus();
+        const outline = await target.evaluate((el) => {
+          const s = getComputedStyle(el);
+          return { width: s.outlineWidth, style: s.outlineStyle, colour: s.outlineColor };
+        });
+        expect(outline, kind).toMatchObject({ width: "2px", style: "solid" });
+        expect([Highlight, CanvasText], kind).toContain(outline.colour);
+        expect((await picture(page, `${kind}-plain`)) === before, kind).toBe(false);
+      }
+    });
+
+    test("a bordered switch keeps its size, and its thumb in the middle", async ({ page }) => {
+      await open(page);
+      for (const [state, offset] of [
+        ["switch-off-plain", 2],
+        ["switch-on-plain", 18],
+        ["switch-off-invalid", 2],
+        ["switch-on-invalid", 18],
+      ] as const) {
+        const box = await control(page, state).evaluate((track) => {
+          const outer = track.getBoundingClientRect();
+          const thumb = (track.firstElementChild as HTMLElement).getBoundingClientRect();
+          return [outer.width, outer.height, thumb.left - outer.left, thumb.top - outer.top];
+        });
+        expect(box, state).toEqual([40, 24, offset, 2]);
+      }
+    });
+  });
+}

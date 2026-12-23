@@ -12,6 +12,8 @@ const thumbClasses = [
   "pointer-events-none block size-5 rounded-[calc(var(--radius)*4)] bg-background shadow-xs",
   "transition-transform duration-150 motion-reduce:transition-none",
   "data-checked:translate-x-4 rtl:data-checked:-translate-x-4 data-checked:bg-primary-foreground",
+  "forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText]",
+  "forced-colors:data-disabled:bg-[GrayText] forced-colors:data-checked:data-disabled:bg-[Canvas]",
 ].join(" ");
 
 export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
@@ -36,6 +38,12 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // Forced colours keep only the system's: the track gets a border, which takes its room from
+          // the padding, the fill marks it as on, and dashes as invalid.
+          "forced-colors:border forced-colors:border-[CanvasText] forced-colors:p-px forced-colors:data-checked:bg-[Highlight]",
+          "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100 forced-colors:data-checked:data-disabled:bg-[GrayText]",
+          "forced-colors:aria-invalid:border-2 forced-colors:aria-invalid:border-dashed forced-colors:aria-invalid:p-0 forced-colors:aria-invalid:bg-clip-padding",
+          "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed forced-colors:data-invalid:p-0 forced-colors:data-invalid:bg-clip-padding",
         ],
         className,
       )}

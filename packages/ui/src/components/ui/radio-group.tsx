@@ -46,6 +46,13 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // Forced colours keep only the system's: the fill marks it as on, and dashes as invalid.
+          // The outline names its colour, or Firefox would draw it in the text's, unseen on the page.
+          "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",
+          "forced-colors:data-checked:border-[CanvasText] forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:outline-[Highlight]",
+          "forced-colors:data-checked:data-disabled:border-[GrayText] forced-colors:data-checked:data-disabled:bg-[GrayText] forced-colors:data-checked:data-disabled:text-[Canvas]",
+          "forced-colors:aria-invalid:border-2 forced-colors:aria-invalid:border-dashed forced-colors:aria-invalid:bg-clip-padding",
+          "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed forced-colors:data-invalid:bg-clip-padding",
         ],
         className,
       )}
@@ -59,7 +66,7 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
             <span
               aria-hidden="true"
               data-slot="radio-group-dot"
-              className="size-2 rounded-full bg-current"
+              className="size-2 rounded-full bg-current forced-color-adjust-none"
             />
           </span>
         )}
