@@ -1,9 +1,19 @@
 // The parts that show content: display.spec.ts measures them. The page has no classes but ours.
 import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
   Avatar,
   AvatarFallback,
   AvatarGroup,
   Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Table,
   TableBody,
@@ -94,11 +104,38 @@ function Orders() {
   );
 }
 
+const long = "https://glowyx.example/".padEnd(80, "orders");
+
+/** Text that has no place to break, and two buttons that are wider than the card together. */
+function LongText() {
+  return (
+    <div data-testid="long" style={{ width: 288 }}>
+      <Card>
+        <CardHeader>
+          <CardTitle>{long}</CardTitle>
+          <CardDescription>{long}</CardDescription>
+        </CardHeader>
+        <CardContent>{long}</CardContent>
+        <CardFooter>
+          <Button style={{ minWidth: 140 }}>Save</Button>
+          <Button style={{ minWidth: 140 }}>Discard</Button>
+        </CardFooter>
+      </Card>
+      <Alert variant="info">{long}</Alert>
+      <Alert>
+        <AlertTitle>{long}</AlertTitle>
+        <AlertDescription>{long}</AlertDescription>
+      </Alert>
+    </div>
+  );
+}
+
 function App() {
   return (
     <main style={{ display: "grid", gap: 16, width: 288 }}>
       <Avatars />
       <Orders />
+      <LongText />
     </main>
   );
 }

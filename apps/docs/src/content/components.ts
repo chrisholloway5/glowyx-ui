@@ -2150,7 +2150,7 @@ export const componentDocs: ComponentDoc[] = [
   {
     slug: "badge",
     title: "Badge",
-    description: "A short label for a status, a count or a category.",
+    description: "A short label for a status, a count or a category. It stays on one line.",
     category: "data-display",
     registryName: "badge",
     imports: ["Badge"],

@@ -82,6 +82,19 @@ test("a selected row has a background, and one that says false has none", async 
   expect(fills[1]).toBe(fills[3]);
 });
 
+test("long text and a row of buttons stay inside a card and an alert", async ({ page }) => {
+  await open(page);
+  const past = await page.getByTestId("long").evaluate((box) => {
+    const edge = box.getBoundingClientRect().right;
+    return Array.from(box.querySelectorAll("[data-slot]"), (el) => {
+      const content = document.createRange();
+      content.selectNodeContents(el);
+      return [el.getAttribute("data-slot"), content.getBoundingClientRect().right - edge] as const;
+    }).filter(([, by]) => by > 0);
+  });
+  expect(past).toEqual([]);
+});
+
 /** What a system colour is on this page. */
 function systemColor(page: Page, name: string) {
   return page.evaluate((color) => {

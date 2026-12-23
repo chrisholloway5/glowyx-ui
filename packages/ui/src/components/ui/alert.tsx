@@ -41,7 +41,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           {mark}
         </span>
       )}
-      <div data-slot="alert-content" className="flex min-w-0 flex-1 flex-col gap-1">
+      <div data-slot="alert-content" className="wrap-break-word flex min-w-0 flex-1 flex-col gap-1">
         {children}
       </div>
     </>
@@ -66,7 +66,7 @@ export const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>(
     return usePart(
       "div",
       "alert-title",
-      "wrap-break-word font-medium leading-6",
+      "font-medium leading-6",
       props,
       ref as ForwardedRef<HTMLElement>,
     );
@@ -80,7 +80,7 @@ export const AlertDescription = forwardRef<HTMLDivElement, AlertDescriptionProps
     return usePart(
       "div",
       "alert-description",
-      "wrap-break-word text-muted-foreground",
+      "text-muted-foreground",
       props,
       ref as ForwardedRef<HTMLElement>,
     );

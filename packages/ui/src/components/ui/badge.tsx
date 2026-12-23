@@ -28,7 +28,7 @@ const variantClasses: Record<NonNullable<BadgeOwnProps["variant"]>, string> = {
   error: statusClasses.error,
 };
 
-/** A short label for a status, a count or a category. Render it as a link with `render`. */
+/** A short label for a status, a count or a category, on one line. Render it as a link with `render`. */
 export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   { variant = "default", ...props },
   ref,

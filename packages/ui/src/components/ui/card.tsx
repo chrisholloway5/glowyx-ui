@@ -39,7 +39,7 @@ export const CardTitle = forwardRef<HTMLElement, CardTitleProps>(function CardTi
   return usePart(
     "div",
     "card-title",
-    "font-semibold text-lg leading-snug tracking-tight",
+    "wrap-break-word font-semibold text-lg leading-snug tracking-tight",
     props,
     ref,
   );
@@ -49,7 +49,13 @@ export type CardDescriptionProps = PartProps<"div">;
 
 export const CardDescription = forwardRef<HTMLElement, CardDescriptionProps>(
   function CardDescription(props, ref) {
-    return usePart("div", "card-description", "text-muted-foreground text-sm", props, ref);
+    return usePart(
+      "div",
+      "card-description",
+      "wrap-break-word text-muted-foreground text-sm",
+      props,
+      ref,
+    );
   },
 );
 
@@ -64,13 +70,13 @@ export type CardContentProps = PartProps<"div">;
 
 export const CardContent = forwardRef<HTMLElement, CardContentProps>(
   function CardContent(props, ref) {
-    return usePart("div", "card-content", "px-6", props, ref);
+    return usePart("div", "card-content", "wrap-break-word px-6", props, ref);
   },
 );
 
 export type CardFooterProps = PartProps<"div">;
 
-/** A row for the card's buttons, at its foot. */
+/** A row for the card's buttons, at its foot. Buttons that don't fit go to a second line. */
 export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function CardFooter(props, ref) {
-  return usePart("div", "card-footer", "flex items-center gap-3 px-6", props, ref);
+  return usePart("div", "card-footer", "flex flex-wrap items-center gap-3 px-6", props, ref);
 });
