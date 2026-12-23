@@ -679,12 +679,12 @@ function App() {
           locale="en-US"
         />
       </div>
-      {/* In any font, the name is wider than a phone, and the total and its label than the ring's hole. */}
+      {/* In any font, the first name is wider than a phone, the second fits beside the ring, and the total and its label are wider than the ring's hole. */}
       <div data-testid="donut-chart-long" style={{ width: "100%" }}>
         <DonutChart
           data={[
             { file: longUrl, bytes: 8245678901 },
-            { file: "Backups", bytes: 4100200300 },
+            { file: "Spreadsheets", bytes: 4100200300 },
           ]}
           index="file"
           series={{ key: "bytes", label: "Bytes" }}

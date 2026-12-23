@@ -91,6 +91,14 @@ const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties
 /** Dash lengths to three decimals, so the markup stays short. */
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
+/**
+ * A name in the legend. A table column never gets narrower than its longest word, so below the
+ * ring a word may break anywhere to fit. Beside it, that would squeeze every name before the ring
+ * gave way, so there only a word wider than the column's cap breaks. The cap is the chart's width
+ * less 19rem (the ring, the gap, and 6rem for the swatch and numbers), and never under 6rem.
+ */
+const nameClasses = "min-w-0 wrap-anywhere @sm:max-w-[max(6rem,100cqi-19rem)] @sm:wrap-break-word";
+
 const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   {
     data,
@@ -244,10 +252,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                             )}
                             style={segment ? colorOf(segment.color) : undefined}
                           />
-                          {/* A column is never narrower than its longest word, so a long one breaks at a share of the chart's width. */}
-                          <span className="min-w-0 max-w-[45cqi] wrap-break-word @sm:max-w-[25cqi]">
-                            {row.label}
-                          </span>
+                          <span className={nameClasses}>{row.label}</span>
                         </span>
                       </th>
                       <td className="py-1 ps-0 pe-3 text-end tabular-nums">

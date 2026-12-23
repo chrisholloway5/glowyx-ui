@@ -1450,21 +1450,31 @@ for (const [condition, host] of [
     test("a donut's long name wraps in its legend, and its long total stays inside its ring", async ({
       page,
     }) => {
-      // The legend is below the ring at the first width, and beside it at the second.
-      for (const width of [320, 440]) {
-        await page.setViewportSize({ width, height: 900 });
-        await open(page, host);
-        const root = page.getByTestId("donut-chart-long");
-        const [chart, ring, legend] = await Promise.all([
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-long");
+      const names = root.locator("[data-slot=donut-chart-row] > th");
+      // The chart's own widths: a narrow card, with the legend below the ring, then two with it beside.
+      for (const width of [240, 384, 1200]) {
+        await root.evaluate((el, px) => {
+          el.style.width = `${px}px`;
+        }, width);
+        const [chart, ring, legend, long, short] = await Promise.all([
           boxOf(root),
           boxOf(root.locator("[data-slot=donut-chart-ring]")),
           boxOf(root.locator("[data-slot=donut-chart-legend]")),
+          boxOf(names.first()),
+          boxOf(names.last()),
         ]);
         expect(legend.x, `at ${width}px`).toBeGreaterThanOrEqual(chart.x - 0.5);
         expect(legend.x + legend.width, `at ${width}px`).toBeLessThanOrEqual(
           chart.x + chart.width + 0.5,
         );
         expect(ring.width, `at ${width}px`).toBeGreaterThan(96);
+        // With room beside the ring, the long name takes it before it wraps.
+        if (width === 1200) expect(long.width).toBeGreaterThan(chart.width / 2);
+        // Beside the ring, a word that fits stays whole: one line is 24px tall, and two are 40px.
+        if (width > 240) expect(short.height, `at ${width}px`).toBeLessThan(32);
         // The hole is 64% of the ring.
         const lines = await root
           .locator("[data-slot=donut-chart-center] > *")
