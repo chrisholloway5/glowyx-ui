@@ -8,7 +8,8 @@ import { popupClasses } from "./popup-styles.js";
  */
 export const dialogClasses = {
   backdrop: [
-    "fixed inset-0 z-50 bg-foreground/22 dark:bg-black/60",
+    // The fallback is the light value: a copied component may be in a project without our tokens.
+    "fixed inset-0 z-50 bg-[var(--overlay,color-mix(in_oklab,var(--foreground)_22%,transparent))]",
     "transition-opacity duration-150 ease-out motion-reduce:transition-none",
     "data-ending-style:opacity-0 data-starting-style:opacity-0",
     // iOS Safari: keep the backdrop covering the page while the toolbar resizes.

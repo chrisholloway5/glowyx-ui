@@ -1,11 +1,10 @@
 /*
  * Tailwind v4 route: `@import "tailwindcss"; @import "glowyx-ui/theme.css";`
- * Adds the tokens, the `.dark` variant and the token utilities (bg-primary,
- * rounded-lg …), and tells Tailwind to scan this package for class names.
+ * Adds the tokens and the token utilities (bg-primary, rounded-lg …), and tells
+ * Tailwind to scan this package for class names. The app's own `dark:` classes
+ * keep following whatever they followed: ours read the tokens instead.
  */
 @import "./tokens.css";
-
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);

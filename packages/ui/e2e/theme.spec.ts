@@ -1,4 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
 const open = fixture("theme");
@@ -10,6 +12,52 @@ test("the browser's own parts follow the dark class", async ({ page }) => {
   expect(await scheme()).toBe("light");
   await open(page, { dark: true });
   expect(await scheme()).toBe("dark");
+});
+
+/** Opens the dialog and the popover in turn, and reads the backdrop's colour and the popup's shadow. */
+async function overlayLooks(page: Page) {
+  await page.getByRole("button", { name: "Filters" }).click();
+  const popup = page.locator("[data-slot=popover-content]");
+  const shadow = await popup.evaluate((el) => getComputedStyle(el).boxShadow);
+  await page.keyboard.press("Escape");
+  await expect(popup).toHaveCount(0);
+  await page.getByRole("button", { name: "Delete" }).click();
+  const veil = page.locator("[data-slot=dialog-overlay], [data-slot=dialog-backdrop]");
+  const backdrop = await veil.evaluate((el) => getComputedStyle(el).backgroundColor);
+  return { backdrop, shadow: shadow.split(/, (?=\w+\()/).find((part) => part.includes("32px")) };
+}
+
+const light = {
+  backdrop: "oklab(0.18 -0.00174311 -0.0199239 / 0.22)",
+  shadow: "oklch(0.18 0.02 265 / 0.2) 0px 12px 32px 0px",
+};
+const dark = {
+  backdrop: "oklch(0 0 0 / 0.6)",
+  shadow: "oklch(0 0 0 / 0.5) 0px 12px 32px 0px",
+};
+
+test("the backdrop and the popups' shadow", async ({ page }) => {
+  await open(page);
+  expect(await overlayLooks(page)).toEqual(light);
+  await open(page, { dark: true });
+  expect(await overlayLooks(page)).toEqual(dark);
+});
+
+test.describe("an app that follows the system", () => {
+  test.use({ colorScheme: "dark" });
+  test("darkens the page behind a dialog with tokens in a media query", async ({ page }) => {
+    const styles = readFileSync(join(import.meta.dirname, "../src/styles/tokens.css"), "utf8");
+    const tokens = /\.dark \{([^}]*)\}/.exec(styles)?.[1] ?? "";
+    await open(page, { host: `@media (prefers-color-scheme: dark) { :root {${tokens}} }` });
+    expect(await overlayLooks(page)).toEqual(dark);
+  });
+});
+
+test("without the two tokens, as in a copied component, both keep their light value", async ({
+  page,
+}) => {
+  await open(page, { host: ":root { --overlay: initial; --popup-shadow: initial }" });
+  expect(await overlayLooks(page)).toEqual(light);
 });
 
 test("a shadow root with our stylesheet has the theme's colours, light and dark", async ({

@@ -1,0 +1,63 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+const repo = join(import.meta.dirname, "..", "..");
+const src = join(repo, "packages", "ui", "src");
+/** A path as a CSS string takes it on every platform. */
+const cssPath = (...parts: string[]) => join(...parts).replaceAll("\\", "/");
+const tailwind = `@import "${cssPath(repo, "node_modules", "tailwindcss", "index.css")}";`;
+const theme = `@import "${cssPath(src, "styles", "theme.css")}";`;
+
+/** An app with a `dark:` class of its own, compiled as its own Tailwind would. */
+describe("an app's own dark: classes", () => {
+  let app: string;
+  beforeAll(() => {
+    app = mkdtempSync(join(tmpdir(), "glowyx-host-"));
+    writeFileSync(join(app, "index.html"), '<p class="p-4 dark:bg-black">Hello</p>');
+  });
+  afterAll(() => rmSync(app, { recursive: true, force: true }));
+
+  /** The rule Tailwind writes for the app's `dark:bg-black`, minified. */
+  function darkRule(...lines: string[]): string | undefined {
+    const input = join(app, "app.css");
+    const output = join(app, "out.css");
+    writeFileSync(input, lines.join("\n"));
+    const cli = join(repo, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
+    const run = spawnSync(process.execPath, [cli, "-i", input, "-o", output, "--minify"], {
+      cwd: app,
+      encoding: "utf8",
+    });
+    if (run.status !== 0) throw new Error(run.stderr);
+    const css = readFileSync(output, "utf8");
+    return /(?:@media[^{}]*\{)?\.dark\\:bg-black[^{}]*\{[^{}]*\}/.exec(css)?.[0];
+  }
+
+  it("keep following the system when our theme is imported, before or after Tailwind", () => {
+    const alone = darkRule(tailwind);
+    expect(alone).toMatch(/^@media \(prefers-color-scheme:dark\)\{\.dark\\:bg-black\{/);
+    expect(darkRule(tailwind, theme)).toBe(alone);
+    expect(darkRule(theme, tailwind)).toBe(alone);
+  }, 30_000);
+
+  it("follow the `dark` class when the app says so itself", () => {
+    const line = "@custom-variant dark (&:where(.dark, .dark *));";
+    const alone = darkRule(tailwind, line);
+    expect(alone).toMatch(/^\.dark\\:bg-black:where\(\.dark,\.dark \*\)\{/);
+    expect(darkRule(tailwind, theme, line)).toBe(alone);
+    expect(darkRule(theme, tailwind, line)).toBe(alone);
+  }, 30_000);
+});
+
+// A `dark:` class in ours would follow whatever the app's variant follows, not the tokens.
+describe("our own classes", () => {
+  it("leave every dark value to the tokens", () => {
+    const using = readdirSync(src, { recursive: true, encoding: "utf8" })
+      .map((name) => name.replaceAll("\\", "/"))
+      .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+      .filter((name) => /[\s"'`:]dark:[\w[(-]/.test(readFileSync(join(src, name), "utf8")));
+    expect(using).toEqual([]);
+  });
+});

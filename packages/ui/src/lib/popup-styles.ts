@@ -3,9 +3,13 @@
  * Kept free of "use client" so any module can import it.
  */
 
-/** The shadow popups and dialogs share, written once. */
+/**
+ * The shadow popups and dialogs share, written once. The fallback is the light value: a copied
+ * component may be in a project without our tokens. The `shadow:` hint tells `cn` that this is a
+ * shadow, so a user's own `shadow-none` replaces it.
+ */
 const shadow =
-  "shadow-[0_12px_32px_color-mix(in_oklch,var(--foreground)_20%,transparent)] dark:shadow-[0_12px_32px_oklch(0_0_0/0.5)]";
+  "shadow-[shadow:var(--popup-shadow,0_12px_32px_color-mix(in_oklch,var(--foreground)_20%,transparent))]";
 
 const motion = [
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",

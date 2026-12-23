@@ -343,6 +343,9 @@ export function cssVarsFor(
     }
   }
   if (DESTRUCTIVE_FOREGROUND_USE.test(source)) names.add("destructive-foreground");
+  for (const [, name] of source.matchAll(/var\(--(overlay|popup-shadow)\b/g)) {
+    if (name) names.add(name);
+  }
   if (names.size === 0) return undefined;
   const pick = (map: TokenMap) =>
     Object.fromEntries([...names].filter((n) => n in map).map((n) => [n, map[n] as string]));

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
 
+/* The site's `dark:` classes follow the class that the theme switch sets. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }

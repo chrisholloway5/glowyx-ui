@@ -364,6 +364,21 @@ export const title = cn("text-lg");
     expect(() => parseTokens(`:root, :host { --primary: red; }\n${dark}`)).toThrow(/:root/);
   });
 
+  it("adds the backdrop and shadow tokens for sources that read them", () => {
+    const own = parseTokens(
+      ":root { --overlay: a; --popup-shadow: b; } .dark { --overlay: c; --popup-shadow: d; }",
+    );
+    expect(cssVarsFor('"bg-[var(--overlay,red)]"', own)).toEqual({
+      light: { overlay: "a" },
+      dark: { overlay: "c" },
+    });
+    expect(cssVarsFor('"shadow-[shadow:var(--popup-shadow,none)]"', own)).toEqual({
+      light: { "popup-shadow": "b" },
+      dark: { "popup-shadow": "d" },
+    });
+    expect(cssVarsFor("/** The overlay and its popup shadow. */", own)).toBeUndefined();
+  });
+
   it("adds glow tokens only for sources that use them", () => {
     const vars = cssVarsFor('const c = "var(--glow-2, oklch(0.7 0.19 30))";', tokens);
     expect(Object.keys(vars?.light ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);

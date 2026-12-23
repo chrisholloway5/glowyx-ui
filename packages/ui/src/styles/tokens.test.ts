@@ -215,6 +215,16 @@ describe("theme tokens", () => {
     expect(modes.dark.radius).toBeUndefined();
   });
 
+  // In dark mode both are black: a near-white veil would light the page up behind a dialog.
+  it("defines the dialog's backdrop and the popup's shadow in both modes", () => {
+    expect(modes.light.overlay).toBe("color-mix(in oklab, var(--foreground) 22%, transparent)");
+    expect(modes.dark.overlay).toBe("oklch(0 0 0 / 0.6)");
+    expect(modes.light["popup-shadow"]).toBe(
+      "0 12px 32px color-mix(in oklch, var(--foreground) 20%, transparent)",
+    );
+    expect(modes.dark["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.5)");
+  });
+
   // Without it the browser draws white scrollbars, black date icons and pale autofill in dark mode.
   it("tells the browser which mode its own parts are in", () => {
     expect(css).toMatch(/:root\s*\{\s*color-scheme: light;/);
