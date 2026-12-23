@@ -34,6 +34,7 @@ import {
   Slider,
   Switch,
   Textarea,
+  Toggle,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -107,6 +108,10 @@ function App() {
         </Combobox>
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
+      <Toggle data-testid="toggle">Bold</Toggle>
+      <Toggle data-testid="toggle-pressed" defaultPressed>
+        Italic
+      </Toggle>
       <Label data-testid="label-disabled">
         <input type="checkbox" disabled /> Subscribe
       </Label>

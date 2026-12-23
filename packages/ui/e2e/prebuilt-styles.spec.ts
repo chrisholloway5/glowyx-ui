@@ -160,6 +160,18 @@ for (const [condition, host] of [
       expect(toggle.height).toBe(24);
     });
 
+    test("an unpressed toggle has no browser fill, and a pressed one shows the accent", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const off = await style(page, "toggle");
+      expect(off.backgroundColor).toBe(transparent);
+      expect(off.fontFamily).toContain("Georgia");
+      const on = await style(page, "toggle-pressed");
+      expect(on.backgroundColor).not.toBe(transparent);
+      expect(on.fontFamily).toContain("Georgia");
+    });
+
     test("a slider's thumb is a 20px circle on a 6px track", async ({ page }) => {
       await open(page, host);
       const size = (slot: string) =>
