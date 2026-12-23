@@ -98,6 +98,19 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "Password" })).toHaveAttribute("aria-selected", "true");
   });
 
+  it("keeps a scrolled tab as far from the list's edge as its padding", () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a">A</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveClass("p-1");
+    expect(list).toHaveClass("scroll-px-1");
+  });
+
   it("merges className last and forwards ref", () => {
     const rootRef = createRef<HTMLDivElement>();
     const triggerRef = createRef<HTMLButtonElement>();

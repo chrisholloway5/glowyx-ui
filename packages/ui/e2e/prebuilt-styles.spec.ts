@@ -894,6 +894,41 @@ for (const [condition, host] of [
       }).toPass();
     });
 
+    test("a tab reached by an arrow key keeps its focus ring inside the list", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const list = wrapper.locator("[data-slot=tabs-list]");
+      const tabs = wrapper.getByRole("tab");
+      const count = await tabs.count();
+      expect(count).toBeGreaterThan(2);
+      await tabs.first().click();
+      const presses = [
+        ...Array.from({ length: count - 1 }, () => "ArrowRight"),
+        ...Array.from({ length: count - 1 }, () => "ArrowLeft"),
+      ];
+      let index = 0;
+      for (const key of presses) {
+        index += key === "ArrowRight" ? 1 : -1;
+        await page.keyboard.press(key);
+        const tab = tabs.nth(index);
+        await expect(tab).toBeFocused();
+        // The 3px ring must have room on both sides, so the tab sits 3px or more inside the list.
+        await expect(
+          async () => {
+            const box = await tab.boundingBox();
+            const view = await list.boundingBox();
+            expect(box?.x ?? 0).toBeGreaterThanOrEqual((view?.x ?? 0) + 3 - 0.5);
+            expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+              (view?.x ?? 0) + (view?.width ?? 0) - 3 + 0.5,
+            );
+          },
+          `tab ${index + 1} after ${key}`,
+        ).toPass();
+      }
+    });
+
     test("the selected tab is drawn on its own fill inside the pill-shaped list", async ({
       page,
     }) => {

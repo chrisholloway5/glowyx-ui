@@ -41,7 +41,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       activateOnFocus={activateOnFocus}
       className={mergeClassName(
         [
-          "inline-flex w-fit max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-[calc(var(--radius)*4)] bg-muted p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "inline-flex w-fit max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-[calc(var(--radius)*4)] bg-muted p-1 scroll-px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:rounded-xl",
         ],
         className,
