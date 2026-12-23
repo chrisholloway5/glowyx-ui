@@ -282,16 +282,89 @@ describe("positions", () => {
 });
 
 describe("number formats", () => {
+  const currency = { style: "currency", currency: "USD" } as const;
+  const percent = { style: "percent" } as const;
+
   it("formats compact ticks in the given locale", () => {
-    const currency = { style: "currency", currency: "USD" } as const;
-    expect(tickFormat("en-US", currency).format(12_500)).toBe("$12.5K");
+    expect(tickFormat(2_500, "en-US", currency).format(12_500)).toBe("$12.5K");
     const fixed = { ...currency, minimumFractionDigits: 2 } as const;
-    expect(tickFormat("en-US", fixed).format(12_500)).toBe("$12.5K");
-    const german = tickFormat("de-DE", currency).resolvedOptions();
+    expect(tickFormat(2_500, "en-US", fixed).format(12_500)).toBe("$12.5K");
+    const german = tickFormat(2_500, "de-DE", currency).resolvedOptions();
     expect(german.locale).toBe("de-DE");
     expect(german.notation).toBe("compact");
+  });
+
+  it("writes ticks by axisFormat alone when it is given", () => {
     const own = { style: "percent" } as const;
-    expect(tickFormat("en-US", currency, own).format(0.5)).toBe("50%");
+    expect(tickFormat(0.25, "en-US", currency, own).format(0.5)).toBe("50%");
+    // Whole, even where it rounds: the caller's word is the last.
+    expect(tickFormat(0.0025, "en-US", currency, own).format(0.0025)).toBe("0%");
+  });
+
+  const printed = (max: number, format?: Intl.NumberFormatOptions, min = 0) => {
+    const ticks = niceTicks(min, max);
+    const step = (ticks[1] as number) - (ticks[0] as number);
+    return ticks.map(tickFormat(step, "en-US", format).format);
+  };
+
+  it.each([
+    ["cents", 0.05, currency, ["$0.00", "$0.02", "$0.04", "$0.06"]],
+    [
+      "hundredths of a percent",
+      0.0009,
+      percent,
+      ["0.000%", "0.025%", "0.050%", "0.075%", "0.100%"],
+    ],
+    ["zeros", 0, undefined, ["0.00", "0.25", "0.50", "0.75", "1.00"]],
+    ["ten-thousandths", 0.0003, undefined, ["0.0000", "0.0001", "0.0002", "0.0003"]],
+    // As they were: a step of one digit or none.
+    ["halves", 2, undefined, ["0", "0.5", "1", "1.5", "2"]],
+    ["two and a halves", 10, undefined, ["0", "2.5", "5", "7.5", "10"]],
+    ["dollars", 30, currency, ["$0", "$10", "$20", "$30"]],
+    ["thousands", 1_840, currency, ["$0", "$500", "$1K", "$1.5K", "$2K"]],
+    ["quarters of a thousand", 1_000, undefined, ["0", "250", "500", "750", "1K"]],
+    ["millions", 9_800_000, undefined, ["0", "2.5M", "5M", "7.5M", "10M"]],
+    ["percentages", 0.9, percent, ["0%", "25%", "50%", "75%", "100%"]],
+    ["thousands of percent", 95, percent, ["0%", "2.5K%", "5K%", "7.5K%", "10K%"]],
+  ] as const)("writes ticks for %s", (_, max, format, texts) => {
+    expect(printed(max, format)).toEqual(texts);
+  });
+
+  it("writes every tick exactly, whatever the size, sign and unit", () => {
+    const scales: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9, T: 1e12, "%": 0.01 };
+    const parse = (text: string) => {
+      let value = Number(text.replace(/[^\d.-]/g, ""));
+      for (const letter of text.match(/[KMBT%]/g) ?? []) value *= scales[letter] as number;
+      return value;
+    };
+    const random = seeded(3);
+    const check = (min: number, max: number) => {
+      const ticks = niceTicks(min, max);
+      const step = (ticks[1] as number) - (ticks[0] as number);
+      const context = `${min} to ${max}`;
+      for (const format of [undefined, currency, percent, { maximumSignificantDigits: 1 }]) {
+        const texts = printed(max, format, min);
+        expect(new Set(texts).size, `${context}: ${texts}`).toBe(ticks.length);
+        texts.forEach((text, i) => {
+          const off = Math.abs(parse(text) - (ticks[i] as number));
+          expect(off, `${context}: ${text} for ${ticks[i]}`).toBeLessThan(step * 1e-6);
+        });
+      }
+    };
+    check(0, 0);
+    for (let exponent = -4; exponent <= 7; exponent++) {
+      for (const mantissa of [1, 1.7, 2, 3.4, 5, 6, 8, 9.9]) {
+        const size = mantissa * 10 ** exponent;
+        check(0, size);
+        check(-size, 0);
+        check(-size * random(), size);
+        check(-size, size * random());
+      }
+    }
+  });
+
+  it("writes steps smaller than any format reaches without throwing", () => {
+    expect(() => printed(1e-30)).not.toThrow();
   });
 
   it("builds a value format in the given locale", () => {
@@ -300,7 +373,8 @@ describe("number formats", () => {
   });
 
   it("builds a new formatter for every call, in the locale it was given", () => {
-    for (const build of [valueFormat, tickFormat]) {
+    const ticks = (locale: string) => tickFormat(0.5, locale);
+    for (const build of [valueFormat, ticks]) {
       const english = build("en-US");
       const german = build("de-DE");
       expect(build("en-US")).not.toBe(english);

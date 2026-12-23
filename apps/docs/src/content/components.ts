@@ -1784,7 +1784,7 @@ const lineChartProps = {
   format: chartRows.format,
   axisFormat: {
     type: "Intl.NumberFormatOptions",
-    default: "format, compact, at most one decimal",
+    default: "format, compact, with the decimals the ticks need",
     description: "How the y axis writes its ticks.",
   },
   locale: chartRows.locale,

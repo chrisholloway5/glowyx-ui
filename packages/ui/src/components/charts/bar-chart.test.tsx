@@ -577,6 +577,14 @@ describe("BarChart", () => {
     expect(all("bar-chart-tick").map((tick) => tick.textContent)).toContain("$1.5K");
     rerender(<Customers data={takings} format={money} axisFormat={{ style: "decimal" }} />);
     expect(all("bar-chart-tick").map((tick) => tick.textContent)).toContain("1,500");
+    const cents = { style: "currency", currency: "USD" } as const;
+    rerender(<Customers data={[{ month: "Jan", new: 0.05, returning: 0.02 }]} format={cents} />);
+    expect(all("bar-chart-tick").map((tick) => tick.textContent)).toEqual([
+      "$0.00",
+      "$0.02",
+      "$0.04",
+      "$0.06",
+    ]);
     rerender(<Customers data={takings} orientation="horizontal" locale="de-DE" />);
     expect(all("bar-chart-value").map((value) => value.textContent)).toEqual([
       "New 1.840",

@@ -29,7 +29,7 @@ function Harness(props: Partial<CartesianChartProps>) {
           [1610, 1500, 1700, 1900, 1650],
         ]}
         formatValue={(v) => `$${v}`}
-        formatTick={(v) => `$${v}`}
+        formatTicks={(ticks) => ticks.map((v) => `$${v}`)}
         legend
         swatch="line"
         indexLabel="Day"

@@ -342,10 +342,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
   const descriptionId = `${useId()}-description`;
   const resolved = useChartLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
-  const formatTick = useMemo(
-    () => tickFormat(resolved, format, axisFormat),
-    [resolved, format, axisFormat],
-  );
+  const formatTicks = (ticks: readonly number[]) => {
+    const step = (ticks[1] as number) - (ticks[0] as number);
+    return ticks.map(tickFormat(step, resolved, format, axisFormat).format);
+  };
 
   const rows = data.map((row) => String((row as Record<string, unknown>)[index]));
   const views = series.map((item, s) => ({
@@ -394,7 +394,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
             series={views}
             values={values}
             formatValue={(value) => formatValue.format(value)}
-            formatTick={(value) => formatTick.format(value)}
+            formatTicks={formatTicks}
             legend={showLegend}
             swatch="bar"
             indexLabel={indexLabel ?? index}

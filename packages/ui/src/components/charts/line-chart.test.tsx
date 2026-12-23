@@ -419,6 +419,30 @@ describe("LineChart", () => {
     expect(slider()).toHaveAttribute("aria-valuetext", expect.stringContaining("This week 1.720"));
   });
 
+  it("writes the y axis' ticks with the digits their step takes, or as axisFormat says", () => {
+    const shares = [
+      { day: "Mon", share: 0.0002 },
+      { day: "Tue", share: 0.0009 },
+    ];
+    const chart = (axisFormat?: Intl.NumberFormatOptions) => (
+      <LineChart
+        data={shares}
+        index="day"
+        series={[{ key: "share", label: "Share" }]}
+        label="Share of visits"
+        locale="en-US"
+        format={{ style: "percent" }}
+        axisFormat={axisFormat}
+      />
+    );
+    const ticks = () =>
+      Array.from(document.querySelectorAll("[data-slot=line-chart-tick]"), (t) => t.textContent);
+    const { rerender } = render(chart());
+    expect(ticks()).toEqual(["0.000%", "0.025%", "0.050%", "0.075%", "0.100%"]);
+    rerender(chart({ style: "percent", maximumFractionDigits: 1 }));
+    expect(ticks()).toEqual(["0%", "0%", "0.1%", "0.1%", "0.1%"]);
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLElement>();
     render(

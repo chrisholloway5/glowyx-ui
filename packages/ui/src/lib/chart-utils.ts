@@ -159,7 +159,7 @@ export function areaPath(
   return `${linePath(points, curve)}L${round(last.x)} ${round(baseline)}L${round(first.x)} ${round(baseline)}Z`;
 }
 
-/** Each value's arc on a ring: its dash length and its offset from 12 o'clock, with `gap` after each arc; one value is a full ring. */
+/** Each value's arc on a ring: its dash length and its offset from 12 o'clock, with `gap` after each arc, or half the arc where that is less; one value is a full ring. */
 export function ringDashes(
   values: readonly number[],
   circumference: number,
@@ -241,19 +241,36 @@ export function valueFormat(
   return new Intl.NumberFormat(locale, format);
 }
 
-/** axisFormat as given, or else `{ ...format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 }`. */
+/** The fraction digits that write every multiple of `step` exactly: 0 for 20, 1 for 2.5, 3 for 0.025. */
+function stepDigits(step: number): number {
+  // To twelve figures, which drops the float noise of a subtraction. A step has two at most.
+  const [figures = "", exponent] = Number(step.toPrecision(12)).toExponential().split("e");
+  return Math.max(0, figures.replace(/^\d\.?/, "").length - Number(exponent));
+}
+
+/**
+ * The format of an axis whose ticks are `step` apart: axisFormat as given, or else `format` in compact
+ * notation, with the digits that `step` takes, so every tick is exact and no two read alike. One digit
+ * shows only where it is needed ("$1K", "$1.5K"). From two, every tick has them all ("$0.25", "$0.50").
+ */
 export function tickFormat(
+  step: number,
   locale: Intl.LocalesArgument,
   format?: Intl.NumberFormatOptions,
   axisFormat?: Intl.NumberFormatOptions,
 ): Intl.NumberFormat {
+  // One digit is all that compact thousands and millions ever take. Browsers differ past twenty.
+  const digits = stepDigits(format?.style === "percent" ? step * 100 : step);
   return new Intl.NumberFormat(
     locale,
     axisFormat ?? {
       ...format,
       notation: "compact",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 1,
+      minimumFractionDigits: digits > 1 ? Math.min(20, digits) : 0,
+      maximumFractionDigits: Math.min(20, Math.max(1, digits)),
+      // These would win over the fraction digits.
+      minimumSignificantDigits: undefined,
+      maximumSignificantDigits: undefined,
     },
   );
 }

@@ -9,7 +9,7 @@ import type {
   ReactNode,
   RefObject,
 } from "react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   barFills,
   fitStride,
@@ -141,7 +141,8 @@ export interface CartesianChartProps {
   series: readonly ChartSeriesView[];
   values: readonly (readonly (number | null)[])[];
   formatValue(value: number): string;
-  formatTick(value: number): string;
+  /** The texts of the axis's ticks, whose digits follow the step between them. */
+  formatTicks(ticks: readonly number[]): readonly string[];
   legend: boolean;
   swatch: "line" | "bar";
   indexLabel: string;
@@ -310,7 +311,7 @@ function DrawnChart({
   series,
   values,
   formatValue,
-  formatTick,
+  formatTicks,
   legend,
   swatch,
   indexLabel,
@@ -345,12 +346,16 @@ function DrawnChart({
     return () => observer.disconnect();
   }, [mode, labelsKey]);
 
-  const ticks = niceTicks(Math.min(...finite), Math.max(...finite));
+  // Both props stay the same while only the cursor moves, so a pointer's every move builds no number format.
+  const { ticks, tickTexts } = useMemo(() => {
+    const ticks = niceTicks(Math.min(...finite), Math.max(...finite));
+    return { ticks, tickTexts: formatTicks(ticks) };
+  }, [finite, formatTicks]);
   const lo = ticks[0] as number;
   const hi = ticks[ticks.length - 1] as number;
   const y = (value: number) => yPercent(value, lo, hi);
   const x = (row: number) => xPercent(row, count, mode);
-  const gutter = `calc(${Math.max(...ticks.map((tick) => formatTick(tick).length)) + 1}ch + 0.5rem)`;
+  const gutter = `calc(${Math.max(...tickTexts.map((text) => text.length)) + 1}ch + 0.5rem)`;
   const view: ChartMarksView = {
     active: cursor.active,
     ticks: ticks.map((value) => ({ value, y: y(value) })),
@@ -386,14 +391,14 @@ function DrawnChart({
           data-slot={`${chart}-y-axis`}
           className="absolute inset-y-0 right-full w-(--chart-gutter)"
         >
-          {view.ticks.map((tick) => (
+          {view.ticks.map((tick, i) => (
             <span
               key={tick.value}
               data-slot={`${chart}-tick`}
               className="absolute inset-x-0 pr-2 text-right text-muted-foreground tabular-nums whitespace-nowrap"
               style={{ top: `${tick.y}%`, translate: "0 -50%" }}
             >
-              {formatTick(tick.value)}
+              {tickTexts[i]}
             </span>
           ))}
         </div>
