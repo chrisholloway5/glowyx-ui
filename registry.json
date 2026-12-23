@@ -279,6 +279,18 @@
       ]
     },
     {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions that opens from a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",

@@ -40,6 +40,22 @@ import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuLinkItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@/ui/menu";
 import { NumberField } from "@/ui/number-field";
 import {
   Popover,
@@ -189,6 +205,30 @@ function App() {
             <PreviewCardTrigger href="https://base-ui.com">Base UI</PreviewCardTrigger>
             <PreviewCardContent>Unstyled, accessible components.</PreviewCardContent>
           </PreviewCard>
+          <Menu>
+            <MenuTrigger render={<Button />}>Options</MenuTrigger>
+            <MenuContent>
+              <MenuItem>
+                Edit <MenuShortcut>⌘E</MenuShortcut>
+              </MenuItem>
+              <MenuLinkItem href="/settings">Settings</MenuLinkItem>
+              <MenuSeparator />
+              <MenuGroup>
+                <MenuGroupLabel>Show</MenuGroupLabel>
+                <MenuCheckboxItem>Grid</MenuCheckboxItem>
+              </MenuGroup>
+              <MenuRadioGroup defaultValue="name">
+                <MenuRadioItem value="name">Name</MenuRadioItem>
+              </MenuRadioGroup>
+              <MenuSub>
+                <MenuSubTrigger>Send to</MenuSubTrigger>
+                <MenuContent>
+                  <MenuItem>Email</MenuItem>
+                </MenuContent>
+              </MenuSub>
+              <MenuItem variant="destructive">Delete</MenuItem>
+            </MenuContent>
+          </Menu>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>
