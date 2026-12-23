@@ -124,6 +124,19 @@ for (const [condition, host] of [
       expect(trigger.borderWidth).toBe("1px");
     });
 
+    test("the combobox frame matches the input's, and its inner input draws no border", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const frame = await page
+        .getByTestId("combobox-input")
+        .evaluate((el) => (el.parentElement as HTMLElement).getBoundingClientRect().height);
+      expect(frame).toBe(40);
+      const input = await style(page, "combobox-input");
+      expect(input.borderWidth).toBe("0px");
+      expect(input.fontFamily).toContain("Georgia");
+    });
+
     test("a checkbox is a 16px box with its own border", async ({ page }) => {
       await open(page, host);
       const checkbox = await style(page, "checkbox");

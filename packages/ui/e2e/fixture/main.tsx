@@ -8,6 +8,11 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -82,6 +87,24 @@ function App() {
             <SelectItem value="apple">Apple</SelectItem>
           </SelectContent>
         </Select>
+      </div>
+      <div style={{ width: 300 }}>
+        <Combobox items={["Apple"]}>
+          <ComboboxInput
+            data-testid="combobox-input"
+            aria-label="Fruit"
+            placeholder="Pick a fruit"
+          />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
       <Label data-testid="label-disabled">
