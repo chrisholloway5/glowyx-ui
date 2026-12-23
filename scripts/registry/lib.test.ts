@@ -6,6 +6,7 @@ import {
   type ManifestItem,
   outputPathFor,
   parseBarrel,
+  parseCorners,
   parseTokens,
   registryPathFor,
   rewriteImports,
@@ -626,11 +627,32 @@ export const title = cn("text-lg");
   it("builds the theme item from the tokens", () => {
     const built = buildItem(
       { name: "theme", type: "registry:theme", title: "Theme", description: "Tokens.", files: [] },
-      { baseUrl: "https://x.test", tokens, pkgDeps: {}, barrel: new Map(), read: () => "" },
+      {
+        baseUrl: "https://x.test",
+        tokens,
+        pkgDeps: {},
+        barrel: new Map(),
+        read: (path) =>
+          path === "packages/ui/src/styles/theme.css"
+            ? "@theme inline { --color-card: var(--card); --radius-sm: calc(var(--radius) * 0.75); --radius-lg: var(--radius); }"
+            : "",
+      },
     );
     expect(built.files).toEqual([]);
-    expect(built.cssVars).toEqual({ light: tokens.light, dark: tokens.dark });
+    expect(built.cssVars?.light).toMatchObject(tokens.light);
+    expect(built.cssVars?.dark).toMatchObject(tokens.dark);
+    // The corner steps go in the project's own @theme block, where shadcn's give other corners.
+    expect(built.cssVars?.theme).toEqual({
+      "radius-sm": "calc(var(--radius) * 0.75)",
+      "radius-lg": "var(--radius)",
+    });
     expect(built.cssVars?.light.radius).toBe("1rem");
+  });
+
+  it("refuses a theme without corner steps", () => {
+    expect(() => parseCorners("@theme inline { --color-card: var(--card); }")).toThrow(
+      new Error("theme.css has no --radius-<step> variables"),
+    );
   });
 
   // cssVars holds only variables. The CLI merges `css` into the project's own two blocks.
@@ -638,7 +660,13 @@ export const title = cn("text-lg");
     const build = (type: string) =>
       buildItem(
         { name: "x", type, title: "X", description: "X.", files: [] },
-        { baseUrl: "https://x.test", tokens, pkgDeps: {}, barrel: new Map(), read: () => "" },
+        {
+          baseUrl: "https://x.test",
+          tokens,
+          pkgDeps: {},
+          barrel: new Map(),
+          read: () => "--radius-lg: var(--radius);",
+        },
       );
     expect(build("registry:theme").css).toEqual({
       ":root": { "color-scheme": "light" },

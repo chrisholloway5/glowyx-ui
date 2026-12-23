@@ -76,7 +76,7 @@ How they are used:
 ## Shape
 
 - **`--radius: 1rem`** (16px), in `:root` only. It is the same in both modes.
-- The radius scale follows shadcn's: `--radius-sm` is `radius - 4px` (12px), `--radius-md` is `radius - 2px` (14px), `--radius-lg` is `radius` (16px) and `--radius-xl` is `radius + 4px` (20px).
+- The radius scale is made of multiples: `--radius-sm` is `radius × 0.75` (12px), `--radius-md` is `radius × 0.875` (14px), `--radius-lg` is `radius` (16px) and `--radius-xl` is `radius × 1.25` (20px). So a radius of 0 makes cards and dialogs as square as everything else. The registry's theme sets the same four steps.
 - **Buttons are pills.** Button's radius is `calc(var(--radius) * 4)`. That is a full pill at the default 1rem and at any radius from 0.375rem up, and it turns square at 0. So the radius token still controls buttons, which matters for users with their own theme and for the theme customiser.
 - **Inputs** use `rounded-md` (14px).
 - **Cards and dialogs** use `rounded-xl` (20px).

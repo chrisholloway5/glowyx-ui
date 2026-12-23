@@ -60,6 +60,38 @@ test("without the two tokens, as in a copied component, both keep their light va
   expect(await overlayLooks(page)).toEqual(light);
 });
 
+/** The corners of a card, a dialog, a popover and an input. */
+async function corners(page: Page) {
+  const corner = (slot: string) =>
+    page.locator(`[data-slot=${slot}]`).evaluate((el) => getComputedStyle(el).borderRadius);
+  const [card, input] = [await corner("card"), await corner("input")];
+  await page.getByRole("button", { name: "Filters" }).click();
+  const popover = await corner("popover-content");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-slot=popover-content]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Delete" }).click();
+  return { card, dialog: await corner("dialog-content"), popover, input };
+}
+
+test("corners follow --radius, down to square", async ({ page }) => {
+  await open(page);
+  expect(await corners(page)).toEqual({
+    card: "20px",
+    dialog: "20px",
+    popover: "16px",
+    input: "14px",
+  });
+  for (const none of ["0", "0px"]) {
+    await open(page, { host: `:root { --radius: ${none} }` });
+    expect(await corners(page)).toEqual({
+      card: "0px",
+      dialog: "0px",
+      popover: "0px",
+      input: "0px",
+    });
+  }
+});
+
 test("a shadow root with our stylesheet has the theme's colours, light and dark", async ({
   page,
 }) => {

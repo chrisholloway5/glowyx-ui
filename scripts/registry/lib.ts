@@ -32,7 +32,7 @@ export interface RegistryItem {
   dependencies: string[];
   registryDependencies: string[];
   files: { path: string; type: string; target?: string; content: string }[];
-  cssVars?: { light: TokenMap; dark: TokenMap };
+  cssVars?: { theme?: TokenMap; light: TokenMap; dark: TokenMap };
   /** Rules the CLI merges into the project's stylesheet, by selector. */
   css?: Record<string, Record<string, string>>;
 }
@@ -314,6 +314,13 @@ export function parseTokens(css: string): Tokens {
   return { light: tokensIn(css, ":root"), dark: tokensIn(css, ".dark") };
 }
 
+/** The corner steps in theme.css, `radius-sm` to `radius-xl`, each written from `--radius`. */
+export function parseCorners(css: string): TokenMap {
+  const steps = Object.entries(declarations(css)).filter(([name]) => name.startsWith("radius-"));
+  if (steps.length === 0) throw new Error("theme.css has no --radius-<step> variables");
+  return Object.fromEntries(steps);
+}
+
 /** The Tailwind utilities that take a colour, as in `bg-<colour>`. */
 const COLOUR_UTILITY =
   "(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
@@ -441,7 +448,12 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
     files,
   };
   if (item.type === "registry:theme") {
-    built.cssVars = { light: ctx.tokens.light, dark: ctx.tokens.dark };
+    built.cssVars = {
+      // shadcn's own steps give other corners from the same --radius.
+      theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme.css`)),
+      light: ctx.tokens.light,
+      dark: ctx.tokens.dark,
+    };
     // Not a variable, so it can't go in cssVars.
     built.css = {
       ":root": { "color-scheme": "light" },

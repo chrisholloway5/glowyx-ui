@@ -3,6 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { parseCorners } from "../registry/lib.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const src = join(repo, "packages", "ui", "src");
@@ -49,6 +50,18 @@ describe("an app's own dark: classes", () => {
     expect(darkRule(tailwind, theme, line)).toBe(alone);
     expect(darkRule(theme, tailwind, line)).toBe(alone);
   }, 30_000);
+});
+
+describe("the corner steps", () => {
+  it("are multiples of --radius, so that 0 makes every corner square", () => {
+    const css = readFileSync(join(src, "styles", "theme.css"), "utf8");
+    expect(parseCorners(css)).toEqual({
+      "radius-sm": "calc(var(--radius) * 0.75)",
+      "radius-md": "calc(var(--radius) * 0.875)",
+      "radius-lg": "var(--radius)",
+      "radius-xl": "calc(var(--radius) * 1.25)",
+    });
+  });
 });
 
 // A `dark:` class in ours would follow whatever the app's variant follows, not the tokens.
