@@ -238,8 +238,8 @@ export default function GettingStarted() {
 
       <Section id="nextjs-with-webpack" title="Next.js with webpack">
         <P>
-          Turbopack, the default in Next.js 16, needs nothing. With webpack, a server component that
-          imports one interactive component sends all of them to the browser, unless you add this to{" "}
+          Turbopack, the default in Next.js 16, needs nothing. With webpack, a page that imports one
+          component in a server component sends all of them to the browser, unless you add this to{" "}
           <InlineCode>next.config.ts</InlineCode>:
         </P>
         <CodeBlock lang="tsx" code={nextConfig} />
