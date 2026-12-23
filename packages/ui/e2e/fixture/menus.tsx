@@ -43,7 +43,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "glowyx-ui";
-import { TrashIcon } from "lucide-react";
+import { FileIcon, TrashIcon } from "lucide-react";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -85,12 +85,22 @@ const longItems = (
     <MenuItem>
       Show the notification settings for everyone <MenuShortcut>Ctrl+Shift+N</MenuShortcut>
     </MenuItem>
+    <MenuItem>
+      <FileIcon aria-hidden="true" /> <span>{word}</span>
+    </MenuItem>
     <MenuCheckboxItem defaultChecked>{word}</MenuCheckboxItem>
   </>
 );
 
 /** Two groups of the same options, for a Select or a Combobox. */
 const cities = ["Porto", "Faro"];
+
+/** Options with a second piece of text, in a list too narrow for both on one line. */
+const countries = [
+  ["United Arab Emirates", "+971"],
+  ["Bosnia and Herzegovina", "+387"],
+  ["Saint Vincent and the Grenadines", "+1784"],
+];
 
 /** A menu item that asks before it acts: the item's own onClick opens the dialog. */
 function DeleteMenu() {
@@ -181,9 +191,40 @@ function App() {
         <ComboboxContent>
           <ComboboxList>
             <ComboboxItem value={word}>{word}</ComboboxItem>
+            <ComboboxItem value="file">
+              <FileIcon aria-hidden="true" /> <span>{word}</span>
+            </ComboboxItem>
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
+      <Combobox>
+        <ComboboxInput aria-label="Country" />
+        <ComboboxContent>
+          <ComboboxList>
+            {countries.map(([country, code]) => (
+              <ComboboxItem key={country} value={country}>
+                {country} <span>{code}</span>
+              </ComboboxItem>
+            ))}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <Menu>
+        <MenuTrigger>Marks</MenuTrigger>
+        <MenuContent>
+          <MenuItem>
+            <FileIcon aria-hidden="true" /> Plain
+          </MenuItem>
+          <MenuCheckboxItem>
+            <FileIcon aria-hidden="true" /> Check
+          </MenuCheckboxItem>
+          <MenuRadioGroup>
+            <MenuRadioItem value="radio">
+              <FileIcon aria-hidden="true" /> Radio
+            </MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuContent>
+      </Menu>
       <Popover>
         <PopoverTrigger>Size</PopoverTrigger>
         <PopoverContent aria-label="Size">

@@ -243,6 +243,9 @@ test.describe("one long word on a 320px screen", () => {
             textLeft: Math.min(...edges.map((edge) => edge.left)),
             textRight: Math.max(...edges.map((edge) => edge.right)),
             page: document.documentElement.scrollWidth,
+            sideways: [el, ...el.querySelectorAll("[data-slot$=-list]")].some(
+              (part) => part.scrollWidth > part.clientWidth,
+            ),
           };
         });
         expect(measured.left).toBeGreaterThanOrEqual(0);
@@ -250,6 +253,7 @@ test.describe("one long word on a 320px screen", () => {
         expect(measured.textLeft).toBeGreaterThanOrEqual(measured.left);
         expect(measured.textRight).toBeLessThanOrEqual(measured.right);
         expect(measured.page).toBe(320);
+        expect(measured.sideways, "scrolls sideways").toBe(false);
       });
     }
   }
@@ -270,6 +274,20 @@ test.describe("one long word on a 320px screen", () => {
     expect(await width("[data-slot=combobox-content]")).toBe(
       await width("[data-slot=combobox-frame]:has([aria-label='Long combobox'])"),
     );
+  });
+
+  test("a second piece of text in an option stays whole beside a long label", async ({ page }) => {
+    await open(page);
+    await page.getByRole("combobox", { name: "Country" }).click();
+    await popup(page);
+    for (const code of ["+971", "+387", "+1784"]) {
+      const lines = await page.getByText(code, { exact: true }).evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+      });
+      expect(lines, code).toBe(1);
+    }
   });
 
   test("a popover breaks a long word, but not the label beside a field", async ({ page }) => {
@@ -342,6 +360,29 @@ for (const dir of ["ltr", "rtl"] as const) {
     });
   });
 }
+
+test("an icon is 16px in every kind of item, and the rows are as high as each other", async ({
+  page,
+}) => {
+  await open(page);
+  const measure = (item: Locator) =>
+    item.evaluate((el) => {
+      const icon = (el.querySelector("svg") as Element).getBoundingClientRect();
+      return { icon: [icon.width, icon.height], row: el.getBoundingClientRect().height };
+    });
+  await page.getByRole("button", { name: "Marks" }).click();
+  await popup(page);
+  const plain = await measure(itemOf(page, "Plain"));
+  expect(plain.icon).toEqual([16, 16]);
+  expect(await measure(itemOf(page, "Check"))).toEqual(plain);
+  expect(await measure(itemOf(page, "Radio"))).toEqual(plain);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toBeHidden();
+  await page.getByRole("combobox", { name: "Long combobox" }).click();
+  await popup(page);
+  const option = page.getByRole("option").filter({ has: page.locator("span:not([data-slot])") });
+  expect((await measure(option)).icon).toEqual([16, 16]);
+});
 
 for (const { name, show, item } of lists) {
   test(`${name}'s separator is as wide as its items`, async ({ page }) => {
