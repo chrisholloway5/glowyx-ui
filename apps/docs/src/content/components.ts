@@ -4,6 +4,8 @@ import type {
   CardPartProps,
   CheckboxGroupProps,
   CheckboxProps,
+  ComboboxInputProps,
+  ComboboxProps,
   DialogContentProps,
   FieldErrorProps,
   FieldProps,
@@ -349,6 +351,50 @@ const selectValueProps = {
   },
 } satisfies Partial<PropDocs<SelectValueProps>>;
 
+const comboboxProps = {
+  items: {
+    type: "Value[]",
+    description:
+      "The options as data. Typing filters them, and the list function child renders each one.",
+  },
+  value: {
+    type: "Value",
+    description: "The chosen value. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "Value",
+    description: "The starting value, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: Value, details) => void",
+    description: "Called with the new value when the user chooses an option.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+} satisfies Partial<PropDocs<ComboboxProps>>;
+
+const comboboxInputProps: PropDocs<
+  Pick<ComboboxInputProps, "showClear" | "clearLabel" | "triggerLabel">
+> = {
+  showClear: {
+    type: "boolean",
+    default: "false",
+    description: "Shows a button that clears the choice.",
+  },
+  clearLabel: {
+    type: "string",
+    default: '"Clear selection"',
+    description: "Accessible name of the clear button.",
+  },
+  triggerLabel: {
+    type: "string",
+    default: '"Show options"',
+    description: "Accessible name of the button that opens the list.",
+  },
+};
+
 const cardProps = {
   render: renderRow,
   className: classNameRow,
@@ -647,6 +693,51 @@ export const componentDocs: ComponentDoc[] = [
       "Name it with SelectLabel, or with aria-label on SelectTrigger. The trigger is read as a combobox with its value.",
     motion:
       "The list fades and scales in over 150 ms; with reduced motion it appears at once. With a mouse, the open list lines the chosen option up with the trigger; set alignItemWithTrigger={false} to open it below.",
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    description: "A select you can type in to filter the options.",
+    category: "forms",
+    registryName: "combobox",
+    imports: [
+      "Combobox",
+      "ComboboxContent",
+      "ComboboxEmpty",
+      "ComboboxInput",
+      "ComboboxItem",
+      "ComboboxList",
+      "Field",
+      "FieldLabel",
+    ],
+    usage:
+      'const fruits = ["Apple", "Apricot", "Banana"];\n\nexport function FruitCombobox() {\n  return (\n    <Field>\n      <FieldLabel>Fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInput placeholder="e.g. Apple" />\n        <ComboboxContent>\n          <ComboboxEmpty>No fruit found.</ComboboxEmpty>\n          <ComboboxList>\n            {(fruit: string) => (\n              <ComboboxItem key={fruit} value={fruit}>\n                {fruit}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </Field>\n  );\n}',
+    examples: ["combobox-basic", "combobox-field"],
+    props: [
+      {
+        component: "Combobox",
+        rows: comboboxProps,
+        inherits: everyPropOf("combobox", "Base UI Combobox"),
+      },
+      {
+        component: "ComboboxInput",
+        rows: comboboxInputProps,
+        inherits: {
+          text: "Every other prop goes to the input; className styles the frame. More on the input in",
+          label: "Base UI Combobox",
+          href: baseUi("combobox"),
+        },
+      },
+    ],
+    keyboard: [
+      { keys: "Typing", action: "Filters the options." },
+      { keys: "Arrow Down or Arrow Up", action: "Opens the list and moves between options." },
+      { keys: "Enter", action: "Chooses the highlighted option." },
+      { keys: "Escape", action: "Closes the list." },
+    ],
+    accessibility:
+      "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches.",
+    motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
     slug: "card",

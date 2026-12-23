@@ -7,6 +7,8 @@ import CardBasic from "./card-basic";
 import CheckboxBasic from "./checkbox-basic";
 import CheckboxDescription from "./checkbox-description";
 import CheckboxGroupExample from "./checkbox-group";
+import ComboboxBasic from "./combobox-basic";
+import ComboboxField from "./combobox-field";
 import DialogBasic from "./dialog-basic";
 import FieldBasic from "./field-basic";
 import FieldErrorExample from "./field-error";
@@ -37,6 +39,8 @@ export const examples: Record<string, ComponentType> = {
   "checkbox-basic": CheckboxBasic,
   "checkbox-description": CheckboxDescription,
   "checkbox-group": CheckboxGroupExample,
+  "combobox-basic": ComboboxBasic,
+  "combobox-field": ComboboxField,
   "dialog-basic": DialogBasic,
   "field-basic": FieldBasic,
   "field-error": FieldErrorExample,

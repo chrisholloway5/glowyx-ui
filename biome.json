@@ -34,7 +34,14 @@
         "noLabelWithoutControl": {
           "level": "error",
           "options": {
-            "inputComponents": ["Input", "Textarea", "Checkbox", "RadioGroupItem", "Switch"],
+            "inputComponents": [
+              "Input",
+              "Textarea",
+              "Checkbox",
+              "RadioGroupItem",
+              "Switch",
+              "ComboboxInput"
+            ],
             "labelComponents": ["Label"]
           }
         }

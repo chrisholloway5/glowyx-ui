@@ -8,6 +8,14 @@ import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/ui/combobox";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
@@ -84,6 +92,19 @@ function App() {
               <SelectItem value="apple">Apple</SelectItem>
             </SelectContent>
           </Select>
+          <Combobox items={["Apple"]}>
+            <ComboboxInput aria-label="Fruit" showClear />
+            <ComboboxContent>
+              <ComboboxEmpty>No fruit found.</ComboboxEmpty>
+              <ComboboxList>
+                {(item: string) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

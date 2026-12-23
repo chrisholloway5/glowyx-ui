@@ -130,6 +130,15 @@ test("the Select example opens with the keyboard and closes with Escape", async 
   await expect(trigger).toBeFocused();
 });
 
+test("the Combobox example filters as you type and closes with Escape", async ({ page }) => {
+  await page.goto("/docs/components/combobox/");
+  const input = page.getByRole("combobox", { name: "Fruit" }).first();
+  await input.fill("ap");
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox")).toBeHidden();
+});
+
 test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
   page,
 }) => {

@@ -89,6 +89,9 @@ try {
     if (!text.includes('from "@/ui/label"')) return 'does not import "@/ui/label"';
     return undefined;
   });
+  expectFile(app, "src/ui/combobox.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
       ? undefined
