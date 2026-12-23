@@ -20,6 +20,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           "outline-hidden transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-checked:bg-primary",
+          // The track has no border to colour, so the ring alone marks it invalid.
           "aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
           "data-invalid:ring-[3px] data-invalid:ring-destructive/25",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
