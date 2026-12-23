@@ -2,7 +2,7 @@
 
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { ChevronDownIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type AccordionProps = BaseAccordion.Root.Props;
@@ -43,11 +43,11 @@ export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(func
 });
 
 const headings = {
-  2: <h2 />,
-  3: <h3 />,
-  4: <h4 />,
-  5: <h5 />,
-  6: <h6 />,
+  2: (props: HTMLAttributes<HTMLHeadingElement>) => <h2 {...props} />,
+  3: (props: HTMLAttributes<HTMLHeadingElement>) => <h3 {...props} />,
+  4: (props: HTMLAttributes<HTMLHeadingElement>) => <h4 {...props} />,
+  5: (props: HTMLAttributes<HTMLHeadingElement>) => <h5 {...props} />,
+  6: (props: HTMLAttributes<HTMLHeadingElement>) => <h6 {...props} />,
 };
 
 export interface AccordionTriggerProps extends BaseAccordion.Trigger.Props {
