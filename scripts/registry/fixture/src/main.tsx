@@ -18,6 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/ui/alert-dialog";
 import { Aurora } from "@/ui/aurora";
+import { Badge } from "@/ui/badge";
 import {
   Breadcrumbs,
   BreadcrumbsItem,
@@ -52,6 +53,7 @@ import {
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
+import { Kbd } from "@/ui/kbd";
 import { Label } from "@/ui/label";
 import {
   Menu,
@@ -98,6 +100,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/ui/select";
+import { Separator } from "@/ui/separator";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/tabs";
@@ -192,6 +195,9 @@ function App() {
             <AlertTitle>Saved</AlertTitle>
             <AlertDescription>Your changes are live.</AlertDescription>
           </Alert>
+          <Badge variant="success">Paid</Badge>
+          <Kbd>Ctrl</Kbd>
+          <Separator />
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

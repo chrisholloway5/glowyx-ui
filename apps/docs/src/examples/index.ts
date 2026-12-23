@@ -5,6 +5,7 @@ import AlertBasic from "./alert-basic";
 import AlertDialogBasic from "./alert-dialog-basic";
 import AlertStatus from "./alert-status";
 import AuroraHero from "./aurora-hero";
+import BadgeVariants from "./badge-variants";
 import BreadcrumbsBasic from "./breadcrumbs-basic";
 import BreadcrumbsCollapsed from "./breadcrumbs-collapsed";
 import ButtonLoading from "./button-loading";
@@ -28,6 +29,7 @@ import GradientTextBasic from "./gradient-text-basic";
 import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
+import KbdBasic from "./kbd-basic";
 import LabelBasic from "./label-basic";
 import MenuBasic from "./menu-basic";
 import MenuCheckboxRadio from "./menu-checkbox-radio";
@@ -43,6 +45,7 @@ import ScrollAreaBasic from "./scroll-area-basic";
 import ScrollAreaHorizontal from "./scroll-area-horizontal";
 import SelectBasic from "./select-basic";
 import SelectGroups from "./select-groups";
+import SeparatorBasic from "./separator-basic";
 import SliderBasic from "./slider-basic";
 import SliderRange from "./slider-range";
 import SwitchBasic from "./switch-basic";
@@ -70,6 +73,7 @@ export const examples: Record<string, ComponentType> = {
   "alert-dialog-basic": AlertDialogBasic,
   "alert-status": AlertStatus,
   "aurora-hero": AuroraHero,
+  "badge-variants": BadgeVariants,
   "breadcrumbs-basic": BreadcrumbsBasic,
   "breadcrumbs-collapsed": BreadcrumbsCollapsed,
   "button-loading": ButtonLoading,
@@ -93,6 +97,7 @@ export const examples: Record<string, ComponentType> = {
   "gradient-text-custom": GradientTextCustom,
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
+  "kbd-basic": KbdBasic,
   "label-basic": LabelBasic,
   "menu-basic": MenuBasic,
   "menu-checkbox-radio": MenuCheckboxRadio,
@@ -108,6 +113,7 @@ export const examples: Record<string, ComponentType> = {
   "scroll-area-horizontal": ScrollAreaHorizontal,
   "select-basic": SelectBasic,
   "select-groups": SelectGroups,
+  "separator-basic": SeparatorBasic,
   "slider-basic": SliderBasic,
   "slider-range": SliderRange,
   "switch-basic": SwitchBasic,

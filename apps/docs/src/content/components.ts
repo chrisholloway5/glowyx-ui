@@ -4,6 +4,7 @@ import type {
   AlertDialogProps,
   AlertOwnProps,
   AuroraOwnProps,
+  BadgeOwnProps,
   BreadcrumbsEllipsisOwnProps,
   BreadcrumbsOwnProps,
   ButtonOwnProps,
@@ -22,6 +23,7 @@ import type {
   FieldProps,
   GradientTextOwnProps,
   InputProps,
+  KbdProps,
   LabelProps,
   MenuCheckboxItemProps,
   MenuContentProps,
@@ -47,6 +49,7 @@ import type {
   SelectContentProps,
   SelectProps,
   SelectValueProps,
+  SeparatorProps,
   SliderOwnProps,
   SliderProps,
   SwitchProps,
@@ -827,6 +830,29 @@ const cardProps = {
   render: renderRow,
   className: classNameRow,
 } satisfies Partial<PropDocs<CardPartProps>>;
+
+const badgeProps: PropDocs<BadgeOwnProps> = {
+  variant: {
+    type: '"default" | "secondary" | "outline" | "info" | "success" | "warning" | "error"',
+    default: '"default"',
+    description:
+      "The look. The four statuses use the same colours as Alert; outline draws only a border.",
+  },
+};
+
+const kbdProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<KbdProps>>;
+
+const separatorProps = {
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description:
+      "The direction the line runs. Horizontal fills the width, and vertical fills the height of its flex row.",
+  },
+} satisfies Partial<PropDocs<SeparatorProps>>;
 
 const alertProps: PropDocs<AlertOwnProps> = {
   variant: {
@@ -1684,6 +1710,19 @@ export const componentDocs: ComponentDoc[] = [
       "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
   },
   {
+    slug: "badge",
+    title: "Badge",
+    description: "A short label for a status, a count or a category.",
+    category: "data-display",
+    registryName: "badge",
+    imports: ["Badge"],
+    usage: 'export function PaidBadge() {\n  return <Badge variant="success">Paid</Badge>;\n}',
+    examples: ["badge-variants"],
+    props: [{ component: "Badge", rows: badgeProps, inherits: renderNote("span") }],
+    accessibility:
+      "A badge is plain text. Its colour adds meaning but can't carry it alone, so say the status in its words.",
+  },
+  {
     slug: "card",
     title: "Card",
     description:
@@ -1706,6 +1745,38 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",
+  },
+  {
+    slug: "kbd",
+    title: "Kbd",
+    description: "A key or shortcut, set in the keyboard's own type.",
+    category: "data-display",
+    registryName: "kbd",
+    imports: ["Kbd"],
+    usage: "export function CtrlKey() {\n  return <Kbd>Ctrl</Kbd>;\n}",
+    examples: ["kbd-basic"],
+    props: [{ component: "Kbd", rows: kbdProps, inherits: renderNote("kbd") }],
+    accessibility:
+      "Kbd renders a kbd element. Write keys as people say them, such as Ctrl or Shift; screen readers read symbols such as ⌘ unpredictably.",
+  },
+  {
+    slug: "separator",
+    title: "Separator",
+    description: "A thin line between sections, across or down.",
+    category: "data-display",
+    registryName: "separator",
+    imports: ["Separator"],
+    usage: "export function Divider() {\n  return <Separator />;\n}",
+    examples: ["separator-basic"],
+    props: [
+      {
+        component: "Separator",
+        rows: separatorProps,
+        inherits: everyPropOf("separator", "Base UI Separator"),
+      },
+    ],
+    accessibility:
+      "It has role separator and its orientation. When it only decorates, aria-hidden takes it out of what screen readers read.",
   },
   {
     slug: "alert",

@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from "lucide-react";
 
-/** The looks Alert and Toast share. `error` is drawn in `destructive`. */
+/** The looks Alert, Toast and Badge share. `error` is drawn in `destructive`. */
 export type Status = "default" | "info" | "success" | "warning" | "error";
 
 /** The chip's shape: a 24px circle that holds a 14px icon. */

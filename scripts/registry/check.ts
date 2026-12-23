@@ -167,6 +167,11 @@ try {
       ? undefined
       : 'does not import "@/lib/status-styles"',
   );
+  expectFile(app, "src/ui/badge.tsx", (text) =>
+    text.includes('from "@/lib/status-styles"')
+      ? undefined
+      : 'does not import "@/lib/status-styles"',
+  );
   expectFile(app, "src/ui/toast.tsx", (text) => {
     for (const path of ["@/lib/status-styles", "@/ui/button"]) {
       if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;

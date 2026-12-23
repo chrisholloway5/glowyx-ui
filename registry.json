@@ -183,6 +183,18 @@
       ]
     },
     {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label for a status, a count or a category.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -190,6 +202,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key or shortcut, set in the keyboard's own type.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between sections, across or down.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -478,7 +514,7 @@
       "name": "status-styles",
       "type": "registry:lib",
       "title": "Status styles",
-      "description": "The filled status chips Alert and Toast share.",
+      "description": "The filled status chips Alert, Toast and Badge share.",
       "files": [
         {
           "path": "packages/ui/src/lib/status-styles.ts",
