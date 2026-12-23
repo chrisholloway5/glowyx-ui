@@ -127,6 +127,22 @@ describe("Drawer", () => {
     await waitFor(() => expect(trigger).toHaveFocus());
   });
 
+  // On a phone the strip beside the drawer is its viewport, which sits over the backdrop, so a tap
+  // there lands on the viewport rather than the backdrop.
+  it("closes when the viewport strip beside it is pressed", async () => {
+    const onOpenChange = vi.fn();
+    render(<Demo defaultOpen onOpenChange={onOpenChange} />);
+    const popup = await screen.findByRole("dialog");
+    const viewport = popup.closest<HTMLElement>("[data-slot=drawer-viewport]");
+    if (!viewport) throw new Error("the drawer has no viewport");
+    await userEvent.click(viewport);
+    expect(onOpenChange).toHaveBeenCalledWith(
+      false,
+      expect.objectContaining({ reason: "outside-press" }),
+    );
+    await waitFor(() => expect(popup).not.toHaveAttribute("data-open"));
+  });
+
   it("reports closing through onOpenChange", async () => {
     const onOpenChange = vi.fn();
     render(<Demo defaultOpen onOpenChange={onOpenChange} />);
