@@ -5,6 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { startsWithUseClient } from "../registry/lib.ts";
 
 const dist = join(import.meta.dirname, "..", "..", "packages", "ui", "dist");
 const problems: string[] = [];
@@ -32,14 +33,11 @@ for (const file of scripts) {
   const source = readFileSync(file, "utf8");
   const path = rel(file);
 
-  if (
-    /^dist\/(components\/.+|hooks\/[^/]+)\.js$/.test(path) &&
-    !source.startsWith('"use client";')
-  ) {
+  if (/^dist\/(components\/.+|hooks\/[^/]+)\.js$/.test(path) && !startsWithUseClient(source)) {
     problems.push(`${path} does not start with "use client";`);
   }
   // lib/ holds plain functions a server component may call, such as buttonVariants.
-  if (path.startsWith("dist/lib/") && source.startsWith('"use client";')) {
+  if (path.startsWith("dist/lib/") && startsWithUseClient(source)) {
     problems.push(`${path} starts with "use client", so server components could not call it`);
   }
 
@@ -95,7 +93,7 @@ const declared = new Set<string>();
 const indexTypes = existsSync(join(dist, "index.d.ts"))
   ? readFileSync(join(dist, "index.d.ts"), "utf8")
   : "";
-for (const [, names] of indexTypes.matchAll(/export\s*\{([^}]*)\}/g)) {
+for (const [, names] of indexTypes.matchAll(/export\s*(?:type\s*)?\{([^}]*)\}/g)) {
   for (const name of (names ?? "").split(",")) declared.add(name.replace(/^\s*type\s+/, "").trim());
 }
 const api = [
@@ -425,6 +423,8 @@ const api = [
   "Spinner",
   "SpinnerOwnProps",
   "SpinnerProps",
+  "ChartSeries",
+  "NumericKey",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.
