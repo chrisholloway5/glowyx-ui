@@ -619,6 +619,18 @@
       ]
     },
     {
+      "name": "use-form-reset",
+      "type": "registry:hook",
+      "title": "useFormReset",
+      "description": "Starts a control again when its form resets, so what it shows and what it submits agree.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-form-reset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "merge-class-name",
       "type": "registry:lib",
       "title": "Merge className",
