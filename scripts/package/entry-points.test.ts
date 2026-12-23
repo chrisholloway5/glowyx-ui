@@ -56,6 +56,15 @@ describe("entryPointProblems", () => {
     ]);
   });
 
+  // TypeScript 7 rejects `import "glowyx-ui/styles.css"` when nothing says what it is.
+  it("names a stylesheet without types", () => {
+    for (const wrong of ["./dist/styles.css", { default: "./dist/styles.css" }]) {
+      expect(entryPointProblems({ ...good, "./styles.css": wrong }, index, files)).toEqual([
+        'package.json lacks the export "./styles.css": {"types":"./dist/styles.css.d.ts","default":"./dist/styles.css"}',
+      ]);
+    }
+  });
+
   it("names a file that isn't there", () => {
     const some = new Set([...files].filter((file) => file !== "./dist/styles.css.d.ts"));
     expect(entryPointProblems(good, index, some)).toEqual([

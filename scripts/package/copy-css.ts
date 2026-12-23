@@ -1,6 +1,7 @@
 /**
  * Finishes the CSS in packages/ui/dist after the Tailwind CLI: copies the hand-written entry points,
- * and keeps the prebuilt stylesheet off everything on the page that isn't ours.
+ * keeps the prebuilt stylesheet off everything on the page that isn't ours, and writes the types that
+ * let TypeScript 7 accept `import "glowyx-ui/styles.css"`.
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,3 +15,6 @@ for (const name of ["tokens.css", "theme.css"]) {
 }
 const styles = join(dist, "styles.css");
 writeFileSync(styles, scopeStyles(readFileSync(styles, "utf8")));
+for (const name of ["styles.css", "theme.css"]) {
+  writeFileSync(join(dist, `${name}.d.ts`), "export {};\n");
+}

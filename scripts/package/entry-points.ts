@@ -8,7 +8,8 @@ export type Exports = Record<string, string | Record<string, string>>;
  * something from has a path of its own, named like its file: `glowyx-ui/button`. In Next.js with
  * webpack, a server component that takes a Button from the barrel ships every component, and one
  * such import undoes the rest, so none may be missing. A module that gives the barrel only types needs
- * none: types add nothing to a page. `files` holds the package's files, each starting with "./".
+ * none: types add nothing to a page. A stylesheet has types beside it, because TypeScript 7 rejects an
+ * import it knows nothing about. `files` holds the package's files, each starting with "./".
  */
 export function entryPointProblems(
   exports: Exports,
@@ -27,13 +28,19 @@ export function entryPointProblems(
     expected.set(`./${name}`, JSON.stringify(entry));
   }
 
+  for (const [path, entry] of Object.entries(exports)) {
+    if (!path.endsWith(".css")) continue;
+    const file = typeof entry === "string" ? entry : entry.default;
+    expected.set(path, JSON.stringify({ types: `${file}.d.ts`, default: file }));
+  }
+
   for (const [path, entry] of expected) {
     if (JSON.stringify(exports[path]) !== entry) {
       problems.push(`package.json lacks the export "${path}": ${entry}`);
     }
   }
   for (const [path, entry] of Object.entries(exports)) {
-    const other = path === "." || /\.(css|json)$/.test(path);
+    const other = path === "." || path === "./package.json";
     if (!other && !expected.has(path)) {
       problems.push(`package.json exports "${path}", which dist/index.js doesn't`);
     }
