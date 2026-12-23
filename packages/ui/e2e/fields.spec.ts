@@ -54,6 +54,45 @@ test.describe("sizes", () => {
   });
 });
 
+test.describe("when a form resets", () => {
+  const saved = (page: Page, name: string) => page.getByRole("textbox", { name: `Saved ${name}` });
+
+  async function fill(page: Page) {
+    await saved(page, "name").fill("Grace");
+    await saved(page, "note").fill("Bye");
+    await saved(page, "code").fill("GX");
+    await saved(page, "guests").fill("7");
+  }
+
+  async function expectDefaults(page: Page) {
+    await expect(saved(page, "guests")).toHaveValue("2");
+    await expect(saved(page, "name")).toHaveValue("Ada");
+    await expect(saved(page, "note")).toHaveValue("Hello");
+    // Controlled: its owner still has it.
+    await expect(saved(page, "code")).toHaveValue("GX");
+  }
+
+  test("each field shows what the form then sends, and Enter keeps the focus in the field", async ({
+    page,
+  }) => {
+    await open(page);
+    await fill(page);
+    await saved(page, "guests").press("Enter");
+    await expect(page.getByTestId("saves")).toHaveText("guests=7 name=Grace note=Bye code=GX");
+    await expectDefaults(page);
+    await expect(saved(page, "guests")).toBeFocused();
+    await saved(page, "guests").press("Enter");
+    await expect(page.getByTestId("saves")).toHaveText(/, guests=2 name=Ada note=Hello code=GX$/);
+  });
+
+  test("a reset button does the same", async ({ page }) => {
+    await open(page);
+    await fill(page);
+    await page.getByRole("button", { name: "Start again" }).click();
+    await expectDefaults(page);
+  });
+});
+
 test.describe("a file input on a narrow screen", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 

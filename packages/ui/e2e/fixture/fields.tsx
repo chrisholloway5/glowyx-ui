@@ -1,8 +1,32 @@
 // Input, Textarea and Number Field, for fields.spec.ts.
 import { Button, Input, NumberField, Textarea } from "glowyx-ui";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const sizes = ["sm", "md", "lg"] as const;
+
+/** React resets the form itself once the action is done. */
+function Saved() {
+  const [saves, setSaves] = useState<string[]>([]);
+  const [code, setCode] = useState("");
+  return (
+    <form
+      data-testid="form"
+      action={async (data: FormData) => {
+        const save = ["guests", "name", "note", "code"].map((key) => `${key}=${data.get(key)}`);
+        setSaves((all) => [...all, save.join(" ")]);
+      }}
+    >
+      <NumberField aria-label="Saved guests" name="guests" defaultValue={2} />
+      <Input aria-label="Saved name" name="name" defaultValue="Ada" />
+      <Textarea aria-label="Saved note" name="note" defaultValue="Hello" />
+      <Input aria-label="Saved code" name="code" value={code} onValueChange={setCode} />
+      <Button type="submit">Send</Button>
+      <Button type="reset">Start again</Button>
+      <output data-testid="saves">{saves.join(", ")}</output>
+    </form>
+  );
+}
 
 function App() {
   return (
@@ -32,6 +56,7 @@ function App() {
         defaultValue={2}
         className="h-8"
       />
+      <Saved />
     </main>
   );
 }

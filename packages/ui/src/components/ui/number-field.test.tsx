@@ -235,6 +235,48 @@ describe("NumberField", () => {
     expect(document.querySelector("[data-slot=number-field-group]")).toHaveClass("h-full");
   });
 
+  it("starts again from its default when its form resets, and keeps the focus", async () => {
+    const { container } = render(
+      <form>
+        <NumberField aria-label="Guests" name="guests" defaultValue={2} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    const input = () => screen.getByRole("textbox", { name: "Guests" });
+    await userEvent.clear(input());
+    await userEvent.type(input(), "7");
+    expect(new FormData(form).get("guests")).toBe("7");
+    await act(async () => form.reset());
+    expect(input()).toHaveValue("2");
+    expect(new FormData(form).get("guests")).toBe("2");
+    expect(input()).toHaveFocus();
+  });
+
+  it("keeps a controlled number when its form resets", async () => {
+    const { container } = render(
+      <form>
+        <NumberField aria-label="Guests" name="guests" value={4} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    await act(async () => form.reset());
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveValue("4");
+    expect(new FormData(form).get("guests")).toBe("4");
+  });
+
+  it("does not take the focus back with autoFocus when its form resets", async () => {
+    render(
+      <form>
+        <Field>
+          <NumberField aria-label="Guests" defaultValue={2} autoFocus />
+        </Field>
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
+  });
+
   it("puts data-slot on every part", () => {
     render(<NumberField aria-label="Guests" />);
     for (const slot of [

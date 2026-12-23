@@ -4,6 +4,7 @@ import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -77,12 +78,14 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     className,
     ...props
   },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
   // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
   // which an undefined would take away.
   const inputProps = {
-    ...(autoFocus !== undefined && { autoFocus }),
+    // Not when a reset has drawn the field again: the focus stays where it is.
+    ...(autoFocus !== undefined && { autoFocus: autoFocus && key === 0 }),
     ...(autoComplete !== undefined && { autoComplete }),
     ...(inputMode !== undefined && { inputMode }),
     ...(enterKeyHint !== undefined && { enterKeyHint }),
@@ -91,6 +94,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
   };
   return (
     <BaseNumberField.Root
+      key={key}
       ref={ref}
       data-slot="number-field"
       className={mergeClassName(cn("w-full", fieldClasses.height[size]), className)}
