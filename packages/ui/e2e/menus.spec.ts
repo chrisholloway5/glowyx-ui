@@ -285,3 +285,52 @@ test.describe("one long word on a 320px screen", () => {
     expect(measured.labelLines).toBe(1);
   });
 });
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test.describe(`a shortcut, ${dir}`, () => {
+    test.use({ viewport: { width: 320, height: 720 } });
+
+    /** How far the shortcut's end is from its item's, and the height of its text in lines. */
+    const place = (shortcut: Locator, rtl: boolean) =>
+      shortcut.evaluate((el, isRtl) => {
+        const own = el.getBoundingClientRect();
+        const item = (el.parentElement as Element).getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const tops = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)));
+        return {
+          gap: isRtl ? own.left - item.left : item.right - own.right,
+          lines: tops.size,
+        };
+      }, rtl);
+
+    test("reads its keys in order, 8px from the item's end", async ({ page }) => {
+      await open(page, { dir });
+      await page.getByRole("button", { name: "Options", exact: true }).click();
+      await popup(page);
+      const shortcut = page.getByText("⌘E");
+      const lefts = await shortcut.evaluate((el) => {
+        const text = el.firstChild as Text;
+        return [0, 1].map((at) => {
+          const range = document.createRange();
+          range.setStart(text, at);
+          range.setEnd(text, at + 1);
+          return range.getBoundingClientRect().left;
+        });
+      });
+      expect(lefts[0]).toBeLessThan(lefts[1] as number);
+      expect((await place(shortcut, dir === "rtl")).gap).toBeCloseTo(8, 0);
+    });
+
+    test("stays on one line beside a long label", async ({ page }) => {
+      await open(page, { dir });
+      await page.getByRole("button", { name: "Long menu" }).click();
+      await popup(page);
+      for (const keys of ["Ctrl+Shift+K", "Ctrl+Shift+N"]) {
+        const { gap, lines } = await place(page.getByText(keys), dir === "rtl");
+        expect(lines, keys).toBe(1);
+        expect(gap, keys).toBeCloseTo(8, 0);
+      }
+    });
+  });
+}
