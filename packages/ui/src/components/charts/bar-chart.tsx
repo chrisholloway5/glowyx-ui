@@ -173,7 +173,7 @@ function BarMarks({
           data-slot="bar-chart-band"
           aria-hidden="true"
           // Removed from under the mouse, it would hide from React that the mouse then left the plot.
-          className="pointer-events-none absolute inset-y-0 bg-foreground/2"
+          className="pointer-events-none absolute inset-y-0 bg-foreground/2 [print-color-adjust:exact]"
           style={{ left: percent((view.active / count) * 100), width: percent(100 / count) }}
         />
       )}
