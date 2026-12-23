@@ -1577,7 +1577,8 @@ const menuItemProps: PropDocs<
   disabled: {
     type: "boolean",
     default: "false",
-    description: "Dims the item and skips it when moving through the menu.",
+    description:
+      "Dims the item, which can't be chosen. The arrow keys still stop at it, so that a screen reader can read it.",
   },
 };
 
@@ -3006,6 +3007,11 @@ export const componentDocs: ComponentDoc[] = [
     examples: ["menu-basic", "menu-checkbox-radio", "menu-submenu", "menu-alert-dialog"],
     notes: [
       {
+        id: "groups",
+        title: "Groups and submenus",
+        text: "A MenuGroupLabel must sit inside a MenuGroup or a MenuRadioGroup: anywhere else the menu throws an error when it opens. In a right-to-left page inside DirectionProvider, submenus open to the left.",
+      },
+      {
         id: "dialogs",
         title: "Asking before an item acts",
         text: "To confirm an action such as Delete, let the item's onClick open an Alert Dialog whose open state you hold, as the last example does. The item stays a menu item for screen readers, and closing the dialog puts the focus back on the menu's button. An AlertDialogTrigger that renders a MenuItem looks the same, but is read as a button inside the menu.",
@@ -3070,7 +3076,7 @@ export const componentDocs: ComponentDoc[] = [
         component: "ContextMenuContent",
         rows: contextMenuContentProps,
         inherits: {
-          text: "Its items are Menu's parts (MenuItem, MenuCheckboxItem, MenuSub…). Their props are on",
+          text: "Its items are Menu's parts (MenuItem, MenuCheckboxItem, MenuSub…), and a MenuGroupLabel must sit inside a MenuGroup here too. Their props are on",
           label: "the Menu page",
           href: "../menu/",
         },

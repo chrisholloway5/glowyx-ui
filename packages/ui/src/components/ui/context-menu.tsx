@@ -27,6 +27,7 @@ export interface ContextMenuContentProps
     >,
     Pick<BaseContextMenu.Portal.Props, "container"> {}
 
+/** The menu that opens, with Menu's items inside. A MenuGroupLabel must sit inside a MenuGroup. */
 export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentProps>(
   function ContextMenuContent(
     { className, side, sideOffset, align, alignOffset, collisionPadding, container, ...props },

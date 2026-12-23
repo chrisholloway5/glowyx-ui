@@ -35,6 +35,7 @@ export interface MenuContentProps
     >,
     Pick<BaseMenu.Portal.Props, "container"> {}
 
+/** The menu that opens, with the items inside. Placement props such as `side` and `align` go here. */
 export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent(
   {
     className,
@@ -76,9 +77,14 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
 const itemClasses = cn(popupClasses.item, "pe-2 [&_svg]:size-4 [&_svg]:shrink-0");
 
 export interface MenuItemProps extends BaseMenu.Item.Props {
+  /**
+   * How the item looks: `destructive` is red, for an action that removes something.
+   * @default "default"
+   */
   variant?: "default" | "destructive" | undefined;
 }
 
+/** An action: pass `onClick`. For another page use MenuLinkItem. */
 export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
   { className, variant = "default", ...props },
   ref,
@@ -124,6 +130,7 @@ export const MenuLinkItem = forwardRef<HTMLAnchorElement, MenuLinkItemProps>(fun
 
 export type MenuCheckboxItemProps = BaseMenu.CheckboxItem.Props;
 
+/** An item that turns something on or off. The menu stays open, unless you pass `closeOnClick`. */
 export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps>(
   function MenuCheckboxItem({ className, children, ...props }, ref) {
     return (
@@ -148,6 +155,7 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
 // biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, for a group without a value.
 export type MenuRadioGroupProps<Value = any> = BaseMenu.RadioGroup.Props<Value>;
 
+/** Holds the MenuRadioItems of one choice, and which of them is chosen. */
 export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
   function MenuRadioGroup(props, ref) {
     return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" {...props} />;
@@ -160,6 +168,10 @@ export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
 
 export type MenuRadioItemProps = BaseMenu.RadioItem.Props;
 
+/**
+ * One option of a MenuRadioGroup, chosen by its `value`. The menu stays open, unless you pass
+ * `closeOnClick`.
+ */
 export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(function MenuRadioItem(
   { className, children, ...props },
   ref,
@@ -184,12 +196,17 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
 
 export type MenuGroupProps = BaseMenu.Group.Props;
 
+/** Items that belong together. A MenuGroupLabel inside names them. */
 export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(props, ref) {
   return <BaseMenu.Group ref={ref} data-slot="menu-group" {...props} />;
 });
 
 export type MenuGroupLabelProps = BaseMenu.GroupLabel.Props;
 
+/**
+ * The heading of a group, read out with its items. Must sit inside a MenuGroup or a
+ * MenuRadioGroup: anywhere else the menu throws when it opens.
+ */
 export const MenuGroupLabel = forwardRef<HTMLDivElement, MenuGroupLabelProps>(
   function MenuGroupLabel({ className, ...props }, ref) {
     return (
@@ -225,6 +242,7 @@ export type MenuSubProps = BaseMenu.SubmenuRoot.Props;
 
 export type MenuSubTriggerProps = BaseMenu.SubmenuTrigger.Props;
 
+/** The item that opens a submenu, with an arrow at its end. Goes first in a MenuSub. */
 export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
   function MenuSubTrigger({ className, children, ...props }, ref) {
     return (
