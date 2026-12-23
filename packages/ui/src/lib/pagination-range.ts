@@ -15,7 +15,7 @@ function run(from: number, to: number): number[] {
 
 /**
  * The pages to show: the first, the last, the current one and its siblings, with "ellipsis" in
- * each gap. Past `2 × siblings + 5` pages the list always has that many entries, so the control
+ * each gap. Past `2 Ã— siblings + 5` pages the list always has that many entries, so the control
  * keeps its width as the page changes, and an ellipsis always stands for two pages or more.
  * Numbers are cut to whole ones, `page` is clamped into 1 to `pageCount` (a `page` that is not a
  * number counts as 1, a `siblings` that is not a number as the default 1, below 0 as 0), and
@@ -31,7 +31,10 @@ export function paginationRange(options: PaginationRangeOptions): PaginationRang
     : 1;
   const slots = 2 * siblings + 5;
   if (pageCount <= slots) return run(1, pageCount);
-  const current = Math.min(Math.max(Number.isFinite(options.page) ? Math.trunc(options.page) : 1, 1), pageCount);
+  const current = Math.min(
+    Math.max(Number.isFinite(options.page) ? Math.trunc(options.page) : 1, 1),
+    pageCount,
+  );
   if (current <= siblings + 3) {
     return [...run(1, 2 * siblings + 3), "ellipsis", pageCount];
   }
