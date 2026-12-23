@@ -26,6 +26,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/ui/combobox";
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/ui/context-menu";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
 import {
   Drawer,
@@ -229,6 +230,12 @@ function App() {
               <MenuItem variant="destructive">Delete</MenuItem>
             </MenuContent>
           </Menu>
+          <ContextMenu>
+            <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
+            <ContextMenuContent>
+              <MenuItem>Rename</MenuItem>
+            </ContextMenuContent>
+          </ContextMenu>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>

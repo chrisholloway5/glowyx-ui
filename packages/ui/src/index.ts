@@ -68,6 +68,14 @@ export {
   type ComboboxSeparatorProps,
 } from "./components/ui/combobox.js";
 export {
+  ContextMenu,
+  ContextMenuContent,
+  type ContextMenuContentProps,
+  type ContextMenuProps,
+  ContextMenuTrigger,
+  type ContextMenuTriggerProps,
+} from "./components/ui/context-menu.js";
+export {
   Dialog,
   DialogClose,
   DialogContent,

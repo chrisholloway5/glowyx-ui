@@ -106,6 +106,9 @@ try {
   expectFile(app, "src/ui/menu.tsx", (text) =>
     text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
   );
+  expectFile(app, "src/ui/context-menu.tsx", (text) =>
+    text.includes('from "@/ui/menu"') ? undefined : 'does not import "@/ui/menu"',
+  );
   expectFile(app, "src/ui/field.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );
