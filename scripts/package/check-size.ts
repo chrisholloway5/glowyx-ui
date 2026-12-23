@@ -4,6 +4,7 @@
  * `size ok (charts <n> B gzipped of 15000)`. Run: `node scripts/package/check-size.ts [app]`, where
  * `app` is a folder with glowyx-ui in its node_modules (default: this repo).
  */
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, type Rolldown } from "vite";
@@ -20,7 +21,20 @@ const slots = {
 };
 
 const app = process.argv[2] ?? join(import.meta.dirname, "..", "..");
+const modules = join(app, "node_modules");
 const problems: string[] = [];
+
+/** Ends the run as a failure, with one line per problem. */
+function fail(): never {
+  for (const problem of problems) console.error(problem);
+  process.exit(1);
+}
+
+// Without this, Vite would go on to the folders above and the working folder, and measure their copy.
+if (!existsSync(join(modules, "glowyx-ui", "dist", "index.js"))) {
+  problems.push(`no built glowyx-ui in ${modules}: install and build it first`);
+  fail();
+}
 
 /** The minified code of a production build whose one module imports `names` from glowyx-ui. */
 async function bundle(names: string[]): Promise<string> {
@@ -70,8 +84,5 @@ for (const slot of Object.values(slots)) {
 const size = gzipSync(charts).length;
 if (size > BUDGET) problems.push(`the charts are ${size} B gzipped, over the ${BUDGET} B budget`);
 
-if (problems.length > 0) {
-  for (const problem of problems) console.error(problem);
-  process.exit(1);
-}
+if (problems.length > 0) fail();
 console.log(`size ok (charts ${size} B gzipped of ${BUDGET})`);

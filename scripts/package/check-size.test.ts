@@ -73,12 +73,11 @@ export { Button } from "./components/ui/button.js";
   }
 }
 
-/** Runs the check on the app, from the app: run from this repo, it could find this repo's package. */
+/** Runs the check on the app from this repo, whose own glowyx-ui it must not measure instead. */
 function check() {
   const script = join(import.meta.dirname, "check-size.ts");
   // Node reports on itself in the same place as the check, some of it for what the environment sets.
   const run = spawnSync(process.execPath, ["--no-warnings", script, app], {
-    cwd: app,
     encoding: "utf8",
     env: {},
   });
@@ -111,6 +110,14 @@ describe("check-size", { timeout: 30_000 }, () => {
       code: 1,
       printed: "",
       problems: "the Button build contains chart code\n",
+    });
+  });
+
+  it("fails an app without a built glowyx-ui, and measures no other one", () => {
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems: `no built glowyx-ui in ${join(app, "node_modules")}: install and build it first\n`,
     });
   });
 
