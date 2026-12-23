@@ -1,5 +1,5 @@
 /**
- * Classes for the list popups (Select, Combobox), by part.
+ * Classes the popups and dialogs share, by part.
  * Kept free of "use client" so any module can import it.
  */
 

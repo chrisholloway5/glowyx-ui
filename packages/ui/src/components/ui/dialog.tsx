@@ -11,7 +11,7 @@ import { popupClasses } from "../../lib/popup-styles.js";
 import { buttonVariants } from "./button.js";
 
 /**
- * The frame Dialog and Alert Dialog share, by part. Not exported from the package.
+ * The frame Dialog, Alert Dialog and Drawer share, by part. Not exported from the package.
  * The close button's position and size are here so every frame that has one matches.
  */
 export const dialogClasses = {

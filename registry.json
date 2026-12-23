@@ -402,7 +402,7 @@
       "name": "popup-styles",
       "type": "registry:lib",
       "title": "Popup styles",
-      "description": "Shared classes for the Select and Combobox popups.",
+      "description": "Shared classes for the popups and dialogs.",
       "files": [
         {
           "path": "packages/ui/src/lib/popup-styles.ts",
