@@ -40,8 +40,36 @@ export const dialogClasses = {
   ),
 };
 
+/**
+ * Wraps `onOpenChange` so a modal stays open when the press that would close it landed on a toast.
+ * Base UI counts a toast, which sits outside the modal, as an outside press. Not exported from the package.
+ */
+export function keepOpenOnToastPress<
+  Details extends { reason: string; event: Event; cancel(): void },
+>(
+  onOpenChange?: (open: boolean, details: Details) => void,
+): (open: boolean, details: Details) => void {
+  return (open, details) => {
+    const target = details.event.target;
+    if (
+      !open &&
+      details.reason === "outside-press" &&
+      target instanceof Element &&
+      target.closest('[data-slot="toast-viewport"]')
+    ) {
+      details.cancel();
+      return;
+    }
+    onOpenChange?.(open, details);
+  };
+}
+
+export type DialogProps = BaseDialog.Root.Props;
+
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
-export const Dialog = BaseDialog.Root;
+export function Dialog({ onOpenChange, ...props }: DialogProps) {
+  return <BaseDialog.Root onOpenChange={keepOpenOnToastPress(onOpenChange)} {...props} />;
+}
 
 export const DialogTrigger = forwardRef<HTMLButtonElement, BaseDialog.Trigger.Props>(
   function DialogTrigger({ className, ...props }, ref) {

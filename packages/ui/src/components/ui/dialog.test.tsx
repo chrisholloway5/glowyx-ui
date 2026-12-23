@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  keepOpenOnToastPress,
 } from "./dialog.js";
 
 interface DemoProps {
@@ -87,6 +88,20 @@ describe("Dialog", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
   });
 
+  it("still closes on an outside press that isn't on a toast", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <Demo defaultOpen onOpenChange={onOpenChange} />
+      </>,
+    );
+    await screen.findByRole("dialog", { name: "Edit profile" });
+    await userEvent.click(document.body);
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
   it("renders nothing on the server while closed", () => {
     expect(renderToString(<Demo />)).not.toContain("Edit profile");
   });
@@ -112,5 +127,38 @@ describe("Dialog", () => {
     expect(header).toHaveClass("flex", "extra");
     expect(header).not.toHaveAttribute("render");
     expect(footer).not.toHaveAttribute("render");
+  });
+});
+
+describe("keepOpenOnToastPress", () => {
+  function press(target: Element, reason = "outside-press") {
+    return { reason, event: { target } as unknown as Event, cancel: vi.fn() };
+  }
+
+  it("cancels an outside press that landed inside the toast viewport", () => {
+    const viewport = document.createElement("div");
+    viewport.dataset.slot = "toast-viewport";
+    const button = viewport.appendChild(document.createElement("button"));
+    const onOpenChange = vi.fn();
+    const details = press(button);
+    keepOpenOnToastPress(onOpenChange)(false, details);
+    expect(details.cancel).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("passes every other change through", () => {
+    const outside = document.createElement("div");
+    const onOpenChange = vi.fn();
+    const outsidePress = press(outside);
+    keepOpenOnToastPress(onOpenChange)(false, outsidePress);
+    const escapeKey = press(outside, "escape-key");
+    keepOpenOnToastPress(onOpenChange)(false, escapeKey);
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+    expect(outsidePress.cancel).not.toHaveBeenCalled();
+    expect(escapeKey.cancel).not.toHaveBeenCalled();
+  });
+
+  it("works without an onOpenChange", () => {
+    expect(() => keepOpenOnToastPress()(true, press(document.body))).not.toThrow();
   });
 });

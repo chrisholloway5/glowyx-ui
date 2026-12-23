@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
@@ -20,11 +20,12 @@ import {
 interface DemoProps {
   defaultOpen?: boolean;
   side?: DrawerSide;
+  onOpenChange?: (open: boolean, details: unknown) => void;
 }
 
-function Demo({ defaultOpen, side }: DemoProps) {
+function Demo({ defaultOpen, side, onOpenChange }: DemoProps) {
   return (
-    <Drawer defaultOpen={defaultOpen} side={side}>
+    <Drawer defaultOpen={defaultOpen} side={side} onOpenChange={onOpenChange}>
       <DrawerTrigger>Filters</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -124,6 +125,13 @@ describe("Drawer", () => {
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Filters" })).toBeNull());
     expect(screen.getByRole("dialog", { name: "Order" })).toBeInTheDocument();
     await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("reports closing through onOpenChange", async () => {
+    const onOpenChange = vi.fn();
+    render(<Demo defaultOpen onOpenChange={onOpenChange} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
   });
 
   it("merges className last and forwards ref on DrawerContent", async () => {

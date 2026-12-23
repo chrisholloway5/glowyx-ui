@@ -8,7 +8,7 @@ import { XIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
-import { dialogClasses } from "./dialog.js";
+import { dialogClasses, keepOpenOnToastPress } from "./dialog.js";
 
 /** The edge a drawer slides in from. */
 export type DrawerSide = "top" | "right" | "bottom" | "left";
@@ -26,8 +26,14 @@ export interface DrawerProps extends Omit<BaseDrawer.Root.Props, "swipeDirection
 }
 
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
-export function Drawer({ side = "right", ...props }: DrawerProps) {
-  return <BaseDrawer.Root swipeDirection={swipeDirections[side]} {...props} />;
+export function Drawer({ side = "right", onOpenChange, ...props }: DrawerProps) {
+  return (
+    <BaseDrawer.Root
+      swipeDirection={swipeDirections[side]}
+      onOpenChange={keepOpenOnToastPress(onOpenChange)}
+      {...props}
+    />
+  );
 }
 
 export type DrawerTriggerProps = BaseDrawer.Trigger.Props;
