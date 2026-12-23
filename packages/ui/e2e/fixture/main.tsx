@@ -144,6 +144,14 @@ const subscribers = months.map((month, i) => ({
   paid: 30 + i * 5,
 }));
 
+// Three series over a year, the most that fit a phone. Refunds are tiny beside sales, and June's aren't in yet.
+const takings = months.map((month, i) => ({
+  month,
+  online: 8200 + i * 300,
+  shop: 6100 + i * 150,
+  refunds: month === "Jun" ? null : -(20 + i * 5),
+}));
+
 // Best sellers, one of them named by a 60-character word with nowhere to break.
 const products = [
   { product: "Stoneware teapot", sold: 1840 },
@@ -697,6 +705,19 @@ function App() {
             { key: "paid", label: "Paid" },
           ]}
           label="Subscribers by month"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-three-series" style={{ width: "100%" }}>
+        <BarChart
+          data={takings}
+          index="month"
+          series={[
+            { key: "online", label: "Online" },
+            { key: "shop", label: "Shop" },
+            { key: "refunds", label: "Refunds" },
+          ]}
+          label="Takings by month"
           locale="en-US"
         />
       </div>

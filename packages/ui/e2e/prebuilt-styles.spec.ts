@@ -1470,6 +1470,33 @@ for (const [condition, host] of [
       }
     });
 
+    test("three series' bars are all one width on a 320px phone, and no group reaches the next", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      const groups = await page
+        .getByTestId("bar-chart-three-series")
+        .locator("[data-slot=bar-chart-group]")
+        .evaluateAll((els) =>
+          els.map((group) =>
+            Array.from(group.querySelectorAll("[data-slot=bar-chart-bar]"), (bar) => {
+              const { left, right, width } = bar.getBoundingClientRect();
+              return { left, right, width };
+            }),
+          ),
+        );
+      // June's refunds are missing, and the two bars beside their place are no wider.
+      expect(groups.map((bars) => bars.length)).toEqual([3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3]);
+      const widths = groups.flat().map((bar) => bar.width);
+      expect(Math.min(...widths)).toBeGreaterThanOrEqual(2);
+      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(0.1);
+      for (const [i, bars] of groups.slice(1).entries()) {
+        const before = groups[i]?.at(-1)?.right as number;
+        expect(bars[0]?.left, `group ${i + 1}`).toBeGreaterThan(before + 1);
+      }
+    });
+
     test("horizontal bar labels wrap on a 320px phone, and every value stays visible", async ({
       page,
     }) => {

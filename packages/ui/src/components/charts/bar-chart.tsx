@@ -116,9 +116,6 @@ function Bar({
   );
 }
 
-/** A column's share of its group, so the group sets its width. */
-const barWidth = "min-w-0.5 max-w-12 flex-1";
-
 /** Vertical: the gridlines, the band behind the active category, and a group of bars for each row. */
 function BarMarks({
   view,
@@ -174,15 +171,16 @@ function BarMarks({
           // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
           key={row}
           data-slot="bar-chart-group"
-          // Plots don't mirror, and a flex row would.
+          // Plots don't mirror, and a grid would.
           dir="ltr"
-          className="absolute inset-y-0 flex items-end justify-center gap-0.5"
+          // Equal columns, whatever their bars' borders take: a wider bar would look like more.
+          className="absolute inset-y-0 grid auto-cols-[minmax(0.125rem,3rem)] grid-flow-col grid-rows-1 items-end justify-center gap-0.5"
           style={{ left: percent(((row + 0.1) / count) * 100), width: percent(80 / count) }}
         >
           {series.map((item, s) => {
             const value = values[s]?.[row] ?? null;
             // A missing bar keeps its place, so the bars beside it keep their width and side.
-            if (value === null) return <span key={item.key} className={barWidth} />;
+            if (value === null) return <span key={item.key} />;
             return (
               <Bar
                 key={item.key}
@@ -191,7 +189,6 @@ function BarMarks({
                 value={value}
                 className={cn(
                   "relative transition-[height,bottom]",
-                  barWidth,
                   value < 0
                     ? "rounded-b-[calc(var(--radius)/4)]"
                     : "rounded-t-[calc(var(--radius)/4)]",

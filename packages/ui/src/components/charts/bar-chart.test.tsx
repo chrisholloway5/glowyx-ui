@@ -277,6 +277,13 @@ describe("BarChart", () => {
     expect(slider()).toHaveAttribute("aria-valuetext", "Feb: New 95, Returning Not counted");
   });
 
+  it("gives every bar in a group one width, from 2px to 3rem", () => {
+    render(<Customers />);
+    for (const group of all("bar-chart-group")) {
+      expect(group).toHaveClass("grid", "grid-flow-col", "auto-cols-[minmax(0.125rem,3rem)]");
+    }
+  });
+
   it("keeps a missing bar's place, so the bars beside it keep their width and side", () => {
     render(
       <Customers
@@ -293,21 +300,16 @@ describe("BarChart", () => {
       [null, "returning"],
       ["new", null],
     ]);
-    for (const place of document.querySelectorAll("[data-slot=bar-chart-group] > *")) {
-      expect(place).toHaveClass("min-w-0.5", "max-w-12", "flex-1");
-    }
   });
 
-  it("draws one row as one centred group, its bars at most 3rem wide", () => {
+  it("draws one row as one centred group", () => {
     render(<Customers data={customers.slice(0, 1)} />);
     const groups = all("bar-chart-group");
     expect(groups).toHaveLength(1);
     expect(groups[0]?.style.left).toBe("10%");
     expect(groups[0]?.style.width).toBe("80%");
     expect(groups[0]).toHaveClass("justify-center", "gap-0.5");
-    const bars = all("bar-chart-bar", groups[0]);
-    expect(bars).toHaveLength(2);
-    for (const bar of bars) expect(bar).toHaveClass("min-w-0.5", "max-w-12", "flex-1");
+    expect(all("bar-chart-bar", groups[0])).toHaveLength(2);
   });
 
   it("keeps a group's bars in legend order, left to right, in a right-to-left page", () => {
