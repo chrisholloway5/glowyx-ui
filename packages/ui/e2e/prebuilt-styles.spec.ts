@@ -70,6 +70,18 @@ function style(page: Page, testId: string) {
   });
 }
 
+/** The colour that marks and text take in the forced palette. */
+function canvasText(page: Page) {
+  return page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.color = "CanvasText";
+    document.body.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
+}
+
 const transparent = "rgba(0, 0, 0, 0)";
 
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
@@ -1607,6 +1619,33 @@ for (const [condition, host] of [
         .locator("[data-slot=bar-chart-bar]")
         .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
       expect([...new Set(bars)]).toEqual(["exact"]);
+    });
+
+    test("a bar chart's series differ by fill in forced-colours mode: solid, hollow and striped", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const january = page
+        .getByTestId("bar-chart-three-series")
+        .locator("[data-slot=bar-chart-group]")
+        .first();
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ forcedColors: "active", colorScheme });
+        const ink = await canvasText(page);
+        const fills = await january.evaluate(
+          (group, ink) =>
+            Array.from(group.children, (bar) => {
+              const s = getComputedStyle(bar);
+              return { solid: s.backgroundColor === ink, striped: s.backgroundImage.includes(ink) };
+            }),
+          ink,
+        );
+        expect(fills, `${colorScheme} palette`).toEqual([
+          { solid: true, striped: false },
+          { solid: false, striped: false },
+          { solid: false, striped: true },
+        ]);
+      }
     });
 
     test("marks stay visible in forced-colours mode", async ({ page }) => {
