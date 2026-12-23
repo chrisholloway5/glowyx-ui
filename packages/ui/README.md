@@ -94,7 +94,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Charts:** Line Chart, Bar Chart, Donut Chart, Sparkline
 - **Effects:** Gradient Text, Aurora
 
-Each has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) with a live preview, its props and accessibility notes.
+Each has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/) with a live preview, its props and accessibility notes.
 
 ## Versions
 
