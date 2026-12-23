@@ -452,6 +452,10 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const files = item.files.map((file) => {
     const path = outputPathFor(file.path);
     const source = ctx.read(file.path);
+    // A lone one pairs with the next in the file, and an import between them would be missed. Write it as {"`"}.
+    if (source.replace(STRING_OR_COMMENT, "").includes("`")) {
+      throw new Error(`${file.path} has a backtick without a pair, so its imports can't be read`);
+    }
     const srcRelPath = pathUnder(SRC_ROOT, file.path);
     const served = srcRelPath
       ? servePackageFile(source, srcRelPath, item, ctx)

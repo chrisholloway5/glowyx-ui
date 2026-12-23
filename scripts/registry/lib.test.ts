@@ -617,6 +617,18 @@ export const title = cn("text-lg");
     }
   });
 
+  it("refuses a source with a lone backtick, which hides an import after it", () => {
+    const source = [
+      "const Help = () => <p>Press ` to open the console.</p>;",
+      'const icons = import("left-pad");',
+      "const name = `left`;",
+    ].join("\n");
+    expect(() => buildBlock({ "sales.tsx": source })).toThrow(/sales\.tsx has a backtick/);
+    // In a string or a comment it hides nothing.
+    const quoted = 'const key = "`"; // Press ` here.\n';
+    expect(() => buildBlock({ "sales.tsx": quoted })).not.toThrow();
+  });
+
   it("takes no // or /* in a block's strings for a comment", () => {
     for (const string of [
       '"https://x.test"',
