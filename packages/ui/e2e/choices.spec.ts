@@ -363,7 +363,9 @@ test("what is on prints without background graphics too", async ({ page }) => {
         getComputedStyle(part).getPropertyValue("-webkit-print-color-adjust"),
       ),
     );
-    expect(new Set(kept), kind).toEqual(new Set(["exact"]));
+    // An empty box prints as its outline: its fill, near black in the dark theme, would look filled in.
+    const empty = kind === "checkbox-off" || kind === "radio-off";
+    expect(new Set(kept), kind).toEqual(new Set([empty ? "economy" : "exact"]));
   }
 });
 

@@ -59,7 +59,8 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
           // The fill says what is on, so it prints without the browser's "background graphics" too.
-          "[print-color-adjust:exact]",
+          // An empty one does without: from the dark theme it would come out as a black one.
+          "data-checked:[print-color-adjust:exact]",
           // Forced colours keep only the system's: the fill marks it as on, and dashes as invalid.
           // The outline names its colour, or Firefox would draw it in the text's, unseen on the page.
           "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",
