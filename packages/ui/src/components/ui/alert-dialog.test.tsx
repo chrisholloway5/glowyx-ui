@@ -35,6 +35,8 @@ function MemberAlertDialog(props: AlertDialogProps<Member>) {
 function MemberTrigger(props: AlertDialogTriggerProps<Member>) {
   return <AlertDialogTrigger {...props} />;
 }
+// Wrappers often take the display name of the part they wrap.
+MemberTrigger.displayName = AlertDialogTrigger.displayName;
 
 interface DemoProps {
   defaultOpen?: boolean;

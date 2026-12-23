@@ -23,9 +23,12 @@ export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTrigg
   function AlertDialogTrigger(props, ref) {
     return <BaseAlertDialog.Trigger ref={ref} data-slot="alert-dialog-trigger" {...props} />;
   },
-) as <Payload = unknown>(
-  props: AlertDialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-) => ReactNode;
+) as {
+  <Payload = unknown>(
+    props: AlertDialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+  ): ReactNode;
+  displayName?: string | undefined;
+};
 
 export interface AlertDialogContentProps
   extends BaseAlertDialog.Popup.Props,

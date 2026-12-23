@@ -26,9 +26,12 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger(props, ref) {
     return <BaseDialog.Trigger ref={ref} data-slot="dialog-trigger" {...props} />;
   },
-) as <Payload = unknown>(
-  props: DialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-) => ReactNode;
+) as {
+  <Payload = unknown>(
+    props: DialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+  ): ReactNode;
+  displayName?: string | undefined;
+};
 
 export type DialogCloseProps = BaseDialog.Close.Props;
 

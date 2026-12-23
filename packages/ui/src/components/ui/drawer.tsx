@@ -60,9 +60,12 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
   function DrawerTrigger(props, ref) {
     return <BaseDrawer.Trigger ref={ref} data-slot="drawer-trigger" {...props} />;
   },
-) as <Payload = unknown>(
-  props: DrawerTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-) => ReactNode;
+) as {
+  <Payload = unknown>(
+    props: DrawerTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+  ): ReactNode;
+  displayName?: string | undefined;
+};
 
 const drawerClasses = {
   // The backdrop fades with the swipe, on top of the dialog backdrop's own open and close fade.

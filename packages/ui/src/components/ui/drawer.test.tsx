@@ -36,6 +36,8 @@ function MemberDrawer(props: DrawerProps<Member>) {
 function MemberTrigger(props: DrawerTriggerProps<Member>) {
   return <DrawerTrigger {...props} />;
 }
+// Wrappers often take the display name of the part they wrap.
+MemberTrigger.displayName = DrawerTrigger.displayName;
 
 interface DemoProps {
   defaultOpen?: boolean;

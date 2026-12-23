@@ -40,6 +40,8 @@ function MemberDialog(props: DialogProps<Member>) {
 function MemberTrigger(props: DialogTriggerProps<Member>) {
   return <DialogTrigger {...props} />;
 }
+// Wrappers often take the display name of the part they wrap.
+MemberTrigger.displayName = DialogTrigger.displayName;
 
 interface DemoProps {
   defaultOpen?: boolean;
