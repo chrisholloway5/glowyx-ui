@@ -12,6 +12,8 @@ import type {
   GradientTextOwnProps,
   InputProps,
   LabelProps,
+  NumberFieldOwnProps,
+  NumberFieldProps,
   RadioGroupItemProps,
   RadioGroupProps,
   SelectContentProps,
@@ -408,6 +410,63 @@ const selectValueProps = {
     description: "Shown while nothing is chosen. Show the form of an answer, not the label.",
   },
 } satisfies Partial<PropDocs<SelectValueProps>>;
+
+const numberFieldOwnProps: PropDocs<NumberFieldOwnProps> = {
+  decrementLabel: {
+    type: "string",
+    default: '"Decrease"',
+    description: "Accessible name of the minus button.",
+  },
+  incrementLabel: {
+    type: "string",
+    default: '"Increase"',
+    description: "Accessible name of the plus button.",
+  },
+  placeholder: {
+    type: "string",
+    description: "Shown while the input is empty. Show the form of an answer, not the label.",
+  },
+};
+
+const numberFieldProps = {
+  value: {
+    type: "number | null",
+    description: "The number. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "number",
+    description: "The starting number, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: number | null, details) => void",
+    description: "Called with the new number, or null when the input is empty.",
+  },
+  min: {
+    type: "number",
+    description: "The smallest number. The minus button is disabled there.",
+  },
+  max: {
+    type: "number",
+    description: "The largest number. The plus button is disabled there.",
+  },
+  step: {
+    type: 'number | "any"',
+    default: "1",
+    description: "Amount added or subtracted by the buttons and the arrow keys.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: 'How the number is written, for example { style: "currency", currency: "USD" }.',
+  },
+  locale: {
+    type: "Intl.LocalesArgument",
+    description: "The locale the number is formatted and read in. Defaults to the browser's.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+} satisfies Partial<PropDocs<NumberFieldProps>>;
 
 const comboboxProps = {
   items: {
@@ -842,6 +901,37 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
     motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "number-field",
+    title: "Number Field",
+    description: "A number input with minus and plus buttons, limits and formatting.",
+    category: "forms",
+    registryName: "number-field",
+    imports: ["Field", "FieldLabel", "NumberField"],
+    usage:
+      'export function GuestsField() {\n  return (\n    <Field>\n      <FieldLabel>Guests</FieldLabel>\n      <NumberField name="guests" defaultValue={2} min={1} max={10} />\n    </Field>\n  );\n}',
+    examples: ["number-field-basic", "number-field-currency"],
+    props: [
+      {
+        component: "NumberField",
+        rows: { ...numberFieldOwnProps, ...numberFieldProps },
+        inherits: {
+          text: "aria-label, aria-labelledby, aria-describedby and placeholder go to the input; every other prop goes to the root. More in",
+          label: "Base UI Number Field",
+          href: baseUi("number-field"),
+        },
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow Up or Arrow Down", action: "Adds or subtracts one step." },
+      { keys: "Shift + Arrow Up or Arrow Down", action: "Ten steps (largeStep)." },
+      { keys: "Home or End", action: "The minimum or maximum, when set." },
+    ],
+    accessibility:
+      "Label it with FieldLabel, or with a Label whose htmlFor matches the id you pass. Tab skips the minus and plus buttons; the arrow keys do the same job. Pass locale when the page renders on the server, so the server and the browser format the number the same way.",
+    motion:
+      "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
   },
   {
     slug: "card",

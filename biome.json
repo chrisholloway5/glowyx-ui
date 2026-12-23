@@ -40,7 +40,8 @@
               "Checkbox",
               "RadioGroupItem",
               "Switch",
-              "ComboboxInput"
+              "ComboboxInput",
+              "NumberField"
             ],
             "labelComponents": ["Label"]
           }

@@ -21,6 +21,7 @@ import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
+import { NumberField } from "@/ui/number-field";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
 import {
   Select,
@@ -107,6 +108,7 @@ function App() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+          <NumberField aria-label="Guests" defaultValue={2} />
           <Toggle aria-label="Bold">B</Toggle>
           <ToggleGroup aria-label="Align" variant="outline">
             <Toggle value="left">Left</Toggle>
