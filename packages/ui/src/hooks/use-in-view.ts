@@ -68,7 +68,8 @@ export function useInView(ref: RefObject<Element | null>, options: UseInViewOpti
 
   // No dependency list: only a look after every render finds an element that came later.
   useEffect(() => {
-    if (unsupported) return;
+    // Asked again here: while a server-rendered page wakes up, unsupported is still false.
+    if (lacksObserver()) return;
     const element = ref.current;
     const now = watched.current;
     if (now ? now.element === element && now.attach === attach : !element) return;

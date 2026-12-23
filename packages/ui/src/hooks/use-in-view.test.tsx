@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { type ReactNode, StrictMode, useRef } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { MockIntersectionObserver, triggerIntersection } from "../../test/observers.js";
@@ -141,6 +142,21 @@ describe("useInView", () => {
     expect(screen.getByRole("status")).toHaveTextContent("true");
     unmount();
     expect(MockIntersectionObserver.instances.size).toBe(0);
+  });
+
+  it("turns true when a server-rendered page wakes up without IntersectionObserver", async () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const box = document.createElement("div");
+    document.body.append(box);
+    box.innerHTML = renderToString(<Probe />);
+    try {
+      const root = await act(async () => hydrateRoot(box, <Probe />));
+      expect(screen.getByTestId("probe")).toHaveTextContent("true");
+      act(() => root.unmount());
+    } finally {
+      box.remove();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("starts false on the server, whatever the browser turns out to have", () => {
