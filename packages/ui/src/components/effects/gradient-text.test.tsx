@@ -146,15 +146,15 @@ describe("GradientText", () => {
     expect(css).not.toMatch(/[&<>"']/);
   });
 
-  it("carries a data-slot, unless the caller gives it another", () => {
-    render(
-      <>
-        <GradientText>brilliant</GradientText>
-        <GradientText data-slot="headline">bright</GradientText>
-      </>,
-    );
-    expect(screen.getByText("brilliant")).toHaveAttribute("data-slot", "gradient-text");
-    expect(screen.getByText("bright")).toHaveAttribute("data-slot", "headline");
+  it("marks itself as ours with the class glowyx, before the caller's own", () => {
+    render(<GradientText className="italic">brilliant</GradientText>);
+    expect(screen.getByText("brilliant").classList[0]).toBe("glowyx");
+    expect(screen.getByText("brilliant")).toHaveClass("italic");
+  });
+
+  it("has no data-slot, as styles.css takes the size and weight off a heading that has one", () => {
+    render(<GradientText render={<h1 />}>Ship it</GradientText>);
+    expect(screen.getByRole("heading", { name: "Ship it" })).not.toHaveAttribute("data-slot");
   });
 
   it("server-renders without touching window", () => {

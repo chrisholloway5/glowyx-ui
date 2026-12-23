@@ -44,12 +44,13 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
 
   const stops = colors && colors.length > 0 ? colors : defaultColors;
   const own: Record<string, unknown> = {
-    "data-slot": "gradient-text",
     "data-glowyx-gradient": "",
     "data-animate": String(animate),
     "data-paused": inView && pageVisible ? undefined : "",
+    // glowyx isn't a utility: it marks the element as ours. A data-slot would too, but styles.css
+    // takes the size and weight off a heading that has one.
     className: cn(
-      "bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-colors))] bg-clip-text text-transparent",
+      "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-colors))] bg-clip-text text-transparent",
       "motion-reduce:animate-none",
       className,
     ),

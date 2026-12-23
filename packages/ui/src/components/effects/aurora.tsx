@@ -64,7 +64,8 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
     "aria-hidden": "true",
     "data-glowyx-aurora": "",
     "data-paused": inView && pageVisible ? undefined : "",
-    className: cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden", className),
+    // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
+    className: cn("glowyx pointer-events-none absolute inset-0 -z-10 overflow-hidden", className),
     style: { "--glowyx-aurora-blur": `${blur}px`, ...style } as CSSProperties,
     children: (
       <>
@@ -93,7 +94,6 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
     render,
     ref: [forwardedRef, ref],
     // Own props last, so Aurora stays decorative and stray children cannot replace its layers.
-    // The slot comes first, so the caller's own wins.
-    props: mergeProps<"div">({ "data-slot": "aurora" } as object, props, own),
+    props: mergeProps<"div">(props, own),
   });
 });

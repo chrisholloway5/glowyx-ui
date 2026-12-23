@@ -38,7 +38,7 @@ function strays(page: Page) {
 }
 
 // styles.css can keep its utilities off the rest of the page only if each of our elements is marked:
-// with a data-slot, or with the class glowyx where buttonVariants() styles an element of the caller's.
+// with a data-slot, or with the class glowyx, as the effects and buttonVariants() do.
 test("everything drawn with a class of ours is marked as ours", async ({ page }) => {
   await open(page);
   const source = readFileSync(join(import.meta.dirname, "fixture", "scope.tsx"), "utf8");
