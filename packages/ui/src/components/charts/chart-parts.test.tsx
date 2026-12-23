@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { Profiler, useLayoutEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -55,6 +56,12 @@ const eleven = {
 
 function Probe() {
   return <p>{new Intl.NumberFormat(useChartLocale(undefined)).format(1840)}</p>;
+}
+
+/** Reports each commit as it lands, before any effect of the chart beside it can change what it drew. */
+function Commits({ onCommit }: { onCommit: () => void }) {
+  useLayoutEffect(onCommit);
+  return null;
 }
 
 const slider = () => screen.getByRole("slider");
@@ -449,6 +456,59 @@ describe("CartesianChart", () => {
       rerender(<Harness {...eleven} />);
       fire();
       expect(shownLabels()).toEqual(day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11));
+    });
+
+    it("drops the measured stride in the same commit as new rows", () => {
+      const { fire } = observe();
+      const commits: { measured: boolean; labels: (string | null)[] }[] = [];
+      const onCommit = () => {
+        const measured = document.querySelector("[data-slot=line-chart-x-axis][data-measured]");
+        commits.push({ measured: measured !== null, labels: shownLabels() });
+      };
+      const page = (props: Partial<CartesianChartProps>) => (
+        <>
+          <Harness {...props} />
+          <Commits onCommit={onCommit} />
+        </>
+      );
+      const { rerender } = render(page(eleven));
+      fire();
+      const all = day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+      expect(shownLabels()).toEqual(all);
+
+      // The same labels in a new array keep their measurement.
+      commits.length = 0;
+      rerender(page({ ...eleven, rows: [...eleven.rows] }));
+      expect(commits[0]).toEqual({ measured: true, labels: all });
+
+      commits.length = 0;
+      rerender(page(thirty));
+      expect(commits[0]).toEqual({ measured: false, labels: day(5, 10, 15, 20, 25, 30) });
+
+      fire();
+      commits.length = 0;
+      rerender(page({ ...thirty, mode: "band" }));
+      expect(commits[0]).toEqual({ measured: false, labels: day(5, 10, 15, 20, 25, 30) });
+    });
+
+    it("draws nothing again when a resize leaves the stride as it was", () => {
+      const { axisWidth, fire } = observe();
+      const onRender = vi.fn();
+      render(
+        <Profiler id="chart" onRender={onRender}>
+          <Harness {...eleven} />
+        </Profiler>,
+      );
+      fire();
+      // React may draw once more before it settles on a state that stays the same.
+      fire();
+      onRender.mockClear();
+      axisWidth.current = 990;
+      fire();
+      expect(onRender).not.toHaveBeenCalled();
+      axisWidth.current = 200;
+      fire();
+      expect(onRender).toHaveBeenCalled();
     });
 
     it("thins its labels once a hidden chart gets a width", () => {

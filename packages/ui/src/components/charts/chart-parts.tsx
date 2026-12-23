@@ -295,26 +295,29 @@ function DrawnChart({
   const plotRef = useRef<HTMLDivElement>(null);
   const axisRef = useRef<HTMLDivElement>(null);
   const cursor = useChartCursor(count, mode, plotRef);
-  const [stride, setStride] = useState<number | null>(null);
+  const [measured, setMeasured] = useState<{ key: string; stride: number } | null>(null);
+  // A stride counts only for the labels it was measured on: other rows start from the server's.
+  const labelsKey = [mode, ...rows].join("\u0000");
+  const stride = measured?.key === labelsKey ? measured.stride : null;
 
   const valueAt = (seriesIndex: number, row: number) => values[seriesIndex]?.[row] ?? null;
 
-  // Other rows have other labels: the old stride means nothing until they are measured.
-  const rowsKey = rows.join("\u0000");
-  // biome-ignore lint/correctness/useExhaustiveDependencies: new rows need a new measurement, and observing again is what triggers it
   useEffect(() => {
-    setStride(null);
     const axis = axisRef.current;
     if (!axis || typeof ResizeObserver === "undefined") return;
     // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
     const observer = new ResizeObserver(() => {
       const widths = Array.from(axis.children, (item) => item.scrollWidth);
       const next = fitStride(widths, axis.clientWidth, mode);
-      if (next !== null) setStride(next);
+      if (next === null) return;
+      // The same answer keeps the same object, so a resize that changes nothing draws nothing.
+      setMeasured((last) =>
+        last?.key === labelsKey && last.stride === next ? last : { key: labelsKey, stride: next },
+      );
     });
     observer.observe(axis);
     return () => observer.disconnect();
-  }, [mode, count, rowsKey]);
+  }, [mode, labelsKey]);
 
   const ticks = niceTicks(Math.min(...finite), Math.max(...finite));
   const lo = ticks[0] as number;
