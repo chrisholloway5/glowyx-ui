@@ -7,6 +7,7 @@ import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useRevealInvalid } from "@/hooks/use-reveal-invalid";
 import { paginationRange } from "@/lib/pagination-range";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
@@ -146,9 +147,11 @@ function App() {
   const visible = usePageVisible();
   const inView = useInView({ current: null });
   const { key, ref } = useFormReset<HTMLDivElement>();
+  const body = useRevealInvalid<HTMLDivElement>();
   return (
     <main className="relative isolate p-8">
       <div key={key} ref={ref} />
+      <div ref={body} />
       <Aurora />
       <Card>
         <CardHeader>
