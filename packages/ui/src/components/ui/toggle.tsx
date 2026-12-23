@@ -2,13 +2,13 @@
 
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { cva } from "class-variance-authority";
-import { forwardRef, useContext } from "react";
+import { forwardRef, type ReactElement, type RefAttributes, useContext } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type ToggleOwnProps, ToggleStyleContext } from "../../lib/toggle-style.js";
 
 export type { ToggleOwnProps };
 
-export type ToggleProps = BaseToggle.Props & ToggleOwnProps;
+export type ToggleProps<Value extends string = string> = BaseToggle.Props<Value> & ToggleOwnProps;
 
 export const toggleVariants = cva(
   [
@@ -70,4 +70,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
       {...props}
     />
   );
-});
+  // forwardRef drops the type parameter, which checks `value` against the group's values.
+}) as <Value extends string = string>(
+  props: ToggleProps<Value> & RefAttributes<HTMLButtonElement>,
+) => ReactElement;

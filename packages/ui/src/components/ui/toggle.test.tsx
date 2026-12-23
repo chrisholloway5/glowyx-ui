@@ -6,7 +6,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { Toggle, toggleVariants } from "./toggle.js";
+import { Toggle, type ToggleProps, toggleVariants } from "./toggle.js";
 
 const variants = ["default", "outline"] as const;
 const sizes = ["sm", "md", "lg", "icon-sm", "icon", "icon-lg"] as const;
@@ -14,7 +14,22 @@ const variantsBySizes = variants.flatMap((variant) =>
   sizes.map((size) => [variant, size] as const),
 );
 
+// The type checker is what tests this, as in toggle-group.test.tsx.
+type Mark = "bold" | "italic";
+const typedToggles = [
+  <Toggle<Mark> key="bold" value="bold" ref={createRef<HTMLButtonElement>()} />,
+  // @ts-expect-error a mark is "bold" or "italic"
+  <Toggle<Mark> key="underline" value="underline" />,
+];
+
 describe("Toggle", () => {
+  it("takes the type of its value", () => {
+    render(typedToggles);
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    const props: ToggleProps<Mark> = { value: "italic" };
+    expect(props).toBeDefined();
+  });
+
   it("is pressed and released with a click, Enter and Space", async () => {
     render(<Toggle>Bold</Toggle>);
     const toggle = screen.getByRole("button", { name: "Bold" });

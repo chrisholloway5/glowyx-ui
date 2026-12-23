@@ -5,15 +5,8 @@ import { forwardRef, type ReactElement, type RefAttributes, useMemo } from "reac
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type ToggleOwnProps, ToggleStyleContext } from "../../lib/toggle-style.js";
 
-export type ToggleGroupProps<Value extends string = string> = Omit<
-  BaseToggleGroup.Props<Value>,
-  "defaultValue"
-> &
-  ToggleOwnProps & {
-    // NoInfer, or `defaultValue={["left"]}` alone would make "left" the only value onValueChange gets.
-    /** The values of the toggles that start pressed, when you do not control the group. */
-    defaultValue?: readonly NoInfer<Value>[] | undefined;
-  };
+export type ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Props<Value> &
+  ToggleOwnProps;
 
 /**
  * Toggles that belong together, one or several pressed. Its `variant` and `size` are those of every
@@ -37,7 +30,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function
       />
     </ToggleStyleContext.Provider>
   );
-  // forwardRef drops the type parameter, which ties `value` to what onValueChange is called with.
+  // forwardRef drops the type parameter, which ties the values to what onValueChange is called with.
 }) as <Value extends string = string>(
   props: ToggleGroupProps<Value> & RefAttributes<HTMLDivElement>,
 ) => ReactElement;

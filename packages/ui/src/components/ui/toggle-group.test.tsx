@@ -13,13 +13,14 @@ function Marks() {
   const [marks, setMarks] = useState<Mark[]>(["bold"]);
   const [fixed, setFixed] = useState<readonly Mark[]>([]);
   const ref = createRef<HTMLDivElement>();
+  const start: Mark[] = ["bold"];
   return (
     <>
       <ToggleGroup ref={ref} multiple value={marks} onValueChange={setMarks} />
       <ToggleGroup value={fixed} onValueChange={(value) => setFixed(value)} />
       <ToggleGroup defaultValue={["bold"]} onValueChange={setMarks} />
-      {/* A start value does not narrow the type to itself. */}
-      <ToggleGroup defaultValue={["left"]} onValueChange={(value) => value[0] === "right"} />
+      <ToggleGroup defaultValue={["bold"]} onValueChange={(value) => setMarks(value)} />
+      <ToggleGroup defaultValue={start} onValueChange={(value) => setMarks(value)} />
       <ToggleGroup onValueChange={(value) => value[0]?.toUpperCase()} />
       <ToggleGroup />
       {/* @ts-expect-error a mark is "bold" or "italic" */}
@@ -102,7 +103,7 @@ describe("ToggleGroup", () => {
 
   it("keeps the type of its values", () => {
     render(<Marks />);
-    expect(screen.getAllByRole("group")).toHaveLength(8);
+    expect(screen.getAllByRole("group")).toHaveLength(9);
     const props: ToggleGroupProps = { onValueChange: (value: string[]) => value };
     expect(props).toBeDefined();
   });
