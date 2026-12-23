@@ -28,6 +28,10 @@ import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
 import TextareaAutoGrow from "./textarea-auto-grow";
 import TextareaBasic from "./textarea-basic";
+import ToggleBasic from "./toggle-basic";
+import ToggleGroupBasic from "./toggle-group-basic";
+import ToggleGroupMultiple from "./toggle-group-multiple";
+import ToggleOutline from "./toggle-outline";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
@@ -60,4 +64,8 @@ export const examples: Record<string, ComponentType> = {
   "switch-description": SwitchDescription,
   "textarea-auto-grow": TextareaAutoGrow,
   "textarea-basic": TextareaBasic,
+  "toggle-basic": ToggleBasic,
+  "toggle-group-basic": ToggleGroupBasic,
+  "toggle-group-multiple": ToggleGroupMultiple,
+  "toggle-outline": ToggleOutline,
 };

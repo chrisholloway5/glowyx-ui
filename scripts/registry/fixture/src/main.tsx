@@ -33,6 +33,8 @@ import {
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
 import { Textarea } from "@/ui/textarea";
+import { Toggle } from "@/ui/toggle";
+import { ToggleGroup } from "@/ui/toggle-group";
 import "./index.css";
 
 function App() {
@@ -105,6 +107,11 @@ function App() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+          <Toggle aria-label="Bold">B</Toggle>
+          <ToggleGroup aria-label="Align" variant="outline">
+            <Toggle value="left">Left</Toggle>
+            <Toggle value="right">Right</Toggle>
+          </ToggleGroup>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

@@ -92,6 +92,9 @@ try {
   expectFile(app, "src/ui/combobox.tsx", (text) =>
     text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
   );
+  expectFile(app, "src/ui/toggle-group.tsx", (text) =>
+    text.includes('from "@/ui/toggle"') ? undefined : 'does not import "@/ui/toggle"',
+  );
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
       ? undefined

@@ -22,6 +22,9 @@ import type {
   SwitchProps,
   TextareaOwnProps,
   TextareaProps,
+  ToggleGroupProps,
+  ToggleOwnProps,
+  ToggleProps,
 } from "glowyx-ui";
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
@@ -250,6 +253,61 @@ const switchProps = {
     description: "Stops the switch from being turned on or off.",
   },
 } satisfies Partial<PropDocs<SwitchProps>>;
+
+const toggleOwnProps: PropDocs<ToggleOwnProps> = {
+  variant: {
+    type: '"default" | "outline"',
+    default: '"default"',
+    description: '"default" has no border until pressed; "outline" has an input-coloured border.',
+  },
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "Height: 32, 40 or 44 px. A toggle with only an icon is square.",
+  },
+};
+
+const toggleProps = {
+  pressed: {
+    type: "boolean",
+    description: "Whether the toggle is pressed. Use with onPressedChange to control it.",
+  },
+  defaultPressed: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the toggle starts pressed, when you do not control it.",
+  },
+  onPressedChange: {
+    type: "(pressed: boolean, details) => void",
+    description: "Called with the new state when the toggle is pressed or released.",
+  },
+} satisfies Partial<PropDocs<ToggleProps>>;
+
+const toggleGroupProps = {
+  value: {
+    type: "string[]",
+    description: "The values of the pressed toggles. Use with onValueChange to control the group.",
+  },
+  defaultValue: {
+    type: "string[]",
+    description: "The values of the toggles that start pressed, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string[], details) => void",
+    description: "Called with the values of every pressed toggle when one changes.",
+  },
+  multiple: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Lets several toggles be pressed at once. Otherwise pressing one releases the rest.",
+  },
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description: "The direction the toggles run, and which arrow keys move between them.",
+  },
+} satisfies Partial<PropDocs<ToggleGroupProps>>;
 
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
@@ -738,6 +796,52 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches.",
     motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "toggle",
+    title: "Toggle",
+    description: "A button that stays pressed until it is pressed again.",
+    category: "forms",
+    registryName: "toggle",
+    imports: ["Toggle"],
+    usage: 'export function BoldToggle() {\n  return <Toggle aria-label="Bold">B</Toggle>;\n}',
+    examples: ["toggle-basic", "toggle-outline"],
+    props: [
+      {
+        component: "Toggle",
+        rows: { ...toggleOwnProps, ...toggleProps },
+        inherits: everyPropOf("toggle", "Base UI Toggle"),
+      },
+    ],
+    keyboard: [{ keys: "Enter or Space", action: "Presses or releases it." }],
+    accessibility:
+      "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "toggle-group",
+    title: "Toggle Group",
+    description: "A row of toggles where one or several can be pressed.",
+    category: "forms",
+    registryName: "toggle-group",
+    imports: ["Toggle", "ToggleGroup"],
+    usage:
+      'export function Alignment() {\n  return (\n    <ToggleGroup aria-label="Text alignment" defaultValue={["left"]}>\n      <Toggle value="left">Left</Toggle>\n      <Toggle value="right">Right</Toggle>\n    </ToggleGroup>\n  );\n}',
+    examples: ["toggle-group-basic", "toggle-group-multiple"],
+    props: [
+      {
+        component: "ToggleGroup",
+        rows: { ...toggleOwnProps, ...toggleGroupProps },
+        inherits: everyPropOf("toggle-group", "Base UI Toggle Group"),
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Move between toggles." },
+      { keys: "Enter or Space", action: "Presses or releases the focused toggle." },
+    ],
+    accessibility:
+      "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
     slug: "card",
