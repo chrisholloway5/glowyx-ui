@@ -174,7 +174,7 @@ const buttonOwnProps: PropDocs<ButtonOwnProps> = {
     type: '"sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
     default: '"md"',
     description:
-      'The height: sm 32px, md 40px, lg 44px. The icon sizes are squares: icon-xs 24px, icon-sm 32px, icon 40px, icon-lg 44px. Name them with an aria-label. "default" is another name for "md", there for code written for shadcn/ui.',
+      'The height: sm 32px, md 40px, lg 44px. The icon sizes are squares: icon-xs 24px, icon-sm 32px, icon 40px, icon-lg 44px. Name them with an aria-label. To resize an icon, put a class such as size-5 on the icon itself. "default" is another name for "md", there for code written for shadcn/ui.',
   },
   loading: {
     type: "boolean",

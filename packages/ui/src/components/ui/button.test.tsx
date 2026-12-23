@@ -19,6 +19,11 @@ function RemoveRow(props: ButtonProps) {
   );
 }
 
+/** Text from a component, as translation libraries give it. */
+function Translated({ text }: { text: string }) {
+  return text;
+}
+
 /** Puts nested font elements in place of each text node, as Chrome's page translation does. */
 function translate(root: Element) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -76,7 +81,7 @@ describe("Button", () => {
     await expectNoA11yViolations(container);
     rerender(<RemoveRow size={size} />);
     expect(screen.getByRole("button", { name: "Remove row" })).toBe(b);
-    expect(b.querySelector("[data-slot=button-label]")).toBeNull();
+    expect(b.querySelector("[data-slot=button-label]")).toHaveClass("contents");
   });
 
   // A page translator swaps each text node for elements of its own, so React can't find the node
@@ -104,6 +109,19 @@ describe("Button", () => {
       </Button>,
     ],
     ["an icon size with hidden text", <RemoveRow key="b" size="icon" />],
+    [
+      "an icon size with text from a component",
+      <Button key="b" size="icon">
+        <svg aria-hidden="true" />
+        <Translated text="EN" />
+      </Button>,
+    ],
+    [
+      "an icon size with text in a fragment",
+      <Button key="b" size="icon">
+        <>EN</>
+      </Button>,
+    ],
   ])("starts and stops loading on a page the browser has translated: %s", (_name, button) => {
     const { rerender } = render(button);
     const b = screen.getByRole("button");
@@ -115,6 +133,23 @@ describe("Button", () => {
     rerender(button);
     expect(b.querySelector("[data-slot=button-spinner]")).toBeNull();
     expect(b).toHaveTextContent(name ?? "");
+  });
+
+  it.each(["md", "icon"] as const)("%s keeps what is inside mounted while it loads", (size) => {
+    const mounted = vi.fn();
+    const ref = (node: HTMLElement | null) => {
+      if (node) mounted();
+    };
+    const content = <span ref={ref}>1</span>;
+    const { rerender } = render(<Button size={size}>{content}</Button>);
+    for (const loading of [true, false]) {
+      rerender(
+        <Button size={size} loading={loading}>
+          {content}
+        </Button>,
+      );
+    }
+    expect(mounted).toHaveBeenCalledTimes(1);
   });
 
   it("shows the spinner ahead of the label, though it comes after it in the markup", () => {

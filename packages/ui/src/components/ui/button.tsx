@@ -2,7 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { LoaderCircle } from "lucide-react";
-import { Children, forwardRef } from "react";
+import { forwardRef } from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -17,7 +17,8 @@ export interface ButtonOwnProps {
   variant?: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link" | undefined;
   /**
    * Height and padding: `sm` 32px, `md` 40px, `lg` 44px. The icon sizes are squares of 24, 32, 40
-   * and 44px; name them with an `aria-label`. `"default"` is another name for `"md"`, for code
+   * and 44px; name them with an `aria-label`. To resize an icon, put a class such as `size-5` on
+   * the icon itself. `"default"` is another name for `"md"`, for code
    * written for shadcn/ui. Default `"md"`.
    */
   size?: "sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | undefined;
@@ -41,8 +42,6 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   ref,
 ) {
   const classes = buttonVariants({ variant, size });
-  const icon = size.startsWith("icon");
-  const text = Children.toArray(children).some((child) => typeof child !== "object");
   return (
     <BaseButton
       ref={ref}
@@ -62,8 +61,8 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     >
       {/* A page translator puts elements of its own in place of text, and React then throws when it
           has to move that text or put something before it. So the spinner comes last and is shown
-          first by its order, and text in an icon size has its span from the start. */}
-      {icon && (loading || text) ? (
+          first by its order, and an icon size always has its span. */}
+      {size.startsWith("icon") ? (
         // There is room for one icon: the spinner takes its place, and hidden text keeps naming it.
         <span data-slot="button-label" className={loading ? "sr-only" : "contents"}>
           {children}
