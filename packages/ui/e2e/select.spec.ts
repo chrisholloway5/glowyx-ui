@@ -204,6 +204,17 @@ test.describe("Select in forced colours", () => {
     expect((await edge(page, "Default")).color).not.toBe(gray);
   });
 
+  test("a placeholder is GrayText, as an Input's is, and a value is not", async ({ page }) => {
+    await open(page);
+    const gray = await system(page, "GrayText");
+    const color = (name: string) =>
+      trigger(page, name)
+        .locator("[data-slot=select-value]")
+        .evaluate((el) => getComputedStyle(el).color);
+    expect(await color("Default")).toBe(gray);
+    expect(await color("Chosen")).not.toBe(gray);
+  });
+
   test("the chosen option, and no other, has a check mark in the colour of its text", async ({
     page,
   }) => {

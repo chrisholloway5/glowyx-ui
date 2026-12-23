@@ -158,7 +158,7 @@ export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(functio
       data-slot="select-value"
       className={mergeClassName(
         [
-          "truncate data-placeholder:text-muted-foreground",
+          "truncate data-placeholder:text-muted-foreground forced-colors:data-placeholder:text-[GrayText]",
           // After an icon it stays beside it; first in the trigger, its place is the trigger's to say.
           "not-first:me-auto",
         ],
