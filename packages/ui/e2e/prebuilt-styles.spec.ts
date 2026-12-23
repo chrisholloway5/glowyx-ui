@@ -1543,6 +1543,36 @@ for (const [condition, host] of [
       expect(text?.end).toBeLessThanOrEqual((number?.end as number) + 0.5);
     });
 
+    test("a donut's numbers keep their own order on a right-to-left page", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-missing");
+      await root.evaluate((el) => {
+        el.dir = "rtl";
+      });
+      // Each number as it reads from left to right: the page would turn "-700 €" into "€ 700-".
+      const drawn = await root
+        .locator("[data-slot=donut-chart-center] > :first-child, [data-slot=donut-chart-row] > td")
+        .evaluateAll((els) =>
+          els.map((el) => {
+            const node = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
+            const chars = Array.from(node?.textContent ?? "", (char, i) => {
+              const range = document.createRange();
+              range.setStart(node as Node, i);
+              range.setEnd(node as Node, i + 1);
+              return { char, x: range.getBoundingClientRect().x };
+            });
+            const read = chars.sort((a, b) => a.x - b.x).map(({ char }) => char);
+            return read.join("").replace(/\s/g, " ");
+          }),
+        );
+      expect(drawn.filter((text) => /\d/.test(text))).toEqual([
+        "4.200 €",
+        "4.200 €",
+        "100 %",
+        "-700 €",
+      ]);
+    });
+
     test("a donut's empty text wraps inside its chart, with every line centred", async ({
       page,
     }) => {

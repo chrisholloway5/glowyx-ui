@@ -233,14 +233,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                 className="@container pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
               >
                 {/* The hole is 64% of the ring: a total longer than seven characters shrinks to stay inside it. */}
-                <span
+                <bdi
                   className="whitespace-nowrap font-semibold text-2xl tabular-nums"
                   style={{
                     fontSize: `min(var(--text-2xl, 1.5rem), ${round(88 / headline.length)}cqi)`,
                   }}
                 >
                   {headline}
-                </span>
+                </bdi>
                 {/* The legend shows a segment's name whole, so it may be cut here. Nothing else shows the total's label, so a long one shrinks instead: it wraps, so by the root of its length. */}
                 <span
                   className={cn(
@@ -307,11 +307,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                             {noValueLabel}
                           </span>
                         ) : (
-                          <span className="whitespace-nowrap">{formatValue.format(row.value)}</span>
+                          // A right-to-left page would move the sign to the number's other end.
+                          <bdi className="whitespace-nowrap">{formatValue.format(row.value)}</bdi>
                         )}
                       </td>
                       <td className="py-1 ps-0 pe-0 text-end text-muted-foreground tabular-nums">
-                        {segment?.share}
+                        {segment ? <bdi>{segment.share}</bdi> : null}
                       </td>
                     </tr>
                   );
