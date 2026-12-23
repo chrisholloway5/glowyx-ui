@@ -22,6 +22,20 @@ export {
   type CheckboxProps,
 } from "./components/ui/checkbox.js";
 export {
+  Combobox,
+  ComboboxContent,
+  type ComboboxContentProps,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  type ComboboxInputProps,
+  ComboboxItem,
+  ComboboxList,
+  type ComboboxProps,
+  ComboboxSeparator,
+} from "./components/ui/combobox.js";
+export {
   Dialog,
   DialogClose,
   DialogContent,

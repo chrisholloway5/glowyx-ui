@@ -1,0 +1,218 @@
+"use client";
+
+import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
+import { cn } from "cn";
+import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
+import { forwardRef } from "react";
+import { popupClasses } from "../../lib/popup-styles.js";
+
+type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
+
+/** Our classes first, then the caller's, whether they passed a string or Base UI's state function. */
+function mergeClassName<State>(base: string | string[], className: ClassName<State>) {
+  return (state: State) => cn(base, typeof className === "function" ? className(state) : className);
+}
+
+const frameClasses = [
+  "relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background text-foreground shadow-xs",
+  "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring",
+  "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
+  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+];
+
+const inputClasses = [
+  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 pr-1 pl-3 text-foreground",
+  // 16px on small screens stops iOS zooming into the field on focus.
+  "text-base sm:text-sm",
+  "outline-hidden placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
+  "disabled:cursor-not-allowed",
+];
+
+// Button's ghost look at size-7: the hover fill and the full-strength focus ring.
+const iconButtonClasses = [
+  "mr-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "hover:bg-muted hover:text-foreground",
+  "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+];
+
+/** Holds the value and the open state. Pass `items` to filter them as the user types. */
+export const Combobox = BaseCombobox.Root;
+export type ComboboxProps<Value = unknown> = BaseCombobox.Root.Props<Value>;
+
+export interface ComboboxInputProps extends BaseCombobox.Input.Props {
+  /** Shows a button that clears the choice. Default `false`. */
+  showClear?: boolean;
+  /** Accessible name of the clear button. Default `"Clear selection"`. */
+  clearLabel?: string;
+  /** Accessible name of the button that opens the list. Default `"Show options"`. */
+  triggerLabel?: string;
+}
+
+/** The text field, with its buttons. `className` styles the frame; every other prop goes to the input. */
+export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
+  function ComboboxInput(
+    {
+      className,
+      showClear = false,
+      clearLabel = "Clear selection",
+      triggerLabel = "Show options",
+      ...props
+    },
+    ref,
+  ) {
+    return (
+      <BaseCombobox.InputGroup
+        data-slot="combobox-frame"
+        className={mergeClassName(frameClasses, className)}
+      >
+        <BaseCombobox.Input
+          ref={ref}
+          data-slot="combobox-input"
+          className={inputClasses.join(" ")}
+          {...props}
+        />
+        {showClear ? (
+          <BaseCombobox.Clear
+            data-slot="combobox-clear"
+            aria-label={clearLabel}
+            className={cn(iconButtonClasses)}
+          >
+            <XIcon aria-hidden="true" />
+          </BaseCombobox.Clear>
+        ) : null}
+        <BaseCombobox.Trigger
+          data-slot="combobox-trigger"
+          aria-label={triggerLabel}
+          className={cn(iconButtonClasses)}
+        >
+          <ChevronDownIcon aria-hidden="true" />
+        </BaseCombobox.Trigger>
+      </BaseCombobox.InputGroup>
+    );
+  },
+);
+
+export interface ComboboxContentProps
+  extends BaseCombobox.Popup.Props,
+    Pick<BaseCombobox.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset"> {}
+
+export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
+  function ComboboxContent({ className, side, sideOffset = 4, align, alignOffset, ...props }, ref) {
+    return (
+      <BaseCombobox.Portal>
+        <BaseCombobox.Positioner
+          data-slot="combobox-positioner"
+          className={popupClasses.positioner}
+          side={side}
+          sideOffset={sideOffset}
+          align={align}
+          alignOffset={alignOffset}
+        >
+          <BaseCombobox.Popup
+            ref={ref}
+            data-slot="combobox-content"
+            className={mergeClassName(cn(popupClasses.surface, "w-(--anchor-width)"), className)}
+            {...props}
+          />
+        </BaseCombobox.Positioner>
+      </BaseCombobox.Portal>
+    );
+  },
+);
+
+export const ComboboxList = forwardRef<HTMLDivElement, BaseCombobox.List.Props>(
+  function ComboboxList({ className, ...props }, ref) {
+    return (
+      <BaseCombobox.List
+        ref={ref}
+        data-slot="combobox-list"
+        className={mergeClassName(
+          "max-h-[min(var(--available-height),20rem)] overflow-y-auto outline-hidden data-empty:p-0",
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
+
+export const ComboboxItem = forwardRef<HTMLDivElement, BaseCombobox.Item.Props>(
+  function ComboboxItem({ className, children, ...props }, ref) {
+    return (
+      <BaseCombobox.Item
+        ref={ref}
+        data-slot="combobox-item"
+        className={mergeClassName(popupClasses.item, className)}
+        {...props}
+      >
+        {children}
+        <BaseCombobox.ItemIndicator
+          data-slot="combobox-item-indicator"
+          className={popupClasses.itemIndicator}
+        >
+          <CheckIcon aria-hidden="true" className="size-4" />
+        </BaseCombobox.ItemIndicator>
+      </BaseCombobox.Item>
+    );
+  },
+);
+
+export const ComboboxEmpty = forwardRef<HTMLDivElement, BaseCombobox.Empty.Props>(
+  function ComboboxEmpty({ className, ...props }, ref) {
+    return (
+      <BaseCombobox.Empty
+        ref={ref}
+        data-slot="combobox-empty"
+        className={mergeClassName(
+          "px-2 py-1.5 text-muted-foreground text-sm empty:hidden",
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
+
+export const ComboboxGroup = forwardRef<HTMLDivElement, BaseCombobox.Group.Props>(
+  function ComboboxGroup({ className, ...props }, ref) {
+    return (
+      <BaseCombobox.Group
+        ref={ref}
+        data-slot="combobox-group"
+        className={mergeClassName("", className)}
+        {...props}
+      />
+    );
+  },
+);
+
+export const ComboboxGroupLabel = forwardRef<HTMLDivElement, BaseCombobox.GroupLabel.Props>(
+  function ComboboxGroupLabel({ className, ...props }, ref) {
+    return (
+      <BaseCombobox.GroupLabel
+        ref={ref}
+        data-slot="combobox-group-label"
+        className={mergeClassName(popupClasses.groupLabel, className)}
+        {...props}
+      />
+    );
+  },
+);
+
+export const ComboboxSeparator = forwardRef<HTMLDivElement, BaseCombobox.Separator.Props>(
+  function ComboboxSeparator({ className, ...props }, ref) {
+    return (
+      <BaseCombobox.Separator
+        ref={ref}
+        data-slot="combobox-separator"
+        className={mergeClassName(popupClasses.separator, className)}
+        {...props}
+      />
+    );
+  },
+);
