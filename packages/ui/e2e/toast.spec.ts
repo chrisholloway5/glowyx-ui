@@ -1,0 +1,273 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import type { ToastPosition } from "glowyx-ui";
+import { fixture } from "./support.js";
+
+// Reduced motion, so a toast is measured where it settles rather than in mid-slide.
+test.use({ viewport: { width: 667, height: 375 }, contextOptions: { reducedMotion: "reduce" } });
+
+const open = fixture("toast");
+
+const positions: ToastPosition[] = [
+  "top-left",
+  "top-center",
+  "top-right",
+  "bottom-left",
+  "bottom-center",
+  "bottom-right",
+];
+
+const toasts = (page: Page) => page.locator("[data-slot=toast]");
+
+async function place(page: Page, position: ToastPosition) {
+  await page.evaluate((position) => window.setToaster({ position }), position);
+  await expect(page.locator("[data-slot=toast-viewport]")).toBeAttached();
+}
+
+/** Shows `count` errors, "Upload 1 failed" first. Each is 100px tall or more in any font. */
+async function showErrors(page: Page, count: number) {
+  await page.evaluate((count) => {
+    for (let n = 1; n <= count; n++) {
+      window.show.error(`Upload ${n} failed`, {
+        description: "The file is larger than 25 MB. Compress it or split it into parts.",
+        action: { label: "Retry", onClick() {} },
+      });
+    }
+  }, count);
+  await expect(toasts(page)).toHaveCount(count);
+}
+
+const long = Array.from({ length: 60 }, (_, n) => `Row ${n + 1} has no email address.`).join(" ");
+
+async function box(locator: Locator) {
+  const found = await locator.boundingBox();
+  if (!found) throw new Error("not drawn");
+  return { ...found, right: found.x + found.width, bottom: found.y + found.height };
+}
+
+async function expectOnScreen(page: Page, locator: Locator, what: string) {
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  const at = await box(locator);
+  expect(at.x, `${what}: left`).toBeGreaterThanOrEqual(0);
+  expect(at.y, `${what}: top`).toBeGreaterThanOrEqual(0);
+  expect(at.right, `${what}: right`).toBeLessThanOrEqual(width);
+  expect(at.bottom, `${what}: bottom`).toBeLessThanOrEqual(height);
+}
+
+for (const position of positions) {
+  test(`Tab brings every button of three toasts on screen: ${position}`, async ({ page }) => {
+    await open(page);
+    await place(page, position);
+    await showErrors(page, 3);
+    await page.keyboard.press("F6");
+    for (const n of [3, 2, 1]) {
+      const toast = toasts(page).filter({ hasText: `Upload ${n} failed` });
+      await page.keyboard.press("Tab");
+      await expect(toast).toBeFocused();
+      for (const name of ["Retry", "Close"]) {
+        await page.keyboard.press("Tab");
+        const button = toast.getByRole("button", { name });
+        await expect(button).toBeFocused();
+        await expectOnScreen(page, button, `${name} of toast ${n}`);
+      }
+    }
+  });
+
+  test(`a click beside, between or below the toasts reaches the page: ${position}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await open(page);
+    await place(page, position);
+    await showErrors(page, 2);
+    const [newest, older] = [await box(toasts(page).nth(0)), await box(toasts(page).nth(1))];
+    const top = Math.min(newest.y, older.y);
+    const bottom = Math.max(newest.bottom, older.bottom);
+    const middle = newest.x + newest.width / 2;
+    const gap = (Math.min(newest.bottom, older.bottom) + Math.max(newest.y, older.y)) / 2;
+    const presses = [
+      [newest.x - 4, newest.y + 20],
+      [newest.right + 4, newest.y + 20],
+      [middle, gap],
+      [middle, top - 4],
+      [middle, bottom + 4],
+    ] as const;
+    for (const [i, [x, y]] of presses.entries()) {
+      await page.mouse.click(x, y);
+      await expect(
+        page.getByText(`Pressed ${i + 1} times`),
+        `press ${i + 1} at ${x}, ${y}`,
+      ).toBeAttached();
+    }
+  });
+
+  test(`the box that scrolls the toasts leaves their shadow room: ${position}`, async ({
+    page,
+  }) => {
+    for (const size of [
+      { width: 375, height: 667 },
+      { width: 667, height: 375 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(size);
+      await open(page);
+      await place(page, position);
+      await showErrors(page, 1);
+      const toast = await box(toasts(page));
+      const viewport = await box(page.locator("[data-slot=toast-viewport]"));
+      // The shadow is 32px of blur, 12px down: that far, or to the edge of the screen.
+      const room = `at ${size.width}`;
+      expect(viewport.x, `left ${room}`).toBeLessThanOrEqual(Math.max(0, toast.x - 32));
+      expect(viewport.right, `right ${room}`).toBeGreaterThanOrEqual(
+        Math.min(size.width, toast.right + 32),
+      );
+      expect(viewport.y, `top ${room}`).toBeLessThanOrEqual(Math.max(0, toast.y - 20));
+      expect(viewport.bottom, `bottom ${room}`).toBeGreaterThanOrEqual(
+        Math.min(size.height, toast.bottom + 44),
+      );
+    }
+  });
+}
+
+test("a caller's offset and width stand, and the oldest toast stays in reach", async ({ page }) => {
+  await open(page, { host: ".above-nav { bottom: 80px; right: 40px; width: 300px }" });
+  await page.evaluate(() => window.setToaster({ className: "above-nav" }));
+  await showErrors(page, 3);
+  const newest = await box(toasts(page).nth(0));
+  expect(newest.bottom).toBeCloseTo(375 - 80, 0);
+  expect(newest.right).toBeCloseTo(667 - 40, 0);
+  expect(newest.width).toBeCloseTo(300, 0);
+  await toasts(page).nth(2).getByRole("button", { name: "Close" }).focus();
+  await expectOnScreen(page, toasts(page).nth(2).getByRole("button", { name: "Close" }), "Close");
+});
+
+test.describe("a long message", () => {
+  test.use({ viewport: { width: 375, height: 700 } });
+
+  for (const [what, content] of [
+    ["description", { title: "Import failed", description: long }],
+    ["title", { title: long }],
+  ] as const) {
+    test(`scrolls inside its toast, beside its buttons: ${what}`, async ({ page }) => {
+      await open(page);
+      await page.evaluate(({ title, ...options }: { title: string; description?: string }) => {
+        window.show.error(title, { ...options, action: { label: "Retry", onClick() {} } });
+      }, content);
+      const toast = toasts(page);
+      await expectOnScreen(page, toast, "the toast");
+      const text = toast.locator("[data-slot=toast-text]");
+      const rest = () => text.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+      expect(await rest()).toBeGreaterThan(100);
+      // It joins the Tab order, so that the keyboard can scroll it.
+      await page.keyboard.press("F6");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      await expect(text).toBeFocused();
+      await page.keyboard.press("End");
+      await expect.poll(rest).toBeLessThanOrEqual(1);
+      for (const name of ["Retry", "Close"]) {
+        await page.keyboard.press("Tab");
+        await expect(toast.getByRole("button", { name })).toBeFocused();
+        await expectOnScreen(page, toast.getByRole("button", { name }), name);
+      }
+    });
+  }
+
+  test("adds no stop to the Tab order when it fits", async ({ page }) => {
+    await open(page);
+    await showErrors(page, 1);
+    await expect(toasts(page).locator("[data-slot=toast-text]")).toHaveAttribute("data-slot");
+    await expect(toasts(page).locator("[data-slot=toast-text]")).not.toHaveAttribute("tabindex");
+  });
+});
+
+test.describe("by touch", () => {
+  test.use({ hasTouch: true });
+
+  /** One finger from `from`, by `by`, in steps of a frame each, as a person drags. */
+  async function drag(page: Page, from: { x: number; y: number }, by: { x: number; y: number }) {
+    const touch = await page.context().newCDPSession(page);
+    const steps = 12;
+    const at = (step: number) => [
+      { x: from.x + (by.x * step) / steps, y: from.y + (by.y * step) / steps },
+    ];
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(0) });
+    for (let step = 1; step <= steps; step++) {
+      await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(step) });
+      await page.waitForTimeout(16);
+    }
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  }
+
+  async function centre(locator: Locator) {
+    const at = await box(locator);
+    return { x: at.x + at.width / 2, y: at.y + at.height / 2 };
+  }
+
+  test("a drag up or down scrolls a stack that is taller than the screen", async ({ page }) => {
+    await open(page);
+    await showErrors(page, 3);
+    const oldest = toasts(page).filter({ hasText: "Upload 1 failed" });
+    expect((await box(oldest)).y).toBeLessThan(0);
+    for (let turn = 0; turn < 3; turn++) {
+      await drag(page, { x: 480, y: 120 }, { x: 0, y: 200 });
+    }
+    await expect.poll(async () => (await box(oldest)).y).toBeGreaterThanOrEqual(0);
+    await expect(toasts(page)).toHaveCount(3);
+  });
+
+  test("a sideways swipe closes a toast in a stack that scrolls", async ({ page }) => {
+    await open(page);
+    await showErrors(page, 3);
+    const newest = toasts(page).filter({ hasText: "Upload 3 failed" });
+    await drag(page, await centre(newest.locator("[data-slot=toast-title]")), { x: 120, y: 0 });
+    await expect(newest).toHaveCount(0);
+    await expect(toasts(page)).toHaveCount(2);
+  });
+
+  test("a toast whose text scrolls is scrolled up and down, and swiped away", async ({ page }) => {
+    await open(page);
+    await page.evaluate((description) => {
+      window.show("Import failed", { description, timeout: 0 });
+    }, long);
+    const text = toasts(page).locator("[data-slot=toast-text]");
+    const middle = await centre(text);
+    await drag(page, middle, { x: 0, y: -80 });
+    await expect.poll(() => text.evaluate((el) => el.scrollTop)).toBeGreaterThan(20);
+    // Down past its start: the toast must not go with the last of the drags.
+    for (let turn = 0; turn < 4; turn++) await drag(page, middle, { x: 0, y: 60 });
+    await expect.poll(() => text.evaluate((el) => el.scrollTop)).toBe(0);
+    await expect(toasts(page)).toHaveCount(1);
+    await drag(page, middle, { x: 120, y: 0 });
+    await expect(toasts(page)).toHaveCount(0);
+  });
+
+  test("a centred toast whose text scrolls is swiped away from the text's start", async ({
+    page,
+  }) => {
+    await open(page);
+    await place(page, "bottom-center");
+    await page.evaluate((description) => {
+      window.show("Import failed", { description, timeout: 0 });
+    }, long);
+    const text = toasts(page).locator("[data-slot=toast-text]");
+    const middle = await centre(text);
+    await drag(page, middle, { x: 0, y: -30 });
+    await expect.poll(() => text.evaluate((el) => el.scrollTop)).toBeGreaterThan(5);
+    await drag(page, middle, { x: 0, y: 60 });
+    await expect.poll(() => text.evaluate((el) => el.scrollTop)).toBe(0);
+    await expect(toasts(page)).toHaveCount(1);
+    await drag(page, middle, { x: 0, y: 90 });
+    await expect(toasts(page)).toHaveCount(0);
+  });
+
+  test("a swipe down closes a toast with nothing to scroll", async ({ page }) => {
+    await open(page);
+    await place(page, "bottom-center");
+    await showErrors(page, 1);
+    await drag(page, await centre(toasts(page).locator("[data-slot=toast-title]")), {
+      x: 0,
+      y: 120,
+    });
+    await expect(toasts(page)).toHaveCount(0);
+  });
+});

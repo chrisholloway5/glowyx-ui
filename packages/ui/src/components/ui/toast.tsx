@@ -3,7 +3,15 @@
 import { Toast as BaseToast, type ToastManagerAddOptions } from "@base-ui/react/toast";
 import { cn } from "cn";
 import { LoaderCircleIcon, XIcon } from "lucide-react";
-import { forwardRef, type ReactNode, useEffect } from "react";
+import {
+  forwardRef,
+  type ReactNode,
+  type Touch,
+  type TouchEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -15,14 +23,16 @@ export type ToastPosition =
 
 type SwipeDirections = NonNullable<BaseToast.Root.Props["swipeDirection"]>;
 
-// Tailwind only writes the classes it finds spelled out, so every position is a literal.
+// Tailwind only writes the classes it finds spelled out, so every position is a literal. The negative
+// margin and the padding cancel out: they widen the box to the edge of the screen, no further, so that
+// its scrollbar stays on screen.
 const positionClasses: Record<ToastPosition, string> = {
-  "top-left": "top-4 left-4 flex-col sm:top-6 sm:left-6",
-  "top-center": "top-4 left-1/2 flex-col -translate-x-1/2 sm:top-6",
-  "top-right": "top-4 right-4 flex-col sm:top-6 sm:right-6",
-  "bottom-left": "bottom-4 left-4 flex-col-reverse sm:bottom-6 sm:left-6",
-  "bottom-center": "bottom-4 left-1/2 flex-col-reverse -translate-x-1/2 sm:bottom-6",
-  "bottom-right": "bottom-4 right-4 flex-col-reverse sm:right-6 sm:bottom-6",
+  "top-left": "left-4 -ml-4 flex-col pl-4 pr-8 sm:left-6 sm:-ml-6 sm:pl-6",
+  "top-center": "left-1/2 flex-col -translate-x-1/2 px-8",
+  "top-right": "right-4 -mr-4 flex-col pr-4 pl-8 sm:right-6 sm:-mr-6 sm:pr-6",
+  "bottom-left": "left-4 -ml-4 flex-col-reverse pl-4 pr-8 sm:left-6 sm:-ml-6 sm:pl-6",
+  "bottom-center": "left-1/2 flex-col-reverse -translate-x-1/2 px-8",
+  "bottom-right": "right-4 -mr-4 flex-col-reverse pr-4 pl-8 sm:right-6 sm:-mr-6 sm:pr-6",
 };
 
 /** A toast enters 8px in from the edge its stack sits against. */
@@ -45,9 +55,16 @@ const swipeDirections: Record<ToastPosition, SwipeDirections> = {
 };
 
 const toastClasses = {
-  viewport: "fixed z-60 flex w-[calc(100vw-2rem)] gap-2 outline-none sm:w-90",
+  viewport: [
+    // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
+    // Presses go through it, so that the page beside the toasts stays in use.
+    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden overscroll-contain outline-none sm:inset-y-6 sm:w-90",
+    // A box that scrolls clips on every side. This gives the shadow room outside the width and height
+    // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
+    "-my-11 box-content scroll-py-11 py-11",
+  ].join(" "),
   root: [
-    "relative flex w-full items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-10 text-popover-foreground",
+    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-10 text-popover-foreground",
     popupClasses.shadow,
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the
@@ -56,7 +73,10 @@ const toastClasses = {
     "data-ending-style:opacity-0 data-starting-style:opacity-0",
     "[transform:translate(var(--toast-swipe-movement-x,0px),var(--toast-swipe-movement-y,0px))]",
   ].join(" "),
-  content: "flex min-w-0 flex-1 flex-col gap-1",
+  content: "flex max-h-[50dvh] min-w-0 flex-1 flex-col gap-1",
+  // A long message scrolls here, so the buttons stay in view. The margin and the padding cancel out:
+  // they leave room for the focus ring of a link at the edge.
+  text: "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
   // A long URL or id breaks to fit the column, which min-w-0 lets shrink below the word's width.
   title: "wrap-break-word font-medium text-sm",
   description: "wrap-break-word text-muted-foreground text-sm",
@@ -244,8 +264,80 @@ function ToastIcon({ type }: { type?: string | undefined }) {
   );
 }
 
+/** The title and the description. While they are taller than their box, it joins the Tab order. */
+function ToastText() {
+  const text = useRef<HTMLDivElement>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const box = text.current;
+    if (!box) return;
+    const measure = () => setOverflows(box.scrollHeight > box.clientHeight);
+    measure();
+    // Not every environment has ResizeObserver (jsdom, for one): the first measure still stands.
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      ref={text}
+      data-slot="toast-text"
+      tabIndex={overflows ? 0 : undefined}
+      className={toastClasses.text}
+    >
+      <BaseToast.Title data-slot="toast-title" className={toastClasses.title} />
+      <BaseToast.Description data-slot="toast-description" className={toastClasses.description} />
+    </div>
+  );
+}
+
+/** Whether `box` has more to show to a finger that moves down, or up. */
+function hasMore(box: Element, down: boolean): boolean {
+  const hidden = box.scrollHeight - box.clientHeight;
+  // A stack at the bottom of the screen starts at its end, and scrolls from 0 to -hidden.
+  const reversed = getComputedStyle(box).flexDirection === "column-reverse";
+  const above = reversed ? hidden + box.scrollTop : box.scrollTop;
+  return down ? above > 1 : hidden - above > 1;
+}
+
+/**
+ * Lets a finger scroll the toasts. Base UI keeps every touch on a toast for its swipe, and stops the
+ * browser from scrolling with it, in a listener on the toast itself. These handlers run before that
+ * one: a touch that starts out up or down, over something that scrolls, never gets there. Toasts that
+ * can only be swiped up or down (`sideways` is false) still are, once there is no more to scroll to.
+ */
+function useTouchScroll(sideways: boolean) {
+  const touch = useRef<{ x: number; y: number; scrolls?: boolean }>({ x: 0, y: 0 });
+  return {
+    onTouchStartCapture(event: TouchEvent) {
+      const { clientX: x, clientY: y } = event.touches[0] as Touch;
+      touch.current = { x, y };
+    },
+    onTouchMoveCapture(event: TouchEvent<HTMLElement>) {
+      const { x, y, scrolls } = touch.current;
+      if (scrolls === undefined) {
+        const { clientX, clientY } = event.touches[0] as Touch;
+        const boxes = [
+          (event.target as Element).closest("[data-slot=toast-text]"),
+          event.currentTarget.closest("[data-slot=toast-viewport]"),
+        ];
+        touch.current.scrolls =
+          Math.abs(clientY - y) > Math.abs(clientX - x) &&
+          boxes.some(
+            (box) =>
+              box !== null &&
+              (hasMore(box, clientY > y) || (sideways && hasMore(box, clientY <= y))),
+          );
+      }
+      if (touch.current.scrolls) event.stopPropagation();
+    },
+  };
+}
+
 function ToastList({ position, closeLabel }: { position: ToastPosition; closeLabel: string }) {
   const { toasts } = BaseToast.useToastManager();
+  const touchScroll = useTouchScroll(swipeDirections[position].length > 1);
   return toasts.map((item) => (
     <BaseToast.Root
       key={item.id}
@@ -257,13 +349,13 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       // Base UI reads a high-priority toast out from an alert of its own. Off, so that the region
       // around this one doesn't read it a second time.
       aria-live={item.priority === "high" ? "off" : undefined}
+      {...touchScroll}
       data-slot="toast"
       className={`${toastClasses.root} ${enterClasses[position]}`}
     >
       <ToastIcon type={item.type} />
       <BaseToast.Content data-slot="toast-content" className={toastClasses.content}>
-        <BaseToast.Title data-slot="toast-title" className={toastClasses.title} />
-        <BaseToast.Description data-slot="toast-description" className={toastClasses.description} />
+        <ToastText />
         <BaseToast.Action
           data-slot="toast-action"
           className={toastClasses.action}

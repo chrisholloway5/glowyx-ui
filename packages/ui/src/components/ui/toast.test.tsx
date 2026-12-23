@@ -530,11 +530,10 @@ describe("Toaster", () => {
   it("puts the viewport at its position", async () => {
     const { unmount } = render(<Toaster />);
     const viewport = document.querySelector("[data-slot=toast-viewport]");
-    expect(viewport).toHaveClass("bottom-4", "right-4", "flex-col-reverse");
+    expect(viewport).toHaveClass("right-4", "flex-col-reverse");
     unmount();
     render(<Toaster position="top-center" />);
     expect(document.querySelector("[data-slot=toast-viewport]")).toHaveClass(
-      "top-4",
       "left-1/2",
       "-translate-x-1/2",
       "flex-col",
@@ -720,6 +719,7 @@ describe("Toaster", () => {
       "toast",
       "toast-icon",
       "toast-content",
+      "toast-text",
       "toast-title",
       "toast-description",
       "toast-action",
