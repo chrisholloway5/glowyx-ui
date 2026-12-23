@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 let app: string;
@@ -49,26 +49,28 @@ const heavy = Array.from({ length: 400 }, (_, i) =>
   createHash("sha512").update(`${i}`).digest("base64"),
 ).join("");
 
-/** Puts a small glowyx-ui in the app's node_modules, with `changed` in place of its own files. */
+/** Puts a small glowyx-ui in the app's node_modules, laid out as the real one, with `changed` files. */
 function install(changed: Record<string, string> = {}): void {
   const files = {
     "package.json": manifest(["*.css"]),
-    "dist/index.js": `export { BarChart } from "./bar-chart.js";
-export { DonutChart } from "./donut-chart.js";
-export { LineChart } from "./line-chart.js";
-export { Sparkline } from "./sparkline.js";
-export { Button } from "./button.js";
+    "dist/index.js": `export { BarChart } from "./components/charts/bar-chart.js";
+export { DonutChart } from "./components/charts/donut-chart.js";
+export { LineChart } from "./components/charts/line-chart.js";
+export { Sparkline } from "./components/charts/sparkline.js";
+export { Button } from "./components/ui/button.js";
 `,
-    "dist/bar-chart.js": component("BarChart", "bar-chart"),
-    "dist/donut-chart.js": component("DonutChart", "donut-chart"),
-    "dist/line-chart.js": component("LineChart", "line-chart"),
-    "dist/sparkline.js": component("Sparkline", "sparkline"),
-    "dist/button.js": component("Button", "button"),
+    "dist/components/charts/bar-chart.js": component("BarChart", "bar-chart"),
+    "dist/components/charts/donut-chart.js": component("DonutChart", "donut-chart"),
+    "dist/components/charts/line-chart.js": component("LineChart", "line-chart"),
+    "dist/components/charts/sparkline.js": component("Sparkline", "sparkline"),
+    "dist/components/ui/button.js": component("Button", "button"),
     ...changed,
   };
-  const dir = join(app, "node_modules", "glowyx-ui");
-  mkdirSync(join(dir, "dist"), { recursive: true });
-  for (const [path, text] of Object.entries(files)) writeFileSync(join(dir, path), text);
+  for (const [path, text] of Object.entries(files)) {
+    const file = join(app, "node_modules", "glowyx-ui", path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  }
 }
 
 /** Runs the check on the app, from the app: run from this repo, it could find this repo's package. */
@@ -97,11 +99,13 @@ describe("check-size", { timeout: 30_000 }, () => {
   });
 
   it.each([
+    ["BarChart", "bar-chart"],
+    ["DonutChart", "donut-chart"],
     ["LineChart", "line-chart"],
     ["Sparkline", "sparkline"],
   ])("fails a Button that brings %s along", (name, file) => {
-    const extra = `import { ${name} } from "./${file}.js";\nglobalThis.probe = ${name};`;
-    install({ "dist/button.js": component("Button", "button", extra) });
+    const extra = `import { ${name} } from "../charts/${file}.js";\nglobalThis.probe = ${name};`;
+    install({ "dist/components/ui/button.js": component("Button", "button", extra) });
 
     expect(check()).toEqual({
       code: 1,
@@ -122,7 +126,9 @@ describe("check-size", { timeout: 30_000 }, () => {
 
   it("fails charts over the budget", () => {
     const extra = `globalThis.probe = "${heavy}";`;
-    install({ "dist/line-chart.js": component("LineChart", "line-chart", extra) });
+    install({
+      "dist/components/charts/line-chart.js": component("LineChart", "line-chart", extra),
+    });
 
     expect(check()).toEqual({
       code: 1,
@@ -132,18 +138,65 @@ describe("check-size", { timeout: 30_000 }, () => {
   });
 
   it("measures minified code, so a comment costs nothing", () => {
-    install({ "dist/line-chart.js": component("LineChart", "line-chart", `/*! ${heavy} */`) });
+    install({
+      "dist/components/charts/line-chart.js": component(
+        "LineChart",
+        "line-chart",
+        `/*! ${heavy} */`,
+      ),
+    });
 
     expect(check()).toMatchObject({ code: 0, problems: "" });
   });
 
   it("fails a chart build without one of the charts, so an empty build can't pass", () => {
-    install({ "dist/donut-chart.js": component("DonutChart", "ring") });
+    install({ "dist/components/charts/donut-chart.js": component("DonutChart", "ring") });
 
     expect(check()).toEqual({
       code: 1,
       printed: "",
       problems: "the chart build lacks donut-chart\n",
     });
+  });
+
+  it("measures gzipped code", () => {
+    const extra = `globalThis.probe = "${"x".repeat(40_000)}";`;
+    install({
+      "dist/components/charts/line-chart.js": component("LineChart", "line-chart", extra),
+    });
+
+    expect(check()).toMatchObject({ code: 0, problems: "" });
+  });
+
+  it("counts code that loads later, and gives each problem a line of its own", () => {
+    const loads = (path: string) => `globalThis.probe = () => import("${path}");`;
+    install({
+      "dist/components/ui/button.js": component(
+        "Button",
+        "button",
+        loads("../charts/line-chart.js"),
+      ),
+      "dist/components/charts/line-chart.js": component(
+        "LineChart",
+        "line-chart",
+        loads("../../lib/later.js"),
+      ),
+      "dist/lib/later.js": `export const text = "${heavy}";`,
+    });
+
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems: expect.stringMatching(
+        /^the Button build contains chart code\nthe charts are \d+ B gzipped, over the 15000 B budget\n$/,
+      ),
+    });
+  });
+
+  it("reads no Vite config of the app's", () => {
+    install();
+    writeFileSync(join(app, "vite.config.js"), 'throw new Error("read");');
+
+    expect(check()).toMatchObject({ code: 0, problems: "" });
   });
 });
