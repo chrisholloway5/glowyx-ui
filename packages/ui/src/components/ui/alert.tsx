@@ -51,7 +51,8 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     "alert",
     cn(
       holdHiddenInputs,
-      "flex min-w-0 items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
+      // A line is as high as the icon, so that text with no title stands beside its middle.
+      "flex min-w-0 items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm leading-6",
     ),
     { ...props, role, children: body },
     ref as ForwardedRef<HTMLElement>,
@@ -80,7 +81,7 @@ export const AlertDescription = forwardRef<HTMLDivElement, AlertDescriptionProps
     return usePart(
       "div",
       "alert-description",
-      "text-muted-foreground",
+      "text-muted-foreground leading-5",
       props,
       ref as ForwardedRef<HTMLElement>,
     );

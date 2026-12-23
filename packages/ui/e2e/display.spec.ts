@@ -276,6 +276,22 @@ test("cards and alerts in a grid stay as wide as the grid", async ({ page }) => 
   await expect(grid.locator("[data-slot=table-container]")).toHaveAttribute("tabindex", "0");
 });
 
+test("text without a title stands in the middle of the alert's icon", async ({ page }) => {
+  await open(page);
+  const off = await page
+    .getByTestId("fills")
+    .locator("[data-slot=alert]")
+    .first()
+    .evaluate((alert) => {
+      const words = document.createRange();
+      words.selectNodeContents(alert.querySelector("[data-slot=alert-content]") as Element);
+      const icon = alert.querySelector("[data-slot=alert-icon]") as Element;
+      const at = ({ top, height }: DOMRect) => top + height / 2;
+      return at(words.getClientRects()[0] as DOMRect) - at(icon.getBoundingClientRect());
+    });
+  expect(Math.abs(off)).toBeLessThanOrEqual(1);
+});
+
 test("long text and a row of buttons stay inside a card and an alert", async ({ page }) => {
   await open(page);
   const past = await page.getByTestId("long").evaluate((box) => {
