@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Card,
   CardAction,
@@ -65,6 +66,7 @@ describe("Card", () => {
         x
       </Card>,
     );
+    expect(screen.getByTestId("card")).toHaveClass(holdHiddenInputs);
     const cls = screen.getByTestId("card").className;
     expect(cls).toContain("bg-muted");
     expect(cls).not.toMatch(/(^|\s)bg-card(\s|$)/);

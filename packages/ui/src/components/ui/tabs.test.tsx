@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Tabs,
   TabsContent,
@@ -132,7 +133,7 @@ describe("Tabs", () => {
     expect(triggerRef.current).toBeInstanceOf(HTMLButtonElement);
     expect(triggerRef.current).toHaveClass("px-8");
     expect(triggerRef.current).not.toHaveClass("px-3.5");
-    expect(screen.getByRole("tabpanel")).toHaveClass("p-8");
+    expect(screen.getByRole("tabpanel")).toHaveClass(holdHiddenInputs, "p-8");
   });
 
   it("puts data-slot on every part", () => {

@@ -1205,6 +1205,138 @@ for (const [condition, host] of [
       await expect(container).not.toHaveAttribute("tabindex");
     });
 
+    test("nothing hidden escapes a scrolling app shell", async ({ page }) => {
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 720 });
+        await open(page, host);
+        await page.keyboard.press("Escape");
+        await expect(page.getByTestId("dialog")).toBeHidden();
+        const seen = await page.evaluate(() => {
+          // The usual app layout: the main area scrolls, and has no position of its own. The spacer
+          // starts every part below the fold. The padding matters: a hidden box sits 1px up and to
+          // the left of its place, and a page never grows for what lies past its left edge.
+          const shell = document.createElement("main");
+          shell.style.cssText =
+            "box-sizing: border-box; height: 600px; overflow: auto; padding: 16px";
+          const spacer = document.createElement("div");
+          spacer.style.height = "2000px";
+          shell.append(spacer, document.getElementById("root") as HTMLElement);
+          document.body.append(shell);
+          // An absolute box scrolls with, and is clipped by, the scroller around it only when its
+          // containing block is that scroller or something inside it.
+          const escaped: string[] = [];
+          for (const el of shell.querySelectorAll("*")) {
+            // offsetParent is the containing block. SVG elements have none.
+            if (!(el instanceof HTMLElement) || el.getClientRects().length === 0) continue;
+            if (getComputedStyle(el).position !== "absolute") continue;
+            let scroller = el.parentElement as HTMLElement;
+            while (!/auto|scroll/.test(getComputedStyle(scroller).overflow))
+              scroller = scroller.parentElement as HTMLElement;
+            if (scroller.contains(el.offsetParent)) continue;
+            const part = el.closest("[data-slot]")?.getAttribute("data-slot");
+            const what = el.getAttribute("name") ?? el.textContent?.slice(0, 20);
+            escaped.push(`${el.localName} "${what}" in ${part}`);
+          }
+          const { scrollWidth, scrollHeight } = document.documentElement;
+          return { scrollWidth, scrollHeight, escaped };
+        });
+        expect(seen, `at ${width}px`).toEqual({
+          scrollWidth: width,
+          scrollHeight: 720,
+          escaped: [],
+        });
+      }
+    });
+
+    test("a part hidden with sr-only takes no room", async ({ page }) => {
+      await open(page, host);
+      const box = page.getByTestId("hidden-parts");
+      // In the layout, each would add its height and a gap above the input.
+      const inLayout = await box
+        .locator("> .sr-only")
+        .evaluateAll((parts) =>
+          parts
+            .filter((part) => getComputedStyle(part).position !== "absolute")
+            .map((part) => part.getAttribute("data-slot")),
+        );
+      expect(inLayout).toEqual([]);
+      const input = await box.locator("> [data-slot=input]").boundingBox();
+      expect(input?.y).toBe((await box.boundingBox())?.y);
+    });
+
+    test("a field or label with no hidden input to hold stays under a sticky header", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      // With no z-index, as in many app layouts, the header shows under any positioned part after it.
+      await page.evaluate(() => {
+        const header = document.createElement("header");
+        header.style.cssText = "position: sticky; top: 0; height: 200px; background: white";
+        document.body.prepend(header);
+      });
+      const over: string[] = [];
+      for (const id of ["input-field-invalid", "field-unnamed", "label-unnamed"]) {
+        const onTop = await page.getByTestId(id).evaluate((el) => {
+          const part = el.closest("[data-slot=field]") ?? el;
+          window.scrollBy(0, part.getBoundingClientRect().top - 20);
+          const { left, top, height } = part.getBoundingClientRect();
+          return document.elementFromPoint(left + 8, top + height / 2)?.localName;
+        });
+        if (onTop !== "header") over.push(`${id}: ${onTop}`);
+      }
+      expect(over).toEqual([]);
+    });
+
+    test("what a caller pins in a scroll area stays put while the rest scrolls", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const gaps = await page.getByTestId("scroll-area").evaluate((area) => {
+        // While it holds a hidden input, the content is what a pinned child is placed against.
+        area.querySelector("input[name=seats]")?.remove();
+        const pinned = document.createElement("div");
+        pinned.style.cssText = "position: absolute; right: 0; bottom: 0; width: 20px; height: 20px";
+        area.querySelector("[data-slot=scroll-area-content]")?.append(pinned);
+        const viewport = area.querySelector("[data-slot=scroll-area-viewport]") as HTMLElement;
+        const gap = () =>
+          area.getBoundingClientRect().bottom - pinned.getBoundingClientRect().bottom;
+        const before = gap();
+        viewport.scrollTop = 100;
+        return { before, scrolled: viewport.scrollTop, after: gap() };
+      });
+      expect(gaps).toEqual({ before: 0, scrolled: 100, after: 0 });
+    });
+
+    test("a chart's hidden table adds no scroll to a 320px page that ends with the chart", async ({
+      page,
+    }) => {
+      // Shorter than the chart, so the page's height is the chart's.
+      await page.setViewportSize({ width: 320, height: 200 });
+      for (const chart of ["line-chart"]) {
+        await open(page, host);
+        await page.keyboard.press("Escape");
+        await expect(page.getByTestId("dialog")).toBeHidden();
+        // Only this chart shows, and its table's columns are too wide for a phone in any font.
+        await page.addStyleTag({
+          content:
+            `body{margin:0}#root>:not([data-testid=${chart}]){display:none!important}` +
+            `[data-slot=${chart}-table] th{min-width:200px}`,
+        });
+        const height = (await page.getByTestId(chart).boundingBox())?.height ?? 0;
+        const table = await page.getByTestId(chart).locator("table").boundingBox();
+        expect(height, chart).toBeGreaterThan(200);
+        expect(table?.height, chart).toBeGreaterThan(height);
+        expect(table?.width, chart).toBeGreaterThan(320);
+        const size = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          scrollHeight: document.documentElement.scrollHeight,
+        }));
+        expect(size, chart).toEqual({ scrollWidth: 320, scrollHeight: Math.round(height) });
+      }
+    });
+
     test("a progress bar fills to its value, and an indeterminate one slides unless motion is reduced", async ({
       page,
     }) => {

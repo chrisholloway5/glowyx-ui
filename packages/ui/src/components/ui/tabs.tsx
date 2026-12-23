@@ -2,6 +2,7 @@
 
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { forwardRef } from "react";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type TabsProps = BaseTabs.Root.Props;
@@ -88,7 +89,10 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
       ref={ref}
       data-slot="tabs-content"
       className={mergeClassName(
-        "min-w-0 flex-1 wrap-break-word rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        [
+          holdHiddenInputs,
+          "min-w-0 flex-1 wrap-break-word rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        ],
         className,
       )}
       {...props}

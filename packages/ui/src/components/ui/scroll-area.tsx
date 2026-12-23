@@ -2,6 +2,7 @@
 
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import { forwardRef } from "react";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
@@ -34,7 +35,9 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         data-slot="scroll-area-viewport"
         className="min-h-0 flex-auto rounded-[inherit] outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <BaseScrollArea.Content data-slot="scroll-area-content">{children}</BaseScrollArea.Content>
+        <BaseScrollArea.Content data-slot="scroll-area-content" className={holdHiddenInputs}>
+          {children}
+        </BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
       <BaseScrollArea.Scrollbar
         orientation="vertical"

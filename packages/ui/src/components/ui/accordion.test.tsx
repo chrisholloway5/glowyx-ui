@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Accordion,
   AccordionContent,
@@ -128,6 +129,7 @@ describe("Accordion", () => {
     expect(triggerRef.current).toHaveClass("py-8");
     expect(triggerRef.current).not.toHaveClass("py-4");
     expect(screen.getByText("Panel").closest("[data-slot=accordion-content]")).toHaveClass(
+      holdHiddenInputs,
       "text-lg",
     );
     expect(document.querySelector("[data-slot=accordion-item]")).toHaveClass("border-t");

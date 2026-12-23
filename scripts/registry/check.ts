@@ -158,6 +158,9 @@ try {
   expectFile(app, "src/lib/merge-class-name.ts", (text) =>
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
+  expectFile(app, "src/lib/hold-hidden-inputs.ts", (text) =>
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
+  );
   expectFile(app, "src/hooks/use-in-view.ts");
   expectFile(app, "src/ui/card.tsx", (text) =>
     text.includes('from "@/hooks/use-part"') ? undefined : 'does not import "@/hooks/use-part"',

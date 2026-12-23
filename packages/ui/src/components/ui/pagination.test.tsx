@@ -60,6 +60,7 @@ describe("Pagination", () => {
       ["Next", "lucide-chevron-right"],
     ] as const) {
       const link = screen.getByRole("link", { name });
+      expect(link).toHaveClass("relative");
       const text = screen.getByText(name);
       expect(text.tagName).toBe("SPAN");
       expect(text).toHaveClass("sr-only", "sm:not-sr-only");
@@ -116,6 +117,7 @@ describe("Pagination", () => {
   it("says what the ellipsis stands for", () => {
     const { container, rerender } = render(<PaginationEllipsis />);
     expect(screen.getByText("More pages")).toHaveClass("sr-only");
+    expect(container.querySelector("[data-slot=pagination-ellipsis]")).toHaveClass("relative");
     const icon = container.querySelector("svg");
     expect(icon).toHaveClass("lucide-ellipsis");
     expect(icon).toHaveAttribute("aria-hidden", "true");

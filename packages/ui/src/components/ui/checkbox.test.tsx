@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { Checkbox, CheckboxGroup } from "./checkbox.js";
 import {
   Field,
@@ -88,6 +89,15 @@ describe("Checkbox", () => {
     expect(ref.current).toBe(box);
     expect(box.className).toContain("border-red-500");
     expect(box.className).not.toMatch(/(^|\s)border-input(\s|$)/);
+  });
+
+  it("merges CheckboxGroup's className last and forwards its ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<CheckboxGroup ref={ref} aria-label="Toppings" className="gap-8" />);
+    const group = screen.getByRole("group", { name: "Toppings" });
+    expect(ref.current).toBe(group);
+    expect(group).toHaveClass(holdHiddenInputs, "gap-8");
+    expect(group).not.toHaveClass("gap-3");
   });
 
   it("puts data-slot on every part", () => {

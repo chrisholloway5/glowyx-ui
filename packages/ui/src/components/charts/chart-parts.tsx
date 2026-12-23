@@ -466,31 +466,36 @@ function DrawnChart({
           {description}
         </p>
       ) : null}
-      <table data-slot={`${chart}-table`} className="sr-only">
-        <caption>{label}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{indexLabel}</th>
-            {series.map((item) => (
-              <th key={item.key} scope="col">
-                {item.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
-            <tr key={i}>
-              <th scope="row">{row}</th>
-              {series.map((item, s) => {
-                const value = valueAt(s, i);
-                return <td key={item.key}>{value === null ? noValueLabel : formatValue(value)}</td>;
-              })}
+      {/* A table never shrinks below its content, so the box around it does the hiding. */}
+      <div data-slot={`${chart}-table`} className="sr-only">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{indexLabel}</th>
+              {series.map((item) => (
+                <th key={item.key} scope="col">
+                  {item.label}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
+              <tr key={i}>
+                <th scope="row">{row}</th>
+                {series.map((item, s) => {
+                  const value = valueAt(s, i);
+                  return (
+                    <td key={item.key}>{value === null ? noValueLabel : formatValue(value)}</td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

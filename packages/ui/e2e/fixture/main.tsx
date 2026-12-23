@@ -23,6 +23,7 @@ import {
   Badge,
   BarChart,
   Breadcrumbs,
+  BreadcrumbsEllipsis,
   BreadcrumbsItem,
   BreadcrumbsLink,
   BreadcrumbsList,
@@ -31,10 +32,12 @@ import {
   Button,
   buttonVariants,
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
   Checkbox,
+  CheckboxGroup,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -178,9 +181,12 @@ function GrowingPanel() {
   );
 }
 
+// Named, because a control's hidden input is absolute only when it has a name, and the
+// scrolling-shell check looks for those. Name a control only inside a part that holds its input,
+// such as a Field, a Card or an open panel: on its own, nothing would.
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Field invalid>
+    <Field invalid name={label.toLowerCase()}>
       <FieldLabel>{label}</FieldLabel>
       {children}
     </Field>
@@ -266,10 +272,10 @@ function DisabledControls() {
   return (
     <div style={{ width: 300 }}>
       <Label>
-        <Switch data-testid="switch-disabled-in-label" disabled /> Wi-Fi
+        <Switch data-testid="switch-disabled-in-label" name="wi-fi" disabled /> Wi-Fi
       </Label>
       <Label>
-        <Checkbox data-testid="checkbox-disabled-in-label" disabled /> Subscribe
+        <Checkbox data-testid="checkbox-disabled-in-label" name="subscribe" disabled /> Subscribe
       </Label>
       <Field disabled>
         <FieldLabel>
@@ -289,6 +295,51 @@ function DisabledControls() {
       />
       {/* Enabled, at its minimum: only the minus button is disabled. */}
       <NumberField data-testid="number-field-at-min" aria-label="Rooms" defaultValue={1} min={1} />
+    </div>
+  );
+}
+
+/** A named control straight inside each part that isn't a form part, for the scrolling-shell check. */
+function NamedControls() {
+  return (
+    <div style={{ width: 300 }}>
+      <Card>
+        <CardContent>
+          {/* A multiple Select has no name on its absolute input: only the style tells. */}
+          <Select multiple name="card">
+            <SelectTrigger aria-label="In a card">
+              <SelectValue placeholder="Pick some" />
+            </SelectTrigger>
+          </Select>
+        </CardContent>
+      </Card>
+      <Alert>
+        <AlertDescription>
+          <Switch name="alert" aria-label="In an alert" />
+        </AlertDescription>
+      </Alert>
+      <Tabs defaultValue="open">
+        <TabsList aria-label="Panels">
+          <TabsTrigger value="open">Open</TabsTrigger>
+        </TabsList>
+        <TabsContent value="open">
+          <Switch name="tabs" aria-label="In a tab panel" />
+        </TabsContent>
+      </Tabs>
+      <Accordion defaultValue={["open"]}>
+        <AccordionItem value="open">
+          <AccordionTrigger>Open</AccordionTrigger>
+          <AccordionContent>
+            <Switch name="accordion" aria-label="In an accordion panel" />
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger>Open</CollapsibleTrigger>
+        <CollapsibleContent>
+          <Switch name="collapsible" aria-label="In a collapsible" />
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }
@@ -336,10 +387,14 @@ function App() {
             <FieldLabel>Street</FieldLabel>
             <Input />
           </Field>
+          <Checkbox name="gift" aria-label="This is a gift" />
         </Fieldset>
       </div>
       <Checkbox data-testid="checkbox" aria-label="Subscribe" />
-      <RadioGroup aria-label="Plan" defaultValue="pro">
+      <CheckboxGroup aria-label="Toppings">
+        <Checkbox name="toppings" value="ham" aria-label="Ham" />
+      </CheckboxGroup>
+      <RadioGroup aria-label="Plan" name="plan" defaultValue="pro">
         <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
       </RadioGroup>
       <div style={{ width: 300 }}>
@@ -476,6 +531,7 @@ function App() {
           </BreadcrumbsList>
         </Breadcrumbs>
       </div>
+      <BreadcrumbsEllipsis />
       {/* No width of its own: ten pages, with Previous and Next, take the page's. */}
       <div data-testid="pagination">
         <Pagination>
@@ -532,6 +588,7 @@ function App() {
             {seat}
           </p>
         ))}
+        <Checkbox name="seats" aria-label="All seats" />
       </ScrollArea>
       {/* No width of its own: the box takes the page's, and the table inside asks for 576px. */}
       <div data-testid="table-wide">
@@ -566,6 +623,30 @@ function App() {
       </Label>
       <InvalidControls />
       <DisabledControls />
+      <NamedControls />
+      {/* No name, so there is no input to hold, and these parts need no position. */}
+      <Field data-testid="field-unnamed">
+        <FieldLabel>
+          <Checkbox /> Weekly summary
+        </FieldLabel>
+      </Field>
+      <Label data-testid="label-unnamed">
+        <Checkbox /> Product news
+      </Label>
+      {/* Parts the caller hides. The box is relative because hidden text needs that in a scrolling shell. */}
+      <div
+        data-testid="hidden-parts"
+        style={{ position: "relative", display: "flex", flexDirection: "column", gap: 16 }}
+      >
+        <Label className="sr-only" htmlFor="search">
+          Search
+        </Label>
+        <Field className="sr-only" name="website">
+          <Switch aria-label="Leave this off" />
+        </Field>
+        <Spinner className="sr-only" />
+        <Input id="search" />
+      </div>
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}

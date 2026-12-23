@@ -108,6 +108,17 @@ describe("CartesianChart", () => {
     ).toEqual(["No data", "$1700"]);
   });
 
+  it("hides its table in a box around it, since a table never shrinks below its content", () => {
+    render(<Harness />);
+    const table = screen.getByRole("table", { name: "Revenue" });
+    expect(table).not.toHaveAttribute("class");
+    expect(table).not.toHaveAttribute("data-slot");
+    const box = document.querySelector("[data-slot=line-chart-table]");
+    expect(box?.tagName).toBe("DIV");
+    expect(box).toHaveClass("sr-only");
+    expect(table.parentElement).toBe(box);
+  });
+
   it("hides the legend, axes and tooltip from assistive tech", () => {
     render(<Harness />);
     act(() => slider().focus());

@@ -77,6 +77,7 @@ describe("Breadcrumbs", () => {
     const { container, rerender } = render(<BreadcrumbsEllipsis />);
     const name = screen.getByText("More pages");
     expect(name).toHaveClass("sr-only");
+    expect(container.querySelector("[data-slot=breadcrumbs-ellipsis]")).toHaveClass("relative");
     const icon = container.querySelector("svg");
     expect(icon).toHaveClass("lucide-ellipsis");
     expect(icon).toHaveAttribute("aria-hidden", "true");

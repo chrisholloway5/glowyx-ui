@@ -426,6 +426,7 @@ describe("LineChart", () => {
     const figure = screen.getByRole("figure", { name: "Revenue" });
     expect(figure).toHaveClass(
       "h-80",
+      "relative",
       "@container",
       "flex",
       "min-w-0",

@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Collapsible,
   CollapsibleContent,
@@ -94,7 +95,7 @@ describe("Collapsible", () => {
     expect(triggerRef.current).toBeInstanceOf(HTMLButtonElement);
     expect(triggerRef.current).toHaveClass("outline-solid");
     expect(triggerRef.current).not.toHaveClass("outline-hidden");
-    expect(contentRef.current).toHaveClass("overflow-visible");
+    expect(contentRef.current).toHaveClass(holdHiddenInputs, "overflow-visible");
     expect(contentRef.current).not.toHaveClass("overflow-hidden");
   });
 
