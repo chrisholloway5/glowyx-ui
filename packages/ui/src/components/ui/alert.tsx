@@ -5,7 +5,7 @@ import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { type Status, statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
 
 export interface AlertOwnProps {
-  /** Default "default". */
+  /** The status, which sets the icon, its colour and the role. Default "default". */
   variant?: Status | undefined;
   /** The icon in the status chip. The four statuses show their own; null shows none. */
   icon?: ReactNode | undefined;
@@ -13,8 +13,19 @@ export interface AlertOwnProps {
 
 export type AlertProps = AlertOwnProps & PartProps<"div">;
 
+/**
+ * A message that stands out from the page. An error or a warning has role `alert`, which a screen
+ * reader reads at once; the others have `status`, which waits its turn. Pass `role="none"` for a
+ * message that is part of the page from the start.
+ */
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { variant = "default", icon, children, ...props },
+  {
+    variant = "default",
+    icon,
+    role = variant === "error" || variant === "warning" ? "alert" : "status",
+    children,
+    ...props
+  },
   ref,
 ) {
   const StatusIcon = variant === "default" ? undefined : statusIcons[variant];
@@ -42,9 +53,9 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       holdHiddenInputs,
       "flex items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
     ),
-    { ...props, children: body },
+    { ...props, role, children: body },
     ref as ForwardedRef<HTMLElement>,
-    { "data-variant": variant, role: "alert" },
+    { "data-variant": variant },
   );
 });
 
