@@ -87,6 +87,10 @@ describe("effect pages", () => {
       "position: relative, isolation: isolate and overflow: hidden",
     );
   });
+
+  it("says that emoji lose their colours inside Gradient Text", () => {
+    expect(page("gradient-text")?.notes?.map((note) => note.id)).toEqual(["emoji"]);
+  });
 });
 
 describe("chart pages", () => {

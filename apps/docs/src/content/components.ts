@@ -2903,6 +2903,13 @@ export const componentDocs: ComponentDoc[] = [
     imports: ["GradientText"],
     usage:
       "export function Headline() {\n  return (\n    <h1>\n      Build something <GradientText>brilliant</GradientText>\n    </h1>\n  );\n}",
+    notes: [
+      {
+        id: "emoji",
+        title: "Emoji",
+        text: "Emoji inside Gradient Text turn into flat shapes in the gradient's colours. Put them next to it instead.",
+      },
+    ],
     examples: ["gradient-text-basic", "gradient-text-custom"],
     props: [{ component: "GradientText", rows: gradientTextProps, inherits: renderNote("span") }],
     accessibility:
