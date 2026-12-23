@@ -326,6 +326,9 @@ describe("CartesianChart", () => {
       fireEvent.pointerDown(plot(), { clientX: x, pointerType: "touch" });
       expect(keepsEscape(), `finger at ${x}`).toBe(true);
     }
+    // Sliding is the same visit: Escape must still reach a dialog around the chart.
+    fireEvent.pointerMove(plot(), { clientX: 310, pointerType: "touch" });
+    expect(keepsEscape(), "the same finger").toBe(false);
   });
 
   it("keeps Escape from other listeners only while a tooltip shows", () => {
@@ -423,10 +426,11 @@ describe("CartesianChart", () => {
     expect(tooltip()).toBeNull();
   });
 
-  it("hides a touch's tooltip when focus goes elsewhere, not when it goes into or around the plot", () => {
+  it("hides a touch's tooltip when focus goes into a layer without the plot, and not otherwise", () => {
     render(
       <>
-        <button type="button">Elsewhere</button>
+        <button type="button">Filter</button>
+        <div role="dialog" aria-label="Details" tabIndex={-1} />
         <section aria-label="Sales" tabIndex={-1}>
           <Harness />
         </section>
@@ -434,10 +438,13 @@ describe("CartesianChart", () => {
     );
     layOut();
     const tap = () => fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
-    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    const elsewhere = screen.getByRole("dialog", { name: "Details" });
     tap();
     // A tap inside a dialog moves focus to the dialog itself, which is around the plot.
     act(() => screen.getByRole("region", { name: "Sales" }).focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    // A popover that the tap closes gives the focus back to its button.
+    act(() => screen.getByRole("button", { name: "Filter" }).focus());
     expect(tooltip()).toHaveTextContent("Tue");
     act(() => elsewhere.focus());
     expect(tooltip()).toBeNull();

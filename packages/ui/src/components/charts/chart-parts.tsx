@@ -154,6 +154,9 @@ export interface CartesianChartProps {
 /** Keys that never bring a hidden tooltip back. */
 const IGNORED_KEYS = ["Tab", "Shift", "Control", "Alt", "Meta", "Escape"];
 
+/** What opens over a page and takes the focus. */
+const LAYERS = "dialog, [role=dialog], [role=alertdialog], [role=menu]";
+
 /** The data cursor's state: which row shows, and the events that move it (design §5.1). */
 function useChartCursor(
   count: number,
@@ -196,15 +199,19 @@ function useChartCursor(
     return () => window.removeEventListener("keydown", onEscape, true);
   }, [showing]);
 
-  // A tapped tooltip outlasts the finger, until a press or focus elsewhere. A dialog that opens over the chart
-  // takes focus, so the tooltip isn't left behind it to take its first Escape.
+  // A tapped tooltip outlasts the finger, until a press elsewhere, or until a dialog or menu that opens over the
+  // chart takes the focus: left behind it, the tooltip would take its first Escape.
   useEffect(() => {
     if (!touch || !shown) return;
     const onElsewhere = ({ type, target }: Event) => {
       const plot = plotRef.current;
       if (target instanceof Node && plot?.contains(target)) return;
-      // A tap inside a dialog focuses the dialog itself, which is around the plot, not elsewhere.
-      if (type === "focusin" && target instanceof Node && target.contains(plot)) return;
+      if (type === "focusin") {
+        // A popup that this tap closes gives the focus back to its button, so focus elsewhere counts only in a
+        // layer without the chart. A tap inside a dialog focuses the dialog itself, which has the chart in it.
+        const layer = target instanceof Element ? target.closest(LAYERS) : null;
+        if (!layer || layer.contains(plot)) return;
+      }
       setPointed(null);
       setShown(false);
       setTouch(false);
@@ -232,8 +239,8 @@ function useChartCursor(
     const rect = plotRef.current?.getBoundingClientRect();
     if (!rect || !(rect.width > 0)) return;
     const isTouch = event.pointerType === "touch";
-    // A finger, or a mouse that was elsewhere, starts a visit. A mouse already here does not.
-    if (isTouch || !mouseOver.current) escaped.current = false;
+    // A mouse that was elsewhere starts a visit. One already here does not.
+    if (!isTouch && !mouseOver.current) escaped.current = false;
     mouseOver.current = !isTouch;
     setTouch(isTouch);
     setPointed(indexAt((event.clientX - rect.left) / rect.width, count, mode));
@@ -245,7 +252,10 @@ function useChartCursor(
     active,
     plot: {
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
-        if (event.pointerType === "touch") track(event);
+        if (event.pointerType !== "touch") return;
+        // A finger's visit starts where it lands, however far it slides.
+        escaped.current = false;
+        track(event);
       },
       onPointerMove: track,
       onPointerLeave: (event: PointerEvent<HTMLElement>) => {
