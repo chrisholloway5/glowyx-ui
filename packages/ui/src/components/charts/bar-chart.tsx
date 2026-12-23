@@ -160,7 +160,7 @@ function BarMarks({
               y2={round(tick.y)}
               className={
                 zero
-                  ? "stroke-foreground/30 [vector-effect:non-scaling-stroke]"
+                  ? "stroke-foreground/30 [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
                   : "stroke-border [vector-effect:non-scaling-stroke]"
               }
             />

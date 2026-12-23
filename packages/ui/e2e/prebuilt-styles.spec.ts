@@ -1648,6 +1648,18 @@ for (const [condition, host] of [
       }
     });
 
+    test("a bar chart's zero line shows in a forced palette that doesn't match the page's theme", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const zero = page.getByTestId("bar-chart").locator("[data-slot=bar-chart-grid] [data-zero]");
+      // The page is light, and its own near-black line would be lost on a dark palette.
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ forcedColors: "active", colorScheme });
+        await expect(zero).toHaveCSS("stroke", await canvasText(page));
+      }
+    });
+
     test("marks stay visible in forced-colours mode", async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await open(page, host);
