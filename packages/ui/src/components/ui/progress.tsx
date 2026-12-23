@@ -11,6 +11,8 @@ const keyframes =
 
 const trackClasses = [
   "relative h-2 w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
+  // The fill is inside the track, and inherits this: the two colours are the value.
+  "[print-color-adjust:exact]",
 ].join(" ");
 
 const indicatorClasses = [

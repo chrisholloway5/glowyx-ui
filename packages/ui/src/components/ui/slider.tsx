@@ -19,6 +19,8 @@ export type SliderProps<Value extends number | readonly number[] = number | read
 
 const trackClasses = [
   "h-1.5 w-full rounded-[calc(var(--radius)*4)] bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
+  // The range and the thumbs are inside the track, and inherit this: their colours are the value.
+  "[print-color-adjust:exact]",
 ].join(" ");
 
 const rangeClasses = ["rounded-[calc(var(--radius)*4)] bg-primary select-none"].join(" ");

@@ -106,3 +106,17 @@ test("tracks, fills and thumbs are square at radius 0 and round by default", asy
     expect(await css(part(page, testId, slot), "border-top-left-radius"), slot).toBe("0px");
   }
 });
+
+test("tracks, fills and thumbs keep their colours on paper", async ({ page }) => {
+  await open(page);
+  await page.emulateMedia({ media: "print" });
+  for (const [testId, slot] of [
+    ["low", "slider-track"],
+    ["low", "slider-range"],
+    ["low", "slider-thumb"],
+    ["progress-low", "progress-track"],
+    ["progress-low", "progress-indicator"],
+  ] as const) {
+    expect(await css(part(page, testId, slot), "print-color-adjust"), slot).toBe("exact");
+  }
+});
