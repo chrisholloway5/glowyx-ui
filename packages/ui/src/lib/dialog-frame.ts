@@ -30,8 +30,9 @@ export const dialogClasses = {
   title: "wrap-break-word font-semibold text-lg leading-snug tracking-tight",
   description: "wrap-break-word text-muted-foreground text-sm",
   close: cn(
-    buttonVariants({ variant: "ghost", size: "icon" }),
-    "absolute end-4 top-4 size-8 text-muted-foreground hover:text-foreground",
+    buttonVariants({ variant: "ghost", size: "icon-sm" }),
+    // Level with the first line of the title.
+    "absolute end-4 top-5 text-muted-foreground hover:text-foreground",
   ),
 };
 

@@ -54,3 +54,27 @@ test.describe("in forced colours", () => {
     });
   }
 });
+
+test.describe("the corner close button", () => {
+  for (const trigger of ["Dialog", "Two-line dialog", "Drawer right", "Two-line drawer"]) {
+    test(`is level with the first line of the title: ${trigger}`, async ({ page }) => {
+      await open(page);
+      const box = await (await popup(page, trigger)).evaluate((el) => {
+        const title = el.querySelector('[data-slot$="-title"]') as HTMLElement;
+        const close = el.querySelector('[data-slot$="-close"]') as HTMLElement;
+        const lineHeight = Number.parseFloat(getComputedStyle(title).lineHeight);
+        const t = title.getBoundingClientRect();
+        const c = close.getBoundingClientRect();
+        return {
+          lines: Math.round(t.height / lineHeight),
+          titleLine: t.top + lineHeight / 2,
+          close: c.top + c.height / 2,
+          size: [c.width, c.height],
+        };
+      });
+      expect(box.lines).toBe(trigger.startsWith("Two-line") ? 2 : 1);
+      expect(box.size).toEqual([32, 32]);
+      expect(Math.abs(box.titleLine - box.close)).toBeLessThanOrEqual(1);
+    });
+  }
+});
