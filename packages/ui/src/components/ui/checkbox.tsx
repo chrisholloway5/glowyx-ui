@@ -4,7 +4,7 @@ import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { forwardRef } from "react";
-import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -68,17 +68,22 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
 export type CheckboxGroupProps = BaseCheckboxGroup.Props;
 
 export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
-  { className, ...props },
+  { className, value, defaultValue = [], onValueChange, ...props },
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
+  const [current, setCurrent] = useResetValue(key, value, defaultValue);
   return (
     <BaseCheckboxGroup
-      key={key}
       ref={ref}
       data-slot="checkbox-group"
       className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}
       {...props}
+      value={current}
+      onValueChange={(next, details) => {
+        onValueChange?.(next, details);
+        if (!details.isCanceled) setCurrent(next);
+      }}
     />
   );
 });

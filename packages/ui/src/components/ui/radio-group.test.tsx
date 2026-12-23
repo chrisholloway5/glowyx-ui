@@ -27,6 +27,19 @@ function Owned() {
   );
 }
 
+/** A part of the page with a state of its own, inside a group. */
+function More() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Show more
+      </button>
+      {open && <RadioGroupItem aria-label="Team" value="team" />}
+    </>
+  );
+}
+
 describe("RadioGroup", () => {
   it("checks one option at a time", async () => {
     render(
@@ -168,6 +181,43 @@ describe("RadioGroup", () => {
     await act(async () => form.reset());
     expect(screen.getByRole("radio", { name: "Starter" })).toBeChecked();
     expect(new FormData(form).get("plan")).toBe("starter");
+  });
+
+  it("keeps the state of what is in it when its form resets, and moves on from the option that is back", async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <form>
+        <RadioGroup aria-label="Plan" name="plan" onValueChange={onValueChange}>
+          <RadioGroupItem aria-label="Starter" value="starter" />
+          <RadioGroupItem aria-label="Pro" value="pro" />
+          <More />
+        </RadioGroup>
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    const radio = (name: string) => screen.getByRole("radio", { name });
+    await userEvent.click(screen.getByRole("button", { name: "Show more" }));
+    await userEvent.click(radio("Team"));
+    expect(new FormData(form).get("plan")).toBe("team");
+    await act(async () => form.reset());
+    for (const name of ["Starter", "Pro", "Team"]) expect(radio(name)).not.toBeChecked();
+    expect(new FormData(form).get("plan")).toBeNull();
+    // Nobody chose anything, so nobody is told.
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(radio("Team")).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(radio("Starter")).toHaveFocus();
+    expect(new FormData(form).get("plan")).toBe("starter");
+  });
+
+  it("stays as it is when onValueChange cancels the change", async () => {
+    render(
+      <RadioGroup aria-label="Plan" onValueChange={(_, details) => details.cancel()}>
+        <RadioGroupItem aria-label="Pro" value="pro" />
+      </RadioGroup>,
+    );
+    await userEvent.click(screen.getByRole("radio"));
+    expect(screen.getByRole("radio")).not.toBeChecked();
   });
 
   it("is named and described inside a Field", () => {

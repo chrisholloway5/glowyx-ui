@@ -23,6 +23,19 @@ function Owned() {
   );
 }
 
+/** A part of the page with a state of its own, inside a group. */
+function More() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Show more
+      </button>
+      {open && <Checkbox aria-label="Jobs" name="topic" value="jobs" />}
+    </>
+  );
+}
+
 describe("Checkbox", () => {
   it("checks and unchecks with a click and with Space", async () => {
     render(<Checkbox aria-label="Subscribe" />);
@@ -193,6 +206,61 @@ describe("Checkbox", () => {
     expect(box("All")).toHaveAttribute("aria-checked", "mixed");
     expect(new FormData(form).getAll("topping")).toEqual(["ham"]);
     expect(box("Kale")).toHaveFocus();
+  });
+
+  it("starts a CheckboxGroup again when its options are linked to a form and its parent box isn't", async () => {
+    render(
+      <>
+        <form id="order" data-testid="order" />
+        <CheckboxGroup aria-label="Toppings" allValues={["ham", "kale"]} defaultValue={["ham"]}>
+          <Checkbox aria-label="All" parent />
+          <Checkbox aria-label="Ham" name="topping" value="ham" form="order" />
+          <Checkbox aria-label="Kale" name="topping" value="kale" form="order" />
+        </CheckboxGroup>
+      </>,
+    );
+    const form = screen.getByTestId<HTMLFormElement>("order");
+    const box = (name: string) => screen.getByRole("checkbox", { name });
+    await userEvent.click(box("Ham"));
+    await userEvent.click(box("Kale"));
+    await act(async () => form.reset());
+    expect(box("Ham")).toBeChecked();
+    expect(box("Kale")).not.toBeChecked();
+    expect(new FormData(form).getAll("topping")).toEqual(["ham"]);
+  });
+
+  it("keeps the state of what is in a CheckboxGroup when its form resets", async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <form>
+        <CheckboxGroup aria-label="Topics" defaultValue={["jobs"]} onValueChange={onValueChange}>
+          <Checkbox aria-label="News" name="topic" value="news" />
+          <More />
+        </CheckboxGroup>
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    await userEvent.click(screen.getByRole("button", { name: "Show more" }));
+    await userEvent.click(screen.getByRole("checkbox", { name: "Jobs" }));
+    await userEvent.click(screen.getByRole("checkbox", { name: "News" }));
+    expect(new FormData(form).getAll("topic")).toEqual(["news"]);
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+    await act(async () => form.reset());
+    expect(screen.getByRole("checkbox", { name: "Jobs" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "News" })).not.toBeChecked();
+    expect(new FormData(form).getAll("topic")).toEqual(["jobs"]);
+    // Nobody changed anything, so nobody is told.
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves a CheckboxGroup as it is when onValueChange cancels the change", async () => {
+    render(
+      <CheckboxGroup aria-label="Topics" onValueChange={(_, details) => details.cancel()}>
+        <Checkbox aria-label="News" value="news" />
+      </CheckboxGroup>,
+    );
+    await userEvent.click(screen.getByRole("checkbox"));
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
   });
 
   it("is named and described inside a Field", () => {

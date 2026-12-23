@@ -3,24 +3,29 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
-import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value>;
 
 const Group = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
-  { className, ...props },
+  { className, value, defaultValue = null, onValueChange, ...props },
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
+  const [current, setCurrent] = useResetValue(key, value, defaultValue);
   return (
     <BaseRadioGroup
-      key={key}
       ref={ref}
       data-slot="radio-group"
       className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}
       {...props}
+      value={current}
+      onValueChange={(next, details) => {
+        onValueChange?.(next, details);
+        if (!details.isCanceled) setCurrent(next);
+      }}
     />
   );
 });
@@ -34,10 +39,12 @@ export type RadioGroupItemProps = Omit<BaseRadio.Root.Props, "children">;
 
 export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function RadioGroupItem(
   { className, ...props },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
   return (
     <BaseRadio.Root
+      key={key}
       ref={ref}
       data-slot="radio-group-item"
       className={mergeClassName(
