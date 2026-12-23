@@ -68,6 +68,85 @@ test.describe("Select", () => {
     await expect(pear).toHaveCount(0);
     await expect(readOnly).toHaveText("Apple");
   });
+
+  test("a form action puts it back to its default, with the focus where it was", async ({
+    page,
+  }) => {
+    await open(page);
+    const inForm = trigger(page, "In a form");
+    const submitted = () =>
+      page.evaluate(() => new FormData(document.forms[0] as HTMLFormElement).get("fruit"));
+    await inForm.focus();
+    await page.keyboard.press("p");
+    await expect(inForm).toHaveText("Pear");
+    expect(await submitted()).toBe("pear");
+    await page.evaluate(() => document.forms[0]?.requestSubmit());
+    await expect(inForm).toHaveText("Apple");
+    await expect(inForm).toBeFocused();
+    expect(await submitted()).toBe("apple");
+  });
+});
+
+test.describe("Select in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  /** A system colour as this page computes it. */
+  const system = (page: Page, name: string) =>
+    page.evaluate((color) => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.color = color;
+      const computed = getComputedStyle(probe).color;
+      probe.remove();
+      return computed;
+    }, name);
+
+  const edge = (page: Page, name: string) =>
+    trigger(page, name).evaluate((el) => {
+      const { borderTopWidth, borderTopStyle, borderTopColor, color, opacity } =
+        getComputedStyle(el);
+      return { borderTopWidth, borderTopStyle, borderTopColor, color, opacity };
+    });
+
+  test("an invalid trigger has another border than a valid one", async ({ page }) => {
+    await open(page);
+    expect(await edge(page, "Default")).toMatchObject({
+      borderTopWidth: "1px",
+      borderTopStyle: "solid",
+    });
+    expect(await edge(page, "Invalid")).toMatchObject({
+      borderTopWidth: "2px",
+      borderTopStyle: "dashed",
+    });
+  });
+
+  test("a disabled trigger is GrayText at full strength", async ({ page }) => {
+    await open(page);
+    const gray = await system(page, "GrayText");
+    expect(await edge(page, "Disabled")).toMatchObject({
+      color: gray,
+      borderTopColor: gray,
+      opacity: "1",
+    });
+    expect((await edge(page, "Default")).color).not.toBe(gray);
+  });
+
+  test("the chosen option, and no other, has a check mark in the colour of its text", async ({
+    page,
+  }) => {
+    await open(page);
+    await trigger(page, "Chosen").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("option", { name: "Apple" })).toBeFocused();
+    const marks = await page.getByRole("option").evaluateAll((options) =>
+      options.map((option) => {
+        const mark = option.querySelector("svg");
+        if (!mark) return null;
+        const { stroke, opacity } = getComputedStyle(mark);
+        return stroke === getComputedStyle(option).color && opacity === "1";
+      }),
+    );
+    expect(marks).toEqual([true, null, null]);
+  });
 });
 
 test.describe("Select on a phone held sideways", () => {

@@ -49,6 +49,9 @@ function App() {
       <Fruit label="Invalid" trigger={{ "aria-invalid": true }} />
       <Fruit label="Disabled" disabled />
       <Fruit label="Chosen" defaultValue="apple" />
+      <form action={async () => {}} aria-label="Order">
+        <Fruit label="In a form" name="fruit" defaultValue="apple" />
+      </form>
     </main>
   );
 }
