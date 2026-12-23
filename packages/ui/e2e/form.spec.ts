@@ -96,6 +96,37 @@ test("Form shows the error of every kind of control and focuses the first", asyn
   });
 });
 
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`FieldItem's description starts under its label's text (${dir})`, async ({ page }) => {
+    await open(page, { dir, host: ".flush { padding-inline-start: 0 }" });
+    // How far the description's text starts from the label's text and from the item's own edge.
+    const starts = (name: string) =>
+      page.getByTestId(name).evaluate((item, rtl) => {
+        const start = (rect: DOMRect) => (rtl ? -rect.right : rect.left);
+        const range = document.createRange();
+        range.selectNodeContents(item.querySelector("[data-slot=field-description]") as Element);
+        const text = start(range.getBoundingClientRect());
+        const label = item.querySelector("[data-slot=field-label] > span:last-child") as Element;
+        return {
+          fromLabel: Math.round(text - start(label.getBoundingClientRect())),
+          fromItem: Math.round(text - start(item.getBoundingClientRect())),
+        };
+      }, dir === "rtl");
+    expect(await starts("checkbox")).toEqual({ fromLabel: 0, fromItem: 24 });
+    expect(await starts("radio")).toEqual({ fromLabel: 0, fromItem: 24 });
+    expect(await starts("switch")).toEqual({ fromLabel: 0, fromItem: 48 });
+    // A class on the description still wins.
+    expect((await starts("caller")).fromItem).toBe(0);
+  });
+}
+
+test("a group's title is heavier than its options", async ({ page }) => {
+  await open(page);
+  const legend = page.locator("[data-slot=fieldset-legend]", { hasText: "Storage" });
+  await expect(legend).toHaveCSS("font-weight", "600");
+  await expect(page.getByTestId("radio").locator("label")).toHaveCSS("font-weight", "500");
+});
+
 test("after a React action, the server's error has the focus and nothing typed is lost", async ({
   page,
 }) => {

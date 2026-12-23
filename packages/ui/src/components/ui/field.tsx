@@ -55,7 +55,10 @@ export const FieldDescription = forwardRef<HTMLParagraphElement, FieldDescriptio
       <BaseField.Description
         ref={ref}
         data-slot="field-description"
-        className={mergeClassName("text-muted-foreground text-sm", className)}
+        className={mergeClassName(
+          "ps-(--glowyx-field-indent,0px) text-muted-foreground text-sm",
+          className,
+        )}
         {...props}
       />
     );
@@ -98,8 +101,10 @@ export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function Fie
       className={mergeClassName(
         [
           "flex flex-col gap-1",
-          // 16px control + 8px gap: the description lines up under the label's text.
-          "[&>[data-slot=field-description]]:ps-6",
+          // The description lines up under the label's text: a 16px checkbox or radio, or a 40px
+          // switch, and the label's 8px gap. A variable, so a padding on the description still wins.
+          "[&>[data-slot=field-description]]:[--glowyx-field-indent:calc(var(--spacing)*6)]",
+          "has-[[data-slot=switch]]:[&>[data-slot=field-description]]:[--glowyx-field-indent:calc(var(--spacing)*12)]",
         ],
         className,
       )}
@@ -136,7 +141,7 @@ export const FieldsetLegend = forwardRef<HTMLDivElement, FieldsetLegendProps>(
       <BaseFieldset.Legend
         ref={ref}
         data-slot="fieldset-legend"
-        className={mergeClassName(labelClasses, className)}
+        className={mergeClassName([labelClasses, "font-semibold"], className)}
         {...props}
       />
     );

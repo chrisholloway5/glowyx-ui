@@ -9,7 +9,9 @@ import {
   ComboboxItem,
   ComboboxList,
   Field,
+  FieldDescription,
   FieldError,
+  FieldItem,
   FieldLabel,
   type FieldProps,
   Fieldset,
@@ -25,6 +27,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Switch,
 } from "glowyx-ui";
 import { type ReactNode, useActionState, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -169,6 +172,30 @@ function Action() {
   );
 }
 
+/** One option of each kind with a description, and one whose description has a class of the page. */
+function Options() {
+  const option = (name: string, control: ReactNode, className?: string) => (
+    <FieldItem data-testid={name}>
+      <FieldLabel>
+        {control}
+        <span>{name}</span>
+      </FieldLabel>
+      <FieldDescription className={className}>Read it first.</FieldDescription>
+    </FieldItem>
+  );
+  return (
+    <Field>
+      {option("checkbox", <Checkbox />)}
+      {option("switch", <Switch />)}
+      {option("caller", <Switch />, "flush")}
+      <Fieldset render={<RadioGroup />}>
+        <FieldsetLegend>Storage</FieldsetLegend>
+        {option("radio", <RadioGroupItem value="ssd" />)}
+      </Fieldset>
+    </Field>
+  );
+}
+
 const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
@@ -176,6 +203,7 @@ if (root) {
       <Settings />
       <EveryControl />
       <Action />
+      <Options />
     </>,
   );
 }

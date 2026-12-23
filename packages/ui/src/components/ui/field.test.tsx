@@ -150,6 +150,20 @@ describe("Field", () => {
     }
   });
 
+  it("lets a padding on a FieldItem's description win over its indent", () => {
+    render(
+      <Field>
+        <FieldItem>
+          <FieldLabel>
+            <input type="checkbox" /> Daily
+          </FieldLabel>
+          <FieldDescription className="ps-2">At eight.</FieldDescription>
+        </FieldItem>
+      </Field>,
+    );
+    expect(screen.getByText("At eight.").className.match(/(^|\s)ps-\S+/g)).toEqual([" ps-2"]);
+  });
+
   it("server-renders without touching window", () => {
     expect(() =>
       renderToString(
