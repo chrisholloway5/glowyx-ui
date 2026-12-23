@@ -189,6 +189,29 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await drawn(account)).toMatchObject({ ...chosen, ...focused });
     });
 
+    test("what is inside the selected tab and the current page takes their colours", async ({
+      page,
+    }) => {
+      await open(page);
+      const { chosen } = await states(page);
+      for (const id of ["tab-extras", "page-extras"]) {
+        const parts = await page.getByTestId(id).evaluate((element) =>
+          Array.from(element.children, (child) => {
+            const style = getComputedStyle(child);
+            return [child.textContent, style.color, style.backgroundColor, style.borderTopColor];
+          }),
+        );
+        expect(parts, id).toEqual(
+          ["plain", "12", "icon", "3", "4"].map((text) => [
+            text,
+            chosen.text,
+            "rgba(0, 0, 0, 0)",
+            chosen.text,
+          ]),
+        );
+      }
+    });
+
     test("the current page stands out, and one that is out of use is grey", async ({ page }) => {
       await open(page);
       const { chosen, outOfUse, chosenOutOfUse, focused } = await states(page);

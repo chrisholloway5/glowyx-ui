@@ -77,10 +77,14 @@ const outOfUseClasses = [
   "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:not-aria-busy:opacity-100",
 ];
 
-/** The current page in forced colours, which leave it nothing but a border otherwise. */
+/**
+ * The current page: its own fill under the mouse when it is out of use, and in forced colours,
+ * which leave it nothing but a border otherwise, a selection. What is inside takes its colours.
+ */
 const currentClasses = [
   "not-forced-colors:data-disabled:hover:bg-background not-forced-colors:disabled:hover:bg-background",
   "forced-color-adjust-none forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:hover:bg-[Highlight]",
+  "forced-colors:**:border-current! forced-colors:**:bg-transparent! forced-colors:**:text-inherit!",
   "forced-colors:focus-visible:[box-shadow:none] forced-colors:focus-visible:outline-[CanvasText]",
   "forced-colors:disabled:border-[GrayText] forced-colors:disabled:bg-[GrayText] forced-colors:disabled:text-[Canvas]",
   "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText] forced-colors:data-disabled:text-[Canvas]",
