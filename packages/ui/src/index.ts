@@ -1,3 +1,9 @@
+export {
+  LineChart,
+  type LineChartOwnProps,
+  type LineChartProps,
+  type LineChartSeries,
+} from "./components/charts/line-chart.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
 export {
   GradientText,

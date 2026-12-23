@@ -511,6 +511,18 @@
       ]
     },
     {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "A trend over an ordered axis, with up to five series, any of which can fill the area beneath it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-parts",
       "type": "registry:component",
       "title": "Chart parts",

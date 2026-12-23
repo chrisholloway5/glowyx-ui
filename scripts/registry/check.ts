@@ -199,6 +199,12 @@ try {
   expectFile(app, "src/lib/chart-utils.ts", (text) =>
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
+  expectFile(app, "src/ui/line-chart.tsx", (text) => {
+    for (const path of ["@/ui/chart-parts", "@/lib/chart-utils", "@/hooks/use-part"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return undefined;
+  });
   // Alert alone must bring its status colours: without them `bg-success` draws nothing. The items
   // must also bring --destructive-foreground, which shadcn's own theme lacks: without it
   // `text-destructive-foreground` draws nothing. chart-utils must bring the chart colours,

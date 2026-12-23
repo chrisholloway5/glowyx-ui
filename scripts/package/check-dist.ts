@@ -425,6 +425,10 @@ const api = [
   "SpinnerProps",
   "ChartSeries",
   "NumericKey",
+  "LineChart",
+  "LineChartOwnProps",
+  "LineChartProps",
+  "LineChartSeries",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.

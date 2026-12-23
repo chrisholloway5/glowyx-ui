@@ -57,6 +57,7 @@ import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Kbd } from "@/ui/kbd";
 import { Label } from "@/ui/label";
+import { LineChart } from "@/ui/line-chart";
 import {
   Menu,
   MenuCheckboxItem,
@@ -378,6 +379,16 @@ function App() {
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
           <ChartLocale />
+          <LineChart
+            data={[
+              { day: "Mon", visits: 12 },
+              { day: "Tue", visits: 18 },
+            ]}
+            index="day"
+            series={[{ key: "visits", label: "Visits" }]}
+            label="Visits"
+            locale="en-US"
+          />
         </CardContent>
       </Card>
     </main>
