@@ -2049,6 +2049,18 @@ export const componentDocs: ComponentDoc[] = [
         inherits: everyPropOf("toggle-group", "Base UI Toggle Group"),
       },
     ],
+    notes: [
+      {
+        id: "layout",
+        title: "Size and layout",
+        text: "Toggles that don't fit side by side go on to the next line. A vertical group stays one column.",
+      },
+      {
+        id: "toggle",
+        title: "The Toggle that goes with it",
+        text: "The group is made for our Toggle, which takes its variant and size from it. The shadcn command copies the group alone, so add Toggle from its own page too. If you keep a toggle.tsx of your own, one built on Base UI's Toggle still works in the group, but set its variant and size on each toggle. One built on another library, such as Radix, doesn't take part in the group.",
+      },
+    ],
     keyboard: [
       { keys: "Arrow keys", action: "Move between toggles." },
       { keys: "Enter or Space", action: "Presses or releases the focused toggle." },

@@ -134,6 +134,42 @@ test.describe("in normal colours", () => {
     const wide = await box(button(page, "no icon size"));
     expect([wide.width, wide.height]).toEqual([50, 40]);
   });
+
+  test("a group without room goes on to the next line, and stays inside its box", async ({
+    page,
+  }) => {
+    await open(page);
+    const frame = await box(group(page, "Range"));
+    expect(frame.width).toBe(288);
+    const toggles = await group(page, "Range")
+      .getByRole("button")
+      .evaluateAll((els) =>
+        els.map((el) => {
+          const { x, y, right, bottom } = el.getBoundingClientRect();
+          return { x, y, right, bottom, corner: getComputedStyle(el).borderTopLeftRadius };
+        }),
+      );
+    for (const toggle of toggles) expect(toggle.right).toBeLessThanOrEqual(frame.right);
+    const lines = [...new Set(toggles.map((toggle) => toggle.y))];
+    expect(lines.length).toBeGreaterThan(1);
+    // Each line starts at the edge, 4px below the one above, and every toggle keeps its own corners.
+    for (const [i, y] of lines.entries()) {
+      const line = toggles.filter((toggle) => toggle.y === y);
+      expect(line[0]?.x).toBe(frame.x);
+      if (i > 0) expect(y - (toggles.find((t) => t.y === lines[i - 1])?.bottom ?? 0)).toBe(4);
+    }
+    expect(new Set(toggles.map((toggle) => toggle.corner)).size).toBe(1);
+    expect(toggles[0]?.corner).not.toBe("0px");
+  });
+
+  test("a vertical group stays one column in a short box", async ({ page }) => {
+    await open(page);
+    const tops = await group(page, "Down")
+      .getByRole("button")
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().y));
+    expect(tops[1]).toBeGreaterThan(tops[0] ?? 0);
+    expect(tops[2]).toBeGreaterThan(tops[1] ?? 0);
+  });
 });
 
 test.describe("in forced colours", () => {

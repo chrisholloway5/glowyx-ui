@@ -18,7 +18,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function
         ref={ref}
         data-slot="toggle-group"
         className={mergeClassName(
-          "flex items-center gap-1 data-[orientation=vertical]:flex-col",
+          "flex flex-wrap items-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap",
           className,
         )}
         {...props}
