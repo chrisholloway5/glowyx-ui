@@ -15,19 +15,11 @@ export type MenuProps = BaseMenu.Root.Props;
 export type MenuTriggerProps = BaseMenu.Trigger.Props;
 
 /** Carries no classes of its own: style it with `render={<Button … />}`. */
-export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(function MenuTrigger(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseMenu.Trigger
-      ref={ref}
-      data-slot="menu-trigger"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
+  function MenuTrigger(props, ref) {
+    return <BaseMenu.Trigger ref={ref} data-slot="menu-trigger" {...props} />;
+  },
+);
 
 /** The popup's classes, which the context menu's popup shares. */
 export const menuContentClasses = cn(
@@ -148,15 +140,8 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
 export type MenuRadioGroupProps = BaseMenu.RadioGroup.Props;
 
 export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
-  function MenuRadioGroup({ className, ...props }, ref) {
-    return (
-      <BaseMenu.RadioGroup
-        ref={ref}
-        data-slot="menu-radio-group"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function MenuRadioGroup(props, ref) {
+    return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" {...props} />;
   },
 );
 
@@ -186,18 +171,8 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
 
 export type MenuGroupProps = BaseMenu.Group.Props;
 
-export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseMenu.Group
-      ref={ref}
-      data-slot="menu-group"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
+export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(props, ref) {
+  return <BaseMenu.Group ref={ref} data-slot="menu-group" {...props} />;
 });
 
 export type MenuGroupLabelProps = BaseMenu.GroupLabel.Props;

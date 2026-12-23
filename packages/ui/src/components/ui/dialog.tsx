@@ -72,28 +72,14 @@ export function Dialog({ onOpenChange, ...props }: DialogProps) {
 }
 
 export const DialogTrigger = forwardRef<HTMLButtonElement, BaseDialog.Trigger.Props>(
-  function DialogTrigger({ className, ...props }, ref) {
-    return (
-      <BaseDialog.Trigger
-        ref={ref}
-        data-slot="dialog-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function DialogTrigger(props, ref) {
+    return <BaseDialog.Trigger ref={ref} data-slot="dialog-trigger" {...props} />;
   },
 );
 
 export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>(
-  function DialogClose({ className, ...props }, ref) {
-    return (
-      <BaseDialog.Close
-        ref={ref}
-        data-slot="dialog-close"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function DialogClose(props, ref) {
+    return <BaseDialog.Close ref={ref} data-slot="dialog-close" {...props} />;
   },
 );
 

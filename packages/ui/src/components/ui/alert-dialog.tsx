@@ -15,15 +15,8 @@ export type AlertDialogProps = BaseAlertDialog.Root.Props;
 export type AlertDialogTriggerProps = BaseAlertDialog.Trigger.Props;
 
 export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTriggerProps>(
-  function AlertDialogTrigger({ className, ...props }, ref) {
-    return (
-      <BaseAlertDialog.Trigger
-        ref={ref}
-        data-slot="alert-dialog-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function AlertDialogTrigger(props, ref) {
+    return <BaseAlertDialog.Trigger ref={ref} data-slot="alert-dialog-trigger" {...props} />;
   },
 );
 
@@ -107,14 +100,7 @@ export type AlertDialogCloseProps = BaseAlertDialog.Close.Props;
 
 /** Closes the alert dialog. It has no classes of its own: render a Button through `render`. */
 export const AlertDialogClose = forwardRef<HTMLButtonElement, AlertDialogCloseProps>(
-  function AlertDialogClose({ className, ...props }, ref) {
-    return (
-      <BaseAlertDialog.Close
-        ref={ref}
-        data-slot="alert-dialog-close"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function AlertDialogClose(props, ref) {
+    return <BaseAlertDialog.Close ref={ref} data-slot="alert-dialog-close" {...props} />;
   },
 );

@@ -38,15 +38,8 @@ export function Drawer({ side = "right", onOpenChange, ...props }: DrawerProps) 
 export type DrawerTriggerProps = BaseDrawer.Trigger.Props;
 
 export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
-  function DrawerTrigger({ className, ...props }, ref) {
-    return (
-      <BaseDrawer.Trigger
-        ref={ref}
-        data-slot="drawer-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function DrawerTrigger(props, ref) {
+    return <BaseDrawer.Trigger ref={ref} data-slot="drawer-trigger" {...props} />;
   },
 );
 
@@ -170,16 +163,8 @@ export const DrawerDescription = forwardRef<HTMLParagraphElement, DrawerDescript
 export type DrawerCloseProps = BaseDrawer.Close.Props;
 
 /** Closes the drawer. It has no classes of its own: render a Button through `render`. */
-export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(function DrawerClose(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseDrawer.Close
-      ref={ref}
-      data-slot="drawer-close"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(
+  function DrawerClose(props, ref) {
+    return <BaseDrawer.Close ref={ref} data-slot="drawer-close" {...props} />;
+  },
+);

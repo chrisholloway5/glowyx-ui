@@ -209,19 +209,11 @@ export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(func
 
 export type ComboboxGroupProps = BaseCombobox.Group.Props;
 
-export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(function ComboboxGroup(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseCombobox.Group
-      ref={ref}
-      data-slot="combobox-group"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(
+  function ComboboxGroup(props, ref) {
+    return <BaseCombobox.Group ref={ref} data-slot="combobox-group" {...props} />;
+  },
+);
 
 export type ComboboxGroupLabelProps = BaseCombobox.GroupLabel.Props;
 

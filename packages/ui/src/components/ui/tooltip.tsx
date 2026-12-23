@@ -16,15 +16,8 @@ export type TooltipProps = BaseTooltip.Root.Props;
 export type TooltipTriggerProps = BaseTooltip.Trigger.Props;
 
 export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
-  function TooltipTrigger({ className, ...props }, ref) {
-    return (
-      <BaseTooltip.Trigger
-        ref={ref}
-        data-slot="tooltip-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function TooltipTrigger(props, ref) {
+    return <BaseTooltip.Trigger ref={ref} data-slot="tooltip-trigger" {...props} />;
   },
 );
 
