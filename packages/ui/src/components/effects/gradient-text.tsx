@@ -50,6 +50,9 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
     // takes the size and weight off a heading that has one.
     className: cn(
       "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-colors))] bg-clip-text text-transparent",
+      // Room for a slanted letter that leans out: the gradient is only painted inside the box. Any
+      // more, and a 72px heading would make a page with 16px at its sides scroll sideways.
+      "-mx-[0.22em] px-[0.22em]",
       // Browsers leave backgrounds out of a printed page, and here the background is the words.
       "[print-color-adjust:exact]",
       "motion-reduce:animate-none",

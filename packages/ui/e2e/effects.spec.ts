@@ -145,6 +145,29 @@ test.describe("on a phone", () => {
   });
 });
 
+test("Gradient Text paints the whole of a slanted word and moves nothing beside it", async ({
+  page,
+}) => {
+  await open(page, { host: "body{background:white}" });
+  const measure = async (testId: string) => {
+    const line = page.getByTestId(testId);
+    await line.scrollIntoViewIfNeeded();
+    const rect = await line.boundingBox();
+    if (!rect) throw new Error("No box");
+    const { at, width, height } = await picture(page, { ...rect, x: 0, width: 400 });
+    const inked = Array.from({ length: width }, (_, x) => x).filter((x) =>
+      Array.from({ length: height }, (_, y) => at(x, y)[0] ?? 255).some((red) => red < 128),
+    );
+    const after = await line.locator("i").evaluate((el) => el.getBoundingClientRect().x);
+    return { from: inked[0], to: inked.at(-1), after };
+  };
+  const slanted = await measure("slanted");
+  const solid = await measure("solid");
+  expect(slanted.after).toBe(solid.after);
+  expect(Math.abs((slanted.from ?? Number.NaN) - (solid.from ?? 0))).toBeLessThanOrEqual(1);
+  expect(Math.abs((slanted.to ?? Number.NaN) - (solid.to ?? 0))).toBeLessThanOrEqual(1);
+});
+
 test("Aurora stays inside a parent with the three declarations its page names", async ({
   page,
 }) => {

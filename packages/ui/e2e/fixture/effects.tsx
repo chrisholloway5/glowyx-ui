@@ -70,6 +70,15 @@ function App() {
       >
         <Aurora paused />
       </div>
+      {/* The same slanted word twice, in black: its last letter leans out of its box. */}
+      <p style={{ font: "italic 60px/1.5 Georgia, serif", margin: "0 40px" }} data-testid="slanted">
+        <GradientText colors={["black"]}>jeff</GradientText>
+        <i />
+      </p>
+      <p style={{ font: "italic 60px/1.5 Georgia, serif", margin: "0 40px" }} data-testid="solid">
+        <span style={{ color: "black" }}>jeff</span>
+        <i />
+      </p>
     </main>
   );
 }
