@@ -454,6 +454,11 @@ const numberFieldProps = {
     default: "1",
     description: "Amount added or subtracted by the buttons and the arrow keys.",
   },
+  largeStep: {
+    type: "number",
+    default: "10",
+    description: "How far Shift with an arrow key moves the value.",
+  },
   format: {
     type: "Intl.NumberFormatOptions",
     description: 'How the number is written, for example { style: "currency", currency: "USD" }.',
@@ -925,7 +930,10 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [
       { keys: "Arrow Up or Arrow Down", action: "Adds or subtracts one step." },
-      { keys: "Shift + Arrow Up or Arrow Down", action: "Ten steps (largeStep)." },
+      {
+        keys: "Shift + Arrow Up or Arrow Down",
+        action: "Adds or subtracts largeStep, 10 by default.",
+      },
       { keys: "Home or End", action: "The minimum or maximum, when set." },
     ],
     accessibility:
