@@ -477,7 +477,7 @@ for (const [condition, host] of [
       expect(toggle.height).toBe(24);
     });
 
-    test("an unpressed toggle has no browser fill, and a pressed one shows the accent", async ({
+    test("an unpressed toggle has no browser fill, and a pressed one shows its own", async ({
       page,
     }) => {
       await open(page, host);

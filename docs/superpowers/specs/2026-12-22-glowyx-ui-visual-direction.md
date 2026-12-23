@@ -98,7 +98,7 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 - **Disabled:** `cursor-not-allowed opacity-50`.
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%. Error text is `text-destructive text-sm`.
 - **Checked** (Checkbox, Radio, Switch): `bg-primary` and `border-primary`, with marks in `primary-foreground`.
-- **Pressed** (Toggle): `bg-accent text-accent-foreground border-accent-foreground`.
+- **Pressed** (Toggle): `border-primary bg-primary/10 text-foreground`.
 - **Highlighted option** in a list: `bg-muted`, the hover colour of Button's ghost and outline variants.
 - **Motion:** state transitions take 150 ms and respect reduced motion.
 - **Overlays** (dialog, select and combobox popups) sit at `z-50`, so page chrome with a z-index cannot cover them.

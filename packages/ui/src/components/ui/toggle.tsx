@@ -17,7 +17,7 @@ export const toggleVariants = cva(
     "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     "hover:bg-muted",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    "data-pressed:border-accent-foreground data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:hover:bg-accent",
+    "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground data-pressed:hover:bg-primary/15",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
@@ -37,6 +37,10 @@ export const toggleVariants = cva(
   },
 );
 
+/** The fill while a toggle is held down, one step past its hover. A disabled one leaves it out. */
+const pressFill =
+  "active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))] data-pressed:active:bg-primary/20";
+
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { variant, size, className, ...props },
   ref,
@@ -44,16 +48,16 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
   const group = useContext(ToggleStyleContext);
   const resolvedVariant = variant ?? group.variant ?? "default";
   const resolvedSize = size ?? group.size ?? "md";
+  const classes = toggleVariants({ variant: resolvedVariant, size: resolvedSize });
   return (
     <BaseToggle
       ref={ref}
       data-slot="toggle"
       data-variant={resolvedVariant}
       data-size={resolvedSize}
-      className={mergeClassName(
-        toggleVariants({ variant: resolvedVariant, size: resolvedSize }),
-        className,
-      )}
+      className={(state) =>
+        mergeClassName([classes, state.disabled ? "" : pressFill], className)(state)
+      }
       {...props}
     />
   );

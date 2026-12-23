@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { clampRgb, rgb, wcagContrast } from "culori";
+import { clampRgb, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
@@ -85,7 +85,7 @@ const pairs = [
  * `background` row already holds that pair at 3:1.
  */
 const nonTextPairs = [
-  ...["ring", "destructive", "input", "primary", "accent-foreground"].flatMap((mark) =>
+  ...["ring", "destructive", "input", "primary"].flatMap((mark) =>
     ["background", "card", "popover"].map((surface) => [mark, surface] as const),
   ),
   ["ring", "muted"] as const, // a tab's focus ring on its list
@@ -141,6 +141,46 @@ describe("theme tokens", () => {
           3,
         );
       }
+    }
+  });
+
+  it("a toggle's text keeps 4.5:1 on its pressed fills, and its border 3:1", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "ui", "toggle.tsx"),
+      "utf8",
+    );
+    // At rest, under the pointer and held down.
+    const percents = [...source.matchAll(/bg-primary\/(\d+)/g)].map((match) => Number(match[1]));
+    expect(percents, "the bg-primary/<n> classes in toggle.tsx").toHaveLength(3);
+    for (const [mode, tokens] of Object.entries(modes)) {
+      for (const surface of ["background", "card", "popover"] as const) {
+        for (const percent of percents) {
+          const fill = blend(tokens.primary, percent / 100, tokens[surface]);
+          const where = `the ${percent}% fill over ${surface} in ${mode} mode`;
+          const text = wcagContrast(tokens.foreground ?? "", fill);
+          expect(text, `foreground on ${where}`).toBeGreaterThanOrEqual(4.5);
+          const edge = wcagContrast(tokens.primary ?? "", fill);
+          expect(edge, `primary against ${where}`).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it("a toggle's text keeps 4.5:1 while an unpressed one is held down", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "ui", "toggle.tsx"),
+      "utf8",
+    );
+    const mix = /active:bg-\[color-mix\(in_oklab,var\(--muted\)_(\d+)%,var\(--foreground\)\)\]/;
+    const percent = mix.exec(source)?.[1];
+    if (!percent) throw new Error("toggle.tsx has no active: mix of muted and foreground");
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const fill = interpolate(
+        [tokens.muted ?? "", tokens.foreground ?? ""],
+        "oklab",
+      )(1 - Number(percent) / 100);
+      const ratio = wcagContrast(tokens.foreground ?? "", fill);
+      expect(ratio, `foreground on the held fill in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
     }
   });
 
