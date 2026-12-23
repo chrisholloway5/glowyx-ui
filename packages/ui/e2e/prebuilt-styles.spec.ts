@@ -33,11 +33,17 @@ test.beforeAll(async () => {
   script = output?.output[0].code ?? "";
 });
 
-async function open(page: Page, host: string) {
+/** Loads the fixture. With `resizeObserver: "inert"` the page's ResizeObserver never calls back, so a chart keeps the labels the server drew. */
+async function open(page: Page, host: string, options?: { resizeObserver?: "live" | "inert" }) {
   await page.setContent(
     `<!doctype html><html><head><style>${styles}</style><style>${host}</style></head>` +
       `<body style="font-family: Georgia, serif"><div id="root"></div></body></html>`,
   );
+  if (options?.resizeObserver === "inert") {
+    await page.addScriptTag({
+      content: "window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };",
+    });
+  }
   await page.addScriptTag({ content: script });
   await page.getByTestId("dialog").waitFor();
 }
@@ -1280,6 +1286,135 @@ for (const [condition, host] of [
         expect((await popup.boundingBox())?.x).toBe(left + 40);
       }).toPass();
       await expect(backdrop).toHaveCSS("opacity", "0.5");
+    });
+
+    test("a line chart stretches to its container without distorting its lines", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("line-chart");
+      const plot = root.locator("[data-slot=line-chart-plot]");
+      const svg = root.locator("[data-slot=line-chart-svg]");
+      const [container, plotBox, svgBox] = await Promise.all([
+        root.boundingBox(),
+        plot.boundingBox(),
+        svg.boundingBox(),
+      ]);
+      expect(container && plotBox && svgBox).toBeTruthy();
+      for (const side of ["x", "y", "width", "height"] as const) {
+        expect(Math.abs((svgBox?.[side] ?? 0) - (plotBox?.[side] ?? 1e9))).toBeLessThanOrEqual(0.5);
+      }
+      expect(
+        Math.abs(
+          (plotBox?.x ?? 0) +
+            (plotBox?.width ?? 0) -
+            ((container?.x ?? 0) + (container?.width ?? 0)),
+        ),
+      ).toBeLessThanOrEqual(0.5);
+      const lines = await root.locator("[data-slot=line-chart-line]").evaluateAll((els) =>
+        els.map((el) => ({
+          vectorEffect: getComputedStyle(el).vectorEffect,
+          strokeWidth: getComputedStyle(el).strokeWidth,
+        })),
+      );
+      expect(lines).toHaveLength(2);
+      for (const line of lines) {
+        expect(line).toEqual({ vectorEffect: "non-scaling-stroke", strokeWidth: "2px" });
+      }
+      const axis = (await root.locator("[data-slot=line-chart-x-axis]").boundingBox()) as {
+        x: number;
+        width: number;
+      };
+      const labels = await root
+        .locator("[data-slot=line-chart-x-label]:not([data-hidden])")
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
+      expect(labels.length).toBeGreaterThan(1);
+      for (const label of labels) {
+        expect(label.left).toBeGreaterThanOrEqual(axis.x - 0.5);
+        expect(label.right).toBeLessThanOrEqual(axis.x + axis.width + 0.5);
+      }
+    });
+
+    for (const resizeObserver of ["live", "inert"] as const) {
+      test(`chart labels never overlap or leave the chart, at 320 and 1280px, in any font (${resizeObserver})`, async ({
+        page,
+      }) => {
+        for (const width of [320, 1280]) {
+          await page.setViewportSize({ width, height: 900 });
+          await open(page, host, { resizeObserver });
+          for (const chart of ["line-chart"]) {
+            const root = page.getByTestId(chart);
+            const axis = root.locator(`[data-slot=${chart}-x-axis]`);
+            if (resizeObserver === "live") await expect(axis).toHaveAttribute("data-measured", "");
+            const axisBox = (await axis.boundingBox()) as { x: number; width: number };
+            const labels = await root
+              .locator(`[data-slot=${chart}-x-label]:not([data-hidden])`)
+              .evaluateAll((els) =>
+                els
+                  .map((el) => {
+                    const box = el.getBoundingClientRect();
+                    return {
+                      left: box.left,
+                      right: box.right,
+                      cut: el.scrollWidth > el.clientWidth + 1,
+                    };
+                  })
+                  .sort((a, b) => a.left - b.left),
+              );
+            expect(labels.length, `${chart} at ${width}px`).toBeGreaterThan(1);
+            for (const [i, label] of labels.entries()) {
+              const next = labels[i + 1];
+              if (next)
+                expect(label.right, `${chart} label ${i} at ${width}px`).toBeLessThanOrEqual(
+                  next.left + 0.5,
+                );
+              expect(label.left).toBeGreaterThanOrEqual(axisBox.x - 0.5);
+              expect(label.right).toBeLessThanOrEqual(axisBox.x + axisBox.width + 0.5);
+              if (resizeObserver === "live")
+                expect(label.cut, `${chart} label ${i} cut`).toBe(false);
+            }
+            const ticks = await root
+              .locator(`[data-slot=${chart}-tick]`)
+              .evaluateAll((els) => els.map((el) => el.scrollWidth <= el.clientWidth));
+            expect(ticks.length).toBeGreaterThan(1);
+            expect(ticks.every(Boolean), `${chart} ticks at ${width}px`).toBe(true);
+          }
+        }
+      });
+    }
+
+    test("the data cursor takes one tab stop, rings the plot, and its tooltip stays inside the plot from the first point to the last", async ({
+      page,
+    }) => {
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, host);
+        await page.keyboard.press("Escape");
+        const root = page.getByTestId("line-chart");
+        const plot = root.locator("[data-slot=line-chart-plot]");
+        const tooltip = root.locator("[data-slot=line-chart-tooltip]");
+        await tabTo(page, root.getByRole("slider"));
+        expect((await ring(plot)).ringAlpha).toBe(1);
+        for (const key of ["Home", "ArrowRight", "End"]) {
+          await page.keyboard.press(key);
+          await expect(tooltip).toBeVisible();
+          const [inner, outer] = await Promise.all([tooltip.boundingBox(), plot.boundingBox()]);
+          expect(inner && outer, `${key} at ${width}px`).toBeTruthy();
+          expect(inner?.x ?? 0).toBeGreaterThanOrEqual((outer?.x ?? 0) - 0.5);
+          expect((inner?.x ?? 0) + (inner?.width ?? 0)).toBeLessThanOrEqual(
+            (outer?.x ?? 0) + (outer?.width ?? 0) + 0.5,
+          );
+          expect(inner?.y ?? 0).toBeGreaterThanOrEqual((outer?.y ?? 0) - 0.5);
+          expect((inner?.y ?? 0) + (inner?.height ?? 0)).toBeLessThanOrEqual(
+            (outer?.y ?? 0) + (outer?.height ?? 0) + 0.5,
+          );
+        }
+        await page.keyboard.press("Escape");
+        await expect(tooltip).toBeHidden();
+        await page.keyboard.press("Tab");
+        expect(await root.evaluate((el) => el.contains(document.activeElement))).toBe(false);
+      }
     });
   });
 }

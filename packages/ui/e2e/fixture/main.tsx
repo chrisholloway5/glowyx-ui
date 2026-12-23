@@ -60,6 +60,7 @@ import {
   Input,
   Kbd,
   Label,
+  LineChart,
   Menu,
   MenuContent,
   MenuItem,
@@ -120,10 +121,19 @@ import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
 const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
-// The kind of text an error message holds: its long id has nowhere a line may break.
 const sections = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
+// The kind of text an error message holds: its long id has nowhere a line may break.
 const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
+
+// Thirty weeks of sales, in the tens of thousands of dollars: one series has a week with no figure.
+// The labels are long on purpose: at 320px they overflow their slot in any font.
+const sales = Array.from({ length: 30 }, (_, week) => ({
+  week: `Week ${week + 1} of 30`,
+  online: (40 + Math.round(18 * Math.sin(week / 3)) + week) * 1000,
+  stores:
+    week === 12 ? null : (55 + Math.round(12 * Math.cos(week / 4)) + Math.floor(week / 2)) * 1000,
+}));
 
 function GrowingPanel() {
   const [rows, setRows] = useState(0);
@@ -641,6 +651,19 @@ function App() {
           ))}
         </DrawerContent>
       </Drawer>
+      <div data-testid="line-chart" style={{ width: "100%" }}>
+        <LineChart
+          data={sales}
+          index="week"
+          series={[
+            { key: "online", label: "Online", area: true },
+            { key: "stores", label: "Stores" },
+          ]}
+          label="Sales by week"
+          format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+          locale="en-US"
+        />
+      </div>
       {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
       <Dialog modal={false}>
         <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>
