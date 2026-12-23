@@ -4,14 +4,8 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
-
-type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
-
-/** Our classes first, then the caller's, whether they passed a string or Base UI's state function. */
-function mergeClassName<State>(base: string | string[], className: ClassName<State>) {
-  return (state: State) => cn(base, typeof className === "function" ? className(state) : className);
-}
 
 const frameClasses = [
   "relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background text-foreground shadow-xs",

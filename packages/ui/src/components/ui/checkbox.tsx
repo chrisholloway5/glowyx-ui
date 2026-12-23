@@ -2,9 +2,9 @@
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
-import { cn } from "cn";
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type CheckboxProps = BaseCheckbox.Root.Props;
 
@@ -16,8 +16,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     <BaseCheckbox.Root
       ref={ref}
       data-slot="checkbox"
-      className={(state) =>
-        cn(
+      className={mergeClassName(
+        [
           "peer inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)/3)] border border-input bg-background p-0 text-primary-foreground shadow-xs",
           "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -28,9 +28,9 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+        ],
+        className,
+      )}
       {...props}
     >
       <BaseCheckbox.Indicator
@@ -60,9 +60,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
     <BaseCheckboxGroup
       ref={ref}
       data-slot="checkbox-group"
-      className={(state) =>
-        cn("flex flex-col gap-3", typeof className === "function" ? className(state) : className)
-      }
+      className={mergeClassName("flex flex-col gap-3", className)}
       {...props}
     />
   );

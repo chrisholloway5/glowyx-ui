@@ -1,10 +1,10 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
-import { cn } from "cn";
 import { LoaderCircle } from "lucide-react";
 import { forwardRef } from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export { buttonVariants };
 
@@ -44,12 +44,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
       aria-busy={loading || undefined}
       disabled={disabled || loading}
       focusableWhenDisabled={loading || focusableWhenDisabled}
-      className={(state) =>
-        cn(
-          buttonVariants({ variant, size }),
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName(buttonVariants({ variant, size }), className)}
       {...props}
     >
       {loading && size === "icon" ? (

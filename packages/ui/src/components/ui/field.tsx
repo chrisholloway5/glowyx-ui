@@ -2,8 +2,8 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
-import { cn } from "cn";
 import { createContext, forwardRef, useContext } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { labelClasses } from "./label.js";
 
 export type FieldProps = BaseField.Root.Props;
@@ -22,12 +22,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         ref={ref}
         data-slot="field"
         invalid={invalid}
-        className={(state) =>
-          cn(
-            "flex flex-col gap-1.5",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
+        className={mergeClassName("flex flex-col gap-1.5", className)}
         {...props}
       />
     </FieldInvalidContext.Provider>
@@ -45,13 +40,7 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
     <BaseField.Label
       ref={ref}
       data-slot="field-label"
-      className={(state) =>
-        cn(
-          labelClasses,
-          "data-disabled:opacity-50",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName([labelClasses, "data-disabled:opacity-50"], className)}
       {...props}
     />
   );
@@ -65,12 +54,7 @@ export const FieldDescription = forwardRef<HTMLParagraphElement, FieldDescriptio
       <BaseField.Description
         ref={ref}
         data-slot="field-description"
-        className={(state) =>
-          cn(
-            "text-muted-foreground text-sm",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
+        className={mergeClassName("text-muted-foreground text-sm", className)}
         {...props}
       />
     );
@@ -93,12 +77,7 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
       ref={ref}
       match={match ?? (fieldInvalid ? true : undefined)}
       data-slot="field-error"
-      className={(state) =>
-        cn(
-          "text-destructive text-sm",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName("text-destructive text-sm", className)}
       {...props}
     />
   );
@@ -115,14 +94,14 @@ export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function Fie
     <BaseField.Item
       ref={ref}
       data-slot="field-item"
-      className={(state) =>
-        cn(
+      className={mergeClassName(
+        [
           "flex flex-col gap-1",
           // 16px control + 8px gap: the description lines up under the label's text.
           "[&>[data-slot=field-description]]:pl-6",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+        ],
+        className,
+      )}
       {...props}
     />
   );
@@ -138,13 +117,11 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
     <BaseFieldset.Root
       ref={ref}
       data-slot="fieldset"
-      className={(state) =>
-        cn(
-          // min-w-0 cancels the browser's min-inline-size: min-content on fieldsets.
-          "flex min-w-0 flex-col gap-3",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName(
+        // min-w-0 cancels the browser's min-inline-size: min-content on fieldsets.
+        "flex min-w-0 flex-col gap-3",
+        className,
+      )}
       {...props}
     />
   );
@@ -158,9 +135,7 @@ export const FieldsetLegend = forwardRef<HTMLDivElement, FieldsetLegendProps>(
       <BaseFieldset.Legend
         ref={ref}
         data-slot="fieldset-legend"
-        className={(state) =>
-          cn(labelClasses, typeof className === "function" ? className(state) : className)
-        }
+        className={mergeClassName(labelClasses, className)}
         {...props}
       />
     );

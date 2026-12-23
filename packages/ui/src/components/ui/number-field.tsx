@@ -4,13 +4,7 @@ import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { forwardRef } from "react";
-
-type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
-
-/** Our classes first, then the caller's, whether they passed a string or Base UI's state function. */
-function mergeClassName<State>(base: string | string[], className: ClassName<State>) {
-  return (state: State) => cn(base, typeof className === "function" ? className(state) : className);
-}
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 // The field frame without horizontal padding: the steppers sit inside it, the input is centred.
 const groupClasses = [

@@ -1,8 +1,8 @@
 "use client";
 
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
-import { cn } from "cn";
 import { forwardRef, useMemo } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type ToggleOwnProps, ToggleStyleContext } from "./toggle.js";
 
 export type ToggleGroupProps = BaseToggleGroup.Props & ToggleOwnProps;
@@ -17,12 +17,10 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function
       <BaseToggleGroup
         ref={ref}
         data-slot="toggle-group"
-        className={(state) =>
-          cn(
-            "flex items-center gap-1 data-[orientation=vertical]:flex-col",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
+        className={mergeClassName(
+          "flex items-center gap-1 data-[orientation=vertical]:flex-col",
+          className,
+        )}
         {...props}
       />
     </ToggleStyleContext.Provider>

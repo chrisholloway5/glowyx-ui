@@ -2,8 +2,8 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import { cn } from "cn";
 import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type RadioGroupProps = BaseRadioGroup.Props;
 
@@ -15,9 +15,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     <BaseRadioGroup
       ref={ref}
       data-slot="radio-group"
-      className={(state) =>
-        cn("flex flex-col gap-3", typeof className === "function" ? className(state) : className)
-      }
+      className={mergeClassName("flex flex-col gap-3", className)}
       {...props}
     />
   );
@@ -33,8 +31,8 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
     <BaseRadio.Root
       ref={ref}
       data-slot="radio-group-item"
-      className={(state) =>
-        cn(
+      className={mergeClassName(
+        [
           "peer inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background p-0 text-primary-foreground shadow-xs",
           "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -44,9 +42,9 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+        ],
+        className,
+      )}
       {...props}
     >
       <BaseRadio.Indicator

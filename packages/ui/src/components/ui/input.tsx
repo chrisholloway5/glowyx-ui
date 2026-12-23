@@ -1,8 +1,8 @@
 "use client";
 
 import { Input as BaseInput } from "@base-ui/react/input";
-import { cn } from "cn";
 import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const inputClasses = [
   "flex h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-foreground shadow-xs",
@@ -29,9 +29,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <BaseInput
       ref={ref}
       data-slot="input"
-      className={(state) =>
-        cn(inputClasses, typeof className === "function" ? className(state) : className)
-      }
+      className={mergeClassName(inputClasses, className)}
       {...props}
     />
   );

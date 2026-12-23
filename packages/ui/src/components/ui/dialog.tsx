@@ -6,14 +6,8 @@ import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { buttonVariants } from "./button.js";
-
-type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
-
-/** Our classes first, then the caller's, whether they passed a string or Base UI's state function. */
-function mergeClassName<State>(base: string, className: ClassName<State>) {
-  return (state: State) => cn(base, typeof className === "function" ? className(state) : className);
-}
 
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
 export const Dialog = BaseDialog.Root;

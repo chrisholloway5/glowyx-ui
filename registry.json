@@ -267,6 +267,18 @@
       ]
     },
     {
+      "name": "merge-class-name",
+      "type": "registry:lib",
+      "title": "Merge className",
+      "description": "Joins a component's classes with the caller's className, whether a string or Base UI's state function.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/merge-class-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "popup-styles",
       "type": "registry:lib",
       "title": "Popup styles",

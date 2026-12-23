@@ -2,8 +2,8 @@
 
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { cva } from "class-variance-authority";
-import { cn } from "cn";
 import { createContext, forwardRef, useContext } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface ToggleOwnProps {
   /** `"default"` has no border until pressed; `"outline"` has an input-coloured border. Default `"default"`. */
@@ -57,12 +57,10 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
       data-slot="toggle"
       data-variant={resolvedVariant}
       data-size={resolvedSize}
-      className={(state) =>
-        cn(
-          toggleVariants({ variant: resolvedVariant, size: resolvedSize }),
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName(
+        toggleVariants({ variant: resolvedVariant, size: resolvedSize }),
+        className,
+      )}
       {...props}
     />
   );
