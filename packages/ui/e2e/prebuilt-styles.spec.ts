@@ -116,6 +116,14 @@ for (const [condition, host] of [
       expect(textarea.borderWidth).toBe("1px");
     });
 
+    test("the select trigger matches the input's frame and font", async ({ page }) => {
+      await open(page, host);
+      const trigger = await style(page, "select-trigger");
+      expect(trigger.height).toBe(40);
+      expect(trigger.fontFamily).toContain("Georgia");
+      expect(trigger.borderWidth).toBe("1px");
+    });
+
     test("a checkbox is a 16px box with its own border", async ({ page }) => {
       await open(page, host);
       const checkbox = await style(page, "checkbox");

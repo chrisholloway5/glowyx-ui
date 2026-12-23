@@ -21,6 +21,11 @@ import {
   Label,
   RadioGroup,
   RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Slider,
   Switch,
   Textarea,
@@ -67,6 +72,16 @@ function App() {
       </RadioGroup>
       <div style={{ width: 300 }}>
         <Slider data-testid="slider" defaultValue={50} thumbLabels={["Volume"]} />
+      </div>
+      <div style={{ width: 300 }}>
+        <Select items={[{ value: "apple", label: "Apple" }]}>
+          <SelectTrigger data-testid="select-trigger" aria-label="Fruit">
+            <SelectValue placeholder="Pick a fruit" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="apple">Apple</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
       <Label data-testid="label-disabled">
