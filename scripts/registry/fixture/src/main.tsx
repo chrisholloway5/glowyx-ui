@@ -5,6 +5,7 @@ import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
 import {
   AlertDialog,
@@ -251,6 +252,12 @@ function App() {
             <TabsContent value="one">First panel</TabsContent>
             <TabsContent value="two">Second panel</TabsContent>
           </Tabs>
+          <Accordion>
+            <AccordionItem value="returns">
+              <AccordionTrigger>Returns</AccordionTrigger>
+              <AccordionContent>Returns are free for 30 days.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>

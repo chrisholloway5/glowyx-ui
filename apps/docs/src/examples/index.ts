@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import AccordionBasic from "./accordion-basic";
+import AccordionMultiple from "./accordion-multiple";
 import AlertBasic from "./alert-basic";
 import AlertDialogBasic from "./alert-dialog-basic";
 import AlertStatus from "./alert-status";
@@ -56,6 +58,8 @@ import TooltipToolbar from "./tooltip-toolbar";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
+  "accordion-basic": AccordionBasic,
+  "accordion-multiple": AccordionMultiple,
   "alert-basic": AlertBasic,
   "alert-dialog-basic": AlertDialogBasic,
   "alert-status": AlertStatus,

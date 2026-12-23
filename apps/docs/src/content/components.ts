@@ -1,4 +1,5 @@
 import type {
+  AccordionProps,
   AlertDialogContentProps,
   AlertDialogProps,
   AlertOwnProps,
@@ -439,6 +440,59 @@ const tabsContentProps = {
     type: "boolean",
     default: "false",
     description: "Keeps the panel in the page, hidden, while its tab is not selected.",
+  },
+};
+
+const accordionProps = {
+  value: {
+    type: "string[]",
+    description:
+      "The values of the open sections. Use with onValueChange to control the accordion.",
+  },
+  defaultValue: {
+    type: "string[]",
+    description: "The values of the sections that start open, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string[], details) => void",
+    description: "Called with the values of the open sections when one opens or closes.",
+  },
+  multiple: {
+    type: "boolean",
+    default: "false",
+    description: "Lets several sections be open at once. By default opening one closes the others.",
+  },
+  hiddenUntilFound: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Keeps closed panels in the page, hidden until found, so find in page and search engines reach their text. Set false to leave closed panels out.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims every section and keeps them from opening or closing.",
+  },
+} satisfies Partial<PropDocs<AccordionProps>>;
+
+const accordionItemProps = {
+  value: {
+    type: "string",
+    description: "Names the section. Appears in the accordion's value while the section is open.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the section and keeps it from opening or closing.",
+  },
+};
+
+const accordionTriggerProps = {
+  headingLevel: {
+    type: "2 | 3 | 4 | 5 | 6",
+    default: "3",
+    description:
+      "The level of the heading that holds the trigger. Choose the one that fits your page.",
   },
 };
 
@@ -1928,6 +1982,34 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Name the list with aria-label, or with aria-labelledby pointing at a heading. Only the selected tab is in the Tab order. The arrow keys move between tabs and show each panel as they reach it; pass activateOnFocus={false} when a panel is slow to show, so Enter or Space chooses it. A list too wide for its container scrolls sideways, and the focused tab scrolls into view.",
     motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "accordion",
+    title: "Accordion",
+    description: "A stack of sections that each open to show more.",
+    category: "navigation",
+    registryName: "accordion",
+    imports: ["Accordion", "AccordionContent", "AccordionItem", "AccordionTrigger"],
+    usage:
+      'export function Faq() {\n  return (\n    <Accordion>\n      <AccordionItem value="free">\n        <AccordionTrigger>Is there a free plan?</AccordionTrigger>\n        <AccordionContent>The free plan covers one project.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="cancel">\n        <AccordionTrigger>Can I cancel at any time?</AccordionTrigger>\n        <AccordionContent>You keep access until the end of the billing period.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
+    examples: ["accordion-basic", "accordion-multiple"],
+    props: [
+      {
+        component: "Accordion",
+        rows: accordionProps,
+        inherits: everyPropOf("accordion", "Base UI Accordion"),
+      },
+      { component: "AccordionItem", rows: accordionItemProps },
+      { component: "AccordionTrigger", rows: accordionTriggerProps },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "Opens or closes the focused section." },
+      { keys: "Tab", action: "Moves to the next trigger, or into an open section." },
+    ],
+    accessibility:
+      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out.",
+    motion:
+      "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
   },
   {
     slug: "gradient-text",
