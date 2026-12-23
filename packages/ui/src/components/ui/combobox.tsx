@@ -97,12 +97,29 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
 
 export interface ComboboxContentProps
   extends BaseCombobox.Popup.Props,
-    Pick<BaseCombobox.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset"> {}
+    Pick<
+      BaseCombobox.Positioner.Props,
+      "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "anchor"
+    >,
+    Pick<BaseCombobox.Portal.Props, "container"> {}
 
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
-  function ComboboxContent({ className, side, sideOffset = 4, align, alignOffset, ...props }, ref) {
+  function ComboboxContent(
+    {
+      className,
+      side,
+      sideOffset = 4,
+      align,
+      alignOffset,
+      collisionPadding,
+      anchor,
+      container,
+      ...props
+    },
+    ref,
+  ) {
     return (
-      <BaseCombobox.Portal>
+      <BaseCombobox.Portal container={container}>
         <BaseCombobox.Positioner
           data-slot="combobox-positioner"
           className={popupClasses.positioner}
@@ -110,6 +127,8 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           sideOffset={sideOffset}
           align={align}
           alignOffset={alignOffset}
+          collisionPadding={collisionPadding}
+          anchor={anchor}
         >
           <BaseCombobox.Popup
             ref={ref}

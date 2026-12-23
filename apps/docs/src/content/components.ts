@@ -4,6 +4,7 @@ import type {
   CardPartProps,
   CheckboxGroupProps,
   CheckboxProps,
+  ComboboxContentProps,
   ComboboxInputProps,
   ComboboxProps,
   DialogContentProps,
@@ -403,6 +404,17 @@ const selectContentProps = {
     default: "4",
     description: "The gap between the trigger and the list, in pixels.",
   },
+  collisionPadding: {
+    type: "Padding",
+    default: "5",
+    description:
+      "How close the list may come to the edge of the screen before it moves, in pixels.",
+  },
+  container: {
+    type: "HTMLElement | RefObject<HTMLElement | null>",
+    default: "document.body",
+    description: "The element the list is rendered into.",
+  },
 } satisfies Partial<PropDocs<SelectContentProps>>;
 
 const selectValueProps = {
@@ -497,6 +509,30 @@ const comboboxProps = {
     description: "The name the value is submitted under in a form.",
   },
 } satisfies Partial<PropDocs<ComboboxProps>>;
+
+const comboboxContentProps = {
+  side: {
+    type: '"top" | "bottom" | "left" | "right"',
+    default: '"bottom"',
+    description: "Which side of the input the list opens on.",
+  },
+  sideOffset: {
+    type: "number",
+    default: "4",
+    description: "The gap between the input and the list, in pixels.",
+  },
+  collisionPadding: {
+    type: "Padding",
+    default: "5",
+    description:
+      "How close the list may come to the edge of the screen before it moves, in pixels.",
+  },
+  container: {
+    type: "HTMLElement | RefObject<HTMLElement | null>",
+    default: "document.body",
+    description: "The element the list is rendered into.",
+  },
+} satisfies Partial<PropDocs<ComboboxContentProps>>;
 
 const comboboxInputProps: PropDocs<
   Pick<ComboboxInputProps, "showClear" | "clearLabel" | "triggerLabel">
@@ -842,6 +878,7 @@ export const componentDocs: ComponentDoc[] = [
         rows: comboboxProps,
         inherits: everyPropOf("combobox", "Base UI Combobox"),
       },
+      { component: "ComboboxContent", rows: comboboxContentProps },
       {
         component: "ComboboxInput",
         rows: comboboxInputProps,

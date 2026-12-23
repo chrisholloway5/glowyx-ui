@@ -90,15 +90,34 @@ export interface SelectContentProps
   extends BaseSelect.Popup.Props,
     Pick<
       BaseSelect.Positioner.Props,
-      "side" | "sideOffset" | "align" | "alignOffset" | "alignItemWithTrigger"
-    > {}
+      | "side"
+      | "sideOffset"
+      | "align"
+      | "alignOffset"
+      | "alignItemWithTrigger"
+      | "collisionPadding"
+      | "anchor"
+    >,
+    Pick<BaseSelect.Portal.Props, "container"> {}
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
-  { className, children, side, sideOffset = 4, align, alignOffset, alignItemWithTrigger, ...props },
+  {
+    className,
+    children,
+    side,
+    sideOffset = 4,
+    align,
+    alignOffset,
+    alignItemWithTrigger,
+    collisionPadding,
+    anchor,
+    container,
+    ...props
+  },
   ref,
 ) {
   return (
-    <BaseSelect.Portal>
+    <BaseSelect.Portal container={container}>
       <BaseSelect.Positioner
         data-slot="select-positioner"
         className={popupClasses.positioner}
@@ -107,6 +126,8 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
+        collisionPadding={collisionPadding}
+        anchor={anchor}
       >
         <BaseSelect.Popup
           ref={ref}
