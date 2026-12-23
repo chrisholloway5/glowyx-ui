@@ -609,6 +609,13 @@ const paginationRangeProps: PropDocs<PaginationRangeOptions> = {
   },
 };
 
+const scrollAreaProps = {
+  viewportRef: {
+    type: "React.Ref<HTMLDivElement>",
+    description: "A ref to the scrolling element, for scrolling it from code.",
+  },
+};
+
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
     type: "string[]",
@@ -2206,6 +2213,31 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "scroll-area",
+    title: "Scroll Area",
+    description: "A scrolling region with a slim scrollbar drawn in the theme.",
+    category: "navigation",
+    registryName: "scroll-area",
+    imports: ["ScrollArea"],
+    usage:
+      'export function Releases() {\n  return (\n    <ScrollArea className="h-72 w-48 rounded-md border border-border">\n      <div className="p-4">\n        <h4 className="mb-4 font-medium text-sm">Releases</h4>\n        {releases.map((release) => (\n          <div key={release} className="py-2 text-sm">\n            {release}\n          </div>\n        ))}\n      </div>\n    </ScrollArea>\n  );\n}',
+    examples: ["scroll-area-basic", "scroll-area-horizontal"],
+    props: [
+      {
+        component: "ScrollArea",
+        rows: scrollAreaProps,
+        inherits: everyPropOf("scroll-area", "Base UI Scroll Area"),
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Scroll the focused region." },
+      { keys: "Page Up or Page Down", action: "Scrolls it by about a screen." },
+      { keys: "Home or End", action: "Scrolls to the start or the end." },
+    ],
+    accessibility:
+      "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. The scrollbar is for the pointer and is hidden from screen readers.",
   },
   {
     slug: "gradient-text",

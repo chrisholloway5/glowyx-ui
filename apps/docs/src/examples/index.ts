@@ -39,6 +39,8 @@ import PopoverBasic from "./popover-basic";
 import PreviewCardBasic from "./preview-card-basic";
 import RadioGroupBasic from "./radio-group-basic";
 import RadioGroupDescription from "./radio-group-description";
+import ScrollAreaBasic from "./scroll-area-basic";
+import ScrollAreaHorizontal from "./scroll-area-horizontal";
 import SelectBasic from "./select-basic";
 import SelectGroups from "./select-groups";
 import SliderBasic from "./slider-basic";
@@ -102,6 +104,8 @@ export const examples: Record<string, ComponentType> = {
   "preview-card-basic": PreviewCardBasic,
   "radio-group-basic": RadioGroupBasic,
   "radio-group-description": RadioGroupDescription,
+  "scroll-area-basic": ScrollAreaBasic,
+  "scroll-area-horizontal": ScrollAreaHorizontal,
   "select-basic": SelectBasic,
   "select-groups": SelectGroups,
   "slider-basic": SliderBasic,

@@ -89,6 +89,7 @@ import {
 } from "@/ui/popover";
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/ui/preview-card";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
+import { ScrollArea } from "@/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -316,6 +317,11 @@ function App() {
               </PaginationItem>
             </PaginationList>
           </Pagination>
+          <ScrollArea className="h-16">
+            <p>Release 1</p>
+            <p>Release 2</p>
+            <p>Release 3</p>
+          </ScrollArea>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>
