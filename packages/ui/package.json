@@ -7,6 +7,7 @@
   "sideEffects": [
     "*.css"
   ],
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -17,7 +18,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "author": "chrisholloway5",
   "homepage": "https://chrisholloway5.github.io/glowyx-ui/",
@@ -39,6 +41,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "peerDependencies": {
