@@ -156,6 +156,21 @@ test("the Tooltip example shows its tip on keyboard focus", async ({ page }) => 
   await expect(trigger).toBeFocused();
 });
 
+test("the Preview Card example shows its card on keyboard focus and keeps focus on the link", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/preview-card/");
+  const link = page.getByRole("link", { name: "Base UI" }).first();
+  await link.focus();
+  const card = page.locator("[data-slot=preview-card-content]");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Unstyled, accessible components");
+  await expect(link).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(card).toBeHidden();
+  await expect(link).toBeFocused();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
