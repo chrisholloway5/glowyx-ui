@@ -81,7 +81,7 @@ export function ChartSwatch({
       aria-hidden="true"
       data-slot="bar-chart-swatch"
       className={cn(
-        "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] forced-colors:border forced-colors:border-[CanvasText]",
+        "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
         barFills[index % 3],
       )}
       style={colorOf(color)}

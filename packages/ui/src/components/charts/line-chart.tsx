@@ -176,7 +176,7 @@ function LineMarks({
                 data-slot="line-chart-point"
                 data-series={item.key}
                 aria-hidden="true"
-                className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) forced-colors:bg-[CanvasText]"
+                className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
                 style={{ ...colorOf(item.color), left: `${point.x}%`, top: `${point.y}%` }}
               />
             );
@@ -187,7 +187,7 @@ function LineMarks({
           <span
             data-slot="line-chart-guide"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-foreground/20 forced-colors:bg-[CanvasText]"
+            className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-foreground/20 [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
             style={{ left: `${view.x(active)}%` }}
           />
           {series.map((item, s) => {
@@ -199,7 +199,7 @@ function LineMarks({
                 data-slot="line-chart-dot"
                 data-series={item.key}
                 aria-hidden="true"
-                className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card shadow-[0_0_0_8px_color-mix(in_oklch,var(--chart-color)_20%,transparent)] forced-colors:bg-[CanvasText]"
+                className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card shadow-[0_0_0_8px_color-mix(in_oklch,var(--chart-color)_20%,transparent)] [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
                 style={{
                   ...colorOf(item.color),
                   left: `${view.x(active)}%`,
