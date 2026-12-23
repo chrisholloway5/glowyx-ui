@@ -50,6 +50,11 @@ const RouterLink = forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { href: s
   },
 );
 
+/** A link of an app's own: it works out the href, and what else it is given comes after. */
+const AppLink = ({ to, ...props }: ComponentProps<"a"> & { to: string }) => (
+  <a href={`/app${to}`} {...props} />
+);
+
 describe("Pagination", () => {
   it("is a navigation landmark named Pagination, with the current page marked", () => {
     const { rerender } = render(<Example />);
@@ -174,6 +179,15 @@ describe("Pagination", () => {
     expect(inUse).not.toHaveAttribute("aria-disabled");
     await userEvent.click(inUse);
     expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["PaginationLink", PaginationLink],
+    ["PaginationPrevious", PaginationPrevious],
+    ["PaginationNext", PaginationNext],
+  ])("keeps the address that the link in a %s works out itself", (name, Part) => {
+    render(<Part aria-label={name} render={<AppLink to="/2" />} />);
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", "/app/2");
   });
 
   it("takes no children where label is the way in", () => {
