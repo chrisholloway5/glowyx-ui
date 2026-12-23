@@ -141,6 +141,16 @@ describe("the front pages", () => {
     expect(relative).toEqual([]);
   });
 
+  it("both READMEs and Getting started give a new app the same stylesheets", () => {
+    const stylesheets = (text: string) =>
+      [...text.matchAll(/```css\n([\s\S]*?)\n```/g)].map(([, css = ""]) => css);
+    const given = stylesheets(read("README.md"));
+    expect(given).toHaveLength(2);
+    expect(stylesheets(read("packages/ui/README.md"))).toEqual(given);
+    const guide = read("apps/docs/src/app/docs/getting-started/page.tsx").replaceAll("\\n", "\n");
+    expect(given.filter((css) => !guide.includes(css))).toEqual([]);
+  });
+
   it.each(pages)("%s names npm scripts that exist", (page) => {
     const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
     const named = [...read(page).matchAll(/npm run ([\w:]+)/g)].map(([, script = ""]) => script);

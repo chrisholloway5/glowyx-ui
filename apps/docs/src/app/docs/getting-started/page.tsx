@@ -11,6 +11,12 @@ const followSystem = `<script>
   document.documentElement.classList.toggle("dark", dark);
 </script>`;
 
+const newAppStyles = `body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}`;
+
 const scrollingLayout = `.main {
   position: relative;
   overflow: auto;
@@ -27,7 +33,7 @@ export default function GettingStarted() {
     <div className="flex flex-col gap-14">
       <PageHeader title="Getting started">
         Glowyx UI works two ways. Install the package and import components, or copy their source
-        into your project with the shadcn CLI. Both give you the same components and the same theme.
+        into your project with the shadcn CLI. Both give you the same components.
       </PageHeader>
 
       <Section id="install-the-package" title="Install the package">
@@ -49,6 +55,15 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
 
+        <SubHeading>In a new app</SubHeading>
+        <P>
+          Replace the stylesheet the app came with, <InlineCode>src/index.css</InlineCode> in Vite
+          or <InlineCode>app/globals.css</InlineCode> in Next.js, because its colours would mix with
+          the library&apos;s. This one gives the page the theme&apos;s colours, light and dark, and
+          a font that the components use too. With Tailwind, it goes below the two imports above.
+        </P>
+        <CodeBlock lang="css" code={newAppStyles} />
+
         <SubHeading>Use a component</SubHeading>
         <CodeBlock
           lang="tsx"
@@ -61,7 +76,9 @@ export default function GettingStarted() {
       <Section id="copy-with-the-shadcn-cli" title="Copy with the shadcn CLI">
         <P>
           Every component is also a registry item. The CLI copies its source into your project,
-          installs the packages it needs and points its imports at your own folders.
+          installs the packages it needs and points its imports at your own folders. Your project
+          needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>, which{" "}
+          <InlineCode>npx shadcn@latest init</InlineCode> writes.
         </P>
         <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY}/button.json`} />
         <P>
@@ -131,6 +148,20 @@ export default function GettingStarted() {
           needs <InlineCode>&apos;unsafe-inline&apos;</InlineCode> there. Effects add their
           keyframes in a <InlineCode>style</InlineCode> element, and components set CSS variables in{" "}
           <InlineCode>style</InlineCode> attributes. No component needs an inline script.
+        </P>
+      </Section>
+
+      <Section id="versions" title="Versions">
+        <P>
+          Until 1.0, names and props may change in a minor version, such as 0.2.0. The{" "}
+          <a
+            href="https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md"
+            className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+          >
+            changelog
+          </a>{" "}
+          lists every change and what to do about it. Patch versions, such as 0.1.1, never break
+          anything.
         </P>
       </Section>
     </div>
