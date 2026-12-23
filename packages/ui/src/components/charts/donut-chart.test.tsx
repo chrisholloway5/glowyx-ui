@@ -176,6 +176,9 @@ describe("DonutChart", () => {
         expect(length).toBeGreaterThan(0.95);
         expect(start + length + 1).toBeCloseTo(arcs[i + 1]?.start ?? 2 * Math.PI * 41, 2);
       }
+      // The smallest is drawn no larger than that, and its share is still the true one.
+      expect(arcs.at(-1)?.length).toBeLessThan(1.05);
+      expect(legend().at(-1)?.[2]).toBe("0%");
       unmount();
     }
   });
@@ -252,7 +255,7 @@ describe("DonutChart", () => {
 
   it("gives a list of colours shorter than the data to the segments as drawn", () => {
     // Five colours for the five of eight rows that are drawn: none is used twice.
-    render(<Sources data={eight} colors={["a", "b", "c", "d", "e"]} />);
+    const { rerender } = render(<Sources data={eight} colors={["a", "b", "c", "d", "e"]} />);
     expect(coloursOf("donut-chart-segment")).toEqual([
       "a",
       "b",
@@ -261,6 +264,10 @@ describe("DonutChart", () => {
       "e",
       "var(--muted-foreground)",
     ]);
+
+    // A segment on its own has no neighbour to differ from.
+    rerender(<Sources data={rowsOf([0, 5, null])} colors={["a", "b"]} />);
+    expect(coloursOf("donut-chart-segment")).toEqual(["a"]);
   });
 
   it("merges the smallest segments into Other past maxSegments", () => {
