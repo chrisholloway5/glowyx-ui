@@ -2330,8 +2330,13 @@ export const componentDocs: ComponentDoc[] = [
     notes: [
       {
         id: "payload",
-        title: "Payload",
-        text: "One Dialog can have several triggers. Give each DialogTrigger a payload, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. Dialog<Member> gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
+        title: "One dialog, several triggers",
+        text: "Give each DialogTrigger a payload, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. The Several triggers example below shows it. Dialog<Member> gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
+      },
+      {
+        id: "payload-values",
+        title: "What to pass as a payload",
+        text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you open the dialog through open, it still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
       },
       descriptionNote("DialogDescription"),
     ],

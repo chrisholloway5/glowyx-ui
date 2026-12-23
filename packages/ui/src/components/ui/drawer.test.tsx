@@ -1,7 +1,7 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -38,6 +38,27 @@ function MemberTrigger(props: DrawerTriggerProps<Member>) {
 }
 // Wrappers often take the display name of the part they wrap.
 MemberTrigger.displayName = DrawerTrigger.displayName;
+
+// A trigger with a payload, one without, and a button that opens it through its state.
+function Members() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Drawer<Member> open={open} onOpenChange={setOpen}>
+      {({ payload }) => (
+        <>
+          <DrawerTrigger payload={ada}>Ada</DrawerTrigger>
+          <DrawerTrigger>New member</DrawerTrigger>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open through state
+          </button>
+          <DrawerContent>
+            <DrawerTitle>{payload?.name ?? "Nobody yet"}</DrawerTitle>
+          </DrawerContent>
+        </>
+      )}
+    </Drawer>
+  );
+}
 
 interface DemoProps {
   defaultOpen?: boolean;
@@ -249,6 +270,21 @@ describe("Drawer", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Grace" }));
     expect(await screen.findByRole("dialog", { name: "Grace Hopper" })).toBeInTheDocument();
+  });
+
+  it("keeps the last trigger's payload when opened through open, until a trigger without one", async () => {
+    render(<Members />);
+    for (const [button, title] of [
+      ["Ada", "Ada Lovelace"],
+      ["Open through state", "Ada Lovelace"],
+      ["New member", "Nobody yet"],
+      ["Open through state", "Nobody yet"],
+    ] as const) {
+      await userEvent.click(screen.getByRole("button", { name: button }));
+      expect(await screen.findByRole("dialog", { name: title })).toBeInTheDocument();
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    }
   });
 
   it("takes a Base UI handle, whose type its triggers and its children follow", async () => {

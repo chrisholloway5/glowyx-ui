@@ -14,6 +14,10 @@ export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload>;
  * Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. With several
  * triggers, give each a `payload` and pass a function as `children`: it gets the payload of the one
  * that opened it.
+ *
+ * A payload has to be the same on every render: pass an item of your data, a string or an id. An
+ * object written inside the function is new each time, and React stops with an error. Opened through
+ * `open`, the dialog still has the last trigger's payload: a trigger without a payload clears it.
  */
 export function Dialog<Payload = unknown>({ onOpenChange, ...props }: DialogProps<Payload>) {
   return <BaseDialog.Root onOpenChange={keepOpenOnToastPress(onOpenChange)} {...props} />;
