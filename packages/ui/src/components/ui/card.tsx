@@ -3,10 +3,10 @@ import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 
-/** Props of every Card part: a `div`'s props plus Base UI's `render` prop. */
-export type CardPartProps = PartProps<"div">;
+export type CardProps = PartProps<"div">;
 
-export const Card = forwardRef<HTMLElement, CardPartProps>(function Card(props, ref) {
+/** A surface that holds related content. Its parts bring the space inside it. */
+export const Card = forwardRef<HTMLElement, CardProps>(function Card(props, ref) {
   return usePart(
     "div",
     "card",
@@ -19,8 +19,10 @@ export const Card = forwardRef<HTMLElement, CardPartProps>(function Card(props, 
   );
 });
 
-/** Holds the title and description; puts a `CardAction` in the top-right corner. */
-export const CardHeader = forwardRef<HTMLElement, CardPartProps>(function CardHeader(props, ref) {
+export type CardHeaderProps = PartProps<"div">;
+
+/** Holds the title and description; puts a `CardAction` at the end of the line. */
+export const CardHeader = forwardRef<HTMLElement, CardHeaderProps>(function CardHeader(props, ref) {
   return usePart(
     "div",
     "card-header",
@@ -30,8 +32,10 @@ export const CardHeader = forwardRef<HTMLElement, CardPartProps>(function CardHe
   );
 });
 
+export type CardTitleProps = PartProps<"div">;
+
 /** A `div` by default; pass `render={<h2 />}` (or any level) to fit the page's outline. */
-export const CardTitle = forwardRef<HTMLElement, CardPartProps>(function CardTitle(props, ref) {
+export const CardTitle = forwardRef<HTMLElement, CardTitleProps>(function CardTitle(props, ref) {
   return usePart(
     "div",
     "card-title",
@@ -41,20 +45,32 @@ export const CardTitle = forwardRef<HTMLElement, CardPartProps>(function CardTit
   );
 });
 
-export const CardDescription = forwardRef<HTMLElement, CardPartProps>(
+export type CardDescriptionProps = PartProps<"div">;
+
+export const CardDescription = forwardRef<HTMLElement, CardDescriptionProps>(
   function CardDescription(props, ref) {
     return usePart("div", "card-description", "text-muted-foreground text-sm", props, ref);
   },
 );
 
-export const CardAction = forwardRef<HTMLElement, CardPartProps>(function CardAction(props, ref) {
+export type CardActionProps = PartProps<"div">;
+
+/** A button, menu or badge at the end of the header, beside the title. Goes inside `CardHeader`. */
+export const CardAction = forwardRef<HTMLElement, CardActionProps>(function CardAction(props, ref) {
   return usePart("div", "card-action", "col-start-2 row-span-2 row-start-1 self-start", props, ref);
 });
 
-export const CardContent = forwardRef<HTMLElement, CardPartProps>(function CardContent(props, ref) {
-  return usePart("div", "card-content", "px-6", props, ref);
-});
+export type CardContentProps = PartProps<"div">;
 
-export const CardFooter = forwardRef<HTMLElement, CardPartProps>(function CardFooter(props, ref) {
+export const CardContent = forwardRef<HTMLElement, CardContentProps>(
+  function CardContent(props, ref) {
+    return usePart("div", "card-content", "px-6", props, ref);
+  },
+);
+
+export type CardFooterProps = PartProps<"div">;
+
+/** A row for the card's buttons, at its foot. */
+export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function CardFooter(props, ref) {
   return usePart("div", "card-footer", "flex items-center gap-3 px-6", props, ref);
 });

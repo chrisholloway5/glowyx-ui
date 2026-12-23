@@ -16,7 +16,7 @@ import type {
   BreadcrumbsOwnProps,
   BreadcrumbsSeparatorProps,
   ButtonOwnProps,
-  CardPartProps,
+  CardProps,
   ChartSeries,
   CheckboxGroupProps,
   CheckboxProps,
@@ -860,7 +860,7 @@ const comboboxInputProps: PropDocs<
 const cardProps = {
   render: renderRow,
   className: classNameRow,
-} satisfies Partial<PropDocs<CardPartProps>>;
+} satisfies Partial<PropDocs<CardProps>>;
 
 const avatarProps = {
   size: {

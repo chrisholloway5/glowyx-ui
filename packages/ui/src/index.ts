@@ -95,12 +95,18 @@ export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/b
 export {
   Card,
   CardAction,
+  type CardActionProps,
   CardContent,
+  type CardContentProps,
   CardDescription,
+  type CardDescriptionProps,
   CardFooter,
+  type CardFooterProps,
   CardHeader,
-  type CardPartProps,
+  type CardHeaderProps,
+  type CardProps,
   CardTitle,
+  type CardTitleProps,
 } from "./components/ui/card.js";
 export {
   Checkbox,
