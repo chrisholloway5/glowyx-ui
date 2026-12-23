@@ -800,6 +800,8 @@ function App() {
           orientation="horizontal"
           label="Best sellers"
           locale="en-US"
+        />
+      </div>
       <div data-testid="donut-chart" style={{ width: "100%" }}>
         <DonutChart
           data={[

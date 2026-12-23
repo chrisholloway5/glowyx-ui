@@ -530,6 +530,11 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "donut-chart",
       "type": "registry:ui",
       "title": "Donut Chart",
@@ -537,6 +542,11 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",

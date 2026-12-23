@@ -1585,6 +1585,18 @@ const barChartProps = {
     ...lineChartProps.axisFormat,
     description: "How the y axis writes its ticks. Vertical only.",
   },
+  locale: chartRows.locale,
+  indexLabel: chartRows.indexLabel,
+  noValueLabel: chartRows.noValueLabel,
+  emptyLabel: chartRows.emptyLabel,
+} satisfies PropDocs<BarChartOwnProps<object>>;
+
+const barChartSeriesProps = {
+  key: lineChartSeriesProps.key,
+  label: lineChartSeriesProps.label,
+  color: lineChartSeriesProps.color,
+} satisfies PropDocs<ChartSeries>;
+
 const donutChartProps = {
   data: {
     type: "readonly T[]",
@@ -1632,19 +1644,13 @@ const donutChartProps = {
   indexLabel: chartRows.indexLabel,
   noValueLabel: chartRows.noValueLabel,
   emptyLabel: chartRows.emptyLabel,
-} satisfies PropDocs<BarChartOwnProps<object>>;
-
-const barChartSeriesProps = {
-  key: lineChartSeriesProps.key,
-  label: lineChartSeriesProps.label,
-  color: lineChartSeriesProps.color,
-} satisfies PropDocs<ChartSeries>;
 } satisfies PropDocs<DonutChartOwnProps<object>>;
 
 const donutChartSeriesProps = {
   key: { type: "string", description: "The number field this series draws." },
   label: { type: "string", description: "Its name, read as the header of the value column." },
 } satisfies PropDocs<DonutChartOwnProps<object>["series"]>;
+
 const sparklineProps: PropDocs<SparklineOwnProps> = {
   data: {
     type: "readonly (number | null)[]",
@@ -2859,6 +2865,9 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from bar to bar, and screen readers read each bar's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, fill and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language. Horizontal bars show every label and value as text, so nothing waits behind hover, and they add no tab stop.",
+    motion: chartMotionNote,
+  },
+  {
     slug: "donut-chart",
     title: "Donut Chart",
     description: "Parts of a whole as a ring, with a legend that lists each value and its share.",
@@ -2881,6 +2890,8 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The legend is a table of each segment's label, value and share, so the ring is never the only way in. Segments follow the legend's order, clockwise from the top. Hovering shows a segment in the centre, but nothing depends on it.",
     motion: chartMotionNote,
+  },
+  {
     slug: "sparkline",
     title: "Sparkline",
     description: "The shape of a trend, small enough to sit beside a number.",

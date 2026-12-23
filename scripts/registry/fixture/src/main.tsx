@@ -400,6 +400,8 @@ function App() {
             index="day"
             series={[{ key: "orders", label: "Orders" }]}
             label="Orders"
+            locale="en-US"
+          />
           <DonutChart
             data={[
               { source: "Search", visits: 18 },

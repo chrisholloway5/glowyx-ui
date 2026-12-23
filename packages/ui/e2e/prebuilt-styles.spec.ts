@@ -1679,42 +1679,6 @@ for (const [condition, host] of [
             Math.abs(row.width - longest.width * share),
             `${row.value} at ${width}px`,
           ).toBeLessThan(0.5);
-    test("a sparkline sits in line with text at its default size", async ({ page }) => {
-      await open(page, host);
-      const sparkline = page.getByTestId("sparkline");
-      await expect(sparkline).toHaveCSS("display", "inline-block");
-      await expect(sparkline).toHaveCSS("vertical-align", "middle");
-      const box = await sparkline.boundingBox();
-      expect(Math.abs((box?.width ?? 0) - 96)).toBeLessThanOrEqual(0.5);
-      expect(Math.abs((box?.height ?? 0) - 32)).toBeLessThanOrEqual(0.5);
-    });
-
-    test("a sparkline keeps its size in a flex row or column that is short of room", async ({
-      page,
-    }) => {
-      await open(page, host);
-      const sparkline = page.getByTestId("sparkline");
-      // Its line of text, as a flex box that can't hold all three items: 24px or less is left for the text.
-      for (const room of [
-        { flexDirection: "row", width: "120px", height: "auto" },
-        { flexDirection: "column", width: "auto", height: "40px" },
-      ]) {
-        await sparkline.evaluate((el, style) => {
-          Object.assign((el.parentElement as HTMLElement).style, {
-            display: "flex",
-            whiteSpace: "nowrap",
-            ...style,
-          });
-        }, room);
-        const box = await sparkline.boundingBox();
-        for (const [side, size] of [
-          ["width", 96],
-          ["height", 32],
-        ] as const) {
-          expect(
-            Math.abs((box?.[side] ?? 0) - size),
-            `${side} in a ${room.flexDirection}`,
-          ).toBeLessThanOrEqual(0.5);
         }
       }
     });
@@ -1751,6 +1715,16 @@ for (const [condition, host] of [
         expect(stroke).not.toBe("none");
         expect(stroke).not.toBe(canvas);
       }
+    });
+
+    test("charts change at once under reduced motion", async ({ page }) => {
+      await open(page, host);
+      const bar = page.getByTestId("bar-chart").locator("[data-slot=bar-chart-bar]").first();
+      await expect(bar).toHaveCSS("transition-property", "height, bottom");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(bar).toHaveCSS("transition-property", "none");
+    });
+
     test("a donut's ring stays round, with its legend beside it when wide and below it when narrow", async ({
       page,
     }) => {
@@ -1783,22 +1757,9 @@ for (const [condition, host] of [
       await expect(page.getByTestId("dialog")).toBeHidden();
       const root = page.getByTestId("donut-chart-long");
       const names = root.locator("[data-slot=donut-chart-row] > th");
-      // The total and its label, or a hovered row's share and name, against the hole: 64% of the ring.
-      const expectInsideHole = async (at: string) => {
-        const ring = await boxOf(root.locator("[data-slot=donut-chart-ring]"));
-        const lines = await root.locator("[data-slot=donut-chart-center] > *").evaluateAll((els) =>
-          els.map((el) => ({
-            width: Math.max(el.scrollWidth, el.clientWidth),
-            height: el.clientHeight,
-            cut: el.scrollHeight - el.clientHeight,
-          })),
-        );
-        expect(lines).toHaveLength(2);
-        for (const { width } of lines) expect(width, at).toBeLessThanOrEqual(ring.width * 0.64);
-        const height = lines.reduce((sum, line) => sum + line.height, 0);
-        expect(height, at).toBeLessThanOrEqual(ring.width * 0.64);
-        return Math.max(...lines.map((line) => line.cut));
-      };
+      const centre = root.locator("[data-slot=donut-chart-center]");
+      const label = centre.locator("> :last-child");
+      const hiddenHeight = (el: Element) => el.scrollHeight - el.clientHeight;
       // The chart's own widths: a narrow card, with the legend below the ring, then two with it beside.
       for (const width of [240, 384, 1200]) {
         await root.evaluate((el, px) => {
@@ -1820,13 +1781,30 @@ for (const [condition, host] of [
         if (width === 1200) expect(long.width).toBeGreaterThan(chart.width / 2);
         // Beside the ring, a word that fits stays whole: one line is 24px tall, and two are 40px.
         if (width > 240) expect(short.height, `at ${width}px`).toBeLessThan(32);
-        // No other part shows the total's label, so all of it does.
-        expect(await expectInsideHole(`at ${width}px`), `at ${width}px`).toBeLessThanOrEqual(1);
+        // The hole reaches 32% of the ring's width from its middle, and so may the corners of each line.
+        const reach = await centre.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+          const range = document.createRange();
+          const corners = Array.from(el.children).flatMap((text) => {
+            range.selectNodeContents(text);
+            return Array.from(range.getClientRects(), (line) =>
+              Math.hypot(
+                Math.max(x - line.left, line.right - x),
+                Math.max(y - line.top, line.bottom - y),
+              ),
+            );
+          });
+          return Math.max(...corners);
+        });
+        expect(reach, `at ${width}px`).toBeLessThanOrEqual(ring.width * 0.32 + 0.5);
+        // No other part shows the total's label, so none of it is cut.
+        expect(await label.evaluate(hiddenHeight), `at ${width}px`).toBeLessThanOrEqual(1);
       }
-      // The legend shows a hovered name whole, so the centre may cut it.
+      // The legend shows a hovered name whole, so the centre cuts it to two lines.
       await names.first().hover();
-      await expect(root.locator("[data-slot=donut-chart-center]")).toContainText("67%");
-      expect(await expectInsideHole("hovered")).toBeGreaterThan(1);
+      await expect(centre).toContainText("67%");
+      expect(await label.evaluate(hiddenHeight)).toBeGreaterThan(1);
     });
 
     test("a donut's total follows the theme's type scale", async ({ page }) => {
@@ -1952,6 +1930,83 @@ for (const [condition, host] of [
         .locator("[data-slot=donut-chart-swatch]")
         .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
       expect(swatches).toEqual(Array(4).fill("exact"));
+    });
+
+    test("marks stay visible in forced-colours mode (donut)", async ({ page }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await open(page, host);
+      const [canvas, canvasText] = await page.evaluate(() =>
+        ["Canvas", "CanvasText"].map((colour) => {
+          const probe = document.createElement("div");
+          probe.style.color = colour;
+          document.body.append(probe);
+          const computed = getComputedStyle(probe).color;
+          probe.remove();
+          return computed;
+        }),
+      );
+      expect(canvasText).not.toBe(canvas);
+      const segments = await page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-segment]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
+      expect(segments).toEqual(Array(4).fill(canvasText));
+    });
+
+    test("charts change at once under reduced motion (donut)", async ({ page }) => {
+      await open(page, host);
+      const segment = page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-segment]")
+        .first();
+      await expect(segment).toHaveCSS(
+        "transition-property",
+        "stroke-dasharray, stroke-dashoffset, opacity",
+      );
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(segment).toHaveCSS("transition-property", "none");
+    });
+
+    test("a sparkline sits in line with text at its default size", async ({ page }) => {
+      await open(page, host);
+      const sparkline = page.getByTestId("sparkline");
+      await expect(sparkline).toHaveCSS("display", "inline-block");
+      await expect(sparkline).toHaveCSS("vertical-align", "middle");
+      const box = await sparkline.boundingBox();
+      expect(Math.abs((box?.width ?? 0) - 96)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs((box?.height ?? 0) - 32)).toBeLessThanOrEqual(0.5);
+    });
+
+    test("a sparkline keeps its size in a flex row or column that is short of room", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const sparkline = page.getByTestId("sparkline");
+      // Its line of text, as a flex box that can't hold all three items: 24px or less is left for the text.
+      for (const room of [
+        { flexDirection: "row", width: "120px", height: "auto" },
+        { flexDirection: "column", width: "auto", height: "40px" },
+      ]) {
+        await sparkline.evaluate((el, style) => {
+          Object.assign((el.parentElement as HTMLElement).style, {
+            display: "flex",
+            whiteSpace: "nowrap",
+            ...style,
+          });
+        }, room);
+        const box = await sparkline.boundingBox();
+        for (const [side, size] of [
+          ["width", 96],
+          ["height", 32],
+        ] as const) {
+          expect(
+            Math.abs((box?.[side] ?? 0) - size),
+            `${side} in a ${room.flexDirection}`,
+          ).toBeLessThanOrEqual(0.5);
+        }
+      }
+    });
+
     test("a sparkline's dot reaches its corner and stays inside it, at any size", async ({
       page,
     }) => {
@@ -2002,25 +2057,9 @@ for (const [condition, host] of [
       }
     });
 
-    test("marks stay visible in forced-colours mode", async ({ page }) => {
+    test("marks stay visible in forced-colours mode (sparkline)", async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await open(page, host);
-      const [canvas, canvasText] = await page.evaluate(() =>
-        ["Canvas", "CanvasText"].map((colour) => {
-          const probe = document.createElement("div");
-          probe.style.color = colour;
-          document.body.append(probe);
-          const computed = getComputedStyle(probe).color;
-          probe.remove();
-          return computed;
-        }),
-      );
-      expect(canvasText).not.toBe(canvas);
-      const segments = await page
-        .getByTestId("donut-chart")
-        .locator("[data-slot=donut-chart-segment]")
-        .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
-      expect(segments).toEqual(Array(4).fill(canvasText));
       /** A system colour, as this page computes it. */
       const system = (name: string) =>
         page.evaluate((colour) => {
@@ -2042,22 +2081,8 @@ for (const [condition, host] of [
       }
     });
 
-    test("charts change at once under reduced motion", async ({ page }) => {
+    test("charts change at once under reduced motion (sparkline)", async ({ page }) => {
       await open(page, host);
-      const bar = page.getByTestId("bar-chart").locator("[data-slot=bar-chart-bar]").first();
-      await expect(bar).toHaveCSS("transition-property", "height, bottom");
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await expect(bar).toHaveCSS("transition-property", "none");
-      const segment = page
-        .getByTestId("donut-chart")
-        .locator("[data-slot=donut-chart-segment]")
-        .first();
-      await expect(segment).toHaveCSS(
-        "transition-property",
-        "stroke-dasharray, stroke-dashoffset, opacity",
-      );
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await expect(segment).toHaveCSS("transition-property", "none");
       const durations = () =>
         page
           .getByTestId("sparkline")

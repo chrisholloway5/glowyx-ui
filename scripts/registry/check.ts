@@ -209,8 +209,17 @@ try {
     return undefined;
   });
   expectFile(app, "src/ui/bar-chart.tsx", (text) => {
+    for (const path of ["@/ui/chart-parts", "@/lib/chart-utils"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return undefined;
+  });
   expectFile(app, "src/ui/donut-chart.tsx", (text) => {
     for (const path of ["@/ui/chart-parts", "@/lib/chart-utils"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return undefined;
+  });
   expectFile(app, "src/ui/sparkline.tsx", (text) => {
     for (const path of ["@/lib/chart-utils", "@/hooks/use-part"]) {
       if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
