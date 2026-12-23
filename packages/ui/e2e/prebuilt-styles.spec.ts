@@ -1133,6 +1133,41 @@ for (const [condition, host] of [
       await expect(container).not.toHaveAttribute("tabindex");
     });
 
+    test("a progress bar fills to its value, and an indeterminate one slides unless motion is reduced", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const track = page.getByTestId("progress").locator("[data-slot=progress-track]");
+      const fill = page.getByTestId("progress").locator("[data-slot=progress-indicator]");
+      const sliding = page
+        .getByTestId("progress-indeterminate")
+        .locator("[data-slot=progress-indicator]");
+      const width = (el: typeof fill) => el.evaluate((node) => node.getBoundingClientRect().width);
+      const trackWidth = await width(track);
+      expect(Math.abs((await width(fill)) - trackWidth * 0.6)).toBeLessThanOrEqual(1);
+      // getAnimations() proves the keyframes exist: animation-name is set even when they don't.
+      expect(await sliding.evaluate((el) => el.getAnimations().length)).toBe(1);
+      expect(Math.abs((await width(sliding)) - trackWidth * 0.4)).toBeLessThanOrEqual(1);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(await sliding.evaluate((el) => el.getAnimations().length)).toBe(0);
+      expect(Math.abs((await width(sliding)) - trackWidth)).toBeLessThanOrEqual(1);
+      expect(await sliding.evaluate((el) => getComputedStyle(el).opacity)).toBe("0.5");
+    });
+
+    test("a spinner spins and a skeleton pulses, and both hold still under reduced motion", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const spinner = page.getByTestId("spinner").locator("svg");
+      const skeleton = page.getByTestId("skeleton");
+      const running = (el: typeof spinner) => el.evaluate((node) => node.getAnimations().length);
+      expect(await running(spinner)).toBe(1);
+      expect(await running(skeleton)).toBe(1);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(await running(spinner)).toBe(0);
+      expect(await running(skeleton)).toBe(0);
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);

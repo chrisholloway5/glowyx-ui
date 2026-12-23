@@ -81,6 +81,7 @@ import {
   PreviewCard,
   PreviewCardContent,
   PreviewCardTrigger,
+  Progress,
   paginationRange,
   RadioGroup,
   RadioGroupItem,
@@ -91,7 +92,9 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Skeleton,
   Slider,
+  Spinner,
   Switch,
   Table,
   TableBody,
@@ -563,6 +566,12 @@ function App() {
       <div style={{ display: "flex", height: 40 }}>
         <Separator orientation="vertical" data-testid="separator-vertical" />
       </div>
+      <div style={{ width: 300 }}>
+        <Progress value={60} data-testid="progress" aria-label="Upload" />
+        <Progress value={null} data-testid="progress-indeterminate" aria-label="Download" />
+      </div>
+      <Spinner data-testid="spinner" />
+      <Skeleton data-testid="skeleton" style={{ width: 120, height: 16 }} />
       {/* As wide as the page, so on a phone the URL has to wrap inside it. */}
       <Alert data-testid="alert-long-url" variant="error">
         <AlertTitle>Upload failed</AlertTitle>
