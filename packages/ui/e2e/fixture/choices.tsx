@@ -1,0 +1,153 @@
+// Checkbox, Radio Group and Switch in forms that reset, and in every state: choices.spec.ts.
+import {
+  Button,
+  Checkbox,
+  CheckboxGroup,
+  Field,
+  FieldLabel,
+  Input,
+  RadioGroup,
+  RadioGroupItem,
+  Switch,
+} from "glowyx-ui";
+import { type ComponentProps, useState } from "react";
+import { createRoot } from "react-dom/client";
+
+declare global {
+  interface Window {
+    /** What each save sent, as "name=value" pairs. */
+    saves: string[];
+  }
+}
+window.saves = [];
+
+/** One of everything, uncontrolled and controlled. `form` links the controls from outside a form. */
+function Controls({ form }: { form?: string }) {
+  const [checked, setChecked] = useState(true);
+  const [on, setOn] = useState(true);
+  const [plan, setPlan] = useState("a");
+  const [days, setDays] = useState(["mon"]);
+  return (
+    <>
+      <Checkbox aria-label="Box on" name="box-on" form={form} defaultChecked />
+      <Checkbox aria-label="Box off" name="box-off" form={form} />
+      <Checkbox aria-label="Box mixed" name="box-mixed" form={form} indeterminate />
+      <Checkbox
+        aria-label="Box owned"
+        name="box-owned"
+        form={form}
+        checked={checked}
+        onCheckedChange={setChecked}
+      />
+      <CheckboxGroup aria-label="Toppings" allValues={["ham", "kale"]} defaultValue={["ham"]}>
+        <Checkbox aria-label="All toppings" parent form={form} />
+        <Checkbox aria-label="Ham" name="topping" value="ham" form={form} />
+        <Checkbox aria-label="Kale" name="topping" value="kale" form={form} />
+      </CheckboxGroup>
+      <CheckboxGroup aria-label="Days" value={days} onValueChange={setDays}>
+        <Checkbox aria-label="Mon" name="day" value="mon" form={form} />
+        <Checkbox aria-label="Tue" name="day" value="tue" form={form} />
+      </CheckboxGroup>
+      <RadioGroup aria-label="Size" name="size" form={form} defaultValue="s">
+        <RadioGroupItem aria-label="Small" value="s" />
+        <RadioGroupItem aria-label="Large" value="l" />
+      </RadioGroup>
+      <RadioGroup aria-label="Colour" name="colour" form={form}>
+        <RadioGroupItem aria-label="Red" value="red" />
+        <RadioGroupItem aria-label="Blue" value="blue" />
+      </RadioGroup>
+      <RadioGroup aria-label="Plan" name="plan" form={form} value={plan} onValueChange={setPlan}>
+        <RadioGroupItem aria-label="Plan A" value="a" />
+        <RadioGroupItem aria-label="Plan B" value="b" />
+      </RadioGroup>
+      <Switch aria-label="Switch on" name="switch-on" form={form} defaultChecked />
+      <Switch aria-label="Switch off" name="switch-off" form={form} />
+      <Switch
+        aria-label="Switch owned"
+        name="switch-owned"
+        form={form}
+        checked={on}
+        onCheckedChange={setOn}
+      />
+      <Field name="switch-field">
+        <FieldLabel>
+          <Switch defaultChecked form={form} /> Switch in a field
+        </FieldLabel>
+      </Field>
+    </>
+  );
+}
+
+const save = (data: FormData) => {
+  window.saves.push([...data].map(([name, value]) => `${name}=${value}`).join(" "));
+};
+
+/** Saves with a form action, and hands what it saved back as the new defaults. */
+function Settings() {
+  const [saved, setSaved] = useState({ weekly: true, topics: ["news"], plan: "a" });
+  return (
+    <form
+      id="settings"
+      data-testid="settings"
+      action={async (data) => {
+        save(data);
+        setSaved({
+          weekly: data.has("weekly"),
+          topics: data.getAll("topic").map(String),
+          plan: String(data.get("plan")),
+        });
+      }}
+    >
+      <Switch aria-label="Weekly" name="weekly" defaultChecked={saved.weekly} />
+      <CheckboxGroup aria-label="Topics" defaultValue={saved.topics}>
+        <Checkbox aria-label="News" name="topic" value="news" />
+        <Checkbox aria-label="Offers" name="topic" value="offers" />
+      </CheckboxGroup>
+      <RadioGroup aria-label="Plan" name="plan" defaultValue={saved.plan}>
+        <RadioGroupItem aria-label="Plan A" value="a" />
+        <RadioGroupItem aria-label="Plan B" value="b" />
+      </RadioGroup>
+      <Button type="submit">Save</Button>
+    </form>
+  );
+}
+
+function App() {
+  const formProps: ComponentProps<"form"> = { style: { display: "grid", gap: 8, width: 320 } };
+  return (
+    <main style={{ display: "grid", gap: 24 }}>
+      <form {...formProps} id="inside" data-testid="inside">
+        <Controls />
+        <Input aria-label="Note" name="note" defaultValue="" />
+        <Button type="reset">Reset</Button>
+      </form>
+
+      <form {...formProps} id="linked" data-testid="linked">
+        <Button type="reset">Reset</Button>
+      </form>
+      <div data-testid="outside">
+        <Controls form="linked" />
+      </div>
+
+      <form
+        {...formProps}
+        id="refused"
+        data-testid="refused"
+        onReset={(event) => event.preventDefault()}
+      >
+        <Controls />
+        <Button type="reset">Reset</Button>
+      </form>
+
+      <form {...formProps} id="action" data-testid="action" action={async (data) => save(data)}>
+        <Controls />
+        <Button type="submit">Save</Button>
+      </form>
+
+      <Settings />
+    </main>
+  );
+}
+
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);

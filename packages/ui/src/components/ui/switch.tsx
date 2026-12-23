@@ -2,16 +2,19 @@
 
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { forwardRef } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type SwitchProps = BaseSwitch.Root.Props;
 
 export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
   { className, ...props },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
   return (
     <BaseSwitch.Root
+      key={key}
       ref={ref}
       data-slot="switch"
       className={mergeClassName(

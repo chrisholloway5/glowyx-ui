@@ -1,12 +1,17 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Field, FieldDescription, FieldLabel } from "./field.js";
 import { Label } from "./label.js";
 import { Switch } from "./switch.js";
+
+function Owned() {
+  const [on, setOn] = useState(true);
+  return <Switch aria-label="Wi-Fi" name="wifi" checked={on} onCheckedChange={setOn} />;
+}
 
 describe("Switch", () => {
   it("turns on and off with a click and with Space", async () => {
@@ -72,6 +77,38 @@ describe("Switch", () => {
     );
     const form = container.querySelector("form") as HTMLFormElement;
     expect(new FormData(form).get("wifi")).toBe("on");
+  });
+
+  it("starts again from its default when its form resets, and submits what it shows", async () => {
+    const { container } = render(
+      <form>
+        <Switch aria-label="On" name="on" defaultChecked />
+        <Switch aria-label="Off" name="off" />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    const toggle = (name: string) => screen.getByRole("switch", { name });
+    await userEvent.click(toggle("On"));
+    await userEvent.click(toggle("Off"));
+    expect([...new FormData(form).keys()]).toEqual(["off"]);
+    await act(async () => form.reset());
+    expect(toggle("On")).toBeChecked();
+    expect(toggle("Off")).not.toBeChecked();
+    expect([...new FormData(form).keys()]).toEqual(["on"]);
+    expect(toggle("Off")).toHaveFocus();
+  });
+
+  it("stays as its owner has it when its form resets, and submits that", async () => {
+    const { container } = render(
+      <form>
+        <Owned />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    await userEvent.click(screen.getByRole("switch"));
+    await act(async () => form.reset());
+    expect(screen.getByRole("switch")).not.toBeChecked();
+    expect(new FormData(form).has("wifi")).toBe(false);
   });
 
   it("is named and described inside a Field", () => {

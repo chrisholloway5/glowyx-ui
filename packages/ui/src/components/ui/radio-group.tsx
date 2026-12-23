@@ -3,6 +3,7 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { forwardRef } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -10,10 +11,12 @@ export type RadioGroupProps = BaseRadioGroup.Props;
 
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
   { className, ...props },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
   return (
     <BaseRadioGroup
+      key={key}
       ref={ref}
       data-slot="radio-group"
       className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}

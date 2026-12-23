@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -16,6 +16,16 @@ import {
 } from "./field.js";
 import { Label } from "./label.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
+
+function Owned() {
+  const [plan, setPlan] = useState("pro");
+  return (
+    <RadioGroup aria-label="Plan" name="plan" value={plan} onValueChange={setPlan}>
+      <RadioGroupItem aria-label="Starter" value="starter" />
+      <RadioGroupItem aria-label="Pro" value="pro" />
+    </RadioGroup>
+  );
+}
 
 describe("RadioGroup", () => {
   it("checks one option at a time", async () => {
@@ -126,6 +136,38 @@ describe("RadioGroup", () => {
     );
     const form = container.querySelector("form") as HTMLFormElement;
     expect(new FormData(form).get("plan")).toBe("pro");
+  });
+
+  it("starts again from its default when its form resets, and submits what it shows", async () => {
+    const { container } = render(
+      <form>
+        <RadioGroup aria-label="Plan" name="plan" defaultValue="pro">
+          <RadioGroupItem aria-label="Starter" value="starter" />
+          <RadioGroupItem aria-label="Pro" value="pro" />
+        </RadioGroup>
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    await userEvent.click(screen.getByRole("radio", { name: "Starter" }));
+    expect(new FormData(form).get("plan")).toBe("starter");
+    await act(async () => form.reset());
+    expect(screen.getByRole("radio", { name: "Pro" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Starter" })).not.toBeChecked();
+    expect(new FormData(form).get("plan")).toBe("pro");
+    expect(screen.getByRole("radio", { name: "Starter" })).toHaveFocus();
+  });
+
+  it("stays as its owner has it when its form resets, and submits that", async () => {
+    const { container } = render(
+      <form>
+        <Owned />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    await userEvent.click(screen.getByRole("radio", { name: "Starter" }));
+    await act(async () => form.reset());
+    expect(screen.getByRole("radio", { name: "Starter" })).toBeChecked();
+    expect(new FormData(form).get("plan")).toBe("starter");
   });
 
   it("is named and described inside a Field", () => {

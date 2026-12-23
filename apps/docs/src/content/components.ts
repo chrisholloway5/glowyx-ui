@@ -312,7 +312,8 @@ const checkboxProps = {
   defaultChecked: {
     type: "boolean",
     default: "false",
-    description: "Whether the box starts checked, when you do not control it.",
+    description:
+      "Whether the box starts checked, when you do not control it. A form reset goes back to it.",
   },
   onCheckedChange: {
     type: "(checked: boolean, details) => void",
@@ -346,7 +347,8 @@ const checkboxGroupProps = {
   },
   defaultValue: {
     type: "string[]",
-    description: "The values checked at the start, when you do not control the group.",
+    description:
+      "The values checked at the start, when you do not control the group. A form reset goes back to them.",
   },
   onValueChange: {
     type: "(value: string[], details) => void",
@@ -365,7 +367,8 @@ const radioGroupProps = {
   },
   defaultValue: {
     type: "string",
-    description: "The value checked at the start, when you do not control the group.",
+    description:
+      "The value checked at the start, when you do not control the group. A form reset goes back to it.",
   },
   onValueChange: {
     type: "(value: string, details) => void",
@@ -402,7 +405,8 @@ const switchProps = {
   defaultChecked: {
     type: "boolean",
     default: "false",
-    description: "Whether the switch starts on, when you do not control it.",
+    description:
+      "Whether the switch starts on, when you do not control it. A form reset goes back to it.",
   },
   onCheckedChange: {
     type: "(checked: boolean, details) => void",
