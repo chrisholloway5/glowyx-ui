@@ -158,6 +158,8 @@ function useChartCursor(
   const [touch, setTouch] = useState(false);
   const mouseOver = useRef(false);
   const focused = useRef(false);
+  /** Whether this visit to the chart has already kept an Escape. */
+  const escaped = useRef(false);
 
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
   const index = selected === null ? null : Math.min(selected, count - 1);
@@ -166,15 +168,18 @@ function useChartCursor(
 
   // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the window. That press only
   // hides the tooltip: stopped there while capturing, it never reaches a dialog around the chart, not even a
-  // Radix one, which captures on the document, and prevented, it doesn't close a native one.
+  // Radix one, which captures on the document, and prevented, it doesn't close a native one. A visit keeps one
+  // press only: a drifting mouse brings the tooltip straight back, and the next press must still reach the dialog.
   useEffect(() => {
     if (!showing) return;
     const onEscape = (event: globalThis.KeyboardEvent) => {
       // An Escape that ends text composition belongs to the input method.
       if (event.key !== "Escape" || event.isComposing) return;
+      setShown(false);
+      if (escaped.current) return;
+      escaped.current = true;
       event.preventDefault();
       event.stopPropagation();
-      setShown(false);
     };
     window.addEventListener("keydown", onEscape, true);
     return () => window.removeEventListener("keydown", onEscape, true);
@@ -205,6 +210,8 @@ function useChartCursor(
     const rect = plotRef.current?.getBoundingClientRect();
     if (!rect || !(rect.width > 0)) return;
     const isTouch = event.pointerType === "touch";
+    // A finger, or a mouse that was elsewhere, starts a visit. A mouse already here does not.
+    if (!mouseOver.current) escaped.current = false;
     mouseOver.current = !isTouch;
     setTouch(isTouch);
     show(indexAt((event.clientX - rect.left) / rect.width, count, mode));
@@ -228,6 +235,7 @@ function useChartCursor(
     input: {
       onFocus: () => {
         focused.current = true;
+        escaped.current = false;
         if (!shown) show(count - 1);
       },
       onBlur: () => {
@@ -238,6 +246,8 @@ function useChartCursor(
         show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
       },
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
+        if (IGNORED_KEYS.includes(event.key)) return;
+        escaped.current = false;
         if (event.key === "PageUp" || event.key === "PageDown") {
           event.preventDefault();
           const step = Math.max(1, Math.round(count / 10));
@@ -246,7 +256,7 @@ function useChartCursor(
           show(Math.min(count - 1, Math.max(0, next)));
           return;
         }
-        if (!IGNORED_KEYS.includes(event.key)) setShown(true);
+        setShown(true);
       },
     },
   };

@@ -269,8 +269,49 @@ describe("CartesianChart", () => {
     // Base UI closes a dialog a tick after Escape, so let it settle before asking.
     await act(async () => {});
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+    // The mouse drifts and brings the tooltip back, but the next Escape is the dialog's all the same.
+    hover(212);
+    expect(tooltip()).toHaveTextContent("Wed");
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("keeps one Escape for each visit, however often the mouse brings the tooltip back", () => {
+    render(<Harness />);
+    /** Whether the chart kept the press: fireEvent returns false when the default was prevented. */
+    const keepsEscape = () => {
+      expect(tooltip()).not.toBeNull();
+      const kept = !fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+      expect(tooltip()).toBeNull();
+      return kept;
+    };
+    const leave = () => fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    hover(210);
+    expect(keepsEscape()).toBe(true);
+    for (const x of [212, 214]) {
+      hover(x);
+      expect(keepsEscape(), `mouse at ${x}`).toBe(false);
+    }
+
+    // The mouse coming back, focus, a key and a finger each start another visit.
+    leave();
+    hover(210);
+    expect(keepsEscape(), "mouse again").toBe(true);
+    leave();
+    act(() => slider().focus());
+    expect(keepsEscape(), "focus").toBe(true);
+    for (const key of ["ArrowLeft", "PageDown"]) {
+      fireEvent.keyDown(slider(), { key });
+      expect(keepsEscape(), key).toBe(true);
+    }
+    act(() => slider().blur());
+    hover(210);
+    expect(keepsEscape(), "mouse after focus").toBe(true);
+    leave();
+    for (const x of [100, 300]) {
+      fireEvent.pointerDown(plot(), { clientX: x, pointerType: "touch" });
+      expect(keepsEscape(), `finger at ${x}`).toBe(true);
+    }
   });
 
   it("keeps Escape from other listeners only while a tooltip shows", () => {
