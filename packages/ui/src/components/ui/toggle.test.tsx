@@ -125,6 +125,20 @@ describe("Toggle", () => {
     expect(className.match(/(^|\s)active:bg-\S+/g)).toEqual([" active:bg-muted"]);
   });
 
+  // The docs tell people to write these.
+  it("takes a caller's own pressed border and fills in place of ours", () => {
+    const own =
+      "data-pressed:border-foreground data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700";
+    render(
+      <Toggle defaultPressed className={own}>
+        Bold
+      </Toggle>,
+    );
+    const { className } = screen.getByRole("button", { name: "Bold" });
+    expect(className).toContain(own);
+    expect(className).not.toMatch(/-primary/);
+  });
+
   it("keeps its fills for the pointer and the press while it can be used", () => {
     render(
       <>
