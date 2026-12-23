@@ -11,8 +11,8 @@ import {
 } from "./lib.ts";
 
 const tokens = parseTokens(
-  ":root{--background:oklch(1 0 0);--glow-1:oklch(0.6 0.2 265);--glow-2:oklch(0.7 0.2 30);--glow-3:oklch(0.9 0.2 95);--success:oklch(0.5 0.1 150);--success-foreground:oklch(1 0 0);--destructive:oklch(0.53 0.21 27);--destructive-foreground:oklch(0.99 0.004 27);--radius:1rem;}\n" +
-    ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);--destructive:oklch(0.67 0.2 27);--destructive-foreground:oklch(0.15 0.03 27);}",
+  ":root{--background:oklch(1 0 0);--glow-1:oklch(0.6 0.2 265);--glow-2:oklch(0.7 0.2 30);--glow-3:oklch(0.9 0.2 95);--chart-1:oklch(0.5 0.22 265);--chart-2:oklch(0.59 0.17 38);--chart-3:oklch(0.65 0.13 82);--chart-4:oklch(0.6 0.09 195);--chart-5:oklch(0.42 0.14 330);--success:oklch(0.5 0.1 150);--success-foreground:oklch(1 0 0);--destructive:oklch(0.53 0.21 27);--destructive-foreground:oklch(0.99 0.004 27);--radius:1rem;}\n" +
+    ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--chart-1:oklch(0.7 0.16 265);--chart-2:oklch(0.72 0.15 38);--chart-3:oklch(0.87 0.14 90);--chart-4:oklch(0.8 0.1 190);--chart-5:oklch(0.6 0.15 330);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);--destructive:oklch(0.67 0.2 27);--destructive-foreground:oklch(0.15 0.03 27);}",
 );
 
 describe("registry lib", () => {
@@ -110,6 +110,19 @@ describe("registry lib", () => {
     expect(
       cssVarsFor('<button className="bg-primary text-primary-foreground" />', tokens),
     ).toBeUndefined();
+  });
+
+  it("brings all five chart tokens with a source that reads one", () => {
+    const vars = cssVarsFor('style={{ color: "var(--chart-3, oklch(0.65 0.13 82))" }}', tokens);
+    const names = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
+    expect(Object.keys(vars?.light ?? {})).toEqual(names);
+    expect(Object.keys(vars?.dark ?? {})).toEqual(names);
+    expect(vars?.light["chart-1"]).toBe("oklch(0.5 0.22 265)");
+    expect(vars?.dark["chart-5"]).toBe("oklch(0.6 0.15 330)");
+  });
+
+  it("brings no chart tokens for another chart custom property", () => {
+    expect(cssVarsFor("--chart-color: red", tokens)).toBeUndefined();
   });
 
   it("adds a status colour and its foreground when used as a Tailwind colour", () => {

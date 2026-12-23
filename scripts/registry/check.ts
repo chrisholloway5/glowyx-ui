@@ -162,6 +162,8 @@ try {
   expectFile(app, "src/ui/card.tsx", (text) =>
     text.includes('from "@/hooks/use-part"') ? undefined : 'does not import "@/hooks/use-part"',
   );
+  // This holds only because shadcn 4.24.1 keeps "use client"; under `rsc: false`. If it fails,
+  // the CLI dropped the directive, and copied hooks would break in server components.
   expectFile(app, "src/hooks/use-part.ts", (text) =>
     startsWithUseClient(text) ? undefined : 'must start with "use client"',
   );
@@ -187,11 +189,16 @@ try {
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
   );
+  expectFile(app, "src/lib/chart-utils.ts", (text) =>
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
+  );
   // Alert alone must bring its status colours: without them `bg-success` draws nothing. The items
   // must also bring --destructive-foreground, which shadcn's own theme lacks: without it
-  // `text-destructive-foreground` draws nothing.
+  // `text-destructive-foreground` draws nothing. chart-utils must bring the chart colours,
+  // because the charts read them through var(--chart-<n>).
   expectFile(app, "src/index.css", (text) => {
-    for (const name of ["success", "warning", "info", "destructive-foreground"]) {
+    const names = ["success", "warning", "info", "destructive-foreground"];
+    for (const name of [...names, "chart-1", "chart-2", "chart-3", "chart-4", "chart-5"]) {
       const declared = (block: RegExp) => new RegExp(`${block.source}[^}]*--${name}:`).test(text);
       if (!declared(/:root\s*\{/) || !declared(/\.dark\s*\{/)) return `lacks --${name}`;
       if (!new RegExp(`@theme inline\\s*\\{[^}]*--color-${name}:\\s*var\\(--${name}\\)`).test(text))

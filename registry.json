@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Glowyx theme",
-      "description": "The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info and glow tokens.",
+      "description": "The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens.",
       "files": []
     },
     {
@@ -590,6 +590,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-utils",
+      "type": "registry:lib",
+      "title": "Chart utils",
+      "description": "Scales, ticks, paths, shares and number formats the charts share, as plain functions.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-utils.ts",
           "type": "registry:lib"
         }
       ]

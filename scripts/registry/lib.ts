@@ -134,6 +134,9 @@ export function cssVarsFor(
 ): { light: TokenMap; dark: TokenMap } | undefined {
   const names = new Set<string>();
   if (/(?:--)?glow-\d/.test(source)) for (const n of ["glow-1", "glow-2", "glow-3"]) names.add(n);
+  if (/--chart-[1-5]\b/.test(source)) {
+    for (const n of [1, 2, 3, 4, 5]) names.add(`chart-${n}`);
+  }
   for (const [, status] of source.matchAll(STATUS_USE)) {
     if (status) {
       names.add(status);
