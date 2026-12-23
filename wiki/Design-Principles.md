@@ -17,7 +17,7 @@ Effects also pause when they're off-screen or the tab is hidden, and the real te
 Every component accepts `className`, which always wins over our styles. Theme values are CSS variables. If you prefer, copy the source and change anything.
 
 ## 4. Drop-in for shadcn users
-Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…), and multi-part components use shadcn-style part names (`DialogTrigger`, `DialogContent`). Copied components pick up your existing theme without changes.
+Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…), and multi-part components use shadcn-style part names (`DialogTrigger`, `DialogContent`). Where the same name would mean something else, ours differs: a Select's own label is `SelectFieldLabel`. Copied components pick up your existing theme without changes.
 
 ## 5. Light to install
 - Importing one component doesn't bundle the rest. (Next.js with webpack needs [one setting](FAQ#does-it-work-with-nextjs) for that.)
@@ -25,7 +25,7 @@ Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…),
 - The runtime dependencies are Base UI, `class-variance-authority`, `cn` and `lucide-react`.
 
 ## 6. Works with server rendering
-Components never touch `window` or `document` when a module loads. Interactive components carry `"use client"`, so a Next.js App Router page can import them directly.
+Components never touch `window` or `document` when a module loads. Interactive components carry `"use client"`, so a Next.js App Router page can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
 
 ## 7. Original work
 Everything is written fresh. We take inspiration from the wider ecosystem, but we don't copy anyone's code or signature designs.

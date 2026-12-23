@@ -19,7 +19,7 @@ Glowyx UI has a design of its own, styled with CSS variables and Tailwind CSS cl
 Only to copy the source. The npm package comes with a prebuilt stylesheet, `glowyx-ui/styles.css`, for apps without it.
 
 ### Does it work with Next.js?
-Yes, including the App Router. Interactive components carry `"use client"`, and nothing touches the browser when a module loads. The docs site itself is built with Next.js.
+Yes, including the App Router. Interactive components carry `"use client"`, and the ones that are only markup, such as Card and Badge, render on the server. Nothing touches the browser when a module loads. The docs site itself is built with Next.js.
 
 If you build with webpack instead of Turbopack, add the package to `experimental.optimizePackageImports` in your Next.js config. Without it, a server component that imports one component sends all of them to the browser.
 

@@ -4,9 +4,9 @@ What each release holds, and what comes next. There are no fixed dates. The [cha
 
 ## 0.1.0: the first release
 
-45 components, on npm and as source you copy with the shadcn CLI:
+46 components, on npm and as source you copy with the shadcn CLI:
 
-- **39 core components:** forms and inputs, data display, overlays and feedback, navigation and layout. The [Component Catalogue](Component-Catalogue) lists them all.
+- **40 core components:** forms and inputs, data display, overlays and feedback, navigation and layout. The [Component Catalogue](Component-Catalogue) lists them all.
 - **4 charts:** Line Chart, Bar Chart, Donut Chart and Sparkline.
 - **2 animated effects:** Aurora and Gradient Text.
 

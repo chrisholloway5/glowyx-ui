@@ -35,7 +35,7 @@ The owner's requirements, as stated: it is for other users, and it is free. Ever
 
 ## 2. Goals
 
-1. About **39 core components** (list in §6), accessible and themeable, with light and dark mode.
+1. About **40 core components** (list in §6), accessible and themeable, with light and dark mode.
 2. About **21 effect components** (list in §6).
 3. **Both install routes** for every component, from one source of truth.
 4. A **docs site** with these features:
@@ -87,8 +87,8 @@ These would make v1 a failure even if it technically works:
 
 ## 6. Component list (v1)
 
-### Core — forms and inputs (14)
-Button (incl. icon-only size and loading state), Input, Textarea, Label, Field (label + description + error message wrapper), Checkbox, Radio Group, Switch, Slider, Select, Combobox (searchable select / autocomplete), Toggle, Toggle Group, Number Field.
+### Core — forms and inputs (15)
+Button (incl. icon-only size and loading state), Input, Textarea, Label, Field (label + description + error message wrapper), Form (validation on submit, errors from a server), Checkbox, Radio Group, Switch, Slider, Select, Combobox (searchable select / autocomplete), Toggle, Toggle Group, Number Field.
 
 ### Core — data display (9)
 Avatar (+ group), Badge, Card, Table (styled, semantic, sortable-header helper; no virtualisation), Kbd, Separator, Skeleton, Progress, Spinner.

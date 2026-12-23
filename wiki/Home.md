@@ -1,6 +1,6 @@
 # Welcome to the Glowyx UI wiki
 
-**Glowyx UI** is a free, open-source library of 45 components for React:
+**Glowyx UI** is a free, open-source library of 46 components for React:
 
 - **Everyday components:** buttons, form controls, dialogs, menus, tabs, tables. They're accessible, themeable and have light and dark mode built in.
 - **Charts:** line, bar and donut charts, and sparklines.

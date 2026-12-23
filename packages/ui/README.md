@@ -1,6 +1,6 @@
 # glowyx-ui
 
-45 components for React: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com) and have light and dark mode. Free under the MIT licence.
+46 components for React: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com) and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -57,7 +57,7 @@ export default function App() {
 }
 ```
 
-`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, in the entry file or root layout.
+`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, in the entry file or root layout. Its classes reach the components only, so the layout classes in the docs' examples, such as `flex` and `gap-4`, are yours to write if you don't use Tailwind.
 
 **With Tailwind CSS v4**, leave that import out and start your stylesheet with these two lines instead:
 

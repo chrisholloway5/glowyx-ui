@@ -22,7 +22,7 @@
 
 </div>
 
-Glowyx UI is a free React library of 45 components: buttons, form controls, dialogs, menus, tables, charts and animated effects. shadcn/ui is source code you copy, and MUI is a package you install. Every Glowyx UI component comes both ways, from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of 46 components: buttons, form controls, dialogs, menus, tables, charts and animated effects. shadcn/ui is source code you copy, and MUI is a package you install. Every Glowyx UI component comes both ways, from the same files, and the package works with or without Tailwind CSS.
 
 <!-- A picture of the components goes here. -->
 
@@ -30,7 +30,7 @@ Glowyx UI is a free React library of 45 components: buttons, form controls, dial
 
 | Group | Components |
 |---|---|
-| Forms and inputs (14) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/), [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/), [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/), [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/), [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) |
+| Forms and inputs (15) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/), [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/), [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/), [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/), [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) |
 | Data display (9) | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/), [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/), [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/), [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/), [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/), [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/), [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/), [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/), [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) |
 | Overlays and feedback (10) | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/), [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/), [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/), [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/), [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/), [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/), [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/), [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/), [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/), [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) |
 | Navigation and layout (6) | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/), [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/), [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/), [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/), [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/), [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) |
@@ -108,10 +108,10 @@ export default function App() {
 This route needs Tailwind CSS v4 and the `components.json` that `npx shadcn@latest init` writes. `init` can also start a new app that has both.
 
 ```bash
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
+npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
 ```
 
-The CLI copies Dialog, the Button it uses and their helper files into your project, and installs the packages they need. From then on the files are yours. If your project already has a `button.tsx` (`init` writes shadcn/ui's), the CLI asks before it replaces it. Dialog works with either.
+The CLI copies Button, Dialog and their helper files into your project, and installs the packages they need. From then on the files are yours. If your project already has a `button.tsx` (`init` writes shadcn/ui's), the CLI asks before it replaces it. Dialog works with either.
 
 To run the example above on the copied files, change its imports to these:
 
@@ -141,7 +141,7 @@ Add the class `dark` to `<html>`, and every component switches to its dark colou
 - **Accessibility is tested.** [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode. WCAG 2.2 AA is what we test for.
 - **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
 - **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
-- **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly.
+- **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
 - **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports` for the same result.
 
 ## What comes next

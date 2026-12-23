@@ -21,17 +21,24 @@ const pages = [
 const site = "https://chrisholloway5.github.io/glowyx-ui";
 const github = "https://github.com/chrisholloway5/glowyx-ui";
 
-// The pages of these charts land with the rest of 0.1.0. Once they are here this list is empty and can go.
+const registry = (JSON.parse(read("registry.json")) as { items: { name: string; type: string }[] })
+  .items;
+
+// What the front pages name already and the rest of 0.1.0 brings. Delete this list, and the two
+// places that read it, once everything on it is here.
 const landing = [
+  { title: "Form", slug: "form", category: "forms" },
   { title: "Bar Chart", slug: "bar-chart", category: "charts" },
   { title: "Donut Chart", slug: "donut-chart", category: "charts" },
   { title: "Sparkline", slug: "sparkline", category: "charts" },
-].filter(({ slug }) => !componentDocs.some((doc) => doc.slug === slug));
+  { title: "Analytics dashboard", slug: "analytics-dashboard", category: "blocks" },
+].filter(({ slug }) => !registry.some(({ name }) => name === slug));
 
 const components: { title: string; slug: string; category: string }[] = [
   ...componentDocs,
-  ...landing,
+  ...landing.filter(({ category }) => category !== "blocks"),
 ];
+const items = new Set([...registry.map(({ name }) => name), ...landing.map(({ slug }) => slug)]);
 const effects = components.filter(({ category }) => category.endsWith("-effects"));
 const charts = components.filter(({ category }) => category === "charts");
 const core = components.length - effects.length - charts.length;
@@ -134,6 +141,24 @@ describe("the front pages", () => {
       return own.section !== undefined && !sections(read(own.file)).includes(own.section);
     });
     expect(broken).toEqual([]);
+  });
+
+  it.each(pages)("%s names registry items that exist", (page) => {
+    const named = [...read(page).matchAll(/\/r\/([\w-]+)\.json|\/docs\/blocks\/([\w-]+)\//g)].map(
+      ([, item, block]) => item ?? block ?? "",
+    );
+    expect(named.filter((name) => name !== "registry" && !items.has(name))).toEqual([]);
+  });
+
+  it("README.md copies every component that the example on the copied files imports", () => {
+    const text = read("README.md");
+    const command = text.match(/^npx shadcn@latest add .+$/m)?.[0] ?? "";
+    const copied = [...command.matchAll(/\/r\/([\w-]+)\.json/g)].map(([, name]) => name);
+    const imported = [...text.matchAll(/from "@\/components\/ui\/([\w-]+)"/g)].map(
+      ([, name]) => name,
+    );
+    expect(imported.length).toBeGreaterThan(0);
+    expect(copied.sort()).toEqual(imported.sort());
   });
 
   it("the package README has absolute links only: npm shows it outside the repo", () => {
