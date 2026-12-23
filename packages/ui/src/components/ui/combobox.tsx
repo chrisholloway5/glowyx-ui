@@ -168,10 +168,7 @@ export const ComboboxEmpty = forwardRef<HTMLDivElement, BaseCombobox.Empty.Props
       <BaseCombobox.Empty
         ref={ref}
         data-slot="combobox-empty"
-        className={mergeClassName(
-          "px-2 py-1.5 text-muted-foreground text-sm empty:hidden",
-          className,
-        )}
+        className={mergeClassName("px-2 py-1.5 text-muted-foreground text-sm empty:p-0", className)}
         {...props}
       />
     );

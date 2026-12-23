@@ -139,6 +139,17 @@ test("the Combobox example filters as you type and closes with Escape", async ({
   await expect(page.getByRole("listbox")).toBeHidden();
 });
 
+test("the Combobox's empty message stays rendered while options show", async ({ page }) => {
+  await page.goto("/docs/components/combobox/");
+  await page.getByRole("combobox", { name: "Fruit" }).first().focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("listbox")).toBeVisible();
+  const empty = page.locator("[data-slot=combobox-empty]").first();
+  await expect(empty).toBeAttached();
+  expect(await empty.evaluate((el) => getComputedStyle(el).display)).not.toBe("none");
+  expect(await empty.evaluate((el) => getComputedStyle(el).paddingTop)).toBe("0px");
+});
+
 test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
   page,
 }) => {
