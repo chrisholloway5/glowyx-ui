@@ -32,23 +32,33 @@ export interface Release {
   tag: string | undefined;
   version: string;
   changelog: string;
+  /** The changesets still in .changeset/, which no changelog has yet. */
+  notes: string[];
   onMain: boolean;
 }
 
-export function releaseProblems({ tag, version, changelog, onMain }: Release): string[] {
+export function releaseProblems({ tag, version, changelog, notes, onMain }: Release): string[] {
   const problems: string[] = [];
   if (!/^\d+\.\d+\.\d+$/.test(version)) {
     problems.push(`${version} isn't a plain version such as 0.1.0, and only those are released.`);
   }
   if (tag !== undefined && tag !== `v${version}`) {
-    problems.push(
-      `The tag is ${tag}, but packages/ui/package.json says ${version}, so the tag should be v${version}. Was the release pull request merged?`,
-    );
-  }
-  if (!changelogEntry(changelog, version)) {
-    problems.push(
-      `packages/ui/CHANGELOG.md says nothing about ${version}. Run "npm run release:version" in a release pull request.`,
-    );
+    // The rest is about the version, so it would only mislead when that is the wrong one.
+    const fix = /^v\d+\.\d+\.\d+$/.test(tag)
+      ? `If you meant ${tag.slice(1)}, merge its release pull request first. If you meant ${version}, the tag is v${version}.`
+      : `The tag should be v${version}.`;
+    problems.push(`The tag is ${tag}, but packages/ui/package.json says ${version}. ${fix}`);
+  } else {
+    if (!changelogEntry(changelog, version)) {
+      problems.push(
+        `packages/ui/CHANGELOG.md says nothing about ${version}. Run "npm run release:version" in a release pull request.`,
+      );
+    }
+    if (notes.length > 0) {
+      problems.push(
+        `These notes in .changeset/ aren't in the changelog: ${notes.join(", ")}. If they were merged after the release pull request, tag that pull request's merge commit instead.`,
+      );
+    }
   }
   if (!onMain) {
     problems.push("The tagged commit isn't on main. Tag a commit that has been merged.");

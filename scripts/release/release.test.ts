@@ -40,7 +40,7 @@ describe("changelogEntry", () => {
 });
 
 describe("releaseProblems", () => {
-  const good = { tag: "v0.2.0", version: "0.2.0", changelog, onMain: true };
+  const good = { tag: "v0.2.0", version: "0.2.0", changelog, notes: [], onMain: true };
 
   it("finds nothing wrong when the tag, the version, the changelog and main agree", () => {
     expect(releaseProblems(good)).toEqual([]);
@@ -59,6 +59,17 @@ describe("releaseProblems", () => {
   it("refuses a version the changelog does not describe", () => {
     const [problem] = releaseProblems({ ...good, tag: "v0.3.0", version: "0.3.0" });
     expect(problem).toContain("packages/ui/CHANGELOG.md says nothing about 0.3.0");
+  });
+
+  it("gives both ways out when main has another version, the likelier first", () => {
+    const problems = releaseProblems({ ...good, tag: "v0.3.0", version: "0.0.0", notes: ["a.md"] });
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/If you meant 0\.3\.0, merge its .+ If you meant 0\.0\.0, the tag/);
+  });
+
+  it("refuses to leave notes out of the changelog", () => {
+    const [problem] = releaseProblems({ ...good, notes: ["new-thing.md", "other.md"] });
+    expect(problem).toContain("new-thing.md, other.md");
   });
 
   it("refuses a commit that is not on main", () => {
