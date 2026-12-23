@@ -4,6 +4,8 @@ import type {
   AlertDialogProps,
   AlertOwnProps,
   AuroraOwnProps,
+  BreadcrumbsEllipsisOwnProps,
+  BreadcrumbsOwnProps,
   ButtonOwnProps,
   CardPartProps,
   CheckboxGroupProps,
@@ -528,6 +530,30 @@ const collapsibleContentProps = {
     default: "false",
     description:
       "Keeps closed content in the page, hidden until found, so find in page reaches its text. Leave it off when the content holds form fields, which a hidden field would still submit.",
+  },
+};
+
+const breadcrumbsOwnProps: PropDocs<BreadcrumbsOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Breadcrumbs"',
+    description: "Accessible name of the navigation landmark.",
+  },
+};
+
+const breadcrumbsSeparatorProps = {
+  children: {
+    type: "ReactNode",
+    default: "a chevron",
+    description: "The mark between two items.",
+  },
+};
+
+const breadcrumbsEllipsisOwnProps: PropDocs<BreadcrumbsEllipsisOwnProps> = {
+  label: {
+    type: "string",
+    default: '"More pages"',
+    description: "Accessible name of the pages it stands for.",
   },
 };
 
@@ -2069,6 +2095,33 @@ export const componentDocs: ComponentDoc[] = [
       "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens.",
     motion:
       "The content opens and closes over 150 ms; with reduced motion it appears and goes at once.",
+  },
+  {
+    slug: "breadcrumbs",
+    title: "Breadcrumbs",
+    description: "The trail of pages that leads to the current one.",
+    category: "navigation",
+    registryName: "breadcrumbs",
+    imports: [
+      "Breadcrumbs",
+      "BreadcrumbsItem",
+      "BreadcrumbsLink",
+      "BreadcrumbsList",
+      "BreadcrumbsPage",
+      "BreadcrumbsSeparator",
+    ],
+    usage:
+      'export function Trail() {\n  return (\n    <Breadcrumbs>\n      <BreadcrumbsList>\n        <BreadcrumbsItem>\n          <BreadcrumbsLink href="/">Home</BreadcrumbsLink>\n        </BreadcrumbsItem>\n        <BreadcrumbsSeparator />\n        <BreadcrumbsItem>\n          <BreadcrumbsLink href="/components/">Components</BreadcrumbsLink>\n        </BreadcrumbsItem>\n        <BreadcrumbsSeparator />\n        <BreadcrumbsItem>\n          <BreadcrumbsPage>Breadcrumbs</BreadcrumbsPage>\n        </BreadcrumbsItem>\n      </BreadcrumbsList>\n    </Breadcrumbs>\n  );\n}',
+    examples: ["breadcrumbs-basic", "breadcrumbs-collapsed"],
+    props: [
+      { component: "Breadcrumbs", rows: breadcrumbsOwnProps, inherits: partsNote },
+      { component: "BreadcrumbsSeparator", rows: breadcrumbsSeparatorProps },
+      { component: "BreadcrumbsEllipsis", rows: breadcrumbsEllipsisOwnProps },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves between the links in the trail." }],
+    accessibility:
+      'Breadcrumbs is a navigation landmark named "Breadcrumbs" (set label to rename it) holding an ordered list. BreadcrumbsPage marks the current page with aria-current. Separators are hidden from screen readers, and their chevrons point the other way in right-to-left pages.',
+    motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
     slug: "gradient-text",

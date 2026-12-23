@@ -118,6 +118,12 @@ test("the Collapsible example shows its content when opened", async ({ page }) =
   await expect(page.getByRole("listitem").filter({ hasText: /^Pen set$/ })).toBeVisible();
 });
 
+test("the Breadcrumbs example opens its collapsed pages in a menu", async ({ page }) => {
+  await page.goto("/docs/components/breadcrumbs/");
+  await page.getByRole("button", { name: "More pages" }).first().click();
+  await expect(page.getByRole("menuitem", { name: "Getting started" })).toBeVisible();
+});
+
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/button/");

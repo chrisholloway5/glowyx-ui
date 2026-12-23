@@ -5,6 +5,8 @@ import AlertBasic from "./alert-basic";
 import AlertDialogBasic from "./alert-dialog-basic";
 import AlertStatus from "./alert-status";
 import AuroraHero from "./aurora-hero";
+import BreadcrumbsBasic from "./breadcrumbs-basic";
+import BreadcrumbsCollapsed from "./breadcrumbs-collapsed";
 import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
@@ -65,6 +67,8 @@ export const examples: Record<string, ComponentType> = {
   "alert-dialog-basic": AlertDialogBasic,
   "alert-status": AlertStatus,
   "aurora-hero": AuroraHero,
+  "breadcrumbs-basic": BreadcrumbsBasic,
+  "breadcrumbs-collapsed": BreadcrumbsCollapsed,
   "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,

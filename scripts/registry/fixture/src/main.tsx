@@ -17,6 +17,14 @@ import {
   AlertDialogTrigger,
 } from "@/ui/alert-dialog";
 import { Aurora } from "@/ui/aurora";
+import {
+  Breadcrumbs,
+  BreadcrumbsItem,
+  BreadcrumbsLink,
+  BreadcrumbsList,
+  BreadcrumbsPage,
+  BreadcrumbsSeparator,
+} from "@/ui/breadcrumbs";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
@@ -265,6 +273,17 @@ function App() {
             </CollapsibleTrigger>
             <CollapsibleContent>Notebook, pen set and desk lamp.</CollapsibleContent>
           </Collapsible>
+          <Breadcrumbs>
+            <BreadcrumbsList>
+              <BreadcrumbsItem>
+                <BreadcrumbsLink href="/">Home</BreadcrumbsLink>
+              </BreadcrumbsItem>
+              <BreadcrumbsSeparator />
+              <BreadcrumbsItem>
+                <BreadcrumbsPage>Settings</BreadcrumbsPage>
+              </BreadcrumbsItem>
+            </BreadcrumbsList>
+          </Breadcrumbs>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>
