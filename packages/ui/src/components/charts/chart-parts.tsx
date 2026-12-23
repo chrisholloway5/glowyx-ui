@@ -404,6 +404,13 @@ function DrawnChart({
       .join(", ");
 
   const tipX = cursor.active === null ? 0 : x(cursor.active);
+  const tipSide = tipX < 50 ? "right" : "left";
+  // Half a band, and half of the group of bars in it, which are 3rem wide at most. A line has neither.
+  const halfBand = mode === "band" ? `${50 / count}cqi` : "0px";
+  const halfBars =
+    mode === "band"
+      ? `min(${40 / count}cqi, ${series.length * 1.5}rem + ${series.length - 1}px)`
+      : "0px";
 
   return (
     <>
@@ -452,17 +459,22 @@ function DrawnChart({
           <div
             aria-hidden="true"
             data-slot={`${chart}-tooltip`}
-            data-side={tipX < 50 ? "right" : "left"}
+            data-side={tipSide}
             className={cn(
               "pointer-events-none absolute top-0 left-(--chart-px) z-10 w-max max-w-[min(16rem,100%)] -translate-x-(--chart-x) rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
               popupClasses.shadow,
-              "@md/plot:translate-x-0 @md/plot:data-[side=right]:left-[calc(var(--chart-px)+0.75rem)] @md/plot:data-[side=right]:max-w-[min(16rem,calc(100%-var(--chart-px)-1.5rem))]",
-              "@md/plot:data-[side=left]:right-[calc(100%-var(--chart-px)+0.75rem)] @md/plot:data-[side=left]:left-auto @md/plot:data-[side=left]:max-w-[min(16rem,calc(var(--chart-px)-1.5rem))]",
+              "@md/plot:max-w-[min(16rem,calc(100cqi-var(--chart-near)-0.75rem))]",
+              "@md/plot:data-[side=right]:left-(--chart-near) @md/plot:data-[side=right]:translate-x-(--chart-clear)",
+              "@md/plot:data-[side=left]:right-(--chart-near) @md/plot:data-[side=left]:left-auto @md/plot:data-[side=left]:translate-x-[calc(-1*var(--chart-clear))]",
             )}
             style={
               {
                 "--chart-px": `${tipX}%`,
                 "--chart-x": `${tipX}%`,
+                // Beside the bars, from the plot's edge on the other side. `cqi` is of the plot's width.
+                "--chart-near": `calc(${tipSide === "right" ? tipX : 100 - tipX}cqi + ${halfBars} + 0.75rem)`,
+                // And on to the edge of their band, as far as the tooltip, whose own width is 100%, has room.
+                "--chart-clear": `max(0px, min(${halfBand} - ${halfBars}, 100cqi - var(--chart-near) - 100%))`,
               } as CSSProperties
             }
           >
