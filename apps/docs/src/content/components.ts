@@ -247,7 +247,8 @@ const switchProps = {
   },
   name: {
     type: "string",
-    description: "The name the value is submitted under in a form. On submits as on.",
+    description:
+      "The name the value is submitted under in a form. A checked switch submits the value on.",
   },
   disabled: {
     type: "boolean",
