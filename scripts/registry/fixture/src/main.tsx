@@ -18,6 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/ui/alert-dialog";
 import { Aurora } from "@/ui/aurora";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/ui/avatar";
 import { Badge } from "@/ui/badge";
 import {
   Breadcrumbs,
@@ -195,6 +196,12 @@ function App() {
             <AlertTitle>Saved</AlertTitle>
             <AlertDescription>Your changes are live.</AlertDescription>
           </Alert>
+          <AvatarGroup>
+            <Avatar>
+              <AvatarImage alt="Ada Lovelace" />
+              <AvatarFallback>AL</AvatarFallback>
+            </Avatar>
+          </AvatarGroup>
           <Badge variant="success">Paid</Badge>
           <Kbd>Ctrl</Kbd>
           <Separator />

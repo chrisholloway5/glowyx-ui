@@ -4,6 +4,10 @@ import type {
   AlertDialogProps,
   AlertOwnProps,
   AuroraOwnProps,
+  AvatarFallbackProps,
+  AvatarGroupProps,
+  AvatarImageProps,
+  AvatarProps,
   BadgeOwnProps,
   BreadcrumbsEllipsisOwnProps,
   BreadcrumbsOwnProps,
@@ -830,6 +834,39 @@ const cardProps = {
   render: renderRow,
   className: classNameRow,
 } satisfies Partial<PropDocs<CardPartProps>>;
+
+const avatarProps = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "The avatar's size: 32, 40 or 48 px.",
+  },
+} satisfies Partial<PropDocs<AvatarProps>>;
+
+const avatarImageProps = {
+  src: {
+    type: "string",
+    description: "The picture's address. The picture is drawn only once it has loaded.",
+  },
+  alt: {
+    type: "string",
+    description: "The person's name, or an empty string when the name is next to the avatar.",
+  },
+} satisfies Partial<PropDocs<AvatarImageProps>>;
+
+const avatarFallbackProps = {
+  delay: {
+    type: "number",
+    default: "0",
+    description:
+      "How long to wait before showing the fallback, in milliseconds. A delay stops the initials flashing before a picture that loads fast.",
+  },
+} satisfies Partial<PropDocs<AvatarFallbackProps>>;
+
+const avatarGroupProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<AvatarGroupProps>>;
 
 const badgeProps: PropDocs<BadgeOwnProps> = {
   variant: {
@@ -1708,6 +1745,26 @@ export const componentDocs: ComponentDoc[] = [
       "Label it with FieldLabel, or with a Label whose htmlFor matches the id you pass. Tab skips the minus and plus buttons; the arrow keys do the same job. Pass locale when the page renders on the server, so the server and the browser format the number the same way.",
     motion:
       "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "avatar",
+    title: "Avatar",
+    description:
+      "A person's picture, with their initials when there is no picture, alone or in a group.",
+    category: "data-display",
+    registryName: "avatar",
+    imports: ["Avatar", "AvatarFallback", "AvatarImage"],
+    usage:
+      "export function UserAvatar({ user }: { user: { name: string; initials: string; picture?: string } }) {\n  return (\n    <Avatar>\n      <AvatarImage src={user.picture} alt={user.name} />\n      <AvatarFallback>{user.initials}</AvatarFallback>\n    </Avatar>\n  );\n}",
+    examples: ["avatar-basic", "avatar-group"],
+    props: [
+      { component: "Avatar", rows: avatarProps, inherits: everyPropOf("avatar", "Base UI Avatar") },
+      { component: "AvatarImage", rows: avatarImageProps },
+      { component: "AvatarFallback", rows: avatarFallbackProps },
+      { component: "AvatarGroup", rows: avatarGroupProps, inherits: renderNote("div") },
+    ],
+    accessibility:
+      "Give AvatarImage an alt with the person's name. Until the picture loads, or if it fails, the fallback's initials show instead. When the name is written next to the avatar, pass alt=\"\" and aria-hidden on Avatar so the name isn't read twice.",
   },
   {
     slug: "badge",
