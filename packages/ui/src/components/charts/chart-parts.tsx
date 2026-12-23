@@ -446,7 +446,9 @@ function DrawnChart({
           </div>
         )}
       </div>
+      {/* New labels get an axis of their own: the old labels' observer can still be called, and must not see them. */}
       <div
+        key={labelsKey}
         ref={axisRef}
         aria-hidden="true"
         data-slot={`${chart}-x-axis`}

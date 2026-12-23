@@ -533,14 +533,16 @@ describe("CartesianChart", () => {
       vi.stubGlobal("ResizeObserver", Recording);
       vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(40);
       const axisWidth = { current: 1000 };
-      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(
-        () => axisWidth.current,
-      );
-      const fire = () =>
-        act(() => {
-          for (const callback of callbacks) callback([], {} as ResizeObserver);
-        });
-      return { axisWidth, fire };
+      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        // As in a browser, an element taken out of the page has no width.
+        return this.isConnected ? axisWidth.current : 0;
+      });
+      const notify = () => {
+        for (const callback of callbacks) callback([], {} as ResizeObserver);
+      };
+      return { axisWidth, notify, fire: () => act(notify) };
     }
     const day = (...numbers: number[]) => numbers.map((n) => `Day ${n}`);
 
@@ -629,6 +631,30 @@ describe("CartesianChart", () => {
       commits.length = 0;
       rerender(page({ ...thirty, mode: "band" }));
       expect(commits[0]).toEqual({ measured: false, labels: day(5, 10, 15, 20, 25, 30) });
+    });
+
+    it("never takes other labels' stride for its own", () => {
+      const { axisWidth, notify, fire } = observe();
+      let onCommit = () => {};
+      const page = (props: Partial<CartesianChartProps>) => (
+        <>
+          <Harness {...props} />
+          <Commits onCommit={() => onCommit()} />
+        </>
+      );
+      const { rerender } = render(page(eleven));
+      fire();
+      const all = day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+      expect(shownLabels()).toEqual(all);
+      // A browser can still call the old labels' observer once the new ones are in, before the effect replaces it.
+      onCommit = () => {
+        axisWidth.current = 200;
+        notify();
+      };
+      rerender(page(thirty));
+      onCommit = () => {};
+      rerender(page(eleven));
+      expect(shownLabels()).toEqual(all);
     });
 
     it("draws nothing again when a resize leaves the stride as it was", () => {
