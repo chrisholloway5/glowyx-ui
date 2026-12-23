@@ -2,7 +2,7 @@
   "name": "glowyx-ui-monorepo",
   "private": true,
   "type": "module",
-  "description": "Glowyx UI: free, open-source React components and animated effects.",
+  "description": "Glowyx UI: free, open-source React components, charts and animated effects.",
   "license": "MIT",
   "workspaces": [
     "packages/*",
