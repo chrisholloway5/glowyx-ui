@@ -464,6 +464,27 @@ describe("BarChart", () => {
     expect(label?.textContent).toBe(longTitle);
   });
 
+  it("sizes the label and value columns by their longest text, a full-width character as two", () => {
+    const { rerender } = render(<Views />);
+    const [list] = all("bar-chart-list") as [HTMLElement];
+    const columns = () =>
+      ["--chart-label-column", "--chart-value-column"].map((name) =>
+        list.style.getPropertyValue(name),
+      );
+    // "1,840" is five characters, and one more keeps it off the bars.
+    expect(columns()).toEqual([`clamp(6rem, ${longTitle.length}ch, 12rem)`, "min(6ch, 40%)"]);
+    rerender(
+      <Views
+        data={[
+          { title: "電気ケトル（大）", views: 1840 },
+          { title: "マグ", views: null },
+        ]}
+        noValueLabel="データなし"
+      />,
+    );
+    expect(columns()).toEqual(["clamp(6rem, 16ch, 12rem)", "min(11ch, 40%)"]);
+  });
+
   it("describes a horizontal chart", () => {
     const { rerender } = render(<Views />);
     const figure = screen.getByRole("figure", { name: "Top pages" });

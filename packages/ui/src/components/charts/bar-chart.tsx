@@ -215,7 +215,13 @@ function BarMarks({
   );
 }
 
-const longest = (texts: readonly string[]) => Math.max(...texts.map((text) => text.length));
+/** Chinese, Japanese and Korean characters, and full-width punctuation: each is about as wide as two digits. */
+const fullWidth =
+  /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
+
+/** The width of the longest text in `ch`, which is a digit's width. */
+const longest = (texts: readonly string[]) =>
+  Math.max(...texts.map((text) => text.length + (text.match(fullWidth)?.length ?? 0)));
 
 /** Horizontal: a list, in which every label and value is text. */
 function BarRows({
