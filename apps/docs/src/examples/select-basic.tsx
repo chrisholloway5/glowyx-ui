@@ -3,8 +3,8 @@ import {
   FieldDescription,
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "glowyx-ui";
@@ -19,7 +19,7 @@ export default function SelectBasic() {
   return (
     <Field className="w-full max-w-sm">
       <Select items={fruits}>
-        <SelectLabel>Fruit</SelectLabel>
+        <SelectFieldLabel>Fruit</SelectFieldLabel>
         <SelectTrigger>
           <SelectValue placeholder="Pick a fruit" />
         </SelectTrigger>

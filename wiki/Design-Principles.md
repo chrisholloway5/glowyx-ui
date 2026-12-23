@@ -19,6 +19,8 @@ Every component accepts `className`, and your classes win over ours. With `glowy
 ## 4. Drop-in for shadcn users
 Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…), and multi-part components use shadcn-style part names (`DialogTrigger`, `DialogContent`). Copied components pick up your existing theme without changes.
 
+In a Select, the label of a group of options is `SelectGroupLabel`, which shadcn/ui calls `SelectLabel`. The label of the whole field is `SelectFieldLabel`.
+
 ## 5. Light to install
 - Importing one component doesn't bundle the rest. (Next.js with webpack needs [one setting](FAQ#does-it-work-with-nextjs) for that.)
 - No 3D, WebGL, chart or animation libraries.

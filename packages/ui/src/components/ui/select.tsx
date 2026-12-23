@@ -33,22 +33,25 @@ const scrollArrowClasses =
 export const Select = BaseSelect.Root;
 export type SelectProps<Value = unknown> = BaseSelect.Root.Props<Value>;
 
-export type SelectLabelProps = BaseSelect.Label.Props;
+export type SelectFieldLabelProps = BaseSelect.Label.Props;
 
-export const SelectLabel = forwardRef<HTMLDivElement, SelectLabelProps>(function SelectLabel(
-  { className, ...props },
-  ref,
-) {
-  return (
-    // biome-ignore lint/a11y/noLabelWithoutControl: Base UI's Select.Label names the trigger through the Select root's context
-    <BaseSelect.Label
-      ref={ref}
-      data-slot="select-label"
-      className={mergeClassName(labelClasses, className)}
-      {...props}
-    />
-  );
-});
+/**
+ * Names the field: the trigger is read with this text. The label of a group of options is
+ * SelectGroupLabel, which shadcn/ui calls SelectLabel.
+ */
+export const SelectFieldLabel = forwardRef<HTMLDivElement, SelectFieldLabelProps>(
+  function SelectFieldLabel({ className, ...props }, ref) {
+    return (
+      // biome-ignore lint/a11y/noLabelWithoutControl: Base UI's Select.Label names the trigger through the Select root's context
+      <BaseSelect.Label
+        ref={ref}
+        data-slot="select-field-label"
+        className={mergeClassName(labelClasses, className)}
+        {...props}
+      />
+    );
+  },
+);
 
 export type SelectTriggerProps = BaseSelect.Trigger.Props;
 

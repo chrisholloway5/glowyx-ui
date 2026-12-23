@@ -104,8 +104,8 @@ import { ScrollArea } from "@/ui/scroll-area";
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/ui/select";
@@ -194,7 +194,7 @@ function App() {
             <SliderValue />
           </Slider>
           <Select items={[{ value: "apple", label: "Apple" }]}>
-            <SelectLabel>Fruit</SelectLabel>
+            <SelectFieldLabel>Fruit</SelectFieldLabel>
             <SelectTrigger>
               <SelectValue placeholder="Pick a fruit" />
             </SelectTrigger>

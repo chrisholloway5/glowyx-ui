@@ -298,7 +298,7 @@ function Popups() {
         <ui.PreviewCardContent>Designer in Lisbon</ui.PreviewCardContent>
       </ui.PreviewCard>
       <ui.Select open defaultValue="apple" items={[{ value: "apple", label: "Apple" }]}>
-        <ui.SelectLabel>Fruit</ui.SelectLabel>
+        <ui.SelectFieldLabel>Fruit</ui.SelectFieldLabel>
         <ui.SelectTrigger>
           <ui.SelectValue />
         </ui.SelectTrigger>

@@ -2136,13 +2136,13 @@ export const componentDocs: ComponentDoc[] = [
     imports: [
       "Select",
       "SelectContent",
+      "SelectFieldLabel",
       "SelectItem",
-      "SelectLabel",
       "SelectTrigger",
       "SelectValue",
     ],
     usage:
-      'const fruits = [\n  { value: "apple", label: "Apple" },\n  { value: "pear", label: "Pear" },\n];\n\nexport function FruitSelect() {\n  return (\n    <Select items={fruits}>\n      <SelectLabel>Fruit</SelectLabel>\n      <SelectTrigger>\n        <SelectValue placeholder="Pick a fruit" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit.value} value={fruit.value}>\n            {fruit.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}',
+      'const fruits = [\n  { value: "apple", label: "Apple" },\n  { value: "pear", label: "Pear" },\n];\n\nexport function FruitSelect() {\n  return (\n    <Select items={fruits}>\n      <SelectFieldLabel>Fruit</SelectFieldLabel>\n      <SelectTrigger>\n        <SelectValue placeholder="Pick a fruit" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit.value} value={fruit.value}>\n            {fruit.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}',
     examples: ["select-basic", "select-groups"],
     props: [
       {
@@ -2161,7 +2161,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Escape", action: "Closes the list." },
     ],
     accessibility:
-      "Name it with SelectLabel, or with aria-label on SelectTrigger. The trigger is read as a combobox with its value.",
+      "Name it with SelectFieldLabel, or with aria-label on SelectTrigger. The trigger is read as a combobox with its value. SelectGroupLabel names a group of options and must sit inside a SelectGroup; shadcn/ui calls that part SelectLabel.",
     motion:
       "The list fades and scales in over 150 ms; with reduced motion it appears at once. With a mouse, the open list lines the chosen option up with the trigger; set alignItemWithTrigger={false} to open it below.",
   },

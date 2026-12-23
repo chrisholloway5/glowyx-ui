@@ -4,15 +4,16 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import * as ui from "../../index.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import { Field, FieldDescription } from "./field.js";
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectLabel,
   type SelectProps,
   SelectSeparator,
   SelectTrigger,
@@ -27,7 +28,7 @@ const fruits = [
 function Demo(props: Partial<SelectProps<string>>) {
   return (
     <Select items={fruits} {...props}>
-      <SelectLabel>Fruit</SelectLabel>
+      <SelectFieldLabel>Fruit</SelectFieldLabel>
       <SelectTrigger>
         <SelectValue placeholder="Pick a fruit" />
       </SelectTrigger>
@@ -76,7 +77,14 @@ describe("Select", () => {
     expect(trigger).toHaveTextContent("Apple");
   });
 
-  it("renders groups and separators", async () => {
+  // In shadcn/ui, SelectLabel is the label of a group. A field's label under that name would rename
+  // the whole field without a word, so markup written for shadcn/ui must fail to compile instead.
+  it("exports nothing as SelectLabel", () => {
+    // @ts-expect-error the field's label is SelectFieldLabel, and a group's is SelectGroupLabel
+    expect(ui.SelectLabel).toBeUndefined();
+  });
+
+  it("names a group by its label, and leaves the field's own name alone", async () => {
     render(
       <Select items={fruits}>
         <SelectTrigger aria-label="Fruit">
@@ -92,8 +100,10 @@ describe("Select", () => {
         </SelectContent>
       </Select>,
     );
-    await userEvent.click(screen.getByRole("combobox", { name: "Fruit" }));
+    const trigger = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.click(trigger);
     expect(await screen.findByRole("group", { name: "Fruits" })).toBeInTheDocument();
+    expect(trigger).toHaveAccessibleName("Fruit");
   });
 
   it("submits its value under its name in a native form", () => {
@@ -189,7 +199,7 @@ describe("Select", () => {
   it("puts data-slot on every part", async () => {
     render(
       <Select items={fruits} defaultValue="apple">
-        <SelectLabel>Fruit</SelectLabel>
+        <SelectFieldLabel>Fruit</SelectFieldLabel>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -206,7 +216,7 @@ describe("Select", () => {
     await userEvent.click(screen.getByRole("combobox", { name: /Fruit/ }));
     await screen.findByRole("listbox");
     for (const slot of [
-      "select-label",
+      "select-field-label",
       "select-trigger",
       "select-value",
       "select-icon",
