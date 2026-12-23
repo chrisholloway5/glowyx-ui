@@ -1,5 +1,5 @@
 /**
- * Installs every registry item into a fresh Vite app through the shadcn CLI, then type-checks
+ * Installs every registry item into a fresh Vite app through the shadcn CLI, then lints, type-checks
  * and builds that app. Beside it, adds some of the items to an app that already has shadcn's own
  * components, which must keep them. Run: `node scripts/registry/check.ts [--keep]`.
  */
@@ -95,6 +95,14 @@ function expectBuiltCss(app: string, selector: string): void {
     .map((name) => readFileSync(join(dir, name), "utf8"))
     .join("\n");
   if (!css.includes(selector)) throw new Error(`the built CSS lacks ${selector}`);
+}
+
+/** The React rules of shadcn's own templates, over every installed file. A warning fails too. */
+async function lintInstalled(app: string): Promise<void> {
+  const eslint = join(here, "../../node_modules/eslint/bin/eslint.js");
+  const config = join(here, "eslint.config.mjs");
+  const options = ["--max-warnings", "0", "--ignore-pattern", "src/main.tsx"];
+  await runBeside(process.execPath, [eslint, "-c", config, ...options, "src"], app);
 }
 
 /** What is added to the app that has shadcn's button, dialog, label and toggle. */
@@ -205,8 +213,8 @@ try {
   const urls = items.map((item) => `${BASE_URL}/r/${item.name}.json`);
   await run("npx", ["shadcn", "add", ...urls, "--yes", "--overwrite"], app);
 
-  // 4b. Every package is there now, so this runs beside the steps that follow. Step 7 has the result.
-  beside = Promise.allSettled([addBesideShadcn(shadcnApp, app)]);
+  // 4b. Every package is there now, so these run beside the steps that follow. Step 7 has the results.
+  beside = Promise.allSettled([lintInstalled(app), addBesideShadcn(shadcnApp, app)]);
 
   // 5. Files land on the user's aliases and bring the tokens they need.
   expectFile(app, "src/ui/dialog.tsx", (text) => {
@@ -426,7 +434,7 @@ try {
   expectBuiltCss(app, ".bg-success");
   expectBuiltCss(app, ".text-destructive-foreground");
 
-  // 7. shadcn's own components keep working beside ours.
+  // 7. The installed files lint clean, and shadcn's own components keep working beside them.
   const problems = (await beside).filter((result) => result.status === "rejected");
   if (problems.length > 0) throw new Error(problems.map(({ reason }) => reason.message).join("\n"));
 
