@@ -5,7 +5,8 @@ import { fixture } from "./support.js";
 // else on the page changes.
 const open = fixture("package");
 
-test.use({ viewport: { width: 1280, height: 800 } });
+// Nothing moves, so that two looks at the same part can be compared.
+test.use({ viewport: { width: 1280, height: 800 }, contextOptions: { reducedMotion: "reduce" } });
 
 /** The app's own classes, as Tailwind 3, Bootstrap or a person might write them. */
 const classes: [name: string, declarations: string][] = [
@@ -97,6 +98,17 @@ for (const order of ["first", "last"] as const) {
     expect(differences(without, withOurs), "beside our components").toEqual([]);
   });
 }
+
+test("an app's own variables don't change our components", async ({ page }) => {
+  await open(page);
+  const before = await computed(page, "parts");
+  expect(before.length).toBeGreaterThan(5_000);
+  await page.addStyleTag({
+    content: `:root{--spacing:8px;--text-sm:20px;--text-sm--line-height:3;--font-weight-medium:900;
+      --default-transition-duration:9s;--animate-spin:none;--animate-pulse:none}`,
+  });
+  expect(differences(before, await computed(page, "parts"))).toEqual([]);
+});
 
 test("Aurora fills its section, behind the text and out of the pointer's way", async ({ page }) => {
   await open(page);

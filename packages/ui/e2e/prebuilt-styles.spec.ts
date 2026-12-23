@@ -350,13 +350,7 @@ for (const [condition, host] of [
       expect(key.borderWidth).toBe("1px");
       expect(key.borderStyle).toBe("solid");
       expect(key.backgroundColor).not.toBe(transparent);
-      // The theme's mono stack, whose first family is the one --font-mono lists first.
-      const mono = styles
-        .match(/--font-mono:\s*([^,;]+)/)?.[1]
-        ?.trim()
-        .replace(/^["']|["']$/g, "");
-      expect(mono, "the stylesheet defines --font-mono").toBeTruthy();
-      expect(key.fontFamily.startsWith(mono ?? "")).toBe(true);
+      expect(key.fontFamily).toMatch(/^ui-monospace, SFMono-Regular, .*monospace$/);
     });
 
     test("a two-word key stays on one line in a narrow box", async ({ page }) => {

@@ -4,6 +4,7 @@
  * check-package.ts checks the packed file.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join, relative, sep } from "node:path";
 import { startsWithUseClient } from "../registry/lib.ts";
 import { unscopedSelectors } from "./scope-css.ts";
@@ -81,6 +82,36 @@ if (styles) {
   if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
   for (const selector of unscopedSelectors(styles)) {
     problems.push(`dist/styles.css could restyle the host page: ${selector} isn't limited to ours`);
+  }
+}
+
+// Tailwind's own theme is written into the utilities. As variables on the root, its --spacing and
+// --text-sm would change the page's own, or be changed by them. --radius is a token of ours, and
+// reading a variable with a fallback, as Donut Chart does, needs no definition.
+const tailwindTheme = new Set(
+  readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8").match(
+    /--[\w-]+(?=:)/g,
+  ),
+);
+tailwindTheme.delete("--radius");
+for (const [path, source] of [...sources, ["dist/styles.css", styles] as const]) {
+  const used = new Set(
+    Array.from(
+      source.matchAll(/var\((--[\w-]+)\)|[{;](--[\w-]+):/g),
+      ([, read, set]) => read ?? set,
+    ),
+  );
+  for (const name of used) {
+    if (name && tailwindTheme.has(name)) {
+      problems.push(`${path} uses Tailwind's own variable ${name}`);
+    }
+  }
+}
+
+// A keyframe name belongs to the whole page, so ours start with "glowyx-".
+for (const [rule] of styles.matchAll(/@keyframes [\w-]+|\banimation:[^;}]+/g)) {
+  if (rule !== "animation:none" && !/\bglowyx-/.test(rule)) {
+    problems.push(`dist/styles.css has "${rule}", a keyframe name the page may use too`);
   }
 }
 

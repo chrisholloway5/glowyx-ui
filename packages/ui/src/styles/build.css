@@ -5,10 +5,32 @@
  *
  * Unlayered, so an ordinary unlayered reset on the host page cannot beat the
  * utilities. No preflight, so the host page keeps its own base styles.
+ *
+ * Tailwind's theme goes into the utilities (inline) and stays out of the root (reference), where the
+ * host page may have a --spacing of its own. scripts/package/scope-css.ts then limits each utility
+ * to our own elements.
  */
-@import "tailwindcss/theme.css";
+@import "tailwindcss/theme.css" theme(inline reference);
 @import "tailwindcss/utilities.css" source(none);
 @import "./theme.css";
+
+/* A keyframe name belongs to the whole page, so Tailwind's spin and pulse get names of our own. */
+@theme inline reference {
+  --animate-spin: glowyx-spin 1s linear infinite;
+  --animate-pulse: glowyx-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes glowyx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glowyx-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
 
 @source "../components";
 @source "../lib";
