@@ -40,6 +40,24 @@ export {
   AlertDialogTrigger,
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
+export {
+  Breadcrumbs,
+  BreadcrumbsEllipsis,
+  type BreadcrumbsEllipsisOwnProps,
+  type BreadcrumbsEllipsisProps,
+  BreadcrumbsItem,
+  type BreadcrumbsItemProps,
+  BreadcrumbsLink,
+  type BreadcrumbsLinkProps,
+  BreadcrumbsList,
+  type BreadcrumbsListProps,
+  type BreadcrumbsOwnProps,
+  BreadcrumbsPage,
+  type BreadcrumbsPageProps,
+  type BreadcrumbsProps,
+  BreadcrumbsSeparator,
+  type BreadcrumbsSeparatorProps,
+} from "./components/ui/breadcrumbs.js";
 export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/button.js";
 export {
   Card,

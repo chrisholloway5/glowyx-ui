@@ -341,6 +341,22 @@ const api = [
   "CollapsibleProps",
   "CollapsibleTrigger",
   "CollapsibleTriggerProps",
+  "Breadcrumbs",
+  "BreadcrumbsEllipsis",
+  "BreadcrumbsEllipsisOwnProps",
+  "BreadcrumbsEllipsisProps",
+  "BreadcrumbsItem",
+  "BreadcrumbsItemProps",
+  "BreadcrumbsLink",
+  "BreadcrumbsLinkProps",
+  "BreadcrumbsList",
+  "BreadcrumbsListProps",
+  "BreadcrumbsOwnProps",
+  "BreadcrumbsPage",
+  "BreadcrumbsPageProps",
+  "BreadcrumbsProps",
+  "BreadcrumbsSeparator",
+  "BreadcrumbsSeparatorProps",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.
