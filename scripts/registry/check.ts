@@ -165,9 +165,11 @@ try {
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
   );
-  // Alert alone must bring its status colours: without them `bg-success` draws nothing.
+  // Alert alone must bring its status colours: without them `bg-success` draws nothing. The items
+  // must also bring --destructive-foreground, which shadcn's own theme lacks: without it
+  // `text-destructive-foreground` draws nothing.
   expectFile(app, "src/index.css", (text) => {
-    for (const name of ["success", "warning", "info"]) {
+    for (const name of ["success", "warning", "info", "destructive-foreground"]) {
       const declared = (block: RegExp) => new RegExp(`${block.source}[^}]*--${name}:`).test(text);
       if (!declared(/:root\s*\{/) || !declared(/\.dark\s*\{/)) return `lacks --${name}`;
       if (!new RegExp(`@theme inline\\s*\\{[^}]*--color-${name}:\\s*var\\(--${name}\\)`).test(text))
@@ -201,6 +203,7 @@ try {
   await run("npx", ["tsc", "--noEmit"], app);
   await run("npx", ["vite", "build"], app);
   expectBuiltCss(app, ".bg-success");
+  expectBuiltCss(app, ".text-destructive-foreground");
 
   console.log(`\nregistry check passed (${items.length + themes.length} items)`);
 } catch (error) {
