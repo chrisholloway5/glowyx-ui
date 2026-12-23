@@ -250,6 +250,14 @@ export {
   type PreviewCardTriggerProps,
 } from "./components/ui/preview-card.js";
 export {
+  Progress,
+  ProgressLabel,
+  type ProgressLabelProps,
+  type ProgressProps,
+  ProgressValue,
+  type ProgressValueProps,
+} from "./components/ui/progress.js";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
@@ -277,6 +285,7 @@ export {
   type SelectValueProps,
 } from "./components/ui/select.js";
 export { Separator, type SeparatorProps } from "./components/ui/separator.js";
+export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.js";
 export {
   Slider,
   SliderLabel,
@@ -286,6 +295,11 @@ export {
   SliderValue,
   type SliderValueProps,
 } from "./components/ui/slider.js";
+export {
+  Spinner,
+  type SpinnerOwnProps,
+  type SpinnerProps,
+} from "./components/ui/spinner.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   Table,
