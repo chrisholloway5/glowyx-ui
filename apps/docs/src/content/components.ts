@@ -2739,7 +2739,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "layout",
         title: "Size and layout",
-        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead. It doesn't mirror in right-to-left pages, so time runs left to right.",
+        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
       },
       chartColoursNote,
     ],
