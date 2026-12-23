@@ -92,7 +92,7 @@ Spread the posts over a week, each linking the docs. Every post needs your accou
 
 | You (your accounts) | Me (in this repo) |
 |---|---|
-| Upload the social preview image | README recording and badges (milestone 8) |
+| Upload the social preview image | README recording (with `0.2.0`) |
 | Approve `0.1.0` on npm with your second factor ([how](releasing.md)) | Changelog and the release workflow (milestone 8) |
 | GitHub Sponsors; OpenSSF Best Practices badge | Discussions announcements per milestone |
 | Search Console and Bing verification; optional custom domain | Sitemap, page descriptions, OpenGraph images, StackBlitz/CodeSandbox starters (milestone 7) |
