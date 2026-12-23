@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -160,6 +160,53 @@ describe("LineChart", () => {
     ]);
   });
 
+  it("draws no dot for a series with no value on the active row", () => {
+    render(<Visits />);
+    fireEvent.change(slider(), { target: { value: "2" } });
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Wed: This week No data,/);
+    expect(all("line-chart-dot").map((dot) => dot.getAttribute("data-series"))).toEqual(["before"]);
+  });
+
+  it("puts the guide on the active row, and each line and dot at its series' values", () => {
+    const data = [
+      { day: "Mon", in: 5, out: 40 },
+      { day: "Tue", in: 25, out: 30 },
+      { day: "Wed", in: 45, out: 15 },
+      { day: "Thu", in: 35, out: 5 },
+      { day: "Fri", in: 20, out: 10 },
+      { day: "Sat", in: 10, out: 20 },
+    ];
+    render(
+      <LineChart
+        data={data}
+        index="day"
+        series={[
+          { key: "in", label: "In" },
+          { key: "out", label: "Out" },
+        ]}
+        label="Stock"
+        locale="en-US"
+      />,
+    );
+    fireEvent.change(slider(), { target: { value: "2" } });
+    const percent = (el: Element | undefined, side: "left" | "top") =>
+      Number.parseFloat((el as HTMLElement).style[side]);
+    // Six rows leave five equal steps from edge to edge, and Wed is two of them in.
+    const left = (2 / 5) * 100;
+    expect(percent(all("line-chart-guide")[0], "left")).toBeCloseTo(left, 3);
+    // The ticks run 0, 20, 40, 60, so a value v sits (60 - v) sixtieths of the way down.
+    // Each line starts at its own series' first value: 5 and 40.
+    const starts = all("line-chart-line").map((line) => line.getAttribute("d")?.split("C")[0]);
+    expect(starts).toEqual(["M0 91.667", "M0 33.333"]);
+    const [into, out] = all("line-chart-dot");
+    expect(into).toHaveAttribute("data-series", "in");
+    expect(percent(into, "left")).toBeCloseTo(left, 3);
+    expect(percent(into, "top")).toBeCloseTo(((60 - 45) / 60) * 100, 3);
+    expect(out).toHaveAttribute("data-series", "out");
+    expect(percent(out, "left")).toBeCloseTo(left, 3);
+    expect(percent(out, "top")).toBeCloseTo(((60 - 15) / 60) * 100, 3);
+  });
+
   it("fills an area from its own gradient", () => {
     const { container } = render(
       <>
@@ -180,6 +227,29 @@ describe("LineChart", () => {
         stops.map((stop) => (stop as SVGElement).style.getPropertyValue("stop-opacity")),
       ).toEqual(["0.24", "0"]);
     }
+  });
+
+  it("fades each area from its series' colour", () => {
+    render(
+      <Visits
+        series={[
+          { key: "now", label: "This week", area: true },
+          { key: "before", label: "Last week", area: true, color: "rebeccapurple" },
+        ]}
+      />,
+    );
+    // From each area to the gradient its fill names.
+    const colours = all("line-chart-area").map((area) => {
+      const id = /^url\(#(.+)\)$/.exec(area.getAttribute("fill") ?? "")?.[1];
+      return Array.from(document.querySelectorAll(`[id="${id}"] stop`), (stop) =>
+        (stop as SVGElement).style.getPropertyValue("stop-color"),
+      );
+    });
+    const first = "var(--chart-1, oklch(0.5 0.22 265))";
+    expect(colours).toEqual([
+      [first, first],
+      ["rebeccapurple", "rebeccapurple"],
+    ]);
   });
 
   it("splits the line at gaps, and draws a lone point as a dot", () => {

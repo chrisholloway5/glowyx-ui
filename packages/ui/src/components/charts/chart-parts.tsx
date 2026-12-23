@@ -144,7 +144,8 @@ export interface CartesianChartProps {
   children(view: ChartMarksView): ReactNode;
 }
 
-const IGNORED_KEYS = ["Tab", "Shift", "Control", "Alt", "Meta"];
+/** Keys that never bring a hidden tooltip back. */
+const IGNORED_KEYS = ["Tab", "Shift", "Control", "Alt", "Meta", "Escape"];
 
 /** The data cursor's state: which row shows, and the events that move it (design §5.1). */
 function useChartCursor(
@@ -159,8 +160,25 @@ function useChartCursor(
   const focused = useRef(false);
 
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
-  const index = selected === null || count === 0 ? null : Math.min(selected, count - 1);
+  const index = selected === null ? null : Math.min(selected, count - 1);
   const active = shown ? index : null;
+  const showing = active !== null;
+
+  // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the document. That press
+  // only hides the tooltip: stopped while capturing, it never reaches a Base UI dialog around the chart, and
+  // prevented, it doesn't close a native one.
+  useEffect(() => {
+    if (!showing) return;
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      // An Escape that ends text composition belongs to the input method.
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setShown(false);
+    };
+    document.addEventListener("keydown", onEscape, true);
+    return () => document.removeEventListener("keydown", onEscape, true);
+  }, [showing]);
 
   useEffect(() => {
     if (!touch || !shown) return;
@@ -220,13 +238,6 @@ function useChartCursor(
         show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
       },
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === "Escape") {
-          if (!shown) return;
-          event.preventDefault();
-          event.stopPropagation();
-          setShown(false);
-          return;
-        }
         if (event.key === "PageUp" || event.key === "PageDown") {
           event.preventDefault();
           const step = Math.max(1, Math.round(count / 10));
@@ -241,8 +252,29 @@ function useChartCursor(
   };
 }
 
-/** Everything inside a Line or vertical Bar root: legend, plot, x axis, description and table. */
-export function CartesianChart({
+/** Everything inside a Line or vertical Bar root: legend, plot, x axis, description and table, or emptyLabel alone. */
+export function CartesianChart(props: CartesianChartProps) {
+  const { chart, rows, values, emptyLabel } = props;
+  const finite = values.flatMap((line) =>
+    line.slice(0, rows.length).filter((value): value is number => value !== null),
+  );
+  if (finite.length === 0) {
+    return (
+      <div
+        data-slot={`${chart}-plot`}
+        className="relative flex min-h-0 flex-1 items-center justify-center text-muted-foreground text-sm"
+      >
+        {emptyLabel}
+      </div>
+    );
+  }
+  // A component of its own, so the cursor starts afresh when the data returns: an emptied chart takes its input
+  // and plot away with no blur or pointer leave to reset them.
+  return <DrawnChart {...props} finite={finite} />;
+}
+
+function DrawnChart({
+  finite,
   chart,
   mode,
   label,
@@ -257,48 +289,35 @@ export function CartesianChart({
   swatch,
   indexLabel,
   noValueLabel,
-  emptyLabel,
   children,
-}: CartesianChartProps) {
+}: CartesianChartProps & { finite: readonly number[] }) {
   const count = rows.length;
   const plotRef = useRef<HTMLDivElement>(null);
   const axisRef = useRef<HTMLDivElement>(null);
   const cursor = useChartCursor(count, mode, plotRef);
-  const [stride, setStride] = useState<number | null>(null);
+  const [measured, setMeasured] = useState<{ key: string; stride: number } | null>(null);
+  // A stride counts only for the labels it was measured on: other rows start from the server's.
+  const labelsKey = [mode, ...rows].join("\u0000");
+  const stride = measured?.key === labelsKey ? measured.stride : null;
 
   const valueAt = (seriesIndex: number, row: number) => values[seriesIndex]?.[row] ?? null;
-  const finite = values.flatMap((line) =>
-    line.slice(0, count).filter((value): value is number => value !== null),
-  );
-  const empty = finite.length === 0;
 
-  // Other rows have other labels: the old stride means nothing until they are measured.
-  const rowsKey = rows.join("\u0000");
-  // biome-ignore lint/correctness/useExhaustiveDependencies: new rows need a new measurement, and observing again is what triggers it
   useEffect(() => {
-    setStride(null);
     const axis = axisRef.current;
-    if (empty || !axis || typeof ResizeObserver === "undefined") return;
+    if (!axis || typeof ResizeObserver === "undefined") return;
     // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
     const observer = new ResizeObserver(() => {
       const widths = Array.from(axis.children, (item) => item.scrollWidth);
       const next = fitStride(widths, axis.clientWidth, mode);
-      if (next !== null) setStride(next);
+      if (next === null) return;
+      // The same answer keeps the same object, so a new width that changes nothing draws nothing.
+      setMeasured((last) =>
+        last?.key === labelsKey && last.stride === next ? last : { key: labelsKey, stride: next },
+      );
     });
     observer.observe(axis);
     return () => observer.disconnect();
-  }, [empty, mode, count, rowsKey]);
-
-  if (empty) {
-    return (
-      <div
-        data-slot={`${chart}-plot`}
-        className="relative flex min-h-0 flex-1 items-center justify-center text-muted-foreground text-sm"
-      >
-        {emptyLabel}
-      </div>
-    );
-  }
+  }, [mode, labelsKey]);
 
   const ticks = niceTicks(Math.min(...finite), Math.max(...finite));
   const lo = ticks[0] as number;

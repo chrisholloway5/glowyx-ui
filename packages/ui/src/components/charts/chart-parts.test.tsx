@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { Profiler, useLayoutEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog.js";
 import { CartesianChart, type CartesianChartProps, useChartLocale } from "./chart-parts.js";
@@ -57,9 +58,24 @@ function Probe() {
   return <p>{new Intl.NumberFormat(useChartLocale(undefined)).format(1840)}</p>;
 }
 
+/** Reports each commit as it lands, before any effect of the chart beside it can change what it drew. */
+function Commits({ onCommit }: { onCommit: () => void }) {
+  useLayoutEffect(onCommit);
+  return null;
+}
+
 const slider = () => screen.getByRole("slider");
 const tooltip = () => document.querySelector("[data-slot=line-chart-tooltip]");
 const plot = () => document.querySelector("[data-slot=line-chart-plot]") as HTMLElement;
+const part = (name: string) =>
+  document.querySelector<HTMLElement>(`[data-slot=line-chart-${name}]`);
+/** jsdom lays nothing out, so the plot is given a box 400px wide for a pointer to be over. */
+const layOut = () =>
+  vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
+const hover = (clientX: number) => {
+  layOut();
+  fireEvent.pointerMove(plot(), { clientX, pointerType: "mouse" });
+};
 const shownLabels = () =>
   Array.from(document.querySelectorAll("[data-slot=line-chart-x-label]"))
     .filter((label) => !label.hasAttribute("data-hidden"))
@@ -178,6 +194,15 @@ describe("CartesianChart", () => {
     );
     fireEvent.keyDown(slider(), { key: "Escape" });
     expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(tooltip()).toBeNull();
+    // Once Escape has hidden a tooltip, the next one passes through and doesn't bring it back.
+    act(() => slider().focus());
+    fireEvent.keyDown(slider(), { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(tooltip()).toBeNull();
+    expect(fireEvent.keyDown(slider(), { key: "Escape" })).toBe(true);
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
+    expect(tooltip()).toBeNull();
   });
 
   it("hides its tooltip on Escape without closing a surrounding dialog", async () => {
@@ -199,6 +224,75 @@ describe("CartesianChart", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("hides a hovered tooltip on Escape, wherever focus is, until the pointer moves", () => {
+    render(<Harness />);
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+    expect(document.body).toHaveFocus();
+    // fireEvent returns false when the default was prevented.
+    expect(fireEvent.keyDown(document.body, { key: "Escape" })).toBe(false);
+    expect(tooltip()).toBeNull();
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+  });
+
+  it("hides a tooltip shown by touch on Escape", () => {
+    render(<Harness />);
+    layOut();
+    fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    expect(tooltip()).toHaveTextContent("Tue");
+    expect(fireEvent.keyDown(document.body, { key: "Escape" })).toBe(false);
+    expect(tooltip()).toBeNull();
+  });
+
+  it("hides a hovered tooltip on Escape without closing a surrounding dialog", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Sales</DialogTitle>
+          <Harness />
+        </DialogContent>
+      </Dialog>,
+    );
+    // A tick after it opens, Base UI focuses the first control inside: let that land before moving focus.
+    await waitFor(() => expect(slider()).toHaveFocus());
+    const dialog = screen.getByRole("dialog");
+    act(() => dialog.focus());
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+    expect(dialog).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(tooltip()).toBeNull();
+    // Base UI closes a dialog a tick after Escape, so let it settle before asking.
+    await act(async () => {});
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("keeps Escape from other listeners only while a tooltip shows", () => {
+    const onKeyDown = vi.fn();
+    document.addEventListener("keydown", onKeyDown);
+    onTestFinished(() => document.removeEventListener("keydown", onKeyDown));
+    render(<Harness />);
+    hover(210);
+    fireEvent.keyDown(document.body, { key: "a" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(tooltip()).not.toBeNull();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(fireEvent.keyDown(document.body, { key: "Escape" })).toBe(true);
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves an Escape that ends text composition alone", () => {
+    render(<Harness />);
+    hover(210);
+    expect(fireEvent.keyDown(document.body, { key: "Escape", isComposing: true })).toBe(true);
+    expect(tooltip()).toHaveTextContent("Wed");
   });
 
   it("follows a pointer to the nearest point, and hides when it leaves", () => {
@@ -228,6 +322,35 @@ describe("CartesianChart", () => {
     fireEvent.pointerMove(plot(), { clientX: 100, pointerType: "mouse" });
     fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
     expect(tooltip()).toHaveTextContent("Tue");
+  });
+
+  it("hides the tooltip on blur, unless the mouse is still over the plot", () => {
+    render(<Harness />);
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Fri");
+    act(() => slider().blur());
+    expect(tooltip()).toBeNull();
+
+    act(() => slider().focus());
+    hover(210);
+    act(() => slider().blur());
+    expect(tooltip()).toHaveTextContent("Wed");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toBeNull();
+  });
+
+  it("puts the tooltip on the roomier side of its point", () => {
+    render(<Harness />);
+    // Five points span the plot, so the first two are in its left half and the last two in its right.
+    for (const [row, side] of [
+      ["0", "right"],
+      ["1", "right"],
+      ["3", "left"],
+      ["4", "left"],
+    ] as const) {
+      fireEvent.change(slider(), { target: { value: row } });
+      expect(tooltip(), `row ${row}`).toHaveAttribute("data-side", side);
+    }
   });
 
   it("keeps a touch's tooltip after the finger lifts, until a press elsewhere", () => {
@@ -269,6 +392,56 @@ describe("CartesianChart", () => {
     rerender(<Harness rows={[]} values={[[], []]} />);
     expect(screen.queryByRole("slider")).toBeNull();
     expect(screen.getByText("No data")).toBeInTheDocument();
+  });
+
+  it("shows no tooltip when rows return after an empty spell", () => {
+    const { rerender } = render(<Harness />);
+    act(() => slider().focus());
+    fireEvent.change(slider(), { target: { value: "1" } });
+    expect(tooltip()).toHaveTextContent("Tue");
+    rerender(<Harness rows={[]} values={[[], []]} />);
+    expect(screen.queryByRole("slider")).toBeNull();
+    rerender(<Harness />);
+    expect(tooltip()).toBeNull();
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Fri:/);
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toBeNull();
+  });
+
+  it("forgets a mouse that was over the plot when every value went missing", () => {
+    const { rerender } = render(<Harness />);
+    hover(210);
+    rerender(<Harness values={[days.map(() => null), days.map(() => null)]} />);
+    expect(screen.getByText("No data")).toBeInTheDocument();
+    rerender(<Harness />);
+    expect(tooltip()).toBeNull();
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Fri");
+    act(() => slider().blur());
+    expect(tooltip()).toBeNull();
+  });
+
+  it("draws no legend with legend={false}", () => {
+    const { rerender } = render(<Harness />);
+    expect(part("legend")).toHaveTextContent("This week");
+    rerender(<Harness legend={false} />);
+    expect(part("legend")).toBeNull();
+  });
+
+  it("leaves a gutter as wide as its longest tick", () => {
+    // The ticks run $-20, $0, $20 and $40: the longest is the first, at four characters, and one is added.
+    const values = [
+      [-20, 40],
+      [10, 20],
+    ];
+    const { rerender } = render(<Harness rows={["Mon", "Tue"]} values={values} />);
+    for (const name of ["plot", "x-axis"])
+      expect(part(name)?.style.getPropertyValue("--chart-gutter")).toBe("calc(5ch + 0.5rem)");
+    // From $0 to $3000 the longest is the last, at five.
+    rerender(<Harness />);
+    expect(part("plot")?.style.getPropertyValue("--chart-gutter")).toBe("calc(6ch + 0.5rem)");
   });
 
   it("keeps the server's labels without ResizeObserver", () => {
@@ -319,6 +492,17 @@ describe("CartesianChart", () => {
       expect(shownLabels()).toEqual(day(3, 7, 11));
     });
 
+    it("gives its labels the slot their stride leaves", () => {
+      const { fire } = observe();
+      render(<Harness {...eleven} />);
+      const slot = () => Number(part("x-axis")?.style.getPropertyValue("--chart-label-slot"));
+      // Every second one of eleven points is labelled, so labels sit a fifth of the axis apart.
+      expect(slot()).toBeCloseTo(0.2 / 1.2, 6);
+      fire();
+      // Measured, they all fit, a tenth apart.
+      expect(slot()).toBeCloseTo(0.1 / 1.1, 6);
+    });
+
     it("measures again when the rows change", () => {
       const { fire } = observe();
       const { rerender } = render(<Harness {...eleven} />);
@@ -335,6 +519,67 @@ describe("CartesianChart", () => {
       rerender(<Harness {...eleven} />);
       fire();
       expect(shownLabels()).toEqual(day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11));
+    });
+
+    it("drops the measured stride in the same commit as new rows", () => {
+      const { fire } = observe();
+      const commits: { measured: boolean; labels: (string | null)[] }[] = [];
+      const onCommit = () => {
+        const measured = document.querySelector("[data-slot=line-chart-x-axis][data-measured]");
+        commits.push({ measured: measured !== null, labels: shownLabels() });
+      };
+      const page = (props: Partial<CartesianChartProps>) => (
+        <>
+          <Harness {...props} />
+          <Commits onCommit={onCommit} />
+        </>
+      );
+      const { rerender } = render(page(eleven));
+      fire();
+      const all = day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+      expect(shownLabels()).toEqual(all);
+
+      // The same labels in a new array keep their measurement.
+      commits.length = 0;
+      rerender(page({ ...eleven, rows: [...eleven.rows] }));
+      expect(commits[0]).toEqual({ measured: true, labels: all });
+
+      // Other labels start from the server's every second one, even when there are as many.
+      const longer = eleven.rows.map((row) => `${row}, a longer name`);
+      const everySecond = longer.filter((_, i) => i % 2 === 0);
+      commits.length = 0;
+      rerender(page({ ...eleven, rows: longer }));
+      expect(commits[0]).toEqual({ measured: false, labels: everySecond });
+      fire();
+
+      commits.length = 0;
+      rerender(page(thirty));
+      expect(commits[0]).toEqual({ measured: false, labels: day(5, 10, 15, 20, 25, 30) });
+
+      fire();
+      commits.length = 0;
+      rerender(page({ ...thirty, mode: "band" }));
+      expect(commits[0]).toEqual({ measured: false, labels: day(5, 10, 15, 20, 25, 30) });
+    });
+
+    it("draws nothing again when a resize leaves the stride as it was", () => {
+      const { axisWidth, fire } = observe();
+      const onRender = vi.fn();
+      render(
+        <Profiler id="chart" onRender={onRender}>
+          <Harness {...eleven} />
+        </Profiler>,
+      );
+      fire();
+      // React may draw once more before it settles on a state that stays the same.
+      fire();
+      onRender.mockClear();
+      axisWidth.current = 990;
+      fire();
+      expect(onRender).not.toHaveBeenCalled();
+      axisWidth.current = 200;
+      fire();
+      expect(onRender).toHaveBeenCalled();
     });
 
     it("thins its labels once a hidden chart gets a width", () => {

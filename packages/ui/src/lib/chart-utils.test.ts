@@ -190,6 +190,14 @@ describe("shares", () => {
 
   it("treats near-equal remainders as ties, which go to the earlier row", () => {
     expect(shares([4200, 2600, 1500, 700])).toEqual([47, 29, 16, 8]);
+    // 66.6…, 16.6… and 16.6…: one remainder three times, though as floats the later two come out larger.
+    expect(shares([4, 1, 1])).toEqual([67, 17, 16]);
+  });
+
+  it("puts near-equal remainders in one order, however they chain", () => {
+    // Remainders of 0.3333333327, 0.3333333333 and 0.3333333339: each within a billionth of the next, but the
+    // ends further apart. To nine decimals only the third differs, and it is the largest.
+    expect(shares([333_333_333_330, 333_333_333_336, 333_333_333_342])).toEqual([33, 33, 34]);
   });
 });
 
@@ -205,11 +213,23 @@ describe("label strides", () => {
     expect(labelledIndices(8, 3)).toEqual([1, 4, 7]);
   });
 
+  it("labels every row at a stride below 1", () => {
+    expect(labelledIndices(5, 0)).toEqual([0, 1, 2, 3, 4]);
+    expect(labelledIndices(5, -2)).toEqual([0, 1, 2, 3, 4]);
+    expect(labelledIndices(5, 0.5)).toEqual([0, 1, 2, 3, 4]);
+  });
+
   it("fits labels with 8px between neighbours", () => {
     expect(fitStride(Array(11).fill(40), 500, "point")).toBe(2);
     expect(fitStride(Array(10).fill(40), 500, "band")).toBe(2);
     expect(labelSlot(1, 1, "point")).toBe(1);
     expect(fitStride([600, 600], 500, "point")).toBe(2);
+  });
+
+  it("gives each label a slot its neighbours never reach into", () => {
+    // Eleven points sit a tenth of the axis apart. Labels of width w, shifted from one edge to the other, then
+    // start a tenth of (1 - w) apart, which leaves room for w up to an eleventh.
+    expect(labelSlot(11, 1, "point")).toBeCloseTo(0.090909, 6);
   });
 
   it("keeps the server's labels on an axis with no width", () => {
@@ -259,6 +279,17 @@ describe("number formats", () => {
     expect(valueFormat("en-US").format(1_840)).toBe("1,840");
     expect(valueFormat("de-DE").format(1_840)).toBe("1.840");
   });
+
+  it("builds a new formatter for every call, in the locale it was given", () => {
+    for (const build of [valueFormat, tickFormat]) {
+      const english = build("en-US");
+      const german = build("de-DE");
+      expect(build("en-US")).not.toBe(english);
+      // The second call left the first formatter as it was.
+      expect(english.format(1.5)).toBe("1.5");
+      expect(german.format(1.5)).toBe("1,5");
+    }
+  });
 });
 
 describe("colours and styles", () => {
@@ -281,8 +312,11 @@ describe("colours and styles", () => {
 
   it("lists the dashes and bar fills", () => {
     expect(lineDashes).toEqual(["", "6 4", "2 3", "12 4", "8 3 2 3"]);
-    expect(barFills).toHaveLength(3);
-    for (const fill of barFills) expect(fill).toContain("--chart-color");
+    expect(barFills).toEqual([
+      "bg-(--chart-color)",
+      "border-[1.5px] border-(--chart-color) bg-[color-mix(in_oklch,var(--chart-color)_30%,transparent)]",
+      "border-[1.5px] border-(--chart-color) bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)]",
+    ]);
   });
 });
 
