@@ -450,9 +450,84 @@ describe("CartesianChart", () => {
     expect(tooltip()).toHaveTextContent("Wed");
   });
 
-  it("lets the page scroll vertically over the plot", () => {
+  it("keeps the tooltip of a tap that takes the focus from the slider", () => {
     render(<Harness />);
-    expect(plot()).toHaveClass("touch-pan-y");
+    layOut();
+    act(() => slider().focus());
+    fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    act(() => slider().blur());
+    expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerDown(document.body, { pointerType: "touch" });
+    expect(tooltip()).toBeNull();
+    // Keys take the tooltip over from the finger, and then it goes when the focus does.
+    fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    act(() => slider().focus());
+    fireEvent.keyDown(slider(), { key: "Tab" });
+    act(() => slider().blur());
+    expect(tooltip()).toBeNull();
+  });
+
+  it("hides a tooltip when the finger turns out to scroll the page", () => {
+    render(<Harness />);
+    layOut();
+    fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerCancel(plot(), { pointerType: "touch" });
+    fireEvent.pointerLeave(plot(), { pointerType: "touch" });
+    expect(tooltip()).toBeNull();
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Fri:/);
+  });
+
+  it("keeps the reader's row while the focus is away", () => {
+    render(<Harness />);
+    act(() => slider().focus());
+    fireEvent.change(slider(), { target: { value: "1" } });
+    act(() => slider().blur());
+    expect(tooltip()).toBeNull();
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Tue:/);
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    act(() => slider().blur());
+
+    // A pointer that comes and goes in the meantime takes its own row with it.
+    hover(310);
+    expect(tooltip()).toHaveTextContent("Thu");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerDown(plot(), { clientX: 400, pointerType: "touch" });
+    act(() => slider().blur());
+    expect(tooltip()).toHaveTextContent("Fri");
+    fireEvent.pointerDown(document.body, { pointerType: "touch" });
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+  });
+
+  it("starts at the latest row after a pointer alone was here", () => {
+    render(<Harness />);
+    hover(110);
+    expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Fri");
+  });
+
+  it("lets the page scroll and zoom with fingers on the plot", () => {
+    render(<Harness />);
+    expect(plot()).toHaveClass("touch-[pan-y_pinch-zoom]");
+  });
+
+  it("takes no pointer on the y axis, which is outside the plot", () => {
+    render(<Harness />);
+    expect(part("y-axis")).toHaveClass("pointer-events-none");
+  });
+
+  it("lays its unseen input over the whole plot, so focus scrolls all of it into view", () => {
+    render(<Harness />);
+    expect(slider().parentElement).toBe(plot());
+    expect(slider()).toHaveClass("absolute", "inset-0", "size-full", "opacity-0");
+    expect(slider()).toHaveClass("pointer-events-none");
+    expect(slider()).not.toHaveClass("sr-only");
   });
 
   it("keeps the cursor on a real point when the data shrinks", () => {

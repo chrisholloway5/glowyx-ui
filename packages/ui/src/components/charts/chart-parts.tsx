@@ -160,7 +160,10 @@ function useChartCursor(
   mode: "point" | "band",
   plotRef: RefObject<HTMLDivElement | null>,
 ) {
+  /** The row the slider is on. It outlasts the focus, so a keyboard reader comes back to their place. */
   const [selected, setSelected] = useState<number | null>(null);
+  /** The row a pointer is on, until it leaves. It counts before the slider's. */
+  const [pointed, setPointed] = useState<number | null>(null);
   const [shown, setShown] = useState(false);
   const [touch, setTouch] = useState(false);
   const mouseOver = useRef(false);
@@ -169,7 +172,8 @@ function useChartCursor(
   const escaped = useRef(false);
 
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
-  const index = selected === null ? null : Math.min(selected, count - 1);
+  const chosen = pointed ?? selected;
+  const index = chosen === null ? null : Math.min(chosen, count - 1);
   const active = shown ? index : null;
   const showing = active !== null;
 
@@ -201,6 +205,7 @@ function useChartCursor(
       if (target instanceof Node && plot?.contains(target)) return;
       // A tap inside a dialog focuses the dialog itself, which is around the plot, not elsewhere.
       if (type === "focusin" && target instanceof Node && target.contains(plot)) return;
+      setPointed(null);
       setShown(false);
       setTouch(false);
     };
@@ -212,12 +217,13 @@ function useChartCursor(
     };
   }, [touch, shown, plotRef]);
 
-  const show = (next: number) => {
+  const select = (next: number) => {
     setSelected(next);
+    setPointed(null);
     setShown(true);
   };
-  const hide = () => {
-    setSelected(null);
+  const leave = () => {
+    setPointed(null);
     setShown(false);
     setTouch(false);
   };
@@ -230,13 +236,13 @@ function useChartCursor(
     if (isTouch || !mouseOver.current) escaped.current = false;
     mouseOver.current = !isTouch;
     setTouch(isTouch);
-    show(indexAt((event.clientX - rect.left) / rect.width, count, mode));
+    setPointed(indexAt((event.clientX - rect.left) / rect.width, count, mode));
+    setShown(true);
   };
 
   return {
     index,
     active,
-    shown,
     plot: {
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
         if (event.pointerType === "touch") track(event);
@@ -245,24 +251,37 @@ function useChartCursor(
       onPointerLeave: (event: PointerEvent<HTMLElement>) => {
         if (event.pointerType === "touch") return;
         mouseOver.current = false;
-        if (!focused.current) hide();
+        // With the focus here the mouse moved the slider, which stays where it was put.
+        if (focused.current && shown) select(index ?? count - 1);
+        else leave();
+      },
+      // The finger is scrolling the page after all, and no press elsewhere may follow to hide the tooltip.
+      onPointerCancel: () => {
+        mouseOver.current = false;
+        leave();
       },
     },
     input: {
       onFocus: () => {
         focused.current = true;
         escaped.current = false;
-        if (!shown) show(count - 1);
+        // A tooltip that a pointer shows gives the slider its row. Otherwise it is where it was left, or on the latest.
+        const row = shown ? index : selected;
+        select(Math.min(row ?? count - 1, count - 1));
+        if (!shown) setTouch(false);
       },
       onBlur: () => {
         focused.current = false;
-        if (!mouseOver.current) hide();
+        // A tap on the plot takes the focus from the slider, and must not take its own tooltip with it.
+        if (!mouseOver.current && !touch) setShown(false);
       },
       onChange: (event: ChangeEvent<HTMLInputElement>) => {
         escaped.current = false;
-        show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
+        select(Math.min(count - 1, Math.max(0, Number(event.target.value))));
       },
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
+        // From here on the keyboard has the tooltip, so it goes when the focus does.
+        setTouch(false);
         if (IGNORED_KEYS.includes(event.key)) return;
         escaped.current = false;
         if (event.key === "PageUp" || event.key === "PageDown") {
@@ -270,7 +289,7 @@ function useChartCursor(
           const step = Math.max(1, Math.round(count / 10));
           const from = index ?? count - 1;
           const next = event.key === "PageUp" ? from + step : from - step;
-          show(Math.min(count - 1, Math.max(0, next)));
+          select(Math.min(count - 1, Math.max(0, next)));
           return;
         }
         setShown(true);
@@ -404,6 +423,7 @@ function DrawnChart({
           ))}
         </div>
         {children(view)}
+        {/* As large as the plot, so that focus scrolls all of it into view, and unseen: the plot draws the ring. */}
         <input
           type="range"
           dir="ltr"
@@ -423,7 +443,6 @@ function DrawnChart({
             aria-hidden="true"
             data-slot={`${chart}-tooltip`}
             data-side={tipX < 50 ? "right" : "left"}
-        {/* As large as the plot, so that focus scrolls all of it into view, and unseen: the plot draws the ring. */}
             className={cn(
               "pointer-events-none absolute top-0 left-(--chart-px) z-10 w-max max-w-[min(16rem,100%)] -translate-x-(--chart-x) rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
               popupClasses.shadow,
