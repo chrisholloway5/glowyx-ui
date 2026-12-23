@@ -20,6 +20,23 @@ test("a disabled Previous rendered as a link goes nowhere, by mouse or by keyboa
   await expect(page).toHaveURL(/#2$/);
 });
 
+test("the focus stays on a Next that its own press disables", async ({ page }) => {
+  await open(page);
+  const nav = page.getByRole("navigation", { name: "Last step" });
+  const next = nav.getByRole("link", { name: "Next" });
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expect(next).toHaveAttribute("aria-disabled", "true");
+  // The browser takes the focus off an element in its next frame, not at once.
+  await page.waitForTimeout(100);
+  await expect(next).toBeFocused();
+  // It is no stop on the way back.
+  await page.keyboard.press("Tab");
+  await expect(nav.getByRole("button", { name: "After" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(next).not.toBeFocused();
+});
+
 const heightOf = async (locator: Locator) => (await locator.boundingBox())?.height ?? 0;
 
 test("a vertical tab list ends with its last tab, unless it is told to stretch", async ({

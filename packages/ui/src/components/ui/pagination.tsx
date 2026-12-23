@@ -44,8 +44,11 @@ export const PaginationItem = forwardRef<HTMLElement, PaginationItemProps>(
   },
 );
 
-/** What a link that is out of use carries: no href, and a name that says it is unavailable. */
-const outOfUse = { role: "link", "aria-disabled": "true", "data-disabled": "" };
+/**
+ * What a link that is out of use carries: no href, and a name that says it is unavailable. The
+ * tabIndex adds no Tab stop. It holds the focus when the link's own press puts it out of use.
+ */
+const outOfUse = { role: "link", tabIndex: -1, "aria-disabled": "true", "data-disabled": "" };
 
 /**
  * What PaginationLink, PaginationPrevious and PaginationNext share: the caller's props, and what
