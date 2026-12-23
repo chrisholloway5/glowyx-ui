@@ -82,6 +82,38 @@ describe("Slider", () => {
     ).toEqual(["Minimum price", "Maximum price"]);
   });
 
+  it("gives the root's name to its one thumb, and leaves the group without it", async () => {
+    render(
+      <>
+        <span id="zoom">Zoom</span>
+        <Slider defaultValue={40} aria-label="Volume" />
+        <Slider defaultValue={[40]} aria-labelledby="zoom" />
+      </>,
+    );
+    expect(await screen.findByRole("slider", { name: "Volume" })).toBeInTheDocument();
+    expect(await screen.findByRole("slider", { name: "Zoom" })).toBeInTheDocument();
+    for (const group of screen.getAllByRole("group")) {
+      expect(group).not.toHaveAccessibleName();
+    }
+  });
+
+  it("keeps the root's name on the group when the thumbs have names of their own", async () => {
+    render(
+      <>
+        <Slider
+          defaultValue={[20, 80]}
+          aria-label="Price"
+          thumbLabels={["Minimum price", "Maximum price"]}
+        />
+        <Slider defaultValue={40} aria-label="Sound" thumbLabels={["Volume"]} />
+      </>,
+    );
+    expect(await screen.findByRole("slider", { name: "Minimum price" })).toBeInTheDocument();
+    expect(await screen.findByRole("slider", { name: "Volume" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Price" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Sound" })).toBeInTheDocument();
+  });
+
   it("is controlled through value and onValueChange", async () => {
     const onValueChange = vi.fn();
     render(<Slider value={50} onValueChange={onValueChange} thumbLabels={["Volume"]} />);
@@ -192,9 +224,18 @@ describe("Slider", () => {
         </Slider>
         <Slider defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />
         <Slider defaultValue={50} disabled thumbLabels={["Volume"]} />
+        <Slider defaultValue={50} aria-label="Brightness" />
+        <span id="contrast">Contrast</span>
+        <Slider defaultValue={50} aria-labelledby="contrast" />
+        <span id="price">Price</span>
+        <Slider
+          defaultValue={[20, 80]}
+          aria-labelledby="price"
+          thumbLabels={["Lowest price", "Highest price"]}
+        />
       </>,
     );
-    await screen.findAllByRole("slider", { name: /./ });
+    expect(await screen.findAllByRole("slider")).toHaveLength(8);
     await expectNoA11yViolations(container);
   });
 });

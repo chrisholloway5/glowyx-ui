@@ -695,7 +695,7 @@ const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
     type: "string[]",
     description:
-      "An accessible name for each thumb, in order. Needed for range sliders, and when there is no SliderLabel.",
+      "An accessible name for each thumb, in order. Needed for every thumb of a range. One thumb can take its name from SliderLabel or aria-label instead.",
   },
 };
 
@@ -2214,7 +2214,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Home or End", action: "Jumps to the minimum or maximum." },
     ],
     accessibility:
-      "Name it with SliderLabel. Without a visible label, and for every thumb of a range, pass thumbLabels.",
+      "Name it with SliderLabel. Without a visible label, aria-label or aria-labelledby on Slider names its one thumb. A range needs a name for each thumb: pass thumbLabels, and SliderLabel, aria-label or aria-labelledby names the group.",
     motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
   },
   {

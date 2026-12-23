@@ -6,7 +6,7 @@ import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface SliderOwnProps {
-  /** An accessible name for each thumb, in order. Needed for range sliders, and when there is no SliderLabel. */
+  /** An accessible name for each thumb, in order. Needed for every thumb of a range. One thumb can take its name from SliderLabel or `aria-label` instead. */
   thumbLabels?: string[] | undefined;
 }
 
@@ -15,11 +15,23 @@ export type SliderProps<Value extends number | readonly number[] = number | read
   BaseSlider.Root.Props<Value> & SliderOwnProps;
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
-  { className, children, thumbLabels, value, defaultValue, thumbAlignment = "edge", ...props },
+  {
+    className,
+    children,
+    thumbLabels,
+    value,
+    defaultValue,
+    thumbAlignment = "edge",
+    "aria-label": label,
+    "aria-labelledby": labelledBy,
+    ...props
+  },
   ref,
 ) {
   const current = value ?? defaultValue;
   const count = Array.isArray(current) ? current.length : 1;
+  // A single thumb is the control, so it takes the name that would otherwise stop at the group.
+  const namesThumb = count === 1 && thumbLabels?.[0] === undefined;
   const hasChildren = Children.toArray(children).length > 0;
   return (
     <BaseSlider.Root
@@ -28,6 +40,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       value={value}
       defaultValue={defaultValue}
       thumbAlignment={thumbAlignment}
+      aria-label={namesThumb ? undefined : label}
+      aria-labelledby={namesThumb ? undefined : labelledBy}
       className={mergeClassName(
         "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
@@ -51,20 +65,18 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             data-slot="slider-range"
             className="rounded-full bg-primary select-none"
           />
-          {Array.from({ length: count }, (_, index) => {
-            const name = thumbLabels?.[index];
-            return (
-              <BaseSlider.Thumb
-                // The thumbs are positional and never reorder.
-                // biome-ignore lint/suspicious/noArrayIndexKey: index is the thumb's identity
-                key={index}
-                index={index}
-                data-slot="slider-thumb"
-                getAriaLabel={name === undefined ? undefined : () => name}
-                className="size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none transition-[box-shadow] duration-150 motion-reduce:transition-none has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
-              />
-            );
-          })}
+          {Array.from({ length: count }, (_, index) => (
+            <BaseSlider.Thumb
+              // The thumbs are positional and never reorder.
+              // biome-ignore lint/suspicious/noArrayIndexKey: index is the thumb's identity
+              key={index}
+              index={index}
+              data-slot="slider-thumb"
+              aria-label={namesThumb ? label : thumbLabels?.[index]}
+              aria-labelledby={namesThumb ? labelledBy : undefined}
+              className="size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none transition-[box-shadow] duration-150 motion-reduce:transition-none has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
+            />
+          ))}
         </BaseSlider.Track>
       </BaseSlider.Control>
     </BaseSlider.Root>
