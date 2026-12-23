@@ -712,7 +712,8 @@ const sliderProps = {
   },
   defaultValue: {
     type: "number | readonly number[]",
-    description: "The starting value, when you do not control it.",
+    description:
+      "The starting value, when you do not control it. The slider goes back to it when its form resets.",
   },
   onValueChange: {
     type: "(value, details) => void",

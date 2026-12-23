@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { type ComponentProps, createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -37,6 +37,19 @@ export function TypeChecks() {
       {/* @ts-expect-error a slider's value is a number */}
       <Slider defaultValue="40" />
     </>
+  );
+}
+
+function OwnedRange() {
+  const [value, setValue] = useState([20, 80]);
+  return (
+    <Slider
+      name="price"
+      form="search"
+      value={value}
+      onValueChange={setValue}
+      thumbLabels={["Minimum price", "Maximum price"]}
+    />
   );
 }
 
@@ -213,6 +226,84 @@ describe("Slider", () => {
     );
     const form = container.querySelector("form") as HTMLFormElement;
     expect(new FormData(form).get("volume")).toBe("40");
+  });
+
+  describe("when its form resets", () => {
+    const reset = () => userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    /** What the thumbs say, then what the form would submit. */
+    const values = () => {
+      const form = document.querySelector("form") as HTMLFormElement;
+      return {
+        shown: screen.getAllByRole<HTMLInputElement>("slider").map((thumb) => thumb.value),
+        submitted: new FormData(form).getAll("price"),
+      };
+    };
+
+    it("goes back to its default, with one thumb and with two", async () => {
+      const { rerender } = render(
+        <form>
+          <Slider name="price" defaultValue={40} thumbLabels={["Price"]} />
+          <button type="reset">Reset</button>
+        </form>,
+      );
+      (await screen.findByRole("slider", { name: "Price" })).focus();
+      await userEvent.keyboard("{End}");
+      expect(values()).toEqual({ shown: ["100"], submitted: ["100"] });
+      await reset();
+      expect(values()).toEqual({ shown: ["40"], submitted: ["40"] });
+
+      rerender(
+        <form>
+          <Slider
+            key="range"
+            name="price"
+            defaultValue={[20, 80]}
+            thumbLabels={["Minimum price", "Maximum price"]}
+          />
+          <button type="reset">Reset</button>
+        </form>,
+      );
+      (await screen.findByRole("slider", { name: "Maximum price" })).focus();
+      await userEvent.keyboard("{End}");
+      expect(values()).toEqual({ shown: ["20", "100"], submitted: ["20", "100"] });
+      await reset();
+      expect(values()).toEqual({ shown: ["20", "80"], submitted: ["20", "80"] });
+    });
+
+    it("keeps the focus on the thumb that had it, and inputRef on the first", async () => {
+      const inputRef = createRef<HTMLInputElement>();
+      render(
+        <form>
+          <Slider
+            inputRef={inputRef}
+            defaultValue={[20, 80]}
+            thumbLabels={["Minimum price", "Maximum price"]}
+          />
+        </form>,
+      );
+      (await screen.findByRole("slider", { name: "Maximum price" })).focus();
+      await userEvent.keyboard("{End}");
+      await act(async () => document.querySelector("form")?.reset());
+      const [first, second] = screen.getAllByRole("slider");
+      expect(second).toHaveProperty("value", "80");
+      expect(second).toHaveFocus();
+      expect(inputRef.current).toBe(first);
+    });
+
+    it("keeps the value its owner holds, and follows a form linked by id", async () => {
+      render(
+        <>
+          <form id="search">
+            <button type="reset">Reset</button>
+          </form>
+          <OwnedRange />
+        </>,
+      );
+      (await screen.findByRole("slider", { name: "Maximum price" })).focus();
+      await userEvent.keyboard("{End}");
+      await reset();
+      expect(values()).toEqual({ shown: ["20", "100"], submitted: ["20", "100"] });
+    });
   });
 
   it("is named and described inside a Field", async () => {

@@ -2,6 +2,7 @@
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { Children, forwardRef, type ReactElement, type Ref, type RefAttributes } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -29,8 +30,9 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     "aria-labelledby": labelledBy,
     ...props
   },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
   const current = value ?? defaultValue;
   const count = Array.isArray(current) ? current.length : 1;
   // A single thumb is the control, so it takes the name that would otherwise stop at the group.
@@ -38,6 +40,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const hasChildren = Children.toArray(children).length > 0;
   return (
     <BaseSlider.Root
+      key={key}
       ref={ref}
       data-slot="slider"
       value={value}
