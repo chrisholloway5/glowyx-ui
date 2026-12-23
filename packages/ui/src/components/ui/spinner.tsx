@@ -6,7 +6,7 @@ export interface SpinnerOwnProps {
   /** Text a screen reader reads for the spinner. Default "Loading". */
   label?: string | undefined;
 }
-export type SpinnerProps = SpinnerOwnProps & PartProps<"span">;
+export type SpinnerProps = SpinnerOwnProps & Omit<PartProps<"span">, "children">;
 
 /** A spinning mark in a status region. It takes its colour from the text; `className="size-6"` resizes it. */
 export const Spinner = forwardRef<HTMLElement, SpinnerProps>(function Spinner(
