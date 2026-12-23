@@ -196,6 +196,26 @@ export {
   type NumberFieldProps,
 } from "./components/ui/number-field.js";
 export {
+  Pagination,
+  PaginationEllipsis,
+  type PaginationEllipsisOwnProps,
+  type PaginationEllipsisProps,
+  PaginationItem,
+  type PaginationItemProps,
+  PaginationLink,
+  type PaginationLinkOwnProps,
+  type PaginationLinkProps,
+  PaginationList,
+  type PaginationListProps,
+  PaginationNext,
+  type PaginationNextProps,
+  type PaginationOwnProps,
+  PaginationPrevious,
+  type PaginationPreviousProps,
+  type PaginationProps,
+  type PaginationStepOwnProps,
+} from "./components/ui/pagination.js";
+export {
   Popover,
   PopoverClose,
   type PopoverCloseProps,
@@ -293,3 +313,8 @@ export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
 export { useReducedMotion } from "./hooks/use-reduced-motion.js";
 export { buttonVariants } from "./lib/button-variants.js";
+export {
+  type PaginationRangeItem,
+  type PaginationRangeOptions,
+  paginationRange,
+} from "./lib/pagination-range.js";
