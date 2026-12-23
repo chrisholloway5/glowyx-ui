@@ -39,13 +39,15 @@ export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>
 );
 
 export interface DialogContentProps extends BaseDialog.Popup.Props {
-  /** Shows an icon button labelled "Close" in the top-right corner. Default `true`. */
+  /** Shows an icon button, named by `closeLabel`, in the top-right corner. Default `true`. */
   showCloseButton?: boolean;
+  /** Accessible name of the close button. Default `"Close"`. */
+  closeLabel?: string;
 }
 
 /** The dialog itself, with its backdrop, centred in a scrollable viewport. */
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
-  { className, children, showCloseButton = true, ...props },
+  { className, children, showCloseButton = true, closeLabel = "Close", ...props },
   ref,
 ) {
   return (
@@ -82,7 +84,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
           {showCloseButton && (
             <BaseDialog.Close
               data-slot="dialog-close"
-              aria-label="Close"
+              aria-label={closeLabel}
               className={cn(
                 buttonVariants({ variant: "ghost", size: "icon" }),
                 "absolute top-4 right-4 size-8 text-muted-foreground hover:text-foreground",

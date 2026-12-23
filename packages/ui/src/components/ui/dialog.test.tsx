@@ -65,6 +65,21 @@ describe("Dialog", () => {
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
   });
 
+  it("names the close button with closeLabel", async () => {
+    const { unmount } = render(<Demo defaultOpen />);
+    expect(await screen.findByRole("button", { name: "Close" })).toBeInTheDocument();
+    unmount();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent closeLabel="Fermer">
+          <DialogTitle>Modifier</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+    expect(await screen.findByRole("button", { name: "Fermer" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  });
+
   it("reports closing through onOpenChange", async () => {
     const onOpenChange = vi.fn();
     render(<Demo defaultOpen onOpenChange={onOpenChange} />);

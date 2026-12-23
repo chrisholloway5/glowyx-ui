@@ -559,11 +559,16 @@ const cardProps = {
   className: classNameRow,
 } satisfies Partial<PropDocs<CardPartProps>>;
 
-const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton">> = {
+const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
   showCloseButton: {
     type: "boolean",
     default: "true",
-    description: 'Shows an icon button labelled "Close" in the top-right corner.',
+    description: "Shows an icon button in the top-right corner that closes the dialog.",
+  },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The close button's accessible name. Translate it for your language.",
   },
 };
 
