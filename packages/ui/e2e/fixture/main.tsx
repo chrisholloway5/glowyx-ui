@@ -40,6 +40,11 @@ import {
   FieldsetLegend,
   Input,
   Label,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLinkItem,
+  MenuTrigger,
   NumberField,
   Popover,
   PopoverContent,
@@ -329,6 +334,24 @@ function App() {
           <AlertDescription>We emailed you a receipt.</AlertDescription>
         </Alert>
       </div>
+      <Menu>
+        <MenuTrigger data-testid="menu-trigger">Menu</MenuTrigger>
+        <MenuContent>
+          <MenuItem data-testid="menu-item">Edit</MenuItem>
+          <MenuLinkItem data-testid="menu-link-item" href="#settings">
+            Settings
+          </MenuLinkItem>
+        </MenuContent>
+      </Menu>
+      <Menu>
+        {/* 40 items, taller than a phone screen, so the menu has to scroll. */}
+        <MenuTrigger data-testid="menu-long-trigger">Long menu</MenuTrigger>
+        <MenuContent>
+          {cities.map((city) => (
+            <MenuItem key={city}>{city}</MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
       <Drawer>
         <DrawerTrigger data-testid="drawer-trigger">Open drawer</DrawerTrigger>
         <DrawerContent>
@@ -381,6 +404,12 @@ function App() {
               <PopoverDescription>They get an email.</PopoverDescription>
             </PopoverContent>
           </Popover>
+          <Menu>
+            <MenuTrigger data-testid="dialog-menu">Actions</MenuTrigger>
+            <MenuContent>
+              <MenuItem>Rename</MenuItem>
+            </MenuContent>
+          </Menu>
           <Tooltip>
             <TooltipTrigger data-testid="dialog-tooltip" delay={0}>
               Tip

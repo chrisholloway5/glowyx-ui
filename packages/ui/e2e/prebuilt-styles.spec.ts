@@ -212,6 +212,12 @@ const insideDialog: InsideDialogRow[] = [
     popup: (page) => page.locator("[data-slot=tooltip-content]"),
     trigger: (page) => page.getByTestId("dialog-tooltip"),
   },
+  {
+    name: "menu",
+    open: (page) => page.getByTestId("dialog-menu").click(),
+    popup: (page) => page.locator("[data-slot=menu-content]"),
+    trigger: (page) => page.getByTestId("dialog-menu"),
+  },
 ];
 
 /** Presses ArrowDown on the focused trigger, scrolled to the top of the screen, to open its popup. */
@@ -531,6 +537,27 @@ for (const [condition, host] of [
     test("a long Combobox popup stops at 20rem on a tall screen", async ({ page }) => {
       const box = await openLongPopup(page, 900, "combobox-long-input", "combobox-content");
       expect(box.height).toBeLessThanOrEqual(320);
+    });
+
+    test("a long menu stays inside the viewport and scrolls", async ({ page }) => {
+      const box = await openLongPopup(page, 480, "menu-long-trigger", "menu-content");
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+      const scrolls = await page
+        .locator("[data-slot=menu-content]")
+        .evaluate((el) => el.scrollHeight > el.clientHeight);
+      expect(scrolls).toBe(true);
+    });
+
+    test("a menu link item looks like the other items", async ({ page }) => {
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("menu-trigger").click();
+      const link = await style(page, "menu-link-item");
+      const item = await style(page, "menu-item");
+      expect(link.color).toBe(item.color);
+      expect(link.textDecoration).toBe("none");
     });
 
     test("a fieldset draws no browser frame and fits its container", async ({ page }) => {
