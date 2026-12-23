@@ -220,6 +220,14 @@ describe("the front pages", () => {
     expect(given.filter((css) => !guide.includes(css))).toEqual([]);
   });
 
+  it.each([
+    "README.md",
+    "packages/ui/README.md",
+    "apps/docs/src/app/docs/getting-started/page.tsx",
+  ])("%s says to import styles.css above the reader's own stylesheet", (page) => {
+    expect(read(page).replace(/\s+/g, " ")).toContain("above your own stylesheet");
+  });
+
   it.each(pages)("%s names npm scripts that exist", (page) => {
     const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
     const named = [...read(page).matchAll(/npm run ([\w:]+)/g)].map(([, script = ""]) => script);

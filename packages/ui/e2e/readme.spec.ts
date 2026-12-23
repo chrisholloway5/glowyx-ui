@@ -61,6 +61,24 @@ async function bundle(example: string): Promise<{ script: string; styles: string
   };
 }
 
+// "Import it once, above your own stylesheet [...] Then a class you pass with className wins over ours."
+test("a class of the reader's own wins when their stylesheet comes after styles.css", async ({
+  page,
+}) => {
+  const { script, styles } = await bundle(`import { Button } from "glowyx-ui";
+import "glowyx-ui/styles.css";
+export default () => <Button className="mine">Save</Button>;`);
+  const own = ".mine { background: rgb(255, 0, 0); border-radius: 3px; padding: 7px; }";
+  await page.setContent(
+    `<!doctype html><html lang="en"><head><title>Example</title><style>${styles}</style><style>${own}</style></head><body><div id="root"></div></body></html>`,
+  );
+  await page.addScriptTag({ content: script });
+  const button = page.getByRole("button", { name: "Save" });
+  await expect(button).toHaveCSS("background-color", "rgb(255, 0, 0)");
+  await expect(button).toHaveCSS("border-radius", "3px");
+  await expect(button).toHaveCSS("padding", "7px");
+});
+
 for (const readme of ["README.md", "packages/ui/README.md"]) {
   test(`the first example in ${readme} runs as printed, styled`, async ({ page }) => {
     const { script, styles } = await bundle(firstBlock(readme, "tsx"));

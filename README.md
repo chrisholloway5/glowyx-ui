@@ -94,7 +94,7 @@ export default function App() {
 }
 ```
 
-`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, in the entry file or root layout.
+`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours.
 
 **With Tailwind CSS v4**, leave that import out and start your stylesheet with these two lines instead:
 
