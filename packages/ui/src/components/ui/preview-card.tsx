@@ -2,15 +2,15 @@
 
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { cn } from "cn";
-import { forwardRef } from "react";
+import { forwardRef, type ReactNode, type RefAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 /** Holds the open state of a link and the preview of where it goes. */
 export const PreviewCard = BasePreviewCard.Root;
-export type PreviewCardProps = BasePreviewCard.Root.Props;
+export type PreviewCardProps<Payload = unknown> = BasePreviewCard.Root.Props<Payload>;
 
-export type PreviewCardTriggerProps = BasePreviewCard.Trigger.Props;
+export type PreviewCardTriggerProps<Payload = unknown> = BasePreviewCard.Trigger.Props<Payload>;
 
 /** The link. Its colour is inherited, so it reads as part of the sentence around it. */
 export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(
@@ -27,7 +27,9 @@ export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTrigg
       />
     );
   },
-);
+) as <Payload = unknown>(
+  props: PreviewCardTriggerProps<Payload> & RefAttributes<HTMLAnchorElement>,
+) => ReactNode;
 
 export interface PreviewCardContentProps
   extends BasePreviewCard.Popup.Props,

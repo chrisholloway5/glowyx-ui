@@ -2,21 +2,23 @@
 
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { cn } from "cn";
-import { forwardRef } from "react";
+import { forwardRef, type ReactNode, type RefAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 /** Holds the open state. Pass `openOnHover` to PopoverTrigger to open it on hover too. */
 export const Popover = BasePopover.Root;
-export type PopoverProps = BasePopover.Root.Props;
+export type PopoverProps<Payload = unknown> = BasePopover.Root.Props<Payload>;
 
-export type PopoverTriggerProps = BasePopover.Trigger.Props;
+export type PopoverTriggerProps<Payload = unknown> = BasePopover.Trigger.Props<Payload>;
 
 export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(
   function PopoverTrigger(props, ref) {
     return <BasePopover.Trigger ref={ref} data-slot="popover-trigger" {...props} />;
   },
-);
+) as <Payload = unknown>(
+  props: PopoverTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+) => ReactNode;
 
 const popoverClasses = [
   "flex w-72 flex-col gap-3 p-4",
