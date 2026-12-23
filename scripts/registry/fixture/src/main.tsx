@@ -195,7 +195,7 @@ function App() {
           </Slider>
           <Select items={[{ value: "apple", label: "Apple" }]}>
             <SelectFieldLabel>Fruit</SelectFieldLabel>
-            <SelectTrigger>
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Pick a fruit" />
             </SelectTrigger>
             <SelectContent>

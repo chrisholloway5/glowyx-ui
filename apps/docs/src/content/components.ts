@@ -67,6 +67,7 @@ import type {
   ScrollAreaProps,
   SelectContentProps,
   SelectProps,
+  SelectTriggerProps,
   SelectValueProps,
   SeparatorProps,
   SkeletonProps,
@@ -763,6 +764,15 @@ const selectProps = {
     description: "Stops the user opening the list.",
   },
 } satisfies Partial<PropDocs<SelectProps>>;
+
+const selectTriggerProps: PropDocs<Pick<SelectTriggerProps, "size">> = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description:
+      "The height, the same as Button's: 32, 40 or 44 pixels. The options in the list stay the same size.",
+  },
+};
 
 const selectContentProps = {
   alignItemWithTrigger: {
@@ -2150,6 +2160,7 @@ export const componentDocs: ComponentDoc[] = [
         rows: selectProps,
         inherits: everyPropOf("select", "Base UI Select"),
       },
+      { component: "SelectTrigger", rows: selectTriggerProps },
       { component: "SelectContent", rows: selectContentProps },
       { component: "SelectValue", rows: selectValueProps },
     ],

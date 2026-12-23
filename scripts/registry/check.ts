@@ -129,6 +129,7 @@ try {
     if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
     if (!text.includes('from "@/lib/label-classes"'))
       return 'does not import "@/lib/label-classes"';
+    if (!text.includes('from "@/lib/field-styles"')) return 'does not import "@/lib/field-styles"';
     return undefined;
   });
   expectFile(app, "src/ui/combobox.tsx", (text) =>

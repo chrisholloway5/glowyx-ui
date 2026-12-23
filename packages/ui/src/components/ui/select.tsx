@@ -4,24 +4,20 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 const triggerClasses = [
-  "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-background px-3 py-1 text-foreground shadow-xs",
-  // 16px on small screens stops iOS zooming into the field on focus.
-  "text-base sm:text-sm",
-  "cursor-default select-none whitespace-nowrap focus-visible:outline-hidden",
-  "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
-  "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-  // Focused while invalid: the ring turns full-strength red, so focus still shows.
-  "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-  "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "flex items-center justify-between gap-2 py-1",
+  "cursor-default select-none whitespace-nowrap",
+  fieldClasses.box,
+  fieldClasses.states,
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
+
+const arrowSize = { sm: "[&>svg]:size-3.5", md: "[&>svg]:size-4", lg: "[&>svg]:size-4" };
 
 // Kept mounted so the part is always there to style; hidden until the list can scroll that way.
 // Base UI positions the arrows absolutely. The popup is `relative`, so inset-x-0 and top-0 or
@@ -56,19 +52,34 @@ export const SelectFieldLabel = forwardRef<HTMLDivElement, SelectFieldLabelProps
   },
 );
 
-export type SelectTriggerProps = BaseSelect.Trigger.Props;
+export interface SelectTriggerProps extends BaseSelect.Trigger.Props {
+  /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
+  size?: FieldSize | undefined;
+}
 
+/** The button that shows the value and opens the list. Without a visible label, give it an `aria-label`. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  function SelectTrigger({ className, children, ...props }, ref) {
+  function SelectTrigger({ size = "md", className, children, ...props }, ref) {
     return (
       <BaseSelect.Trigger
         ref={ref}
         data-slot="select-trigger"
-        className={mergeClassName(triggerClasses, className)}
+        className={mergeClassName(
+          [
+            ...triggerClasses,
+            fieldClasses.height[size],
+            fieldClasses.padding[size],
+            fieldClasses.text[size],
+          ],
+          className,
+        )}
         {...props}
       >
         {children}
-        <BaseSelect.Icon data-slot="select-icon" className="text-muted-foreground [&>svg]:size-4">
+        <BaseSelect.Icon
+          data-slot="select-icon"
+          className={cn("text-muted-foreground", arrowSize[size])}
+        >
           <ChevronDownIcon aria-hidden="true" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>

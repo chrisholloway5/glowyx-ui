@@ -235,6 +235,39 @@ describe("Select", () => {
     expect(contentRef.current?.contains(content)).toBe(true);
   });
 
+  it("takes a size, and the caller's own height, padding and corner over it", () => {
+    render(
+      <Select>
+        <SelectTrigger aria-label="Plain" size="sm" />
+        <SelectTrigger aria-label="Own" size="sm" className="h-24 w-24 rounded-none px-8" />
+      </Select>,
+    );
+    const plain = screen.getByRole("combobox", { name: "Plain" });
+    expect(plain).toHaveClass("h-8", "w-full", "rounded-md", "px-2.5");
+    expect(plain).not.toHaveAttribute("size");
+    const own = screen.getByRole("combobox", { name: "Own" });
+    expect(own).toHaveClass("h-24", "w-24", "rounded-none", "px-8");
+    expect(own).not.toHaveClass("h-8");
+    expect(own).not.toHaveClass("w-full");
+    expect(own).not.toHaveClass("rounded-md");
+    expect(own).not.toHaveClass("px-2.5");
+  });
+
+  it("keeps the value of a read-only Select, whatever is pressed", async () => {
+    const onValueChange = vi.fn();
+    render(<Demo readOnly defaultValue="apple" onValueChange={onValueChange} />);
+    const trigger = screen.getByRole("combobox", { name: /Fruit/ });
+    expect(trigger).toHaveAttribute("aria-readonly", "true");
+    trigger.focus();
+    await userEvent.keyboard("p");
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(screen.getByRole("option", { name: "Apple" })).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await userEvent.click(screen.getByRole("option", { name: "Pear" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(trigger).toHaveTextContent("Apple");
+  });
+
   it("puts data-slot on every part", async () => {
     render(
       <Select items={fruits} defaultValue="apple">
