@@ -131,6 +131,17 @@ describe("check-size", { timeout: 30_000 }, () => {
     },
   );
 
+  it("fails a chart that brings another one along", () => {
+    const extra = 'import { LineChart } from "./line-chart.js";\nglobalThis.probe = LineChart;';
+    install({ "dist/components/charts/sparkline.js": component("Sparkline", "sparkline", extra) });
+
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems: "the Sparkline build contains line-chart.js\n",
+    });
+  });
+
   it("fails an app without a built glowyx-ui, and measures no other one", () => {
     expect(check()).toEqual({
       code: 1,
@@ -145,7 +156,12 @@ describe("check-size", { timeout: 30_000 }, () => {
     expect(check()).toEqual({
       code: 1,
       printed: "",
-      problems: "the Button build contains chart code\n",
+      problems: `the Button build contains chart code
+the BarChart build contains donut-chart.js, line-chart.js, sparkline.js
+the DonutChart build contains bar-chart.js, line-chart.js, sparkline.js
+the LineChart build contains bar-chart.js, donut-chart.js, sparkline.js
+the Sparkline build contains bar-chart.js, donut-chart.js, line-chart.js
+`,
     });
   });
 

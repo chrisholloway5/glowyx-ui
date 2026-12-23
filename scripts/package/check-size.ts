@@ -1,8 +1,9 @@
 /**
- * Verifies what an app bundles from the built package: Button brings no chart code, and the four
- * charts fit their budget. Exits non-zero with one line per problem, or prints
- * `size ok (charts <n> B gzipped of 15000)`. Run: `node scripts/package/check-size.ts [app]`, where
- * `app` is a folder with glowyx-ui in its node_modules (default: this repo).
+ * Verifies what an app bundles from the built package: Button brings no chart code, each chart
+ * comes without the others, and the four together fit their budget. Exits non-zero with one line per
+ * problem, or prints `size ok (charts <n> B gzipped of 15000)`. Run:
+ * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
+ * node_modules (default: this repo).
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +13,13 @@ import { build, type Rolldown } from "vite";
 /** What all four charts together may add to an app, in gzipped bytes. */
 const BUDGET = 15_000;
 
-const charts = ["BarChart", "DonutChart", "LineChart", "Sparkline"];
+/** Each chart, and its file in dist/components/charts. */
+const charts = {
+  BarChart: "bar-chart.js",
+  DonutChart: "donut-chart.js",
+  LineChart: "line-chart.js",
+  Sparkline: "sparkline.js",
+};
 
 const app = process.argv[2] ?? join(import.meta.dirname, "..", "..");
 const modules = join(app, "node_modules");
@@ -31,11 +38,14 @@ if (!existsSync(join(dist, "index.js"))) {
   fail();
 }
 
-/**
- * A production build whose one module imports `names` from glowyx-ui: its minified code, and the
- * path of every file with code in it.
- */
-async function bundle(names: string[]): Promise<{ code: string; files: string[] }> {
+/** What a build holds: its minified code, and the path of every file that code came from. */
+interface Bundle {
+  code: string;
+  files: string[];
+}
+
+/** A production build whose one module imports `names` from glowyx-ui. */
+async function bundle(names: string[]): Promise<Bundle> {
   const entry = "\0entry";
   const list = names.join(", ");
   const result = await build({
@@ -78,10 +88,20 @@ if (button.files.some((file) => /\/dist\/(components\/charts\/|lib\/chart-)/.tes
   problems.push("the Button build contains chart code");
 }
 
-const all = await bundle(charts);
+/** Whether a build has code from a file of dist/components/charts. */
+const holds = (made: Bundle, chart: string) =>
+  made.files.some((file) => file.endsWith(`/dist/components/charts/${chart}`));
+
+for (const [name, own] of Object.entries(charts)) {
+  const alone = await bundle([name]);
+  const others = Object.values(charts).filter((file) => file !== own && holds(alone, file));
+  if (others.length > 0) problems.push(`the ${name} build contains ${others.join(", ")}`);
+}
+
+const all = await bundle(Object.keys(charts));
 // A new chart would go unmeasured, and an empty build would pass every check.
 for (const name of readdirSync(join(dist, "components", "charts"))) {
-  if (name.endsWith(".js") && !all.files.some((file) => file.endsWith(`/charts/${name}`))) {
+  if (name.endsWith(".js") && !holds(all, name)) {
     problems.push(`the chart build lacks ${name}`);
   }
 }
