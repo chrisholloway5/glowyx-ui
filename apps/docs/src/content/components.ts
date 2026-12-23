@@ -1684,6 +1684,7 @@ export const componentDocs: ComponentDoc[] = [
     category: "overlays",
     registryName: "tooltip",
     imports: ["Button", "Tooltip", "TooltipContent", "TooltipTrigger"],
+    usageImports: [{ from: "lucide-react", names: ["Plus"] }],
     usage:
       'export function AddItem() {\n  return (\n    <Tooltip>\n      <TooltipTrigger render={<Button size="icon" variant="outline" aria-label="Add item" />}>\n        <Plus aria-hidden="true" />\n      </TooltipTrigger>\n      <TooltipContent>Add item</TooltipContent>\n    </Tooltip>\n  );\n}',
     examples: ["tooltip-basic", "tooltip-toolbar"],

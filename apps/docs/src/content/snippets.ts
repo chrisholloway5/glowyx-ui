@@ -1,6 +1,19 @@
+import type { ComponentDoc } from "./types";
+
 /** An import statement, one name per line once it would pass 80 characters, as a formatter prints it. */
 export function importStatement(names: string[], from: string): string {
   const line = `import { ${names.join(", ")} } from "${from}";`;
   if (line.length <= 80) return line;
   return `import {\n${names.map((name) => `  ${name},`).join("\n")}\n} from "${from}";`;
+}
+
+/** A page's usage block: the glowyx-ui import, any `usageImports`, a blank line, then the usage. */
+export function usageSnippet(
+  doc: Pick<ComponentDoc, "imports" | "usageImports" | "usage">,
+): string {
+  const imports = [
+    importStatement(doc.imports, "glowyx-ui"),
+    ...(doc.usageImports ?? []).map((extra) => importStatement(extra.names, extra.from)),
+  ];
+  return `${imports.join("\n")}\n\n${doc.usage}`;
 }
