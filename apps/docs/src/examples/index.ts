@@ -25,6 +25,7 @@ import InputInvalid from "./input-invalid";
 import LabelBasic from "./label-basic";
 import NumberFieldBasic from "./number-field-basic";
 import NumberFieldCurrency from "./number-field-currency";
+import PopoverBasic from "./popover-basic";
 import RadioGroupBasic from "./radio-group-basic";
 import RadioGroupDescription from "./radio-group-description";
 import SelectBasic from "./select-basic";
@@ -68,6 +69,7 @@ export const examples: Record<string, ComponentType> = {
   "label-basic": LabelBasic,
   "number-field-basic": NumberFieldBasic,
   "number-field-currency": NumberFieldCurrency,
+  "popover-basic": PopoverBasic,
   "radio-group-basic": RadioGroupBasic,
   "radio-group-description": RadioGroupDescription,
   "select-basic": SelectBasic,

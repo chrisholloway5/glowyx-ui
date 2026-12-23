@@ -20,6 +20,9 @@ import type {
   LabelProps,
   NumberFieldOwnProps,
   NumberFieldProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
   RadioGroupItemProps,
   RadioGroupProps,
   SelectContentProps,
@@ -62,6 +65,30 @@ const containerRow = (what: string): PropRow => ({
   type: "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
   default: "document.body",
   description: `The element ${what} is rendered into.`,
+});
+/** The Positioner's `side`, for the popup `popup` that opens beside `anchor`. */
+const sideRow = (popup: string, anchor: string, defaultSide = '"bottom"'): PropRow => ({
+  type: '"top" | "bottom" | "left" | "right"',
+  default: defaultSide,
+  description: `Which side of ${anchor} ${popup} opens on.`,
+});
+/** The Positioner's `sideOffset`. */
+const sideOffsetRow = (popup: string, anchor: string): PropRow => ({
+  type: "number",
+  default: "4",
+  description: `The gap between ${anchor} and ${popup}, in pixels.`,
+});
+/** The Positioner's `align`. */
+const alignRow = (popup: string, anchor: string): PropRow => ({
+  type: '"start" | "center" | "end"',
+  default: '"center"',
+  description: `How ${popup} lines up with ${anchor} along that side.`,
+});
+/** The Positioner's `collisionPadding`. */
+const collisionPaddingRow = (popup: string): PropRow => ({
+  type: "Padding",
+  default: "5",
+  description: `How close ${popup} may come to the edge of the screen before it moves, in pixels.`,
 });
 
 const buttonProps: PropDocs<ButtonOwnProps> = {
@@ -405,22 +432,9 @@ const selectContentProps = {
     description:
       "Lines the chosen option up with the trigger when opened with a mouse. Set false to open the list below the trigger.",
   },
-  side: {
-    type: '"top" | "bottom" | "left" | "right"',
-    default: '"bottom"',
-    description: "Which side of the trigger the list opens on.",
-  },
-  sideOffset: {
-    type: "number",
-    default: "4",
-    description: "The gap between the trigger and the list, in pixels.",
-  },
-  collisionPadding: {
-    type: "Padding",
-    default: "5",
-    description:
-      "How close the list may come to the edge of the screen before it moves, in pixels.",
-  },
+  side: sideRow("the list", "the trigger"),
+  sideOffset: sideOffsetRow("the list", "the trigger"),
+  collisionPadding: collisionPaddingRow("the list"),
   container: containerRow("the list"),
 } satisfies Partial<PropDocs<SelectContentProps>>;
 
@@ -518,22 +532,9 @@ const comboboxProps = {
 } satisfies Partial<PropDocs<ComboboxProps>>;
 
 const comboboxContentProps = {
-  side: {
-    type: '"top" | "bottom" | "left" | "right"',
-    default: '"bottom"',
-    description: "Which side of the input the list opens on.",
-  },
-  sideOffset: {
-    type: "number",
-    default: "4",
-    description: "The gap between the input and the list, in pixels.",
-  },
-  collisionPadding: {
-    type: "Padding",
-    default: "5",
-    description:
-      "How close the list may come to the edge of the screen before it moves, in pixels.",
-  },
+  side: sideRow("the list", "the input"),
+  sideOffset: sideOffsetRow("the list", "the input"),
+  collisionPadding: collisionPaddingRow("the list"),
   container: containerRow("the list"),
 } satisfies Partial<PropDocs<ComboboxContentProps>>;
 
@@ -631,6 +632,53 @@ const drawerContentProps: PropDocs<
     description: "The close button's accessible name. Translate it for your language.",
   },
   container: containerRow("the drawer"),
+};
+
+const popoverProps: PropDocs<
+  Pick<PopoverProps, "open" | "defaultOpen" | "onOpenChange" | "modal">
+> = {
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+  modal: {
+    type: 'boolean | "trap-focus"',
+    default: "false",
+    description:
+      "Whether the rest of the page is locked while it is open. Pass true to block outside presses and scrolling.",
+  },
+};
+
+const popoverTriggerProps: PropDocs<Pick<PopoverTriggerProps, "openOnHover" | "delay">> = {
+  openOnHover: {
+    type: "boolean",
+    default: "false",
+    description: "Also opens it when the pointer rests on the trigger.",
+  },
+  delay: {
+    type: "number",
+    default: "300",
+    description: "How long the pointer rests on the trigger before it opens, in milliseconds.",
+  },
+};
+
+const popoverContentProps: PropDocs<
+  Pick<PopoverContentProps, "side" | "sideOffset" | "align" | "collisionPadding" | "container">
+> = {
+  side: sideRow("the popover", "the trigger"),
+  sideOffset: sideOffsetRow("the popover", "the trigger"),
+  align: alignRow("the popover", "the trigger"),
+  collisionPadding: collisionPaddingRow("the popover"),
+  container: containerRow("the popover"),
 };
 
 const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
@@ -1228,6 +1276,48 @@ export const componentDocs: ComponentDoc[] = [
       "Read as a dialog named by DrawerTitle. Focus moves in when it opens and back to the trigger when it closes. Swiping is extra: the close button and Escape always work.",
     motion:
       "Slides in from its edge over 150 ms. With reduced motion it appears at once. A swipe moves it with the finger, and the backdrop fades as it goes.",
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description: "Extra content or controls in a panel that opens from a button.",
+    category: "overlays",
+    registryName: "popover",
+    imports: [
+      "Button",
+      "Popover",
+      "PopoverClose",
+      "PopoverContent",
+      "PopoverDescription",
+      "PopoverTitle",
+      "PopoverTrigger",
+    ],
+    usage:
+      'export function InvitePopover() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline" />}>Invite</PopoverTrigger>\n      <PopoverContent>\n        <PopoverTitle>Invite people</PopoverTitle>\n        <PopoverDescription>They get an email with a link to this project.</PopoverDescription>\n        <PopoverClose render={<Button />}>Send invite</PopoverClose>\n      </PopoverContent>\n    </Popover>\n  );\n}',
+    examples: ["popover-basic"],
+    props: [
+      {
+        component: "Popover",
+        rows: popoverProps,
+        inherits: {
+          text: "For the other props of Popover and its parts, see",
+          label: "Base UI Popover",
+          href: baseUi("popover"),
+        },
+      },
+      { component: "PopoverTrigger", rows: popoverTriggerProps },
+      { component: "PopoverContent", rows: popoverContentProps },
+    ],
+    keyboard: [
+      {
+        keys: "Enter or Space",
+        action: "On the trigger, opens the popover and moves focus into it.",
+      },
+      { keys: "Escape", action: "Closes it and returns focus to the trigger." },
+    ],
+    accessibility:
+      "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger.",
+    motion: "The popover fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
     slug: "gradient-text",

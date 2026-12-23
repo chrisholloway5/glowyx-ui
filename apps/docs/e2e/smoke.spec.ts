@@ -133,6 +133,18 @@ test("the Drawer example opens from the right and Escape returns focus to its tr
   await expect(trigger).toBeFocused();
 });
 
+test("the Popover example opens and Escape returns focus to its trigger", async ({ page }) => {
+  await page.goto("/docs/components/popover/");
+  const trigger = page.getByRole("button", { name: "Invite" }).first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const popover = page.getByRole("dialog", { name: "Invite people" });
+  await expect(popover).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(popover).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
