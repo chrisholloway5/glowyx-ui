@@ -44,6 +44,19 @@ const aliases = `{
   }
 }`;
 
+const stopAction = `<DialogTrigger
+  onClick={(event) => {
+    if (!saved) event.preventBaseUIHandler();
+  }}
+>
+  Publish
+</DialogTrigger>`;
+
+const lateValues = `<Select value={settings?.plan ?? null}>…</Select>
+<Switch checked={settings?.weekly ?? false} />
+<ToggleGroup value={settings?.days ?? []}>…</ToggleGroup>
+<Input value={settings?.name ?? ""} />`;
+
 export default function GettingStarted() {
   return (
     <div className="flex flex-col gap-14">
@@ -166,6 +179,25 @@ export default function GettingStarted() {
           components and kept your own theme, add <InlineCode>color-scheme: dark</InlineCode> to
           your <InlineCode>.dark</InlineCode> rule yourself.
         </P>
+      </Section>
+
+      <Section id="two-rules" title="Two rules worth knowing">
+        <P>
+          <strong>To stop what a component does by itself,</strong> call{" "}
+          <InlineCode>event.preventBaseUIHandler()</InlineCode>.{" "}
+          <InlineCode>event.preventDefault()</InlineCode> doesn&apos;t stop it. In a change handler,
+          such as <InlineCode>onOpenChange</InlineCode>, call{" "}
+          <InlineCode>details.cancel()</InlineCode>: details is its second argument.
+        </P>
+        <CodeBlock lang="tsx" code={stopAction} />
+        <P>
+          <strong>While data loads, pass an empty value, never undefined.</strong> Most controls
+          that start with <InlineCode>undefined</InlineCode> ignore a value given later. Pass{" "}
+          <InlineCode>null</InlineCode>, or <InlineCode>false</InlineCode> for a switch,{" "}
+          <InlineCode>[]</InlineCode> for a group and <InlineCode>&quot;&quot;</InlineCode> for an
+          Input:
+        </P>
+        <CodeBlock lang="tsx" code={lateValues} />
       </Section>
 
       <Section id="reduced-motion" title="Reduced motion">
