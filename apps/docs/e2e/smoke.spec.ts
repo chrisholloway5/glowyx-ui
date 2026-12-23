@@ -99,7 +99,9 @@ test("the code toggle shows an example's source", async ({ page }) => {
 test("the Tabs example shows the panel of the tab you choose", async ({ page }) => {
   await page.goto("/docs/components/tabs/");
   await page.getByRole("tab", { name: "Activity" }).first().click();
-  await expect(page.getByText("The last change was merged two hours ago.")).toBeVisible();
+  await expect(page.getByRole("tabpanel", { name: "Activity" })).toHaveText(
+    "The last change was merged two hours ago.",
+  );
 });
 
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
