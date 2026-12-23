@@ -169,10 +169,7 @@ describe("DonutChart", () => {
     ]);
     expect(coloursOf("donut-chart-swatch")).toEqual(coloursOf("donut-chart-segment"));
 
-    // A shorter list starts again at its end, and an empty one is no list at all.
-    rerender(<Sources colors={["red", "var(--brand)", "blue"]} />);
-    expect(coloursOf("donut-chart-segment")).toEqual(["red", "var(--brand)", "blue", "red"]);
-    expect(coloursOf("donut-chart-swatch")).toEqual(["red", "var(--brand)", "blue", "red"]);
+    // An empty list is no list at all.
     rerender(<Sources colors={[]} />);
     expect(coloursOf("donut-chart-segment")[0]).toBe("var(--chart-1, oklch(0.5 0.22 265))");
   });
@@ -203,6 +200,31 @@ describe("DonutChart", () => {
       "d",
       "e",
       "f",
+      "var(--muted-foreground)",
+    ]);
+  });
+
+  it("never draws two neighbours in one colour when the list starts again", () => {
+    const { rerender } = render(<Sources colors={["red", "var(--brand)", "blue"]} />);
+    // The fourth segment meets the first one, so it takes the second colour.
+    expect(coloursOf("donut-chart-segment")).toEqual([
+      "red",
+      "var(--brand)",
+      "blue",
+      "var(--brand)",
+    ]);
+    expect(coloursOf("donut-chart-swatch")).toEqual(coloursOf("donut-chart-segment"));
+    for (let count = 2; count <= 16; count++) {
+      rerender(<Sources data={rowsOf(Array(count).fill(1))} maxSegments={count} />);
+      const colours = coloursOf("donut-chart-segment");
+      expect(colours).toHaveLength(count);
+      expect(colours.filter((colour, i) => colour === colours.at(i - 1))).toEqual([]);
+    }
+    // Other lies between the last colour and the first, so there the list just starts again.
+    rerender(<Sources data={rowsOf([9, 8, 7, 6, 5, 4, 1, 1])} maxSegments={6} />);
+    expect(coloursOf("donut-chart-segment")).toEqual([
+      ...chartColors,
+      chartColors[0],
       "var(--muted-foreground)",
     ]);
   });

@@ -91,6 +91,24 @@ function mergeRows(
   ];
 }
 
+/**
+ * Each drawn row's colour. With a colour for every row of the data, a row keeps its own whichever
+ * others are drawn. A shorter list goes to the segments as drawn and starts again past its end.
+ * Where that would give the last segment the first one's colour, which it touches, it takes the next.
+ */
+function ringColors(
+  drawn: readonly DonutRow[],
+  rowCount: number,
+  colors: readonly string[],
+): string[] {
+  return drawn.map(({ id }, i) => {
+    if (id === OTHER) return "var(--muted-foreground)";
+    if (colors.length >= rowCount) return colors[id] as string;
+    const meetsFirst = i > 0 && i === drawn.length - 1 && i % colors.length === 0;
+    return colors[(meetsFirst ? i + 1 : i) % colors.length] as string;
+  });
+}
+
 const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
 /** Dash lengths to three decimals, so the markup stays short. */
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -142,15 +160,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   const drawn = rows.filter(isDrawn);
   const values = drawn.map((row) => row.value);
   const percents = shares(values);
-  const palette = colors?.length ? colors : chartColors;
-  // With a colour for every row, a row keeps its own whichever others are drawn. A shorter list goes to the segments as drawn.
-  const byRow = palette.length >= data.length;
+  const palette = ringColors(drawn, data.length, colors?.length ? colors : chartColors);
   const segments = ringDashes(values, CIRCUMFERENCE, 1).map((dash, i) => {
     const { id, label } = drawn[i] as DonutRow;
-    const color =
-      id === OTHER
-        ? "var(--muted-foreground)"
-        : (palette[(byRow ? id : i) % palette.length] as string);
+    const color = palette[i] as string;
     return { ...dash, id, label, color, share: formatShare.format((percents[i] as number) / 100) };
   });
   const segmentOf = new Map(segments.map((segment) => [segment.id, segment]));
