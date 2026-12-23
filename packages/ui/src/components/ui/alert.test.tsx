@@ -52,8 +52,9 @@ describe("Alert", () => {
   });
 
   it("keeps its role when a wrapper passes an undefined one on", () => {
+    const passedOn = { role: undefined };
     render(
-      <Alert role={undefined} variant="error">
+      <Alert variant="error" {...passedOn}>
         Failed
       </Alert>,
     );
