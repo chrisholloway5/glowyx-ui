@@ -123,13 +123,20 @@ If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePack
 
 ### Or copy the source
 
-This route needs Tailwind CSS v4 and the `components.json` that `npx shadcn@latest init` writes. `init` can also start a new app that has both.
+This route needs Tailwind CSS v4 and a `components.json`. If you don't have one, run this first. It can also start a new app that has both:
 
 ```bash
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
+npx shadcn@latest init
 ```
 
-The CLI copies Button, Dialog and their helper files into your project, and installs the packages they need. From then on the files are yours. If your project already has a `button.tsx` (`init` writes shadcn/ui's), the CLI asks before it replaces it. Dialog works with either.
+Then copy the components:
+
+```bash
+npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
+npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json
+```
+
+The CLI copies Dialog, Button and their helper files into your project, and installs the packages they need. From then on the files are yours. If your project already has a `button.tsx` (`init` writes shadcn/ui's), the CLI asks before it replaces it. Dialog works with either.
 
 To run the example above on the copied files, change its imports to these:
 

@@ -71,7 +71,13 @@ export default function App() {
 
 ## Or copy the source
 
-This route needs Tailwind CSS v4 and the `components.json` that `npx shadcn@latest init` writes.
+This route needs Tailwind CSS v4 and a `components.json`. If you don't have one, run this first:
+
+```bash
+npx shadcn@latest init
+```
+
+Then copy a component:
 
 ```bash
 npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json

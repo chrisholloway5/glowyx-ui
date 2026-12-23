@@ -201,8 +201,9 @@ describe("the front pages", () => {
 
   it("README.md copies every component that the example on the copied files imports", () => {
     const text = read("README.md");
-    const command = text.match(/^npx shadcn@latest add .+$/m)?.[0] ?? "";
-    const copied = [...command.matchAll(/\/r\/([\w-]+)\.json/g)].map(([, name]) => name);
+    const copied = [...text.matchAll(/^npx shadcn@latest add .+\/r\/([\w-]+)\.json$/gm)].map(
+      ([, name]) => name,
+    );
     const imported = [...text.matchAll(/from "@\/components\/ui\/([\w-]+)"/g)].map(
       ([, name]) => name,
     );
