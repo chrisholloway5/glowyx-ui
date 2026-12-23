@@ -13,15 +13,20 @@ const trackClasses = [
   "relative h-2 w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
   // The fill is inside the track, and inherits this: the two colours are the value.
   "[print-color-adjust:exact]",
+  // On white paper an empty track is all but invisible from light mode, and from dark mode it looks full.
+  "print:border print:border-input print:bg-transparent",
   "forced-colors:border forced-colors:border-[CanvasText]",
 ].join(" ");
 
 const indicatorClasses = [
+  // Base UI gives it the track's own height inline, which is too high once the track has a border.
+  "print:h-full!",
   "h-full rounded-[calc(var(--radius)*4)] bg-primary transition-[width] duration-150 motion-reduce:transition-none forced-colors:bg-[Highlight]",
   "rtl:[--glowyx-progress-dir:-1] data-indeterminate:w-2/5 data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite]",
   "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70 forced-colors:motion-reduce:data-indeterminate:opacity-100",
   // Held still it fills the track, so stripes tell it from a finished bar, in forced colours too.
   "motion-reduce:data-indeterminate:[mask-image:repeating-linear-gradient(-45deg,#000_0_6px,transparent_6px_12px)]",
+  "print:data-indeterminate:w-full print:data-indeterminate:animate-none print:data-indeterminate:[mask-image:repeating-linear-gradient(-45deg,#000_0_6px,transparent_6px_12px)]",
 ].join(" ");
 
 export type ProgressProps = BaseProgress.Root.Props;

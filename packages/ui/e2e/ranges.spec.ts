@@ -199,6 +199,39 @@ test("tracks, fills and thumbs keep their colours on paper", async ({ page }) =>
   }
 });
 
+for (const dark of [false, true]) {
+  test(`on paper an empty bar is an outline, from ${dark ? "dark" : "light"} mode`, async ({
+    page,
+  }) => {
+    await open(page, { dark });
+    await page.emulateMedia({ media: "print" });
+    const edge = await resolved(page, "var(--input)");
+    for (const testId of ["progress-low", "progress-full"]) {
+      const track = part(page, testId, "progress-track");
+      expect(await css(track, "background-color")).toBe("rgba(0, 0, 0, 0)");
+      expect(await css(track, "border-top-width")).toBe("1px");
+      expect(await css(track, "border-top-color")).toBe(edge);
+      const outer = await track.boundingBox();
+      const fill = await part(page, testId, "progress-indicator").boundingBox();
+      if (!outer || !fill) throw new Error("The bar isn't drawn");
+      expect(fill.height).toBe(outer.height - 2);
+      expect(fill.y).toBe(outer.y + 1);
+    }
+  });
+}
+
+test("on paper a bar with no value is striped across the track, not caught in mid-slide", async ({
+  page,
+}) => {
+  await open(page);
+  await page.emulateMedia({ media: "print" });
+  const fill = part(page, "progress-busy", "progress-indicator");
+  expect(await css(fill, "animation-name")).toBe("none");
+  expect(await css(fill, "mask-image")).toContain("repeating-linear-gradient");
+  const track = await part(page, "progress-busy", "progress-track").boundingBox();
+  await expect.poll(async () => (await fill.boundingBox())?.width).toBe((track?.width ?? 0) - 2);
+});
+
 test("in a right-to-left page with DirectionProvider, the pointer, the arrow keys and the thumb agree", async ({
   page,
 }) => {
