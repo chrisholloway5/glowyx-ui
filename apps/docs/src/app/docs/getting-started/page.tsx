@@ -57,6 +57,12 @@ const lateValues = `<Select value={settings?.plan ?? null}>…</Select>
 <ToggleGroup value={settings?.days ?? []}>…</ToggleGroup>
 <Input value={settings?.name ?? ""} />`;
 
+const rightToLeft = `import { DirectionProvider } from "glowyx-ui";
+
+<DirectionProvider direction="rtl">
+  <App />
+</DirectionProvider>`;
+
 export default function GettingStarted() {
   return (
     <div className="flex flex-col gap-14">
@@ -205,6 +211,20 @@ export default function GettingStarted() {
           Every part has a <InlineCode>data-slot</InlineCode> for your CSS to select, such as{" "}
           <InlineCode>[data-slot=&quot;dialog-title&quot;]</InlineCode>, and the names are stable.
           The effects have the class <InlineCode>glowyx</InlineCode> instead.
+        </P>
+      </Section>
+
+      <Section id="right-to-left" title="Right-to-left">
+        <P>
+          Set <InlineCode>dir=&quot;rtl&quot;</InlineCode> on the <InlineCode>html</InlineCode>{" "}
+          element, and put <InlineCode>DirectionProvider</InlineCode> round your app:
+        </P>
+        <CodeBlock lang="tsx" code={rightToLeft} />
+        <P>
+          Without the provider, the arrow keys go backwards in Tabs, Slider and submenus, and a
+          press on a slider sets the value at its other end. If you copied the components, import it
+          from <InlineCode>@base-ui/react/direction-provider</InlineCode>, which the CLI has
+          installed.
         </P>
       </Section>
 

@@ -12,7 +12,7 @@ const styles = join(import.meta.dirname, "../../../../../../packages/ui/src/styl
 
 // What the page names already and another lane of 0.1.0 brings. Delete this list, and the two
 // places that read it, once the package exports both.
-const landing = ["SelectFieldLabel"];
+const landing = ["DirectionProvider", "SelectFieldLabel"];
 const exported = new Set([...Object.keys(glowyx), ...landing]);
 
 let snippets: string[];
@@ -48,6 +48,7 @@ describe("Getting started", () => {
       ),
     );
     expect(names).toContain("Button");
+    expect(names).toContain("DirectionProvider");
     expect(names.filter((name) => !exported.has(name))).toEqual([]);
   });
 
