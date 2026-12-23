@@ -1,0 +1,140 @@
+# Releasing
+
+For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
+
+You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish by itself, and no npm token is stored anywhere.
+
+The examples use 0.1.0. For a later release, use its number.
+
+## Set up once
+
+1. **Second factor.** On npmjs.com, turn on two-factor authentication for the account that owns `glowyx-ui`.
+2. **The GitHub environment.** In the repository, open **Settings → Environments → New environment** and name it `npm`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a rule of the type **Tag**: `v*`. You don't need reviewers, because you approve on npm. Do this first: if the environment is missing when a release runs, GitHub makes one with no rules.
+3. **The trusted publisher.** This is what lets the workflow stage a version without a password. On npmjs.com, open `glowyx-ui`, then **Settings → Trusted publishing → GitHub Actions**, and enter exactly this:
+
+   | Field | Value |
+   |---|---|
+   | Organization or user | `chrisholloway5` |
+   | Repository | `glowyx-ui` |
+   | Workflow filename | `release.yml` |
+   | Environment name | `npm` |
+   | Allowed actions | Staging only: leave `npm publish` and `npm dist-tag` off |
+
+   npm doesn't check what you type. Capitals count.
+
+   **A new entry stops working after two days** unless a release has gone through it. So add it on the day of the first release, or delete it and add it again that day. After the first release it lasts.
+
+4. **After the first release has worked,** open **Settings → Publishing access** on npmjs.com and choose **Require two-factor authentication and disallow tokens**. The workflow doesn't use one.
+
+## Release a version
+
+### 1. Open a release pull request
+
+```bash
+git switch main && git pull
+git switch -c release-0.1.0
+npm ci
+npm run release:version
+```
+
+The last command works out the next version from the notes in `.changeset/`. You should see:
+
+- the new version in `packages/ui/package.json` and `package-lock.json`
+- a new section at the top of `packages/ui/CHANGELOG.md`
+- the notes gone from `.changeset/`
+
+If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
+
+Read the new section as someone who uses the library, and edit it until it reads well. For 0.1.0, delete the heading "Minor Changes": it means nothing on a first release.
+
+Commit, push, open the pull request and merge it when CI is green.
+
+### 2. Rehearse, if you like
+
+On GitHub, open **Actions → Release → Run workflow** and run it on `main`. It does everything but the staging. A green run ends with "Rehearsal: glowyx-ui 0.1.0 is ready".
+
+### 3. Publish the GitHub Release
+
+Open **Releases → Draft a new release**.
+
+- **Tag:** type `v0.1.0`, the version with a `v` in front, and choose to create it on publish.
+- **Target:** `main`.
+- **Title:** `v0.1.0`.
+- **Description:** the new section of the changelog.
+- Leave **pre-release** off.
+
+Click **Publish release**. Under **Actions → Release** you should see four parts go green: Check the version, Gate (all of CI), Build and pack, Stage on npm. The run's page ends with "glowyx-ui 0.1.0 is waiting for your approval", its file count, sizes and checksum.
+
+### 4. Approve it on npm
+
+1. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
+2. Find `glowyx-ui` 0.1.0. Compare its SHASUM with the one on the run's page.
+3. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again.
+
+If **Approve** is greyed out, npm is still checking the file. Wait, then refresh the page.
+
+For the first release, approve on the same day, while the trusted publisher is new.
+
+### 5. Check the result
+
+npm scans a new version first. It can take 15 minutes or more before people can install it. Then:
+
+```bash
+npm view glowyx-ui version   # 0.1.0
+```
+
+- Look at [the npm page](https://www.npmjs.com/package/glowyx-ui): the version, the README and a **Provenance** section that names this repository.
+- In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
+
+## When something goes wrong
+
+The run's page says what happened in plain words. Until you approve a version on npm, its number is free to use again.
+
+| What you see | What to do |
+|---|---|
+| **This can't be released** | The tag, the version, the changelog and `main` don't agree, and the page says which. Delete the GitHub Release and its tag, put it right, and publish the Release again. |
+| **npm already has glowyx-ui 0.1.0** and the run is green | It is public already. There is nothing to do. |
+| **npm already has a glowyx-ui 0.1.0** and the run is red | It is probably waiting for you under **Staged Packages**. Approve it, or reject it and choose **Re-run failed jobs**. |
+| **npm did not accept this workflow** | The trusted publisher is missing, older than two days without a release, or mistyped. Delete it, add it again as above, and choose **Re-run failed jobs**. |
+| A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. Then delete the GitHub Release and its tag, and publish the Release again. |
+| **Staging failed** | Choose **Re-run failed jobs** once. If it fails again, publish by hand. |
+
+A re-run always uses the commit that was tagged. If the code has to change, you need a new tag.
+
+### Publish by hand
+
+Only for when staging doesn't work. The version gets no provenance this way.
+
+1. If the version is under **Staged Packages**, reject it. Otherwise npm refuses a second one.
+2. On the run's page, under **Artifacts**, download `package` and unzip it. It holds the file that was tested. If there is none, make it from the tagged commit:
+
+   ```bash
+   npm ci
+   npm run build
+   npm run package:check -- --out ../package
+   ```
+
+3. In the folder with the file:
+
+   ```bash
+   npm login
+   npm publish ./glowyx-ui-0.1.0.tgz
+   npm logout
+   ```
+
+   npm asks for your second factor.
+
+### Undo a bad release
+
+The best repair is a new version. A version number can never be used twice, not even after it is removed.
+
+1. Warn people off the bad one. They see this when they install it:
+
+   ```bash
+   npm deprecate glowyx-ui@0.1.0 "Broken. Use 0.1.1 instead."
+   ```
+
+2. If there is an older good version, make it the default again: `npm dist-tag add glowyx-ui@<version> latest`.
+3. Fix the problem, add a changeset, and release 0.1.1 as above.
+
+Remove a version only if it does harm, such as a leaked secret: `npm unpublish glowyx-ui@0.1.0`. npm allows it for 72 hours, if no other package depends on it. Treat the secret as stolen anyway, and replace it.

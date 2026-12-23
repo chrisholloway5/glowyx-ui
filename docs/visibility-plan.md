@@ -49,8 +49,7 @@ Milestone 7 (docs completeness) should include:
 ## Package registries, after `0.1.0` is on npm
 
 - **npm:**
-  - **For you:** publish `0.1.0` with your 2FA code (`npm publish -w glowyx-ui --access public`).
-  - **For me:** after that, set up npm trusted publishing from CI, so each later release carries a provenance badge on npm.
+  - **For you:** set up the trusted publisher, publish the GitHub Release and approve the staged version on npmjs.com. [Releasing](releasing.md) has the steps.
   - **No sign-up needed:** jsDelivr and unpkg mirror the package automatically. Socket, libraries.io and npm trends list it by themselves.
 - **shadcn registry directory:** a pull request to `shadcn-ui/ui` that adds `@glowyx` to `apps/v4/registry/directory.json`. After that, `npx shadcn add @glowyx/aurora` works without a URL, and the registry appears in the directory at ui.shadcn.com. The directory needs a public registry index at `/r/registry.json`, and Glowyx's is already live. The design doc lists this as a post-launch step. I can open the PR. ([how to submit](https://ui.shadcn.com/docs/registry/registry-index))
 - **21st.dev:** a large community catalog of React and Tailwind components that design engineers browse. Publish the effects there with its CLI (`21st publish`), then submit each one for featuring. Every listing links back. It needs your 21st.dev account. ([publishing guide](https://help.21st.dev/publishing/quick-start))
@@ -94,7 +93,7 @@ Spread the posts over a week, each linking the docs. Every post needs your accou
 | You (your accounts) | Me (in this repo) |
 |---|---|
 | Upload the social preview image | README recording and badges (milestone 8) |
-| Publish `0.1.0` to npm with your 2FA code | Releases, changelog, trusted publishing (milestone 8) |
+| Approve `0.1.0` on npm with your second factor ([how](releasing.md)) | Changelog and the release workflow (milestone 8) |
 | GitHub Sponsors; OpenSSF Best Practices badge | Discussions announcements per milestone |
 | Search Console and Bing verification; optional custom domain | Sitemap, page descriptions, OpenGraph images, StackBlitz/CodeSandbox starters (milestone 7) |
 | 21st.dev account; launch-week posts (HN, X, Reddit, Product Hunt, newsletters) | Drafts of every post; the shadcn directory and curated-list pull requests |
