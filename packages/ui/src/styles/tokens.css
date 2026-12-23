@@ -4,10 +4,12 @@
  * Token names match shadcn's, plus success, warning, info, glow-1..3, chart-1..5, overlay (the
  * colour behind a dialog) and popup-shadow. Those two are the foreground written out, not read from
  * --foreground: an app whose dark mode doesn't reach them must not get a white veil and glow.
+ * A popup's shadow changes colour through --popup-shadow, not through a class like shadow-red-500.
  *
  * color-scheme is for what the browser draws itself: scrollbars, date icons, autofill.
  * :host is for styles.css inside a shadow root, where :root matches nothing. A `dark` class on
- * the host element, or on anything inside, turns it dark.
+ * the host element, or on anything inside, turns it dark. A shadow root starts from this theme, not
+ * from the page's: the page's CSS sets its own values on the host element too, and they win there.
  */
 
 :host,

@@ -130,4 +130,7 @@ test("a shadow root with our stylesheet has the theme's colours, light and dark"
   await expect.poll(background).toBe("oklch(0.5 0.22 265)");
   await page.locator("#widget").evaluate((host) => host.classList.add("dark"));
   await expect.poll(background).toBe("oklch(0.7 0.16 265)");
+  // An app's own colours reach the widget once they are set on the element that holds it.
+  await page.addStyleTag({ content: "#widget { --primary: rgb(255, 100, 180) }" });
+  await expect.poll(background).toBe("rgb(255, 100, 180)");
 });
