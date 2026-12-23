@@ -1470,6 +1470,13 @@ export const chartColoursNote = {
 const chartMotionNote =
   "Bars or segments change over 150 ms when the data changes, and at once with reduced motion.";
 
+/** For Toggle and Toggle Group. */
+const pressedColourNote = {
+  id: "pressed-colour",
+  title: "The colour of a pressed toggle",
+  text: "A pressed toggle takes its border and its fill from --primary. A light brand colour, such as yellow, hardly shows on a light page: use a darker --primary there, or add data-pressed:border-foreground to the toggles. A pressed fill of your own needs the same colour under the pointer and while it is held down: data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700.",
+};
+
 /** A chart page's "Size and layout" note: what is its own, then what charts share. */
 const layoutNote = (size: string) => ({
   id: "layout",
@@ -2028,6 +2035,7 @@ export const componentDocs: ComponentDoc[] = [
         inherits: everyPropOf("toggle", "Base UI Toggle"),
       },
     ],
+    notes: [pressedColourNote],
     keyboard: [{ keys: "Enter or Space", action: "Presses or releases it." }],
     accessibility:
       "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
@@ -2056,6 +2064,7 @@ export const componentDocs: ComponentDoc[] = [
         title: "Size and layout",
         text: "Toggles that don't fit side by side go on to the next line. In a flex row the group doesn't shrink to make room for what is beside it: give a row that has to fit a phone flex-wrap. A vertical group is one column, as wide as its widest toggle.",
       },
+      pressedColourNote,
       {
         id: "toggle",
         title: "The Toggle that goes with it",
