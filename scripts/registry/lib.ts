@@ -202,3 +202,15 @@ export function buildItem(
   }
   return built;
 }
+
+/** Whitespace, `//` line comments and block comments, however many, before the first statement. */
+const LEADING_TRIVIA = /^(?:\s|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/;
+
+/**
+ * Whether a source starts with a "use client" directive, in either quote, after any whitespace and
+ * comments. A comment that names the directive is not one. check.ts runs it on installed files;
+ * it lives here, rather than in check.ts, so it can be tested.
+ */
+export function startsWithUseClient(source: string): boolean {
+  return /^(["'])use client\1/.test(source.replace(LEADING_TRIVIA, ""));
+}

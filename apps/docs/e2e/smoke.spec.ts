@@ -96,6 +96,56 @@ test("the code toggle shows an example's source", async ({ page }) => {
   );
 });
 
+test("the Tabs example shows the panel of the tab you choose", async ({ page }) => {
+  await page.goto("/docs/components/tabs/");
+  await page.getByRole("tab", { name: "Activity" }).first().click();
+  await expect(page.getByRole("tabpanel", { name: "Activity" })).toHaveText(
+    "The last change was merged two hours ago.",
+  );
+});
+
+test("the Accordion example opens a section and shows its answer", async ({ page }) => {
+  await page.goto("/docs/components/accordion/");
+  await page.getByRole("button", { name: "Is there a free plan?" }).first().click();
+  await expect(page.getByText("The free plan covers one project.").first()).toBeVisible();
+});
+
+test("the Collapsible example shows its content when opened", async ({ page }) => {
+  await page.goto("/docs/components/collapsible/");
+  const trigger = page.getByRole("button", { name: "Show items" }).first();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("listitem").filter({ hasText: /^Pen set$/ })).toBeVisible();
+});
+
+test("the Breadcrumbs example opens its collapsed pages in a menu", async ({ page }) => {
+  await page.goto("/docs/components/breadcrumbs/");
+  await page.getByRole("button", { name: "More pages" }).first().click();
+  await expect(page.getByRole("menuitem", { name: "Getting started" })).toBeVisible();
+});
+
+test("the Pagination example moves to the page you press", async ({ page }) => {
+  await page.goto("/docs/components/pagination/");
+  await page.getByRole("button", { name: "6", exact: true }).click();
+  await expect(page.getByRole("button", { name: "6", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
+test("the sortable Table example sorts by a column", async ({ page }) => {
+  await page.goto("/docs/components/table/");
+  const table = page
+    .getByRole("table")
+    .filter({ has: page.getByRole("button", { name: "Amount" }) });
+  await table.getByRole("button", { name: "Amount" }).click();
+  await expect(table.getByRole("columnheader", { name: "Amount" })).toHaveAttribute(
+    "aria-sort",
+    "ascending",
+  );
+  await expect(table.getByRole("row").nth(1)).toContainText("$35.00");
+});
+
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/button/");

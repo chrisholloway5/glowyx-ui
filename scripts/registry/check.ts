@@ -6,6 +6,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import { startsWithUseClient } from "./lib.ts";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
@@ -115,6 +116,9 @@ try {
   expectFile(app, "src/ui/slider.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );
+  expectFile(app, "src/ui/progress.tsx", (text) =>
+    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+  );
   expectFile(app, "src/ui/select.tsx", (text) => {
     if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
     if (!text.includes('from "@/ui/label"')) return 'does not import "@/ui/label"';
@@ -137,7 +141,14 @@ try {
       : 'does not import "@/lib/button-variants"',
   );
   expectFile(app, "src/lib/button-variants.ts", (text) =>
-    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
+  );
+  expectFile(app, "src/ui/pagination.tsx", (text) =>
+    text.includes('from "@/ui/button"') ? undefined : 'does not import "@/ui/button"',
+  );
+  // Pagination doesn't import its range helper: the item ships it beside the component.
+  expectFile(app, "src/lib/pagination-range.ts", (text) =>
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/ui/input.tsx", (text) =>
     text.includes('from "@/lib/merge-class-name"')
@@ -145,10 +156,21 @@ try {
       : 'does not import "@/lib/merge-class-name"',
   );
   expectFile(app, "src/lib/merge-class-name.ts", (text) =>
-    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/hooks/use-in-view.ts");
+  expectFile(app, "src/ui/card.tsx", (text) =>
+    text.includes('from "@/hooks/use-part"') ? undefined : 'does not import "@/hooks/use-part"',
+  );
+  expectFile(app, "src/hooks/use-part.ts", (text) =>
+    startsWithUseClient(text) ? undefined : 'must start with "use client"',
+  );
   expectFile(app, "src/ui/alert.tsx", (text) =>
+    text.includes('from "@/lib/status-styles"')
+      ? undefined
+      : 'does not import "@/lib/status-styles"',
+  );
+  expectFile(app, "src/ui/badge.tsx", (text) =>
     text.includes('from "@/lib/status-styles"')
       ? undefined
       : 'does not import "@/lib/status-styles"',
@@ -160,7 +182,7 @@ try {
     return undefined;
   });
   expectFile(app, "src/lib/status-styles.ts", (text) =>
-    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",

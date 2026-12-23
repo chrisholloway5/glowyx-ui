@@ -275,6 +275,85 @@ for (const [condition, host] of [
       expect(chip.backgroundColor).not.toBe(alert.backgroundColor);
     });
 
+    test("a badge is a pill with its fill and the page's font", async ({ page }) => {
+      await open(page, host);
+      const badge = await style(page, "badge");
+      expect(badge.backgroundColor).not.toBe(transparent);
+      expect(badge.paddingLeft).toBe("8px");
+      expect(badge.fontFamily).toContain("Georgia");
+      const radius = await page
+        .getByTestId("badge")
+        .evaluate((el) => Number.parseFloat(getComputedStyle(el).borderTopLeftRadius));
+      expect(radius).toBeGreaterThanOrEqual(badge.height / 2);
+      const outline = await style(page, "badge-outline");
+      expect(outline.borderWidth).toBe("1px");
+      expect(outline.borderStyle).toBe("solid");
+      expect(outline.backgroundColor).toBe(transparent);
+    });
+
+    test("avatars in a group overlap, each ringed in the page's background, and a failed image shows its initials", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const avatars = page.getByTestId("avatar-group").locator("[data-slot=avatar]");
+      await expect(avatars).toHaveCount(3);
+      const first = avatars.nth(0);
+      const second = avatars.nth(1);
+      await expect(first.locator("img")).toBeVisible();
+      await expect(second.getByText("BK")).toBeVisible();
+      await expect(second.locator("img")).toHaveCount(0);
+      const boxes = await avatars.evaluateAll((els) =>
+        els.map((el) => {
+          const box = el.getBoundingClientRect();
+          return { left: box.left, right: box.right, shadow: getComputedStyle(el).boxShadow };
+        }),
+      );
+      expect(boxes[1].left).toBeLessThan(boxes[0].right);
+      expect(boxes[2].left).toBeLessThan(boxes[1].right);
+      for (const box of boxes) expect(box.shadow).not.toBe("none");
+    });
+
+    test("a kbd draws its border and muted fill in a monospace font", async ({ page }) => {
+      await open(page, host);
+      const key = await style(page, "kbd");
+      expect(key.borderWidth).toBe("1px");
+      expect(key.borderStyle).toBe("solid");
+      expect(key.backgroundColor).not.toBe(transparent);
+      // The theme's mono stack, whose first family is the one --font-mono lists first.
+      const mono = styles
+        .match(/--font-mono:\s*([^,;]+)/)?.[1]
+        ?.trim()
+        .replace(/^["']|["']$/g, "");
+      expect(mono, "the stylesheet defines --font-mono").toBeTruthy();
+      expect(key.fontFamily.startsWith(mono ?? "")).toBe(true);
+    });
+
+    test("a two-word key stays on one line in a narrow box", async ({ page }) => {
+      await open(page, host);
+      const key = page.getByTestId("kbd-narrow");
+      const fit = await key.evaluate((el) => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+        height: el.getBoundingClientRect().height,
+      }));
+      expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight);
+      expect(fit.height).toBeLessThanOrEqual(20);
+    });
+
+    test("a separator draws a 1px line across its container, and down it when vertical", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const across = await style(page, "separator");
+      expect(across.width).toBe(300);
+      expect(across.height).toBe(1);
+      expect(across.backgroundColor).not.toBe(transparent);
+      const down = await style(page, "separator-vertical");
+      expect(down.height).toBe(40);
+      expect(down.width).toBe(1);
+      expect(down.backgroundColor).not.toBe(transparent);
+    });
+
     test("a link styled with buttonVariants matches the Button", async ({ page }) => {
       await open(page, host);
       const button = await style(page, "button-lg");
@@ -781,6 +860,406 @@ for (const [condition, host] of [
       });
       expect(inner.scrollHeight).toBeGreaterThan(inner.clientHeight);
       expect(inner.scrollTop).toBe(200);
+    });
+
+    test("a tab list wider than its container scrolls inside it, and End brings the last tab into view", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const list = wrapper.locator("[data-slot=tabs-list]");
+      const outer = await wrapper.boundingBox();
+      const box = await list.boundingBox();
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+        (outer?.x ?? 0) + (outer?.width ?? 0) + 0.5,
+      );
+      expect(await list.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      await wrapper.getByRole("tab", { name: "Section 1" }).click();
+      await page.keyboard.press("End");
+      const last = wrapper.getByRole("tab", { name: "Section 8" });
+      await expect(last).toBeFocused();
+      await expect(last).toHaveAttribute("aria-selected", "true");
+      await expect(async () => {
+        const tab = await last.boundingBox();
+        const view = await list.boundingBox();
+        expect(tab?.x ?? 0).toBeGreaterThanOrEqual((view?.x ?? 0) - 0.5);
+        expect((tab?.x ?? 0) + (tab?.width ?? 0)).toBeLessThanOrEqual(
+          (view?.x ?? 0) + (view?.width ?? 0) + 0.5,
+        );
+      }).toPass();
+    });
+
+    test("a tab reached by an arrow key keeps its focus ring inside the list", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const list = wrapper.locator("[data-slot=tabs-list]");
+      const tabs = wrapper.getByRole("tab");
+      const count = await tabs.count();
+      expect(count).toBeGreaterThan(2);
+      await tabs.first().click();
+      const presses = [
+        ...Array.from({ length: count - 1 }, () => "ArrowRight"),
+        ...Array.from({ length: count - 1 }, () => "ArrowLeft"),
+      ];
+      let index = 0;
+      for (const key of presses) {
+        index += key === "ArrowRight" ? 1 : -1;
+        await page.keyboard.press(key);
+        const tab = tabs.nth(index);
+        await expect(tab).toBeFocused();
+        // The 3px ring must have room on both sides, so the tab sits 3px or more inside the list.
+        await expect(
+          async () => {
+            const box = await tab.boundingBox();
+            const view = await list.boundingBox();
+            expect(box?.x ?? 0).toBeGreaterThanOrEqual((view?.x ?? 0) + 3 - 0.5);
+            expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+              (view?.x ?? 0) + (view?.width ?? 0) - 3 + 0.5,
+            );
+          },
+          `tab ${index + 1} after ${key}`,
+        ).toPass();
+      }
+    });
+
+    test("the selected tab is drawn on its own fill inside the pill-shaped list", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const list = wrapper.locator("[data-slot=tabs-list]");
+      const fill = (el: Locator) => el.evaluate((node) => getComputedStyle(node).backgroundColor);
+      const listFill = await fill(list);
+      const selected = await fill(wrapper.getByRole("tab", { name: "Section 1" }));
+      expect(selected).not.toBe(transparent);
+      expect(selected).not.toBe(listFill);
+      expect(await fill(wrapper.getByRole("tab", { name: "Section 2" }))).toBe(transparent);
+      const pill = await list.evaluate((el) => ({
+        radius: Number.parseFloat(getComputedStyle(el).borderTopLeftRadius),
+        height: el.getBoundingClientRect().height,
+      }));
+      expect(pill.radius).toBeGreaterThanOrEqual(pill.height / 2);
+    });
+
+    test("the selected tab draws a primary bar under its label, and the others do not", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const bar = (name: string) =>
+        wrapper.getByRole("tab", { name }).evaluate((el) => {
+          const s = getComputedStyle(el, "::after");
+          return { opacity: s.opacity, backgroundColor: s.backgroundColor };
+        });
+      const primary = (await style(page, "button-default")).backgroundColor;
+      expect(await bar("Section 1")).toEqual({ opacity: "1", backgroundColor: primary });
+      expect((await bar("Section 2")).opacity).toBe("0");
+    });
+
+    test("a closed accordion panel is hidden until found, and opens when the browser finds its text", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const accordion = page.getByTestId("accordion");
+      const panel = accordion.locator("[data-slot=accordion-content]", {
+        hasText: "Returns are free for 30 days.",
+      });
+      await expect(panel).toHaveAttribute("hidden", "until-found");
+      await expect(panel).toBeHidden();
+      await panel.evaluate((el) => el.dispatchEvent(new Event("beforematch")));
+      await expect(panel).toBeVisible();
+      await expect(accordion.getByRole("button", { name: "Returns" })).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+    });
+
+    test("an open accordion panel grows with its content", async ({ page }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const accordion = page.getByTestId("accordion");
+      await accordion.getByRole("button", { name: "Details" }).click();
+      const panel = accordion.locator("[data-slot=accordion-content]", { hasText: "Show more" });
+      await expect(async () => {
+        expect(
+          await panel.evaluate((el) => el.style.getPropertyValue("--accordion-panel-height")),
+        ).toBe("auto");
+      }).toPass();
+      await accordion.getByRole("button", { name: "Show more" }).click();
+      const { client, scroll } = await panel.evaluate((el) => ({
+        client: el.clientHeight,
+        scroll: el.scrollHeight,
+      }));
+      expect(client).toBe(scroll);
+      expect(client).toBeGreaterThan(200);
+    });
+
+    test("an accordion's chevron turns half way round once its section is open, with reduced motion", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const trigger = page.getByTestId("accordion").getByRole("button", { name: "Returns" });
+      const turn = () => trigger.locator("svg").evaluate((el) => getComputedStyle(el).rotate);
+      expect(await turn()).toBe("none");
+      await trigger.click();
+      await expect(async () => expect(await turn()).toBe("180deg")).toPass();
+    });
+
+    test("a long unbroken word in an accordion's trigger or panel stays inside it at 320px", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const accordion = page.getByTestId("accordion-long");
+      const trigger = accordion.locator("[data-slot=accordion-trigger]");
+      const body = accordion.locator("[data-slot=accordion-body]");
+      await expect(body).toBeVisible();
+      const fits = (el: Locator) => el.evaluate((node) => node.scrollWidth <= node.clientWidth);
+      expect(await fits(trigger)).toBe(true);
+      expect(await fits(body)).toBe(true);
+      const outer = await trigger.boundingBox();
+      const chevron = await trigger.locator("svg").boundingBox();
+      expect((chevron?.x ?? 0) + (chevron?.width ?? 0)).toBeLessThanOrEqual(
+        (outer?.x ?? 0) + (outer?.width ?? 0) + 0.5,
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
+    test("an open collapsible shows all of its content, and none once closed", async ({ page }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const collapsible = page.getByTestId("collapsible");
+      const content = collapsible.locator("[data-slot=collapsible-content]");
+      await collapsible.getByRole("button", { name: "Show items" }).click();
+      await expect(async () => {
+        expect(
+          await content.evaluate((el) => el.style.getPropertyValue("--collapsible-panel-height")),
+        ).toBe("auto");
+      }).toPass();
+      const { client, scroll } = await content.evaluate((el) => ({
+        client: el.clientHeight,
+        scroll: el.scrollHeight,
+      }));
+      expect(client).toBe(scroll);
+      expect(client).toBeGreaterThan(0);
+      await collapsible.getByRole("button", { name: "Show items" }).click();
+      await expect(content).toBeHidden();
+    });
+
+    test("a long unbroken word in a tab panel stays inside it at 320px", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const panel = page.getByTestId("tabs-long").locator("[data-slot=tabs-content]");
+      await expect(panel).toBeVisible();
+      expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
+    test("a long unbroken word in a collapsible's content stays inside it at 320px", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const content = page
+        .getByTestId("collapsible-long")
+        .locator("[data-slot=collapsible-content]");
+      await expect(content).toBeVisible();
+      expect(await content.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
+    test("a long breadcrumb trail wraps on a 320px phone instead of widening the page", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const trail = page.getByTestId("breadcrumbs-long");
+      const items = trail.locator("[data-slot=breadcrumbs-item]");
+      const first = await items.first().boundingBox();
+      const last = await items.last().boundingBox();
+      expect(first).not.toBeNull();
+      expect(last).not.toBeNull();
+      // Wrapped: the last crumb sits on a line below the first.
+      expect(last?.y ?? 0).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0) - 1);
+      // Every crumb, the one unbroken word included, ends inside the phone.
+      const rights = await items.evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect().right),
+      );
+      for (const right of rights) expect(right).toBeLessThanOrEqual(320);
+      const link = trail.locator("[data-slot=breadcrumbs-link]", { hasText: "files.example.com" });
+      expect(await link.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      // The prebuilt stylesheet has no preflight to take the numbers off the list.
+      expect(
+        await trail
+          .locator("[data-slot=breadcrumbs-list]")
+          .evaluate((el) => getComputedStyle(el).listStyleType),
+      ).toBe("none");
+    });
+
+    test("a ten-page pagination fits a 320px phone, and Previous and Next keep their names", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const nav = page.getByRole("navigation", { name: "Pagination" });
+      const previous = nav.getByRole("link", { name: "Previous" });
+      await expect(previous).toBeVisible();
+      await expect(nav.getByRole("link", { name: "Next" })).toBeVisible();
+      expect((await previous.boundingBox())?.width).toBeLessThanOrEqual(36.5);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      // Every item, wrapped or not, ends inside the phone.
+      const rights = await nav
+        .locator("[data-slot=pagination-item]")
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().right));
+      expect(rights.length).toBe(9);
+      for (const right of rights) expect(right).toBeLessThanOrEqual(320);
+      // The prebuilt stylesheet has no preflight to take the bullets off the list.
+      expect(
+        await nav
+          .locator("[data-slot=pagination-list]")
+          .evaluate((el) => getComputedStyle(el).listStyleType),
+      ).toBe("none");
+      await page.setViewportSize({ width: 1280, height: 720 });
+      expect((await previous.boundingBox())?.width).toBeGreaterThan(60);
+    });
+
+    test("a scroll area that overflows takes focus, shows its ring, scrolls with the arrow keys and draws its thumb", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const viewport = page.getByTestId("scroll-area").locator("[data-slot=scroll-area-viewport]");
+      await tabTo(page, viewport);
+      expect((await ring(viewport)).ringAlpha).toBe(1);
+      for (let presses = 0; presses < 3; presses += 1) await page.keyboard.press("ArrowDown");
+      await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+      const thumb = page
+        .getByTestId("scroll-area")
+        .locator("[data-slot=scroll-area-thumb][data-orientation=vertical]");
+      await expect(thumb).toBeVisible();
+      const height = (await thumb.boundingBox())?.height ?? 0;
+      expect(height).toBeGreaterThan(10);
+      expect(height).toBeLessThan(120);
+      expect(await thumb.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
+        transparent,
+      );
+    });
+
+    test("a table wider than a 320px phone scrolls inside its container, which the keyboard can reach", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const container = page.getByTestId("table-wide").locator("[data-slot=table-container]");
+      await expect(container).toHaveAttribute("tabindex", "0");
+      await tabTo(page, container);
+      expect((await ring(container)).ringAlpha).toBe(1);
+      for (let presses = 0; presses < 4; presses += 1) await page.keyboard.press("ArrowRight");
+      await expect.poll(() => container.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await expect(container).not.toHaveAttribute("tabindex");
+    });
+
+    test("a progress bar fills to its value, and an indeterminate one slides unless motion is reduced", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const track = page.getByTestId("progress").locator("[data-slot=progress-track]");
+      const fill = page.getByTestId("progress").locator("[data-slot=progress-indicator]");
+      const sliding = page
+        .getByTestId("progress-indeterminate")
+        .locator("[data-slot=progress-indicator]");
+      const width = (el: typeof fill) => el.evaluate((node) => node.getBoundingClientRect().width);
+      const trackWidth = await width(track);
+      expect(Math.abs((await width(fill)) - trackWidth * 0.6)).toBeLessThanOrEqual(1);
+      // getAnimations() proves the keyframes exist: animation-name is set even when they don't.
+      expect(await sliding.evaluate((el) => el.getAnimations().length)).toBe(1);
+      expect(Math.abs((await width(sliding)) - trackWidth * 0.4)).toBeLessThanOrEqual(1);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(await sliding.evaluate((el) => el.getAnimations().length)).toBe(0);
+      expect(Math.abs((await width(sliding)) - trackWidth)).toBeLessThanOrEqual(1);
+      expect(await sliding.evaluate((el) => getComputedStyle(el).opacity)).toBe("0.7");
+    });
+
+    test("an indeterminate progress bar slides from the inline start to the inline end", async ({
+      page,
+    }) => {
+      await open(page, host);
+      /** Pauses the bar at the start and near the end of its slide and reports where it is, against its track. */
+      const slide = async (testId: string) => {
+        const root = page.getByTestId(testId);
+        const track = await root.locator("[data-slot=progress-track]").boundingBox();
+        const ends = await root.locator("[data-slot=progress-indicator]").evaluate((el) => {
+          const animation = el.getAnimations()[0] as CSSAnimation;
+          animation.pause();
+          const at = (time: number) => {
+            animation.currentTime = time;
+            const box = el.getBoundingClientRect();
+            return { left: box.left, right: box.right };
+          };
+          return { start: at(0), end: at(1499) };
+        });
+        return { track: track as NonNullable<typeof track>, ...ends };
+      };
+      const ltr = await slide("progress-indeterminate");
+      // It begins clear of the track's left edge, and ends clear of its right edge.
+      expect(ltr.start.right).toBeLessThanOrEqual(ltr.track.x + 2);
+      expect(ltr.end.left).toBeGreaterThanOrEqual(ltr.track.x + ltr.track.width - 2);
+      const rtl = await slide("progress-indeterminate-rtl");
+      // In a right-to-left page the inline start is the right edge: it runs the other way.
+      expect(rtl.start.left).toBeGreaterThanOrEqual(rtl.track.x + rtl.track.width - 2);
+      expect(rtl.end.right).toBeLessThanOrEqual(rtl.track.x + 2);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const still = page
+        .getByTestId("progress-indeterminate-rtl")
+        .locator("[data-slot=progress-indicator]");
+      expect(await still.evaluate((el) => el.getAnimations().length)).toBe(0);
+    });
+
+    test("a spinner spins and a skeleton pulses, and both hold still under reduced motion", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const spinner = page.getByTestId("spinner").locator("svg");
+      const skeleton = page.getByTestId("skeleton");
+      const running = (el: typeof spinner) => el.evaluate((node) => node.getAnimations().length);
+      expect(await running(spinner)).toBe(1);
+      expect(await running(skeleton)).toBe(1);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(await running(spinner)).toBe(0);
+      expect(await running(skeleton)).toBe(0);
     });
 
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {

@@ -183,6 +183,30 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person's picture, with their initials when there is no picture, alone or in a group.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label for a status, a count or a category.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -190,6 +214,78 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A semantic table with a caption, header, body, footer and sortable columns.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key or shortcut, set in the keyboard's own type.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between sections, across or down.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder in the shape of content that is still loading.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that shows how far a task has got, or that it is under way.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A spinning mark that says something is loading.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/spinner.tsx",
           "type": "registry:ui"
         }
       ]
@@ -315,6 +411,82 @@
       ]
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Panels of content shown one at a time, chosen from a row of tabs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of sections that each open to show more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One section that opens and closes from a trigger.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "The trail of pages that leads to the current one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Links to the pages of a long list, with the current page marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/ui/src/lib/pagination-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scrolling region with a slim scrollbar drawn in the theme.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",
@@ -375,6 +547,18 @@
       ]
     },
     {
+      "name": "use-part",
+      "type": "registry:hook",
+      "title": "usePart",
+      "description": "Builds a component part on a plain element: its data-slot and classes, then the caller's className and props.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-part.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "merge-class-name",
       "type": "registry:lib",
       "title": "Merge className",
@@ -390,7 +574,7 @@
       "name": "status-styles",
       "type": "registry:lib",
       "title": "Status styles",
-      "description": "The filled status chips Alert and Toast share.",
+      "description": "The filled status chips Alert, Toast and Badge share.",
       "files": [
         {
           "path": "packages/ui/src/lib/status-styles.ts",

@@ -1,11 +1,10 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef } from "react";
+import { forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { buttonVariants } from "./button.js";
@@ -73,28 +72,14 @@ export function Dialog({ onOpenChange, ...props }: DialogProps) {
 }
 
 export const DialogTrigger = forwardRef<HTMLButtonElement, BaseDialog.Trigger.Props>(
-  function DialogTrigger({ className, ...props }, ref) {
-    return (
-      <BaseDialog.Trigger
-        ref={ref}
-        data-slot="dialog-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function DialogTrigger(props, ref) {
+    return <BaseDialog.Trigger ref={ref} data-slot="dialog-trigger" {...props} />;
   },
 );
 
 export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>(
-  function DialogClose({ className, ...props }, ref) {
-    return (
-      <BaseDialog.Close
-        ref={ref}
-        data-slot="dialog-close"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function DialogClose(props, ref) {
+    return <BaseDialog.Close ref={ref} data-slot="dialog-close" {...props} />;
   },
 );
 
@@ -139,29 +124,19 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
 });
 
 /** Props of DialogHeader and DialogFooter: a `div`'s props plus Base UI's `render` prop. */
-export type DialogPartProps = Omit<useRender.ComponentProps<"div">, "ref">;
-
-function useDialogPart(
-  slot: string,
-  classes: string,
-  { render, className, ...props }: DialogPartProps,
-  ref: ForwardedRef<HTMLElement>,
-) {
-  const own: Record<string, unknown> = { "data-slot": slot, className: cn(classes, className) };
-  return useRender({ defaultTagName: "div", render, ref, props: mergeProps<"div">(own, props) });
-}
+export type DialogPartProps = PartProps<"div">;
 
 /** Title and description, kept clear of the close button. */
 export const DialogHeader = forwardRef<HTMLElement, DialogPartProps>(
   function DialogHeader(props, ref) {
-    return useDialogPart("dialog-header", cn(dialogClasses.header, "pr-10"), props, ref);
+    return usePart("div", "dialog-header", cn(dialogClasses.header, "pr-10"), props, ref);
   },
 );
 
 /** Actions, stacked on small screens with the main action on top, in a row from `sm` up. */
 export const DialogFooter = forwardRef<HTMLElement, DialogPartProps>(
   function DialogFooter(props, ref) {
-    return useDialogPart("dialog-footer", dialogClasses.footer, props, ref);
+    return usePart("div", "dialog-footer", dialogClasses.footer, props, ref);
   },
 );
 

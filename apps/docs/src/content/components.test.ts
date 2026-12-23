@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
-import { componentDocs } from "./components";
+import { componentDocs, partsNote, renderNote } from "./components";
 import { nav } from "./nav";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
@@ -39,10 +39,30 @@ describe("componentDocs", () => {
     expect(Object.keys(examples).sort()).toEqual(files);
   });
 
+  it("lists the examples in alphabetical order", () => {
+    const keys = Object.keys(examples);
+    expect(keys).toEqual([...keys].sort());
+  });
+
   it("uses unique slugs that match the registry names", () => {
     const slugs = componentDocs.map((doc) => doc.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const doc of componentDocs) expect(doc.slug).toBe(doc.registryName);
+  });
+
+  it("imports every component its usage renders", () => {
+    for (const doc of componentDocs) {
+      const imported = new Set([
+        ...doc.imports,
+        ...(doc.usageImports ?? []).flatMap((i) => i.names),
+      ]);
+      const declared = new Set(
+        [...doc.usage.matchAll(/(?:function|const)\s+([A-Z]\w*)/g)].map((match) => match[1]),
+      );
+      const used = [...doc.usage.matchAll(/<([A-Z]\w*)/g)].map((match) => match[1] as string);
+      for (const name of used)
+        expect(imported.has(name) || declared.has(name), `${doc.slug}: ${name}`).toBe(true);
+    }
   });
 
   it("gives every page at least one props table", () => {
@@ -51,6 +71,27 @@ describe("componentDocs", () => {
       for (const table of doc.props)
         expect(Object.keys(table.rows).length, doc.slug).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("props table notes", () => {
+  const useRender = {
+    label: "Base UI's useRender",
+    href: "https://base-ui.com/react/utils/use-render",
+  };
+
+  it("names the element a part renders", () => {
+    expect(renderNote("nav")).toEqual({
+      text: "Also takes any nav attribute. More on render in",
+      ...useRender,
+    });
+  });
+
+  it("gives a component whose parts render different elements one note for them all", () => {
+    expect(partsNote).toEqual({
+      text: "Every part also takes render, className and any attribute of its element. More on render in",
+      ...useRender,
+    });
   });
 });
 
@@ -81,6 +122,7 @@ describe("nav", () => {
       "Forms and inputs",
       "Data display",
       "Overlays and feedback",
+      "Navigation and layout",
       "Text effects",
       "Background effects",
     ]);

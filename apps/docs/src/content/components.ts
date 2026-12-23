@@ -1,12 +1,25 @@
 import type {
+  AccordionItemProps,
+  AccordionProps,
+  AccordionTriggerProps,
   AlertDialogContentProps,
   AlertDialogProps,
   AlertOwnProps,
   AuroraOwnProps,
+  AvatarFallbackProps,
+  AvatarGroupProps,
+  AvatarImageProps,
+  AvatarProps,
+  BadgeOwnProps,
+  BreadcrumbsEllipsisOwnProps,
+  BreadcrumbsOwnProps,
+  BreadcrumbsSeparatorProps,
   ButtonOwnProps,
   CardPartProps,
   CheckboxGroupProps,
   CheckboxProps,
+  CollapsibleContentProps,
+  CollapsibleProps,
   ComboboxContentProps,
   ComboboxInputProps,
   ComboboxProps,
@@ -19,6 +32,7 @@ import type {
   FieldProps,
   GradientTextOwnProps,
   InputProps,
+  KbdProps,
   LabelProps,
   MenuCheckboxItemProps,
   MenuContentProps,
@@ -28,20 +42,38 @@ import type {
   MenuTriggerProps,
   NumberFieldOwnProps,
   NumberFieldProps,
+  PaginationEllipsisOwnProps,
+  PaginationLinkOwnProps,
+  PaginationOwnProps,
+  PaginationRangeOptions,
+  PaginationStepOwnProps,
   PopoverContentProps,
   PopoverProps,
   PopoverTriggerProps,
   PreviewCardContentProps,
   PreviewCardProps,
   PreviewCardTriggerProps,
+  ProgressProps,
+  ProgressValueProps,
   RadioGroupItemProps,
   RadioGroupProps,
+  ScrollAreaProps,
   SelectContentProps,
   SelectProps,
   SelectValueProps,
+  SeparatorProps,
+  SkeletonProps,
   SliderOwnProps,
   SliderProps,
+  SpinnerOwnProps,
   SwitchProps,
+  TableHeadOwnProps,
+  TableProps,
+  TableSortButtonProps,
+  TabsContentProps,
+  TabsListProps,
+  TabsProps,
+  TabsTriggerProps,
   TextareaOwnProps,
   TextareaProps,
   ToasterProps,
@@ -57,11 +89,18 @@ import type {
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
 const baseUi = (part: string) => `https://base-ui.com/react/components/${part}`;
-const renderNote = (element: "div" | "span" | "label") => ({
+/** The elements a useRender part renders, which the note under its props table names. */
+type PartElement = "button" | "div" | "kbd" | "label" | "nav" | "ol" | "span" | "table";
+export const renderNote = (element: PartElement) => ({
   text: `Also takes any ${element} attribute. More on render in`,
   label: "Base UI's useRender",
   href: "https://base-ui.com/react/utils/use-render",
 });
+/** The note under the one props table of a component whose parts render different elements. */
+export const partsNote = {
+  ...renderNote("div"),
+  text: "Every part also takes render, className and any attribute of its element. More on render in",
+};
 const everyPropOf = (part: string, label: string) => ({
   text: "Also takes every prop of",
   label,
@@ -374,6 +413,231 @@ const toggleGroupProps = {
   },
 } satisfies Partial<PropDocs<ToggleGroupProps>>;
 
+const tabsProps = {
+  value: {
+    type: "string | number | null",
+    description: "The value of the selected tab. Use with onValueChange to control the tabs.",
+  },
+  defaultValue: {
+    type: "string | number | null",
+    default: "0",
+    description: "The value of the tab that starts selected, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string | number | null, details) => void",
+    description: "Called with the new value when the selected tab changes.",
+  },
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description: "The direction the tabs run, and which arrow keys move between them.",
+  },
+} satisfies Partial<PropDocs<TabsProps>>;
+
+const tabsListProps = {
+  activateOnFocus: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Shows a tab's panel as soon as the arrow keys reach it. Set false to wait for Enter or Space.",
+  },
+  loopFocus: {
+    type: "boolean",
+    default: "true",
+    description: "Moves focus from the last tab to the first, and back.",
+  },
+} satisfies Partial<PropDocs<TabsListProps>>;
+
+const tabsTriggerProps = {
+  value: {
+    type: "string | number",
+    description: "Names the tab. Matches the value of its TabsContent.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the tab and keeps it from being chosen.",
+  },
+} satisfies Partial<PropDocs<TabsTriggerProps>>;
+
+const tabsContentProps = {
+  value: {
+    type: "string | number",
+    description: "Names the panel. Matches the value of its TabsTrigger.",
+  },
+  keepMounted: {
+    type: "boolean",
+    default: "false",
+    description: "Keeps the panel in the page, hidden, while its tab is not selected.",
+  },
+} satisfies Partial<PropDocs<TabsContentProps>>;
+
+const accordionProps = {
+  value: {
+    type: "string[]",
+    description:
+      "The values of the open sections. Use with onValueChange to control the accordion.",
+  },
+  defaultValue: {
+    type: "string[]",
+    description: "The values of the sections that start open, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string[], details) => void",
+    description: "Called with the values of the open sections when one opens or closes.",
+  },
+  multiple: {
+    type: "boolean",
+    default: "false",
+    description: "Lets several sections be open at once. By default opening one closes the others.",
+  },
+  hiddenUntilFound: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Keeps closed panels in the page, hidden until found, so find in page and search engines reach their text. Set false to leave closed panels out.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims every section and keeps them from opening or closing.",
+  },
+} satisfies Partial<PropDocs<AccordionProps>>;
+
+const accordionItemProps = {
+  value: {
+    type: "string",
+    description: "Names the section. Appears in the accordion's value while the section is open.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the section and keeps it from opening or closing.",
+  },
+} satisfies Partial<PropDocs<AccordionItemProps>>;
+
+const accordionTriggerProps = {
+  headingLevel: {
+    type: "2 | 3 | 4 | 5 | 6",
+    default: "3",
+    description:
+      "The level of the heading that holds the trigger. Choose the one that fits your page.",
+  },
+} satisfies Partial<PropDocs<AccordionTriggerProps>>;
+
+const collapsibleProps = {
+  open: {
+    type: "boolean",
+    description: "Whether the content is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the content starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called with the new state when the content opens or closes.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the trigger and keeps the content from opening or closing.",
+  },
+} satisfies Partial<PropDocs<CollapsibleProps>>;
+
+const collapsibleContentProps = {
+  keepMounted: {
+    type: "boolean",
+    default: "false",
+    description: "Keeps the content in the page, hidden, while it is closed.",
+  },
+  hiddenUntilFound: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Keeps closed content in the page, hidden until found, so find in page reaches its text. Leave it off when the content holds form fields, which a hidden field would still submit.",
+  },
+} satisfies Partial<PropDocs<CollapsibleContentProps>>;
+
+const breadcrumbsOwnProps: PropDocs<BreadcrumbsOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Breadcrumbs"',
+    description: "Accessible name of the navigation landmark.",
+  },
+};
+
+const breadcrumbsSeparatorProps = {
+  children: {
+    type: "ReactNode",
+    default: "an arrow",
+    description: "The mark between two items.",
+  },
+} satisfies Partial<PropDocs<BreadcrumbsSeparatorProps>>;
+
+const breadcrumbsEllipsisOwnProps: PropDocs<BreadcrumbsEllipsisOwnProps> = {
+  label: {
+    type: "string",
+    default: '"More pages"',
+    description: "Accessible name of the pages it stands for.",
+  },
+};
+
+const paginationOwnProps: PropDocs<PaginationOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Pagination"',
+    description: "Accessible name of the navigation landmark.",
+  },
+};
+
+const paginationLinkProps: PropDocs<PaginationLinkOwnProps> = {
+  current: {
+    type: "boolean",
+    description: 'Marks the current page: aria-current="page", in the outline style.',
+  },
+  disabled: {
+    type: "boolean",
+    description:
+      'Dims the link and takes it out of use: no href, role="link", aria-disabled="true" and data-disabled. On a part rendered as a button, put disabled on the button instead.',
+  },
+};
+
+const paginationStepProps: PropDocs<PaginationStepOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Previous" or "Next"',
+    description: "Accessible name, and the text shown from the sm breakpoint up.",
+  },
+  disabled: paginationLinkProps.disabled,
+};
+
+const paginationEllipsisOwnProps: PropDocs<PaginationEllipsisOwnProps> = {
+  label: {
+    type: "string",
+    default: '"More pages"',
+    description: "Accessible name of the pages it stands for.",
+  },
+};
+
+const paginationRangeProps: PropDocs<PaginationRangeOptions> = {
+  page: { type: "number", description: "The current page, counting from 1." },
+  pageCount: { type: "number", description: "How many pages there are." },
+  siblings: {
+    type: "number",
+    default: "1",
+    description: "How many pages to show on each side of the current one.",
+  },
+};
+
+const scrollAreaProps = {
+  viewportRef: {
+    type: "React.Ref<HTMLDivElement>",
+    description: "A ref to the scrolling element, for scrolling it from code.",
+  },
+} satisfies Partial<PropDocs<ScrollAreaProps>>;
+
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
     type: "string[]",
@@ -585,6 +849,122 @@ const cardProps = {
   render: renderRow,
   className: classNameRow,
 } satisfies Partial<PropDocs<CardPartProps>>;
+
+const avatarProps = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "The avatar's size: 32, 40 or 48 px.",
+  },
+} satisfies Partial<PropDocs<AvatarProps>>;
+
+const avatarImageProps = {
+  src: {
+    type: "string",
+    description: "The picture's address. The picture is drawn only once it has loaded.",
+  },
+  alt: {
+    type: "string",
+    description: "The person's name, or an empty string when the name is next to the avatar.",
+  },
+} satisfies Partial<PropDocs<AvatarImageProps>>;
+
+const avatarFallbackProps = {
+  delay: {
+    type: "number",
+    default: "0",
+    description:
+      "How long to wait before showing the fallback, in milliseconds. A delay stops the initials flashing before a picture that loads fast.",
+  },
+} satisfies Partial<PropDocs<AvatarFallbackProps>>;
+
+const avatarGroupProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<AvatarGroupProps>>;
+
+const badgeProps: PropDocs<BadgeOwnProps> = {
+  variant: {
+    type: '"default" | "secondary" | "outline" | "info" | "success" | "warning" | "error"',
+    default: '"default"',
+    description:
+      "The look. The four statuses use the same colours as Alert; outline draws only a border.",
+  },
+};
+
+const tableProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<TableProps>>;
+
+const tableHeadProps: PropDocs<TableHeadOwnProps> = {
+  sort: {
+    type: '"ascending" | "descending"',
+    description:
+      "How this column is sorted, when it is the sorted one. Sets aria-sort. Leave it out on every other column.",
+  },
+};
+
+const tableSortButtonProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<TableSortButtonProps>>;
+
+const kbdProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<KbdProps>>;
+
+const separatorProps = {
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description:
+      "The direction the line runs. Horizontal fills the width, and vertical fills the height of its flex row.",
+  },
+} satisfies Partial<PropDocs<SeparatorProps>>;
+
+const progressProps = {
+  value: {
+    type: "number | null",
+    description:
+      "How far the task has got. null shows a bar that slides, for a task whose length isn't known.",
+  },
+  min: {
+    type: "number",
+    default: "0",
+    description: "The value at which the bar is empty.",
+  },
+  max: {
+    type: "number",
+    default: "100",
+    description: "The value at which the bar is full.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: "How ProgressValue and the value read by screen readers are formatted.",
+  },
+} satisfies Partial<PropDocs<ProgressProps>>;
+
+const progressValueProps = {
+  children: {
+    type: "(formattedValue, value) => ReactNode",
+    description: "Replaces the formatted value with what the function returns.",
+  },
+} satisfies Partial<PropDocs<ProgressValueProps>>;
+
+const spinnerProps: PropDocs<SpinnerOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Loading"',
+    description: 'Text a screen reader reads for the spinner. Default "Loading".',
+  },
+};
+
+const skeletonProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<SkeletonProps>>;
 
 const alertProps: PropDocs<AlertOwnProps> = {
   variant: {
@@ -1270,8 +1650,8 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [
       { keys: "Arrow keys", action: "Change the value by one step." },
-      { keys: "Page Up, Page Down", action: "Change it by largeStep, 10 by default." },
-      { keys: "Home, End", action: "Jump to the minimum or maximum." },
+      { keys: "Page Up or Page Down", action: "Changes it by largeStep, 10 by default." },
+      { keys: "Home or End", action: "Jumps to the minimum or maximum." },
     ],
     accessibility:
       "Name it with SliderLabel. Without a visible label, and for every thumb of a range, pass thumbLabels.",
@@ -1304,7 +1684,7 @@ export const componentDocs: ComponentDoc[] = [
       { component: "SelectValue", rows: selectValueProps },
     ],
     keyboard: [
-      { keys: "Enter, Space or Arrow Down on the trigger", action: "Opens the list." },
+      { keys: "Enter, Space or Arrow Down", action: "Opens the list when the trigger has focus." },
       { keys: "Arrow keys", action: "Move between options." },
       { keys: "Typing", action: "Jumps to the option that starts with the letters typed." },
       { keys: "Enter or Space", action: "Chooses the option." },
@@ -1442,6 +1822,39 @@ export const componentDocs: ComponentDoc[] = [
       "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
   },
   {
+    slug: "avatar",
+    title: "Avatar",
+    description:
+      "A person's picture, with their initials when there is no picture, alone or in a group.",
+    category: "data-display",
+    registryName: "avatar",
+    imports: ["Avatar", "AvatarFallback", "AvatarImage"],
+    usage:
+      "export function UserAvatar({ user }: { user: { name: string; initials: string; picture?: string } }) {\n  return (\n    <Avatar>\n      <AvatarImage src={user.picture} alt={user.name} />\n      <AvatarFallback>{user.initials}</AvatarFallback>\n    </Avatar>\n  );\n}",
+    examples: ["avatar-basic", "avatar-group"],
+    props: [
+      { component: "Avatar", rows: avatarProps, inherits: everyPropOf("avatar", "Base UI Avatar") },
+      { component: "AvatarImage", rows: avatarImageProps },
+      { component: "AvatarFallback", rows: avatarFallbackProps },
+      { component: "AvatarGroup", rows: avatarGroupProps, inherits: renderNote("div") },
+    ],
+    accessibility:
+      "Give AvatarImage an alt with the person's name. Until the picture loads, or if it fails, the fallback's initials show instead. When the name is written next to the avatar, pass alt=\"\" and aria-hidden on Avatar so the name isn't read twice.",
+  },
+  {
+    slug: "badge",
+    title: "Badge",
+    description: "A short label for a status, a count or a category.",
+    category: "data-display",
+    registryName: "badge",
+    imports: ["Badge"],
+    usage: 'export function PaidBadge() {\n  return <Badge variant="success">Paid</Badge>;\n}',
+    examples: ["badge-variants"],
+    props: [{ component: "Badge", rows: badgeProps, inherits: renderNote("span") }],
+    accessibility:
+      "A badge is plain text. Its colour adds meaning but can't carry it alone, so say the status in its words.",
+  },
+  {
     slug: "card",
     title: "Card",
     description:
@@ -1451,7 +1864,7 @@ export const componentDocs: ComponentDoc[] = [
     imports: ["Card", "CardContent", "CardDescription", "CardHeader", "CardTitle"],
     usage:
       "export function PlanCard() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle render={<h2 />}>Pro plan</CardTitle>\n        <CardDescription>For teams that ship every week.</CardDescription>\n      </CardHeader>\n      <CardContent>Unlimited projects and priority support.</CardContent>\n    </Card>\n  );\n}",
-    examples: ["card-basic"],
+    examples: ["card-basic", "card-team"],
     props: [
       {
         component: "Card",
@@ -1464,6 +1877,127 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",
+  },
+  {
+    slug: "table",
+    title: "Table",
+    description: "A semantic table with a caption, header, body, footer and sortable columns.",
+    category: "data-display",
+    registryName: "table",
+    imports: [
+      "Table",
+      "TableBody",
+      "TableCaption",
+      "TableCell",
+      "TableHead",
+      "TableHeader",
+      "TableRow",
+    ],
+    usage:
+      "export function Orders() {\n  return (\n    <Table>\n      <TableCaption>Recent orders</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Order</TableHead>\n          <TableHead>Customer</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>#1042</TableCell>\n          <TableCell>Ana Silva</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}",
+    examples: ["table-basic", "table-sortable"],
+    props: [
+      { component: "Table", rows: tableProps, inherits: partsNote },
+      { component: "TableHead", rows: tableHeadProps },
+      { component: "TableSortButton", rows: tableSortButtonProps, inherits: renderNote("button") },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "On a sort button, sorts its column." },
+      {
+        keys: "Arrow keys",
+        action: "Scroll a table that is wider than its container, once the table has focus.",
+      },
+    ],
+    accessibility:
+      "Name the table with TableCaption, and use TableHead for header cells. In a sortable column, sort on TableHead sets aria-sort, and TableSortButton is the button that changes it; its arrow is hidden from screen readers. A table wider than its container scrolls sideways, and joins the Tab order so keyboard users can scroll it.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "kbd",
+    title: "Kbd",
+    description: "A key or shortcut, set in the keyboard's own type.",
+    category: "data-display",
+    registryName: "kbd",
+    imports: ["Kbd"],
+    usage: "export function CtrlKey() {\n  return <Kbd>Ctrl</Kbd>;\n}",
+    examples: ["kbd-basic"],
+    props: [{ component: "Kbd", rows: kbdProps, inherits: renderNote("kbd") }],
+    accessibility:
+      "Kbd renders a kbd element. Write keys as people say them, such as Ctrl or Shift; screen readers read symbols such as ⌘ unpredictably.",
+  },
+  {
+    slug: "separator",
+    title: "Separator",
+    description: "A thin line between sections, across or down.",
+    category: "data-display",
+    registryName: "separator",
+    imports: ["Separator"],
+    usage: "export function Divider() {\n  return <Separator />;\n}",
+    examples: ["separator-basic"],
+    props: [
+      {
+        component: "Separator",
+        rows: separatorProps,
+        inherits: everyPropOf("separator", "Base UI Separator"),
+      },
+    ],
+    accessibility:
+      "It has role separator and its orientation. When it only decorates, aria-hidden takes it out of what screen readers read.",
+  },
+  {
+    slug: "skeleton",
+    title: "Skeleton",
+    description: "A placeholder in the shape of content that is still loading.",
+    category: "data-display",
+    registryName: "skeleton",
+    imports: ["Skeleton"],
+    usage: 'export function LoadingName() {\n  return <Skeleton className="h-4 w-32" />;\n}',
+    examples: ["skeleton-basic"],
+    props: [{ component: "Skeleton", rows: skeletonProps, inherits: renderNote("div") }],
+    accessibility:
+      "Skeletons are hidden from screen readers. Mark the region that is loading with aria-busy, and say in text what is loading if it takes long.",
+    motion: "It pulses; with reduced motion it holds still.",
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    description: "A bar that shows how far a task has got, or that it is under way.",
+    category: "data-display",
+    registryName: "progress",
+    imports: ["Progress", "ProgressLabel", "ProgressValue"],
+    usage:
+      "export function Upload() {\n  return (\n    <Progress value={60}>\n      <ProgressLabel>Uploading report</ProgressLabel>\n      <ProgressValue />\n    </Progress>\n  );\n}",
+    examples: ["progress-basic", "progress-indeterminate"],
+    props: [
+      {
+        component: "Progress",
+        rows: progressProps,
+        inherits: everyPropOf("progress", "Base UI Progress"),
+      },
+      {
+        component: "ProgressValue",
+        rows: progressValueProps,
+        inherits: everyPropOf("progress", "Base UI Progress"),
+      },
+    ],
+    accessibility:
+      'Name every bar with a ProgressLabel, or with aria-label on Progress. Screen readers read the value as a percentage, and a bar with no value as "indeterminate progress".',
+    motion:
+      "The bar moves to a new value over 150 ms. A bar with no value slides across the track, again and again, from the start of the line to its end; with reduced motion it holds still, paler than a full bar, across the track.",
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    description: "A spinning mark that says something is loading.",
+    category: "data-display",
+    registryName: "spinner",
+    imports: ["Spinner"],
+    usage: "export function Loading() {\n  return <Spinner />;\n}",
+    examples: ["spinner-basic"],
+    props: [{ component: "Spinner", rows: spinnerProps, inherits: renderNote("span") }],
+    accessibility:
+      'It has role status and is named "Loading" (set label to rename it). Next to text that already says so, pass aria-hidden.',
+    motion: "It spins; with reduced motion it holds still.",
   },
   {
     slug: "alert",
@@ -1832,6 +2366,170 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "A context menu is an extra path. Keyboard and touch users may never find it, so put each of its actions somewhere visible too, such as a Menu on a button.",
     motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "tabs",
+    title: "Tabs",
+    description: "Panels of content shown one at a time, chosen from a row of tabs.",
+    category: "navigation",
+    registryName: "tabs",
+    imports: ["Tabs", "TabsContent", "TabsList", "TabsTrigger"],
+    usage:
+      'export function AccountTabs() {\n  return (\n    <Tabs defaultValue="profile">\n      <TabsList aria-label="Account">\n        <TabsTrigger value="profile">Profile</TabsTrigger>\n        <TabsTrigger value="password">Password</TabsTrigger>\n      </TabsList>\n      <TabsContent value="profile">Your name and photo.</TabsContent>\n      <TabsContent value="password">Change your password.</TabsContent>\n    </Tabs>\n  );\n}',
+    examples: ["tabs-basic", "tabs-vertical"],
+    props: [
+      {
+        component: "Tabs",
+        rows: tabsProps,
+        inherits: everyPropOf("tabs", "Base UI Tabs"),
+      },
+      { component: "TabsList", rows: tabsListProps },
+      { component: "TabsTrigger", rows: tabsTriggerProps },
+      { component: "TabsContent", rows: tabsContentProps },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Move to the previous or next tab and show its panel." },
+      { keys: "Home or End", action: "Moves to the first or last tab and shows its panel." },
+    ],
+    accessibility:
+      "Name the list with aria-label, or with aria-labelledby pointing at a heading. Only the selected tab is in the Tab order. The arrow keys move between tabs and show each panel as they reach it; pass activateOnFocus={false} when a panel is slow to show, so Enter or Space chooses it. A list too wide for its container scrolls sideways, and the focused tab scrolls into view.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "accordion",
+    title: "Accordion",
+    description: "A stack of sections that each open to show more.",
+    category: "navigation",
+    registryName: "accordion",
+    imports: ["Accordion", "AccordionContent", "AccordionItem", "AccordionTrigger"],
+    usage:
+      'export function Faq() {\n  return (\n    <Accordion>\n      <AccordionItem value="free">\n        <AccordionTrigger>Is there a free plan?</AccordionTrigger>\n        <AccordionContent>The free plan covers one project.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="cancel">\n        <AccordionTrigger>Can I cancel at any time?</AccordionTrigger>\n        <AccordionContent>You keep access until the end of the billing period.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
+    examples: ["accordion-basic", "accordion-multiple"],
+    props: [
+      {
+        component: "Accordion",
+        rows: accordionProps,
+        inherits: everyPropOf("accordion", "Base UI Accordion"),
+      },
+      { component: "AccordionItem", rows: accordionItemProps },
+      { component: "AccordionTrigger", rows: accordionTriggerProps },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "Opens or closes the focused section." },
+      { keys: "Tab", action: "Moves to the next trigger, or into an open section." },
+    ],
+    accessibility:
+      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out.",
+    motion:
+      "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
+  },
+  {
+    slug: "collapsible",
+    title: "Collapsible",
+    description: "One section that opens and closes from a trigger.",
+    category: "navigation",
+    registryName: "collapsible",
+    imports: ["Button", "Collapsible", "CollapsibleContent", "CollapsibleTrigger"],
+    usage:
+      'export function OrderItems() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>Show items</CollapsibleTrigger>\n      <CollapsibleContent>Notebook, pen set and desk lamp.</CollapsibleContent>\n    </Collapsible>\n  );\n}',
+    examples: ["collapsible-basic"],
+    props: [
+      {
+        component: "Collapsible",
+        rows: collapsibleProps,
+        inherits: everyPropOf("collapsible", "Base UI Collapsible"),
+      },
+      { component: "CollapsibleContent", rows: collapsibleContentProps },
+    ],
+    keyboard: [{ keys: "Enter or Space", action: "Opens or closes the content." }],
+    accessibility:
+      "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens.",
+    motion:
+      "The content opens and closes over 150 ms; with reduced motion it appears and goes at once.",
+  },
+  {
+    slug: "breadcrumbs",
+    title: "Breadcrumbs",
+    description: "The trail of pages that leads to the current one.",
+    category: "navigation",
+    registryName: "breadcrumbs",
+    imports: [
+      "Breadcrumbs",
+      "BreadcrumbsItem",
+      "BreadcrumbsLink",
+      "BreadcrumbsList",
+      "BreadcrumbsPage",
+      "BreadcrumbsSeparator",
+    ],
+    usage:
+      'export function Trail() {\n  return (\n    <Breadcrumbs>\n      <BreadcrumbsList>\n        <BreadcrumbsItem>\n          <BreadcrumbsLink href="/">Home</BreadcrumbsLink>\n        </BreadcrumbsItem>\n        <BreadcrumbsSeparator />\n        <BreadcrumbsItem>\n          <BreadcrumbsLink href="/components/">Components</BreadcrumbsLink>\n        </BreadcrumbsItem>\n        <BreadcrumbsSeparator />\n        <BreadcrumbsItem>\n          <BreadcrumbsPage>Breadcrumbs</BreadcrumbsPage>\n        </BreadcrumbsItem>\n      </BreadcrumbsList>\n    </Breadcrumbs>\n  );\n}',
+    examples: ["breadcrumbs-basic", "breadcrumbs-collapsed"],
+    props: [
+      { component: "Breadcrumbs", rows: breadcrumbsOwnProps, inherits: partsNote },
+      { component: "BreadcrumbsSeparator", rows: breadcrumbsSeparatorProps },
+      { component: "BreadcrumbsEllipsis", rows: breadcrumbsEllipsisOwnProps },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves between the links in the trail." }],
+    accessibility:
+      'Breadcrumbs is a navigation landmark named "Breadcrumbs" (set label to rename it) holding an ordered list. BreadcrumbsPage marks the current page with aria-current. Separators are hidden from screen readers, and their arrows point the other way in right-to-left pages.',
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description: "Links to the pages of a long list, with the current page marked.",
+    category: "navigation",
+    registryName: "pagination",
+    imports: [
+      "Pagination",
+      "PaginationEllipsis",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationList",
+      "PaginationNext",
+      "PaginationPrevious",
+      "paginationRange",
+    ],
+    usage:
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: the usage is source code to show
+      'export function ResultsPages({ page }: { page: number }) {\n  const range = paginationRange({ page, pageCount: 12 });\n\n  return (\n    <Pagination>\n      <PaginationList>\n        <PaginationItem>\n          <PaginationPrevious href={`?page=${page - 1}`} disabled={page === 1} />\n        </PaginationItem>\n        {range.map((item, index) =>\n          item === "ellipsis" ? (\n            <PaginationItem key={`gap-after-${range[index - 1]}`}>\n              <PaginationEllipsis />\n            </PaginationItem>\n          ) : (\n            <PaginationItem key={item}>\n              <PaginationLink href={`?page=${item}`} current={item === page}>\n                {item}\n              </PaginationLink>\n            </PaginationItem>\n          ),\n        )}\n        <PaginationItem>\n          <PaginationNext href={`?page=${page + 1}`} disabled={page === 12} />\n        </PaginationItem>\n      </PaginationList>\n    </Pagination>\n  );\n}',
+    examples: ["pagination-basic"],
+    props: [
+      { component: "Pagination", rows: paginationOwnProps, inherits: partsNote },
+      { component: "PaginationLink", rows: paginationLinkProps },
+      { component: "PaginationPrevious and PaginationNext", rows: paginationStepProps },
+      { component: "PaginationEllipsis", rows: paginationEllipsisOwnProps },
+      { component: "paginationRange()", rows: paginationRangeProps },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves between the page links." }],
+    accessibility:
+      'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "scroll-area",
+    title: "Scroll Area",
+    description: "A scrolling region with a slim scrollbar drawn in the theme.",
+    category: "navigation",
+    registryName: "scroll-area",
+    imports: ["ScrollArea"],
+    usage:
+      'export function Tracking() {\n  const events = [\n    { status: "Out for delivery", when: "Today, 08:14", place: "Leeds" },\n    { status: "Arrived at the local depot", when: "Today, 05:40", place: "Leeds" },\n    { status: "Left the sorting centre", when: "Yesterday, 22:05", place: "Doncaster" },\n    { status: "Order received", when: "Monday, 09:47", place: "Bristol" },\n  ];\n\n  return (\n    <ScrollArea className="h-64 w-full max-w-sm rounded-md border border-border">\n      <div className="flex flex-col gap-4 p-4">\n        <p className="font-medium text-sm">Tracking for order #5306</p>\n        <ol className="flex flex-col gap-4">\n          {events.map((event) => (\n            <li key={event.when} className="flex flex-col gap-0.5">\n              <span className="font-medium text-sm">{event.status}</span>\n              <span className="text-muted-foreground text-xs">\n                {event.when}, {event.place}\n              </span>\n            </li>\n          ))}\n        </ol>\n      </div>\n    </ScrollArea>\n  );\n}',
+    examples: ["scroll-area-basic", "scroll-area-horizontal"],
+    props: [
+      {
+        component: "ScrollArea",
+        rows: scrollAreaProps,
+        inherits: everyPropOf("scroll-area", "Base UI Scroll Area"),
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Scroll the focused region." },
+      { keys: "Page Up or Page Down", action: "Scrolls it by about a screen." },
+      { keys: "Home or End", action: "Scrolls to the start or the end." },
+    ],
+    accessibility:
+      "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. The scrollbar is for the pointer and is hidden from screen readers.",
   },
   {
     slug: "gradient-text",

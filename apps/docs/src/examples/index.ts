@@ -1,15 +1,24 @@
 import type { ComponentType } from "react";
+import AccordionBasic from "./accordion-basic";
+import AccordionMultiple from "./accordion-multiple";
 import AlertBasic from "./alert-basic";
 import AlertDialogBasic from "./alert-dialog-basic";
 import AlertStatus from "./alert-status";
 import AuroraHero from "./aurora-hero";
+import AvatarBasic from "./avatar-basic";
+import AvatarGroupExample from "./avatar-group";
+import BadgeVariants from "./badge-variants";
+import BreadcrumbsBasic from "./breadcrumbs-basic";
+import BreadcrumbsCollapsed from "./breadcrumbs-collapsed";
 import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
 import CardBasic from "./card-basic";
+import CardTeam from "./card-team";
 import CheckboxBasic from "./checkbox-basic";
 import CheckboxDescription from "./checkbox-description";
 import CheckboxGroupExample from "./checkbox-group";
+import CollapsibleBasic from "./collapsible-basic";
 import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
 import ContextMenuBasic from "./context-menu-basic";
@@ -23,22 +32,35 @@ import GradientTextBasic from "./gradient-text-basic";
 import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
+import KbdBasic from "./kbd-basic";
 import LabelBasic from "./label-basic";
 import MenuBasic from "./menu-basic";
 import MenuCheckboxRadio from "./menu-checkbox-radio";
 import MenuSubmenu from "./menu-submenu";
 import NumberFieldBasic from "./number-field-basic";
 import NumberFieldCurrency from "./number-field-currency";
+import PaginationBasic from "./pagination-basic";
 import PopoverBasic from "./popover-basic";
 import PreviewCardBasic from "./preview-card-basic";
+import ProgressBasic from "./progress-basic";
+import ProgressIndeterminate from "./progress-indeterminate";
 import RadioGroupBasic from "./radio-group-basic";
 import RadioGroupDescription from "./radio-group-description";
+import ScrollAreaBasic from "./scroll-area-basic";
+import ScrollAreaHorizontal from "./scroll-area-horizontal";
 import SelectBasic from "./select-basic";
 import SelectGroups from "./select-groups";
+import SeparatorBasic from "./separator-basic";
+import SkeletonBasic from "./skeleton-basic";
 import SliderBasic from "./slider-basic";
 import SliderRange from "./slider-range";
+import SpinnerBasic from "./spinner-basic";
 import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
+import TableBasic from "./table-basic";
+import TableSortable from "./table-sortable";
+import TabsBasic from "./tabs-basic";
+import TabsVertical from "./tabs-vertical";
 import TextareaAutoGrow from "./textarea-auto-grow";
 import TextareaBasic from "./textarea-basic";
 import ToastAction from "./toast-action";
@@ -54,19 +76,29 @@ import TooltipToolbar from "./tooltip-toolbar";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
+  "accordion-basic": AccordionBasic,
+  "accordion-multiple": AccordionMultiple,
   "alert-basic": AlertBasic,
   "alert-dialog-basic": AlertDialogBasic,
   "alert-status": AlertStatus,
   "aurora-hero": AuroraHero,
+  "avatar-basic": AvatarBasic,
+  "avatar-group": AvatarGroupExample,
+  "badge-variants": BadgeVariants,
+  "breadcrumbs-basic": BreadcrumbsBasic,
+  "breadcrumbs-collapsed": BreadcrumbsCollapsed,
   "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,
   "card-basic": CardBasic,
+  "card-team": CardTeam,
   "checkbox-basic": CheckboxBasic,
   "checkbox-description": CheckboxDescription,
   "checkbox-group": CheckboxGroupExample,
+  "collapsible-basic": CollapsibleBasic,
   "combobox-basic": ComboboxBasic,
   "combobox-field": ComboboxField,
+  "context-menu-basic": ContextMenuBasic,
   "dialog-basic": DialogBasic,
   "drawer-basic": DrawerBasic,
   "drawer-sides": DrawerSides,
@@ -77,23 +109,35 @@ export const examples: Record<string, ComponentType> = {
   "gradient-text-custom": GradientTextCustom,
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
+  "kbd-basic": KbdBasic,
   "label-basic": LabelBasic,
-  "context-menu-basic": ContextMenuBasic,
   "menu-basic": MenuBasic,
   "menu-checkbox-radio": MenuCheckboxRadio,
   "menu-submenu": MenuSubmenu,
   "number-field-basic": NumberFieldBasic,
   "number-field-currency": NumberFieldCurrency,
+  "pagination-basic": PaginationBasic,
   "popover-basic": PopoverBasic,
   "preview-card-basic": PreviewCardBasic,
+  "progress-basic": ProgressBasic,
+  "progress-indeterminate": ProgressIndeterminate,
   "radio-group-basic": RadioGroupBasic,
   "radio-group-description": RadioGroupDescription,
+  "scroll-area-basic": ScrollAreaBasic,
+  "scroll-area-horizontal": ScrollAreaHorizontal,
   "select-basic": SelectBasic,
   "select-groups": SelectGroups,
+  "separator-basic": SeparatorBasic,
+  "skeleton-basic": SkeletonBasic,
   "slider-basic": SliderBasic,
   "slider-range": SliderRange,
+  "spinner-basic": SpinnerBasic,
   "switch-basic": SwitchBasic,
   "switch-description": SwitchDescription,
+  "table-basic": TableBasic,
+  "table-sortable": TableSortable,
+  "tabs-basic": TabsBasic,
+  "tabs-vertical": TabsVertical,
   "textarea-auto-grow": TextareaAutoGrow,
   "textarea-basic": TextareaBasic,
   "toast-action": ToastAction,

@@ -193,19 +193,11 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
 
 export type SelectGroupProps = BaseSelect.Group.Props;
 
-export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(function SelectGroup(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseSelect.Group
-      ref={ref}
-      data-slot="select-group"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(
+  function SelectGroup(props, ref) {
+    return <BaseSelect.Group ref={ref} data-slot="select-group" {...props} />;
+  },
+);
 
 export type SelectGroupLabelProps = BaseSelect.GroupLabel.Props;
 

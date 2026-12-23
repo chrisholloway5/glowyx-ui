@@ -13,15 +13,8 @@ export type PopoverProps = BasePopover.Root.Props;
 export type PopoverTriggerProps = BasePopover.Trigger.Props;
 
 export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(
-  function PopoverTrigger({ className, ...props }, ref) {
-    return (
-      <BasePopover.Trigger
-        ref={ref}
-        data-slot="popover-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function PopoverTrigger(props, ref) {
+    return <BasePopover.Trigger ref={ref} data-slot="popover-trigger" {...props} />;
   },
 );
 
@@ -108,16 +101,8 @@ export const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescri
 
 export type PopoverCloseProps = BasePopover.Close.Props;
 
-export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(function PopoverClose(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BasePopover.Close
-      ref={ref}
-      data-slot="popover-close"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(
+  function PopoverClose(props, ref) {
+    return <BasePopover.Close ref={ref} data-slot="popover-close" {...props} />;
+  },
+);

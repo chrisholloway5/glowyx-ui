@@ -1,0 +1,37 @@
+"use client";
+
+import { LoaderCircleIcon } from "lucide-react";
+import { forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+
+export interface SpinnerOwnProps {
+  /** Text a screen reader reads for the spinner. Default "Loading". */
+  label?: string;
+}
+export type SpinnerProps = SpinnerOwnProps & PartProps<"span">;
+
+/** A spinning mark in a status region. It takes its colour from the text; `className="size-6"` resizes it. */
+export const Spinner = forwardRef<HTMLElement, SpinnerProps>(function Spinner(
+  { label = "Loading", ...props },
+  ref,
+) {
+  return usePart(
+    "span",
+    "spinner",
+    "inline-flex size-4 shrink-0 [&>svg]:size-full",
+    {
+      ...props,
+      children: (
+        <>
+          <LoaderCircleIcon
+            aria-hidden="true"
+            className="animate-spin motion-reduce:animate-none"
+          />
+          <span className="sr-only">{label}</span>
+        </>
+      ),
+    },
+    ref,
+    { role: "status" },
+  );
+});

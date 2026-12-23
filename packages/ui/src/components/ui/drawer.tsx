@@ -1,11 +1,10 @@
 "use client";
 
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { type ForwardedRef, forwardRef } from "react";
+import { forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { dialogClasses, keepOpenOnToastPress } from "./dialog.js";
@@ -39,15 +38,8 @@ export function Drawer({ side = "right", onOpenChange, ...props }: DrawerProps) 
 export type DrawerTriggerProps = BaseDrawer.Trigger.Props;
 
 export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
-  function DrawerTrigger({ className, ...props }, ref) {
-    return (
-      <BaseDrawer.Trigger
-        ref={ref}
-        data-slot="drawer-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function DrawerTrigger(props, ref) {
+    return <BaseDrawer.Trigger ref={ref} data-slot="drawer-trigger" {...props} />;
   },
 );
 
@@ -121,29 +113,19 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(func
 });
 
 /** Props of DrawerHeader and DrawerFooter: a `div`'s props plus Base UI's `render` prop. */
-export type DrawerPartProps = Omit<useRender.ComponentProps<"div">, "ref">;
-
-function useDrawerPart(
-  slot: string,
-  classes: string,
-  { render, className, ...props }: DrawerPartProps,
-  ref: ForwardedRef<HTMLElement>,
-) {
-  const own: Record<string, unknown> = { "data-slot": slot, className: cn(classes, className) };
-  return useRender({ defaultTagName: "div", render, ref, props: mergeProps<"div">(own, props) });
-}
+export type DrawerPartProps = PartProps<"div">;
 
 /** Title and description, kept clear of the close button. */
 export const DrawerHeader = forwardRef<HTMLElement, DrawerPartProps>(
   function DrawerHeader(props, ref) {
-    return useDrawerPart("drawer-header", cn(dialogClasses.header, "pr-10"), props, ref);
+    return usePart("div", "drawer-header", cn(dialogClasses.header, "pr-10"), props, ref);
   },
 );
 
 /** Actions, kept at the bottom, stacked on small screens with the main action on top, in a row from `sm` up. */
 export const DrawerFooter = forwardRef<HTMLElement, DrawerPartProps>(
   function DrawerFooter(props, ref) {
-    return useDrawerPart("drawer-footer", cn(dialogClasses.footer, "mt-auto"), props, ref);
+    return usePart("div", "drawer-footer", cn(dialogClasses.footer, "mt-auto"), props, ref);
   },
 );
 
@@ -181,16 +163,8 @@ export const DrawerDescription = forwardRef<HTMLParagraphElement, DrawerDescript
 export type DrawerCloseProps = BaseDrawer.Close.Props;
 
 /** Closes the drawer. It has no classes of its own: render a Button through `render`. */
-export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(function DrawerClose(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseDrawer.Close
-      ref={ref}
-      data-slot="drawer-close"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(
+  function DrawerClose(props, ref) {
+    return <BaseDrawer.Close ref={ref} data-slot="drawer-close" {...props} />;
+  },
+);

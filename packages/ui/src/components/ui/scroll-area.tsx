@@ -1,0 +1,56 @@
+"use client";
+
+import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
+import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
+
+export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
+  /** A ref to the scrolling element, for scrolling it from code. */
+  viewportRef?: React.Ref<HTMLDivElement>;
+}
+
+const scrollbarClasses =
+  "flex touch-none select-none p-0.5 data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5";
+const thumbClasses =
+  "rounded-full bg-input data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full";
+
+/**
+ * A scrolling region with a slim scrollbar drawn in the theme. The caller sets its size, as in
+ * `className="h-72"` or `max-h-72`. Its scrollbar shows whenever there is overflow.
+ */
+export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
+  { className, children, viewportRef, ...props },
+  ref,
+) {
+  return (
+    <BaseScrollArea.Root
+      ref={ref}
+      data-slot="scroll-area"
+      className={mergeClassName(["relative flex min-h-0 flex-col"], className)}
+      {...props}
+    >
+      <BaseScrollArea.Viewport
+        ref={viewportRef}
+        data-slot="scroll-area-viewport"
+        className="min-h-0 flex-auto rounded-[inherit] outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+      >
+        <BaseScrollArea.Content data-slot="scroll-area-content">{children}</BaseScrollArea.Content>
+      </BaseScrollArea.Viewport>
+      <BaseScrollArea.Scrollbar
+        orientation="vertical"
+        data-slot="scroll-area-scrollbar"
+        className={scrollbarClasses}
+      >
+        <BaseScrollArea.Thumb data-slot="scroll-area-thumb" className={thumbClasses} />
+      </BaseScrollArea.Scrollbar>
+      <BaseScrollArea.Scrollbar
+        orientation="horizontal"
+        data-slot="scroll-area-scrollbar"
+        className={scrollbarClasses}
+      >
+        <BaseScrollArea.Thumb data-slot="scroll-area-thumb" className={thumbClasses} />
+      </BaseScrollArea.Scrollbar>
+      <BaseScrollArea.Corner data-slot="scroll-area-corner" />
+    </BaseScrollArea.Root>
+  );
+});

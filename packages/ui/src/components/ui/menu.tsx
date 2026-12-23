@@ -1,11 +1,10 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -16,19 +15,11 @@ export type MenuProps = BaseMenu.Root.Props;
 export type MenuTriggerProps = BaseMenu.Trigger.Props;
 
 /** Carries no classes of its own: style it with `render={<Button … />}`. */
-export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(function MenuTrigger(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseMenu.Trigger
-      ref={ref}
-      data-slot="menu-trigger"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
-});
+export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
+  function MenuTrigger(props, ref) {
+    return <BaseMenu.Trigger ref={ref} data-slot="menu-trigger" {...props} />;
+  },
+);
 
 /** The popup's classes, which the context menu's popup shares. */
 export const menuContentClasses = cn(
@@ -149,15 +140,8 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
 export type MenuRadioGroupProps = BaseMenu.RadioGroup.Props;
 
 export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
-  function MenuRadioGroup({ className, ...props }, ref) {
-    return (
-      <BaseMenu.RadioGroup
-        ref={ref}
-        data-slot="menu-radio-group"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function MenuRadioGroup(props, ref) {
+    return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" {...props} />;
   },
 );
 
@@ -187,18 +171,8 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
 
 export type MenuGroupProps = BaseMenu.Group.Props;
 
-export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <BaseMenu.Group
-      ref={ref}
-      data-slot="menu-group"
-      className={mergeClassName("", className)}
-      {...props}
-    />
-  );
+export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(props, ref) {
+  return <BaseMenu.Group ref={ref} data-slot="menu-group" {...props} />;
 });
 
 export type MenuGroupLabelProps = BaseMenu.GroupLabel.Props;
@@ -254,16 +228,17 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
   },
 );
 
-export type MenuShortcutProps = Omit<useRender.ComponentProps<"span">, "ref">;
+export type MenuShortcutProps = PartProps<"span">;
 
 /** The keys that run an item, shown at its right edge. Decoration only: it binds no keys. */
-export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(function MenuShortcut(
-  { render, className, ...props },
-  ref,
-) {
-  const own: Record<string, unknown> = {
-    "data-slot": "menu-shortcut",
-    className: cn("ml-auto pl-4 text-muted-foreground text-xs tracking-widest", className),
-  };
-  return useRender({ defaultTagName: "span", render, ref, props: mergeProps<"span">(own, props) });
-});
+export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(
+  function MenuShortcut(props, ref) {
+    return usePart(
+      "span",
+      "menu-shortcut",
+      "ml-auto pl-4 text-muted-foreground text-xs tracking-widest",
+      props,
+      ref,
+    );
+  },
+);

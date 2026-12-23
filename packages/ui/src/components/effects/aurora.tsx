@@ -82,9 +82,8 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
             }
           />
         ))}
-        <style href="glowyx-aurora" precedence="default">
-          {styles}
-        </style>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-aurora", precedence: "default" }}>{styles}</style>
       </>
     ),
   };

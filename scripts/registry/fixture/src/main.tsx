@@ -1,9 +1,12 @@
 // Imports every installed item so the production build compiles all of them.
-import { StrictMode } from "react";
+import { forwardRef, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
+import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { paginationRange } from "@/lib/pagination-range";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
 import {
   AlertDialog,
@@ -15,9 +18,20 @@ import {
   AlertDialogTrigger,
 } from "@/ui/alert-dialog";
 import { Aurora } from "@/ui/aurora";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/ui/avatar";
+import { Badge } from "@/ui/badge";
+import {
+  Breadcrumbs,
+  BreadcrumbsItem,
+  BreadcrumbsLink,
+  BreadcrumbsList,
+  BreadcrumbsPage,
+  BreadcrumbsSeparator,
+} from "@/ui/breadcrumbs";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/collapsible";
 import {
   Combobox,
   ComboboxContent,
@@ -40,6 +54,7 @@ import {
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
+import { Kbd } from "@/ui/kbd";
 import { Label } from "@/ui/label";
 import {
   Menu,
@@ -59,6 +74,15 @@ import {
 } from "@/ui/menu";
 import { NumberField } from "@/ui/number-field";
 import {
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/ui/pagination";
+import {
   Popover,
   PopoverClose,
   PopoverContent,
@@ -67,7 +91,9 @@ import {
   PopoverTrigger,
 } from "@/ui/popover";
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/ui/preview-card";
+import { Progress, ProgressLabel, ProgressValue } from "@/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
+import { ScrollArea } from "@/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -76,14 +102,32 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/ui/select";
+import { Separator } from "@/ui/separator";
+import { Skeleton } from "@/ui/skeleton";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
+import { Spinner } from "@/ui/spinner";
 import { Switch } from "@/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableSortButton,
+} from "@/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/tabs";
 import { Textarea } from "@/ui/textarea";
 import { Toaster, toast } from "@/ui/toast";
 import { Toggle } from "@/ui/toggle";
 import { ToggleGroup } from "@/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/tooltip";
 import "./index.css";
+
+const Note = forwardRef<HTMLElement, PartProps<"p">>(function Note(props, ref) {
+  return usePart("p", "note", "text-muted-foreground text-sm", props, ref);
+});
 
 function App() {
   const reduced = useReducedMotion();
@@ -165,6 +209,37 @@ function App() {
             <AlertTitle>Saved</AlertTitle>
             <AlertDescription>Your changes are live.</AlertDescription>
           </Alert>
+          <AvatarGroup>
+            <Avatar>
+              <AvatarImage alt="Ada Lovelace" />
+              <AvatarFallback>AL</AvatarFallback>
+            </Avatar>
+          </AvatarGroup>
+          <Badge variant="success">Paid</Badge>
+          <Kbd>Ctrl</Kbd>
+          <Separator />
+          <Progress value={60}>
+            <ProgressLabel>Uploading</ProgressLabel>
+            <ProgressValue />
+          </Progress>
+          <Progress value={null} aria-label="Preparing" />
+          <Spinner />
+          <Skeleton className="h-4 w-32" />
+          <Table>
+            <TableCaption>Orders</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead sort="ascending">
+                  <TableSortButton>Order</TableSortButton>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell>#1042</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>
@@ -237,8 +312,66 @@ function App() {
               <MenuItem>Rename</MenuItem>
             </ContextMenuContent>
           </ContextMenu>
+          <Tabs defaultValue="one">
+            <TabsList aria-label="Sections">
+              <TabsTrigger value="one">One</TabsTrigger>
+              <TabsTrigger value="two">Two</TabsTrigger>
+            </TabsList>
+            <TabsContent value="one">First panel</TabsContent>
+            <TabsContent value="two">Second panel</TabsContent>
+          </Tabs>
+          <Accordion>
+            <AccordionItem value="returns">
+              <AccordionTrigger>Returns</AccordionTrigger>
+              <AccordionContent>Returns are free for 30 days.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+          <Collapsible>
+            <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+              Show items
+            </CollapsibleTrigger>
+            <CollapsibleContent>Notebook, pen set and desk lamp.</CollapsibleContent>
+          </Collapsible>
+          <Breadcrumbs>
+            <BreadcrumbsList>
+              <BreadcrumbsItem>
+                <BreadcrumbsLink href="/">Home</BreadcrumbsLink>
+              </BreadcrumbsItem>
+              <BreadcrumbsSeparator />
+              <BreadcrumbsItem>
+                <BreadcrumbsPage>Settings</BreadcrumbsPage>
+              </BreadcrumbsItem>
+            </BreadcrumbsList>
+          </Breadcrumbs>
+          <Pagination>
+            <PaginationList>
+              <PaginationItem>
+                <PaginationPrevious href="?page=4" />
+              </PaginationItem>
+              {paginationRange({ page: 5, pageCount: 10 }).map((item, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: the range never reorders
+                <PaginationItem key={index}>
+                  {item === "ellipsis" ? (
+                    <PaginationEllipsis />
+                  ) : (
+                    <PaginationLink href={`?page=${item}`} current={item === 5}>
+                      {item}
+                    </PaginationLink>
+                  )}
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <PaginationNext href="?page=6" />
+              </PaginationItem>
+            </PaginationList>
+          </Pagination>
+          <ScrollArea className="h-16">
+            <p>Release 1</p>
+            <p>Release 2</p>
+            <p>Release 3</p>
+          </ScrollArea>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
-          <p>{String(reduced && visible && inView)}</p>
+          <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>
       </Card>
     </main>

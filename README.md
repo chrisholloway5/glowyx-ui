@@ -23,7 +23,7 @@
 
 ---
 
-> 🚧 **Overlays and feedback live: 27 components.** The forms and inputs, Card, Dialog, Gradient Text and Aurora, plus Alert, Toast, Alert Dialog, Drawer, Popover, Tooltip, Preview Card, Menu and Context Menu, are in the [docs](https://chrisholloway5.github.io/glowyx-ui/) and the copy registry. Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
+> 🚧 **Navigation, layout and data display live: 41 components.** The forms and inputs, Card, Dialog, Gradient Text and Aurora, the overlays and feedback, plus Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area, Avatar, Badge, Table, Kbd, Separator, Skeleton, Progress and Spinner, are in the [docs](https://chrisholloway5.github.io/glowyx-ui/) and the copy registry. Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
 
 ## Why Glowyx UI?
 
@@ -80,7 +80,7 @@ npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
 - [x] **1. Foundation:** package, copy registry, docs site and CI, with the first 6 components
 - [x] **2. Forms and inputs:** 12 more components, 18 in all
 - [x] **3. Overlays and feedback:** 9 more components, 27 in all
-- [ ] **4. Navigation, layout and data display**
+- [x] **4. Navigation, layout and data display:** 14 more components, 41 in all
 - [ ] **5. Charts and dashboard:** chart components and an installable dashboard block
 - [ ] **6. Effects**
 - [ ] **7. Docs complete:** prop playgrounds, theme customiser, search

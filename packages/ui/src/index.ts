@@ -5,6 +5,16 @@ export {
   type GradientTextProps,
 } from "./components/effects/gradient-text.js";
 export {
+  Accordion,
+  AccordionContent,
+  type AccordionContentProps,
+  AccordionItem,
+  type AccordionItemProps,
+  type AccordionProps,
+  AccordionTrigger,
+  type AccordionTriggerProps,
+} from "./components/ui/accordion.js";
+export {
   Alert,
   AlertDescription,
   type AlertDescriptionProps,
@@ -30,6 +40,35 @@ export {
   AlertDialogTrigger,
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
+export {
+  Avatar,
+  AvatarFallback,
+  type AvatarFallbackProps,
+  AvatarGroup,
+  type AvatarGroupProps,
+  AvatarImage,
+  type AvatarImageProps,
+  type AvatarProps,
+} from "./components/ui/avatar.js";
+export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
+export {
+  Breadcrumbs,
+  BreadcrumbsEllipsis,
+  type BreadcrumbsEllipsisOwnProps,
+  type BreadcrumbsEllipsisProps,
+  BreadcrumbsItem,
+  type BreadcrumbsItemProps,
+  BreadcrumbsLink,
+  type BreadcrumbsLinkProps,
+  BreadcrumbsList,
+  type BreadcrumbsListProps,
+  type BreadcrumbsOwnProps,
+  BreadcrumbsPage,
+  type BreadcrumbsPageProps,
+  type BreadcrumbsProps,
+  BreadcrumbsSeparator,
+  type BreadcrumbsSeparatorProps,
+} from "./components/ui/breadcrumbs.js";
 export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/button.js";
 export {
   Card,
@@ -47,6 +86,14 @@ export {
   type CheckboxGroupProps,
   type CheckboxProps,
 } from "./components/ui/checkbox.js";
+export {
+  Collapsible,
+  CollapsibleContent,
+  type CollapsibleContentProps,
+  type CollapsibleProps,
+  CollapsibleTrigger,
+  type CollapsibleTriggerProps,
+} from "./components/ui/collapsible.js";
 export {
   Combobox,
   ComboboxContent,
@@ -123,6 +170,7 @@ export {
   type FieldsetProps,
 } from "./components/ui/field.js";
 export { Input, type InputProps } from "./components/ui/input.js";
+export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {
   Menu,
@@ -160,6 +208,26 @@ export {
   type NumberFieldProps,
 } from "./components/ui/number-field.js";
 export {
+  Pagination,
+  PaginationEllipsis,
+  type PaginationEllipsisOwnProps,
+  type PaginationEllipsisProps,
+  PaginationItem,
+  type PaginationItemProps,
+  PaginationLink,
+  type PaginationLinkOwnProps,
+  type PaginationLinkProps,
+  PaginationList,
+  type PaginationListProps,
+  PaginationNext,
+  type PaginationNextProps,
+  type PaginationOwnProps,
+  PaginationPrevious,
+  type PaginationPreviousProps,
+  type PaginationProps,
+  type PaginationStepOwnProps,
+} from "./components/ui/pagination.js";
+export {
   Popover,
   PopoverClose,
   type PopoverCloseProps,
@@ -182,11 +250,20 @@ export {
   type PreviewCardTriggerProps,
 } from "./components/ui/preview-card.js";
 export {
+  Progress,
+  ProgressLabel,
+  type ProgressLabelProps,
+  type ProgressProps,
+  ProgressValue,
+  type ProgressValueProps,
+} from "./components/ui/progress.js";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/ui/radio-group.js";
+export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
 export {
   Select,
   SelectContent,
@@ -207,6 +284,8 @@ export {
   SelectValue,
   type SelectValueProps,
 } from "./components/ui/select.js";
+export { Separator, type SeparatorProps } from "./components/ui/separator.js";
+export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.js";
 export {
   Slider,
   SliderLabel,
@@ -216,7 +295,43 @@ export {
   SliderValue,
   type SliderValueProps,
 } from "./components/ui/slider.js";
+export {
+  Spinner,
+  type SpinnerOwnProps,
+  type SpinnerProps,
+} from "./components/ui/spinner.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
+export {
+  Table,
+  TableBody,
+  type TableBodyProps,
+  TableCaption,
+  type TableCaptionProps,
+  TableCell,
+  type TableCellProps,
+  TableFooter,
+  type TableFooterProps,
+  TableHead,
+  TableHeader,
+  type TableHeaderProps,
+  type TableHeadOwnProps,
+  type TableHeadProps,
+  type TableProps,
+  TableRow,
+  type TableRowProps,
+  TableSortButton,
+  type TableSortButtonProps,
+} from "./components/ui/table.js";
+export {
+  Tabs,
+  TabsContent,
+  type TabsContentProps,
+  TabsList,
+  type TabsListProps,
+  type TabsProps,
+  TabsTrigger,
+  type TabsTriggerProps,
+} from "./components/ui/tabs.js";
 export {
   Textarea,
   type TextareaOwnProps,
@@ -247,3 +362,8 @@ export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
 export { useReducedMotion } from "./hooks/use-reduced-motion.js";
 export { buttonVariants } from "./lib/button-variants.js";
+export {
+  type PaginationRangeItem,
+  type PaginationRangeOptions,
+  paginationRange,
+} from "./lib/pagination-range.js";

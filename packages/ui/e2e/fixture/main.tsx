@@ -1,6 +1,10 @@
 // An app without Tailwind: the prebuilt-styles test bundles this against the built package and
 // loads it with glowyx-ui/styles.css and nothing else of ours.
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Alert,
   AlertDescription,
   AlertDialog,
@@ -12,6 +16,17 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertTitle,
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
+  Badge,
+  Breadcrumbs,
+  BreadcrumbsItem,
+  BreadcrumbsLink,
+  BreadcrumbsList,
+  BreadcrumbsPage,
+  BreadcrumbsSeparator,
   Button,
   buttonVariants,
   Card,
@@ -19,6 +34,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Combobox,
   ComboboxContent,
   ComboboxInput,
@@ -40,6 +58,7 @@ import {
   Fieldset,
   FieldsetLegend,
   Input,
+  Kbd,
   Label,
   Menu,
   MenuContent,
@@ -47,6 +66,13 @@ import {
   MenuLinkItem,
   MenuTrigger,
   NumberField,
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -55,15 +81,32 @@ import {
   PreviewCard,
   PreviewCardContent,
   PreviewCardTrigger,
+  Progress,
+  paginationRange,
   RadioGroup,
   RadioGroupItem,
+  ScrollArea,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Separator,
+  Skeleton,
   Slider,
+  Spinner,
   Switch,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
   Toaster,
   Toggle,
@@ -72,13 +115,32 @@ import {
   TooltipTrigger,
   toast,
 } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
 const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
 // The kind of text an error message holds: its long id has nowhere a line may break.
+const sections = ["1", "2", "3", "4", "5", "6", "7", "8"];
+
 const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
+
+function GrowingPanel() {
+  const [rows, setRows] = useState(0);
+  return (
+    <div>
+      <button type="button" onClick={() => setRows((n) => n + 1)}>
+        Show more
+      </button>
+      {Array.from({ length: rows }, (_, row) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length, never reordered
+        <p key={row} style={{ height: 200, margin: 0 }}>
+          More {row + 1}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -313,6 +375,152 @@ function App() {
         <NumberField data-testid="number-field" aria-label="Guests" defaultValue={2} />
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
+      {/* Eight tabs in 240px, wider than the box in any font: the list has to scroll inside it. */}
+      <div data-testid="accordion" style={{ width: 300 }}>
+        <Accordion>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Returns</AccordionTrigger>
+            <AccordionContent>Returns are free for 30 days.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="details">
+            <AccordionTrigger>Details</AccordionTrigger>
+            <AccordionContent>
+              <GrowingPanel />
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+      {/* One unbroken word as a trigger's text and as a panel's text, in a 280px column. */}
+      <div data-testid="accordion-long" style={{ width: 280 }}>
+        <Accordion defaultValue={["url"]}>
+          <AccordionItem value="url">
+            <AccordionTrigger>{longUrl}</AccordionTrigger>
+            <AccordionContent>{longUrl}</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+      <div data-testid="collapsible" style={{ width: 300 }}>
+        <Collapsible>
+          <CollapsibleTrigger>Show items</CollapsibleTrigger>
+          <CollapsibleContent>
+            <p style={{ margin: 0 }}>Notebook</p>
+            <p style={{ margin: 0 }}>Pen set</p>
+            <p style={{ margin: 0 }}>Desk lamp</p>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
+      {/* One unbroken word as the content's text, in a 280px column. */}
+      <div data-testid="collapsible-long" style={{ width: 280 }}>
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger>Link</CollapsibleTrigger>
+          <CollapsibleContent>{longUrl}</CollapsibleContent>
+        </Collapsible>
+      </div>
+      {/* No width of its own: the trail takes the page's. longUrl is one unbroken crumb. */}
+      <div data-testid="breadcrumbs-long">
+        <Breadcrumbs>
+          <BreadcrumbsList>
+            {[
+              "Workspace settings",
+              "Billing and invoices",
+              longUrl,
+              "Payment methods",
+              "Corporate cards",
+            ].map((name) => (
+              <Fragment key={name}>
+                <BreadcrumbsItem>
+                  <BreadcrumbsLink href="#">{name}</BreadcrumbsLink>
+                </BreadcrumbsItem>
+                <BreadcrumbsSeparator />
+              </Fragment>
+            ))}
+            <BreadcrumbsItem>
+              <BreadcrumbsPage>Add a new card</BreadcrumbsPage>
+            </BreadcrumbsItem>
+          </BreadcrumbsList>
+        </Breadcrumbs>
+      </div>
+      {/* No width of its own: ten pages, with Previous and Next, take the page's. */}
+      <div data-testid="pagination">
+        <Pagination>
+          <PaginationList>
+            <PaginationItem>
+              <PaginationPrevious href="#" />
+            </PaginationItem>
+            {paginationRange({ page: 5, pageCount: 10 }).map((item, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the range never reorders
+              <PaginationItem key={index}>
+                {item === "ellipsis" ? (
+                  <PaginationEllipsis />
+                ) : (
+                  <PaginationLink href="#" current={item === 5}>
+                    {item}
+                  </PaginationLink>
+                )}
+              </PaginationItem>
+            ))}
+            <PaginationItem>
+              <PaginationNext href="#" />
+            </PaginationItem>
+          </PaginationList>
+        </Pagination>
+      </div>
+      <div data-testid="tabs-narrow" style={{ width: 240 }}>
+        <Tabs defaultValue="1">
+          <TabsList aria-label="Sections">
+            {sections.map((n) => (
+              <TabsTrigger key={n} value={n}>
+                Section {n}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {sections.map((n) => (
+            <TabsContent key={n} value={n}>
+              Panel {n}
+            </TabsContent>
+          ))}
+        </Tabs>
+      </div>
+      {/* One unbroken word as a panel's text, in a 280px column. */}
+      <div data-testid="tabs-long" style={{ width: 280 }}>
+        <Tabs defaultValue="url">
+          <TabsList aria-label="Links">
+            <TabsTrigger value="url">Link</TabsTrigger>
+          </TabsList>
+          <TabsContent value="url">{longUrl}</TabsContent>
+        </Tabs>
+      </div>
+      <ScrollArea data-testid="scroll-area" style={{ height: 120, width: 240 }}>
+        {seats.map((seat) => (
+          <p key={seat} style={{ margin: 0 }}>
+            {seat}
+          </p>
+        ))}
+      </ScrollArea>
+      {/* No width of its own: the box takes the page's, and the table inside asks for 576px. */}
+      <div data-testid="table-wide">
+        <Table style={{ minWidth: 576 }}>
+          <TableCaption>Orders</TableCaption>
+          <TableHeader>
+            <TableRow>
+              {["Order", "Customer", "Status", "Date", "Amount"].map((name) => (
+                <TableHead key={name}>{name}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {["#1042", "#1041", "#1040"].map((order) => (
+              <TableRow key={order}>
+                <TableCell>{order}</TableCell>
+                <TableCell>Ana Silva</TableCell>
+                <TableCell>Paid</TableCell>
+                <TableCell>12 Dec</TableCell>
+                <TableCell>$120.00</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
       <Toggle data-testid="toggle">Bold</Toggle>
       <Toggle data-testid="toggle-pressed" defaultPressed>
         Italic
@@ -339,6 +547,47 @@ function App() {
           <AlertDescription>We emailed you a receipt.</AlertDescription>
         </Alert>
       </div>
+      <Badge data-testid="badge">New</Badge>
+      <Badge variant="outline" data-testid="badge-outline">
+        Archived
+      </Badge>
+      {/* An inline image and a broken data URI: the fixture makes no network request. */}
+      <AvatarGroup data-testid="avatar-group">
+        <Avatar>
+          <AvatarImage
+            src={`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#4338ca"/></svg>')}`}
+            alt="Image"
+          />
+          <AvatarFallback>IM</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarImage src="data:image/png;base64,broken" alt="Broken" />
+          <AvatarFallback>BK</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>FB</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>
+      <Kbd data-testid="kbd">Ctrl</Kbd>
+      {/* Narrower than "Arrow Right" in any monospace font at 12px (79px or more before padding). */}
+      <div style={{ width: 64 }}>
+        <Kbd data-testid="kbd-narrow">Arrow Right</Kbd>
+      </div>
+      <div style={{ width: 300 }}>
+        <Separator data-testid="separator" />
+      </div>
+      <div style={{ display: "flex", height: 40 }}>
+        <Separator orientation="vertical" data-testid="separator-vertical" />
+      </div>
+      <div style={{ width: 300 }}>
+        <Progress value={60} data-testid="progress" aria-label="Upload" />
+        <Progress value={null} data-testid="progress-indeterminate" aria-label="Download" />
+      </div>
+      <div dir="rtl" style={{ width: 300 }}>
+        <Progress value={null} data-testid="progress-indeterminate-rtl" aria-label="Download" />
+      </div>
+      <Spinner data-testid="spinner" />
+      <Skeleton data-testid="skeleton" style={{ width: 120, height: 16 }} />
       {/* As wide as the page, so on a phone the URL has to wrap inside it. */}
       <Alert data-testid="alert-long-url" variant="error">
         <AlertTitle>Upload failed</AlertTitle>

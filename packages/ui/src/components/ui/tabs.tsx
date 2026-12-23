@@ -1,0 +1,97 @@
+"use client";
+
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
+
+export type TabsProps = BaseTabs.Root.Props;
+
+/** Holds the selected tab. Choose the layout with `orientation`. */
+export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseTabs.Root
+      ref={ref}
+      data-slot="tabs"
+      className={mergeClassName(
+        ["flex min-w-0 gap-3 data-[orientation=horizontal]:flex-col"],
+        className,
+      )}
+      {...props}
+    />
+  );
+});
+
+export type TabsListProps = BaseTabs.List.Props;
+
+/**
+ * The row of tabs. `activateOnFocus` defaults to true, where Base UI's default is false: the
+ * arrow keys show each tab's panel as they reach it.
+ */
+export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
+  { className, activateOnFocus = true, ...props },
+  ref,
+) {
+  return (
+    <BaseTabs.List
+      ref={ref}
+      data-slot="tabs-list"
+      activateOnFocus={activateOnFocus}
+      className={mergeClassName(
+        [
+          "inline-flex w-fit max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-[calc(var(--radius)*4)] bg-muted p-1 scroll-px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:rounded-xl",
+        ],
+        className,
+      )}
+      {...props}
+    />
+  );
+});
+
+export type TabsTriggerProps = BaseTabs.Tab.Props;
+
+export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(function TabsTrigger(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseTabs.Tab
+      ref={ref}
+      data-slot="tabs-trigger"
+      className={mergeClassName(
+        [
+          "relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius)*4)] px-3.5 font-medium text-muted-foreground text-sm outline-hidden transition-[color,background-color,box-shadow] duration-150",
+          "hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring",
+          "data-active:bg-background data-active:text-foreground data-active:shadow-foreground/6 data-active:shadow-xs",
+          "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:opacity-0 data-active:after:opacity-100",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[orientation=vertical]:justify-start",
+          "motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        ],
+        className,
+      )}
+      {...props}
+    />
+  );
+});
+
+export type TabsContentProps = BaseTabs.Panel.Props;
+
+export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseTabs.Panel
+      ref={ref}
+      data-slot="tabs-content"
+      className={mergeClassName(
+        "min-w-0 flex-1 wrap-break-word rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    />
+  );
+});

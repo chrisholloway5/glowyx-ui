@@ -14,15 +14,8 @@ export type ContextMenuTriggerProps = BaseContextMenu.Trigger.Props;
 
 /** The area that opens the menu on right-click or long press. Carries no classes of its own. */
 export const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
-  function ContextMenuTrigger({ className, ...props }, ref) {
-    return (
-      <BaseContextMenu.Trigger
-        ref={ref}
-        data-slot="context-menu-trigger"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
+  function ContextMenuTrigger(props, ref) {
+    return <BaseContextMenu.Trigger ref={ref} data-slot="context-menu-trigger" {...props} />;
   },
 );
 

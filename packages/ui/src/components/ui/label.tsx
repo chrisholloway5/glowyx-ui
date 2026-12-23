@@ -1,9 +1,7 @@
 "use client";
 
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import { cn } from "cn";
 import { forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 /** The look of every label-like part: Label, FieldLabel, FieldsetLegend, SelectLabel, SliderLabel. */
 export const labelClasses = [
@@ -14,21 +12,9 @@ export const labelClasses = [
   "[&_[data-slot][data-disabled]]:opacity-100",
 ].join(" ");
 
-export type LabelProps = Omit<useRender.ComponentProps<"label">, "ref">;
+export type LabelProps = PartProps<"label">;
 
 /** A native label. Inside a Field, use FieldLabel instead: it finds its control by itself. */
-export const Label = forwardRef<HTMLElement, LabelProps>(function Label(
-  { render, className, ...props },
-  ref,
-) {
-  const own: Record<string, unknown> = {
-    "data-slot": "label",
-    className: cn(labelClasses, className),
-  };
-  return useRender({
-    defaultTagName: "label",
-    render,
-    ref,
-    props: mergeProps<"label">(own, props),
-  });
+export const Label = forwardRef<HTMLElement, LabelProps>(function Label(props, ref) {
+  return usePart("label", "label", labelClasses, props, ref);
 });

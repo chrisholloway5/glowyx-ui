@@ -1,0 +1,81 @@
+"use client";
+
+import { Progress as BaseProgress } from "@base-ui/react/progress";
+import { Children, forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
+import { labelClasses } from "./label.js";
+
+// The direction property is 1, or -1 in a right-to-left page, so the bar runs from the inline start to the inline end.
+const keyframes =
+  "@keyframes glowyx-progress-indeterminate{from{transform:translateX(calc(-100% * var(--glowyx-progress-dir, 1)))}to{transform:translateX(calc(250% * var(--glowyx-progress-dir, 1)))}}";
+
+export type ProgressProps = BaseProgress.Root.Props;
+
+/** `value` is a number, or `null` for a task whose length isn't known. */
+export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
+  { className, children, value, ...props },
+  ref,
+) {
+  const hasChildren = Children.toArray(children).length > 0;
+  return (
+    <BaseProgress.Root
+      ref={ref}
+      data-slot="progress"
+      value={value}
+      className={mergeClassName("flex w-full flex-col gap-2", className)}
+      {...props}
+    >
+      {hasChildren ? (
+        <div data-slot="progress-header" className="flex items-center justify-between gap-3">
+          {children}
+        </div>
+      ) : null}
+      <BaseProgress.Track
+        data-slot="progress-track"
+        className="relative h-2 w-full overflow-hidden rounded-full bg-muted"
+      >
+        <BaseProgress.Indicator
+          data-slot="progress-indicator"
+          className="h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none data-indeterminate:w-2/5 rtl:[--glowyx-progress-dir:-1] data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite] motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70"
+        />
+      </BaseProgress.Track>
+      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+      {value === null ? (
+        <style {...{ href: "glowyx-progress", precedence: "default" }}>{keyframes}</style>
+      ) : null}
+    </BaseProgress.Root>
+  );
+});
+
+export type ProgressLabelProps = BaseProgress.Label.Props;
+
+export const ProgressLabel = forwardRef<HTMLSpanElement, ProgressLabelProps>(function ProgressLabel(
+  { className, ...props },
+  ref,
+) {
+  return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: Base UI's Progress.Label names the progressbar through the Progress root's context
+    <BaseProgress.Label
+      ref={ref}
+      data-slot="progress-label"
+      className={mergeClassName(labelClasses, className)}
+      {...props}
+    />
+  );
+});
+
+export type ProgressValueProps = BaseProgress.Value.Props;
+
+export const ProgressValue = forwardRef<HTMLSpanElement, ProgressValueProps>(function ProgressValue(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseProgress.Value
+      ref={ref}
+      data-slot="progress-value"
+      className={mergeClassName("text-muted-foreground text-sm tabular-nums", className)}
+      {...props}
+    />
+  );
+});
