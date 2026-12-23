@@ -78,6 +78,7 @@ import {
   paginationRange,
   RadioGroup,
   RadioGroupItem,
+  ScrollArea,
   Select,
   SelectContent,
   SelectItem,
@@ -463,6 +464,13 @@ function App() {
           ))}
         </Tabs>
       </div>
+      <ScrollArea data-testid="scroll-area" style={{ height: 120, width: 240 }}>
+        {seats.map((seat) => (
+          <p key={seat} style={{ margin: 0 }}>
+            {seat}
+          </p>
+        ))}
+      </ScrollArea>
       <Toggle data-testid="toggle">Bold</Toggle>
       <Toggle data-testid="toggle-pressed" defaultPressed>
         Italic

@@ -1025,6 +1025,28 @@ for (const [condition, host] of [
       expect((await previous.boundingBox())?.width).toBeGreaterThan(60);
     });
 
+    test("a scroll area that overflows takes focus, shows its ring, scrolls with the arrow keys and draws its thumb", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const viewport = page.getByTestId("scroll-area").locator("[data-slot=scroll-area-viewport]");
+      await tabTo(page, viewport);
+      expect((await ring(viewport)).ringAlpha).toBe(1);
+      for (let presses = 0; presses < 3; presses += 1) await page.keyboard.press("ArrowDown");
+      await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+      const thumb = page
+        .getByTestId("scroll-area")
+        .locator("[data-slot=scroll-area-thumb][data-orientation=vertical]");
+      await expect(thumb).toBeVisible();
+      const height = (await thumb.boundingBox())?.height ?? 0;
+      expect(height).toBeGreaterThan(10);
+      expect(height).toBeLessThan(120);
+      expect(await thumb.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
+        transparent,
+      );
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);
