@@ -3,25 +3,31 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type ReactNode, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { dialogClasses, keepOpenOnToastPress } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-export type DialogProps = BaseDialog.Root.Props;
+export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload>;
 
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
-export function Dialog({ onOpenChange, ...props }: DialogProps) {
+export function Dialog<Payload = unknown>({ onOpenChange, ...props }: DialogProps<Payload>) {
   return <BaseDialog.Root onOpenChange={keepOpenOnToastPress(onOpenChange)} {...props} />;
 }
 
-export const DialogTrigger = forwardRef<HTMLButtonElement, BaseDialog.Trigger.Props>(
+export type DialogTriggerProps<Payload = unknown> = BaseDialog.Trigger.Props<Payload>;
+
+export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger(props, ref) {
     return <BaseDialog.Trigger ref={ref} data-slot="dialog-trigger" {...props} />;
   },
-);
+) as <Payload = unknown>(
+  props: DialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+) => ReactNode;
 
-export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>(
+export type DialogCloseProps = BaseDialog.Close.Props;
+
+export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
   function DialogClose(props, ref) {
     return <BaseDialog.Close ref={ref} data-slot="dialog-close" {...props} />;
   },
@@ -67,37 +73,43 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   );
 });
 
-/** Props of DialogHeader and DialogFooter: a `div`'s props plus Base UI's `render` prop. */
-export type DialogPartProps = PartProps<"div">;
+export type DialogHeaderProps = PartProps<"div">;
 
 /** Title and description, kept clear of the close button. */
-export const DialogHeader = forwardRef<HTMLElement, DialogPartProps>(
+export const DialogHeader = forwardRef<HTMLElement, DialogHeaderProps>(
   function DialogHeader(props, ref) {
     return usePart("div", "dialog-header", cn(dialogClasses.header, "pe-10"), props, ref);
   },
 );
 
+export type DialogFooterProps = PartProps<"div">;
+
 /** Actions, stacked on small screens with the main action on top, in a row from `sm` up. */
-export const DialogFooter = forwardRef<HTMLElement, DialogPartProps>(
+export const DialogFooter = forwardRef<HTMLElement, DialogFooterProps>(
   function DialogFooter(props, ref) {
     return usePart("div", "dialog-footer", dialogClasses.footer, props, ref);
   },
 );
 
-export const DialogTitle = forwardRef<HTMLHeadingElement, BaseDialog.Title.Props>(
-  function DialogTitle({ className, ...props }, ref) {
-    return (
-      <BaseDialog.Title
-        ref={ref}
-        data-slot="dialog-title"
-        className={mergeClassName(dialogClasses.title, className)}
-        {...props}
-      />
-    );
-  },
-);
+export type DialogTitleProps = BaseDialog.Title.Props;
 
-export const DialogDescription = forwardRef<HTMLParagraphElement, BaseDialog.Description.Props>(
+export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseDialog.Title
+      ref={ref}
+      data-slot="dialog-title"
+      className={mergeClassName(dialogClasses.title, className)}
+      {...props}
+    />
+  );
+});
+
+export type DialogDescriptionProps = BaseDialog.Description.Props;
+
+export const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
   function DialogDescription({ className, ...props }, ref) {
     return (
       <BaseDialog.Description

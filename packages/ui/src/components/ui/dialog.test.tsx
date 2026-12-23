@@ -1,3 +1,4 @@
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
@@ -11,10 +12,29 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  type DialogProps,
   DialogTitle,
   DialogTrigger,
+  type DialogTriggerProps,
 } from "./dialog.js";
 import { Drawer, DrawerContent, DrawerTitle } from "./drawer.js";
+
+interface Member {
+  name: string;
+  email: string;
+}
+
+const ada: Member = { name: "Ada Lovelace", email: "ada@example.com" };
+const grace: Member = { name: "Grace Hopper", email: "grace@example.com" };
+
+// A wrapper that names our props types keeps the payload's type.
+function MemberDialog(props: DialogProps<Member>) {
+  return <Dialog {...props} />;
+}
+
+function MemberTrigger(props: DialogTriggerProps<Member>) {
+  return <DialogTrigger {...props} />;
+}
 
 interface DemoProps {
   defaultOpen?: boolean;
@@ -169,6 +189,59 @@ describe("Dialog", () => {
       "dialog-backdrop",
       "drawer-backdrop",
     ]);
+  });
+
+  // The type checks run in npm run typecheck; Vitest itself does not check types.
+  it("gives its children the payload of the trigger that opened it, with its type", async () => {
+    render(
+      <Dialog<Member>>
+        {({ payload }) => (
+          <>
+            <DialogTrigger payload={ada}>Ada</DialogTrigger>
+            <DialogTrigger payload={grace}>Grace</DialogTrigger>
+            <DialogContent>
+              {/* @ts-expect-error a Member has no phone, so the payload has its type */}
+              <DialogTitle title={payload?.phone}>{payload?.name}</DialogTitle>
+            </DialogContent>
+          </>
+        )}
+      </Dialog>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Grace" }));
+    expect(await screen.findByRole("dialog", { name: "Grace Hopper" })).toBeInTheDocument();
+  });
+
+  it("takes a Base UI handle, whose type its triggers and its children follow", async () => {
+    const handle = BaseDialog.createHandle<Member>();
+    render(
+      <>
+        <MemberTrigger handle={handle} payload={ada}>
+          Ada
+        </MemberTrigger>
+        <DialogTrigger handle={handle} payload={grace}>
+          Grace
+        </DialogTrigger>
+        {/* @ts-expect-error the handle is for a Member, and this payload lacks its email */}
+        <DialogTrigger handle={handle} payload={{ name: "Ada Lovelace" }} />
+        <MemberDialog handle={handle}>
+          {({ payload }) => (
+            <DialogContent>
+              <DialogTitle>{payload?.email}</DialogTitle>
+            </DialogContent>
+          )}
+        </MemberDialog>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ada" }));
+    expect(await screen.findByRole("dialog", { name: "ada@example.com" })).toBeInTheDocument();
+  });
+
+  it("leaves the payload unknown when nothing names its type", () => {
+    const props: DialogProps = {
+      // @ts-expect-error unknown until it is narrowed
+      children: ({ payload }) => payload.name,
+    };
+    expect(props.children).toBeTypeOf("function");
   });
 
   it("renders nothing on the server while closed", () => {

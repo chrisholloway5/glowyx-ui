@@ -1,3 +1,4 @@
+import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
@@ -11,10 +12,29 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  type AlertDialogProps,
   AlertDialogTitle,
   AlertDialogTrigger,
+  type AlertDialogTriggerProps,
 } from "./alert-dialog.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
+
+interface Member {
+  name: string;
+  email: string;
+}
+
+const ada: Member = { name: "Ada Lovelace", email: "ada@example.com" };
+const grace: Member = { name: "Grace Hopper", email: "grace@example.com" };
+
+// A wrapper that names our props types keeps the payload's type.
+function MemberAlertDialog(props: AlertDialogProps<Member>) {
+  return <AlertDialog {...props} />;
+}
+
+function MemberTrigger(props: AlertDialogTriggerProps<Member>) {
+  return <AlertDialogTrigger {...props} />;
+}
 
 interface DemoProps {
   defaultOpen?: boolean;
@@ -151,6 +171,59 @@ describe("AlertDialog", () => {
     expect(screen.getByTestId("header")).toHaveClass("gap-4");
     expect(screen.getByTestId("header")).not.toHaveClass("gap-1.5");
     expect(screen.getByTestId("footer")).toHaveClass("flex", "extra");
+  });
+
+  // The type checks run in npm run typecheck; Vitest itself does not check types.
+  it("gives its children the payload of the trigger that opened it, with its type", async () => {
+    render(
+      <AlertDialog<Member>>
+        {({ payload }) => (
+          <>
+            <AlertDialogTrigger payload={ada}>Ada</AlertDialogTrigger>
+            <AlertDialogTrigger payload={grace}>Grace</AlertDialogTrigger>
+            <AlertDialogContent>
+              {/* @ts-expect-error a Member has no phone, so the payload has its type */}
+              <AlertDialogTitle title={payload?.phone}>{payload?.name}</AlertDialogTitle>
+            </AlertDialogContent>
+          </>
+        )}
+      </AlertDialog>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Grace" }));
+    expect(await screen.findByRole("alertdialog", { name: "Grace Hopper" })).toBeInTheDocument();
+  });
+
+  it("takes a Base UI handle, whose type its triggers and its children follow", async () => {
+    const handle = BaseAlertDialog.createHandle<Member>();
+    render(
+      <>
+        <MemberTrigger handle={handle} payload={ada}>
+          Ada
+        </MemberTrigger>
+        <AlertDialogTrigger handle={handle} payload={grace}>
+          Grace
+        </AlertDialogTrigger>
+        {/* @ts-expect-error the handle is for a Member, and this payload lacks its email */}
+        <AlertDialogTrigger handle={handle} payload={{ name: "Ada Lovelace" }} />
+        <MemberAlertDialog handle={handle}>
+          {({ payload }) => (
+            <AlertDialogContent>
+              <AlertDialogTitle>{payload?.email}</AlertDialogTitle>
+            </AlertDialogContent>
+          )}
+        </MemberAlertDialog>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ada" }));
+    expect(await screen.findByRole("alertdialog", { name: "ada@example.com" })).toBeInTheDocument();
+  });
+
+  it("leaves the payload unknown when nothing names its type", () => {
+    const props: AlertDialogProps = {
+      // @ts-expect-error unknown until it is narrowed
+      children: ({ payload }) => payload.name,
+    };
+    expect(props.children).toBeTypeOf("function");
   });
 
   it("renders nothing on the server while closed", () => {

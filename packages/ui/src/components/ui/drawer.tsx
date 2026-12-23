@@ -3,7 +3,7 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type ReactNode, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { dialogClasses, keepOpenOnToastPress } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -19,13 +19,18 @@ const swipeDirections = {
   left: "left",
 } as const satisfies Record<DrawerSide, BaseDrawer.Root.Props["swipeDirection"]>;
 
-export interface DrawerProps extends Omit<BaseDrawer.Root.Props, "swipeDirection"> {
+export interface DrawerProps<Payload = unknown>
+  extends Omit<BaseDrawer.Root.Props<Payload>, "swipeDirection"> {
   /** The edge it slides in from, and the way it is swiped away. Default `"right"`. */
   side?: DrawerSide | undefined;
 }
 
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
-export function Drawer({ side = "right", onOpenChange, ...props }: DrawerProps) {
+export function Drawer<Payload = unknown>({
+  side = "right",
+  onOpenChange,
+  ...props
+}: DrawerProps<Payload>) {
   return (
     <BaseDrawer.Root
       swipeDirection={swipeDirections[side]}
@@ -35,13 +40,15 @@ export function Drawer({ side = "right", onOpenChange, ...props }: DrawerProps) 
   );
 }
 
-export type DrawerTriggerProps = BaseDrawer.Trigger.Props;
+export type DrawerTriggerProps<Payload = unknown> = BaseDrawer.Trigger.Props<Payload>;
 
 export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
   function DrawerTrigger(props, ref) {
     return <BaseDrawer.Trigger ref={ref} data-slot="drawer-trigger" {...props} />;
   },
-);
+) as <Payload = unknown>(
+  props: DrawerTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+) => ReactNode;
 
 const drawerClasses = {
   // The backdrop fades with the swipe, on top of the dialog backdrop's own open and close fade.
@@ -112,18 +119,19 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(func
   );
 });
 
-/** Props of DrawerHeader and DrawerFooter: a `div`'s props plus Base UI's `render` prop. */
-export type DrawerPartProps = PartProps<"div">;
+export type DrawerHeaderProps = PartProps<"div">;
 
 /** Title and description, kept clear of the close button. */
-export const DrawerHeader = forwardRef<HTMLElement, DrawerPartProps>(
+export const DrawerHeader = forwardRef<HTMLElement, DrawerHeaderProps>(
   function DrawerHeader(props, ref) {
     return usePart("div", "drawer-header", cn(dialogClasses.header, "pe-10"), props, ref);
   },
 );
 
+export type DrawerFooterProps = PartProps<"div">;
+
 /** Actions, kept at the bottom, stacked on small screens with the main action on top, in a row from `sm` up. */
-export const DrawerFooter = forwardRef<HTMLElement, DrawerPartProps>(
+export const DrawerFooter = forwardRef<HTMLElement, DrawerFooterProps>(
   function DrawerFooter(props, ref) {
     return usePart("div", "drawer-footer", cn(dialogClasses.footer, "mt-auto"), props, ref);
   },
