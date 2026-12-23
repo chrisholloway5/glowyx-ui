@@ -238,6 +238,24 @@ try {
     }
     return undefined;
   });
+  // The block's two files stay together, beside the user's own components, and its one "glowyx-ui"
+  // import becomes one import per copied component.
+  const block = "src/components/analytics-dashboard/analytics-dashboard";
+  const leftOver = (text: string) => {
+    for (const source of ["glowyx-ui", "@/registry/"]) {
+      if (text.includes(source)) return `still holds ${source}`;
+    }
+    return undefined;
+  };
+  expectFile(app, `${block}.tsx`, (text) => {
+    for (const path of ["@/ui/card", "@/ui/line-chart"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return leftOver(text);
+  });
+  expectFile(app, `${block}-data.ts`, (text) =>
+    startsWithUseClient(text) ? 'must not start with "use client"' : leftOver(text),
+  );
   // Alert alone must bring its status colours: without them `bg-success` draws nothing. The items
   // must also bring --destructive-foreground, which shadcn's own theme lacks: without it
   // `text-destructive-foreground` draws nothing. chart-utils must bring the chart colours,

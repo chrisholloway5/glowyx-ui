@@ -1,6 +1,7 @@
 // Imports every installed item so the production build compiles all of them.
 import { forwardRef, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { AnalyticsDashboard } from "@/components/analytics-dashboard/analytics-dashboard";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
@@ -420,6 +421,7 @@ function App() {
           <Sparkline data={[12, 18, 15, 21]} label="Visits, rising over four days" />
         </CardContent>
       </Card>
+      <AnalyticsDashboard />
     </main>
   );
 }
