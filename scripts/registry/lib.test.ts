@@ -649,6 +649,44 @@ export const title = cn("text-lg");
     expect(built.cssVars?.light.radius).toBe("1rem");
   });
 
+  // shadcn's own Sidebar reads eight tokens that ours doesn't have, and stays grey without them.
+  it("colours shadcn's Sidebar with the theme, and with no other item", () => {
+    const names = [...Object.keys(tokens.light), "ring", "accent", "accent-foreground"];
+    const mode = (prefix: string) =>
+      Object.fromEntries(
+        [...names, "card", "card-foreground", "primary", "primary-foreground", "border"].map(
+          (name) => [name, `${prefix} ${name}`],
+        ),
+      );
+    const build = (type: string) =>
+      buildItem(
+        { name: "x", type, title: "X", description: "X.", files: [] },
+        {
+          baseUrl: "https://x.test",
+          tokens: { light: mode("light"), dark: mode("dark") },
+          pkgDeps: {},
+          barrel: new Map(),
+          read: () => "--radius-lg: var(--radius);",
+        },
+      );
+    const sidebar = (map: Record<string, string> = {}) =>
+      Object.fromEntries(Object.entries(map).filter(([name]) => name.startsWith("sidebar")));
+    const { cssVars } = build("registry:theme");
+    for (const prefix of ["light", "dark"] as const) {
+      expect(sidebar(cssVars?.[prefix])).toEqual({
+        sidebar: `${prefix} card`,
+        "sidebar-foreground": `${prefix} card-foreground`,
+        "sidebar-primary": `${prefix} primary`,
+        "sidebar-primary-foreground": `${prefix} primary-foreground`,
+        "sidebar-accent": `${prefix} accent`,
+        "sidebar-accent-foreground": `${prefix} accent-foreground`,
+        "sidebar-border": `${prefix} border`,
+        "sidebar-ring": `${prefix} ring`,
+      });
+    }
+    expect(build("registry:ui").cssVars).toBeUndefined();
+  });
+
   it("refuses a theme without corner steps", () => {
     expect(() => parseCorners("@theme inline { --color-card: var(--card); }")).toThrow(
       new Error("theme.css has no --radius-<step> variables"),

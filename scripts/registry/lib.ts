@@ -321,6 +321,27 @@ export function parseCorners(css: string): TokenMap {
   return Object.fromEntries(steps);
 }
 
+/** The tokens that shadcn's own Sidebar reads, each with the token of ours that it takes. */
+const SIDEBAR = {
+  sidebar: "card",
+  "sidebar-foreground": "card-foreground",
+  "sidebar-primary": "primary",
+  "sidebar-primary-foreground": "primary-foreground",
+  "sidebar-accent": "accent",
+  "sidebar-accent-foreground": "accent-foreground",
+  "sidebar-border": "border",
+  "sidebar-ring": "ring",
+};
+
+/** A mode's tokens with shadcn's sidebar tokens added, for a project that may have its Sidebar. */
+function withSidebar(map: TokenMap): TokenMap {
+  const sidebar = Object.entries(SIDEBAR).flatMap(([name, ours]) => {
+    const value = map[ours];
+    return value ? [[name, value]] : [];
+  });
+  return { ...map, ...Object.fromEntries(sidebar) };
+}
+
 /** The Tailwind utilities that take a colour, as in `bg-<colour>`. */
 const COLOUR_UTILITY =
   "(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
@@ -451,8 +472,8 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
     built.cssVars = {
       // shadcn's own steps give other corners from the same --radius.
       theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme.css`)),
-      light: ctx.tokens.light,
-      dark: ctx.tokens.dark,
+      light: withSidebar(ctx.tokens.light),
+      dark: withSidebar(ctx.tokens.dark),
     };
     // Not a variable, so it can't go in cssVars.
     built.css = {
