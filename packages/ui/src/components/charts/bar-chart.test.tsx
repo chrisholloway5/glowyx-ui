@@ -353,7 +353,10 @@ describe("BarChart", () => {
 
   it("lists every row's label and value as text, with no cursor or tooltip, when horizontal", () => {
     render(<Views />);
-    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    const list = screen.getByRole("list");
+    // Said outright, because Safari stops calling a list without bullets a list.
+    expect(list).toHaveAttribute("role", "list");
+    const items = within(list).getAllByRole("listitem");
     expect(items.map((item) => item.textContent)).toEqual([
       "Kettles1,840",
       `${longTitle}920`,

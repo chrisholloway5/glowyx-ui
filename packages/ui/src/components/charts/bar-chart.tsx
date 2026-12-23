@@ -247,6 +247,8 @@ function BarRows({
 
   return (
     <ul
+      // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list styled list-none, outside a nav
+      role="list"
       data-slot="bar-chart-list"
       className="flex list-none flex-col gap-3"
       style={
