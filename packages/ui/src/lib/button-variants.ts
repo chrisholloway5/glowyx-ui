@@ -1,6 +1,6 @@
 import { cva } from "class-variance-authority";
 
-const middleSize = "h-10 gap-2 px-5 text-sm";
+const middleSize = "h-10 gap-2 px-5 text-sm [&_svg:not([class*='size-'])]:size-4";
 
 /**
  * Forced colours paint every fill away, and a filled button would look like plain text. A line
@@ -49,7 +49,7 @@ export const buttonVariants = cva(
     // In forced colours grey says disabled, and half of it could not be read.
     "forced-colors:disabled:not-aria-busy:border-[GrayText] forced-colors:disabled:not-aria-busy:text-[GrayText] forced-colors:disabled:not-aria-busy:opacity-100",
     "forced-colors:data-disabled:not-aria-busy:border-[GrayText] forced-colors:data-disabled:not-aria-busy:text-[GrayText] forced-colors:data-disabled:not-aria-busy:opacity-100",
-    "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
     variants: {
@@ -83,15 +83,15 @@ export const buttonVariants = cva(
         ],
       },
       size: {
-        sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem]",
+        sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-4",
         md: middleSize,
         // shadcn/ui's name for its middle size, which its own components pass to Button.
         default: middleSize,
-        lg: "h-11 gap-2 px-6 text-base",
-        "icon-xs": "size-6 gap-1 text-xs",
-        "icon-sm": "size-8 gap-1.5 text-[0.8125rem]",
-        icon: "size-10 gap-2 text-sm",
-        "icon-lg": "size-11 gap-2 text-base",
+        lg: "h-11 gap-2 px-6 text-base [&_svg:not([class*='size-'])]:size-4",
+        "icon-xs": "size-6 gap-1 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-sm": "size-8 gap-1.5 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-4",
+        icon: "size-10 gap-2 text-sm [&_svg:not([class*='size-'])]:size-4",
+        "icon-lg": "size-11 gap-2 text-base [&_svg:not([class*='size-'])]:size-4",
       },
     },
     defaultVariants: { variant: "default", size: "md" },

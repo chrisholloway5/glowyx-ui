@@ -65,6 +65,7 @@ test.describe("a loading button", () => {
       expect(button.height).toBe(rest.height);
       const mark = await box(page, `${size}-loading`, spinner);
       const icon = await box(page, size, "svg");
+      expect(icon.width).toBe(size === "icon-xs" ? 14 : 16);
       expect(mark.width).toBe(icon.width);
       expect(mark.x - button.x).toBeCloseTo(icon.x - rest.x, 1);
       expect(mark.y - button.y).toBeCloseTo(icon.y - rest.y, 1);
