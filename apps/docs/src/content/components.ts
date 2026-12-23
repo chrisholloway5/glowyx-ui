@@ -1,4 +1,6 @@
 import type {
+  AlertDialogContentProps,
+  AlertDialogProps,
   AlertOwnProps,
   AuroraOwnProps,
   ButtonOwnProps,
@@ -53,6 +55,12 @@ const classNameRow: PropRow = {
   type: "string",
   description: "Classes added after the component's own, so yours win.",
 };
+/** The Portal's `container` prop, for the part that renders `what` into it. */
+const containerRow = (what: string): PropRow => ({
+  type: "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
+  default: "document.body",
+  description: `The element ${what} is rendered into.`,
+});
 
 const buttonProps: PropDocs<ButtonOwnProps> = {
   variant: {
@@ -411,11 +419,7 @@ const selectContentProps = {
     description:
       "How close the list may come to the edge of the screen before it moves, in pixels.",
   },
-  container: {
-    type: "HTMLElement | RefObject<HTMLElement | null>",
-    default: "document.body",
-    description: "The element the list is rendered into.",
-  },
+  container: containerRow("the list"),
 } satisfies Partial<PropDocs<SelectContentProps>>;
 
 const selectValueProps = {
@@ -528,11 +532,7 @@ const comboboxContentProps = {
     description:
       "How close the list may come to the edge of the screen before it moves, in pixels.",
   },
-  container: {
-    type: "HTMLElement | RefObject<HTMLElement | null>",
-    default: "document.body",
-    description: "The element the list is rendered into.",
-  },
+  container: containerRow("the list"),
 } satisfies Partial<PropDocs<ComboboxContentProps>>;
 
 const comboboxInputProps: PropDocs<
@@ -571,6 +571,27 @@ const alertProps: PropDocs<AlertOwnProps> = {
     type: "ReactNode",
     description: "Replaces the status icon. Pass null to show no icon.",
   },
+};
+
+const alertDialogProps: PropDocs<Pick<AlertDialogProps, "open" | "defaultOpen" | "onOpenChange">> =
+  {
+    open: {
+      type: "boolean",
+      description: "Whether it is open. Use with onOpenChange to control it.",
+    },
+    defaultOpen: {
+      type: "boolean",
+      default: "false",
+      description: "Whether it starts open, when you do not control it.",
+    },
+    onOpenChange: {
+      type: "(open: boolean, details) => void",
+      description: "Called when it opens or closes.",
+    },
+  };
+
+const alertDialogContentProps: PropDocs<Pick<AlertDialogContentProps, "container">> = {
+  container: containerRow("the alert dialog"),
 };
 
 const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
@@ -1082,6 +1103,48 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "The title names the dialog and the description describes it. Focus moves inside when it opens and stays there until it closes.",
+    motion:
+      "Opens with a short fade and scale. With reduced motion on, it appears and disappears at once.",
+  },
+  {
+    slug: "alert-dialog",
+    title: "Alert Dialog",
+    description: "Asks the user to confirm before an action happens.",
+    category: "overlays",
+    registryName: "alert-dialog",
+    imports: [
+      "AlertDialog",
+      "AlertDialogClose",
+      "AlertDialogContent",
+      "AlertDialogDescription",
+      "AlertDialogFooter",
+      "AlertDialogHeader",
+      "AlertDialogTitle",
+      "AlertDialogTrigger",
+      "Button",
+    ],
+    usage:
+      'export function DeleteProject() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline" />}>\n        Delete project\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Delete this project?</AlertDialogTitle>\n          <AlertDialogDescription>\n            Its files and settings are removed for good. This can\'t be undone.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>\n          <AlertDialogClose render={<Button variant="destructive" />}>Delete</AlertDialogClose>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
+    examples: ["alert-dialog-basic"],
+    props: [
+      {
+        component: "AlertDialog",
+        rows: alertDialogProps,
+        inherits: {
+          text: "For the other props of Alert Dialog and its parts, see",
+          label: "Base UI Alert Dialog",
+          href: baseUi("alert-dialog"),
+        },
+      },
+      { component: "AlertDialogContent", rows: alertDialogContentProps },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "On the trigger, opens the dialog." },
+      { keys: "Tab", action: "Moves between the dialog's buttons. Focus stays inside." },
+      { keys: "Escape", action: "Closes it, as Cancel does." },
+    ],
+    accessibility:
+      "Read as an alert dialog, named by AlertDialogTitle and described by AlertDialogDescription. It doesn't close when the user clicks outside, so they have to choose. Focus starts on the first button, so put the safe choice first.",
     motion:
       "Opens with a short fade and scale. With reduced motion on, it appears and disappears at once.",
   },

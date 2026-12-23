@@ -65,7 +65,7 @@ test("the sidebar lists every component page and marks the current one", async (
   for (const { title: name } of componentDocs) {
     await expect(sidebar.getByRole("link", { name, exact: true })).toBeVisible();
   }
-  await expect(sidebar.getByRole("link", { name: "Dialog" })).toHaveAttribute(
+  await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -158,10 +158,10 @@ test("on a phone the sidebar opens from a Browse docs button and closes after a 
   const sidebar = page.getByRole("navigation", { name: "Docs" });
   const toggle = sidebar.getByRole("button", { name: "Browse docs" });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(sidebar.getByRole("link", { name: "Dialog" })).toBeHidden();
+  await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await sidebar.getByRole("link", { name: "Dialog" }).click();
+  await sidebar.getByRole("link", { name: "Dialog", exact: true }).click();
   await expect(page.locator("main h1")).toHaveText("Dialog");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
