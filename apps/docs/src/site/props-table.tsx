@@ -75,19 +75,16 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
   );
 }
 
-/** "Shift + Tab" → Shift + Tab as keys; "Enter or Space" → Enter or Space. */
+/** "Shift + Tab" → Shift + Tab as keys; "Page Up, Page Down" → Page Up, Page Down. Each key gets its own box. */
 function Keys({ keys }: { keys: string }) {
-  return keys.split(" or ").map((combo, i) => (
-    <Fragment key={combo}>
-      {i > 0 ? " or " : null}
-      {combo.split(" + ").map((key, j) => (
-        <Fragment key={key}>
-          {j > 0 ? " + " : null}
-          <Kbd>{key}</Kbd>
-        </Fragment>
-      ))}
-    </Fragment>
-  ));
+  // The capture group keeps the joining words, so keys sit at even positions and joiners at odd ones.
+  const parts = keys.split(/( or | and |, | \+ )/);
+  let offset = 0;
+  return parts.map((part, position) => {
+    const at = offset;
+    offset += part.length;
+    return position % 2 === 0 ? <Kbd key={at}>{part}</Kbd> : <Fragment key={at}>{part}</Fragment>;
+  });
 }
 
 /** What each key does, for components that take keyboard input. */
