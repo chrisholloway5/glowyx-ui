@@ -48,6 +48,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DonutChart,
   Drawer,
   DrawerContent,
   DrawerDescription,
@@ -661,6 +662,34 @@ function App() {
           ]}
           label="Sales by week"
           format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="donut-chart" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { source: "Search", visits: 4200 },
+            { source: "Direct", visits: 2600 },
+            { source: "Social", visits: 1500 },
+            { source: "Email", visits: 700 },
+          ]}
+          index="source"
+          series={{ key: "visits", label: "Visits" }}
+          label="Traffic sources"
+          locale="en-US"
+        />
+      </div>
+      {/* In any font, the name is wider than a phone, and the total and its label than the ring's hole. */}
+      <div data-testid="donut-chart-long" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { file: longUrl, bytes: 8245678901 },
+            { file: "Backups", bytes: 4100200300 },
+          ]}
+          index="file"
+          series={{ key: "bytes", label: "Bytes" }}
+          label="Storage"
+          totalLabel="Bytes stored for every project this year"
           locale="en-US"
         />
       </div>

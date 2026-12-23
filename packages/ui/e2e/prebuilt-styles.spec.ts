@@ -72,6 +72,13 @@ function style(page: Page, testId: string) {
 
 const transparent = "rgba(0, 0, 0, 0)";
 
+/** The element's box, which must exist. */
+async function boxOf(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error("the element has no box");
+  return box;
+}
+
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
 async function tabTo(page: Page, target: Locator) {
   for (let presses = 0; presses < 100; presses += 1) {
@@ -1415,6 +1422,113 @@ for (const [condition, host] of [
         await page.keyboard.press("Tab");
         expect(await root.evaluate((el) => el.contains(document.activeElement))).toBe(false);
       }
+    });
+
+    test("a donut's ring stays round, with its legend beside it when wide and below it when narrow", async ({
+      page,
+    }) => {
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, host);
+        const box = (part: string) =>
+          boxOf(page.getByTestId("donut-chart").locator(`[data-slot=donut-chart-${part}]`));
+        const [ring, svg, centre, legend] = await Promise.all([
+          box("ring"),
+          box("svg"),
+          box("center"),
+          box("legend"),
+        ]);
+        expect(Math.abs(svg.width - svg.height), `at ${width}px`).toBeLessThanOrEqual(0.5);
+        // The total sits in the middle of the ring: an inline svg would leave a gap below itself.
+        const offCentre = centre.y + centre.height / 2 - (svg.y + svg.height / 2);
+        expect(Math.abs(offCentre), `at ${width}px`).toBeLessThanOrEqual(0.5);
+        if (width === 1280) expect(legend.x).toBeGreaterThanOrEqual(ring.x + ring.width);
+        else expect(legend.y).toBeGreaterThanOrEqual(ring.y + ring.height);
+      }
+    });
+
+    test("a donut's long name wraps in its legend, and its long total stays inside its ring", async ({
+      page,
+    }) => {
+      // The legend is below the ring at the first width, and beside it at the second.
+      for (const width of [320, 440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, host);
+        const root = page.getByTestId("donut-chart-long");
+        const [chart, ring, legend] = await Promise.all([
+          boxOf(root),
+          boxOf(root.locator("[data-slot=donut-chart-ring]")),
+          boxOf(root.locator("[data-slot=donut-chart-legend]")),
+        ]);
+        expect(legend.x, `at ${width}px`).toBeGreaterThanOrEqual(chart.x - 0.5);
+        expect(legend.x + legend.width, `at ${width}px`).toBeLessThanOrEqual(
+          chart.x + chart.width + 0.5,
+        );
+        expect(ring.width, `at ${width}px`).toBeGreaterThan(96);
+        // The hole is 64% of the ring.
+        const lines = await root
+          .locator("[data-slot=donut-chart-center] > *")
+          .evaluateAll((els) => els.map((el) => Math.max(el.scrollWidth, el.clientWidth)));
+        expect(lines).toHaveLength(2);
+        for (const line of lines) {
+          expect(line, `at ${width}px`).toBeLessThanOrEqual(ring.width * 0.64);
+        }
+      }
+    });
+
+    test("a donut shows the segment under the pointer in its centre", async ({ page }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const root = page.getByTestId("donut-chart");
+      const svg = root.locator("[data-slot=donut-chart-svg]");
+      const centre = root.locator("[data-slot=donut-chart-center]");
+      await svg.scrollIntoViewIfNeeded();
+      const box = await boxOf(svg);
+      // In percent of the ring's box: Search holds 3 o'clock, and Direct 6 o'clock.
+      const moveTo = (x: number, y: number) =>
+        page.mouse.move(box.x + (box.width * x) / 100, box.y + (box.height * y) / 100);
+      await moveTo(91, 50);
+      await expect(centre).toHaveText("47%Search");
+      await moveTo(50, 91);
+      await expect(centre).toHaveText("29%Direct");
+      await moveTo(50, 50);
+      await expect(centre).toHaveText("9,000Total");
+    });
+
+    test("marks stay visible in forced-colours mode", async ({ page }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await open(page, host);
+      const [canvas, canvasText] = await page.evaluate(() =>
+        ["Canvas", "CanvasText"].map((colour) => {
+          const probe = document.createElement("div");
+          probe.style.color = colour;
+          document.body.append(probe);
+          const computed = getComputedStyle(probe).color;
+          probe.remove();
+          return computed;
+        }),
+      );
+      expect(canvasText).not.toBe(canvas);
+      const segments = await page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-segment]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
+      expect(segments).toEqual(Array(4).fill(canvasText));
+    });
+
+    test("charts change at once under reduced motion", async ({ page }) => {
+      await open(page, host);
+      const segment = page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-segment]")
+        .first();
+      await expect(segment).toHaveCSS(
+        "transition-property",
+        "stroke-dasharray, stroke-dashoffset, opacity",
+      );
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(segment).toHaveCSS("transition-property", "none");
     });
   });
 }
