@@ -38,7 +38,7 @@ Start with nothing uncommitted: `git status` should say "nothing to commit, work
 ```bash
 git switch main && git pull
 git status
-git switch -c release-0.1.0
+git switch -C release-0.1.0
 npm ci
 npm run release:version
 ```
@@ -53,7 +53,7 @@ If the version isn't the one you expect, look at the notes: one `minor` makes 0.
 
 Read the new section as someone who uses the library, and edit it until it reads well. For 0.1.0, delete the heading "Minor Changes": it means nothing on a first release.
 
-Commit, push, open the pull request and merge it when CI is green. If something else with a changeset is merged before it, start this step again from the new `main`.
+Commit, push, open the pull request and merge it when CI is green. If something else with a changeset is merged before it, start this step again from the new `main`: run the whole block, edit the new section again and commit. The branch starts afresh, so push it with `git push --force-with-lease`. The pull request stays the same.
 
 **Now merge nothing else until the GitHub Release is out,** except a fix that this release needs. Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
 
