@@ -664,6 +664,18 @@
       ]
     },
     {
+      "name": "side-room",
+      "type": "registry:lib",
+      "title": "sideRoom",
+      "description": "Lets a part reach a little past its content, for focus rings.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/side-room.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hold-hidden-inputs",
       "type": "registry:lib",
       "title": "Hold hidden inputs",

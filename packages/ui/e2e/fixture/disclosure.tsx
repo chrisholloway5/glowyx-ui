@@ -204,11 +204,59 @@ function BaseForms() {
   );
 }
 
+/** Controls at every edge of the panels, where a panel that clips could cut their focus rings. */
+function Edges() {
+  return (
+    <>
+      <div data-testid="edges-accordion">
+        <Accordion multiple>
+          <Section name="Fields">
+            <Input aria-label="First" />
+            <Checkbox aria-label="Last" style={{ display: "block" }} />
+          </Section>
+          <Section name="Nested">
+            <Accordion>
+              <Section name="Inner">Text</Section>
+            </Accordion>
+          </Section>
+        </Accordion>
+        <hr style={{ margin: 0 }} />
+      </div>
+      {["goes", "stays"].map((kind) => (
+        <div key={kind} data-testid={`edges-collapsible-${kind}`}>
+          <Collapsible>
+            <CollapsibleTrigger style={{ display: "block", height: 40 }}>More</CollapsibleTrigger>
+            <CollapsibleContent hiddenUntilFound={kind === "stays"}>
+              <Input aria-label="First" />
+              <Checkbox aria-label="Last" style={{ display: "block" }} />
+            </CollapsibleContent>
+          </Collapsible>
+          <hr style={{ margin: 0 }} />
+        </div>
+      ))}
+      {/* Edge to edge, with the caller's own padding on both parts. */}
+      <div data-testid="edges-padded" style={{ marginInline: "calc(50% - 50vw)" }}>
+        <Accordion defaultValue={["a"]}>
+          <AccordionItem value="a">
+            <AccordionTrigger className="px-4">Padded</AccordionTrigger>
+            <AccordionContent className="px-4">Answer</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger>More</CollapsibleTrigger>
+          <CollapsibleContent className="px-4">Content</CollapsibleContent>
+        </Collapsible>
+      </div>
+    </>
+  );
+}
+
 function App() {
   return (
-    <main style={{ display: "grid", gap: 24, width: 320 }}>
+    <main style={{ display: "grid", gap: 24, width: 280, marginInline: "auto" }}>
       <PlainForms />
       <BaseForms />
+      <Edges />
     </main>
   );
 }

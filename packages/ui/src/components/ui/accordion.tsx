@@ -13,6 +13,7 @@ import {
 import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { sideRoom } from "../../lib/side-room.js";
 
 export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value>;
 
@@ -80,8 +81,10 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
           data-slot="accordion-trigger"
           className={mergeClassName(
             [
+              sideRoom,
               "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-start font-medium text-sm wrap-anywhere focus-visible:outline-hidden",
-              "focus-visible:ring-[3px] focus-visible:ring-ring",
+              // Inside the edge, so no panel or card around it cuts the ring.
+              "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2",
               "data-disabled:cursor-not-allowed data-disabled:opacity-50",
               "[&>svg]:text-muted-foreground hover:[&>svg]:text-foreground data-panel-open:[&>svg]:rotate-180",
             ],
@@ -138,7 +141,10 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         className={mergeClassName(
           [
             holdHiddenInputs,
-            "h-(--accordion-panel-height) overflow-hidden text-sm transition-[height] duration-150 ease-out",
+            // Room for a ring at the sides and, with the body's padding, at the top.
+            sideRoom,
+            "-mt-1.5 data-starting-style:mt-0 data-ending-style:mt-0",
+            "h-(--accordion-panel-height) overflow-hidden text-sm transition-[height,margin] duration-150 ease-out",
             "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
           ],
           className,
@@ -146,7 +152,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         render={(own, state) => <PanelElement {...own} as={render} state={state} />}
         {...props}
       >
-        <div ref={body} data-slot="accordion-body" className="wrap-break-word pb-4">
+        <div ref={body} data-slot="accordion-body" className="wrap-break-word pt-1.5 pb-4">
           {children}
         </div>
       </BaseAccordion.Panel>

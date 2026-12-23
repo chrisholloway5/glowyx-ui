@@ -3178,7 +3178,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Tab", action: "Moves to the next trigger, or into an open section." },
     ],
     accessibility:
-      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. An open panel is a region named by its trigger; a closed one isn't, so screen readers don't list empty regions. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out. Form fields in a closed section are still part of the form: when it is sent and its first invalid field is in there, the section opens and the field takes the focus.",
+      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. An open panel is a region named by its trigger; a closed one isn't, so screen readers don't list empty regions. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out. Form fields in a closed section are still part of the form: when it is sent and its first invalid field is in there, the section opens and the field takes the focus. Leave at least 8px free at each side of the accordion: a trigger's focus ring reaches that far past its text.",
     motion:
       "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
   },

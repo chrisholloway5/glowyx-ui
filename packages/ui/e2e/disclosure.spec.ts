@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
 const open = fixture("disclosure");
@@ -124,5 +124,155 @@ test.describe("an invalid field in a closed section of a Form", () => {
     await expect(form.getByLabel("Postcode")).toHaveAttribute("aria-invalid", "true");
     await expect(form.getByLabel("Email")).toBeFocused();
     expect(await openSections(form)).toEqual([]);
+  });
+});
+
+/** The left edge of an element's text. */
+const textLeft = (el: Locator) =>
+  el.evaluate((node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect().left;
+  });
+
+/** How far `el` is from the panel around it, which clips there, at the side where it is nearest. */
+const room = (el: Locator) =>
+  el.evaluate((node) => {
+    const panel = node.parentElement?.closest("[data-open]:is([data-slot$=-content])");
+    if (!panel) throw new Error("No open panel around it");
+    const [inner, outer] = [node.getBoundingClientRect(), panel.getBoundingClientRect()];
+    return Math.min(
+      inner.left - outer.left,
+      outer.right - inner.right,
+      inner.top - outer.top,
+      outer.bottom - inner.bottom,
+    );
+  });
+
+/** Clicks `trigger` and gives the height of `box` before, at the start, half way, at the end and after. */
+async function motion(page: Page, trigger: Locator, box: Locator) {
+  const height = () => box.evaluate((el) => el.getBoundingClientRect().height);
+  const running = () => page.evaluate(() => document.getAnimations().length);
+  const heights = [await height()];
+  await page.evaluate(() => {
+    document.addEventListener(
+      "transitionrun",
+      () => {
+        for (const animation of document.getAnimations()) animation.pause();
+      },
+      true,
+    );
+  });
+  await trigger.click();
+  await expect(async () => expect(await running()).toBeGreaterThan(0)).toPass();
+  for (const time of [0, 75, 149.9]) {
+    await page.evaluate((currentTime) => {
+      for (const animation of document.getAnimations()) animation.currentTime = currentTime;
+    }, time);
+    heights.push(await height());
+  }
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) animation.finish();
+  });
+  await expect(async () => expect(await running()).toBe(0)).toPass();
+  heights.push(await height());
+  return heights;
+}
+
+test.describe("the edges of a section", () => {
+  test.use({ viewport: { width: 320, height: 800 } });
+
+  // A ring is 3px wide, and a Checkbox's stands 2px off it.
+  test("leave room for a focus ring on every side", async ({ page }) => {
+    await open(page);
+    const accordion = page.getByTestId("edges-accordion");
+    for (const name of ["Fields", "Nested", "Inner"]) {
+      await accordion.getByRole("button", { name }).click();
+    }
+    const fields = [accordion.getByLabel("First"), accordion.getByLabel("Last")];
+    for (const kind of ["goes", "stays"]) {
+      const collapsible = page.getByTestId(`edges-collapsible-${kind}`);
+      await collapsible.getByRole("button", { name: "More" }).click();
+      fields.push(collapsible.getByLabel("First"), collapsible.getByLabel("Last"));
+    }
+    for (const field of fields) {
+      await expect(async () => {
+        expect(await room(field), `${field}`).toBeGreaterThanOrEqual(5);
+      }).toPass({ timeout: 2000 });
+    }
+  });
+
+  test("leave room between a trigger's text and its ring", async ({ page }) => {
+    await open(page);
+    const accordion = page.getByTestId("edges-accordion");
+    const trigger = accordion.getByRole("button", { name: "Fields" });
+    await page.keyboard.press("Tab");
+    await trigger.focus();
+    // The ring is 3px wide and inside the edge, where no parent can cut it.
+    expect(await trigger.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("3px inset");
+    const start = (await trigger.boundingBox())?.x ?? 0;
+    expect((await textLeft(trigger)) - start).toBeGreaterThanOrEqual(6);
+    // So the ring of a trigger in another section is whole too.
+    await accordion.getByRole("button", { name: "Nested" }).click();
+    const inner = accordion.getByRole("button", { name: "Inner" });
+    await expect(async () => {
+      expect(await room(inner)).toBeGreaterThanOrEqual(0);
+    }).toPass({ timeout: 2000 });
+  });
+
+  test("don't move what is in it, on a page with a reset of its own", async ({ page }) => {
+    await open(page, { host: "* { margin: 0; padding: 0; box-sizing: border-box }" });
+    for (const [id, name] of [
+      ["edges-accordion", "Fields"],
+      ["edges-collapsible-goes", "More"],
+      ["edges-collapsible-stays", "More"],
+    ] as const) {
+      const box = page.getByTestId(id);
+      const trigger = box.getByRole("button", { name });
+      await trigger.click();
+      await expect(async () => {
+        const [outer, button, first, last, line] = await Promise.all(
+          [box, trigger, box.getByLabel("First"), box.getByLabel("Last"), box.locator("hr")].map(
+            async (el) => (await el.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 },
+          ),
+        );
+        if (!outer || !button || !first || !last || !line) throw new Error("Not drawn");
+        expect(await textLeft(trigger), id).toBeCloseTo(outer.x, 0);
+        expect([first.x, first.width], id).toEqual([outer.x, outer.width]);
+        expect(first.y, id).toBeCloseTo(button.y + button.height, 0);
+        // The accordion has 16px and a line under its text, and another section after it.
+        if (id !== "edges-accordion") expect(line.y, id).toBeCloseTo(last.y + last.height, 0);
+      }).toPass({ timeout: 2000 });
+    }
+  });
+
+  test("give way to the caller's own padding, on a 320px screen too", async ({ page }) => {
+    await open(page);
+    const padded = page.getByTestId("edges-padded");
+    expect(await textLeft(padded.getByRole("button", { name: "Padded" }))).toBeCloseTo(16, 0);
+    expect(await textLeft(padded.getByText("Answer"))).toBeCloseTo(16, 0);
+    expect(await textLeft(padded.getByText("Content"))).toBeCloseTo(16, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
+  test("open and close without a jump", async ({ page }) => {
+    await open(page);
+    for (const [id, name] of [
+      ["edges-accordion", "Fields"],
+      ["edges-collapsible-goes", "More"],
+      ["edges-collapsible-stays", "More"],
+    ] as const) {
+      const box = page.getByTestId(id);
+      const trigger = box.getByRole("button", { name });
+      const [closed = 0, start, half = 0, end, opened = 0] = await motion(page, trigger, box);
+      expect(start, `${id} starts to open`).toBeCloseTo(closed, 0);
+      expect(half, `${id} opens`).toBeGreaterThan(closed + 5);
+      expect(half, `${id} opens`).toBeLessThan(opened);
+      expect(end, `${id} has opened`).toBeCloseTo(opened, 0);
+      const closing = await motion(page, trigger, box);
+      expect(closing[1], `${id} starts to close`).toBeCloseTo(opened, 0);
+      expect(closing[3], `${id} ends closing`).toBeCloseTo(closed, 0);
+      expect(closing[4], `${id} has closed`).toBeCloseTo(closed, 0);
+    }
   });
 });
