@@ -11,6 +11,7 @@ import {
   ComboboxGroup,
   ComboboxGroupLabel,
   ComboboxInput,
+  type ComboboxInputProps,
   ComboboxItem,
   ComboboxList,
   type ComboboxProps,
@@ -224,6 +225,23 @@ describe("Combobox", () => {
     expect(screen.getByRole("combobox", { name: "Fruit" })).toHaveAccessibleDescription(
       "Pick one.",
     );
+  });
+
+  it("keeps the names of its buttons inside a Field, where the label names the input", () => {
+    const country = (props: ComboboxInputProps) => (
+      <Field>
+        <FieldLabel>Country</FieldLabel>
+        <Combobox items={fruits} defaultValue="Banana">
+          <ComboboxInput showClear {...props} />
+        </Combobox>
+      </Field>
+    );
+    const { rerender } = render(country({}));
+    expect(screen.getByRole("combobox", { name: "Country" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Show options" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear selection" })).toBeInTheDocument();
+    rerender(country({ triggerLabel: "Afficher" }));
+    expect(screen.getByRole("button", { name: "Afficher" })).toBeInTheDocument();
   });
 
   it("merges className onto the frame and forwards ref to the input", async () => {

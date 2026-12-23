@@ -97,6 +97,8 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
         <BaseCombobox.Trigger
           data-slot="combobox-trigger"
           aria-label={triggerLabel}
+          // Base UI points it at the field's label, which would win over the name above.
+          aria-labelledby={undefined}
           className={cn(iconButtonClasses)}
         >
           <ChevronDownIcon aria-hidden="true" />
