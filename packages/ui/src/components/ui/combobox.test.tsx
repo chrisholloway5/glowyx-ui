@@ -198,6 +198,20 @@ describe("Combobox", () => {
     await waitFor(() => expect(input).toHaveValue(""));
   });
 
+  it("ignores a space typed into an empty field, which would hide the placeholder", async () => {
+    const onInputValueChange = vi.fn();
+    render(<Demo onInputValueChange={onInputValueChange} />);
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    // By keyboard: a click would open the list, where a space does something else.
+    await userEvent.tab();
+    await userEvent.keyboard("  ");
+    expect(input).toHaveValue("");
+    expect(onInputValueChange).not.toHaveBeenCalled();
+    await userEvent.type(input, "a p");
+    expect(input).toHaveValue("a p");
+    expect(onInputValueChange).toHaveBeenLastCalledWith("a p", expect.anything());
+  });
+
   it("goes back to the earlier choice when the text changed and nothing was chosen", async () => {
     const onSend = vi.fn();
     render(<Order onSend={onSend} defaultValue="Apple" />);

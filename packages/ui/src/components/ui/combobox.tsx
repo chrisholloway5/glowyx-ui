@@ -121,6 +121,12 @@ function ComboboxRoot({
         items={ordered}
         inputRef={ref}
         onInputValueChange={(text, details) => {
+          const { inputType } = details.event as InputEvent;
+          // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
+          if (text !== "" && text.trim() === "" && inputType?.startsWith("insert")) {
+            details.cancel();
+            return;
+          }
           onInputValueChange?.(text, details);
           if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
         }}
