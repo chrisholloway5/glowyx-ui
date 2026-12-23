@@ -1446,26 +1446,34 @@ for (const [condition, host] of [
     test("bars rise from the zero line, and a negative bar hangs below it", async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await open(page, host);
-      const root = page.getByTestId("bar-chart");
-      const zero = await root.locator("[data-slot=bar-chart-grid] [data-zero]").evaluate((line) => {
-        const box = line.getBoundingClientRect();
-        return box.top + box.height / 2;
-      });
-      const bars = await root.locator("[data-slot=bar-chart-bar]").evaluateAll((els) =>
-        els.map((el) => {
-          const box = el.getBoundingClientRect();
-          return { sign: el.getAttribute("data-sign"), top: box.top, bottom: box.bottom };
-        }),
-      );
-      expect(bars).toHaveLength(24);
-      expect(bars.filter((bar) => bar.sign === "negative")).toHaveLength(1);
-      for (const [i, bar] of bars.entries()) {
-        if (bar.sign === "negative") {
-          expect(Math.abs(bar.top - zero), `bar ${i}`).toBeLessThanOrEqual(1);
-          expect(bar.bottom, `bar ${i}`).toBeGreaterThan(zero + 1);
-        } else {
-          expect(Math.abs(bar.bottom - zero), `bar ${i}`).toBeLessThanOrEqual(1);
-          expect(bar.top, `bar ${i}`).toBeLessThan(zero - 1);
+      for (const [chart, count, negatives] of [
+        ["bar-chart", 24, 1],
+        // Eleven months of refunds, each less than a pixel tall but for its border.
+        ["bar-chart-three-series", 35, 11],
+      ] as const) {
+        const root = page.getByTestId(chart);
+        const zero = await root
+          .locator("[data-slot=bar-chart-grid] [data-zero]")
+          .evaluate((line) => {
+            const box = line.getBoundingClientRect();
+            return box.top + box.height / 2;
+          });
+        const bars = await root.locator("[data-slot=bar-chart-bar]").evaluateAll((els) =>
+          els.map((el) => {
+            const box = el.getBoundingClientRect();
+            return { sign: el.getAttribute("data-sign"), top: box.top, bottom: box.bottom };
+          }),
+        );
+        expect(bars).toHaveLength(count);
+        expect(bars.filter((bar) => bar.sign === "negative")).toHaveLength(negatives);
+        for (const [i, bar] of bars.entries()) {
+          if (bar.sign === "negative") {
+            expect(Math.abs(bar.top - zero), `${chart} bar ${i}`).toBeLessThanOrEqual(1);
+            expect(bar.bottom, `${chart} bar ${i}`).toBeGreaterThan(zero + 1);
+          } else {
+            expect(Math.abs(bar.bottom - zero), `${chart} bar ${i}`).toBeLessThanOrEqual(1);
+            expect(bar.top, `${chart} bar ${i}`).toBeLessThan(zero - 1);
+          }
         }
       }
     });
@@ -1566,6 +1574,29 @@ for (const [condition, host] of [
             `${row.value} at ${width}px`,
           ).toBeLessThan(0.5);
         }
+      }
+    });
+
+    test("horizontal bars end or start at zero, however small the loss", async ({ page }) => {
+      // On a phone the smallest losses are under a pixel long, but for their borders.
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      const bars = await page
+        .getByTestId("bar-chart-horizontal-losses")
+        .locator("[data-slot=bar-chart-bar]")
+        .evaluateAll((els) =>
+          els.map((el) => {
+            const { left, right } = el.getBoundingClientRect();
+            return { negative: el.getAttribute("data-sign") === "negative", left, right };
+          }),
+        );
+      expect(bars.map((bar) => bar.negative)).toEqual([false, false, true, true, true, false]);
+      const zero = bars[0]?.left as number;
+      for (const [i, bar] of bars.entries()) {
+        expect(Math.abs((bar.negative ? bar.right : bar.left) - zero), `bar ${i}`).toBeLessThan(
+          0.5,
+        );
+        expect(bar.right - bar.left, `bar ${i}`).toBeGreaterThan(0);
       }
     });
 

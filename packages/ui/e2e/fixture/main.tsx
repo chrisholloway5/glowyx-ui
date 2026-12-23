@@ -167,6 +167,13 @@ const weeks = [5, 12, 19, 26, 2, 9, 16, 23, 2, 9, 16, 23, 30].map((day, i) => ({
   visits: 20 + i * 5,
 }));
 
+// Profit by product, in two years. Trivets' losses are tiny beside what the kettles make.
+const profits = [
+  { product: "Enamel kettle", profit: 12400, before: 9800 },
+  { product: "Trivet", profit: -40, before: -60 },
+  { product: "Bamboo tray", profit: -2800, before: 1900 },
+];
+
 function GrowingPanel() {
   const [rows, setRows] = useState(0);
   return (
@@ -737,6 +744,19 @@ function App() {
           series={[{ key: "sold", label: "Sold" }]}
           orientation="horizontal"
           label="Best sellers"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-horizontal-losses" style={{ width: "100%" }}>
+        <BarChart
+          data={profits}
+          index="product"
+          series={[
+            { key: "profit", label: "This year" },
+            { key: "before", label: "Last year" },
+          ]}
+          orientation="horizontal"
+          label="Profit by product"
           locale="en-US"
         />
       </div>

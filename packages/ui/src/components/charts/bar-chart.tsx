@@ -129,6 +129,7 @@ function BarMarks({
   values: readonly (readonly (number | null)[])[];
 }) {
   const negative = (view.ticks[0]?.value ?? 0) < 0;
+  const baseline = view.y(0);
 
   return (
     <>
@@ -187,15 +188,15 @@ function BarMarks({
                 series={item}
                 index={s}
                 value={value}
-                className={cn(
-                  "relative transition-[height,bottom]",
+                // The edge at zero holds it, because borders can make a small bar taller than its value.
+                className={
                   value < 0
-                    ? "rounded-b-[calc(var(--radius)/4)]"
-                    : "rounded-t-[calc(var(--radius)/4)]",
-                )}
+                    ? "relative self-start rounded-b-[calc(var(--radius)/4)] transition-[height,top]"
+                    : "relative rounded-t-[calc(var(--radius)/4)] transition-[height,bottom]"
+                }
                 style={{
-                  bottom: percent(100 - view.y(Math.min(0, value))),
-                  height: percent(Math.abs(view.y(0) - view.y(value))),
+                  ...(value < 0 ? { top: percent(baseline) } : { bottom: percent(100 - baseline) }),
+                  height: percent(Math.abs(baseline - view.y(value))),
                 }}
               />
             );
@@ -225,6 +226,7 @@ function BarRows({
   const present = values.flat().filter((value): value is number => value !== null);
   const lo = Math.min(0, ...present);
   const span = Math.max(0, ...present) - lo || 1;
+  const zero = (-lo / span) * 100;
   const texts = values.map((line) =>
     line.map((value) => (value === null ? noValueLabel : formatValue(value))),
   );
@@ -264,14 +266,17 @@ function BarRows({
                     series={item}
                     index={s}
                     value={value}
+                    // Held at zero, as a column is.
                     className={cn(
-                      "col-start-1 h-4 transition-[margin-inline-start,width] @md:col-start-2",
+                      "col-start-1 h-4 @md:col-start-2",
                       value < 0
-                        ? "rounded-s-[calc(var(--radius)/4)]"
-                        : "rounded-e-[calc(var(--radius)/4)]",
+                        ? "justify-self-end rounded-s-[calc(var(--radius)/4)] transition-[margin-inline-end,width]"
+                        : "rounded-e-[calc(var(--radius)/4)] transition-[margin-inline-start,width]",
                     )}
                     style={{
-                      marginInlineStart: percent(((Math.min(0, value) - lo) / span) * 100),
+                      ...(value < 0
+                        ? { marginInlineEnd: percent(100 - zero) }
+                        : { marginInlineStart: percent(zero) }),
                       width: percent((Math.abs(value) / span) * 100),
                     }}
                   />
