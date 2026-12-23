@@ -523,6 +523,18 @@
       ]
     },
     {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "Bars that compare categories or periods, as columns or as ranked rows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-parts",
       "type": "registry:component",
       "title": "Chart parts",

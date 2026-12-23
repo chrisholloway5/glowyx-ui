@@ -96,6 +96,19 @@ const nonTextPairs = [
   ),
 ];
 
+/** `mark` at `alpha` over `surface`, blended in sRGB as the browser blends it. */
+function blend(mark: string | undefined, alpha: number, surface: string | undefined) {
+  const top = rgb(clampRgb(mark ?? ""));
+  const under = rgb(clampRgb(surface ?? ""));
+  if (!top || !under) throw new Error(`${mark} or ${surface} is not a colour`);
+  return {
+    mode: "rgb" as const,
+    r: top.r * alpha + under.r * (1 - alpha),
+    g: top.g * alpha + under.g * (1 - alpha),
+    b: top.b * alpha + under.b * (1 - alpha),
+  };
+}
+
 describe("theme tokens", () => {
   it.each(pairs)("%s on %s meets 4.5:1 in light and dark", (fg, bg) => {
     for (const [mode, tokens] of Object.entries(modes)) {
@@ -120,21 +133,35 @@ describe("theme tokens", () => {
     if (!percent) throw new Error("progress.tsx sets no opacity for the still indeterminate fill");
     const alpha = Number(percent) / 100;
     for (const [mode, tokens] of Object.entries(modes)) {
-      const fill = rgb(clampRgb(tokens.primary ?? ""));
-      const track = rgb(clampRgb(tokens.muted ?? ""));
-      if (!fill || !track) throw new Error(`primary or muted is not a colour in ${mode} mode`);
-      // The fill is primary at `alpha` over the track (sRGB, as the browser blends it).
-      const still = {
-        mode: "rgb" as const,
-        r: fill.r * alpha + track.r * (1 - alpha),
-        g: fill.g * alpha + track.g * (1 - alpha),
-        b: fill.b * alpha + track.b * (1 - alpha),
-      };
+      // The fill is primary at `alpha` over the track.
+      const still = blend(tokens.primary, alpha, tokens.muted);
       for (const surface of ["muted", "background", "card"] as const) {
         const ratio = wcagContrast(still, tokens[surface] ?? "");
         expect(ratio, `the still fill against ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(
           3,
         );
+      }
+    }
+  });
+
+  it("chart marks keep 3:1 on the band behind the active category", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "charts", "bar-chart.tsx"),
+      "utf8",
+    );
+    const percents = [...source.matchAll(/bg-foreground\/([\d.]+)/g)].map((match) => match[1]);
+    expect(percents, "the bg-foreground/<n> classes in bar-chart.tsx").toHaveLength(1);
+    const alpha = Number(percents[0]) / 100;
+    for (const [mode, tokens] of Object.entries(modes)) {
+      for (const surface of ["background", "card", "popover"] as const) {
+        const band = blend(tokens.foreground, alpha, tokens[surface]);
+        for (const mark of chartTokens) {
+          const ratio = wcagContrast(tokens[mark] ?? "", band);
+          expect(
+            ratio,
+            `${mark} on the band over ${surface} in ${mode} mode`,
+          ).toBeGreaterThanOrEqual(3);
+        }
       }
     }
   });

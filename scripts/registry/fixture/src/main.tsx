@@ -20,6 +20,7 @@ import {
 import { Aurora } from "@/ui/aurora";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/ui/avatar";
 import { Badge } from "@/ui/badge";
+import { BarChart } from "@/ui/bar-chart";
 import {
   Breadcrumbs,
   BreadcrumbsItem,
@@ -387,6 +388,16 @@ function App() {
             index="day"
             series={[{ key: "visits", label: "Visits" }]}
             label="Visits"
+            locale="en-US"
+          />
+          <BarChart
+            data={[
+              { day: "Mon", orders: 3 },
+              { day: "Tue", orders: 5 },
+            ]}
+            index="day"
+            series={[{ key: "orders", label: "Orders" }]}
+            label="Orders"
             locale="en-US"
           />
         </CardContent>

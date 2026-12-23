@@ -1,4 +1,9 @@
 export {
+  BarChart,
+  type BarChartOwnProps,
+  type BarChartProps,
+} from "./components/charts/bar-chart.js";
+export {
   LineChart,
   type LineChartOwnProps,
   type LineChartProps,
