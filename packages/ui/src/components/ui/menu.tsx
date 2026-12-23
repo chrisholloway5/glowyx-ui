@@ -222,6 +222,7 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
           cn(
             itemClasses,
             "data-popup-open:bg-muted data-popup-open:inset-ring data-popup-open:inset-ring-input",
+            "forced-colors:data-popup-open:bg-[Highlight] forced-colors:data-popup-open:text-[HighlightText] forced-colors:data-popup-open:forced-color-adjust-none forced-colors:data-popup-open:**:bg-transparent",
           ),
           className,
         )}

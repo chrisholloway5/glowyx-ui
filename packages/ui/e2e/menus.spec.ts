@@ -109,3 +109,81 @@ for (const dark of [false, true]) {
     });
   });
 }
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  for (const { name, show, item, disabled } of lists) {
+    test(`${name} fills the highlighted item and greys the disabled one`, async ({ page }) => {
+      await open(page);
+      await show(page);
+      const target = itemOf(page, item);
+      await target.hover();
+      await expect(target).toHaveAttribute("data-highlighted", "");
+      expect(await css(target, "background-color")).toBe(await colour(page, "Highlight"));
+      expect(await css(target, "color")).toBe(await colour(page, "HighlightText"));
+      const off = itemOf(page, disabled);
+      expect(await css(off, "color")).toBe(await colour(page, "GrayText"));
+      expect(await css(off, "opacity")).toBe("1");
+      const line = page.locator("[data-slot$=-separator]");
+      expect(await css(line, "background-color")).toBe(await colour(page, "CanvasText"));
+    });
+  }
+
+  test("icons, check marks and shortcuts take the highlighted item's colour", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Options", exact: true }).click();
+    const text = await colour(page, "HighlightText");
+    const marks: [string, string][] = [
+      ["Edit", "[data-slot=menu-shortcut]"],
+      ["Grid", "svg"],
+      ["Name", "svg"],
+      ["Delete", "svg"],
+      ["Delete", "[data-slot=menu-shortcut]"],
+      ["Send to", "svg"],
+    ];
+    for (const [name, mark] of marks) {
+      const target = itemOf(page, name);
+      await target.hover();
+      await expect(target).toHaveAttribute("data-highlighted", "");
+      expect(await css(target.locator(mark), "color"), `${name}: ${mark}`).toBe(text);
+    }
+    // A part with a fill of its own would keep it behind the highlight's text.
+    const invite = itemOf(page, "Invite");
+    await invite.hover();
+    await expect(invite).toHaveAttribute("data-highlighted", "");
+    const badge = invite.locator("[data-slot=badge]");
+    expect(await css(badge, "color")).toBe(text);
+    expect(await css(badge, "background-color")).toBe("rgba(0, 0, 0, 0)");
+    const locked = itemOf(page, "Locked").locator("[data-slot=menu-shortcut]");
+    expect(await css(locked, "color")).toBe(await colour(page, "GrayText"));
+  });
+
+  test("a submenu's trigger stays filled while its menu is open", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Options", exact: true }).click();
+    const trigger = itemOf(page, "Send to");
+    await trigger.hover();
+    const email = itemOf(page, "Email");
+    await email.hover();
+    await expect(email).toHaveAttribute("data-highlighted", "");
+    await expect(trigger).not.toHaveAttribute("data-highlighted");
+    expect(await css(trigger, "background-color")).toBe(await colour(page, "Highlight"));
+    expect(await css(trigger, "color")).toBe(await colour(page, "HighlightText"));
+    expect(await css(trigger.locator("svg"), "color")).toBe(await colour(page, "HighlightText"));
+  });
+
+  test("the arrow keys outline a disabled item, which keeps its grey", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Options", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(itemOf(page, "Edit")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    const locked = itemOf(page, "Locked");
+    await expect(locked).toBeFocused();
+    expect(await css(locked, "outline-style")).toBe("solid");
+    expect(await css(locked, "outline-color")).toBe(await colour(page, "Highlight"));
+    expect(await css(locked, "color")).toBe(await colour(page, "GrayText"));
+    expect(await css(locked, "background-color")).not.toBe(await colour(page, "Highlight"));
+  });
+});

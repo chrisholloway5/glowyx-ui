@@ -31,8 +31,15 @@ export const popupClasses = {
     // The fill alone is 1.1:1 against the popup, so a line in `input` (3:1) marks the item.
     "data-highlighted:bg-muted data-highlighted:inset-ring data-highlighted:inset-ring-input",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
+    // Forced colours: a filled row, and all that is in it takes the row's colours.
+    "forced-colors:not-data-disabled:data-highlighted:bg-[Highlight] forced-colors:not-data-disabled:data-highlighted:text-[HighlightText]",
+    "forced-colors:not-data-disabled:data-highlighted:forced-color-adjust-none",
+    "forced-colors:**:text-inherit forced-colors:not-data-disabled:data-highlighted:**:bg-transparent",
+    // The arrow keys stop at a disabled item: it stays grey, with a line round it.
+    "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+    "forced-colors:data-disabled:data-highlighted:-outline-offset-2 forced-colors:data-disabled:data-highlighted:outline-2 forced-colors:data-disabled:data-highlighted:outline-[Highlight] forced-colors:data-disabled:data-highlighted:outline-solid",
   ].join(" "),
   itemIndicator: "absolute end-2 flex size-4 items-center justify-center [&>svg]:size-4",
   groupLabel: "px-2 py-1.5 font-medium text-muted-foreground text-xs",
-  separator: "-mx-1 my-1 h-px bg-border",
+  separator: "-mx-1 my-1 h-px bg-border forced-colors:bg-[CanvasText]",
 };
