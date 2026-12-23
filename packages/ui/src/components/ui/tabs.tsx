@@ -58,6 +58,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
 
 export type TabsTriggerProps = BaseTabs.Tab.Props;
 
+/** One tab. Its `value` names the `TabsContent` it shows. */
 export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(function TabsTrigger(
   { className, ...props },
   ref,
@@ -88,6 +89,10 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
 
 export type TabsContentProps = BaseTabs.Panel.Props;
 
+/**
+ * The panel of the tab with the same `value`. It leaves the page while another tab is selected,
+ * unless `keepMounted` is set.
+ */
 export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
   { className, ...props },
   ref,

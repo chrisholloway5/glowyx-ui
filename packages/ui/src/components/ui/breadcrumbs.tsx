@@ -18,6 +18,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
 
 export type BreadcrumbsListProps = PartProps<"ol">;
 
+/** The trail. Put a `BreadcrumbsSeparator` between its `BreadcrumbsItem`s. */
 export const BreadcrumbsList = forwardRef<HTMLElement, BreadcrumbsListProps>(
   function BreadcrumbsList(props, ref) {
     return usePart(
@@ -32,6 +33,7 @@ export const BreadcrumbsList = forwardRef<HTMLElement, BreadcrumbsListProps>(
 
 export type BreadcrumbsItemProps = PartProps<"li">;
 
+/** One place in the trail: it holds a link, the current page or a `BreadcrumbsEllipsis`. */
 export const BreadcrumbsItem = forwardRef<HTMLElement, BreadcrumbsItemProps>(
   function BreadcrumbsItem(props, ref) {
     return usePart(
@@ -72,6 +74,7 @@ export const BreadcrumbsPage = forwardRef<HTMLElement, BreadcrumbsPageProps>(
 
 export type BreadcrumbsSeparatorProps = PartProps<"li">;
 
+/** The arrow between two items, hidden from screen readers. Pass children to replace it. */
 export const BreadcrumbsSeparator = forwardRef<HTMLElement, BreadcrumbsSeparatorProps>(
   function BreadcrumbsSeparator({ children, ...props }, ref) {
     return usePart(
@@ -92,6 +95,7 @@ export interface BreadcrumbsEllipsisOwnProps {
 export type BreadcrumbsEllipsisProps = BreadcrumbsEllipsisOwnProps &
   Omit<PartProps<"span">, "children">;
 
+/** Stands for the pages left out of the trail. It is not a link; `label` names it. */
 export const BreadcrumbsEllipsis = forwardRef<HTMLElement, BreadcrumbsEllipsisProps>(
   function BreadcrumbsEllipsis({ label = "More pages", ...props }, ref) {
     return usePart(

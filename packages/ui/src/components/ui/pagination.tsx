@@ -22,6 +22,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
 
 export type PaginationListProps = PartProps<"ul">;
 
+/** The row of links. Its children are `PaginationItem`s. */
 export const PaginationList = forwardRef<HTMLElement, PaginationListProps>(
   function PaginationList(props, ref) {
     return usePart(
@@ -36,6 +37,7 @@ export const PaginationList = forwardRef<HTMLElement, PaginationListProps>(
 
 export type PaginationItemProps = PartProps<"li">;
 
+/** One place in the row: it holds one link or a `PaginationEllipsis`. */
 export const PaginationItem = forwardRef<HTMLElement, PaginationItemProps>(
   function PaginationItem(props, ref) {
     return usePart("li", "pagination-item", "", props, ref);
@@ -206,6 +208,7 @@ export interface PaginationEllipsisOwnProps {
 export type PaginationEllipsisProps = PaginationEllipsisOwnProps &
   Omit<PartProps<"span">, "children">;
 
+/** Stands for the pages left out of the row. It is not a link; `label` names it. */
 export const PaginationEllipsis = forwardRef<HTMLElement, PaginationEllipsisProps>(
   function PaginationEllipsis({ label = "More pages", ...props }, ref) {
     return usePart(
