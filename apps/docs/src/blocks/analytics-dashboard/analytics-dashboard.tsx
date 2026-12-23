@@ -151,7 +151,7 @@ function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) 
       </CardContent>
       <CardContent render={<dd />} className="flex flex-wrap items-center justify-between gap-4">
         {/* At least as wide in every card, so the sparklines move below their numbers together. */}
-        <span className="min-w-28 font-semibold text-2xl tabular-nums">
+        <span className="min-w-[min(7rem,100%)] font-semibold text-2xl tabular-nums">
           {metric.format.format(metric.read(totals(period.revenue).now))}
         </span>
         <Sparkline area className="grow" data={trendOf(metric, period.revenue)} />
@@ -442,7 +442,8 @@ export function AnalyticsDashboard({ className, ...props }: AnalyticsDashboardPr
       <div className="grid grid-cols-1 gap-4 p-4 @2xl:grid-cols-2 @2xl:gap-6 @2xl:p-6 @4xl:grid-cols-3">
         <div className="col-span-full flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-3">
-            <h1 className="font-extrabold font-stretch-expanded text-4xl tracking-tight">
+            {/* Shrinks with the dashboard, so that large text can't push it off a phone. */}
+            <h1 className="font-extrabold font-stretch-expanded text-[min(2.25rem,12cqi)] leading-[1.1] tracking-tight">
               Overview
             </h1>
             <p aria-live="polite" className="text-lg text-muted-foreground">
@@ -462,7 +463,7 @@ export function AnalyticsDashboard({ className, ...props }: AnalyticsDashboardPr
           </ToggleGroup>
         </div>
 
-        <dl className="col-span-full grid gap-4 @2xl:grid-cols-2 @2xl:gap-6 @4xl:grid-cols-4">
+        <dl className="col-span-full grid grid-cols-1 gap-4 @2xl:grid-cols-2 @2xl:gap-6 @4xl:grid-cols-4">
           {metrics.map((metric) => (
             <MetricCard key={metric.label} metric={metric} period={period} />
           ))}
