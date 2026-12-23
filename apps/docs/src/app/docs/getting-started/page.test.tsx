@@ -1,0 +1,66 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import * as glowyx from "glowyx-ui";
+import { prerender } from "react-dom/static";
+import { compile } from "tailwindcss";
+import { beforeAll, describe, expect, it } from "vitest";
+import GettingStarted from "./page";
+
+const styles = join(import.meta.dirname, "../../../../../../packages/ui/src/styles");
+
+let snippets: string[];
+
+beforeAll(async () => {
+  const { prelude } = await prerender(<GettingStarted />);
+  const html = await new Response(prelude).text();
+  snippets = [...html.matchAll(/<pre[^>]*>(.*?)<\/pre>/gs)].map(([, code = ""]) =>
+    code
+      .replace(/<[^>]*>/g, "")
+      .replace(/&#x([\da-f]+);/gi, (_, hex: string) =>
+        String.fromCodePoint(Number.parseInt(hex, 16)),
+      )
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">")
+      .replaceAll("&quot;", '"')
+      .replaceAll("&amp;", "&"),
+  );
+});
+
+/** The one snippet of the page that holds `text`. */
+function snippetWith(text: string): string {
+  const found = snippets.filter((snippet) => snippet.includes(text));
+  expect(found, text).toHaveLength(1);
+  return found[0] ?? "";
+}
+
+describe("Getting started", () => {
+  it("imports only what the package exports", () => {
+    const names = snippets.flatMap((snippet) =>
+      [...snippet.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)].flatMap(([, list = ""]) =>
+        list.split(",").map((name) => name.trim()),
+      ),
+    );
+    expect(names).toContain("Button");
+    expect(names.filter((name) => !(name in glowyx))).toEqual([]);
+  });
+
+  it("makes an app's own dark: and rounded-* classes follow the theme, as it says", async () => {
+    const file = (id: string) => {
+      if (id === "tailwindcss")
+        return createRequire(import.meta.url).resolve("tailwindcss/index.css");
+      return join(styles, id.replace("glowyx-ui/", ""));
+    };
+    const { build } = await compile(snippetWith('@import "glowyx-ui/theme.css"'), {
+      loadStylesheet: async (id, base) => ({
+        path: id,
+        base,
+        // The variant has to come from the snippet, not from the theme.
+        content: readFileSync(file(id), "utf8").replace(/^@custom-variant dark .*$/m, ""),
+      }),
+    });
+    const css = build(["dark:underline", "rounded-lg"]);
+    expect(css).toMatch(/\.dark\\:underline:where\(\.dark, \.dark \*\) \{/);
+    expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
+  });
+});

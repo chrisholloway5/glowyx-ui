@@ -28,6 +28,13 @@ const scrollingLayout = `.main {
   z-index: 10;
 }`;
 
+const tailwindStyles = `@import "tailwindcss";
+@import "glowyx-ui/theme.css";
+
+/* Your own dark: classes follow the same .dark class as the components.
+   Leave this out if yours follow the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));`;
+
 export default function GettingStarted() {
   return (
     <div className="flex flex-col gap-14">
@@ -46,12 +53,20 @@ export default function GettingStarted() {
           use, and your own classes can use the theme too, such as{" "}
           <InlineCode>bg-primary</InlineCode>.
         </P>
-        <CodeBlock lang="css" code={'@import "tailwindcss";\n@import "glowyx-ui/theme.css";'} />
+        <CodeBlock lang="css" code={tailwindStyles} />
+        <P>
+          The theme also sets <InlineCode>rounded-sm</InlineCode> to{" "}
+          <InlineCode>rounded-xl</InlineCode> from its <InlineCode>--radius</InlineCode>, so your
+          own corners with those classes change too.
+        </P>
 
         <SubHeading>Without Tailwind</SubHeading>
         <P>
           Import the prebuilt stylesheet once, for example in your root layout. It holds the theme
-          and every class the components use, and it leaves your own base styles alone.
+          and every class the components use, on the components only, and it leaves your own base
+          styles alone. The layout classes in our examples, such as <InlineCode>flex</InlineCode>,{" "}
+          <InlineCode>gap-4</InlineCode> and <InlineCode>max-w-sm</InlineCode>, are yours to write
+          in your own CSS.
         </P>
         <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
         <P>
@@ -64,7 +79,7 @@ export default function GettingStarted() {
           Replace the stylesheet the app came with, <InlineCode>src/index.css</InlineCode> in Vite
           or <InlineCode>app/globals.css</InlineCode> in Next.js, because its colours would mix with
           the library&apos;s. This one gives the page the theme&apos;s colours, light and dark, and
-          a font that the components use too. With Tailwind, it goes below the two imports above.
+          a font that the components use too. With Tailwind, it goes below the lines above.
         </P>
         <CodeBlock lang="css" code={newAppStyles} />
 
@@ -115,6 +130,12 @@ export default function GettingStarted() {
           it applies before the first paint:
         </P>
         <CodeBlock lang="html" code={followSystem} />
+        <P>
+          The theme sets <InlineCode>color-scheme</InlineCode> too, so scrollbars, date pickers and
+          everything else the browser draws turn dark across the whole page. If you copied
+          components and kept your own theme, add <InlineCode>color-scheme: dark</InlineCode> to
+          your <InlineCode>.dark</InlineCode> rule yourself.
+        </P>
       </Section>
 
       <Section id="reduced-motion" title="Reduced motion">
