@@ -1,62 +1,90 @@
 # glowyx-ui
 
-Accessible React components and animated effects, built on [Base UI](https://base-ui.com) and styled with Tailwind CSS. Free and open source under the MIT licence.
+45 components for React: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com) and have light and dark mode. Free under the MIT licence.
 
-**[Documentation](https://chrisholloway5.github.io/glowyx-ui/)** · [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
+Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
-> The API may change before 0.1.0.
+[Docs](https://chrisholloway5.github.io/glowyx-ui/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
 
-## Install
+## Install the package
+
+You need React 18.2 or later. TypeScript types are included.
 
 ```bash
 npm install glowyx-ui
 ```
 
-Glowyx UI needs React 18.2 or later.
+In a new app, replace the stylesheet it came with (`src/index.css` in Vite, `app/globals.css` in Next.js), because its colours would mix with the library's:
 
-## Add the styles
+```css
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}
+```
 
-With Tailwind CSS v4, import the theme after Tailwind in your main stylesheet:
+Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "glowyx-ui";
+import "glowyx-ui/styles.css"; // leave this line out if you use Tailwind CSS v4
+
+export default function App() {
+  return (
+    <main style={{ padding: 32 }}>
+      <Dialog>
+        <DialogTrigger render={<Button />}>Open the dialog</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>It works</DialogTitle>
+            <DialogDescription>
+              Press Tab and focus stays in here. Press Escape and it goes back to the button.
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </main>
+  );
+}
+```
+
+`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, in the entry file or root layout.
+
+**With Tailwind CSS v4**, leave that import out and start your stylesheet with these two lines instead:
 
 ```css
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
 ```
 
-Without Tailwind, import the prebuilt stylesheet once, for example in your app's entry file:
+**For dark mode**, add the class `dark` to `<html>`.
 
-```tsx
-import "glowyx-ui/styles.css";
-```
+## Or copy the source
 
-Dark mode follows the `dark` class on `<html>`.
-
-## Use
-
-```tsx
-import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "glowyx-ui";
-
-export function Welcome() {
-  return (
-    <Dialog>
-      <DialogTrigger render={<Button />}>Get started</DialogTrigger>
-      <DialogContent>
-        <DialogTitle>Welcome</DialogTitle>
-      </DialogContent>
-    </Dialog>
-  );
-}
-```
-
-Every component has a live preview, its props and its keyboard support in the [documentation](https://chrisholloway5.github.io/glowyx-ui/).
-
-## Prefer to own the source?
-
-Copy any component into your project with the shadcn CLI instead:
+This route needs Tailwind CSS v4 and the `components.json` that `npx shadcn@latest init` writes.
 
 ```bash
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json
+npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
 ```
+
+The files are then yours to edit, and they take the colours of the shadcn/ui theme your project already has. Every component's page in the docs has its command.
+
+## Versions
+
+Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything.
+
+## Help
+
+[Report a bug](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml), [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml) or [ask a question](https://github.com/chrisholloway5/glowyx-ui/discussions).
 
 ## Licence
 

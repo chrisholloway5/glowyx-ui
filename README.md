@@ -4,8 +4,9 @@
 
 # Glowyx UI
 
-**Accessible React components and eye-catching effects. Install the package or copy the source. Free and open source.**
+**Accessible React components, charts and animated effects. Install the package or copy the source.**
 
+[![npm](https://img.shields.io/npm/v/glowyx-ui)](https://www.npmjs.com/package/glowyx-ui)
 [![CI](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
@@ -13,96 +14,158 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [Docs](https://chrisholloway5.github.io/glowyx-ui/) ·
-[Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
 [Components](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) ·
+[Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
 [Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
 [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions) ·
 [Request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml)
 
 </div>
 
----
+Glowyx UI is a free React library of 45 components: buttons, form controls, dialogs, menus, tables, charts and animated effects. shadcn/ui is source code you copy, and MUI is a package you install. Every Glowyx UI component comes both ways, from the same files, and the package works with or without Tailwind CSS.
 
-> 🚧 **Navigation, layout and data display live: 41 components.** The forms and inputs, Card, Dialog, Gradient Text and Aurora, the overlays and feedback, plus Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area, Avatar, Badge, Table, Kbd, Separator, Skeleton, Progress and Spinner, are in the [docs](https://chrisholloway5.github.io/glowyx-ui/) and the copy registry. Nothing is published to npm yet. ⭐ **Star the repo** to follow along and get notified when `0.1.0` ships.
+<!-- A picture of the components goes here. -->
 
-## Why Glowyx UI?
+## What's in it
 
-Most libraries make you choose between a **complete, consistent kit** you install and **eye-catching components** you copy and paste. Glowyx UI gives you both, from one codebase:
+| Group | Components |
+|---|---|
+| Forms and inputs (14) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/), [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/), [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/), [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/), [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) |
+| Data display (9) | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/), [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/), [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/), [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/), [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/), [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/), [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/), [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/), [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) |
+| Overlays and feedback (10) | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/), [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/), [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/), [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/), [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/), [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/), [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/), [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/), [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/), [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) |
+| Navigation and layout (6) | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/), [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/), [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/), [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/), [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/), [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) |
+| Charts (4) | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/), [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/), [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/), [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) |
+| Effects (2) | [Gradient Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/gradient-text/), [Aurora](https://chrisholloway5.github.io/glowyx-ui/docs/components/aurora/) |
 
-- 🧱 **~39 everyday components:** buttons, form controls, dialogs, menus, tabs, tables, toasts and more.
-- ✨ **~21 animated effects:** text reveals, aurora and particle backgrounds, tilt and spotlight cards, marquees and a magnifying dock.
-- 📦 **Two ways to use every component:**
-  - **Install it:** `npm install glowyx-ui` and import. Works without Tailwind.
-  - **Copy it:** `npx shadcn add <url>` puts the source in your project to change as you like.
-- ♿ **Accessible by default:** built on [Base UI](https://base-ui.com), tested with axe, and aiming for WCAG 2.2 AA.
-- 🌗 **Themeable:** CSS variables, dark mode, and token names that match shadcn/ui, so copied components pick up your existing theme.
-- 🧘 **Motion with manners:** every effect respects reduced-motion settings and pauses when it's off-screen.
-- ⚡ **Light and server-rendering safe:** tree-shakeable, no 3D libraries, and works in Next.js App Router without extra setup.
+Each name links to its page in the docs, with a live preview, the code, the props and accessibility notes.
 
-## Quick look
+The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/) is a whole page built from these components. It isn't in the package: copy it with `npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json`.
 
-Every component has a live preview, its props and copy-ready code in the [docs](https://chrisholloway5.github.io/glowyx-ui/).
+## Get started
+
+### Install the package
+
+Glowyx UI needs React 18.2 or later. Its TypeScript types are included.
+
+```bash
+npm install glowyx-ui
+```
+
+In a new app, replace the stylesheet it came with (`src/index.css` in Vite, `app/globals.css` in Next.js), because its colours would mix with the library's:
+
+```css
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}
+```
+
+Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
 
 ```tsx
-import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle } from "glowyx-ui";
-import { GradientText, Aurora } from "glowyx-ui";
-import "glowyx-ui/styles.css";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "glowyx-ui";
+import "glowyx-ui/styles.css"; // leave this line out if you use Tailwind CSS v4
 
-export function Hero() {
+export default function App() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <Aurora />
-      <h1>
-        Build something <GradientText>brilliant</GradientText>
-      </h1>
+    <main style={{ padding: 32 }}>
       <Dialog>
-        <DialogTrigger render={<Button size="lg" />}>Get started</DialogTrigger>
+        <DialogTrigger render={<Button />}>Open the dialog</DialogTrigger>
         <DialogContent>
-          <DialogTitle>Welcome!</DialogTitle>
+          <DialogHeader>
+            <DialogTitle>It works</DialogTitle>
+            <DialogDescription>
+              Press Tab and focus stays in here. Press Escape and it goes back to the button.
+            </DialogDescription>
+          </DialogHeader>
         </DialogContent>
       </Dialog>
-    </section>
+    </main>
   );
 }
 ```
 
-Prefer to own the source? Copy any component into your project with the shadcn CLI:
+`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, in the entry file or root layout.
+
+**With Tailwind CSS v4**, leave that import out and start your stylesheet with these two lines instead:
+
+```css
+@import "tailwindcss";
+@import "glowyx-ui/theme.css";
+```
+
+### Or copy the source
+
+This route needs Tailwind CSS v4 and the `components.json` that `npx shadcn@latest init` writes. `init` can also start a new app that has both.
 
 ```bash
 npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
 ```
 
-<sub>The API may change before 0.1.0.</sub>
+The CLI copies Dialog, the Button it uses and their helper files into your project, and installs the packages they need. From then on the files are yours. If your project already has a `button.tsx` (`init` writes shadcn/ui's), the CLI asks before it replaces it. Dialog works with either.
 
-## Roadmap
+To run the example above on the copied files, change its imports to these:
 
-- [x] **0. Look and feel:** default theme and docs-site design
-- [x] **1. Foundation:** package, copy registry, docs site and CI, with the first 6 components
-- [x] **2. Forms and inputs:** 12 more components, 18 in all
-- [x] **3. Overlays and feedback:** 9 more components, 27 in all
-- [x] **4. Navigation, layout and data display:** 14 more components, 41 in all
-- [ ] **5. Charts and dashboard:** chart components and an installable dashboard block
-- [ ] **6. Effects**
-- [ ] **7. Docs complete:** prop playgrounds, theme customiser, search
-- [ ] **8. First release:** `0.1.0` on npm
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+```
 
-Details are on the [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) page, and progress is tracked in [milestones](https://github.com/chrisholloway5/glowyx-ui/milestones).
+Copied components take the colours your project already has. For the Glowyx colours, add `https://chrisholloway5.github.io/glowyx-ui/r/theme.json` the same way.
+
+### Dark mode
+
+Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. The docs show [how to follow the system setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#dark-mode).
+
+## What makes it different
+
+- **One source, two routes.** The package and the copied files are the same components. CI copies every one into a new app with the shadcn CLI, then type-checks and builds it.
+- **Tailwind CSS is optional.** The package carries a finished stylesheet for apps without it.
+- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in.
+- **Accessibility is tested.** [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode. WCAG 2.2 AA is what we test for.
+- **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
+- **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
+- **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly.
+- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports` for the same result.
+
+## What comes next
+
+- **0.2.0:** 19 more effects, among them text reveals, particle and grid backgrounds, tilt and spotlight cards, a marquee and a dock.
+- **After that:** prop playgrounds, a theme customiser and search in the docs.
+
+The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) has the full list. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
+
+## Versions
+
+Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything, and they are all that npm's default range, `^0.1.0`, lets in. You decide when to move to 0.2.0.
 
 ## Contributing
 
-Ideas, component requests and feedback are the most helpful things right now. See [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the set-up and how a change gets in. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-- 💡 [Request a component or effect](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml)
-- 🐛 [Report a bug](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml)
-- 💬 [Ask a question](https://github.com/chrisholloway5/glowyx-ui/discussions)
-- 🔒 [Report a security issue privately](SECURITY.md)
+- [Report a bug](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml)
+- [Request a component or effect](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml)
+- [Ask a question](https://github.com/chrisholloway5/glowyx-ui/discussions)
+- [Report a security issue privately](SECURITY.md)
 
-## License
+If Glowyx UI is useful to you, a star helps other developers find it.
+
+## Licence
 
 [MIT](LICENSE). Free for personal and commercial use.
-
-<div align="center">
-
-**If Glowyx UI looks useful, a ⭐ helps other developers find it.**
-
-</div>
