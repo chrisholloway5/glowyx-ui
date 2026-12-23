@@ -36,14 +36,17 @@ const positionClasses: Record<ToastPosition, string> = {
   "bottom-right": "right-4 -mr-4 flex-col-reverse px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
 };
 
-/** A toast enters 8px in from the edge its stack sits against. */
+/**
+ * A toast enters 8px in from the edge its stack sits against. The newest comes first in the DOM: at the
+ * bottom of the screen that is the lowest, so it is raised, or the next one's shadow falls on its face.
+ */
 const enterClasses: Record<ToastPosition, string> = {
   "top-left": "data-starting-style:-translate-y-2",
   "top-center": "data-starting-style:-translate-y-2",
   "top-right": "data-starting-style:-translate-y-2",
-  "bottom-left": "data-starting-style:translate-y-2",
-  "bottom-center": "data-starting-style:translate-y-2",
-  "bottom-right": "data-starting-style:translate-y-2",
+  "bottom-left": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
+  "bottom-center": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
+  "bottom-right": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
 };
 
 const swipeDirections: Record<ToastPosition, SwipeDirections> = {
@@ -67,6 +70,7 @@ const toastClasses = {
   root: [
     "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-10 text-popover-foreground",
     popupClasses.shadow,
+    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the
     // transition never animates a swipe that follows the finger.
@@ -78,8 +82,9 @@ const toastClasses = {
   // A long message scrolls here, so the buttons stay in view. The margin and the padding cancel out:
   // they leave room for the focus ring of a link at the edge.
   text: "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-  // A long URL or id breaks to fit the column, which min-w-0 lets shrink below the word's width.
-  title: "wrap-break-word font-medium text-sm",
+  // A long URL or id breaks to fit the column, which min-w-0 lets shrink below the word's width. The
+  // title's line is as high as the icon.
+  title: "wrap-break-word font-medium text-sm leading-6",
   description: "wrap-break-word text-muted-foreground text-sm",
   // A long label wraps, so that all of it can be read.
   action: cn(
@@ -88,7 +93,7 @@ const toastClasses = {
   ),
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),
-    "absolute end-3 top-3 size-7 text-muted-foreground hover:text-foreground",
+    "absolute end-3 top-3.5 size-7 text-muted-foreground hover:text-foreground",
   ),
 };
 

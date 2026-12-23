@@ -322,6 +322,52 @@ test("a long action label wraps inside its toast", async ({ page }) => {
   expect(await button.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
 });
 
+test("the title is level with its icon and the close button", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => window.show.success("Saved", { timeout: 0 }));
+  const middle = async (slot: string) => {
+    const at = await box(toasts(page).locator(`[data-slot=${slot}]`));
+    return at.y + at.height / 2;
+  };
+  const icon = await middle("toast-icon");
+  expect(await middle("toast-title")).toBeCloseTo(icon, 1);
+  expect(await middle("toast-close")).toBeCloseTo(icon, 1);
+});
+
+test("a toast that takes focus shows the library's ring", async ({ page }) => {
+  await open(page);
+  await showErrors(page, 1);
+  await page.keyboard.press("F6");
+  await page.keyboard.press("Tab");
+  await expect(toasts(page)).toBeFocused();
+  const [ring, shadow] = await toasts(page).evaluate((el) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.color = "var(--ring)";
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return [color, getComputedStyle(el).boxShadow];
+  });
+  expect(shadow).toContain(`${ring} 0px 0px 0px 3px`);
+});
+
+for (const position of ["top-right", "bottom-right"] as const) {
+  test(`a toast's shadow falls under the one below it: ${position}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await open(page);
+    await place(page, position);
+    await showErrors(page, 3);
+    for (let n = 0; n < 3; n++) {
+      const face = await box(toasts(page).nth(n));
+      // Beside the text, above and below the close button.
+      const patch = (y: number) =>
+        page.screenshot({ clip: { x: Math.round(face.right) - 30, y, width: 20, height: 4 } });
+      const top = await patch(Math.ceil(face.y) + 3);
+      const middle = await patch(Math.round(face.y + face.height / 2));
+      expect(top.equals(middle), `toast ${n}`).toBe(true);
+    }
+  });
+}
+
 test.describe("a long message", () => {
   test.use({ viewport: { width: 375, height: 700 } });
 
