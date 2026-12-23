@@ -36,6 +36,27 @@ async function showErrors(page: Page, count: number) {
   await expect(toasts(page)).toHaveCount(count);
 }
 
+/** Records what enters each live region from now on, as "polite: text", for `announced(page)`. */
+async function listen(page: Page) {
+  await page.evaluate(() => {
+    const announced: string[] = [];
+    Object.assign(window, { announced });
+    new MutationObserver((changes) => {
+      for (const node of changes.flatMap((change) => [...change.addedNodes])) {
+        const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        for (let text: Node | null = texts.currentNode; text; text = texts.nextNode()) {
+          if (text.nodeType !== Node.TEXT_NODE || text.parentElement?.closest("button")) continue;
+          const region = text.parentElement?.closest("[aria-live], [role=alert]");
+          const live = region?.getAttribute("aria-live") ?? (region ? "assertive" : "off");
+          if (live !== "off") announced.push(`${live}: ${text.textContent}`);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+}
+const announced = (page: Page) =>
+  page.evaluate(() => (window as { announced?: string[] }).announced);
+
 const long = Array.from({ length: 60 }, (_, n) => `Row ${n + 1} has no email address.`).join(" ");
 
 async function box(locator: Locator) {
@@ -138,6 +159,34 @@ test("a caller's offset and width stand, and the oldest toast stays in reach", a
   expect(newest.width).toBeCloseTo(300, 0);
   await toasts(page).nth(2).getByRole("button", { name: "Close" }).focus();
   await expectOnScreen(page, toasts(page).nth(2).getByRole("button", { name: "Close" }), "Close");
+});
+
+test("an error is read once, wherever focus is and wherever it goes", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    window.show("Other", { timeout: 0 });
+    window.show.error("Upload failed", {
+      action: { label: "Retry", onClick: () => window.show.error("Still failing", { timeout: 0 }) },
+    });
+  });
+  await expect(toasts(page)).toHaveCount(2);
+  await listen(page);
+  await page.keyboard.press("F6");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(toasts(page).getByRole("button", { name: "Retry" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(toasts(page).filter({ hasText: "Still failing" })).toBeVisible();
+  // Focus went to the toast that is left, so it is still in the region.
+  await expect(toasts(page).filter({ hasText: "Other" })).toBeFocused();
+  expect(await announced(page)).toEqual(["assertive: Still failing"]);
+  await page.keyboard.press("F6");
+  await expect(page.locator("[data-slot=toast-viewport] :focus")).toHaveCount(0);
+  await page.evaluate(() => window.show.error("Disk full", { timeout: 0 }));
+  await expect(toasts(page).filter({ hasText: "Disk full" })).toBeVisible();
+  await page.keyboard.press("F6");
+  await page.keyboard.press("F6");
+  expect(await announced(page)).toEqual(["assertive: Still failing", "assertive: Disk full"]);
 });
 
 test.describe("a long message", () => {

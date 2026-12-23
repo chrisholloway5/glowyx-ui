@@ -131,6 +131,31 @@ describe("Toaster", () => {
     });
   });
 
+  it("reads an error over an open modal, with another error on screen before it opened", async () => {
+    render(
+      <>
+        <Toaster />
+        <Dialog>
+          <DialogTrigger>Open</DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Edit profile</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </>,
+    );
+    act(() => {
+      toast.error("Upload failed");
+    });
+    await screen.findByRole("alert");
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    await screen.findByRole("dialog", { name: "Edit profile" });
+    act(() => {
+      toast.error("Save failed");
+    });
+    await screen.findByRole("alertdialog", { name: "Save failed" });
+    expect(announcements("Save failed")).toBe(1);
+  });
+
   it("reads an error at once when its options leave priority undefined", async () => {
     render(<Toaster />);
     act(() => {

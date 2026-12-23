@@ -88,9 +88,11 @@ const toastClasses = {
 };
 
 type Status = "info" | "success" | "warning" | "error";
-type AddOptions = ToastManagerAddOptions<object>;
+/** `high` toasts are read at once, by Alerts. */
+type ToastData = { high: boolean };
+type AddOptions = ToastManagerAddOptions<ToastData>;
 
-const manager = BaseToast.createToastManager();
+const manager = BaseToast.createToastManager<ToastData>();
 let mountedToasters = 0;
 let nextId = 0;
 /** Calls made while no Toaster is mounted, oldest first, each with its id. */
@@ -170,9 +172,8 @@ function text(content: ReactNode | Error): ReactNode {
 
 function show(
   title: ReactNode | Error,
-  { action, description, id = newId(), ...options }: ToastOptions = {},
+  { action, description, id = newId(), priority, ...options }: ToastOptions = {},
   type?: Status,
-  priority?: ToastOptions["priority"],
 ): string {
   // The toast can still be pressed while it fades, so a double click reaches its action twice.
   let ran = false;
@@ -187,8 +188,8 @@ function show(
     ...options,
     // Undefined leaves it to the Toaster.
     timeout: options.timeout ?? (action ? 0 : undefined),
-    // The status's own priority holds unless the call names one.
-    priority: options.priority ?? priority,
+    // Not Base UI's own `priority`: see Alerts.
+    data: { high: (priority ?? (type === "error" ? "high" : "low")) === "high" },
     id,
     // Pressing the action runs it once, then closes the toast.
     ...(action && {
@@ -216,15 +217,14 @@ export const toast: ToastFunction = Object.assign(
     info: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "info"),
     success: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "success"),
     warning: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "warning"),
-    error: (title: ReactNode | Error, options?: ToastOptions) =>
-      show(title, options, "error", "high"),
+    error: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "error"),
     promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T> {
       const id = add({ title: messages.loading, type: "loading", id: newId() });
       // The outcome is shown with the loading toast's id: it replaces that toast while it is on
       // screen, and shows as a toast again once it has been closed.
       promise.then(
         (value) => show(resolve(messages.success, value), { id }, "success"),
-        (error: unknown) => show(resolve(messages.error, error), { id }, "error", "high"),
+        (error: unknown) => show(resolve(messages.error, error), { id }, "error"),
       );
       return promise;
     },
@@ -336,19 +336,16 @@ function useTouchScroll(sideways: boolean) {
 }
 
 function ToastList({ position, closeLabel }: { position: ToastPosition; closeLabel: string }) {
-  const { toasts } = BaseToast.useToastManager();
+  const { toasts } = BaseToast.useToastManager<ToastData>();
   const touchScroll = useTouchScroll(swipeDirections[position].length > 1);
   return toasts.map((item) => (
     <BaseToast.Root
       key={item.id}
       toast={item}
       swipeDirection={swipeDirections[position]}
-      // Base UI hides a high-priority toast, and every close button, until focus or the pointer is in
-      // the stack: it expects a pile that opens then, and ours is always open. Undefined undoes it.
-      aria-hidden={undefined}
-      // Base UI reads a high-priority toast out from an alert of its own. Off, so that the region
-      // around this one doesn't read it a second time.
-      aria-live={item.priority === "high" ? "off" : undefined}
+      // Alerts reads a high-priority toast. Off, so that the region around this one doesn't read it
+      // a second time.
+      {...(item.data?.high && { role: "alertdialog", "aria-live": "off" })}
       {...touchScroll}
       data-slot="toast"
       className={`${toastClasses.root} ${enterClasses[position]}`}
@@ -365,6 +362,8 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       <BaseToast.Close
         data-slot="toast-close"
         aria-label={closeLabel}
+        // Base UI hides it until focus or the pointer is in the stack: it expects a pile that opens
+        // then, and ours is always open. Undefined undoes it.
         aria-hidden={undefined}
         className={toastClasses.close}
         onMouseDown={keepFocus}
@@ -373,6 +372,31 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       </BaseToast.Close>
     </BaseToast.Root>
   ));
+}
+
+/**
+ * Reads the high-priority toasts out, each once, as it arrives. Base UI does so for toasts with its
+ * `priority`, but takes its alerts away while focus is in the stack: an error that arrives then goes
+ * unread, and every error on screen is read again when focus leaves. It also hides those toasts from
+ * screen readers. In the viewport, which an open modal leaves alone, as it does every live region.
+ */
+function Alerts() {
+  const { toasts } = BaseToast.useToastManager<ToastData>();
+  return toasts.map(
+    (item) =>
+      item.data?.high && (
+        <div
+          key={item.id}
+          role="alert"
+          aria-atomic="true"
+          data-slot="toast-alert"
+          className="sr-only"
+        >
+          <div>{item.title}</div>
+          <div>{item.description}</div>
+        </div>
+      ),
+  );
 }
 
 export interface ToasterOwnProps extends Pick<BaseToast.Portal.Props, "container"> {
@@ -437,6 +461,7 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
           )}
         >
           <ToastList position={position} closeLabel={closeLabel} />
+          <Alerts />
         </BaseToast.Viewport>
       </BaseToast.Portal>
     </BaseToast.Provider>
