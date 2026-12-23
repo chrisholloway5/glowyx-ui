@@ -9,6 +9,13 @@ const part = (page: Page, testId: string, slot: string) =>
 const css = (locator: Locator, property: string) =>
   locator.evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property);
 
+/** The width and the colour of the edge that a slider's track draws in forced colours. */
+const edge = (track: Locator) =>
+  track.evaluate((el) => {
+    const { borderTopWidth, borderTopColor } = getComputedStyle(el, "::before");
+    return [borderTopWidth, borderTopColor];
+  });
+
 /** What a colour computes to on this page: a token or a system colour. */
 const resolved = (page: Page, colour: string) =>
   page.evaluate((value) => {
@@ -294,13 +301,11 @@ for (const colorScheme of ["light", "dark"] as const) {
       const [line, chosen, button] = await Promise.all(
         ["CanvasText", "Highlight", "ButtonText"].map((colour) => resolved(page, colour)),
       );
-      for (const track of [
-        part(page, "low", "slider-track"),
-        part(page, "progress-low", "progress-track"),
-      ]) {
-        expect(await css(track, "border-top-width")).toBe("1px");
-        expect(await css(track, "border-top-color")).toBe(line);
-      }
+      const track = part(page, "progress-low", "progress-track");
+      expect(await css(track, "border-top-width")).toBe("1px");
+      expect(await css(track, "border-top-color")).toBe(line);
+      expect(await edge(part(page, "low", "slider-track"))).toEqual(["1px", line]);
+      expect(await css(part(page, "low", "slider-range"), "border-top-color")).toBe(line);
       expect(await css(part(page, "low", "slider-range"), "background-color")).toBe(chosen);
       expect(await css(part(page, "progress-low", "progress-indicator"), "background-color")).toBe(
         chosen,
@@ -308,18 +313,36 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await css(part(page, "low", "slider-thumb"), "background-color")).toBe(button);
     });
 
-    test("a slider's range stays inside its track's edge, lying or upright", async ({ page }) => {
+    test("a thumb at either end is flush with the track, whose edge takes no room", async ({
+      page,
+    }) => {
       await open(page);
-      for (const [testId, start, size] of [
-        ["low", "y", "height"],
-        ["upright", "x", "width"],
-      ] as const) {
-        const track = await part(page, testId, "slider-track").boundingBox();
-        const range = await part(page, testId, "slider-range").boundingBox();
-        if (!track || !range) throw new Error("The slider isn't drawn");
-        expect(range[size], testId).toBe(track[size] - 2);
-        expect(range[start], testId).toBe(track[start] + 1);
+      const track = await part(page, "ends", "slider-track").boundingBox();
+      const thumbs = part(page, "ends", "slider-thumb");
+      const first = await thumbs.first().boundingBox();
+      const last = await thumbs.last().boundingBox();
+      if (!track || !first || !last) throw new Error("The slider isn't drawn");
+      expect(first.x).toBeCloseTo(track.x, 1);
+      expect(last.x + last.width).toBeCloseTo(track.x + track.width, 1);
+    });
+
+    test("a thumb has a rim in the page's colour, so two that touch stay apart", async ({
+      page,
+    }) => {
+      await open(page);
+      const canvas = await resolved(page, "Canvas");
+      for (const testId of ["low", "disabled"]) {
+        const thumb = part(page, testId, "slider-thumb");
+        expect(await css(thumb, "border-top-color"), testId).toBe(canvas);
+        expect(await css(thumb, "background-color"), testId).not.toBe(canvas);
       }
+    });
+
+    test("a bar's fill is as high as the track is inside its edge", async ({ page }) => {
+      await open(page);
+      const track = await part(page, "progress-low", "progress-track").boundingBox();
+      const fill = await part(page, "progress-low", "progress-indicator").boundingBox();
+      expect(fill?.height).toBe((track?.height ?? 0) - 2);
     });
 
     test("20% and 80% look different, with their thumbs out of the picture", async ({ page }) => {
@@ -342,20 +365,24 @@ for (const colorScheme of ["light", "dark"] as const) {
       for (const [slot, property] of [
         ["slider-label", "color"],
         ["slider-value", "color"],
-        ["slider-track", "border-top-color"],
         ["slider-range", "background-color"],
+        ["slider-range", "border-top-color"],
         ["slider-thumb", "background-color"],
-        ["slider-thumb", "border-top-color"],
       ] as const) {
         expect(await css(part(page, "disabled", slot), property), `${slot} ${property}`).toBe(grey);
       }
+      expect(await edge(part(page, "disabled", "slider-track"))).toEqual(["1px", grey]);
     });
 
     test("an invalid thumb is hollow with a dashed edge, focused or not", async ({ page }) => {
       await open(page);
       const thumb = part(page, "invalid", "slider-thumb");
       expect(await css(thumb, "border-top-style")).toBe("dashed");
+      expect(await css(thumb, "border-top-color")).toBe(await resolved(page, "ButtonText"));
       expect(await css(thumb, "background-color")).toBe(await resolved(page, "Canvas"));
+      const locked = part(page, "invalid-disabled", "slider-thumb");
+      expect(await css(locked, "border-top-style")).toBe("dashed");
+      expect(await css(locked, "border-top-color")).toBe(await resolved(page, "GrayText"));
       await page.getByRole("slider", { name: "Volume" }).press("ArrowRight");
       expect(await css(thumb, "border-top-style")).toBe("dashed");
       expect(await css(thumb, "outline-style")).toBe("solid");

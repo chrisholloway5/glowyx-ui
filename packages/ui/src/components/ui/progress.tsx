@@ -20,7 +20,7 @@ const trackClasses = [
 
 const indicatorClasses = [
   // Base UI gives it the track's own height inline, which is too high once the track has a border.
-  "print:h-full!",
+  "forced-colors:h-full! print:h-full!",
   "h-full rounded-[calc(var(--radius)*4)] bg-primary transition-[width] duration-150 motion-reduce:transition-none forced-colors:bg-[Highlight]",
   "rtl:[--glowyx-progress-dir:-1] data-indeterminate:w-2/5 data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite]",
   "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70 forced-colors:motion-reduce:data-indeterminate:opacity-100",

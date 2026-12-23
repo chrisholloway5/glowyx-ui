@@ -21,14 +21,15 @@ const trackClasses = [
   "h-1.5 w-full rounded-[calc(var(--radius)*4)] bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
   // The range and the thumbs are inside the track, and inherit this: their colours are the value.
   "[print-color-adjust:exact]",
-  "forced-colors:border forced-colors:border-[CanvasText] forced-colors:data-disabled:border-[GrayText]",
+  // The edge is drawn on top of the track, so that a thumb at either end stays flush with it.
+  "forced-colors:before:absolute forced-colors:before:inset-0 forced-colors:before:rounded-[inherit] forced-colors:before:border forced-colors:before:border-[CanvasText] forced-colors:data-disabled:before:border-[GrayText]",
 ].join(" ");
 
 const rangeClasses = [
   "rounded-[calc(var(--radius)*4)] bg-primary select-none",
-  "forced-colors:bg-[Highlight] forced-colors:data-disabled:bg-[GrayText]",
-  // Base UI gives it the track's own thickness inline, which would cover the track's border.
-  "forced-colors:data-[orientation=horizontal]:h-full! forced-colors:data-[orientation=vertical]:w-full!",
+  // It covers the track's edge, so it has the same one.
+  "forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Highlight]",
+  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText]",
 ].join(" ");
 
 const thumbClasses = [
@@ -38,10 +39,11 @@ const thumbClasses = [
   "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
   // Focused while invalid: the ring turns full-strength red, so focus still shows.
   "data-invalid:has-[:focus-visible]:ring-destructive",
-  "forced-colors:border-[ButtonText] forced-colors:bg-[ButtonText]",
-  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText]",
+  // The rim keeps it apart from the range and from a second thumb.
+  "forced-colors:border-[Canvas] forced-colors:bg-[ButtonText] forced-colors:data-disabled:bg-[GrayText]",
   // Forced colours paint over the red and draw no ring, so the thumb itself changes.
-  "forced-colors:data-invalid:border-dashed forced-colors:data-invalid:bg-[Canvas]",
+  "forced-colors:data-invalid:border-[ButtonText] forced-colors:data-invalid:border-dashed forced-colors:data-invalid:bg-[Canvas]",
+  "forced-colors:data-disabled:data-invalid:border-[GrayText] forced-colors:data-disabled:data-invalid:bg-[Canvas]",
 ].join(" ");
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(

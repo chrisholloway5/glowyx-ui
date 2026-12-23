@@ -46,6 +46,7 @@ function App() {
       <span id="contrast">Contrast</span>
       <Slider data-testid="labelled-by" defaultValue={60} aria-labelledby="contrast" />
       <Slider data-testid="range" defaultValue={[20, 80]} aria-label="Price" thumbLabels={range} />
+      <Slider data-testid="ends" defaultValue={[0, 100]} thumbLabels={range} />
       <Slider data-testid="upright" defaultValue={50} orientation="vertical" aria-label="Upright" />
       <Slider data-testid="disabled" defaultValue={50} disabled>
         <SliderLabel>Locked</SliderLabel>
@@ -56,6 +57,9 @@ function App() {
           <SliderLabel>Volume</SliderLabel>
         </Slider>
         <FieldError match>Too low.</FieldError>
+      </Field>
+      <Field invalid data-testid="invalid-disabled">
+        <Slider defaultValue={10} disabled aria-label="Refused" />
       </Field>
       <form data-testid="reset">
         <Slider name="price" defaultValue={[20, 80]} thumbLabels={["From", "To"]} />
