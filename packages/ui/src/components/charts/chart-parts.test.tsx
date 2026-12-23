@@ -319,6 +319,24 @@ describe("CartesianChart", () => {
       expect(shownLabels()).toEqual(day(3, 7, 11));
     });
 
+    it("measures again when the rows change", () => {
+      const { fire } = observe();
+      const { rerender } = render(<Harness {...eleven} />);
+      fire();
+      expect(shownLabels()).toEqual(day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11));
+      rerender(<Harness {...thirty} />);
+      // Until it measures, the new rows show the server's labels, not the old stride.
+      expect(shownLabels()).toEqual(["Day 5", "Day 10", "Day 15", "Day 20", "Day 25", "Day 30"]);
+      fire();
+      // Thirty 40px labels don't all fit in 1000px, so it thins them, and the latest stays.
+      expect(shownLabels().length).toBeLessThan(30);
+      expect(shownLabels().at(-1)).toBe("Day 30");
+      expect(shownLabels().length).toBeGreaterThan(6);
+      rerender(<Harness {...eleven} />);
+      fire();
+      expect(shownLabels()).toEqual(day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11));
+    });
+
     it("thins its labels once a hidden chart gets a width", () => {
       const { axisWidth, fire } = observe();
       axisWidth.current = 0;

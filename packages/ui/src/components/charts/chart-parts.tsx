@@ -272,7 +272,11 @@ export function CartesianChart({
   );
   const empty = finite.length === 0;
 
+  // Other rows have other labels: the old stride means nothing until they are measured.
+  const rowsKey = rows.join("\u0000");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: new rows need a new measurement, and observing again is what triggers it
   useEffect(() => {
+    setStride(null);
     const axis = axisRef.current;
     if (empty || !axis || typeof ResizeObserver === "undefined") return;
     // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
@@ -283,7 +287,7 @@ export function CartesianChart({
     });
     observer.observe(axis);
     return () => observer.disconnect();
-  }, [empty, mode]);
+  }, [empty, mode, count, rowsKey]);
 
   if (empty) {
     return (
