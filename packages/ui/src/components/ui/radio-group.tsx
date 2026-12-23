@@ -2,7 +2,7 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import { forwardRef, type ReactElement, type RefAttributes } from "react";
+import { forwardRef, type ReactElement, type RefAttributes, useEffect, useState } from "react";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -10,17 +10,22 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value>;
 
 const Group = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
-  { className, value, defaultValue = null, onValueChange, ...props },
+  { className, value, defaultValue = null, onValueChange, required, ...props },
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
   const [current, setCurrent] = useResetValue(key, value, defaultValue);
+  // A Field checks its control again whenever the value changes after a submit. A reset is no
+  // answer, so the group asks for one again only once its value is back at the default.
+  const [settled, setSettled] = useState(key);
+  useEffect(() => setSettled(key), [key]);
   return (
     <BaseRadioGroup
       ref={ref}
       data-slot="radio-group"
       className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}
       {...props}
+      required={required && settled === key}
       value={current}
       onValueChange={(next, details) => {
         onValueChange?.(next, details);

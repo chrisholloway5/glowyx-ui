@@ -1,3 +1,4 @@
+import { Form } from "@base-ui/react/form";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
@@ -208,6 +209,31 @@ describe("RadioGroup", () => {
     await userEvent.keyboard("{ArrowDown}");
     expect(radio("Starter")).toHaveFocus();
     expect(new FormData(form).get("plan")).toBe("starter");
+  });
+
+  it("shows no error when its form resets after a save, and is still required in the next one", async () => {
+    const { container } = render(
+      <Form>
+        <Field name="plan">
+          <RadioGroup aria-label="Plan" required>
+            <RadioGroupItem aria-label="Pro" value="pro" />
+          </RadioGroup>
+          <FieldError>Choose a plan.</FieldError>
+        </Field>
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const save = () => userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await userEvent.click(screen.getByRole("radio"));
+    await save();
+    await act(async () => form.reset());
+    expect(screen.getByRole("radio")).not.toBeChecked();
+    expect(screen.queryByText("Choose a plan.")).not.toBeInTheDocument();
+    expect(screen.getByRole("radiogroup")).toBeRequired();
+    await save();
+    expect(screen.getByText("Choose a plan.")).toBeInTheDocument();
   });
 
   it("stays as it is when onValueChange cancels the change", async () => {
