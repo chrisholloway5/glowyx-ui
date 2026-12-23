@@ -554,6 +554,17 @@ describe("Select", () => {
     expect(own).not.toHaveClass("px-2.5");
   });
 
+  it("takes shadcn/ui's name for the middle size", () => {
+    render(
+      <Select>
+        <SelectTrigger aria-label="Middle" size="md" />
+        <SelectTrigger aria-label="Default" size="default" />
+      </Select>,
+    );
+    const classes = (name: string) => screen.getByRole("combobox", { name }).className;
+    expect(classes("Default")).toBe(classes("Middle"));
+  });
+
   it("keeps the value of a read-only Select, whatever is pressed", async () => {
     const onValueChange = vi.fn();
     render(<Demo readOnly defaultValue="apple" onValueChange={onValueChange} />);

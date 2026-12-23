@@ -790,10 +790,10 @@ const selectProps = {
 
 const selectTriggerProps: PropDocs<Pick<SelectTriggerProps, "size">> = {
   size: {
-    type: '"sm" | "md" | "lg"',
+    type: '"sm" | "md" | "default" | "lg"',
     default: '"md"',
     description:
-      "The height, the same as Button's: 32, 40 or 44 pixels. The options in the list stay the same size.",
+      'The height, the same as Button\'s: 32, 40 or 44 pixels. "default" is another name for "md", for code written for shadcn/ui. The options in the list stay the same size.',
   },
 };
 

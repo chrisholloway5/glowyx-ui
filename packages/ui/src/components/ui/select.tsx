@@ -110,13 +110,17 @@ export const SelectFieldLabel = forwardRef<HTMLDivElement, SelectFieldLabelProps
 );
 
 export interface SelectTriggerProps extends BaseSelect.Trigger.Props {
-  /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
-  size?: FieldSize | undefined;
+  /**
+   * The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. `"default"` is another name
+   * for `"md"`, for code written for shadcn/ui. Default `"md"`.
+   */
+  size?: FieldSize | "default" | undefined;
 }
 
 /** The button that shows the value and opens the list. Without a visible label, give it an `aria-label`. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  function SelectTrigger({ size = "md", className, children, ...props }, ref) {
+  function SelectTrigger({ size: sizeProp = "md", className, children, ...props }, ref) {
+    const size = sizeProp === "default" ? "md" : sizeProp;
     return (
       <BaseSelect.Trigger
         ref={ref}
