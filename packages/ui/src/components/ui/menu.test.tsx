@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -14,6 +14,7 @@ import {
   MenuItem,
   MenuLinkItem,
   MenuRadioGroup,
+  type MenuRadioGroupProps,
   MenuRadioItem,
   MenuSeparator,
   MenuShortcut,
@@ -56,6 +57,31 @@ function Demo({
           </MenuContent>
         </MenuSub>
         <MenuItem variant="destructive">Delete</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+// The type checker is what tests this: see "keeps the type of a radio group's value".
+type Sort = "name" | "date";
+function Sorts() {
+  const [sort, setSort] = useState<Sort>("name");
+  const [size, setSize] = useState(10);
+  const ref = createRef<HTMLDivElement>();
+  return (
+    <Menu defaultOpen>
+      <MenuContent>
+        <MenuRadioGroup ref={ref} value={sort} onValueChange={setSort} />
+        <MenuRadioGroup value={size} onValueChange={(value) => setSize(value + 1)} />
+        <MenuRadioGroup defaultValue="name" onValueChange={setSort} />
+        <MenuRadioGroup defaultValue="name" onValueChange={(value) => value === "date"} />
+        <MenuRadioGroup />
+        {/* @ts-expect-error a sort has no such method */}
+        <MenuRadioGroup value={sort} onValueChange={(value) => value.nonsense()} />
+        {/* @ts-expect-error a sort is "name" or "date" */}
+        <MenuRadioGroup<Sort> defaultValue="size" />
+        {/* @ts-expect-error the value is a number, not a sort */}
+        <MenuRadioGroup value={size} onValueChange={setSort} />
       </MenuContent>
     </Menu>
   );
@@ -108,6 +134,14 @@ describe("Menu", () => {
     expect(grid).toHaveAttribute("aria-checked", "true");
     await userEvent.click(screen.getByRole("menuitemradio", { name: "Date" }));
     expect(onValueChange).toHaveBeenCalledWith("date", expect.anything());
+  });
+
+  it("keeps the type of a radio group's value", async () => {
+    render(<Sorts />);
+    await screen.findByRole("menu");
+    expect(document.querySelectorAll("[data-slot=menu-radio-group]")).toHaveLength(8);
+    const props: MenuRadioGroupProps<Sort> = { value: "date" };
+    expect(props.value).toBe("date");
   });
 
   it("opens a submenu with ArrowRight and closes it with ArrowLeft", async () => {

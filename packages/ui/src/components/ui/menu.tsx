@@ -3,7 +3,7 @@
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -145,13 +145,18 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
   },
 );
 
-export type MenuRadioGroupProps = BaseMenu.RadioGroup.Props;
+// biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, for a group without a value.
+export type MenuRadioGroupProps<Value = any> = BaseMenu.RadioGroup.Props<Value>;
 
 export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
   function MenuRadioGroup(props, ref) {
     return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" {...props} />;
   },
-);
+  // forwardRef drops the type parameter, which ties `value` to what onValueChange is called with.
+  // biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, as above.
+) as <Value = any>(
+  props: MenuRadioGroupProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;
 
 export type MenuRadioItemProps = BaseMenu.RadioItem.Props;
 
