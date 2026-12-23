@@ -165,7 +165,13 @@ describe("release.yml", () => {
     expect(workflow).toContain(`environment: ${TRUSTED_PUBLISHER["Environment name"]}\n`);
   });
 
-  it("never publishes, so that only the owner can", () => {
+  // stage.test.ts checks what the script asks npm to do.
+  it("never publishes by itself", () => {
     expect(workflow).not.toMatch(/npm publish|changeset publish/);
+  });
+
+  it("hands the checksum of the checked file to the stage job", () => {
+    expect(workflow).toMatch(/integrity: \$\{\{ steps\.package\.outputs\.integrity \}\}/);
+    expect(workflow).toMatch(/INTEGRITY: \$\{\{ needs\.pack\.outputs\.integrity \}\}/);
   });
 });

@@ -8,7 +8,13 @@ export function summarize(markdown: string): void {
   if (file) appendFileSync(file, `${markdown}\n`);
 }
 
-export function setOutput(name: string, value: boolean): void {
+/** Says why on the run's page, and stops. */
+export function fail(markdown: string): never {
+  summarize(markdown);
+  process.exit(1);
+}
+
+export function setOutput(name: string, value: boolean | string): void {
   console.log(`${name}=${value}`);
   const file = process.env.GITHUB_OUTPUT;
   if (file) appendFileSync(file, `${name}=${value}\n`);

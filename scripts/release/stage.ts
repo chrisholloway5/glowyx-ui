@@ -1,7 +1,9 @@
 /**
  * Stages the checked package on npm, where the owner approves it. It never publishes.
- * `node scripts/release/stage.ts <folder> --stage`, with the folder `package:check -- --out`
- * filled. Without --stage it is a rehearsal: it checks the file and says what it would stage.
+ *
+ * `node scripts/release/stage.ts <folder>`, with the folder `package:check -- --out` filled,
+ * stages nothing: it describes the file and hands on its checksum. Then, in another job,
+ * `... <folder> --stage --tag=v0.1.0 --integrity=<that checksum>` stages that file and no other.
  *
  * It runs where npm trusts the workflow, so it uses nothing but Node and npm.
  */
@@ -10,7 +12,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { summarize } from "./github.ts";
+import { fail, setOutput, summarize } from "./github.ts";
 import {
   explainFailure,
   type Packed,
@@ -20,7 +22,11 @@ import {
 } from "./release.ts";
 
 const { values, positionals } = parseArgs({
-  options: { stage: { type: "boolean" } },
+  options: {
+    stage: { type: "boolean" },
+    tag: { type: "string" },
+    integrity: { type: "string" },
+  },
   allowPositionals: true,
 });
 const folder = resolve(positionals[0] ?? ".");
@@ -29,25 +35,30 @@ function npm(...args: string[]) {
   return spawnSync("npm", args, { encoding: "utf8", shell: process.platform === "win32" });
 }
 
-function fail(markdown: string): never {
-  summarize(markdown);
-  process.exit(1);
-}
-
-const packed: Packed = JSON.parse(readFileSync(join(folder, "pack.json"), "utf8"));
-const tarball = join(folder, packed.filename);
-const integrity = `sha512-${createHash("sha512").update(readFileSync(tarball)).digest("base64")}`;
-if (integrity !== packed.integrity) {
-  fail(
-    `## ${packed.filename} isn't the file that was checked\n\nNothing was staged. Run the whole workflow again.`,
-  );
-}
+const described: Packed = JSON.parse(readFileSync(join(folder, "pack.json"), "utf8"));
+const tarball = join(folder, described.filename);
+const bytes = readFileSync(tarball);
+// The checksums come from the file itself: pack.json travels with it, so it proves nothing.
+const packed: Packed = {
+  ...described,
+  size: bytes.length,
+  shasum: createHash("sha1").update(bytes).digest("hex"),
+  integrity: `sha512-${createHash("sha512").update(bytes).digest("base64")}`,
+};
 
 if (!values.stage) {
+  setOutput("integrity", packed.integrity);
   summarize(
-    `## Rehearsal: glowyx-ui ${packed.version} is ready\n\nNothing was staged. A release would stage this:\n\n${packedTable(packed)}`,
+    `## glowyx-ui ${packed.version} is packed and checked\n\nThis is the file that a release stages on npm.\n\n${packedTable(packed)}`,
   );
   process.exit();
+}
+
+const { name, version, integrity } = packed;
+if (integrity !== values.integrity || name !== "glowyx-ui" || `v${version}` !== values.tag) {
+  fail(
+    `## ${packed.filename} isn't the file that was checked\n\nNothing was staged. Run the whole workflow again. If this comes back, find out what changed the file before you release anything.`,
+  );
 }
 
 const npmVersion = npm("--version").stdout.trim();
@@ -59,5 +70,5 @@ if (!supportsStaging(npmVersion)) {
 const stage = npm("stage", "publish", tarball, "--loglevel=verbose");
 process.stdout.write(stage.stdout);
 process.stderr.write(stage.stderr);
-if (stage.status !== 0) fail(explainFailure(stage.stderr, packed.version));
+if (stage.status !== 0) fail(explainFailure(stage.stderr, version));
 summarize(stagedSummary(packed, /staged with id ([\w-]+)/.exec(stage.stdout)?.[1]));
