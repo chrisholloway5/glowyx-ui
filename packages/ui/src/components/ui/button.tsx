@@ -22,7 +22,10 @@ export interface ButtonOwnProps {
    * written for shadcn/ui. Default `"md"`.
    */
   size?: "sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | undefined;
-  /** Shows a spinner and blocks clicks while keeping focus and the accessible name. Default `false`. */
+  /**
+   * Shows a spinner, in place of an icon if there is one, and blocks clicks while keeping focus and
+   * the accessible name. Default `false`.
+   */
   loading?: boolean | undefined;
 }
 
@@ -50,7 +53,15 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
       aria-busy={loading || undefined}
       disabled={disabled || loading}
       focusableWhenDisabled={loading || focusableWhenDisabled}
-      className={mergeClassName(buttonVariants({ variant, size }), className)}
+      className={mergeClassName(
+        [
+          buttonVariants({ variant, size }),
+          // The spinner stands in for an icon beside the label too, and the button keeps its width.
+          // Hidden from sight only: an icon may carry part of the name.
+          loading ? "[:where(&)]:relative [&>svg:not([data-slot=button-spinner])]:sr-only" : "",
+        ],
+        className,
+      )}
       {...props}
     >
       {/* A page translator puts elements of its own in place of text, and React then throws when it

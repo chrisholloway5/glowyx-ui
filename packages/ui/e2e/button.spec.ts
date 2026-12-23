@@ -72,6 +72,16 @@ test.describe("a loading button", () => {
   }
 });
 
+test("the spinner stands in for the icon beside a label, which still names the button", async ({
+  page,
+}) => {
+  await open(page);
+  const rest = await page.getByTestId("with-icon").boundingBox();
+  const loading = await page.getByTestId("with-icon-loading").boundingBox();
+  expect(loading?.width).toBe(rest?.width);
+  await expect(page.getByTestId("with-icon-loading")).toHaveAccessibleName("Sign in with GitHub");
+});
+
 test("a button's hidden text stays in a scrolling container", async ({ page }) => {
   await open(page);
   await expect(page.getByTestId("scroller").getByText("Remove row")).toHaveCount(2);

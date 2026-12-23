@@ -179,7 +179,8 @@ const buttonOwnProps: PropDocs<ButtonOwnProps> = {
   loading: {
     type: "boolean",
     default: "false",
-    description: "Shows a spinner and ignores clicks. The button keeps focus and its name.",
+    description:
+      "Shows a spinner, in place of an icon if there is one, and ignores clicks. The button keeps focus and its name.",
   },
 };
 

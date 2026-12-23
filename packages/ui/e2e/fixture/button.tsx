@@ -5,9 +5,9 @@ import { createRoot } from "react-dom/client";
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
 const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
-function Trash() {
+function Trash({ label }: { label?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
+    <svg role="img" aria-hidden={!label} aria-label={label} viewBox="0 0 24 24">
       <path d="M5 7h14l-1 13H6z" />
     </svg>
   );
@@ -48,6 +48,12 @@ function App() {
       >
         Next
       </span>
+      <Button data-testid="with-icon">
+        Sign in with <Trash label="GitHub" />
+      </Button>
+      <Button data-testid="with-icon-loading" loading>
+        Sign in with <Trash label="GitHub" />
+      </Button>
       <Button data-testid="icon-filled" size="icon" aria-label="Remove row">
         <Trash />
       </Button>
