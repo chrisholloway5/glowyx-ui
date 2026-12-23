@@ -5,6 +5,11 @@ import { createRoot } from "react-dom/client";
 
 const sizes = ["sm", "md", "lg"] as const;
 
+const states = [
+  ["valid", {}],
+  ["read-only", { readOnly: true }],
+] as const;
+
 /** React resets the form itself once the action is done. */
 function Saved() {
   const [saves, setSaves] = useState<string[]>([]);
@@ -57,6 +62,18 @@ function App() {
         className="h-8"
       />
       <Saved />
+      {states.map(([state, props]) => (
+        <div key={state}>
+          <Input data-testid={`input-${state}`} aria-label="Name" defaultValue="Ada" {...props} />
+          <Textarea data-testid={`textarea-${state}`} aria-label="Message" {...props} />
+          <NumberField
+            data-testid={`number-field-${state}`}
+            aria-label="Guests"
+            defaultValue={2}
+            {...props}
+          />
+        </div>
+      ))}
     </main>
   );
 }

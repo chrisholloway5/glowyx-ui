@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
 /** Input, Textarea and Number Field in an app without Tailwind. */
@@ -52,6 +52,38 @@ test.describe("sizes", () => {
     await open(page);
     expect((await group(page, "number-field-short").boundingBox())?.height).toBe(32);
   });
+});
+
+test("a read-only field has the muted background, and no step buttons to press", async ({
+  page,
+}) => {
+  await open(page);
+  const muted = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement("div"));
+    probe.style.background = "var(--muted)";
+    return getComputedStyle(probe).backgroundColor;
+  });
+  const frame = group(page, "number-field-read-only");
+  for (const field of [
+    page.getByTestId("input-read-only"),
+    page.getByTestId("textarea-read-only"),
+    frame,
+  ]) {
+    await expect.soft(field).toHaveCSS("background-color", muted);
+  }
+  await expect.soft(page.getByTestId("input-valid")).not.toHaveCSS("background-color", muted);
+  // A file input can't be read-only, and must not look it.
+  await expect.soft(page.getByTestId("file-md")).not.toHaveCSS("background-color", muted);
+
+  const steppers = frame.locator("button");
+  await expect(steppers).toHaveCount(2);
+  for (const stepper of await steppers.all()) await expect.soft(stepper).toBeHidden();
+  // Their room stays, so the number doesn't move when a field becomes read-only.
+  const left = (field: Locator) =>
+    field
+      .locator("[data-slot=number-field-input]")
+      .evaluate((el) => el.getBoundingClientRect().left);
+  expect(await left(frame)).toBe(await left(group(page, "number-field-valid")));
 });
 
 test.describe("when a form resets", () => {
