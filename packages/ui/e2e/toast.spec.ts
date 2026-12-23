@@ -385,13 +385,27 @@ test.describe("a long message", () => {
       const text = toast.locator("[data-slot=toast-text]");
       const rest = () => text.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
       expect(await rest()).toBeGreaterThan(100);
+      // Its scrollbar stands clear of the close button.
+      const close = await box(toast.getByRole("button", { name: "Close" }));
+      expect((await box(text)).right).toBeLessThan(close.x);
+      // Its last line fades while there is more, but for its focus ring.
+      const mask = () => text.evaluate((el) => getComputedStyle(el).maskImage);
+      expect(await mask()).toContain("linear-gradient");
       // It joins the Tab order, so that the keyboard can scroll it.
       await page.keyboard.press("F6");
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       await expect(text).toBeFocused();
+      expect(await mask()).toBe("none");
       await page.keyboard.press("End");
       await expect.poll(rest).toBeLessThanOrEqual(1);
+      // At its end, the last line is above the fade.
+      const last = await text.evaluate((el) => {
+        const line = document.createRange();
+        line.selectNodeContents(el);
+        return el.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom;
+      });
+      expect(last).toBeGreaterThanOrEqual(32);
       for (const name of ["Retry", "Close"]) {
         await page.keyboard.press("Tab");
         await expect(toast.getByRole("button", { name })).toBeFocused();

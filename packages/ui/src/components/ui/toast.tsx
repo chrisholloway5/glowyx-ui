@@ -58,6 +58,9 @@ const swipeDirections: Record<ToastPosition, SwipeDirections> = {
   "bottom-right": ["down", "right"],
 };
 
+// Not to be taken for the page's own scrollbar, which may be right beside it.
+const thinScrollbar = "[scrollbar-color:var(--input)_transparent] [scrollbar-width:thin]";
+
 const toastClasses = {
   viewport: [
     // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
@@ -66,9 +69,10 @@ const toastClasses = {
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",
+    thinScrollbar,
   ].join(" "),
   root: [
-    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-10 text-popover-foreground",
+    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-12 text-popover-foreground",
     popupClasses.shadow,
     "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
     "data-limited:hidden",
@@ -81,7 +85,13 @@ const toastClasses = {
   content: "flex max-h-[50dvh] min-w-0 flex-1 flex-col gap-1",
   // A long message scrolls here, so the buttons stay in view. The margin and the padding cancel out:
   // they leave room for the focus ring of a link at the edge.
-  text: "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+  text: [
+    "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    thinScrollbar,
+    // While it overflows it is a Tab stop, and its last line fades: a scrollbar may be hidden until it
+    // is used. The padding ends the text above the fade. Not with focus: a mask cuts the ring off too.
+    "[&[tabindex]]:pb-8 [&[tabindex]:not(:focus-visible)]:[mask-image:linear-gradient(to_top,transparent,#000_2rem)] forced-colors:[mask-image:none]!",
+  ].join(" "),
   // A long URL or id breaks to fit the column, which min-w-0 lets shrink below the word's width. The
   // title's line is as high as the icon.
   title: "wrap-break-word font-medium text-sm leading-6",

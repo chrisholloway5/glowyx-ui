@@ -2388,7 +2388,7 @@ export const componentDocs: ComponentDoc[] = [
         component: "Toaster",
         rows: toasterProps,
         inherits: {
-          text: "The ref and the other props go to the viewport. It also takes every prop but children of",
+          text: "Toaster passes its ref and any other prop to the viewport. Except for children, it takes the props of",
           label: "Base UI Toast's Viewport",
           href: baseUi("toast"),
         },
@@ -2401,7 +2401,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Arrow keys", action: "Scroll a long message, once Tab has moved to it." },
     ],
     accessibility:
-      'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it, and one with an action stays until it is used or closed. A message taller than half the screen scrolls inside its toast, beside its buttons, and a stack taller than the screen scrolls too. A toast is easily missed or closed, so don\'t make it the only way to do something.',
+      'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it, and one with an action stays until it is used or closed. A message taller than half the screen scrolls inside its toast, so that its buttons stay in view, and a stack taller than the screen scrolls too. A toast is easily missed or closed, so don\'t make it the only way to do something.',
     motion:
       "Toasts fade and slide in from their edge over 150 ms, and can be swiped away toward it. With reduced motion they appear and go at once.",
   },
