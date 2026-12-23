@@ -424,6 +424,25 @@ for (const { name, show, item } of lists) {
   });
 }
 
+test("a submenu opens to the left in a right-to-left page, with ArrowLeft", async ({ page }) => {
+  // In the middle of the page, where there is room on both sides.
+  await open(page, { dir: "rtl", host: "main { margin: auto }" });
+  await page.getByRole("button", { name: "Options", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(itemOf(page, "Edit")).toBeFocused();
+  await page.keyboard.press("s");
+  const trigger = itemOf(page, "Send to");
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  const submenu = page.getByRole("menu").filter({ hasText: "Email" });
+  await expect(submenu).toBeVisible();
+  await expect(submenu).toHaveCSS("scale", "none");
+  const left = (await trigger.boundingBox())?.x as number;
+  const box = await submenu.boundingBox();
+  const right = (box?.x ?? 0) + (box?.width ?? 0);
+  expect(Math.abs(right - left)).toBeLessThanOrEqual(8);
+});
+
 test("an item that opens an Alert Dialog hands the focus back to the menu's button", async ({
   page,
 }) => {
