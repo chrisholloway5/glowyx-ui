@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { clampRgb, interpolate, rgb, wcagContrast } from "culori";
+import { clampRgb, differenceCiede2000, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
@@ -213,6 +213,19 @@ describe("theme tokens", () => {
     }
     expect(modes.light.radius).toBe("1rem");
     expect(modes.dark.radius).toBeUndefined();
+  });
+
+  // The highlight is `muted` on `popover`, and for the keyboard it marks where you are. The contrast
+  // ratio alone flatters two very dark colours, so the difference the eye sees is held as well.
+  it("shows the highlight on a popup at least as clearly in dark mode as in light", () => {
+    const difference = differenceCiede2000();
+    const [light, dark] = [modes.light, modes.dark].map(({ muted = "", popover = "" }) => ({
+      ratio: wcagContrast(muted, popover),
+      seen: difference(muted, popover),
+    }));
+    if (!light || !dark) throw new Error("no modes");
+    expect(dark.ratio).toBeGreaterThanOrEqual(light.ratio);
+    expect(dark.seen).toBeGreaterThanOrEqual(light.seen);
   });
 
   // In dark mode both are black: a near-white veil would light the page up behind a dialog.

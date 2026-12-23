@@ -30,7 +30,7 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 | `primary-foreground` | `oklch(0.99 0.004 265)` | `oklch(0.15 0.03 265)` |
 | `secondary` | `oklch(0.95 0.01 265)` | `oklch(0.25 0.012 265)` |
 | `secondary-foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
-| `muted` | `oklch(0.955 0.006 265)` | `oklch(0.24 0.01 265)` |
+| `muted` | `oklch(0.955 0.006 265)` | `oklch(0.27 0.01 265)` |
 | `muted-foreground` | `oklch(0.47 0.02 265)` | `oklch(0.73 0.015 265)` |
 | `accent` | `oklch(0.94 0.04 30)` | `oklch(0.3 0.06 30)` |
 | `accent-foreground` | `oklch(0.42 0.14 30)` | `oklch(0.91 0.05 30)` |
@@ -112,7 +112,7 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 
 ## Contrast
 
-These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is 5.50:1 in light mode (`success-foreground` on `success`) and 5.40:1 in dark mode (`destructive` on `popover`). Task 3's contrast test checks these pairs.
+These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is `destructive` on `muted`, a highlighted Delete item: 5.16:1 in light mode and 4.59:1 in dark mode. Task 3's contrast test checks these pairs.
 
 | Text on surface | Light | Dark |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every t
 | `primary-foreground` on `primary` | 6.20:1 | 7.23:1 |
 | `secondary-foreground` on `secondary` | 16.26:1 | 14.67:1 |
 | `muted-foreground` on `background` | 6.64:1 | 8.22:1 |
-| `muted-foreground` on `muted` | 5.99:1 | 6.88:1 |
+| `muted-foreground` on `muted` | 5.99:1 | 6.30:1 |
 | `accent-foreground` on `accent` | 7.51:1 | 10.51:1 |
 | `destructive-foreground` on `destructive` | 5.71:1 | 6.02:1 |
 | `success-foreground` on `success` | 5.50:1 | 8.89:1 |
@@ -132,5 +132,8 @@ These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every t
 | `destructive` on `card` | 5.89:1 | 5.63:1 |
 | `destructive` on `popover` | 5.89:1 | 5.40:1 |
 | `muted-foreground` on `popover` | 6.83:1 | 7.41:1 |
-| `popover-foreground` on `muted` | 16.50:1 | 15.09:1 |
+| `popover-foreground` on `muted` | 16.50:1 | 13.82:1 |
+| `destructive` on `muted` | 5.16:1 | 4.59:1 |
+
+The fill of a highlighted option, `muted` on `popover`, is 1.14:1 in light mode and 1.18:1 in dark mode. The contrast test holds dark mode to at least the light figure, because a keyboard user finds their place by it.
 
