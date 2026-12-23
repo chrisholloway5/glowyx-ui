@@ -1,8 +1,11 @@
 // Selects in the states that only a browser can show: select.spec.ts opens this page.
 import {
+  Field,
+  FieldLabel,
   Input,
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
   type SelectProps,
   SelectTrigger,
@@ -72,6 +75,18 @@ function App() {
         <Fruit label="In a form" name="fruit" defaultValue="apple" />
       </form>
       <Search />
+      <Field disabled>
+        <FieldLabel>Off input</FieldLabel>
+        <Input />
+      </Field>
+      <Field disabled>
+        <Select items={fruits}>
+          <SelectFieldLabel>Off select</SelectFieldLabel>
+          <SelectTrigger>
+            <SelectValue placeholder="Pick a fruit" />
+          </SelectTrigger>
+        </Select>
+      </Field>
     </main>
   );
 }

@@ -102,7 +102,7 @@ export const SelectFieldLabel = forwardRef<HTMLDivElement, SelectFieldLabelProps
       <BaseSelect.Label
         ref={ref}
         data-slot="select-field-label"
-        className={mergeClassName(labelClasses, className)}
+        className={mergeClassName([labelClasses, "data-disabled:opacity-50"], className)}
         {...props}
       />
     );

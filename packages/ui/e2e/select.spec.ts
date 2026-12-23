@@ -140,6 +140,14 @@ test.describe("Select", () => {
     await page.getByRole("textbox", { name: "Search" }).press("Enter");
     await expect(page.getByText("1 searches")).toBeVisible();
   });
+
+  test("its label dims with it, as an Input's does", async ({ page }) => {
+    await open(page);
+    const opacity = (text: string) =>
+      page.getByText(text, { exact: true }).evaluate((el) => getComputedStyle(el).opacity);
+    expect(await opacity("Off input")).toBe("0.5");
+    expect(await opacity("Off select")).toBe("0.5");
+  });
 });
 
 test.describe("Select in forced colours", () => {
