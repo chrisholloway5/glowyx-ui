@@ -1,11 +1,10 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -254,16 +253,17 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
   },
 );
 
-export type MenuShortcutProps = Omit<useRender.ComponentProps<"span">, "ref">;
+export type MenuShortcutProps = PartProps<"span">;
 
 /** The keys that run an item, shown at its right edge. Decoration only: it binds no keys. */
-export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(function MenuShortcut(
-  { render, className, ...props },
-  ref,
-) {
-  const own: Record<string, unknown> = {
-    "data-slot": "menu-shortcut",
-    className: cn("ml-auto pl-4 text-muted-foreground text-xs tracking-widest", className),
-  };
-  return useRender({ defaultTagName: "span", render, ref, props: mergeProps<"span">(own, props) });
-});
+export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(
+  function MenuShortcut(props, ref) {
+    return usePart(
+      "span",
+      "menu-shortcut",
+      "ml-auto pl-4 text-muted-foreground text-xs tracking-widest",
+      props,
+      ref,
+    );
+  },
+);

@@ -1,9 +1,8 @@
 "use client";
 
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type Status, statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
 
 export interface AlertOwnProps {
@@ -13,10 +12,10 @@ export interface AlertOwnProps {
   icon?: ReactNode;
 }
 
-export type AlertProps = AlertOwnProps & Omit<useRender.ComponentProps<"div">, "ref">;
+export type AlertProps = AlertOwnProps & PartProps<"div">;
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { variant = "default", icon, render, className, children, ...props },
+  { variant = "default", icon, children, ...props },
   ref,
 ) {
   const StatusIcon = variant === "default" ? undefined : statusIcons[variant];
@@ -37,54 +36,40 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       </div>
     </>
   );
-  const own: Record<string, unknown> = {
-    "data-slot": "alert",
-    "data-variant": variant,
-    role: "alert",
-    className: cn(
-      "flex items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
-      className,
-    ),
-  };
-  return useRender({
-    defaultTagName: "div",
-    render,
-    ref: ref as ForwardedRef<HTMLElement>,
-    props: { ...mergeProps<"div">(own, props), children: body },
-  });
+  return usePart(
+    "div",
+    "alert",
+    "flex items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
+    { ...props, children: body },
+    ref as ForwardedRef<HTMLElement>,
+    { "data-variant": variant, role: "alert" },
+  );
 });
 
-export type AlertTitleProps = Omit<useRender.ComponentProps<"div">, "ref">;
+export type AlertTitleProps = PartProps<"div">;
 
-export const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>(function AlertTitle(
-  { render, className, ...props },
-  ref,
-) {
-  const own: Record<string, unknown> = {
-    "data-slot": "alert-title",
-    className: cn("wrap-break-word font-medium leading-6", className),
-  };
-  return useRender({
-    defaultTagName: "div",
-    render,
-    ref: ref as ForwardedRef<HTMLElement>,
-    props: mergeProps<"div">(own, props),
-  });
-});
+export const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>(
+  function AlertTitle(props, ref) {
+    return usePart(
+      "div",
+      "alert-title",
+      "wrap-break-word font-medium leading-6",
+      props,
+      ref as ForwardedRef<HTMLElement>,
+    );
+  },
+);
 
-export type AlertDescriptionProps = Omit<useRender.ComponentProps<"div">, "ref">;
+export type AlertDescriptionProps = PartProps<"div">;
 
 export const AlertDescription = forwardRef<HTMLDivElement, AlertDescriptionProps>(
-  function AlertDescription({ render, className, ...props }, ref) {
-    const own: Record<string, unknown> = {
-      "data-slot": "alert-description",
-      className: cn("wrap-break-word text-muted-foreground", className),
-    };
-    return useRender({
-      defaultTagName: "div",
-      render,
-      ref: ref as ForwardedRef<HTMLElement>,
-      props: mergeProps<"div">(own, props),
-    });
+  function AlertDescription(props, ref) {
+    return usePart(
+      "div",
+      "alert-description",
+      "wrap-break-word text-muted-foreground",
+      props,
+      ref as ForwardedRef<HTMLElement>,
+    );
   },
 );
