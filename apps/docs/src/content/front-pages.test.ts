@@ -1,0 +1,149 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { componentDocs } from "./components";
+
+/** What people read before they reach the docs: the two READMEs, the contributor files and the wiki. */
+
+const repo = join(import.meta.dirname, "..", "..", "..", "..");
+const read = (path: string) => readFileSync(join(repo, path), "utf8");
+const pages = [
+  "README.md",
+  "packages/ui/README.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "SUPPORT.md",
+  ...readdirSync(join(repo, "wiki"))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => `wiki/${file}`),
+];
+
+const site = "https://chrisholloway5.github.io/glowyx-ui";
+const github = "https://github.com/chrisholloway5/glowyx-ui";
+
+// The pages of these charts land with the rest of 0.1.0. Once they are here this list is empty and can go.
+const landing = [
+  { title: "Bar Chart", slug: "bar-chart", category: "charts" },
+  { title: "Donut Chart", slug: "donut-chart", category: "charts" },
+  { title: "Sparkline", slug: "sparkline", category: "charts" },
+].filter(({ slug }) => !componentDocs.some((doc) => doc.slug === slug));
+
+const components: { title: string; slug: string; category: string }[] = [
+  ...componentDocs,
+  ...landing,
+];
+const effects = components.filter(({ category }) => category.endsWith("-effects"));
+const charts = components.filter(({ category }) => category === "charts");
+const core = components.length - effects.length - charts.length;
+
+/** The names in the catalogue's planned tables: the first cell of each row. */
+const planned = (read("wiki/Component-Catalogue.md").split(/^## Planned/m)[1] ?? "")
+  .split("\n")
+  .filter((line) => /^\| (?!Effect |-)/.test(line))
+  .map((line) => line.split("|")[1]?.trim() ?? "");
+
+const pageLink = ({ title, slug }: { title: string; slug: string }) =>
+  `[${title}](${site}/docs/components/${slug}/)`;
+
+/** The links to component pages in a text, once each, in alphabetical order. */
+function componentLinks(text: string): string[] {
+  const links = text.match(/\[[^\]]+\]\([^)]*\/docs\/components\/[^)]*\)/g) ?? [];
+  return [...new Set(links)].sort();
+}
+
+/** Where a page's Markdown links and its src and href attributes point. */
+const targets = (text: string) =>
+  [...text.matchAll(/\]\(([^)\s]+)\)|(?:src|href)="([^"]+)"/g)].map(
+    ([, markdown, attribute]) => markdown ?? attribute ?? "",
+  );
+
+/** The file of this repo that a link leads to, and the section it names. Undefined for a link elsewhere. */
+function ownTarget(page: string, target: string): { file: string; section?: string } | undefined {
+  const [path = "", section] = target.split("#");
+  if (path === "") return { file: page, section };
+  if (path === github) return { file: "README.md", section };
+  if (path === `${site}/docs/getting-started/`)
+    return { file: "apps/docs/src/app/docs/getting-started/page.tsx", section };
+  if (path.startsWith(`${github}/wiki/`))
+    return { file: `wiki/${path.slice(`${github}/wiki/`.length)}.md`, section };
+  const file = path.match(`^${github}/(?:blob|tree)/main/(.+)$`)?.[1];
+  if (file) return { file, section };
+  if (/^(?:https?:|mailto:)/.test(path)) return undefined;
+  return { file: `${dirname(page)}/${path}${page.startsWith("wiki/") ? ".md" : ""}`, section };
+}
+
+/** The sections a link can name: Markdown headings, the way GitHub turns them into anchors, and the ids of a docs page. */
+const sections = (text: string) => [
+  ...[...text.matchAll(/^#+ (.+)$/gm)].map(([, title = ""]) =>
+    title
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, "")
+      .replace(/\s/g, "-"),
+  ),
+  ...[...text.matchAll(/\bid="([\w-]+)"/g)].map(([, id = ""]) => id),
+];
+
+describe("the front pages", () => {
+  it.each(["README.md", "wiki/Component-Catalogue.md"])(
+    "%s links every component to its docs page, and nothing else",
+    (page) => {
+      expect(componentLinks(read(page))).toEqual(components.map(pageLink).sort());
+    },
+  );
+
+  it("README.md counts the components of each group", () => {
+    const groups = [...read("README.md").matchAll(/^\| [^|]*\((\d+)\) \|(.*)\|$/gm)];
+    expect(groups.length).toBeGreaterThan(0);
+    for (const [row, count, list] of groups)
+      expect(componentLinks(list ?? "").length, row).toBe(Number(count));
+  });
+
+  it("the catalogue plans only effects that have no docs page yet", () => {
+    expect(planned.length).toBeGreaterThan(0);
+    const released = components.map(({ title }) => title);
+    expect(planned.filter((name) => released.includes(name))).toEqual([]);
+  });
+
+  it.each(["README.md", "packages/ui/README.md", "wiki/Home.md", "wiki/Roadmap.md"])(
+    "%s says how many components there are",
+    (page) => {
+      const totals = [...read(page).matchAll(/(\d+) components\b/g)].map(([, count]) => count);
+      expect(totals).toContain(String(components.length));
+    },
+  );
+
+  it.each(pages)("%s states no other count", (page) => {
+    const text = read(page);
+    const facts: [RegExp, number][] = [
+      [/(\d+) (?:React )?components\b/g, components.length],
+      [/(\d+) core components\b/g, core],
+      [/(\d+) charts\b/g, charts.length],
+      [/(\d+) (?:animated )?effects\b/g, effects.length],
+      [/(\d+) more (?:animated )?effects\b/g, planned.length],
+    ];
+    for (const [claim, count] of facts)
+      for (const [words, number] of text.matchAll(claim)) expect(Number(number), words).toBe(count);
+  });
+
+  it.each(pages)("%s links to files and sections that exist", (page) => {
+    const broken = targets(read(page)).filter((target) => {
+      const own = ownTarget(page, target);
+      // Changesets writes the changelog when a release is prepared.
+      if (!own || own.file === "packages/ui/CHANGELOG.md") return false;
+      if (!existsSync(join(repo, own.file))) return true;
+      return own.section !== undefined && !sections(read(own.file)).includes(own.section);
+    });
+    expect(broken).toEqual([]);
+  });
+
+  it("the package README has absolute links only: npm shows it outside the repo", () => {
+    const relative = targets(read("packages/ui/README.md")).filter((to) => !/^https:/.test(to));
+    expect(relative).toEqual([]);
+  });
+
+  it.each(pages)("%s names npm scripts that exist", (page) => {
+    const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
+    const named = [...read(page).matchAll(/npm run ([\w:]+)/g)].map(([, script = ""]) => script);
+    expect(named.filter((script) => !(script in scripts))).toEqual([]);
+  });
+});
