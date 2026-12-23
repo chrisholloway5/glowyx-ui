@@ -48,14 +48,18 @@ import type {
   PreviewCardContentProps,
   PreviewCardProps,
   PreviewCardTriggerProps,
+  ProgressProps,
+  ProgressValueProps,
   RadioGroupItemProps,
   RadioGroupProps,
   SelectContentProps,
   SelectProps,
   SelectValueProps,
   SeparatorProps,
+  SkeletonProps,
   SliderOwnProps,
   SliderProps,
+  SpinnerOwnProps,
   SwitchProps,
   TableHeadOwnProps,
   TableProps,
@@ -911,6 +915,48 @@ const separatorProps = {
       "The direction the line runs. Horizontal fills the width, and vertical fills the height of its flex row.",
   },
 } satisfies Partial<PropDocs<SeparatorProps>>;
+
+const progressProps = {
+  value: {
+    type: "number | null",
+    description:
+      "How far the task has got. null shows a bar that slides, for a task whose length isn't known.",
+  },
+  min: {
+    type: "number",
+    default: "0",
+    description: "The value at which the bar is empty.",
+  },
+  max: {
+    type: "number",
+    default: "100",
+    description: "The value at which the bar is full.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: "How ProgressValue and the value read by screen readers are formatted.",
+  },
+} satisfies Partial<PropDocs<ProgressProps>>;
+
+const progressValueProps = {
+  children: {
+    type: "(formattedValue, value) => ReactNode",
+    description: "Replaces the formatted value with what the function returns.",
+  },
+} satisfies Partial<PropDocs<ProgressValueProps>>;
+
+const spinnerProps: PropDocs<SpinnerOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Loading"',
+    description: 'Text a screen reader reads for the spinner. Default "Loading".',
+  },
+};
+
+const skeletonProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<SkeletonProps>>;
 
 const alertProps: PropDocs<AlertOwnProps> = {
   variant: {
@@ -1889,6 +1935,61 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "It has role separator and its orientation. When it only decorates, aria-hidden takes it out of what screen readers read.",
+  },
+  {
+    slug: "skeleton",
+    title: "Skeleton",
+    description: "A placeholder in the shape of content that is still loading.",
+    category: "data-display",
+    registryName: "skeleton",
+    imports: ["Skeleton"],
+    usage: 'export function LoadingName() {\n  return <Skeleton className="h-4 w-32" />;\n}',
+    examples: ["skeleton-basic"],
+    props: [{ component: "Skeleton", rows: skeletonProps, inherits: renderNote("div") }],
+    accessibility:
+      "Skeletons are hidden from screen readers. Mark the region that is loading with aria-busy, and say in text what is loading if it takes long.",
+    motion: "It pulses; with reduced motion it holds still.",
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    description: "A bar that shows how far a task has got, or that it is under way.",
+    category: "data-display",
+    registryName: "progress",
+    imports: ["Progress", "ProgressLabel", "ProgressValue"],
+    usage:
+      "export function Upload() {\n  return (\n    <Progress value={60}>\n      <ProgressLabel>Uploading report</ProgressLabel>\n      <ProgressValue />\n    </Progress>\n  );\n}",
+    examples: ["progress-basic", "progress-indeterminate"],
+    props: [
+      {
+        component: "Progress",
+        rows: progressProps,
+        inherits: everyPropOf("progress", "Base UI Progress"),
+      },
+      {
+        component: "ProgressValue",
+        rows: progressValueProps,
+        inherits: everyPropOf("progress", "Base UI Progress"),
+      },
+    ],
+    accessibility:
+      'Name every bar with a ProgressLabel, or with aria-label on Progress. Screen readers read the value as a percentage, and a bar with no value as "indeterminate progress".',
+    motion:
+      "The bar moves to a new value over 150 ms. A bar with no value slides back and forth; with reduced motion it holds still at half strength across the track.",
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    description: "A spinning mark that says something is loading.",
+    category: "data-display",
+    registryName: "spinner",
+    imports: ["Spinner"],
+    usage: "export function Loading() {\n  return <Spinner />;\n}",
+    examples: ["spinner-basic"],
+    props: [{ component: "Spinner", rows: spinnerProps, inherits: renderNote("span") }],
+    accessibility:
+      'It has role status and is named "Loading" (set label to rename it). Next to text that already says so, pass aria-hidden.',
+    motion: "It spins; with reduced motion it holds still.",
   },
   {
     slug: "alert",

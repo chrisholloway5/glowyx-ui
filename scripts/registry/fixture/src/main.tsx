@@ -91,6 +91,7 @@ import {
   PopoverTrigger,
 } from "@/ui/popover";
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/ui/preview-card";
+import { Progress, ProgressLabel, ProgressValue } from "@/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
 import { ScrollArea } from "@/ui/scroll-area";
 import {
@@ -102,7 +103,9 @@ import {
   SelectValue,
 } from "@/ui/select";
 import { Separator } from "@/ui/separator";
+import { Skeleton } from "@/ui/skeleton";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
+import { Spinner } from "@/ui/spinner";
 import { Switch } from "@/ui/switch";
 import {
   Table,
@@ -215,6 +218,13 @@ function App() {
           <Badge variant="success">Paid</Badge>
           <Kbd>Ctrl</Kbd>
           <Separator />
+          <Progress value={60}>
+            <ProgressLabel>Uploading</ProgressLabel>
+            <ProgressValue />
+          </Progress>
+          <Progress value={null} aria-label="Preparing" />
+          <Spinner />
+          <Skeleton className="h-4 w-32" />
           <Table>
             <TableCaption>Orders</TableCaption>
             <TableHeader>

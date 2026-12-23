@@ -42,6 +42,8 @@ import NumberFieldCurrency from "./number-field-currency";
 import PaginationBasic from "./pagination-basic";
 import PopoverBasic from "./popover-basic";
 import PreviewCardBasic from "./preview-card-basic";
+import ProgressBasic from "./progress-basic";
+import ProgressIndeterminate from "./progress-indeterminate";
 import RadioGroupBasic from "./radio-group-basic";
 import RadioGroupDescription from "./radio-group-description";
 import ScrollAreaBasic from "./scroll-area-basic";
@@ -49,8 +51,10 @@ import ScrollAreaHorizontal from "./scroll-area-horizontal";
 import SelectBasic from "./select-basic";
 import SelectGroups from "./select-groups";
 import SeparatorBasic from "./separator-basic";
+import SkeletonBasic from "./skeleton-basic";
 import SliderBasic from "./slider-basic";
 import SliderRange from "./slider-range";
+import SpinnerBasic from "./spinner-basic";
 import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
 import TableBasic from "./table-basic";
@@ -115,6 +119,8 @@ export const examples: Record<string, ComponentType> = {
   "pagination-basic": PaginationBasic,
   "popover-basic": PopoverBasic,
   "preview-card-basic": PreviewCardBasic,
+  "progress-basic": ProgressBasic,
+  "progress-indeterminate": ProgressIndeterminate,
   "radio-group-basic": RadioGroupBasic,
   "radio-group-description": RadioGroupDescription,
   "scroll-area-basic": ScrollAreaBasic,
@@ -122,8 +128,10 @@ export const examples: Record<string, ComponentType> = {
   "select-basic": SelectBasic,
   "select-groups": SelectGroups,
   "separator-basic": SeparatorBasic,
+  "skeleton-basic": SkeletonBasic,
   "slider-basic": SliderBasic,
   "slider-range": SliderRange,
+  "spinner-basic": SpinnerBasic,
   "switch-basic": SwitchBasic,
   "switch-description": SwitchDescription,
   "table-basic": TableBasic,
