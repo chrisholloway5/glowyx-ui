@@ -17,6 +17,7 @@ import {
   linePath,
   type NumericKey,
   readValue,
+  round,
   seriesColor,
   tickFormat,
   valueFormat,
@@ -69,8 +70,6 @@ type ErasedProps = Omit<LineChartOwnProps<object>, "data" | "index" | "series"> 
   };
 
 const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
-/** Percentages to three decimals, so the markup stays short. */
-const round = (n: number) => Math.round(n * 1000) / 1000;
 
 function LineMarks({
   view,

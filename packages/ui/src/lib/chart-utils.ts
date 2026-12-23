@@ -125,20 +125,22 @@ export function smoothSegments(points: readonly Point[]): CubicSegment[] {
   });
 }
 
-/** Numbers in a path, to three decimals and with no trailing zeros. */
-const num = (n: number) => String(Math.round(n * 1000) / 1000);
+/** A percentage or a length to three decimals, so the markup stays short. */
+export function round(n: number): number {
+  return Math.round(n * 1000) / 1000;
+}
 
 /** One run as an SVG path: "M…L…" for linear, "M…C…" for smooth. */
 export function linePath(points: readonly Point[], curve: "smooth" | "linear"): string {
   const first = points[0];
   if (!first) return "";
-  let path = `M${num(first.x)} ${num(first.y)}`;
+  let path = `M${round(first.x)} ${round(first.y)}`;
   if (curve === "smooth") {
     for (const { c1, c2, to } of smoothSegments(points)) {
-      path += `C${num(c1.x)} ${num(c1.y)} ${num(c2.x)} ${num(c2.y)} ${num(to.x)} ${num(to.y)}`;
+      path += `C${round(c1.x)} ${round(c1.y)} ${round(c2.x)} ${round(c2.y)} ${round(to.x)} ${round(to.y)}`;
     }
   } else {
-    for (const point of points.slice(1)) path += `L${num(point.x)} ${num(point.y)}`;
+    for (const point of points.slice(1)) path += `L${round(point.x)} ${round(point.y)}`;
   }
   return path;
 }
@@ -152,7 +154,7 @@ export function areaPath(
   const first = points[0];
   const last = points[points.length - 1];
   if (!first || !last) return "";
-  return `${linePath(points, curve)}L${num(last.x)} ${num(baseline)}L${num(first.x)} ${num(baseline)}Z`;
+  return `${linePath(points, curve)}L${round(last.x)} ${round(baseline)}L${round(first.x)} ${round(baseline)}Z`;
 }
 
 /** Each value's arc on a ring: its dash length and its offset from 12 o'clock, with `gap` after each arc; one value is a full ring. */

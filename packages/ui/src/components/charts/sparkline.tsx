@@ -7,6 +7,7 @@ import {
   chartColors,
   linePath,
   readValue,
+  round,
   valueRuns,
   xPercent,
   yPercent,
@@ -24,9 +25,6 @@ export interface SparklineOwnProps {
 }
 
 export type SparklineProps = SparklineOwnProps & Omit<PartProps<"span">, "children">;
-
-/** Percentages to three decimals, so the markup stays short. */
-const round = (n: number) => Math.round(n * 1000) / 1000;
 
 /** The shape of a trend, small enough to sit beside a number. It runs from the lowest value to the highest, not from zero. */
 export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkline(

@@ -18,6 +18,7 @@ import {
   type NumericKey,
   readValue,
   ringDashes,
+  round,
   shares,
   valueFormat,
 } from "../../lib/chart-utils.js";
@@ -117,8 +118,6 @@ function ringColors(
 }
 
 const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
-/** Dash lengths to three decimals, so the markup stays short. */
-const round = (n: number) => Math.round(n * 1000) / 1000;
 
 /**
  * A name in the legend. A table column never gets narrower than its longest word, so below the

@@ -17,6 +17,7 @@ import {
   type ChartSeries,
   type NumericKey,
   readValue,
+  round,
   seriesColor,
   tickFormat,
   valueFormat,
@@ -81,8 +82,6 @@ const xLabelClasses = [
   "[&_[data-slot=bar-chart-x-label][data-hidden]]:max-w-0",
 ];
 
-/** Percentages to three decimals, so the markup stays short. */
-const round = (n: number) => Math.round(n * 1000) / 1000;
 const percent = (n: number) => `${round(n)}%`;
 
 /** Forced colours take barFills' colours and stripes away, so there the palette tells the series apart: solid, hollow, striped. */
