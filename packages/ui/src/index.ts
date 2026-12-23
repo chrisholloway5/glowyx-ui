@@ -40,6 +40,16 @@ export {
   AlertDialogTrigger,
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
+export {
+  Avatar,
+  AvatarFallback,
+  type AvatarFallbackProps,
+  AvatarGroup,
+  type AvatarGroupProps,
+  AvatarImage,
+  type AvatarImageProps,
+  type AvatarProps,
+} from "./components/ui/avatar.js";
 export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
 export {
   Breadcrumbs,
