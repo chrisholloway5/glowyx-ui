@@ -17,7 +17,8 @@ const inputClasses = [
   // The text is the frame's. The width is there for narrow rows: without it, the input asks for the
   // browser's 20 characters.
   "h-full min-h-6 w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
-  "outline-none disabled:cursor-not-allowed",
+  // A number that is cut off would read as another number.
+  "text-ellipsis outline-none disabled:cursor-not-allowed",
 ];
 
 // Button's ghost look: the hover fill and the full-strength focus ring. A square 3px clear of the

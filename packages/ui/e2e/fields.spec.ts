@@ -85,6 +85,14 @@ test("className reaches the frame of Number Field and the number in it", async (
   }
 });
 
+test("a number that doesn't fit ends in an ellipsis, not in the middle", async ({ page }) => {
+  await open(page);
+  await expect(page.getByTestId("number-field").getByRole("textbox")).toHaveCSS(
+    "text-overflow",
+    "ellipsis",
+  );
+});
+
 test("a read-only field has the muted background, and no step buttons to press", async ({
   page,
 }) => {
