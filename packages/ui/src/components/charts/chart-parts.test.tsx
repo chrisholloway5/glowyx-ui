@@ -436,9 +436,12 @@ describe("CartesianChart", () => {
       [-20, 40],
       [10, 20],
     ];
-    render(<Harness rows={["Mon", "Tue"]} values={values} />);
+    const { rerender } = render(<Harness rows={["Mon", "Tue"]} values={values} />);
     for (const name of ["plot", "x-axis"])
       expect(part(name)?.style.getPropertyValue("--chart-gutter")).toBe("calc(5ch + 0.5rem)");
+    // From $0 to $3000 the longest is the last, at five.
+    rerender(<Harness />);
+    expect(part("plot")?.style.getPropertyValue("--chart-gutter")).toBe("calc(6ch + 0.5rem)");
   });
 
   it("keeps the server's labels without ResizeObserver", () => {
@@ -540,6 +543,14 @@ describe("CartesianChart", () => {
       commits.length = 0;
       rerender(page({ ...eleven, rows: [...eleven.rows] }));
       expect(commits[0]).toEqual({ measured: true, labels: all });
+
+      // Other labels start from the server's every second one, even when there are as many.
+      const longer = eleven.rows.map((row) => `${row}, a longer name`);
+      const everySecond = longer.filter((_, i) => i % 2 === 0);
+      commits.length = 0;
+      rerender(page({ ...eleven, rows: longer }));
+      expect(commits[0]).toEqual({ measured: false, labels: everySecond });
+      fire();
 
       commits.length = 0;
       rerender(page(thirty));
