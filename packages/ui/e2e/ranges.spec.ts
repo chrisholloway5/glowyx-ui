@@ -121,6 +121,35 @@ test("tracks, fills and thumbs keep their colours on paper", async ({ page }) =>
   }
 });
 
+test("in a right-to-left page with DirectionProvider, the pointer, the arrow keys and the thumb agree", async ({
+  page,
+}) => {
+  await open(page, { dir: "rtl" });
+  const slider = page.getByRole("slider", { name: "Directed" });
+  const thumb = part(page, "directed", "slider-thumb");
+  const control = part(page, "directed", "slider-control");
+  const box = await control.boundingBox();
+  if (!box) throw new Error("The slider isn't drawn");
+  const press = (share: number) =>
+    control.click({ position: { x: box.width * share, y: box.height / 2 } });
+
+  await press(0.1);
+  expect(Number(await slider.inputValue())).toBeGreaterThan(85);
+  expect(Math.abs((await middle(thumb)) - (box.x + box.width * 0.1))).toBeLessThanOrEqual(3);
+  // The fill runs from the right edge to the thumb.
+  const range = await part(page, "directed", "slider-range").boundingBox();
+  expect(Math.abs((range?.x ?? 0) - (await middle(thumb)))).toBeLessThanOrEqual(1);
+
+  await press(0.5);
+  const value = Number(await slider.inputValue());
+  const before = await middle(thumb);
+  for (let i = 0; i < 5; i++) await slider.press("ArrowLeft");
+  await expect(slider).toHaveValue(String(value + 5));
+  expect(await middle(thumb)).toBeLessThan(before - 5);
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue(String(value + 4));
+});
+
 for (const forcedColors of ["none", "active"] as const) {
   test.describe(`without motion, forced colours ${forcedColors}`, () => {
     test.use({ forcedColors, reducedMotion: "reduce" });

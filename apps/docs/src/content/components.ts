@@ -2220,7 +2220,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Home or End", action: "Jumps to the minimum or maximum." },
     ],
     accessibility:
-      "Name it with SliderLabel. Without a visible label, aria-label or aria-labelledby on Slider names its one thumb. A range needs a name for each thumb: pass thumbLabels, and SliderLabel, aria-label or aria-labelledby names the group.",
+      "Name it with SliderLabel. Without a visible label, aria-label or aria-labelledby on Slider names its one thumb. A range needs a name for each thumb: pass thumbLabels, and SliderLabel, aria-label or aria-labelledby names the group. A right-to-left page needs DirectionProvider around it as well as dir: without it the pointer and the arrow keys run the wrong way. Getting started shows how.",
     motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
   },
   {

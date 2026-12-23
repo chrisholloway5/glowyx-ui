@@ -1,4 +1,5 @@
 // Slider and Progress in each state that ranges.spec.ts looks at.
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
   Field,
   FieldError,
@@ -43,6 +44,9 @@ function App() {
         <Slider name="tip" defaultValue={10} aria-label="Tip" />
         <button type="submit">Save</button>
       </form>
+      <DirectionProvider direction={document.documentElement.dir === "rtl" ? "rtl" : "ltr"}>
+        <Slider data-testid="directed" defaultValue={50} aria-label="Directed" />
+      </DirectionProvider>
       <Progress data-testid="progress-low" value={20} aria-label="Low progress" />
       <Progress data-testid="progress-high" value={80} aria-label="High progress" />
       <Progress data-testid="progress-full" value={100} aria-label="Full progress" />
