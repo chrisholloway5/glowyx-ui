@@ -21,3 +21,22 @@ it("lists each item's files in the index at the paths the item serves them at", 
     expect(files.map((file) => file.path)).toEqual(served.files.map((file) => file.path));
   }
 });
+
+it("lets no item import another component's file, which a project may have of its own", () => {
+  const { items } = read("registry") as { items: RegistryItem[] };
+  // shadcn asks before it replaces a file. Whoever keeps their own dialog.tsx must still be able
+  // to add Drawer, so what components share comes from lib/ or hooks/, or from a file whose name
+  // shadcn doesn't use.
+  const ours = new Set(["chart-parts", "menu"]);
+  const imported = items.flatMap(({ name }) =>
+    (read(name) as RegistryItem).files.flatMap(({ content }) =>
+      Array.from(
+        content.matchAll(/from "@\/registry\/glowyx\/ui\/([\w-]+)"/g),
+        ([, file = ""]) => file,
+      )
+        .filter((file) => file !== name && !ours.has(file))
+        .map((file) => `${name} imports ${file}`),
+    ),
+  );
+  expect(imported).toEqual([]);
+});

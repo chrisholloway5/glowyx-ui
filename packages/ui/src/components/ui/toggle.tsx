@@ -2,15 +2,11 @@
 
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { cva } from "class-variance-authority";
-import { createContext, forwardRef, useContext } from "react";
+import { forwardRef, useContext } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { type ToggleOwnProps, ToggleStyleContext } from "../../lib/toggle-style.js";
 
-export interface ToggleOwnProps {
-  /** `"default"` has no border until pressed; `"outline"` has an input-coloured border. Default `"default"`. */
-  variant?: "default" | "outline";
-  /** Height: sm 32px, md 40px, lg 44px. An icon-only toggle is square. Default `"md"`. */
-  size?: "sm" | "md" | "lg";
-}
+export type { ToggleOwnProps };
 
 export type ToggleProps = BaseToggle.Props & ToggleOwnProps;
 
@@ -40,9 +36,6 @@ export const toggleVariants = cva(
     defaultVariants: { variant: "default", size: "md" },
   },
 );
-
-/** Lets a ToggleGroup set the variant and size of the toggles inside it. */
-export const ToggleStyleContext = createContext<ToggleOwnProps>({});
 
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { variant, size, className, ...props },

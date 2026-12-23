@@ -85,15 +85,15 @@ try {
 
   // 5. Files land on the user's aliases and bring the tokens they need.
   expectFile(app, "src/ui/dialog.tsx", (text) => {
-    if (!text.includes('from "@/ui/button"')) return 'does not import "@/ui/button"';
+    if (!text.includes('from "@/lib/dialog-frame"')) return 'does not import "@/lib/dialog-frame"';
     if (text.includes("@/registry/")) return "still imports from @/registry/";
     return undefined;
   });
   expectFile(app, "src/ui/alert-dialog.tsx", (text) =>
-    text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
+    text.includes('from "@/lib/dialog-frame"') ? undefined : 'does not import "@/lib/dialog-frame"',
   );
   expectFile(app, "src/ui/drawer.tsx", (text) =>
-    text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
+    text.includes('from "@/lib/dialog-frame"') ? undefined : 'does not import "@/lib/dialog-frame"',
   );
   expectFile(app, "src/ui/popover.tsx", (text) =>
     text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
@@ -111,24 +111,31 @@ try {
     text.includes('from "@/ui/menu"') ? undefined : 'does not import "@/ui/menu"',
   );
   expectFile(app, "src/ui/field.tsx", (text) =>
-    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+    text.includes('from "@/lib/label-classes"')
+      ? undefined
+      : 'does not import "@/lib/label-classes"',
   );
   expectFile(app, "src/ui/slider.tsx", (text) =>
-    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+    text.includes('from "@/lib/label-classes"')
+      ? undefined
+      : 'does not import "@/lib/label-classes"',
   );
   expectFile(app, "src/ui/progress.tsx", (text) =>
-    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+    text.includes('from "@/lib/label-classes"')
+      ? undefined
+      : 'does not import "@/lib/label-classes"',
   );
   expectFile(app, "src/ui/select.tsx", (text) => {
     if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
-    if (!text.includes('from "@/ui/label"')) return 'does not import "@/ui/label"';
+    if (!text.includes('from "@/lib/label-classes"'))
+      return 'does not import "@/lib/label-classes"';
     return undefined;
   });
   expectFile(app, "src/ui/combobox.tsx", (text) =>
     text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
   );
   expectFile(app, "src/ui/toggle-group.tsx", (text) =>
-    text.includes('from "@/ui/toggle"') ? undefined : 'does not import "@/ui/toggle"',
+    text.includes('from "@/lib/toggle-style"') ? undefined : 'does not import "@/lib/toggle-style"',
   );
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
@@ -144,7 +151,9 @@ try {
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/ui/pagination.tsx", (text) =>
-    text.includes('from "@/ui/button"') ? undefined : 'does not import "@/ui/button"',
+    text.includes('from "@/lib/button-variants"')
+      ? undefined
+      : 'does not import "@/lib/button-variants"',
   );
   // Pagination doesn't import its range helper: the item ships it beside the component.
   expectFile(app, "src/lib/pagination-range.ts", (text) =>
@@ -181,7 +190,7 @@ try {
       : 'does not import "@/lib/status-styles"',
   );
   expectFile(app, "src/ui/toast.tsx", (text) => {
-    for (const path of ["@/lib/status-styles", "@/ui/button"]) {
+    for (const path of ["@/lib/status-styles", "@/lib/button-variants"]) {
       if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
     }
     return undefined;

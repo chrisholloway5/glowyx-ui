@@ -5,9 +5,9 @@ import { cn } from "cn";
 import { XIcon } from "lucide-react";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { dialogClasses, keepOpenOnToastPress } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
-import { dialogClasses, keepOpenOnToastPress } from "./dialog.js";
 
 /** The edge a drawer slides in from. */
 export type DrawerSide = "top" | "right" | "bottom" | "left";

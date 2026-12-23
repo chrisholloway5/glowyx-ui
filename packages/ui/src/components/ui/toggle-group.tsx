@@ -3,7 +3,7 @@
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { forwardRef, useMemo } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { type ToggleOwnProps, ToggleStyleContext } from "./toggle.js";
+import { type ToggleOwnProps, ToggleStyleContext } from "../../lib/toggle-style.js";
 
 export type ToggleGroupProps = BaseToggleGroup.Props & ToggleOwnProps;
 

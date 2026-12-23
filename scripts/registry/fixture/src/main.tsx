@@ -1,6 +1,7 @@
 // Imports every installed item so the production build compiles all of them.
 import { forwardRef, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { useFormReset } from "@/hooks/use-form-reset";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
@@ -142,8 +143,10 @@ function App() {
   const reduced = useReducedMotion();
   const visible = usePageVisible();
   const inView = useInView({ current: null });
+  const { key, ref } = useFormReset<HTMLDivElement>();
   return (
     <main className="relative isolate p-8">
+      <div key={key} ref={ref} />
       <Aurora />
       <Card>
         <CardHeader>

@@ -2,8 +2,8 @@
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { Children, forwardRef } from "react";
+import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { labelClasses } from "./label.js";
 
 export interface SliderOwnProps {
   /** An accessible name for each thumb, in order. Needed for range sliders, and when there is no SliderLabel. */

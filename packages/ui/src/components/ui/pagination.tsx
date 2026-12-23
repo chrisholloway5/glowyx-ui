@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from "lucide-react";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { buttonVariants } from "./button.js";
+import { buttonVariants } from "../../lib/button-variants.js";
 
 export interface PaginationOwnProps {
   /** Accessible name of the navigation landmark. Default "Pagination". */

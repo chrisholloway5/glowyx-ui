@@ -2,8 +2,8 @@
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Children, forwardRef } from "react";
+import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { labelClasses } from "./label.js";
 
 // The direction property is 1, or -1 in a right-to-left page, so the bar runs from the inline start to the inline end.
 const keyframes =

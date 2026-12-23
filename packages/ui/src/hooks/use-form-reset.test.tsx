@@ -1,6 +1,6 @@
 import { Switch } from "@base-ui/react/switch";
 import { act, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { type ComponentPropsWithoutRef, createRef, forwardRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vitest";

@@ -4,8 +4,8 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import { cn } from "cn";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { dialogClasses } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { dialogClasses } from "./dialog.js";
 
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
 export const AlertDialog = BaseAlertDialog.Root;

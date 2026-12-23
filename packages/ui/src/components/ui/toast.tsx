@@ -4,10 +4,10 @@ import { Toast as BaseToast, type ToastManagerAddOptions } from "@base-ui/react/
 import { cn } from "cn";
 import { LoaderCircleIcon, XIcon } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
+import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
-import { buttonVariants } from "./button.js";
 
 /** Where the toasts stack. */
 export type ToastPosition =

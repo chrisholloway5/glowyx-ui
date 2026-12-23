@@ -19,10 +19,6 @@
         {
           "path": "packages/ui/src/components/ui/button.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "packages/ui/src/lib/button-variants.ts",
-          "type": "registry:lib"
         }
       ]
     },
@@ -674,6 +670,54 @@
       "files": [
         {
           "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:lib",
+      "title": "Button variants",
+      "description": "The classes of a button, for any element that should look like one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/button-variants.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "label-classes",
+      "type": "registry:lib",
+      "title": "Label classes",
+      "description": "The look that Label and the label parts of other controls share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/label-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dialog-frame",
+      "type": "registry:lib",
+      "title": "Dialog frame",
+      "description": "The frame that Dialog, Alert Dialog and Drawer share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dialog-frame.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toggle-style",
+      "type": "registry:lib",
+      "title": "Toggle style",
+      "description": "How a toggle group passes its variant and size to its toggles.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/toggle-style.ts",
           "type": "registry:lib"
         }
       ]

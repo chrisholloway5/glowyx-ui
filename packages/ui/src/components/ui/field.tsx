@@ -4,8 +4,8 @@ import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import { createContext, forwardRef, useContext } from "react";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
+import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { labelClasses } from "./label.js";
 
 export type FieldProps = BaseField.Root.Props;
 
