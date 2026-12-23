@@ -1,7 +1,9 @@
 "use client";
 
+import { cn } from "cn";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 
 /** Props of every Card part: a `div`'s props plus Base UI's `render` prop. */
 export type CardPartProps = PartProps<"div">;
@@ -10,7 +12,10 @@ export const Card = forwardRef<HTMLElement, CardPartProps>(function Card(props, 
   return usePart(
     "div",
     "card",
-    "flex flex-col gap-5 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-foreground/6 shadow-xs",
+    cn(
+      holdHiddenInputs,
+      "flex flex-col gap-5 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-foreground/6 shadow-xs",
+    ),
     props,
     ref,
   );

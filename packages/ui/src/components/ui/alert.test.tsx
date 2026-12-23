@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { statusChip, statusClasses } from "../../lib/status-styles.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 
@@ -72,7 +73,7 @@ describe("Alert", () => {
     );
     const alert = screen.getByTestId("alert");
     expect(ref.current).toBe(alert);
-    expect(alert.className).toContain("p-8");
+    expect(alert).toHaveClass(holdHiddenInputs, "p-8");
     expect(alert.className).not.toMatch(/(^|\s)p-4(\s|$)/);
   });
 

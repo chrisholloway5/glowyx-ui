@@ -2,6 +2,7 @@
 
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { forwardRef } from "react";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type CollapsibleProps = BaseCollapsible.Root.Props;
@@ -48,6 +49,7 @@ export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentP
         data-slot="collapsible-content"
         className={mergeClassName(
           [
+            holdHiddenInputs,
             "h-(--collapsible-panel-height) overflow-hidden text-sm wrap-break-word transition-[height] duration-150 ease-out",
             "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
           ],

@@ -3,6 +3,7 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { ChevronDownIcon } from "lucide-react";
 import { forwardRef, type HTMLAttributes } from "react";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type AccordionProps = BaseAccordion.Root.Props;
@@ -98,6 +99,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         data-slot="accordion-content"
         className={mergeClassName(
           [
+            holdHiddenInputs,
             "h-(--accordion-panel-height) overflow-hidden text-sm transition-[height] duration-150 ease-out",
             "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
           ],

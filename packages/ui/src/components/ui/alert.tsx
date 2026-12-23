@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { type Status, statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
 
 export interface AlertOwnProps {
@@ -39,7 +40,10 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   return usePart(
     "div",
     "alert",
-    "flex items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
+    cn(
+      holdHiddenInputs,
+      "flex items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
+    ),
     { ...props, children: body },
     ref as ForwardedRef<HTMLElement>,
     { "data-variant": variant, role: "alert" },

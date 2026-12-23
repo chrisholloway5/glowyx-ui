@@ -31,6 +31,7 @@ import {
   Button,
   buttonVariants,
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -155,8 +156,8 @@ function GrowingPanel() {
 }
 
 // Named, because a control's hidden input is absolute only when it has a name, and the
-// scrolling-shell check looks for those. Name a control only inside a part of ours: on its own,
-// nothing would hold that input.
+// scrolling-shell check looks for those. Name a control only inside a part that holds its input,
+// such as a Field, a Card or an open panel: on its own, nothing would.
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Field invalid name={label.toLowerCase()}>
@@ -268,6 +269,51 @@ function DisabledControls() {
       />
       {/* Enabled, at its minimum: only the minus button is disabled. */}
       <NumberField data-testid="number-field-at-min" aria-label="Rooms" defaultValue={1} min={1} />
+    </div>
+  );
+}
+
+/** A named control straight inside each part that isn't a form part, for the scrolling-shell check. */
+function NamedControls() {
+  return (
+    <div style={{ width: 300 }}>
+      <Card>
+        <CardContent>
+          {/* A multiple Select has no name on its absolute input: only the style tells. */}
+          <Select multiple name="card">
+            <SelectTrigger aria-label="In a card">
+              <SelectValue placeholder="Pick some" />
+            </SelectTrigger>
+          </Select>
+        </CardContent>
+      </Card>
+      <Alert>
+        <AlertDescription>
+          <Switch name="alert" aria-label="In an alert" />
+        </AlertDescription>
+      </Alert>
+      <Tabs defaultValue="open">
+        <TabsList aria-label="Panels">
+          <TabsTrigger value="open">Open</TabsTrigger>
+        </TabsList>
+        <TabsContent value="open">
+          <Switch name="tabs" aria-label="In a tab panel" />
+        </TabsContent>
+      </Tabs>
+      <Accordion defaultValue={["open"]}>
+        <AccordionItem value="open">
+          <AccordionTrigger>Open</AccordionTrigger>
+          <AccordionContent>
+            <Switch name="accordion" aria-label="In an accordion panel" />
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger>Open</CollapsibleTrigger>
+        <CollapsibleContent>
+          <Switch name="collapsible" aria-label="In a collapsible" />
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }
@@ -551,6 +597,7 @@ function App() {
       </Label>
       <InvalidControls />
       <DisabledControls />
+      <NamedControls />
       {/* No name, so there is no input to hold, and these parts need no position. */}
       <Field data-testid="field-unnamed">
         <FieldLabel>
