@@ -40,6 +40,7 @@ export {
   AlertDialogTrigger,
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
+export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
 export {
   Breadcrumbs,
   BreadcrumbsEllipsis,
@@ -159,6 +160,7 @@ export {
   type FieldsetProps,
 } from "./components/ui/field.js";
 export { Input, type InputProps } from "./components/ui/input.js";
+export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {
   Menu,
@@ -264,6 +266,7 @@ export {
   SelectValue,
   type SelectValueProps,
 } from "./components/ui/select.js";
+export { Separator, type SeparatorProps } from "./components/ui/separator.js";
 export {
   Slider,
   SliderLabel,
