@@ -107,6 +107,16 @@ describe("BarChart", () => {
     expect(slider()).toHaveAccessibleDescription("New customers fell in March");
   });
 
+  it("is named by aria-labelledby when the caller gives one", () => {
+    render(
+      <>
+        <h2 id="t">Who came back</h2>
+        <Customers aria-labelledby="t" />
+      </>,
+    );
+    expect(screen.getByRole("figure", { name: "Who came back" })).toBeInTheDocument();
+  });
+
   it("steps category by category, reading every series", () => {
     render(<Customers />);
     expect(slider()).toHaveAttribute("max", "5");
@@ -351,6 +361,31 @@ describe("BarChart", () => {
     }
   });
 
+  it("shows each series' own fill and colour in the legend and the tooltip", () => {
+    const { rerender } = render(<Customers />);
+    const expectSwatches = (slot: string) => {
+      const swatches = document.querySelectorAll(`[data-slot=${slot}] span[aria-hidden]`);
+      expect(swatches, slot).toHaveLength(2);
+      for (const [i, swatch] of swatches.entries()) {
+        expect(swatch).toHaveClass(barFills[i] as string);
+        expect(colour(swatch)).toBe(chartColors[i]);
+      }
+    };
+    act(() => slider().focus());
+    expectSwatches("bar-chart-legend");
+    expectSwatches("bar-chart-tooltip");
+    rerender(<Customers orientation="horizontal" />);
+    expectSwatches("bar-chart-legend");
+  });
+
+  it("heads the table's first column with the index field, or indexLabel", () => {
+    const { rerender } = render(<Customers />);
+    const header = () => screen.getAllByRole("columnheader")[0];
+    expect(header()).toHaveTextContent(/^month$/);
+    rerender(<Customers indexLabel="Month of 2026" />);
+    expect(header()).toHaveTextContent(/^Month of 2026$/);
+  });
+
   it("lists every row's label and value as text, with no cursor or tooltip, when horizontal", () => {
     render(<Views />);
     const list = screen.getByRole("list");
@@ -571,6 +606,18 @@ describe("BarChart", () => {
     expect(ref.current).toHaveClass("gap-6", ...shared);
     expect(ref.current).not.toHaveClass("h-64");
     expect(ref.current).not.toHaveClass("gap-3");
+  });
+
+  it("renders as another element through the render prop", () => {
+    const { rerender } = render(<Customers render={<section id="customers" />} />);
+    for (const orientation of ["vertical", "horizontal"] as const) {
+      rerender(<Customers orientation={orientation} render={<section id="customers" />} />);
+      const [chart] = all("bar-chart");
+      expect(chart?.tagName).toBe("SECTION");
+      expect(chart).toHaveAttribute("id", "customers");
+      expect(chart).toBe(screen.getByRole("region", { name: "Customers" }));
+      expect(all("bar-chart-bar", chart)).toHaveLength(11);
+    }
   });
 
   it("takes a caller's style beside its own", () => {
