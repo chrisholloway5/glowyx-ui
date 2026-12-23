@@ -284,6 +284,7 @@ describe("positions", () => {
 describe("number formats", () => {
   const currency = { style: "currency", currency: "USD" } as const;
   const percent = { style: "percent" } as const;
+  const celsius = { style: "unit", unit: "celsius" } as const;
 
   it("formats compact ticks in the given locale", () => {
     expect(tickFormat(2_500, "en-US", currency).format(12_500)).toBe("$12.5K");
@@ -292,6 +293,11 @@ describe("number formats", () => {
     const german = tickFormat(2_500, "de-DE", currency).resolvedOptions();
     expect(german.locale).toBe("de-DE");
     expect(german.notation).toBe("compact");
+  });
+
+  it("writes a unit in the notation its format asks for", () => {
+    const short = { ...celsius, notation: "compact" } as const;
+    expect(tickFormat(500, "en-US", short).format(1_500)).toBe("1.5K°C");
   });
 
   it("writes ticks by axisFormat alone when it is given", () => {
@@ -325,7 +331,10 @@ describe("number formats", () => {
     ["quarters of a thousand", 1_000, undefined, ["0", "250", "500", "750", "1K"]],
     ["millions", 9_800_000, undefined, ["0", "2.5M", "5M", "7.5M", "10M"]],
     ["percentages", 0.9, percent, ["0%", "25%", "50%", "75%", "100%"]],
-    ["thousands of percent", 95, percent, ["0%", "2.5K%", "5K%", "7.5K%", "10K%"]],
+    // Compact is for plain numbers and money: a unit is written out.
+    ["thousands of percent", 95, percent, ["0%", "2,500%", "5,000%", "7,500%", "10,000%"]],
+    ["degrees", 1_400, celsius, ["0°C", "500°C", "1,000°C", "1,500°C"]],
+    ["half degrees", 2, celsius, ["0°C", "0.5°C", "1°C", "1.5°C", "2°C"]],
   ] as const)("writes ticks for %s", (_, max, format, texts) => {
     expect(printed(max, format)).toEqual(texts);
   });
@@ -342,7 +351,13 @@ describe("number formats", () => {
       const ticks = niceTicks(min, max);
       const step = (ticks[1] as number) - (ticks[0] as number);
       const context = `${min} to ${max}`;
-      for (const format of [undefined, currency, percent, { maximumSignificantDigits: 1 }]) {
+      for (const format of [
+        undefined,
+        currency,
+        percent,
+        celsius,
+        { maximumSignificantDigits: 1 },
+      ]) {
         const texts = printed(max, format, min);
         expect(new Set(texts).size, `${context}: ${texts}`).toBe(ticks.length);
         texts.forEach((text, i) => {

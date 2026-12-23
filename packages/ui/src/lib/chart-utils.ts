@@ -249,9 +249,10 @@ function stepDigits(step: number): number {
 }
 
 /**
- * The format of an axis whose ticks are `step` apart: axisFormat as given, or else `format` in compact
- * notation, with the digits that `step` takes, so every tick is exact and no two read alike. One digit
- * shows only where it is needed ("$1K", "$1.5K"). From two, every tick has them all ("$0.25", "$0.50").
+ * The format of an axis whose ticks are `step` apart: axisFormat as given, or else `format` with the
+ * digits that `step` takes, so every tick is exact and no two read alike. Plain numbers and money are
+ * compact; a unit or a percentage is written out ("1,500°C", not "1.5K°C"). One digit shows only where
+ * it is needed ("$1K", "$1.5K"). From two, every tick has them all ("$0.25", "$0.50").
  */
 export function tickFormat(
   step: number,
@@ -261,11 +262,12 @@ export function tickFormat(
 ): Intl.NumberFormat {
   // One digit is all that compact thousands and millions ever take. Browsers differ past twenty.
   const digits = stepDigits(format?.style === "percent" ? step * 100 : step);
+  const written = format?.style === "percent" || format?.style === "unit";
   return new Intl.NumberFormat(
     locale,
     axisFormat ?? {
       ...format,
-      notation: "compact",
+      notation: written ? format?.notation : "compact",
       minimumFractionDigits: digits > 1 ? Math.min(20, digits) : 0,
       maximumFractionDigits: Math.min(20, Math.max(1, digits)),
       // These would win over the fraction digits.
