@@ -225,6 +225,32 @@ for (const [condition, host] of [
       expect(outline.borderStyle).toBe("solid");
     });
 
+    test("an alert draws its border, and its status chip is a 24px circle", async ({ page }) => {
+      await open(page, host);
+      const alert = await style(page, "alert");
+      expect(alert.borderWidth).toBe("1px");
+      expect(alert.borderStyle).toBe("solid");
+      const chip = await page
+        .getByTestId("alert")
+        .locator("[data-slot=alert-icon]")
+        .evaluate((el) => {
+          const s = getComputedStyle(el);
+          const box = el.getBoundingClientRect();
+          return {
+            backgroundColor: s.backgroundColor,
+            borderRadius: s.borderTopLeftRadius,
+            height: box.height,
+            width: box.width,
+          };
+        });
+      expect(chip.width).toBe(24);
+      expect(chip.height).toBe(24);
+      // A radius far beyond half the box still draws a circle.
+      expect(Number.parseFloat(chip.borderRadius)).toBeGreaterThanOrEqual(12);
+      expect(chip.backgroundColor).not.toBe(transparent);
+      expect(chip.backgroundColor).not.toBe(alert.backgroundColor);
+    });
+
     test("a link styled with buttonVariants matches the Button", async ({ page }) => {
       await open(page, host);
       const button = await style(page, "button-lg");

@@ -1,6 +1,9 @@
 // An app without Tailwind: the prebuilt-styles test bundles this against the built package and
 // loads it with glowyx-ui/styles.css and nothing else of ours.
 import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
   Button,
   buttonVariants,
   Card,
@@ -285,6 +288,12 @@ function App() {
           </CardDescription>
         </CardHeader>
       </Card>
+      <div style={{ width: 300 }}>
+        <Alert data-testid="alert" variant="success">
+          <AlertTitle>Payment received</AlertTitle>
+          <AlertDescription>We emailed you a receipt.</AlertDescription>
+        </Alert>
+      </div>
       <Dialog defaultOpen>
         <DialogContent data-testid="dialog">
           <DialogHeader>
