@@ -124,12 +124,16 @@ export function useFormReset<E extends Element>(
   useEffect(() => {
     const was = focused.current;
     focused.current = null;
-    const own = focusableOf(element.current, part);
-    if (!own || !was || was.element.isConnected) return;
-    const { activeElement, body } = own.ownerDocument;
-    if (activeElement && activeElement !== body) return;
-    const twin = was.path ? own.querySelector(was.path) : own;
-    (twin as HTMLElement | null)?.focus({ preventScroll: true });
+    if (!was || was.element.isConnected) return;
+    // A slider hides its thumbs until it has measured them, in a microtask that it queued before this one.
+    queueMicrotask(() => {
+      const own = focusableOf(element.current, part);
+      if (!own) return;
+      const { activeElement, body } = own.ownerDocument;
+      if (activeElement && activeElement !== body) return;
+      const twin = was.path ? own.querySelector(was.path) : own;
+      (twin as HTMLElement | null)?.focus({ preventScroll: true });
+    });
   }, [key]);
 
   return { key, ref };

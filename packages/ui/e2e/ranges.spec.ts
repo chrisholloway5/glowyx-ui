@@ -70,6 +70,25 @@ test("a slider goes back with its form, after a reset button and after a form ac
   await expect(tip).toHaveValue("10");
 });
 
+test("a focused slider keeps the focus when its form resets, and its keys go on working", async ({
+  page,
+}) => {
+  await open(page);
+  const tip = page.getByRole("slider", { name: "Tip" });
+  await tip.press("End");
+  await page.getByTestId("action").evaluate((el: HTMLFormElement) => el.requestSubmit());
+  await expect(tip).toHaveValue("10");
+  await expect(tip).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(tip).toHaveValue("11");
+
+  const from = page.getByRole("slider", { name: "From" });
+  await from.press("ArrowRight");
+  await page.getByTestId("reset").evaluate((el: HTMLFormElement) => el.reset());
+  await expect(from).toHaveValue("20");
+  await expect(from).toBeFocused();
+});
+
 for (const [name, kind] of [
   ["owned", "a controlled"],
   ["own", "an uncontrolled"],

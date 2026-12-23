@@ -18,6 +18,11 @@ const Control = forwardRef<HTMLElement, Switch.Root.Props>(function Control(prop
   return <Switch.Root key={key} ref={ref} aria-label="Weekly email" name="weekly" {...props} />;
 });
 
+function Busy({ dragging }: { dragging: boolean }) {
+  const { key, ref } = useFormReset<HTMLElement>(undefined, { busy: "[data-dragging]" });
+  return <Switch.Root key={key} ref={ref} data-dragging={dragging ? "" : undefined} />;
+}
+
 function Controlled() {
   const [checked, setChecked] = useState(false);
   return <Control checked={checked} onCheckedChange={setChecked} />;
@@ -161,10 +166,6 @@ describe("useFormReset", () => {
   });
 
   it("leaves a control alone while it is busy, and starts it again at the next reset", async () => {
-    function Busy({ dragging }: { dragging: boolean }) {
-      const { key, ref } = useFormReset<HTMLElement>(undefined, { busy: "[data-dragging]" });
-      return <Switch.Root key={key} ref={ref} data-dragging={dragging ? "" : undefined} />;
-    }
     const form = (dragging: boolean) => (
       <Form>
         <Busy dragging={dragging} />
