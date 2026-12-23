@@ -96,6 +96,14 @@ describe("chart pages", () => {
     });
   });
 
+  it("says how to size a sparkline with and without Tailwind", () => {
+    const sparkline = charts.find((doc) => doc.slug === "sparkline");
+    // styles.css has no w-16, so without Tailwind that class would leave a sparkline no width.
+    expect(sparkline?.notes?.[0]?.text).toContain(
+      "Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead.",
+    );
+  });
+
   it("names the figure a chart renders", () => {
     expect(renderNote("figure").text).toBe("Also takes any figure attribute. More on render in");
   });
