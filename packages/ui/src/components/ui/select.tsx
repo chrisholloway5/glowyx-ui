@@ -23,6 +23,8 @@ const triggerClasses = [
   "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
   "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
   "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+  // Focused while invalid: the ring turns full-strength red, so focus still shows.
+  "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
   "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];

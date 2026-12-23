@@ -19,6 +19,8 @@ const groupClasses = [
   "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring",
   "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
   "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+  // Focused while invalid: the ring turns full-strength red, so focus still shows.
+  "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
 ];
 

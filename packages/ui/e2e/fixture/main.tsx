@@ -37,7 +37,85 @@ import {
   Textarea,
   Toggle,
 } from "glowyx-ui";
+import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+
+function InvalidField({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Field invalid>
+      <FieldLabel>{label}</FieldLabel>
+      {children}
+    </Field>
+  );
+}
+
+/** Invalid controls, marked by aria-invalid and by an invalid Field, for the focus-ring check. */
+function InvalidControls() {
+  return (
+    <>
+      <div style={{ width: 300 }}>
+        <Input data-testid="input-aria-invalid" aria-label="Email" aria-invalid />
+        <Textarea data-testid="textarea-aria-invalid" aria-label="Bio" aria-invalid />
+        <Select>
+          <SelectTrigger data-testid="select-trigger-aria-invalid" aria-label="Fruit" aria-invalid>
+            <SelectValue placeholder="Pick a fruit" />
+          </SelectTrigger>
+        </Select>
+        <Combobox items={["Apple"]}>
+          <ComboboxInput
+            data-testid="combobox-input-aria-invalid"
+            aria-label="Fruit"
+            aria-invalid
+          />
+        </Combobox>
+        <Checkbox data-testid="checkbox-aria-invalid" aria-label="Terms" aria-invalid />
+        <RadioGroup aria-label="Plan">
+          <RadioGroupItem
+            data-testid="radio-aria-invalid"
+            aria-label="Pro"
+            value="pro"
+            aria-invalid
+          />
+        </RadioGroup>
+        <Switch data-testid="switch-aria-invalid" aria-label="Alerts" aria-invalid />
+      </div>
+      <div style={{ width: 300 }}>
+        <InvalidField label="Email">
+          <Input data-testid="input-field-invalid" />
+        </InvalidField>
+        <InvalidField label="Bio">
+          <Textarea data-testid="textarea-field-invalid" />
+        </InvalidField>
+        <InvalidField label="Fruit">
+          <Select>
+            <SelectTrigger data-testid="select-trigger-field-invalid">
+              <SelectValue placeholder="Pick a fruit" />
+            </SelectTrigger>
+          </Select>
+        </InvalidField>
+        <InvalidField label="Fruit">
+          <Combobox items={["Apple"]}>
+            <ComboboxInput data-testid="combobox-input-field-invalid" />
+          </Combobox>
+        </InvalidField>
+        <InvalidField label="Guests">
+          <NumberField data-testid="number-field-field-invalid" defaultValue={2} />
+        </InvalidField>
+        <InvalidField label="Terms">
+          <Checkbox data-testid="checkbox-field-invalid" />
+        </InvalidField>
+        <InvalidField label="Plan">
+          <RadioGroup>
+            <RadioGroupItem data-testid="radio-field-invalid" aria-label="Pro" value="pro" />
+          </RadioGroup>
+        </InvalidField>
+        <InvalidField label="Alerts">
+          <Switch data-testid="switch-field-invalid" />
+        </InvalidField>
+      </div>
+    </>
+  );
+}
 
 function App() {
   return (
@@ -119,6 +197,7 @@ function App() {
       <Label data-testid="label-disabled">
         <input type="checkbox" disabled /> Subscribe
       </Label>
+      <InvalidControls />
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}

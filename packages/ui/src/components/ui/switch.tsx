@@ -23,6 +23,8 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           // The track has no border to colour, so the ring alone marks it invalid.
           "aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
           "data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+          // Focused while invalid: the ring turns full-strength red, so focus still shows.
+          "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           typeof className === "function" ? className(state) : className,
         )

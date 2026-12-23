@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
 
 /**
@@ -65,6 +65,80 @@ function style(page: Page, testId: string) {
 }
 
 const transparent = "rgba(0, 0, 0, 0)";
+
+/** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
+async function tabTo(page: Page, target: Locator) {
+  for (let presses = 0; presses < 100; presses += 1) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((el) => el === document.activeElement)) return;
+  }
+  throw new Error("Tab never reached the control");
+}
+
+/** The element's box-shadow, its border colour, and the alpha (0 to 1) of its focus or invalid ring. */
+function ring(locator: Locator) {
+  return locator.evaluate((el) => {
+    const s = getComputedStyle(el);
+    // Split the shadow list at top-level commas; Chromium writes each layer colour first.
+    const layers: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < s.boxShadow.length; i += 1) {
+      const char = s.boxShadow[i];
+      if (char === "(") depth += 1;
+      if (char === ")") depth -= 1;
+      if (char === "," && depth === 0) {
+        layers.push(s.boxShadow.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    layers.push(s.boxShadow.slice(start).trim());
+    // The ring is the widest layer that sits flush with the box: no offset, no blur.
+    let ringColour = "";
+    let widest = 0;
+    for (const layer of layers) {
+      const flush = layer.match(/^(.+?)\s+0px 0px 0px (\d+(?:\.\d+)?)px$/);
+      if (flush?.[1] && Number(flush[2]) > widest) {
+        widest = Number(flush[2]);
+        ringColour = flush[1];
+      }
+    }
+    // Paint the colour on a canvas that starts transparent, so a colour it cannot read fails.
+    const canvas = document.createElement("canvas").getContext("2d");
+    if (!canvas || !ringColour) return { boxShadow: s.boxShadow, borderColor: s.borderTopColor };
+    canvas.fillStyle = "rgba(0, 0, 0, 0)";
+    canvas.fillStyle = ringColour;
+    canvas.fillRect(0, 0, 1, 1);
+    const ringAlpha = (canvas.getImageData(0, 0, 1, 1).data[3] ?? 0) / 255;
+    return { boxShadow: s.boxShadow, borderColor: s.borderTopColor, ringColour, ringAlpha };
+  });
+}
+
+/** Each invalid control in the fixture: where keyboard focus lands, and the element that draws its ring. */
+function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid") {
+  const part = (id: string) => page.getByTestId(`${id}-${markedBy}`);
+  const itself = (id: string) => ({ name: id, focus: part(id), ring: part(id) });
+  const numberField = part("number-field");
+  return [
+    itself("input"),
+    itself("textarea"),
+    itself("select-trigger"),
+    { name: "combobox", focus: part("combobox-input"), ring: part("combobox-input").locator("..") },
+    // Number Field's aria-invalid prop lands on its root, not its input, so only a Field marks it.
+    ...(markedBy === "field-invalid"
+      ? [
+          {
+            name: "number-field",
+            focus: numberField.locator("[data-slot=number-field-input]"),
+            ring: numberField.locator("[data-slot=number-field-group]"),
+          },
+        ]
+      : []),
+    itself("checkbox"),
+    itself("radio"),
+    itself("switch"),
+  ];
+}
 
 for (const [condition, host] of [
   ["with no base styles on the page", ""],
@@ -229,6 +303,27 @@ for (const [condition, host] of [
     test("a label around a disabled control is dimmed", async ({ page }) => {
       await open(page, host);
       expect((await style(page, "label-disabled")).opacity).toBe("0.5");
+    });
+
+    test("an invalid control with keyboard focus shows a full-strength ring", async ({ page }) => {
+      // Reduced motion drops the 150 ms transition, so each reading is the settled style.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      for (const markedBy of ["aria-invalid", "field-invalid"] as const) {
+        for (const control of invalidControls(page, markedBy)) {
+          const where = `${control.name} (${markedBy})`;
+          const unfocused = await ring(control.ring);
+          await tabTo(page, control.focus);
+          const focused = await ring(control.ring);
+          // Soft, so one run reports every control that falls short.
+          expect.soft(focused.boxShadow, where).not.toBe(unfocused.boxShadow);
+          expect.soft(focused.ringAlpha, where).toBe(1);
+          expect.soft(focused.borderColor, `${where} keeps its border`).toBe(unfocused.borderColor);
+        }
+      }
     });
 
     test("the dialog fits a 320px phone screen", async ({ page }) => {

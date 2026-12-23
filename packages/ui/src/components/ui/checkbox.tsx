@@ -25,6 +25,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
           "data-indeterminate:border-primary data-indeterminate:bg-primary",
           "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
           "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+          // Focused while invalid: the ring turns full-strength red, so focus still shows.
+          "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           typeof className === "function" ? className(state) : className,
         )
