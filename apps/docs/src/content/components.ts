@@ -1549,7 +1549,7 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The title names the dialog and the description describes it. Focus moves inside when it opens and stays there until it closes.",
     motion:
-      "Opens with a short fade and scale. With reduced motion on, it appears and disappears at once.",
+      "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
   },
   {
     slug: "alert-dialog",
@@ -1591,7 +1591,7 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Read as an alert dialog, named by AlertDialogTitle and described by AlertDialogDescription. It doesn't close when the user clicks outside, so they have to choose. Focus starts on the first button, so put the safe choice first.",
     motion:
-      "Opens with a short fade and scale. With reduced motion on, it appears and disappears at once.",
+      "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
   },
   {
     slug: "drawer",
