@@ -29,7 +29,7 @@ export const dialogClasses = {
   description: "wrap-break-word text-muted-foreground text-sm",
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),
-    "absolute top-4 right-4 size-8 text-muted-foreground hover:text-foreground",
+    "absolute end-4 top-4 size-8 text-muted-foreground hover:text-foreground",
   ),
 };
 

@@ -73,7 +73,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
 });
 
 /** What an action item, a link item and a submenu trigger share. */
-const itemClasses = cn(popupClasses.item, "pr-2 [&_svg]:size-4 [&_svg]:shrink-0");
+const itemClasses = cn(popupClasses.item, "pe-2 [&_svg]:size-4 [&_svg]:shrink-0");
 
 export interface MenuItemProps extends BaseMenu.Item.Props {
   variant?: "default" | "destructive";
@@ -222,7 +222,7 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
         {...props}
       >
         {children}
-        <ChevronRightIcon aria-hidden="true" className="ml-auto" />
+        <ChevronRightIcon aria-hidden="true" className="ms-auto rtl:rotate-180" />
       </BaseMenu.SubmenuTrigger>
     );
   },
@@ -230,13 +230,13 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
 
 export type MenuShortcutProps = PartProps<"span">;
 
-/** The keys that run an item, shown at its right edge. Decoration only: it binds no keys. */
+/** The keys that run an item, shown at its end. Decoration only: it binds no keys. */
 export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(
   function MenuShortcut(props, ref) {
     return usePart(
       "span",
       "menu-shortcut",
-      "ml-auto pl-4 text-muted-foreground text-xs tracking-widest",
+      "ms-auto ps-4 text-muted-foreground text-xs tracking-widest",
       props,
       ref,
     );

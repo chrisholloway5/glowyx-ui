@@ -123,6 +123,12 @@ describe("Menu", () => {
     await waitFor(() => expect(subTrigger).toHaveFocus());
   });
 
+  it("points a submenu's chevron the way the page reads", async () => {
+    render(<Demo defaultOpen />);
+    const trigger = await screen.findByRole("menuitem", { name: "Send to" });
+    expect(trigger.querySelector("svg")).toHaveClass("lucide-chevron-right", "rtl:rotate-180");
+  });
+
   it("renders a link item as a link in the menu", async () => {
     render(<Demo defaultOpen />);
     const link = await screen.findByRole("menuitem", { name: "Settings" });

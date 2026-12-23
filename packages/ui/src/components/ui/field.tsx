@@ -99,7 +99,7 @@ export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function Fie
         [
           "flex flex-col gap-1",
           // 16px control + 8px gap: the description lines up under the label's text.
-          "[&>[data-slot=field-description]]:pl-6",
+          "[&>[data-slot=field-description]]:ps-6",
         ],
         className,
       )}

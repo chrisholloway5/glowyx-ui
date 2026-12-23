@@ -73,7 +73,7 @@ const drawerClasses = {
 export interface DrawerContentProps
   extends BaseDrawer.Popup.Props,
     Pick<BaseDrawer.Portal.Props, "container"> {
-  /** Shows an icon button, named by `closeLabel`, in the top-right corner. Default `true`. */
+  /** Shows an icon button, named by `closeLabel`, in the top-right corner (top-left in right-to-left text). Default `true`. */
   showCloseButton?: boolean;
   /** Accessible name of the close button. Default `"Close"`. */
   closeLabel?: string;
@@ -118,7 +118,7 @@ export type DrawerPartProps = PartProps<"div">;
 /** Title and description, kept clear of the close button. */
 export const DrawerHeader = forwardRef<HTMLElement, DrawerPartProps>(
   function DrawerHeader(props, ref) {
-    return usePart("div", "drawer-header", cn(dialogClasses.header, "pr-10"), props, ref);
+    return usePart("div", "drawer-header", cn(dialogClasses.header, "pe-10"), props, ref);
   },
 );
 

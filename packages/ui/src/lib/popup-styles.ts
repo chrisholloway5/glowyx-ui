@@ -23,10 +23,10 @@ export const popupClasses = {
     motion,
   ].join(" "),
   item: [
-    "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none",
+    "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none",
     "data-highlighted:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50",
   ].join(" "),
-  itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  itemIndicator: "absolute end-2 flex size-4 items-center justify-center",
   groupLabel: "px-2 py-1.5 font-medium text-muted-foreground text-xs",
   separator: "-mx-1 my-1 h-px bg-border",
 };

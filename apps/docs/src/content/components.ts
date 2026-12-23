@@ -1089,7 +1089,8 @@ const drawerContentProps: PropDocs<
   showCloseButton: {
     type: "boolean",
     default: "true",
-    description: "Shows an icon button in the top-right corner that closes the drawer.",
+    description:
+      "Shows an icon button that closes the drawer, in the top-right corner (top-left in right-to-left text).",
   },
   closeLabel: {
     type: "string",
@@ -1405,7 +1406,8 @@ const dialogContentProps: PropDocs<
   showCloseButton: {
     type: "boolean",
     default: "true",
-    description: "Shows an icon button in the top-right corner that closes the dialog.",
+    description:
+      "Shows an icon button that closes the dialog, in the top-right corner (top-left in right-to-left text).",
   },
   closeLabel: {
     type: "string",

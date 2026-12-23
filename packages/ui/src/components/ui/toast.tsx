@@ -47,7 +47,7 @@ const swipeDirections: Record<ToastPosition, SwipeDirections> = {
 const toastClasses = {
   viewport: "fixed z-60 flex w-[calc(100vw-2rem)] gap-2 outline-none sm:w-90",
   root: [
-    "relative flex w-full items-start gap-3 rounded-lg border border-border bg-popover p-4 pr-10 text-popover-foreground",
+    "relative flex w-full items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-10 text-popover-foreground",
     popupClasses.shadow,
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the
@@ -63,7 +63,7 @@ const toastClasses = {
   action: cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-2 self-start"),
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),
-    "absolute top-3 right-3 size-7 text-muted-foreground hover:text-foreground",
+    "absolute end-3 top-3 size-7 text-muted-foreground hover:text-foreground",
   ),
 };
 

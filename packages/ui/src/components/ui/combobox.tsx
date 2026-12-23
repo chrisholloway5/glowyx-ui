@@ -21,7 +21,7 @@ const frameClasses = [
 ];
 
 const inputClasses = [
-  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 pr-1 pl-3 text-foreground",
+  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 ps-3 pe-1 text-foreground",
   // 16px on small screens stops iOS zooming into the field on focus.
   "text-base sm:text-sm",
   "outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
@@ -30,7 +30,7 @@ const inputClasses = [
 
 // Button's ghost look at size-7: the hover fill and the full-strength focus ring.
 const iconButtonClasses = [
-  "mr-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "me-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
