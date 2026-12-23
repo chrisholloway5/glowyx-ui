@@ -7,19 +7,19 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 | Component | What it is | Status |
 |---|---|---|
 | Button | Variants, sizes, icon-only, loading state | ✅ |
-| Input | Text input with sizes and states | ✅ |
-| Textarea | Multi-line input, optional auto-grow | 🔲 |
-| Label | Accessible form label | 🔲 |
-| Field | Label + description + error message wrapper | 🔲 |
-| Checkbox | Including indeterminate state | 🔲 |
-| Radio Group | Single choice from a list | 🔲 |
-| Switch | On/off toggle | 🔲 |
-| Slider | Single value and range | 🔲 |
-| Select | Styled native-feeling select | 🔲 |
-| Combobox | Searchable select / autocomplete | 🔲 |
-| Toggle | Pressable on/off button | 🔲 |
-| Toggle Group | Single or multiple selection of toggles | 🔲 |
-| Number Field | Numeric input with steppers | 🔲 |
+| Input | Text input with focus and invalid states | ✅ |
+| Textarea | Multi-line input, optional auto-grow | ✅ |
+| Label | Accessible form label | ✅ |
+| Field | Label + description + error message wrapper | ✅ |
+| Checkbox | Including indeterminate state | ✅ |
+| Radio Group | Single choice from a list | ✅ |
+| Switch | On/off toggle | ✅ |
+| Slider | Single value and range | ✅ |
+| Select | Styled native-feeling select | ✅ |
+| Combobox | Searchable select / autocomplete | ✅ |
+| Toggle | Pressable on/off button | ✅ |
+| Toggle Group | Single or multiple selection of toggles | ✅ |
+| Number Field | Numeric input with steppers | ✅ |
 
 ## Core: data display
 
