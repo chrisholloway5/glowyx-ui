@@ -251,7 +251,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                             data-slot="donut-chart-swatch"
                             aria-hidden="true"
                             className={cn(
-                              "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] bg-(--chart-color) forced-colors:border forced-colors:border-[CanvasText]",
+                              "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] bg-(--chart-color) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
                               !segment && "invisible",
                             )}
                             style={segment ? colorOf(segment.color) : undefined}

@@ -1506,6 +1506,16 @@ for (const [condition, host] of [
       await expect(centre).toHaveText("9,000Total");
     });
 
+    test("a donut's swatches print with background graphics off", async ({ page }) => {
+      await open(page, host);
+      // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
+      const swatches = await page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-swatch]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
+      expect(swatches).toEqual(Array(4).fill("exact"));
+    });
+
     test("marks stay visible in forced-colours mode", async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await open(page, host);
