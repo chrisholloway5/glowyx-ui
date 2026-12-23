@@ -57,6 +57,19 @@ function App() {
       </section>
       <LateSection />
       <Paced />
+      <div
+        data-testid="rounded"
+        style={{
+          position: "relative",
+          isolation: "isolate",
+          overflow: "hidden",
+          height: 288,
+          margin: 24,
+          borderRadius: 16,
+        }}
+      >
+        <Aurora paused />
+      </div>
     </main>
   );
 }

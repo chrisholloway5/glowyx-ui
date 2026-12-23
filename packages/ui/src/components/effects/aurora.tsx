@@ -83,7 +83,11 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
     "data-glowyx-aurora": "",
     "data-paused": moves && !paused && inView && pageVisible ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
-    className: cn("glowyx pointer-events-none absolute inset-0 -z-10 overflow-hidden", className),
+    // Chromium lets the light past a rounded parent's corners unless the root has them too.
+    className: cn(
+      "glowyx pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]",
+      className,
+    ),
     style: { "--glowyx-aurora-blur": `${blur}px`, ...style } as CSSProperties,
     children: (
       <>

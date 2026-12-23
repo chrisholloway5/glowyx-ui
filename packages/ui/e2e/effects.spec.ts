@@ -100,6 +100,51 @@ test("Aurora stops where it is at speed 0, and goes on from there", async ({ pag
   expectNear(await places(), still);
 });
 
+/** The colours of a picture of the page, by position in CSS pixels. */
+async function picture(page: Page, clip: { x: number; y: number; width: number; height: number }) {
+  const png = (await page.screenshot({ clip, scale: "css" })).toString("base64");
+  const { data, width } = await page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    context?.drawImage(image, 0, 0);
+    const pixels = context?.getImageData(0, 0, image.width, image.height).data ?? [];
+    return { data: [...pixels], width: image.width };
+  }, png);
+  return {
+    width,
+    height: data.length / 4 / width,
+    at: (x: number, y: number) => data.slice((y * width + x) * 4, (y * width + x) * 4 + 3),
+  };
+}
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  // Chromium lets the light past a rounded parent's corners unless Aurora has them too.
+  test("Aurora keeps to the rounded corners of its parent", async ({ page }) => {
+    await open(page, { dark: true, host: "body{background:black}" });
+    const box = page.getByTestId("rounded");
+    await box.scrollIntoViewIfNeeded();
+    const rect = await box.boundingBox();
+    if (!rect) throw new Error("No box");
+    const { at, width, height } = await picture(page, rect);
+    expect(at(width / 2, height - 3)).not.toEqual([0, 0, 0]);
+    for (const [x, y] of [
+      [2, 2],
+      [width - 3, 2],
+      [2, height - 3],
+      [width - 3, height - 3],
+    ] as const) {
+      expect(at(x, y), `${x}, ${y}`).toEqual([0, 0, 0]);
+    }
+  });
+});
+
 test("Aurora stays inside a parent with the three declarations its page names", async ({
   page,
 }) => {
