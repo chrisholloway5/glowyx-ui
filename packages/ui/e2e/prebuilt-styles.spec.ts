@@ -1151,7 +1151,7 @@ for (const [condition, host] of [
       await page.emulateMedia({ reducedMotion: "reduce" });
       expect(await sliding.evaluate((el) => el.getAnimations().length)).toBe(0);
       expect(Math.abs((await width(sliding)) - trackWidth)).toBeLessThanOrEqual(1);
-      expect(await sliding.evaluate((el) => getComputedStyle(el).opacity)).toBe("0.5");
+      expect(await sliding.evaluate((el) => getComputedStyle(el).opacity)).toBe("0.7");
     });
 
     test("an indeterminate progress bar slides from the inline start to the inline end", async ({

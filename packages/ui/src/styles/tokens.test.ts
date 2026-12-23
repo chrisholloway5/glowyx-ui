@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { wcagContrast } from "culori";
+import { clampRgb, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
@@ -101,6 +101,34 @@ describe("theme tokens", () => {
     for (const [mode, tokens] of Object.entries(modes)) {
       const ratio = wcagContrast(tokens[mark] ?? "", tokens[surface] ?? "");
       expect(ratio, `${mark} against ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("the still indeterminate progress fill keeps 3:1 against its track and its surfaces", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "ui", "progress.tsx"),
+      "utf8",
+    );
+    const percent = /motion-reduce:data-indeterminate:opacity-(\d+)/.exec(source)?.[1];
+    if (!percent) throw new Error("progress.tsx sets no opacity for the still indeterminate fill");
+    const alpha = Number(percent) / 100;
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const fill = rgb(clampRgb(tokens.primary ?? ""));
+      const track = rgb(clampRgb(tokens.muted ?? ""));
+      if (!fill || !track) throw new Error(`primary or muted is not a colour in ${mode} mode`);
+      // The fill is primary at `alpha` over the track (sRGB, as the browser blends it).
+      const still = {
+        mode: "rgb" as const,
+        r: fill.r * alpha + track.r * (1 - alpha),
+        g: fill.g * alpha + track.g * (1 - alpha),
+        b: fill.b * alpha + track.b * (1 - alpha),
+      };
+      for (const surface of ["muted", "background", "card"] as const) {
+        const ratio = wcagContrast(still, tokens[surface] ?? "");
+        expect(ratio, `the still fill against ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(
+          3,
+        );
+      }
     }
   });
 

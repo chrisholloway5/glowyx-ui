@@ -36,7 +36,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       >
         <BaseProgress.Indicator
           data-slot="progress-indicator"
-          className="h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none data-indeterminate:w-2/5 rtl:[--glowyx-progress-dir:-1] data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite] motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-50"
+          className="h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none data-indeterminate:w-2/5 rtl:[--glowyx-progress-dir:-1] data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite] motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70"
         />
       </BaseProgress.Track>
       {value === null ? (
