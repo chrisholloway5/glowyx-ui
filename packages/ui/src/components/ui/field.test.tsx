@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
@@ -162,6 +162,24 @@ describe("Field", () => {
       </Field>,
     );
     expect(screen.getByText("At eight.").className.match(/(^|\s)ps-\S+/g)).toEqual([" ps-2"]);
+  });
+
+  it("takes a list in a FieldDescription rendered as a div", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <Field>
+        <FieldLabel>Password</FieldLabel>
+        <Input />
+        <FieldDescription render={<div />}>
+          <ul>
+            <li>Eight characters</li>
+          </ul>
+        </FieldDescription>
+      </Field>,
+    );
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription("Eight characters");
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it("server-renders without touching window", () => {

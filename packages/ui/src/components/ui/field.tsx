@@ -12,7 +12,10 @@ export type FieldProps = BaseField.Root.Props;
 // Private: lets FieldError follow its Field's `invalid` prop.
 const FieldInvalidContext = createContext(false);
 
-/** Wires the control inside it to its label, description and error message. */
+/**
+ * Wires the control inside it to its label, description and error message. Put it in a `Form`: a
+ * plain form never checks a Field's constraints on submit.
+ */
 export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
   { className, invalid, ...props },
   ref,
@@ -32,6 +35,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
 
 export type FieldLabelProps = BaseField.Label.Props;
 
+/** Names the control of its Field, without `htmlFor`. Text with a link in it goes in one `<span>`. */
 export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function FieldLabel(
   { className, ...props },
   ref,
@@ -58,6 +62,10 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
 
 export type FieldDescriptionProps = BaseField.Description.Props;
 
+/**
+ * A hint that is read after the control's name. It is a paragraph: for a list or several
+ * paragraphs, pass `render={<div />}`.
+ */
 export const FieldDescription = forwardRef<HTMLParagraphElement, FieldDescriptionProps>(
   function FieldDescription({ className, ...props }, ref) {
     return (
@@ -77,8 +85,10 @@ export const FieldDescription = forwardRef<HTMLParagraphElement, FieldDescriptio
 export type FieldErrorProps = BaseField.Error.Props;
 
 /**
- * Without `match`, shows whenever its Field is invalid, whether from the `invalid` prop or a
- * failed constraint. Give `match` a constraint name to show it for that failure only.
+ * The message of a Field that is wrong. Left empty, it shows the browser's message, what `validate`
+ * returned or what `Form`'s `errors` say. Without `match`, shows whenever its Field is invalid,
+ * whether from the `invalid` prop or a failed constraint. Give `match` a constraint name to show it
+ * for that failure only.
  */
 export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function FieldError(
   { className, match, ...props },
@@ -98,7 +108,7 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
 
 export type FieldItemProps = BaseField.Item.Props;
 
-/** Holds one checkbox or radio option and its optional description. */
+/** Holds one checkbox, radio or switch with its label, and a description that starts under the label. */
 export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function FieldItem(
   { className, ...props },
   ref,
@@ -124,6 +134,7 @@ export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function Fie
 
 export type FieldsetProps = BaseFieldset.Root.Props;
 
+/** Groups the Fields or options that answer one question. Name it with a `FieldsetLegend`. */
 export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function Fieldset(
   { className, ...props },
   ref,
@@ -144,6 +155,7 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
 
 export type FieldsetLegendProps = BaseFieldset.Legend.Props;
 
+/** The title of a `Fieldset`, which screen readers read as the group's name. */
 export const FieldsetLegend = forwardRef<HTMLDivElement, FieldsetLegendProps>(
   function FieldsetLegend({ className, ...props }, ref) {
     return (
