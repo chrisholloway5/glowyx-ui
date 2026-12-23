@@ -24,7 +24,7 @@ const manifest = (sideEffects?: string[]) =>
   });
 
 /**
- * A component as the package's build leaves it. It imports what an app brings itself, none of which
+ * A component as the package's build leaves it. It imports what the check leaves out, none of which
  * is installed here, so a build that tried to bundle one would fail. The call to forwardRef could do
  * anything, so an unused component only leaves a build if package.json says its file does nothing else.
  */

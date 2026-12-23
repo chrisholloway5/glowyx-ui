@@ -10,7 +10,10 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, createLogger, type Rolldown } from "vite";
 
-/** What all four charts together may add to an app, in gzipped bytes. */
+/**
+ * The most our own code for all four charts may weigh, in gzipped bytes. The packages it imports
+ * come on top.
+ */
 const BUDGET = 15_000;
 
 /** Each chart, and its file in dist/components/charts. */
@@ -67,7 +70,7 @@ async function bundle(label: string, names = [label]): Promise<Bundle> {
       minify: true,
       rolldownOptions: {
         input: entry,
-        // What the app brings itself, so that only our own code is measured.
+        // React is the app's, and many components share the rest, so only our own code is measured.
         external: /^(react|react-dom|@base-ui\/react|cn|lucide-react)(\/|$)/,
         // Nothing imports an app's entry, so Vite drops what one exports. Here, that's everything.
         preserveEntrySignatures: "strict",
