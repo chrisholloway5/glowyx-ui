@@ -116,8 +116,8 @@ const MODULE_LEAD =
   /(?:^|;)[^\S\r\n]*((?:(?:import|export)\b[\w$\s,*]*(?:\{[^{}]*\}\s*)?\bfrom|import)\s*)(?=["'])|(?<![\w$.])import\s*\(\s*(?=["'])/gm;
 
 /**
- * Where the strings that name modules start, in imports, re-exports and `import()`s, each with
- * where its statement starts. Look up where a string starts, and a label that ends in "from" isn't
+ * Where each string that names a module starts, mapped to where its import, re-export or
+ * `import()` starts. Only a whole string can be one of these, so a label that ends in "from" isn't
  * taken for the start of an import.
  */
 function moduleNames(source: string): Map<number, number> {
