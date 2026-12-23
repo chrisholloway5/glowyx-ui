@@ -1553,7 +1553,7 @@ const donutChartProps = {
   data: {
     type: "readonly T[]",
     description:
-      "One row per segment, drawn clockwise from the top in the order given. The chart never sorts.",
+      "One row per segment, drawn clockwise from the top in the order given. The chart never sorts. Zero, negative and missing values are listed but not drawn, and the total leaves them out.",
   },
   index: {
     type: "keyof T & string",
@@ -1574,24 +1574,30 @@ const donutChartProps = {
   maxSegments: {
     type: "number",
     default: "5",
-    description: "How many segments to draw before the smallest of the rest merge into Other.",
+    description:
+      "How many segments to draw before the smallest of the rest merge into Other. Above five, pass more colors too, because the default ones start again.",
   },
   otherLabel: {
     type: "string",
     default: '"Other"',
-    description: "Text shown, and read, for the merged segment.",
+    description:
+      "Text shown, and read, for the merged segment. Give it another name when your data has an Other of its own.",
   },
   totalLabel: {
     type: "string",
     default: '"Total"',
-    description: "Text shown, and read, for the total.",
+    description:
+      "Text shown, and read, for the total. Keep it to a few words: a longer one is drawn smaller to stay inside the ring.",
   },
   shareLabel: {
     type: "string",
     default: '"Share"',
     description: "Text read as the share column's header.",
   },
-  format: chartRows.format,
+  format: {
+    ...chartRows.format,
+    description: `${chartRows.format.description} A long total is drawn smaller to stay inside the ring, so with large amounts leave out the cents or add notation: "compact".`,
+  },
   locale: chartRows.locale,
   indexLabel: chartRows.indexLabel,
   noValueLabel: chartRows.noValueLabel,
