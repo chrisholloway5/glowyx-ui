@@ -493,6 +493,80 @@ describe("Combobox in a form that resets", () => {
     expect(saved).toEqual(["Banana", "Apple"]);
   });
 
+  it("leaves the focus in the field after it, though fewer values are submitted", async () => {
+    render(
+      <Resettable>
+        <Combobox items={fruits} multiple name="fruit">
+          <ComboboxInput aria-label="Fruit" />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+        <input aria-label="Note" />
+        <input aria-label="City" />
+      </Resettable>,
+    );
+    await userEvent.type(fruitInput(), "apple{Enter}");
+    await userEvent.click(screen.getByRole("textbox", { name: "Note" }));
+    await act(async () => form().reset());
+    expect(submitted()).toEqual([]);
+    expect(screen.getByRole("textbox", { name: "Note" })).toHaveFocus();
+  });
+
+  it("doesn't take the focus on a reset, though its input has autoFocus", async () => {
+    render(
+      <Resettable>
+        <div>
+          <Combobox items={fruits} name="fruit">
+            <ComboboxInput aria-label="Fruit" autoFocus />
+          </Combobox>
+        </div>
+        <input aria-label="Note" />
+      </Resettable>,
+    );
+    expect(fruitInput()).toHaveFocus();
+    await reset();
+    expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
+    await userEvent.click(screen.getByRole("textbox", { name: "Note" }));
+    await act(async () => form().reset());
+    expect(screen.getByRole("textbox", { name: "Note" })).toHaveFocus();
+    // With the focus nowhere, it stays nowhere.
+    await act(async () => screen.getByRole("textbox", { name: "Note" }).blur());
+    await act(async () => form().reset());
+    expect(document.body).toHaveFocus();
+  });
+
+  it("keeps the focus that it had when another one has autoFocus, before or after it", async () => {
+    const fruit = (name: string, autoFocus = false) => (
+      <div>
+        <Combobox items={fruits}>
+          <ComboboxInput aria-label={name} autoFocus={autoFocus} />
+        </Combobox>
+      </div>
+    );
+    render(
+      <Resettable>
+        {fruit("First")}
+        {fruit("Second", true)}
+        {fruit("Third")}
+      </Resettable>,
+    );
+    for (const name of ["First", "Third"]) {
+      const before = screen.getByRole("combobox", { name });
+      await userEvent.click(before);
+      await act(async () => form().reset());
+      const after = screen.getByRole("combobox", { name });
+      expect(after).not.toBe(before);
+      expect(after).toHaveFocus();
+    }
+  });
+
   it("stays closed when it started open", async () => {
     render(
       <Resettable>

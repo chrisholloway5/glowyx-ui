@@ -3,7 +3,7 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { createContext, forwardRef, useContext } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -43,6 +43,9 @@ const iconButtonSizes: Record<FieldSize, string> = {
   lg: "me-1 size-8 last:me-2 [&_svg]:size-4",
 };
 
+/** Whether a reset of the form has started the Combobox again. */
+const RestartedContext = createContext(false);
+
 function ComboboxRoot({
   autoHighlight = true,
   defaultOpen,
@@ -51,14 +54,16 @@ function ComboboxRoot({
 }: BaseCombobox.Root.Props<unknown, boolean | undefined>) {
   const { key, ref } = useFormReset(inputRef, "[data-slot=combobox-frame]");
   return (
-    <BaseCombobox.Root
-      key={key}
-      autoHighlight={autoHighlight}
-      // Starting again after a reset must not open the list again.
-      defaultOpen={key === 0 && defaultOpen}
-      {...props}
-      inputRef={ref}
-    />
+    <RestartedContext.Provider value={key > 0}>
+      <BaseCombobox.Root
+        key={key}
+        autoHighlight={autoHighlight}
+        // Starting again after a reset must not open the list again.
+        defaultOpen={key === 0 && defaultOpen}
+        {...props}
+        inputRef={ref}
+      />
+    </RestartedContext.Provider>
   );
 }
 
@@ -96,10 +101,12 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
       showClear = false,
       clearLabel = "Clear selection",
       triggerLabel = "Show options",
+      autoFocus,
       ...props
     },
     ref,
   ) {
+    const restarted = useContext(RestartedContext);
     return (
       <BaseCombobox.InputGroup
         data-slot="combobox-frame"
@@ -109,6 +116,8 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
           ref={ref}
           data-slot="combobox-input"
           className={cn(inputClasses, fieldClasses.padding[size], "pe-1", fieldClasses.text[size])}
+          // Starting again after a reset must not take the focus from where it is.
+          autoFocus={autoFocus && !restarted}
           {...props}
         />
         {showClear ? (

@@ -1,7 +1,14 @@
 import { Switch } from "@base-ui/react/switch";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentPropsWithoutRef, createRef, forwardRef, useState } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  createRef,
+  forwardRef,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vitest";
 import { useFormReset } from "./use-form-reset.js";
@@ -52,6 +59,23 @@ function Form({ children, ...props }: ComponentPropsWithoutRef<"form">) {
       {children}
       <button type="reset">Reset</button>
     </form>
+  );
+}
+
+/** Moves the focus to its message once it has saved. */
+function Saving() {
+  const [saved, setSaved] = useState(false);
+  const message = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (saved) message.current?.focus();
+  }, [saved]);
+  return (
+    <Form action={async () => setSaved(true)}>
+      <p ref={message} tabIndex={-1}>
+        {saved ? "Saved" : "Not saved"}
+      </p>
+      <Control />
+    </Form>
   );
 }
 
@@ -162,6 +186,15 @@ describe("useFormReset", () => {
     expect(document.body).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("leaves the focus where the page has moved it after a form action", async () => {
+    render(<Saving />);
+    await userEvent.click(control());
+    const before = control();
+    await act(async () => screen.getByTestId<HTMLFormElement>("form").requestSubmit());
+    expect(control()).not.toBe(before);
+    expect(screen.getByText("Saved")).toHaveFocus();
   });
 
   it("hands the element to an object ref and to a function ref, and runs the clean-up a function returns", () => {

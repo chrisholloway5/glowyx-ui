@@ -56,7 +56,8 @@ function isInPopupOf(opener: Element, active: Element): boolean {
  * Starts a control again when its form resets: a reset button, or React 19 after a form action.
  * The browser resets the hidden input a control submits, but can't reach what the control shows, so
  * the two would disagree from then on. Put `key` and `ref` on the control's root. An uncontrolled
- * control goes back to its default and a controlled one keeps its value; the focus stays put.
+ * control goes back to its default and a controlled one keeps its value; the focus stays put. For
+ * that, a control that takes `autoFocus` must heed it only while `key` is 0.
  *
  * A control without an element around all of it puts `ref` on an input after its parts, and says with
  * the selector `part` which of them takes the focus. Nothing else beside it is the hook's business.
@@ -114,15 +115,18 @@ export function useFormReset<E extends Element>(
     return () => root.removeEventListener("reset", onReset);
   }, [part]);
 
-  // If the element that had the focus went with the old control, its twin in the same place takes over.
+  // If the element that had the focus went with the old control, its twin in the same place takes
+  // over, unless the page has moved the focus since.
   // biome-ignore lint/correctness/useExhaustiveDependencies: key says that the twin is there
   useEffect(() => {
     const was = focused.current;
     focused.current = null;
-    if (!was || was.element.isConnected) return;
     const own = focusableOf(element.current, part);
-    const twin = was.path ? own?.querySelector(was.path) : own;
-    (twin as HTMLElement | null | undefined)?.focus({ preventScroll: true });
+    if (!own || !was || was.element.isConnected) return;
+    const { activeElement, body } = own.ownerDocument;
+    if (activeElement && activeElement !== body) return;
+    const twin = was.path ? own.querySelector(was.path) : own;
+    (twin as HTMLElement | null)?.focus({ preventScroll: true });
   }, [key]);
 
   return { key, ref };
