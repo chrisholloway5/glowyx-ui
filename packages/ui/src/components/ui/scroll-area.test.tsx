@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { ScrollArea, type ScrollAreaProps } from "./scroll-area.js";
@@ -44,6 +44,19 @@ describe("ScrollArea", () => {
     const viewportRef = createRef<HTMLDivElement>();
     const { container } = render(<Example viewportRef={viewportRef} />);
     expect(viewportRef.current).toBe(container.querySelector("[data-slot=scroll-area-viewport]"));
+  });
+
+  it("calls onScroll as the viewport scrolls", () => {
+    const scrolled = vi.fn();
+    const { container } = render(
+      <Example
+        onScroll={(event) => scrolled(event.currentTarget, event.currentTarget.scrollTop)}
+      />,
+    );
+    const viewport = container.querySelector("[data-slot=scroll-area-viewport]") as HTMLElement;
+    viewport.scrollTop = 200;
+    fireEvent.scroll(viewport);
+    expect(scrolled.mock.calls).toEqual([[viewport, 200]]);
   });
 
   it("keeps the viewport out of the Tab order while nothing overflows", () => {

@@ -648,6 +648,11 @@ const scrollAreaProps = {
     type: "React.Ref<HTMLDivElement>",
     description: "A ref to the scrolling element, for scrolling it from code.",
   },
+  onScroll: {
+    type: "React.UIEventHandler<HTMLDivElement>",
+    description:
+      "Called as the content scrolls. The event's currentTarget is the scrolling element, so its scrollTop says how far.",
+  },
 } satisfies Partial<PropDocs<ScrollAreaProps>>;
 
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
@@ -2850,7 +2855,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Home or End", action: "Scrolls to the start or the end." },
     ],
     accessibility:
-      "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. The scrollbar is for the pointer and is hidden from screen readers.",
+      "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. The scrollbar is for the pointer and is hidden from screen readers. The region cuts off what reaches past its edge, so give content that holds controls some padding, or their focus rings are cut off too.",
   },
   {
     slug: "gradient-text",

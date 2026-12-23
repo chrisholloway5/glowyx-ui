@@ -8,6 +8,8 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
   /** A ref to the scrolling element, for scrolling it from code. */
   viewportRef?: React.Ref<HTMLDivElement> | undefined;
+  /** Called as the content scrolls. Its `currentTarget` is the scrolling element. */
+  onScroll?: React.UIEventHandler<HTMLDivElement> | undefined;
 }
 
 const scrollbarClasses =
@@ -17,10 +19,11 @@ const thumbClasses =
 
 /**
  * A scrolling region with a slim scrollbar drawn in the theme. The caller sets its size, as in
- * `className="h-72"` or `max-h-72`. Its scrollbar shows whenever there is overflow.
+ * `className="h-72"` or `max-h-72`. Its scrollbar shows whenever there is overflow. It cuts off what
+ * reaches past its edge, focus rings included, so pad content that holds controls.
  */
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
-  { className, children, viewportRef, ...props },
+  { className, children, viewportRef, onScroll, ...props },
   ref,
 ) {
   return (
@@ -32,6 +35,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     >
       <BaseScrollArea.Viewport
         ref={viewportRef}
+        // The viewport scrolls, not the root, and React's scroll event doesn't bubble.
+        onScroll={onScroll}
         data-slot="scroll-area-viewport"
         className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
