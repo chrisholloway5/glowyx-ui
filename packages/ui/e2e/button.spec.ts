@@ -79,6 +79,25 @@ test("a button's hidden text stays in a scrolling container", async ({ page }) =
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(2000);
 });
 
+test("a button passes under a sticky header", async ({ page }) => {
+  await open(page, { host: "body { min-height: 3000px }" });
+  const ids = ["default", "outline", "filled-link", "icon-filled"];
+  const onTop = await page.evaluate((found) => {
+    // With no z-index it is only above what isn't positioned itself.
+    const header = document.createElement("header");
+    header.style.cssText = "position: sticky; top: 0; height: 100px; background: gold";
+    document.body.prepend(header);
+    return found.map((id) => {
+      const button = document.querySelector(`[data-testid=${id}]`);
+      if (!button) throw new Error(`no ${id}`);
+      window.scrollTo(0, button.getBoundingClientRect().top + window.scrollY - 30);
+      const { left, top, width, height } = button.getBoundingClientRect();
+      return document.elementFromPoint(left + width / 2, top + height / 2)?.tagName;
+    });
+  }, ids);
+  expect(onTop).toEqual(ids.map(() => "HEADER"));
+});
+
 /** The fill of the button with this test id, once its transition is over. */
 async function fill(page: Page, id: string) {
   return page.getByTestId(id).evaluate(async (el) => {

@@ -7,7 +7,7 @@ const middleSize = "h-10 gap-2 px-5 text-sm";
  * drawn inside it takes no room, where a border would.
  */
 const forcedEdge =
-  "forced-colors:before:absolute forced-colors:before:inset-0 forced-colors:before:rounded-[inherit] forced-colors:before:border";
+  "forced-colors:[:where(&)]:relative forced-colors:before:absolute forced-colors:before:inset-0 forced-colors:before:rounded-[inherit] forced-colors:before:border";
 
 /**
  * Button classes for any element, such as a link that should look like a button.
@@ -18,9 +18,9 @@ export const buttonVariants = cva(
     // Not a utility: it marks the element as ours, as data-slot marks a part, so that styles.css can
     // keep its utilities to our own elements. A link styled with these classes has no data-slot.
     "glowyx",
-    // relative holds hidden text, or it would escape a scrolling container, and the edge drawn in
-    // forced colours. In :where() it loses to the caller's sr-only.
-    "[:where(&)]:relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    // relative holds hidden text, or it would escape a scrolling container. Only then, because it
+    // also draws the button over a sticky header. In :where() it loses to the caller's sr-only.
+    "[:where(&:has(.sr-only))]:relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
     // A no-op under Tailwind's preflight; keeps a plain <a> in step with <Button> without it.
     "box-border no-underline",
     // Pill at the default radius; follows --radius down to square at 0.
