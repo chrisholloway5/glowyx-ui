@@ -75,4 +75,12 @@ jobs:
       - run: npm ci
       # The peer range promises React 18.2, so run the ui tests on 18.3 too.
       - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1
+      # That install can quietly keep React 19, so stop unless both packages are on React 18.
+      - name: Check that React 18 is installed
+        run: |
+          node -e '
+            const found = { react: require("react").version, "react-dom": require("react-dom").version };
+            console.log("Installed:", found);
+            if (!Object.values(found).every((version) => version.startsWith("18."))) process.exit(1);
+          '
       - run: npx vitest run --project ui
