@@ -1483,6 +1483,17 @@ for (const [condition, host] of [
       }
     });
 
+    test("a sparkline's dot and points print with background graphics off", async ({ page }) => {
+      await open(page, host);
+      // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
+      for (const slot of ["sparkline-point", "sparkline-dot"]) {
+        await expect(page.getByTestId("sparkline").locator(`[data-slot=${slot}]`), slot).toHaveCSS(
+          "print-color-adjust",
+          "exact",
+        );
+      }
+    });
+
     test("marks stay visible in forced-colours mode", async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await open(page, host);
