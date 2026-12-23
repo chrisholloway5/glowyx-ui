@@ -23,8 +23,14 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
 const popoverClasses = [
   "flex w-72 flex-col gap-3 p-4",
   // Never taller than the space beside the trigger: what doesn't fit scrolls. The scroll padding
-  // keeps the focus ring of a control that Tab scrolls to clear of the edge.
-  "max-h-(--available-height) scroll-py-4 overflow-y-auto",
+  // keeps the focus ring of a control that Tab scrolls to clear of the edge. At the end of the popover
+  // the page stays still, or a half-filled form would leave the screen.
+  "max-h-(--available-height) scroll-py-4 overflow-y-auto overscroll-contain",
+  // Holds what is absolute inside it, such as `sr-only` text and the hidden input of a Checkbox:
+  // that would escape the scrolling and make the page longer.
+  "relative",
+  // Browsers draw a scrollbar's track square, over the round corners.
+  "[scrollbar-color:var(--input)_transparent]",
   // A part that scrolls itself, such as a text area, would otherwise be squashed before the popover
   // scrolls. `:where` lets a class on the part win.
   "[:where(&)>*]:shrink-0",

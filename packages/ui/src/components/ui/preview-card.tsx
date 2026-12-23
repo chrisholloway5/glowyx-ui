@@ -71,7 +71,14 @@ export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentP
             ref={ref}
             data-slot="preview-card-content"
             className={mergeClassName(
-              cn(popupClasses.surface, "max-h-(--available-height) w-80 overflow-y-auto p-4"),
+              cn(
+                popupClasses.surface,
+                // `relative` holds what is absolute inside it, such as `sr-only` text, which would
+                // escape the scrolling and make the page longer.
+                "relative max-h-(--available-height) w-80 overflow-y-auto p-4",
+                // Browsers draw a scrollbar's track square, over the round corners.
+                "[scrollbar-color:var(--input)_transparent]",
+              ),
               className,
             )}
             {...props}

@@ -49,6 +49,11 @@ function ringCutOff(popup: Locator) {
   });
 }
 
+/** Leaves the fixture's last part, which fits the screen: the page has nothing to scroll. */
+const shortPage = "header, main { display: none !important }";
+
+const pageHeight = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight);
+
 for (const { where, width, height } of [
   { where: "dialog", width: 390, height: 664 },
   { where: "dialog", width: 640, height: 400 },
@@ -106,6 +111,66 @@ test.describe("a short screen", () => {
       expect(rows, name).toBeGreaterThanOrEqual(8);
     }
   });
+
+  // An absolutely positioned part escapes a scroller that isn't positioned itself.
+  for (const { trigger, role, popupOf } of [
+    { trigger: "Checkboxes", role: "button", popupOf: popoverOf },
+    { trigger: "Hidden text", role: "button", popupOf: popoverOf },
+    { trigger: "Topics", role: "link", popupOf: previewOf },
+  ] as const) {
+    test(`${trigger}: what a popup hides doesn't make the page longer`, async ({ page }) => {
+      await open(page, { host: shortPage });
+      const link = page.getByRole(role, { name: trigger });
+      if (role === "link") await link.hover();
+      else await link.click();
+      const popup = popupOf(page);
+      await settled(popup);
+      expect(await popup.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+      expect(await pageHeight(page)).toBe(400);
+    });
+  }
+
+  test("the page stays where it is at the end of a popover", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Note", exact: true }).click();
+    const popup = popoverOf(page);
+    await settled(popup);
+    await popup.hover();
+    for (let step = 0; step < 6; step++) {
+      await page.mouse.wheel(0, 400);
+      // A new gesture, so the browser picks again what it scrolls.
+      await page.waitForTimeout(250);
+    }
+    const end = await popup.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+    expect(end).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  // A card opens under the pointer of somebody who is scrolling past its link.
+  test("the page still scrolls with the pointer on a short preview card", async ({ page }) => {
+    await open(page);
+    await page.getByRole("link", { name: "Long preview" }).hover();
+    await settled(previewOf(page));
+    await previewOf(page).hover();
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  });
+
+  // Browsers draw a scrollbar's track square, over the round corners.
+  for (const { name, role, popupOf } of [
+    { name: "Checkboxes", role: "button", popupOf: popoverOf },
+    { name: "Topics", role: "link", popupOf: previewOf },
+  ] as const) {
+    test(`${name}: the scrollbar has a clear track`, async ({ page }) => {
+      await open(page, { host: shortPage });
+      const trigger = page.getByRole(role, { name });
+      if (name === "Checkboxes") await trigger.click();
+      else await trigger.hover();
+      await settled(popupOf(page));
+      const colours = await popupOf(page).evaluate((el) => getComputedStyle(el).scrollbarColor);
+      expect(colours).toMatch(/ rgba\(0, 0, 0, 0\)$/);
+    });
+  }
 });
 
 test.describe("320px wide", () => {
