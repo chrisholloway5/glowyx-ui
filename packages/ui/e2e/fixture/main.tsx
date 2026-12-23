@@ -350,6 +350,18 @@ function App() {
       >
         Show a long toast
       </Button>
+      {/* Wider than a phone in any font: the dialog must keep to the screen and wrap the URL. */}
+      <Dialog>
+        <DialogTrigger data-testid="dialog-long-url-trigger">Share upload</DialogTrigger>
+        <DialogContent data-testid="dialog-long-url">
+          <DialogHeader>
+            <DialogTitle>Share this upload</DialogTitle>
+            <DialogDescription data-testid="dialog-long-url-description">
+              {longUrl}
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
       <Menu>
         <MenuTrigger data-testid="menu-trigger">Menu</MenuTrigger>
         <MenuContent>

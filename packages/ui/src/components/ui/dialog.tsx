@@ -25,15 +25,16 @@ export const dialogClasses = {
   viewport:
     "fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6",
   popup: [
-    "relative flex w-full max-w-lg flex-col gap-5 rounded-xl bg-popover p-6 text-popover-foreground outline-hidden",
+    // min-w-0: as the viewport's grid item, content wider than the screen would otherwise widen it.
+    "relative flex w-full min-w-0 max-w-lg flex-col gap-5 rounded-xl bg-popover p-6 text-popover-foreground outline-hidden",
     popupClasses.shadow,
     "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
     "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
   ].join(" "),
   header: "flex flex-col gap-1.5",
   footer: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-  title: "font-semibold text-lg leading-snug tracking-tight",
-  description: "text-muted-foreground text-sm",
+  title: "wrap-break-word font-semibold text-lg leading-snug tracking-tight",
+  description: "wrap-break-word text-muted-foreground text-sm",
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),
     "absolute top-4 right-4 size-8 text-muted-foreground hover:text-foreground",

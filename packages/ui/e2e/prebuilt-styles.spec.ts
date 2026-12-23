@@ -713,6 +713,28 @@ for (const [condition, host] of [
       );
     });
 
+    test("a dialog keeps to a 320px phone screen and wraps a long unbroken URL", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      // Reduced motion, so the dialog is measured at full size rather than scaling up.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("dialog-long-url-trigger").click();
+      const dialog = page.getByTestId("dialog-long-url");
+      await expect(dialog).toHaveAttribute("data-open", "");
+      await expect(dialog).not.toHaveAttribute("data-starting-style");
+      // 320 less the viewport's 16px padding on each side, whatever the content's own width.
+      expect((await style(page, "dialog-long-url")).width).toBeLessThanOrEqual(288);
+      const text = await page
+        .getByTestId("dialog-long-url-description")
+        .evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+      expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth);
+    });
+
     test("a preview card link inherits the text colour and keeps its underline", async ({
       page,
     }) => {
