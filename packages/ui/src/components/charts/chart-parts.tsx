@@ -160,7 +160,7 @@ function useChartCursor(
   const focused = useRef(false);
 
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
-  const index = selected === null || count === 0 ? null : Math.min(selected, count - 1);
+  const index = selected === null ? null : Math.min(selected, count - 1);
   const active = shown ? index : null;
   const showing = active !== null;
 
@@ -252,8 +252,29 @@ function useChartCursor(
   };
 }
 
-/** Everything inside a Line or vertical Bar root: legend, plot, x axis, description and table. */
-export function CartesianChart({
+/** Everything inside a Line or vertical Bar root: legend, plot, x axis, description and table, or emptyLabel alone. */
+export function CartesianChart(props: CartesianChartProps) {
+  const { chart, rows, values, emptyLabel } = props;
+  const finite = values.flatMap((line) =>
+    line.slice(0, rows.length).filter((value): value is number => value !== null),
+  );
+  if (finite.length === 0) {
+    return (
+      <div
+        data-slot={`${chart}-plot`}
+        className="relative flex min-h-0 flex-1 items-center justify-center text-muted-foreground text-sm"
+      >
+        {emptyLabel}
+      </div>
+    );
+  }
+  // A component of its own, so the cursor starts afresh when the data returns: an emptied chart takes its input
+  // and plot away with no blur or pointer leave to reset them.
+  return <DrawnChart {...props} finite={finite} />;
+}
+
+function DrawnChart({
+  finite,
   chart,
   mode,
   label,
@@ -268,9 +289,8 @@ export function CartesianChart({
   swatch,
   indexLabel,
   noValueLabel,
-  emptyLabel,
   children,
-}: CartesianChartProps) {
+}: CartesianChartProps & { finite: readonly number[] }) {
   const count = rows.length;
   const plotRef = useRef<HTMLDivElement>(null);
   const axisRef = useRef<HTMLDivElement>(null);
@@ -278,10 +298,6 @@ export function CartesianChart({
   const [stride, setStride] = useState<number | null>(null);
 
   const valueAt = (seriesIndex: number, row: number) => values[seriesIndex]?.[row] ?? null;
-  const finite = values.flatMap((line) =>
-    line.slice(0, count).filter((value): value is number => value !== null),
-  );
-  const empty = finite.length === 0;
 
   // Other rows have other labels: the old stride means nothing until they are measured.
   const rowsKey = rows.join("\u0000");
@@ -289,7 +305,7 @@ export function CartesianChart({
   useEffect(() => {
     setStride(null);
     const axis = axisRef.current;
-    if (empty || !axis || typeof ResizeObserver === "undefined") return;
+    if (!axis || typeof ResizeObserver === "undefined") return;
     // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
     const observer = new ResizeObserver(() => {
       const widths = Array.from(axis.children, (item) => item.scrollWidth);
@@ -298,18 +314,7 @@ export function CartesianChart({
     });
     observer.observe(axis);
     return () => observer.disconnect();
-  }, [empty, mode, count, rowsKey]);
-
-  if (empty) {
-    return (
-      <div
-        data-slot={`${chart}-plot`}
-        className="relative flex min-h-0 flex-1 items-center justify-center text-muted-foreground text-sm"
-      >
-        {emptyLabel}
-      </div>
-    );
-  }
+  }, [mode, count, rowsKey]);
 
   const ticks = niceTicks(Math.min(...finite), Math.max(...finite));
   const lo = ticks[0] as number;

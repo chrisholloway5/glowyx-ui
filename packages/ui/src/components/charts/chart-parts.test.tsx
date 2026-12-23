@@ -356,6 +356,35 @@ describe("CartesianChart", () => {
     expect(screen.getByText("No data")).toBeInTheDocument();
   });
 
+  it("shows no tooltip when rows return after an empty spell", () => {
+    const { rerender } = render(<Harness />);
+    act(() => slider().focus());
+    fireEvent.change(slider(), { target: { value: "1" } });
+    expect(tooltip()).toHaveTextContent("Tue");
+    rerender(<Harness rows={[]} values={[[], []]} />);
+    expect(screen.queryByRole("slider")).toBeNull();
+    rerender(<Harness />);
+    expect(tooltip()).toBeNull();
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Fri:/);
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toBeNull();
+  });
+
+  it("forgets a mouse that was over the plot when every value went missing", () => {
+    const { rerender } = render(<Harness />);
+    hover(210);
+    rerender(<Harness values={[days.map(() => null), days.map(() => null)]} />);
+    expect(screen.getByText("No data")).toBeInTheDocument();
+    rerender(<Harness />);
+    expect(tooltip()).toBeNull();
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Fri");
+    act(() => slider().blur());
+    expect(tooltip()).toBeNull();
+  });
+
   it("keeps the server's labels without ResizeObserver", () => {
     vi.stubGlobal("ResizeObserver", undefined);
     render(<Harness {...thirty} />);
