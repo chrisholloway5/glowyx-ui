@@ -389,7 +389,7 @@ function DrawnChart({
         <div
           aria-hidden="true"
           data-slot={`${chart}-y-axis`}
-          className="absolute inset-y-0 right-full w-(--chart-gutter)"
+          className="pointer-events-none absolute inset-y-0 right-full w-(--chart-gutter)"
         >
           {view.ticks.map((tick, i) => (
             <span
