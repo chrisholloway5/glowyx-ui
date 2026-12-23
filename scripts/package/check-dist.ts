@@ -122,6 +122,8 @@ const api = [
   "DialogContent",
   "GradientText",
   "Aurora",
+  "DirectionProvider",
+  "DirectionProviderProps",
   "useReducedMotion",
   "useInView",
   "usePageVisible",

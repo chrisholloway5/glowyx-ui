@@ -224,6 +224,12 @@ describe("registry lib", () => {
     expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems)).toEqual(barrel);
   });
 
+  // Whoever copies the source has @base-ui/react, and imports the provider from there.
+  it("leaves out what only the package needs", () => {
+    const provider = 'export { DirectionProvider } from "./lib/direction-provider.js";';
+    expect(parseBarrel(`${provider}\n${barrelSource}`, barrelItems)).toEqual(barrel);
+  });
+
   it("splits a glowyx-ui import into one import per source file", () => {
     expect(split('import { Card, CardContent, LineChart } from "glowyx-ui";')).toEqual({
       content:

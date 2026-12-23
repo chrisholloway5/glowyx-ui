@@ -111,12 +111,14 @@ function Core() {
           </ui.TableRow>
         </ui.TableFooter>
       </ui.Table>
-      <ui.Tabs defaultValue="account">
-        <ui.TabsList aria-label="Settings">
-          <ui.TabsTrigger value="account">Account</ui.TabsTrigger>
-        </ui.TabsList>
-        <ui.TabsContent value="account">Your account.</ui.TabsContent>
-      </ui.Tabs>
+      <ui.DirectionProvider direction="ltr">
+        <ui.Tabs defaultValue="account">
+          <ui.TabsList aria-label="Settings">
+            <ui.TabsTrigger value="account">Account</ui.TabsTrigger>
+          </ui.TabsList>
+          <ui.TabsContent value="account">Your account.</ui.TabsContent>
+        </ui.Tabs>
+      </ui.DirectionProvider>
     </>
   );
 }

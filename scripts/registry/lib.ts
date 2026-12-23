@@ -169,6 +169,12 @@ export interface BarrelEntry {
 /** The barrel's one form of export: a name it renames, or exports another way, isn't read. */
 const BARREL_EXPORT = /^export\s+(?:type\s+)?\{([^}]*)\}\s*from\s*(["'])([^"']+)\2/gm;
 
+/**
+ * What index.ts passes on from Base UI for people who install the package. Whoever copies the
+ * source has @base-ui/react already, so no item ships these, and no block imports them from us.
+ */
+const PACKAGE_ONLY = new Set(["lib/direction-provider"]);
+
 /** Every name packages/ui/src/index.ts exports, values and types, with where it comes from. */
 export function parseBarrel(
   indexSource: string,
@@ -185,6 +191,7 @@ export function parseBarrel(
   const code = withoutComments(indexSource);
   for (const [, braces = "", , specifier = ""] of code.matchAll(BARREL_EXPORT)) {
     const path = resolveRelative(specifier, "index.ts");
+    if (PACKAGE_ONLY.has(path)) continue;
     const entry = shipped.get(path);
     if (!entry)
       throw new Error(`${path} is exported from glowyx-ui, but no registry item ships it`);
