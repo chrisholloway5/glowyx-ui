@@ -7,8 +7,8 @@ import { type CSSProperties, forwardRef, useRef } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
 
-// Each glow is deepened toward the text colour so the words keep 4.5:1 in
-// light and dark mode. The fallbacks keep it working in themes without our tokens.
+// Each glow is deepened toward the text colour so the words keep 4.5:1 in light and dark mode.
+// The value after each comma is for a page that doesn't define that variable.
 const ink = "var(--foreground, oklch(0.18 0.02 265))";
 const defaultColors = [
   `color-mix(in oklab, var(--glow-1, oklch(0.58 0.22 265)) 70%, ${ink})`,
