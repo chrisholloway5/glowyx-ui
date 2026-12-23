@@ -45,22 +45,45 @@ export const PaginationItem = forwardRef<HTMLElement, PaginationItemProps>(
 /** What a link that is out of use carries: no href, and a name that says it is unavailable. */
 const outOfUse = { role: "link", "aria-disabled": "true", "data-disabled": "" };
 
+/**
+ * What PaginationLink, PaginationPrevious and PaginationNext share: the caller's props, and what
+ * `disabled` makes of the link. Out of use, it is always our own <a>: a router's link in `render`
+ * would bring its href along, and `onClick` would still run.
+ */
+function linkParts({
+  disabled,
+  href,
+  ...props
+}: PartProps<"a"> & { disabled?: boolean | undefined }): {
+  props: PartProps<"a">;
+  own: Record<string, unknown>;
+} {
+  if (!disabled) return { props, own: { href } };
+  const { render: _render, onClick: _onClick, ...plain } = props;
+  return { props: plain, own: outOfUse };
+}
+
 export interface PaginationLinkOwnProps {
   /** Marks the current page: aria-current="page", in the outline style. */
   current?: boolean | undefined;
   /**
-   * Dims the link and takes it out of use: no href, role="link", aria-disabled="true" and
-   * data-disabled. On a part rendered as a button, put disabled on the button instead.
+   * Dims the link and takes it out of use: a plain <a> with no href, role="link",
+   * aria-disabled="true" and data-disabled. It ignores `render` and `onClick`, so a router's link
+   * can't navigate. On a part rendered as a button, put disabled on the button instead.
    */
   disabled?: boolean | undefined;
 }
 export type PaginationLinkProps = PaginationLinkOwnProps & PartProps<"a">;
 
-/** A link to one page. Pass `render` to use your router's link, or a button. */
+/**
+ * A link to one page. Pass `render` to use your router's link, or a button. The page number goes
+ * between the tags of PaginationLink itself, so that it stays when the link is disabled.
+ */
 export const PaginationLink = forwardRef<HTMLElement, PaginationLinkProps>(function PaginationLink(
-  { current, disabled, href, ...props },
+  { current, ...props },
   ref,
 ) {
+  const link = linkParts(props);
   return usePart(
     "a",
     "pagination-link",
@@ -68,19 +91,19 @@ export const PaginationLink = forwardRef<HTMLElement, PaginationLinkProps>(funct
       buttonVariants({ variant: current ? "outline" : "ghost" }),
       "h-9 min-w-9 px-2.5 tabular-nums sm:h-10 sm:min-w-10 sm:px-3 disabled:cursor-not-allowed disabled:opacity-50",
     ),
-    props,
+    link.props,
     ref,
-    {
-      ...(disabled ? outOfUse : { href }),
-      ...(current ? { "aria-current": "page" } : {}),
-    },
+    { ...link.own, ...(current ? { "aria-current": "page" } : {}) },
   );
 });
 
 export interface PaginationStepOwnProps {
   /** Accessible name, and the text shown from the sm breakpoint up. Default "Previous", or "Next". */
   label?: string | undefined;
-  /** As on PaginationLink. */
+  /**
+   * Dims the link and takes it out of use, as on PaginationLink: a plain <a> with no href that
+   * ignores `render` and `onClick`.
+   */
   disabled?: boolean | undefined;
 }
 export type PaginationPreviousProps = PaginationStepOwnProps & PartProps<"a">;
@@ -91,15 +114,19 @@ const stepClasses = cn(
   "relative h-9 min-w-9 gap-1 px-2.5 sm:h-10 disabled:cursor-not-allowed disabled:opacity-50",
 );
 
-/** The link to the page before. Below the sm breakpoint only its arrow shows; the name stays. */
+/**
+ * The link to the page before. Below the sm breakpoint only its arrow shows; the name stays. Pass
+ * `render` to use your router's link, or a button.
+ */
 export const PaginationPrevious = forwardRef<HTMLElement, PaginationPreviousProps>(
-  function PaginationPrevious({ label = "Previous", disabled, href, ...props }, ref) {
+  function PaginationPrevious({ label = "Previous", ...props }, ref) {
+    const link = linkParts(props);
     return usePart(
       "a",
       "pagination-previous",
       stepClasses,
       {
-        ...props,
+        ...link.props,
         children: (
           <>
             <ChevronLeftIcon
@@ -114,24 +141,28 @@ export const PaginationPrevious = forwardRef<HTMLElement, PaginationPreviousProp
         ),
       },
       ref,
-      disabled ? outOfUse : { href },
+      link.own,
     );
   },
 );
 
 export type PaginationNextProps = PaginationStepOwnProps & PartProps<"a">;
 
-/** The link to the page after. Below the sm breakpoint only its arrow shows; the name stays. */
+/**
+ * The link to the page after. Below the sm breakpoint only its arrow shows; the name stays. Pass
+ * `render` to use your router's link, or a button.
+ */
 export const PaginationNext = forwardRef<HTMLElement, PaginationNextProps>(function PaginationNext(
-  { label = "Next", disabled, href, ...props },
+  { label = "Next", ...props },
   ref,
 ) {
+  const link = linkParts(props);
   return usePart(
     "a",
     "pagination-next",
     stepClasses,
     {
-      ...props,
+      ...link.props,
       children: (
         <>
           <span data-slot="pagination-next-label" className="sr-only sm:not-sr-only">
@@ -146,7 +177,7 @@ export const PaginationNext = forwardRef<HTMLElement, PaginationNextProps>(funct
       ),
     },
     ref,
-    disabled ? outOfUse : { href },
+    link.own,
   );
 });
 

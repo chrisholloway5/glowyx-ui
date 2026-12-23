@@ -606,7 +606,7 @@ const paginationLinkProps: PropDocs<PaginationLinkOwnProps> = {
   disabled: {
     type: "boolean",
     description:
-      'Dims the link and takes it out of use: no href, role="link", aria-disabled="true" and data-disabled. On a part rendered as a button, put disabled on the button instead.',
+      'Dims the link and takes it out of use: a plain <a> with no href, role="link", aria-disabled="true" and data-disabled. It ignores render and onClick, so your router\'s link can\'t navigate; put the page number in PaginationLink itself, not in what you render. On a part rendered as a button, put disabled on the button instead.',
   },
 };
 
@@ -2782,7 +2782,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [{ keys: "Tab", action: "Moves between the page links." }],
     accessibility:
-      'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',
+      'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable, is left out of the Tab order and does nothing when clicked, whatever you pass to render. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {

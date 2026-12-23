@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { type ComponentProps, createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -42,6 +42,13 @@ function Example(props: Partial<PaginationProps>) {
     </Pagination>
   );
 }
+
+/** Stands for a router's link: a component of its own that needs an href. */
+const RouterLink = forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { href: string }>(
+  function RouterLink(props, ref) {
+    return <a ref={ref} data-router="" {...props} />;
+  },
+);
 
 describe("Pagination", () => {
   it("is a navigation landmark named Pagination, with the current page marked", () => {
@@ -112,6 +119,61 @@ describe("Pagination", () => {
     expect(link).toHaveAttribute("aria-disabled", "true");
     expect(link).toHaveAttribute("data-disabled");
     expect(link).not.toHaveAttribute("href");
+  });
+
+  it.each([
+    ["PaginationLink", PaginationLink],
+    ["PaginationPrevious", PaginationPrevious],
+    ["PaginationNext", PaginationNext],
+  ])("draws a disabled %s plain, whatever it is rendered as", async (name, Part) => {
+    const onClick = vi.fn();
+    const ref = createRef<HTMLElement>();
+    const { rerender } = render(
+      <Part
+        ref={ref}
+        disabled
+        tabIndex={0}
+        aria-label={name}
+        className="mt-1"
+        onClick={onClick}
+        render={<RouterLink href="#page-13" onClick={onClick} />}
+      />,
+    );
+    const link = screen.getByRole("link", { name });
+    expect(link.outerHTML).toMatch(/^<a /);
+    expect(ref.current).toBe(link);
+    expect(link).not.toHaveAttribute("href");
+    expect(link).not.toHaveAttribute("data-router");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link).toHaveAttribute("data-disabled");
+    expect(link).toHaveClass("mt-1");
+    await userEvent.click(link);
+    link.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onClick).not.toHaveBeenCalled();
+
+    // A render function gets no say either.
+    rerender(
+      <Part disabled aria-label={name} render={(props) => <a href="#page-13" {...props} />} />,
+    );
+    expect(screen.getByRole("link", { name })).not.toHaveAttribute("href");
+
+    // In use again, it is the caller's link, and both handlers run.
+    rerender(
+      <Part
+        ref={ref}
+        aria-label={name}
+        onClick={onClick}
+        render={<RouterLink href="#page-13" onClick={onClick} />}
+      />,
+    );
+    const inUse = screen.getByRole("link", { name });
+    expect(ref.current).toBe(inUse);
+    expect(inUse).toHaveAttribute("href", "#page-13");
+    expect(inUse).toHaveAttribute("data-router");
+    expect(inUse).not.toHaveAttribute("aria-disabled");
+    await userEvent.click(inUse);
+    expect(onClick).toHaveBeenCalledTimes(2);
   });
 
   it("says what the ellipsis stands for", () => {
