@@ -158,3 +158,14 @@ for (const dir of ["ltr", "rtl"] as const) {
     expect(dir === "ltr" ? on : on.reverse()).toEqual([18, 2]);
   });
 }
+
+test("a checkbox stays square when the theme's corners are very round", async ({ page }) => {
+  const corner = () =>
+    control(page, "checkbox-off-plain").evaluate((el) =>
+      Number.parseFloat(getComputedStyle(el).borderTopLeftRadius),
+    );
+  await open(page);
+  expect(await corner()).toBeCloseTo(16 / 3, 1);
+  await open(page, { host: ":root { --radius: 2rem; }" });
+  expect(await corner()).toBe(6);
+});
