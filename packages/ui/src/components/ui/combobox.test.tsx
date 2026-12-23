@@ -506,6 +506,21 @@ describe("Combobox in a form that resets", () => {
     expect(screen.queryByRole("listbox")).toBeNull();
   });
 
+  it("closes its open list on a reset, and the focus stays in its input", async () => {
+    render(
+      <Resettable>
+        <Demo name="fruit" defaultValue="Apple" />
+      </Resettable>,
+    );
+    await userEvent.clear(fruitInput());
+    await userEvent.type(fruitInput(), "ban");
+    await screen.findByRole("option", { name: "Banana" });
+    await act(async () => form().reset());
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(fruitInput()).toHaveValue("Apple");
+    expect(fruitInput()).toHaveFocus();
+  });
+
   it("hands its hidden input to the caller's inputRef, after a reset too", async () => {
     const inputRef = createRef<HTMLInputElement>();
     render(
