@@ -121,7 +121,17 @@ A re-run always uses the commit that was tagged. If the code has to change, you 
 Only for when staging doesn't work. The version gets no provenance this way.
 
 1. If the version is under **Staged Packages**, reject it. Otherwise npm refuses a second one.
-2. On the run's page, under **Artifacts**, download `package` and unzip it. It holds the file that was tested. If there is none, make it from the tagged commit:
+2. On the run's page, under **Artifacts**, download `package`. Take only the `.tgz` out of it, and put it in a new, empty folder outside the repository. Work out its SHASUM there:
+
+   ```bash
+   sha1sum glowyx-ui-0.1.0.tgz                      # Git Bash or Linux
+   shasum glowyx-ui-0.1.0.tgz                       # macOS
+   Get-FileHash -Algorithm SHA1 glowyx-ui-0.1.0.tgz # PowerShell
+   ```
+
+   It must be the SHASUM under **Build and pack** on the run's page; capitals don't matter here. **If it differs, stop and don't publish it.** Another file has taken its place: find out how.
+
+   If there is no `package` to download, make the file from the tagged commit, then move the `.tgz` to a new, empty folder too:
 
    ```bash
    git fetch --tags && git switch --detach v0.1.0
@@ -130,7 +140,7 @@ Only for when staging doesn't work. The version gets no provenance this way.
    npm run package:check -- --out ../package
    ```
 
-3. In the folder with the file:
+3. In that folder, with nothing in it but the `.tgz`:
 
    ```bash
    npm login
