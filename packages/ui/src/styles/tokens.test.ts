@@ -86,6 +86,7 @@ const nonTextPairs = [
     ["background", "card", "popover"].map((surface) => [mark, surface] as const),
   ),
   ["ring", "muted"] as const, // a tab's focus ring on its list
+  ["primary", "muted"] as const, // the progress fill on its track
 ];
 
 describe("theme tokens", () => {
