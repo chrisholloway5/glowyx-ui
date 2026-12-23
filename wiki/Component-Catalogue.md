@@ -39,16 +39,16 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 
 | Component | What it is | Status |
 |---|---|---|
-| Alert | Inline message: info, success, warning, error | 🔲 |
-| Toast | Temporary notifications with `toast()` | 🔲 |
-| Dialog | Modal window | ✅ |
-| Alert Dialog | Confirmation that needs a decision | 🔲 |
-| Drawer | Panel sliding in from an edge | 🔲 |
-| Popover | Floating panel anchored to a trigger | 🔲 |
-| Tooltip | Short hint on hover or focus | 🔲 |
-| Preview Card | Rich preview on hover | 🔲 |
-| Menu | Dropdown menu with submenus, checkboxes and radios | 🔲 |
-| Context Menu | Right-click menu | 🔲 |
+| Alert | Inline message: info, success, warning, error | ✅ |
+| Toast | Temporary notifications with `toast()` | ✅ |
+| Dialog | Modal window; its close button's label is the `closeLabel` prop | ✅ |
+| Alert Dialog | Confirmation that needs a decision | ✅ |
+| Drawer | Panel sliding in from an edge | ✅ |
+| Popover | Floating panel anchored to a trigger | ✅ |
+| Tooltip | Short hint on hover or focus | ✅ |
+| Preview Card | Rich preview on hover | ✅ |
+| Menu | Dropdown menu with submenus, checkboxes and radios | ✅ |
+| Context Menu | Right-click menu | ✅ |
 
 ## Core: navigation and layout
 
