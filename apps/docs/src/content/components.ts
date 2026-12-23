@@ -248,7 +248,8 @@ const fieldProps = {
   validationMode: {
     type: '"onSubmit" | "onBlur" | "onChange"',
     default: '"onSubmit"',
-    description: "When the field checks its constraints, such as required.",
+    description:
+      "When the field first checks its constraints, such as required. onSubmit works only inside a Form.",
   },
 } satisfies Partial<PropDocs<FieldProps>>;
 
@@ -1922,10 +1923,32 @@ export const componentDocs: ComponentDoc[] = [
       "Wires a control to its label, description and error message, and groups controls in a fieldset.",
     category: "forms",
     registryName: "field",
-    imports: ["Field", "FieldDescription", "FieldLabel", "Input"],
+    imports: ["Button", "Field", "FieldDescription", "FieldError", "FieldLabel", "Form", "Input"],
     usage:
-      'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" />\n      <FieldDescription>We send receipts here.</FieldDescription>\n    </Field>\n  );\n}',
-    examples: ["field-basic", "field-error", "field-fieldset"],
+      'export function Receipts() {\n  return (\n    <Form onFormSubmit={(values) => console.log(values.email)}>\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" required />\n        <FieldDescription>We send receipts here.</FieldDescription>\n        <FieldError>Enter your email address.</FieldError>\n      </Field>\n      <Button type="submit">Save</Button>\n    </Form>\n  );\n}',
+    examples: ["field-basic", "field-error", "field-fieldset", "field-terms"],
+    notes: [
+      {
+        id: "when-errors-show",
+        title: "When an error shows",
+        text: 'Put your Fields in a Form. On submit it checks every constraint, such as required or type="email", shows the FieldError of each wrong Field and focuses the first. Its button needs type="submit", because a Button is type="button" unless you say so.',
+      },
+      {
+        id: "plain-form",
+        title: "In a plain form",
+        text: 'Without Form, a submit never shows a FieldError: people get only the browser\'s own message, and with noValidate they get none. validationMode="onBlur" shows a wrong value when the person leaves the field, and "onChange" shows it while they type. In both, a required field nobody has typed in still shows nothing.',
+      },
+      {
+        id: "own-checks",
+        title: "Your own checks",
+        text: "Set invalid to show the FieldError yourself. A screen reader doesn't announce an error that appears this way: it is read only when the person comes back to the control. For what a server says after a submit, use the errors of Form, which moves the focus to the first wrong control.",
+      },
+      {
+        id: "long-descriptions",
+        title: "Lists in a description",
+        text: "FieldDescription is a paragraph, and HTML allows no list or second paragraph inside one. Pass render={<div />} for those.",
+      },
+    ],
     props: [
       { component: "Field", rows: fieldProps, inherits: everyPropOf("field", "Base UI Field") },
       {
@@ -1935,7 +1958,7 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     accessibility:
-      "FieldLabel names the control. FieldDescription and FieldError are read after its name. FieldError shows when the field is invalid: set invalid from your own checks, or let a constraint such as required decide.",
+      "FieldLabel names the control. FieldDescription and FieldError are read after its name. In a label that holds links, put the whole sentence in one span: see Label.",
   },
   {
     slug: "form",
@@ -1989,7 +2012,7 @@ export const componentDocs: ComponentDoc[] = [
     imports: ["Checkbox", "Label"],
     usage:
       'export function EmailOptIn() {\n  return (\n    <Label>\n      <Checkbox name="updates" /> Email me about new components\n    </Label>\n  );\n}',
-    examples: ["checkbox-basic", "checkbox-group", "checkbox-description"],
+    examples: ["checkbox-basic", "checkbox-group", "checkbox-description", "checkbox-terms"],
     props: [
       {
         component: "Checkbox",
@@ -2004,7 +2027,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [{ keys: "Space", action: "Checks or unchecks the box." }],
     accessibility:
-      "Name it with an enclosing Label or FieldLabel. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",
+      "Name it with an enclosing Label or FieldLabel. When its text holds links, put the whole sentence in one span, or it breaks into columns. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {

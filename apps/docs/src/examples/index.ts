@@ -22,6 +22,7 @@ import CardTeam from "./card-team";
 import CheckboxBasic from "./checkbox-basic";
 import CheckboxDescription from "./checkbox-description";
 import CheckboxGroupExample from "./checkbox-group";
+import CheckboxTerms from "./checkbox-terms";
 import CollapsibleBasic from "./collapsible-basic";
 import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
@@ -35,6 +36,7 @@ import DrawerSides from "./drawer-sides";
 import FieldBasic from "./field-basic";
 import FieldErrorExample from "./field-error";
 import FieldFieldset from "./field-fieldset";
+import FieldTerms from "./field-terms";
 import FormBasic from "./form-basic";
 import FormReactAction from "./form-react-action";
 import FormServerErrors from "./form-server-errors";
@@ -116,6 +118,7 @@ export const examples: Record<string, ComponentType> = {
   "checkbox-basic": CheckboxBasic,
   "checkbox-description": CheckboxDescription,
   "checkbox-group": CheckboxGroupExample,
+  "checkbox-terms": CheckboxTerms,
   "collapsible-basic": CollapsibleBasic,
   "combobox-basic": ComboboxBasic,
   "combobox-field": ComboboxField,
@@ -129,6 +132,7 @@ export const examples: Record<string, ComponentType> = {
   "field-basic": FieldBasic,
   "field-error": FieldErrorExample,
   "field-fieldset": FieldFieldset,
+  "field-terms": FieldTerms,
   "form-basic": FormBasic,
   "form-react-action": FormReactAction,
   "form-server-errors": FormServerErrors,
