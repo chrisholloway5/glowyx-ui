@@ -5,17 +5,17 @@ import { InlineCode, P, PageHeader, Section, SubHeading } from "../../../site/pr
 
 export const metadata: Metadata = { title: "Getting started" };
 
-const followSystem = `<script>
-  const saved = localStorage.getItem("theme");
-  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.classList.toggle("dark", dark);
-</script>`;
-
 const newAppStyles = `body {
   background: var(--background);
   color: var(--foreground);
   font-family: system-ui, sans-serif;
 }`;
+
+const followSystem = `<script>
+  const saved = localStorage.getItem("theme");
+  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle("dark", dark);
+</script>`;
 
 const scrollingLayout = `.main {
   position: relative;
