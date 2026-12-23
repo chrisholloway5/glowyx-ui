@@ -1,4 +1,5 @@
 import type {
+  AlertOwnProps,
   AuroraOwnProps,
   ButtonOwnProps,
   CardPartProps,
@@ -559,6 +560,19 @@ const cardProps = {
   className: classNameRow,
 } satisfies Partial<PropDocs<CardPartProps>>;
 
+const alertProps: PropDocs<AlertOwnProps> = {
+  variant: {
+    type: '"default" | "info" | "success" | "warning" | "error"',
+    default: '"default"',
+    description:
+      "The status. Each of the four shows its own icon in a filled chip; default shows none.",
+  },
+  icon: {
+    type: "ReactNode",
+    description: "Replaces the status icon. Pass null to show no icon.",
+  },
+};
+
 const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
   showCloseButton: {
     type: "boolean",
@@ -1007,6 +1021,29 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",
+  },
+  {
+    slug: "alert",
+    title: "Alert",
+    description: "A message that stands out from the page, with an optional status.",
+    category: "overlays",
+    registryName: "alert",
+    imports: ["Alert", "AlertDescription", "AlertTitle"],
+    usage:
+      'export function SignInAlert() {\n  return (\n    <Alert variant="info">\n      <AlertTitle>New sign-in</AlertTitle>\n      <AlertDescription>\n        Someone signed in to your account from a new browser.\n      </AlertDescription>\n    </Alert>\n  );\n}',
+    examples: ["alert-basic", "alert-status"],
+    props: [
+      {
+        component: "Alert",
+        rows: alertProps,
+        inherits: {
+          ...renderNote("div"),
+          text: "Alert, AlertTitle and AlertDescription also take any div attribute. More on render in",
+        },
+      },
+    ],
+    accessibility:
+      'Alert has role alert, so screen readers announce it when it appears. For a message that is part of the page from the start, or isn\'t urgent, pass role="status". The icon is decorative, so say what happened in AlertTitle.',
   },
   {
     slug: "dialog",

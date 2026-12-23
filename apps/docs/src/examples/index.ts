@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import AlertBasic from "./alert-basic";
+import AlertStatus from "./alert-status";
 import AuroraHero from "./aurora-hero";
 import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
@@ -37,6 +39,8 @@ import ToggleOutline from "./toggle-outline";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
+  "alert-basic": AlertBasic,
+  "alert-status": AlertStatus,
   "aurora-hero": AuroraHero,
   "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,
