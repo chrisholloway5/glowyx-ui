@@ -294,9 +294,15 @@ export const title = cn("text-lg");
       'const G = await import("glowyx-ui");',
       'export { Card } from "glowyx-ui";',
       'export * from "glowyx-ui";',
+      'import "glowyx-ui/styles.css";',
+      'import { Card } from "glowyx-ui/card";',
+      'import G /* all of it */ from "glowyx-ui"; // The library',
+      'import * as G from "glowyx-ui"',
     ]) {
       expect(() =>
-        split(`import { cn } from "cn";\n// The library.\n${statement}\ncn();\n`),
+        split(
+          `import { cn } from "cn";\nfunction total() {}\n// The library.\n${statement}\ncn();\n`,
+        ),
       ).toThrow(
         new Error(
           `${BLOCK}/sales.tsx imports glowyx-ui in a form the registry can't split: ${statement}`,

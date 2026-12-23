@@ -109,18 +109,24 @@ function withoutComments(source: string): string {
 
 /**
  * What leads up to a module's name: an import or a re-export, which starts its line or follows a
- * semicolon, or an `import(`.
+ * semicolon, or an `import(`. The group is the import or re-export alone.
  */
 const MODULE_LEAD =
-  /(?:^|;)[ \t]*(?:(?:import|export)\b[\w$\s,*]*(?:\{[^{}]*\}\s*)?\bfrom|import)\s*(?=["'])|(?<![\w$.])import\s*\(\s*(?=["'])/gm;
+  /(?:^|;)[ \t]*((?:(?:import|export)\b[\w$\s,*]*(?:\{[^{}]*\}\s*)?\bfrom|import)\s*)(?=["'])|(?<![\w$.])import\s*\(\s*(?=["'])/gm;
 
 /**
- * Where the strings that name modules start, in imports, re-exports and `import()`s. Look up where
- * a string starts, and a label that ends in "from" isn't taken for the start of an import.
+ * Where the strings that name modules start, in imports, re-exports and `import()`s, each with
+ * where its statement starts. Look up where a string starts, and a label that ends in "from" isn't
+ * taken for the start of an import.
  */
-function moduleNames(source: string): Set<number> {
+function moduleNames(source: string): Map<number, number> {
   const leads = withoutComments(source).matchAll(MODULE_LEAD);
-  return new Set(Array.from(leads, ({ 0: lead, index }) => index + lead.length));
+  return new Map(
+    Array.from(leads, ({ 0: match, 1: lead = match, index }): [number, number] => {
+      const name = index + match.length;
+      return [name, name - lead.length];
+    }),
+  );
 }
 
 /** The modules a source names. */
@@ -190,6 +196,15 @@ function importStatement(keyword: string, names: string[], from: string): string
   return `${keyword} {\n${names.map((name) => `  ${name},\n`).join("")}} from "${from}";`;
 }
 
+/** The library's name as a string, or the name of a path in it. */
+const LIBRARY = /(["'])glowyx-ui(?:\/[^"']*)?\1/;
+
+/** The lines that hold the part of a source from `start` to `end`, as they're written. */
+function linesAt(source: string, start: number, end: number): string {
+  const [rest = ""] = source.slice(end).split("\n", 1);
+  return (source.slice(source.lastIndexOf("\n", start) + 1, end) + rest).trim();
+}
+
 /** The one form that can be split: one or more names in braces, type-only or not. */
 const BARREL_IMPORT = /^import\s+(type\s+)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/gm;
 
@@ -222,13 +237,18 @@ export function splitBarrelImports(
       .join("\n");
   });
 
-  const unsplit = withoutComments(content)
-    .split(/(?<=;)/)
-    .find((statement) => /(["'])glowyx-ui\1/.test(statement));
-  if (unsplit)
-    throw new Error(
-      `${repoPath} imports glowyx-ui in a form the registry can't split: ${unsplit.trim()}`,
+  const unsplit = LIBRARY.exec(withoutComments(content));
+  if (unsplit) {
+    const { 0: name, index } = unsplit;
+    const statement = linesAt(
+      content,
+      moduleNames(content).get(index) ?? index,
+      index + name.length,
     );
+    throw new Error(
+      `${repoPath} imports glowyx-ui in a form the registry can't split: ${statement}`,
+    );
+  }
   return { content, registryNames: [...registryNames].sort() };
 }
 
