@@ -2389,7 +2389,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [
       { keys: "Arrow keys", action: "Move to the previous or next tab and show its panel." },
-      { keys: "Home or End", action: "Moves to the first or last tab." },
+      { keys: "Home or End", action: "Moves to the first or last tab and shows its panel." },
     ],
     accessibility:
       "Name the list with aria-label, or with aria-labelledby pointing at a heading. Only the selected tab is in the Tab order. The arrow keys move between tabs and show each panel as they reach it; pass activateOnFocus={false} when a panel is slow to show, so Enter or Space chooses it. A list too wide for its container scrolls sideways, and the focused tab scrolls into view.",
