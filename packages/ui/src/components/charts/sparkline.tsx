@@ -55,6 +55,8 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
   const line = joined.map((points) => linePath(points, "smooth")).join("");
   const glow = area ? joined.map((points) => areaPath(points, "smooth", 100)).join("") : "";
   const colorStyle = { "--chart-color": color } as CSSProperties;
+  // A caller can also name it the way any element is named. Hidden, it would lose that name.
+  const named = label || props["aria-label"] || props["aria-labelledby"];
 
   return usePart(
     "span",
@@ -109,6 +111,6 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
       ),
     },
     ref,
-    label ? { role: "img", "aria-label": label } : { "aria-hidden": "true" },
+    named ? { role: "img", "aria-label": label } : { "aria-hidden": "true" },
   );
 });

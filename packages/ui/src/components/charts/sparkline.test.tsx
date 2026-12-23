@@ -38,6 +38,19 @@ describe("Sparkline", () => {
     expect(image).not.toHaveAttribute("aria-hidden");
   });
 
+  it("is an image named by the caller's aria-label or aria-labelledby too", () => {
+    const { rerender } = render(<Sparkline data={trend} aria-label="Orders, falling" />);
+    expect(screen.getByRole("img", { name: "Orders, falling" })).toBe(part("sparkline"));
+    rerender(
+      <>
+        <h2 id="revenue">Revenue, rising over 30 days</h2>
+        <Sparkline data={trend} aria-labelledby="revenue" />
+      </>,
+    );
+    const image = screen.getByRole("img", { name: "Revenue, rising over 30 days" });
+    expect(image).toBe(part("sparkline"));
+  });
+
   it("spans the lowest value to the highest, wherever zero is", () => {
     const { rerender } = render(<Sparkline data={[20, 30, 25]} />);
     for (const data of [
