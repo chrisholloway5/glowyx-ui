@@ -1502,6 +1502,17 @@ for (const [condition, host] of [
       expect(await expectInsideHole("hovered")).toBeGreaterThan(1);
     });
 
+    test("a donut's total follows the theme's type scale", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart");
+      const total = root.locator("[data-slot=donut-chart-center] > *").first();
+      await expect(total).toHaveCSS("font-size", "24px");
+      await root.evaluate((el) => {
+        el.style.setProperty("--text-2xl", "28px");
+      });
+      await expect(total).toHaveCSS("font-size", "28px");
+    });
+
     test("a donut shows the segment under the pointer in its centre", async ({ page }) => {
       await open(page, host);
       await page.keyboard.press("Escape");

@@ -235,7 +235,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                 {/* The hole is 64% of the ring: a total longer than seven characters shrinks to stay inside it. */}
                 <span
                   className="whitespace-nowrap font-semibold text-2xl tabular-nums"
-                  style={{ fontSize: `min(1.5rem, ${round(88 / headline.length)}cqi)` }}
+                  style={{
+                    fontSize: `min(var(--text-2xl, 1.5rem), ${round(88 / headline.length)}cqi)`,
+                  }}
                 >
                   {headline}
                 </span>
