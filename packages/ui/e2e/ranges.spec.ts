@@ -70,6 +70,43 @@ test("a slider goes back with its form, after a reset button and after a form ac
   await expect(tip).toHaveValue("10");
 });
 
+for (const [name, kind] of [
+  ["owned", "a controlled"],
+  ["own", "an uncontrolled"],
+] as const) {
+  test(`${kind} slider that is being dragged stays with the pointer when its form resets`, async ({
+    page,
+  }) => {
+    await open(page);
+    const form = page.getByTestId(name);
+    const slider = page.getByRole("slider", { name, exact: true });
+    await form.scrollIntoViewIfNeeded();
+    const box = await part(page, name, "slider-control").boundingBox();
+    if (!box) throw new Error("The slider isn't drawn");
+    const move = (share: number) =>
+      page.mouse.move(box.x + box.width * share, box.y + box.height / 2, { steps: 4 });
+    await move(0.4);
+    await page.mouse.down();
+    await move(0.6);
+    await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(50);
+    // React resets a form like this when its action has finished. Two frames later it has rendered.
+    await form.evaluate(async (el: HTMLFormElement) => {
+      el.reset();
+      for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+    });
+    await move(0.9);
+    const value = await slider.inputValue();
+    expect(Number(value)).toBeGreaterThan(85);
+    await page.mouse.up();
+    await expect(form.locator("output")).toHaveText(value);
+    await expect(slider).toHaveValue(value);
+    expect(await form.evaluate((el: HTMLFormElement) => new FormData(el).get("level"))).toBe(value);
+    // The next reset, with nobody dragging, counts again.
+    await form.evaluate((el: HTMLFormElement) => el.reset());
+    await expect(slider).toHaveValue(name === "own" ? "20" : value);
+  });
+}
+
 test("an invalid slider has a red thumb, and focus still shows on it", async ({ page }) => {
   await open(page);
   const thumb = part(page, "invalid", "slider-thumb");

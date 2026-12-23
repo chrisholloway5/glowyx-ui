@@ -99,7 +99,7 @@ function ComboboxRoot({
   onOpenChangeComplete,
   ...props
 }: RootProps) {
-  const { key, ref } = useFormReset(inputRef, "[data-slot=combobox-frame]");
+  const { key, ref } = useFormReset(inputRef, { part: "[data-slot=combobox-frame]" });
   const { itemToStringLabel, locale } = props;
   // What has been typed since the list opened. The value's own text, once chosen, isn't.
   const [typed, setTyped] = useState("");

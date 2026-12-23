@@ -10,9 +10,29 @@ import {
   SliderLabel,
   SliderValue,
 } from "glowyx-ui";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const range = ["Minimum price", "Maximum price"];
+
+/** A slider in a form, which says what it was told to commit. */
+function Dragged({ controlled }: { controlled: boolean }) {
+  const name = controlled ? "owned" : "own";
+  const [value, setValue] = useState(20);
+  const [committed, setCommitted] = useState<number[]>([]);
+  return (
+    <form data-testid={name}>
+      <Slider
+        name="level"
+        aria-label={name}
+        {...(controlled ? { value } : { defaultValue: 20 })}
+        onValueChange={setValue}
+        onValueCommitted={(next) => setCommitted((before) => [...before, next])}
+      />
+      <output>{committed.join()}</output>
+    </form>
+  );
+}
 
 function App() {
   return (
@@ -45,6 +65,8 @@ function App() {
         <Slider name="tip" defaultValue={10} aria-label="Tip" />
         <button type="submit">Save</button>
       </form>
+      <Dragged controlled />
+      <Dragged controlled={false} />
       <DirectionProvider direction={document.documentElement.dir === "rtl" ? "rtl" : "ltr"}>
         <Slider data-testid="directed" defaultValue={50} aria-label="Directed" />
       </DirectionProvider>

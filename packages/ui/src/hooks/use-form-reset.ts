@@ -61,10 +61,13 @@ function isInPopupOf(opener: Element, active: Element): boolean {
  *
  * A control without an element around all of it puts `ref` on an input after its parts, and says with
  * the selector `part` which of them takes the focus. Nothing else beside it is the hook's business.
+ *
+ * A reset passes by while the control matches the selector `busy`: starting again would take a
+ * slider's thumb out of the hand that is dragging it.
  */
 export function useFormReset<E extends Element>(
   forwardedRef?: Ref<E>,
-  part?: string,
+  { part, busy }: { part?: string | undefined; busy?: string | undefined } = {},
 ): { key: number; ref: RefCallback<E> } {
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
@@ -98,7 +101,7 @@ export function useFormReset<E extends Element>(
       if (!form || form !== event.target) return;
       // After the page's own listeners: one of them may call the reset off.
       queueMicrotask(() => {
-        if (event.defaultPrevented) return;
+        if (event.defaultPrevented || (busy && element.current?.matches(busy))) return;
         const own = focusableOf(element.current, part);
         const active = root.activeElement;
         focused.current = null;
@@ -113,7 +116,7 @@ export function useFormReset<E extends Element>(
     };
     root.addEventListener("reset", onReset);
     return () => root.removeEventListener("reset", onReset);
-  }, [part]);
+  }, [part, busy]);
 
   // If the element that had the focus went with the old control, its twin in the same place takes
   // over, unless the page has moved the focus since.

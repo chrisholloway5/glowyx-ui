@@ -160,6 +160,28 @@ describe("useFormReset", () => {
     host.remove();
   });
 
+  it("leaves a control alone while it is busy, and starts it again at the next reset", async () => {
+    function Busy({ dragging }: { dragging: boolean }) {
+      const { key, ref } = useFormReset<HTMLElement>(undefined, { busy: "[data-dragging]" });
+      return <Switch.Root key={key} ref={ref} data-dragging={dragging ? "" : undefined} />;
+    }
+    const form = (dragging: boolean) => (
+      <Form>
+        <Busy dragging={dragging} />
+      </Form>
+    );
+    const { rerender } = render(form(true));
+    const before = screen.getByRole("switch");
+    await userEvent.click(before);
+    await reset();
+    expect(screen.getByRole("switch")).toBe(before);
+    expect(before).toBeChecked();
+    rerender(form(false));
+    await reset();
+    expect(screen.getByRole("switch")).not.toBe(before);
+    expect(screen.getByRole("switch")).not.toBeChecked();
+  });
+
   it("keeps the focus on the control", async () => {
     render(
       <Form>

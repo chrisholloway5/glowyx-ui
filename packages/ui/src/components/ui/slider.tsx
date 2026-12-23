@@ -59,7 +59,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   forwardedRef,
 ) {
-  const { key, ref } = useFormReset(forwardedRef);
+  const { key, ref } = useFormReset(forwardedRef, { busy: "[data-dragging]" });
   const current = value ?? defaultValue;
   const count = Array.isArray(current) ? current.length : 1;
   // A single thumb is the control, so it takes the name that would otherwise stop at the group.
