@@ -31,6 +31,52 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`initials stand in the middle of what shows of their avatar, in ${dir}`, async ({
+    page,
+  }) => {
+    await open(page, { dir });
+    const off = await page.getByTestId("avatars").evaluate((group) => {
+      const ltr = getComputedStyle(group).direction === "ltr";
+      return Array.from(group.children, (el) => {
+        const own = el.getBoundingClientRect();
+        const next = el.nextElementSibling?.getBoundingClientRect();
+        // The next avatar and its 2px ring cover the end of this one.
+        const left = next && !ltr ? next.right + 2 : own.left;
+        const right = next && ltr ? next.left - 2 : own.right;
+        const words = document.createRange();
+        words.selectNodeContents(el.querySelector("[data-slot=avatar-fallback]") as Element);
+        const text = words.getBoundingClientRect();
+        return (text.left + text.right) / 2 - (left + right) / 2;
+      });
+    });
+    expect(off).toHaveLength(5);
+    for (const [i, by] of off.entries()) expect(by, `avatar ${i}`).toBeCloseTo(0, 0);
+  });
+}
+
+test("avatars in a group stay where they are while one has its popover open", async ({ page }) => {
+  await open(page);
+  const people = page.getByTestId("people");
+  const places = () =>
+    people.locator("[data-slot=popover-trigger]").evaluateAll((els) =>
+      els.map((el) => {
+        const words = document.createRange();
+        words.selectNodeContents(el);
+        return [el.getBoundingClientRect().left, words.getBoundingClientRect().left];
+      }),
+    );
+  const closed = await places();
+  for (const initials of ["AL", "JD"]) {
+    await people.getByText(initials).click();
+    await expect(page.getByText("Profile")).toBeVisible();
+    expect(await people.locator("> *").count(), "Base UI's own elements").toBeGreaterThan(3);
+    expect(await places(), `${initials} open`).toEqual(closed);
+    await page.keyboard.press("Escape");
+    await expect(page.getByText("Profile")).toHaveCount(0);
+  }
+});
+
 /** How far the middle of a checkbox is below the middle of the line it stands in. */
 function offsets(page: Page) {
   return page.getByTestId("orders").evaluate((table) =>

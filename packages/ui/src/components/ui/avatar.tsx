@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
+import { cn } from "cn";
 import { type ForwardedRef, forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -92,9 +93,16 @@ export const AvatarGroup = forwardRef<HTMLElement, AvatarGroupProps>(function Av
   return usePart(
     "div",
     "avatar-group",
-    // The children by place, not by data-slot: a trigger that renders an Avatar gives it its own. The
-    // round corners are for a link around one, and yield to any corner the child has.
-    "flex items-center [&>*]:ring-2 [&>*]:ring-background [&>*:not(:first-child)]:-ms-2 [:where(&>*)]:rounded-full",
+    cn(
+      // The children by place, not by data-slot: a trigger that renders an Avatar gives it its own.
+      // The round corners are for a link around one, and yield to any corner the child has.
+      "flex items-center [&>*]:ring-2 [&>*]:ring-background [:where(&>*)]:rounded-full",
+      // An open popover or menu puts hidden, fixed elements beside its trigger. They don't count.
+      "[&>:not([style*=fixed])~:not([style*=fixed])]:-ms-2",
+      // The next avatar covers 10px of this one, its ring included: the initials keep to the rest.
+      // It yields to any padding class of the fallback's own.
+      "[:where(&>:has(~:not([style*=fixed])))_span:where([data-slot=avatar-fallback])]:pe-2.5",
+    ),
     props,
     ref,
   );

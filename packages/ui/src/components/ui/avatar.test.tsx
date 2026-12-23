@@ -149,7 +149,7 @@ describe("Avatar", () => {
       "items-center",
       "[&>*]:ring-2",
       "[&>*]:ring-background",
-      "[&>*:not(:first-child)]:-ms-2",
+      "[&>:not([style*=fixed])~:not([style*=fixed])]:-ms-2",
     ]) {
       expect(group, name).toHaveClass(name);
     }

@@ -15,6 +15,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
   ScrollArea,
   Separator,
   Skeleton,
@@ -52,6 +55,22 @@ function Avatars() {
       <Avatar className="rounded-md">
         <AvatarFallback>GX</AvatarFallback>
       </Avatar>
+    </AvatarGroup>
+  );
+}
+
+/** Avatars that open a popover: while one is open, Base UI puts a hidden element on both sides. */
+function People() {
+  return (
+    <AvatarGroup data-testid="people">
+      {["AL", "MK", "JD"].map((initials) => (
+        <Popover key={initials}>
+          <PopoverTrigger nativeButton={false} render={<Avatar />}>
+            <AvatarFallback>{initials}</AvatarFallback>
+          </PopoverTrigger>
+          <PopoverContent>Profile</PopoverContent>
+        </Popover>
+      ))}
     </AvatarGroup>
   );
 }
@@ -168,6 +187,7 @@ function App() {
   return (
     <main style={{ display: "grid", gap: 16, width: 288 }}>
       <Avatars />
+      <People />
       <Orders />
       <LongText />
       <Fills />
