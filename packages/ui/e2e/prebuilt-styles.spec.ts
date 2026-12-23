@@ -783,6 +783,74 @@ for (const [condition, host] of [
       expect(inner.scrollTop).toBe(200);
     });
 
+    test("a tab list wider than its container scrolls inside it, and End brings the last tab into view", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const list = wrapper.locator("[data-slot=tabs-list]");
+      const outer = await wrapper.boundingBox();
+      const box = await list.boundingBox();
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+        (outer?.x ?? 0) + (outer?.width ?? 0) + 0.5,
+      );
+      expect(await list.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      await wrapper.getByRole("tab", { name: "Section 1" }).click();
+      await page.keyboard.press("End");
+      const last = wrapper.getByRole("tab", { name: "Section 8" });
+      await expect(last).toBeFocused();
+      await expect(last).toHaveAttribute("aria-selected", "true");
+      await expect(async () => {
+        const tab = await last.boundingBox();
+        const view = await list.boundingBox();
+        expect(tab?.x ?? 0).toBeGreaterThanOrEqual((view?.x ?? 0) - 0.5);
+        expect((tab?.x ?? 0) + (tab?.width ?? 0)).toBeLessThanOrEqual(
+          (view?.x ?? 0) + (view?.width ?? 0) + 0.5,
+        );
+      }).toPass();
+    });
+
+    test("the selected tab is drawn on its own fill inside the pill-shaped list", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const list = wrapper.locator("[data-slot=tabs-list]");
+      const fill = (el: Locator) => el.evaluate((node) => getComputedStyle(node).backgroundColor);
+      const listFill = await fill(list);
+      const selected = await fill(wrapper.getByRole("tab", { name: "Section 1" }));
+      expect(selected).not.toBe(transparent);
+      expect(selected).not.toBe(listFill);
+      expect(await fill(wrapper.getByRole("tab", { name: "Section 2" }))).toBe(transparent);
+      const pill = await list.evaluate((el) => ({
+        radius: Number.parseFloat(getComputedStyle(el).borderTopLeftRadius),
+        height: el.getBoundingClientRect().height,
+      }));
+      expect(pill.radius).toBeGreaterThanOrEqual(pill.height / 2);
+    });
+
+    test("the selected tab draws a primary bar under its label, and the others do not", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const wrapper = page.getByTestId("tabs-narrow");
+      const bar = (name: string) =>
+        wrapper.getByRole("tab", { name }).evaluate((el) => {
+          const s = getComputedStyle(el, "::after");
+          return { opacity: s.opacity, backgroundColor: s.backgroundColor };
+        });
+      const primary = (await style(page, "button-default")).backgroundColor;
+      expect(await bar("Section 1")).toEqual({ opacity: "1", backgroundColor: primary });
+      expect((await bar("Section 2")).opacity).toBe("0");
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);

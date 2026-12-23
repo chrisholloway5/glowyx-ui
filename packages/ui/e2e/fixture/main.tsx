@@ -64,6 +64,10 @@ import {
   SelectValue,
   Slider,
   Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
   Toaster,
   Toggle,
@@ -78,6 +82,8 @@ import { createRoot } from "react-dom/client";
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
 const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
 // The kind of text an error message holds: its long id has nowhere a line may break.
+const sections = ["1", "2", "3", "4", "5", "6", "7", "8"];
+
 const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
 
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
@@ -313,6 +319,23 @@ function App() {
         <NumberField data-testid="number-field" aria-label="Guests" defaultValue={2} />
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
+      {/* Eight tabs in 240px, wider than the box in any font: the list has to scroll inside it. */}
+      <div data-testid="tabs-narrow" style={{ width: 240 }}>
+        <Tabs defaultValue="1">
+          <TabsList aria-label="Sections">
+            {sections.map((n) => (
+              <TabsTrigger key={n} value={n}>
+                Section {n}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {sections.map((n) => (
+            <TabsContent key={n} value={n}>
+              Panel {n}
+            </TabsContent>
+          ))}
+        </Tabs>
+      </div>
       <Toggle data-testid="toggle">Bold</Toggle>
       <Toggle data-testid="toggle-pressed" defaultPressed>
         Italic
