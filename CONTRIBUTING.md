@@ -39,6 +39,7 @@ npm test            # runs the unit tests
 npm run lint        # lint + format check
 npm run typecheck
 npm run verify      # everything CI runs, except the tests on React 18
+npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
 `npm run verify` also tests in a browser. Install it once with `npx playwright install chromium`.

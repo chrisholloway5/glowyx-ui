@@ -1,5 +1,6 @@
 /**
- * Takes the README's two pictures of the components: `npm run media`. By hand, not in CI.
+ * Takes the README's two pictures of the components: `npm run media`. By hand, not in CI:
+ * run it after a change to how the theme or a component in the picture looks, and before a release.
  *
  * It bundles page.tsx against the built package, sets it into an empty page and photographs that at
  * twice its size: .github/assets/components-light.png and components-dark.png, 960 by 620 CSS
