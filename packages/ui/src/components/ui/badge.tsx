@@ -1,0 +1,41 @@
+"use client";
+
+import { cn } from "cn";
+import { type ForwardedRef, forwardRef } from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { statusClasses } from "../../lib/status-styles.js";
+
+export interface BadgeOwnProps {
+  /** Default "default". */
+  variant?: "default" | "secondary" | "outline" | "info" | "success" | "warning" | "error";
+}
+
+export type BadgeProps = BadgeOwnProps & PartProps<"span">;
+
+const variantClasses: Record<NonNullable<BadgeOwnProps["variant"]>, string> = {
+  default: "bg-primary text-primary-foreground",
+  secondary: "bg-secondary text-secondary-foreground",
+  outline: "border-border text-foreground",
+  info: statusClasses.info,
+  success: statusClasses.success,
+  warning: statusClasses.warning,
+  error: statusClasses.error,
+};
+
+/** A short label for a status, a count or a category. Render it as a link with `render`. */
+export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
+  { variant = "default", ...props },
+  ref,
+) {
+  return usePart(
+    "span",
+    "badge",
+    cn(
+      "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
+      variantClasses[variant],
+    ),
+    props,
+    ref as ForwardedRef<HTMLElement>,
+    { "data-variant": variant },
+  );
+});
