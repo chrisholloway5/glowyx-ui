@@ -1,11 +1,20 @@
 /**
- * Installs every registry item into a fresh Vite app through the shadcn CLI, then
- * type-checks and builds that app. Run: `node scripts/registry/check.ts [--keep]`.
+ * Installs every registry item into a fresh Vite app through the shadcn CLI, then type-checks
+ * and builds that app. Beside it, adds some of the items to an app that already has shadcn's own
+ * components, which must keep them. Run: `node scripts/registry/check.ts [--keep]`.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { startsWithUseClient } from "./lib.ts";
 import { serveDir } from "./serve.ts";
 
@@ -37,6 +46,40 @@ function run(command: string, args: string[], cwd: string): Promise<void> {
   });
 }
 
+/**
+ * Like `run`, for a command that runs beside others: what it says is printed in one piece at the
+ * end, and returned.
+ */
+function runBeside(
+  command: string,
+  args: string[],
+  cwd: string,
+  env: Record<string, string> = {},
+): Promise<string> {
+  return new Promise((resolveRun, reject) => {
+    const child = spawn(command, args, {
+      cwd,
+      env: { ...process.env, ...env },
+      stdio: ["ignore", "pipe", "pipe"],
+      // Node itself starts without a shell, which would split a path with a space in it.
+      shell: isWindows && command !== process.execPath,
+    });
+    let output = "";
+    for (const stream of [child.stdout, child.stderr]) {
+      stream.setEncoding("utf8").on("data", (text: string) => {
+        output += text;
+      });
+    }
+    child.once("error", reject);
+    child.once("close", (code) => {
+      const line = `${basename(command)} ${args.join(" ")}`;
+      console.log(`\n[beside] $ ${line}\n${output}`);
+      if (code === 0) resolveRun(output);
+      else reject(new Error(`${line} exited with ${code}`));
+    });
+  });
+}
+
 function expectFile(app: string, path: string, check?: (text: string) => string | undefined): void {
   const file = join(app, path);
   if (!existsSync(file)) throw new Error(`${path} was not installed`);
@@ -54,9 +97,88 @@ function expectBuiltCss(app: string, selector: string): void {
   if (!css.includes(selector)) throw new Error(`the built CSS lacks ${selector}`);
 }
 
+/** What is added to the app that has shadcn's button, dialog, label and toggle. */
+const ADDED_BESIDE_SHADCN = [
+  "alert-dialog",
+  "drawer",
+  "toast",
+  "pagination",
+  "field",
+  "select",
+  "slider",
+  "toggle-group",
+];
+
+/** The files the CLI writes for these items and everything they need, mapped to the item each is from. */
+function filesOf(names: string[]): Map<string, string> {
+  const folders: Record<string, string> = { ui: "components/ui", hooks: "hooks", lib: "lib" };
+  const files = new Map<string, string>();
+  const seen = new Set<string>();
+  const queue = [...names];
+  for (let name = queue.pop(); name !== undefined; name = queue.pop()) {
+    if (seen.has(name)) continue;
+    seen.add(name);
+    const item = JSON.parse(readFileSync(join(registryOut, "r", `${name}.json`), "utf8")) as {
+      files: { path: string }[];
+      registryDependencies: string[];
+    };
+    for (const { path } of item.files) {
+      const folder = folders[basename(dirname(path))];
+      if (!folder) throw new Error(`${name}: no folder for ${path}`);
+      files.set(`src/${folder}/${basename(path)}`, name);
+    }
+    queue.push(...item.registryDependencies.map((url) => basename(url, ".json")));
+  }
+  return files;
+}
+
+/**
+ * Most people who copy a component have shadcn's already. Adding ours must ask them nothing, leave
+ * their files alone and compile beside them. `fresh` is the other app, which has every item: its
+ * packages serve this one too.
+ */
+async function addBesideShadcn(app: string, fresh: string): Promise<void> {
+  cpSync(join(here, "fixture"), app, { recursive: true });
+  rmSync(join(app, "src/main.tsx"));
+  cpSync(join(here, "fixture-shadcn"), app, { recursive: true });
+  cpSync(join(fresh, "package.json"), join(app, "package.json"));
+  symlinkSync(join(fresh, "node_modules"), join(app, "node_modules"), "junction");
+
+  const sources = readdirSync(join(app, "src"), { recursive: true, encoding: "utf8" })
+    .filter((path) => /\.tsx?$/.test(path))
+    .map((path) => `src/${path.replaceAll("\\", "/")}`);
+  const before = new Map(sources.map((path) => [path, readFileSync(join(app, path), "utf8")]));
+  const added = filesOf(ADDED_BESIDE_SHADCN);
+  for (const [path, item] of added) {
+    if (before.has(path))
+      throw new Error(`the CLI would ask to overwrite ${path}, which the item "${item}" brings`);
+  }
+
+  // No --yes and no --overwrite. At a question the CLI finds no stdin, and stops there with exit 0.
+  // Its npm install is a dry run: the packages are there, and belong to the other app.
+  const urls = ADDED_BESIDE_SHADCN.map((name) => `${BASE_URL}/r/${name}.json`);
+  const output = await runBeside("npx", ["shadcn", "add", ...urls], app, {
+    npm_config_dry_run: "true",
+  });
+  if (/would you like/i.test(output)) throw new Error("shadcn add asked a question");
+  for (const path of added.keys()) {
+    if (!existsSync(join(app, path))) throw new Error(`${path} was not added`);
+  }
+  for (const [path, text] of before) {
+    if (readFileSync(join(app, path), "utf8") !== text) throw new Error(`${path} was changed`);
+  }
+  await runBeside("npx", ["tsc", "--noEmit"], app);
+
+  // Someone else takes our Button instead of shadcn's. The calls in button-calls.tsx still compile.
+  cpSync(join(fresh, "src/ui/button.tsx"), join(app, "src/components/ui/button.tsx"));
+  await runBeside("npx", ["tsc", "--noEmit"], app);
+}
+
 const registryOut = mkdtempSync(join(tmpdir(), "glowyx-registry-"));
 const app = mkdtempSync(join(tmpdir(), "glowyx-app-"));
+const shadcnApp = mkdtempSync(join(tmpdir(), "glowyx-shadcn-app-"));
 let server: { close(): Promise<void> } | undefined;
+let beside: Promise<PromiseSettledResult<void>[]> | undefined;
 
 try {
   // 1. Build the registry with URLs that point at the local server.
@@ -82,6 +204,9 @@ try {
   // 4. Install every item.
   const urls = items.map((item) => `${BASE_URL}/r/${item.name}.json`);
   await run("npx", ["shadcn", "add", ...urls, "--yes", "--overwrite"], app);
+
+  // 4b. Every package is there now, so this runs beside the steps that follow. Step 7 has the result.
+  beside = Promise.allSettled([addBesideShadcn(shadcnApp, app)]);
 
   // 5. Files land on the user's aliases and bring the tokens they need.
   expectFile(app, "src/ui/dialog.tsx", (text) => {
@@ -301,15 +426,24 @@ try {
   expectBuiltCss(app, ".bg-success");
   expectBuiltCss(app, ".text-destructive-foreground");
 
+  // 7. shadcn's own components keep working beside ours.
+  const problems = (await beside).filter((result) => result.status === "rejected");
+  if (problems.length > 0) throw new Error(problems.map(({ reason }) => reason.message).join("\n"));
+
   console.log(`\nregistry check passed (${items.length + themes.length} items)`);
 } catch (error) {
   console.error(
     `\nregistry check failed: ${error instanceof Error ? error.message : String(error)}`,
   );
-  if (keep) console.error(`app kept at ${app}`);
+  if (keep) console.error(`apps kept at ${app} and ${shadcnApp}`);
   process.exitCode = 1;
 } finally {
+  await beside;
   await server?.close();
   rmSync(registryOut, { recursive: true, force: true });
-  if (!keep) rmSync(app, { recursive: true, force: true });
+  if (!keep) {
+    // First the app whose node_modules is a link to the other's.
+    rmSync(shadcnApp, { recursive: true, force: true });
+    rmSync(app, { recursive: true, force: true });
+  }
 }
