@@ -48,11 +48,15 @@ describe("ScrollArea", () => {
 
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLDivElement>();
-    const { container } = render(<Example ref={ref} className="h-72 max-w-xs" />);
+    // ScrollArea itself takes the ref: a function component gets no ref prop before React 19.
+    const { container } = render(
+      <ScrollArea ref={ref} className="h-72 max-w-xs">
+        Release 1
+      </ScrollArea>,
+    );
     const root = container.querySelector("[data-slot=scroll-area]");
     expect(ref.current).toBe(root);
     expect(root).toHaveClass("relative", "flex", "min-h-0", "flex-col", "h-72", "max-w-xs");
-    expect(root).not.toHaveClass("h-40");
   });
 
   it("puts data-slot on every part", () => {
