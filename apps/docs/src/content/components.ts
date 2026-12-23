@@ -1451,7 +1451,7 @@ export const chartColoursNote = {
 const layoutNote = (size: string) => ({
   id: "layout",
   title: "Size and layout",
-  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content: in a flex row, give it flex-1 or a width. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip and tables follow the page.`,
+  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content: in a flex row, give it flex-1 or a width. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
 });
 
 const chartRows = {
@@ -2685,7 +2685,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        "A Line Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by its own width.",
+        "A Line Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it.",
       ),
       chartColoursNote,
     ],
