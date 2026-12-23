@@ -53,7 +53,7 @@ These come from the spec, with exact values:
 - **Accessibility:** WCAG 2.2 AA. Default theme text contrast is at least 4.5:1, and focus rings are always visible.
 - **No copying:** no code or distinctive visuals copied from other libraries (spec §4). Learning conventions such as import paths and file layouts is fine.
 - **Commits:**
-  - authored as `chrisholloway5` only, with **no `Co-Authored-By` or AI trailers**
+  - authored as `chrisholloway5` only
   - commit at every "Commit" step and push at the end of every task (the owner wants frequent, visible commits)
   - work happens on `main`, and CI must stay green after each push
 - **UI process:** run the `ui-consistency:finding-patterns` skill before Task 1. Run `ui-consistency:verifying` after Task 15.

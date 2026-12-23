@@ -62,7 +62,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-navigation-data`, cut from `main` after milestone 3's PR merges.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push.
-  - Commits are authored as `chrisholloway5` only. Commit messages and the PR body carry **no `Co-Authored-By` and no AI attribution**. This overrides any tool's default attribution.
+  - Commits are authored as `chrisholloway5` only.
   - Push at the end of every task. Never force-push.
   - After each push, wait for CI to finish and read its conclusions with `gh pr checks`. A job still running is not a pass. Milestone 3 carried a failing Linux leg from its first task to its last unnoticed.
   - Commit subjects are short imperative sentences in sentence case: "Add Tabs", "Document Tabs".
@@ -310,7 +310,7 @@ it("forwards the ref", () => { /* ref.current is the element */ });
   ```bash
   gh pr create --draft --base main --head glowyx-ui-navigation-data --title "Navigation, layout and data display (milestone 4)"
   ```
-  The body is a summary plus a checklist of the fourteen components and Card's example. It has no AI attribution.
+  The body is a summary plus a checklist of the fourteen components and Card's example.
 
 ---
 

@@ -61,7 +61,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-overlays`.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push. The owner merges.
-  - Commits are authored as `chrisholloway5` only. Commit messages and the PR body carry **no `Co-Authored-By` and no AI attribution**.
+  - Commits are authored as `chrisholloway5` only.
   - Push at the end of every task.
 - **Notation:** `Part<P, E>` means `React.ForwardRefExoticComponent<P & React.RefAttributes<E>>`.
 - **className:** every wrapper merges `className` with `mergeClassName(base, className)` from `lib/merge-class-name.ts` (Task 1).
@@ -322,7 +322,7 @@ test("a long Select or Combobox popup ends inside the viewport", async ({ page }
   ```bash
   gh pr create --draft --base main --head glowyx-ui-overlays --title "Overlays and feedback (milestone 3)"
   ```
-  The body is a summary plus a checklist of the nine components and Dialog's changes. It has no AI attribution.
+  The body is a summary plus a checklist of the nine components and Dialog's changes.
 
 ---
 

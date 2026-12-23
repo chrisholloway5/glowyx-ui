@@ -51,7 +51,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-forms`.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push. The owner merges.
-  - Commits are authored as `chrisholloway5` only. Commit messages and the PR body carry **no `Co-Authored-By` and no AI attribution**.
+  - Commits are authored as `chrisholloway5` only.
   - Push at the end of every task.
 - **Notation:** `Part<P, E>` below means `React.ForwardRefExoticComponent<P & React.RefAttributes<E>>`. Every Base UI wrapper merges `className` whether the caller passes a string or Base UI's state function, as `input.tsx` does.
 - **`data-slot` on every part.** The prebuilt stylesheet's reset targets `[data-slot]`. The root is named `<component>` and the other parts `<component>-<part>`, for example `select-trigger`.
@@ -245,7 +245,7 @@ const nonTextPairs = ["ring", "destructive", "input", "primary", "accent-foregro
   ```bash
   gh pr create --draft --base main --head glowyx-ui-forms --title "Forms and inputs (milestone 2)"
   ```
-  The body is a summary plus a checklist of the twelve components, with no AI attribution.
+  The body is a summary plus a checklist of the twelve components.
 
 ---
 
