@@ -41,6 +41,14 @@ import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
 import { NumberField } from "@/ui/number-field";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
 import {
   Select,
@@ -163,6 +171,14 @@ function App() {
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
+          <Popover>
+            <PopoverTrigger render={<Button />}>Invite</PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Invite people</PopoverTitle>
+              <PopoverDescription>They get an email.</PopoverDescription>
+              <PopoverClose render={<Button />}>Send invite</PopoverClose>
+            </PopoverContent>
+          </Popover>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>

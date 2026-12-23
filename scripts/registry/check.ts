@@ -94,6 +94,9 @@ try {
   expectFile(app, "src/ui/drawer.tsx", (text) =>
     text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
   );
+  expectFile(app, "src/ui/popover.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
   expectFile(app, "src/ui/field.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );

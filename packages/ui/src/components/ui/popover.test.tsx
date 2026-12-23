@@ -1,0 +1,150 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "./popover.js";
+
+function Demo({ defaultOpen }: { defaultOpen?: boolean }) {
+  return (
+    <Popover defaultOpen={defaultOpen}>
+      <PopoverTrigger>Invite</PopoverTrigger>
+      <PopoverContent>
+        <PopoverTitle>Invite people</PopoverTitle>
+        <PopoverDescription>They get an email with a link.</PopoverDescription>
+        <input aria-label="Email" />
+        <PopoverClose>Send invite</PopoverClose>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+describe("Popover", () => {
+  it("opens as a dialog named by its title and described by its description", async () => {
+    render(<Demo />);
+    await userEvent.click(screen.getByRole("button", { name: "Invite" }));
+    const dialog = await screen.findByRole("dialog", { name: "Invite people" });
+    expect(dialog).toHaveAccessibleDescription("They get an email with a link.");
+  });
+
+  it("moves focus inside, and Escape returns it to the trigger", async () => {
+    render(<Demo />);
+    const trigger = screen.getByRole("button", { name: "Invite" });
+    await userEvent.click(trigger);
+    const dialog = await screen.findByRole("dialog");
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("closes on an outside press", async () => {
+    render(<Demo defaultOpen />);
+    await screen.findByRole("dialog");
+    await userEvent.click(document.body);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("portals into container and passes placement to the positioner", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Invite</PopoverTrigger>
+        <PopoverContent container={host} side="top">
+          <PopoverTitle>Invite people</PopoverTitle>
+        </PopoverContent>
+      </Popover>,
+    );
+    const dialog = await screen.findByRole("dialog");
+    expect(host.contains(dialog)).toBe(true);
+    expect(host.querySelector("[data-slot=popover-positioner]")).toHaveAttribute(
+      "data-side",
+      "top",
+    );
+    host.remove();
+  });
+
+  it("Escape inside a Dialog closes the popover but not the dialog", async () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Order</DialogTitle>
+          <Popover>
+            <PopoverTrigger>Open invite</PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Invite people</PopoverTitle>
+            </PopoverContent>
+          </Popover>
+        </DialogContent>
+      </Dialog>,
+    );
+    const trigger = await screen.findByRole("button", { name: "Open invite" });
+    await userEvent.click(trigger);
+    await screen.findByRole("dialog", { name: "Invite people" });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Invite people" })).toBeNull());
+    expect(screen.getByRole("dialog", { name: "Order" })).toBeInTheDocument();
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("merges className last and forwards ref on PopoverContent", async () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <Popover defaultOpen>
+        <PopoverContent ref={ref} className="p-8 extra">
+          <PopoverTitle>Title</PopoverTitle>
+        </PopoverContent>
+      </Popover>,
+    );
+    const popup = await screen.findByRole("dialog");
+    expect(ref.current).toBe(popup);
+    expect(popup).toHaveClass("extra", "p-8");
+    expect(popup).not.toHaveClass("p-4");
+  });
+
+  it("puts data-slot on every part", async () => {
+    render(<Demo defaultOpen />);
+    const popup = await screen.findByRole("dialog");
+    expect(screen.getByRole("button", { name: "Invite", hidden: true })).toHaveAttribute(
+      "data-slot",
+      "popover-trigger",
+    );
+    expect(popup).toHaveAttribute("data-slot", "popover-content");
+    expect(popup.closest("[data-slot=popover-positioner]")).not.toBeNull();
+    expect(screen.getByRole("heading", { name: "Invite people" })).toHaveAttribute(
+      "data-slot",
+      "popover-title",
+    );
+    expect(screen.getByText("They get an email with a link.")).toHaveAttribute(
+      "data-slot",
+      "popover-description",
+    );
+    expect(screen.getByRole("button", { name: "Send invite" })).toHaveAttribute(
+      "data-slot",
+      "popover-close",
+    );
+  });
+
+  it("renders nothing on the server while closed", () => {
+    expect(renderToString(<Demo />)).not.toContain("They get an email");
+  });
+
+  it("has no axe violations, closed and open", async () => {
+    const { unmount } = render(<Demo />);
+    await expectNoA11yViolations(document.body);
+    unmount();
+    render(<Demo defaultOpen />);
+    await screen.findByRole("dialog");
+    await expectNoA11yViolations(document.body);
+  });
+});

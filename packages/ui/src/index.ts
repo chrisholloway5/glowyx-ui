@@ -121,6 +121,20 @@ export {
   type NumberFieldProps,
 } from "./components/ui/number-field.js";
 export {
+  Popover,
+  PopoverClose,
+  type PopoverCloseProps,
+  PopoverContent,
+  type PopoverContentProps,
+  PopoverDescription,
+  type PopoverDescriptionProps,
+  type PopoverProps,
+  PopoverTitle,
+  type PopoverTitleProps,
+  PopoverTrigger,
+  type PopoverTriggerProps,
+} from "./components/ui/popover.js";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
