@@ -141,6 +141,7 @@ describe("Accordion", () => {
       "accordion-item",
       "accordion-header",
       "accordion-trigger",
+      "accordion-icon",
       "accordion-content",
       "accordion-body",
     ];

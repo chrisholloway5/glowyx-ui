@@ -27,9 +27,12 @@ export const Spinner = forwardRef<HTMLElement, SpinnerProps>(function Spinner(
         <>
           <LoaderCircleIcon
             aria-hidden="true"
+            data-slot="spinner-icon"
             className="animate-spin motion-reduce:animate-none"
           />
-          <span className="sr-only">{label}</span>
+          <span data-slot="spinner-label" className="sr-only">
+            {label}
+          </span>
         </>
       ),
     },

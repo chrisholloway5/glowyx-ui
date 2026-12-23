@@ -53,7 +53,11 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
         className="flex items-center justify-center"
         render={(indicatorProps) => (
           <span {...indicatorProps}>
-            <span aria-hidden="true" className="size-2 rounded-full bg-current" />
+            <span
+              aria-hidden="true"
+              data-slot="radio-group-dot"
+              className="size-2 rounded-full bg-current"
+            />
           </span>
         )}
       />

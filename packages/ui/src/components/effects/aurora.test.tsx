@@ -108,6 +108,19 @@ describe("Aurora", () => {
     expect(a.className).toContain("opacity-50");
   });
 
+  it("carries a data-slot, unless the caller gives it another", () => {
+    const { container } = render(
+      <>
+        <Aurora />
+        <Aurora data-slot="hero-light" />
+      </>,
+    );
+    const slots = Array.from(container.querySelectorAll("[data-glowyx-aurora]"), (el) =>
+      el.getAttribute("data-slot"),
+    );
+    expect(slots).toEqual(["aurora", "hero-light"]);
+  });
+
   it("server-renders paused without touching window", () => {
     expect(renderToString(<Aurora />)).toContain("data-paused");
   });

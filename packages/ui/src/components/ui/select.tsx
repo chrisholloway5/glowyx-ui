@@ -62,8 +62,8 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         {...props}
       >
         {children}
-        <BaseSelect.Icon data-slot="select-icon" className="text-muted-foreground">
-          <ChevronDownIcon aria-hidden="true" className="size-4" />
+        <BaseSelect.Icon data-slot="select-icon" className="text-muted-foreground [&>svg]:size-4">
+          <ChevronDownIcon aria-hidden="true" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
     );
@@ -185,7 +185,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
         data-slot="select-item-indicator"
         className={popupClasses.itemIndicator}
       >
-        <CheckIcon aria-hidden="true" className="size-4" />
+        <CheckIcon aria-hidden="true" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );

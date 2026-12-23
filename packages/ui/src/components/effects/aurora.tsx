@@ -93,6 +93,7 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
     render,
     ref: [forwardedRef, ref],
     // Own props last, so Aurora stays decorative and stray children cannot replace its layers.
-    props: mergeProps<"div">(props, own),
+    // The slot comes first, so the caller's own wins.
+    props: mergeProps<"div">({ "data-slot": "aurora" } as object, props, own),
   });
 });

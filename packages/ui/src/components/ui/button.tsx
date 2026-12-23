@@ -33,7 +33,11 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   ref,
 ) {
   const spinner = (
-    <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
+    <LoaderCircle
+      aria-hidden="true"
+      data-slot="button-spinner"
+      className="animate-spin motion-reduce:animate-none"
+    />
   );
   return (
     <BaseButton

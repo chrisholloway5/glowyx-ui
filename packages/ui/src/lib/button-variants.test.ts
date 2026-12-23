@@ -16,6 +16,11 @@ describe("buttonVariants", () => {
     },
   );
 
+  // A link styled with these classes has no data-slot, so this is what marks it as ours.
+  it("starts with the class glowyx", () => {
+    expect(buttonVariants().split(" ")[0]).toBe("glowyx");
+  });
+
   // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on
   // Destructive), so a gap in the page colour keeps it 3:1 against what sits next to it.
   it.each(variants)("%s draws its focus ring clear of its fill", (variant) => {

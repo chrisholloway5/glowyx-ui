@@ -126,7 +126,8 @@ describe("Menu", () => {
   it("points a submenu's chevron the way the page reads", async () => {
     render(<Demo defaultOpen />);
     const trigger = await screen.findByRole("menuitem", { name: "Send to" });
-    expect(trigger.querySelector("svg")).toHaveClass("lucide-chevron-right", "rtl:rotate-180");
+    const chevron = trigger.querySelector("[data-slot=menu-sub-icon]");
+    expect(chevron).toHaveClass("lucide-chevron-right", "rtl:rotate-180");
   });
 
   it("renders a link item as a link in the menu", async () => {

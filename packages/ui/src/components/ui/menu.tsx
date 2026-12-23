@@ -130,7 +130,7 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
           data-slot="menu-checkbox-item-indicator"
           className={popupClasses.itemIndicator}
         >
-          <CheckIcon aria-hidden="true" className="size-4" />
+          <CheckIcon aria-hidden="true" />
         </BaseMenu.CheckboxItemIndicator>
       </BaseMenu.CheckboxItem>
     );
@@ -161,9 +161,9 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
       {children}
       <BaseMenu.RadioItemIndicator
         data-slot="menu-radio-item-indicator"
-        className={popupClasses.itemIndicator}
+        className={cn(popupClasses.itemIndicator, "[&>svg]:size-2 [&>svg]:fill-current")}
       >
-        <CircleIcon aria-hidden="true" className="size-2 fill-current" />
+        <CircleIcon aria-hidden="true" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
   );
@@ -222,7 +222,11 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
         {...props}
       >
         {children}
-        <ChevronRightIcon aria-hidden="true" className="ms-auto rtl:rotate-180" />
+        <ChevronRightIcon
+          aria-hidden="true"
+          data-slot="menu-sub-icon"
+          className="ms-auto rtl:rotate-180"
+        />
       </BaseMenu.SubmenuTrigger>
     );
   },

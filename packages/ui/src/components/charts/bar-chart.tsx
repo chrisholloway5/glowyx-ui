@@ -154,6 +154,7 @@ function BarMarks({
           return (
             <line
               key={tick.value}
+              data-slot="bar-chart-grid-line"
               data-zero={zero ? "" : undefined}
               x1={0}
               x2={100}
@@ -302,7 +303,11 @@ function BarRows({
                   data-slot="bar-chart-value"
                   className="col-start-2 min-w-0 text-end wrap-break-word tabular-nums @md:col-start-3"
                 >
-                  {series.length > 1 ? <span className="sr-only">{item.label} </span> : null}
+                  {series.length > 1 ? (
+                    <span data-slot="bar-chart-value-label" className="sr-only">
+                      {item.label}{" "}
+                    </span>
+                  ) : null}
                   {/* A right-to-left page would move a minus sign to the number's other end. */}
                   <bdi>{texts[s]?.[i]}</bdi>
                 </span>

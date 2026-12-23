@@ -36,13 +36,13 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     >
       <BaseCheckbox.Indicator
         data-slot="checkbox-indicator"
-        className="flex items-center justify-center text-current"
+        className="flex items-center justify-center text-current [&>svg]:size-3.5"
         render={(indicatorProps, state) => (
           <span {...indicatorProps}>
             {state.indeterminate ? (
-              <MinusIcon aria-hidden="true" className="size-3.5" />
+              <MinusIcon aria-hidden="true" />
             ) : (
-              <CheckIcon aria-hidden="true" className="size-3.5" />
+              <CheckIcon aria-hidden="true" />
             )}
           </span>
         )}

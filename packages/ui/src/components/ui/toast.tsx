@@ -205,7 +205,10 @@ function ToastIcon({ type }: { type?: string }) {
         aria-hidden="true"
         className={cn(statusChip, statusClasses.default)}
       >
-        <LoaderCircleIcon className="animate-spin motion-reduce:animate-none" />
+        <LoaderCircleIcon
+          data-slot="toast-spinner"
+          className="animate-spin motion-reduce:animate-none"
+        />
       </span>
     );
   }

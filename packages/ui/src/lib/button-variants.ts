@@ -6,6 +6,9 @@ import { cva } from "class-variance-authority";
  */
 export const buttonVariants = cva(
   [
+    // Not a utility: it marks the element as ours, as data-slot marks a part, so that styles.css can
+    // keep its utilities to our own elements. A link styled with these classes has no data-slot.
+    "glowyx",
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
     // A no-op under Tailwind's preflight; keeps a plain <a> in step with <Button> without it.
     "box-border no-underline",

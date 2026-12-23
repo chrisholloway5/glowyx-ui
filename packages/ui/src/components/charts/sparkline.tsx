@@ -67,7 +67,7 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
       children: (
         // Inset by the dot's radius, so the dot stays inside the sparkline at any size. The dot and
         // the points are backgrounds, which browsers leave out of print unless told to keep them.
-        <span className="absolute inset-0.75 [print-color-adjust:exact]">
+        <span data-slot="sparkline-plot" className="absolute inset-0.75 [print-color-adjust:exact]">
           <svg
             data-slot="sparkline-svg"
             aria-hidden="true"

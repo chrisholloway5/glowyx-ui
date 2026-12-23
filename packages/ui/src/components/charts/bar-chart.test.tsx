@@ -630,14 +630,21 @@ describe("BarChart", () => {
 
   it("puts data-slot on every part", () => {
     const { container, rerender } = render(<Customers description="New customers fell in March" />);
+    const legend = [
+      "bar-chart-legend",
+      ...Array(2)
+        .fill(["bar-chart-legend-item", "bar-chart-swatch", "bar-chart-legend-label"])
+        .flat(),
+    ];
     const bars = (count: number) => Array(count).fill("bar-chart-bar");
     const resting = [
       "bar-chart",
-      "bar-chart-legend",
+      ...legend,
       "bar-chart-plot",
       "bar-chart-y-axis",
       ...Array(5).fill("bar-chart-tick"),
       "bar-chart-grid",
+      ...Array(5).fill("bar-chart-grid-line"),
       // February's returning customers are missing.
       ...[2, 1, 2, 2, 2, 2].flatMap((count) => ["bar-chart-group", ...bars(count)]),
       "bar-chart-cursor",
@@ -651,20 +658,36 @@ describe("BarChart", () => {
     act(() => slider().focus());
     const focused = [...resting];
     focused.splice(focused.indexOf("bar-chart-group"), 0, "bar-chart-band");
-    focused.splice(focused.indexOf("bar-chart-cursor") + 1, 0, "bar-chart-tooltip");
+    focused.splice(
+      focused.indexOf("bar-chart-cursor") + 1,
+      0,
+      "bar-chart-tooltip",
+      "bar-chart-tooltip-title",
+      "bar-chart-tooltip-list",
+      ...Array(2)
+        .fill([
+          "bar-chart-tooltip-row",
+          "bar-chart-tooltip-name",
+          "bar-chart-swatch",
+          "bar-chart-tooltip-label",
+          "bar-chart-tooltip-value",
+        ])
+        .flat(),
+    );
     expect(slotsOf(container)).toEqual(focused);
 
     rerender(<Customers description="New customers fell in March" orientation="horizontal" />);
-    const pair = ["bar-chart-bar", "bar-chart-value"];
+    const value = ["bar-chart-value", "bar-chart-value-label"];
+    const pair = ["bar-chart-bar", ...value];
     expect(slotsOf(container)).toEqual([
       "bar-chart",
-      "bar-chart-legend",
+      ...legend,
       "bar-chart-list",
       ...[2, 1, 2, 2, 2, 2].flatMap((count) => [
         "bar-chart-row",
         "bar-chart-row-label",
         ...pair,
-        ...(count === 2 ? pair : ["bar-chart-value"]),
+        ...(count === 2 ? pair : value),
       ]),
       "bar-chart-description",
     ]);

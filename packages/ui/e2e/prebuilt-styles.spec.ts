@@ -2296,7 +2296,7 @@ for (const [condition, host] of [
             els.map((el) => `${el.dataset.slot} ${getComputedStyle(el).transitionDuration}`),
           );
       // A sparkline never moves, so it has nothing to turn off.
-      const still = ["svg", "line", "point", "dot"].map((part) => `sparkline-${part} 0s`);
+      const still = ["plot", "svg", "line", "point", "dot"].map((part) => `sparkline-${part} 0s`);
       expect(await durations()).toEqual(still);
       await page.emulateMedia({ reducedMotion: "reduce" });
       expect(await durations()).toEqual(still);

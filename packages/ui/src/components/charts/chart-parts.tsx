@@ -45,7 +45,7 @@ export interface ChartSeriesView {
 
 const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
 
-/** The series' line sample (lineDashes) or fill (barFills), aria-hidden. */
+/** The series' line sample (lineDashes) or fill (barFills), aria-hidden. Its data-slot is "line-chart-swatch" or "bar-chart-swatch". */
 export function ChartSwatch({
   swatch,
   index,
@@ -59,8 +59,9 @@ export function ChartSwatch({
     return (
       <svg
         aria-hidden="true"
+        data-slot="line-chart-swatch"
         viewBox="0 0 16 2"
-        className="block h-0.5 w-4 shrink-0 overflow-visible"
+        className="block h-0.5 w-4 shrink-0 overflow-visible stroke-(--chart-color) forced-colors:stroke-[CanvasText]"
         style={colorOf(color)}
       >
         <line
@@ -71,7 +72,6 @@ export function ChartSwatch({
           strokeWidth="2"
           strokeDasharray={lineDashes[index % 5] || undefined}
           strokeLinecap={index % 5 === 2 ? "round" : "butt"}
-          className="stroke-(--chart-color) forced-colors:stroke-[CanvasText]"
         />
       </svg>
     );
@@ -79,6 +79,7 @@ export function ChartSwatch({
   return (
     <span
       aria-hidden="true"
+      data-slot="bar-chart-swatch"
       className={cn(
         "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] forced-colors:border forced-colors:border-[CanvasText]",
         barFills[index % 3],
@@ -105,9 +106,11 @@ export function ChartLegend({
       className="flex list-none flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground"
     >
       {series.map((item, index) => (
-        <li key={item.key} className="flex min-w-0 items-center gap-1.5">
+        <li key={item.key} data-slot={`${slot}-item`} className="flex min-w-0 items-center gap-1.5">
           <ChartSwatch swatch={swatch} index={index} color={item.color} />
-          <span className="min-w-0 wrap-break-word">{item.label}</span>
+          <span data-slot={`${slot}-label`} className="min-w-0 wrap-break-word">
+            {item.label}
+          </span>
         </li>
       ))}
     </ul>
@@ -427,17 +430,31 @@ function DrawnChart({
               } as CSSProperties
             }
           >
-            <div className="font-medium">{rows[cursor.active]}</div>
-            <div className="flex flex-col gap-1">
+            <div data-slot={`${chart}-tooltip-title`} className="font-medium">
+              {rows[cursor.active]}
+            </div>
+            <div data-slot={`${chart}-tooltip-list`} className="flex flex-col gap-1">
               {series.map((item, s) => {
                 const value = valueAt(s, cursor.active as number);
                 return (
-                  <div key={item.key} className="flex items-center justify-between gap-4">
-                    <span className="flex min-w-0 items-center gap-1.5">
+                  <div
+                    key={item.key}
+                    data-slot={`${chart}-tooltip-row`}
+                    className="flex items-center justify-between gap-4"
+                  >
+                    <span
+                      data-slot={`${chart}-tooltip-name`}
+                      className="flex min-w-0 items-center gap-1.5"
+                    >
                       <ChartSwatch swatch={swatch} index={s} color={item.color} />
-                      <span className="min-w-0 wrap-break-word">{item.label}</span>
+                      <span
+                        data-slot={`${chart}-tooltip-label`}
+                        className="min-w-0 wrap-break-word"
+                      >
+                        {item.label}
+                      </span>
                     </span>
-                    <span className="text-end tabular-nums">
+                    <span data-slot={`${chart}-tooltip-value`} className="text-end tabular-nums">
                       {value === null ? noValueLabel : formatValue(value)}
                     </span>
                   </div>

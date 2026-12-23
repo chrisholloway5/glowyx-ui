@@ -474,7 +474,16 @@ describe("DonutChart", () => {
 
   it("puts data-slot on every part", () => {
     const { container, rerender } = render(<Sources description="Mostly search." />);
-    const row = ["donut-chart-row", "donut-chart-swatch"];
+    const row = [
+      "donut-chart-row",
+      "donut-chart-row-header",
+      "donut-chart-name",
+      "donut-chart-swatch",
+      "donut-chart-label",
+      "donut-chart-value",
+      "donut-chart-value-text",
+      "donut-chart-share",
+    ];
     expect(slotsOf(container)).toEqual([
       "donut-chart",
       "donut-chart-body",
@@ -485,11 +494,17 @@ describe("DonutChart", () => {
       "donut-chart-segment",
       "donut-chart-segment",
       "donut-chart-center",
+      "donut-chart-center-value",
+      "donut-chart-center-label",
       "donut-chart-legend",
+      "donut-chart-caption",
+      ...Array(3).fill(["donut-chart-head", "donut-chart-head-text"]).flat(),
       ...row,
       ...row,
       ...row,
       ...row,
+      ...Array(2).fill(["donut-chart-foot", "donut-chart-foot-text"]).flat(),
+      "donut-chart-foot",
       "donut-chart-description",
     ]);
     rerender(<Sources description="Mostly search." data={[]} />);

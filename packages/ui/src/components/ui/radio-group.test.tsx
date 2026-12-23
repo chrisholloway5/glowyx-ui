@@ -98,7 +98,9 @@ describe("RadioGroup", () => {
     expect(screen.getByTestId("group")).toHaveAttribute("data-slot", "radio-group");
     const radio = screen.getByRole("radio", { name: "A" });
     expect(radio).toHaveAttribute("data-slot", "radio-group-item");
-    expect(radio.querySelector("[data-slot=radio-group-indicator]")).not.toBeNull();
+    expect(
+      radio.querySelector("[data-slot=radio-group-indicator] > [data-slot=radio-group-dot]"),
+    ).not.toBeNull();
   });
 
   it("server-renders without touching window", () => {

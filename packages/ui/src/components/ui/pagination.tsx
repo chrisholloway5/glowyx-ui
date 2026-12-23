@@ -104,8 +104,14 @@ export const PaginationPrevious = forwardRef<HTMLElement, PaginationPreviousProp
         ...props,
         children: (
           <>
-            <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
-            <span className="sr-only sm:not-sr-only">{label}</span>
+            <ChevronLeftIcon
+              aria-hidden="true"
+              data-slot="pagination-previous-icon"
+              className="rtl:rotate-180"
+            />
+            <span data-slot="pagination-previous-label" className="sr-only sm:not-sr-only">
+              {label}
+            </span>
           </>
         ),
       },
@@ -130,8 +136,14 @@ export const PaginationNext = forwardRef<HTMLElement, PaginationNextProps>(funct
       ...props,
       children: (
         <>
-          <span className="sr-only sm:not-sr-only">{label}</span>
-          <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
+          <span data-slot="pagination-next-label" className="sr-only sm:not-sr-only">
+            {label}
+          </span>
+          <ChevronRightIcon
+            aria-hidden="true"
+            data-slot="pagination-next-icon"
+            className="rtl:rotate-180"
+          />
         </>
       ),
     },
@@ -158,7 +170,9 @@ export const PaginationEllipsis = forwardRef<HTMLElement, PaginationEllipsisProp
         children: (
           <>
             <EllipsisIcon aria-hidden="true" />
-            <span className="sr-only">{label}</span>
+            <span data-slot="pagination-ellipsis-label" className="sr-only">
+              {label}
+            </span>
           </>
         ),
       },

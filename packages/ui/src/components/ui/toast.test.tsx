@@ -180,6 +180,7 @@ describe("Toaster", () => {
       expect(chip, name).toHaveClass(name);
     }
     expect(chip?.querySelector("svg")).toHaveClass("lucide-loader-circle", "animate-spin");
+    expect(chip?.querySelector("svg")).toHaveAttribute("data-slot", "toast-spinner");
     await act(async () => {
       resolve("photo.png");
       await upload;

@@ -234,6 +234,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
               >
                 {/* The hole is 64% of the ring: a total longer than seven characters shrinks to stay inside it. */}
                 <bdi
+                  data-slot="donut-chart-center-value"
                   className="whitespace-nowrap font-semibold text-2xl tabular-nums"
                   style={{
                     fontSize: `min(var(--text-2xl, 1.5rem), ${round(88 / headline.length)}cqi)`,
@@ -243,6 +244,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                 </bdi>
                 {/* The legend shows a segment's name whole, so it may be cut here. Nothing else shows the total's label, so a long one shrinks instead: it wraps, so by the root of its length. */}
                 <span
+                  data-slot="donut-chart-center-label"
                   className={cn(
                     "max-w-1/2 wrap-break-word text-muted-foreground text-xs",
                     active && "line-clamp-2",
@@ -260,17 +262,25 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
               </div>
             </div>
             <table data-slot="donut-chart-legend" className="border-collapse text-xs">
-              <caption className="sr-only">{label}</caption>
+              <caption data-slot="donut-chart-caption" className="sr-only">
+                {label}
+              </caption>
               <thead>
                 <tr>
-                  <th scope="col" className="p-0">
-                    <span className="sr-only">{indexLabel ?? index}</span>
+                  <th scope="col" data-slot="donut-chart-head" className="p-0">
+                    <span data-slot="donut-chart-head-text" className="sr-only">
+                      {indexLabel ?? index}
+                    </span>
                   </th>
-                  <th scope="col" className="p-0">
-                    <span className="sr-only">{series.label}</span>
+                  <th scope="col" data-slot="donut-chart-head" className="p-0">
+                    <span data-slot="donut-chart-head-text" className="sr-only">
+                      {series.label}
+                    </span>
                   </th>
-                  <th scope="col" className="p-0">
-                    <span className="sr-only">{shareLabel}</span>
+                  <th scope="col" data-slot="donut-chart-head" className="p-0">
+                    <span data-slot="donut-chart-head-text" className="sr-only">
+                      {shareLabel}
+                    </span>
                   </th>
                 </tr>
               </thead>
@@ -285,9 +295,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                     >
                       <th
                         scope="row"
+                        data-slot="donut-chart-row-header"
                         className="py-1 ps-0 pe-3 text-start font-normal text-muted-foreground"
                       >
-                        <span className="flex items-center gap-1.5">
+                        <span data-slot="donut-chart-name" className="flex items-center gap-1.5">
                           <span
                             data-slot="donut-chart-swatch"
                             aria-hidden="true"
@@ -297,21 +308,34 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                             )}
                             style={segment ? colorOf(segment.color) : undefined}
                           />
-                          <span className={nameClasses}>{row.label}</span>
+                          <span data-slot="donut-chart-label" className={nameClasses}>
+                            {row.label}
+                          </span>
                         </span>
                       </th>
-                      <td className="py-1 ps-0 pe-3 text-end tabular-nums">
+                      <td
+                        data-slot="donut-chart-value"
+                        className="py-1 ps-0 pe-3 text-end tabular-nums"
+                      >
                         {row.value === null ? (
                           // Below the ring, the names take the room that a long text would squeeze them out of.
-                          <span className="inline-block max-w-22 wrap-break-word @sm:max-w-none">
+                          <span
+                            data-slot="donut-chart-value-text"
+                            className="inline-block max-w-22 wrap-break-word @sm:max-w-none"
+                          >
                             {noValueLabel}
                           </span>
                         ) : (
                           // A right-to-left page would move the sign to the number's other end.
-                          <bdi className="whitespace-nowrap">{formatValue.format(row.value)}</bdi>
+                          <bdi data-slot="donut-chart-value-text" className="whitespace-nowrap">
+                            {formatValue.format(row.value)}
+                          </bdi>
                         )}
                       </td>
-                      <td className="py-1 ps-0 pe-0 text-end text-muted-foreground tabular-nums">
+                      <td
+                        data-slot="donut-chart-share"
+                        className="py-1 ps-0 pe-0 text-end text-muted-foreground tabular-nums"
+                      >
                         {segment ? <bdi>{segment.share}</bdi> : null}
                       </td>
                     </tr>
@@ -320,13 +344,17 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row" className="p-0">
-                    <span className="sr-only">{totalLabel}</span>
+                  <th scope="row" data-slot="donut-chart-foot" className="p-0">
+                    <span data-slot="donut-chart-foot-text" className="sr-only">
+                      {totalLabel}
+                    </span>
                   </th>
-                  <td className="p-0">
-                    <span className="sr-only">{total}</span>
+                  <td data-slot="donut-chart-foot" className="p-0">
+                    <span data-slot="donut-chart-foot-text" className="sr-only">
+                      {total}
+                    </span>
                   </td>
-                  <td className="p-0" />
+                  <td data-slot="donut-chart-foot" className="p-0" />
                 </tr>
               </tfoot>
             </table>

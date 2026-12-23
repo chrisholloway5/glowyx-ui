@@ -175,10 +175,13 @@ describe("Pagination", () => {
       "pagination-list",
       "pagination-item",
       "pagination-previous",
+      "pagination-previous-icon",
+      "pagination-previous-label",
       "pagination-item",
       "pagination-link",
       "pagination-item",
       "pagination-ellipsis",
+      "pagination-ellipsis-label",
       "pagination-item",
       "pagination-link",
       "pagination-item",
@@ -187,10 +190,13 @@ describe("Pagination", () => {
       "pagination-link",
       "pagination-item",
       "pagination-ellipsis",
+      "pagination-ellipsis-label",
       "pagination-item",
       "pagination-link",
       "pagination-item",
       "pagination-next",
+      "pagination-next-label",
+      "pagination-next-icon",
     ]);
   });
 

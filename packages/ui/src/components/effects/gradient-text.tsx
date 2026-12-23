@@ -44,6 +44,7 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
 
   const stops = colors && colors.length > 0 ? colors : defaultColors;
   const own: Record<string, unknown> = {
+    "data-slot": "gradient-text",
     "data-glowyx-gradient": "",
     "data-animate": String(animate),
     "data-paused": inView && pageVisible ? undefined : "",

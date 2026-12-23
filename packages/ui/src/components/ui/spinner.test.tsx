@@ -31,7 +31,7 @@ describe("Spinner", () => {
     const slots = [...document.querySelectorAll("[data-slot]")].map((el) =>
       el.getAttribute("data-slot"),
     );
-    expect(slots).toEqual(["spinner"]);
+    expect(slots).toEqual(["spinner", "spinner-icon", "spinner-label"]);
   });
 
   it("server-renders without touching window", () => {

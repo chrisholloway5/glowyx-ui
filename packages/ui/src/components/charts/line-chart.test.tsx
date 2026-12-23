@@ -453,6 +453,9 @@ describe("LineChart", () => {
     const resting = [
       "line-chart",
       "line-chart-legend",
+      ...Array(2)
+        .fill(["line-chart-legend-item", "line-chart-swatch", "line-chart-legend-label"])
+        .flat(),
       "line-chart-plot",
       "line-chart-y-axis",
       ...Array(4).fill("line-chart-tick"),
@@ -479,6 +482,17 @@ describe("LineChart", () => {
       "line-chart-dot",
       "line-chart-cursor",
       "line-chart-tooltip",
+      "line-chart-tooltip-title",
+      "line-chart-tooltip-list",
+      ...Array(2)
+        .fill([
+          "line-chart-tooltip-row",
+          "line-chart-tooltip-name",
+          "line-chart-swatch",
+          "line-chart-tooltip-label",
+          "line-chart-tooltip-value",
+        ])
+        .flat(),
     );
     expect(slotsOf(container)).toEqual(focused);
   });

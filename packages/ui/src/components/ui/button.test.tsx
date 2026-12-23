@@ -57,6 +57,7 @@ describe("Button", () => {
     );
     const b = screen.getByRole("button", { name: "Save" });
     expect(b).toHaveAttribute("aria-busy", "true");
+    expect(b.querySelector("[data-slot=button-spinner]")).toHaveClass("animate-spin");
     b.focus();
     expect(b).toHaveFocus();
     await userEvent.click(b);

@@ -105,7 +105,9 @@ export const BreadcrumbsEllipsis = forwardRef<HTMLElement, BreadcrumbsEllipsisPr
         children: (
           <>
             <EllipsisIcon aria-hidden="true" />
-            <span className="sr-only">{label}</span>
+            <span data-slot="breadcrumbs-ellipsis-label" className="sr-only">
+              {label}
+            </span>
           </>
         ),
       },

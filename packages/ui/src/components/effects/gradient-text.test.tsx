@@ -146,6 +146,17 @@ describe("GradientText", () => {
     expect(css).not.toMatch(/[&<>"']/);
   });
 
+  it("carries a data-slot, unless the caller gives it another", () => {
+    render(
+      <>
+        <GradientText>brilliant</GradientText>
+        <GradientText data-slot="headline">bright</GradientText>
+      </>,
+    );
+    expect(screen.getByText("brilliant")).toHaveAttribute("data-slot", "gradient-text");
+    expect(screen.getByText("bright")).toHaveAttribute("data-slot", "headline");
+  });
+
   it("server-renders without touching window", () => {
     expect(() => renderToString(<GradientText>x</GradientText>)).not.toThrow();
   });

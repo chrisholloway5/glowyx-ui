@@ -185,7 +185,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
         data-slot="combobox-item-indicator"
         className={popupClasses.itemIndicator}
       >
-        <CheckIcon aria-hidden="true" className="size-4" />
+        <CheckIcon aria-hidden="true" />
       </BaseCombobox.ItemIndicator>
     </BaseCombobox.Item>
   );

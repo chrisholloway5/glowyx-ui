@@ -81,6 +81,7 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
           {children}
           <ChevronDownIcon
             aria-hidden="true"
+            data-slot="accordion-icon"
             className="size-4 shrink-0 translate-y-0.5 transition-transform duration-150 motion-reduce:transition-none"
           />
         </BaseAccordion.Trigger>

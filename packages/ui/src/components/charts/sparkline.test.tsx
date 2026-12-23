@@ -270,6 +270,7 @@ describe("Sparkline", () => {
       );
     expect(slots()).toEqual([
       "sparkline",
+      "sparkline-plot",
       "sparkline-svg",
       "sparkline-area",
       "sparkline-line",
@@ -279,6 +280,7 @@ describe("Sparkline", () => {
     rerender(<Sparkline data={[1, 2, null, 3, null, 2, 1]} />);
     expect(slots()).toEqual([
       "sparkline",
+      "sparkline-plot",
       "sparkline-svg",
       "sparkline-line",
       "sparkline-point",
