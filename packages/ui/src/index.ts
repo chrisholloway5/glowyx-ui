@@ -243,6 +243,7 @@ export {
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/ui/radio-group.js";
+export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
 export {
   Select,
   SelectContent,

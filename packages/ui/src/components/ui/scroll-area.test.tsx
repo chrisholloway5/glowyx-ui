@@ -1,0 +1,78 @@
+import { render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { ScrollArea, type ScrollAreaProps } from "./scroll-area.js";
+
+const releases = Array.from({ length: 30 }, (_, index) => `Release ${index + 1}`);
+
+function Example(props: ScrollAreaProps) {
+  return (
+    <ScrollArea className="h-40" {...props}>
+      {releases.map((name) => (
+        <p key={name}>{name}</p>
+      ))}
+    </ScrollArea>
+  );
+}
+
+const slots = (container: HTMLElement) =>
+  [...container.querySelectorAll("[data-slot]")].map((element) =>
+    element.getAttribute("data-slot"),
+  );
+
+describe("ScrollArea", () => {
+  it("renders its children inside the scrolling viewport", () => {
+    const { container } = render(<Example />);
+    const viewport = container.querySelector<HTMLElement>("[data-slot=scroll-area-viewport]");
+    expect(viewport?.querySelector("[data-slot=scroll-area-content]")).toContainElement(
+      screen.getByText("Release 1"),
+    );
+    expect(viewport?.style.overflow).toBe("scroll");
+  });
+
+  it("gives viewportRef the scrolling element", () => {
+    const viewportRef = createRef<HTMLDivElement>();
+    const { container } = render(<Example viewportRef={viewportRef} />);
+    expect(viewportRef.current).toBe(container.querySelector("[data-slot=scroll-area-viewport]"));
+  });
+
+  it("keeps the viewport out of the Tab order while nothing overflows", () => {
+    const { container } = render(<Example />);
+    expect(container.querySelector("[data-slot=scroll-area-viewport]")).toHaveAttribute(
+      "tabindex",
+      "-1",
+    );
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(<Example ref={ref} className="h-72 max-w-xs" />);
+    const root = container.querySelector("[data-slot=scroll-area]");
+    expect(ref.current).toBe(root);
+    expect(root).toHaveClass("relative", "flex", "min-h-0", "flex-col", "h-72", "max-w-xs");
+    expect(root).not.toHaveClass("h-40");
+  });
+
+  it("puts data-slot on every part", () => {
+    const { container } = render(<Example />);
+    // jsdom measures no overflow, so Base UI draws no scrollbar, thumb or corner.
+    expect(slots(container)).toEqual([
+      "scroll-area",
+      "scroll-area-viewport",
+      "scroll-area-content",
+    ]);
+  });
+
+  it("server-renders without touching window", () => {
+    const html = renderToString(<Example />);
+    expect(html).toContain("Release 1");
+    expect(html).toContain('data-slot="scroll-area-viewport"');
+  });
+
+  it("has no axe violations", async () => {
+    render(<Example />);
+    await expectNoA11yViolations(document.body);
+  });
+});
