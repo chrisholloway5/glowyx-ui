@@ -35,6 +35,14 @@ const tailwindStyles = `@import "tailwindcss";
    Leave this out if yours follow the system setting. */
 @custom-variant dark (&:where(.dark, .dark *));`;
 
+const aliases = `{
+  "aliases": {
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  }
+}`;
+
 export default function GettingStarted() {
   return (
     <div className="flex flex-col gap-14">
@@ -119,6 +127,22 @@ export default function GettingStarted() {
           at 3:1 or more against the card, background and popover colours, and adding a chart brings
           them. If your app already defines shadcn&apos;s chart tokens, the CLI keeps yours: check
           each at 3:1 against the surface your charts sit on.
+        </P>
+
+        <SubHeading>With an older components.json</SubHeading>
+        <P>
+          Most components bring files for your <InlineCode>lib</InlineCode> and{" "}
+          <InlineCode>hooks</InlineCode> folders. Without an alias for each, the CLI writes imports
+          that lead nowhere. <InlineCode>aliases</InlineCode> needs these three as well as the ones
+          it has:
+        </P>
+        <CodeBlock lang="json" code={aliases} />
+
+        <SubHeading>With a Tailwind prefix, or Tailwind CSS v3</SubHeading>
+        <P>
+          Install the package instead, and import <InlineCode>glowyx-ui/styles.css</InlineCode> as
+          in a project without Tailwind. The CLI leaves most of our classes without your prefix, and
+          v3 doesn&apos;t know all of them.
         </P>
       </Section>
 

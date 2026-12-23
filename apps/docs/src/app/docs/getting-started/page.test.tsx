@@ -63,4 +63,12 @@ describe("Getting started", () => {
     expect(css).toMatch(/\.dark\\:underline:where\(\.dark, \.dark \*\) \{/);
     expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
   });
+
+  it("shows the three aliases that components.json needs", () => {
+    expect(Object.keys(JSON.parse(snippetWith('"aliases"')).aliases)).toEqual([
+      "ui",
+      "lib",
+      "hooks",
+    ]);
+  });
 });
