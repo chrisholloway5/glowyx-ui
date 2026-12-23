@@ -276,3 +276,66 @@ test.describe("the edges of a section", () => {
     }
   });
 });
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`in forced colours, ${colorScheme}`, () => {
+    test.use({ forcedColors: "active", colorScheme, viewport: { width: 800, height: 600 } });
+
+    test("an open section, a closed one and a disabled one look different", async ({ page }) => {
+      await open(page);
+      const states = page.getByTestId("states");
+      const colours = await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        const read = (name: string) => {
+          probe.style.color = name;
+          return getComputedStyle(probe).color;
+        };
+        return { gray: read("GrayText"), line: read("CanvasText") };
+      });
+      const looks = (name: string) =>
+        states.getByRole("button", { name, exact: true }).evaluate((el) => {
+          const icon = el.querySelector("svg") ?? el;
+          const { color, opacity } = getComputedStyle(el);
+          return {
+            color,
+            opacity,
+            icon: getComputedStyle(icon).color,
+            turn: getComputedStyle(icon).rotate,
+          };
+        });
+      const [opened, closed] = [await looks("Open"), await looks("Closed")];
+      expect(opened).toEqual({ ...closed, turn: "180deg" });
+      expect(closed.turn).toBe("none");
+      expect(closed.icon).toBe(closed.color);
+      await states.getByRole("button", { name: "Closed" }).hover();
+      expect(await looks("Closed")).toEqual(closed);
+      expect(await looks("Off")).toEqual({
+        color: colours.gray,
+        opacity: "1",
+        icon: colours.gray,
+        turn: "none",
+      });
+      expect(await looks("Off too")).toMatchObject({ color: colours.gray, opacity: "1" });
+
+      const divider = await states
+        .locator("[data-slot=accordion-item]")
+        .first()
+        .evaluate((el) => {
+          const { borderBottomColor, borderBottomWidth } = getComputedStyle(el);
+          return [borderBottomColor, borderBottomWidth];
+        });
+      expect(divider).toEqual([colours.line, "1px"]);
+
+      const trigger = states.getByRole("button", { name: "Closed" });
+      await page.keyboard.press("Tab");
+      await trigger.focus();
+      // Inside the edge, as the ring is.
+      expect(
+        await trigger.evaluate((el) => {
+          const { outlineStyle, outlineOffset } = getComputedStyle(el);
+          return [outlineStyle, outlineOffset];
+        }),
+      ).toEqual(["solid", "-2px"]);
+    });
+  });
+}

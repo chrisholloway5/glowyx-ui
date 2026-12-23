@@ -251,12 +251,31 @@ function Edges() {
   );
 }
 
+function States() {
+  return (
+    <div data-testid="states">
+      <Accordion defaultValue={["open"]}>
+        {["Open", "Closed", "Off"].map((name) => (
+          <AccordionItem key={name} value={name.toLowerCase()} disabled={name === "Off"}>
+            <AccordionTrigger>{name}</AccordionTrigger>
+            <AccordionContent>Text</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+      <Collapsible disabled>
+        <CollapsibleTrigger>Off too</CollapsibleTrigger>
+      </Collapsible>
+    </div>
+  );
+}
+
 function App() {
   return (
     <main style={{ display: "grid", gap: 24, width: 280, marginInline: "auto" }}>
       <PlainForms />
       <BaseForms />
       <Edges />
+      <States />
     </main>
   );
 }

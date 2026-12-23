@@ -86,7 +86,10 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
               // Inside the edge, so no panel or card around it cuts the ring.
               "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2",
               "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+              "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
               "[&>svg]:text-muted-foreground hover:[&>svg]:text-foreground data-panel-open:[&>svg]:rotate-180",
+              // The browser doesn't replace the colour of an svg.
+              "forced-colors:[&>svg]:text-current forced-colors:hover:[&>svg]:text-current",
             ],
             className,
           )}
