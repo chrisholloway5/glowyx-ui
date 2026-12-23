@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { cn } from "cn";
+import Link from "next/link";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 /** Page title and the sentence that says what the page is for. */
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
@@ -41,5 +43,18 @@ export function P({ children }: { children: ReactNode }) {
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
     <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">{children}</code>
+  );
+}
+
+/** A link in running text. */
+export function TextLink({ className, ...props }: ComponentPropsWithoutRef<typeof Link>) {
+  return (
+    <Link
+      className={cn(
+        "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    />
   );
 }

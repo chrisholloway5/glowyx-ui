@@ -1,6 +1,7 @@
 import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
 import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
+import { TextLink } from "./prose";
 
 // relative holds the hidden "None" of a prop with no default, or it would widen a phone's page.
 const scroller =
@@ -63,12 +64,9 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
       {table.inherits ? (
         <p className="text-muted-foreground text-sm">
           {table.inherits.text}{" "}
-          <a
-            href={table.inherits.href}
-            className="rounded-sm text-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-          >
+          <TextLink href={table.inherits.href} className="text-foreground">
             {table.inherits.label}
-          </a>
+          </TextLink>
           .
         </p>
       ) : null}
