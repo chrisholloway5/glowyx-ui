@@ -650,7 +650,7 @@ const toastOptionsProps: PropDocs<ToastOptions> = {
   },
   id: {
     type: "string",
-    description: "Showing a toast with the id of one that is on screen updates it in place.",
+    description: "Showing a toast with the id of one that is on screen replaces it in place.",
   },
   onClose: { type: "() => void", description: "Called when the toast closes." },
 };

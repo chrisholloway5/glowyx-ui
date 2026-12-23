@@ -110,7 +110,7 @@ export interface ToastOptions {
   timeout?: number;
   /** `"high"` is read at once. Default `"low"`, and `"high"` for `toast.error`. */
   priority?: "low" | "high";
-  /** Showing a toast with an id that is already showing updates it in place. */
+  /** Showing a toast with an id that is already showing replaces it in place. */
   id?: string;
   onClose?: () => void;
 }
@@ -143,6 +143,12 @@ function show(
     title,
     type,
     priority,
+    // Base UI merges a call with the id of a toast on screen into that toast. Each option starts
+    // at its default, so the call replaces the toast and keeps nothing it leaves out.
+    description: undefined,
+    timeout: undefined,
+    onClose: undefined,
+    actionProps: undefined,
     ...options,
     id,
     // Pressing the action runs it, then closes the toast.

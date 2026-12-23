@@ -224,6 +224,63 @@ describe("Toaster", () => {
     await screen.findByText("Mine");
   });
 
+  it("replaces a toast shown again with its id, keeping nothing the new call leaves out", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast("Uploading", {
+        id: "upload",
+        description: "3 files",
+        action: { label: "Cancel", onClick() {} },
+      });
+    });
+    await screen.findByText("3 files");
+    act(() => {
+      toast.success("Uploaded", { id: "upload" });
+    });
+    expect(await screen.findByText("Uploaded")).toBeInTheDocument();
+    expect(screen.queryByText("3 files")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
+    expect(document.querySelector("[data-slot=toast-action]")).toBeNull();
+    expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(1);
+  });
+
+  it("drops the first call's onClose from a toast shown again with its id", async () => {
+    const onClose = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Uploading", { id: "upload", onClose });
+    });
+    await screen.findByText("Uploading");
+    act(() => {
+      toast.success("Uploaded", { id: "upload" });
+    });
+    await userEvent.click(await screen.findByLabelText("Close"));
+    await waitFor(() => expect(screen.queryByText("Uploaded")).toBeNull());
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("gives a toast shown again with its id the Toaster's timeout, not the first call's", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<Toaster />);
+    act(() => {
+      toast("Uploading", { id: "upload", timeout: 0 });
+    });
+    await screen.findByText("Uploading");
+    act(() => {
+      toast.success("Uploaded", { id: "upload" });
+    });
+    expect(await screen.findByText("Uploaded")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(4900);
+    });
+    expect(screen.getByText("Uploaded")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    await waitFor(() => expect(screen.queryByText("Uploaded")).toBeNull());
+    expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(0);
+  });
+
   it("puts at most limit toasts on screen", async () => {
     render(<Toaster limit={2} />);
     act(() => {
