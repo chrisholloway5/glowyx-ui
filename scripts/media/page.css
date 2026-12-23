@@ -1,0 +1,142 @@
+/* The page's own layout. The library's styles are layered, so these win where they meet. */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+body {
+  color: var(--foreground);
+  font-family: Archivo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* The theme's coral and sun, mixed: coral alone behind a number reads as an error. */
+  --ember: color-mix(in oklab, var(--glow-2) 55%, var(--glow-3));
+}
+.dark body {
+  /* That mix is mud on a dark card: the coral itself, stronger and a little more orange, is heat. */
+  --ember: oklch(from var(--glow-2) l 0.24 38);
+}
+
+.window {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 960px;
+  height: 620px;
+  padding: 0 24px;
+  overflow: hidden;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+}
+.push {
+  flex: 1;
+}
+.now {
+  margin: 0;
+  padding: 0;
+}
+
+.firing {
+  position: relative;
+  isolation: isolate;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  overflow: hidden;
+}
+/* Wider than the card, so the second light falls behind the popover and never shows its edge. */
+.glow {
+  position: absolute;
+  inset: 0 -200px auto 0;
+  z-index: -1;
+  height: 260px;
+  mask-image: linear-gradient(#000 20%, transparent);
+}
+.reading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.reading strong {
+  font-size: 44px;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+}
+.curve {
+  height: 244px;
+}
+
+.queue {
+  margin-top: 6px;
+  table-layout: fixed;
+}
+/* The rules run from edge to edge of the card, and the text starts where the card's text does. */
+.queue tr > :first-child {
+  padding-inline-start: 25px;
+}
+.queue th:nth-child(1) {
+  width: 196px;
+}
+.queue th:nth-child(2) {
+  width: 86px;
+}
+.queue th:nth-child(3) {
+  width: 122px;
+}
+.queue th:nth-child(4) {
+  width: 166px;
+}
+.queue th:nth-child(5) {
+  width: 206px;
+}
+.name {
+  font-weight: 500;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.load {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 158px;
+  font-variant-numeric: tabular-nums;
+}
+.load > :last-child {
+  flex: none;
+  width: 38px;
+  text-align: end;
+}
+
+.adjust {
+  gap: 12px;
+  width: 316px;
+  padding: 20px;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.speed {
+  font-size: 14px;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
