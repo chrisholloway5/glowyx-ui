@@ -1554,9 +1554,13 @@ const barChartProps = {
   data: {
     type: "readonly T[]",
     description:
-      "One row per bar, in the order they are drawn. The chart never sorts. It is built for up to a few hundred rows, so aggregate larger data first.",
+      "One row per category, drawn as one bar for each series, in the order given. The chart never sorts. Columns need room: about 3px a row for one series, 8px for two and 12px for three, which fits 80, 30 or 20 rows on a phone. With less, bars cover each other, so aggregate the data first or use Line Chart.",
   },
-  index: lineChartProps.index,
+  index: {
+    ...lineChartProps.index,
+    description:
+      "The field that names each row: shown as written on the x axis, in the tooltip and in the table, or beside its bars in a horizontal chart. Format dates yourself, because there is no time scale.",
+  },
   series: {
     type: "ChartSeries[]",
     description:
@@ -1577,7 +1581,10 @@ const barChartProps = {
     description: "How the y axis writes its ticks. Vertical only.",
   },
   locale: chartRows.locale,
-  indexLabel: chartRows.indexLabel,
+  indexLabel: {
+    ...chartRows.indexLabel,
+    description: "Header of the table's first column. Vertical only.",
+  },
   noValueLabel: chartRows.noValueLabel,
   emptyLabel: chartRows.emptyLabel,
 } satisfies PropDocs<BarChartOwnProps<object>>;

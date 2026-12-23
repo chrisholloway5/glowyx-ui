@@ -48,6 +48,7 @@ export interface BarChartOwnProps<T extends object> {
   /** Vertical only. */
   axisFormat?: Intl.NumberFormatOptions;
   locale?: Intl.LocalesArgument;
+  /** Vertical only. */
   indexLabel?: string;
   noValueLabel?: string;
   emptyLabel?: string;
