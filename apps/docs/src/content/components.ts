@@ -11,6 +11,8 @@ import type {
   ComboboxInputProps,
   ComboboxProps,
   DialogContentProps,
+  DrawerContentProps,
+  DrawerProps,
   FieldErrorProps,
   FieldProps,
   GradientTextOwnProps,
@@ -594,6 +596,43 @@ const alertDialogContentProps: PropDocs<Pick<AlertDialogContentProps, "container
   container: containerRow("the alert dialog"),
 };
 
+const drawerProps: PropDocs<Pick<DrawerProps, "side" | "open" | "defaultOpen" | "onOpenChange">> = {
+  side: {
+    type: '"top" | "right" | "bottom" | "left"',
+    default: '"right"',
+    description: "The edge it slides in from, and the way it is swiped away.",
+  },
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+};
+
+const drawerContentProps: PropDocs<
+  Pick<DrawerContentProps, "showCloseButton" | "closeLabel" | "container">
+> = {
+  showCloseButton: {
+    type: "boolean",
+    default: "true",
+    description: "Shows an icon button in the top-right corner that closes the drawer.",
+  },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The close button's accessible name. Translate it for your language.",
+  },
+  container: containerRow("the drawer"),
+};
+
 const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
   showCloseButton: {
     type: "boolean",
@@ -1147,6 +1186,48 @@ export const componentDocs: ComponentDoc[] = [
       "Read as an alert dialog, named by AlertDialogTitle and described by AlertDialogDescription. It doesn't close when the user clicks outside, so they have to choose. Focus starts on the first button, so put the safe choice first.",
     motion:
       "Opens with a short fade and scale. With reduced motion on, it appears and disappears at once.",
+  },
+  {
+    slug: "drawer",
+    title: "Drawer",
+    description: "A panel that slides in from an edge of the screen and can be swiped away.",
+    category: "overlays",
+    registryName: "drawer",
+    imports: [
+      "Button",
+      "Drawer",
+      "DrawerClose",
+      "DrawerContent",
+      "DrawerDescription",
+      "DrawerFooter",
+      "DrawerHeader",
+      "DrawerTitle",
+      "DrawerTrigger",
+    ],
+    usage:
+      'export function FilterDrawer() {\n  return (\n    <Drawer>\n      <DrawerTrigger render={<Button variant="outline" />}>Filters</DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Filters</DrawerTitle>\n          <DrawerDescription>Narrow the list of results.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter>\n          <DrawerClose render={<Button />}>Apply filters</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}',
+    examples: ["drawer-basic", "drawer-sides"],
+    props: [
+      {
+        component: "Drawer",
+        rows: drawerProps,
+        inherits: {
+          text: "For the other props of Drawer and its parts, see",
+          label: "Base UI Drawer",
+          href: baseUi("drawer"),
+        },
+      },
+      { component: "DrawerContent", rows: drawerContentProps },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "On the trigger, opens the drawer." },
+      { keys: "Tab", action: "Moves between controls. Focus stays inside." },
+      { keys: "Escape", action: "Closes the drawer." },
+    ],
+    accessibility:
+      "Read as a dialog named by DrawerTitle. Focus moves in when it opens and back to the trigger when it closes. Swiping is extra: the close button and Escape always work.",
+    motion:
+      "Slides in from its edge over 150 ms. With reduced motion it appears at once. A swipe moves it with the finger, and the backdrop fades as it goes.",
   },
   {
     slug: "gradient-text",

@@ -118,6 +118,21 @@ test("the Dialog example opens and closes with the keyboard", async ({ page }) =
   await expect(trigger).toBeFocused();
 });
 
+test("the Drawer example opens from the right and Escape returns focus to its trigger", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/drawer/");
+  const trigger = page.getByRole("button", { name: "Filters" }).first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const drawer = page.getByRole("dialog", { name: "Filters" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toHaveAttribute("data-swipe-direction", "right");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();

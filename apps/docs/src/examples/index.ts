@@ -13,6 +13,8 @@ import CheckboxGroupExample from "./checkbox-group";
 import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
 import DialogBasic from "./dialog-basic";
+import DrawerBasic from "./drawer-basic";
+import DrawerSides from "./drawer-sides";
 import FieldBasic from "./field-basic";
 import FieldErrorExample from "./field-error";
 import FieldFieldset from "./field-fieldset";
@@ -54,6 +56,8 @@ export const examples: Record<string, ComponentType> = {
   "combobox-basic": ComboboxBasic,
   "combobox-field": ComboboxField,
   "dialog-basic": DialogBasic,
+  "drawer-basic": DrawerBasic,
+  "drawer-sides": DrawerSides,
   "field-basic": FieldBasic,
   "field-error": FieldErrorExample,
   "field-fieldset": FieldFieldset,
