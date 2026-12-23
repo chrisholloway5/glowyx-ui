@@ -344,7 +344,6 @@ const api = [
   "ContextMenuContentProps",
   "Toaster",
   "toast",
-  "Toast",
   "ToasterProps",
   "ToastOptions",
   "ToastPosition",

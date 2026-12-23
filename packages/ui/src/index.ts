@@ -372,7 +372,6 @@ export {
   type TextareaProps,
 } from "./components/ui/textarea.js";
 export {
-  type Toast,
   Toaster,
   type ToasterProps,
   type ToastOptions,

@@ -125,7 +125,8 @@ export interface ToastPromiseMessages<T> {
   error: ReactNode | Error | ((error: unknown) => ReactNode | Error);
 }
 
-export interface Toast {
+// Not exported: `typeof toast` says the same, and `Toast` would read as the type of one toast.
+interface ToastFunction {
   /** Shows a toast and returns its id. Given an Error as its title, it shows the error's message. */
   (title: ReactNode | Error, options?: ToastOptions): string;
   info(title: ReactNode | Error, options?: ToastOptions): string;
@@ -189,7 +190,7 @@ function resolve<A, T>(message: T | ((arg: A) => T), arg: A): T {
 }
 
 /** Shows a toast and returns its id. `<Toaster />` must be rendered somewhere to show it. */
-export const toast: Toast = Object.assign(
+export const toast: ToastFunction = Object.assign(
   (title: ReactNode | Error, options?: ToastOptions) => show(title, options),
   {
     info: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "info"),
