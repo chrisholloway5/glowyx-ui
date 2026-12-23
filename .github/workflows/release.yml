@@ -47,7 +47,7 @@ jobs:
 
   # Packed once, here. The stage job sends this same file to npm, and knows it by the outputs:
   # another job in this run could replace the artifact, but not these.
-  # No cache: a poisoned one could reach what people install.
+  # No cache and no install scripts: a poisoned one could reach what people install.
   pack:
     name: Build and pack
     needs: check
@@ -64,7 +64,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm run package:check -- --out "$RUNNER_TEMP/package"
       - id: package
