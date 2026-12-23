@@ -2336,7 +2336,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "payload-values",
         title: "What to pass as a payload",
-        text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you open the dialog through open, it still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
+        text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you set open yourself, the dialog still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
       },
       descriptionNote("DialogDescription"),
     ],
