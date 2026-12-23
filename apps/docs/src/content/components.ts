@@ -68,10 +68,10 @@ export const renderNote = (element: PartElement) => ({
   href: "https://base-ui.com/react/utils/use-render",
 });
 /** The note under the one props table of a component whose parts render different elements. */
-export const partsNote = (element: PartElement) => ({
-  ...renderNote(element),
+export const partsNote = {
+  ...renderNote("div"),
   text: "Every part also takes render, className and any attribute of its element. More on render in",
-});
+};
 const everyPropOf = (part: string, label: string) => ({
   text: "Also takes every prop of",
   label,

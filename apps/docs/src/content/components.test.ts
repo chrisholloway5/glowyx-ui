@@ -73,7 +73,7 @@ describe("props table notes", () => {
   });
 
   it("gives a component whose parts render different elements one note for them all", () => {
-    expect(partsNote("table")).toEqual({
+    expect(partsNote).toEqual({
       text: "Every part also takes render, className and any attribute of its element. More on render in",
       ...useRender,
     });
