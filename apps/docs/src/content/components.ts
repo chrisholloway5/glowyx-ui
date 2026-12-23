@@ -965,6 +965,22 @@ const comboboxProps = {
     type: "string",
     description: "The name the value is submitted under in a form.",
   },
+  required: {
+    type: "boolean",
+    default: "false",
+    description: "Whether something must be chosen before a form is submitted.",
+  },
+  readOnly: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the choice is fixed. The list still opens, and a form submits the value.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Whether the whole control is unavailable, buttons included. A form leaves its value out.",
+  },
 } satisfies Partial<PropDocs<ComboboxProps>>;
 
 const comboboxContentProps = {

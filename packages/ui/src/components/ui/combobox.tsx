@@ -158,7 +158,9 @@ export type ComboboxProps<
   Item = Value,
 > = BaseCombobox.Root.Props<Value, Multiple, Item>;
 
-export interface ComboboxInputProps extends Omit<BaseCombobox.Input.Props, "size"> {
+/** `disabled`, `readOnly` and `required` go on Combobox, so that its buttons know of them too. */
+export interface ComboboxInputProps
+  extends Omit<BaseCombobox.Input.Props, "size" | "disabled" | "readOnly" | "required"> {
   /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
   size?: FieldSize | undefined;
   /** Shows a button that clears the choice. Default `false`. */

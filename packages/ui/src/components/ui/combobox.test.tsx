@@ -766,6 +766,12 @@ export function types() {
   const wrongSeveral: ComboboxProps<string, true> = { value: "Apple" };
   // @ts-expect-error multiple needs its type argument
   const wrongMultiple: ComboboxProps<string> = { multiple: true };
+  // @ts-expect-error disabled goes on Combobox, which passes it to the buttons too
+  const wrongDisabled: ComboboxInputProps = { disabled: true };
+  // @ts-expect-error so does readOnly
+  const wrongReadOnly: ComboboxInputProps = { readOnly: true };
+  // @ts-expect-error and required
+  const wrongRequired: ComboboxInputProps = { required: true };
   return (
     <>
       <Combobox {...one} />
@@ -782,6 +788,7 @@ export function types() {
       {/* @ts-expect-error a number is not a fruit */}
       <Combobox<string> value={1} />
       {[wrongOne, wrongSeveral, wrongMultiple].length}
+      {[wrongDisabled, wrongReadOnly, wrongRequired].length}
     </>
   );
 }
