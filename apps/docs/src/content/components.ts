@@ -196,7 +196,7 @@ const buttonProps = {
     type: "boolean",
     default: "false",
     description:
-      "Keeps a disabled button in the Tab order. A tooltip on a disabled button never shows without it.",
+      "Keeps a disabled button in the Tab order. Without it, a tooltip on a disabled button shows for a mouse but never for the keyboard.",
   },
 } satisfies Partial<PropDocs<ButtonProps>>;
 
@@ -1956,7 +1956,12 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "links",
         title: "A link that looks like a button",
-        text: 'Put className={buttonVariants({ variant: "outline" })} on the link instead of rendering a Button as one. It takes variant and size, and its class glowyx is what lets styles.css style the link, so keep it. From the package, import it from "glowyx-ui" anywhere. If you copied the source, a server component has to import it from "@/lib/button-variants": your button file is a client module, and calling a function from one on the server fails.',
+        text: 'Put className={buttonVariants({ variant: "outline" })} on the link instead of rendering a Button as one. It takes variant and size, and its class glowyx is what lets styles.css style the link, so keep it.',
+      },
+      {
+        id: "server",
+        title: "In a server component",
+        text: 'From the package, import buttonVariants from "glowyx-ui" anywhere. If you copied the source, a server component has to import it from "@/lib/button-variants": your button file is a client module, and calling a function from one on the server fails.',
       },
       {
         id: "long-labels",
