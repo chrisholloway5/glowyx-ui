@@ -1114,6 +1114,25 @@ for (const [condition, host] of [
       );
     });
 
+    test("a table wider than a 320px phone scrolls inside its container, which the keyboard can reach", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const container = page.getByTestId("table-wide").locator("[data-slot=table-container]");
+      await expect(container).toHaveAttribute("tabindex", "0");
+      await tabTo(page, container);
+      expect((await ring(container)).ringAlpha).toBe(1);
+      for (let presses = 0; presses < 4; presses += 1) await page.keyboard.press("ArrowRight");
+      await expect.poll(() => container.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await expect(container).not.toHaveAttribute("tabindex");
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);

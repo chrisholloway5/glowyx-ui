@@ -93,6 +93,13 @@ import {
   Separator,
   Slider,
   Switch,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tabs,
   TabsContent,
   TabsList,
@@ -478,6 +485,30 @@ function App() {
           </p>
         ))}
       </ScrollArea>
+      {/* No width of its own: the box takes the page's, and the table inside asks for 576px. */}
+      <div data-testid="table-wide">
+        <Table style={{ minWidth: 576 }}>
+          <TableCaption>Orders</TableCaption>
+          <TableHeader>
+            <TableRow>
+              {["Order", "Customer", "Status", "Date", "Amount"].map((name) => (
+                <TableHead key={name}>{name}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {["#1042", "#1041", "#1040"].map((order) => (
+              <TableRow key={order}>
+                <TableCell>{order}</TableCell>
+                <TableCell>Ana Silva</TableCell>
+                <TableCell>Paid</TableCell>
+                <TableCell>12 Dec</TableCell>
+                <TableCell>$120.00</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
       <Toggle data-testid="toggle">Bold</Toggle>
       <Toggle data-testid="toggle-pressed" defaultPressed>
         Italic
