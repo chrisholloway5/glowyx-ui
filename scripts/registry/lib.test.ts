@@ -599,6 +599,20 @@ export const title = cn("text-lg");
     expect(built.cssVars).toEqual({ light: tokens.light, dark: tokens.dark });
     expect(built.cssVars?.light.radius).toBe("1rem");
   });
+
+  // cssVars holds only variables. The CLI merges `css` into the project's own two blocks.
+  it("sets color-scheme with the theme, and with no other item", () => {
+    const build = (type: string) =>
+      buildItem(
+        { name: "x", type, title: "X", description: "X.", files: [] },
+        { baseUrl: "https://x.test", tokens, pkgDeps: {}, barrel: new Map(), read: () => "" },
+      );
+    expect(build("registry:theme").css).toEqual({
+      ":root": { "color-scheme": "light" },
+      ".dark": { "color-scheme": "dark" },
+    });
+    expect(build("registry:ui").css).toBeUndefined();
+  });
 });
 
 // check.ts uses this to hold lib files free of the directive, so it must see one that comes after

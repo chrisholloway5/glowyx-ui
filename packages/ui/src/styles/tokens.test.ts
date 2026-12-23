@@ -214,4 +214,10 @@ describe("theme tokens", () => {
     expect(modes.light.radius).toBe("1rem");
     expect(modes.dark.radius).toBeUndefined();
   });
+
+  // Without it the browser draws white scrollbars, black date icons and pale autofill in dark mode.
+  it("tells the browser which mode its own parts are in", () => {
+    expect(css).toMatch(/:root\s*\{\s*color-scheme: light;/);
+    expect(css).toMatch(/\.dark\s*\{\s*color-scheme: dark;/);
+  });
 });

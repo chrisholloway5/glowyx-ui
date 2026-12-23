@@ -33,6 +33,8 @@ export interface RegistryItem {
   registryDependencies: string[];
   files: { path: string; type: string; target?: string; content: string }[];
   cssVars?: { light: TokenMap; dark: TokenMap };
+  /** Rules the CLI merges into the project's stylesheet, by selector. */
+  css?: Record<string, Record<string, string>>;
 }
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
@@ -430,6 +432,11 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   };
   if (item.type === "registry:theme") {
     built.cssVars = { light: ctx.tokens.light, dark: ctx.tokens.dark };
+    // Not a variable, so it can't go in cssVars.
+    built.css = {
+      ":root": { "color-scheme": "light" },
+      ".dark": { "color-scheme": "dark" },
+    };
   } else if (usedVars) {
     built.cssVars = usedVars;
   }
