@@ -4,6 +4,15 @@ export {
   type GradientTextOwnProps,
   type GradientTextProps,
 } from "./components/effects/gradient-text.js";
+export {
+  Alert,
+  AlertDescription,
+  type AlertDescriptionProps,
+  type AlertOwnProps,
+  type AlertProps,
+  AlertTitle,
+  type AlertTitleProps,
+} from "./components/ui/alert.js";
 export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/button.js";
 export {
   Card,

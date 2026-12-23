@@ -43,6 +43,16 @@ function expectFile(app: string, path: string, check?: (text: string) => string 
   if (problem) throw new Error(`${path}: ${problem}`);
 }
 
+/** The built stylesheet must hold the class, so a token that never reached the app fails here. */
+function expectBuiltCss(app: string, selector: string): void {
+  const dir = join(app, "dist", "assets");
+  const css = readdirSync(dir)
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => readFileSync(join(dir, name), "utf8"))
+    .join("\n");
+  if (!css.includes(selector)) throw new Error(`the built CSS lacks ${selector}`);
+}
+
 const registryOut = mkdtempSync(join(tmpdir(), "glowyx-registry-"));
 const app = mkdtempSync(join(tmpdir(), "glowyx-app-"));
 let server: { close(): Promise<void> } | undefined;
@@ -117,9 +127,27 @@ try {
     /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/hooks/use-in-view.ts");
+  expectFile(app, "src/ui/alert.tsx", (text) =>
+    text.includes('from "@/lib/status-styles"')
+      ? undefined
+      : 'does not import "@/lib/status-styles"',
+  );
+  expectFile(app, "src/lib/status-styles.ts", (text) =>
+    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+  );
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
   );
+  // Alert alone must bring its status colours: without them `bg-success` draws nothing.
+  expectFile(app, "src/index.css", (text) => {
+    for (const name of ["success", "warning", "info"]) {
+      const declared = (block: RegExp) => new RegExp(`${block.source}[^}]*--${name}:`).test(text);
+      if (!declared(/:root\s*\{/) || !declared(/\.dark\s*\{/)) return `lacks --${name}`;
+      if (!new RegExp(`@theme inline\\s*\\{[^}]*--color-${name}:\\s*var\\(--${name}\\)`).test(text))
+        return `lacks --color-${name} in @theme inline`;
+    }
+    return undefined;
+  });
 
   // 5b. The theme goes in last, so the check above sees what the effects bring on their own.
   // Its radius must land in :root, where it overrides the value shadcn init wrote.
@@ -145,6 +173,7 @@ try {
   // 6. The app type-checks and builds.
   await run("npx", ["tsc", "--noEmit"], app);
   await run("npx", ["vite", "build"], app);
+  expectBuiltCss(app, ".bg-success");
 
   console.log(`\nregistry check passed (${items.length + themes.length} items)`);
 } catch (error) {

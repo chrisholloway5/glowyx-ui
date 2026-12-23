@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
 import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
@@ -114,6 +115,10 @@ function App() {
             <Toggle value="left">Left</Toggle>
             <Toggle value="right">Right</Toggle>
           </ToggleGroup>
+          <Alert variant="success">
+            <AlertTitle>Saved</AlertTitle>
+            <AlertDescription>Your changes are live.</AlertDescription>
+          </Alert>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>
