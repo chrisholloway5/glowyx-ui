@@ -242,3 +242,19 @@ if (root) {
     </>,
   );
 }
+      <Field className="settings">
+        <FieldLabel>Depth</FieldLabel>
+        <Input />
+      </Field>
+      <Field style={{ flexDirection: "row" }}>
+        <FieldLabel>Weight</FieldLabel>
+        <Input />
+      </Field>
+      <Fieldset style={{ flexDirection: "row" }}>
+        <FieldsetLegend>Volume</FieldsetLegend>
+        <Input aria-label="Litres" />
+      </Fieldset>
+      <Field data-testid="sentence" style={{ flexDirection: "row" }}>
+        <FieldLabel>Send me a summary of everything that happened in the last week</FieldLabel>
+        <Switch />
+      </Field>

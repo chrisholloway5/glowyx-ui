@@ -12,6 +12,12 @@ export type FieldProps = BaseField.Root.Props;
 // Private: lets FieldError follow its Field's `invalid` prop.
 const FieldInvalidContext = createContext(false);
 
+// A label that is only text lays it out in a column, where it takes the label's width. So a word
+// wider than the page breaks, and in a Field laid out in a row a short one stays whole beside its
+// control. `wrap-anywhere` would let the row squeeze "Width" onto two lines.
+const labelText =
+  "wrap-break-word not-has-[*]:flex-col not-has-[*]:items-stretch not-has-[*]:justify-center";
+
 /**
  * Wires the control inside it to its label, description and error message. Put it in a `Form`: a
  * plain form never checks a Field's constraints on submit.
@@ -48,10 +54,8 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
       className={mergeClassName(
         [
           labelClasses,
+          labelText,
           "data-disabled:opacity-50",
-          // A word wider than the page breaks, but only above the control: beside it, in a Field
-          // with flex-row, "Width" would break in mid-word too.
-          "[:where([data-slot=field]:not([class*=flex-row])>&)]:wrap-anywhere",
         ],
         className,
       )}
@@ -166,15 +170,7 @@ export const FieldsetLegend = forwardRef<HTMLDivElement, FieldsetLegendProps>(
       <BaseFieldset.Legend
         ref={ref}
         data-slot="fieldset-legend"
-        className={mergeClassName(
-          [
-            labelClasses,
-            "font-semibold",
-            // As in FieldLabel.
-            "[:where([data-slot=fieldset]:not([class*=flex-row])>&)]:wrap-anywhere",
-          ],
-          className,
-        )}
+        className={mergeClassName([labelClasses, labelText, "font-semibold"], className)}
         {...props}
       />
     );

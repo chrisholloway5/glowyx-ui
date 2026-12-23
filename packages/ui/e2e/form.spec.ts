@@ -146,8 +146,9 @@ test.describe("on a phone", () => {
   });
 
   test("a label or legend beside its control keeps its word on one line", async ({ page }) => {
-    await open(page, { host: "[class*=flex-row] { flex-direction: row }" });
-    for (const word of ["Width", "Height", "Dimensions"]) {
+    // The first three have a class of Tailwind's, the others one of the page's own or a style.
+    await open(page, { host: "[class*=flex-row], .settings { flex-direction: row }" });
+    for (const word of ["Width", "Height", "Dimensions", "Depth", "Weight", "Volume"]) {
       const lines = await page.getByText(word, { exact: true }).evaluate((label) => {
         const range = document.createRange();
         range.selectNodeContents(label);
