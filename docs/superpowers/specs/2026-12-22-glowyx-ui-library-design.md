@@ -109,7 +109,11 @@ Aurora (soft moving colour fields), Particles (canvas field, optional cursor int
 Magnetic (wrapper that pulls toward the cursor), Tilt Card (3D tilt with glare), Spotlight Card (cursor-following glow), Border Beam (light travelling around a border), Marquee (infinite scroll, pause on hover), Dock (icon bar that magnifies on hover), Click Burst (particle burst on click), Animated List (items enter one by one).
 
 ### Charts and dashboard (milestone 5)
-Chart components, and one dashboard block built from them and the core components. Which charts, their API, how they draw and the block's look are designed with the owner when milestone 5 starts (§8, §10).
+Line Chart, Bar Chart (vertical and horizontal), Donut Chart and Sparkline. They are drawn in SVG and HTML, with no charting dependency, on five chart colour tokens.
+
+The milestone also adds one dashboard block, `analytics-dashboard`, built from the charts and the core components.
+
+The design is in [the charts and dashboard design](2026-12-23-glowyx-ui-charts-dashboard-design.md). It was approved on 2026-12-23 on the owner's behalf, as they delegated (§8, §10).
 
 The exact counts may move by one or two during building. Merging or splitting a component is the builder's call. Dropping a category is not.
 
@@ -276,6 +280,10 @@ Each milestone ends with everything green in CI and a short demo to the owner.
   - **Follow-up:** the owner can reserve the npm name by publishing a `0.0.0` placeholder from their npm account. That also lets npm trusted publishing be configured ahead of 0.1.0.
 - **Repository:** `chrisholloway5/glowyx-ui` (renamed from `glint-ui`; GitHub redirects the old URL).
 - **Dashboard: settled.** On 2026-12-23 the owner asked for an analytics dashboard in the style of one they had seen, and chose to have it as an installable block after milestone 4. It became milestone 5, and the later milestones moved down one: Effects is 6, Docs completeness 7 and Release prep 8. The block is an original Glowyx design, not a copy of the one shown (§4).
+- **Charts and dashboard design: settled.** It was approved on 2026-12-23 on the owner's behalf, as they delegated: [the charts and dashboard design](2026-12-23-glowyx-ui-charts-dashboard-design.md). It covers:
+  - four charts, drawn in SVG and HTML with no charting dependency;
+  - five chart colour tokens, each at least 3:1 against every surface a chart sits on;
+  - the `analytics-dashboard` block.
 - **Visual direction: settled.** See the [visual-direction doc](2026-12-22-glowyx-ui-visual-direction.md). On 2026-12-22 the owner chose Signal's colours (cobalt primary; cobalt, coral and sun glows) with Bloom's corners (`--radius: 1rem` and pill buttons). Type and shadows come from Signal: Archivo, with Archivo Expanded for display.
 
 ### Still to come

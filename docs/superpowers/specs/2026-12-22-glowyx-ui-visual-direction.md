@@ -53,6 +53,26 @@ The three `glow-*` tokens are the effects' default colours: cobalt, coral and su
 
 **Gradient text** uses only cobalt and coral, each mixed 70% with `foreground` in OKLab: #2b4fb0 and #af4d44 in light mode (7.2:1 and 5.2:1), and light pastels in dark mode (9.8:1 and 10.9:1). The sun glow cannot be both readable and yellow on near-white (it is 1.4:1 raw, and olive at 3.0:1 once mixed), so it stays a background colour. A test pins the 4.5:1 floor.
 
+### Chart colours
+
+Milestone 5 adds five chart tokens. They take shadcn's names, so a copied chart picks up a user's own chart colours.
+- **Where they come from:** the first three are the brand's three glows, each deepened in light mode until it reaches 3:1 on white. Teal and plum make five.
+- **Contrast:** each is at least 3:1 against card, background and popover, as WCAG 2.2's 1.4.11 asks of a chart's marks. The figures are WCAG contrast ratios, computed with culori as the contrast test computes them.
+
+| Token | Light (`:root`) | Dark (`.dark`) | Light vs card / background / popover | Dark vs card / background / popover |
+| --- | --- | --- | --- | --- |
+| `chart-1` cobalt (= `primary`) | `oklch(0.5 0.22 265)` | `oklch(0.7 0.16 265)` | 6.38 / 6.20 / 6.38 | 6.78 / 7.23 / 6.51 |
+| `chart-2` coral | `oklch(0.59 0.17 38)` | `oklch(0.72 0.15 38)` | 4.43 / 4.31 / 4.43 | 7.03 / 7.49 / 6.75 |
+| `chart-3` sun | `oklch(0.65 0.13 82)` | `oklch(0.87 0.14 90)` | 3.28 / 3.19 / 3.28 | 12.44 / 13.25 / 11.93 |
+| `chart-4` teal | `oklch(0.6 0.09 195)` | `oklch(0.8 0.1 190)` | 3.78 / 3.68 / 3.78 | 10.30 / 10.97 / 9.88 |
+| `chart-5` plum | `oklch(0.42 0.14 330)` | `oklch(0.6 0.15 330)` | 9.14 / 8.88 / 9.14 | 4.33 / 4.61 / 4.16 |
+
+How they are used:
+- Chart colours are for marks, never for text, which stays `foreground` or `muted-foreground`.
+- They only tell series apart, and never mean good or bad.
+- No chart draws a mark on `muted`, because light `chart-3` is 2.88:1 there.
+- Gridlines are `border`, and Donut's "Other" segment is `muted-foreground`.
+
 ## Shape
 
 - **`--radius: 1rem`** (16px), in `:root` only. It is the same in both modes.
