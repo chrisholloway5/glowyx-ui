@@ -2,7 +2,7 @@
 
 import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "cn";
-import { type ComponentProps, forwardRef, type Ref } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, type Ref } from "react";
 
 const textareaClasses = [
   "flex min-h-20 w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-foreground shadow-xs",
@@ -23,8 +23,9 @@ export interface TextareaOwnProps {
   autoGrow?: boolean;
 }
 
-export type TextareaProps = Omit<BaseInput.Props, "type"> &
-  Pick<ComponentProps<"textarea">, "rows" | "cols" | "wrap"> &
+/** A textarea's own attributes and events, plus Base UI Input's className, render and onValueChange. */
+export type TextareaProps = Omit<ComponentPropsWithoutRef<"textarea">, "className"> &
+  Pick<BaseInput.Props, "className" | "render" | "onValueChange"> &
   TextareaOwnProps;
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
@@ -45,7 +46,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           typeof className === "function" ? className(state) : className,
         )
       }
-      {...props}
+      // Base UI types these props for an input too; they are the textarea's, as rendered here.
+      {...(props as BaseInput.Props)}
     />
   );
 });

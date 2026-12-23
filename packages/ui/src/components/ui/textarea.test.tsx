@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { type ChangeEvent, createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -39,6 +39,18 @@ describe("Textarea", () => {
     expect(screen.getByLabelText("A").className).toContain("field-sizing-content");
     expect(screen.getByLabelText("B")).not.toHaveAttribute("data-auto-grow");
     expect(screen.getByLabelText("B").className).not.toContain("field-sizing-content");
+  });
+
+  // Its two type checks run in npm run typecheck; Vitest itself does not check types.
+  it("types its props for a textarea, not an input", async () => {
+    // A handler typed for a textarea compiles, and gets the textarea.
+    const onChange = vi.fn((event: ChangeEvent<HTMLTextAreaElement>) => event.target.rows);
+    render(<Textarea aria-label="Bio" rows={3} onChange={onChange} />);
+    await userEvent.type(screen.getByLabelText("Bio"), "a");
+    expect(onChange).toHaveReturnedWith(3);
+    // @ts-expect-error accept is an input attribute; a textarea has none
+    const inputOnly = <Textarea aria-label="Photo" accept="image/*" />;
+    expect(inputOnly.props).toHaveProperty("accept");
   });
 
   it("lets a caller's render replace the textarea", () => {
