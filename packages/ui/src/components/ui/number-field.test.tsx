@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -148,6 +148,58 @@ describe("NumberField", () => {
     for (const name of ["aria-invalid", "aria-required", "aria-errormessage"]) {
       expect(root, name).not.toHaveAttribute(name);
     }
+  });
+
+  it("sends the attributes that only an input can use to its input, not the root", () => {
+    const { container } = render(
+      <NumberField
+        aria-label="Guests"
+        autoComplete="on"
+        inputMode="decimal"
+        enterKeyHint="next"
+        maxLength={3}
+        tabIndex={-1}
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    const root = container.querySelector("[data-slot=number-field]");
+    for (const [name, value] of [
+      ["autocomplete", "on"],
+      ["inputmode", "decimal"],
+      ["enterkeyhint", "next"],
+      ["maxlength", "3"],
+      ["tabindex", "-1"],
+    ] as const) {
+      expect.soft(input, name).toHaveAttribute(name, value);
+      expect.soft(root, name).not.toHaveAttribute(name);
+    }
+  });
+
+  it("keeps the input's own attributes when it is given none, or undefined", () => {
+    render(<NumberField aria-label="Guests" autoComplete={undefined} inputMode={undefined} />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    expect(input).toHaveAttribute("autocomplete", "off");
+    expect(input).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it("takes the focus with autoFocus, and from code through inputRef", async () => {
+    const ref = createRef<HTMLInputElement>();
+    render(
+      <>
+        <NumberField aria-label="Guests" autoFocus />
+        <NumberField aria-label="Rooms" inputRef={ref} />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveFocus();
+    act(() => ref.current?.focus());
+    expect(screen.getByRole("textbox", { name: "Rooms" })).toHaveFocus();
+  });
+
+  // Its type check runs in npm run typecheck; Vitest itself does not check types.
+  it("does not take children, which it would drop", () => {
+    // @ts-expect-error it draws its own parts
+    const withChildren = <NumberField aria-label="Guests">Guests</NumberField>;
+    expect(withChildren.props).toHaveProperty("children");
   });
 
   it("still takes its invalid state from an invalid Field", () => {

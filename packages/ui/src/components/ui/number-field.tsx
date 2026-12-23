@@ -3,7 +3,7 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -41,14 +41,20 @@ export interface NumberFieldOwnProps {
   incrementLabel?: string | undefined;
   /** Shown while the input is empty. */
   placeholder?: string | undefined;
+  /** What the browser may fill in. Default `"off"`. */
+  autoComplete?: ComponentPropsWithoutRef<"input">["autoComplete"] | undefined;
+  /** The most characters a person can type, signs and separators included. */
+  maxLength?: number | undefined;
 }
 
-export type NumberFieldProps = BaseNumberField.Root.Props & NumberFieldOwnProps;
+/** Every prop of Base UI's Root but `children`: Number Field draws its own parts. */
+export type NumberFieldProps = Omit<BaseNumberField.Root.Props, "children"> & NumberFieldOwnProps;
 
 /**
  * A number input with minus and plus buttons. `aria-label`, `aria-labelledby`, `aria-describedby`,
- * `aria-invalid`, `aria-required`, `aria-errormessage` and `placeholder` go to the input; every
- * other prop goes to the root.
+ * `aria-invalid`, `aria-required`, `aria-errormessage`, `placeholder`, `autoFocus`, `autoComplete`,
+ * `inputMode`, `enterKeyHint`, `maxLength` and `tabIndex` go to the input; every other prop, and
+ * `ref`, goes to the root. To focus the field from code, use `inputRef`.
  */
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
   {
@@ -62,11 +68,27 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     "aria-invalid": ariaInvalid,
     "aria-required": ariaRequired,
     "aria-errormessage": ariaErrorMessage,
+    autoFocus,
+    autoComplete,
+    inputMode,
+    enterKeyHint,
+    maxLength,
+    tabIndex,
     className,
     ...props
   },
   ref,
 ) {
+  // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
+  // which an undefined would take away.
+  const inputProps = {
+    ...(autoFocus !== undefined && { autoFocus }),
+    ...(autoComplete !== undefined && { autoComplete }),
+    ...(inputMode !== undefined && { inputMode }),
+    ...(enterKeyHint !== undefined && { enterKeyHint }),
+    ...(maxLength !== undefined && { maxLength }),
+    ...(tabIndex !== undefined && { tabIndex }),
+  };
   return (
     <BaseNumberField.Root
       ref={ref}
@@ -91,6 +113,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           aria-required={ariaRequired}
           aria-errormessage={ariaErrorMessage}
           placeholder={placeholder}
+          {...inputProps}
           className={cn(inputClasses, fieldClasses.text[size])}
         />
         <BaseNumberField.Increment

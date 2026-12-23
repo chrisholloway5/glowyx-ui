@@ -780,6 +780,16 @@ const numberFieldOwnProps: PropDocs<NumberFieldOwnProps> = {
     type: "string",
     description: "Shown while the input is empty. Show the form of an answer, not the label.",
   },
+  autoComplete: {
+    type: "string",
+    default: '"off"',
+    description: "What the browser may fill in: HTML's autocomplete.",
+  },
+  maxLength: {
+    type: "number",
+    description:
+      "The most characters a person can type, signs and separators included. To limit the number, use max.",
+  },
 };
 
 const numberFieldProps = {
@@ -824,6 +834,21 @@ const numberFieldProps = {
   name: {
     type: "string",
     description: "The name the value is submitted under in a form.",
+  },
+  autoFocus: {
+    type: "boolean",
+    description: "Puts the focus in the input when the field appears.",
+  },
+  inputMode: {
+    type: '"numeric" | "decimal" | "text"',
+    default: '"numeric"',
+    description:
+      'Which keyboard a phone shows. On iOS the default is "decimal", or "text" when the number may be negative.',
+  },
+  inputRef: {
+    type: "Ref<HTMLInputElement>",
+    description:
+      "The ref that focuses the field from code: give a form library this one. ref is the root's, which can't take the focus.",
   },
 } satisfies Partial<PropDocs<NumberFieldProps>>;
 
@@ -2164,7 +2189,7 @@ export const componentDocs: ComponentDoc[] = [
         component: "NumberField",
         rows: { ...numberFieldOwnProps, ...numberFieldProps },
         inherits: {
-          text: "aria-label, aria-labelledby, aria-describedby, aria-invalid, aria-required, aria-errormessage and placeholder go to the input; every other prop goes to the root. More in",
+          text: "aria-label, aria-labelledby, aria-describedby, aria-invalid, aria-required, aria-errormessage, placeholder, autoFocus, autoComplete, inputMode, enterKeyHint, maxLength and tabIndex go to the input; every other prop goes to the root. More in",
           label: "Base UI Number Field",
           href: baseUi("number-field"),
         },
