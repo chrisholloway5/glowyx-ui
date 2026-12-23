@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import Link from "next/link";
 import { importStatement } from "../content/snippets";
-import type { ComponentDoc } from "../content/types";
+import type { BlockDoc, ComponentDoc } from "../content/types";
+import { readBlockFiles } from "./block-files";
 import { CodeBlock } from "./code-block";
-import { InlineCode, P } from "./prose";
+import { ComponentLinks } from "./component-links";
+import { InlineCode, P, TextLink } from "./prose";
 import { Tabs } from "./tabs";
 
 export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
@@ -35,23 +36,28 @@ function withDefaultAliases(content: string): string {
     .replaceAll("@/registry/glowyx/", "@/");
 }
 
+/** "@base-ui/react@^1.10.0" → "@base-ui/react" */
+function packageName(dependency: string): string {
+  return dependency.replace(/(.)@[^@/]*$/, "$1");
+}
+
+/** "https://…/r/card.json" → "card" */
+function itemName(url: string): string {
+  return url.slice(url.lastIndexOf("/") + 1).replace(/\.json$/, "");
+}
+
 /** The item's files and npm packages, followed by those of every item it depends on. */
 function collect(name: string) {
   const files = new Map<string, string>();
   const packages = new Set<string>();
-  const visit = (itemName: string) => {
-    const item = readItem(itemName);
+  const visit = (visited: string) => {
+    const item = readItem(visited);
     for (const file of item.files) {
       const path = targetPath(file.path);
       if (!files.has(path)) files.set(path, withDefaultAliases(file.content));
     }
-    for (const dependency of item.dependencies ?? []) {
-      // "@base-ui/react@^1.10.0" → "@base-ui/react"
-      packages.add(dependency.replace(/(.)@[^@/]*$/, "$1"));
-    }
-    for (const url of item.registryDependencies ?? []) {
-      visit(url.slice(url.lastIndexOf("/") + 1).replace(/\.json$/, ""));
-    }
+    for (const dependency of item.dependencies ?? []) packages.add(packageName(dependency));
+    for (const url of item.registryDependencies ?? []) visit(itemName(url));
   };
   visit(name);
   return { files: [...files], packages: [...packages] };
@@ -60,13 +66,7 @@ function collect(name: string) {
 function ThemeNote() {
   return (
     <P>
-      Add the theme first, as{" "}
-      <Link
-        href="/docs/getting-started/"
-        className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-      >
-        Getting started
-      </Link>{" "}
+      Add the theme first, as <TextLink href="/docs/getting-started/">Getting started</TextLink>{" "}
       shows.
     </P>
   );
@@ -117,6 +117,81 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
               <CodeBlock lang="bash" code={`npm install ${packages.join(" ")}`} />
               {files.map(([path, content]) => (
                 <CodeBlock key={path} title={path} lang="tsx" code={content} />
+              ))}
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+}
+
+/** Package / CLI / Manual install instructions for a block: its files are yours to copy each way. */
+export function BlockInstallTabs({ block }: { block: BlockDoc }) {
+  const { files, dependencies = [], registryDependencies = [] } = readItem(block.registryName);
+  const packages = dependencies.map(packageName).join(" ");
+  return (
+    <Tabs
+      label="Installation"
+      items={[
+        {
+          title: "Package",
+          content: (
+            <div className="flex flex-col gap-3">
+              <P>
+                The block&apos;s layout is Tailwind utilities, so add{" "}
+                <InlineCode>glowyx-ui/theme.css</InlineCode> to your Tailwind CSS, as{" "}
+                <TextLink href="/docs/getting-started/">Getting started</TextLink> shows.
+              </P>
+              <CodeBlock lang="bash" code={`npm install glowyx-ui ${packages}`} />
+              <P>Then copy these files into one folder of your project.</P>
+              {readBlockFiles(block).map(({ name, code }) => (
+                <CodeBlock key={name} title={name} lang="tsx" code={code} />
+              ))}
+            </div>
+          ),
+        },
+        {
+          title: "CLI",
+          content: (
+            <div className="flex flex-col gap-3">
+              <CodeBlock
+                lang="bash"
+                code={`npx shadcn@latest add ${REGISTRY_URL}/${block.registryName}.json`}
+              />
+              <P>
+                Or, with the Glowyx registry in <InlineCode>components.json</InlineCode>, as{" "}
+                <TextLink href="/docs/getting-started/">Getting started</TextLink> shows:
+              </P>
+              <CodeBlock lang="bash" code={`npx shadcn@latest add @glowyx/${block.registryName}`} />
+              <P>
+                The CLI puts the block&apos;s files in{" "}
+                <InlineCode>components/{block.slug}/</InlineCode> and the components they use in
+                your <InlineCode>ui</InlineCode> folder, and installs their packages.
+              </P>
+            </div>
+          ),
+        },
+        {
+          title: "Manual",
+          content: (
+            <div className="flex flex-col gap-3">
+              <ThemeNote />
+              <CodeBlock lang="bash" code={`npm install ${packages}`} />
+              <P>
+                Install these first: <ComponentLinks slugs={registryDependencies.map(itemName)} />.
+              </P>
+              <P>
+                Then copy each file into your project. The imports assume shadcn&apos;s default{" "}
+                <InlineCode>@/</InlineCode> aliases.
+              </P>
+              {files.map(({ path, content }) => (
+                <CodeBlock
+                  key={path}
+                  title={targetPath(path)}
+                  lang="tsx"
+                  code={withDefaultAliases(content)}
+                />
               ))}
             </div>
           ),
