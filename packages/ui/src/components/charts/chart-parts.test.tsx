@@ -409,6 +409,33 @@ describe("CartesianChart", () => {
     expect(tooltip()).toBeNull();
   });
 
+  it("hides a touch's tooltip when focus goes elsewhere, not when it goes into or around the plot", () => {
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <section aria-label="Sales" tabIndex={-1}>
+          <Harness />
+        </section>
+      </>,
+    );
+    layOut();
+    const tap = () => fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    tap();
+    // A tap inside a dialog moves focus to the dialog itself, which is around the plot.
+    act(() => screen.getByRole("region", { name: "Sales" }).focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    act(() => elsewhere.focus());
+    expect(tooltip()).toBeNull();
+    tap();
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    // A mouse's tooltip stays for as long as the mouse does.
+    hover(210);
+    act(() => elsewhere.focus());
+    expect(tooltip()).toHaveTextContent("Wed");
+  });
+
   it("lets the page scroll vertically over the plot", () => {
     render(<Harness />);
     expect(plot()).toHaveClass("touch-pan-y");

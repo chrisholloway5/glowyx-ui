@@ -188,15 +188,24 @@ function useChartCursor(
     return () => window.removeEventListener("keydown", onEscape, true);
   }, [showing]);
 
+  // A tapped tooltip outlasts the finger, until a press or focus elsewhere. A dialog that opens over the chart
+  // takes focus, so the tooltip isn't left behind it to take its first Escape.
   useEffect(() => {
     if (!touch || !shown) return;
-    const onPress = (event: globalThis.PointerEvent) => {
-      if (event.target instanceof Node && plotRef.current?.contains(event.target)) return;
+    const onElsewhere = ({ type, target }: Event) => {
+      const plot = plotRef.current;
+      if (target instanceof Node && plot?.contains(target)) return;
+      // A tap inside a dialog focuses the dialog itself, which is around the plot, not elsewhere.
+      if (type === "focusin" && target instanceof Node && target.contains(plot)) return;
       setShown(false);
       setTouch(false);
     };
-    document.addEventListener("pointerdown", onPress);
-    return () => document.removeEventListener("pointerdown", onPress);
+    document.addEventListener("pointerdown", onElsewhere);
+    document.addEventListener("focusin", onElsewhere);
+    return () => {
+      document.removeEventListener("pointerdown", onElsewhere);
+      document.removeEventListener("focusin", onElsewhere);
+    };
   }, [touch, shown, plotRef]);
 
   const show = (next: number) => {
