@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
+import { blockDocs } from "./blocks";
 import { chartColoursNote, componentDocs, partsNote, renderNote } from "./components";
 import { nav } from "./nav";
 
@@ -169,8 +170,23 @@ describe("nav", () => {
     }
     const hrefs = nav.slice(1).flatMap((group) => group.items.map((item) => item.href));
     expect(hrefs.sort()).toEqual(
-      componentDocs.map((doc) => `/docs/components/${doc.slug}/`).sort(),
+      [
+        ...componentDocs.map((doc) => `/docs/components/${doc.slug}/`),
+        ...blockDocs.map((doc) => `/docs/blocks/${doc.slug}/`),
+      ].sort(),
     );
+  });
+
+  it("lists each block page after its category's components", () => {
+    const charts = nav.find((group) => group.title === "Charts and dashboard");
+    expect(charts?.items.map((item) => item.title)).toEqual([
+      "Line Chart",
+      "Bar Chart",
+      "Donut Chart",
+      "Sparkline",
+      "Analytics dashboard",
+    ]);
+    expect(charts?.items.at(-1)?.href).toBe("/docs/blocks/analytics-dashboard/");
   });
 
   it("groups components under the spec's category names, in the spec's order", () => {
