@@ -97,7 +97,7 @@ for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`in a ${colorScheme} contrast theme`, () => {
     test.use({ forcedColors: "active", colorScheme });
 
-    test("a selected row is highlighted, and its cells keep the theme's own text", async ({
+    test("a selected row is framed, and what its cells hold reads as in any other row", async ({
       page,
     }) => {
       await open(page);
@@ -106,22 +106,20 @@ for (const colorScheme of ["light", "dark"] as const) {
         .locator("tbody tr")
         .evaluateAll((all) =>
           all.map((row) => {
-            const { color, forcedColorAdjust } = getComputedStyle(row.children[1] ?? row);
-            return { fill: getComputedStyle(row).backgroundColor, color, forcedColorAdjust };
+            const s = getComputedStyle(row);
+            const looks = Array.from(row.querySelectorAll("td, a, span"), (el) => {
+              const { color, backgroundColor, forcedColorAdjust } = getComputedStyle(el);
+              return `${color} ${backgroundColor} ${forcedColorAdjust}`;
+            });
+            const frame = s.outlineStyle === "none" ? "" : `${s.outlineWidth} ${s.outlineColor}`;
+            return { frame, fill: s.backgroundColor, looks: [...new Set(looks)] };
           }),
         );
-      const highlight = await systemColor(page, "Highlight");
-      expect(rows.map((row) => row.fill === highlight)).toEqual([
-        false,
-        true,
-        false,
-        true,
-        false,
-        false,
-      ]);
-      // With "auto" the browser puts the page's colour behind the text, on any fill.
-      const text = await systemColor(page, "CanvasText");
-      for (const row of rows) expect(row).toMatchObject({ color: text, forcedColorAdjust: "auto" });
+      const frame = `2px ${await systemColor(page, "Highlight")}`;
+      expect(rows.map((row) => row.frame)).toEqual(["", frame, "", frame, "", ""]);
+      const [plain, selected] = rows;
+      expect(selected?.fill).toBe(await systemColor(page, "Canvas"));
+      expect(selected?.looks).toEqual(plain?.looks);
     });
   });
 }

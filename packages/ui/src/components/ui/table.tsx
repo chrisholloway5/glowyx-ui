@@ -80,9 +80,10 @@ export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow
     "table-row",
     cn(
       "border-border border-b data-selected:bg-muted aria-selected:bg-muted",
-      // The fill alone: in forced colours the browser sets the text on a plate of the page's colour,
-      // so whatever a cell holds stays readable. forced-color-adjust-none would take that away.
-      "forced-colors:data-selected:bg-[Highlight] forced-colors:aria-selected:bg-[Highlight]",
+      // Forced colours draw no fill of ours. A frame does it there and not Highlight behind the row,
+      // which would leave the links, badges and muted text in its cells hard to read.
+      "forced-colors:data-selected:outline-2 forced-colors:aria-selected:outline-2",
+      "forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]",
     ),
     marked,
     ref,
