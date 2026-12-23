@@ -1456,22 +1456,9 @@ for (const [condition, host] of [
       await expect(page.getByTestId("dialog")).toBeHidden();
       const root = page.getByTestId("donut-chart-long");
       const names = root.locator("[data-slot=donut-chart-row] > th");
-      // The total and its label, or a hovered row's share and name, against the hole: 64% of the ring.
-      const expectInsideHole = async (at: string) => {
-        const ring = await boxOf(root.locator("[data-slot=donut-chart-ring]"));
-        const lines = await root.locator("[data-slot=donut-chart-center] > *").evaluateAll((els) =>
-          els.map((el) => ({
-            width: Math.max(el.scrollWidth, el.clientWidth),
-            height: el.clientHeight,
-            cut: el.scrollHeight - el.clientHeight,
-          })),
-        );
-        expect(lines).toHaveLength(2);
-        for (const { width } of lines) expect(width, at).toBeLessThanOrEqual(ring.width * 0.64);
-        const height = lines.reduce((sum, line) => sum + line.height, 0);
-        expect(height, at).toBeLessThanOrEqual(ring.width * 0.64);
-        return Math.max(...lines.map((line) => line.cut));
-      };
+      const centre = root.locator("[data-slot=donut-chart-center]");
+      const label = centre.locator("> :last-child");
+      const hiddenHeight = (el: Element) => el.scrollHeight - el.clientHeight;
       // The chart's own widths: a narrow card, with the legend below the ring, then two with it beside.
       for (const width of [240, 384, 1200]) {
         await root.evaluate((el, px) => {
@@ -1493,13 +1480,30 @@ for (const [condition, host] of [
         if (width === 1200) expect(long.width).toBeGreaterThan(chart.width / 2);
         // Beside the ring, a word that fits stays whole: one line is 24px tall, and two are 40px.
         if (width > 240) expect(short.height, `at ${width}px`).toBeLessThan(32);
-        // No other part shows the total's label, so all of it does.
-        expect(await expectInsideHole(`at ${width}px`), `at ${width}px`).toBeLessThanOrEqual(1);
+        // The hole reaches 32% of the ring's width from its middle, and so may the corners of each line.
+        const reach = await centre.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+          const range = document.createRange();
+          const corners = Array.from(el.children).flatMap((text) => {
+            range.selectNodeContents(text);
+            return Array.from(range.getClientRects(), (line) =>
+              Math.hypot(
+                Math.max(x - line.left, line.right - x),
+                Math.max(y - line.top, line.bottom - y),
+              ),
+            );
+          });
+          return Math.max(...corners);
+        });
+        expect(reach, `at ${width}px`).toBeLessThanOrEqual(ring.width * 0.32 + 0.5);
+        // No other part shows the total's label, so none of it is cut.
+        expect(await label.evaluate(hiddenHeight), `at ${width}px`).toBeLessThanOrEqual(1);
       }
-      // The legend shows a hovered name whole, so the centre may cut it.
+      // The legend shows a hovered name whole, so the centre cuts it to two lines.
       await names.first().hover();
-      await expect(root.locator("[data-slot=donut-chart-center]")).toContainText("67%");
-      expect(await expectInsideHole("hovered")).toBeGreaterThan(1);
+      await expect(centre).toContainText("67%");
+      expect(await label.evaluate(hiddenHeight)).toBeGreaterThan(1);
     });
 
     test("a donut's total follows the theme's type scale", async ({ page }) => {
