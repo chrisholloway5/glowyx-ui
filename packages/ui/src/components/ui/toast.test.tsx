@@ -71,6 +71,8 @@ describe("Toaster", () => {
     const toastElement = await screen.findByRole("alertdialog", { hidden: true });
     expect(toastElement).toHaveTextContent("Payment failed");
     expect(toastElement).toHaveAttribute("aria-labelledby");
+    // What makes it read at once: Base UI renders a visually hidden alert with its text.
+    expect(screen.getByRole("alert")).toHaveTextContent("Payment failed");
   });
 
   it("lets the options of an error say otherwise", async () => {
@@ -285,16 +287,33 @@ describe("Toaster", () => {
     );
   });
 
-  // A modal with a backdrop already ignores a press that isn't on its backdrop; a non-modal one counts any
-  // press outside it, a toast included, as a dismissal. Both must stay open.
+  // Base UI already leaves a modal open when the press isn't on its backdrop, so the modal=true cases pin
+  // that. A non-modal popup is closed twice over by a toast press: as an outside press, and, once the
+  // toast's button takes focus, as focus leaving it. The guard must cancel both.
+  async function pressUndoOver(name: string, onOpenChange: ReturnType<typeof vi.fn>) {
+    const onClick = vi.fn();
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog", { name });
+    expect(dialog).toHaveAttribute("data-open");
+    act(() => {
+      toast("Copied", { action: { label: "Undo", onClick } });
+    });
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    // A closing popup stays mounted while it exits, so being in the document proves nothing.
+    expect(onOpenChange).not.toHaveBeenCalledWith(false, expect.anything());
+    expect(dialog).toHaveAttribute("data-open");
+    expect(dialog).not.toHaveAttribute("data-closed");
+  }
+
   it.each([true, false])(
     "pressing a toast's action keeps an open Dialog open (modal %s)",
     async (modal) => {
-      const onClick = vi.fn();
+      const onOpenChange = vi.fn();
       render(
         <>
           <Toaster />
-          <Dialog modal={modal}>
+          <Dialog modal={modal} onOpenChange={onOpenChange}>
             <DialogTrigger>Open</DialogTrigger>
             <DialogContent>
               <DialogTitle>Edit profile</DialogTitle>
@@ -303,25 +322,18 @@ describe("Toaster", () => {
         </>,
       );
       // The Toaster is already on the page when the dialog opens, as it is in a root layout.
-      await userEvent.click(screen.getByRole("button", { name: "Open" }));
-      await screen.findByRole("dialog", { name: "Edit profile" });
-      act(() => {
-        toast("Copied", { action: { label: "Undo", onClick } });
-      });
-      await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
-      expect(onClick).toHaveBeenCalledTimes(1);
-      expect(screen.getByRole("dialog", { name: "Edit profile" })).toBeInTheDocument();
+      await pressUndoOver("Edit profile", onOpenChange);
     },
   );
 
   it.each([true, false])(
     "pressing a toast's action keeps an open Drawer open (modal %s)",
     async (modal) => {
-      const onClick = vi.fn();
+      const onOpenChange = vi.fn();
       render(
         <>
           <Toaster />
-          <Drawer modal={modal}>
+          <Drawer modal={modal} onOpenChange={onOpenChange}>
             <DrawerTrigger>Open</DrawerTrigger>
             <DrawerContent>
               <DrawerTitle>Filters</DrawerTitle>
@@ -329,14 +341,7 @@ describe("Toaster", () => {
           </Drawer>
         </>,
       );
-      await userEvent.click(screen.getByRole("button", { name: "Open" }));
-      await screen.findByRole("dialog", { name: "Filters" });
-      act(() => {
-        toast("Copied", { action: { label: "Undo", onClick } });
-      });
-      await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
-      expect(onClick).toHaveBeenCalledTimes(1);
-      expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
+      await pressUndoOver("Filters", onOpenChange);
     },
   );
 

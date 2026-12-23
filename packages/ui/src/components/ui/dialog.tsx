@@ -41,21 +41,22 @@ export const dialogClasses = {
 };
 
 /**
- * Wraps `onOpenChange` so a modal stays open when the press that would close it landed on a toast.
- * Base UI counts a toast, which sits outside the modal, as an outside press. Not exported from the package.
+ * Wraps `onOpenChange` so a popup stays open when a toast is pressed. Base UI would close it in two ways,
+ * and this cancels both: as an outside press on the toast, and, for a non-modal popup, as focus leaving it
+ * when the toast's button takes focus. Not exported from the package.
  */
 export function keepOpenOnToastPress<
   Details extends { reason: string; event: Event; cancel(): void },
 >(
   onOpenChange?: (open: boolean, details: Details) => void,
 ): (open: boolean, details: Details) => void {
+  const inToast = (node: EventTarget | null | undefined) =>
+    node instanceof Element && node.closest('[data-slot="toast-viewport"]') !== null;
   return (open, details) => {
-    const target = details.event.target;
     if (
       !open &&
-      details.reason === "outside-press" &&
-      target instanceof Element &&
-      target.closest('[data-slot="toast-viewport"]')
+      ((details.reason === "outside-press" && inToast(details.event.target)) ||
+        (details.reason === "focus-out" && inToast((details.event as FocusEvent).relatedTarget)))
     ) {
       details.cancel();
       return;

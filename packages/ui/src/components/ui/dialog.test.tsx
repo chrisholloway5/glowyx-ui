@@ -102,6 +102,26 @@ describe("Dialog", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("a non-modal Dialog still closes when focus moves to something that isn't a toast", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <Dialog modal={false} onOpenChange={onOpenChange}>
+          <DialogTrigger>Open</DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Edit profile</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog", { name: "Edit profile" });
+    await userEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+    await waitFor(() => expect(dialog).toHaveAttribute("data-closed"));
+  });
+
   it("renders nothing on the server while closed", () => {
     expect(renderToString(<Demo />)).not.toContain("Edit profile");
   });
@@ -156,6 +176,35 @@ describe("keepOpenOnToastPress", () => {
     expect(onOpenChange).toHaveBeenCalledTimes(2);
     expect(outsidePress.cancel).not.toHaveBeenCalled();
     expect(escapeKey.cancel).not.toHaveBeenCalled();
+  });
+
+  it("cancels a focus-out whose focus moved into the toast viewport", () => {
+    const viewport = document.createElement("div");
+    viewport.dataset.slot = "toast-viewport";
+    const button = viewport.appendChild(document.createElement("button"));
+    const onOpenChange = vi.fn();
+    const details = {
+      reason: "focus-out",
+      event: { relatedTarget: button } as unknown as Event,
+      cancel: vi.fn(),
+    };
+    keepOpenOnToastPress(onOpenChange)(false, details);
+    expect(details.cancel).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("passes a focus-out through when focus moved anywhere else, or nowhere", () => {
+    const onOpenChange = vi.fn();
+    for (const relatedTarget of [document.createElement("button"), null]) {
+      const details = {
+        reason: "focus-out",
+        event: { relatedTarget } as unknown as Event,
+        cancel: vi.fn(),
+      };
+      keepOpenOnToastPress(onOpenChange)(false, details);
+      expect(details.cancel).not.toHaveBeenCalled();
+    }
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
   });
 
   it("works without an onOpenChange", () => {
