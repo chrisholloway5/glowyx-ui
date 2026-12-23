@@ -51,7 +51,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     "alert",
     cn(
       holdHiddenInputs,
-      "flex items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
+      "flex min-w-0 items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm",
     ),
     { ...props, role, children: body },
     ref as ForwardedRef<HTMLElement>,

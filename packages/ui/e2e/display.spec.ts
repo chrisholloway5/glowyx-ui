@@ -198,6 +198,38 @@ test("a selected row has a background, and one that says false has none", async 
   expect(fills[1]).toBe(fills[3]);
 });
 
+test("a field or a text beside a button in a card's footer keeps to one line", async ({ page }) => {
+  await open(page);
+  const rows = await page
+    .getByTestId("footers")
+    .locator("[data-slot=card-footer]")
+    .evaluateAll((footers) =>
+      footers.map((footer) => {
+        const shown = Array.from(footer.children).filter((el) => el.clientWidth > 1);
+        const [first, button] = shown.map((el) => el.getBoundingClientRect());
+        if (!first || !button) throw new Error("an empty footer");
+        return [shown.length, button.left - first.right, button.top < first.bottom] as const;
+      }),
+    );
+  expect(rows).toHaveLength(3);
+  for (const [i, [count, gap, beside]] of rows.entries()) {
+    expect(count, `footer ${i}`).toBe(2);
+    expect(gap, `footer ${i}`).toBeCloseTo(12, 0);
+    expect(beside, `footer ${i}`).toBe(true);
+  }
+});
+
+test("cards and alerts in a grid stay as wide as the grid", async ({ page }) => {
+  await open(page);
+  const grid = page.getByTestId("grid");
+  const widths = await grid.evaluate((box) =>
+    Array.from(box.children, (el) => el.getBoundingClientRect().width),
+  );
+  expect(widths).toEqual([288, 288, 288]);
+  // So a wide table scrolls in its own box, which the keyboard reaches.
+  await expect(grid.locator("[data-slot=table-container]")).toHaveAttribute("tabindex", "0");
+});
+
 test("long text and a row of buttons stay inside a card and an alert", async ({ page }) => {
   await open(page);
   const past = await page.getByTestId("long").evaluate((box) => {

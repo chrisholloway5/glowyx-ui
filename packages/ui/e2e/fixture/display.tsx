@@ -15,10 +15,14 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Input,
   Popover,
   PopoverContent,
   PopoverTrigger,
   ScrollArea,
+  Select,
+  SelectTrigger,
+  SelectValue,
   Separator,
   Skeleton,
   Table,
@@ -173,6 +177,8 @@ function LongText() {
         <CardFooter>
           <Button style={{ minWidth: 140 }}>Save</Button>
           <Button style={{ minWidth: 140 }}>Discard</Button>
+          {/* What Base UI puts beside a trigger while its popup is open. */}
+          <span aria-hidden="true" style={{ position: "fixed" }} />
         </CardFooter>
       </Card>
       <Alert variant="info">{long}</Alert>
@@ -180,6 +186,55 @@ function LongText() {
         <AlertTitle>{long}</AlertTitle>
         <AlertDescription>{long}</AlertDescription>
       </Alert>
+    </div>
+  );
+}
+
+/** Footers that hold more than buttons. */
+function Footers() {
+  return (
+    <Card data-testid="footers">
+      <CardFooter>
+        <Input aria-label="Message" />
+        <Button>Send</Button>
+      </CardFooter>
+      <CardFooter>
+        <Select defaultValue="Weekly">
+          <SelectTrigger aria-label="How often">
+            <SelectValue />
+          </SelectTrigger>
+        </Select>
+        <Button>Save</Button>
+      </CardFooter>
+      <CardFooter>
+        <p>You can change this at any time in the settings of your team.</p>
+        <Button>Save</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+/** Cards and an alert in a grid, whose column grows to the narrowest its children can be. */
+function Grid() {
+  return (
+    <div data-testid="grid" style={{ display: "grid", gap: 16, minWidth: 0 }}>
+      <Card>
+        <CardContent>{long}</CardContent>
+      </Card>
+      <Alert variant="info">{long}</Alert>
+      <Card>
+        <CardContent>
+          <Table>
+            <TableBody>
+              <TableRow>
+                {["Order", "Customer", "Placed", "Delivery", "Payment", "Amount"].map((cell) => (
+                  <TableCell key={cell}>{cell}</TableCell>
+                ))}
+              </TableRow>
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -223,6 +278,8 @@ function App() {
       <Counted />
       <Orders />
       <LongText />
+      <Footers />
+      <Grid />
       <Fills />
     </main>
   );

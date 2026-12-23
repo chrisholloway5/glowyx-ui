@@ -12,7 +12,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(props, ref)
     "card",
     cn(
       holdHiddenInputs,
-      "flex flex-col gap-5 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-foreground/6 shadow-xs",
+      "flex min-w-0 flex-col gap-5 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-foreground/6 shadow-xs",
     ),
     props,
     ref,
@@ -76,7 +76,21 @@ export const CardContent = forwardRef<HTMLElement, CardContentProps>(
 
 export type CardFooterProps = PartProps<"div">;
 
-/** A row for the card's buttons, at its foot. Buttons that don't fit go to a second line. */
+/**
+ * A row at the card's foot. Buttons and links that don't fit go to a second line. With anything else
+ * among them, such as a field or a text, the row stays on one line; `flex-wrap` changes that.
+ */
 export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function CardFooter(props, ref) {
-  return usePart("div", "card-footer", "flex flex-wrap items-center gap-3 px-6", props, ref);
+  return usePart(
+    "div",
+    "card-footer",
+    cn(
+      "flex items-center gap-3 px-6",
+      // A wrapping row never shrinks a field or a text to fit: it moves the button below it. A
+      // combobox is Select's trigger, which is a field. What is fixed is Base UI's, beside a trigger.
+      "[:where(&:not(:has(>:not(a,button:not([role=combobox]),[style*=fixed]))))]:flex-wrap",
+    ),
+    props,
+    ref,
+  );
 });
