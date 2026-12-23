@@ -2671,7 +2671,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Home or End", action: "Moves to the first or last tab and shows its panel." },
     ],
     accessibility:
-      "Name the list with aria-label, or with aria-labelledby pointing at a heading. Only the selected tab is in the Tab order. The arrow keys move between tabs and show each panel as they reach it; pass activateOnFocus={false} when a panel is slow to show, so Enter or Space chooses it. A list too wide for its container scrolls sideways, and the focused tab scrolls into view.",
+      'Name the list with aria-label, or with aria-labelledby pointing at a heading. Only the selected tab is in the Tab order. The arrow keys move between tabs and show each panel as they reach it; pass activateOnFocus={false} when a panel is slow to show, so Enter or Space chooses it. A list too wide for its container scrolls sideways, and the focused tab scrolls into view. In a right-to-left page, wrap your app in DirectionProvider with direction="rtl" as well as setting dir="rtl": the arrow keys follow the provider, not dir.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
