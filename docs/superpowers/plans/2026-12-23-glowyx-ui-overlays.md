@@ -47,7 +47,7 @@ The look is in `docs/superpowers/specs/2026-12-22-glowyx-ui-visual-direction.md`
 - detached triggers and handles (`createHandle`), popup arrows, and Popover's backdrop
 - Drawer snap points, the indent effect, swipe-to-open areas, nested drawer stacking and the virtual-keyboard provider
 - anchored toasts, which appear next to an element
-- the docs chrome using these components, beyond the site-wide Toaster. Search, menus and the theme toggle are milestone 6.
+- the docs chrome using these components, beyond the site-wide Toaster. Search, menus and the theme toggle are milestone 7.
 
 ## Global Constraints
 
@@ -1205,3 +1205,7 @@ This section is not part of execution or of the final review. Run it once the PR
   ```bash
   gh api -X PATCH repos/chrisholloway5/glowyx-ui/milestones/4 -f state=closed
   ```
+- Bring the GitHub milestones in line with the roadmap, which gained "5. Charts and dashboard" on 2026-12-23 (spec §8, §10).
+  - Rename milestones 8, 7 and 6, in that order, to "8. First release (0.1.0)", "7. Docs complete" and "6. Effects": `gh api -X PATCH repos/chrisholloway5/glowyx-ui/milestones/<n> -f title="<title>"`.
+  - Create "5. Charts and dashboard": `gh api -X POST repos/chrisholloway5/glowyx-ui/milestones -f title="5. Charts and dashboard" -f description="Chart components and an installable dashboard block, in Glowyx's own design"`.
+  - On issue #1, the same edit of the body adds milestone 5's row and renumbers the rows after it.

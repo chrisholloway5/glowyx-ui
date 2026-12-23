@@ -1,7 +1,7 @@
 # Glowyx UI — design
 
 Date: 2026-12-22
-Status: approved by the owner on 2026-12-22
+Status: approved by the owner on 2026-12-22; amended on 2026-12-23 to add milestone 5, charts and dashboard (§10)
 Name: **Glowyx UI** (npm `glowyx-ui`), chosen by the owner on 2026-12-22. See §10 for how it was picked.
 
 ## 1. Intent
@@ -57,9 +57,9 @@ The owner's requirements, as stated: it is for other users, and it is free. Ever
 ## 3. Non-goals (v1)
 
 - No paid or "pro" tier.
-- No page templates, landing-page blocks or full-section layouts. These may come after v1.
+- No page templates, landing-page blocks or full-section layouts, apart from the one dashboard block of milestone 5 (§8). Others may come after v1.
 - No Figma kit.
-- No date picker, calendar, data grid, rich-text editor, charts or tree view. These are each large on their own and may come after v1.
+- No date picker, calendar, data grid, rich-text editor or tree view. These are each large on their own and may come after v1. Charts are in scope, in milestone 5 (§8).
 - No React Native, Vue or Svelte versions.
 - No JavaScript-only or plain-CSS variants of the copy route. Copy users get TypeScript + Tailwind. Developers without Tailwind use the package route.
 - No custom CLI. We use the shadcn CLI and its registry format.
@@ -107,6 +107,9 @@ Aurora (soft moving colour fields), Particles (canvas field, optional cursor int
 
 ### Effects — interactive (8)
 Magnetic (wrapper that pulls toward the cursor), Tilt Card (3D tilt with glare), Spotlight Card (cursor-following glow), Border Beam (light travelling around a border), Marquee (infinite scroll, pause on hover), Dock (icon bar that magnifies on hover), Click Burst (particle burst on click), Animated List (items enter one by one).
+
+### Charts and dashboard (milestone 5)
+Chart components, and one dashboard block built from them and the core components. Which charts, their API, how they draw and the block's look are designed with the owner when milestone 5 starts (§8, §10).
 
 The exact counts may move by one or two during building. Merging or splitting a component is the builder's call. Dropping a category is not.
 
@@ -237,9 +240,15 @@ Each milestone ends with everything green in CI and a short demo to the owner.
 2. **Forms and inputs:** the rest of §6 forms.
 3. **Overlays and feedback.**
 4. **Navigation, layout and data display.**
-5. **Effects:** the remaining text, background and interactive effects.
-6. **Docs completeness:** playground controls on every page, theme customiser, search, landing page polish and guides.
-7. **Release prep:**
+5. **Charts and dashboard:**
+   - chart components, through both routes like every component
+   - one installable dashboard block (`registry:block`) that composes them with the core components, added with `npx shadcn add` and shown in the docs
+   - an original Glowyx design (§4), within the anti-goals: accessible charts, and nothing heavy pulled in for everyone
+
+   Its design is agreed with the owner before it is planned.
+6. **Effects:** the remaining text, background and interactive effects.
+7. **Docs completeness:** playground controls on every page, theme customiser, search, landing page polish and guides.
+8. **Release prep:**
    - README with screenshots, contributing guide, code of conduct, issue/PR templates, changelog
    - with the owner's go-ahead and npm account, publish `0.1.0`
 
@@ -266,8 +275,9 @@ Each milestone ends with everything green in CI and a short demo to the owner.
     - A web search found no product or company with the name.
   - **Follow-up:** the owner can reserve the npm name by publishing a `0.0.0` placeholder from their npm account. That also lets npm trusted publishing be configured ahead of 0.1.0.
 - **Repository:** `chrisholloway5/glowyx-ui` (renamed from `glint-ui`; GitHub redirects the old URL).
+- **Dashboard: settled.** On 2026-12-23 the owner asked for an analytics dashboard in the style of one they had seen, and chose to have it as an installable block after milestone 4. It became milestone 5, and the later milestones moved down one: Effects is 6, Docs completeness 7 and Release prep 8. The block is an original Glowyx design, not a copy of the one shown (§4).
 - **Visual direction: settled.** See the [visual-direction doc](2026-12-22-glowyx-ui-visual-direction.md). On 2026-12-22 the owner chose Signal's colours (cobalt primary; cobalt, coral and sun glows) with Bloom's corners (`--radius: 1rem` and pill buttons). Type and shadows come from Signal: Archivo, with Archivo Expanded for display.
 
 ### Still to come
-- **npm account and publish go-ahead** (milestone 7).
+- **npm account and publish go-ahead** (milestone 8).
 - **Custom domain** for the docs site (optional; GitHub Pages URL by default).

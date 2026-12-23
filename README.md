@@ -81,9 +81,10 @@ npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
 - [x] **2. Forms and inputs:** 12 more components, 18 in all
 - [ ] **3. Overlays and feedback**
 - [ ] **4. Navigation, layout and data display**
-- [ ] **5. Effects**
-- [ ] **6. Docs complete:** prop playgrounds, theme customiser, search
-- [ ] **7. First release:** `0.1.0` on npm
+- [ ] **5. Charts and dashboard:** chart components and an installable dashboard block
+- [ ] **6. Effects**
+- [ ] **7. Docs complete:** prop playgrounds, theme customiser, search
+- [ ] **8. First release:** `0.1.0` on npm
 
 Details are on the [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) page, and progress is tracked in [milestones](https://github.com/chrisholloway5/glowyx-ui/milestones).
 
