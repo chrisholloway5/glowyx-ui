@@ -55,6 +55,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     thumbAlignment = "edge",
     "aria-label": label,
     "aria-labelledby": labelledBy,
+    "aria-describedby": describedBy,
     ...props
   },
   forwardedRef,
@@ -62,8 +63,9 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const { key, ref } = useFormReset(forwardedRef, { busy: "[data-dragging]" });
   const current = value ?? defaultValue;
   const count = Array.isArray(current) ? current.length : 1;
-  // A single thumb is the control, so it takes the name that would otherwise stop at the group.
-  const namesThumb = count === 1 && thumbLabels?.[0] === undefined;
+  // A single thumb is the control, so it takes the name and the description that would otherwise stop at the group.
+  const single = count === 1;
+  const namesThumb = single && thumbLabels?.[0] === undefined;
   const hasChildren = Children.toArray(children).length > 0;
   return (
     <BaseSlider.Root
@@ -75,6 +77,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       thumbAlignment={thumbAlignment}
       aria-label={namesThumb ? undefined : label}
       aria-labelledby={namesThumb ? undefined : labelledBy}
+      aria-describedby={single ? undefined : describedBy}
       className={mergeClassName(
         [
           "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -106,6 +109,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
               data-slot="slider-thumb"
               aria-label={namesThumb ? label : thumbLabels?.[index]}
               aria-labelledby={namesThumb ? labelledBy : undefined}
+              aria-describedby={single ? describedBy : undefined}
               className={thumbClasses}
             />
           ))}

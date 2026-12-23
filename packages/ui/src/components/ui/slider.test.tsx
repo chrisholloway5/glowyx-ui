@@ -127,6 +127,35 @@ describe("Slider", () => {
     expect(screen.getByRole("group", { name: "Sound" })).toBeInTheDocument();
   });
 
+  it("puts the root's description on its one thumb, beside a Field's own", async () => {
+    render(
+      <>
+        <span id="help">Changes every sound.</span>
+        <Slider defaultValue={40} aria-label="Volume" aria-describedby="help" />
+        <Slider defaultValue={40} thumbLabels={["Balance"]} aria-describedby="help" />
+        <Field>
+          <Slider defaultValue={40} aria-label="Bass" aria-describedby="help" />
+          <FieldDescription>Below 200 Hz.</FieldDescription>
+        </Field>
+        <Slider
+          defaultValue={[20, 80]}
+          aria-label="Price"
+          aria-describedby="help"
+          thumbLabels={["Minimum price", "Maximum price"]}
+        />
+      </>,
+    );
+    const thumb = (name: string) => screen.findByRole("slider", { name });
+    expect(await thumb("Volume")).toHaveAccessibleDescription("Changes every sound.");
+    expect(await thumb("Balance")).toHaveAccessibleDescription("Changes every sound.");
+    expect(await thumb("Bass")).toHaveAccessibleDescription("Changes every sound. Below 200 Hz.");
+    // It describes the range as a whole, so it stays on the group.
+    expect(await thumb("Minimum price")).not.toHaveAccessibleDescription();
+    expect(screen.getByRole("group", { name: "Price" })).toHaveAccessibleDescription(
+      "Changes every sound.",
+    );
+  });
+
   it("is controlled through value and onValueChange", async () => {
     const onValueChange = vi.fn();
     render(<Slider value={50} onValueChange={onValueChange} thumbLabels={["Volume"]} />);
