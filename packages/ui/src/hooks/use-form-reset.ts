@@ -19,8 +19,9 @@ function formOf(element: Element | null): HTMLFormElement | null {
 }
 
 /**
- * A selector that leads from `from` to `to`. It counts elements of one kind at each level: an open
- * control has extra ones, such as a hidden button to close its list, that its twin starts without.
+ * A selector that leads from `from` to `to`, empty if they are the same. It counts elements of one
+ * kind at each level: an open control has extra ones, such as a hidden button to close its list,
+ * that its twin starts without.
  */
 function pathTo(from: Element, to: Element): string {
   let path = "";
@@ -28,15 +29,22 @@ function pathTo(from: Element, to: Element): string {
     const alike = [...node.parentElement.children].filter((el) => el.localName === node.localName);
     path = ` > ${node.localName}:nth-of-type(${alike.indexOf(node) + 1})${path}`;
   }
-  return `:scope${path}`;
+  return path && `:scope${path}`;
 }
 
-/** The part of a control in `parent` that opened the popup `active` is in. The popup itself is in a portal. */
-function openerOf(active: Element, parent: Element): Element | undefined {
-  const root = active.getRootNode() as Document | ShadowRoot;
-  return [...parent.querySelectorAll("[aria-controls]")].find((opener) =>
-    root.getElementById(opener.getAttribute("aria-controls") ?? "")?.contains(active),
-  );
+/** The part of a control that can have the focus: its root, or the last `part` before its input. */
+function focusableOf(element: Element | null, part: string | undefined): Element | undefined {
+  if (!element || !part) return element ?? undefined;
+  return [...(element.parentElement?.querySelectorAll(part) ?? [])]
+    .filter((el) => el.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
+    .pop();
+}
+
+/** Whether `active` is in the popup that `opener` opened, which is in a portal. */
+function isInPopupOf(opener: Element, active: Element): boolean {
+  const root = opener.getRootNode() as Document | ShadowRoot;
+  const controlled = root.getElementById(opener.getAttribute("aria-controls") ?? "");
+  return controlled?.contains(active) ?? false;
 }
 
 /**
@@ -44,14 +52,18 @@ function openerOf(active: Element, parent: Element): Element | undefined {
  * The browser resets the hidden input a control submits, but can't reach what the control shows, so
  * the two would disagree from then on. Put `key` and `ref` on the control's root. An uncontrolled
  * control goes back to its default and a controlled one keeps its value; the focus stays put.
+ *
+ * A control without an element around all of it puts `ref` on an input after its parts, and says with
+ * the selector `part` which of them takes the focus. Nothing else beside it is the hook's business.
  */
 export function useFormReset<E extends Element>(
   forwardedRef?: Ref<E>,
+  part?: string,
 ): { key: number; ref: RefCallback<E> } {
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
   const cleanUp = useRef<(() => void) | null>(null);
-  const focused = useRef<{ element: Element; in: Element; path: string } | null>(null);
+  const focused = useRef<{ element: Element; path: string } | null>(null);
 
   const ref = useCallback(
     (node: E | null) => {
@@ -81,17 +93,21 @@ export function useFormReset<E extends Element>(
       // After the page's own listeners: one of them may call the reset off.
       queueMicrotask(() => {
         if (event.defaultPrevented) return;
-        const parent = element.current?.parentElement;
+        const own = focusableOf(element.current, part);
         const active = root.activeElement;
-        const from =
-          parent && active && (parent.contains(active) ? active : openerOf(active, parent));
-        focused.current = from ? { element: active, in: parent, path: pathTo(parent, from) } : null;
+        focused.current = null;
+        if (own && active && (own.contains(active) || (part && isInPopupOf(own, active)))) {
+          focused.current = {
+            element: active,
+            path: own.contains(active) ? pathTo(own, active) : "",
+          };
+        }
         startAgain();
       });
     };
     root.addEventListener("reset", onReset);
     return () => root.removeEventListener("reset", onReset);
-  }, []);
+  }, [part]);
 
   // If the element that had the focus went with the old control, its twin in the same place takes over.
   // biome-ignore lint/correctness/useExhaustiveDependencies: key says that the twin is there
@@ -99,7 +115,9 @@ export function useFormReset<E extends Element>(
     const was = focused.current;
     focused.current = null;
     if (!was || was.element.isConnected) return;
-    was.in.querySelector<HTMLElement>(was.path)?.focus({ preventScroll: true });
+    const own = focusableOf(element.current, part);
+    const twin = was.path ? own?.querySelector(was.path) : own;
+    (twin as HTMLElement | null | undefined)?.focus({ preventScroll: true });
   }, [key]);
 
   return { key, ref };

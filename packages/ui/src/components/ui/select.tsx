@@ -58,7 +58,7 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
   onOpenChange,
   ...props
 }: SelectProps<Value, Multiple>) {
-  const { key, ref } = useFormReset<HTMLInputElement>();
+  const { key, ref } = useFormReset<HTMLInputElement>(undefined, "[data-slot=select-trigger]");
   /** The key of the root whose list is open. */
   const openIn = useRef(defaultOpen ? 0 : null);
 

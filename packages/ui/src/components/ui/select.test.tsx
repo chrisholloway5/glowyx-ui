@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentPropsWithoutRef, createRef, useState } from "react";
+import { type ComponentPropsWithoutRef, createRef, useRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -67,6 +67,30 @@ function Form({ children, ...props }: ComponentPropsWithoutRef<"form">) {
     <form aria-label="Order" {...props}>
       {children}
       <button type="reset">Reset</button>
+    </form>
+  );
+}
+
+/** Its button resets the form and takes itself and the second Select away. */
+function Shrinking() {
+  const [whole, setWhole] = useState(true);
+  const form = useRef<HTMLFormElement>(null);
+  const shrink = () => {
+    form.current?.reset();
+    // In one update with the reset, as a browser does it: act() would run this one first.
+    queueMicrotask(() => setWhole(false));
+  };
+  return (
+    <form ref={form} aria-label="Order">
+      <Several />
+      {whole ? <Several label="Dessert" name="dessert" /> : null}
+      <Several label="Drink" name="drink" />
+      {whole ? (
+        <button type="button" onClick={shrink}>
+          Cancel
+        </button>
+      ) : null}
+      <button type="button">Delete</button>
     </form>
   );
 }
@@ -333,6 +357,21 @@ describe("Select", () => {
     await act(async () => screen.getByRole<HTMLFormElement>("form", { name: "Order" }).reset());
     expect(dessert()).not.toBe(before);
     expect(dessert()).toHaveFocus();
+  });
+
+  it("gives the focus to nothing else when the page takes the focused control away with the reset", async () => {
+    for (const focused of [
+      () => screen.getByRole("button", { name: "Cancel" }),
+      () => screen.getByRole("combobox", { name: "Dessert" }),
+    ]) {
+      const { unmount } = render(<Shrinking />);
+      const cancel = screen.getByRole("button", { name: "Cancel" });
+      act(() => focused().focus());
+      await act(async () => cancel.click());
+      expect(cancel).not.toBeInTheDocument();
+      expect(document.body).toHaveFocus();
+      unmount();
+    }
   });
 
   it("closes an open list when its form resets, says so, and takes the focus back", async () => {

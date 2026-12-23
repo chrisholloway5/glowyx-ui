@@ -16,6 +16,36 @@ function Controlled() {
   return <Control checked={checked} onCheckedChange={setChecked} />;
 }
 
+/** Its Cancel resets the form and goes away, and the buttons after it move up one place. */
+function Editing({ onDelete }: { onDelete: () => void }) {
+  const [editing, setEditing] = useState(true);
+  return (
+    <form>
+      <Control />
+      {editing ? (
+        <>
+          <button type="submit">Save</button>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.currentTarget.form?.reset();
+              // In one update with the reset, as a browser does it: act() would run this one first.
+              queueMicrotask(() => setEditing(false));
+            }}
+          >
+            Cancel
+          </button>
+        </>
+      ) : (
+        <button type="button">Edit</button>
+      )}
+      <button type="button" onClick={onDelete}>
+        Delete account
+      </button>
+    </form>
+  );
+}
+
 function Form({ children, ...props }: ComponentPropsWithoutRef<"form">) {
   return (
     <form data-testid="form" {...props}>
@@ -118,6 +148,20 @@ describe("useFormReset", () => {
     await act(async () => screen.getByTestId<HTMLFormElement>("form").reset());
     expect(control()).not.toBe(before);
     expect(control()).toHaveFocus();
+  });
+
+  it("gives the focus to nothing else when the button that reset the form goes away", async () => {
+    const onDelete = vi.fn();
+    render(<Editing onDelete={onDelete} />);
+    const before = control();
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    act(() => cancel.focus());
+    await act(async () => cancel.click());
+    expect(control()).not.toBe(before);
+    expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
+    expect(document.body).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(onDelete).not.toHaveBeenCalled();
   });
 
   it("hands the element to an object ref and to a function ref, and runs the clean-up a function returns", () => {
