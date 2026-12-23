@@ -184,6 +184,22 @@ describe("NumberField", () => {
     }
   });
 
+  it("holds a paste to maxLength, as typing is", async () => {
+    render(<NumberField aria-label="Guests" name="guests" locale="en-US" maxLength={4} />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    const submitted = () => document.querySelector("[name=guests]");
+    await userEvent.click(input);
+    await userEvent.paste("1234567");
+    expect(input).toHaveValue("1234");
+    expect(submitted()).toHaveValue(1234);
+    // What a paste replaces makes room for it.
+    input.focus();
+    (input as HTMLInputElement).setSelectionRange(0, 3);
+    await userEvent.paste("98");
+    expect(input).toHaveValue("984");
+    expect(submitted()).toHaveValue(984);
+  });
+
   it("keeps the input's own attributes when it is given none, or undefined", () => {
     render(<NumberField aria-label="Guests" autoComplete={undefined} inputMode={undefined} />);
     const input = screen.getByRole("textbox", { name: "Guests" });

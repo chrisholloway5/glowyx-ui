@@ -788,7 +788,7 @@ const numberFieldOwnProps: PropDocs<NumberFieldOwnProps> = {
   maxLength: {
     type: "number",
     description:
-      "The most characters a person can type, signs and separators included. To limit the number, use max.",
+      "The most characters a person can type or paste. Signs and separators count, so leave room for them: 1,234 takes five. To limit the number, use max.",
   },
 };
 

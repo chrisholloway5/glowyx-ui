@@ -33,6 +33,20 @@ const stepperClasses = [
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
 
+/**
+ * Base UI puts a paste into the input from code, which maxLength doesn't limit. A paste that is too
+ * long is left to the browser instead, which cuts it as it does in any other input.
+ */
+function holdPasteTo(maxLength: number): BaseNumberField.Input.Props["onPaste"] {
+  return (event) => {
+    const { value, selectionStart, selectionEnd } = event.currentTarget;
+    const kept = value.length - ((selectionEnd ?? 0) - (selectionStart ?? 0));
+    if (kept + event.clipboardData.getData("text/plain").length > maxLength) {
+      event.preventBaseUIHandler();
+    }
+  };
+}
+
 export interface NumberFieldOwnProps {
   /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
   size?: FieldSize | undefined;
@@ -44,7 +58,10 @@ export interface NumberFieldOwnProps {
   placeholder?: string | undefined;
   /** What the browser may fill in. Default `"off"`. */
   autoComplete?: ComponentPropsWithoutRef<"input">["autoComplete"] | undefined;
-  /** The most characters a person can type, signs and separators included. */
+  /**
+   * The most characters a person can type or paste. Signs and separators count, so leave room for
+   * them: 1,234 takes five.
+   */
   maxLength?: number | undefined;
 }
 
@@ -89,7 +106,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     ...(autoComplete !== undefined && { autoComplete }),
     ...(inputMode !== undefined && { inputMode }),
     ...(enterKeyHint !== undefined && { enterKeyHint }),
-    ...(maxLength !== undefined && { maxLength }),
+    ...(maxLength !== undefined && { maxLength, onPaste: holdPasteTo(maxLength) }),
     ...(tabIndex !== undefined && { tabIndex }),
   };
   return (
