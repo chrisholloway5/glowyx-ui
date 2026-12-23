@@ -226,6 +226,12 @@ describe("label strides", () => {
     expect(fitStride([600, 600], 500, "point")).toBe(2);
   });
 
+  it("gives each label a slot its neighbours never reach into", () => {
+    // Eleven points sit a tenth of the axis apart. Labels of width w, shifted from one edge to the other, then
+    // start a tenth of (1 - w) apart, which leaves room for w up to an eleventh.
+    expect(labelSlot(11, 1, "point")).toBeCloseTo(0.090909, 6);
+  });
+
   it("keeps the server's labels on an axis with no width", () => {
     expect(fitStride(Array(11).fill(40), 0, "point")).toBeNull();
   });
@@ -273,6 +279,17 @@ describe("number formats", () => {
     expect(valueFormat("en-US").format(1_840)).toBe("1,840");
     expect(valueFormat("de-DE").format(1_840)).toBe("1.840");
   });
+
+  it("builds a new formatter for every call, in the locale it was given", () => {
+    for (const build of [valueFormat, tickFormat]) {
+      const english = build("en-US");
+      const german = build("de-DE");
+      expect(build("en-US")).not.toBe(english);
+      // The second call left the first formatter as it was.
+      expect(english.format(1.5)).toBe("1.5");
+      expect(german.format(1.5)).toBe("1,5");
+    }
+  });
 });
 
 describe("colours and styles", () => {
@@ -295,8 +312,11 @@ describe("colours and styles", () => {
 
   it("lists the dashes and bar fills", () => {
     expect(lineDashes).toEqual(["", "6 4", "2 3", "12 4", "8 3 2 3"]);
-    expect(barFills).toHaveLength(3);
-    for (const fill of barFills) expect(fill).toContain("--chart-color");
+    expect(barFills).toEqual([
+      "bg-(--chart-color)",
+      "border-[1.5px] border-(--chart-color) bg-[color-mix(in_oklch,var(--chart-color)_30%,transparent)]",
+      "border-[1.5px] border-(--chart-color) bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)]",
+    ]);
   });
 });
 
