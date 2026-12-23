@@ -200,6 +200,14 @@ export default function GettingStarted() {
         <CodeBlock lang="tsx" code={lateValues} />
       </Section>
 
+      <Section id="style-a-part" title="Style a part of a component">
+        <P>
+          Every part has a <InlineCode>data-slot</InlineCode> for your CSS to select, such as{" "}
+          <InlineCode>[data-slot=&quot;dialog-title&quot;]</InlineCode>, and the names are stable.
+          The effects have the class <InlineCode>glowyx</InlineCode> instead.
+        </P>
+      </Section>
+
       <Section id="reduced-motion" title="Reduced motion">
         <P>
           Every effect respects the system&apos;s reduced-motion setting and shows a still frame
