@@ -9,8 +9,8 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { crc32, deflateSync } from "node:zlib";
 import { chromium, type Page } from "@playwright/test";
+import sharp from "sharp";
 import { build, type Rolldown } from "vite";
 
 const here = import.meta.dirname;
@@ -88,43 +88,8 @@ async function faults(page: Page): Promise<string[]> {
  * The same pixels in a smaller file. Chromium filters every row before it compresses, which suits a
  * photograph and costs a page of flat areas about a third.
  */
-async function pack(page: Page, shot: Buffer): Promise<Buffer> {
-  const pixels = await page.evaluate(async (png) => {
-    const blob = await (await fetch(`data:image/png;base64,${png}`)).blob();
-    const image = await createImageBitmap(blob);
-    const context = new OffscreenCanvas(image.width, image.height).getContext("2d");
-    if (!context) throw new Error("No canvas");
-    context.drawImage(image, 0, 0);
-    const { data } = context.getImageData(0, 0, image.width, image.height);
-    let text = "";
-    for (let i = 0; i < data.length; i += 0x8000)
-      text += String.fromCharCode(...data.subarray(i, i + 0x8000));
-    return btoa(text);
-  }, shot.toString("base64"));
-  const rgba = Buffer.from(pixels, "base64");
-
-  const width = shot.readUInt32BE(16);
-  const height = shot.readUInt32BE(20);
-  // Each row starts with its filter: 0, none.
-  const rows = Buffer.alloc(height * (width * 4 + 1));
-  for (let y = 0; y < height; y++)
-    rgba.copy(rows, y * (width * 4 + 1) + 1, y * width * 4, (y + 1) * width * 4);
-
-  const chunk = (type: string, data: Buffer) => {
-    const body = Buffer.concat([Buffer.from(type, "latin1"), data]);
-    const length = Buffer.alloc(4);
-    length.writeUInt32BE(data.length);
-    const check = Buffer.alloc(4);
-    check.writeUInt32BE(crc32(body));
-    return Buffer.concat([length, body, check]);
-  };
-  // The signature and the header (size, 8 bits, RGBA) stay as Chromium wrote them.
-  return Buffer.concat([
-    shot.subarray(0, 33),
-    chunk("IDAT", deflateSync(rows, { level: 9, memLevel: 9 })),
-    chunk("IEND", Buffer.alloc(0)),
-  ]);
-}
+const pack = (shot: Buffer) =>
+  sharp(shot).png({ compressionLevel: 9, adaptiveFiltering: false }).toBuffer();
 
 const script = await bundle();
 const styles = readFileSync(join(repo, "packages", "ui", "dist", "styles.css"), "utf8");
@@ -165,7 +130,7 @@ try {
     errors.push(...(await faults(page)));
     if (errors.length > 0) throw new Error(`${mode}: ${errors.join("; ")}`);
 
-    const png = await pack(page, shot);
+    const png = await pack(shot);
     const path = `.github/assets/components-${mode}.png`;
     if (png.length > 300_000)
       throw new Error(`${path} would be ${png.length} bytes: 300,000 is the most`);
