@@ -76,6 +76,9 @@ function App() {
         {icon}
         <span>R</span>
       </Kbd>
+      <p>
+        <Kbd data-testid="line-text">Esc</Kbd> <Kbd data-testid="line-icon">{icon}</Kbd>
+      </p>
     </main>
   );
 }

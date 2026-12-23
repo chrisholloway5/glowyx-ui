@@ -196,6 +196,16 @@ test.describe("in normal colours", () => {
     await expect(page.getByTestId("hidden-key")).toBeHidden();
   });
 
+  test("a key with an icon stands level with the key beside it", async ({ page }) => {
+    await open(page);
+    const [text, icon] = [
+      await box(page.getByTestId("line-text")),
+      await box(page.getByTestId("line-icon")),
+    ];
+    expect(icon.y).toBeCloseTo(text.y, 1);
+    expect(icon.bottom).toBeCloseTo(text.bottom, 1);
+  });
+
   test("keys keep their order in a right-to-left page", async ({ page }) => {
     for (const dir of ["ltr", "rtl"] as const) {
       await open(page, { dir });

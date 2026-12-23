@@ -13,7 +13,7 @@ export const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd(props, ref) {
     [
       text ? "inline-block content-center text-center" : "inline-flex",
       // The first two do nothing in the block. They centre the text once a caller makes the key flex.
-      "items-center justify-center h-5 min-w-5 gap-1 whitespace-nowrap rounded-[min(calc(var(--radius)/3),0.375rem)] border border-border bg-muted px-1.5 font-medium font-mono text-foreground text-xs [&>svg]:size-3",
+      "items-center justify-center align-middle h-5 min-w-5 gap-1 whitespace-nowrap rounded-[min(calc(var(--radius)/3),0.375rem)] border border-border bg-muted px-1.5 font-medium font-mono text-foreground text-xs [&>svg]:size-3",
       // The keys of a shortcut keep their order in a right-to-left page.
       "[unicode-bidi:plaintext] [&:dir(rtl)]:flex-row-reverse",
     ].join(" "),
