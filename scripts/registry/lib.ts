@@ -75,8 +75,6 @@ function targetFor(repoPath: string): string | undefined {
   return blockPath && `@components/${blockPath}`;
 }
 
-const SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"']+)\2/g;
-
 function withoutExtension(path: string): string {
   return path.replace(/\.(js|ts|tsx)$/, "");
 }
@@ -95,20 +93,52 @@ function aliasFor(srcRelPath: string): string {
   return `@/registry/${NAMESPACE}/${folderFor(srcRelPath)}/${stem(srcRelPath)}`;
 }
 
-/** Relative specifiers become the aliases of the files they point at. */
-export function rewriteImports(source: string, srcRelPath: string): string {
-  return source.replace(SPECIFIER, (match, lead: string, quote: string, specifier: string) => {
-    if (!specifier.startsWith(".")) return match;
-    return `${lead}${quote}${aliasFor(resolveRelative(specifier, srcRelPath))}${quote}`;
-  });
+/** A string, or a comment. Each is read whole, so a string may hold a `//`, and a comment a quote. */
+const STRING_OR_COMMENT =
+  /(["'])(?:\\.|(?!\1)[^\\\n])*\1|`(?:\\[\s\S]|[^\\`])*`|\/\*[\s\S]*?\*\/|\/\/.*/g;
+
+/**
+ * The source with spaces for its comments, which may name a module without importing it. What's
+ * left keeps its place.
+ */
+function withoutComments(source: string): string {
+  return source.replace(STRING_OR_COMMENT, (match) =>
+    match.startsWith("/") ? match.replace(/\S/g, " ") : match,
+  );
 }
 
-/** A string on one line, or a comment. Strings come first, so one may hold a `//` or a `/*`. */
-const STRING_OR_COMMENT = /(["'`])(?:\\.|(?!\1)[^\\\n])*\1|\/\*[\s\S]*?\*\/|\/\/.*/g;
+/**
+ * What leads up to a module's name: an import or a re-export, which starts its line or follows a
+ * semicolon, or an `import(`.
+ */
+const MODULE_LEAD =
+  /(?:^|;)[ \t]*(?:(?:import|export)\b[\w$\s,*]*(?:\{[^{}]*\}\s*)?\bfrom|import)\s*(?=["'])|(?<![\w$.])import\s*\(\s*(?=["'])/gm;
 
-/** The source without its comments, which may name a module without importing it. */
-function withoutComments(source: string): string {
-  return source.replace(STRING_OR_COMMENT, (match) => (match.startsWith("/") ? "" : match));
+/**
+ * Where the strings that name modules start, in imports, re-exports and `import()`s. Look up where
+ * a string starts, and a label that ends in "from" isn't taken for the start of an import.
+ */
+function moduleNames(source: string): Set<number> {
+  const leads = withoutComments(source).matchAll(MODULE_LEAD);
+  return new Set(Array.from(leads, ({ 0: lead, index }) => index + lead.length));
+}
+
+/** The modules a source names. */
+function modulesIn(source: string): string[] {
+  const names = moduleNames(source);
+  return Array.from(source.matchAll(STRING_OR_COMMENT))
+    .filter(({ index }) => names.has(index))
+    .map(([string]) => string.slice(1, -1));
+}
+
+/** Relative specifiers become the aliases of the files they point at. */
+export function rewriteImports(source: string, srcRelPath: string): string {
+  const names = moduleNames(source);
+  return source.replace(STRING_OR_COMMENT, (string, quote: string, index: number) => {
+    const specifier = string.slice(1, -1);
+    if (!names.has(index) || !specifier.startsWith(".")) return string;
+    return `${quote}${aliasFor(resolveRelative(specifier, srcRelPath))}${quote}`;
+  });
 }
 
 /** The names in an import's or export's braces, each as written, such as `type CardProps`. */
@@ -217,8 +247,7 @@ export function collectDependencies(
 ): { dependencies: string[]; registryNames: string[] } {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>();
-  for (const [, , , specifier] of source.matchAll(SPECIFIER)) {
-    if (!specifier) continue;
+  for (const specifier of modulesIn(source)) {
     if (specifier.startsWith(".")) {
       registryNames.add(stem(resolveRelative(specifier, srcRelPath)));
       continue;
@@ -330,13 +359,12 @@ function serveBlockFile(
   ctx: BuildContext,
 ): ServedFile {
   const { content, registryNames } = splitBarrelImports(source, repoPath, ctx.barrel);
-  const code = withoutComments(content);
   const own = new Set(item.files.map((file) => withoutExtension(file.path)));
-  for (const [, , , specifier] of code.matchAll(SPECIFIER)) {
-    if (specifier?.startsWith(".") && !own.has(resolveRelative(specifier, repoPath)))
+  for (const specifier of modulesIn(content)) {
+    if (specifier.startsWith(".") && !own.has(resolveRelative(specifier, repoPath)))
       throw new Error(`${repoPath} imports "${specifier}", which isn't a file of its item`);
   }
-  const { dependencies } = collectDependencies(code, repoPath, ctx.pkgDeps);
+  const { dependencies } = collectDependencies(content, repoPath, ctx.pkgDeps);
   return { content, dependencies, registryNames };
 }
 

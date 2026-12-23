@@ -153,6 +153,11 @@ describe("registry lib", () => {
       'from "@/registry/glowyx/hooks/use-in-view"',
     );
     expect(rewriteImports(src, "components/ui/dialog.tsx")).not.toContain(".js");
+    // The label before it isn't the start of an import, and mustn't hide the one that follows.
+    const label = 'const label = "Where visitors come from";\n';
+    expect(
+      rewriteImports(`${label}export { Aurora } from "./aurora.js";`, "components/effects/x.tsx"),
+    ).toBe(`${label}export { Aurora } from "@/registry/glowyx/ui/aurora";`);
   });
 
   it("collects pinned npm deps and internal registry deps", () => {
@@ -170,6 +175,27 @@ describe("registry lib", () => {
     expect(() => collectDependencies('import x from "left-pad";', "hooks/x.ts", {})).toThrow(
       /left-pad/,
     );
+  });
+
+  it("reads the module's name in every form of import", () => {
+    for (const statement of [
+      'import pad from "left-pad";',
+      "import pad from 'left-pad'",
+      'import "left-pad";',
+      'import * as pad from "left-pad";',
+      'import pad, { type Options } from "left-pad";',
+      'import {\n  type Options, // what {pad} takes\n  pad,\n} from "left-pad";',
+      'import type { Options } from "left-pad";',
+      'export { pad } from "left-pad";',
+      'export * from "left-pad";',
+      'import { cn } from "cn"; import pad from "left-pad";',
+      'const pad = await import("left-pad");',
+      'type Pad = typeof import("left-pad");',
+    ]) {
+      expect(() => collectDependencies(statement, "hooks/x.ts", { cn: "^0.5.2" })).toThrow(
+        new Error('hooks/x.ts imports "left-pad", which glowyx-ui does not depend on'),
+      );
+    }
   });
 
   it("skips imports already pointed at the registry", () => {
@@ -462,8 +488,33 @@ export const title = cn("text-lg");
     expect(built.registryDependencies).toEqual([]);
   });
 
+  // Charts, filters and menus are full of these.
+  it("takes no label, value or text in a block for an import", () => {
+    for (const source of [
+      '<LineChart label="Where visitors come from" description="By day" />',
+      '<Label htmlFor="from">From</Label><Input id="from" />',
+      'const action = { value: "import", label: "Import orders" };',
+      'const range = ["from", "to"];',
+      'const columns = [{ title: "Paid from" }, { title: "Paid to" }];',
+      '<p>Orders from "Online store"</p>',
+      'const usage = `\nimport pad from "left-pad";\n`;',
+      "const usage = 'await import(\"left-pad\")';",
+      'orders.import("left-pad");',
+    ]) {
+      const built = buildBlock({ "sales.tsx": source, "rows.json": '[{ "from": "2025-12-01" }]' });
+      expect(built.dependencies).toEqual([]);
+      expect(built.registryDependencies).toEqual([]);
+    }
+  });
+
   it("takes no // or /* in a block's strings for a comment", () => {
-    for (const string of ['"https://x.test"', '"image/*"', "'image/*'", "`image/*`"]) {
+    for (const string of [
+      '"https://x.test"',
+      '"image/*"',
+      "'image/*'",
+      "`image/*`",
+      "`\nimage/*`",
+    ]) {
       const source = `const from = ${string}; const pad = import("left-pad"); /* The end. */\n`;
       expect(() => buildBlock({ "sales.tsx": source })).toThrow(/left-pad/);
     }
