@@ -248,7 +248,8 @@ describe("Dialog", () => {
             <DialogTrigger payload={grace}>Grace</DialogTrigger>
             <DialogContent>
               {/* @ts-expect-error a Member has no phone, so the payload has its type */}
-              <DialogTitle title={payload?.phone}>{payload?.name}</DialogTitle>
+              <p>{payload?.phone}</p>
+              <DialogTitle>{payload?.name}</DialogTitle>
             </DialogContent>
           </>
         )}

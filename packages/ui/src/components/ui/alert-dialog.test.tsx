@@ -185,7 +185,8 @@ describe("AlertDialog", () => {
             <AlertDialogTrigger payload={grace}>Grace</AlertDialogTrigger>
             <AlertDialogContent>
               {/* @ts-expect-error a Member has no phone, so the payload has its type */}
-              <AlertDialogTitle title={payload?.phone}>{payload?.name}</AlertDialogTitle>
+              <p>{payload?.phone}</p>
+              <AlertDialogTitle>{payload?.name}</AlertDialogTitle>
             </AlertDialogContent>
           </>
         )}

@@ -240,7 +240,8 @@ describe("Drawer", () => {
             <DrawerTrigger payload={grace}>Grace</DrawerTrigger>
             <DrawerContent>
               {/* @ts-expect-error a Member has no phone, so the payload has its type */}
-              <DrawerTitle title={payload?.phone}>{payload?.name}</DrawerTitle>
+              <p>{payload?.phone}</p>
+              <DrawerTitle>{payload?.name}</DrawerTitle>
             </DrawerContent>
           </>
         )}
