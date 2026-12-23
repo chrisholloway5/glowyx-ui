@@ -1,0 +1,52 @@
+/**
+ * Classes the controls a person types or picks in share: Input, Textarea, Select's trigger, and the
+ * frames of Combobox and Number Field.
+ * Kept free of "use client" so any module can import it.
+ */
+
+/** The height, padding and text of a control. Its heights are Button's: 32, 40 and 44px. */
+export type FieldSize = "sm" | "md" | "lg";
+
+export const fieldClasses = {
+  box: [
+    "w-full min-w-0 rounded-md border border-input bg-background text-foreground shadow-xs",
+    "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  ].join(" "),
+  height: { sm: "h-8", md: "h-10", lg: "h-11" },
+  padding: { sm: "px-2.5", md: "px-3", lg: "px-4" },
+  // iOS zooms into a field whose text is under 16px, so a small screen and a finger both get 16px.
+  text: {
+    sm: "text-base sm:text-[0.8125rem] pointer-coarse:text-base",
+    md: "text-base sm:text-sm pointer-coarse:text-base",
+    lg: "text-base",
+  },
+  typing:
+    "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
+  /** The states of a box that takes the focus itself. */
+  states: [
+    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-hidden",
+    "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+    "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+    // Focused while invalid: the ring turns full-strength red, so focus still shows.
+    "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
+    // Forced colours paint over the red and draw no ring, so the border itself changes.
+    "forced-colors:aria-invalid:border-2 forced-colors:aria-invalid:border-dashed",
+    "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
+    // Not `read-only:`, which also matches a file input.
+    "[&[readonly]]:bg-muted data-readonly:bg-muted",
+    "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  ].join(" "),
+  /** The same states on a frame, where the focus is on the input inside. */
+  frameStates: [
+    "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring focus-within:outline-hidden",
+    "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
+    "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+    "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
+    "forced-colors:has-aria-invalid:border-2 forced-colors:has-aria-invalid:border-dashed",
+    "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
+    "data-readonly:bg-muted",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    // A disabled frame dims its input and buttons with it, so they don't dim themselves again.
+    "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
+  ].join(" "),
+};

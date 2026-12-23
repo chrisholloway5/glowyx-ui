@@ -699,6 +699,18 @@
       ]
     },
     {
+      "name": "field-styles",
+      "type": "registry:lib",
+      "title": "Field styles",
+      "description": "The box, sizes and states that the controls a person types or picks in share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/field-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog-frame",
       "type": "registry:lib",
       "title": "Dialog frame",
