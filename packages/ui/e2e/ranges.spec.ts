@@ -149,25 +149,58 @@ test("an invalid slider has a red thumb, and focus still shows on it", async ({ 
   expect(await css(thumb, "border-top-color")).toBe(red);
 });
 
-test("a label and its value stand on one baseline", async ({ page }) => {
+const headers = [
+  ["labelled", "slider"],
+  ["progress-labelled", "progress"],
+  ["icon", "slider"],
+  ["wrapped", "slider"],
+  ["progress-wrapped", "progress"],
+] as const;
+
+test("a label's first line and its value's stand on one baseline", async ({ page }) => {
   await open(page);
-  /** Where the text's baseline is: an empty inline block stands on it. */
+  /** Where the first line's baseline is: an empty inline block before the text stands on it. */
   const baseline = (locator: Locator) =>
     locator.evaluate((el) => {
+      const words = [...el.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+      if (!words) throw new Error("The element has no text");
       const mark = document.createElement("span");
       mark.style.display = "inline-block";
       const text = document.createElement("span");
-      text.append(...el.childNodes, mark);
-      el.append(text);
+      words.replaceWith(text);
+      text.append(mark, words);
       return mark.getBoundingClientRect().bottom;
     });
-  for (const [testId, component] of [
-    ["labelled", "slider"],
-    ["progress-labelled", "progress"],
-  ] as const) {
+  for (const [testId, component] of headers) {
     const label = await baseline(part(page, testId, `${component}-label`));
     const value = await baseline(part(page, testId, `${component}-value`));
-    expect(value, component).toBeCloseTo(label, 2);
+    expect(value, testId).toBeCloseTo(label, 2);
+  }
+});
+
+test("a value ends where its track ends, whatever the label or the value needs", async ({
+  page,
+}) => {
+  await open(page);
+  // Each line of the text, and not its box.
+  const lines = (locator: Locator) =>
+    locator.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].map(({ top, right }) => ({ top, right }));
+    });
+  const price = await lines(part(page, "wrapped", "slider-value"));
+  expect(new Set(price.map(({ top }) => top)).size, "a price range on two lines").toBe(2);
+  for (const [testId, component] of [
+    ...headers,
+    ["unbroken", "slider"],
+    ["progress-unbroken", "progress"],
+  ] as const) {
+    const track = await part(page, testId, `${component}-track`).boundingBox();
+    if (!track) throw new Error("The track isn't drawn");
+    for (const { right } of await lines(part(page, testId, `${component}-value`))) {
+      expect(Math.abs(right - (track.x + track.width)), testId).toBeLessThanOrEqual(1);
+    }
   }
 });
 

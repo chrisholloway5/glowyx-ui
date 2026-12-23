@@ -84,6 +84,39 @@ function App() {
       <Progress data-testid="progress-busy" value={null}>
         <ProgressLabel>Preparing</ProgressLabel>
       </Progress>
+      {/* Too little room for the label, the value or both. */}
+      <div style={{ display: "grid", gap: 24, gridTemplateColumns: "200px" }}>
+        <Slider
+          data-testid="wrapped"
+          defaultValue={[200, 800]}
+          max={1000}
+          locale="en-US"
+          format={{ style: "currency", currency: "USD" }}
+          thumbLabels={range}
+        >
+          <SliderLabel>What a night costs, breakfast included</SliderLabel>
+          <SliderValue />
+        </Slider>
+        <Progress data-testid="progress-wrapped" value={60}>
+          <ProgressLabel>Uploading the report to the shared archive</ProgressLabel>
+          <ProgressValue />
+        </Progress>
+        <Slider data-testid="unbroken" defaultValue={40}>
+          <SliderLabel>Quarterly_report_2026_final_version_signed.pdf</SliderLabel>
+          <SliderValue />
+        </Slider>
+        <Progress data-testid="progress-unbroken" value={60}>
+          <ProgressLabel>Quarterly_report_2026_final_version_signed.pdf</ProgressLabel>
+          <ProgressValue />
+        </Progress>
+      </div>
+      <Slider data-testid="icon" defaultValue={40}>
+        <SliderLabel>
+          <svg aria-hidden="true" width="16" height="16" />
+          Zoom
+        </SliderLabel>
+        <SliderValue />
+      </Slider>
     </main>
   );
 }

@@ -91,7 +91,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       {...props}
     >
       {hasChildren ? (
-        <div data-slot="slider-header" className="flex items-center justify-between gap-3">
+        <div data-slot="slider-header" className="flex items-start justify-between gap-3">
           {children}
         </div>
       ) : null}
@@ -124,6 +124,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   props: SliderProps<Value> & RefAttributes<HTMLDivElement>,
 ) => ReactElement;
 
+// A name without spaces, such as a file's, wraps and leaves the value its place.
+const longText = "min-w-0 wrap-anywhere";
 const disabledText = "forced-colors:data-disabled:text-[GrayText]";
 
 export type SliderLabelProps = BaseSlider.Label.Props;
@@ -137,7 +139,7 @@ export const SliderLabel = forwardRef<HTMLDivElement, SliderLabelProps>(function
     <BaseSlider.Label
       ref={ref}
       data-slot="slider-label"
-      className={mergeClassName([labelClasses, disabledText], className)}
+      className={mergeClassName([labelClasses, longText, disabledText], className)}
       {...props}
     />
   );
@@ -154,8 +156,8 @@ export const SliderValue = forwardRef<HTMLOutputElement, SliderValueProps>(funct
       ref={ref}
       data-slot="slider-value"
       className={mergeClassName(
-        // The label's line height, so that the two stand on one baseline.
-        ["text-muted-foreground text-sm leading-snug tabular-nums", disabledText],
+        // The label's line height, so that their first lines stand on one baseline.
+        ["text-end text-muted-foreground text-sm leading-snug tabular-nums", disabledText],
         className,
       )}
       {...props}

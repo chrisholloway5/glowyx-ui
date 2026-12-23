@@ -46,7 +46,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       {...props}
     >
       {hasChildren ? (
-        <div data-slot="progress-header" className="flex items-center justify-between gap-3">
+        <div data-slot="progress-header" className="flex items-start justify-between gap-3">
           {children}
         </div>
       ) : null}
@@ -61,6 +61,9 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
   );
 });
 
+// A name without spaces, such as a file's, wraps and leaves the value its place.
+const longText = "min-w-0 wrap-anywhere";
+
 export type ProgressLabelProps = BaseProgress.Label.Props;
 
 export const ProgressLabel = forwardRef<HTMLSpanElement, ProgressLabelProps>(function ProgressLabel(
@@ -72,7 +75,7 @@ export const ProgressLabel = forwardRef<HTMLSpanElement, ProgressLabelProps>(fun
     <BaseProgress.Label
       ref={ref}
       data-slot="progress-label"
-      className={mergeClassName(labelClasses, className)}
+      className={mergeClassName([labelClasses, longText], className)}
       {...props}
     />
   );
@@ -89,8 +92,8 @@ export const ProgressValue = forwardRef<HTMLSpanElement, ProgressValueProps>(fun
       ref={ref}
       data-slot="progress-value"
       className={mergeClassName(
-        // The label's line height, so that the two stand on one baseline.
-        "text-muted-foreground text-sm leading-snug tabular-nums",
+        // The label's line height, so that their first lines stand on one baseline.
+        "text-end text-muted-foreground text-sm leading-snug tabular-nums",
         className,
       )}
       {...props}
