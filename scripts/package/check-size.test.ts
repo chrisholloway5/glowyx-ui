@@ -113,6 +113,24 @@ describe("check-size", { timeout: 30_000 }, () => {
     });
   });
 
+  it.each(["components/charts/chart-parts.js", "lib/chart-utils.js"])(
+    "fails a Button that brings the charts' shared %s along",
+    (path) => {
+      const extra = `import { part } from "../../${path}";\nglobalThis.probe = part;`;
+      install({
+        [`dist/${path}`]: "export const part = () => document.title;",
+        "dist/components/charts/line-chart.js": component("LineChart", "line-chart", extra),
+        "dist/components/ui/button.js": component("Button", "button", extra),
+      });
+
+      expect(check()).toEqual({
+        code: 1,
+        printed: "",
+        problems: "the Button build contains chart code\n",
+      });
+    },
+  );
+
   it("fails an app without a built glowyx-ui, and measures no other one", () => {
     expect(check()).toEqual({
       code: 1,
@@ -156,13 +174,13 @@ describe("check-size", { timeout: 30_000 }, () => {
     expect(check()).toMatchObject({ code: 0, problems: "" });
   });
 
-  it("fails a chart build without one of the charts, so an empty build can't pass", () => {
-    install({ "dist/components/charts/donut-chart.js": component("DonutChart", "ring") });
+  it("fails a chart that the check doesn't build, so it can't go unmeasured", () => {
+    install({ "dist/components/charts/area-chart.js": component("AreaChart", "area-chart") });
 
     expect(check()).toEqual({
       code: 1,
       printed: "",
-      problems: "the chart build lacks donut-chart\n",
+      problems: "the chart build lacks area-chart.js\n",
     });
   });
 
