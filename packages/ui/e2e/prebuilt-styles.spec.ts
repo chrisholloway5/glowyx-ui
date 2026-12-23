@@ -1466,21 +1466,34 @@ for (const [condition, host] of [
         [96, 32],
         [64, 24],
       ] as const) {
-        const edges = await sparkline.evaluate(
+        const off = await sparkline.evaluate(
           (el, size) => {
             el.style.width = `${size.width}px`;
             el.style.height = `${size.height}px`;
             const dot = el.querySelector("[data-slot=sparkline-dot]");
             if (!dot) throw new Error("the sparkline has no dot");
             const [outer, inner] = [el.getBoundingClientRect(), dot.getBoundingClientRect()];
-            return { right: outer.right - inner.right, top: inner.top - outer.top };
+            return {
+              // `style` sizes it, as the docs tell people without Tailwind.
+              width: outer.width - size.width,
+              height: outer.height - size.height,
+              right: outer.right - inner.right,
+              top: inner.top - outer.top,
+            };
           },
           { width, height },
         );
-        for (const [edge, gap] of Object.entries(edges)) {
-          expect(Math.abs(gap), `${edge} at ${width} by ${height}`).toBeLessThanOrEqual(0.5);
+        for (const [side, by] of Object.entries(off)) {
+          expect(Math.abs(by), `${side} at ${width} by ${height}`).toBeLessThanOrEqual(0.5);
         }
       }
+    });
+
+    test("a sparkline's line keeps its width as the drawing stretches", async ({ page }) => {
+      await open(page, host);
+      const line = page.getByTestId("sparkline").locator("[data-slot=sparkline-line]");
+      await expect(line).toHaveCSS("stroke-width", "1.5px");
+      await expect(line).toHaveCSS("vector-effect", "non-scaling-stroke");
     });
 
     test("a sparkline's dot and points print with background graphics off", async ({ page }) => {

@@ -149,6 +149,8 @@ describe("Sparkline", () => {
     onLatest(50, 0);
     rerender(<Sparkline data={[1, 4, 2, null]} />);
     onLatest(66.667, 66.667);
+    // 6px, parted from the line by a ring in the card's colour.
+    expect(part("sparkline-dot")).toHaveClass("size-1.5", "ring-2", "ring-card");
   });
 
   it("draws one value as a centred dot, and nothing for no data, keeping its size", () => {
@@ -170,6 +172,8 @@ describe("Sparkline", () => {
     expect(svg).toHaveAttribute("viewBox", "0 0 100 100");
     expect(svg).toHaveAttribute("preserveAspectRatio", "none");
     expect(svg).toHaveAttribute("aria-hidden", "true");
+    // The highest and lowest values sit on its edges, where half the stroke is outside.
+    expect(svg).toHaveClass("overflow-visible");
     expect(part("sparkline-line")).toHaveClass(
       "fill-none",
       "stroke-[1.5]",
@@ -177,6 +181,13 @@ describe("Sparkline", () => {
       "[vector-effect:non-scaling-stroke]",
       "forced-colors:stroke-[CanvasText]",
     );
+  });
+
+  it("curves smoothly through its values, and its glow follows the same curve", () => {
+    render(<Sparkline data={trend} area />);
+    const line = part("sparkline-line").getAttribute("d") ?? "";
+    expect(line).toMatch(/^M[\d. ]+(C[\d. ]+){4}$/);
+    expect(part("sparkline-area")).toHaveAttribute("d", `${line}L100 100L0 100Z`);
   });
 
   it("draws in the first chart colour, or in its own", () => {
@@ -241,16 +252,36 @@ describe("Sparkline", () => {
     expect(ref.current).toBe(sparkline);
   });
 
+  it("renders as another element through the render prop", () => {
+    render(<Sparkline data={trend} label="Visits, rising" render={<div id="visits" />} />);
+    const sparkline = part("sparkline");
+    expect(sparkline.tagName).toBe("DIV");
+    expect(sparkline).toHaveAttribute("id", "visits");
+    expect(sparkline).toBe(screen.getByRole("img", { name: "Visits, rising" }));
+    expect(sparkline).toContainElement(part("sparkline-line"));
+    expect(sparkline).toContainElement(part("sparkline-dot"));
+  });
+
   it("puts data-slot on every part", () => {
-    const { container } = render(<Sparkline data={trend} area />);
-    const slots = Array.from(container.querySelectorAll("[data-slot]")).map((el) =>
-      el.getAttribute("data-slot"),
-    );
-    expect(slots).toEqual([
+    const { container, rerender } = render(<Sparkline data={trend} area />);
+    const slots = () =>
+      Array.from(container.querySelectorAll("[data-slot]")).map((el) =>
+        el.getAttribute("data-slot"),
+      );
+    expect(slots()).toEqual([
       "sparkline",
       "sparkline-svg",
       "sparkline-area",
       "sparkline-line",
+      "sparkline-dot",
+    ]);
+    // With a value alone between gaps.
+    rerender(<Sparkline data={[1, 2, null, 3, null, 2, 1]} />);
+    expect(slots()).toEqual([
+      "sparkline",
+      "sparkline-svg",
+      "sparkline-line",
+      "sparkline-point",
       "sparkline-dot",
     ]);
   });
