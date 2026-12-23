@@ -1,8 +1,9 @@
 "use client";
 
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
+import { useRender } from "@base-ui/react/use-render";
 import { ChevronDownIcon } from "lucide-react";
-import { forwardRef, type HTMLAttributes } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, type HTMLAttributes } from "react";
 import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -93,12 +94,33 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
 
 export type AccordionContentProps = BaseAccordion.Panel.Props;
 
+interface PanelElementProps extends ComponentPropsWithoutRef<"div"> {
+  as: AccordionContentProps["render"];
+  state: BaseAccordion.Panel.State;
+}
+
+/**
+ * The panel's element. It is a region, named by its trigger, only while it is open: a closed one is
+ * still in the page, and a screen reader would list it as a landmark with nothing in it.
+ */
+const PanelElement = forwardRef<HTMLDivElement, PanelElementProps>(function PanelElement(
+  { as, state, ...props },
+  ref,
+) {
+  const empty = !state.open && props.role === "region";
+  return useRender({
+    render: typeof as === "function" ? (own) => as(own, state) : as,
+    ref,
+    props: empty ? { ...props, role: undefined, "aria-labelledby": undefined } : props,
+  });
+});
+
 /**
  * What a section shows while it is open. When its form is sent and the form's first invalid field is
  * in here, the section opens and that field takes the focus.
  */
 export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
-  function AccordionContent({ className, children, ...props }, ref) {
+  function AccordionContent({ className, children, render, ...props }, ref) {
     const body = useRevealInvalid<HTMLDivElement>();
     return (
       <BaseAccordion.Panel
@@ -112,6 +134,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
           ],
           className,
         )}
+        render={(own, state) => <PanelElement {...own} as={render} state={state} />}
         {...props}
       >
         <div ref={body} data-slot="accordion-body" className="wrap-break-word pb-4">

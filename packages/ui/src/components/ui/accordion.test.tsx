@@ -79,6 +79,63 @@ describe("Accordion", () => {
     expect(screen.queryByText(refunds)).toBeNull();
   });
 
+  it("names a section as a region only while it is open", async () => {
+    render(<Example />);
+    expect(screen.queryAllByRole("region", { hidden: true })).toEqual([]);
+    const panel = screen.getByText(free).closest("[data-slot=accordion-content]");
+    expect(panel).not.toHaveAttribute("aria-labelledby");
+    await userEvent.click(trigger("Is there a free plan?"));
+    expect(screen.getAllByRole("region", { hidden: true })).toEqual([panel]);
+    expect(panel).toHaveAccessibleName("Is there a free plan?");
+    await userEvent.click(trigger("Is there a free plan?"));
+    expect(panel).toBeInTheDocument();
+    expect(screen.queryAllByRole("region", { hidden: true })).toEqual([]);
+  });
+
+  it("draws a panel as the caller's render says, open and closed", async () => {
+    const ref = createRef<HTMLDivElement>();
+    const own = createRef<HTMLElement>();
+    render(
+      <Accordion>
+        <AccordionItem value="a">
+          <AccordionTrigger>A</AccordionTrigger>
+          <AccordionContent ref={ref} render={<section ref={own} className="mine" />}>
+            One
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="b">
+          <AccordionTrigger>B</AccordionTrigger>
+          <AccordionContent
+            render={(props, state) => <article {...props} data-state={String(state.open)} />}
+          >
+            Two
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="c">
+          <AccordionTrigger>C</AccordionTrigger>
+          <AccordionContent role="group">Three</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    const panel = (text: string) => screen.getByText(text).parentElement;
+    expect(panel("One")?.localName).toBe("section");
+    expect(panel("One")).toHaveClass("mine", "text-sm");
+    expect(ref.current).toBe(panel("One"));
+    expect(own.current).toBe(panel("One"));
+    expect(panel("Two")?.localName).toBe("article");
+    expect(panel("Two")).toHaveAttribute("data-state", "false");
+    // A role of the caller's own stays.
+    expect(panel("Three")).toHaveAttribute("role", "group");
+    expect(screen.queryAllByRole("region", { hidden: true })).toEqual([]);
+    const two = panel("Two");
+    await userEvent.click(trigger("B"));
+    expect(panel("Two")).toBe(two);
+    expect(two).toHaveAttribute("data-state", "true");
+    expect(screen.getByRole("region", { name: "B" })).toBe(two);
+    await userEvent.click(trigger("A"));
+    expect(screen.getByRole("region", { name: "A" })).toBe(panel("One"));
+  });
+
   it("wraps each trigger in a heading at headingLevel", () => {
     render(<Example />);
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(3);
