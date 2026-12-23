@@ -6,7 +6,8 @@ export default function SwitchDescription() {
       <FieldLabel>
         <Switch name="wifi" defaultChecked /> Wi-Fi
       </FieldLabel>
-      <FieldDescription>Joins known networks automatically.</FieldDescription>
+      {/* A 40px switch plus the label's 8px gap: the description lines up under the label's text. */}
+      <FieldDescription className="pl-12">Joins known networks automatically.</FieldDescription>
     </Field>
   );
 }

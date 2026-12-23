@@ -185,6 +185,12 @@ const descriptionCases = [
     label: "Accept the terms",
     description: "You can leave at any time.",
   },
+  {
+    page: "/docs/components/switch/",
+    control: "switch",
+    label: "Wi-Fi",
+    description: "Joins known networks automatically.",
+  },
 ] as const;
 
 async function textStart(locator: Locator) {
