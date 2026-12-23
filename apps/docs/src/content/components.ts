@@ -2294,7 +2294,10 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     keyboard: [
-      { keys: "Typing", action: "Filters the options." },
+      {
+        keys: "Typing",
+        action: "Filters the options. One whose whole name was typed comes first.",
+      },
       { keys: "Arrow Down or Arrow Up", action: "Opens the list and moves between options." },
       {
         keys: "Enter",

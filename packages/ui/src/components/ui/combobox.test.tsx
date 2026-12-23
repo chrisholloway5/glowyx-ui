@@ -60,6 +60,37 @@ function Order({
   );
 }
 
+/** Takes whatever items it is given, of one kind or in groups. */
+function Items(props: Partial<ComboboxProps<string>>) {
+  return (
+    <Combobox {...props}>
+      <ComboboxInput aria-label="Place" />
+      <ComboboxContent>
+        <ComboboxList>
+          {(entry: string | { label: string; items: string[] }) =>
+            typeof entry === "string" ? (
+              <ComboboxItem key={entry} value={entry}>
+                {entry}
+              </ComboboxItem>
+            ) : (
+              <ComboboxGroup key={entry.label} items={entry.items}>
+                <ComboboxGroupLabel>{entry.label}</ComboboxGroupLabel>
+                {entry.items.map((item) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                ))}
+              </ComboboxGroup>
+            )
+          }
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+const options = () => screen.getAllByRole("option").map((option) => option.textContent);
+
 describe("Combobox", () => {
   it("filters the options as the user types, and the arrow keys go on from the first match", async () => {
     render(<Demo />);
@@ -83,6 +114,68 @@ describe("Combobox", () => {
     expect(onSend).not.toHaveBeenCalled();
     await userEvent.keyboard("{Enter}");
     expect(onSend).toHaveBeenCalledWith("Banana");
+  });
+
+  it("takes the option whose whole name was typed, before others that contain it", async () => {
+    const states = ["Alaska", "Arkansas", "Kansas", "Kentucky"];
+    render(<Items items={states} />);
+    const input = screen.getByRole("combobox", { name: "Place" });
+    await userEvent.type(input, "kansa");
+    await screen.findAllByRole("option");
+    expect(options()).toEqual(["Arkansas", "Kansas"]);
+    await userEvent.type(input, "s ");
+    expect(options()).toEqual(["Kansas", "Arkansas"]);
+    expect(screen.getByRole("option", { name: "Kansas" })).toHaveAttribute("data-highlighted");
+    await userEvent.keyboard("{Enter}");
+    expect(input).toHaveValue("Kansas");
+    // The whole list is back in its own order.
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    await userEvent.keyboard("{ArrowDown}");
+    await screen.findAllByRole("option");
+    expect(options()).toEqual(states);
+    expect(screen.getByRole("option", { name: "Kansas" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("knows a whole name without its accents, but takes the one with them when they are typed", async () => {
+    render(<Items items={["Curaçao Island", "Muller", "Müller", "Curaçao"]} />);
+    const input = screen.getByRole("combobox", { name: "Place" });
+    await userEvent.type(input, "CURACAO{Enter}");
+    expect(input).toHaveValue("Curaçao");
+    await userEvent.clear(input);
+    await userEvent.type(input, "Müller{Enter}");
+    expect(input).toHaveValue("Müller");
+  });
+
+  it("takes a whole name from a later group, and from objects by their label", async () => {
+    const groups = [
+      { label: "South", items: ["Arkansas", "Texas"] },
+      { label: "Midwest", items: ["Ohio", "Kansas"] },
+    ];
+    const { unmount } = render(<Items items={groups as never} />);
+    await userEvent.type(screen.getByRole("combobox", { name: "Place" }), "Kansas{Enter}");
+    expect(screen.getByRole("combobox", { name: "Place" })).toHaveValue("Kansas");
+    unmount();
+
+    const states = [
+      { id: "AR", name: "Arkansas" },
+      { id: "KS", name: "Kansas" },
+    ];
+    render(
+      <Combobox<(typeof states)[number]> items={states} itemToStringLabel={(state) => state.name}>
+        <ComboboxInput aria-label="Place" />
+        <ComboboxContent>
+          <ComboboxList>
+            {(state: (typeof states)[number]) => (
+              <ComboboxItem key={state.id} value={state}>
+                {state.name}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    );
+    await userEvent.type(screen.getByRole("combobox", { name: "Place" }), "Kansas{Enter}");
+    expect(screen.getByRole("combobox", { name: "Place" })).toHaveValue("Kansas");
   });
 
   it("submits no value on Enter when nothing matches the text", async () => {

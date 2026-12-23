@@ -3,7 +3,7 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { createContext, forwardRef, useContext } from "react";
+import { createContext, forwardRef, useContext, useMemo, useState } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -43,6 +43,49 @@ const iconButtonSizes: Record<FieldSize, string> = {
   lg: "me-1 size-8 last:me-2 [&_svg]:size-4",
 };
 
+type RootProps = BaseCombobox.Root.Props<unknown, boolean | undefined>;
+type ItemGroup = { items: readonly unknown[] };
+
+const isGroup = (entry: unknown): entry is ItemGroup =>
+  Array.isArray((entry as Partial<ItemGroup> | null | undefined)?.items);
+
+/** The text Base UI shows for an item. */
+function labelOf(item: unknown, itemToStringLabel: RootProps["itemToStringLabel"]): string {
+  if (item == null) return "";
+  if (itemToStringLabel) return itemToStringLabel(item);
+  if (typeof item !== "object") return String(item);
+  const { label, value } = item as { label?: unknown; value?: unknown };
+  return String(label ?? value);
+}
+
+/**
+ * Puts the item whose whole label is `name` first. Enter takes the first match, and "Kansas" would
+ * give "Arkansas" if that came earlier.
+ */
+function putNamedFirst(
+  items: readonly unknown[],
+  name: string,
+  { itemToStringLabel, locale }: Pick<RootProps, "itemToStringLabel" | "locale">,
+): readonly unknown[] {
+  const groups = isGroup(items[0]) ? (items as readonly ItemGroup[]) : [{ items }];
+  const labels = groups.map((group) => group.items.map((item) => labelOf(item, itemToStringLabel)));
+  const { compare } = new Intl.Collator(locale, { usage: "search", sensitivity: "base" });
+  for (const isNamed of [
+    (label: string) => label === name,
+    // The filter ignores case and accents too.
+    (label: string) => compare(label.trim(), name) === 0,
+  ]) {
+    const at = labels.findIndex((group) => group.some(isNamed));
+    const group = groups[at];
+    if (!group) continue;
+    const index = labels[at]?.findIndex(isNamed);
+    const reordered = [group.items[index as number], ...group.items.filter((_, i) => i !== index)];
+    if (group.items === items) return reordered;
+    return [{ ...group, items: reordered }, ...groups.filter((other) => other !== group)];
+  }
+  return items;
+}
+
 /** Whether a reset of the form has started the Combobox again. */
 const RestartedContext = createContext(false);
 
@@ -50,9 +93,23 @@ function ComboboxRoot({
   autoHighlight = true,
   defaultOpen,
   inputRef,
+  items,
+  onInputValueChange,
+  onOpenChange,
+  onOpenChangeComplete,
   ...props
-}: BaseCombobox.Root.Props<unknown, boolean | undefined>) {
+}: RootProps) {
   const { key, ref } = useFormReset(inputRef, "[data-slot=combobox-frame]");
+  const { itemToStringLabel, locale } = props;
+  // What has been typed since the list opened. The value's own text, once chosen, isn't.
+  const [typed, setTyped] = useState("");
+  const ordered = useMemo(
+    () =>
+      typed && Array.isArray(items)
+        ? putNamedFirst(items, typed, { itemToStringLabel, locale })
+        : items,
+    [items, typed, itemToStringLabel, locale],
+  );
   return (
     <RestartedContext.Provider value={key > 0}>
       <BaseCombobox.Root
@@ -61,7 +118,21 @@ function ComboboxRoot({
         // Starting again after a reset must not open the list again.
         defaultOpen={key === 0 && defaultOpen}
         {...props}
+        items={ordered}
         inputRef={ref}
+        onInputValueChange={(text, details) => {
+          onInputValueChange?.(text, details);
+          if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
+        }}
+        onOpenChange={(open, details) => {
+          onOpenChange?.(open, details);
+          if (open && details.reason !== "input-change") setTyped("");
+        }}
+        onOpenChangeComplete={(open) => {
+          onOpenChangeComplete?.(open);
+          // Not before: the options would change places while the list fades out.
+          if (!open) setTyped("");
+        }}
       />
     </RestartedContext.Provider>
   );
@@ -69,8 +140,8 @@ function ComboboxRoot({
 
 /**
  * Holds the value and the open state. Pass `items` to filter them as the user types. The first match
- * is highlighted, so Enter takes it: `autoHighlight={false}` stops that. When its form resets, it goes
- * back to `defaultValue`.
+ * is highlighted, so Enter takes it: `autoHighlight={false}` stops that. An item whose whole label was
+ * typed comes first. When its form resets, it goes back to `defaultValue`.
  */
 // The cast keeps Base UI's type parameters, which a component of our own would lose.
 export const Combobox = ComboboxRoot as typeof BaseCombobox.Root;
