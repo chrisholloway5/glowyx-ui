@@ -44,7 +44,7 @@ function hostStyles(): string {
 
 /**
  * Everything the browser computes for each element in the part, and for its ::before and ::after,
- * but for variables: the tokens are on the root for the whole page to use.
+ * but for what the theme sets on the root for the whole page: its variables and color-scheme.
  */
 function computed(page: Page, testId: string) {
   return page.getByTestId(testId).evaluate((part) =>
@@ -53,7 +53,7 @@ function computed(page: Page, testId: string) {
         const style = getComputedStyle(el, pseudo);
         const name = `${i} ${el.localName}${pseudo ?? ""}`;
         return Array.from(style)
-          .filter((key) => !key.startsWith("--"))
+          .filter((key) => !key.startsWith("--") && key !== "color-scheme")
           .map((key) => `${name} ${key}: ${style.getPropertyValue(key)}`);
       }),
     ),
