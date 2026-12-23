@@ -1,6 +1,10 @@
 // An app without Tailwind: the prebuilt-styles test bundles this against the built package and
 // loads it with glowyx-ui/styles.css and nothing else of ours.
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Alert,
   AlertDescription,
   AlertDialog,
@@ -76,7 +80,7 @@ import {
   TooltipTrigger,
   toast,
 } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
@@ -85,6 +89,23 @@ const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
 const sections = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
 const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
+
+function GrowingPanel() {
+  const [rows, setRows] = useState(0);
+  return (
+    <div>
+      <button type="button" onClick={() => setRows((n) => n + 1)}>
+        Show more
+      </button>
+      {Array.from({ length: rows }, (_, row) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length, never reordered
+        <p key={row} style={{ height: 200, margin: 0 }}>
+          More {row + 1}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -320,6 +341,29 @@ function App() {
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
       {/* Eight tabs in 240px, wider than the box in any font: the list has to scroll inside it. */}
+      <div data-testid="accordion" style={{ width: 300 }}>
+        <Accordion>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Returns</AccordionTrigger>
+            <AccordionContent>Returns are free for 30 days.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="details">
+            <AccordionTrigger>Details</AccordionTrigger>
+            <AccordionContent>
+              <GrowingPanel />
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+      {/* One unbroken word as a trigger's text and as a panel's text, in a 280px column. */}
+      <div data-testid="accordion-long" style={{ width: 280 }}>
+        <Accordion defaultValue={["url"]}>
+          <AccordionItem value="url">
+            <AccordionTrigger>{longUrl}</AccordionTrigger>
+            <AccordionContent>{longUrl}</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
       <div data-testid="tabs-narrow" style={{ width: 240 }}>
         <Tabs defaultValue="1">
           <TabsList aria-label="Sections">

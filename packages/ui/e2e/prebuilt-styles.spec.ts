@@ -851,6 +851,81 @@ for (const [condition, host] of [
       expect((await bar("Section 2")).opacity).toBe("0");
     });
 
+    test("a closed accordion panel is hidden until found, and opens when the browser finds its text", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const accordion = page.getByTestId("accordion");
+      const panel = accordion.locator("[data-slot=accordion-content]", {
+        hasText: "Returns are free for 30 days.",
+      });
+      await expect(panel).toHaveAttribute("hidden", "until-found");
+      await expect(panel).toBeHidden();
+      await panel.evaluate((el) => el.dispatchEvent(new Event("beforematch")));
+      await expect(panel).toBeVisible();
+      await expect(accordion.getByRole("button", { name: "Returns" })).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+    });
+
+    test("an open accordion panel grows with its content", async ({ page }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const accordion = page.getByTestId("accordion");
+      await accordion.getByRole("button", { name: "Details" }).click();
+      const panel = accordion.locator("[data-slot=accordion-content]", { hasText: "Show more" });
+      await expect(async () => {
+        expect(
+          await panel.evaluate((el) => el.style.getPropertyValue("--accordion-panel-height")),
+        ).toBe("auto");
+      }).toPass();
+      await accordion.getByRole("button", { name: "Show more" }).click();
+      const { client, scroll } = await panel.evaluate((el) => ({
+        client: el.clientHeight,
+        scroll: el.scrollHeight,
+      }));
+      expect(client).toBe(scroll);
+      expect(client).toBeGreaterThan(200);
+    });
+
+    test("an accordion's chevron turns half way round once its section is open, with reduced motion", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const trigger = page.getByTestId("accordion").getByRole("button", { name: "Returns" });
+      const turn = () => trigger.locator("svg").evaluate((el) => getComputedStyle(el).rotate);
+      expect(await turn()).toBe("none");
+      await trigger.click();
+      await expect(async () => expect(await turn()).toBe("180deg")).toPass();
+    });
+
+    test("a long unbroken word in an accordion's trigger or panel stays inside it at 320px", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const accordion = page.getByTestId("accordion-long");
+      const trigger = accordion.locator("[data-slot=accordion-trigger]");
+      const body = accordion.locator("[data-slot=accordion-body]");
+      await expect(body).toBeVisible();
+      const fits = (el: Locator) => el.evaluate((node) => node.scrollWidth <= node.clientWidth);
+      expect(await fits(trigger)).toBe(true);
+      expect(await fits(body)).toBe(true);
+      const outer = await trigger.boundingBox();
+      const chevron = await trigger.locator("svg").boundingBox();
+      expect((chevron?.x ?? 0) + (chevron?.width ?? 0)).toBeLessThanOrEqual(
+        (outer?.x ?? 0) + (outer?.width ?? 0) + 0.5,
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);
