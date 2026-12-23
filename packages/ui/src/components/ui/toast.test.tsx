@@ -216,6 +216,44 @@ describe("Toaster", () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps a toast that its action shows with the same id", async () => {
+    const calls: string[] = [];
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", {
+        id: "archive",
+        action: { label: "Undo", onClick: () => toast("Restored", { id: "archive" }) },
+      });
+      toast("Moved", {
+        id: "move",
+        onClose: () => calls.push("close"),
+        action: { label: "Put back", onClick: () => calls.push("action") },
+      });
+    });
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(await screen.findByText("Restored")).toBeInTheDocument();
+    // An action that shows nothing with its own id closes its toast, and runs before onClose.
+    await userEvent.click(screen.getByRole("button", { name: "Put back" }));
+    await waitFor(() => expect(screen.queryByText("Moved")).toBeNull());
+    expect(calls).toEqual(["action", "close"]);
+    expect(document.querySelector("[data-slot=toast]:not([data-ending-style])")).toHaveTextContent(
+      "Restored",
+    );
+  });
+
+  it("answers a click on another toast's button straight after the last", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+      toast("Moved", { action: { label: "Put back", onClick } });
+    });
+    await user.click(await screen.findByRole("button", { name: "Undo" }));
+    await user.click(screen.getByRole("button", { name: "Put back" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
   it("closes with its close button, named by closeLabel", async () => {
     const { unmount } = render(<Toaster />);
     act(() => {

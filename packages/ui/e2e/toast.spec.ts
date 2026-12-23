@@ -36,6 +36,19 @@ async function showErrors(page: Page, count: number) {
   await expect(toasts(page)).toHaveCount(count);
 }
 
+/** Shows toasts with an Undo, "Archived 1" first. Which ones were undone is in `undone(page)`. */
+async function showUndos(page: Page, count: number) {
+  await page.evaluate((count) => {
+    const undone: number[] = [];
+    Object.assign(window, { undone });
+    for (let n = 1; n <= count; n++) {
+      window.show(`Archived ${n}`, { action: { label: "Undo", onClick: () => undone.push(n) } });
+    }
+  }, count);
+  await expect(toasts(page)).toHaveCount(count);
+}
+const undone = (page: Page) => page.evaluate(() => (window as { undone?: number[] }).undone);
+
 /** Records what enters each live region from now on, as "polite: text", for `announced(page)`. */
 async function listen(page: Page) {
   await page.evaluate(() => {
@@ -187,6 +200,73 @@ test("an error is read once, wherever focus is and wherever it goes", async ({ p
   await page.keyboard.press("F6");
   await page.keyboard.press("F6");
   expect(await announced(page)).toEqual(["assertive: Still failing", "assertive: Disk full"]);
+});
+
+for (const [name, left] of [
+  ["Undo", [3]],
+  ["Close", []],
+] as const) {
+  test(`a double click on ${name} leaves the next toast alone`, async ({ page }) => {
+    await open(page);
+    await showUndos(page, 3);
+    const button = await box(toasts(page).nth(0).getByRole("button", { name }));
+    const at = [button.x + button.width / 2, button.y + button.height / 2] as const;
+    await page.mouse.click(...at);
+    await expect(toasts(page)).toHaveCount(2);
+    // The next toast has moved to where the first one was.
+    const next = await box(toasts(page).nth(0).getByRole("button", { name }));
+    expect(next.y).toBeCloseTo(button.y, 0);
+    await page.mouse.down({ clickCount: 2 });
+    await page.mouse.up({ clickCount: 2 });
+    await page.waitForTimeout(300);
+    await expect(toasts(page)).toHaveCount(2);
+    expect(await undone(page)).toEqual(left);
+    await page.mouse.click(...at);
+    await expect(toasts(page)).toHaveCount(1);
+  });
+}
+
+test("holding Enter on a toast's button presses nothing else", async ({ page }) => {
+  await open(page);
+  const trigger = page.getByRole("button", { name: /Pressed/ });
+  await trigger.focus();
+  for (const name of ["Undo", "Close"]) {
+    await showUndos(page, 1);
+    await page.keyboard.press("F6");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    if (name === "Close") await page.keyboard.press("Tab");
+    await expect(toasts(page).getByRole("button", { name })).toBeFocused();
+    await page.keyboard.down("Enter");
+    await expect(toasts(page)).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    // Playwright sends the presses after the first as repeats, as a held key does.
+    for (let n = 0; n < 3; n++) await page.keyboard.down("Enter");
+    await page.keyboard.up("Enter");
+    expect(await trigger.textContent()).toBe("Pressed 0 times");
+  }
+  await page.keyboard.press("Enter");
+  await expect(trigger).toHaveText("Pressed 1 times");
+});
+
+test("an action that throws runs once and still closes its toast", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await open(page);
+  await page.evaluate(() => {
+    window.show("Archived", {
+      action: {
+        label: "Undo",
+        onClick() {
+          throw new Error("boom");
+        },
+      },
+    });
+  });
+  await toasts(page).getByRole("button", { name: "Undo" }).click();
+  await expect(toasts(page)).toHaveCount(0);
+  // The app still hears of it.
+  expect(errors).toEqual(["boom"]);
 });
 
 test.describe("a long message", () => {

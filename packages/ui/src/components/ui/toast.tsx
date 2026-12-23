@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { LoaderCircleIcon, XIcon } from "lucide-react";
 import {
   forwardRef,
+  type KeyboardEvent,
   type ReactNode,
   type Touch,
   type TouchEvent,
@@ -95,6 +96,8 @@ type AddOptions = ToastManagerAddOptions<ToastData>;
 const manager = BaseToast.createToastManager<ToastData>();
 let mountedToasters = 0;
 let nextId = 0;
+/** The toast whose action is running, until a call shows another in its place. */
+let acting: string | undefined;
 /** Calls made while no Toaster is mounted, oldest first, each with its id. */
 let pending: (AddOptions & { id: string })[] = [];
 
@@ -105,6 +108,7 @@ function newId(): string {
 function add(options: AddOptions & { id: string }): string {
   const { id } = options;
   const entry = options;
+  if (id === acting) acting = undefined;
   if (mountedToasters > 0) {
     manager.add(entry);
   } else {
@@ -170,12 +174,17 @@ function text(content: ReactNode | Error): ReactNode {
   return content instanceof Error ? content.message : content;
 }
 
+/** The second press of a double click. By then the next toast may have moved under the pointer. */
+function isRepeatClick(event: { detail: number }): boolean {
+  return event.detail > 1;
+}
+
 function show(
   title: ReactNode | Error,
   { action, description, id = newId(), priority, ...options }: ToastOptions = {},
   type?: Status,
 ): string {
-  // The toast can still be pressed while it fades, so a double click reaches its action twice.
+  // The toast can still be pressed while it fades.
   let ran = false;
   return add({
     title: text(title),
@@ -195,11 +204,18 @@ function show(
     ...(action && {
       actionProps: {
         children: action.label,
-        onClick: () => {
-          if (ran) return;
+        onClick: (event) => {
+          if (ran || isRepeatClick(event)) return;
           ran = true;
-          action.onClick();
-          dismiss(id);
+          acting = id;
+          try {
+            action.onClick();
+          } finally {
+            // An action that throws must not leave a button that does nothing. One that shows its
+            // outcome with this toast's id has replaced the toast already.
+            if (acting === id) dismiss(id);
+            acting = undefined;
+          }
         },
       },
     }),
@@ -238,6 +254,20 @@ export const toast: ToastFunction = Object.assign(
  */
 function keepFocus(event: { preventDefault(): void }) {
   event.preventDefault();
+}
+
+/**
+ * Enter presses a button when it goes down, and again and again while it is held. A toast's button
+ * closes the toast, so focus moves on: without this, the rest would press whatever it moved to.
+ */
+function ignoreHeldEnter({ key, repeat, currentTarget }: KeyboardEvent) {
+  if (key !== "Enter" || repeat) return;
+  const page = currentTarget.ownerDocument;
+  const onKeyDown = (event: globalThis.KeyboardEvent) => {
+    if (event.repeat) event.preventDefault();
+    else page.removeEventListener("keydown", onKeyDown, true);
+  };
+  page.addEventListener("keydown", onKeyDown, true);
 }
 
 function ToastIcon({ type }: { type?: string | undefined }) {
@@ -357,6 +387,7 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
           data-slot="toast-action"
           className={toastClasses.action}
           onMouseDown={keepFocus}
+          onKeyDown={ignoreHeldEnter}
         />
       </BaseToast.Content>
       <BaseToast.Close
@@ -367,6 +398,10 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
         aria-hidden={undefined}
         className={toastClasses.close}
         onMouseDown={keepFocus}
+        onKeyDown={ignoreHeldEnter}
+        onClick={(event) => {
+          if (isRepeatClick(event)) event.preventBaseUIHandler();
+        }}
       >
         <XIcon aria-hidden="true" />
       </BaseToast.Close>
