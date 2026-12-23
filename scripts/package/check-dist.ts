@@ -335,6 +335,12 @@ const api = [
   "AccordionProps",
   "AccordionTrigger",
   "AccordionTriggerProps",
+  "Collapsible",
+  "CollapsibleContent",
+  "CollapsibleContentProps",
+  "CollapsibleProps",
+  "CollapsibleTrigger",
+  "CollapsibleTriggerProps",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.

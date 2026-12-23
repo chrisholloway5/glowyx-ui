@@ -58,6 +58,14 @@ export {
   type CheckboxProps,
 } from "./components/ui/checkbox.js";
 export {
+  Collapsible,
+  CollapsibleContent,
+  type CollapsibleContentProps,
+  type CollapsibleProps,
+  CollapsibleTrigger,
+  type CollapsibleTriggerProps,
+} from "./components/ui/collapsible.js";
+export {
   Combobox,
   ComboboxContent,
   type ComboboxContentProps,
