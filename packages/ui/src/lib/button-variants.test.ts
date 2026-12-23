@@ -38,6 +38,15 @@ describe("buttonVariants", () => {
     expect(classes.filter((name) => /^(p|px|h)-/.test(name))).toEqual([]);
   });
 
+  // A theme may hold bare HSL channels in --primary and wrap them in --color-primary: read raw, they
+  // are no colour, and the fill would vanish.
+  it.each(variants)(
+    "%s reads its colours from the theme, not from the tokens behind it",
+    (variant) => {
+      expect(buttonVariants({ variant })).not.toMatch(/var\(--(?!radius\))/);
+    },
+  );
+
   // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on
   // Destructive), so a gap in the page colour keeps it 3:1 against what sits next to it.
   it.each(variants)("%s draws its focus ring clear of its fill", (variant) => {

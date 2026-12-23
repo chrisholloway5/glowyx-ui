@@ -98,51 +98,81 @@ test("a button passes under a sticky header", async ({ page }) => {
   expect(onTop).toEqual(ids.map(() => "HEADER"));
 });
 
-/** The fill of the button with this test id, once its transition is over. */
+/** The fill of the button with this test id and what a press lays over it, once they stand still. */
 async function fill(page: Page, id: string) {
   return page.getByTestId(id).evaluate(async (el) => {
     await Promise.all(el.getAnimations().map((animation) => animation.finished));
-    return getComputedStyle(el).backgroundColor;
+    const { backgroundColor, boxShadow, textDecorationLine } = getComputedStyle(el);
+    const press = /[^,]*\([^)]*\)[^,]* 0px 0px 0px 999px inset/.exec(boxShadow)?.[0].trim();
+    return { fill: `${backgroundColor} ${textDecorationLine}`, press };
   });
+}
+
+/** `fill` at rest, under the mouse and pressed. */
+async function states(page: Page, id: string) {
+  await page.mouse.move(0, 0);
+  const rest = await fill(page, id);
+  await page.getByTestId(id).hover({ force: true });
+  const hover = await fill(page, id);
+  await page.mouse.down();
+  const pressed = await fill(page, id);
+  await page.mouse.up();
+  return { rest, hover, pressed };
 }
 
 for (const dark of [false, true]) {
   const theme = dark ? "dark" : "light";
-  for (const variant of ["default", "secondary", "outline", "ghost", "destructive"]) {
-    test(`${variant} shows a pointer and a press in the ${theme} theme`, async ({ page }) => {
-      await open(page, { dark });
-      const rest = await fill(page, variant);
-      await page.getByTestId(variant).hover();
-      const hover = await fill(page, variant);
-      await page.mouse.down();
-      const pressed = await fill(page, variant);
-      expect(new Set([rest, hover, pressed]).size, `${rest}, ${hover}, ${pressed}`).toBe(3);
-    });
-  }
-}
-
-for (const id of ["disabled", "disabled-focusable", "loading"]) {
-  test(`a button that is ${id} answers neither`, async ({ page }) => {
-    await open(page);
-    const rest = await fill(page, id);
-    await page.getByTestId(id).hover({ force: true });
-    expect(await fill(page, id)).toBe(rest);
-    await page.mouse.down();
-    expect(await fill(page, id)).toBe(rest);
+  test(`each variant shows a pointer and a press in the ${theme} theme`, async ({ page }) => {
+    await open(page, { dark });
+    for (const id of [...filled, "outline", "ghost", "link", "filled-link"]) {
+      const { rest, hover, pressed } = await states(page, id);
+      expect(hover.fill, id).not.toBe(rest.fill);
+      expect([rest.press, hover.press], id).toEqual([undefined, undefined]);
+      expect(pressed, id).toEqual({ fill: hover.fill, press: expect.any(String) });
+    }
+    expect((await states(page, "icon-link")).pressed.press).toEqual(expect.any(String));
   });
 }
+
+test("a button out of use answers neither", async ({ page }) => {
+  await open(page);
+  const fieldset = [...filled, "outline", "ghost", "link", "loading"].map((id) => `fieldset-${id}`);
+  for (const id of ["disabled", "disabled-focusable", "loading", "disabled-link", ...fieldset]) {
+    const { rest, hover, pressed } = await states(page, id);
+    expect([hover, pressed], id).toEqual([rest, rest]);
+  }
+});
+
+test("a disabled fieldset dims the buttons in it", async ({ page }) => {
+  await open(page);
+  for (const id of ["disabled", "fieldset-default", "fieldset-outline"]) {
+    await expect(page.getByTestId(id), id).toHaveCSS("opacity", "0.5");
+    await expect(page.getByTestId(id), id).toHaveCSS("cursor", "not-allowed");
+  }
+  await expect(page.getByTestId("fieldset-loading")).toHaveCSS("opacity", "1");
+  await expect(page.getByTestId("fieldset-loading")).toHaveCSS("cursor", "progress");
+});
+
+test("the caller's own fills stay under a pointer and a press", async ({ page }) => {
+  await open(page, {
+    host: ".own-colours { background: rgb(0, 153, 102) } .own-colours:hover { background: rgb(0, 122, 85) }",
+  });
+  const { rest, hover, pressed } = await states(page, "own-colours");
+  expect(rest.fill).toContain("rgb(0, 153, 102)");
+  expect(hover.fill).toContain("rgb(0, 122, 85)");
+  expect(pressed).toEqual({ fill: hover.fill, press: expect.any(String) });
+});
 
 test.describe("with a finger", () => {
   test.use({ hasTouch: true, isMobile: true });
 
-  test("a link button is underlined while it is pressed", async ({ page }) => {
+  test("each variant shows a press, and no hover", async ({ page }) => {
     await open(page);
-    const link = page.getByTestId("link");
-    await expect(link).toHaveCSS("text-decoration-line", "none");
-    await link.hover();
-    await expect(link).toHaveCSS("text-decoration-line", "none");
-    await page.mouse.down();
-    await expect(link).toHaveCSS("text-decoration-line", "underline");
+    for (const id of [...filled, "outline", "ghost", "link", "icon-link"]) {
+      const { rest, hover, pressed } = await states(page, id);
+      expect(hover, id).toEqual(rest);
+      expect(pressed, id).toEqual({ fill: rest.fill, press: expect.any(String) });
+    }
   });
 });
 
@@ -191,7 +221,13 @@ test.describe("in forced colours", () => {
         }),
       );
       expect(grey).not.toBe(text);
-      for (const id of ["disabled", "disabled-focusable", "disabled-outline"]) {
+      for (const id of [
+        "disabled",
+        "disabled-focusable",
+        "disabled-outline",
+        "fieldset-default",
+        "fieldset-outline",
+      ]) {
         expect(await look(page, id), id).toEqual({ color: grey, edge: grey, opacity: "1" });
       }
       // A loading button isn't dimmed in ordinary colours either.

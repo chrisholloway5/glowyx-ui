@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { clampRgb, differenceCiede2000, interpolate, rgb, wcagContrast } from "culori";
+import { clampRgb, differenceCiede2000, formatCss, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
 import { buttonVariants } from "../lib/button-variants.js";
 
@@ -185,42 +185,54 @@ describe("theme tokens", () => {
     }
   });
 
-  // Button's fills under a pointer and under a press: a token mixed with the text colour, with the
-  // label on top.
+  // Button's fills at rest, under a pointer, and under a press, which lays the text colour over
+  // either: a finger presses a button that was at rest.
   it.each([
-    ["default", "active", "primary", "primary-foreground"],
-    ["destructive", "active", "destructive", "destructive-foreground"],
-    ["secondary", "hover", "secondary", "secondary-foreground"],
-    ["secondary", "active", "secondary", "secondary-foreground"],
-    ["outline", "active", "muted", "foreground"],
-    ["ghost", "active", "muted", "foreground"],
-  ] as const)(
-    "the %s button's %s fill shows, and keeps its label at 4.5:1",
-    (variant, state, fill, label) => {
-      const mix = new RegExp(
-        `^${state}:bg-\\[color-mix\\(in_oklab,var\\(--${fill}\\)_(\\d+)%,var\\(--foreground\\)\\)\\]$`,
+    ["default", "primary", "primary-foreground"],
+    ["destructive", "destructive", "destructive-foreground"],
+    ["secondary", "secondary", "secondary-foreground"],
+    ["outline", "background", "foreground"],
+    ["ghost", undefined, "foreground"],
+    ["link", undefined, "primary"],
+  ] as const)("the %s button's press shows, and its label keeps 4.5:1", (variant, fill, label) => {
+    const classes = buttonVariants({ variant });
+    const press = /:active:inset-shadow-\[[\d_]+px_--theme\(--color-foreground\/(\d+)%\)\]/.exec(
+      classes,
+    );
+    if (!press) throw new Error(`${variant} lays nothing over its fill when pressed`);
+    const mix =
+      /:hover:bg-\[color-mix\(in_oklab,--theme\(--color-([\w-]+)\)_(\d+)%,--theme\(--color-foreground\)\)\]/.exec(
+        classes,
       );
-      const percent = buttonVariants({ variant })
-        .split(" ")
-        .map((name) => mix.exec(name)?.[1])
-        .find(Boolean);
-      if (!percent) throw new Error(`${variant} mixes no ${state} fill from ${fill}`);
-      for (const [mode, tokens] of Object.entries(modes)) {
-        const mixed = interpolate(
-          [tokens[fill] ?? "", tokens.foreground ?? ""],
-          "oklab",
-        )(1 - Number(percent) / 100);
-        expect(
-          wcagContrast(tokens[label] ?? "", mixed),
-          `${label} on it in ${mode} mode`,
-        ).toBeGreaterThanOrEqual(4.5);
-        expect(
-          wcagContrast(tokens[fill] ?? "", mixed),
-          `it against ${fill} in ${mode} mode`,
-        ).toBeGreaterThanOrEqual(1.15);
+    const plain = /:hover:bg-([a-z]+)(?:\/(\d+))?(?: |$)/.exec(classes);
+    if (!mix && !plain) expect(variant).toBe("link");
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const token = (name: string) => tokens[name] ?? "";
+      for (const surface of ["background", "card", "popover"] as const) {
+        const rest = blend(token(fill ?? surface), 1, token(surface));
+        const hover = mix
+          ? interpolate(
+              [token(mix[1] ?? ""), token("foreground")],
+              "oklab",
+            )(1 - Number(mix[2]) / 100)
+          : plain
+            ? blend(token(plain[1] ?? ""), Number(plain[2] ?? 100) / 100, token(surface))
+            : rest;
+        for (const [state, under] of Object.entries({ rest, hover })) {
+          const pressed = blend(token("foreground"), Number(press[1]) / 100, formatCss(under));
+          const where = `from ${state} on ${surface} in ${mode} mode`;
+          expect(wcagContrast(token(label), under), `${label} ${where}`).toBeGreaterThanOrEqual(
+            4.5,
+          );
+          expect(
+            wcagContrast(token(label), pressed),
+            `${label}, pressed ${where}`,
+          ).toBeGreaterThanOrEqual(4.5);
+          expect(wcagContrast(under, pressed), `the press ${where}`).toBeGreaterThanOrEqual(1.15);
+        }
       }
-    },
-  );
+    }
+  });
 
   it("chart marks keep 3:1 on the band behind the active category", () => {
     const source = readFileSync(

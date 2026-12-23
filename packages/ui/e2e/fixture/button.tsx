@@ -24,6 +24,30 @@ function App() {
       <a data-testid="filled-link" href="#save" className={buttonVariants()}>
         Save
       </a>
+      <Button data-testid="own-colours" className="own-colours">
+        Save
+      </Button>
+      <Button data-testid="icon-link" variant="link" size="icon" aria-label="Remove row">
+        <Trash />
+      </Button>
+      <fieldset disabled>
+        {variants.map((variant) => (
+          <Button key={variant} data-testid={`fieldset-${variant}`} variant={variant}>
+            Save
+          </Button>
+        ))}
+        <Button data-testid="fieldset-loading" loading>
+          Save
+        </Button>
+      </fieldset>
+      {/* What a link out of use carries, as Pagination's do. */}
+      <span
+        data-testid="disabled-link"
+        data-disabled=""
+        className={buttonVariants({ variant: "ghost" })}
+      >
+        Next
+      </span>
       <Button data-testid="icon-filled" size="icon" aria-label="Remove row">
         <Trash />
       </Button>
