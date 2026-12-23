@@ -57,6 +57,20 @@ describe("Dialog", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("portals into container", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    render(
+      <Dialog defaultOpen>
+        <DialogContent container={host}>
+          <DialogTitle>Edit profile</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Edit profile" });
+    expect(host).toContainElement(dialog);
+    host.remove();
+  });
+
   it("shows a 'Close' button by default and hides it when showCloseButton={false}", async () => {
     const { unmount } = render(<Demo defaultOpen />);
     expect(await screen.findByRole("button", { name: "Close" })).toBeInTheDocument();

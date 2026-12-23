@@ -1013,7 +1013,9 @@ const menuRadioGroupProps: PropDocs<
   },
 };
 
-const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
+const dialogContentProps: PropDocs<
+  Pick<DialogContentProps, "showCloseButton" | "closeLabel" | "container">
+> = {
   showCloseButton: {
     type: "boolean",
     default: "true",
@@ -1024,6 +1026,7 @@ const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | 
     default: '"Close"',
     description: "The close button's accessible name. Translate it for your language.",
   },
+  container: containerRow("the dialog"),
 };
 
 const gradientTextProps: PropDocs<GradientTextOwnProps> = {

@@ -97,7 +97,9 @@ export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>
   },
 );
 
-export interface DialogContentProps extends BaseDialog.Popup.Props {
+export interface DialogContentProps
+  extends BaseDialog.Popup.Props,
+    Pick<BaseDialog.Portal.Props, "container"> {
   /** Shows an icon button, named by `closeLabel`, in the top-right corner. Default `true`. */
   showCloseButton?: boolean;
   /** Accessible name of the close button. Default `"Close"`. */
@@ -106,11 +108,11 @@ export interface DialogContentProps extends BaseDialog.Popup.Props {
 
 /** The dialog itself, with its backdrop, centred in a scrollable viewport. */
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
-  { className, children, showCloseButton = true, closeLabel = "Close", ...props },
+  { className, children, showCloseButton = true, closeLabel = "Close", container, ...props },
   ref,
 ) {
   return (
-    <BaseDialog.Portal>
+    <BaseDialog.Portal container={container}>
       <BaseDialog.Backdrop data-slot="dialog-overlay" className={dialogClasses.backdrop} />
       <BaseDialog.Viewport data-slot="dialog-viewport" className={dialogClasses.viewport}>
         <BaseDialog.Popup
