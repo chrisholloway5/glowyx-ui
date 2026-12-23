@@ -18,6 +18,16 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
   },
 );
 
+const popoverClasses = [
+  "flex w-72 flex-col gap-3 p-4",
+  // Never taller than the space beside the trigger: what doesn't fit scrolls. The scroll padding
+  // keeps the focus ring of a control that Tab scrolls to clear of the edge.
+  "max-h-(--available-height) scroll-py-4 overflow-y-auto",
+  // A part that scrolls itself, such as a text area, would otherwise be squashed before the popover
+  // scrolls. `:where` lets a class on the part win.
+  "[:where(&)>*]:shrink-0",
+];
+
 export interface PopoverContentProps
   extends BasePopover.Popup.Props,
     Pick<
@@ -56,10 +66,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           <BasePopover.Popup
             ref={ref}
             data-slot="popover-content"
-            className={mergeClassName(
-              cn(popupClasses.surface, "flex w-72 flex-col gap-3 p-4"),
-              className,
-            )}
+            className={mergeClassName(cn(popupClasses.surface, popoverClasses), className)}
             {...props}
           />
         </BasePopover.Positioner>

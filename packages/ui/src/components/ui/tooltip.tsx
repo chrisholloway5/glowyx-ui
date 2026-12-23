@@ -60,7 +60,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
             ref={ref}
             data-slot="tooltip-content"
             className={mergeClassName(
-              `${popupClasses.motion} max-w-xs rounded-md bg-foreground px-2.5 py-1 text-background text-xs`,
+              `${popupClasses.motion} wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1 text-background text-xs`,
               className,
             )}
             {...props}

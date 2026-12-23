@@ -1,0 +1,145 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fixture } from "./support.js";
+
+const open = fixture("floating");
+
+const popoverOf = (page: Page) => page.locator("[data-slot=popover-content]");
+const previewOf = (page: Page) => page.locator("[data-slot=preview-card-content]");
+const tooltipOf = (page: Page) => page.locator("[data-slot=tooltip-content]");
+
+/** Waits for the popup to be drawn at its full size: it scales in from 95%. */
+async function settled(popup: Locator) {
+  await expect(popup).toBeVisible();
+  await popup.evaluate((el) =>
+    Promise.all(el.getAnimations().map((animation) => animation.finished)),
+  );
+}
+
+/** Where the popup is on the screen, and whether its content is wider than it. */
+function placeOf(popup: Locator) {
+  return popup.evaluate((el) => {
+    const { top, right, bottom, left } = el.getBoundingClientRect();
+    return {
+      onScreen: top >= 0 && left >= 0 && right <= window.innerWidth && bottom <= window.innerHeight,
+      textInside: el.scrollWidth <= el.clientWidth,
+      pageScrollsSideways: document.documentElement.scrollWidth > window.innerWidth,
+    };
+  });
+}
+const inPlace = { onScreen: true, textInside: true, pageScrollsSideways: false };
+
+/** How far the focus ring of the focused element reaches past the box it may be drawn in. */
+function ringCutOff(popup: Locator) {
+  return popup.evaluate((el) => {
+    // An Input's ring is 3px wide; a Button's is 3px with a gap of 2px.
+    const ring = document.activeElement?.localName === "input" ? 3 : 5;
+    const box = document.activeElement?.getBoundingClientRect() ?? new DOMRect();
+    const frame = el.getBoundingClientRect();
+    const top = Math.max(frame.top + el.clientTop, 0);
+    const bottom = Math.min(frame.top + el.clientTop + el.clientHeight, window.innerHeight);
+    const left = Math.max(frame.left + el.clientLeft, 0);
+    const right = Math.min(frame.left + el.clientLeft + el.clientWidth, window.innerWidth);
+    return Math.max(
+      0,
+      top - (box.top - ring),
+      box.bottom + ring - bottom,
+      left - (box.left - ring),
+      box.right + ring - right,
+    );
+  });
+}
+
+for (const { where, width, height } of [
+  { where: "dialog", width: 390, height: 664 },
+  { where: "dialog", width: 640, height: 400 },
+  { where: "header", width: 640, height: 400 },
+]) {
+  test.describe(`${width}x${height}`, () => {
+    test.use({ viewport: { width, height } });
+
+    test(`every part of a tall popover in a ${where} can be reached`, async ({ page }) => {
+      await open(page);
+      if (where === "dialog") await page.getByRole("button", { name: "Open dialog" }).click();
+      await page.getByRole("button", { name: `Filter in ${where}` }).click();
+      const popup = popoverOf(page);
+      await settled(popup);
+      expect(await placeOf(popup)).toEqual(inPlace);
+      for (const name of ["Name", "Email", "City", "Country", "Phone"]) {
+        await expect(popup.getByRole("textbox", { name })).toBeFocused();
+        expect(await ringCutOff(popup), `the ring of ${name}`).toBe(0);
+        await page.keyboard.press("Tab");
+      }
+      await expect(popup.getByRole("button", { name: "Apply" })).toBeFocused();
+      expect(await ringCutOff(popup), "the ring of Apply").toBe(0);
+      await popup.hover();
+      await page.mouse.wheel(0, -2000);
+      await expect(popup.getByRole("heading", { name: "Filter customers" })).toBeInViewport({
+        ratio: 1,
+      });
+    });
+  });
+}
+
+test.describe("a short screen", () => {
+  test.use({ viewport: { width: 640, height: 400 } });
+
+  test("a tall preview card scrolls inside itself", async ({ page }) => {
+    await open(page);
+    await page.getByRole("link", { name: "Terms" }).hover();
+    const popup = previewOf(page);
+    await settled(popup);
+    expect(await placeOf(popup)).toEqual(inPlace);
+    await popup.hover();
+    await page.mouse.wheel(0, 2000);
+    await expect(popup.getByText("Phone")).toBeInViewport({ ratio: 1 });
+  });
+
+  test("a popover scrolls and doesn't squash the text areas in it", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Note", exact: true }).click();
+    const popup = popoverOf(page);
+    await settled(popup);
+    for (const name of ["Note", "Reason"]) {
+      const rows = await popup.getByRole("textbox", { name }).evaluate((el) => {
+        return el.clientHeight / Number.parseFloat(getComputedStyle(el).lineHeight);
+      });
+      expect(rows, name).toBeGreaterThanOrEqual(8);
+    }
+  });
+});
+
+test.describe("320px wide", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test("a tooltip with one long word stays on the screen", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Long tooltip" }).hover();
+    await settled(tooltipOf(page));
+    expect(await placeOf(tooltipOf(page))).toEqual(inPlace);
+  });
+});
+
+for (const { screen, width, host } of [
+  { screen: "a 320px screen", width: 320, host: "" },
+  { screen: "a phone with its text at 200%", width: 390, host: "html { font-size: 200% }" },
+]) {
+  test.describe(screen, () => {
+    test.use({ viewport: { width, height: 664 } });
+
+    test("a popover and a preview card with one long word stay on the screen", async ({ page }) => {
+      test.fail(
+        true,
+        "Remove this once popupClasses.surface has max-w-(--available-width) wrap-break-word.",
+      );
+      await open(page, { host });
+      await page.getByRole("button", { name: "Long popover" }).click();
+      await settled(popoverOf(page));
+      const popover = await placeOf(popoverOf(page));
+      await page.keyboard.press("Escape");
+      await page.getByRole("link", { name: "Long preview" }).hover();
+      await settled(previewOf(page));
+      const previewCard = await placeOf(previewOf(page));
+      expect({ popover, previewCard }).toEqual({ popover: inPlace, previewCard: inPlace });
+    });
+  });
+}

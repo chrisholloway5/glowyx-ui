@@ -67,7 +67,10 @@ export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentP
           <BasePreviewCard.Popup
             ref={ref}
             data-slot="preview-card-content"
-            className={mergeClassName(cn(popupClasses.surface, "w-80 p-4"), className)}
+            className={mergeClassName(
+              cn(popupClasses.surface, "max-h-(--available-height) w-80 overflow-y-auto p-4"),
+              className,
+            )}
             {...props}
           />
         </BasePreviewCard.Positioner>
