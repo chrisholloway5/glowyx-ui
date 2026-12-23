@@ -1,0 +1,203 @@
+// The four lists that share popupClasses (Menu, Context Menu, Select and Combobox), each closed,
+// with short items and with one long word. menus.spec.ts opens the one it needs.
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogTitle,
+  Badge,
+  Button,
+  Combobox,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxSeparator,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuTrigger,
+  Input,
+  Label,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubTrigger,
+  MenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "glowyx-ui";
+import { TrashIcon } from "lucide-react";
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+
+const word = "Donaudampfschifffahrtselektrizitaetenhauptbetriebswerkbauunterbeamten2";
+
+const items = (
+  <>
+    <MenuItem>
+      Edit <MenuShortcut>⌘E</MenuShortcut>
+    </MenuItem>
+    <MenuItem disabled>
+      Locked <MenuShortcut>⌘L</MenuShortcut>
+    </MenuItem>
+    <MenuSeparator />
+    <MenuCheckboxItem defaultChecked>Grid</MenuCheckboxItem>
+    <MenuRadioGroup defaultValue="name">
+      <MenuRadioItem value="name">Name</MenuRadioItem>
+    </MenuRadioGroup>
+    <MenuSub>
+      <MenuSubTrigger>Send to</MenuSubTrigger>
+      <MenuContent>
+        <MenuItem>Email</MenuItem>
+      </MenuContent>
+    </MenuSub>
+    <MenuItem>
+      Invite <Badge>New</Badge>
+    </MenuItem>
+    <MenuItem variant="destructive">
+      <TrashIcon aria-hidden="true" /> Delete <MenuShortcut>⌘D</MenuShortcut>
+    </MenuItem>
+  </>
+);
+
+const longItems = (
+  <>
+    <MenuItem>
+      {word} <MenuShortcut>Ctrl+Shift+K</MenuShortcut>
+    </MenuItem>
+    <MenuItem>
+      Show the notification settings for everyone <MenuShortcut>Ctrl+Shift+N</MenuShortcut>
+    </MenuItem>
+    <MenuCheckboxItem defaultChecked>{word}</MenuCheckboxItem>
+  </>
+);
+
+/** Two groups of the same options, for a Select or a Combobox. */
+const cities = ["Porto", "Faro"];
+
+/** A menu item that asks before it acts: the item's own onClick opens the dialog. */
+function DeleteMenu() {
+  const [asking, setAsking] = useState(false);
+  return (
+    <>
+      <Menu>
+        <MenuTrigger>File</MenuTrigger>
+        <MenuContent>
+          <MenuItem variant="destructive" onClick={() => setAsking(true)}>
+            Delete file
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+      <AlertDialog open={asking} onOpenChange={setAsking}>
+        <AlertDialogContent>
+          <AlertDialogTitle>Delete this file?</AlertDialogTitle>
+          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <main style={{ display: "grid", gap: 16, width: 200, justifyItems: "start" }}>
+      <Menu>
+        <MenuTrigger>Options</MenuTrigger>
+        <MenuContent>{items}</MenuContent>
+      </Menu>
+      <ContextMenu>
+        <ContextMenuTrigger>Report.pdf</ContextMenuTrigger>
+        <ContextMenuContent>{items}</ContextMenuContent>
+      </ContextMenu>
+      <Select>
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue placeholder="Pick a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana" disabled>
+            Banana
+          </SelectItem>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectGroupLabel>Dried</SelectGroupLabel>
+            <SelectItem value="date">Date</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      <Combobox defaultValue="Porto">
+        <ComboboxInput aria-label="City" />
+        <ComboboxContent>
+          <ComboboxList>
+            <ComboboxGroup>
+              <ComboboxGroupLabel>Portugal</ComboboxGroupLabel>
+              {cities.map((city) => (
+                <ComboboxItem key={city} value={city} disabled={city === "Faro"}>
+                  {city}
+                </ComboboxItem>
+              ))}
+            </ComboboxGroup>
+            <ComboboxSeparator />
+            <ComboboxItem value="Vigo">Vigo</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <Menu>
+        <MenuTrigger>Long menu</MenuTrigger>
+        <MenuContent>{longItems}</MenuContent>
+      </Menu>
+      <ContextMenu>
+        <ContextMenuTrigger>Long area</ContextMenuTrigger>
+        <ContextMenuContent>{longItems}</ContextMenuContent>
+      </ContextMenu>
+      <Select>
+        <SelectTrigger aria-label="Long select">
+          <SelectValue placeholder="Pick a word" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="short">Short</SelectItem>
+          <SelectItem value={word}>{word}</SelectItem>
+        </SelectContent>
+      </Select>
+      <Combobox>
+        <ComboboxInput aria-label="Long combobox" />
+        <ComboboxContent>
+          <ComboboxList>
+            <ComboboxItem value={word}>{word}</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <Popover>
+        <PopoverTrigger>Size</PopoverTrigger>
+        <PopoverContent aria-label="Size">
+          <div style={{ display: "flex", gap: 8 }}>
+            <Label htmlFor="width">Maximum</Label>
+            <Input id="width" style={{ width: 240, flexShrink: 0 }} />
+          </div>
+          <p>{word}</p>
+        </PopoverContent>
+      </Popover>
+      <DeleteMenu />
+    </main>
+  );
+}
+
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);

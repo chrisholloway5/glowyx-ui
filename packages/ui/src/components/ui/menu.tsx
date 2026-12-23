@@ -218,7 +218,13 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
       <BaseMenu.SubmenuTrigger
         ref={ref}
         data-slot="menu-sub-trigger"
-        className={mergeClassName(cn(itemClasses, "data-popup-open:bg-muted"), className)}
+        className={mergeClassName(
+          cn(
+            itemClasses,
+            "data-popup-open:bg-muted data-popup-open:inset-ring data-popup-open:inset-ring-input",
+          ),
+          className,
+        )}
         {...props}
       >
         {children}
