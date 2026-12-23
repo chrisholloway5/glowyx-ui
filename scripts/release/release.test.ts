@@ -72,6 +72,20 @@ describe("releaseProblems", () => {
     expect(problem).toContain("new-thing.md, other.md");
   });
 
+  // The fix for a bad release has a note too, and tagging the older commit would leave the fix out.
+  it("gives both ways out for a note: release without it, or put it in this version", () => {
+    const [problem] = releaseProblems({ ...good, notes: ["the-fix.md"] });
+    expect(problem).toMatch(/can do without them, tag the merge commit/);
+    expect(problem).toMatch(/needs them.+ into the 0\.2\.0 section .+ tag main/);
+    expect(problem).toMatch(/public already.+release:version/);
+  });
+
+  it("leaves the notes to release:version when it hasn't run yet", () => {
+    const problems = releaseProblems({ ...good, tag: "v0.3.0", version: "0.3.0", notes: ["a.md"] });
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("release:version");
+  });
+
   it("refuses a commit that is not on main", () => {
     const [problem] = releaseProblems({ ...good, onMain: false });
     expect(problem).toContain("isn't on main");

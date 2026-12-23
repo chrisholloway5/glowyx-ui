@@ -53,10 +53,9 @@ export function releaseProblems({ tag, version, changelog, notes, onMain }: Rele
       problems.push(
         `packages/ui/CHANGELOG.md says nothing about ${version}. Run "npm run release:version" in a release pull request.`,
       );
-    }
-    if (notes.length > 0) {
+    } else if (notes.length > 0) {
       problems.push(
-        `These notes in .changeset/ aren't in the changelog: ${notes.join(", ")}. If they were merged after the release pull request, tag that pull request's merge commit instead.`,
+        `These notes in .changeset/ aren't in the changelog: ${notes.join(", ")}. If ${version} can do without them, tag the merge commit of its release pull request instead. If it needs them, such as for a fix, move their text into the ${version} section of packages/ui/CHANGELOG.md, delete their files, merge that, and tag main. If ${version} is public already, they are for the next version: run "npm run release:version" in a release pull request.`,
       );
     }
   }

@@ -55,7 +55,7 @@ Read the new section as someone who uses the library, and edit it until it reads
 
 Commit, push, open the pull request and merge it when CI is green. If something else with a changeset is merged before it, start this step again from the new `main`.
 
-**Now merge nothing else until the GitHub Release is out.** Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
+**Now merge nothing else until the GitHub Release is out,** except a fix that this release needs. Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
 
 ### 2. Rehearse, if you like
 
@@ -66,7 +66,7 @@ On GitHub, open **Actions → Release → Run workflow** and run it on `main`. I
 Open **Releases → Draft a new release**.
 
 - **Tag:** type `v0.1.0`, the version with a `v` in front, and choose to create it on publish.
-- **Target:** `main`. If something was merged after the release pull request, choose that pull request's merge commit instead, under **Recent commits**.
+- **Target:** `main`. If something that 0.1.0 can do without was merged after the release pull request, choose that pull request's merge commit instead, under **Recent commits**. Not after a fix for 0.1.0: that commit doesn't have it.
 - **Title:** `v0.1.0`.
 - **Description:** the new section of the changelog.
 - Leave **pre-release** off.
@@ -79,7 +79,7 @@ Approve only a version whose GitHub Release you have just published yourself. Re
 
 1. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
 2. Find `glowyx-ui` 0.1.0. Compare its SHASUM with the one on the run's page.
-3. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again.
+3. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again. If the code needs a fix first, follow **A test fails** in the table below.
 
 If **Approve** is greyed out, npm is still checking the file. Wait, then refresh the page.
 
@@ -103,14 +103,15 @@ The run's page says what happened in plain words. Until you approve a version on
 | What you see | What to do |
 |---|---|
 | **This can't be released** | The tag, the version, the changelog and `main` don't agree, and the page says which. Delete the GitHub Release and its tag, put it right, and publish the Release again. |
-| **This can't be released**, because notes in `.changeset/` aren't in the changelog | Delete the GitHub Release and its tag. Publish the Release again with the release pull request's merge commit as its target. If that commit has the notes too, move their text into the 0.1.0 section by hand, delete their files, and merge that first. |
+| **This can't be released**, because notes in `.changeset/` aren't in the changelog | Delete the GitHub Release and its tag. If 0.1.0 can do without those notes, publish the Release again with the release pull request's merge commit as its target. If it needs them, such as for a fix, move their text into the 0.1.0 section of the changelog by hand, delete their files, merge that, and publish the Release again from `main`. |
 | **npm didn't answer** or **git couldn't tell** | Nothing was staged. Choose **Re-run failed jobs** in a few minutes. |
 | **npm already has glowyx-ui 0.1.0** and the run is green | It is public already. There is nothing to do. |
 | **npm already has a glowyx-ui 0.1.0** and the run is red | It is probably waiting for you under **Staged Packages**. Approve it, or reject it and choose **Re-run failed jobs**. |
 | **npm accepted this workflow but refused the file** | Most likely the same: look under **Staged Packages**. Leave the trusted publisher as it is. |
 | **npm did not accept this workflow** | The trusted publisher is missing, older than two days without a release, or mistyped. Delete it, add it again as above, and choose **Re-run failed jobs**. |
 | **… isn't the file that was checked** | Nothing was staged. Choose **Re-run all jobs**. If it comes back, stop, and find out what changed the file. |
-| A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. Then delete the GitHub Release and its tag, and publish the Release again. |
+| **Unable to download artifact(s)**, in the log of Stage on npm | Nothing was staged. Choose **Re-run all jobs**. If it comes back, stop, and find out what replaced the file. Don't publish the one on the run's page by hand. |
+| A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. If the fix needs a note, write it in the 0.1.0 section of the changelog and not in `.changeset/`, because 0.1.0 isn't public yet. Then delete the GitHub Release and its tag, and publish the Release again. |
 | **Staging failed** | Choose **Re-run failed jobs** once. If it fails again, publish by hand. |
 
 A re-run always uses the commit that was tagged. If the code has to change, you need a new tag.
