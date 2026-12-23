@@ -72,12 +72,14 @@ function linkParts({
 /** Out of use: `disabled` on a rendered button, and in forced colours grey for a link too. */
 const outOfUseClasses = [
   "disabled:cursor-not-allowed disabled:opacity-50",
+  "not-forced-colors:data-disabled:hover:bg-transparent not-forced-colors:disabled:hover:bg-transparent",
   "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
   "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:not-aria-busy:opacity-100",
 ];
 
 /** The current page in forced colours, which leave it nothing but a border otherwise. */
 const currentClasses = [
+  "not-forced-colors:data-disabled:hover:bg-background not-forced-colors:disabled:hover:bg-background",
   "forced-color-adjust-none forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:hover:bg-[Highlight]",
   "forced-colors:focus-visible:[box-shadow:none] forced-colors:focus-visible:outline-[CanvasText]",
   "forced-colors:disabled:border-[GrayText] forced-colors:disabled:bg-[GrayText] forced-colors:disabled:text-[Canvas]",

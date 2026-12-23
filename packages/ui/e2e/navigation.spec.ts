@@ -37,6 +37,42 @@ test("the focus stays on a Next that its own press disables", async ({ page }) =
   await expect(next).not.toBeFocused();
 });
 
+test("what is out of use doesn't light up under the mouse", async ({ page }) => {
+  await open(page);
+  const pages = page.getByRole("navigation", { name: "Pagination" });
+  const buttons = page.getByRole("navigation", { name: "Buttons" });
+  const tabs = page.getByRole("tablist", { name: "Settings" });
+  const look = (locator: Locator) =>
+    locator.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return `${style.backgroundColor} ${style.color}`;
+    });
+  const underMouse = async (locator: Locator) => {
+    await locator.hover({ force: true });
+    await page.waitForTimeout(200);
+    return look(locator);
+  };
+  for (const part of [
+    pages.getByRole("link", { name: "Previous" }),
+    buttons.getByRole("button", { name: "Previous" }),
+    buttons.getByRole("button", { name: "2" }),
+    buttons.getByRole("link", { name: "3" }),
+    tabs.getByRole("tab", { name: "Billing" }),
+    page.getByRole("tab", { name: "Closed" }),
+  ]) {
+    const rest = await look(part);
+    expect(await underMouse(part), String(part)).toBe(rest);
+  }
+  // What is in use still does.
+  for (const part of [
+    pages.getByRole("link", { name: "Next" }),
+    tabs.getByRole("tab", { name: "Password" }),
+  ]) {
+    const rest = await look(part);
+    expect(await underMouse(part), String(part)).not.toBe(rest);
+  }
+});
+
 const heightOf = async (locator: Locator) => (await locator.boundingBox())?.height ?? 0;
 
 test("a vertical tab list ends with its last tab, unless it is told to stretch", async ({
@@ -121,6 +157,9 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await drawn(account)).toMatchObject({ ...chosen, bar: chosen.text });
       expect(await drawn(tabs.getByRole("tab", { name: "Password" }))).not.toMatchObject(chosen);
       expect(await drawn(tabs.getByRole("tab", { name: "Billing" }))).toMatchObject(outOfUse);
+      await tabs.getByRole("tab", { name: "Billing" }).hover();
+      await page.waitForTimeout(200);
+      expect(await drawn(tabs.getByRole("tab", { name: "Billing" }))).toMatchObject(outOfUse);
       const closed = page.getByRole("tab", { name: "Closed" });
       expect(await drawn(closed)).toMatchObject({ ...chosenOutOfUse, bar: chosenOutOfUse.text });
       await account.hover();
@@ -154,7 +193,11 @@ for (const colorScheme of ["light", "dark"] as const) {
       const buttons = page.getByRole("navigation", { name: "Buttons" });
       expect(await drawn(buttons.getByRole("button", { name: "1" }))).toMatchObject(chosen);
       expect(await drawn(buttons.getByRole("button", { name: "2" }))).toMatchObject(chosenOutOfUse);
-      expect(await drawn(buttons.getByRole("link", { name: "3" }))).toMatchObject(chosenOutOfUse);
+      const both = buttons.getByRole("link", { name: "3" });
+      expect(await drawn(both)).toMatchObject(chosenOutOfUse);
+      await both.hover();
+      await page.waitForTimeout(200);
+      expect(await drawn(both)).toMatchObject(chosenOutOfUse);
       expect(await drawn(buttons.getByRole("button", { name: "Previous" }))).toMatchObject(
         outOfUse,
       );
