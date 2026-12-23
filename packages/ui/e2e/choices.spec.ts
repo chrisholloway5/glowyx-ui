@@ -137,3 +137,24 @@ test("a reset leaves the focus where it was", async ({ page }) => {
   await page.keyboard.press("Enter");
   expect(await focused()).toBe("Reset");
 });
+
+/** The control in one of the fixture's states, such as "checkbox-on-disabled". */
+const control = (page: Page, state: string) =>
+  page.getByTestId(state).locator("[role=checkbox], [role=radio], [role=switch]");
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`a switch keeps its thumb inside its track in ${dir}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, { dir });
+    const gaps = (state: string) =>
+      control(page, state).evaluate((track) => {
+        const outer = track.getBoundingClientRect();
+        const thumb = (track.firstElementChild as HTMLElement).getBoundingClientRect();
+        return [thumb.left - outer.left, outer.right - thumb.right];
+      });
+    // The thumb starts on the side where the line starts, and ends on the other.
+    const [off, on] = [await gaps("switch-off-plain"), await gaps("switch-on-plain")];
+    expect(dir === "ltr" ? off : off.reverse()).toEqual([2, 18]);
+    expect(dir === "ltr" ? on : on.reverse()).toEqual([18, 2]);
+  });
+}

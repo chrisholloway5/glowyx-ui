@@ -7,6 +7,13 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type SwitchProps = BaseSwitch.Root.Props;
 
+// Not in className itself: there the shadcn CLI's --rtl adds the rtl: class a second time.
+const thumbClasses = [
+  "pointer-events-none block size-5 rounded-[calc(var(--radius)*4)] bg-background shadow-xs",
+  "transition-transform duration-150 motion-reduce:transition-none",
+  "data-checked:translate-x-4 rtl:data-checked:-translate-x-4 data-checked:bg-primary-foreground",
+].join(" ");
+
 export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
   { className, ...props },
   forwardedRef,
@@ -34,10 +41,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       )}
       {...props}
     >
-      <BaseSwitch.Thumb
-        data-slot="switch-thumb"
-        className="pointer-events-none block size-5 rounded-[calc(var(--radius)*4)] bg-background shadow-xs transition-transform duration-150 motion-reduce:transition-none data-checked:translate-x-4 data-checked:bg-primary-foreground"
-      />
+      <BaseSwitch.Thumb data-slot="switch-thumb" className={thumbClasses} />
     </BaseSwitch.Root>
   );
 });

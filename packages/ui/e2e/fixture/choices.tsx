@@ -112,10 +112,50 @@ function Settings() {
   );
 }
 
+const modes = {
+  plain: {},
+  disabled: { disabled: true },
+  invalid: { "aria-invalid": true },
+  readonly: { readOnly: true },
+};
+
+/** Every control in every state, each in a box of its own: `checkbox-on-disabled` and so on. */
+function States() {
+  return Object.entries(modes).map(([mode, props]) => (
+    <div key={mode} style={{ display: "flex" }}>
+      {(
+        [
+          ["checkbox-off", <Checkbox key="off" aria-label="Off" {...props} />],
+          ["checkbox-on", <Checkbox key="on" aria-label="On" defaultChecked {...props} />],
+          ["checkbox-mixed", <Checkbox key="mixed" aria-label="Mixed" indeterminate {...props} />],
+          ["radio-off", <RadioGroupItem key="off" aria-label="Off" value="off" {...props} />],
+          ["radio-on", <RadioGroupItem key="on" aria-label="On" value="on" {...props} />],
+          ["switch-off", <Switch key="off" aria-label="Off" {...props} />],
+          ["switch-on", <Switch key="on" aria-label="On" defaultChecked {...props} />],
+        ] as const
+      ).map(([state, control]) => (
+        <div key={state} data-testid={`${state}-${mode}`} style={{ padding: 8, height: 40 }}>
+          {state.startsWith("radio") ? (
+            <RadioGroup aria-label={state} defaultValue="on">
+              {control}
+            </RadioGroup>
+          ) : (
+            control
+          )}
+        </div>
+      ))}
+    </div>
+  ));
+}
+
 function App() {
   const formProps: ComponentProps<"form"> = { style: { display: "grid", gap: 8, width: 320 } };
   return (
     <main style={{ display: "grid", gap: 24 }}>
+      <div>
+        <States />
+      </div>
+
       <form {...formProps} id="inside" data-testid="inside">
         <Controls />
         <Input aria-label="Note" name="note" defaultValue="" />
