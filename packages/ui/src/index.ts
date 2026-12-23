@@ -4,6 +4,11 @@ export {
   type LineChartProps,
   type LineChartSeries,
 } from "./components/charts/line-chart.js";
+export {
+  Sparkline,
+  type SparklineOwnProps,
+  type SparklineProps,
+} from "./components/charts/sparkline.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
 export {
   GradientText,
