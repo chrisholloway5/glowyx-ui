@@ -31,7 +31,10 @@ const scrollArrowClasses =
 
 /** Holds the value and the open state. Pass `items` so the trigger can show the chosen option's label. */
 export const Select = BaseSelect.Root;
-export type SelectProps<Value = unknown> = BaseSelect.Root.Props<Value>;
+export type SelectProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+> = BaseSelect.Root.Props<Value, Multiple>;
 
 export type SelectFieldLabelProps = BaseSelect.Label.Props;
 

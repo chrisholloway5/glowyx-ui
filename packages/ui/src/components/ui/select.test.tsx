@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import * as ui from "../../index.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
@@ -43,6 +43,13 @@ function Demo(props: Partial<SelectProps<string>>) {
   );
 }
 
+/** A Select in someone's own component, which passes both of its types on. */
+function Wrapped<Value, Multiple extends boolean | undefined = false>(
+  props: SelectProps<Value, Multiple>,
+) {
+  return <Select {...props} />;
+}
+
 describe("Select", () => {
   it("opens from its trigger and shows the chosen option's label", async () => {
     render(<Demo />);
@@ -75,6 +82,38 @@ describe("Select", () => {
     await userEvent.click(await screen.findByRole("option", { name: "Pear" }));
     expect(onValueChange).toHaveBeenCalledWith("pear", expect.anything());
     expect(trigger).toHaveTextContent("Apple");
+  });
+
+  // Checked by `npm run typecheck`: these assertions do nothing when the test runs.
+  it("types its value as one, several, an object or null", () => {
+    interface Person {
+      id: number;
+      name: string;
+    }
+    type Handed<Props extends { onValueChange?: unknown }> = Parameters<
+      Extract<Props["onValueChange"], (...args: never[]) => unknown>
+    >[0];
+
+    expectTypeOf<SelectProps<string>["value"]>().toEqualTypeOf<string | null | undefined>();
+    expectTypeOf<SelectProps<string, true>["value"]>().toEqualTypeOf<
+      readonly string[] | null | undefined
+    >();
+    expectTypeOf<Handed<SelectProps<string>>>().toEqualTypeOf<string | null>();
+    expectTypeOf<Handed<SelectProps<Person>>>().toEqualTypeOf<Person | null>();
+    expectTypeOf<Handed<SelectProps<string, true>>>().toEqualTypeOf<string[]>();
+    expectTypeOf<Handed<SelectProps<Person, true>>>().toEqualTypeOf<Person[]>();
+    expectTypeOf<Handed<SelectProps>>().toEqualTypeOf<unknown>();
+
+    const ada: Person = { id: 1, name: "Ada" };
+    expect([
+      <Wrapped key="1" multiple value={["a"]} onValueChange={(value) => value.join()} />,
+      <Wrapped<Person> key="2" value={ada} itemToStringLabel={(person) => person.name} />,
+      <Select<string> key="3" value={null} onValueChange={(value) => value?.trim()} />,
+      // @ts-expect-error several values need `multiple`
+      <Select<string> key="4" value={["a"]} />,
+      // @ts-expect-error nothing is chosen until someone chooses, so the value can be null
+      <Select<string> key="5" onValueChange={(value) => value.trim()} />,
+    ]).toHaveLength(5);
   });
 
   // In shadcn/ui, SelectLabel is the label of a group. A field's label under that name would rename
