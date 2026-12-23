@@ -164,9 +164,9 @@ function useChartCursor(
   const active = shown ? index : null;
   const showing = active !== null;
 
-  // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the document. That press
-  // only hides the tooltip: stopped while capturing, it never reaches a Base UI dialog around the chart, and
-  // prevented, it doesn't close a native one.
+  // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the window. That press only
+  // hides the tooltip: stopped there while capturing, it never reaches a dialog around the chart, not even a
+  // Radix one, which captures on the document, and prevented, it doesn't close a native one.
   useEffect(() => {
     if (!showing) return;
     const onEscape = (event: globalThis.KeyboardEvent) => {
@@ -176,8 +176,8 @@ function useChartCursor(
       event.stopPropagation();
       setShown(false);
     };
-    document.addEventListener("keydown", onEscape, true);
-    return () => document.removeEventListener("keydown", onEscape, true);
+    window.addEventListener("keydown", onEscape, true);
+    return () => window.removeEventListener("keydown", onEscape, true);
   }, [showing]);
 
   useEffect(() => {

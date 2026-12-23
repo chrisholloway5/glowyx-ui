@@ -275,8 +275,9 @@ describe("CartesianChart", () => {
 
   it("keeps Escape from other listeners only while a tooltip shows", () => {
     const onKeyDown = vi.fn();
-    document.addEventListener("keydown", onKeyDown);
-    onTestFinished(() => document.removeEventListener("keydown", onKeyDown));
+    // As a Radix dialog listens: capturing, on the document, since before the tooltip showed.
+    document.addEventListener("keydown", onKeyDown, true);
+    onTestFinished(() => document.removeEventListener("keydown", onKeyDown, true));
     render(<Harness />);
     hover(210);
     fireEvent.keyDown(document.body, { key: "a" });
