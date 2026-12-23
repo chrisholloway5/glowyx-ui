@@ -63,6 +63,7 @@ import { Switch } from "@/ui/switch";
 import { Textarea } from "@/ui/textarea";
 import { Toggle } from "@/ui/toggle";
 import { ToggleGroup } from "@/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/tooltip";
 import "./index.css";
 
 function App() {
@@ -179,6 +180,10 @@ function App() {
               <PopoverClose render={<Button />}>Send invite</PopoverClose>
             </PopoverContent>
           </Popover>
+          <Tooltip>
+            <TooltipTrigger render={<Button />}>Hint</TooltipTrigger>
+            <TooltipContent>A short hint</TooltipContent>
+          </Tooltip>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>

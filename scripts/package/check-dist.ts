@@ -263,6 +263,14 @@ const api = [
   "PopoverTitleProps",
   "PopoverDescriptionProps",
   "PopoverCloseProps",
+  "TooltipProvider",
+  "Tooltip",
+  "TooltipTrigger",
+  "TooltipContent",
+  "TooltipProviderProps",
+  "TooltipProps",
+  "TooltipTriggerProps",
+  "TooltipContentProps",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.
