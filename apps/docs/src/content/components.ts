@@ -1650,8 +1650,8 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [
       { keys: "Arrow keys", action: "Change the value by one step." },
-      { keys: "Page Up, Page Down", action: "Change it by largeStep, 10 by default." },
-      { keys: "Home, End", action: "Jump to the minimum or maximum." },
+      { keys: "Page Up or Page Down", action: "Changes it by largeStep, 10 by default." },
+      { keys: "Home or End", action: "Jumps to the minimum or maximum." },
     ],
     accessibility:
       "Name it with SliderLabel. Without a visible label, and for every thumb of a range, pass thumbLabels.",
