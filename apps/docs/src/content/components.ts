@@ -628,6 +628,11 @@ const collapsibleProps = {
 } satisfies Partial<PropDocs<CollapsibleProps>>;
 
 const collapsibleContentProps = {
+  className: {
+    type: "string | (state) => string",
+    description:
+      "Classes for the panel. Its children sit in an element of ours inside it, so classes that lay them out, such as flex and gap-2, go on an element of your own around them.",
+  },
   keepMounted: {
     type: "boolean",
     default: "false",

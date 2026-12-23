@@ -41,6 +41,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
 
 export type AccordionItemProps = BaseAccordion.Item.Props;
 
+/** One section: an AccordionTrigger and its AccordionContent. Its `value` names it in the accordion's. */
 export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(function AccordionItem(
   { className, ...props },
   ref,
@@ -68,6 +69,10 @@ export interface AccordionTriggerProps extends BaseAccordion.Trigger.Props {
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
 }
 
+/**
+ * The button that opens and closes its section, inside a heading. Its text names the open section.
+ * Its focus ring reaches 8px past the text at each side, unless you give it a `px-*` of your own.
+ */
 export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   function AccordionTrigger({ className, children, headingLevel = 3, ...props }, ref) {
     return (
