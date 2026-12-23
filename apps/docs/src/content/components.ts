@@ -1958,7 +1958,7 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     accessibility:
-      "FieldLabel names the control. FieldDescription and FieldError are read after its name. In a label that holds links, put the whole sentence in one span: see Label.",
+      "FieldLabel names the control. FieldDescription and FieldError are read after its name. Only a Switch in a FieldItem needs help with that: give the FieldDescription an id and pass it to the Switch as aria-describedby. In a label that holds links, put the whole sentence in one span: see Label.",
   },
   {
     slug: "form",

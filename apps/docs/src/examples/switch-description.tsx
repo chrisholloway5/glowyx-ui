@@ -5,9 +5,12 @@ export default function SwitchDescription() {
     <Field className="w-full max-w-sm">
       <FieldItem>
         <FieldLabel>
-          <Switch name="wifi" defaultChecked /> Wi-Fi
+          {/* In a FieldItem, a Switch finds its description only by id. */}
+          <Switch name="wifi" defaultChecked aria-describedby="wifi-description" /> Wi-Fi
         </FieldLabel>
-        <FieldDescription>Joins known networks automatically.</FieldDescription>
+        <FieldDescription id="wifi-description">
+          Joins known networks automatically.
+        </FieldDescription>
       </FieldItem>
     </Field>
   );

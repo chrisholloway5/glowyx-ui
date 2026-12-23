@@ -108,7 +108,11 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
 
 export type FieldItemProps = BaseField.Item.Props;
 
-/** Holds one checkbox, radio or switch with its label, and a description that starts under the label. */
+/**
+ * Holds one checkbox, radio or switch with its label, and a description that starts under the label.
+ * A checkbox and a radio find the description by themselves. A `Switch` doesn't: give the
+ * description an `id` and pass it to the Switch as `aria-describedby`.
+ */
 export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function FieldItem(
   { className, ...props },
   ref,

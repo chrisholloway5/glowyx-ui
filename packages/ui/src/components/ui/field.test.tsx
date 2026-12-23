@@ -15,6 +15,7 @@ import {
   FieldsetLegend,
 } from "./field.js";
 import { Input } from "./input.js";
+import { Switch } from "./switch.js";
 
 describe("Field", () => {
   it("names its control with FieldLabel and describes it with FieldDescription", () => {
@@ -162,6 +163,23 @@ describe("Field", () => {
       </Field>,
     );
     expect(screen.getByText("At eight.").className.match(/(^|\s)ps-\S+/g)).toEqual([" ps-2"]);
+  });
+
+  it("reads a FieldItem's description after a Switch that names it, together with the error", () => {
+    render(
+      <Field invalid>
+        <FieldItem>
+          <FieldLabel>
+            <Switch aria-describedby="wifi-hint" /> Wi-Fi
+          </FieldLabel>
+          <FieldDescription id="wifi-hint">Joins known networks.</FieldDescription>
+        </FieldItem>
+        <FieldError>Turn it on first.</FieldError>
+      </Field>,
+    );
+    expect(screen.getByRole("switch", { name: "Wi-Fi" })).toHaveAccessibleDescription(
+      "Joins known networks. Turn it on first.",
+    );
   });
 
   it("takes a list in a FieldDescription rendered as a div", () => {
