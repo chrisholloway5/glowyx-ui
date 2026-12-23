@@ -1,0 +1,171 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  changelogEntry,
+  explainFailure,
+  releaseProblems,
+  stagedSummary,
+  supportsStaging,
+  TRUSTED_PUBLISHER,
+} from "./release.ts";
+
+const changelog = `# glowyx-ui
+
+## 0.2.0
+
+### Minor Changes
+
+- Add Marquee.
+
+## 0.1.10
+
+- Fix Tabs.
+
+## 0.1.0
+`;
+
+describe("changelogEntry", () => {
+  it("returns the text under a version, up to the next one", () => {
+    expect(changelogEntry(changelog, "0.2.0")).toBe("### Minor Changes\n\n- Add Marquee.");
+  });
+
+  it("does not take one version for another that starts the same", () => {
+    expect(changelogEntry(changelog, "0.1.1")).toBeUndefined();
+  });
+
+  it("does not count a heading with nothing under it", () => {
+    expect(changelogEntry(changelog, "0.1.0")).toBeUndefined();
+  });
+});
+
+describe("releaseProblems", () => {
+  const good = { tag: "v0.2.0", version: "0.2.0", changelog, onMain: true };
+
+  it("finds nothing wrong when the tag, the version, the changelog and main agree", () => {
+    expect(releaseProblems(good)).toEqual([]);
+  });
+
+  it("needs no tag in a rehearsal", () => {
+    expect(releaseProblems({ ...good, tag: undefined })).toEqual([]);
+  });
+
+  it.each(["v0.3.0", "0.2.0", "glowyx-ui@0.2.0"])("refuses the tag %s for 0.2.0", (tag) => {
+    const [problem, ...others] = releaseProblems({ ...good, tag });
+    expect(problem).toContain(`The tag is ${tag}, but packages/ui/package.json says 0.2.0`);
+    expect(others).toEqual([]);
+  });
+
+  it("refuses a version the changelog does not describe", () => {
+    const [problem] = releaseProblems({ ...good, tag: "v0.3.0", version: "0.3.0" });
+    expect(problem).toContain("packages/ui/CHANGELOG.md says nothing about 0.3.0");
+  });
+
+  it("refuses a commit that is not on main", () => {
+    const [problem] = releaseProblems({ ...good, onMain: false });
+    expect(problem).toContain("isn't on main");
+  });
+
+  it("refuses a pre-release, which npm would need a dist-tag for", () => {
+    const version = "0.2.0-beta.1";
+    const problems = releaseProblems({ ...good, tag: `v${version}`, version });
+    expect(problems.join()).toContain("isn't a plain version");
+  });
+});
+
+describe("supportsStaging", () => {
+  it.each([
+    ["10.9.9", false],
+    ["11.14.9", false],
+    ["11.15.0", true],
+    ["11.21.3", true],
+    ["12.0.0", true],
+  ])("npm %s: %s", (version, expected) => {
+    expect(supportsStaging(version)).toBe(expected);
+  });
+});
+
+describe("explainFailure", () => {
+  it.each([
+    "npm error code ENEEDAUTH\nnpm error need auth This command requires you to be logged in",
+    "npm error code E404\nnpm error 404 Not Found - POST https://registry.npmjs.org/-/stage/package/glowyx-ui",
+    "npm error code E401\nnpm error 401 Unauthorized",
+    "npm error code E403\nnpm error 403 Forbidden",
+  ])("names the four fields and the two-day limit for %j", (output) => {
+    const text = explainFailure(output, "0.1.0");
+    for (const [field, value] of Object.entries(TRUSTED_PUBLISHER)) {
+      expect(text).toContain(`| ${field} | \`${value}\` |`);
+    }
+    expect(text).toContain("two days");
+  });
+
+  it("repeats the reason npm gave for refusing the workflow", () => {
+    const text = explainFailure(
+      "npm verbose oidc Failed token exchange request with body message: no match\nnpm error code ENEEDAUTH",
+      "0.1.0",
+    );
+    expect(text).toContain("body message: no match");
+  });
+
+  it.each([
+    "npm error code E403\nnpm error 403 You cannot publish over the previously published versions: 0.1.0.",
+    "npm error You cannot publish over the previously published versions: 0.1.0.",
+    "npm error code E409\nnpm error 409 Conflict",
+  ])("says that npm may have the version already for %j", (output) => {
+    const text = explainFailure(output, "0.1.0");
+    expect(text).toContain("npm already has a glowyx-ui 0.1.0");
+    expect(text).toContain("Staged Packages");
+    expect(text).not.toContain("two days");
+  });
+
+  it("gives npm's own words for anything else", () => {
+    const text = explainFailure(
+      "npm http fetch\nnpm error code ETIMEDOUT\nnpm error slow",
+      "0.1.0",
+    );
+    expect(text).toContain("npm error code ETIMEDOUT\nnpm error slow");
+    expect(text).not.toContain("npm http fetch");
+    expect(text).not.toContain("two days");
+  });
+});
+
+describe("stagedSummary", () => {
+  const packed = {
+    name: "glowyx-ui",
+    version: "0.1.0",
+    filename: "glowyx-ui-0.1.0.tgz",
+    size: 64777,
+    unpackedSize: 285294,
+    shasum: "abc123",
+    integrity: "sha512-xyz",
+    files: [{ path: "a" }, { path: "b" }],
+  };
+
+  it("says what was staged and where to approve it", () => {
+    const text = stagedSummary(packed, "1234-5678");
+    for (const part of ["0.1.0", "| 2 |", "64.8 kB", "285.3 kB", "abc123", "sha512-xyz"]) {
+      expect(text).toContain(part);
+    }
+    expect(text).toContain("Staged Packages");
+    expect(text).toContain("npm stage approve 1234-5678");
+  });
+
+  it("leaves out the command when npm gave no id", () => {
+    expect(stagedSummary(packed)).not.toContain("npm stage approve");
+  });
+});
+
+// The trusted publisher on npmjs.com names these. If one changes here, npm refuses the release.
+describe("release.yml", () => {
+  const root = join(import.meta.dirname, "..", "..");
+  const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+
+  it("is the workflow and the environment that npm trusts", () => {
+    expect(TRUSTED_PUBLISHER["Workflow filename"]).toBe("release.yml");
+    expect(workflow).toContain(`environment: ${TRUSTED_PUBLISHER["Environment name"]}\n`);
+  });
+
+  it("never publishes, so that only the owner can", () => {
+    expect(workflow).not.toMatch(/npm publish|changeset publish/);
+  });
+});
