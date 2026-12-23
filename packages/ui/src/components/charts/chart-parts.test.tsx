@@ -67,6 +67,8 @@ function Commits({ onCommit }: { onCommit: () => void }) {
 const slider = () => screen.getByRole("slider");
 const tooltip = () => document.querySelector("[data-slot=line-chart-tooltip]");
 const plot = () => document.querySelector("[data-slot=line-chart-plot]") as HTMLElement;
+const part = (name: string) =>
+  document.querySelector<HTMLElement>(`[data-slot=line-chart-${name}]`);
 /** jsdom lays nothing out, so the plot is given a box 400px wide for a pointer to be over. */
 const layOut = () =>
   vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
@@ -322,6 +324,35 @@ describe("CartesianChart", () => {
     expect(tooltip()).toHaveTextContent("Tue");
   });
 
+  it("hides the tooltip on blur, unless the mouse is still over the plot", () => {
+    render(<Harness />);
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Fri");
+    act(() => slider().blur());
+    expect(tooltip()).toBeNull();
+
+    act(() => slider().focus());
+    hover(210);
+    act(() => slider().blur());
+    expect(tooltip()).toHaveTextContent("Wed");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toBeNull();
+  });
+
+  it("puts the tooltip on the roomier side of its point", () => {
+    render(<Harness />);
+    // Five points span the plot, so the first two are in its left half and the last two in its right.
+    for (const [row, side] of [
+      ["0", "right"],
+      ["1", "right"],
+      ["3", "left"],
+      ["4", "left"],
+    ] as const) {
+      fireEvent.change(slider(), { target: { value: row } });
+      expect(tooltip(), `row ${row}`).toHaveAttribute("data-side", side);
+    }
+  });
+
   it("keeps a touch's tooltip after the finger lifts, until a press elsewhere", () => {
     render(<Harness />);
     vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
@@ -392,6 +423,24 @@ describe("CartesianChart", () => {
     expect(tooltip()).toBeNull();
   });
 
+  it("draws no legend with legend={false}", () => {
+    const { rerender } = render(<Harness />);
+    expect(part("legend")).toHaveTextContent("This week");
+    rerender(<Harness legend={false} />);
+    expect(part("legend")).toBeNull();
+  });
+
+  it("leaves a gutter as wide as its longest tick", () => {
+    // The ticks run $-20, $0, $20 and $40: the longest is the first, at four characters, and one is added.
+    const values = [
+      [-20, 40],
+      [10, 20],
+    ];
+    render(<Harness rows={["Mon", "Tue"]} values={values} />);
+    for (const name of ["plot", "x-axis"])
+      expect(part(name)?.style.getPropertyValue("--chart-gutter")).toBe("calc(5ch + 0.5rem)");
+  });
+
   it("keeps the server's labels without ResizeObserver", () => {
     vi.stubGlobal("ResizeObserver", undefined);
     render(<Harness {...thirty} />);
@@ -438,6 +487,17 @@ describe("CartesianChart", () => {
       axisWidth.current = 200;
       fire();
       expect(shownLabels()).toEqual(day(3, 7, 11));
+    });
+
+    it("gives its labels the slot their stride leaves", () => {
+      const { fire } = observe();
+      render(<Harness {...eleven} />);
+      const slot = () => Number(part("x-axis")?.style.getPropertyValue("--chart-label-slot"));
+      // Every second one of eleven points is labelled, so labels sit a fifth of the axis apart.
+      expect(slot()).toBeCloseTo(0.2 / 1.2, 6);
+      fire();
+      // Measured, they all fit, a tenth apart.
+      expect(slot()).toBeCloseTo(0.1 / 1.1, 6);
     });
 
     it("measures again when the rows change", () => {
