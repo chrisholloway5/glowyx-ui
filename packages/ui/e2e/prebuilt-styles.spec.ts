@@ -291,6 +291,28 @@ for (const [condition, host] of [
       expect(outline.backgroundColor).toBe(transparent);
     });
 
+    test("avatars in a group overlap, each ringed in the page's background, and a failed image shows its initials", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const avatars = page.getByTestId("avatar-group").locator("[data-slot=avatar]");
+      await expect(avatars).toHaveCount(3);
+      const first = avatars.nth(0);
+      const second = avatars.nth(1);
+      await expect(first.locator("img")).toBeVisible();
+      await expect(second.getByText("BK")).toBeVisible();
+      await expect(second.locator("img")).toHaveCount(0);
+      const boxes = await avatars.evaluateAll((els) =>
+        els.map((el) => {
+          const box = el.getBoundingClientRect();
+          return { left: box.left, right: box.right, shadow: getComputedStyle(el).boxShadow };
+        }),
+      );
+      expect(boxes[1].left).toBeLessThan(boxes[0].right);
+      expect(boxes[2].left).toBeLessThan(boxes[1].right);
+      for (const box of boxes) expect(box.shadow).not.toBe("none");
+    });
+
     test("a kbd draws its border and muted fill in a monospace font", async ({ page }) => {
       await open(page, host);
       const key = await style(page, "kbd");

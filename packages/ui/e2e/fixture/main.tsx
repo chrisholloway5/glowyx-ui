@@ -16,6 +16,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertTitle,
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
   Badge,
   Breadcrumbs,
   BreadcrumbsItem,
@@ -504,6 +508,23 @@ function App() {
       <Badge variant="outline" data-testid="badge-outline">
         Archived
       </Badge>
+      {/* An inline image and a broken data URI: the fixture makes no network request. */}
+      <AvatarGroup data-testid="avatar-group">
+        <Avatar>
+          <AvatarImage
+            src={`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#4338ca"/></svg>')}`}
+            alt="Image"
+          />
+          <AvatarFallback>IM</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarImage src="data:image/png;base64,broken" alt="Broken" />
+          <AvatarFallback>BK</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>FB</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>
       <Kbd data-testid="kbd">Ctrl</Kbd>
       <div style={{ width: 300 }}>
         <Separator data-testid="separator" />
