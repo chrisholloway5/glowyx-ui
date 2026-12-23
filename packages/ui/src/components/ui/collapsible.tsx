@@ -2,6 +2,7 @@
 
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { forwardRef } from "react";
+import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -41,8 +42,14 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
 
 export type CollapsibleContentProps = BaseCollapsible.Panel.Props;
 
+/**
+ * What the section shows while it is open. Its children sit in one element of ours, so classes that
+ * lay them out, such as `flex` and `gap-2`, go on an element of your own inside it. Kept in the page
+ * while closed, it opens when its form is sent and the form's first invalid field is in here.
+ */
 export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentProps>(
-  function CollapsibleContent({ className, ...props }, ref) {
+  function CollapsibleContent({ className, children, ...props }, ref) {
+    const body = useRevealInvalid<HTMLDivElement>();
     return (
       <BaseCollapsible.Panel
         ref={ref}
@@ -56,7 +63,11 @@ export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentP
           className,
         )}
         {...props}
-      />
+      >
+        <div ref={body} data-slot="collapsible-body">
+          {children}
+        </div>
+      </BaseCollapsible.Panel>
     );
   },
 );

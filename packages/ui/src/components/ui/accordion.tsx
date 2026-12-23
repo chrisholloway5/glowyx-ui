@@ -3,6 +3,7 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { ChevronDownIcon } from "lucide-react";
 import { forwardRef, type HTMLAttributes } from "react";
+import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -92,8 +93,13 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
 
 export type AccordionContentProps = BaseAccordion.Panel.Props;
 
+/**
+ * What a section shows while it is open. When its form is sent and the form's first invalid field is
+ * in here, the section opens and that field takes the focus.
+ */
 export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
   function AccordionContent({ className, children, ...props }, ref) {
+    const body = useRevealInvalid<HTMLDivElement>();
     return (
       <BaseAccordion.Panel
         ref={ref}
@@ -108,7 +114,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         )}
         {...props}
       >
-        <div data-slot="accordion-body" className="wrap-break-word pb-4">
+        <div ref={body} data-slot="accordion-body" className="wrap-break-word pb-4">
           {children}
         </div>
       </BaseAccordion.Panel>

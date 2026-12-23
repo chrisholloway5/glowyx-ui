@@ -56,7 +56,7 @@ describe("Collapsible", () => {
 
   it("keeps its content in the page with keepMounted", () => {
     render(<Example keepMounted />);
-    const content = screen.getByText(items, { selector: "[data-slot=collapsible-content]" });
+    const content = screen.getByText(items).closest("[data-slot=collapsible-content]");
     expect(content).toHaveAttribute("hidden");
     expect(content).not.toBeVisible();
   });
@@ -71,7 +71,7 @@ describe("Collapsible", () => {
 
   it("sets its content in the accordion panel's text size and wraps long words", () => {
     render(<Example defaultOpen />);
-    const content = screen.getByText(items, { selector: "[data-slot=collapsible-content]" });
+    const content = screen.getByText(items).closest("[data-slot=collapsible-content]");
     expect(content).toHaveClass("text-sm");
     expect(content).toHaveClass("wrap-break-word");
   });
@@ -103,7 +103,7 @@ describe("Collapsible", () => {
     const { container } = render(<Example defaultOpen />);
     expect(
       [...container.querySelectorAll("[data-slot]")].map((el) => el.getAttribute("data-slot")),
-    ).toEqual(["collapsible", "collapsible-trigger", "collapsible-content"]);
+    ).toEqual(["collapsible", "collapsible-trigger", "collapsible-content", "collapsible-body"]);
   });
 
   it("server-renders without touching window", () => {

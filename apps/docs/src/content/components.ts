@@ -631,13 +631,14 @@ const collapsibleContentProps = {
   keepMounted: {
     type: "boolean",
     default: "false",
-    description: "Keeps the content in the page, hidden, while it is closed.",
+    description:
+      "Keeps the content in the page, hidden, while it is closed. Form fields in it are then still sent with their form.",
   },
   hiddenUntilFound: {
     type: "boolean",
     default: "false",
     description:
-      "Keeps closed content in the page, hidden until found, so find in page reaches its text. Leave it off when the content holds form fields, which a hidden field would still submit.",
+      "Keeps closed content in the page, hidden until found, so find in page reaches its text. Form fields in it are then still sent with their form.",
   },
 } satisfies Partial<PropDocs<CollapsibleContentProps>>;
 
@@ -3177,7 +3178,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Tab", action: "Moves to the next trigger, or into an open section." },
     ],
     accessibility:
-      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out.",
+      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out. Form fields in a closed section are still part of the form: when it is sent and its first invalid field is in there, the section opens and the field takes the focus.",
     motion:
       "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
   },
@@ -3201,7 +3202,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [{ keys: "Enter or Space", action: "Opens or closes the content." }],
     accessibility:
-      "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens.",
+      "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens. Closed content leaves the page, and its form fields leave the form with it. With keepMounted or hiddenUntilFound they stay in the form: when it is sent and its first invalid field is in there, the content opens and the field takes the focus.",
     motion:
       "The content opens and closes over 150 ms; with reduced motion it appears and goes at once.",
   },

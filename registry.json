@@ -640,6 +640,18 @@
       ]
     },
     {
+      "name": "use-reveal-invalid",
+      "type": "registry:hook",
+      "title": "useRevealInvalid",
+      "description": "Opens a closed panel when its form is sent with an invalid field inside.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-reveal-invalid.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "merge-class-name",
       "type": "registry:lib",
       "title": "Merge className",
