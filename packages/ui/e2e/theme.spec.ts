@@ -14,6 +14,23 @@ test("the browser's own parts follow the dark class", async ({ page }) => {
   expect(await scheme()).toBe("dark");
 });
 
+test.describe("an app with a color-scheme of its own", () => {
+  test.use({ colorScheme: "dark" });
+  for (const [name, host] of [
+    ["on html", "html { color-scheme: light dark }"],
+    ["with Tailwind's class", "@layer utilities { :root { color-scheme: light dark } }"],
+  ] as const) {
+    test(`keeps it ${name}`, async ({ page }) => {
+      const scheme = () =>
+        page.locator("html").evaluate((html) => getComputedStyle(html).colorScheme);
+      await open(page, { host });
+      expect(await scheme()).toBe("light dark");
+      await open(page, { host, dark: true });
+      expect(await scheme()).toBe("dark");
+    });
+  }
+});
+
 /** Opens the dialog and the popover in turn, and reads the backdrop's colour and the popup's shadow. */
 async function overlayLooks(page: Page) {
   await page.getByRole("button", { name: "Filters" }).click();

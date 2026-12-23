@@ -23,6 +23,9 @@ export interface ManifestItem {
   files: { path: string; type: string }[];
 }
 
+/** A rule's declarations, or the rules inside an at-rule. */
+type CssRule = { [name: string]: string | CssRule };
+
 export interface RegistryItem {
   $schema: "https://ui.shadcn.com/schema/registry-item.json";
   name: string;
@@ -34,7 +37,7 @@ export interface RegistryItem {
   files: { path: string; type: string; target?: string; content: string }[];
   cssVars?: { theme?: TokenMap; light: TokenMap; dark: TokenMap };
   /** Rules the CLI merges into the project's stylesheet, by selector. */
-  css?: Record<string, Record<string, string>>;
+  css?: Record<string, CssRule>;
 }
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
@@ -482,9 +485,10 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
       light: withSidebar(ctx.tokens.light),
       dark: withSidebar(ctx.tokens.dark),
     };
-    // Not a variable, so it can't go in cssVars.
+    // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
+    // doesn't write it over a color-scheme in the project's own :root.
     built.css = {
-      ":root": { "color-scheme": "light" },
+      "@layer theme": { ":root": { "color-scheme": "light" } },
       ".dark": { "color-scheme": "dark" },
     };
   } else if (usedVars) {

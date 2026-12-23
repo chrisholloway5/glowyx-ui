@@ -239,8 +239,10 @@ describe("theme tokens", () => {
   });
 
   // Without it the browser draws white scrollbars, black date icons and pale autofill in dark mode.
+  // The light line is in a layer, so that an app's own color-scheme wins over it.
   it("tells the browser which mode its own parts are in", () => {
-    expect(css).toMatch(/:root\s*\{\s*color-scheme: light;/);
+    expect(css.match(/color-scheme: light;/g)).toHaveLength(1);
+    expect(css).toMatch(/@layer theme \{\s*:host,\s+:root \{\s*color-scheme: light;/);
     expect(css).toMatch(/\.dark\s*\{\s*color-scheme: dark;/);
   });
 

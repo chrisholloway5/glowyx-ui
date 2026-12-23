@@ -699,7 +699,8 @@ export const title = cn("text-lg");
     );
   });
 
-  // cssVars holds only variables. The CLI merges `css` into the project's own two blocks.
+  // cssVars holds only variables. The CLI merges `css` into the project's stylesheet, where the
+  // layer leaves a color-scheme of the project's own in force.
   it("sets color-scheme with the theme, and with no other item", () => {
     const build = (type: string) =>
       buildItem(
@@ -713,7 +714,7 @@ export const title = cn("text-lg");
         },
       );
     expect(build("registry:theme").css).toEqual({
-      ":root": { "color-scheme": "light" },
+      "@layer theme": { ":root": { "color-scheme": "light" } },
       ".dark": { "color-scheme": "dark" },
     });
     expect(build("registry:ui").css).toBeUndefined();

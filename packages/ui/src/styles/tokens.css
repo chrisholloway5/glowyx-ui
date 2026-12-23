@@ -11,7 +11,6 @@
 
 :host,
 :root {
-  color-scheme: light;
   --background: oklch(0.99 0.003 260);
   --foreground: oklch(0.18 0.02 265);
   --card: oklch(1 0 0);
@@ -48,6 +47,17 @@
   --overlay: color-mix(in oklab, var(--foreground) 22%, transparent);
   --popup-shadow: 0 12px 32px color-mix(in oklch, var(--foreground) 20%, transparent);
   --radius: 1rem;
+}
+
+/*
+ * In a layer, so that a color-scheme the app sets itself wins, with a rule or a Tailwind class. A
+ * <meta name="color-scheme"> loses to any rule: that app says it in its CSS as well.
+ */
+@layer theme {
+  :host,
+  :root {
+    color-scheme: light;
+  }
 }
 
 :host(.dark),
