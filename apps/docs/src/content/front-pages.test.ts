@@ -25,14 +25,20 @@ const registry = (JSON.parse(read("registry.json")) as { items: { name: string; 
   .items;
 
 // What the front pages name already and the rest of 0.1.0 brings. Delete this list, and the two
-// places that read it, once everything on it is here.
-const landing = [
+// places that read it, once everything on it is here. The release pull request sets the version,
+// and from then on nothing may be missing: finish what is, or take it off the pages.
+const { version } = JSON.parse(read("packages/ui/package.json")) as { version: string };
+const onTheWay = [
   { title: "Form", slug: "form", category: "forms" },
   { title: "Bar Chart", slug: "bar-chart", category: "charts" },
   { title: "Donut Chart", slug: "donut-chart", category: "charts" },
   { title: "Sparkline", slug: "sparkline", category: "charts" },
   { title: "Analytics dashboard", slug: "analytics-dashboard", category: "blocks" },
-].filter(({ slug }) => !registry.some(({ name }) => name === slug));
+];
+const landing =
+  version === "0.0.0"
+    ? onTheWay.filter(({ slug }) => !registry.some(({ name }) => name === slug))
+    : [];
 
 const components: { title: string; slug: string; category: string }[] = [
   ...componentDocs,
@@ -42,6 +48,16 @@ const items = new Set([...registry.map(({ name }) => name), ...landing.map(({ sl
 const effects = components.filter(({ category }) => category.endsWith("-effects"));
 const charts = components.filter(({ category }) => category === "charts");
 const core = components.length - effects.length - charts.length;
+
+/** The groups that both READMEs list the components in. */
+const groups: [string, { title: string; slug: string }[]][] = [
+  ["Forms and inputs", components.filter(({ category }) => category === "forms")],
+  ["Data display", components.filter(({ category }) => category === "data-display")],
+  ["Overlays and feedback", components.filter(({ category }) => category === "overlays")],
+  ["Navigation and layout", components.filter(({ category }) => category === "navigation")],
+  ["Charts", charts],
+  ["Effects", effects],
+];
 
 /** The names in the catalogue's planned tables: the first cell of each row. */
 const planned = (read("wiki/Component-Catalogue.md").split(/^## Planned/m)[1] ?? "")
@@ -57,6 +73,9 @@ function componentLinks(text: string): string[] {
   const links = text.match(/\[[^\]]+\]\([^)]*\/docs\/components\/[^)]*\)/g) ?? [];
   return [...new Set(links)].sort();
 }
+
+/** The names in "One, Two and Three." */
+const names = (list = "") => list.replace(/\.$/, "").split(/, | and /);
 
 /** Where a page's Markdown links and its src and href attributes point. */
 const targets = (text: string) =>
@@ -98,11 +117,10 @@ describe("the front pages", () => {
     },
   );
 
-  it("README.md counts the components of each group", () => {
-    const groups = [...read("README.md").matchAll(/^\| [^|]*\((\d+)\) \|(.*)\|$/gm)];
-    expect(groups.length).toBeGreaterThan(0);
-    for (const [row, count, list] of groups)
-      expect(componentLinks(list ?? "").length, row).toBe(Number(count));
+  it.each(groups)("README.md links and counts the components under %s", (name, own) => {
+    const row = read("README.md").match(`\\| ${name}(?: |&nbsp;)\\((\\d+)\\) \\|(.*)\\|`);
+    expect(componentLinks(row?.[2] ?? "")).toEqual(own.map(pageLink).sort());
+    expect(Number(row?.[1])).toBe(own.length);
   });
 
   it("the catalogue plans only effects that have no docs page yet", () => {
@@ -111,7 +129,29 @@ describe("the front pages", () => {
     expect(planned.filter((name) => released.includes(name))).toEqual([]);
   });
 
-  it.each(["README.md", "packages/ui/README.md", "wiki/Home.md", "wiki/Roadmap.md"])(
+  // The roadmap says what each release held, which stays true when the library grows. So its numbers
+  // are checked against its own lists, not against today's components.
+  it("the roadmap's numbers fit what it lists", () => {
+    const [, first = "", second = ""] = read("wiki/Roadmap.md").split(/^## (?=0\.)/m);
+    const parts = [...first.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
+    const total = parts.reduce((sum, [, count]) => sum + Number(count), 0);
+    expect(total).toBe(Number(first.match(/(\d+) components\b/)?.[1]));
+    const released = components.map(({ title }) => title);
+    for (const kind of ["charts", "animated effects"]) {
+      const [, count, , list] = parts.find((part) => part[2] === kind) ?? [];
+      expect(names(list).length, kind).toBe(Number(count));
+      expect(names(list).filter((name) => !released.includes(name))).toEqual([]);
+    }
+
+    const next = second.split(/^## /m)[0] ?? "";
+    const effectNames = [...next.matchAll(/^- \*\*[\w ]+:\*\* (.+)$/gm)].flatMap(([, list]) =>
+      names(list),
+    );
+    expect(effectNames.length).toBe(Number(next.match(/(\d+) more effects/)?.[1]));
+    expect(planned.filter((name) => !effectNames.includes(name))).toEqual([]);
+  });
+
+  it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(
     "%s says how many components there are",
     (page) => {
       const totals = [...read(page).matchAll(/(\d+) components\b/g)].map(([, count]) => count);
@@ -119,18 +159,22 @@ describe("the front pages", () => {
     },
   );
 
-  it.each(pages)("%s states no other count", (page) => {
-    const text = read(page);
-    const facts: [RegExp, number][] = [
-      [/(\d+) (?:React )?components\b/g, components.length],
-      [/(\d+) core components\b/g, core],
-      [/(\d+) charts\b/g, charts.length],
-      [/(\d+) (?:animated )?effects\b/g, effects.length],
-      [/(\d+) more (?:animated )?effects\b/g, planned.length],
-    ];
-    for (const [claim, count] of facts)
-      for (const [words, number] of text.matchAll(claim)) expect(Number(number), words).toBe(count);
-  });
+  it.each(pages.filter((page) => page !== "wiki/Roadmap.md"))(
+    "%s states no other count",
+    (page) => {
+      const text = read(page);
+      const facts: [RegExp, number][] = [
+        [/(\d+) (?:React )?components\b/g, components.length],
+        [/(\d+) core components\b/g, core],
+        [/(\d+) charts\b/g, charts.length],
+        [/(\d+) (?:animated )?effects\b/g, effects.length],
+        [/(\d+) more (?:animated )?effects\b/g, planned.length],
+      ];
+      for (const [claim, count] of facts)
+        for (const [words, number] of text.matchAll(claim))
+          expect(Number(number), words).toBe(count);
+    },
+  );
 
   it.each(pages)("%s links to files and sections that exist", (page) => {
     const broken = targets(read(page)).filter((target) => {
