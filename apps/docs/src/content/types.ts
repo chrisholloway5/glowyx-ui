@@ -50,6 +50,8 @@ export interface ComponentDoc {
   usageImports?: { from: string; names: string[] }[];
   /** The JSX of the usage snippet, after the import line. */
   usage: string;
+  /** Set when a server component can't render the usage snippet: it then starts with "use client". */
+  clientUsage?: true;
   /** Keys of examples/index.ts. The first is the page's main preview. */
   examples: string[];
   props: PropsTable[];

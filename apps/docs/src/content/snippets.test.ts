@@ -20,6 +20,15 @@ describe("importStatement", () => {
   });
 });
 
+/** Whether a server component can't render this code: it hands a component a function, or calls a hook. */
+function needsClient(code: string): boolean {
+  const inline = /\{\s*(?:async\s+)?(?:\w+|\([^)]*\))\s*=>/.test(code);
+  const named = [...code.matchAll(/=\{(\w+)\}/g)].some(([, name]) =>
+    new RegExp(`function ${name}\\(|const ${name} = (?:async )?(?:\\w+|\\([^)]*\\)) =>`).test(code),
+  );
+  return inline || named || /\buse[A-Z]\w*\(/.test(code);
+}
+
 describe("usageSnippet", () => {
   const tooltip = componentDocs.find((doc) => doc.slug === "tooltip");
   const button = componentDocs.find((doc) => doc.slug === "button");
@@ -39,6 +48,17 @@ describe("usageSnippet", () => {
     expect(button.usageImports).toBeUndefined();
     expect(usageSnippet(button)).toBe(
       `${importStatement(button.imports, "glowyx-ui")}\n\n${button.usage}`,
+    );
+  });
+
+  it('starts with "use client" on exactly the pages whose code a server component can\'t render', () => {
+    for (const doc of componentDocs) {
+      expect(usageSnippet(doc).startsWith('"use client";\n\nimport {'), doc.slug).toBe(
+        needsClient(doc.usage),
+      );
+    }
+    expect(componentDocs.filter((doc) => doc.clientUsage).map((doc) => doc.slug)).toEqual(
+      expect.arrayContaining(["combobox", "toast"]),
     );
   });
 });

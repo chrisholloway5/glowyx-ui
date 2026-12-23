@@ -2233,9 +2233,17 @@ export const componentDocs: ComponentDoc[] = [
       "Field",
       "FieldLabel",
     ],
+    clientUsage: true,
     usage:
       'const fruits = ["Apple", "Apricot", "Banana"];\n\nexport function FruitCombobox() {\n  return (\n    <Field>\n      <FieldLabel>Fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInput placeholder="e.g. Apple" />\n        <ComboboxContent>\n          <ComboboxEmpty>No fruit found.</ComboboxEmpty>\n          <ComboboxList>\n            {(fruit: string) => (\n              <ComboboxItem key={fruit} value={fruit}>\n                {fruit}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </Field>\n  );\n}',
     examples: ["combobox-basic", "combobox-field"],
+    notes: [
+      {
+        id: "client-component",
+        title: "Client component",
+        text: 'ComboboxList takes a function, so the file that renders a Combobox must be a client component: in Next.js, start it with "use client".',
+      },
+    ],
     props: [
       {
         component: "Combobox",
@@ -2590,6 +2598,7 @@ export const componentDocs: ComponentDoc[] = [
     category: "overlays",
     registryName: "toast",
     imports: ["Button", "Toaster", "toast"],
+    clientUsage: true,
     usage:
       '// Render <Toaster /> once, in your root layout, after {children}.\n// toast() also has info, warning, error, promise and dismiss.\nexport function SaveButton() {\n  return (\n    <Button onClick={() => toast.success("Changes saved")}>\n      Save changes\n    </Button>\n  );\n}',
     examples: ["toast-basic", "toast-status", "toast-action", "toast-promise"],
