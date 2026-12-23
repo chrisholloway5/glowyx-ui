@@ -194,6 +194,12 @@ const insideDialog: InsideDialogRow[] = [
     popup: (page) => page.locator("[data-slot=combobox-content]"),
     trigger: (page) => page.getByTestId("dialog-combobox"),
   },
+  {
+    name: "alert dialog",
+    open: (page) => page.getByTestId("dialog-alert-dialog").click(),
+    popup: (page) => page.locator("[data-slot=alert-dialog-content]"),
+    trigger: (page) => page.getByTestId("dialog-alert-dialog"),
+  },
 ];
 
 /** Presses ArrowDown on the focused trigger, scrolled to the top of the screen, to open its popup. */
