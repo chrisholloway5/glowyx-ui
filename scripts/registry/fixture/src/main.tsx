@@ -27,6 +27,15 @@ import {
   ComboboxList,
 } from "@/ui/combobox";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/ui/drawer";
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
@@ -144,6 +153,16 @@ function App() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
+          <Drawer side="left">
+            <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+            <DrawerContent>
+              <DrawerTitle>Filters</DrawerTitle>
+              <DrawerDescription>Narrow the list.</DrawerDescription>
+              <DrawerFooter>
+                <DrawerClose render={<Button />}>Apply</DrawerClose>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>

@@ -91,6 +91,9 @@ try {
   expectFile(app, "src/ui/alert-dialog.tsx", (text) =>
     text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
   );
+  expectFile(app, "src/ui/drawer.tsx", (text) =>
+    text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
+  );
   expectFile(app, "src/ui/field.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );

@@ -80,6 +80,24 @@ export {
   DialogTrigger,
 } from "./components/ui/dialog.js";
 export {
+  Drawer,
+  DrawerClose,
+  type DrawerCloseProps,
+  DrawerContent,
+  type DrawerContentProps,
+  DrawerDescription,
+  type DrawerDescriptionProps,
+  DrawerFooter,
+  DrawerHeader,
+  type DrawerPartProps,
+  type DrawerProps,
+  type DrawerSide,
+  DrawerTitle,
+  type DrawerTitleProps,
+  DrawerTrigger,
+  type DrawerTriggerProps,
+} from "./components/ui/drawer.js";
+export {
   Field,
   FieldDescription,
   type FieldDescriptionProps,

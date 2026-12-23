@@ -231,6 +231,18 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",
