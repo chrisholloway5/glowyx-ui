@@ -110,3 +110,85 @@ test.describe("in normal colours", () => {
     }
   });
 });
+
+test.describe("in forced colours", () => {
+  test.use({
+    forcedColors: "active",
+    viewport: { width: 800, height: 900 },
+    contextOptions: { reducedMotion: "reduce" },
+  });
+
+  test("a pressed toggle is highlighted, in a group and out of it", async ({ page }) => {
+    await open(page);
+    const highlight = await colour(page, "Highlight");
+    for (const name of ["On", "Center"]) {
+      const toggle = button(page, name);
+      const on = await look(toggle);
+      expect(on.fill, name).toBe(highlight);
+      expect(on.text, name).toBe(await colour(page, "HighlightText"));
+      expect(on.sides, name).toEqual([highlight, highlight, highlight, highlight]);
+      expect(on.shadow, name).toBe("none");
+      await toggle.hover();
+      expect((await look(toggle)).fill, `${name}, hovered`).toBe(highlight);
+      await page.mouse.down();
+      expect((await look(toggle)).fill, `${name}, held down`).toBe(highlight);
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+    for (const name of ["Off", "Left"]) {
+      const off = await look(button(page, name));
+      expect(off.fill, name).not.toBe(highlight);
+      expect(off.sides, name).not.toContain(highlight);
+    }
+  });
+
+  test("focus shows on a pressed toggle by an outline", async ({ page }) => {
+    await open(page);
+    const toggle = button(page, "On");
+    await expect(toggle).toHaveCSS("outline-style", "none");
+    await button(page, "Off").focus();
+    await page.keyboard.press("Tab");
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveCSS("outline-style", "solid");
+    await expect(toggle).toHaveCSS("outline-color", await colour(page, "CanvasText"));
+  });
+
+  test("a disabled toggle is grey, and still says whether it is pressed", async ({ page }) => {
+    await open(page);
+    const grey = await colour(page, "GrayText");
+    for (const name of ["Off, disabled", "Justify"]) {
+      const off = await look(button(page, name));
+      expect(off, name).toMatchObject({
+        text: grey,
+        sides: [grey, grey, grey, grey],
+        opacity: "1",
+      });
+      expect(off.fill, name).not.toBe(grey);
+    }
+    const toggle = button(page, "On, disabled");
+    await toggle.hover({ force: true });
+    expect(await look(toggle)).toMatchObject({
+      fill: grey,
+      text: await colour(page, "Canvas"),
+      sides: [grey, grey, grey, grey],
+      opacity: "1",
+    });
+  });
+
+  test("a group draws one line round each toggle and none of its own", async ({ page }) => {
+    await open(page);
+    const align = group(page, "Align");
+    await expect(align).toHaveCSS("border-top-width", "0px");
+    await expect(align).toHaveCSS("outline-style", "none");
+    const toggles = await align.getByRole("button").evaluateAll((els) =>
+      els.map((el) => {
+        const { x, right } = el.getBoundingClientRect();
+        return { x, right, line: getComputedStyle(el).borderTopWidth };
+      }),
+    );
+    for (const [i, toggle] of toggles.entries()) {
+      expect(toggle.line).toBe("1px");
+      if (i > 0) expect(toggle.x - (toggles[i - 1]?.right ?? 0)).toBeCloseTo(4, 1);
+    }
+  });
+});

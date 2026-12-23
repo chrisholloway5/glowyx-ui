@@ -19,6 +19,12 @@ export const toggleVariants = cva(
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground data-pressed:hover:bg-primary/15",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    // Forced colours take a fill away, so a pressed toggle keeps its own, in system colours. The
+    // fills are important because the hover and active ones above are more specific.
+    "forced-colors:data-pressed:border-[Highlight] forced-colors:data-pressed:bg-[Highlight]! forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
+    "forced-colors:data-pressed:outline-[CanvasText] forced-colors:data-pressed:[box-shadow:none]",
+    "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+    "forced-colors:data-disabled:data-pressed:border-[GrayText] forced-colors:data-disabled:data-pressed:bg-[GrayText]! forced-colors:data-disabled:data-pressed:text-[Canvas]",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
