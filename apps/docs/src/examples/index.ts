@@ -40,6 +40,8 @@ import ToggleBasic from "./toggle-basic";
 import ToggleGroupBasic from "./toggle-group-basic";
 import ToggleGroupMultiple from "./toggle-group-multiple";
 import ToggleOutline from "./toggle-outline";
+import TooltipBasic from "./tooltip-basic";
+import TooltipToolbar from "./tooltip-toolbar";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
@@ -84,4 +86,6 @@ export const examples: Record<string, ComponentType> = {
   "toggle-group-basic": ToggleGroupBasic,
   "toggle-group-multiple": ToggleGroupMultiple,
   "toggle-outline": ToggleOutline,
+  "tooltip-basic": TooltipBasic,
+  "tooltip-toolbar": TooltipToolbar,
 };

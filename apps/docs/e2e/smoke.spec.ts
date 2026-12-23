@@ -145,6 +145,17 @@ test("the Popover example opens and Escape returns focus to its trigger", async 
   await expect(trigger).toBeFocused();
 });
 
+test("the Tooltip example shows its tip on keyboard focus", async ({ page }) => {
+  await page.goto("/docs/components/tooltip/");
+  const trigger = page.getByRole("button", { name: "Add item" }).first();
+  await trigger.focus();
+  const tip = page.locator("[data-slot=tooltip-content]", { hasText: "Add item" });
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
