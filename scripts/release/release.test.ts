@@ -122,10 +122,24 @@ describe("explainFailure", () => {
     "npm error code E403\nnpm error 403 You cannot publish over the previously published versions: 0.1.0.",
     "npm error You cannot publish over the previously published versions: 0.1.0.",
     "npm error code E409\nnpm error 409 Conflict",
+    "npm error code E403\nnpm error 403 403 Forbidden - POST https://registry.npmjs.org/-/stage/package/glowyx-ui - Version 0.1.0 has already been staged.",
   ])("says that npm may have the version already for %j", (output) => {
     const text = explainFailure(output, "0.1.0");
     expect(text).toContain("npm already has a glowyx-ui 0.1.0");
     expect(text).toContain("Staged Packages");
+    expect(text).not.toContain("two days");
+  });
+
+  it.each([
+    "npm error code E403\nnpm error 403 403 Forbidden",
+    "npm error code E401\nnpm error 401 Unauthorized",
+    "npm error code E404\nnpm error 404 Not Found",
+  ])("does not blame the trusted publisher once npm accepted it, for %j", (output) => {
+    const token = "npm verbose oidc Successfully retrieved and set token";
+    const text = explainFailure(`${token}\n${output}`, "0.1.0");
+    expect(text).toContain("npm accepted this workflow but refused the file");
+    expect(text).toContain("Staged Packages");
+    expect(text).toContain(output);
     expect(text).not.toContain("two days");
   });
 

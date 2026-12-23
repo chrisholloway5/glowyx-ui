@@ -85,7 +85,11 @@ export function explainFailure(output: string, version: string): string {
     .join("\n");
   const quote = `npm's own words:\n\n\`\`\`text\n${npmSaid || output.trim()}\n\`\`\``;
 
-  if (/cannot publish over|already (exists|staged)|E409|EPUBLISHCONFLICT/i.test(npmSaid)) {
+  if (
+    /cannot publish over|already (been )?(exists|staged|published)|E409|EPUBLISHCONFLICT/i.test(
+      npmSaid,
+    )
+  ) {
     return `## npm already has a glowyx-ui ${version}
 
 It is either public or waiting for approval. A second one can't be staged beside it.
@@ -98,6 +102,20 @@ ${quote}
   }
 
   if (/code (ENEEDAUTH|E401|E403|E404)\b/.test(npmSaid)) {
+    // npm prints this once it has accepted the trusted publisher, so that isn't what is wrong.
+    if (npmSaid.includes("oidc Successfully retrieved and set token")) {
+      return `## npm accepted this workflow but refused the file
+
+The usual reason is that glowyx-ui ${version} is waiting for approval already. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
+
+- If it is there, approve it. To replace it, reject it and run this job again.
+- If it isn't, npm may still be scanning a version you approved. Look again in 15 minutes.
+
+The trusted publisher is fine: leave it as it is.
+
+${quote}
+`;
+    }
     const fields = Object.entries(TRUSTED_PUBLISHER).map(([name, value]) => [name, `\`${value}\``]);
     return `## npm did not accept this workflow
 
