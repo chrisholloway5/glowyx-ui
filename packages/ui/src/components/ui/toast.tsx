@@ -25,15 +25,15 @@ export type ToastPosition =
 type SwipeDirections = NonNullable<BaseToast.Root.Props["swipeDirection"]>;
 
 // Tailwind only writes the classes it finds spelled out, so every position is a literal. The negative
-// margin and the padding cancel out: they widen the box to the edge of the screen, no further, so that
-// its scrollbar stays on screen.
+// margin and the padding cancel out: they widen the box, to the edges of a narrow screen and no further,
+// so that its scrollbar stays on screen.
 const positionClasses: Record<ToastPosition, string> = {
-  "top-left": "left-4 -ml-4 flex-col pl-4 pr-8 sm:left-6 sm:-ml-6 sm:pl-6",
-  "top-center": "left-1/2 flex-col -translate-x-1/2 px-8",
-  "top-right": "right-4 -mr-4 flex-col pr-4 pl-8 sm:right-6 sm:-mr-6 sm:pr-6",
-  "bottom-left": "left-4 -ml-4 flex-col-reverse pl-4 pr-8 sm:left-6 sm:-ml-6 sm:pl-6",
-  "bottom-center": "left-1/2 flex-col-reverse -translate-x-1/2 px-8",
-  "bottom-right": "right-4 -mr-4 flex-col-reverse pr-4 pl-8 sm:right-6 sm:-mr-6 sm:pr-6",
+  "top-left": "left-4 -ml-4 flex-col px-4 sm:left-6 sm:-ml-6 sm:pr-8 sm:pl-6",
+  "top-center": "left-1/2 flex-col -translate-x-1/2 px-4 sm:px-8",
+  "top-right": "right-4 -mr-4 flex-col px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
+  "bottom-left": "left-4 -ml-4 flex-col-reverse px-4 sm:left-6 sm:-ml-6 sm:pr-8 sm:pl-6",
+  "bottom-center": "left-1/2 flex-col-reverse -translate-x-1/2 px-4 sm:px-8",
+  "bottom-right": "right-4 -mr-4 flex-col-reverse px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
 };
 
 /** A toast enters 8px in from the edge its stack sits against. */
@@ -59,7 +59,7 @@ const toastClasses = {
   viewport: [
     // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
     // Presses go through it, so that the page beside the toasts stays in use.
-    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden overscroll-contain outline-none sm:inset-y-6 sm:w-90",
+    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden outline-none sm:inset-y-6 sm:w-90",
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",
@@ -81,7 +81,11 @@ const toastClasses = {
   // A long URL or id breaks to fit the column, which min-w-0 lets shrink below the word's width.
   title: "wrap-break-word font-medium text-sm",
   description: "wrap-break-word text-muted-foreground text-sm",
-  action: cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-2 self-start"),
+  // A long label wraps, so that all of it can be read.
+  action: cn(
+    buttonVariants({ variant: "outline", size: "sm" }),
+    "mt-2 h-auto min-h-8 max-w-full self-start whitespace-normal py-1 text-start",
+  ),
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),
     "absolute end-3 top-3 size-7 text-muted-foreground hover:text-foreground",

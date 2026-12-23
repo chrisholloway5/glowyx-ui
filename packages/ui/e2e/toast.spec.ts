@@ -150,6 +150,9 @@ for (const position of positions) {
       const viewport = await box(page.locator("[data-slot=toast-viewport]"));
       // The shadow is 32px of blur, 12px down: that far, or to the edge of the screen.
       const room = `at ${size.width}`;
+      // No further, or the viewport's scrollbar is out of sight.
+      expect(viewport.x, `on screen ${room}`).toBeGreaterThanOrEqual(0);
+      expect(viewport.right, `on screen ${room}`).toBeLessThanOrEqual(size.width);
       expect(viewport.x, `left ${room}`).toBeLessThanOrEqual(Math.max(0, toast.x - 32));
       expect(viewport.right, `right ${room}`).toBeGreaterThanOrEqual(
         Math.min(size.width, toast.right + 32),
@@ -292,6 +295,31 @@ test("toast.promise settles when the function that makes its message throws", as
   await expect(toasts(page)).toHaveText("Saving");
   await expect(toasts(page)).toHaveCount(0);
   expect(errors).toEqual(["no reject message", "no resolve message"]);
+});
+
+test("the wheel over a toast scrolls the page", async ({ page }) => {
+  await open(page);
+  await showErrors(page, 1);
+  await toasts(page).hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+});
+
+test("a long action label wraps inside its toast", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page);
+  const label =
+    "Try the whole import again from the very beginning of the file, without its first row";
+  await page.evaluate((label) => {
+    window.show.error("Import failed", { action: { label, onClick() {} } });
+  }, label);
+  const button = toasts(page).getByRole("button", { name: label });
+  const [inner, outer] = [await box(button), await box(toasts(page))];
+  expect(inner.right).toBeLessThanOrEqual(outer.right - 16);
+  expect(inner.bottom).toBeLessThanOrEqual(outer.bottom - 16);
+  // Its text stays inside it.
+  expect(await button.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await button.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
 });
 
 test.describe("a long message", () => {

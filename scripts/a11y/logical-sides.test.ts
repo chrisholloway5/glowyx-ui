@@ -41,7 +41,7 @@ const allowed: Record<string, { why: string; classes: string[] }[]> = {
     },
     {
       why: "the room round the toasts reaches the edge of the screen on that side, and is wider on the other",
-      classes: ["-ml-4", "-ml-6", "pl-4", "pl-6", "pl-8", "-mr-4", "-mr-6", "pr-4", "pr-6", "pr-8"],
+      classes: ["-ml-4", "-ml-6", "pl-6", "pl-8", "-mr-4", "-mr-6", "pr-6", "pr-8"],
     },
     { why: "with -translate-x-1/2, which is physical too, it centres", classes: ["left-1/2"] },
   ],
