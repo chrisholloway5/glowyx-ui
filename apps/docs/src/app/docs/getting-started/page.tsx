@@ -63,6 +63,14 @@ const rightToLeft = `import { DirectionProvider } from "glowyx-ui";
   <App />
 </DirectionProvider>`;
 
+const nextConfig = `import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  experimental: { optimizePackageImports: ["glowyx-ui"] },
+};
+
+export default nextConfig;`;
+
 export default function GettingStarted() {
   return (
     <div className="flex flex-col gap-14">
@@ -225,6 +233,19 @@ export default function GettingStarted() {
           press on a slider sets the value at its other end. If you copied the components, import it
           from <InlineCode>@base-ui/react/direction-provider</InlineCode>, which the CLI has
           installed.
+        </P>
+      </Section>
+
+      <Section id="nextjs-with-webpack" title="Next.js with webpack">
+        <P>
+          Turbopack, the default in Next.js 16, needs nothing. With webpack, a server component that
+          imports one interactive component sends all of them to the browser, unless you add this to{" "}
+          <InlineCode>next.config.ts</InlineCode>:
+        </P>
+        <CodeBlock lang="tsx" code={nextConfig} />
+        <P>
+          Every module also has a path of its own, such as <InlineCode>glowyx-ui/button</InlineCode>
+          .
         </P>
       </Section>
 
