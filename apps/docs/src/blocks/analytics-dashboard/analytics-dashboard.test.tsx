@@ -220,6 +220,23 @@ describe("AnalyticsDashboard", () => {
     expect(screen.getByText("$48,920 of $60,000")).toBeTruthy();
   });
 
+  it("says how much is still missing to the target, until it is reached", async () => {
+    periods["7d"] = { ...week, target: 10_000 };
+    render(<AnalyticsDashboard />);
+    const card = screen
+      .getByRole("heading", { name: "Target" })
+      .closest("[data-slot=card]") as HTMLElement;
+    const figure = () => card.querySelector("[data-slot=card-content] > p")?.textContent;
+    expect(figure()).toBe("$11,080 to go");
+
+    await press("7 days");
+    expect(figure()).toBe("Target reached");
+    // A bar can't be more than full.
+    const bar = within(card).getByRole("progressbar", { name: "Weekly target" });
+    expect(bar.getAttribute("aria-valuenow")).toBe("10000");
+    expect(within(card).getByText("$10,023 of $10,000")).toBeTruthy();
+  });
+
   it("states every order's status in words", () => {
     render(<AnalyticsDashboard />);
     const table = screen.getByRole("table", { name: "Recent orders" });

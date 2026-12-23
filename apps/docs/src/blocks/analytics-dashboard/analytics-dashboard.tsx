@@ -351,6 +351,7 @@ function ProductsCard({ period }: PeriodCardProps) {
 
 function TargetCard({ period }: PeriodCardProps) {
   const { revenue } = totals(period.revenue).now;
+  const missing = period.target - revenue;
 
   return (
     <Card>
@@ -358,6 +359,12 @@ function TargetCard({ period }: PeriodCardProps) {
         <CardTitle render={<h2>Target</h2>} />
       </CardHeader>
       <CardContent className="flex grow flex-col justify-center gap-2">
+        <p className="pb-2 text-muted-foreground text-sm">
+          <span className="font-semibold text-2xl text-foreground tabular-nums">
+            {missing > 0 ? money.format(missing) : "Target reached"}
+          </span>
+          {missing > 0 ? " to go" : null}
+        </p>
         <Progress value={revenue} max={period.target} locale={locale}>
           <ProgressLabel>{period.targetLabel}</ProgressLabel>
           <ProgressValue />
