@@ -269,6 +269,31 @@ test("an action that throws runs once and still closes its toast", async ({ page
   expect(errors).toEqual(["boom"]);
 });
 
+test("toast.promise settles when the function that makes its message throws", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await open(page);
+  const start = (outcome: "resolve" | "reject") =>
+    page.evaluate((outcome) => {
+      const message = () => {
+        throw new Error(`no ${outcome} message`);
+      };
+      const save = new Promise((resolve, reject) => {
+        setTimeout(outcome === "resolve" ? resolve : reject, 50);
+      });
+      const messages = { loading: "Saving", success: message, error: message };
+      window.show.promise(save, messages).catch(() => {});
+    }, outcome);
+  await start("reject");
+  await expect(toasts(page)).toHaveText("Error");
+  await page.evaluate(() => window.show.dismiss());
+  await expect(toasts(page)).toHaveCount(0);
+  await start("resolve");
+  await expect(toasts(page)).toHaveText("Saving");
+  await expect(toasts(page)).toHaveCount(0);
+  expect(errors).toEqual(["no reject message", "no resolve message"]);
+});
+
 test.describe("a long message", () => {
   test.use({ viewport: { width: 375, height: 700 } });
 

@@ -358,6 +358,30 @@ describe("Toaster", () => {
     expect(await screen.findByRole("alertdialog", { name: "no network" })).toBeInTheDocument();
   });
 
+  it("shows the message of anything thrown that has one", async () => {
+    render(<Toaster />);
+    // What `throw await response.json()` gives a .catch, where the reason is `any` too.
+    const reason = JSON.parse('{ "message": "No rows", "code": 1 }');
+    act(() => {
+      toast.error(reason, { description: reason });
+    });
+    const failure = await screen.findByRole("alertdialog", { name: "No rows" });
+    expect(failure).toHaveAccessibleDescription("No rows");
+  });
+
+  it.each([
+    ["undefined", undefined],
+    ["an empty string", ""],
+    ["an Error without a message", new Error("")],
+  ])("says that something failed when an error's title is %s", async (_, title) => {
+    render(<Toaster />);
+    act(() => {
+      toast.error(title);
+    });
+    expect(await screen.findByRole("alertdialog", { name: "Error" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(/^Error$/);
+  });
+
   it("calls onClose when the toast closes", async () => {
     const onClose = vi.fn();
     render(<Toaster />);

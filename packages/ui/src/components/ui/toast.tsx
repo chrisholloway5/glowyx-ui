@@ -169,9 +169,13 @@ interface ToastFunction {
   dismiss(id?: string): void;
 }
 
-/** React can't render an Error, and `.catch((e) => toast.error(e))` type-checks: its message is what to show. */
+/**
+ * React can't render an Error, and `.catch((e) => toast.error(e))` type-checks: its message is what to
+ * show. So is that of anything else thrown that has one, such as the JSON of a failed request.
+ */
 function text(content: ReactNode | Error): ReactNode {
-  return content instanceof Error ? content.message : content;
+  const { message } = (content ?? {}) as { message?: unknown };
+  return typeof message === "string" ? message : (content as ReactNode);
 }
 
 /** The second press of a double click. By then the next toast may have moved under the pointer. */
@@ -186,8 +190,10 @@ function show(
 ): string {
   // The toast can still be pressed while it fades.
   let ran = false;
+  const shown = text(title);
   return add({
-    title: text(title),
+    // A failure without a message would be a red box with nothing in it, and nothing to read out.
+    title: type === "error" && (shown ?? "") === "" ? "Error" : shown,
     type,
     // Base UI merges a call with the id of a toast on screen into that toast. Each option starts
     // at its default, so the call replaces the toast and keeps nothing it leaves out.
@@ -239,8 +245,25 @@ export const toast: ToastFunction = Object.assign(
       // The outcome is shown with the loading toast's id: it replaces that toast while it is on
       // screen, and shows as a toast again once it has been closed.
       promise.then(
-        (value) => show(resolve(messages.success, value), { id }, "success"),
-        (error: unknown) => show(resolve(messages.error, error), { id }, "error"),
+        (value) => {
+          let title: ReactNode;
+          try {
+            title = resolve(messages.success, value);
+          } catch (error) {
+            // Nothing to show, and nothing left to wait for.
+            dismiss(id);
+            throw error;
+          }
+          show(title, { id }, "success");
+        },
+        (reason: unknown) => {
+          let title: ReactNode | Error;
+          try {
+            title = resolve(messages.error, reason);
+          } finally {
+            show(title, { id }, "error");
+          }
+        },
       );
       return promise;
     },
