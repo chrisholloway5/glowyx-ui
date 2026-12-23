@@ -1379,6 +1379,8 @@ for (const [condition, host] of [
               .evaluateAll((els) => els.map((el) => el.scrollWidth <= el.clientWidth));
             expect(ticks.length).toBeGreaterThan(1);
             expect(ticks.every(Boolean), `${chart} ticks at ${width}px`).toBe(true);
+            // Still unmeasured by now, so the observer really is inert, and the labels above are the server's.
+            if (resizeObserver === "inert") await expect(axis).not.toHaveAttribute("data-measured");
           }
         }
       });
