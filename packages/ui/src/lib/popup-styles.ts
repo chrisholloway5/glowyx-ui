@@ -2,11 +2,17 @@
  * Classes for the list popups (Select, Combobox), by part.
  * Kept free of "use client" so any module can import it.
  */
+
+/** The shadow popups and dialogs share, written once. */
+const shadow =
+  "shadow-[0_12px_32px_color-mix(in_oklch,var(--foreground)_20%,transparent)] dark:shadow-[0_12px_32px_oklch(0_0_0/0.5)]";
+
 export const popupClasses = {
   positioner: "z-50 outline-hidden",
+  shadow,
   surface: [
     "origin-(--transform-origin) rounded-lg border border-border bg-popover p-1 text-popover-foreground outline-hidden",
-    "shadow-[0_12px_32px_color-mix(in_oklch,var(--foreground)_20%,transparent)] dark:shadow-[0_12px_32px_oklch(0_0_0/0.5)]",
+    shadow,
     "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
     "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
   ].join(" "),
