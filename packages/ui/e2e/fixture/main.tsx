@@ -46,6 +46,9 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
   RadioGroup,
   RadioGroupItem,
   Select,
@@ -201,6 +204,17 @@ function App() {
       <a data-testid="link-button" href="#docs" className={buttonVariants({ size: "lg" })}>
         Read the docs
       </a>
+      {/* A parent colour that is not the browser's link blue, so inheriting it can be told apart. */}
+      <p data-testid="preview-card-parent" style={{ color: "rgb(0, 128, 0)" }}>
+        Glowyx UI is built on{" "}
+        <PreviewCard>
+          <PreviewCardTrigger data-testid="preview-card-link" href="https://base-ui.com">
+            Base UI
+          </PreviewCardTrigger>
+          <PreviewCardContent>Unstyled, accessible components.</PreviewCardContent>
+        </PreviewCard>
+        .
+      </p>
       <div style={{ width: 300 }}>
         <Input data-testid="input" aria-label="Name" />
       </div>

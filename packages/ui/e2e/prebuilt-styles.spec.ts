@@ -609,6 +609,16 @@ for (const [condition, host] of [
       );
     });
 
+    test("a preview card link inherits the text colour and keeps its underline", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const link = await style(page, "preview-card-link");
+      const parent = await style(page, "preview-card-parent");
+      expect(link.color).toBe(parent.color);
+      expect(link.textDecoration).toBe("underline");
+    });
+
     test("a popover pads the popup surface to 16px", async ({ page }) => {
       await open(page, host);
       await page.getByTestId("dialog-popover").click();
