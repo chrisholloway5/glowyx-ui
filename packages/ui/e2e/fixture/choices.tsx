@@ -40,7 +40,8 @@ function Controls({ form }: { form?: string }) {
         onCheckedChange={setChecked}
       />
       <CheckboxGroup aria-label="Toppings" allValues={["ham", "kale"]} defaultValue={["ham"]}>
-        <Checkbox aria-label="All toppings" parent form={form} />
+        {/* It submits nothing, so nobody has a reason to link it to the form. */}
+        <Checkbox aria-label="All toppings" parent />
         <Checkbox aria-label="Ham" name="topping" value="ham" form={form} />
         <Checkbox aria-label="Kale" name="topping" value="kale" form={form} />
       </CheckboxGroup>
@@ -108,6 +109,32 @@ function Settings() {
         <RadioGroupItem aria-label="Plan B" value="b" />
       </RadioGroup>
       <Button type="submit">Save</Button>
+    </form>
+  );
+}
+
+/** A form as people write it: it saves, resets and says so above its fields, all in one step. */
+function Saved() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <form
+      id="saved"
+      data-testid="saved"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        await new Promise((done) => setTimeout(done, 20));
+        form.reset();
+        setSaved(true);
+      }}
+    >
+      {saved && <p role="status">Saved</p>}
+      <Input aria-label="Email" />
+      <Input aria-label="Name" />
+      <Checkbox aria-label="News" name="news" />
+      <Switch aria-label="Weekly" name="weekly" />
+      <Button type="reset">Clear</Button>
+      <Button type="submit">Send</Button>
     </form>
   );
 }
@@ -185,6 +212,14 @@ function App() {
       </form>
 
       <Settings />
+      <Saved />
+
+      <div onReset={(event) => event.stopPropagation()}>
+        <form {...formProps} id="stopped" data-testid="stopped">
+          <Controls />
+          <Button type="reset">Reset</Button>
+        </form>
+      </div>
     </main>
   );
 }

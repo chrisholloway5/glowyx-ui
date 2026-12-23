@@ -45,6 +45,7 @@ const reset = {
 for (const [name, form, area] of [
   ["around the controls", "inside", "inside"],
   ["linked by id", "linked", "outside"],
+  ["whose reset the page keeps to itself", "stopped", "stopped"],
 ] as const) {
   test(`a reset button on a form ${name} leaves what shows and what is sent the same`, async ({
     page,
@@ -128,14 +129,41 @@ test("a reset leaves the focus where it was", async ({ page }) => {
     ["textbox", "Note"],
   ] as const) {
     const control = form.getByRole(role, { name, exact: true });
+    const before = await shown(form);
     await control.click();
+    if (role !== "textbox") expect(await shown(form), name).not.toEqual(before);
     await page.evaluate(() => (document.getElementById("inside") as HTMLFormElement).reset());
-    await expect.poll(() => shown(form)).toContain("Box on");
+    await expect.poll(() => shown(form), name).toEqual(before);
     expect(await focused(), name).toBe(name);
   }
   await form.getByRole("button", { name: "Reset" }).focus();
   await page.keyboard.press("Enter");
   expect(await focused()).toBe("Reset");
+});
+
+test("a save that resets the form and says so above it leaves the focus where it was", async ({
+  page,
+}) => {
+  const focused = () =>
+    page.evaluate(() => {
+      const active = document.activeElement;
+      return active?.getAttribute("aria-label") ?? active?.textContent;
+    });
+  for (const [name, key] of [
+    ["Send", "Enter"],
+    ["Name", "Enter"],
+    ["News", "Enter"],
+  ] as const) {
+    await open(page);
+    const form = page.getByTestId("saved");
+    await form.getByRole("checkbox", { name: "News" }).click();
+    await form.getByRole("switch", { name: "Weekly" }).click();
+    await form.locator(`[aria-label="${name}"], button:text-is("${name}")`).focus();
+    await page.keyboard.press(key);
+    await expect(form.getByRole("status")).toHaveText("Saved");
+    await expect.poll(() => shown(form)).toEqual([]);
+    expect(await focused(), name).toBe(name);
+  }
 });
 
 /** The control in one of the fixture's states, such as "checkbox-on-disabled". */

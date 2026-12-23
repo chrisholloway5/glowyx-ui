@@ -156,6 +156,7 @@ describe("Checkbox", () => {
     expect(box("Off")).not.toBeChecked();
     expect(box("Mixed")).toHaveAttribute("aria-checked", "mixed");
     expect([...new FormData(form).keys()]).toEqual(["on"]);
+    expect(box("Mixed")).toHaveFocus();
   });
 
   it("stays as its owner has it when its form resets, and submits that", async () => {

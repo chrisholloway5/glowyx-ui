@@ -13,9 +13,12 @@ import {
 /** The form a control submits with. Its input is the element, is inside it or comes right after it, and knows a form linked by id. */
 function formOf(element: Element | null): HTMLFormElement | null {
   if (!element) return null;
-  const candidates = [element, element.querySelector("input"), element.nextElementSibling];
-  const input = candidates.find((candidate) => candidate?.matches("input"));
-  return (input as HTMLInputElement | undefined)?.form ?? element.closest("form");
+  // The first that has one: a parent checkbox in a group submits nothing, so it may not be linked.
+  for (const node of [element, ...element.querySelectorAll("input"), element.nextElementSibling]) {
+    const form = node?.matches("input") && (node as HTMLInputElement).form;
+    if (form) return form;
+  }
+  return element.closest("form");
 }
 
 /**
@@ -82,7 +85,7 @@ export function useFormReset<E extends Element>(
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
   const cleanUp = useRef<(() => void) | null>(null);
-  const focused = useRef<{ element: Element; path: string } | null>(null);
+  const focused = useRef<{ element: Element; path: string | null } | null>(null);
 
   const ref = useCallback(
     (node: E | null) => {
@@ -101,26 +104,33 @@ export function useFormReset<E extends Element>(
   useEffect(() => {
     // The event doesn't leave a shadow root, and a form owns only the controls in its own tree.
     const root = (element.current?.getRootNode() ?? document) as Document | ShadowRoot;
+    const restart = (event: Event) => {
+      // Later, if the reset is still on its way through the page: a listener may call it off, and the
+      // browser resets its own inputs last. A microtask can run between two listeners.
+      if (event.eventPhase !== Event.NONE) {
+        setTimeout(restart, 0, event);
+        return;
+      }
+      if (event.defaultPrevented || (busy && element.current?.matches(busy))) return;
+      const own = focusableOf(element.current, part);
+      const active = root.activeElement;
+      focused.current = null;
+      if (own && active) {
+        const inPopup = part !== undefined && isInPopupOf(own, active);
+        focused.current = {
+          element: active,
+          path: own.contains(active) ? pathTo(own, active) : inPopup ? "" : null,
+        };
+      }
+      startAgain();
+    };
     const onReset = (event: Event) => {
       const form = formOf(element.current);
-      if (!form || form !== event.target) return;
-      // After the page's own listeners: one of them may call the reset off.
-      queueMicrotask(() => {
-        if (event.defaultPrevented || (busy && element.current?.matches(busy))) return;
-        const own = focusableOf(element.current, part);
-        const active = root.activeElement;
-        focused.current = null;
-        if (own && active && (own.contains(active) || (part && isInPopupOf(own, active)))) {
-          focused.current = {
-            element: active,
-            path: own.contains(active) ? pathTo(own, active) : "",
-          };
-        }
-        startAgain();
-      });
+      if (form && form === event.target) queueMicrotask(() => restart(event));
     };
-    root.addEventListener("reset", onReset);
-    return () => root.removeEventListener("reset", onReset);
+    // On its way down, so that a page that stops the event on its way up doesn't hide it.
+    root.addEventListener("reset", onReset, true);
+    return () => root.removeEventListener("reset", onReset, true);
   }, [part, busy]);
 
   // If the element that had the focus went with the old control, its twin in the same place takes
@@ -129,7 +139,17 @@ export function useFormReset<E extends Element>(
   useEffect(() => {
     const was = focused.current;
     focused.current = null;
-    if (!was || was.element.isConnected) return;
+    if (!was) return;
+    if (was.element.isConnected) {
+      // Nothing to do, unless the new control has an autoFocus and took it.
+      const own = focusableOf(element.current, part);
+      const { activeElement } = was.element.getRootNode() as Document | ShadowRoot;
+      if (was.path === null && own?.contains(activeElement)) {
+        (was.element as HTMLElement).focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (was.path === null) return;
     // A slider hides its thumbs until it has measured them, in a microtask that it queued before this one.
     queueMicrotask(() => {
       const own = focusableOf(element.current, part);

@@ -85,6 +85,35 @@ function Saving() {
   );
 }
 
+declare global {
+  interface Window {
+    /** Resets the form of Saved and says so, in one step. */
+    save: () => void;
+  }
+}
+
+/** A form as people write it: after a save it resets, and a message appears above the fields. */
+function Saved() {
+  const [messages, setMessages] = useState<number[]>([]);
+  window.save = () => {
+    screen.getByTestId<HTMLFormElement>("form").reset();
+    setMessages([...messages, messages.length]);
+  };
+  return (
+    <form data-testid="form">
+      {messages.map((message) => (
+        <p key={message} role="status">
+          Saved
+        </p>
+      ))}
+      <input aria-label="Name" />
+      <Control />
+      <button type="reset">Clear</button>
+      <button type="submit">Send</button>
+    </form>
+  );
+}
+
 const control = () => screen.getByRole("switch", { name: "Weekly email" });
 const reset = () => userEvent.click(screen.getByRole("button", { name: "Reset" }));
 const submitted = () =>
@@ -142,6 +171,18 @@ describe("useFormReset", () => {
     await act(async () => screen.getByTestId<HTMLFormElement>("other").reset());
     expect(control()).toBeChecked();
     await act(async () => screen.getByTestId<HTMLFormElement>("form").reset());
+    expect(control()).not.toBeChecked();
+    expect(submitted()).toBe(false);
+  });
+
+  it("hears a reset that the page keeps from going further up", async () => {
+    render(
+      <Form onReset={(event) => event.stopPropagation()}>
+        <Control />
+      </Form>,
+    );
+    await userEvent.click(control());
+    await reset();
     expect(control()).not.toBeChecked();
     expect(submitted()).toBe(false);
   });
@@ -224,6 +265,36 @@ describe("useFormReset", () => {
       expect(screen.getByText("Saved")).toHaveFocus();
     },
   );
+
+  it("leaves the focus on what still has it when the page puts something above in the same step", async () => {
+    render(<Saved />);
+    const send = screen.getByRole("button", { name: "Send" });
+    for (const element of [send, screen.getByRole("textbox", { name: "Name" })]) {
+      act(() => element.focus());
+      const before = control();
+      await act(async () => window.save());
+      expect(control()).not.toBe(before);
+      expect(element).toHaveFocus();
+    }
+    // The control itself is new, and one place further down each time.
+    act(() => control().focus());
+    await act(async () => window.save());
+    expect(screen.getAllByRole("status")).toHaveLength(3);
+    expect(control()).toHaveFocus();
+  });
+
+  it("gives the focus back when the new control takes it with autoFocus", async () => {
+    render(
+      <Form>
+        {/* biome-ignore lint/a11y/noAutofocus: what is tested */}
+        <Control nativeButton render={<button type="button" autoFocus />} />
+      </Form>,
+    );
+    const button = screen.getByRole("button", { name: "Reset" });
+    act(() => button.focus());
+    await act(async () => screen.getByTestId<HTMLFormElement>("form").reset());
+    expect(button).toHaveFocus();
+  });
 
   it("hands the element to an object ref and to a function ref, and runs the clean-up a function returns", () => {
     const object = createRef<HTMLElement>();
