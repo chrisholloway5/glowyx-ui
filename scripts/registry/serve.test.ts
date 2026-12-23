@@ -4,11 +4,11 @@ import { basename, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { serveDir } from "./serve.ts";
 
-const port = 4398;
 const root = mkdtempSync(join(tmpdir(), "glowyx-serve-"));
 // A sibling of root with a file a traversal would reach, in a folder of its own.
 const outside = mkdtempSync(join(tmpdir(), "glowyx-outside-"));
 let server: Awaited<ReturnType<typeof serveDir>>;
+let port = 0;
 
 beforeAll(async () => {
   mkdirSync(join(root, "r"));
@@ -17,7 +17,9 @@ beforeAll(async () => {
   writeFileSync(join(root, "docs", "index.html"), "<h1>Docs</h1>");
   writeFileSync(join(root, "app.css"), "body{}");
   writeFileSync(join(outside, "secret.json"), "{}");
-  server = await serveDir(root, port);
+  // Port 0: the OS picks a free port, so a busy fixed port cannot fail the test.
+  server = await serveDir(root, 0);
+  port = server.port;
 });
 
 afterAll(async () => {
