@@ -200,6 +200,12 @@ const insideDialog: InsideDialogRow[] = [
     popup: (page) => page.locator("[data-slot=alert-dialog-content]"),
     trigger: (page) => page.getByTestId("dialog-alert-dialog"),
   },
+  {
+    name: "popover",
+    open: (page) => page.getByTestId("dialog-popover").click(),
+    popup: (page) => page.locator("[data-slot=popover-content]"),
+    trigger: (page) => page.getByTestId("dialog-popover"),
+  },
 ];
 
 /** Presses ArrowDown on the focused trigger, scrolled to the top of the screen, to open its popup. */
@@ -595,6 +601,20 @@ for (const [condition, host] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         320,
       );
+    });
+
+    test("a popover pads the popup surface to 16px", async ({ page }) => {
+      await open(page, host);
+      await page.getByTestId("dialog-popover").click();
+      const popup = page.locator("[data-slot=popover-content]");
+      await expect(popup).toBeVisible();
+      const surface = await popup.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { padding: s.paddingTop, paddingLeft: s.paddingLeft, border: s.borderTopWidth };
+      });
+      expect(surface.padding).toBe("16px");
+      expect(surface.paddingLeft).toBe("16px");
+      expect(surface.border).toBe("1px");
     });
 
     test("a drawer fits a 320px phone screen and scrolls its content", async ({ page }) => {

@@ -41,6 +41,11 @@ import {
   Input,
   Label,
   NumberField,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
   Select,
@@ -352,6 +357,13 @@ function App() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
+          <Popover>
+            <PopoverTrigger data-testid="dialog-popover">Invite</PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Invite people</PopoverTitle>
+              <PopoverDescription>They get an email.</PopoverDescription>
+            </PopoverContent>
+          </Popover>
           <AlertDialog>
             <AlertDialogTrigger data-testid="dialog-alert-dialog">
               Discard changes
