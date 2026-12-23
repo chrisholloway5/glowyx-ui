@@ -3,6 +3,10 @@ export {
   type BarChartOwnProps,
   type BarChartProps,
 } from "./components/charts/bar-chart.js";
+  DonutChart,
+  type DonutChartOwnProps,
+  type DonutChartProps,
+} from "./components/charts/donut-chart.js";
 export {
   LineChart,
   type LineChartOwnProps,

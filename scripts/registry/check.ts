@@ -206,6 +206,7 @@ try {
     return undefined;
   });
   expectFile(app, "src/ui/bar-chart.tsx", (text) => {
+  expectFile(app, "src/ui/donut-chart.tsx", (text) => {
     for (const path of ["@/ui/chart-parts", "@/lib/chart-utils"]) {
       if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
     }

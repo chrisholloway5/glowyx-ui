@@ -44,6 +44,7 @@ import {
 } from "@/ui/combobox";
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/ui/context-menu";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
+import { DonutChart } from "@/ui/donut-chart";
 import {
   Drawer,
   DrawerClose,
@@ -398,6 +399,14 @@ function App() {
             index="day"
             series={[{ key: "orders", label: "Orders" }]}
             label="Orders"
+          <DonutChart
+            data={[
+              { source: "Search", visits: 18 },
+              { source: "Direct", visits: 12 },
+            ]}
+            index="source"
+            series={{ key: "visits", label: "Visits" }}
+            label="Visits by source"
             locale="en-US"
           />
         </CardContent>

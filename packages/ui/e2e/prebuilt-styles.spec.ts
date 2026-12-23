@@ -72,6 +72,13 @@ function style(page: Page, testId: string) {
 
 const transparent = "rgba(0, 0, 0, 0)";
 
+/** The element's box, which must exist. */
+async function boxOf(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error("the element has no box");
+  return box;
+}
+
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
 async function tabTo(page: Page, target: Locator) {
   for (let presses = 0; presses < 100; presses += 1) {
@@ -1574,6 +1581,228 @@ for (const [condition, host] of [
         expect(stroke).not.toBe("none");
         expect(stroke).not.toBe(canvas);
       }
+    test("a donut's ring stays round, with its legend beside it when wide and below it when narrow", async ({
+      page,
+    }) => {
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, host);
+        const box = (part: string) =>
+          boxOf(page.getByTestId("donut-chart").locator(`[data-slot=donut-chart-${part}]`));
+        const [ring, svg, centre, legend] = await Promise.all([
+          box("ring"),
+          box("svg"),
+          box("center"),
+          box("legend"),
+        ]);
+        expect(Math.abs(svg.width - svg.height), `at ${width}px`).toBeLessThanOrEqual(0.5);
+        // The total sits in the middle of the ring: an inline svg would leave a gap below itself.
+        const offCentre = centre.y + centre.height / 2 - (svg.y + svg.height / 2);
+        expect(Math.abs(offCentre), `at ${width}px`).toBeLessThanOrEqual(0.5);
+        if (width === 1280) expect(legend.x).toBeGreaterThanOrEqual(ring.x + ring.width);
+        else expect(legend.y).toBeGreaterThanOrEqual(ring.y + ring.height);
+      }
+    });
+
+    test("a donut's long name wraps in its legend, and its long total stays inside its ring", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const root = page.getByTestId("donut-chart-long");
+      const names = root.locator("[data-slot=donut-chart-row] > th");
+      // The total and its label, or a hovered row's share and name, against the hole: 64% of the ring.
+      const expectInsideHole = async (at: string) => {
+        const ring = await boxOf(root.locator("[data-slot=donut-chart-ring]"));
+        const lines = await root.locator("[data-slot=donut-chart-center] > *").evaluateAll((els) =>
+          els.map((el) => ({
+            width: Math.max(el.scrollWidth, el.clientWidth),
+            height: el.clientHeight,
+            cut: el.scrollHeight - el.clientHeight,
+          })),
+        );
+        expect(lines).toHaveLength(2);
+        for (const { width } of lines) expect(width, at).toBeLessThanOrEqual(ring.width * 0.64);
+        const height = lines.reduce((sum, line) => sum + line.height, 0);
+        expect(height, at).toBeLessThanOrEqual(ring.width * 0.64);
+        return Math.max(...lines.map((line) => line.cut));
+      };
+      // The chart's own widths: a narrow card, with the legend below the ring, then two with it beside.
+      for (const width of [240, 384, 1200]) {
+        await root.evaluate((el, px) => {
+          el.style.width = `${px}px`;
+        }, width);
+        const [chart, ring, legend, long, short] = await Promise.all([
+          boxOf(root),
+          boxOf(root.locator("[data-slot=donut-chart-ring]")),
+          boxOf(root.locator("[data-slot=donut-chart-legend]")),
+          boxOf(names.first()),
+          boxOf(names.last()),
+        ]);
+        expect(legend.x, `at ${width}px`).toBeGreaterThanOrEqual(chart.x - 0.5);
+        expect(legend.x + legend.width, `at ${width}px`).toBeLessThanOrEqual(
+          chart.x + chart.width + 0.5,
+        );
+        expect(ring.width, `at ${width}px`).toBeGreaterThan(96);
+        // With room beside the ring, the long name takes it before it wraps.
+        if (width === 1200) expect(long.width).toBeGreaterThan(chart.width / 2);
+        // Beside the ring, a word that fits stays whole: one line is 24px tall, and two are 40px.
+        if (width > 240) expect(short.height, `at ${width}px`).toBeLessThan(32);
+        // No other part shows the total's label, so all of it does.
+        expect(await expectInsideHole(`at ${width}px`), `at ${width}px`).toBeLessThanOrEqual(1);
+      }
+      // The legend shows a hovered name whole, so the centre may cut it.
+      await names.first().hover();
+      await expect(root.locator("[data-slot=donut-chart-center]")).toContainText("67%");
+      expect(await expectInsideHole("hovered")).toBeGreaterThan(1);
+    });
+
+    test("a donut's total follows the theme's type scale", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart");
+      const total = root.locator("[data-slot=donut-chart-center] > *").first();
+      await expect(total).toHaveCSS("font-size", "24px");
+      await root.evaluate((el) => {
+        el.style.setProperty("--text-2xl", "28px");
+      });
+      await expect(total).toHaveCSS("font-size", "28px");
+    });
+
+    test("a donut's names stay whole beside a missing value's long text", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-missing");
+      // How many lines each name and value takes, and where it ends.
+      const texts = (column: string) =>
+        root.locator(`[data-slot=donut-chart-row] > ${column}`).evaluateAll((cells) =>
+          cells.map((cell) => {
+            const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode() as Node;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const lines = Array.from(range.getClientRects());
+            return {
+              lines: new Set(lines.map((line) => Math.round(line.bottom))).size,
+              end: Math.max(...lines.map((line) => line.right)),
+            };
+          }),
+        );
+      // With room, the text keeps to one line too.
+      expect((await texts("td:nth-child(2)")).map(({ lines }) => lines)).toEqual([1, 1, 1]);
+      await root.evaluate((el) => {
+        el.style.width = "240px";
+      });
+      expect((await texts("th")).map(({ lines }) => lines)).toEqual([1, 1, 1]);
+      const [number, text] = await texts("td:nth-child(2)");
+      expect(text?.lines).toBeGreaterThan(1);
+      // Its longest word breaks, so the text ends where the numbers do.
+      expect(text?.end).toBeLessThanOrEqual((number?.end as number) + 0.5);
+    });
+
+    test("a donut's numbers keep their own order on a right-to-left page", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-missing");
+      await root.evaluate((el) => {
+        el.dir = "rtl";
+      });
+      // Each number as it reads from left to right: the page would turn "-700 €" into "€ 700-".
+      const drawn = await root
+        .locator("[data-slot=donut-chart-center] > :first-child, [data-slot=donut-chart-row] > td")
+        .evaluateAll((els) =>
+          els.map((el) => {
+            const node = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
+            const chars = Array.from(node?.textContent ?? "", (char, i) => {
+              const range = document.createRange();
+              range.setStart(node as Node, i);
+              range.setEnd(node as Node, i + 1);
+              return { char, x: range.getBoundingClientRect().x };
+            });
+            const read = chars.sort((a, b) => a.x - b.x).map(({ char }) => char);
+            return read.join("").replace(/\s/g, " ");
+          }),
+        );
+      expect(drawn.filter((text) => /\d/.test(text))).toEqual([
+        "4.200 €",
+        "4.200 €",
+        "100 %",
+        "-700 €",
+      ]);
+    });
+
+    test("a donut's empty text wraps inside its chart, with every line centred", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-empty");
+      await root.evaluate((el) => {
+        el.style.width = "240px";
+      });
+      const lines = await root.locator("[data-slot=donut-chart-body]").evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return Array.from(range.getClientRects(), (line) => ({
+          left: line.left - box.left,
+          right: box.right - line.right,
+        }));
+      });
+      expect(lines.length).toBeGreaterThan(1);
+      for (const { left, right } of lines) {
+        expect(Math.min(left, right)).toBeGreaterThanOrEqual(-0.5);
+        expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+      }
+    });
+
+    test("a donut shows the segment under the pointer in its centre", async ({ page }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const root = page.getByTestId("donut-chart");
+      const svg = root.locator("[data-slot=donut-chart-svg]");
+      const centre = root.locator("[data-slot=donut-chart-center]");
+      await svg.scrollIntoViewIfNeeded();
+      const box = await boxOf(svg);
+      // In percent of the ring's box: Search holds 3 o'clock, and Direct 6 o'clock.
+      const moveTo = (x: number, y: number) =>
+        page.mouse.move(box.x + (box.width * x) / 100, box.y + (box.height * y) / 100);
+      await moveTo(91, 50);
+      await expect(centre).toHaveText("47%Search");
+      await moveTo(50, 91);
+      await expect(centre).toHaveText("29%Direct");
+      await moveTo(50, 50);
+      await expect(centre).toHaveText("9,000Total");
+    });
+
+    test("a donut's swatches print with background graphics off", async ({ page }) => {
+      await open(page, host);
+      // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
+      const swatches = await page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-swatch]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
+      expect(swatches).toEqual(Array(4).fill("exact"));
+    });
+
+    test("marks stay visible in forced-colours mode", async ({ page }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await open(page, host);
+      const [canvas, canvasText] = await page.evaluate(() =>
+        ["Canvas", "CanvasText"].map((colour) => {
+          const probe = document.createElement("div");
+          probe.style.color = colour;
+          document.body.append(probe);
+          const computed = getComputedStyle(probe).color;
+          probe.remove();
+          return computed;
+        }),
+      );
+      expect(canvasText).not.toBe(canvas);
+      const segments = await page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-segment]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
+      expect(segments).toEqual(Array(4).fill(canvasText));
     });
 
     test("charts change at once under reduced motion", async ({ page }) => {
@@ -1582,6 +1811,16 @@ for (const [condition, host] of [
       await expect(bar).toHaveCSS("transition-property", "height, bottom");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect(bar).toHaveCSS("transition-property", "none");
+      const segment = page
+        .getByTestId("donut-chart")
+        .locator("[data-slot=donut-chart-segment]")
+        .first();
+      await expect(segment).toHaveCSS(
+        "transition-property",
+        "stroke-dasharray, stroke-dashoffset, opacity",
+      );
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(segment).toHaveCSS("transition-property", "none");
     });
   });
 }

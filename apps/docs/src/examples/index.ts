@@ -27,6 +27,8 @@ import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
 import ContextMenuBasic from "./context-menu-basic";
 import DialogBasic from "./dialog-basic";
+import DonutChartBasic from "./donut-chart-basic";
+import DonutChartOther from "./donut-chart-other";
 import DrawerBasic from "./drawer-basic";
 import DrawerSides from "./drawer-sides";
 import FieldBasic from "./field-basic";
@@ -111,6 +113,8 @@ export const examples: Record<string, ComponentType> = {
   "combobox-field": ComboboxField,
   "context-menu-basic": ContextMenuBasic,
   "dialog-basic": DialogBasic,
+  "donut-chart-basic": DonutChartBasic,
+  "donut-chart-other": DonutChartOther,
   "drawer-basic": DrawerBasic,
   "drawer-sides": DrawerSides,
   "field-basic": FieldBasic,
