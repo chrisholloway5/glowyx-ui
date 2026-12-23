@@ -28,7 +28,7 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 | `popover-foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
 | `primary` | `oklch(0.5 0.22 265)` | `oklch(0.7 0.16 265)` |
 | `primary-foreground` | `oklch(0.99 0.004 265)` | `oklch(0.15 0.03 265)` |
-| `secondary` | `oklch(0.95 0.01 265)` | `oklch(0.25 0.012 265)` |
+| `secondary` | `oklch(0.95 0.01 265)` | `oklch(0.28 0.012 265)` |
 | `secondary-foreground` | `oklch(0.18 0.02 265)` | `oklch(0.97 0.004 265)` |
 | `muted` | `oklch(0.955 0.006 265)` | `oklch(0.27 0.01 265)` |
 | `muted-foreground` | `oklch(0.47 0.02 265)` | `oklch(0.73 0.015 265)` |
@@ -36,7 +36,7 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 | `accent-foreground` | `oklch(0.42 0.14 30)` | `oklch(0.91 0.05 30)` |
 | `destructive` | `oklch(0.53 0.21 27)` | `oklch(0.67 0.2 27)` |
 | `destructive-foreground` | `oklch(0.99 0.004 27)` | `oklch(0.15 0.03 27)` |
-| `border` | `oklch(0.9 0.008 265)` | `oklch(0.3 0.012 265)` |
+| `border` | `oklch(0.9 0.008 265)` | `oklch(0.32 0.012 265)` |
 | `input` | `oklch(0.65 0.015 265)` | `oklch(0.52 0.015 265)` |
 | `ring` | `oklch(0.55 0.22 265)` | `oklch(0.7 0.16 265)` |
 | `success` | `oklch(0.5 0.13 150)` | `oklch(0.75 0.15 150)` |
@@ -120,7 +120,7 @@ These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every t
 | `card-foreground` on `card` | 18.82:1 | 16.93:1 |
 | `popover-foreground` on `popover` | 18.82:1 | 16.25:1 |
 | `primary-foreground` on `primary` | 6.20:1 | 7.23:1 |
-| `secondary-foreground` on `secondary` | 16.26:1 | 14.67:1 |
+| `secondary-foreground` on `secondary` | 16.26:1 | 13.38:1 |
 | `muted-foreground` on `background` | 6.64:1 | 8.22:1 |
 | `muted-foreground` on `muted` | 5.99:1 | 6.30:1 |
 | `accent-foreground` on `accent` | 7.51:1 | 10.51:1 |

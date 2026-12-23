@@ -228,6 +228,27 @@ describe("theme tokens", () => {
     expect(dark.seen).toBeGreaterThanOrEqual(light.seen);
   });
 
+  // A Secondary button or badge is the stronger of the two quiet fills: a hovered Ghost button, an
+  // avatar or a skeleton doesn't outshine it.
+  it("shows secondary at least as clearly as muted on every surface", () => {
+    for (const [mode, { secondary = "", muted = "", ...tokens }] of Object.entries(modes)) {
+      for (const surface of ["background", "card", "popover"] as const) {
+        const under = tokens[surface] ?? "";
+        expect(wcagContrast(secondary, under), `on ${surface} in ${mode} mode`).toBeGreaterThan(
+          wcagContrast(muted, under),
+        );
+      }
+    }
+  });
+
+  // The line around a Kbd is what makes it look like a key.
+  it("shows a border on muted at least as clearly in dark mode as in light", () => {
+    const [light, dark] = [modes.light, modes.dark].map(({ border = "", muted = "" }) =>
+      wcagContrast(border, muted),
+    );
+    expect(dark).toBeGreaterThanOrEqual(light ?? Number.NaN);
+  });
+
   // In dark mode both are black: a near-white veil would light the page up behind a dialog. Light
   // mode has `foreground` written out. An app that switches to dark in another way than `.dark`
   // keeps the light values, and its own `--foreground` is near-white then, or no colour at all.
@@ -237,6 +258,11 @@ describe("theme tokens", () => {
     expect(modes.dark.overlay).toBe("oklch(0 0 0 / 0.6)");
     expect(modes.light["popup-shadow"]).toBe(`0 12px 32px ${foreground(0.2)}`);
     expect(modes.dark["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.5)");
+  });
+
+  // shadcn's Sidebar isn't ours: only the registry's theme item colours it.
+  it("leaves shadcn's sidebar tokens to the registry", () => {
+    expect(css).not.toContain("--sidebar");
   });
 
   // Without it the browser draws white scrollbars, black date icons and pale autofill in dark mode.
