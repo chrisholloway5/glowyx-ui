@@ -1,7 +1,5 @@
 # Glowyx UI: Navigation, Layout and Data Display (Milestone 4) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the spec's "Core: navigation and layout" list and the rest of "Core: data display" (Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area, Avatar with groups, Badge, Table, Kbd, Separator, Skeleton, Progress and Spinner, plus one more Card example) in the `glowyx-ui` package, the copy registry and the docs site, all checked in CI, as milestones 1–3 shipped theirs.
 
 **Architecture:**

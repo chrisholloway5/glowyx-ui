@@ -1,7 +1,5 @@
 # Glowyx UI: Forms and Inputs (Milestone 2) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the twelve remaining components from the spec's "Core: forms and inputs" list end to end, as milestone 1 shipped its six:
 - in the `glowyx-ui` package
 - in the copy registry

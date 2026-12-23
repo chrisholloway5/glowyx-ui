@@ -1,7 +1,5 @@
 # Glowyx UI: Charts and Dashboard (Milestone 5) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship Glowyx's own Line Chart, Bar Chart, Donut Chart and Sparkline, with five chart colour tokens, through the `glowyx-ui` package, the copy registry and the docs site, plus an installable `analytics-dashboard` block with its own docs page, all checked in CI, as milestones 1–4 shipped theirs.
 
 **Architecture:**

@@ -6,7 +6,7 @@
 
 ## Where it came from
 
-Milestone 0 showed the owner three directions, each in light and dark, with the same components drawn in each ([directions page](https://claude.ai/artifact/DBQCxo5vpEwK59dD8hRYmM)):
+Milestone 0 showed the owner three directions, each in light and dark, with the same components drawn in each:
 
 - **Polar:** teal on frost, with Unbounded and Instrument Sans and 12px corners.
 - **Signal:** cobalt on near-white paper, with Archivo Expanded and Archivo and 4px corners.

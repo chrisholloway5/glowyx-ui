@@ -1,7 +1,5 @@
 # Glowyx UI: Overlays and Feedback (Milestone 3) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the spec's "Core: overlays and feedback" list end to end, as milestones 1 and 2 shipped theirs:
 - in the `glowyx-ui` package
 - in the copy registry
