@@ -72,6 +72,9 @@ function App() {
         K
       </Kbd>
       <Kbd data-testid="symbol">⌘R</Kbd>
+      <Kbd data-testid="nested-symbol">
+        <span>⌘1</span>
+      </Kbd>
       <Kbd data-testid="icon-key">
         {icon}
         <span>R</span>

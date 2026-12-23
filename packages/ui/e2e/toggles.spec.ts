@@ -209,15 +209,21 @@ test.describe("in normal colours", () => {
   test("keys keep their order in a right-to-left page", async ({ page }) => {
     for (const dir of ["ltr", "rtl"] as const) {
       await open(page, { dir });
-      const symbol = await page.getByTestId("symbol").evaluate((el) =>
-        [0, 1].map((at) => {
-          const range = document.createRange();
-          range.setStart(el.firstChild as Text, at);
-          range.setEnd(el.firstChild as Text, at + 1);
-          return range.getBoundingClientRect().x;
-        }),
-      );
-      expect(symbol[0], `⌘ comes before R, ${dir}`).toBeLessThan(symbol[1] ?? 0);
+      for (const part of [
+        page.getByTestId("symbol"),
+        page.getByTestId("nested-symbol").locator("span"),
+      ]) {
+        const symbol = await part.evaluate((el) =>
+          [0, 1].map((at) => {
+            const range = document.createRange();
+            range.setStart(el.firstChild as Text, at);
+            range.setEnd(el.firstChild as Text, at + 1);
+            return range.getBoundingClientRect().x;
+          }),
+        );
+        const text = await part.textContent();
+        expect(symbol[0], `⌘ comes first in ${text}, ${dir}`).toBeLessThan(symbol[1] ?? 0);
+      }
       const parts = await page
         .getByTestId("icon-key")
         .evaluate((el) => [...el.children].map((child) => child.getBoundingClientRect().x));

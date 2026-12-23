@@ -2205,6 +2205,13 @@ export const componentDocs: ComponentDoc[] = [
     usage: "export function CtrlKey() {\n  return <Kbd>Ctrl</Kbd>;\n}",
     examples: ["kbd-basic"],
     props: [{ component: "Kbd", rows: kbdProps, inherits: renderNote("kbd") }],
+    notes: [
+      {
+        id: "right-to-left",
+        title: "In a right-to-left page",
+        text: "The keys of a shortcut such as ⌘1 keep their order. Put text beside an icon, or in a fragment, in a span of its own: Firefox turns it round otherwise.",
+      },
+    ],
     accessibility:
       "Kbd renders a kbd element. Write keys as people say them, such as Ctrl or Shift; screen readers read symbols such as ⌘ unpredictably.",
   },
