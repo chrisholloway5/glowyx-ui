@@ -2,7 +2,7 @@
 
 Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
-> **Early days:** the foundation is still being built (see the [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap)). The best ways to help right now are **ideas, component requests and feedback on the design**. Code contributions open up once the foundation lands.
+> **Early days:** the foundation is in place and forms and inputs are arriving (see the [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap)). **Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design still help just as much.
 
 ## Ways to help
 
