@@ -21,9 +21,15 @@ const trackClasses = [
   "h-1.5 w-full rounded-[calc(var(--radius)*4)] bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
   // The range and the thumbs are inside the track, and inherit this: their colours are the value.
   "[print-color-adjust:exact]",
+  "forced-colors:border forced-colors:border-[CanvasText] forced-colors:data-disabled:border-[GrayText]",
 ].join(" ");
 
-const rangeClasses = ["rounded-[calc(var(--radius)*4)] bg-primary select-none"].join(" ");
+const rangeClasses = [
+  "rounded-[calc(var(--radius)*4)] bg-primary select-none",
+  "forced-colors:bg-[Highlight] forced-colors:data-disabled:bg-[GrayText]",
+  // Base UI gives it the track's own thickness inline, which would cover the track's border.
+  "forced-colors:data-[orientation=horizontal]:h-full! forced-colors:data-[orientation=vertical]:w-full!",
+].join(" ");
 
 const thumbClasses = [
   "size-5 rounded-[calc(var(--radius)*4)] border-2 border-primary bg-background shadow-xs select-none",
@@ -32,6 +38,10 @@ const thumbClasses = [
   "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
   // Focused while invalid: the ring turns full-strength red, so focus still shows.
   "data-invalid:has-[:focus-visible]:ring-destructive",
+  "forced-colors:border-[ButtonText] forced-colors:bg-[ButtonText]",
+  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText]",
+  // Forced colours paint over the red and draw no ring, so the thumb itself changes.
+  "forced-colors:data-invalid:border-dashed forced-colors:data-invalid:bg-[Canvas]",
 ].join(" ");
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
@@ -66,7 +76,11 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       aria-label={namesThumb ? undefined : label}
       aria-labelledby={namesThumb ? undefined : labelledBy}
       className={mergeClassName(
-        ["flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50"],
+        [
+          "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // Its parts turn grey instead.
+          "forced-colors:data-disabled:opacity-100",
+        ],
         className,
       )}
       {...props}
@@ -104,6 +118,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   props: SliderProps<Value> & RefAttributes<HTMLDivElement>,
 ) => ReactElement;
 
+const disabledText = "forced-colors:data-disabled:text-[GrayText]";
+
 export type SliderLabelProps = BaseSlider.Label.Props;
 
 export const SliderLabel = forwardRef<HTMLDivElement, SliderLabelProps>(function SliderLabel(
@@ -115,7 +131,7 @@ export const SliderLabel = forwardRef<HTMLDivElement, SliderLabelProps>(function
     <BaseSlider.Label
       ref={ref}
       data-slot="slider-label"
-      className={mergeClassName(labelClasses, className)}
+      className={mergeClassName([labelClasses, disabledText], className)}
       {...props}
     />
   );
@@ -131,7 +147,10 @@ export const SliderValue = forwardRef<HTMLOutputElement, SliderValueProps>(funct
     <BaseSlider.Value
       ref={ref}
       data-slot="slider-value"
-      className={mergeClassName("text-muted-foreground text-sm tabular-nums", className)}
+      className={mergeClassName(
+        ["text-muted-foreground text-sm tabular-nums", disabledText],
+        className,
+      )}
       {...props}
     />
   );

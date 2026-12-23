@@ -13,12 +13,15 @@ const trackClasses = [
   "relative h-2 w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
   // The fill is inside the track, and inherits this: the two colours are the value.
   "[print-color-adjust:exact]",
+  "forced-colors:border forced-colors:border-[CanvasText]",
 ].join(" ");
 
 const indicatorClasses = [
-  "h-full rounded-[calc(var(--radius)*4)] bg-primary transition-[width] duration-150 motion-reduce:transition-none",
+  "h-full rounded-[calc(var(--radius)*4)] bg-primary transition-[width] duration-150 motion-reduce:transition-none forced-colors:bg-[Highlight]",
   "rtl:[--glowyx-progress-dir:-1] data-indeterminate:w-2/5 data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite]",
-  "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70",
+  "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70 forced-colors:motion-reduce:data-indeterminate:opacity-100",
+  // Held still it fills the track, so stripes tell it from a finished bar, in forced colours too.
+  "motion-reduce:data-indeterminate:[mask-image:repeating-linear-gradient(-45deg,#000_0_6px,transparent_6px_12px)]",
 ].join(" ");
 
 export type ProgressProps = BaseProgress.Root.Props;

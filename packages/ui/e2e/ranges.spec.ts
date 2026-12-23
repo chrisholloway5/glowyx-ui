@@ -120,3 +120,105 @@ test("tracks, fills and thumbs keep their colours on paper", async ({ page }) =>
     expect(await css(part(page, testId, slot), "print-color-adjust"), slot).toBe("exact");
   }
 });
+
+for (const forcedColors of ["none", "active"] as const) {
+  test.describe(`without motion, forced colours ${forcedColors}`, () => {
+    test.use({ forcedColors, reducedMotion: "reduce" });
+
+    test("a bar with no value is striped, so it doesn't pass for a finished one", async ({
+      page,
+    }) => {
+      await open(page);
+      const mask = (testId: string) => css(part(page, testId, "progress-indicator"), "mask-image");
+      expect(await mask("progress-busy")).toContain("repeating-linear-gradient");
+      expect(await mask("progress-full")).toBe("none");
+      expect(await css(part(page, "progress-busy", "progress-indicator"), "opacity")).toBe(
+        forcedColors === "active" ? "1" : "0.7",
+      );
+      const picture = (testId: string) => part(page, testId, "progress-track").screenshot();
+      expect((await picture("progress-busy")).equals(await picture("progress-full"))).toBe(false);
+    });
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`in forced colours, ${colorScheme}`, () => {
+    test.use({
+      forcedColors: "active",
+      colorScheme,
+      viewport: { width: 400, height: 1200 },
+    });
+
+    test("tracks have an edge, and fills and thumbs a system colour", async ({ page }) => {
+      await open(page);
+      const [line, chosen, button] = await Promise.all(
+        ["CanvasText", "Highlight", "ButtonText"].map((colour) => resolved(page, colour)),
+      );
+      for (const track of [
+        part(page, "low", "slider-track"),
+        part(page, "progress-low", "progress-track"),
+      ]) {
+        expect(await css(track, "border-top-width")).toBe("1px");
+        expect(await css(track, "border-top-color")).toBe(line);
+      }
+      expect(await css(part(page, "low", "slider-range"), "background-color")).toBe(chosen);
+      expect(await css(part(page, "progress-low", "progress-indicator"), "background-color")).toBe(
+        chosen,
+      );
+      expect(await css(part(page, "low", "slider-thumb"), "background-color")).toBe(button);
+    });
+
+    test("a slider's range stays inside its track's edge, lying or upright", async ({ page }) => {
+      await open(page);
+      for (const [testId, start, size] of [
+        ["low", "y", "height"],
+        ["upright", "x", "width"],
+      ] as const) {
+        const track = await part(page, testId, "slider-track").boundingBox();
+        const range = await part(page, testId, "slider-range").boundingBox();
+        if (!track || !range) throw new Error("The slider isn't drawn");
+        expect(range[size], testId).toBe(track[size] - 2);
+        expect(range[start], testId).toBe(track[start] + 1);
+      }
+    });
+
+    test("20% and 80% look different, with their thumbs out of the picture", async ({ page }) => {
+      await open(page, { host: "[data-slot=slider-thumb] { opacity: 0 }" });
+      const picture = (testId: string, slot: string) => part(page, testId, slot).screenshot();
+      expect(
+        (await picture("low", "slider-track")).equals(await picture("high", "slider-track")),
+      ).toBe(false);
+      expect(
+        (await picture("progress-low", "progress-track")).equals(
+          await picture("progress-high", "progress-track"),
+        ),
+      ).toBe(false);
+    });
+
+    test("a disabled slider is grey in every part, and not faded as well", async ({ page }) => {
+      await open(page);
+      const grey = await resolved(page, "GrayText");
+      expect(await css(page.getByTestId("disabled"), "opacity")).toBe("1");
+      for (const [slot, property] of [
+        ["slider-label", "color"],
+        ["slider-value", "color"],
+        ["slider-track", "border-top-color"],
+        ["slider-range", "background-color"],
+        ["slider-thumb", "background-color"],
+        ["slider-thumb", "border-top-color"],
+      ] as const) {
+        expect(await css(part(page, "disabled", slot), property), `${slot} ${property}`).toBe(grey);
+      }
+    });
+
+    test("an invalid thumb is hollow with a dashed edge, focused or not", async ({ page }) => {
+      await open(page);
+      const thumb = part(page, "invalid", "slider-thumb");
+      expect(await css(thumb, "border-top-style")).toBe("dashed");
+      expect(await css(thumb, "background-color")).toBe(await resolved(page, "Canvas"));
+      await page.getByRole("slider", { name: "Volume" }).press("ArrowRight");
+      expect(await css(thumb, "border-top-style")).toBe("dashed");
+      expect(await css(thumb, "outline-style")).toBe("solid");
+    });
+  });
+}

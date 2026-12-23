@@ -2609,7 +2609,7 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       'Name every bar with a ProgressLabel, or with aria-label on Progress. Screen readers read the value as a percentage, and a bar with no value as "indeterminate progress".',
     motion:
-      "The bar moves to a new value over 150 ms. A bar with no value slides across the track, again and again, from the start of the line to its end; with reduced motion it holds still, paler than a full bar, across the track.",
+      "The bar moves to a new value over 150 ms. A bar with no value slides across the track, again and again, from the start of the line to its end; with reduced motion it holds still, as pale stripes across the whole track.",
   },
   {
     slug: "spinner",
