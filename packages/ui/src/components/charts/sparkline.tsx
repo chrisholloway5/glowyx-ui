@@ -17,7 +17,7 @@ import {
 export interface SparklineOwnProps {
   /** The values, oldest first. `null` leaves a gap. */
   data: readonly (number | null)[];
-  /** Accessible name: with it, an image named by it. Without it, hidden as decoration. */
+  /** Accessible name: with it, or with aria-label or aria-labelledby, an image of that name. Without one, hidden as decoration. */
   label?: string | undefined;
   /** Fills a soft glow under the line. Default false. */
   area?: boolean | undefined;

@@ -570,7 +570,7 @@
       "name": "chart-parts",
       "type": "registry:component",
       "title": "Chart parts",
-      "description": "The data cursor, legend, axes, tooltip and hidden table that Line Chart and Bar Chart share.",
+      "description": "The data cursor, legend, axes, tooltip and hidden table that Line Chart and Bar Chart share, and the locale they share with Donut Chart.",
       "files": [
         {
           "path": "packages/ui/src/components/charts/chart-parts.tsx",

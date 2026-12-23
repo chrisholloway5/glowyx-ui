@@ -1711,7 +1711,7 @@ const pressedColourNote = {
 const layoutNote = (size: string) => ({
   id: "layout",
   title: "Size and layout",
-  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content: in a flex row, give it flex-1 or a width. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
+  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content, and shrinks to nothing where only the content would give it one: in a flex row, in a flex column with items-center, and in a grid with place-items-center. There, give it w-full or a width, or flex-1 in a row. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
 });
 
 /** The rows charts share. A table that lists its rows in its props' own order names each one, rather than spreading them. */
@@ -1840,7 +1840,7 @@ const barChartProps = {
   format: chartRows.format,
   axisFormat: {
     ...lineChartProps.axisFormat,
-    description: "How the y axis writes its ticks. Vertical only.",
+    description: `${lineChartProps.axisFormat.description} Vertical only.`,
   },
   locale: chartRows.locale,
   indexLabel: {
@@ -1925,7 +1925,7 @@ const sparklineProps: PropDocs<SparklineOwnProps> = {
   label: {
     type: "string",
     description:
-      "Accessible name. With it, the sparkline is an image named by it. Without it, it is hidden as decoration, so say the trend in text beside it.",
+      "Accessible name. With it, the sparkline is an image named by it, and aria-label or aria-labelledby does the same. With none of them it is hidden as decoration, so say the trend in text beside it.",
   },
   area: {
     type: "boolean",
@@ -3299,12 +3299,12 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        "A Line Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it.",
+        'A Line Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it. Without Tailwind, those classes do nothing or leave the plot no height: write style={{ height: "20rem" }} instead.',
       ),
       chartColoursNote,
     ],
     keyboard: [
-      { keys: "Tab", action: "Moves to the plot, at the latest point." },
+      { keys: "Tab", action: "Moves to the plot, at the latest point, or at the one you left." },
       { keys: "Arrow Right or Arrow Up", action: "Moves to the next point." },
       { keys: "Arrow Left or Arrow Down", action: "Moves to the previous point." },
       { keys: "Page Up or Page Down", action: "Jumps a tenth of the points." },
@@ -3336,12 +3336,12 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        "A vertical Bar Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it. A horizontal one grows with its rows.",
+        'A vertical Bar Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it. Without Tailwind, those classes do nothing or leave the plot no height: write style={{ height: "20rem" }} instead. A horizontal one grows with its rows.',
       ),
       chartColoursNote,
     ],
     keyboard: [
-      { keys: "Tab", action: "Moves to the plot, at the latest bar." },
+      { keys: "Tab", action: "Moves to the plot, at the latest bar, or at the one you left." },
       { keys: "Arrow Right or Arrow Up", action: "Moves to the next bar." },
       { keys: "Arrow Left or Arrow Down", action: "Moves to the previous bar." },
       { keys: "Page Up or Page Down", action: "Jumps a tenth of the bars." },
@@ -3368,7 +3368,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        "A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower.",
+        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass className to limit it, such as max-w-md. Without Tailwind, write style={{ maxWidth: "28rem" }} instead.`,
       ),
       chartColoursNote,
     ],
@@ -3391,12 +3391,12 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "layout",
         title: "Size and layout",
-        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
+        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead. To fill what text leaves of a flex row, use flex-1: w-full would push the text or the line out of it. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
       },
       chartColoursNote,
     ],
     accessibility:
-      'Without label it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With label it is an image with that name, so let the label say the trend, such as "Revenue, rising over 30 days". To link it, put it inside a link instead of rendering it as one.',
+      'Without label, aria-label or aria-labelledby it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With one of them it is an image with that name, so let the name say the trend, such as "Revenue, rising over 30 days". To link it, put it inside a link instead of rendering it as one.',
     motion: "It doesn't move.",
   },
 ];
