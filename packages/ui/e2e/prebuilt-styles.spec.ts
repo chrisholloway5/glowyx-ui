@@ -1343,7 +1343,7 @@ for (const [condition, host] of [
         for (const width of [320, 1280]) {
           await page.setViewportSize({ width, height: 900 });
           await open(page, host, { resizeObserver });
-          for (const chart of ["line-chart"]) {
+          for (const chart of ["line-chart", "bar-chart"]) {
             const root = page.getByTestId(chart);
             const axis = root.locator(`[data-slot=${chart}-x-axis]`);
             if (resizeObserver === "live") await expect(axis).toHaveAttribute("data-measured", "");
@@ -1382,6 +1382,32 @@ for (const [condition, host] of [
           }
         }
       });
+
+      test(`a column chart's long labels stay inside its axis on a 320px phone, hidden ones too (${resizeObserver})`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await open(page, host, { resizeObserver });
+        const axis = page
+          .getByTestId("bar-chart-long-labels")
+          .locator("[data-slot=bar-chart-x-axis]");
+        if (resizeObserver === "live") await expect(axis).toHaveAttribute("data-measured", "");
+        const { left, right, labels } = await axis.evaluate((el) => {
+          const edges = (node: Element) => {
+            const box = node.getBoundingClientRect();
+            return { left: box.left, right: box.right };
+          };
+          return { ...edges(el), labels: Array.from(el.children, edges) };
+        });
+        expect(labels).toHaveLength(13);
+        for (const [i, label] of labels.entries()) {
+          expect(label.left, `label ${i}`).toBeGreaterThanOrEqual(left - 0.5);
+          expect(label.right, `label ${i}`).toBeLessThanOrEqual(right + 0.5);
+        }
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        ).toBe(true);
+      });
     }
 
     test("the data cursor takes one tab stop, rings the plot, and its tooltip stays inside the plot from the first point to the last", async ({
@@ -1415,6 +1441,147 @@ for (const [condition, host] of [
         await page.keyboard.press("Tab");
         expect(await root.evaluate((el) => el.contains(document.activeElement))).toBe(false);
       }
+    });
+
+    test("bars rise from the zero line, and a negative bar hangs below it", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("bar-chart");
+      const zero = await root.locator("[data-slot=bar-chart-grid] [data-zero]").evaluate((line) => {
+        const box = line.getBoundingClientRect();
+        return box.top + box.height / 2;
+      });
+      const bars = await root.locator("[data-slot=bar-chart-bar]").evaluateAll((els) =>
+        els.map((el) => {
+          const box = el.getBoundingClientRect();
+          return { sign: el.getAttribute("data-sign"), top: box.top, bottom: box.bottom };
+        }),
+      );
+      expect(bars).toHaveLength(24);
+      expect(bars.filter((bar) => bar.sign === "negative")).toHaveLength(1);
+      for (const [i, bar] of bars.entries()) {
+        if (bar.sign === "negative") {
+          expect(Math.abs(bar.top - zero), `bar ${i}`).toBeLessThanOrEqual(1);
+          expect(bar.bottom, `bar ${i}`).toBeGreaterThan(zero + 1);
+        } else {
+          expect(Math.abs(bar.bottom - zero), `bar ${i}`).toBeLessThanOrEqual(1);
+          expect(bar.top, `bar ${i}`).toBeLessThan(zero - 1);
+        }
+      }
+    });
+
+    test("horizontal bar labels wrap on a 320px phone, and every value stays visible", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      const root = page.getByTestId("bar-chart-horizontal");
+      const container = (await root.boundingBox()) as { x: number; width: number };
+      const rows = await root.locator("[data-slot=bar-chart-row]").evaluateAll((els) =>
+        els.map((row) => {
+          const label = row.querySelector("[data-slot=bar-chart-row-label]") as HTMLElement;
+          const value = row.querySelector("[data-slot=bar-chart-value]") as HTMLElement;
+          const [outer, inner] = [row.getBoundingClientRect(), label.getBoundingClientRect()];
+          return {
+            name: label.textContent?.slice(0, 20),
+            scrollWidth: label.scrollWidth,
+            clientWidth: label.clientWidth,
+            insideRow:
+              inner.left >= outer.left - 0.5 &&
+              inner.right <= outer.right + 0.5 &&
+              inner.top >= outer.top - 0.5 &&
+              inner.bottom <= outer.bottom + 0.5,
+            value: value.textContent,
+            valueRight: value.getBoundingClientRect().right,
+          };
+        }),
+      );
+      expect(rows.map((row) => row.value)).toEqual(["1,840", "1,210", "870", "460", "95"]);
+      for (const row of rows) {
+        expect(row.scrollWidth, row.name).toBeLessThanOrEqual(row.clientWidth + 1);
+        expect(row.insideRow, row.name).toBe(true);
+        expect(row.valueRight, row.name).toBeLessThanOrEqual(container.x + container.width + 0.5);
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
+    test("horizontal bars start at one zero point and draw to one scale, however wide their values", async ({
+      page,
+    }) => {
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, host);
+        const rows = await page
+          .getByTestId("bar-chart-horizontal")
+          .locator("[data-slot=bar-chart-row]")
+          .evaluateAll((els) =>
+            els.map((row) => {
+              const bar = row.querySelector("[data-slot=bar-chart-bar]") as HTMLElement;
+              const value = row.querySelector("[data-slot=bar-chart-value]") as HTMLElement;
+              const box = bar.getBoundingClientRect();
+              return {
+                left: box.left,
+                width: box.width,
+                value: Number(value.textContent?.replace(",", "")),
+              };
+            }),
+          );
+        const [longest] = rows as [(typeof rows)[number]];
+        expect(rows).toHaveLength(5);
+        expect(longest.width).toBeGreaterThan(100);
+        for (const row of rows) {
+          const share = row.value / longest.value;
+          expect(Math.abs(row.left - longest.left), `${row.value} at ${width}px`).toBeLessThan(0.5);
+          expect(
+            Math.abs(row.width - longest.width * share),
+            `${row.value} at ${width}px`,
+          ).toBeLessThan(0.5);
+        }
+      }
+    });
+
+    test("marks stay visible in forced-colours mode", async ({ page }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await open(page, host);
+      // Forced colours drop backgrounds, so a bar shows by its border.
+      const borders = await page.locator("[data-slot=bar-chart-bar]").evaluateAll((els) =>
+        els.map((el) => {
+          const s = getComputedStyle(el);
+          return { style: s.borderTopStyle, width: Number.parseFloat(s.borderTopWidth) };
+        }),
+      );
+      expect(borders.length).toBeGreaterThan(0);
+      for (const [i, border] of borders.entries()) {
+        expect(border.style, `bar ${i}`).toBe("solid");
+        expect(border.width, `bar ${i}`).toBeGreaterThanOrEqual(1);
+      }
+      const canvas = await page.evaluate(() => {
+        const probe = document.createElement("div");
+        probe.style.backgroundColor = "Canvas";
+        document.body.append(probe);
+        const { backgroundColor } = getComputedStyle(probe);
+        probe.remove();
+        return backgroundColor;
+      });
+      const strokes = await page
+        .getByTestId("line-chart")
+        .locator("[data-slot=line-chart-line]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
+      expect(strokes).toHaveLength(2);
+      for (const stroke of strokes) {
+        expect(stroke).not.toBe("none");
+        expect(stroke).not.toBe(canvas);
+      }
+    });
+
+    test("charts change at once under reduced motion", async ({ page }) => {
+      await open(page, host);
+      const bar = page.getByTestId("bar-chart").locator("[data-slot=bar-chart-bar]").first();
+      await expect(bar).toHaveCSS("transition-property", "height, bottom");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(bar).toHaveCSS("transition-property", "none");
     });
   });
 }

@@ -21,6 +21,7 @@ import {
   AvatarGroup,
   AvatarImage,
   Badge,
+  BarChart,
   Breadcrumbs,
   BreadcrumbsItem,
   BreadcrumbsLink,
@@ -133,6 +134,29 @@ const sales = Array.from({ length: 30 }, (_, week) => ({
   online: (40 + Math.round(18 * Math.sin(week / 3)) + week) * 1000,
   stores:
     week === 12 ? null : (55 + Math.round(12 * Math.cos(week / 4)) + Math.floor(week / 2)) * 1000,
+}));
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// A year of new and lost subscribers: August is the one month with more leaving than joining.
+const subscribers = months.map((month, i) => ({
+  month: `${month} 2026`,
+  net: month === "Aug" ? -40 : 60 + i * 10,
+  paid: 30 + i * 5,
+}));
+
+// Best sellers, one of them named by a 60-character word with nowhere to break.
+const products = [
+  { product: "Stoneware teapot", sold: 1840 },
+  { product: "Extraordinarily".repeat(4), sold: 1210 },
+  { product: "Enamel kettle", sold: 870 },
+  { product: "Linen tea towels, pack of three", sold: 460 },
+  { product: "Trivet", sold: 95 },
+];
+
+// A quarter's thirteen weeks, named in full: on a phone two names don't fit side by side in any font.
+const weeks = [5, 12, 19, 26, 2, 9, 16, 23, 2, 9, 16, 23, 30].map((day, i) => ({
+  week: `Week from Monday ${day} ${i < 4 ? "January" : i < 8 ? "February" : "March"}`,
+  visits: 20 + i * 5,
 }));
 
 function GrowingPanel() {
@@ -661,6 +685,37 @@ function App() {
           ]}
           label="Sales by week"
           format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart" style={{ width: "100%" }}>
+        <BarChart
+          data={subscribers}
+          index="month"
+          series={[
+            { key: "net", label: "Net" },
+            { key: "paid", label: "Paid" },
+          ]}
+          label="Subscribers by month"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-long-labels" style={{ width: "100%" }}>
+        <BarChart
+          data={weeks}
+          index="week"
+          series={[{ key: "visits", label: "Visits" }]}
+          label="Visits by week"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-horizontal" style={{ width: "100%" }}>
+        <BarChart
+          data={products}
+          index="product"
+          series={[{ key: "sold", label: "Sold" }]}
+          orientation="horizontal"
+          label="Best sellers"
           locale="en-US"
         />
       </div>
