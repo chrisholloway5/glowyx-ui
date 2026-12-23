@@ -21,6 +21,15 @@ function App() {
           Save
         </Button>
       ))}
+      <a data-testid="filled-link" href="#save" className={buttonVariants()}>
+        Save
+      </a>
+      <Button data-testid="icon-filled" size="icon" aria-label="Remove row">
+        <Trash />
+      </Button>
+      <Button data-testid="disabled-outline" variant="outline" disabled>
+        Save
+      </Button>
       <Button data-testid="disabled" disabled>
         Save
       </Button>

@@ -11,6 +11,20 @@ async function box(page: Page, id: string, selector: string) {
 }
 
 const spinner = "[data-slot=button-spinner]";
+const filled = ["default", "secondary", "destructive"];
+
+/** The text colour, opacity and drawn edge of the button with this test id. */
+function look(page: Page, id: string) {
+  return page.getByTestId(id).evaluate((el) => {
+    const own = getComputedStyle(el);
+    // A filled variant draws its edge inside itself, so that it takes no room.
+    const inside = getComputedStyle(el, "::before");
+    const line = [own, inside].find(
+      (s) => s.content !== "none" && s.borderTopWidth === "1px" && s.borderTopStyle === "solid",
+    );
+    return { color: own.color, opacity: own.opacity, edge: line?.borderTopColor };
+  });
+}
 
 test.describe("a loading button", () => {
   /** The room between the spinner and the label, and which of them comes first from the left. */
@@ -111,4 +125,59 @@ test.describe("with a finger", () => {
     await page.mouse.down();
     await expect(link).toHaveCSS("text-decoration-line", "underline");
   });
+});
+
+test.describe("in forced colours", () => {
+  /** The size of each variant's button. */
+  async function sizes(page: Page) {
+    const found: Record<string, unknown> = {};
+    for (const id of [...filled, "outline", "ghost", "link", "filled-link", "icon-filled"]) {
+      const b = await page.getByTestId(id).boundingBox();
+      found[id] = [b?.width, b?.height];
+    }
+    return found;
+  }
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`a filled button has an edge, at the size it always is (${colorScheme})`, async ({
+      browser,
+    }) => {
+      const usual = await browser.newPage({ colorScheme });
+      await open(usual, { dark: colorScheme === "dark" });
+      const expected = await sizes(usual);
+      await usual.close();
+
+      const page = await browser.newPage({ colorScheme, forcedColors: "active" });
+      await open(page, { dark: colorScheme === "dark" });
+      expect(await sizes(page)).toEqual(expected);
+      for (const id of [...filled, "outline", "filled-link", "icon-filled"]) {
+        const { color, edge } = await look(page, id);
+        expect(edge, id).toBe(color);
+      }
+      // These two have no edge in any colours: Pagination tells its current page by having one.
+      for (const id of ["ghost", "link"]) expect((await look(page, id)).edge, id).toBeUndefined();
+      await page.close();
+    });
+
+    test(`a disabled button is grey, at full strength (${colorScheme})`, async ({ browser }) => {
+      const page = await browser.newPage({ colorScheme, forcedColors: "active" });
+      await open(page);
+      const [grey, text] = await page.evaluate(() =>
+        ["GrayText", "ButtonText"].map((color) => {
+          const probe = document.body.appendChild(document.createElement("i"));
+          probe.style.color = color;
+          const seen = getComputedStyle(probe).color;
+          probe.remove();
+          return seen;
+        }),
+      );
+      expect(grey).not.toBe(text);
+      for (const id of ["disabled", "disabled-focusable", "disabled-outline"]) {
+        expect(await look(page, id), id).toEqual({ color: grey, edge: grey, opacity: "1" });
+      }
+      // A loading button isn't dimmed in ordinary colours either.
+      expect((await look(page, "loading")).color).toBe(text);
+      await page.close();
+    });
+  }
 });
