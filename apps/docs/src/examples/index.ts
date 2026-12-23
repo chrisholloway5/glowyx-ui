@@ -26,6 +26,8 @@ import CheckboxTerms from "./checkbox-terms";
 import CollapsibleBasic from "./collapsible-basic";
 import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
+import ComboboxMultiple from "./combobox-multiple";
+import ComboboxObjects from "./combobox-objects";
 import ContextMenuBasic from "./context-menu-basic";
 import DialogBasic from "./dialog-basic";
 import DialogSeveralTriggers from "./dialog-several-triggers";
@@ -124,6 +126,8 @@ export const examples: Record<string, ComponentType> = {
   "collapsible-basic": CollapsibleBasic,
   "combobox-basic": ComboboxBasic,
   "combobox-field": ComboboxField,
+  "combobox-multiple": ComboboxMultiple,
+  "combobox-objects": ComboboxObjects,
   "context-menu-basic": ContextMenuBasic,
   "dialog-basic": DialogBasic,
   "dialog-several-triggers": DialogSeveralTriggers,

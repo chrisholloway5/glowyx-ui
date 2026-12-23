@@ -921,17 +921,39 @@ const comboboxProps = {
       "The options as data. Typing filters them, and the list function child renders each one.",
   },
   value: {
-    type: "Value",
-    description: "The chosen value. Use with onValueChange to control it.",
+    type: "Value | null",
+    description:
+      "The chosen value, or null for none. A list of values with multiple. Use with onValueChange to control it.",
   },
   defaultValue: {
-    type: "Value",
+    type: "Value | null",
     description:
       "The starting value, when you do not control it. When its form resets, it goes back to this.",
   },
   onValueChange: {
-    type: "(value: Value, details) => void",
-    description: "Called with the new value when the user chooses an option.",
+    type: "(value: Value | null, details) => void",
+    description:
+      "Called with the new value when the user chooses an option, and with null when the choice is cleared.",
+  },
+  multiple: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Lets the user choose several options. The field doesn't show them: see Several values.",
+  },
+  itemToStringLabel: {
+    type: "(value: Value) => string",
+    description:
+      "The text of an object: what the field shows and what typing is matched with. Not needed for { value, label }.",
+  },
+  itemToStringValue: {
+    type: "(value: Value) => string",
+    description: "What a form submits for an object. Not needed for { value, label }.",
+  },
+  isItemEqualToValue: {
+    type: "(item: Value, value: Value) => boolean",
+    description:
+      "Whether an option is the chosen one. By default an object must be the very same one, so pass this when the value comes from elsewhere than items.",
   },
   autoHighlight: {
     type: "boolean",
@@ -964,7 +986,7 @@ const comboboxInputProps: PropDocs<
   showClear: {
     type: "boolean",
     default: "false",
-    description: "Shows a button that clears the choice.",
+    description: "Shows a button that clears the choice. It has no effect with multiple.",
   },
   clearLabel: {
     type: "string",
@@ -2236,8 +2258,18 @@ export const componentDocs: ComponentDoc[] = [
     clientUsage: true,
     usage:
       'const fruits = ["Apple", "Apricot", "Banana"];\n\nexport function FruitCombobox() {\n  return (\n    <Field>\n      <FieldLabel>Fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInput placeholder="e.g. Apple" />\n        <ComboboxContent>\n          <ComboboxEmpty>No fruit found.</ComboboxEmpty>\n          <ComboboxList>\n            {(fruit: string) => (\n              <ComboboxItem key={fruit} value={fruit}>\n                {fruit}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </Field>\n  );\n}',
-    examples: ["combobox-basic", "combobox-field"],
+    examples: ["combobox-basic", "combobox-field", "combobox-multiple", "combobox-objects"],
     notes: [
+      {
+        id: "several-values",
+        title: "Several values",
+        text: "With multiple, the user ticks as many options as they like, and a form submits them all under the one name. The field itself shows none of them once it is closed, and showClear shows no button, so show the choices beside it. The Multiple example lists them in the field's description and counts them in the placeholder.",
+      },
+      {
+        id: "objects",
+        title: "Objects as options",
+        text: "Objects of the form { value, label } work as they are: the label is shown and the value is submitted. For any other object, pass itemToStringLabel, itemToStringValue and isItemEqualToValue, or the field shows it as JSON. TypeScript doesn't take the type of the value from items, so name it: <Combobox<Person> items={people}>. The Objects example has all of it.",
+      },
       {
         id: "client-component",
         title: "Client component",
@@ -2276,7 +2308,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Escape", action: "Closes the list. Pressed again, clears the choice." },
     ],
     accessibility:
-      "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches.",
+      "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches. ComboboxGroupLabel names a group of options and must sit inside a ComboboxGroup.",
     motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
