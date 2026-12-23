@@ -8,6 +8,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Field,
+  FieldLabel,
   Input,
 } from "glowyx-ui";
 
@@ -20,10 +22,10 @@ export default function DialogBasic() {
           <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>Change how your name appears to others.</DialogDescription>
         </DialogHeader>
-        <label className="grid gap-1.5 font-medium text-sm">
-          Display name
+        <Field>
+          <FieldLabel>Display name</FieldLabel>
           <Input defaultValue="Ada Lovelace" />
-        </label>
+        </Field>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <DialogClose render={<Button />}>Save changes</DialogClose>
