@@ -22,6 +22,7 @@ import {
   AvatarImage,
   Badge,
   Breadcrumbs,
+  BreadcrumbsEllipsis,
   BreadcrumbsItem,
   BreadcrumbsLink,
   BreadcrumbsList,
@@ -34,6 +35,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  CheckboxGroup,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -152,9 +154,12 @@ function GrowingPanel() {
   );
 }
 
+// Named, because a control's hidden input is absolute only when it has a name, and the
+// scrolling-shell check looks for those. Name a control only inside a part of ours: on its own,
+// nothing would hold that input.
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Field invalid>
+    <Field invalid name={label.toLowerCase()}>
       <FieldLabel>{label}</FieldLabel>
       {children}
     </Field>
@@ -240,10 +245,10 @@ function DisabledControls() {
   return (
     <div style={{ width: 300 }}>
       <Label>
-        <Switch data-testid="switch-disabled-in-label" disabled /> Wi-Fi
+        <Switch data-testid="switch-disabled-in-label" name="wi-fi" disabled /> Wi-Fi
       </Label>
       <Label>
-        <Checkbox data-testid="checkbox-disabled-in-label" disabled /> Subscribe
+        <Checkbox data-testid="checkbox-disabled-in-label" name="subscribe" disabled /> Subscribe
       </Label>
       <Field disabled>
         <FieldLabel>
@@ -310,10 +315,14 @@ function App() {
             <FieldLabel>Street</FieldLabel>
             <Input />
           </Field>
+          <Checkbox name="gift" aria-label="This is a gift" />
         </Fieldset>
       </div>
       <Checkbox data-testid="checkbox" aria-label="Subscribe" />
-      <RadioGroup aria-label="Plan" defaultValue="pro">
+      <CheckboxGroup aria-label="Toppings">
+        <Checkbox name="toppings" value="ham" aria-label="Ham" />
+      </CheckboxGroup>
+      <RadioGroup aria-label="Plan" name="plan" defaultValue="pro">
         <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
       </RadioGroup>
       <div style={{ width: 300 }}>
@@ -450,6 +459,7 @@ function App() {
           </BreadcrumbsList>
         </Breadcrumbs>
       </div>
+      <BreadcrumbsEllipsis />
       {/* No width of its own: ten pages, with Previous and Next, take the page's. */}
       <div data-testid="pagination">
         <Pagination>
@@ -506,6 +516,7 @@ function App() {
             {seat}
           </p>
         ))}
+        <Checkbox name="seats" aria-label="All seats" />
       </ScrollArea>
       {/* No width of its own: the box takes the page's, and the table inside asks for 576px. */}
       <div data-testid="table-wide">

@@ -1198,6 +1198,49 @@ for (const [condition, host] of [
       await expect(container).not.toHaveAttribute("tabindex");
     });
 
+    test("nothing hidden escapes a scrolling app shell", async ({ page }) => {
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 720 });
+        await open(page, host);
+        await page.keyboard.press("Escape");
+        await expect(page.getByTestId("dialog")).toBeHidden();
+        const seen = await page.evaluate(() => {
+          // The usual app layout: the main area scrolls, and has no position of its own. The spacer
+          // starts every part below the fold. The padding matters: a hidden box sits 1px up and to
+          // the left of its place, and a page never grows for what lies past its left edge.
+          const shell = document.createElement("main");
+          shell.style.cssText =
+            "box-sizing: border-box; height: 600px; overflow: auto; padding: 16px";
+          const spacer = document.createElement("div");
+          spacer.style.height = "2000px";
+          shell.append(spacer, document.getElementById("root") as HTMLElement);
+          document.body.append(shell);
+          // An absolute box scrolls with, and is clipped by, the scroller around it only when its
+          // containing block is that scroller or something inside it.
+          const escaped: string[] = [];
+          for (const el of shell.querySelectorAll("*")) {
+            // offsetParent is the containing block. SVG elements have none.
+            if (!(el instanceof HTMLElement) || el.getClientRects().length === 0) continue;
+            if (getComputedStyle(el).position !== "absolute") continue;
+            let scroller = el.parentElement as HTMLElement;
+            while (!/auto|scroll/.test(getComputedStyle(scroller).overflow))
+              scroller = scroller.parentElement as HTMLElement;
+            if (scroller.contains(el.offsetParent)) continue;
+            const part = el.closest("[data-slot]")?.getAttribute("data-slot");
+            const what = el.getAttribute("name") ?? el.textContent?.slice(0, 20);
+            escaped.push(`${el.localName} "${what}" in ${part}`);
+          }
+          const { scrollWidth, scrollHeight } = document.documentElement;
+          return { scrollWidth, scrollHeight, escaped };
+        });
+        expect(seen, `at ${width}px`).toEqual({
+          scrollWidth: width,
+          scrollHeight: 720,
+          escaped: [],
+        });
+      }
+    });
+
     test("a chart's hidden table adds no scroll to a 320px page that ends with the chart", async ({
       page,
     }) => {
