@@ -27,6 +27,12 @@ test.beforeAll(async () => {
       write: false,
       minify: false,
       lib: { entry: join(here, "fixture", "main.tsx"), formats: ["iife"], name: "fixture" },
+      rolldownOptions: {
+        // Base UI's "use client" lines mean nothing in one script. Any other warning still shows.
+        onwarn(warning, warn) {
+          if (warning.code !== "MODULE_LEVEL_DIRECTIVE") warn(warning);
+        },
+      },
     },
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
