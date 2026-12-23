@@ -5,6 +5,8 @@ import { defineConfig, devices } from "@playwright/test";
  * package: the built package in an app without Tailwind (needs npm run build).
  */
 export default defineConfig({
+  // Every test opens its own page, so the tests of one file can run on several workers.
+  fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
