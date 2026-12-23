@@ -408,7 +408,7 @@ function DrawnChart({
           type="range"
           dir="ltr"
           data-slot={`${chart}-cursor`}
-          className="sr-only"
+          className="pointer-events-none absolute inset-0 m-0 size-full opacity-0 outline-none"
           aria-label={label}
           aria-describedby={description ? descriptionId : undefined}
           aria-valuetext={`${rows[current]}: ${textAt(current)}`}
@@ -423,6 +423,7 @@ function DrawnChart({
             aria-hidden="true"
             data-slot={`${chart}-tooltip`}
             data-side={tipX < 50 ? "right" : "left"}
+        {/* As large as the plot, so that focus scrolls all of it into view, and unseen: the plot draws the ring. */}
             className={cn(
               "pointer-events-none absolute top-0 left-(--chart-px) z-10 w-max max-w-[min(16rem,100%)] -translate-x-(--chart-x) rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
               popupClasses.shadow,
