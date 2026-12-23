@@ -1883,7 +1883,7 @@ const donutChartProps = {
     type: "number",
     default: "5",
     description:
-      "How many segments to draw before the smallest of the rest merge into Other. Above five, pass more colors too, because the default ones start again.",
+      "How many segments to draw before the rest, the smallest, merge into Other. A single one left over keeps its name and comes last. Above five, pass more colors too, because the default ones start again.",
   },
   otherLabel: {
     type: "string",

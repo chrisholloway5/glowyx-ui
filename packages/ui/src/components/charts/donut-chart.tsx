@@ -37,7 +37,7 @@ export interface DonutChartOwnProps<T extends object> {
   description?: string | undefined;
   /** A colour for each row of `data`, in order. A shorter list goes to the segments as drawn and starts again past its end, as the default five chart colours do. */
   colors?: readonly string[] | undefined;
-  /** How many segments to draw before the smallest of the rest merge into Other. Default 5. */
+  /** How many segments to draw before the rest, the smallest, merge into Other. A single one left keeps its name. Default 5. */
   maxSegments?: number | undefined;
   otherLabel?: string | undefined;
   totalLabel?: string | undefined;
@@ -82,7 +82,10 @@ interface DonutRow {
 const isDrawn = (row: DonutRow): row is DonutRow & { value: number } =>
   row.value !== null && row.value > 0;
 
-/** The rows as listed: past `max` positive ones, the largest `max` stay where they are and the rest become one last row. */
+/**
+ * The rows as listed: past `max` positive ones, the largest `max` stay where they are and the rest become one last
+ * row. A single row left over goes last under its own name, which "Other" would hide.
+ */
 function mergeRows(
   rows: readonly DonutRow[],
   max: number,
@@ -93,25 +96,28 @@ function mergeRows(
   // Sorting is stable, so the earlier of two equal rows stays.
   const rest = drawn.sort((a, b) => b.value - a.value).slice(Math.max(0, max));
   const merged = new Set(rest.map((row) => row.id));
-  return [
-    ...rows.filter((row) => !merged.has(row.id)),
-    { id: OTHER, label: otherLabel, value: rest.reduce((sum, row) => sum + row.value, 0) },
-  ];
+  const last =
+    rest.length === 1
+      ? rest
+      : [{ id: OTHER, label: otherLabel, value: rest.reduce((sum, row) => sum + row.value, 0) }];
+  return [...rows.filter((row) => !merged.has(row.id)), ...last];
 }
 
 /**
  * Each drawn row's colour. With a colour for every row of the data, a row keeps its own whichever
- * others are drawn. A shorter list goes to the segments as drawn and starts again past its end.
- * Where that would give the last segment the first one's colour, which it touches, it takes the next.
+ * others are drawn. A shorter list goes to the segments as drawn, up to `max` of them, and starts
+ * again past its end. Where that would give the last segment the first one's colour, which it
+ * touches, it takes the next.
  */
 function ringColors(
   drawn: readonly DonutRow[],
   rowCount: number,
   colors: readonly string[],
+  max: number,
 ): string[] {
   return drawn.map(({ id }, i) => {
-    if (id === OTHER) return "var(--muted-foreground)";
-    if (colors.length >= rowCount) return colors[id] as string;
+    if (id !== OTHER && colors.length >= rowCount) return colors[id] as string;
+    if (id === OTHER || i >= max) return "var(--muted-foreground)";
     const meetsFirst = i > 0 && i === drawn.length - 1 && i % colors.length === 0;
     return colors[(meetsFirst ? i + 1 : i) % colors.length] as string;
   });
@@ -167,7 +173,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   const values = drawn.map((row) => row.value);
   const sum = values.reduce((total, value) => total + value, 0);
   const percents = shares(values);
-  const palette = ringColors(drawn, data.length, colors?.length ? colors : chartColors);
+  const palette = ringColors(
+    drawn,
+    data.length,
+    colors?.length ? colors : chartColors,
+    maxSegments,
+  );
   const drawnShares = values.map((value) => Math.max(value / sum, LEAST_SHARE));
   const segments = ringDashes(drawnShares, CIRCUMFERENCE, GAP).map((dash, i) => {
     const { id, label } = drawn[i] as DonutRow;

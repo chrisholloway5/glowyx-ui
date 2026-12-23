@@ -314,12 +314,26 @@ describe("DonutChart", () => {
 
   it("keeps the earlier of two equal rows, and puts Other after the rows that aren't drawn", () => {
     const { rerender } = render(<Sources data={rowsOf([5, 5, 5, 0])} maxSegments={2} />);
+    expect(legend().map((row) => row[0])).toEqual(["A", "B", "D", "C"]);
+    rerender(<Sources data={rowsOf([5, 5, 5, 0, 5])} maxSegments={2} />);
     expect(legend().map((row) => row[0])).toEqual(["A", "B", "D", "Other"]);
     // With nothing kept, everything is Other: one full ring.
     for (const maxSegments of [0, -1]) {
       rerender(<Sources data={rowsOf([5, 5, 5])} maxSegments={maxSegments} />);
       expect(legend()).toEqual([["Other", "15", "100%"]]);
     }
+  });
+
+  it("names a single row over maxSegments, because Other would hide it", () => {
+    const data = rowsOf([30, 3, 25, 10, 8, 15]);
+    const { rerender } = render(<Sources data={data} />);
+    expect(legend().map((row) => row[0])).toEqual(["A", "C", "D", "E", "F", "B"]);
+    expect(legend().at(-1)).toEqual(["B", "3", "3%"]);
+    // The five default colours have none left for it.
+    expect(coloursOf("donut-chart-segment")).toEqual([...chartColors, "var(--muted-foreground)"]);
+    // A colour of its own it keeps.
+    rerender(<Sources data={data} colors={["a", "b", "c", "d", "e", "f"]} />);
+    expect(coloursOf("donut-chart-segment")).toEqual(["a", "c", "d", "e", "f", "b"]);
   });
 
   it("lists a zero, negative or missing value without drawing it", () => {
