@@ -14,8 +14,8 @@ export default function Home() {
             Build something <GradientText>brilliant</GradientText>
           </h1>
           <p className="max-w-2xl text-foreground text-lg sm:text-xl">
-            Accessible React components and animated effects, free and MIT licensed. Install the
-            package, or copy the source into your project with the shadcn CLI.
+            Accessible React components, charts and animated effects, free and MIT licensed. Install
+            the package, or copy the source into your project with the shadcn CLI.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/docs/getting-started/" className={buttonVariants({ size: "lg" })}>
@@ -38,6 +38,15 @@ export default function Home() {
         >
           Two ways to install
         </h2>
+        <p className="mt-4 text-muted-foreground">
+          <Link
+            href="/docs/getting-started/"
+            className="rounded-sm text-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+          >
+            Getting started
+          </Link>{" "}
+          has the rest: the styles to import, dark mode and a first component.
+        </p>
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-3">
             <SubHeading>Install the package</SubHeading>
