@@ -178,13 +178,14 @@ export function shares(values: readonly number[]): number[] {
   if (!(total > 0)) return values.map(() => 0);
   const exact = values.map((value) => (value / total) * 100);
   const whole = exact.map((value) => Math.floor(value + 1e-9));
-  const remainders = exact.map((value, i) => Math.max(0, value - (whole[i] as number)));
+  // Rounded once, to billionths, so float noise doesn't split a tie and every pair compares the same way.
+  const remainders = exact.map((value, i) =>
+    Math.round(Math.max(0, value - (whole[i] as number)) * 1e9),
+  );
   let left = 100 - whole.reduce((sum, value) => sum + value, 0);
   const order = remainders
     .map((remainder, index) => ({ remainder, index }))
-    .sort((a, b) =>
-      Math.abs(a.remainder - b.remainder) < 1e-9 ? a.index - b.index : b.remainder - a.remainder,
-    );
+    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
   for (const { index } of order) {
     if (left <= 0) break;
     whole[index] = (whole[index] as number) + 1;
@@ -198,10 +199,11 @@ export function serverStride(count: number): number {
   return Math.max(1, Math.ceil(count / 6));
 }
 
-/** The rows labelled at `stride`, counted back from the latest, in ascending order. */
+/** The rows labelled at `stride`, counted back from the latest, in ascending order. A stride below 1 counts as 1. */
 export function labelledIndices(count: number, stride: number): number[] {
+  const step = Math.max(1, stride);
   const indices: number[] = [];
-  for (let i = count - 1; i >= 0; i -= stride) indices.unshift(i);
+  for (let i = count - 1; i >= 0; i -= step) indices.unshift(i);
   return indices;
 }
 

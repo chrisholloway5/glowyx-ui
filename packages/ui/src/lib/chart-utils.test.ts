@@ -190,6 +190,14 @@ describe("shares", () => {
 
   it("treats near-equal remainders as ties, which go to the earlier row", () => {
     expect(shares([4200, 2600, 1500, 700])).toEqual([47, 29, 16, 8]);
+    // 66.6…, 16.6… and 16.6…: one remainder three times, though as floats the later two come out larger.
+    expect(shares([4, 1, 1])).toEqual([67, 17, 16]);
+  });
+
+  it("puts near-equal remainders in one order, however they chain", () => {
+    // Remainders of 0.3333333327, 0.3333333333 and 0.3333333339: each within a billionth of the next, but the
+    // ends further apart. To nine decimals only the third differs, and it is the largest.
+    expect(shares([333_333_333_330, 333_333_333_336, 333_333_333_342])).toEqual([33, 33, 34]);
   });
 });
 
@@ -203,6 +211,12 @@ describe("label strides", () => {
     expect(labelledIndices(30, 5)).toEqual([4, 9, 14, 19, 24, 29]);
     expect(labelledIndices(7, 2)).toEqual([0, 2, 4, 6]);
     expect(labelledIndices(8, 3)).toEqual([1, 4, 7]);
+  });
+
+  it("labels every row at a stride below 1", () => {
+    expect(labelledIndices(5, 0)).toEqual([0, 1, 2, 3, 4]);
+    expect(labelledIndices(5, -2)).toEqual([0, 1, 2, 3, 4]);
+    expect(labelledIndices(5, 0.5)).toEqual([0, 1, 2, 3, 4]);
   });
 
   it("fits labels with 8px between neighbours", () => {
