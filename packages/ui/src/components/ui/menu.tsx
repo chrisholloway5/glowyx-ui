@@ -97,17 +97,25 @@ export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuI
   );
 });
 
-export type MenuLinkItemProps = BaseMenu.LinkItem.Props;
+export interface MenuLinkItemProps extends BaseMenu.LinkItem.Props {
+  /**
+   * Whether choosing the item closes the menu.
+   * @default true
+   */
+  closeOnClick?: boolean | undefined;
+}
 
 /** An item that goes to another page. */
 export const MenuLinkItem = forwardRef<HTMLAnchorElement, MenuLinkItemProps>(function MenuLinkItem(
-  { className, ...props },
+  // Base UI leaves the menu open, over the new page of an app that changes pages by itself.
+  { className, closeOnClick = true, ...props },
   ref,
 ) {
   return (
     <BaseMenu.LinkItem
       ref={ref}
       data-slot="menu-link-item"
+      closeOnClick={closeOnClick}
       className={mergeClassName(itemClasses, className)}
       {...props}
     />

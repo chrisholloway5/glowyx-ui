@@ -45,6 +45,7 @@ import type {
   MenuCheckboxItemProps,
   MenuContentProps,
   MenuItemProps,
+  MenuLinkItemProps,
   MenuProps,
   MenuRadioGroupProps,
   MenuTriggerProps,
@@ -1580,6 +1581,18 @@ const menuItemProps: PropDocs<
   },
 };
 
+const menuLinkItemProps: PropDocs<Pick<MenuLinkItemProps, "href" | "closeOnClick">> = {
+  href: {
+    type: "string",
+    description: "The address of the page it goes to.",
+  },
+  closeOnClick: {
+    type: "boolean",
+    default: "true",
+    description: "Whether choosing the item closes the menu.",
+  },
+};
+
 const menuCheckboxItemProps: PropDocs<
   Pick<MenuCheckboxItemProps, "checked" | "defaultChecked" | "onCheckedChange" | "closeOnClick">
 > = {
@@ -3004,6 +3017,7 @@ export const componentDocs: ComponentDoc[] = [
       { component: "MenuTrigger", rows: menuTriggerProps },
       { component: "MenuContent", rows: menuContentProps },
       { component: "MenuItem", rows: menuItemProps },
+      { component: "MenuLinkItem", rows: menuLinkItemProps },
       { component: "MenuCheckboxItem", rows: menuCheckboxItemProps },
       { component: "MenuRadioGroup", rows: menuRadioGroupProps },
     ],

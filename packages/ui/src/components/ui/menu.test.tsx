@@ -137,6 +137,28 @@ describe("Menu", () => {
     expect(link).toHaveAttribute("href", "/settings");
   });
 
+  it("closes when a link item is chosen, unless closeOnClick is false", async () => {
+    render(
+      <Menu>
+        <MenuTrigger>Account</MenuTrigger>
+        <MenuContent>
+          <MenuLinkItem href="#settings">Settings</MenuLinkItem>
+          <MenuLinkItem href="#help" closeOnClick={false}>
+            Help
+          </MenuLinkItem>
+        </MenuContent>
+      </Menu>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Account" }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Help" }));
+    expect(window.location.hash).toBe("#help");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("menuitem", { name: "Settings" }));
+    expect(window.location.hash).toBe("#settings");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    window.location.hash = "";
+  });
+
   it("marks a destructive item", async () => {
     render(<Demo defaultOpen />);
     const item = await screen.findByRole("menuitem", { name: "Delete" });
