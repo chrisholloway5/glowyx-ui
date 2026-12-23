@@ -101,22 +101,54 @@ describe("GradientText", () => {
     expect(colorsOf(screen.getByTestId("g"))).toBe("red, blue, red");
   });
 
-  it("sets the cycle length from speed", () => {
+  it("takes the seconds for one pass from duration, 6 by default", () => {
     render(
-      <GradientText data-testid="g" speed={4}>
-        x
-      </GradientText>,
+      <>
+        <GradientText data-testid="default">x</GradientText>
+        <GradientText data-testid="slow" duration={8}>
+          x
+        </GradientText>
+      </>,
     );
-    expect(screen.getByTestId("g").style.getPropertyValue("--glowyx-gradient-duration")).toBe("4s");
+    const seconds = (id: string) =>
+      screen.getByTestId(id).style.getPropertyValue("--glowyx-gradient-duration");
+    expect(seconds("default")).toBe("6s");
+    expect(seconds("slow")).toBe("8s");
   });
 
-  it("can be static", () => {
-    render(
-      <GradientText data-testid="g" animate={false}>
+  it("stays paused while paused is set, and goes on when it isn't", () => {
+    const { rerender } = render(
+      <GradientText data-testid="g" paused>
         x
       </GradientText>,
     );
-    expect(screen.getByTestId("g")).toHaveAttribute("data-animate", "false");
+    const el = screen.getByTestId("g");
+    act(() => triggerIntersection(el, true));
+    expect(el).toHaveAttribute("data-paused");
+    rerender(<GradientText data-testid="g">x</GradientText>);
+    expect(el).not.toHaveAttribute("data-paused");
+    rerender(
+      <GradientText data-testid="g" paused>
+        x
+      </GradientText>,
+    );
+    expect(el).toHaveAttribute("data-paused");
+  });
+
+  it("goes on when render puts the words in another element", () => {
+    const { rerender } = render(<GradientText data-testid="g">x</GradientText>);
+    act(() => triggerIntersection(screen.getByTestId("g"), true));
+    rerender(
+      <GradientText data-testid="g" render={<strong />}>
+        x
+      </GradientText>,
+    );
+    const el = screen.getByTestId("g");
+    expect(el.tagName).toBe("STRONG");
+    act(() => triggerIntersection(el, false));
+    expect(el).toHaveAttribute("data-paused");
+    act(() => triggerIntersection(el, true));
+    expect(el).not.toHaveAttribute("data-paused");
   });
 
   it("pauses off-screen and while the tab is hidden", () => {

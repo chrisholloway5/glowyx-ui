@@ -1448,8 +1448,17 @@ const gradientTextProps: PropDocs<GradientTextOwnProps> = {
     description:
       "Colours of the gradient, in order; it loops back to the first. Check each keeps 4.5:1 on your background.",
   },
-  speed: { type: "number", default: "6", description: "Seconds per cycle." },
-  animate: { type: "boolean", default: "true", description: "Set false for a still gradient." },
+  duration: {
+    type: "number",
+    default: "6",
+    description: "Seconds for one pass of the gradient. A bigger number is slower.",
+  },
+  paused: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Holds the gradient where it is; it goes on from there. Set it from the start for a still gradient.",
+  },
 };
 
 const auroraProps: PropDocs<AuroraOwnProps> = {

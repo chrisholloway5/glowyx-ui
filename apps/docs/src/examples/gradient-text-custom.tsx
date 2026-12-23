@@ -7,7 +7,7 @@ const teal = "color-mix(in oklab, oklch(0.62 0.13 190) 70%, var(--foreground))";
 export default function GradientTextCustom() {
   return (
     <p className="font-extrabold font-stretch-expanded text-4xl tracking-tight">
-      <GradientText colors={[violet, teal]} speed={10}>
+      <GradientText colors={[violet, teal]} duration={10}>
         Slow and calm
       </GradientText>
     </p>

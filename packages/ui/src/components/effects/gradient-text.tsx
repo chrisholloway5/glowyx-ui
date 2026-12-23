@@ -17,17 +17,17 @@ const defaultColors = [
 
 const keyframes = [
   "@keyframes glowyx-gradient-pan{from{background-position:0% 50%}to{background-position:200% 50%}}",
-  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient][data-animate=true]{animation:glowyx-gradient-pan var(--glowyx-gradient-duration) linear infinite}}",
+  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient]{animation:glowyx-gradient-pan var(--glowyx-gradient-duration) linear infinite}}",
   "[data-glowyx-gradient][data-paused]{animation-play-state:paused}",
 ].join("");
 
 export interface GradientTextOwnProps {
   /** Colours of the gradient, in order. It loops back to the first. Default: the theme's cobalt and coral glows. */
   colors?: string[] | undefined;
-  /** Seconds per cycle. Default `6`. */
-  speed?: number | undefined;
-  /** Set `false` for a still gradient. Default `true`. */
-  animate?: boolean | undefined;
+  /** Seconds for one pass of the gradient: a bigger number is slower. Default `6`. */
+  duration?: number | undefined;
+  /** Holds the gradient where it is. It goes on from there. Default `false`. */
+  paused?: boolean | undefined;
 }
 
 export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &
@@ -35,7 +35,7 @@ export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &
 
 /** Paints its text with a slowly moving gradient. The words stay ordinary, selectable text. */
 export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function GradientText(
-  { colors, speed = 6, animate = true, render, className, style, children, ...props },
+  { colors, duration = 6, paused = false, render, className, style, children, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
@@ -45,8 +45,7 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
   const stops = colors && colors.length > 0 ? colors : defaultColors;
   const own: Record<string, unknown> = {
     "data-glowyx-gradient": "",
-    "data-animate": String(animate),
-    "data-paused": inView && pageVisible ? undefined : "",
+    "data-paused": !paused && inView && pageVisible ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours. A data-slot would too, but styles.css
     // takes the size and weight off a heading that has one.
     className: cn(
@@ -56,7 +55,7 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
     ),
     style: {
       "--glowyx-gradient-colors": [...stops, stops[0]].join(", "),
-      "--glowyx-gradient-duration": `${speed}s`,
+      "--glowyx-gradient-duration": `${duration}s`,
       ...style,
     } as CSSProperties,
     children: (
