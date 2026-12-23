@@ -51,7 +51,12 @@ function ComboboxRoot({
  */
 // The cast keeps Base UI's type parameters, which a component of our own would lose.
 export const Combobox = ComboboxRoot as typeof BaseCombobox.Root;
-export type ComboboxProps<Value = unknown> = BaseCombobox.Root.Props<Value>;
+/** `Multiple` is `true` for several values. `Item` is for items that are not the values themselves. */
+export type ComboboxProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+  Item = Value,
+> = BaseCombobox.Root.Props<Value, Multiple, Item>;
 
 export interface ComboboxInputProps extends BaseCombobox.Input.Props {
   /** Shows a button that clears the choice. Default `false`. */

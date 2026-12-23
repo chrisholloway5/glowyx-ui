@@ -370,3 +370,72 @@ describe("Combobox", () => {
     await expectNoA11yViolations(document.body);
   });
 });
+
+interface Person {
+  id: number;
+  name: string;
+}
+
+const people: Person[] = [
+  { id: 1, name: "Ada" },
+  { id: 2, name: "Grace" },
+];
+
+/** Someone's own component around Combobox, typed with ComboboxProps. */
+function Wrapped<Value, Multiple extends boolean | undefined = false, Item = Value>(
+  props: ComboboxProps<Value, Multiple, Item>,
+) {
+  return <Combobox {...props} />;
+}
+
+// Never rendered: the compiler checks it.
+export function types() {
+  const one: ComboboxProps<string> = {
+    items: fruits,
+    value: "Apple",
+    onValueChange: (value) => value satisfies string | null,
+  };
+  const cleared: ComboboxProps<string> = { value: null, defaultValue: null };
+  const several: ComboboxProps<string, true> = {
+    multiple: true,
+    value: ["Apple"],
+    onValueChange: (value) => value satisfies string[],
+  };
+  const person: ComboboxProps<Person> = {
+    items: people,
+    defaultValue: people[0],
+    itemToStringLabel: (item) => item.name,
+    itemToStringValue: (item) => String(item.id),
+    isItemEqualToValue: (item, value) => item.id === value.id,
+  };
+  // The value is an id, the items are people.
+  const byId: ComboboxProps<number, false, Person> = {
+    value: 1,
+    filteredItems: people,
+    filter: (item, query) => item.name.includes(query),
+  };
+  // @ts-expect-error one value is not a list
+  const wrongOne: ComboboxProps<string> = { value: ["Apple"] };
+  // @ts-expect-error several values are a list
+  const wrongSeveral: ComboboxProps<string, true> = { value: "Apple" };
+  // @ts-expect-error multiple needs its type argument
+  const wrongMultiple: ComboboxProps<string> = { multiple: true };
+  return (
+    <>
+      <Combobox {...one} />
+      <Combobox {...cleared} />
+      <Combobox {...several} />
+      <Combobox {...person} />
+      <Combobox {...byId} />
+      <Combobox items={fruits} value="Apple" onValueChange={(value) => value?.toUpperCase()} />
+      <Combobox multiple defaultValue={["Apple"]} onValueChange={(value) => value.join()} />
+      <Combobox<Person> items={people} itemToStringLabel={(item) => item.name} />
+      <Combobox<Person, true> multiple onValueChange={(value) => value.map((item) => item.id)} />
+      <Wrapped<string, true> multiple value={["Apple"]} />
+      <Wrapped<string> value={null} onValueChange={(value) => value?.length} />
+      {/* @ts-expect-error a number is not a fruit */}
+      <Combobox<string> value={1} />
+      {[wrongOne, wrongSeveral, wrongMultiple].length}
+    </>
+  );
+}
