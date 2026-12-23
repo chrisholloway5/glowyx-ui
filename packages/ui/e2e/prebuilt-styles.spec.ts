@@ -963,6 +963,38 @@ for (const [condition, host] of [
       ).toBe(true);
     });
 
+    test("a long breadcrumb trail wraps on a 320px phone instead of widening the page", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const trail = page.getByTestId("breadcrumbs-long");
+      const items = trail.locator("[data-slot=breadcrumbs-item]");
+      const first = await items.first().boundingBox();
+      const last = await items.last().boundingBox();
+      expect(first).not.toBeNull();
+      expect(last).not.toBeNull();
+      // Wrapped: the last crumb sits on a line below the first.
+      expect(last?.y ?? 0).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0) - 1);
+      // Every crumb, the one unbroken word included, ends inside the phone.
+      const rights = await items.evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect().right),
+      );
+      for (const right of rights) expect(right).toBeLessThanOrEqual(320);
+      const link = trail.locator("[data-slot=breadcrumbs-link]", { hasText: "files.example.com" });
+      expect(await link.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      // The prebuilt stylesheet has no preflight to take the numbers off the list.
+      expect(
+        await trail
+          .locator("[data-slot=breadcrumbs-list]")
+          .evaluate((el) => getComputedStyle(el).listStyleType),
+      ).toBe("none");
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);

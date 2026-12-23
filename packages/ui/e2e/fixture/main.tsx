@@ -16,6 +16,12 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertTitle,
+  Breadcrumbs,
+  BreadcrumbsItem,
+  BreadcrumbsLink,
+  BreadcrumbsList,
+  BreadcrumbsPage,
+  BreadcrumbsSeparator,
   Button,
   buttonVariants,
   Card,
@@ -83,7 +89,7 @@ import {
   TooltipTrigger,
   toast,
 } from "glowyx-ui";
-import { type ReactNode, useState } from "react";
+import { Fragment, type ReactNode, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
@@ -383,6 +389,30 @@ function App() {
           <CollapsibleTrigger>Link</CollapsibleTrigger>
           <CollapsibleContent>{longUrl}</CollapsibleContent>
         </Collapsible>
+      </div>
+      {/* No width of its own: the trail takes the page's. longUrl is one unbroken crumb. */}
+      <div data-testid="breadcrumbs-long">
+        <Breadcrumbs>
+          <BreadcrumbsList>
+            {[
+              "Workspace settings",
+              "Billing and invoices",
+              longUrl,
+              "Payment methods",
+              "Corporate cards",
+            ].map((name) => (
+              <Fragment key={name}>
+                <BreadcrumbsItem>
+                  <BreadcrumbsLink href="#">{name}</BreadcrumbsLink>
+                </BreadcrumbsItem>
+                <BreadcrumbsSeparator />
+              </Fragment>
+            ))}
+            <BreadcrumbsItem>
+              <BreadcrumbsPage>Add a new card</BreadcrumbsPage>
+            </BreadcrumbsItem>
+          </BreadcrumbsList>
+        </Breadcrumbs>
       </div>
       <div data-testid="tabs-narrow" style={{ width: 240 }}>
         <Tabs defaultValue="1">
