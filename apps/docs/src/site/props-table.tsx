@@ -1,3 +1,4 @@
+import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
 import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
 
@@ -82,9 +83,7 @@ function Keys({ keys }: { keys: string }) {
       {combo.split(" + ").map((key, j) => (
         <Fragment key={key}>
           {j > 0 ? " + " : null}
-          <kbd className="rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">
-            {key}
-          </kbd>
+          <Kbd>{key}</Kbd>
         </Fragment>
       ))}
     </Fragment>
