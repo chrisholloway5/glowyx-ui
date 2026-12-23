@@ -134,11 +134,13 @@ Only for when staging doesn't work. The version gets no provenance this way.
    If there is no `package` to download, make the file from the tagged commit, then move the `.tgz` to a new, empty folder too:
 
    ```bash
-   git fetch --tags && git switch --detach v0.1.0
+   git fetch --tags --force && git switch --detach v0.1.0
    npm ci --ignore-scripts
    npm run build
    npm run package:check -- --out ../package
    ```
+
+   After the first line, `git status` should say "HEAD detached at v0.1.0". `--force` matters if you have made this tag before: without it you keep the old one, and build the old code.
 
 3. In that folder, with nothing in it but the `.tgz`:
 
