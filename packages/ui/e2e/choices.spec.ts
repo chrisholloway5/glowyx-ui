@@ -170,6 +170,17 @@ test("a checkbox stays square when the theme's corners are very round", async ({
   expect(await corner()).toBe(6);
 });
 
+/** Every control the fixture draws in each of its modes. */
+const kinds = [
+  "checkbox-off",
+  "checkbox-on",
+  "checkbox-mixed",
+  "radio-off",
+  "radio-on",
+  "switch-off",
+  "switch-on",
+];
+
 /** A picture of one of the fixture's states, to compare with another. */
 const picture = async (page: Page, state: string) =>
   (await page.getByTestId(state).screenshot()).toString("base64");
@@ -218,34 +229,18 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("no two states of a control look the same", async ({ page }) => {
       await open(page);
+      const pictures = new Map<string, string>();
       for (const mode of ["plain", "disabled", "invalid"]) {
-        for (const [a, b] of [
-          ["checkbox-off", "checkbox-on"],
-          ["checkbox-on", "checkbox-mixed"],
-          ["checkbox-off", "checkbox-mixed"],
-          ["radio-off", "radio-on"],
-          ["switch-off", "switch-on"],
-        ]) {
-          const pictures = [
-            await picture(page, `${a}-${mode}`),
-            await picture(page, `${b}-${mode}`),
-          ];
-          expect(pictures[0] === pictures[1], `${a} and ${b}, ${mode}`).toBe(false);
+        for (const kind of kinds) {
+          pictures.set(`${kind}-${mode}`, await picture(page, `${kind}-${mode}`));
         }
       }
-      for (const kind of [
-        "checkbox-off",
-        "checkbox-on",
-        "checkbox-mixed",
-        "radio-off",
-        "radio-on",
-      ].concat("switch-off", "switch-on")) {
-        for (const mode of ["disabled", "invalid"]) {
-          const pictures = [
-            await picture(page, `${kind}-plain`),
-            await picture(page, `${kind}-${mode}`),
-          ];
-          expect(pictures[0] === pictures[1], `${kind}, ${mode}`).toBe(false);
+      // Of one control: its own states, and the same state disabled or invalid.
+      const states = [...pictures.keys()];
+      for (const [i, a] of states.entries()) {
+        for (const b of states.slice(i + 1)) {
+          if (a.split("-")[0] !== b.split("-")[0]) continue;
+          expect(pictures.get(a) === pictures.get(b), `${a} and ${b}`).toBe(false);
         }
       }
     });
@@ -330,3 +325,16 @@ for (const colorScheme of ["light", "dark"] as const) {
     });
   });
 }
+
+test("what is on prints without background graphics too", async ({ page }) => {
+  await open(page);
+  for (const kind of kinds) {
+    // The box and what is in it: a mark that prints on a fill that doesn't is white on white.
+    const kept = await control(page, `${kind}-plain`).evaluate((el) =>
+      [el, ...el.querySelectorAll("*")].map((part) =>
+        getComputedStyle(part).getPropertyValue("-webkit-print-color-adjust"),
+      ),
+    );
+    expect(new Set(kept), kind).toEqual(new Set(["exact"]));
+  }
+});

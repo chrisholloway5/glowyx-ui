@@ -46,6 +46,8 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // The fill says what is on, so it prints without the browser's "background graphics" too.
+          "[print-color-adjust:exact]",
           // Forced colours keep only the system's: the fill marks it as on, and dashes as invalid.
           // The outline names its colour, or Firefox would draw it in the text's, unseen on the page.
           "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",

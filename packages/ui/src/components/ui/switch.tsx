@@ -38,6 +38,8 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // The fill says what is on, so it prints without the browser's "background graphics" too.
+          "[print-color-adjust:exact]",
           // Forced colours keep only the system's: the track gets a border, which takes its room from
           // the padding, the fill marks it as on, and dashes as invalid.
           "forced-colors:border forced-colors:border-[CanvasText] forced-colors:p-px forced-colors:data-checked:bg-[Highlight]",
