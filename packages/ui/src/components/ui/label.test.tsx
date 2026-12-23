@@ -44,7 +44,7 @@ describe("Label", () => {
     );
     const label = screen.getByTestId("label");
     expect(ref.current).toBe(label);
-    expect(label.className).toContain("font-bold");
+    expect(label).toHaveClass("relative", "font-bold");
     expect(label.className).not.toMatch(/(^|\s)font-medium(\s|$)/);
   });
 

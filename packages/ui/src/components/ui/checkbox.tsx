@@ -60,7 +60,8 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
     <BaseCheckboxGroup
       ref={ref}
       data-slot="checkbox-group"
-      className={mergeClassName("flex flex-col gap-3", className)}
+      // relative holds the boxes' hidden inputs, or they would escape a scrolling container.
+      className={mergeClassName("relative flex flex-col gap-3", className)}
       {...props}
     />
   );

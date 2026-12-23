@@ -90,6 +90,15 @@ describe("Checkbox", () => {
     expect(box.className).not.toMatch(/(^|\s)border-input(\s|$)/);
   });
 
+  it("merges CheckboxGroup's className last and forwards its ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<CheckboxGroup ref={ref} aria-label="Toppings" className="gap-8" />);
+    const group = screen.getByRole("group", { name: "Toppings" });
+    expect(ref.current).toBe(group);
+    expect(group).toHaveClass("relative", "gap-8");
+    expect(group).not.toHaveClass("gap-3");
+  });
+
   it("puts data-slot on every part", () => {
     render(
       <CheckboxGroup aria-label="Group" data-testid="group">

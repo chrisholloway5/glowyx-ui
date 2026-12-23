@@ -16,5 +16,6 @@ export type LabelProps = PartProps<"label">;
 
 /** A native label. Inside a Field, use FieldLabel instead: it finds its control by itself. */
 export const Label = forwardRef<HTMLElement, LabelProps>(function Label(props, ref) {
-  return usePart("label", "label", labelClasses, props, ref);
+  // relative holds a control's hidden input, or it would escape a scrolling container.
+  return usePart("label", "label", `relative ${labelClasses}`, props, ref);
 });

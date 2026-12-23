@@ -109,9 +109,9 @@ describe("Field", () => {
     const fieldset = screen.getByTestId("fieldset");
     expect(fieldRef.current).toBe(field);
     expect(fieldsetRef.current).toBe(fieldset);
-    expect(field.className).toContain("gap-4");
+    expect(field).toHaveClass("relative", "gap-4");
     expect(field.className).not.toMatch(/(^|\s)gap-1\.5(\s|$)/);
-    expect(fieldset.className).toContain("gap-6");
+    expect(fieldset).toHaveClass("relative", "gap-6");
     expect(fieldset.className).not.toMatch(/(^|\s)gap-3(\s|$)/);
   });
 

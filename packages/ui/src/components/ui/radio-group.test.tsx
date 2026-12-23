@@ -80,7 +80,7 @@ describe("RadioGroup", () => {
     );
     const group = screen.getByRole("radiogroup", { name: "Plan" });
     expect(groupRef.current).toBe(group);
-    expect(group.className).toContain("gap-8");
+    expect(group).toHaveClass("relative", "gap-8");
     expect(group.className).not.toMatch(/(^|\s)gap-3(\s|$)/);
     const radio = screen.getByRole("radio", { name: "A" });
     expect(itemRef.current).toBe(radio);

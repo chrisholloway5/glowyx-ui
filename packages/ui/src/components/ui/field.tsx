@@ -22,7 +22,8 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         ref={ref}
         data-slot="field"
         invalid={invalid}
-        className={mergeClassName("flex flex-col gap-1.5", className)}
+        // relative holds the control's hidden input, or it would escape a scrolling container.
+        className={mergeClassName("relative flex flex-col gap-1.5", className)}
         {...props}
       />
     </FieldInvalidContext.Provider>
@@ -118,8 +119,9 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
       ref={ref}
       data-slot="fieldset"
       className={mergeClassName(
+        // relative, as on Field.
         // min-w-0 cancels the browser's min-inline-size: min-content on fieldsets.
-        "flex min-w-0 flex-col gap-3",
+        "relative flex min-w-0 flex-col gap-3",
         className,
       )}
       {...props}

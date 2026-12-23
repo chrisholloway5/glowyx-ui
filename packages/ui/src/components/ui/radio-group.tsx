@@ -15,7 +15,8 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     <BaseRadioGroup
       ref={ref}
       data-slot="radio-group"
-      className={mergeClassName("flex flex-col gap-3", className)}
+      // relative holds the radios' hidden inputs, or they would escape a scrolling container.
+      className={mergeClassName("relative flex flex-col gap-3", className)}
       {...props}
     />
   );
