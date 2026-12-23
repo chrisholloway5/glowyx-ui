@@ -14,7 +14,7 @@ You need React 18.2 or later. TypeScript types are included.
 npm install glowyx-ui
 ```
 
-In a new app, replace the stylesheet it came with (`src/index.css` in Vite, `app/globals.css` in Next.js), because its colours would mix with the library's:
+In an app you already have, keep your stylesheet. In a new app, replace the one it came with (`src/index.css` in Vite, `app/globals.css` in Next.js), because its colours would mix with the library's:
 
 ```css
 body {
@@ -22,6 +22,13 @@ body {
   color: var(--foreground);
   font-family: system-ui, sans-serif;
 }
+```
+
+**If the app uses Tailwind CSS v4**, its stylesheet has to start with these two lines, above any rules:
+
+```css
+@import "tailwindcss";
+@import "glowyx-ui/theme.css";
 ```
 
 Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
@@ -36,7 +43,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "glowyx-ui";
-import "glowyx-ui/styles.css"; // leave this line out if you use Tailwind CSS v4
+// Without Tailwind CSS only:
+import "glowyx-ui/styles.css";
 
 export default function App() {
   return (
@@ -58,13 +66,6 @@ export default function App() {
 ```
 
 `glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours. Its classes reach the components only, so the layout classes in the docs' examples, such as `flex` and `gap-4`, are yours to write if you don't use Tailwind.
-
-**With Tailwind CSS v4**, leave that import out and start your stylesheet with these two lines instead:
-
-```css
-@import "tailwindcss";
-@import "glowyx-ui/theme.css";
-```
 
 **For dark mode**, add the class `dark` to `<html>`.
 
