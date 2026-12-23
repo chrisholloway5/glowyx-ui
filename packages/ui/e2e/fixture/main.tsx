@@ -70,6 +70,12 @@ function InvalidControls() {
             aria-invalid
           />
         </Combobox>
+        <NumberField
+          data-testid="number-field-aria-invalid"
+          aria-label="Guests"
+          defaultValue={2}
+          aria-invalid
+        />
         <Checkbox data-testid="checkbox-aria-invalid" aria-label="Terms" aria-invalid />
         <RadioGroup aria-label="Plan">
           <RadioGroupItem

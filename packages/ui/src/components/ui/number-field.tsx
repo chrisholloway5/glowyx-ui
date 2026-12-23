@@ -56,8 +56,9 @@ export interface NumberFieldOwnProps {
 export type NumberFieldProps = BaseNumberField.Root.Props & NumberFieldOwnProps;
 
 /**
- * A number input with minus and plus buttons. `aria-label`, `aria-labelledby`, `aria-describedby`
- * and `placeholder` go to the input; every other prop goes to the root.
+ * A number input with minus and plus buttons. `aria-label`, `aria-labelledby`, `aria-describedby`,
+ * `aria-invalid`, `aria-required`, `aria-errormessage` and `placeholder` go to the input; every
+ * other prop goes to the root.
  */
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
   {
@@ -67,6 +68,9 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
     "aria-describedby": ariaDescribedBy,
+    "aria-invalid": ariaInvalid,
+    "aria-required": ariaRequired,
+    "aria-errormessage": ariaErrorMessage,
     className,
     ...props
   },
@@ -92,6 +96,9 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           aria-describedby={ariaDescribedBy}
+          aria-invalid={ariaInvalid}
+          aria-required={ariaRequired}
+          aria-errormessage={ariaErrorMessage}
           placeholder={placeholder}
           className={cn(inputClasses)}
         />

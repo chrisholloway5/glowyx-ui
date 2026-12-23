@@ -128,6 +128,38 @@ describe("NumberField", () => {
     );
   });
 
+  it("sends aria-invalid, aria-required and aria-errormessage to the input, not the root", () => {
+    const { container } = render(
+      <>
+        <NumberField
+          aria-label="Guests"
+          aria-invalid
+          aria-required
+          aria-errormessage="guests-error"
+        />
+        <span id="guests-error">Enter a number of guests.</span>
+      </>,
+    );
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute("aria-required", "true");
+    expect(input).toHaveAttribute("aria-errormessage", "guests-error");
+    const root = container.querySelector("[data-slot=number-field]");
+    for (const name of ["aria-invalid", "aria-required", "aria-errormessage"]) {
+      expect(root, name).not.toHaveAttribute(name);
+    }
+  });
+
+  it("still takes its invalid state from an invalid Field", () => {
+    render(
+      <Field invalid>
+        <FieldLabel>Guests</FieldLabel>
+        <NumberField defaultValue={3} />
+      </Field>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("merges className last and forwards ref on the root", () => {
     const ref = createRef<HTMLDivElement>();
     render(<NumberField ref={ref} aria-label="Guests" className="w-48" />);

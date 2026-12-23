@@ -923,7 +923,7 @@ export const componentDocs: ComponentDoc[] = [
         component: "NumberField",
         rows: { ...numberFieldOwnProps, ...numberFieldProps },
         inherits: {
-          text: "aria-label, aria-labelledby, aria-describedby and placeholder go to the input; every other prop goes to the root. More in",
+          text: "aria-label, aria-labelledby, aria-describedby, aria-invalid, aria-required, aria-errormessage and placeholder go to the input; every other prop goes to the root. More in",
           label: "Base UI Number Field",
           href: baseUi("number-field"),
         },

@@ -155,16 +155,11 @@ function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid")
     itself("textarea"),
     itself("select-trigger"),
     { name: "combobox", focus: part("combobox-input"), ring: part("combobox-input").locator("..") },
-    // Number Field's aria-invalid prop lands on its root, not its input, so only a Field marks it.
-    ...(markedBy === "field-invalid"
-      ? [
-          {
-            name: "number-field",
-            focus: numberField.locator("[data-slot=number-field-input]"),
-            ring: numberField.locator("[data-slot=number-field-group]"),
-          },
-        ]
-      : []),
+    {
+      name: "number-field",
+      focus: numberField.locator("[data-slot=number-field-input]"),
+      ring: numberField.locator("[data-slot=number-field-group]"),
+    },
     itself("checkbox"),
     itself("radio"),
     itself("switch"),
