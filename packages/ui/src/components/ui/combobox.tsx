@@ -136,7 +136,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
             className={mergeClassName(
               cn(
                 popupClasses.surface,
-                "flex max-h-(--available-height) w-(--anchor-width) flex-col",
+                "flex max-h-[min(var(--available-height),20rem)] w-(--anchor-width) flex-col",
               ),
               className,
             )}

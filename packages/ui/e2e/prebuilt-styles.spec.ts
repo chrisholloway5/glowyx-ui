@@ -408,26 +408,39 @@ for (const [condition, host] of [
       });
     }
 
-    test("a long Select or Combobox popup ends inside the viewport", async ({ page }) => {
-      await page.setViewportSize({ width: 320, height: 480 });
+    /** Opens a fixture popup from a trigger at the top of a `height`-tall phone screen. */
+    async function openLongPopup(page: Page, height: number, trigger: string, popup: string) {
+      await page.setViewportSize({ width: 320, height });
       // Reduced motion, so the popup opens at full size rather than scaling up.
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);
       // The fixture's dialog opens modal and holds focus; close it to reach the page.
       await page.keyboard.press("Escape");
       await expect(page.getByTestId("dialog")).toBeHidden();
-      for (const [trigger, popup] of [
-        [page.getByTestId("select-long-trigger"), page.locator("[data-slot=select-content]")],
-        [page.getByTestId("combobox-long-input"), page.locator("[data-slot=combobox-content]")],
-      ] as const) {
-        await openFromTop(page, trigger);
-        await expect(popup).toBeVisible();
-        const bottom = await popup.evaluate((el) => el.getBoundingClientRect().bottom);
-        const viewport = await page.evaluate(() => window.innerHeight);
-        expect(bottom).toBeLessThanOrEqual(viewport);
-        await page.keyboard.press("Escape");
-        await expect(popup).toBeHidden();
-      }
+      await openFromTop(page, page.getByTestId(trigger));
+      const list = page.locator(`[data-slot=${popup}]`);
+      await expect(list).toBeVisible();
+      return list.evaluate((el) => ({
+        bottom: el.getBoundingClientRect().bottom,
+        height: el.getBoundingClientRect().height,
+        viewport: window.innerHeight,
+      }));
+    }
+
+    test("a long Select popup ends inside the viewport", async ({ page }) => {
+      const box = await openLongPopup(page, 480, "select-long-trigger", "select-content");
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+    });
+
+    test("a long Combobox popup ends inside the viewport", async ({ page }) => {
+      // Short enough that the space below the input is under the popup's 20rem cap.
+      const box = await openLongPopup(page, 300, "combobox-long-input", "combobox-content");
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+    });
+
+    test("a long Combobox popup stops at 20rem on a tall screen", async ({ page }) => {
+      const box = await openLongPopup(page, 900, "combobox-long-input", "combobox-content");
+      expect(box.height).toBeLessThanOrEqual(320);
     });
 
     test("a fieldset draws no browser frame and fits its container", async ({ page }) => {
