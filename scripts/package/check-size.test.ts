@@ -178,6 +178,25 @@ the Sparkline build contains bar-chart.js, donut-chart.js, line-chart.js
     });
   });
 
+  it("gives a build that fails a line of its own, and no stack", () => {
+    install({
+      "dist/index.js": `export { Sparkline as TrendLine } from "./components/charts/sparkline.js";
+export { BarChart } from "./components/charts/bar-chart.js";
+export { DonutChart } from "./components/charts/donut-chart.js";
+export { LineChart } from "./components/charts/line-chart.js";
+export { Button } from "./components/ui/button.js";
+`,
+    });
+
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems: expect.stringMatching(
+        /^the Sparkline build failed: .*"Sparkline" is not exported by ".*dist\/index\.js"\.\n$/,
+      ),
+    });
+  });
+
   it("measures minified code, so a comment costs nothing", () => {
     install({
       "dist/components/charts/line-chart.js": component(

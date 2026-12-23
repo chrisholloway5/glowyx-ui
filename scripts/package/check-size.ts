@@ -8,7 +8,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { build, type Rolldown } from "vite";
+import { build, createLogger, type Rolldown } from "vite";
 
 /** What all four charts together may add to an app, in gzipped bytes. */
 const BUDGET = 15_000;
@@ -44,14 +44,16 @@ interface Bundle {
   files: string[];
 }
 
-/** A production build whose one module imports `names` from glowyx-ui. */
-async function bundle(names: string[]): Promise<Bundle> {
+/** A production build, called `label` in problems, whose one module imports `names` from glowyx-ui. */
+async function bundle(label: string, names = [label]): Promise<Bundle> {
   const entry = "\0entry";
   const list = names.join(", ");
   const result = await build({
     configFile: false,
     root: app,
     logLevel: "warn",
+    // A build that fails also throws, and is reported below.
+    customLogger: { ...createLogger("warn"), error: () => {} },
     plugins: [
       {
         name: "entry",
@@ -73,6 +75,12 @@ async function bundle(names: string[]): Promise<Bundle> {
         checks: { moduleLevelDirective: false },
       },
     },
+  }).catch((error: Error & { errors?: Error[] }) => {
+    // A message's first line says what's wrong. The rest draws the code around it.
+    for (const { message } of error.errors ?? [error]) {
+      problems.push(`the ${label} build failed: ${message.split("\n")[0]}`);
+    }
+    return fail();
   });
   // One output and no watch mode, so one result.
   const { output } = result as Rolldown.RolldownOutput;
@@ -83,7 +91,7 @@ async function bundle(names: string[]): Promise<Bundle> {
   };
 }
 
-const button = await bundle(["Button"]);
+const button = await bundle("Button");
 if (button.files.some((file) => /\/dist\/(components\/charts\/|lib\/chart-)/.test(file))) {
   problems.push("the Button build contains chart code");
 }
@@ -93,12 +101,12 @@ const holds = (made: Bundle, chart: string) =>
   made.files.some((file) => file.endsWith(`/dist/components/charts/${chart}`));
 
 for (const [name, own] of Object.entries(charts)) {
-  const alone = await bundle([name]);
+  const alone = await bundle(name);
   const others = Object.values(charts).filter((file) => file !== own && holds(alone, file));
   if (others.length > 0) problems.push(`the ${name} build contains ${others.join(", ")}`);
 }
 
-const all = await bundle(Object.keys(charts));
+const all = await bundle("chart", Object.keys(charts));
 // A new chart would go unmeasured, and an empty build would pass every check.
 for (const name of readdirSync(join(dist, "components", "charts"))) {
   if (name.endsWith(".js") && !holds(all, name)) {
