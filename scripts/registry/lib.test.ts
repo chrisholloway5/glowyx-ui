@@ -7,6 +7,7 @@ import {
   parseTokens,
   registryPathFor,
   rewriteImports,
+  startsWithUseClient,
 } from "./lib.ts";
 
 const tokens = parseTokens(
@@ -170,5 +171,47 @@ describe("registry lib", () => {
     expect(built.files).toEqual([]);
     expect(built.cssVars).toEqual({ light: tokens.light, dark: tokens.dark });
     expect(built.cssVars?.light.radius).toBe("1rem");
+  });
+});
+
+// check.ts uses this to hold lib files free of the directive, so it must see one that comes after
+// a comment, and must not take a comment that names the directive for the directive itself.
+describe("startsWithUseClient", () => {
+  it("finds the directive at the start of the file", () => {
+    expect(startsWithUseClient('"use client";\nimport { cn } from "cn";\n')).toBe(true);
+    expect(startsWithUseClient('\n\n  "use client";\n')).toBe(true);
+  });
+
+  it("finds the directive after a line comment", () => {
+    expect(startsWithUseClient('// note\n"use client";\nimport { cn } from "cn";\n')).toBe(true);
+    expect(startsWithUseClient('// one\n// two\n\n"use client";\n')).toBe(true);
+  });
+
+  it("finds the directive after a block or JSDoc comment", () => {
+    expect(startsWithUseClient('/* note */ "use client";\n')).toBe(true);
+    expect(startsWithUseClient('/**\n * Joins classes.\n */\n"use client";\n')).toBe(true);
+    expect(startsWithUseClient('/* one */\n// two\n"use client";\n')).toBe(true);
+  });
+
+  it("finds the directive in single quotes", () => {
+    expect(startsWithUseClient("'use client';\nimport { cn } from \"cn\";\n")).toBe(true);
+  });
+
+  it("is false for a file without the directive", () => {
+    expect(startsWithUseClient('import { cn } from "cn";\n')).toBe(false);
+    expect(startsWithUseClient("")).toBe(false);
+    // A directive only counts before the first statement.
+    expect(startsWithUseClient('import { cn } from "cn";\n"use client";\n')).toBe(false);
+  });
+
+  it("is false for a comment that only mentions the directive", () => {
+    expect(
+      startsWithUseClient(
+        '/**\n * Kept free of "use client" so any module can import it.\n */\nimport { cn } from "cn";\n',
+      ),
+    ).toBe(false);
+    expect(startsWithUseClient('// "use client" is not needed here\nexport const a = 1;\n')).toBe(
+      false,
+    );
   });
 });

@@ -6,6 +6,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import { startsWithUseClient } from "./lib.ts";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
@@ -137,7 +138,7 @@ try {
       : 'does not import "@/lib/button-variants"',
   );
   expectFile(app, "src/lib/button-variants.ts", (text) =>
-    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/ui/input.tsx", (text) =>
     text.includes('from "@/lib/merge-class-name"')
@@ -145,7 +146,7 @@ try {
       : 'does not import "@/lib/merge-class-name"',
   );
   expectFile(app, "src/lib/merge-class-name.ts", (text) =>
-    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/hooks/use-in-view.ts");
   expectFile(app, "src/ui/alert.tsx", (text) =>
@@ -160,7 +161,7 @@ try {
     return undefined;
   });
   expectFile(app, "src/lib/status-styles.ts", (text) =>
-    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
