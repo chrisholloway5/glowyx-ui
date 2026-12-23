@@ -2409,7 +2409,7 @@ export const componentDocs: ComponentDoc[] = [
         component: "Drawer",
         rows: drawerProps,
         inherits: {
-          text: "For the other props of Drawer and its parts, see",
+          text: "side takes the place of Base UI's swipeDirection, and there are no snap points. For the other props of Drawer and its parts, see",
           label: "Base UI Drawer",
           href: baseUi("drawer"),
         },

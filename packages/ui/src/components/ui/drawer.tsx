@@ -19,8 +19,17 @@ const swipeDirections = {
   left: "left",
 } as const satisfies Record<DrawerSide, BaseDrawer.Root.Props["swipeDirection"]>;
 
+/** Base UI's props without `swipeDirection`, which `side` sets, and its snap points, which this drawer doesn't follow. */
 export interface DrawerProps<Payload = unknown>
-  extends Omit<BaseDrawer.Root.Props<Payload>, "swipeDirection"> {
+  extends Omit<
+    BaseDrawer.Root.Props<Payload>,
+    | "swipeDirection"
+    | "snapPoints"
+    | "snapPoint"
+    | "defaultSnapPoint"
+    | "onSnapPointChange"
+    | "snapToSequentialPoints"
+  > {
   /** The edge it slides in from, and the way it is swiped away. Default `"right"`. */
   side?: DrawerSide | undefined;
 }

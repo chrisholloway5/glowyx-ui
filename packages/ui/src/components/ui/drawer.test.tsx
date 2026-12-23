@@ -281,6 +281,19 @@ describe("Drawer", () => {
     expect(props.children).toBeTypeOf("function");
   });
 
+  // Our popup does not follow Base UI's snap points: the drawer would open at full height.
+  it("does not offer Base UI's snap points", () => {
+    type SnapProp =
+      | "snapPoints"
+      | "snapPoint"
+      | "defaultSnapPoint"
+      | "onSnapPointChange"
+      | "snapToSequentialPoints";
+    // Lacks a property, and fails to compile, as soon as DrawerProps has one of the five.
+    const offered: Record<Extract<keyof DrawerProps, SnapProp>, true> = {};
+    expect(offered).toEqual({});
+  });
+
   it("renders nothing on the server while closed", () => {
     expect(renderToString(<Demo />)).not.toContain("Narrow the list of results.");
   });
