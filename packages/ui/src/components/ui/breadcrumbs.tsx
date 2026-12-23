@@ -98,7 +98,8 @@ export const BreadcrumbsEllipsis = forwardRef<HTMLElement, BreadcrumbsEllipsisPr
     return usePart(
       "span",
       "breadcrumbs-ellipsis",
-      "flex size-5 items-center justify-center [&>svg]:size-4",
+      // relative holds the hidden label, or it would escape a scrolling container.
+      "relative flex size-5 items-center justify-center [&>svg]:size-4",
       {
         ...props,
         children: (

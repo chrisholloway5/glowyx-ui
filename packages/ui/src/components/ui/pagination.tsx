@@ -89,7 +89,8 @@ export type PaginationPreviousProps = PaginationStepOwnProps & PartProps<"a">;
 
 const stepClasses = cn(
   buttonVariants({ variant: "ghost" }),
-  "h-9 min-w-9 gap-1 px-2.5 sm:h-10 disabled:cursor-not-allowed disabled:opacity-50",
+  // relative holds the name while it is hidden, or it would escape a scrolling container.
+  "relative h-9 min-w-9 gap-1 px-2.5 sm:h-10 disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 /** The link to the page before. Below the sm breakpoint only its arrow shows; the name stays. */
@@ -150,7 +151,8 @@ export const PaginationEllipsis = forwardRef<HTMLElement, PaginationEllipsisProp
     return usePart(
       "span",
       "pagination-ellipsis",
-      "flex size-9 items-center justify-center text-muted-foreground sm:size-10 [&>svg]:size-4",
+      // relative holds the hidden label, or it would escape a scrolling container.
+      "relative flex size-9 items-center justify-center text-muted-foreground sm:size-10 [&>svg]:size-4",
       {
         ...props,
         children: (

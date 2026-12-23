@@ -252,7 +252,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
   return usePart(
     "figure",
     "line-chart",
-    "@container flex h-64 min-w-0 flex-col gap-3 text-xs",
+    "relative @container flex h-64 min-w-0 flex-col gap-3 text-xs",
     {
       ...props,
       children: (

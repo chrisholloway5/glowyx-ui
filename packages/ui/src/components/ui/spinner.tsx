@@ -18,7 +18,8 @@ export const Spinner = forwardRef<HTMLElement, SpinnerProps>(function Spinner(
   return usePart(
     "span",
     "spinner",
-    "inline-flex size-4 shrink-0 [&>svg]:size-full",
+    // relative holds the hidden label, or it would escape a scrolling container.
+    "relative inline-flex size-4 shrink-0 [&>svg]:size-full",
     {
       ...props,
       children: (

@@ -22,7 +22,7 @@ describe("Spinner", () => {
     render(<Spinner ref={ref} className="size-6" data-testid="spinner" />);
     const spinner = screen.getByTestId("spinner");
     expect(ref.current).toBe(spinner);
-    expect(spinner.className).toContain("size-6");
+    expect(spinner).toHaveClass("relative", "size-6");
     expect(spinner.className).not.toMatch(/(^|\s)size-4(\s|$)/);
   });
 
