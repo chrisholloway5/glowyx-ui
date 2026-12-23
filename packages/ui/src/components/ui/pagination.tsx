@@ -146,7 +146,8 @@ const stepClasses = cn(
 
 /**
  * The link to the page before. Below the sm breakpoint only its arrow shows; the name stays. Pass
- * `render` to use your router's link, or a button.
+ * `render` to use your router's link, or a button. The text comes from `label`: text, an aria-label
+ * or classes on the link in `render` are lost when it is disabled.
  */
 export const PaginationPrevious = forwardRef<HTMLElement, PaginationPreviousProps>(
   function PaginationPrevious({ label = "Previous", ...props }, ref) {
@@ -180,7 +181,8 @@ export type PaginationNextProps = PaginationStepOwnProps & Omit<PartProps<"a">, 
 
 /**
  * The link to the page after. Below the sm breakpoint only its arrow shows; the name stays. Pass
- * `render` to use your router's link, or a button.
+ * `render` to use your router's link, or a button. The text comes from `label`: text, an aria-label
+ * or classes on the link in `render` are lost when it is disabled.
  */
 export const PaginationNext = forwardRef<HTMLElement, PaginationNextProps>(function PaginationNext(
   { label = "Next", ...props },

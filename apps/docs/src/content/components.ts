@@ -606,7 +606,7 @@ const paginationLinkProps: PropDocs<PaginationLinkOwnProps> = {
   disabled: {
     type: "boolean",
     description:
-      'Dims the link and takes it out of use: a plain <a> with no href, role="link", aria-disabled="true" and data-disabled. It ignores render and onClick, so your router\'s link can\'t navigate; put the page number in PaginationLink itself, not in what you render. On a part rendered as a button, put disabled on the button instead.',
+      'Dims the link and takes it out of use: a plain <a> with no href, role="link", aria-disabled="true" and data-disabled. It ignores render and onClick, so your router\'s link can\'t navigate; put the page number, an aria-label and classes on PaginationLink itself, not on what you render. On a part rendered as a button, put disabled on the button instead.',
   },
 };
 
@@ -616,7 +616,11 @@ const paginationStepProps: PropDocs<PaginationStepOwnProps> = {
     default: '"Previous" or "Next"',
     description: "Accessible name, and the text shown from the sm breakpoint up.",
   },
-  disabled: paginationLinkProps.disabled,
+  disabled: {
+    type: "boolean",
+    description:
+      "Dims the link and takes it out of use, as on PaginationLink: a plain <a> with no href that ignores render and onClick. The text comes from label: text, an aria-label or classes on what you render are lost when it is disabled. On a part rendered as a button, put disabled on the button instead.",
+  },
 };
 
 const paginationEllipsisOwnProps: PropDocs<PaginationEllipsisOwnProps> = {
