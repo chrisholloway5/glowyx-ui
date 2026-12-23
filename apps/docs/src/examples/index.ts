@@ -52,6 +52,7 @@ import LabelBasic from "./label-basic";
 import LineChartBasic from "./line-chart-basic";
 import LineChartComparison from "./line-chart-comparison";
 import LineChartGaps from "./line-chart-gaps";
+import MenuAlertDialog from "./menu-alert-dialog";
 import MenuBasic from "./menu-basic";
 import MenuCheckboxRadio from "./menu-checkbox-radio";
 import MenuSubmenu from "./menu-submenu";
@@ -153,6 +154,7 @@ export const examples: Record<string, ComponentType> = {
   "line-chart-basic": LineChartBasic,
   "line-chart-comparison": LineChartComparison,
   "line-chart-gaps": LineChartGaps,
+  "menu-alert-dialog": MenuAlertDialog,
   "menu-basic": MenuBasic,
   "menu-checkbox-radio": MenuCheckboxRadio,
   "menu-submenu": MenuSubmenu,

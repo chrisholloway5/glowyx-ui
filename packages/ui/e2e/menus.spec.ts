@@ -350,3 +350,20 @@ for (const { name, show, item } of lists) {
     );
   });
 }
+
+test("an item that opens an Alert Dialog hands the focus back to the menu's button", async ({
+  page,
+}) => {
+  await open(page);
+  const trigger = page.getByRole("button", { name: "File" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Delete file" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("alertdialog", { name: "Delete this file?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+  await expect(page.getByRole("menu")).toBeHidden();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("alertdialog")).toBeHidden();
+  await expect(trigger).toBeFocused();
+});

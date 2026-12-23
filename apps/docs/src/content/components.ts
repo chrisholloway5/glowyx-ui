@@ -3003,7 +3003,14 @@ export const componentDocs: ComponentDoc[] = [
     ],
     usage:
       'export function OptionsMenu() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant="outline" />}>Options</MenuTrigger>\n      <MenuContent>\n        <MenuItem>\n          Edit <MenuShortcut>⌘E</MenuShortcut>\n        </MenuItem>\n        <MenuItem>\n          Duplicate <MenuShortcut>⌘D</MenuShortcut>\n        </MenuItem>\n        <MenuSeparator />\n        <MenuItem>Archive</MenuItem>\n        <MenuItem variant="destructive">Delete</MenuItem>\n      </MenuContent>\n    </Menu>\n  );\n}',
-    examples: ["menu-basic", "menu-checkbox-radio", "menu-submenu"],
+    examples: ["menu-basic", "menu-checkbox-radio", "menu-submenu", "menu-alert-dialog"],
+    notes: [
+      {
+        id: "dialogs",
+        title: "Asking before an item acts",
+        text: "To confirm an action such as Delete, let the item's onClick open an Alert Dialog whose open state you hold, as the last example does. The item stays a menu item for screen readers, and closing the dialog puts the focus back on the menu's button. An AlertDialogTrigger that renders a MenuItem looks the same, but is read as a button inside the menu.",
+      },
+    ],
     props: [
       {
         component: "Menu",
