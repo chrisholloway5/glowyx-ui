@@ -10,7 +10,10 @@ import {
 } from "react";
 
 export interface UseInViewOptions {
-  /** Grows or shrinks the viewport box, in CSS margin syntax. Default `"0px"`. */
+  /**
+   * Grows or shrinks the viewport box: one to four values in `px` or `%`, each with its unit, such
+   * as `"100px 0px"`. Default `"0px"`.
+   */
   rootMargin?: string | undefined;
 }
 
