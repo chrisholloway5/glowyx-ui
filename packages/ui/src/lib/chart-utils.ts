@@ -53,13 +53,15 @@ export function indexAt(fraction: number, count: number, mode: "point" | "band")
   return Math.min(count - 1, Math.max(0, index));
 }
 
-/** Stretches of consecutive values that aren't missing, each with the index it starts at. */
+/** Stretches of consecutive values that aren't missing (`null`, or a hole in the array), each with the index it starts at. */
 export function valueRuns(
   values: readonly (number | null)[],
 ): { start: number; values: number[] }[] {
   const runs: { start: number; values: number[] }[] = [];
   let current: { start: number; values: number[] } | undefined;
-  values.forEach((value, index) => {
+  // By index: `forEach` would skip an array's holes, and join the values on either side.
+  for (let index = 0; index < values.length; index++) {
+    const value = values[index] ?? null;
     if (value === null) {
       current = undefined;
     } else if (current) {
@@ -68,7 +70,7 @@ export function valueRuns(
       current = { start: index, values: [value] };
       runs.push(current);
     }
-  });
+  }
   return runs;
 }
 

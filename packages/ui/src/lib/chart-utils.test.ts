@@ -98,6 +98,15 @@ describe("valueRuns", () => {
     ]);
   });
 
+  it("splits runs at a hole in the array", () => {
+    const holed: number[] = [1, 2];
+    holed[3] = 3;
+    expect(valueRuns(holed)).toEqual([
+      { start: 0, values: [1, 2] },
+      { start: 3, values: [3] },
+    ]);
+  });
+
   it("gives no runs for no values", () => {
     expect(valueRuns([])).toEqual([]);
     expect(valueRuns([null, null])).toEqual([]);
