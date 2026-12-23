@@ -27,6 +27,16 @@ for (const path of [
     await expect(page.locator("main h1")).toBeVisible();
     expect(errors).toEqual([]);
   });
+
+  test(`${path} fits a 320px phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(path);
+    const width = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth;
+    });
+    expect(width).toBeLessThanOrEqual(320);
+  });
 }
 
 test("theme toggle switches and remembers dark mode", async ({ page }) => {
