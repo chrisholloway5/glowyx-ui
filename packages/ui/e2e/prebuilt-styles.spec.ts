@@ -1607,6 +1607,7 @@ for (const [condition, host] of [
       await expect(page.getByTestId("dialog")).toBeHidden();
       const root = page.getByTestId("donut-chart");
       const svg = root.locator("[data-slot=donut-chart-svg]");
+      const segments = root.locator("[data-slot=donut-chart-segment]");
       const centre = root.locator("[data-slot=donut-chart-center]");
       await svg.scrollIntoViewIfNeeded();
       const box = await boxOf(svg);
@@ -1615,10 +1616,25 @@ for (const [condition, host] of [
         page.mouse.move(box.x + (box.width * x) / 100, box.y + (box.height * y) / 100);
       await moveTo(91, 50);
       await expect(centre).toHaveText("47%Search");
+      await expect(segments.nth(0)).toHaveCSS("opacity", "1");
+      await expect(segments.nth(1)).toHaveCSS("opacity", "0.35");
       await moveTo(50, 91);
       await expect(centre).toHaveText("29%Direct");
       await moveTo(50, 50);
       await expect(centre).toHaveText("9,000Total");
+    });
+
+    test("a donut's legend shows each segment's own colour", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart");
+      const strokes = await root
+        .locator("[data-slot=donut-chart-segment]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
+      const swatches = await root
+        .locator("[data-slot=donut-chart-swatch]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+      expect(new Set(strokes).size).toBe(4);
+      expect(swatches).toEqual(strokes);
     });
 
     test("a donut's swatches print with background graphics off", async ({ page }) => {
