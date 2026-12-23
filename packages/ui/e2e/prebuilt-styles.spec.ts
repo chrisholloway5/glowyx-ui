@@ -1513,6 +1513,36 @@ for (const [condition, host] of [
       await expect(total).toHaveCSS("font-size", "28px");
     });
 
+    test("a donut's names stay whole beside a missing value's long text", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-missing");
+      // How many lines each name and value takes, and where it ends.
+      const texts = (column: string) =>
+        root.locator(`[data-slot=donut-chart-row] > ${column}`).evaluateAll((cells) =>
+          cells.map((cell) => {
+            const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode() as Node;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const lines = Array.from(range.getClientRects());
+            return {
+              lines: new Set(lines.map((line) => Math.round(line.bottom))).size,
+              end: Math.max(...lines.map((line) => line.right)),
+            };
+          }),
+        );
+      // With room, the text keeps to one line too.
+      expect((await texts("td:nth-child(2)")).map(({ lines }) => lines)).toEqual([1, 1, 1]);
+      await root.evaluate((el) => {
+        el.style.width = "240px";
+      });
+      expect((await texts("th")).map(({ lines }) => lines)).toEqual([1, 1, 1]);
+      const [number, text] = await texts("td:nth-child(2)");
+      expect(text?.lines).toBeGreaterThan(1);
+      // Its longest word breaks, so the text ends where the numbers do.
+      expect(text?.end).toBeLessThanOrEqual((number?.end as number) + 0.5);
+    });
+
     test("a donut's empty text wraps inside its chart, with every line centred", async ({
       page,
     }) => {

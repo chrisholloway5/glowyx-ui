@@ -693,6 +693,22 @@ function App() {
           locale="en-US"
         />
       </div>
+      {/* German, for its long words and the space before its signs. In any font, the missing value's text is much wider than a name, and one of its words is wider than 5.5rem. */}
+      <div data-testid="donut-chart-missing" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { product: "Downloads", sales: 4200 },
+            { product: "Lizenzen", sales: null },
+            { product: "Retouren", sales: -700 },
+          ]}
+          index="product"
+          series={{ key: "sales", label: "Umsatz" }}
+          label="Umsatz nach Produkt"
+          noValueLabel="Im Erhebungszeitraum nicht gemessen"
+          format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
+          locale="de-DE"
+        />
+      </div>
       <div data-testid="donut-chart-empty" style={{ width: "100%" }}>
         <DonutChart
           data={[] as { product: string; sales: number }[]}

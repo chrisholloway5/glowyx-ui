@@ -302,7 +302,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                       </th>
                       <td className="py-1 ps-0 pe-3 text-end tabular-nums">
                         {row.value === null ? (
-                          noValueLabel
+                          // Below the ring, the names take the room that a long text would squeeze them out of.
+                          <span className="inline-block max-w-22 wrap-break-word @sm:max-w-none">
+                            {noValueLabel}
+                          </span>
                         ) : (
                           <span className="whitespace-nowrap">{formatValue.format(row.value)}</span>
                         )}
