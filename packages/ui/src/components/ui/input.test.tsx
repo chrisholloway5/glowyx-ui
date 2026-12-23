@@ -50,6 +50,22 @@ describe("Input", () => {
     expect(screen.getByLabelText("Small")).not.toHaveAttribute("size");
   });
 
+  it("lets a text size and a background in className win, at every width and when read-only", () => {
+    render(
+      <>
+        <Input aria-label="Size" className="text-lg" />
+        <Input aria-label="Background" readOnly className="bg-transparent" />
+      </>,
+    );
+    const classes = (name: string, part: RegExp) =>
+      screen
+        .getByLabelText(name)
+        .className.split(" ")
+        .filter((one) => part.test(one) && !/file:|selection:|GrayText/.test(one));
+    expect(classes("Size", /(^|:)text-(base|sm|lg|\[|\()/)).toEqual(["text-lg"]);
+    expect(classes("Background", /(^|:)bg-/)).toEqual(["bg-transparent"]);
+  });
+
   // Its type check runs in npm run typecheck; Vitest itself does not check types.
   it("does not take HTML's size", () => {
     // @ts-expect-error size is "sm", "md" or "lg"

@@ -9,15 +9,22 @@ export type FieldSize = "sm" | "md" | "lg";
 
 export const fieldClasses = {
   box: [
-    "w-full min-w-0 rounded-md border border-input bg-background text-foreground shadow-xs",
+    "w-full min-w-0 rounded-md border border-input text-foreground shadow-xs",
+    // A state changes the variable, not the class, so that any `bg-*` in className still wins.
+    "bg-(--field-bg) [--field-bg:var(--background)]",
     "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   ].join(" "),
   height: { sm: "h-8", md: "h-10", lg: "h-11" },
   padding: { sm: "px-2.5", md: "px-3", lg: "px-4" },
   // iOS zooms into a field whose text is under 16px, so a small screen and a finger both get 16px.
+  // Those change variables, so that any `text-*` size in className wins on every screen.
   text: {
-    sm: "text-base sm:text-[0.8125rem] pointer-coarse:text-base",
-    md: "text-base sm:text-sm pointer-coarse:text-base",
+    sm: "text-(length:--field-text)/normal [--field-text:1rem] sm:[--field-text:0.8125rem] pointer-coarse:[--field-text:1rem]",
+    md: [
+      "text-(length:--field-text)/(--field-leading)",
+      "[--field-text:1rem] sm:[--field-text:0.875rem] pointer-coarse:[--field-text:1rem]",
+      "[--field-leading:1.5rem] sm:[--field-leading:1.25rem] pointer-coarse:[--field-leading:1.5rem]",
+    ].join(" "),
     lg: "text-base",
   },
   typing:
@@ -33,7 +40,7 @@ export const fieldClasses = {
     "forced-colors:aria-invalid:border-2 forced-colors:aria-invalid:border-dashed",
     "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
     // Not `read-only:`, which also matches a file input.
-    "[&[readonly]]:bg-muted data-readonly:bg-muted",
+    "[&[readonly]]:[--field-bg:var(--muted)] data-readonly:[--field-bg:var(--muted)]",
     "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
     // Forced colours have a colour of their own for what is disabled, which a fade would weaken.
     "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
@@ -47,7 +54,7 @@ export const fieldClasses = {
     "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
     "forced-colors:has-aria-invalid:border-2 forced-colors:has-aria-invalid:border-dashed",
     "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
-    "data-readonly:bg-muted",
+    "data-readonly:[--field-bg:var(--muted)]",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     // A disabled frame dims its input and buttons with it, so they don't dim themselves again.
