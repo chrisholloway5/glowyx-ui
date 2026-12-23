@@ -55,9 +55,11 @@ export const fieldClasses = {
     "forced-colors:has-aria-invalid:border-2 forced-colors:has-aria-invalid:border-dashed",
     "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
     "data-readonly:[--field-bg:var(--muted)]",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+    // By its input, which a native `<fieldset disabled>` disables too. Not `has-disabled:`, which a
+    // step button at its limit would match.
+    "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
+    "forced-colors:has-[input:disabled]:border-[GrayText] forced-colors:has-[input:disabled]:text-[GrayText] forced-colors:has-[input:disabled]:opacity-100",
     // A disabled frame dims its input and buttons with it, so they don't dim themselves again.
-    "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
+    "has-[input:disabled]:[&_[data-slot][data-disabled]]:opacity-100",
   ].join(" "),
 };

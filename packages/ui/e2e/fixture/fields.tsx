@@ -125,6 +125,16 @@ function App() {
         defaultValue={2}
         className="host-look"
       />
+      <fieldset disabled>
+        <Input data-testid="input-fieldset" aria-label="Name" />
+        <NumberField data-testid="number-field-fieldset" aria-label="Guests" defaultValue={2} />
+        <NumberField
+          data-testid="number-field-fieldset-at-min"
+          aria-label="Guests"
+          defaultValue={1}
+          min={1}
+        />
+      </fieldset>
       <Label data-testid="label-around">
         <span>Rooms</span> <NumberField defaultValue={5} />
       </Label>

@@ -28,7 +28,7 @@ const stepperClasses = [
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible",
+  "disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible",
   "forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];

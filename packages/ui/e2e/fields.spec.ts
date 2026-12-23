@@ -107,6 +107,19 @@ test("a click on a Label around Number Field goes to its input", async ({ page }
   expect(minus?.x).toBeLessThan(number?.x ?? 0);
 });
 
+test("a native disabled fieldset dims Number Field once, as it does Input", async ({ page }) => {
+  await open(page);
+  await expect(page.getByTestId("input-fieldset")).toHaveCSS("opacity", "0.5");
+  for (const testId of ["number-field-fieldset", "number-field-fieldset-at-min"]) {
+    const frame = page.getByTestId(testId);
+    await expect.soft(frame, testId).toHaveCSS("opacity", "0.5");
+    for (const button of await frame.getByRole("button").all()) {
+      await expect.soft(button, testId).toHaveCSS("opacity", "1");
+      await expect.soft(button, testId).toHaveCSS("cursor", "not-allowed");
+    }
+  }
+});
+
 test("a read-only field has the muted background, and no step buttons to press", async ({
   page,
 }) => {
@@ -178,6 +191,15 @@ test.describe("in forced colours", () => {
       await expect.soft(part).toHaveCSS("color", gray);
       await expect.soft(part).toHaveCSS("opacity", "1");
     }
+  });
+
+  test("so is Number Field in a disabled fieldset", async ({ page }) => {
+    await open(page);
+    const gray = await grayText(page);
+    const frame = page.getByTestId("number-field-fieldset");
+    await expect.soft(frame).toHaveCSS("border-top-color", gray);
+    await expect.soft(frame).toHaveCSS("color", gray);
+    await expect.soft(frame).toHaveCSS("opacity", "1");
   });
 
   test("so are a step button at its limit and the label of a disabled control", async ({
