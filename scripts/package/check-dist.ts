@@ -435,6 +435,9 @@ const api = [
   "DonutChart",
   "DonutChartOwnProps",
   "DonutChartProps",
+  "Sparkline",
+  "SparklineOwnProps",
+  "SparklineProps",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.

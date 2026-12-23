@@ -537,6 +537,13 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/donut-chart.tsx",
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "The shape of a trend, small enough to sit beside a number.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/sparkline.tsx",
           "type": "registry:ui"
         }
       ]

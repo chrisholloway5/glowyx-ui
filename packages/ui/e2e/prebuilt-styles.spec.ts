@@ -1545,6 +1545,42 @@ for (const [condition, host] of [
             Math.abs(row.width - longest.width * share),
             `${row.value} at ${width}px`,
           ).toBeLessThan(0.5);
+    test("a sparkline sits in line with text at its default size", async ({ page }) => {
+      await open(page, host);
+      const sparkline = page.getByTestId("sparkline");
+      await expect(sparkline).toHaveCSS("display", "inline-block");
+      await expect(sparkline).toHaveCSS("vertical-align", "middle");
+      const box = await sparkline.boundingBox();
+      expect(Math.abs((box?.width ?? 0) - 96)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs((box?.height ?? 0) - 32)).toBeLessThanOrEqual(0.5);
+    });
+
+    test("a sparkline keeps its size in a flex row or column that is short of room", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const sparkline = page.getByTestId("sparkline");
+      // Its line of text, as a flex box that can't hold all three items: 24px or less is left for the text.
+      for (const room of [
+        { flexDirection: "row", width: "120px", height: "auto" },
+        { flexDirection: "column", width: "auto", height: "40px" },
+      ]) {
+        await sparkline.evaluate((el, style) => {
+          Object.assign((el.parentElement as HTMLElement).style, {
+            display: "flex",
+            whiteSpace: "nowrap",
+            ...style,
+          });
+        }, room);
+        const box = await sparkline.boundingBox();
+        for (const [side, size] of [
+          ["width", 96],
+          ["height", 32],
+        ] as const) {
+          expect(
+            Math.abs((box?.[side] ?? 0) - size),
+            `${side} in a ${room.flexDirection}`,
+          ).toBeLessThanOrEqual(0.5);
         }
       }
     });
@@ -1782,6 +1818,54 @@ for (const [condition, host] of [
         .locator("[data-slot=donut-chart-swatch]")
         .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
       expect(swatches).toEqual(Array(4).fill("exact"));
+    test("a sparkline's dot reaches its corner and stays inside it, at any size", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const sparkline = page.getByTestId("sparkline");
+      for (const [width, height] of [
+        [96, 32],
+        [64, 24],
+      ] as const) {
+        const off = await sparkline.evaluate(
+          (el, size) => {
+            el.style.width = `${size.width}px`;
+            el.style.height = `${size.height}px`;
+            const dot = el.querySelector("[data-slot=sparkline-dot]");
+            if (!dot) throw new Error("the sparkline has no dot");
+            const [outer, inner] = [el.getBoundingClientRect(), dot.getBoundingClientRect()];
+            return {
+              // `style` sizes it, as the docs tell people without Tailwind.
+              width: outer.width - size.width,
+              height: outer.height - size.height,
+              right: outer.right - inner.right,
+              top: inner.top - outer.top,
+            };
+          },
+          { width, height },
+        );
+        for (const [side, by] of Object.entries(off)) {
+          expect(Math.abs(by), `${side} at ${width} by ${height}`).toBeLessThanOrEqual(0.5);
+        }
+      }
+    });
+
+    test("a sparkline's line keeps its width as the drawing stretches", async ({ page }) => {
+      await open(page, host);
+      const line = page.getByTestId("sparkline").locator("[data-slot=sparkline-line]");
+      await expect(line).toHaveCSS("stroke-width", "1.5px");
+      await expect(line).toHaveCSS("vector-effect", "non-scaling-stroke");
+    });
+
+    test("a sparkline's dot and points print with background graphics off", async ({ page }) => {
+      await open(page, host);
+      // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
+      for (const slot of ["sparkline-point", "sparkline-dot"]) {
+        await expect(page.getByTestId("sparkline").locator(`[data-slot=${slot}]`), slot).toHaveCSS(
+          "print-color-adjust",
+          "exact",
+        );
+      }
     });
 
     test("marks stay visible in forced-colours mode", async ({ page }) => {
@@ -1803,6 +1887,25 @@ for (const [condition, host] of [
         .locator("[data-slot=donut-chart-segment]")
         .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
       expect(segments).toEqual(Array(4).fill(canvasText));
+      /** A system colour, as this page computes it. */
+      const system = (name: string) =>
+        page.evaluate((colour) => {
+          const probe = document.body.appendChild(document.createElement("span"));
+          probe.style.backgroundColor = colour;
+          const { backgroundColor } = getComputedStyle(probe);
+          probe.remove();
+          return backgroundColor;
+        }, name);
+      const text = await system("CanvasText");
+      expect(text).not.toBe(await system("Canvas"));
+      const sparkline = page.getByTestId("sparkline");
+      await expect(sparkline.locator("[data-slot=sparkline-line]")).toHaveCSS("stroke", text);
+      for (const slot of ["sparkline-point", "sparkline-dot"]) {
+        await expect(sparkline.locator(`[data-slot=${slot}]`), slot).toHaveCSS(
+          "background-color",
+          text,
+        );
+      }
     });
 
     test("charts change at once under reduced motion", async ({ page }) => {
@@ -1821,6 +1924,18 @@ for (const [condition, host] of [
       );
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect(segment).toHaveCSS("transition-property", "none");
+      const durations = () =>
+        page
+          .getByTestId("sparkline")
+          .locator("[data-slot]")
+          .evaluateAll((els) =>
+            els.map((el) => `${el.dataset.slot} ${getComputedStyle(el).transitionDuration}`),
+          );
+      // A sparkline never moves, so it has nothing to turn off.
+      const still = ["svg", "line", "point", "dot"].map((part) => `sparkline-${part} 0s`);
+      expect(await durations()).toEqual(still);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(await durations()).toEqual(still);
     });
   });
 }

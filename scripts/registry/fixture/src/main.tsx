@@ -109,6 +109,7 @@ import {
 import { Separator } from "@/ui/separator";
 import { Skeleton } from "@/ui/skeleton";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
+import { Sparkline } from "@/ui/sparkline";
 import { Spinner } from "@/ui/spinner";
 import { Switch } from "@/ui/switch";
 import {
@@ -409,6 +410,7 @@ function App() {
             label="Visits by source"
             locale="en-US"
           />
+          <Sparkline data={[12, 18, 15, 21]} label="Visits, rising over four days" />
         </CardContent>
       </Card>
     </main>

@@ -70,6 +70,7 @@ import type {
   SkeletonProps,
   SliderOwnProps,
   SliderProps,
+  SparklineOwnProps,
   SpinnerOwnProps,
   SwitchProps,
   TableHeadOwnProps,
@@ -1637,6 +1638,27 @@ const donutChartSeriesProps = {
   key: { type: "string", description: "The number field this series draws." },
   label: { type: "string", description: "Its name, read as the header of the value column." },
 } satisfies PropDocs<DonutChartOwnProps<object>["series"]>;
+const sparklineProps: PropDocs<SparklineOwnProps> = {
+  data: {
+    type: "readonly (number | null)[]",
+    description: "The values, oldest first. null leaves a gap.",
+  },
+  label: {
+    type: "string",
+    description:
+      "Accessible name. With it, the sparkline is an image named by it. Without it, it is hidden as decoration, so say the trend in text beside it.",
+  },
+  area: {
+    type: "boolean",
+    default: "false",
+    description: "Fills a soft glow under the line.",
+  },
+  color: {
+    type: "string",
+    default: "var(--chart-1)",
+    description: "Any CSS colour.",
+  },
+};
 
 const pausesNote =
   "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion.";
@@ -2852,5 +2874,26 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The legend is a table of each segment's label, value and share, so the ring is never the only way in. Segments follow the legend's order, clockwise from the top. Hovering shows a segment in the centre, but nothing depends on it.",
     motion: chartMotionNote,
+    slug: "sparkline",
+    title: "Sparkline",
+    description: "The shape of a trend, small enough to sit beside a number.",
+    category: "charts",
+    registryName: "sparkline",
+    imports: ["Sparkline"],
+    usage:
+      "export function WeeklySales() {\n  const sales = [1480, 1620, 1550, 1790, 1860, 2040, 2140];\n\n  return (\n    <p>\n      $12,480 <Sparkline data={sales} /> up 8% on last week\n    </p>\n  );\n}",
+    examples: ["sparkline-basic", "sparkline-area"],
+    props: [{ component: "Sparkline", rows: sparklineProps, inherits: renderNote("span") }],
+    notes: [
+      {
+        id: "layout",
+        title: "Size and layout",
+        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
+      },
+      chartColoursNote,
+    ],
+    accessibility:
+      'Without label it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With label it is an image with that name, so let the label say the trend, such as "Revenue, rising over 30 days". To link it, put it inside a link instead of rendering it as one.',
+    motion: "It doesn't move.",
   },
 ];
