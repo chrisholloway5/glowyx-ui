@@ -1612,6 +1612,32 @@ for (const [condition, host] of [
       }
     });
 
+    test("horizontal values keep their own order on a right-to-left page", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("bar-chart-horizontal-losses");
+      await root.evaluate((el) => {
+        el.dir = "rtl";
+      });
+      // Each value as it reads from left to right: the page would turn "-40" into "40-".
+      const drawn = await root.locator("[data-slot=bar-chart-value]").evaluateAll((els) =>
+        els.map((el) => {
+          const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          // The value comes last, after its series' name.
+          while (texts.nextNode());
+          const node = texts.currentNode as Text;
+          const chars = Array.from(node.data, (char, i) => {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            return { char, x: range.getBoundingClientRect().x };
+          });
+          const read = chars.sort((a, b) => a.x - b.x).map(({ char }) => char);
+          return read.join("");
+        }),
+      );
+      expect(drawn).toEqual(["12,400", "9,800", "-40", "-60", "-2,800", "1,900"]);
+    });
+
     test("a bar chart's bars print with background graphics off", async ({ page }) => {
       await open(page, host);
       // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
