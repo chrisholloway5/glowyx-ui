@@ -95,6 +95,7 @@ import {
   Separator,
   Skeleton,
   Slider,
+  Sparkline,
   Spinner,
   Switch,
   Table,
@@ -664,6 +665,10 @@ function App() {
           locale="en-US"
         />
       </div>
+      {/* The first value stands alone, so it is a point; the last is the highest, so its dot is in the corner. */}
+      <p>
+        Revenue <Sparkline data-testid="sparkline" data={[12, null, 14, 18, 16, 21, 26]} /> $48,920
+      </p>
       {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
       <Dialog modal={false}>
         <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>
