@@ -16,6 +16,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertTitle,
+  Badge,
   Breadcrumbs,
   BreadcrumbsItem,
   BreadcrumbsLink,
@@ -53,6 +54,7 @@ import {
   Fieldset,
   FieldsetLegend,
   Input,
+  Kbd,
   Label,
   Menu,
   MenuContent,
@@ -84,6 +86,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Separator,
   Slider,
   Switch,
   Tabs,
@@ -496,6 +499,17 @@ function App() {
           <AlertTitle>Payment received</AlertTitle>
           <AlertDescription>We emailed you a receipt.</AlertDescription>
         </Alert>
+      </div>
+      <Badge data-testid="badge">New</Badge>
+      <Badge variant="outline" data-testid="badge-outline">
+        Archived
+      </Badge>
+      <Kbd data-testid="kbd">Ctrl</Kbd>
+      <div style={{ width: 300 }}>
+        <Separator data-testid="separator" />
+      </div>
+      <div style={{ display: "flex", height: 40 }}>
+        <Separator orientation="vertical" data-testid="separator-vertical" />
       </div>
       {/* As wide as the page, so on a phone the URL has to wrap inside it. */}
       <Alert data-testid="alert-long-url" variant="error">

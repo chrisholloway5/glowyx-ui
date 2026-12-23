@@ -275,6 +275,51 @@ for (const [condition, host] of [
       expect(chip.backgroundColor).not.toBe(alert.backgroundColor);
     });
 
+    test("a badge is a pill with its fill and the page's font", async ({ page }) => {
+      await open(page, host);
+      const badge = await style(page, "badge");
+      expect(badge.backgroundColor).not.toBe(transparent);
+      expect(badge.paddingLeft).toBe("8px");
+      expect(badge.fontFamily).toContain("Georgia");
+      const radius = await page
+        .getByTestId("badge")
+        .evaluate((el) => Number.parseFloat(getComputedStyle(el).borderTopLeftRadius));
+      expect(radius).toBeGreaterThanOrEqual(badge.height / 2);
+      const outline = await style(page, "badge-outline");
+      expect(outline.borderWidth).toBe("1px");
+      expect(outline.borderStyle).toBe("solid");
+      expect(outline.backgroundColor).toBe(transparent);
+    });
+
+    test("a kbd draws its border and muted fill in a monospace font", async ({ page }) => {
+      await open(page, host);
+      const key = await style(page, "kbd");
+      expect(key.borderWidth).toBe("1px");
+      expect(key.borderStyle).toBe("solid");
+      expect(key.backgroundColor).not.toBe(transparent);
+      // The theme's mono stack, whose first family is the one --font-mono lists first.
+      const mono = styles
+        .match(/--font-mono:\s*([^,;]+)/)?.[1]
+        ?.trim()
+        .replace(/^["']|["']$/g, "");
+      expect(mono, "the stylesheet defines --font-mono").toBeTruthy();
+      expect(key.fontFamily.startsWith(mono ?? "")).toBe(true);
+    });
+
+    test("a separator draws a 1px line across its container, and down it when vertical", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const across = await style(page, "separator");
+      expect(across.width).toBe(300);
+      expect(across.height).toBe(1);
+      expect(across.backgroundColor).not.toBe(transparent);
+      const down = await style(page, "separator-vertical");
+      expect(down.height).toBe(40);
+      expect(down.width).toBe(1);
+      expect(down.backgroundColor).not.toBe(transparent);
+    });
+
     test("a link styled with buttonVariants matches the Button", async ({ page }) => {
       await open(page, host);
       const button = await style(page, "button-lg");
