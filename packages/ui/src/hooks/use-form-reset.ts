@@ -18,13 +18,25 @@ function formOf(element: Element | null): HTMLFormElement | null {
   return (input as HTMLInputElement | undefined)?.form ?? element.closest("form");
 }
 
-/** Which child to follow at each level to get from `from` to `to`. */
-function pathTo(from: Element, to: Element): number[] {
-  const path: number[] = [];
+/**
+ * A selector that leads from `from` to `to`. It counts elements of one kind at each level: an open
+ * control has extra ones, such as a hidden button to close its list, that its twin starts without.
+ */
+function pathTo(from: Element, to: Element): string {
+  let path = "";
   for (let node = to; node !== from && node.parentElement; node = node.parentElement) {
-    path.unshift([...node.parentElement.children].indexOf(node));
+    const alike = [...node.parentElement.children].filter((el) => el.localName === node.localName);
+    path = ` > ${node.localName}:nth-of-type(${alike.indexOf(node) + 1})${path}`;
   }
-  return path;
+  return `:scope${path}`;
+}
+
+/** The part of a control in `parent` that opened the popup `active` is in. The popup itself is in a portal. */
+function openerOf(active: Element, parent: Element): Element | undefined {
+  const root = active.getRootNode() as Document | ShadowRoot;
+  return [...parent.querySelectorAll("[aria-controls]")].find((opener) =>
+    root.getElementById(opener.getAttribute("aria-controls") ?? "")?.contains(active),
+  );
 }
 
 /**
@@ -39,7 +51,7 @@ export function useFormReset<E extends Element>(
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
   const cleanUp = useRef<(() => void) | null>(null);
-  const focused = useRef<{ in: Element; path: number[] } | null>(null);
+  const focused = useRef<{ element: Element; in: Element; path: string } | null>(null);
 
   const ref = useCallback(
     (node: E | null) => {
@@ -71,10 +83,9 @@ export function useFormReset<E extends Element>(
         if (event.defaultPrevented) return;
         const parent = element.current?.parentElement;
         const active = root.activeElement;
-        focused.current =
-          parent && active && parent.contains(active)
-            ? { in: parent, path: pathTo(parent, active) }
-            : null;
+        const from =
+          parent && active && (parent.contains(active) ? active : openerOf(active, parent));
+        focused.current = from ? { element: active, in: parent, path: pathTo(parent, from) } : null;
         startAgain();
       });
     };
@@ -82,13 +93,13 @@ export function useFormReset<E extends Element>(
     return () => root.removeEventListener("reset", onReset);
   }, []);
 
-  // The control that had the focus has been replaced by its twin, in the same place.
+  // If the element that had the focus went with the old control, its twin in the same place takes over.
   // biome-ignore lint/correctness/useExhaustiveDependencies: key says that the twin is there
   useEffect(() => {
-    let twin: Element | undefined = focused.current?.in;
-    for (const index of focused.current?.path ?? []) twin = twin?.children[index];
+    const was = focused.current;
     focused.current = null;
-    (twin as HTMLElement | undefined)?.focus({ preventScroll: true });
+    if (!was || was.element.isConnected) return;
+    was.in.querySelector<HTMLElement>(was.path)?.focus({ preventScroll: true });
   }, [key]);
 
   return { key, ref };

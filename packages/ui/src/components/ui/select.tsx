@@ -3,7 +3,7 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { labelClasses } from "../../lib/label-classes.js";
@@ -28,6 +28,20 @@ const arrowSize = { sm: "[&>svg]:size-3.5", md: "[&>svg]:size-4", lg: "[&>svg]:s
 const scrollArrowClasses =
   "inset-x-0 z-1 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground not-data-visible:hidden [&_svg]:size-4";
 
+/** What `onOpenChange` hears when a reset closes the list. It has closed, so there is nothing to call off. */
+function resetDetails(): BaseSelect.Root.OpenChangeEventDetails {
+  return {
+    reason: "none",
+    event: new Event("reset"),
+    trigger: undefined,
+    isCanceled: false,
+    isPropagationAllowed: false,
+    cancel() {},
+    allowPropagation() {},
+    preventUnmountOnClose() {},
+  };
+}
+
 /** `Multiple` is `true` for several values. */
 export type SelectProps<
   Value = unknown,
@@ -41,14 +55,31 @@ export type SelectProps<
 export function Select<Value, Multiple extends boolean | undefined = false>({
   inputRef,
   defaultOpen,
+  open,
+  onOpenChange,
   ...props
 }: SelectProps<Value, Multiple>) {
   const { key, ref } = useFormReset(inputRef);
+  /** The key of the root whose list is open. */
+  const openIn = useRef(defaultOpen ? 0 : null);
+
+  // An open list goes with the old root when the form resets, so nothing else says that it closed.
+  useEffect(() => {
+    if (openIn.current === null || openIn.current === key) return;
+    openIn.current = null;
+    if (open !== false) onOpenChange?.(false, resetDetails());
+  }, [key, open, onOpenChange]);
+
   return (
     <BaseSelect.Root
       key={key}
       // Starting again after a reset must not open the list again.
       defaultOpen={key === 0 && defaultOpen}
+      open={open}
+      onOpenChange={(next, details) => {
+        onOpenChange?.(next, details);
+        if (!details.isCanceled) openIn.current = next ? key : null;
+      }}
       {...props}
       inputRef={ref}
     />

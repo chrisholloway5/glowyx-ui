@@ -85,6 +85,32 @@ test.describe("Select", () => {
     await expect(inForm).toBeFocused();
     expect(await submitted()).toBe("apple");
   });
+
+  test("a reset closes an open list and gives the focus back to the trigger", async ({ page }) => {
+    await open(page);
+    const inForm = trigger(page, "In a form");
+    const apple = page.getByRole("option", { name: "Apple" });
+    const pear = page.getByRole("option", { name: "Pear" });
+    const reset = () => page.evaluate(() => document.forms[0]?.reset());
+
+    await inForm.focus();
+    await page.keyboard.press("Enter");
+    await expect(apple).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(pear).toBeFocused();
+    await reset();
+    await expect(apple).toHaveCount(0);
+    await expect(inForm).toBeFocused();
+
+    // Opened with the mouse, and the keyboard goes on from there.
+    await inForm.click();
+    await expect(apple).toBeVisible();
+    await reset();
+    await expect(apple).toHaveCount(0);
+    await expect(inForm).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(apple).toBeFocused();
+  });
 });
 
 test.describe("Select in forced colours", () => {

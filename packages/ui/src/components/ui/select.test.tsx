@@ -7,6 +7,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import * as ui from "../../index.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import { Field, FieldDescription } from "./field.js";
+import { Input } from "./input.js";
 import {
   Select,
   SelectContent,
@@ -55,12 +56,36 @@ function ControlledDemo(props: Partial<SelectProps<string>>) {
   return <Demo value={value} onValueChange={setValue} {...props} />;
 }
 
+/** Holds the open state itself. */
+function Owned() {
+  const [open, setOpen] = useState(false);
+  return <Demo name="fruit" open={open} onOpenChange={setOpen} />;
+}
+
 function Form({ children, ...props }: ComponentPropsWithoutRef<"form">) {
   return (
     <form aria-label="Order" {...props}>
       {children}
       <button type="reset">Reset</button>
     </form>
+  );
+}
+
+/** Takes several values, and submits a hidden input for each one. */
+function Several({
+  label = "Fruit",
+  ...props
+}: Partial<SelectProps<string, true>> & { label?: string }) {
+  return (
+    <Select items={fruits} multiple name="fruit" {...props}>
+      <SelectTrigger aria-label={label}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="apple">Apple</SelectItem>
+        <SelectItem value="pear">Pear</SelectItem>
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -210,15 +235,7 @@ describe("Select", () => {
   it("goes back to all of its defaults when it takes several values", async () => {
     render(
       <Form>
-        <Select items={fruits} multiple name="fruit" defaultValue={["apple"]}>
-          <SelectTrigger aria-label="Fruit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="apple">Apple</SelectItem>
-            <SelectItem value="pear">Pear</SelectItem>
-          </SelectContent>
-        </Select>
+        <Several defaultValue={["apple"]} />
       </Form>,
     );
     await choose("Pear");
@@ -270,6 +287,86 @@ describe("Select", () => {
     expect(fruitTrigger()).toHaveFocus();
     await act(async () => form.requestSubmit());
     expect(saved).toEqual(["pear", "apple"]);
+  });
+
+  // The hidden inputs it submits stand beside it, and a reset changes how many there are.
+  it("leaves the focus on the control beside it when a reset takes values away", async () => {
+    render(
+      <Form>
+        <Several />
+        <Input aria-label="Note" />
+        <Input aria-label="Name" />
+        <button type="button">Save</button>
+        <button type="button">Delete</button>
+      </Form>,
+    );
+    const form = screen.getByRole<HTMLFormElement>("form", { name: "Order" });
+    for (const beside of [
+      screen.getByRole("button", { name: "Save" }),
+      screen.getByRole("textbox", { name: "Note" }),
+    ]) {
+      await choose("Apple");
+      await userEvent.click(screen.getByRole("option", { name: "Pear" }));
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+      act(() => beside.focus());
+      await act(async () => form.reset());
+      expect(submitted()).toEqual([]);
+      expect(beside).toHaveFocus();
+    }
+  });
+
+  it("keeps the focus when the Select before it loses values in the same reset", async () => {
+    render(
+      <Form>
+        <Several />
+        <Several label="Dessert" name="dessert" />
+      </Form>,
+    );
+    await choose("Apple");
+    await userEvent.click(screen.getByRole("option", { name: "Pear" }));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    const dessert = () => screen.getByRole("combobox", { name: "Dessert" });
+    const before = dessert();
+    act(() => before.focus());
+    await act(async () => screen.getByRole<HTMLFormElement>("form", { name: "Order" }).reset());
+    expect(dessert()).not.toBe(before);
+    expect(dessert()).toHaveFocus();
+  });
+
+  it("closes an open list when its form resets, says so, and takes the focus back", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Form>
+        <Demo name="fruit" onOpenChange={(open) => onOpenChange(open)} />
+      </Form>,
+    );
+    const form = screen.getByRole<HTMLFormElement>("form", { name: "Order" });
+    act(() => fruitTrigger().focus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(screen.getByRole("option", { name: "Apple" })).toHaveFocus());
+    await act(async () => form.reset());
+    await waitFor(() => expect(fruitTrigger()).toHaveFocus());
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
+    // The next reset finds it closed, and has nothing to say.
+    await act(async () => form.reset());
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks its owner to close a list that the owner holds open, when its form resets", async () => {
+    render(
+      <Form>
+        <Owned />
+      </Form>,
+    );
+    act(() => fruitTrigger().focus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(screen.getByRole("option", { name: "Apple" })).toHaveFocus());
+    await act(async () => screen.getByRole<HTMLFormElement>("form", { name: "Order" }).reset());
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    await waitFor(() => expect(fruitTrigger()).toHaveFocus());
   });
 
   it("stays closed after a reset when it started open", async () => {
