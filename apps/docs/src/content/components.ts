@@ -371,10 +371,10 @@ const toggleOwnProps: PropDocs<ToggleOwnProps> = {
     description: '"default" has no border until pressed; "outline" has an input-coloured border.',
   },
   size: {
-    type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+    type: '"sm" | "md" | "default" | "lg" | "icon-sm" | "icon" | "icon-lg"',
     default: '"md"',
     description:
-      "Height: 32, 40 or 44 px. The icon sizes are squares of the same heights, for a toggle with only an icon.",
+      'Height: 32, 40 or 44 px. The icon sizes are squares of the same heights, for a toggle with only an icon. "default" is another name for "md", for code written for shadcn/ui.',
   },
 };
 

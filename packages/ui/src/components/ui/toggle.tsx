@@ -10,6 +10,8 @@ export type { ToggleOwnProps };
 
 export type ToggleProps<Value extends string = string> = BaseToggle.Props<Value> & ToggleOwnProps;
 
+const middleSize = "h-10 min-w-10 gap-2 px-4 text-sm";
+
 export const toggleVariants = cva(
   [
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
@@ -35,7 +37,9 @@ export const toggleVariants = cva(
       },
       size: {
         sm: "h-8 min-w-8 gap-1.5 px-3 text-[0.8125rem]",
-        md: "h-10 min-w-10 gap-2 px-4 text-sm",
+        md: middleSize,
+        // shadcn/ui's name for its middle size, which its own Toggle Group passes to toggleVariants.
+        default: middleSize,
         lg: "h-11 min-w-11 gap-2 px-5 text-base",
         "icon-sm": "size-8 gap-1.5 text-[0.8125rem]",
         icon: "size-10 gap-2 text-sm",

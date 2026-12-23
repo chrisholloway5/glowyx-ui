@@ -9,7 +9,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Toggle, type ToggleProps, toggleVariants } from "./toggle.js";
 
 const variants = ["default", "outline"] as const;
-const sizes = ["sm", "md", "lg", "icon-sm", "icon", "icon-lg"] as const;
+const sizes = ["sm", "md", "default", "lg", "icon-sm", "icon", "icon-lg"] as const;
 const variantsBySizes = variants.flatMap((variant) =>
   sizes.map((size) => [variant, size] as const),
 );
@@ -80,6 +80,12 @@ describe("Toggle", () => {
   it.each(variantsBySizes)("%s %s has no classes that cn would drop", (variant, size) => {
     const raw = toggleVariants({ variant, size }).split(" ").sort();
     expect(cn(toggleVariants({ variant, size })).split(" ").sort()).toEqual(raw);
+  });
+
+  // shadcn/ui calls its middle size "default".
+  it("takes default as another name for md", () => {
+    expect(toggleVariants({ size: "default" })).toBe(toggleVariants({ size: "md" }));
+    expect(toggleVariants({ size: "default" })).toBe(toggleVariants());
   });
 
   it("draws its focus ring clear of its fill", () => {
