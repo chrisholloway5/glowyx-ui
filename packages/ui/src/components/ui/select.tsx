@@ -191,7 +191,9 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
   );
 });
 
-export const SelectGroup = forwardRef<HTMLDivElement, BaseSelect.Group.Props>(function SelectGroup(
+export type SelectGroupProps = BaseSelect.Group.Props;
+
+export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(function SelectGroup(
   { className, ...props },
   ref,
 ) {
@@ -205,7 +207,9 @@ export const SelectGroup = forwardRef<HTMLDivElement, BaseSelect.Group.Props>(fu
   );
 });
 
-export const SelectGroupLabel = forwardRef<HTMLDivElement, BaseSelect.GroupLabel.Props>(
+export type SelectGroupLabelProps = BaseSelect.GroupLabel.Props;
+
+export const SelectGroupLabel = forwardRef<HTMLDivElement, SelectGroupLabelProps>(
   function SelectGroupLabel({ className, ...props }, ref) {
     return (
       <BaseSelect.GroupLabel
@@ -218,7 +222,9 @@ export const SelectGroupLabel = forwardRef<HTMLDivElement, BaseSelect.GroupLabel
   },
 );
 
-export const SelectSeparator = forwardRef<HTMLDivElement, BaseSelect.Separator.Props>(
+export type SelectSeparatorProps = BaseSelect.Separator.Props;
+
+export const SelectSeparator = forwardRef<HTMLDivElement, SelectSeparatorProps>(
   function SelectSeparator({ className, ...props }, ref) {
     return (
       <BaseSelect.Separator

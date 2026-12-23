@@ -175,6 +175,44 @@ const api = [
   "FieldErrorProps",
   "GradientTextOwnProps",
   "AuroraOwnProps",
+  "AuroraProps",
+  "GradientTextProps",
+  "CardAction",
+  "CardContent",
+  "CardDescription",
+  "CardFooter",
+  "CardHeader",
+  "CardPartProps",
+  "CardTitle",
+  "ComboboxContentProps",
+  "ComboboxEmptyProps",
+  "ComboboxGroupLabelProps",
+  "ComboboxGroupProps",
+  "ComboboxItemProps",
+  "ComboboxListProps",
+  "ComboboxSeparatorProps",
+  "DialogClose",
+  "DialogContentProps",
+  "DialogDescription",
+  "DialogFooter",
+  "DialogHeader",
+  "DialogPartProps",
+  "DialogTitle",
+  "DialogTrigger",
+  "FieldDescriptionProps",
+  "FieldItemProps",
+  "FieldLabelProps",
+  "FieldsetLegendProps",
+  "FieldsetProps",
+  "SelectGroupLabelProps",
+  "SelectGroupProps",
+  "SelectItemProps",
+  "SelectLabelProps",
+  "SelectSeparatorProps",
+  "SelectTriggerProps",
+  "SliderLabelProps",
+  "SliderValueProps",
+  "UseInViewOptions",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.
@@ -188,6 +226,11 @@ if (indexJs && !variantsExport.test(indexJs)) {
 }
 for (const name of api) {
   if (indexTypes && !declared.has(name)) problems.push(`dist/index.d.ts does not export ${name}`);
+}
+// The other direction: an export nobody listed is an export nobody checked.
+const listed = new Set(api);
+for (const name of declared) {
+  if (name && !listed.has(name)) problems.push(`api lacks ${name}`);
 }
 
 // What npm would publish: dist and package.json, plus the README and LICENSE npm shows on the
