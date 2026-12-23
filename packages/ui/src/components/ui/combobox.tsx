@@ -4,14 +4,8 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
-
-type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
-
-/** Our classes first, then the caller's, whether they passed a string or Base UI's state function. */
-function mergeClassName<State>(base: string | string[], className: ClassName<State>) {
-  return (state: State) => cn(base, typeof className === "function" ? className(state) : className);
-}
 
 const frameClasses = [
   "relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background text-foreground shadow-xs",
@@ -103,12 +97,29 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
 
 export interface ComboboxContentProps
   extends BaseCombobox.Popup.Props,
-    Pick<BaseCombobox.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset"> {}
+    Pick<
+      BaseCombobox.Positioner.Props,
+      "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "anchor"
+    >,
+    Pick<BaseCombobox.Portal.Props, "container"> {}
 
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
-  function ComboboxContent({ className, side, sideOffset = 4, align, alignOffset, ...props }, ref) {
+  function ComboboxContent(
+    {
+      className,
+      side,
+      sideOffset = 4,
+      align,
+      alignOffset,
+      collisionPadding,
+      anchor,
+      container,
+      ...props
+    },
+    ref,
+  ) {
     return (
-      <BaseCombobox.Portal>
+      <BaseCombobox.Portal container={container}>
         <BaseCombobox.Positioner
           data-slot="combobox-positioner"
           className={popupClasses.positioner}
@@ -116,11 +127,19 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           sideOffset={sideOffset}
           align={align}
           alignOffset={alignOffset}
+          collisionPadding={collisionPadding}
+          anchor={anchor}
         >
           <BaseCombobox.Popup
             ref={ref}
             data-slot="combobox-content"
-            className={mergeClassName(cn(popupClasses.surface, "w-(--anchor-width)"), className)}
+            className={mergeClassName(
+              cn(
+                popupClasses.surface,
+                "flex max-h-[min(var(--available-height),20rem)] w-(--anchor-width) flex-col",
+              ),
+              className,
+            )}
             {...props}
           />
         </BaseCombobox.Positioner>
@@ -129,70 +148,84 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   },
 );
 
-export const ComboboxList = forwardRef<HTMLDivElement, BaseCombobox.List.Props>(
-  function ComboboxList({ className, ...props }, ref) {
-    return (
-      <BaseCombobox.List
-        ref={ref}
-        data-slot="combobox-list"
-        className={mergeClassName(
-          "max-h-[min(var(--available-height),20rem)] overflow-y-auto outline-hidden data-empty:p-0",
-          className,
-        )}
-        {...props}
-      />
-    );
-  },
-);
+export type ComboboxListProps = BaseCombobox.List.Props;
 
-export const ComboboxItem = forwardRef<HTMLDivElement, BaseCombobox.Item.Props>(
-  function ComboboxItem({ className, children, ...props }, ref) {
-    return (
-      <BaseCombobox.Item
-        ref={ref}
-        data-slot="combobox-item"
-        className={mergeClassName(popupClasses.item, className)}
-        {...props}
+export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(function ComboboxList(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseCombobox.List
+      ref={ref}
+      data-slot="combobox-list"
+      className={mergeClassName(
+        "min-h-0 flex-1 overflow-y-auto outline-hidden data-empty:p-0",
+        className,
+      )}
+      {...props}
+    />
+  );
+});
+
+export type ComboboxItemProps = BaseCombobox.Item.Props;
+
+export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem(
+  { className, children, ...props },
+  ref,
+) {
+  return (
+    <BaseCombobox.Item
+      ref={ref}
+      data-slot="combobox-item"
+      className={mergeClassName(popupClasses.item, className)}
+      {...props}
+    >
+      {children}
+      <BaseCombobox.ItemIndicator
+        data-slot="combobox-item-indicator"
+        className={popupClasses.itemIndicator}
       >
-        {children}
-        <BaseCombobox.ItemIndicator
-          data-slot="combobox-item-indicator"
-          className={popupClasses.itemIndicator}
-        >
-          <CheckIcon aria-hidden="true" className="size-4" />
-        </BaseCombobox.ItemIndicator>
-      </BaseCombobox.Item>
-    );
-  },
-);
+        <CheckIcon aria-hidden="true" className="size-4" />
+      </BaseCombobox.ItemIndicator>
+    </BaseCombobox.Item>
+  );
+});
 
-export const ComboboxEmpty = forwardRef<HTMLDivElement, BaseCombobox.Empty.Props>(
-  function ComboboxEmpty({ className, ...props }, ref) {
-    return (
-      <BaseCombobox.Empty
-        ref={ref}
-        data-slot="combobox-empty"
-        className={mergeClassName("px-2 py-1.5 text-muted-foreground text-sm empty:p-0", className)}
-        {...props}
-      />
-    );
-  },
-);
+export type ComboboxEmptyProps = BaseCombobox.Empty.Props;
 
-export const ComboboxGroup = forwardRef<HTMLDivElement, BaseCombobox.Group.Props>(
-  function ComboboxGroup({ className, ...props }, ref) {
-    return (
-      <BaseCombobox.Group
-        ref={ref}
-        data-slot="combobox-group"
-        className={mergeClassName("", className)}
-        {...props}
-      />
-    );
-  },
-);
+export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(function ComboboxEmpty(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseCombobox.Empty
+      ref={ref}
+      data-slot="combobox-empty"
+      className={mergeClassName("px-2 py-1.5 text-muted-foreground text-sm empty:p-0", className)}
+      {...props}
+    />
+  );
+});
 
-export const ComboboxGroupLabel = forwardRef<HTMLDivElement, BaseCombobox.GroupLabel.Props>(
+export type ComboboxGroupProps = BaseCombobox.Group.Props;
+
+export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(function ComboboxGroup(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseCombobox.Group
+      ref={ref}
+      data-slot="combobox-group"
+      className={mergeClassName("", className)}
+      {...props}
+    />
+  );
+});
+
+export type ComboboxGroupLabelProps = BaseCombobox.GroupLabel.Props;
+
+export const ComboboxGroupLabel = forwardRef<HTMLDivElement, ComboboxGroupLabelProps>(
   function ComboboxGroupLabel({ className, ...props }, ref) {
     return (
       <BaseCombobox.GroupLabel
@@ -205,7 +238,9 @@ export const ComboboxGroupLabel = forwardRef<HTMLDivElement, BaseCombobox.GroupL
   },
 );
 
-export const ComboboxSeparator = forwardRef<HTMLDivElement, BaseCombobox.Separator.Props>(
+export type ComboboxSeparatorProps = BaseCombobox.Separator.Props;
+
+export const ComboboxSeparator = forwardRef<HTMLDivElement, ComboboxSeparatorProps>(
   function ComboboxSeparator({ className, ...props }, ref) {
     return (
       <BaseCombobox.Separator

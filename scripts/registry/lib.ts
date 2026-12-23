@@ -115,8 +115,17 @@ export function parseTokens(css: string): Tokens {
   return { light, dark };
 }
 
-const STATUS_USE =
-  /\b(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)-(success|warning|info)(-foreground)?\b/g;
+/** The Tailwind utilities that take a colour, as in `bg-<colour>`. */
+const COLOUR_UTILITY =
+  "(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
+const STATUS_USE = new RegExp(
+  String.raw`\b${COLOUR_UTILITY}-(success|warning|info)(-foreground)?\b`,
+  "g",
+);
+/** shadcn's Tailwind 4 theme defines `destructive` but not `destructive-foreground`. */
+const DESTRUCTIVE_FOREGROUND_USE = new RegExp(
+  String.raw`\b${COLOUR_UTILITY}-destructive-foreground\b`,
+);
 
 /** The tokens beyond shadcn's that a source needs, so installing it brings them along. */
 export function cssVarsFor(
@@ -131,6 +140,7 @@ export function cssVarsFor(
       names.add(`${status}-foreground`);
     }
   }
+  if (DESTRUCTIVE_FOREGROUND_USE.test(source)) names.add("destructive-foreground");
   if (names.size === 0) return undefined;
   const pick = (map: TokenMap) =>
     Object.fromEntries([...names].filter((n) => n in map).map((n) => [n, map[n] as string]));

@@ -134,6 +134,30 @@ describe("Select", () => {
     expect(screen.getByRole("dialog", { name: "Order" })).toBeInTheDocument();
   });
 
+  it("portals into container and passes placement to the positioner", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    render(
+      <Select items={fruits}>
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue placeholder="Pick a fruit" />
+        </SelectTrigger>
+        <SelectContent
+          container={host}
+          side="top"
+          alignItemWithTrigger={false}
+          collisionPadding={12}
+        >
+          <SelectItem value="apple">Apple</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+    await userEvent.click(screen.getByRole("combobox", { name: "Fruit" }));
+    const listbox = await screen.findByRole("listbox");
+    expect(host).toContainElement(listbox);
+    expect(host.querySelector("[data-slot=select-positioner]")).toHaveAttribute("data-side", "top");
+    host.remove();
+  });
+
   it("renders no options on the server while closed", () => {
     expect(renderToString(<Demo />)).not.toContain("Pear");
   });

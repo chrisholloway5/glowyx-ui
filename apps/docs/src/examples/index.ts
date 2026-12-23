@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import AlertBasic from "./alert-basic";
+import AlertDialogBasic from "./alert-dialog-basic";
+import AlertStatus from "./alert-status";
 import AuroraHero from "./aurora-hero";
 import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
@@ -9,7 +12,10 @@ import CheckboxDescription from "./checkbox-description";
 import CheckboxGroupExample from "./checkbox-group";
 import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
+import ContextMenuBasic from "./context-menu-basic";
 import DialogBasic from "./dialog-basic";
+import DrawerBasic from "./drawer-basic";
+import DrawerSides from "./drawer-sides";
 import FieldBasic from "./field-basic";
 import FieldErrorExample from "./field-error";
 import FieldFieldset from "./field-fieldset";
@@ -18,8 +24,13 @@ import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
 import LabelBasic from "./label-basic";
+import MenuBasic from "./menu-basic";
+import MenuCheckboxRadio from "./menu-checkbox-radio";
+import MenuSubmenu from "./menu-submenu";
 import NumberFieldBasic from "./number-field-basic";
 import NumberFieldCurrency from "./number-field-currency";
+import PopoverBasic from "./popover-basic";
+import PreviewCardBasic from "./preview-card-basic";
 import RadioGroupBasic from "./radio-group-basic";
 import RadioGroupDescription from "./radio-group-description";
 import SelectBasic from "./select-basic";
@@ -30,13 +41,22 @@ import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
 import TextareaAutoGrow from "./textarea-auto-grow";
 import TextareaBasic from "./textarea-basic";
+import ToastAction from "./toast-action";
+import ToastBasic from "./toast-basic";
+import ToastPromise from "./toast-promise";
+import ToastStatus from "./toast-status";
 import ToggleBasic from "./toggle-basic";
 import ToggleGroupBasic from "./toggle-group-basic";
 import ToggleGroupMultiple from "./toggle-group-multiple";
 import ToggleOutline from "./toggle-outline";
+import TooltipBasic from "./tooltip-basic";
+import TooltipToolbar from "./tooltip-toolbar";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
+  "alert-basic": AlertBasic,
+  "alert-dialog-basic": AlertDialogBasic,
+  "alert-status": AlertStatus,
   "aurora-hero": AuroraHero,
   "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,
@@ -48,6 +68,8 @@ export const examples: Record<string, ComponentType> = {
   "combobox-basic": ComboboxBasic,
   "combobox-field": ComboboxField,
   "dialog-basic": DialogBasic,
+  "drawer-basic": DrawerBasic,
+  "drawer-sides": DrawerSides,
   "field-basic": FieldBasic,
   "field-error": FieldErrorExample,
   "field-fieldset": FieldFieldset,
@@ -56,8 +78,14 @@ export const examples: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
   "label-basic": LabelBasic,
+  "context-menu-basic": ContextMenuBasic,
+  "menu-basic": MenuBasic,
+  "menu-checkbox-radio": MenuCheckboxRadio,
+  "menu-submenu": MenuSubmenu,
   "number-field-basic": NumberFieldBasic,
   "number-field-currency": NumberFieldCurrency,
+  "popover-basic": PopoverBasic,
+  "preview-card-basic": PreviewCardBasic,
   "radio-group-basic": RadioGroupBasic,
   "radio-group-description": RadioGroupDescription,
   "select-basic": SelectBasic,
@@ -68,8 +96,14 @@ export const examples: Record<string, ComponentType> = {
   "switch-description": SwitchDescription,
   "textarea-auto-grow": TextareaAutoGrow,
   "textarea-basic": TextareaBasic,
+  "toast-action": ToastAction,
+  "toast-basic": ToastBasic,
+  "toast-promise": ToastPromise,
+  "toast-status": ToastStatus,
   "toggle-basic": ToggleBasic,
   "toggle-group-basic": ToggleGroupBasic,
   "toggle-group-multiple": ToggleGroupMultiple,
   "toggle-outline": ToggleOutline,
+  "tooltip-basic": TooltipBasic,
+  "tooltip-toolbar": TooltipToolbar,
 };

@@ -1,8 +1,8 @@
 "use client";
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { cn } from "cn";
 import { Children, forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { labelClasses } from "./label.js";
 
 export interface SliderOwnProps {
@@ -26,12 +26,10 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       value={value}
       defaultValue={defaultValue}
       thumbAlignment={thumbAlignment}
-      className={(state) =>
-        cn(
-          "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName(
+        "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        className,
+      )}
       {...props}
     >
       {hasChildren ? (
@@ -82,9 +80,7 @@ export const SliderLabel = forwardRef<HTMLDivElement, SliderLabelProps>(function
     <BaseSlider.Label
       ref={ref}
       data-slot="slider-label"
-      className={(state) =>
-        cn(labelClasses, typeof className === "function" ? className(state) : className)
-      }
+      className={mergeClassName(labelClasses, className)}
       {...props}
     />
   );
@@ -100,12 +96,7 @@ export const SliderValue = forwardRef<HTMLOutputElement, SliderValueProps>(funct
     <BaseSlider.Value
       ref={ref}
       data-slot="slider-value"
-      className={(state) =>
-        cn(
-          "text-muted-foreground text-sm tabular-nums",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName("text-muted-foreground text-sm tabular-nums", className)}
       {...props}
     />
   );

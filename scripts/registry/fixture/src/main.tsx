@@ -4,6 +4,16 @@ import { createRoot } from "react-dom/client";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/ui/alert-dialog";
 import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
@@ -16,12 +26,47 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/ui/combobox";
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/ui/context-menu";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/ui/drawer";
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Label } from "@/ui/label";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuLinkItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@/ui/menu";
 import { NumberField } from "@/ui/number-field";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/ui/popover";
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/ui/preview-card";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
 import {
   Select,
@@ -34,8 +79,10 @@ import {
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
 import { Textarea } from "@/ui/textarea";
+import { Toaster, toast } from "@/ui/toast";
 import { Toggle } from "@/ui/toggle";
 import { ToggleGroup } from "@/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/tooltip";
 import "./index.css";
 
 function App() {
@@ -114,12 +161,83 @@ function App() {
             <Toggle value="left">Left</Toggle>
             <Toggle value="right">Right</Toggle>
           </ToggleGroup>
+          <Alert variant="success">
+            <AlertTitle>Saved</AlertTitle>
+            <AlertDescription>Your changes are live.</AlertDescription>
+          </Alert>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>
               <DialogTitle>Hello</DialogTitle>
             </DialogContent>
           </Dialog>
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button />}>Delete</AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogTitle>Delete this?</AlertDialogTitle>
+              <AlertDialogDescription>It can't be undone.</AlertDialogDescription>
+              <AlertDialogFooter>
+                <AlertDialogClose render={<Button />}>Cancel</AlertDialogClose>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <Drawer side="left">
+            <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+            <DrawerContent>
+              <DrawerTitle>Filters</DrawerTitle>
+              <DrawerDescription>Narrow the list.</DrawerDescription>
+              <DrawerFooter>
+                <DrawerClose render={<Button />}>Apply</DrawerClose>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
+          <Popover>
+            <PopoverTrigger render={<Button />}>Invite</PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Invite people</PopoverTitle>
+              <PopoverDescription>They get an email.</PopoverDescription>
+              <PopoverClose render={<Button />}>Send invite</PopoverClose>
+            </PopoverContent>
+          </Popover>
+          <Tooltip>
+            <TooltipTrigger render={<Button />}>Hint</TooltipTrigger>
+            <TooltipContent>A short hint</TooltipContent>
+          </Tooltip>
+          <PreviewCard>
+            <PreviewCardTrigger href="https://base-ui.com">Base UI</PreviewCardTrigger>
+            <PreviewCardContent>Unstyled, accessible components.</PreviewCardContent>
+          </PreviewCard>
+          <Menu>
+            <MenuTrigger render={<Button />}>Options</MenuTrigger>
+            <MenuContent>
+              <MenuItem>
+                Edit <MenuShortcut>⌘E</MenuShortcut>
+              </MenuItem>
+              <MenuLinkItem href="/settings">Settings</MenuLinkItem>
+              <MenuSeparator />
+              <MenuGroup>
+                <MenuGroupLabel>Show</MenuGroupLabel>
+                <MenuCheckboxItem>Grid</MenuCheckboxItem>
+              </MenuGroup>
+              <MenuRadioGroup defaultValue="name">
+                <MenuRadioItem value="name">Name</MenuRadioItem>
+              </MenuRadioGroup>
+              <MenuSub>
+                <MenuSubTrigger>Send to</MenuSubTrigger>
+                <MenuContent>
+                  <MenuItem>Email</MenuItem>
+                </MenuContent>
+              </MenuSub>
+              <MenuItem variant="destructive">Delete</MenuItem>
+            </MenuContent>
+          </Menu>
+          <ContextMenu>
+            <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
+            <ContextMenuContent>
+              <MenuItem>Rename</MenuItem>
+            </ContextMenuContent>
+          </ContextMenu>
+          <Button onClick={() => toast.success("Saved")}>Save</Button>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>
@@ -132,5 +250,6 @@ if (root)
   createRoot(root).render(
     <StrictMode>
       <App />
+      <Toaster />
     </StrictMode>,
   );

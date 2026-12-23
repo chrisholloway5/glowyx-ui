@@ -3,6 +3,7 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "cn";
 import { type ComponentPropsWithoutRef, forwardRef, type Ref } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const textareaClasses = [
   "flex min-h-20 w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-foreground shadow-xs",
@@ -39,13 +40,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       data-slot="textarea"
       data-auto-grow={autoGrow ? "" : undefined}
       render={render ?? <textarea />}
-      className={(state) =>
-        cn(
-          textareaClasses,
-          autoGrow && "field-sizing-content",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={mergeClassName(cn(textareaClasses, autoGrow && "field-sizing-content"), className)}
       // Base UI types these props for an input too; they are the textarea's, as rendered here.
       {...(props as BaseInput.Props)}
     />

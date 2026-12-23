@@ -4,6 +4,32 @@ export {
   type GradientTextOwnProps,
   type GradientTextProps,
 } from "./components/effects/gradient-text.js";
+export {
+  Alert,
+  AlertDescription,
+  type AlertDescriptionProps,
+  type AlertOwnProps,
+  type AlertProps,
+  AlertTitle,
+  type AlertTitleProps,
+} from "./components/ui/alert.js";
+export {
+  AlertDialog,
+  AlertDialogClose,
+  type AlertDialogCloseProps,
+  AlertDialogContent,
+  type AlertDialogContentProps,
+  AlertDialogDescription,
+  type AlertDialogDescriptionProps,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  type AlertDialogPartProps,
+  type AlertDialogProps,
+  AlertDialogTitle,
+  type AlertDialogTitleProps,
+  AlertDialogTrigger,
+  type AlertDialogTriggerProps,
+} from "./components/ui/alert-dialog.js";
 export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/button.js";
 export {
   Card,
@@ -26,15 +52,29 @@ export {
   ComboboxContent,
   type ComboboxContentProps,
   ComboboxEmpty,
+  type ComboboxEmptyProps,
   ComboboxGroup,
   ComboboxGroupLabel,
+  type ComboboxGroupLabelProps,
+  type ComboboxGroupProps,
   ComboboxInput,
   type ComboboxInputProps,
   ComboboxItem,
+  type ComboboxItemProps,
   ComboboxList,
+  type ComboboxListProps,
   type ComboboxProps,
   ComboboxSeparator,
+  type ComboboxSeparatorProps,
 } from "./components/ui/combobox.js";
+export {
+  ContextMenu,
+  ContextMenuContent,
+  type ContextMenuContentProps,
+  type ContextMenuProps,
+  ContextMenuTrigger,
+  type ContextMenuTriggerProps,
+} from "./components/ui/context-menu.js";
 export {
   Dialog,
   DialogClose,
@@ -44,9 +84,28 @@ export {
   DialogFooter,
   DialogHeader,
   type DialogPartProps,
+  type DialogProps,
   DialogTitle,
   DialogTrigger,
 } from "./components/ui/dialog.js";
+export {
+  Drawer,
+  DrawerClose,
+  type DrawerCloseProps,
+  DrawerContent,
+  type DrawerContentProps,
+  DrawerDescription,
+  type DrawerDescriptionProps,
+  DrawerFooter,
+  DrawerHeader,
+  type DrawerPartProps,
+  type DrawerProps,
+  type DrawerSide,
+  DrawerTitle,
+  type DrawerTitleProps,
+  DrawerTrigger,
+  type DrawerTriggerProps,
+} from "./components/ui/drawer.js";
 export {
   Field,
   FieldDescription,
@@ -66,10 +125,62 @@ export {
 export { Input, type InputProps } from "./components/ui/input.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {
+  Menu,
+  MenuCheckboxItem,
+  type MenuCheckboxItemProps,
+  MenuContent,
+  type MenuContentProps,
+  MenuGroup,
+  MenuGroupLabel,
+  type MenuGroupLabelProps,
+  type MenuGroupProps,
+  MenuItem,
+  type MenuItemProps,
+  MenuLinkItem,
+  type MenuLinkItemProps,
+  type MenuProps,
+  MenuRadioGroup,
+  type MenuRadioGroupProps,
+  MenuRadioItem,
+  type MenuRadioItemProps,
+  MenuSeparator,
+  type MenuSeparatorProps,
+  MenuShortcut,
+  type MenuShortcutProps,
+  MenuSub,
+  type MenuSubProps,
+  MenuSubTrigger,
+  type MenuSubTriggerProps,
+  MenuTrigger,
+  type MenuTriggerProps,
+} from "./components/ui/menu.js";
+export {
   NumberField,
   type NumberFieldOwnProps,
   type NumberFieldProps,
 } from "./components/ui/number-field.js";
+export {
+  Popover,
+  PopoverClose,
+  type PopoverCloseProps,
+  PopoverContent,
+  type PopoverContentProps,
+  PopoverDescription,
+  type PopoverDescriptionProps,
+  type PopoverProps,
+  PopoverTitle,
+  type PopoverTitleProps,
+  PopoverTrigger,
+  type PopoverTriggerProps,
+} from "./components/ui/popover.js";
+export {
+  PreviewCard,
+  PreviewCardContent,
+  type PreviewCardContentProps,
+  type PreviewCardProps,
+  PreviewCardTrigger,
+  type PreviewCardTriggerProps,
+} from "./components/ui/preview-card.js";
 export {
   RadioGroup,
   RadioGroupItem,
@@ -82,12 +193,15 @@ export {
   type SelectContentProps,
   SelectGroup,
   SelectGroupLabel,
+  type SelectGroupLabelProps,
+  type SelectGroupProps,
   SelectItem,
   type SelectItemProps,
   SelectLabel,
   type SelectLabelProps,
   type SelectProps,
   SelectSeparator,
+  type SelectSeparatorProps,
   SelectTrigger,
   type SelectTriggerProps,
   SelectValue,
@@ -108,8 +222,27 @@ export {
   type TextareaOwnProps,
   type TextareaProps,
 } from "./components/ui/textarea.js";
+export {
+  type Toast,
+  Toaster,
+  type ToasterProps,
+  type ToastOptions,
+  type ToastPosition,
+  type ToastPromiseMessages,
+  toast,
+} from "./components/ui/toast.js";
 export { Toggle, type ToggleOwnProps, type ToggleProps } from "./components/ui/toggle.js";
 export { ToggleGroup, type ToggleGroupProps } from "./components/ui/toggle-group.js";
+export {
+  Tooltip,
+  TooltipContent,
+  type TooltipContentProps,
+  type TooltipProps,
+  TooltipProvider,
+  type TooltipProviderProps,
+  TooltipTrigger,
+  type TooltipTriggerProps,
+} from "./components/ui/tooltip.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
 export { useReducedMotion } from "./hooks/use-reduced-motion.js";

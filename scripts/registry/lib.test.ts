@@ -10,8 +10,8 @@ import {
 } from "./lib.ts";
 
 const tokens = parseTokens(
-  ":root{--background:oklch(1 0 0);--glow-1:oklch(0.6 0.2 265);--glow-2:oklch(0.7 0.2 30);--glow-3:oklch(0.9 0.2 95);--success:oklch(0.5 0.1 150);--success-foreground:oklch(1 0 0);--radius:1rem;}\n" +
-    ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);}",
+  ":root{--background:oklch(1 0 0);--glow-1:oklch(0.6 0.2 265);--glow-2:oklch(0.7 0.2 30);--glow-3:oklch(0.9 0.2 95);--success:oklch(0.5 0.1 150);--success-foreground:oklch(1 0 0);--destructive:oklch(0.53 0.21 27);--destructive-foreground:oklch(0.99 0.004 27);--radius:1rem;}\n" +
+    ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);--destructive:oklch(0.67 0.2 27);--destructive-foreground:oklch(0.15 0.03 27);}",
 );
 
 describe("registry lib", () => {
@@ -117,6 +117,24 @@ describe("registry lib", () => {
       success: "oklch(0.5 0.1 150)",
       "success-foreground": "oklch(1 0 0)",
     });
+  });
+
+  // shadcn's Tailwind 4 theme defines destructive but no destructive-foreground.
+  it("adds destructive-foreground, light and dark, when a source uses it", () => {
+    const vars = cssVarsFor(
+      '<button className="bg-destructive text-destructive-foreground hover:bg-destructive/90" />',
+      tokens,
+    );
+    expect(vars).toEqual({
+      light: { "destructive-foreground": "oklch(0.99 0.004 27)" },
+      dark: { "destructive-foreground": "oklch(0.15 0.03 27)" },
+    });
+  });
+
+  it("adds nothing for bg-destructive alone, which shadcn's theme defines", () => {
+    expect(
+      cssVarsFor('<span className="bg-destructive hover:bg-destructive/90" />', tokens),
+    ).toBeUndefined();
   });
 
   it("builds an item with absolute registryDependencies and rewritten content", () => {

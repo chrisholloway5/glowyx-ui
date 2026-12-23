@@ -4,15 +4,9 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { labelClasses } from "./label.js";
-
-type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
-
-/** Our classes first, then the caller's, whether they passed a string or Base UI's state function. */
-function mergeClassName<State>(base: string | string[], className: ClassName<State>) {
-  return (state: State) => cn(base, typeof className === "function" ? className(state) : className);
-}
 
 const triggerClasses = [
   "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-background px-3 py-1 text-foreground shadow-xs",
@@ -96,15 +90,34 @@ export interface SelectContentProps
   extends BaseSelect.Popup.Props,
     Pick<
       BaseSelect.Positioner.Props,
-      "side" | "sideOffset" | "align" | "alignOffset" | "alignItemWithTrigger"
-    > {}
+      | "side"
+      | "sideOffset"
+      | "align"
+      | "alignOffset"
+      | "alignItemWithTrigger"
+      | "collisionPadding"
+      | "anchor"
+    >,
+    Pick<BaseSelect.Portal.Props, "container"> {}
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
-  { className, children, side, sideOffset = 4, align, alignOffset, alignItemWithTrigger, ...props },
+  {
+    className,
+    children,
+    side,
+    sideOffset = 4,
+    align,
+    alignOffset,
+    alignItemWithTrigger,
+    collisionPadding,
+    anchor,
+    container,
+    ...props
+  },
   ref,
 ) {
   return (
-    <BaseSelect.Portal>
+    <BaseSelect.Portal container={container}>
       <BaseSelect.Positioner
         data-slot="select-positioner"
         className={popupClasses.positioner}
@@ -113,12 +126,17 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
+        collisionPadding={collisionPadding}
+        anchor={anchor}
       >
         <BaseSelect.Popup
           ref={ref}
           data-slot="select-content"
           className={mergeClassName(
-            cn(popupClasses.surface, "relative min-w-(--anchor-width)"),
+            cn(
+              popupClasses.surface,
+              "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col data-[side=none]:max-h-none",
+            ),
             className,
           )}
           {...props}
@@ -132,7 +150,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           </BaseSelect.ScrollUpArrow>
           <BaseSelect.List
             data-slot="select-list"
-            className="relative max-h-(--available-height) scroll-py-6 overflow-y-auto"
+            className="relative min-h-0 flex-1 scroll-py-6 overflow-y-auto"
           >
             {children}
           </BaseSelect.List>
@@ -173,7 +191,9 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
   );
 });
 
-export const SelectGroup = forwardRef<HTMLDivElement, BaseSelect.Group.Props>(function SelectGroup(
+export type SelectGroupProps = BaseSelect.Group.Props;
+
+export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(function SelectGroup(
   { className, ...props },
   ref,
 ) {
@@ -187,7 +207,9 @@ export const SelectGroup = forwardRef<HTMLDivElement, BaseSelect.Group.Props>(fu
   );
 });
 
-export const SelectGroupLabel = forwardRef<HTMLDivElement, BaseSelect.GroupLabel.Props>(
+export type SelectGroupLabelProps = BaseSelect.GroupLabel.Props;
+
+export const SelectGroupLabel = forwardRef<HTMLDivElement, SelectGroupLabelProps>(
   function SelectGroupLabel({ className, ...props }, ref) {
     return (
       <BaseSelect.GroupLabel
@@ -200,7 +222,9 @@ export const SelectGroupLabel = forwardRef<HTMLDivElement, BaseSelect.GroupLabel
   },
 );
 
-export const SelectSeparator = forwardRef<HTMLDivElement, BaseSelect.Separator.Props>(
+export type SelectSeparatorProps = BaseSelect.Separator.Props;
+
+export const SelectSeparator = forwardRef<HTMLDivElement, SelectSeparatorProps>(
   function SelectSeparator({ className, ...props }, ref) {
     return (
       <BaseSelect.Separator

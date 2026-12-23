@@ -45,7 +45,7 @@ Requirements: Node.js 22 or newer and npm 10 or newer.
    - tests covering rendering, variants, keyboard use and an automated accessibility check
    - a docs page with a live preview, examples and a props table
    - a registry entry so the copy route works
-4. Add a changeset (`npx changeset`) describing the change for the changelog (from milestone 7; skip it until then).
+4. Add a changeset (`npx changeset`) describing the change for the changelog (from milestone 8; skip it until then).
 5. Open a pull request and fill in the template. CI must be green.
 
 ### Commit messages

@@ -44,6 +44,8 @@ export interface ComponentDoc {
   registryName: string;
   /** Names imported from "glowyx-ui" in the usage snippet. */
   imports: string[];
+  /** Extra imports the usage snippet needs, from other packages. Printed after the glowyx-ui import. */
+  usageImports?: { from: string; names: string[] }[];
   /** The JSX of the usage snippet, after the import line. */
   usage: string;
   /** Keys of examples/index.ts. The first is the page's main preview. */

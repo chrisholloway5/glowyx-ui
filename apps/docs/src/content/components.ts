@@ -1,19 +1,39 @@
 import type {
+  AlertDialogContentProps,
+  AlertDialogProps,
+  AlertOwnProps,
   AuroraOwnProps,
   ButtonOwnProps,
   CardPartProps,
   CheckboxGroupProps,
   CheckboxProps,
+  ComboboxContentProps,
   ComboboxInputProps,
   ComboboxProps,
+  ContextMenuContentProps,
+  ContextMenuProps,
   DialogContentProps,
+  DrawerContentProps,
+  DrawerProps,
   FieldErrorProps,
   FieldProps,
   GradientTextOwnProps,
   InputProps,
   LabelProps,
+  MenuCheckboxItemProps,
+  MenuContentProps,
+  MenuItemProps,
+  MenuProps,
+  MenuRadioGroupProps,
+  MenuTriggerProps,
   NumberFieldOwnProps,
   NumberFieldProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
+  PreviewCardContentProps,
+  PreviewCardProps,
+  PreviewCardTriggerProps,
   RadioGroupItemProps,
   RadioGroupProps,
   SelectContentProps,
@@ -24,9 +44,15 @@ import type {
   SwitchProps,
   TextareaOwnProps,
   TextareaProps,
+  ToasterProps,
+  ToastOptions,
   ToggleGroupProps,
   ToggleOwnProps,
   ToggleProps,
+  TooltipContentProps,
+  TooltipProps,
+  TooltipProviderProps,
+  TooltipTriggerProps,
 } from "glowyx-ui";
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
@@ -51,6 +77,42 @@ const classNameRow: PropRow = {
   type: "string",
   description: "Classes added after the component's own, so yours win.",
 };
+/** The Portal's `container` prop, for the part that renders `what` into it. */
+const containerRow = (what: string): PropRow => ({
+  type: "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
+  default: "document.body",
+  description: `The element ${what} is rendered into.`,
+});
+/** The Positioner's `side`, for the popup `popup` that opens beside `anchor`. */
+const sideRow = (popup: string, anchor: string, defaultSide = '"bottom"'): PropRow => ({
+  type: '"top" | "bottom" | "left" | "right"',
+  default: defaultSide,
+  description: `Which side of ${anchor} ${popup} opens on.`,
+});
+/** The Positioner's `sideOffset`. */
+const sideOffsetRow = (popup: string, anchor: string): PropRow => ({
+  type: "number",
+  default: "4",
+  description: `The gap between ${anchor} and ${popup}, in pixels.`,
+});
+/** The Positioner's `align`. */
+const alignRow = (popup: string, anchor: string, defaultAlign = '"center"'): PropRow => ({
+  type: '"start" | "center" | "end"',
+  default: defaultAlign,
+  description: `How ${popup} lines up with ${anchor} along that side.`,
+});
+/** The Positioner's `alignOffset`. */
+const alignOffsetRow = (popup: string): PropRow => ({
+  type: "number",
+  default: "0",
+  description: `How far ${popup} moves from that alignment, in pixels.`,
+});
+/** The Positioner's `collisionPadding`. */
+const collisionPaddingRow = (popup: string): PropRow => ({
+  type: "Padding",
+  default: "5",
+  description: `How close ${popup} may come to the edge of the screen before it moves, in pixels.`,
+});
 
 const buttonProps: PropDocs<ButtonOwnProps> = {
   variant: {
@@ -393,16 +455,10 @@ const selectContentProps = {
     description:
       "Lines the chosen option up with the trigger when opened with a mouse. Set false to open the list below the trigger.",
   },
-  side: {
-    type: '"top" | "bottom" | "left" | "right"',
-    default: '"bottom"',
-    description: "Which side of the trigger the list opens on.",
-  },
-  sideOffset: {
-    type: "number",
-    default: "4",
-    description: "The gap between the trigger and the list, in pixels.",
-  },
+  side: sideRow("the list", "the trigger"),
+  sideOffset: sideOffsetRow("the list", "the trigger"),
+  collisionPadding: collisionPaddingRow("the list"),
+  container: containerRow("the list"),
 } satisfies Partial<PropDocs<SelectContentProps>>;
 
 const selectValueProps = {
@@ -498,6 +554,13 @@ const comboboxProps = {
   },
 } satisfies Partial<PropDocs<ComboboxProps>>;
 
+const comboboxContentProps = {
+  side: sideRow("the list", "the input"),
+  sideOffset: sideOffsetRow("the list", "the input"),
+  collisionPadding: collisionPaddingRow("the list"),
+  container: containerRow("the list"),
+} satisfies Partial<PropDocs<ComboboxContentProps>>;
+
 const comboboxInputProps: PropDocs<
   Pick<ComboboxInputProps, "showClear" | "clearLabel" | "triggerLabel">
 > = {
@@ -523,12 +586,447 @@ const cardProps = {
   className: classNameRow,
 } satisfies Partial<PropDocs<CardPartProps>>;
 
-const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton">> = {
+const alertProps: PropDocs<AlertOwnProps> = {
+  variant: {
+    type: '"default" | "info" | "success" | "warning" | "error"',
+    default: '"default"',
+    description:
+      "The status. Each of the four shows its own icon in a filled chip; default shows none.",
+  },
+  icon: {
+    type: "ReactNode",
+    description: "Replaces the status icon. Pass null to show no icon.",
+  },
+};
+
+const toasterProps: PropDocs<ToasterProps> = {
+  position: {
+    type: '"top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right"',
+    default: '"bottom-right"',
+    description:
+      "Where the toasts stack, and the edge they slide in from and are swiped away toward.",
+  },
+  limit: {
+    type: "number",
+    default: "3",
+    description: "The most toasts on screen at once. Older ones wait out of sight.",
+  },
+  timeout: {
+    type: "number",
+    default: "5000",
+    description: "Milliseconds before a toast goes away. 0 keeps toasts until they are closed.",
+  },
+  label: {
+    type: "string",
+    default: '"Notifications"',
+    description: "The landmark's accessible name.",
+  },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The accessible name of each toast's close button.",
+  },
+  className: {
+    type: "string",
+    description: "Added to the viewport that holds the toasts, after the defaults.",
+  },
+};
+
+const toastOptionsProps: PropDocs<ToastOptions> = {
+  description: { type: "ReactNode", description: "A line of detail under the title." },
+  action: {
+    type: "{ label: ReactNode; onClick: () => void }",
+    description: "A button that runs onClick, then closes the toast.",
+  },
+  timeout: {
+    type: "number",
+    description:
+      "Milliseconds before this toast goes away. 0 keeps it until it is closed. Defaults to the Toaster's.",
+  },
+  priority: {
+    type: '"low" | "high"',
+    default: '"low"',
+    description: 'A "high" toast is read at once. toast.error makes its toasts high.',
+  },
+  id: {
+    type: "string",
+    description: "Showing a toast with the id of one that is on screen replaces it in place.",
+  },
+  onClose: { type: "() => void", description: "Called when the toast closes." },
+};
+
+const alertDialogProps: PropDocs<Pick<AlertDialogProps, "open" | "defaultOpen" | "onOpenChange">> =
+  {
+    open: {
+      type: "boolean",
+      description: "Whether it is open. Use with onOpenChange to control it.",
+    },
+    defaultOpen: {
+      type: "boolean",
+      default: "false",
+      description: "Whether it starts open, when you do not control it.",
+    },
+    onOpenChange: {
+      type: "(open: boolean, details) => void",
+      description: "Called when it opens or closes.",
+    },
+  };
+
+const alertDialogContentProps: PropDocs<Pick<AlertDialogContentProps, "container">> = {
+  container: containerRow("the alert dialog"),
+};
+
+const drawerProps: PropDocs<Pick<DrawerProps, "side" | "open" | "defaultOpen" | "onOpenChange">> = {
+  side: {
+    type: '"top" | "right" | "bottom" | "left"',
+    default: '"right"',
+    description: "The edge it slides in from, and the way it is swiped away.",
+  },
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+};
+
+const drawerContentProps: PropDocs<
+  Pick<DrawerContentProps, "showCloseButton" | "closeLabel" | "container">
+> = {
   showCloseButton: {
     type: "boolean",
     default: "true",
-    description: 'Shows an icon button labelled "Close" in the top-right corner.',
+    description: "Shows an icon button in the top-right corner that closes the drawer.",
   },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The close button's accessible name. Translate it for your language.",
+  },
+  container: containerRow("the drawer"),
+};
+
+const popoverProps: PropDocs<
+  Pick<PopoverProps, "open" | "defaultOpen" | "onOpenChange" | "modal">
+> = {
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+  modal: {
+    type: 'boolean | "trap-focus"',
+    default: "false",
+    description:
+      "Whether the rest of the page is locked while it is open. Pass true to block outside presses and scrolling.",
+  },
+};
+
+const popoverTriggerProps: PropDocs<Pick<PopoverTriggerProps, "openOnHover" | "delay">> = {
+  openOnHover: {
+    type: "boolean",
+    default: "false",
+    description: "Also opens it when the pointer rests on the trigger.",
+  },
+  delay: {
+    type: "number",
+    default: "300",
+    description: "How long the pointer rests on the trigger before it opens, in milliseconds.",
+  },
+};
+
+const popoverContentProps: PropDocs<
+  Pick<PopoverContentProps, "side" | "sideOffset" | "align" | "collisionPadding" | "container">
+> = {
+  side: sideRow("the popover", "the trigger"),
+  sideOffset: sideOffsetRow("the popover", "the trigger"),
+  align: alignRow("the popover", "the trigger"),
+  collisionPadding: collisionPaddingRow("the popover"),
+  container: containerRow("the popover"),
+};
+
+const tooltipProviderProps: PropDocs<
+  Pick<TooltipProviderProps, "delay" | "closeDelay" | "timeout">
+> = {
+  delay: {
+    type: "number",
+    description:
+      "How long the pointer rests on a trigger before its tooltip opens, in milliseconds. A trigger's own delay wins.",
+  },
+  closeDelay: {
+    type: "number",
+    description:
+      "How long a tooltip stays after the pointer leaves, in milliseconds. A trigger's own closeDelay wins.",
+  },
+  timeout: {
+    type: "number",
+    default: "400",
+    description:
+      "How long after one tooltip closes the next opens at once, in milliseconds. This is what makes a row of tooltips feel like one.",
+  },
+};
+
+const tooltipProps: PropDocs<
+  Pick<TooltipProps, "open" | "defaultOpen" | "onOpenChange" | "disabled">
+> = {
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops it opening. The trigger itself stays enabled.",
+  },
+};
+
+const tooltipTriggerProps: PropDocs<Pick<TooltipTriggerProps, "delay" | "closeDelay">> = {
+  delay: {
+    type: "number",
+    default: "600",
+    description:
+      "How long the pointer rests on the trigger before it opens, in milliseconds. Wins over the provider's.",
+  },
+  closeDelay: {
+    type: "number",
+    default: "0",
+    description:
+      "How long it stays after the pointer leaves, in milliseconds. Wins over the provider's.",
+  },
+};
+
+const tooltipContentProps: PropDocs<
+  Pick<TooltipContentProps, "side" | "sideOffset" | "align" | "container">
+> = {
+  side: sideRow("the tooltip", "the trigger", '"top"'),
+  sideOffset: sideOffsetRow("the tooltip", "the trigger"),
+  align: alignRow("the tooltip", "the trigger"),
+  container: containerRow("the tooltip"),
+};
+
+const previewCardProps: PropDocs<Pick<PreviewCardProps, "open" | "defaultOpen" | "onOpenChange">> =
+  {
+    open: {
+      type: "boolean",
+      description: "Whether it is open. Use with onOpenChange to control it.",
+    },
+    defaultOpen: {
+      type: "boolean",
+      default: "false",
+      description: "Whether it starts open, when you do not control it.",
+    },
+    onOpenChange: {
+      type: "(open: boolean, details) => void",
+      description: "Called when it opens or closes.",
+    },
+  };
+
+const previewCardTriggerProps: PropDocs<
+  Pick<PreviewCardTriggerProps, "href" | "delay" | "closeDelay">
+> = {
+  href: {
+    type: "string",
+    description: "Where the link goes. The card previews this page.",
+  },
+  delay: {
+    type: "number",
+    default: "600",
+    description: "How long the pointer rests on the link before the card opens, in milliseconds.",
+  },
+  closeDelay: {
+    type: "number",
+    default: "300",
+    description: "How long the card stays after the pointer leaves, in milliseconds.",
+  },
+};
+
+const previewCardContentProps: PropDocs<
+  Pick<PreviewCardContentProps, "side" | "sideOffset" | "align" | "container">
+> = {
+  side: sideRow("the preview card", "the link", '"bottom"'),
+  sideOffset: sideOffsetRow("the preview card", "the link"),
+  align: alignRow("the preview card", "the link"),
+  container: containerRow("the preview card"),
+};
+
+const menuProps: PropDocs<Pick<MenuProps, "open" | "defaultOpen" | "onOpenChange" | "modal">> = {
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+  modal: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Whether the rest of the page is locked while it is open. Pass false to let the page keep scrolling and take presses.",
+  },
+};
+
+const menuTriggerProps: PropDocs<Pick<MenuTriggerProps, "openOnHover" | "delay">> = {
+  openOnHover: {
+    type: "boolean",
+    default: "false",
+    description: "Also opens it when the pointer rests on the trigger.",
+  },
+  delay: {
+    type: "number",
+    default: "100",
+    description: "How long the pointer rests on the trigger before it opens, in milliseconds.",
+  },
+};
+
+const menuContentProps: PropDocs<
+  Pick<
+    MenuContentProps,
+    "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "container"
+  >
+> = {
+  side: sideRow("the menu", "the trigger"),
+  sideOffset: sideOffsetRow("the menu", "the trigger"),
+  align: alignRow("the menu", "the trigger"),
+  alignOffset: alignOffsetRow("the menu"),
+  collisionPadding: collisionPaddingRow("the menu"),
+  container: containerRow("the menu"),
+};
+
+const contextMenuProps: PropDocs<Pick<ContextMenuProps, "open" | "defaultOpen" | "onOpenChange">> =
+  {
+    open: {
+      type: "boolean",
+      description: "Whether the menu is open. Use with onOpenChange to control it.",
+    },
+    defaultOpen: {
+      type: "boolean",
+      default: "false",
+      description: "Whether it starts open, when you do not control it.",
+    },
+    onOpenChange: {
+      type: "(open: boolean, details) => void",
+      description: "Called when it opens or closes.",
+    },
+  };
+
+const contextMenuContentProps: PropDocs<
+  Pick<ContextMenuContentProps, "side" | "align" | "collisionPadding" | "container">
+> = {
+  side: sideRow("the menu", "the pointer"),
+  align: alignRow("the menu", "the pointer", '"start"'),
+  collisionPadding: collisionPaddingRow("the menu"),
+  container: containerRow("the menu"),
+};
+
+const menuItemProps: PropDocs<
+  Pick<MenuItemProps, "variant" | "onClick" | "closeOnClick" | "disabled">
+> = {
+  variant: {
+    type: '"default" | "destructive"',
+    default: '"default"',
+    description:
+      'How the item looks. "destructive" colours it red, for an action that removes something.',
+  },
+  onClick: {
+    type: "(event) => void",
+    description: "Called when the item is chosen, by a press or by Enter or Space.",
+  },
+  closeOnClick: {
+    type: "boolean",
+    default: "true",
+    description: "Whether choosing the item closes the menu.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the item and skips it when moving through the menu.",
+  },
+};
+
+const menuCheckboxItemProps: PropDocs<
+  Pick<MenuCheckboxItemProps, "checked" | "defaultChecked" | "onCheckedChange" | "closeOnClick">
+> = {
+  checked: {
+    type: "boolean",
+    description: "Whether it is checked. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts checked, when you do not control it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called when it is checked or unchecked.",
+  },
+  closeOnClick: {
+    type: "boolean",
+    default: "false",
+    description: "Whether choosing the item closes the menu.",
+  },
+};
+
+const menuRadioGroupProps: PropDocs<
+  Pick<MenuRadioGroupProps, "value" | "defaultValue" | "onValueChange">
+> = {
+  value: {
+    type: "string",
+    description: "The chosen item's value. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "string",
+    description: "The value chosen at first, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Called when another item is chosen.",
+  },
+};
+
+const dialogContentProps: PropDocs<
+  Pick<DialogContentProps, "showCloseButton" | "closeLabel" | "container">
+> = {
+  showCloseButton: {
+    type: "boolean",
+    default: "true",
+    description: "Shows an icon button in the top-right corner that closes the dialog.",
+  },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The close button's accessible name. Translate it for your language.",
+  },
+  container: containerRow("the dialog"),
 };
 
 const gradientTextProps: PropDocs<GradientTextOwnProps> = {
@@ -842,6 +1340,7 @@ export const componentDocs: ComponentDoc[] = [
         rows: comboboxProps,
         inherits: everyPropOf("combobox", "Base UI Combobox"),
       },
+      { component: "ComboboxContent", rows: comboboxContentProps },
       {
         component: "ComboboxInput",
         rows: comboboxInputProps,
@@ -967,6 +1466,52 @@ export const componentDocs: ComponentDoc[] = [
       "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",
   },
   {
+    slug: "alert",
+    title: "Alert",
+    description: "A message that stands out from the page, with an optional status.",
+    category: "overlays",
+    registryName: "alert",
+    imports: ["Alert", "AlertDescription", "AlertTitle"],
+    usage:
+      'export function SignInAlert() {\n  return (\n    <Alert variant="info">\n      <AlertTitle>New sign-in</AlertTitle>\n      <AlertDescription>\n        Someone signed in to your account from a new browser.\n      </AlertDescription>\n    </Alert>\n  );\n}',
+    examples: ["alert-basic", "alert-status"],
+    props: [
+      {
+        component: "Alert",
+        rows: alertProps,
+        inherits: {
+          ...renderNote("div"),
+          text: "Alert, AlertTitle and AlertDescription also take any div attribute. More on render in",
+        },
+      },
+    ],
+    accessibility:
+      'Alert has role alert, so screen readers announce it when it appears. For a message that is part of the page from the start, or isn\'t urgent, pass role="status". The icon is decorative, so say what happened in AlertTitle.',
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    description: "Short messages at the edge of the screen that go away on their own.",
+    category: "overlays",
+    registryName: "toast",
+    imports: ["Button", "Toaster", "toast"],
+    usage:
+      '// Render <Toaster /> once, in your root layout, after {children}.\n// toast() also has info, warning, error, promise and dismiss.\nexport function SaveButton() {\n  return (\n    <Button onClick={() => toast.success("Changes saved")}>\n      Save changes\n    </Button>\n  );\n}',
+    examples: ["toast-basic", "toast-status", "toast-action", "toast-promise"],
+    props: [
+      { component: "Toaster", rows: toasterProps },
+      { component: "toast()", rows: toastOptionsProps },
+    ],
+    keyboard: [
+      { keys: "F6", action: "Moves focus to the newest toast, and back." },
+      { keys: "Tab", action: "Moves between a toast's buttons." },
+    ],
+    accessibility:
+      'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it. It goes away, so don\'t make it the only way to do something.',
+    motion:
+      "Toasts fade and slide in from their edge over 150 ms, and can be swiped away toward it. With reduced motion they appear and go at once.",
+  },
+  {
     slug: "dialog",
     title: "Dialog",
     description: "A window over the page that traps focus and returns it when it closes.",
@@ -1004,7 +1549,289 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The title names the dialog and the description describes it. Focus moves inside when it opens and stays there until it closes.",
     motion:
-      "Opens with a short fade and scale. With reduced motion on, it appears and disappears at once.",
+      "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+  },
+  {
+    slug: "alert-dialog",
+    title: "Alert Dialog",
+    description: "Asks the user to confirm before an action happens.",
+    category: "overlays",
+    registryName: "alert-dialog",
+    imports: [
+      "AlertDialog",
+      "AlertDialogClose",
+      "AlertDialogContent",
+      "AlertDialogDescription",
+      "AlertDialogFooter",
+      "AlertDialogHeader",
+      "AlertDialogTitle",
+      "AlertDialogTrigger",
+      "Button",
+    ],
+    usage:
+      'export function DeleteProject() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline" />}>\n        Delete project\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Delete this project?</AlertDialogTitle>\n          <AlertDialogDescription>\n            Its files and settings are removed for good. This can\'t be undone.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>\n          <AlertDialogClose render={<Button variant="destructive" />}>Delete</AlertDialogClose>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
+    examples: ["alert-dialog-basic"],
+    props: [
+      {
+        component: "AlertDialog",
+        rows: alertDialogProps,
+        inherits: {
+          text: "For the other props of Alert Dialog and its parts, see",
+          label: "Base UI Alert Dialog",
+          href: baseUi("alert-dialog"),
+        },
+      },
+      { component: "AlertDialogContent", rows: alertDialogContentProps },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "On the trigger, opens the dialog." },
+      { keys: "Tab", action: "Moves between the dialog's buttons. Focus stays inside." },
+      { keys: "Escape", action: "Closes it, as Cancel does." },
+    ],
+    accessibility:
+      "Read as an alert dialog, named by AlertDialogTitle and described by AlertDialogDescription. It doesn't close when the user clicks outside, so they have to choose. Focus starts on the first button, so put the safe choice first.",
+    motion:
+      "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+  },
+  {
+    slug: "drawer",
+    title: "Drawer",
+    description: "A panel that slides in from an edge of the screen and can be swiped away.",
+    category: "overlays",
+    registryName: "drawer",
+    imports: [
+      "Button",
+      "Drawer",
+      "DrawerClose",
+      "DrawerContent",
+      "DrawerDescription",
+      "DrawerFooter",
+      "DrawerHeader",
+      "DrawerTitle",
+      "DrawerTrigger",
+    ],
+    usage:
+      'export function FilterDrawer() {\n  return (\n    <Drawer>\n      <DrawerTrigger render={<Button variant="outline" />}>Filters</DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Filters</DrawerTitle>\n          <DrawerDescription>Narrow the list of results.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter>\n          <DrawerClose render={<Button />}>Apply filters</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}',
+    examples: ["drawer-basic", "drawer-sides"],
+    props: [
+      {
+        component: "Drawer",
+        rows: drawerProps,
+        inherits: {
+          text: "For the other props of Drawer and its parts, see",
+          label: "Base UI Drawer",
+          href: baseUi("drawer"),
+        },
+      },
+      { component: "DrawerContent", rows: drawerContentProps },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "On the trigger, opens the drawer." },
+      { keys: "Tab", action: "Moves between controls. Focus stays inside." },
+      { keys: "Escape", action: "Closes the drawer." },
+    ],
+    accessibility:
+      "Read as a dialog named by DrawerTitle. Focus moves in when it opens and back to the trigger when it closes. Swiping is extra: the close button and Escape always work.",
+    motion:
+      "Slides in from its edge over 150 ms. With reduced motion it appears at once. A swipe moves it with the finger, and the backdrop fades as it goes.",
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description: "Extra content or controls in a panel that opens from a button.",
+    category: "overlays",
+    registryName: "popover",
+    imports: [
+      "Button",
+      "Popover",
+      "PopoverClose",
+      "PopoverContent",
+      "PopoverDescription",
+      "PopoverTitle",
+      "PopoverTrigger",
+    ],
+    usage:
+      'export function InvitePopover() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline" />}>Invite</PopoverTrigger>\n      <PopoverContent>\n        <PopoverTitle>Invite people</PopoverTitle>\n        <PopoverDescription>They get an email with a link to this project.</PopoverDescription>\n        <PopoverClose render={<Button />}>Send invite</PopoverClose>\n      </PopoverContent>\n    </Popover>\n  );\n}',
+    examples: ["popover-basic"],
+    props: [
+      {
+        component: "Popover",
+        rows: popoverProps,
+        inherits: {
+          text: "For the other props of Popover and its parts, see",
+          label: "Base UI Popover",
+          href: baseUi("popover"),
+        },
+      },
+      { component: "PopoverTrigger", rows: popoverTriggerProps },
+      { component: "PopoverContent", rows: popoverContentProps },
+    ],
+    keyboard: [
+      {
+        keys: "Enter or Space",
+        action: "On the trigger, opens the popover and moves focus into it.",
+      },
+      { keys: "Escape", action: "Closes it and returns focus to the trigger." },
+    ],
+    accessibility:
+      "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger.",
+    motion: "The popover fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "tooltip",
+    title: "Tooltip",
+    description: "A short visual label that appears when a control is hovered or focused.",
+    category: "overlays",
+    registryName: "tooltip",
+    imports: ["Button", "Tooltip", "TooltipContent", "TooltipTrigger"],
+    usageImports: [{ from: "lucide-react", names: ["Plus"] }],
+    usage:
+      'export function AddItem() {\n  return (\n    <Tooltip>\n      <TooltipTrigger render={<Button size="icon" variant="outline" aria-label="Add item" />}>\n        <Plus aria-hidden="true" />\n      </TooltipTrigger>\n      <TooltipContent>Add item</TooltipContent>\n    </Tooltip>\n  );\n}',
+    examples: ["tooltip-basic", "tooltip-toolbar"],
+    props: [
+      { component: "TooltipProvider", rows: tooltipProviderProps },
+      {
+        component: "Tooltip",
+        rows: tooltipProps,
+        inherits: {
+          text: "For the other props of Tooltip and its parts, see",
+          label: "Base UI Tooltip",
+          href: baseUi("tooltip"),
+        },
+      },
+      { component: "TooltipTrigger", rows: tooltipTriggerProps },
+      { component: "TooltipContent", rows: tooltipContentProps },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "To the trigger, shows the tooltip." },
+      { keys: "Escape", action: "Hides it." },
+    ],
+    accessibility:
+      "A tooltip is a visual label only: screen readers don't read it, and touch screens never show it. Give the trigger an aria-label with the same words, and never put the only copy of something in a tooltip.",
+    motion: "The tooltip fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "preview-card",
+    title: "Preview Card",
+    description: "A preview of a link's destination that appears on hover.",
+    category: "overlays",
+    registryName: "preview-card",
+    imports: ["PreviewCard", "PreviewCardContent", "PreviewCardTrigger"],
+    usage:
+      'export function BuiltOn() {\n  return (\n    <p>\n      Glowyx UI is built on{" "}\n      <PreviewCard>\n        <PreviewCardTrigger href="https://base-ui.com">Base UI</PreviewCardTrigger>\n        <PreviewCardContent>\n          <p className="font-medium text-sm">Base UI</p>\n          <p className="text-muted-foreground text-sm">\n            Unstyled, accessible components for building React apps.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>\n      .\n    </p>\n  );\n}',
+    examples: ["preview-card-basic"],
+    props: [
+      {
+        component: "PreviewCard",
+        rows: previewCardProps,
+        inherits: {
+          text: "For the other props of PreviewCard and its parts, see",
+          label: "Base UI Preview Card",
+          href: baseUi("preview-card"),
+        },
+      },
+      { component: "PreviewCardTrigger", rows: previewCardTriggerProps },
+      { component: "PreviewCardContent", rows: previewCardContentProps },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "To the link, shows the preview. Focus stays on the link." },
+      { keys: "Enter", action: "Follows the link." },
+    ],
+    accessibility:
+      "The preview is for sighted mouse and keyboard users. Screen readers and touch screens get only the link, so put nothing in the card that the linked page doesn't also have.",
+    motion:
+      "The preview card fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "menu",
+    title: "Menu",
+    description: "A list of actions that opens from a button.",
+    category: "overlays",
+    registryName: "menu",
+    imports: [
+      "Button",
+      "Menu",
+      "MenuContent",
+      "MenuItem",
+      "MenuSeparator",
+      "MenuShortcut",
+      "MenuTrigger",
+    ],
+    usage:
+      'export function OptionsMenu() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant="outline" />}>Options</MenuTrigger>\n      <MenuContent>\n        <MenuItem>\n          Edit <MenuShortcut>⌘E</MenuShortcut>\n        </MenuItem>\n        <MenuItem>\n          Duplicate <MenuShortcut>⌘D</MenuShortcut>\n        </MenuItem>\n        <MenuSeparator />\n        <MenuItem>Archive</MenuItem>\n        <MenuItem variant="destructive">Delete</MenuItem>\n      </MenuContent>\n    </Menu>\n  );\n}',
+    examples: ["menu-basic", "menu-checkbox-radio", "menu-submenu"],
+    props: [
+      {
+        component: "Menu",
+        rows: menuProps,
+        inherits: {
+          text: "For the other props of Menu and its parts, see",
+          label: "Base UI Menu",
+          href: baseUi("menu"),
+        },
+      },
+      { component: "MenuTrigger", rows: menuTriggerProps },
+      { component: "MenuContent", rows: menuContentProps },
+      { component: "MenuItem", rows: menuItemProps },
+      { component: "MenuCheckboxItem", rows: menuCheckboxItemProps },
+      { component: "MenuRadioGroup", rows: menuRadioGroupProps },
+    ],
+    keyboard: [
+      { keys: "Enter, Space or Arrow Down", action: "On the trigger, opens the menu." },
+      { keys: "Arrow Up and Arrow Down", action: "Move between items." },
+      { keys: "Arrow Right and Arrow Left", action: "Open and close a submenu." },
+      { keys: "Typing", action: "Jumps to the item that starts with the letters typed." },
+      { keys: "Enter or Space", action: "Chooses the item." },
+      { keys: "Escape", action: "Closes the menu." },
+    ],
+    accessibility:
+      "Read as a menu of menu items. Checkbox and radio items say whether they're checked. Name the trigger with its text or an aria-label. Use MenuLinkItem for an item that goes to another page.",
+    motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "context-menu",
+    title: "Context Menu",
+    description: "A menu of actions that opens at the pointer on right-click or long press.",
+    category: "overlays",
+    registryName: "context-menu",
+    imports: [
+      "ContextMenu",
+      "ContextMenuContent",
+      "ContextMenuTrigger",
+      "MenuItem",
+      "MenuSeparator",
+    ],
+    usage:
+      'export function FileCard() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="rounded-lg border p-6">Q3 report.pdf</ContextMenuTrigger>\n      <ContextMenuContent>\n        <MenuItem>Open</MenuItem>\n        <MenuItem>Rename</MenuItem>\n        <MenuSeparator />\n        <MenuItem variant="destructive">Delete</MenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
+    examples: ["context-menu-basic"],
+    props: [
+      {
+        component: "ContextMenu",
+        rows: contextMenuProps,
+        inherits: {
+          text: "For the other props of Context Menu and its parts, see",
+          label: "Base UI Context Menu",
+          href: baseUi("context-menu"),
+        },
+      },
+      {
+        component: "ContextMenuContent",
+        rows: contextMenuContentProps,
+        inherits: {
+          text: "Its items are Menu's parts (MenuItem, MenuCheckboxItem, MenuSub…). Their props are on",
+          label: "the Menu page",
+          href: "../menu/",
+        },
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow Up and Arrow Down", action: "Move between items." },
+      { keys: "Enter", action: "Chooses the item." },
+      { keys: "Escape", action: "Closes the menu." },
+    ],
+    accessibility:
+      "A context menu is an extra path. Keyboard and touch users may never find it, so put each of its actions somewhere visible too, such as a Menu on a button.",
+    motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
     slug: "gradient-text",

@@ -16,6 +16,7 @@ import {
   type ComboboxProps,
   ComboboxSeparator,
 } from "./combobox.js";
+import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import { Field, FieldDescription, FieldLabel } from "./field.js";
 import { Label } from "./label.js";
 
@@ -207,6 +208,48 @@ describe("Combobox", () => {
     await userEvent.type(screen.getByRole("combobox", { name: "Fruit" }), "kiwi");
     await screen.findByText("No fruit found.");
     expect(document.querySelector("[data-slot=combobox-empty]")).not.toBeNull();
+  });
+
+  it("Escape inside a Dialog closes the list but not the dialog", async () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Order</DialogTitle>
+          <Demo />
+        </DialogContent>
+      </Dialog>,
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Show options" }));
+    await screen.findByRole("listbox");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(screen.getByRole("dialog", { name: "Order" })).toBeInTheDocument();
+  });
+
+  it("portals into container and passes placement to the positioner", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    render(
+      <Combobox items={fruits}>
+        <ComboboxInput aria-label="Fruit" />
+        <ComboboxContent container={host} side="top" collisionPadding={12}>
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Show options" }));
+    const listbox = await screen.findByRole("listbox");
+    expect(host).toContainElement(listbox);
+    expect(host.querySelector("[data-slot=combobox-positioner]")).toHaveAttribute(
+      "data-side",
+      "top",
+    );
+    host.remove();
   });
 
   it("server-renders without touching window", () => {

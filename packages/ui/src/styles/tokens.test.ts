@@ -69,6 +69,9 @@ const pairs = [
   ["destructive", "popover"],
   ["muted-foreground", "popover"],
   ["popover-foreground", "muted"],
+  ["destructive", "muted"], // a highlighted destructive item
+  ["foreground", "muted"], // the default alert chip
+  ["muted-foreground", "card"], // AlertDescription
 ] as const;
 
 /**

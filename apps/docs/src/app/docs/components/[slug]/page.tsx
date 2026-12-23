@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { componentDocs } from "../../../../content/components";
-import { importStatement } from "../../../../content/snippets";
+import { usageSnippet } from "../../../../content/snippets";
 import type { ComponentDoc } from "../../../../content/types";
 import { CodeBlock } from "../../../../site/code-block";
 import { InstallTabs } from "../../../../site/install-tabs";
@@ -41,7 +41,7 @@ function exampleTitle(key: string, slug: string): string {
 export default async function ComponentPage({ params }: { params: Params }) {
   const doc = findDoc((await params).slug);
   const [first, ...more] = doc.examples;
-  const usage = `${importStatement(doc.imports, "glowyx-ui")}\n\n${doc.usage}`;
+  const usage = usageSnippet(doc);
 
   return (
     <div className="flex flex-col gap-14">

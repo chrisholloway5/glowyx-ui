@@ -195,6 +195,30 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stands out from the page, with an optional status.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages at the edge of the screen that go away on their own.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -202,6 +226,90 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Asks the user to confirm before an action happens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Extra content or controls in a panel that opens from a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short visual label that appears when a control is hovered or focused.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "A preview of a link's destination that appears on hover.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions that opens from a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu of actions that opens at the pointer on right-click or long press.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/context-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -267,10 +375,34 @@
       ]
     },
     {
+      "name": "merge-class-name",
+      "type": "registry:lib",
+      "title": "Merge className",
+      "description": "Joins a component's classes with the caller's className, whether a string or Base UI's state function.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/merge-class-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-styles",
+      "type": "registry:lib",
+      "title": "Status styles",
+      "description": "The filled status chips Alert and Toast share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/status-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "popup-styles",
       "type": "registry:lib",
       "title": "Popup styles",
-      "description": "Shared classes for the Select and Combobox popups.",
+      "description": "Shared classes for the popups and dialogs.",
       "files": [
         {
           "path": "packages/ui/src/lib/popup-styles.ts",

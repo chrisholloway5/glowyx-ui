@@ -30,7 +30,7 @@ function urlPathOf(url: string): string | undefined {
 export function serveDir(
   dir: string,
   port: number,
-): Promise<{ address: string; close(): Promise<void> }> {
+): Promise<{ address: string; port: number; close(): Promise<void> }> {
   const root = resolve(dir);
   const server = createServer(async (req, res) => {
     const notFound = () => {
@@ -59,8 +59,10 @@ export function serveDir(
   return new Promise((resolveStart, reject) => {
     server.once("error", reject);
     server.listen(port, HOST, () => {
+      const bound = server.address();
       resolveStart({
         address: HOST,
+        port: typeof bound === "object" && bound ? bound.port : port,
         close: () => new Promise<void>((done) => server.close(() => done())),
       });
     });

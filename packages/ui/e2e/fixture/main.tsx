@@ -1,6 +1,17 @@
 // An app without Tailwind: the prebuilt-styles test bundles this against the built package and
 // loads it with glowyx-ui/styles.css and nothing else of ours.
 import {
+  Alert,
+  AlertDescription,
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  AlertTitle,
   Button,
   buttonVariants,
   Card,
@@ -18,13 +29,32 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
   Field,
   FieldLabel,
   Fieldset,
   FieldsetLegend,
   Input,
   Label,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLinkItem,
+  MenuTrigger,
   NumberField,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
   RadioGroup,
   RadioGroupItem,
   Select,
@@ -35,12 +65,20 @@ import {
   Slider,
   Switch,
   Textarea,
+  Toaster,
   Toggle,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  toast,
 } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
+const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
+// The kind of text an error message holds: its long id has nowhere a line may break.
+const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
 
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -176,6 +214,17 @@ function App() {
       <a data-testid="link-button" href="#docs" className={buttonVariants({ size: "lg" })}>
         Read the docs
       </a>
+      {/* A parent colour that is not the browser's link blue, so inheriting it can be told apart. */}
+      <p data-testid="preview-card-parent" style={{ color: "rgb(0, 128, 0)" }}>
+        Glowyx UI is built on{" "}
+        <PreviewCard>
+          <PreviewCardTrigger data-testid="preview-card-link" href="https://base-ui.com">
+            Base UI
+          </PreviewCardTrigger>
+          <PreviewCardContent>Unstyled, accessible components.</PreviewCardContent>
+        </PreviewCard>
+        .
+      </p>
       <div style={{ width: 300 }}>
         <Input data-testid="input" aria-label="Name" />
       </div>
@@ -242,6 +291,25 @@ function App() {
         </Combobox>
       </div>
       <div style={{ width: 300 }}>
+        {/* 40 options, taller than a short screen, so the popup has to cap its own height. */}
+        <Combobox items={cities}>
+          <ComboboxInput
+            data-testid="combobox-long-input"
+            aria-label="City"
+            placeholder="Pick a city"
+          />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+      <div style={{ width: 300 }}>
         <NumberField data-testid="number-field" aria-label="Guests" defaultValue={2} />
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
@@ -265,6 +333,81 @@ function App() {
           </CardDescription>
         </CardHeader>
       </Card>
+      <div style={{ width: 300 }}>
+        <Alert data-testid="alert" variant="success">
+          <AlertTitle>Payment received</AlertTitle>
+          <AlertDescription>We emailed you a receipt.</AlertDescription>
+        </Alert>
+      </div>
+      {/* As wide as the page, so on a phone the URL has to wrap inside it. */}
+      <Alert data-testid="alert-long-url" variant="error">
+        <AlertTitle>Upload failed</AlertTitle>
+        <AlertDescription>{longUrl}</AlertDescription>
+      </Alert>
+      <Button
+        data-testid="toast-long-url"
+        onClick={() => toast("Upload failed", { description: longUrl, timeout: 0 })}
+      >
+        Show a long toast
+      </Button>
+      {/* Wider than a phone in any font: the dialog must keep to the screen and wrap the URL. */}
+      <Dialog>
+        <DialogTrigger data-testid="dialog-long-url-trigger">Share upload</DialogTrigger>
+        <DialogContent data-testid="dialog-long-url">
+          <DialogHeader>
+            <DialogTitle>Share this upload</DialogTitle>
+            <DialogDescription data-testid="dialog-long-url-description">
+              {longUrl}
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+      <Menu>
+        <MenuTrigger data-testid="menu-trigger">Menu</MenuTrigger>
+        <MenuContent>
+          <MenuItem data-testid="menu-item">Edit</MenuItem>
+          <MenuLinkItem data-testid="menu-link-item" href="#settings">
+            Settings
+          </MenuLinkItem>
+        </MenuContent>
+      </Menu>
+      <Menu>
+        {/* 40 items, taller than a phone screen, so the menu has to scroll. */}
+        <MenuTrigger data-testid="menu-long-trigger">Long menu</MenuTrigger>
+        <MenuContent>
+          {cities.map((city) => (
+            <MenuItem key={city}>{city}</MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
+      <Drawer>
+        <DrawerTrigger data-testid="drawer-trigger">Open drawer</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Terms</DrawerTitle>
+          <DrawerDescription>Scroll to read them all.</DrawerDescription>
+          {/* 40 paragraphs, taller than a phone screen, so the drawer has to scroll its own content. */}
+          {Array.from({ length: 40 }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a fixed, static list
+            <p key={i}>Paragraph {i + 1} of the terms.</p>
+          ))}
+        </DrawerContent>
+      </Drawer>
+      {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
+      <Dialog modal={false}>
+        <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>
+        <DialogContent data-testid="non-modal-dialog">
+          <DialogTitle>Share this page</DialogTitle>
+          <Button
+            data-testid="non-modal-dialog-toast"
+            onClick={() =>
+              toast("Link copied", { timeout: 0, action: { label: "Undo", onClick() {} } })
+            }
+          >
+            Copy link
+          </Button>
+        </DialogContent>
+      </Dialog>
+      <Toaster />
       <Dialog defaultOpen>
         <DialogContent data-testid="dialog">
           <DialogHeader>
@@ -273,6 +416,67 @@ function App() {
               Changes are saved when you close this.
             </DialogDescription>
           </DialogHeader>
+          {/* Popups opened from inside the dialog: the prebuilt check pins that they paint above it. */}
+          <Select items={[{ value: "apple", label: "Apple" }]}>
+            <SelectTrigger data-testid="dialog-select" aria-label="Dialog fruit">
+              <SelectValue placeholder="Pick a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="apple">Apple</SelectItem>
+            </SelectContent>
+          </Select>
+          <Combobox items={["Apple"]}>
+            <ComboboxInput
+              data-testid="dialog-combobox"
+              aria-label="Dialog fruit search"
+              placeholder="Search fruit"
+            />
+            <ComboboxContent>
+              <ComboboxList>
+                {(item: string) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+          <Popover>
+            <PopoverTrigger data-testid="dialog-popover">Invite</PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Invite people</PopoverTitle>
+              <PopoverDescription>They get an email.</PopoverDescription>
+            </PopoverContent>
+          </Popover>
+          <Menu>
+            <MenuTrigger data-testid="dialog-menu">Actions</MenuTrigger>
+            <MenuContent>
+              <MenuItem>Rename</MenuItem>
+            </MenuContent>
+          </Menu>
+          <Button data-testid="dialog-toast" onClick={() => toast("Saved")}>
+            Show toast
+          </Button>
+          <Tooltip>
+            <TooltipTrigger data-testid="dialog-tooltip" delay={0}>
+              Tip
+            </TooltipTrigger>
+            <TooltipContent>A short tip</TooltipContent>
+          </Tooltip>
+          <AlertDialog>
+            <AlertDialogTrigger data-testid="dialog-alert-dialog">
+              Discard changes
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Discard changes?</AlertDialogTitle>
+                <AlertDialogDescription>Your edits are lost.</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogClose>Keep editing</AlertDialogClose>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </DialogContent>
       </Dialog>
     </>

@@ -2,7 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* A plain shadcn-style theme: shadcn's token names, neutral values, none of Glowyx's extras. */
+/* A plain shadcn theme: only names shadcn init (4.24.1, Tailwind 4) writes, which include no
+   --destructive-foreground, with neutral values and none of Glowyx's extras. */
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -20,7 +21,6 @@
   --accent: oklch(0.96 0 0);
   --accent-foreground: oklch(0.2 0 0);
   --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.92 0 0);
   --input: oklch(0.92 0 0);
   --ring: oklch(0.7 0 0);
@@ -42,7 +42,6 @@
   --accent: oklch(0.27 0 0);
   --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.7 0.19 22);
-  --destructive-foreground: oklch(0.15 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.55 0 0);
@@ -64,7 +63,6 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

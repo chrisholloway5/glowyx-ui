@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  keepOpenOnToastPress,
 } from "./dialog.js";
 
 interface DemoProps {
@@ -56,6 +57,20 @@ describe("Dialog", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("portals into container", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    render(
+      <Dialog defaultOpen>
+        <DialogContent container={host}>
+          <DialogTitle>Edit profile</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Edit profile" });
+    expect(host).toContainElement(dialog);
+    host.remove();
+  });
+
   it("shows a 'Close' button by default and hides it when showCloseButton={false}", async () => {
     const { unmount } = render(<Demo defaultOpen />);
     expect(await screen.findByRole("button", { name: "Close" })).toBeInTheDocument();
@@ -65,11 +80,60 @@ describe("Dialog", () => {
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
   });
 
+  it("names the close button with closeLabel", async () => {
+    const { unmount } = render(<Demo defaultOpen />);
+    expect(await screen.findByRole("button", { name: "Close" })).toBeInTheDocument();
+    unmount();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent closeLabel="Fermer">
+          <DialogTitle>Modifier</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+    expect(await screen.findByRole("button", { name: "Fermer" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  });
+
   it("reports closing through onOpenChange", async () => {
     const onOpenChange = vi.fn();
     render(<Demo defaultOpen onOpenChange={onOpenChange} />);
     await userEvent.click(await screen.findByRole("button", { name: "Close" }));
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+
+  it("still closes on an outside press that isn't on a toast", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <Demo defaultOpen onOpenChange={onOpenChange} />
+      </>,
+    );
+    await screen.findByRole("dialog", { name: "Edit profile" });
+    await userEvent.click(document.body);
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("a non-modal Dialog still closes when focus moves to something that isn't a toast", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <Dialog modal={false} onOpenChange={onOpenChange}>
+          <DialogTrigger>Open</DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Edit profile</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    const dialog = await screen.findByRole("dialog", { name: "Edit profile" });
+    await userEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+    await waitFor(() => expect(dialog).toHaveAttribute("data-closed"));
   });
 
   it("renders nothing on the server while closed", () => {
@@ -97,5 +161,38 @@ describe("Dialog", () => {
     expect(header).toHaveClass("flex", "extra");
     expect(header).not.toHaveAttribute("render");
     expect(footer).not.toHaveAttribute("render");
+  });
+});
+
+describe("keepOpenOnToastPress", () => {
+  function press(target: Element, reason = "outside-press") {
+    return { reason, event: { target } as unknown as Event, cancel: vi.fn() };
+  }
+
+  it("cancels an outside press that landed inside the toast viewport", () => {
+    const viewport = document.createElement("div");
+    viewport.dataset.slot = "toast-viewport";
+    const button = viewport.appendChild(document.createElement("button"));
+    const onOpenChange = vi.fn();
+    const details = press(button);
+    keepOpenOnToastPress(onOpenChange)(false, details);
+    expect(details.cancel).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("passes every other change through", () => {
+    const outside = document.createElement("div");
+    const onOpenChange = vi.fn();
+    const outsidePress = press(outside);
+    keepOpenOnToastPress(onOpenChange)(false, outsidePress);
+    const escapeKey = press(outside, "escape-key");
+    keepOpenOnToastPress(onOpenChange)(false, escapeKey);
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+    expect(outsidePress.cancel).not.toHaveBeenCalled();
+    expect(escapeKey.cancel).not.toHaveBeenCalled();
+  });
+
+  it("works without an onOpenChange", () => {
+    expect(() => keepOpenOnToastPress()(true, press(document.body))).not.toThrow();
   });
 });

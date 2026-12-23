@@ -166,6 +166,67 @@ function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid")
   ];
 }
 
+/**
+ * Popups that open from a trigger inside the fixture's open Dialog. Later components add their
+ * row: a trigger inside the dialog, how to open its popup, and where the popup is.
+ */
+interface InsideDialogRow {
+  name: string;
+  open(page: Page): Promise<void>;
+  popup(page: Page): Locator;
+  trigger(page: Page): Locator;
+}
+
+const insideDialog: InsideDialogRow[] = [
+  {
+    name: "select",
+    open: (page) => page.getByTestId("dialog-select").click(),
+    popup: (page) => page.locator("[data-slot=select-content]"),
+    trigger: (page) => page.getByTestId("dialog-select"),
+  },
+  {
+    name: "combobox",
+    open: (page) =>
+      page
+        .getByTestId("dialog-combobox")
+        .click({ position: { x: 20, y: 10 } })
+        .then(() => page.keyboard.press("ArrowDown")),
+    popup: (page) => page.locator("[data-slot=combobox-content]"),
+    trigger: (page) => page.getByTestId("dialog-combobox"),
+  },
+  {
+    name: "alert dialog",
+    open: (page) => page.getByTestId("dialog-alert-dialog").click(),
+    popup: (page) => page.locator("[data-slot=alert-dialog-content]"),
+    trigger: (page) => page.getByTestId("dialog-alert-dialog"),
+  },
+  {
+    name: "popover",
+    open: (page) => page.getByTestId("dialog-popover").click(),
+    popup: (page) => page.locator("[data-slot=popover-content]"),
+    trigger: (page) => page.getByTestId("dialog-popover"),
+  },
+  {
+    name: "tooltip",
+    open: (page) => page.getByTestId("dialog-tooltip").focus(),
+    popup: (page) => page.locator("[data-slot=tooltip-content]"),
+    trigger: (page) => page.getByTestId("dialog-tooltip"),
+  },
+  {
+    name: "menu",
+    open: (page) => page.getByTestId("dialog-menu").click(),
+    popup: (page) => page.locator("[data-slot=menu-content]"),
+    trigger: (page) => page.getByTestId("dialog-menu"),
+  },
+];
+
+/** Presses ArrowDown on the focused trigger, scrolled to the top of the screen, to open its popup. */
+async function openFromTop(page: Page, trigger: Locator) {
+  await trigger.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+}
+
 for (const [condition, host] of [
   ["with no base styles on the page", ""],
   ["under an unlayered reset", hostReset],
@@ -186,6 +247,32 @@ for (const [condition, host] of [
       const outline = await style(page, "button-outline");
       expect(outline.borderWidth).toBe("1px");
       expect(outline.borderStyle).toBe("solid");
+    });
+
+    test("an alert draws its border, and its status chip is a 24px circle", async ({ page }) => {
+      await open(page, host);
+      const alert = await style(page, "alert");
+      expect(alert.borderWidth).toBe("1px");
+      expect(alert.borderStyle).toBe("solid");
+      const chip = await page
+        .getByTestId("alert")
+        .locator("[data-slot=alert-icon]")
+        .evaluate((el) => {
+          const s = getComputedStyle(el);
+          const box = el.getBoundingClientRect();
+          return {
+            backgroundColor: s.backgroundColor,
+            borderRadius: s.borderTopLeftRadius,
+            height: box.height,
+            width: box.width,
+          };
+        });
+      expect(chip.width).toBe(24);
+      expect(chip.height).toBe(24);
+      // A radius far beyond half the box still draws a circle.
+      expect(Number.parseFloat(chip.borderRadius)).toBeGreaterThanOrEqual(12);
+      expect(chip.backgroundColor).not.toBe(transparent);
+      expect(chip.backgroundColor).not.toBe(alert.backgroundColor);
     });
 
     test("a link styled with buttonVariants matches the Button", async ({ page }) => {
@@ -349,6 +436,207 @@ for (const [condition, host] of [
       }
     });
 
+    for (const row of insideDialog) {
+      test(`a ${row.name} opened inside the open dialog paints above it, and Escape closes only it`, async ({
+        page,
+      }) => {
+        await open(page, host);
+        await row.open(page);
+        const popup = row.popup(page);
+        await expect(popup).toBeVisible();
+        // Whatever is drawn at the popup's centre must belong to the popup, not the dialog.
+        const paintsAbove = await popup.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+          return hit !== null && el.contains(hit);
+        });
+        expect(paintsAbove).toBe(true);
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
+        await expect(page.getByTestId("dialog")).toBeVisible();
+        await expect(row.trigger(page)).toBeFocused();
+      });
+    }
+
+    test("a toast paints above an open dialog and closes without closing it", async ({ page }) => {
+      await open(page, host);
+      await page.getByTestId("dialog-toast").click();
+      const toast = page.locator("[data-slot=toast]");
+      await expect(toast).toBeVisible();
+      // Whatever is drawn at the toast's centre must belong to the toast, not the dialog's backdrop.
+      const paintsAbove = await toast.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return hit !== null && el.contains(hit);
+      });
+      expect(paintsAbove).toBe(true);
+      // Pressing the toast is an outside press of the dialog: the dialog must stay open.
+      await toast.locator("[data-slot=toast-close]").click();
+      await expect(toast).toBeHidden();
+      await expect(page.getByTestId("dialog")).toBeVisible();
+    });
+
+    test("a long unbroken URL wraps inside a toast and an alert on a 320px phone screen", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      // Reduced motion, so the toast is measured where it settles rather than mid-slide.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("toast-long-url").click();
+      const toast = page.locator("[data-slot=toast]");
+      await expect(toast).toBeVisible();
+      const alert = page.getByTestId("alert-long-url");
+      const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const [name, surface, description] of [
+        ["toast", toast, toast.locator("[data-slot=toast-description]")],
+        ["alert", alert, alert.locator("[data-slot=alert-description]")],
+      ] as const) {
+        const text = await description.evaluate((el) => ({
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+        }));
+        // Soft, so one run reports both surfaces.
+        expect.soft(text.scrollWidth, `${name} description`).toBeLessThanOrEqual(text.clientWidth);
+        const right = await surface.evaluate((el) => el.getBoundingClientRect().right);
+        expect.soft(right, `${name} right edge`).toBeLessThanOrEqual(viewportWidth);
+      }
+    });
+
+    test("a mouse press on a toast's action keeps a non-modal dialog open, with focus inside it", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const trigger = page.getByTestId("non-modal-dialog-trigger");
+      await trigger.click();
+      const dialog = page.getByTestId("non-modal-dialog");
+      await expect(dialog).toHaveAttribute("data-open", "");
+      await page.getByTestId("non-modal-dialog-toast").click();
+      const toast = page.locator("[data-slot=toast]");
+      // A real mouse press: had the action taken focus, focus would have left the dialog and closed it.
+      await toast.getByRole("button", { name: "Undo" }).click();
+      // The action closes its toast; once it is gone, the press has played out.
+      await expect(toast).toHaveCount(0);
+      await expect(dialog).toHaveAttribute("data-open", "");
+      const focus = await dialog.evaluate((el) => ({
+        inside: el.contains(document.activeElement),
+        on: document.activeElement?.tagName ?? "nothing",
+      }));
+      expect(focus.inside, `focus is on ${focus.on}`).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+    });
+
+    /** Opens a fixture popup from a trigger at the top of a `height`-tall phone screen. */
+    async function openLongPopup(page: Page, height: number, trigger: string, popup: string) {
+      await page.setViewportSize({ width: 320, height });
+      // Reduced motion, so the popup opens at full size rather than scaling up.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await openFromTop(page, page.getByTestId(trigger));
+      const list = page.locator(`[data-slot=${popup}]`);
+      await expect(list).toBeVisible();
+      return list.evaluate((el) => ({
+        bottom: el.getBoundingClientRect().bottom,
+        height: el.getBoundingClientRect().height,
+        viewport: window.innerHeight,
+      }));
+    }
+
+    test("a long Select popup ends inside the viewport", async ({ page }) => {
+      const box = await openLongPopup(page, 480, "select-long-trigger", "select-content");
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+    });
+
+    test("a long Select opened by mouse lines its selected item up with the trigger", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const trigger = page.getByTestId("select-long-trigger");
+      // Pad the page and put the trigger mid-screen: within 20px of an edge, Base UI places the
+      // popup beside the trigger instead of lining the selected item up with it.
+      await page.evaluate(() => {
+        document.body.style.padding = "3000px 0";
+      });
+      await trigger.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        window.scrollBy(0, box.top + box.height / 2 - window.innerHeight / 2);
+      });
+      await trigger.click();
+      await page.getByRole("option", { name: "Row 28" }).click();
+      const popup = page.locator("[data-slot=select-content]");
+      await expect(popup).toBeHidden();
+      await trigger.click();
+      await expect(popup).toBeVisible();
+      await expect(popup).toHaveAttribute("data-side", "none");
+      const offset = () =>
+        page.evaluate(() => {
+          const centre = (selector: string) => {
+            const box = document.querySelector(selector)?.getBoundingClientRect();
+            return box ? box.top + box.height / 2 : Number.NaN;
+          };
+          return (
+            centre("[data-slot=select-item][data-selected] [data-slot=select-item-text]") -
+            centre("[data-testid=select-long-trigger] [data-slot=select-value]")
+          );
+        });
+      await expect.poll(async () => Math.abs(await offset())).toBeLessThanOrEqual(2);
+      const box = await popup.evaluate((el) => ({
+        top: el.getBoundingClientRect().top,
+        bottom: el.getBoundingClientRect().bottom,
+        viewport: window.innerHeight,
+      }));
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+    });
+
+    test("a long Combobox popup ends inside the viewport", async ({ page }) => {
+      // Short enough that the space below the input is under the popup's 20rem cap.
+      const box = await openLongPopup(page, 300, "combobox-long-input", "combobox-content");
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+    });
+
+    test("a long Combobox popup stops at 20rem on a tall screen", async ({ page }) => {
+      const box = await openLongPopup(page, 900, "combobox-long-input", "combobox-content");
+      expect(box.height).toBeLessThanOrEqual(320);
+    });
+
+    test("a long menu stays inside the viewport and scrolls", async ({ page }) => {
+      const box = await openLongPopup(page, 480, "menu-long-trigger", "menu-content");
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+      const scrolls = await page
+        .locator("[data-slot=menu-content]")
+        .evaluate((el) => el.scrollHeight > el.clientHeight);
+      expect(scrolls).toBe(true);
+    });
+
+    test("a menu link item looks like the other items", async ({ page }) => {
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("menu-trigger").click();
+      const link = await style(page, "menu-link-item");
+      const item = await style(page, "menu-item");
+      expect(link.color).toBe(item.color);
+      expect(link.textDecoration).toBe("none");
+    });
+
     test("a fieldset draws no browser frame and fits its container", async ({ page }) => {
       await open(page, host);
       const fieldset = await style(page, "fieldset");
@@ -423,6 +711,96 @@ for (const [condition, host] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         320,
       );
+    });
+
+    test("a dialog keeps to a 320px phone screen and wraps a long unbroken URL", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      // Reduced motion, so the dialog is measured at full size rather than scaling up.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("dialog-long-url-trigger").click();
+      const dialog = page.getByTestId("dialog-long-url");
+      await expect(dialog).toHaveAttribute("data-open", "");
+      await expect(dialog).not.toHaveAttribute("data-starting-style");
+      // 320 less the viewport's 16px padding on each side, whatever the content's own width.
+      expect((await style(page, "dialog-long-url")).width).toBeLessThanOrEqual(288);
+      const text = await page
+        .getByTestId("dialog-long-url-description")
+        .evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+      expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth);
+    });
+
+    test("a preview card link inherits the text colour and keeps its underline", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const link = await style(page, "preview-card-link");
+      const parent = await style(page, "preview-card-parent");
+      expect(link.color).toBe(parent.color);
+      expect(link.textDecoration).toBe("underline");
+    });
+
+    test("a popover pads the popup surface to 16px", async ({ page }) => {
+      await open(page, host);
+      await page.getByTestId("dialog-popover").click();
+      const popup = page.locator("[data-slot=popover-content]");
+      await expect(popup).toBeVisible();
+      const surface = await popup.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { padding: s.paddingTop, paddingLeft: s.paddingLeft, border: s.borderTopWidth };
+      });
+      expect(surface.padding).toBe("16px");
+      expect(surface.paddingLeft).toBe("16px");
+      expect(surface.border).toBe("1px");
+    });
+
+    test("a drawer fits a 320px phone screen and scrolls its content", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("drawer-trigger").click();
+      const popup = page.locator("[data-slot=drawer-content]");
+      await expect(popup).toBeVisible();
+      await expect(async () => {
+        const box = await popup.boundingBox();
+        expect(box?.x).toBeGreaterThan(0);
+        expect(box ? box.x + box.width : 0).toBe(320);
+      }).toPass();
+      const box = await popup.boundingBox();
+      expect(box?.width).toBeLessThanOrEqual(272);
+      const inner = await page.locator("[data-slot=drawer-inner]").evaluate((el) => {
+        const before = { clientHeight: el.clientHeight, scrollHeight: el.scrollHeight };
+        el.scrollTop = 200;
+        return { ...before, scrollTop: el.scrollTop };
+      });
+      expect(inner.scrollHeight).toBeGreaterThan(inner.clientHeight);
+      expect(inner.scrollTop).toBe(200);
+    });
+
+    test("a drawer follows Base UI's swipe variables", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("drawer-trigger").click();
+      const popup = page.locator("[data-slot=drawer-content]");
+      const backdrop = page.locator("[data-slot=drawer-backdrop]");
+      await expect(popup).toBeVisible();
+      // Settled: no starting-style transform and a fully opaque backdrop.
+      await expect(backdrop).toHaveCSS("opacity", "1");
+      const left = (await popup.boundingBox())?.x ?? 0;
+      await popup.evaluate((el) => el.style.setProperty("--drawer-swipe-movement-x", "40px"));
+      await backdrop.evaluate((el) => el.style.setProperty("--drawer-swipe-progress", "0.5"));
+      await expect(async () => {
+        expect((await popup.boundingBox())?.x).toBe(left + 40);
+      }).toPass();
+      await expect(backdrop).toHaveCSS("opacity", "0.5");
     });
   });
 }

@@ -65,7 +65,7 @@ test("the sidebar lists every component page and marks the current one", async (
   for (const { title: name } of componentDocs) {
     await expect(sidebar.getByRole("link", { name, exact: true })).toBeVisible();
   }
-  await expect(sidebar.getByRole("link", { name: "Dialog" })).toHaveAttribute(
+  await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -118,6 +118,90 @@ test("the Dialog example opens and closes with the keyboard", async ({ page }) =
   await expect(trigger).toBeFocused();
 });
 
+test("the Drawer example opens from the right and Escape returns focus to its trigger", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/drawer/");
+  const trigger = page.getByRole("button", { name: "Filters" }).first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const drawer = page.getByRole("dialog", { name: "Filters" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toHaveAttribute("data-swipe-direction", "right");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("the Popover example opens and Escape returns focus to its trigger", async ({ page }) => {
+  await page.goto("/docs/components/popover/");
+  const trigger = page.getByRole("button", { name: "Invite" }).first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const popover = page.getByRole("dialog", { name: "Invite people" });
+  await expect(popover).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(popover).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("the Tooltip example shows its tip on keyboard focus", async ({ page }) => {
+  await page.goto("/docs/components/tooltip/");
+  const trigger = page.getByRole("button", { name: "Add item" }).first();
+  await trigger.focus();
+  const tip = page.locator("[data-slot=tooltip-content]", { hasText: "Add item" });
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("the Preview Card example shows its card on keyboard focus and keeps focus on the link", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/preview-card/");
+  const link = page.getByRole("link", { name: "Base UI" }).first();
+  await link.focus();
+  const card = page.locator("[data-slot=preview-card-content]");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Unstyled, accessible components");
+  await expect(link).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(card).toBeHidden();
+  await expect(link).toBeFocused();
+});
+
+test("the Toast example shows a toast in the Notifications region", async ({ page }) => {
+  await page.goto("/docs/components/toast/");
+  await page.getByRole("button", { name: "Save changes" }).first().click();
+  const region = page.getByRole("region", { name: "Notifications" });
+  await expect(region.getByText("Changes saved")).toBeVisible();
+  await expect(region.getByText("Your profile is up to date.")).toBeVisible();
+});
+
+test("the Menu example opens with the keyboard and returns focus on Escape", async ({ page }) => {
+  await page.goto("/docs/components/menu/");
+  const trigger = page.getByRole("button", { name: "Options" }).first();
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: /Edit/ })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("the Context Menu example opens on right-click", async ({ page }) => {
+  await page.goto("/docs/components/context-menu/");
+  await page.getByText("Q3 report.pdf").first().click({ button: "right" });
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Rename" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
@@ -158,10 +242,10 @@ test("on a phone the sidebar opens from a Browse docs button and closes after a 
   const sidebar = page.getByRole("navigation", { name: "Docs" });
   const toggle = sidebar.getByRole("button", { name: "Browse docs" });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(sidebar.getByRole("link", { name: "Dialog" })).toBeHidden();
+  await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await sidebar.getByRole("link", { name: "Dialog" }).click();
+  await sidebar.getByRole("link", { name: "Dialog", exact: true }).click();
   await expect(page.locator("main h1")).toHaveText("Dialog");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });

@@ -43,6 +43,16 @@ function expectFile(app: string, path: string, check?: (text: string) => string 
   if (problem) throw new Error(`${path}: ${problem}`);
 }
 
+/** The built stylesheet must hold the class, so a token that never reached the app fails here. */
+function expectBuiltCss(app: string, selector: string): void {
+  const dir = join(app, "dist", "assets");
+  const css = readdirSync(dir)
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => readFileSync(join(dir, name), "utf8"))
+    .join("\n");
+  if (!css.includes(selector)) throw new Error(`the built CSS lacks ${selector}`);
+}
+
 const registryOut = mkdtempSync(join(tmpdir(), "glowyx-registry-"));
 const app = mkdtempSync(join(tmpdir(), "glowyx-app-"));
 let server: { close(): Promise<void> } | undefined;
@@ -78,6 +88,27 @@ try {
     if (text.includes("@/registry/")) return "still imports from @/registry/";
     return undefined;
   });
+  expectFile(app, "src/ui/alert-dialog.tsx", (text) =>
+    text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
+  );
+  expectFile(app, "src/ui/drawer.tsx", (text) =>
+    text.includes('from "@/ui/dialog"') ? undefined : 'does not import "@/ui/dialog"',
+  );
+  expectFile(app, "src/ui/popover.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
+  expectFile(app, "src/ui/tooltip.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
+  expectFile(app, "src/ui/preview-card.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
+  expectFile(app, "src/ui/menu.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
+  expectFile(app, "src/ui/context-menu.tsx", (text) =>
+    text.includes('from "@/ui/menu"') ? undefined : 'does not import "@/ui/menu"',
+  );
   expectFile(app, "src/ui/field.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );
@@ -108,10 +139,44 @@ try {
   expectFile(app, "src/lib/button-variants.ts", (text) =>
     /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
   );
+  expectFile(app, "src/ui/input.tsx", (text) =>
+    text.includes('from "@/lib/merge-class-name"')
+      ? undefined
+      : 'does not import "@/lib/merge-class-name"',
+  );
+  expectFile(app, "src/lib/merge-class-name.ts", (text) =>
+    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+  );
   expectFile(app, "src/hooks/use-in-view.ts");
+  expectFile(app, "src/ui/alert.tsx", (text) =>
+    text.includes('from "@/lib/status-styles"')
+      ? undefined
+      : 'does not import "@/lib/status-styles"',
+  );
+  expectFile(app, "src/ui/toast.tsx", (text) => {
+    for (const path of ["@/lib/status-styles", "@/ui/button"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return undefined;
+  });
+  expectFile(app, "src/lib/status-styles.ts", (text) =>
+    /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
+  );
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
   );
+  // Alert alone must bring its status colours: without them `bg-success` draws nothing. The items
+  // must also bring --destructive-foreground, which shadcn's own theme lacks: without it
+  // `text-destructive-foreground` draws nothing.
+  expectFile(app, "src/index.css", (text) => {
+    for (const name of ["success", "warning", "info", "destructive-foreground"]) {
+      const declared = (block: RegExp) => new RegExp(`${block.source}[^}]*--${name}:`).test(text);
+      if (!declared(/:root\s*\{/) || !declared(/\.dark\s*\{/)) return `lacks --${name}`;
+      if (!new RegExp(`@theme inline\\s*\\{[^}]*--color-${name}:\\s*var\\(--${name}\\)`).test(text))
+        return `lacks --color-${name} in @theme inline`;
+    }
+    return undefined;
+  });
 
   // 5b. The theme goes in last, so the check above sees what the effects bring on their own.
   // Its radius must land in :root, where it overrides the value shadcn init wrote.
@@ -137,6 +202,8 @@ try {
   // 6. The app type-checks and builds.
   await run("npx", ["tsc", "--noEmit"], app);
   await run("npx", ["vite", "build"], app);
+  expectBuiltCss(app, ".bg-success");
+  expectBuiltCss(app, ".text-destructive-foreground");
 
   console.log(`\nregistry check passed (${items.length + themes.length} items)`);
 } catch (error) {
