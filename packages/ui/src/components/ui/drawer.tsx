@@ -45,15 +45,11 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
   },
 );
 
-const swipeProgress = "var(--drawer-swipe-progress,0)";
-const moveX = "var(--drawer-swipe-movement-x,0px)";
-const moveY = "var(--drawer-swipe-movement-y,0px)";
-
 const drawerClasses = {
   // The backdrop fades with the swipe, on top of the dialog backdrop's own open and close fade.
   backdrop: cn(
     dialogClasses.backdrop,
-    `opacity-[calc(1-${swipeProgress})] data-swiping:transition-none`,
+    "opacity-[calc(1-var(--drawer-swipe-progress,0))] data-swiping:transition-none",
   ),
   viewport: "fixed inset-0 z-50",
   popup: [
@@ -61,16 +57,16 @@ const drawerClasses = {
     popupClasses.shadow,
     "transition-transform duration-150 ease-out motion-reduce:transition-none data-swiping:transition-none data-swiping:select-none",
     // right
-    `data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:[transform:translateX(${moveX})]`,
+    "data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
     "data-[swipe-direction=right]:data-ending-style:[transform:translateX(100%)] data-[swipe-direction=right]:data-starting-style:[transform:translateX(100%)]",
     // left
-    `data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=left]:rounded-r-xl data-[swipe-direction=left]:[transform:translateX(${moveX})]`,
+    "data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=left]:rounded-r-xl data-[swipe-direction=left]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
     "data-[swipe-direction=left]:data-ending-style:[transform:translateX(-100%)] data-[swipe-direction=left]:data-starting-style:[transform:translateX(-100%)]",
     // down: the drawer sits at the bottom
-    `data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:[transform:translateY(${moveY})]`,
+    "data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
     "data-[swipe-direction=down]:data-ending-style:[transform:translateY(100%)] data-[swipe-direction=down]:data-starting-style:[transform:translateY(100%)]",
     // up: the drawer sits at the top
-    `data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=up]:[transform:translateY(${moveY})]`,
+    "data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=up]:[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
     "data-[swipe-direction=up]:data-ending-style:[transform:translateY(-100%)] data-[swipe-direction=up]:data-starting-style:[transform:translateY(-100%)]",
   ].join(" "),
   inner: "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-6",

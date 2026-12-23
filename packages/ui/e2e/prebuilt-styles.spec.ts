@@ -620,5 +620,25 @@ for (const [condition, host] of [
       expect(inner.scrollHeight).toBeGreaterThan(inner.clientHeight);
       expect(inner.scrollTop).toBe(200);
     });
+
+    test("a drawer follows Base UI's swipe variables", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("drawer-trigger").click();
+      const popup = page.locator("[data-slot=drawer-content]");
+      const backdrop = page.locator("[data-slot=drawer-backdrop]");
+      await expect(popup).toBeVisible();
+      // Settled: no starting-style transform and a fully opaque backdrop.
+      await expect(backdrop).toHaveCSS("opacity", "1");
+      const left = (await popup.boundingBox())?.x ?? 0;
+      await popup.evaluate((el) => el.style.setProperty("--drawer-swipe-movement-x", "40px"));
+      await backdrop.evaluate((el) => el.style.setProperty("--drawer-swipe-progress", "0.5"));
+      await expect(async () => {
+        expect((await popup.boundingBox())?.x).toBe(left + 40);
+      }).toPass();
+      await expect(backdrop).toHaveCSS("opacity", "0.5");
+    });
   });
 }
