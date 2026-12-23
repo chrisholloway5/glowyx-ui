@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -37,6 +37,31 @@ function Example({
         <AccordionContent>{refunds}</AccordionContent>
       </AccordionItem>
     </Accordion>
+  );
+}
+
+// The type checker is what tests this: see "keeps the type of its values".
+type Step = "address" | "payment";
+function Steps() {
+  const [steps, setSteps] = useState<Step[]>(["address"]);
+  const ref = createRef<HTMLDivElement>();
+  return (
+    <>
+      <Accordion ref={ref} multiple value={steps} onValueChange={setSteps} />
+      <Accordion value={steps} onValueChange={(value) => setSteps(value)} />
+      <Accordion defaultValue={["address"]} onValueChange={setSteps} />
+      <Accordion defaultValue={[1]} onValueChange={(value) => value[0]?.toFixed()} />
+      {/* A start value does not narrow the type to itself. */}
+      <Accordion defaultValue={["address"]} onValueChange={(value) => value[0] === "payment"} />
+      <Accordion onValueChange={(value: string[]) => value} />
+      <Accordion />
+      {/* @ts-expect-error with no value to go by, the type is unknown */}
+      <Accordion onValueChange={(value) => value[0]?.toUpperCase()} />
+      {/* @ts-expect-error a step is "address" or "payment" */}
+      <Accordion<Step> value={["shipping"]} />
+      {/* @ts-expect-error the values are steps, not numbers */}
+      <Accordion value={steps} onValueChange={(value) => value[0]?.toFixed()} />
+    </>
   );
 }
 
@@ -152,6 +177,13 @@ describe("Accordion", () => {
     expect(onValueChange.mock.calls[0]?.[0]).toEqual(["cancel"]);
     expect(trigger("Is there a free plan?")).toHaveAttribute("aria-expanded", "true");
     expect(trigger("Can I cancel at any time?")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps the type of its values", () => {
+    const { container } = render(<Steps />);
+    expect(container.querySelectorAll("[data-slot=accordion]")).toHaveLength(10);
+    const props: AccordionProps<Step> = { onValueChange: (value: Step[]) => value };
+    expect(props).toBeDefined();
   });
 
   it("turns its chevron when open", async () => {

@@ -3,12 +3,18 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { useRender } from "@base-ui/react/use-render";
 import { ChevronDownIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef, type HTMLAttributes } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  type HTMLAttributes,
+  type ReactElement,
+  type RefAttributes,
+} from "react";
 import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-export type AccordionProps = BaseAccordion.Root.Props;
+export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value>;
 
 /**
  * A stack of sections. `hiddenUntilFound` defaults to true, where Base UI's default is false:
@@ -27,7 +33,10 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
       {...props}
     />
   );
-});
+  // forwardRef drops the type parameter, which ties `value` to what onValueChange is called with.
+}) as <Value = unknown>(
+  props: AccordionProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;
 
 export type AccordionItemProps = BaseAccordion.Item.Props;
 

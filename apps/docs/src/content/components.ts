@@ -557,7 +557,7 @@ const accordionProps = {
   value: {
     type: "string[]",
     description:
-      "The values of the open sections. Use with onValueChange to control the accordion.",
+      "The values of the open sections. Use with onValueChange to control the accordion. Both keep the type of your values, such as a union of strings.",
   },
   defaultValue: {
     type: "string[]",
