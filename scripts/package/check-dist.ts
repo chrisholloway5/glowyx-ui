@@ -80,6 +80,12 @@ if (styles) {
   if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
   // Classes that only tests use (className overrides) must not ship.
   if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
+  // Words in the source that Tailwind takes for classes: build.css leaves them out.
+  for (const name of ["container", "hidden", "table"]) {
+    if (new RegExp(`\\.${name}[:{,]`).test(styles)) {
+      problems.push(`dist/styles.css has .${name}, which no component uses`);
+    }
+  }
   for (const selector of unscopedSelectors(styles)) {
     problems.push(`dist/styles.css could restyle the host page: ${selector} isn't limited to ours`);
   }
