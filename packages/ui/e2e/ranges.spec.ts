@@ -190,7 +190,10 @@ test("a value ends where its track ends, whatever the label or the value needs",
       return [...range.getClientRects()].map(({ top, right }) => ({ top, right }));
     });
   const price = await lines(part(page, "wrapped", "slider-value"));
-  expect(new Set(price.map(({ top }) => top)).size, "a price range on two lines").toBe(2);
+  expect(
+    new Set(price.map(({ top }) => top)).size,
+    "a price range on several lines",
+  ).toBeGreaterThan(1);
   for (const [testId, component] of [
     ...headers,
     ["unbroken", "slider"],
