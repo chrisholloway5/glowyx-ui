@@ -20,6 +20,8 @@ function declarations(selector: string): Record<string, string> {
 
 const modes = { light: declarations(":root"), dark: declarations(".dark") };
 
+const chartTokens = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;
+
 const colourTokens = [
   "background",
   "foreground",
@@ -49,6 +51,7 @@ const colourTokens = [
   "glow-1",
   "glow-2",
   "glow-3",
+  ...chartTokens,
 ] as const;
 
 const pairs = [
@@ -87,6 +90,10 @@ const nonTextPairs = [
   ),
   ["ring", "muted"] as const, // a tab's focus ring on its list
   ["primary", "muted"] as const, // the progress fill on its track
+  // chart marks on every surface a chart sits on (never muted: light chart-3 is 2.88:1 there)
+  ...chartTokens.flatMap((mark) =>
+    ["background", "card", "popover"].map((surface) => [mark, surface] as const),
+  ),
 ];
 
 describe("theme tokens", () => {
