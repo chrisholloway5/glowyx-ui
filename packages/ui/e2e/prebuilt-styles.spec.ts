@@ -1569,6 +1569,15 @@ for (const [condition, host] of [
       }
     });
 
+    test("a bar chart's bars print with background graphics off", async ({ page }) => {
+      await open(page, host);
+      // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
+      const bars = await page
+        .locator("[data-slot=bar-chart-bar]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
+      expect([...new Set(bars)]).toEqual(["exact"]);
+    });
+
     test("marks stay visible in forced-colours mode", async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await open(page, host);

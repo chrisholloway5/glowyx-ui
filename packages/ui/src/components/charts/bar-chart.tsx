@@ -105,7 +105,7 @@ function Bar({
       data-sign={value < 0 ? "negative" : "positive"}
       aria-hidden="true"
       className={cn(
-        "duration-150 motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]",
+        "duration-150 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]",
         barFills[index % 3],
         // Borders have a size of their own, and a zero draws nothing.
         value === 0 && "border-0 forced-colors:border-0",
