@@ -57,6 +57,29 @@ test("is 40px tall by default, and its arrow lines up with Select's", async ({ p
   ).toBeCloseTo(await arrowInset(select, select.locator("svg")), 1);
 });
 
+test("its icons sit in the middle, in an app without a reset", async ({ page }) => {
+  await open(page);
+  const middle = (locator: Locator) =>
+    locator.evaluate((el) => {
+      const { top, height } = el.getBoundingClientRect();
+      return top + height / 2;
+    });
+  for (const size of ["sm", "md", "lg"]) {
+    const frame = await middle(frameOf(page, size));
+    for (const slot of ["clear", "trigger"]) {
+      const icon = part(page, size, slot).locator("svg");
+      expect(await css(icon, "display"), `${size} ${slot}`).toEqual(["block"]);
+      expect(await middle(icon), `${size} ${slot}`).toBeCloseTo(frame, 1);
+    }
+  }
+  await part(page, "default", "trigger").click();
+  const chosen = page.getByRole("option", { name: "Lisbon" });
+  await expect(page.locator("[data-slot=combobox-content]")).toHaveCSS("scale", "none");
+  const tick = chosen.locator("svg");
+  expect(await css(tick, "display")).toEqual(["block"]);
+  expect(await middle(tick)).toBeCloseTo(await middle(chosen), 1);
+});
+
 test("a height and corners of the caller's own win", async ({ page }) => {
   await open(page, { host: ".h-9 { height: 36px } .rounded-none { border-radius: 0 }" });
   const frame = frameOf(page, "own-height");
