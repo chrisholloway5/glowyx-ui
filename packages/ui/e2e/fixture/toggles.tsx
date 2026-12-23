@@ -61,7 +61,7 @@ function App() {
         </ToggleGroup>
         <Input aria-label="Search" />
       </div>
-      <div style={{ height: 100 }}>
+      <div style={{ height: 100, width: 640 }}>
         <ToggleGroup aria-label="Down" orientation="vertical" style={{ height: "100%" }}>
           <Toggle value="a">Top</Toggle>
           <Toggle value="b">Middle</Toggle>

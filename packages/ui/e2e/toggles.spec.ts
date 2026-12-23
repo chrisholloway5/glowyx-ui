@@ -171,6 +171,26 @@ test.describe("in normal colours", () => {
     expect((await box(group(page, "Beside an input"))).right).toBeLessThan(field.x);
   });
 
+  test("a vertical group is as wide as its widest toggle, at the start edge", async ({ page }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await open(page, { dir });
+      const down = group(page, "Down");
+      const frame = await box(down.locator("xpath=.."));
+      const toggles = await down.getByRole("button").evaluateAll((els) =>
+        els.map((el) => {
+          const { x, right, width } = el.getBoundingClientRect();
+          return { x, right, width };
+        }),
+      );
+      expect(toggles[0]?.width).toBeLessThan(frame.width / 2);
+      for (const toggle of toggles) {
+        expect(toggle).toEqual(toggles[0]);
+        if (dir === "ltr") expect(toggle.x).toBe(frame.x);
+        else expect(toggle.right).toBe(frame.right);
+      }
+    }
+  });
+
   test("a vertical group stays one column in a short box", async ({ page }) => {
     await open(page);
     const tops = await group(page, "Down")

@@ -22,10 +22,15 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function
       <BaseToggleGroup
         ref={ref}
         data-slot="toggle-group"
-        className={mergeClassName(
-          "flex max-w-full shrink-0 flex-wrap items-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap",
-          className,
-        )}
+        // By the state, not by a data-[orientation=vertical]: variant, which would beat a caller's w-full.
+        className={(state) =>
+          mergeClassName(
+            state.orientation === "vertical"
+              ? "flex w-fit shrink-0 flex-col gap-1"
+              : "flex max-w-full shrink-0 flex-wrap items-center gap-1",
+            className,
+          )(state)
+        }
         {...props}
       />
     </ToggleStyleContext.Provider>

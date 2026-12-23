@@ -121,6 +121,17 @@ describe("ToggleGroup", () => {
     expect(group.className).not.toMatch(/(^|\s)gap-1(\s|$)/);
   });
 
+  it("leaves a vertical group's width and alignment to the caller", () => {
+    render(
+      <ToggleGroup aria-label="Align" orientation="vertical" className="w-full items-center" />,
+    );
+    const { className } = screen.getByRole("group", { name: "Align" });
+    expect(className.split(" ")).toEqual(
+      expect.arrayContaining(["flex-col", "w-full", "items-center"]),
+    );
+    expect(className).not.toContain("w-fit");
+  });
+
   it("puts data-slot on every part", () => {
     render(
       <ToggleGroup aria-label="Align">
