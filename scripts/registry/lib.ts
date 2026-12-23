@@ -80,13 +80,116 @@ function resolveRelative(specifier: string, srcRelPath: string): string {
   return posix.join(posix.dirname(srcRelPath), specifier).replace(/\.js$/, "");
 }
 
-/** Relative specifiers become `@/registry/glowyx/{ui|hooks|lib}/<name>`, which the shadcn CLI maps onto the user's aliases. */
+/** `@/registry/glowyx/{ui|hooks|lib}/<name>`, which the shadcn CLI maps onto the user's aliases. */
+function aliasFor(srcRelPath: string): string {
+  return `@/registry/${NAMESPACE}/${folderFor(srcRelPath)}/${stem(srcRelPath)}`;
+}
+
+/** Relative specifiers become the aliases of the files they point at. */
 export function rewriteImports(source: string, srcRelPath: string): string {
   return source.replace(SPECIFIER, (match, lead: string, quote: string, specifier: string) => {
     if (!specifier.startsWith(".")) return match;
-    const target = resolveRelative(specifier, srcRelPath);
-    return `${lead}${quote}@/registry/${NAMESPACE}/${folderFor(target)}/${stem(target)}${quote}`;
+    return `${lead}${quote}${aliasFor(resolveRelative(specifier, srcRelPath))}${quote}`;
   });
+}
+
+/** A string on one line, or a comment. Strings come first, so one may hold a `//` or a `/*`. */
+const STRING_OR_COMMENT = /(["'`])(?:\\.|(?!\1)[^\\\n])*\1|\/\*[\s\S]*?\*\/|\/\/.*/g;
+
+/** The source without its comments, which may name a module without importing it. */
+function withoutComments(source: string): string {
+  return source.replace(STRING_OR_COMMENT, (match) => (match.startsWith("/") ? "" : match));
+}
+
+/** The names in an import's or export's braces, each as written, such as `type CardProps`. */
+function namesIn(braces: string): string[] {
+  return withoutComments(braces)
+    .split(",")
+    .map((name) => name.trim().replace(/\s+/g, " "))
+    .filter(Boolean);
+}
+
+/** Where a name exported from glowyx-ui comes from. */
+export interface BarrelEntry {
+  /** Its source file, such as `"components/ui/card.tsx"`. */
+  path: string;
+  /** The registry item that ships that file, such as `"card"`. */
+  item: string;
+}
+
+/** The barrel's one form of export: a name it renames, or exports another way, isn't read. */
+const BARREL_EXPORT = /^export\s+(?:type\s+)?\{([^}]*)\}\s*from\s*(["'])([^"']+)\2/gm;
+
+/** Every name packages/ui/src/index.ts exports, values and types, with where it comes from. */
+export function parseBarrel(
+  indexSource: string,
+  items: readonly ManifestItem[],
+): Map<string, BarrelEntry> {
+  const shipped = new Map<string, BarrelEntry>();
+  for (const item of items) {
+    for (const file of item.files) {
+      const path = pathUnder(SRC_ROOT, file.path);
+      if (path) shipped.set(withoutExtension(path), { path, item: item.name });
+    }
+  }
+  const barrel = new Map<string, BarrelEntry>();
+  for (const [, braces = "", , specifier = ""] of indexSource.matchAll(BARREL_EXPORT)) {
+    const path = resolveRelative(specifier, "index.ts");
+    const entry = shipped.get(path);
+    if (!entry)
+      throw new Error(`${path} is exported from glowyx-ui, but no registry item ships it`);
+    for (const name of namesIn(braces)) barrel.set(name.replace(/^type /, ""), entry);
+  }
+  return barrel;
+}
+
+/** An import statement, one name per line once it would pass the formatter's 100 characters. */
+function importStatement(keyword: string, names: string[], from: string): string {
+  const line = `${keyword} { ${names.join(", ")} } from "${from}";`;
+  if (line.length <= 100) return line;
+  return `${keyword} {\n${names.map((name) => `  ${name},\n`).join("")}} from "${from}";`;
+}
+
+/** The one form that can be split: one or more names in braces, type-only or not. */
+const BARREL_IMPORT = /^import\s+(type\s+)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/gm;
+
+/**
+ * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so
+ * a copied block uses the copied components. `registryNames` are the items those files are in.
+ */
+export function splitBarrelImports(
+  source: string,
+  repoPath: string,
+  barrel: ReadonlyMap<string, BarrelEntry>,
+): { content: string; registryNames: string[] } {
+  const registryNames = new Set<string>();
+  const content = source.replace(BARREL_IMPORT, (_, type: string | undefined, braces: string) => {
+    const namesByPath = new Map<string, string[]>();
+    for (const name of namesIn(braces)) {
+      const exported = name.replace(/^type /, "").replace(/ as .+$/, "");
+      const entry = barrel.get(exported);
+      if (!entry)
+        throw new Error(
+          `${repoPath} imports "${exported}" from glowyx-ui, which its barrel doesn't export`,
+        );
+      registryNames.add(entry.item);
+      namesByPath.set(entry.path, [...(namesByPath.get(entry.path) ?? []), name]);
+    }
+    return [...namesByPath]
+      .map(([path, names]) =>
+        importStatement(type ? "import type" : "import", names, aliasFor(path)),
+      )
+      .join("\n");
+  });
+
+  const unsplit = withoutComments(content)
+    .split(/(?<=;)/)
+    .find((statement) => /(["'])glowyx-ui\1/.test(statement));
+  if (unsplit)
+    throw new Error(
+      `${repoPath} imports glowyx-ui in a form the registry can't split: ${unsplit.trim()}`,
+    );
+  return { content, registryNames: [...registryNames].sort() };
 }
 
 function packageRoot(specifier: string): string {
@@ -110,6 +213,8 @@ export function collectDependencies(
       registryNames.add(stem(resolveRelative(specifier, srcRelPath)));
       continue;
     }
+    // Written by splitBarrelImports, which returns the items these come from.
+    if (specifier.startsWith("@/registry/")) continue;
     const root = packageRoot(specifier);
     if (PEERS.has(root) || specifier.startsWith("node:")) continue;
     const range = pkgDeps[root];
@@ -177,6 +282,7 @@ interface BuildContext {
   baseUrl: string;
   tokens: Tokens;
   pkgDeps: Record<string, string>;
+  barrel: ReadonlyMap<string, BarrelEntry>;
   read: (path: string) => string;
 }
 
@@ -203,20 +309,25 @@ function servePackageFile(
   };
 }
 
-/** A block's files are served side by side, so they keep their relative imports of each other. */
+/**
+ * A block's files are served side by side, so they keep their relative imports of each other. What
+ * they import from glowyx-ui comes from the items that ship it.
+ */
 function serveBlockFile(
   source: string,
   repoPath: string,
   item: ManifestItem,
   ctx: BuildContext,
 ): ServedFile {
+  const { content, registryNames } = splitBarrelImports(source, repoPath, ctx.barrel);
+  const code = withoutComments(content);
   const own = new Set(item.files.map((file) => withoutExtension(file.path)));
-  for (const [, , , specifier] of source.matchAll(SPECIFIER)) {
+  for (const [, , , specifier] of code.matchAll(SPECIFIER)) {
     if (specifier?.startsWith(".") && !own.has(resolveRelative(specifier, repoPath)))
       throw new Error(`${repoPath} imports "${specifier}", which isn't a file of its item`);
   }
-  const { dependencies } = collectDependencies(source, repoPath, ctx.pkgDeps);
-  return { content: source, dependencies, registryNames: [] };
+  const { dependencies } = collectDependencies(code, repoPath, ctx.pkgDeps);
+  return { content, dependencies, registryNames };
 }
 
 export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
