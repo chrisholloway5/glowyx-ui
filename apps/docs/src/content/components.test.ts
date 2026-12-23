@@ -39,6 +39,11 @@ describe("componentDocs", () => {
     expect(Object.keys(examples).sort()).toEqual(files);
   });
 
+  it("lists the examples in alphabetical order", () => {
+    const keys = Object.keys(examples);
+    expect(keys).toEqual([...keys].sort());
+  });
+
   it("uses unique slugs that match the registry names", () => {
     const slugs = componentDocs.map((doc) => doc.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
