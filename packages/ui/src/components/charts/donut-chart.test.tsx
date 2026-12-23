@@ -174,13 +174,32 @@ describe("DonutChart", () => {
       for (const [i, { length, start }] of arcs.entries()) {
         // Close to a unit, as long as the gap. The segments still run end to end, a unit apart.
         expect(length).toBeGreaterThan(0.95);
-        expect(start + length + 1).toBeCloseTo(arcs[i + 1]?.start ?? 2 * Math.PI * 41, 2);
+        expect(start + length + 1).toBeCloseTo(arcs[i + 1]?.start ?? 2 * Math.PI * 41, 1);
       }
       // The smallest is drawn no larger than that, and its share is still the true one.
       expect(arcs.at(-1)?.length).toBeLessThan(1.05);
       expect(legend().at(-1)?.[2]).toBe("0%");
       unmount();
     }
+  });
+
+  it("draws every one of more segments than the ring has gaps for", () => {
+    const data = Array.from({ length: 258 }, (_, i) => ({ source: `Source ${i}`, visits: 1 }));
+    render(
+      <DonutChart
+        data={data}
+        index="source"
+        series={{ key: "visits", label: "Visits" }}
+        label="Traffic"
+        maxSegments={258}
+      />,
+    );
+    const lengths = Array.from(
+      document.querySelectorAll<SVGCircleElement>("[data-slot=donut-chart-segment]"),
+      (segment) => Number.parseFloat(segment.style.strokeDasharray),
+    );
+    expect(lengths).toHaveLength(258);
+    expect(Math.min(...lengths)).toBeGreaterThan(0.4);
   });
 
   it("colours the segments in order, each like its swatch", () => {

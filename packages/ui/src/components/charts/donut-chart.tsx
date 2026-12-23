@@ -65,8 +65,8 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 /** The space after each segment. */
 const GAP = 1;
 /**
- * The least of the ring that a value takes: its gap, and as much again to be seen. An arc no longer
- * than its gap would draw nothing. The larger segments make the room.
+ * The least of the ring that a value takes: its gap, and as much again to be seen. A shorter arc would
+ * draw next to nothing. The larger segments make the room, unless hundreds are all as small.
  */
 const LEAST_SHARE = (2 * GAP) / CIRCUMFERENCE;
 /** The merged row's id: no row of the data has it. */

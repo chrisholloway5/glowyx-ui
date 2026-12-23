@@ -170,7 +170,7 @@ export function ringDashes(
   let offset = 0;
   return values.map((value) => {
     const arc = total > 0 ? (value / total) * circumference : 0;
-    const dash = { length: Math.max(0, arc - gap), offset };
+    const dash = { length: Math.max(arc - gap, arc / 2), offset };
     offset += arc;
     return dash;
   });

@@ -186,6 +186,16 @@ describe("ringDashes", () => {
     expect(total).toBe(100);
     expect(ringDashes([5], 100, 1)).toEqual([{ length: 100, offset: 0 }]);
   });
+
+  it("never loses more than half of an arc to its gap", () => {
+    // Each of 400 equal values has a quarter of a unit, which is less than the gap.
+    const dashes = ringDashes(Array(400).fill(1), 100, 1);
+    for (const [i, dash] of dashes.entries()) {
+      expect(dash.length).toBeCloseTo(0.125, 9);
+      expect(dash.offset).toBeCloseTo(i / 4, 9);
+    }
+    expect(ringDashes([0, 1, 1], 100, 1)[0]).toEqual({ length: 0, offset: 0 });
+  });
 });
 
 describe("shares", () => {
