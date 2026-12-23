@@ -255,6 +255,7 @@ function useChartCursor(
         if (!mouseOver.current) hide();
       },
       onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        escaped.current = false;
         show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
       },
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {

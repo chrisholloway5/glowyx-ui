@@ -293,7 +293,7 @@ describe("CartesianChart", () => {
       expect(keepsEscape(), `mouse at ${x}`).toBe(false);
     }
 
-    // The mouse coming back, focus, a key and a finger each start another visit.
+    // The mouse coming back, focus, a key, a new value and a finger each start another visit.
     leave();
     hover(210);
     expect(keepsEscape(), "mouse again").toBe(true);
@@ -304,6 +304,9 @@ describe("CartesianChart", () => {
       fireEvent.keyDown(slider(), { key });
       expect(keepsEscape(), key).toBe(true);
     }
+    // Assistive tech can move a slider with no key at all.
+    fireEvent.change(slider(), { target: { value: "1" } });
+    expect(keepsEscape(), "a new value").toBe(true);
     act(() => slider().blur());
     hover(210);
     expect(keepsEscape(), "mouse after focus").toBe(true);
