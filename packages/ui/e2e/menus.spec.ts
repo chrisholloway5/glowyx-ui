@@ -74,17 +74,21 @@ for (const dark of [false, true]) {
       });
     }
 
-    test("the arrow keys ring a disabled item too, for the focus is on it", async ({ page }) => {
-      await open(page, { dark });
-      await page.getByRole("button", { name: "Options", exact: true }).focus();
-      await page.keyboard.press("Enter");
-      await expect(itemOf(page, "Edit")).toBeFocused();
-      await page.keyboard.press("ArrowDown");
-      const locked = itemOf(page, "Locked");
-      await expect(locked).toBeFocused();
-      expect(await css(locked, "box-shadow")).toContain(await ring(page));
-      expect(await css(locked, "opacity")).toBe("0.5");
-    });
+    for (const { name, show, disabled } of lists) {
+      test(`${name} rings a disabled item too when the arrow keys stop at it`, async ({ page }) => {
+        await open(page, { dark });
+        await show(page);
+        const off = itemOf(page, disabled);
+        await expect(async () => {
+          await page.keyboard.press("ArrowDown");
+          await expect(off).toHaveAttribute("data-highlighted", "", { timeout: 200 });
+        }).toPass();
+        // The item is dimmed and its line with it, so the line starts from a stronger colour.
+        const strong = await colour(page, "var(--foreground)");
+        expect(await css(off, "box-shadow")).toContain(`${strong} 0px 0px 0px 1px inset`);
+        expect(await css(off, "opacity")).toBe("0.5");
+      });
+    }
 
     test("a destructive item has the ring too, and a submenu's trigger while it is open", async ({
       page,
@@ -122,6 +126,8 @@ test.describe("in forced colours", () => {
       await expect(target).toHaveAttribute("data-highlighted", "");
       expect(await css(target, "background-color")).toBe(await colour(page, "Highlight"));
       expect(await css(target, "color")).toBe(await colour(page, "HighlightText"));
+      // The fill needs no line: `input` isn't one of the system's colours.
+      expect(await css(target, "box-shadow")).not.toContain("1px inset");
       const off = itemOf(page, disabled);
       expect(await css(off, "color")).toBe(await colour(page, "GrayText"));
       expect(await css(off, "opacity")).toBe("1");
@@ -134,6 +140,14 @@ test.describe("in forced colours", () => {
     await open(page);
     await page.getByRole("button", { name: "Options", exact: true }).click();
     const text = await colour(page, "HighlightText");
+    // A part with a fill of its own would keep it behind the highlight's text.
+    const invite = itemOf(page, "Invite");
+    await invite.hover();
+    await expect(invite).toHaveAttribute("data-highlighted", "");
+    const badge = invite.locator("[data-slot=badge]");
+    expect(await css(badge, "color")).toBe(text);
+    expect(await css(badge, "background-color")).toBe("rgba(0, 0, 0, 0)");
+    // The submenu's trigger last: once it is open, the way back to the other items is blocked a while.
     const marks: [string, string][] = [
       ["Edit", "[data-slot=menu-shortcut]"],
       ["Grid", "svg"],
@@ -148,13 +162,6 @@ test.describe("in forced colours", () => {
       await expect(target).toHaveAttribute("data-highlighted", "");
       expect(await css(target.locator(mark), "color"), `${name}: ${mark}`).toBe(text);
     }
-    // A part with a fill of its own would keep it behind the highlight's text.
-    const invite = itemOf(page, "Invite");
-    await invite.hover();
-    await expect(invite).toHaveAttribute("data-highlighted", "");
-    const badge = invite.locator("[data-slot=badge]");
-    expect(await css(badge, "color")).toBe(text);
-    expect(await css(badge, "background-color")).toBe("rgba(0, 0, 0, 0)");
     const locked = itemOf(page, "Locked").locator("[data-slot=menu-shortcut]");
     expect(await css(locked, "color")).toBe(await colour(page, "GrayText"));
   });
@@ -170,6 +177,7 @@ test.describe("in forced colours", () => {
     await expect(trigger).not.toHaveAttribute("data-highlighted");
     expect(await css(trigger, "background-color")).toBe(await colour(page, "Highlight"));
     expect(await css(trigger, "color")).toBe(await colour(page, "HighlightText"));
+    expect(await css(trigger, "box-shadow")).not.toContain("1px inset");
     expect(await css(trigger.locator("svg"), "color")).toBe(await colour(page, "HighlightText"));
   });
 

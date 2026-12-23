@@ -100,7 +100,7 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%. Error text is `text-destructive text-sm`.
 - **Checked** (Checkbox, Radio, Switch): `bg-primary` and `border-primary`, with marks in `primary-foreground`.
 - **Pressed** (Toggle): `border-primary bg-primary/10 text-foreground`.
-- **Highlighted option** in a list: `bg-muted`, the hover colour of Button's ghost and outline variants, with a 1px inset ring of `input` (`inset-ring inset-ring-input`). `muted` is only 1.14:1 against `popover` in light and 1.18:1 in dark; the ring is 3.2:1 in both, and the highlight is the only sign of focus in a list.
+- **Highlighted option** in a list: `bg-muted`, the hover colour of Button's ghost and outline variants, with a 1px inset ring of `input` (`inset-ring inset-ring-input`). `muted` is only 1.14:1 against `popover` in light and 1.18:1 in dark; the ring is 3.2:1 in both, and the highlight is the only sign of focus in a list. The arrow keys stop at disabled options too: there the ring is `foreground`, which the option's 50% opacity brings to 3.5:1 in light and 4.9:1 in dark.
 - **Motion:** state transitions take 150 ms and respect reduced motion.
 - **Overlays** (dialog, select and combobox popups) sit at `z-50`, so page chrome with a z-index cannot cover them.
 

@@ -30,12 +30,13 @@ export const popupClasses = {
     "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none",
     // The fill alone is 1.1:1 against the popup, so a line in `input` (3:1) marks the item.
     "data-highlighted:bg-muted data-highlighted:inset-ring data-highlighted:inset-ring-input",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
+    // The arrow keys stop at a disabled item. Half of `input` would be 1.7:1, half of this is 3.5:1.
+    "data-disabled:pointer-events-none data-disabled:opacity-50 data-disabled:data-highlighted:inset-ring-foreground",
     // Forced colours: a filled row, and all that is in it takes the row's colours.
     "forced-colors:not-data-disabled:data-highlighted:bg-[Highlight] forced-colors:not-data-disabled:data-highlighted:text-[HighlightText]",
-    "forced-colors:not-data-disabled:data-highlighted:forced-color-adjust-none",
+    "forced-colors:not-data-disabled:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:inset-ring-0",
     "forced-colors:**:text-inherit forced-colors:not-data-disabled:data-highlighted:**:bg-transparent",
-    // The arrow keys stop at a disabled item: it stays grey, with a line round it.
+    // A disabled item stays grey, with a line round it when highlighted.
     "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     "forced-colors:data-disabled:data-highlighted:-outline-offset-2 forced-colors:data-disabled:data-highlighted:outline-2 forced-colors:data-disabled:data-highlighted:outline-[Highlight] forced-colors:data-disabled:data-highlighted:outline-solid",
   ].join(" "),

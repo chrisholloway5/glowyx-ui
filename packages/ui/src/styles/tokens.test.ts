@@ -236,6 +236,18 @@ describe("theme tokens", () => {
     }
   });
 
+  it("the line round a highlighted disabled item keeps 3:1 on the popup at the item's opacity", () => {
+    const source = readFileSync(join(import.meta.dirname, "..", "lib", "popup-styles.ts"), "utf8");
+    const mark = /data-disabled:data-highlighted:inset-ring-([\w-]+)/.exec(source)?.[1];
+    const percent = /[" ]data-disabled:opacity-(\d+)/.exec(source)?.[1];
+    if (!mark || !percent) throw new Error("popup-styles.ts sets no such line or no opacity");
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const line = blend(tokens[mark], Number(percent) / 100, tokens.popover);
+      const ratio = wcagContrast(line, tokens.popover ?? "");
+      expect(ratio, `${mark} at ${percent}% in ${mode} mode`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("chart marks keep 3:1 on the band behind the active category", () => {
     const source = readFileSync(
       join(import.meta.dirname, "..", "components", "charts", "bar-chart.tsx"),
