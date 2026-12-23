@@ -147,6 +147,7 @@ export interface ComboboxContentProps
     >,
     Pick<BaseCombobox.Portal.Props, "container"> {}
 
+/** The popup that holds the list, as wide as the field. Put ComboboxEmpty and ComboboxList in it. */
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent(
     {
@@ -194,6 +195,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
 
 export type ComboboxListProps = BaseCombobox.List.Props;
 
+/** The options. With `items` on Combobox, its child is a function that renders each one that matches. */
 export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(function ComboboxList(
   { className, ...props },
   ref,
@@ -213,6 +215,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
 
 export type ComboboxItemProps = BaseCombobox.Item.Props;
 
+/** An option. `value` is what choosing it gives to `onValueChange`; the chosen one has a tick. */
 export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem(
   { className, children, ...props },
   ref,
@@ -237,6 +240,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
 
 export type ComboboxEmptyProps = BaseCombobox.Empty.Props;
 
+/** What shows when nothing matches the text. Leave it in place always, so that screen readers read it out. */
 export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(function ComboboxEmpty(
   { className, ...props },
   ref,
@@ -261,6 +265,7 @@ export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(
 
 export type ComboboxGroupLabelProps = BaseCombobox.GroupLabel.Props;
 
+/** Names a group of options. Must sit inside a ComboboxGroup. */
 export const ComboboxGroupLabel = forwardRef<HTMLDivElement, ComboboxGroupLabelProps>(
   function ComboboxGroupLabel({ className, ...props }, ref) {
     return (
