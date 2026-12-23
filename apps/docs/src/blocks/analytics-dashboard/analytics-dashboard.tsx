@@ -197,9 +197,11 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
             {`Best ${monthly ? "month" : "day"}: ${best.label}, ${money.format(best.revenue)}`}
           </CardDescription>
         ) : null}
-        <CardAction>
+        {/* Under the title when large text leaves no room beside it. */}
+        <CardAction className="@max-3xs:col-start-1 @max-3xs:row-span-1 @max-3xs:row-start-auto">
           <ToggleGroup
             aria-label="Revenue view"
+            className="flex-wrap"
             size="sm"
             value={[view]}
             onValueChange={([next]) => next && setView(next)}
