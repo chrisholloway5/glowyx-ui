@@ -1742,7 +1742,7 @@ const sparklineProps: PropDocs<SparklineOwnProps> = {
 };
 
 const pausesNote =
-  "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion.";
+  "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion. A button that sets paused lets people stop it themselves.";
 
 export const componentDocs: ComponentDoc[] = [
   {

@@ -151,7 +151,7 @@ These are recorded so the plan follows them. Each one is the builder's call, not
 - **Pausing:** effects pause when off-screen (IntersectionObserver) and when the tab is hidden.
 - **Screen readers:** text effects keep the real text available to screen readers (the full string in the accessible name, decorative split spans `aria-hidden`). Background effects are `aria-hidden` and `pointer-events: none` unless interaction is the point.
 - **Server rendering:** no `window` or `document` access at module scope. Canvas and WebGL set up in effects.
-- **Props:** each effect exposes its key tuning props, such as speed, colours, direction and intensity, with good defaults.
+- **Props:** each effect exposes its key tuning props, such as speed, colours, direction and intensity, with good defaults. `speed` is a multiplier: 1 is the designed pace, a bigger number is faster, 0 or less holds still. `duration` is seconds. `paused` stops an effect that keeps moving, on the frame it is on. *(Settled 2026-12-23.)*
 
 ### Repository layout
 npm workspaces monorepo. npm, because pnpm is not installed; switching later is easy.
