@@ -57,7 +57,7 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
   return usePart(
     "span",
     "sparkline",
-    "relative inline-block h-8 w-24 align-middle",
+    "relative inline-block h-8 w-24 shrink-0 align-middle",
     {
       ...props,
       children: (

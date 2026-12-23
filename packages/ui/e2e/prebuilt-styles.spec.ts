@@ -1427,6 +1427,36 @@ for (const [condition, host] of [
       expect(Math.abs((box?.height ?? 0) - 32)).toBeLessThanOrEqual(0.5);
     });
 
+    test("a sparkline keeps its size in a flex row or column that is short of room", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const sparkline = page.getByTestId("sparkline");
+      // Its line of text, as a flex box that can't hold all three items: 24px or less is left for the text.
+      for (const room of [
+        { flexDirection: "row", width: "120px", height: "auto" },
+        { flexDirection: "column", width: "auto", height: "40px" },
+      ]) {
+        await sparkline.evaluate((el, style) => {
+          Object.assign((el.parentElement as HTMLElement).style, {
+            display: "flex",
+            whiteSpace: "nowrap",
+            ...style,
+          });
+        }, room);
+        const box = await sparkline.boundingBox();
+        for (const [side, size] of [
+          ["width", 96],
+          ["height", 32],
+        ] as const) {
+          expect(
+            Math.abs((box?.[side] ?? 0) - size),
+            `${side} in a ${room.flexDirection}`,
+          ).toBeLessThanOrEqual(0.5);
+        }
+      }
+    });
+
     test("a sparkline's dot reaches its corner and stays inside it, at any size", async ({
       page,
     }) => {

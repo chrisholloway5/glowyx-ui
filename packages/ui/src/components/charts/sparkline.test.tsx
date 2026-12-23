@@ -197,7 +197,8 @@ describe("Sparkline", () => {
     render(<Sparkline ref={ref} className="h-6 w-16" data={trend} />);
     const sparkline = part("sparkline");
     expect(sparkline.tagName).toBe("SPAN");
-    expect(sparkline).toHaveClass("relative", "inline-block", "align-middle", "h-6", "w-16");
+    expect(sparkline).toHaveClass("relative", "inline-block", "shrink-0", "align-middle");
+    expect(sparkline).toHaveClass("h-6", "w-16");
     expect(sparkline).not.toHaveClass("h-8");
     expect(sparkline).not.toHaveClass("w-24");
     expect(ref.current).toBe(sparkline);
