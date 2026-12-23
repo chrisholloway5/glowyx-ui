@@ -264,6 +264,12 @@ describe("BarChart", () => {
     expect(all("bar-chart-band")).toHaveLength(0);
   });
 
+  it("lets the pointer through the band, which can go while the mouse is on it", () => {
+    render(<Customers />);
+    act(() => slider().focus());
+    expect(all("bar-chart-band")[0]).toHaveClass("pointer-events-none");
+  });
+
   it("puts each label under its bars, and bands the category the pointer is over", () => {
     render(<Customers />);
     const groups = all("bar-chart-group");
