@@ -40,7 +40,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  /* Multiples, so that a --radius of 0 makes every corner square. */
+  /* Multiples, so that a --radius of 0 makes all four steps square. */
   --radius-sm: calc(var(--radius) * 0.75);
   --radius-md: calc(var(--radius) * 0.875);
   --radius-lg: var(--radius);
