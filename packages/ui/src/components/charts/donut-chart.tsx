@@ -75,9 +75,13 @@ const isDrawn = (row: DonutRow): row is DonutRow & { value: number } =>
   row.value !== null && row.value > 0;
 
 /** The rows as listed: past `max` positive ones, the largest `max` stay where they are and the rest become one last row. */
-function mergeRows(rows: readonly DonutRow[], max: number, otherLabel: string): DonutRow[] {
+function mergeRows(
+  rows: readonly DonutRow[],
+  max: number,
+  otherLabel: string,
+): readonly DonutRow[] {
   const drawn = rows.filter(isDrawn);
-  if (!(drawn.length > max)) return [...rows];
+  if (drawn.length <= max) return rows;
   // Sorting is stable, so the earlier of two equal rows stays.
   const rest = drawn.sort((a, b) => b.value - a.value).slice(Math.max(0, max));
   const merged = new Set(rest.map((row) => row.id));
@@ -148,7 +152,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   const segmentOf = new Map(segments.map((segment) => [segment.id, segment]));
 
   const active = hovered === null ? undefined : segmentOf.get(hovered);
-  // A row that leaves the ring under the pointer fires no pointerleave: without this, it would light up again on its return.
+  // A row that leaves the ring while hovered fires no pointerleave, and would light up again on its return.
   if (hovered !== null && !active) setHovered(null);
   const hover = (id: number) => ({
     onPointerEnter: () => setHovered(id),

@@ -295,6 +295,8 @@ describe("DonutChart", () => {
   it("goes back to the total when the hovered row leaves the data, and stays there when it returns", () => {
     const { rerender } = render(<Sources />);
     fireEvent.pointerEnter(legendRow("Email"));
+    // A new copy of the same rows, as an inline array is on every render, changes nothing.
+    rerender(<Sources data={[...sources]} />);
     expect(centre()).toHaveTextContent("Email");
     // A removed row fires no pointerleave.
     rerender(<Sources data={sources.slice(0, 2)} />);
