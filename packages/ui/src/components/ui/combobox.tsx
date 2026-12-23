@@ -4,6 +4,7 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -44,14 +45,27 @@ const iconButtonSizes: Record<FieldSize, string> = {
 
 function ComboboxRoot({
   autoHighlight = true,
+  defaultOpen,
+  inputRef,
   ...props
 }: BaseCombobox.Root.Props<unknown, boolean | undefined>) {
-  return <BaseCombobox.Root autoHighlight={autoHighlight} {...props} />;
+  const { key, ref } = useFormReset(inputRef, "[data-slot=combobox-frame]");
+  return (
+    <BaseCombobox.Root
+      key={key}
+      autoHighlight={autoHighlight}
+      // Starting again after a reset must not open the list again.
+      defaultOpen={key === 0 && defaultOpen}
+      {...props}
+      inputRef={ref}
+    />
+  );
 }
 
 /**
  * Holds the value and the open state. Pass `items` to filter them as the user types. The first match
- * is highlighted, so Enter takes it: `autoHighlight={false}` stops that.
+ * is highlighted, so Enter takes it: `autoHighlight={false}` stops that. When its form resets, it goes
+ * back to `defaultValue`.
  */
 // The cast keeps Base UI's type parameters, which a component of our own would lose.
 export const Combobox = ComboboxRoot as typeof BaseCombobox.Root;

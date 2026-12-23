@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { type ComponentPropsWithoutRef, createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -368,6 +368,156 @@ describe("Combobox", () => {
     await userEvent.click(screen.getByRole("button", { name: "Show options" }));
     await screen.findByRole("listbox");
     await expectNoA11yViolations(document.body);
+  });
+});
+
+const form = () => screen.getByRole<HTMLFormElement>("form", { name: "Order" });
+const fruitInput = () => screen.getByRole("combobox", { name: "Fruit" });
+const submitted = () => new FormData(form()).getAll("fruit");
+const reset = () => userEvent.click(screen.getByRole("button", { name: "Reset" }));
+
+async function choose(option: string) {
+  await userEvent.click(fruitInput());
+  await userEvent.click(await screen.findByRole("option", { name: option }));
+  await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+}
+
+function Resettable({ children, ...props }: ComponentPropsWithoutRef<"form">) {
+  return (
+    <form aria-label="Order" {...props}>
+      {children}
+      <button type="reset">Reset</button>
+    </form>
+  );
+}
+
+function Controlled(props: Partial<ComboboxProps<string>>) {
+  const [value, setValue] = useState<string | null>(null);
+  return <Demo value={value} onValueChange={setValue} {...props} />;
+}
+
+describe("Combobox in a form that resets", () => {
+  it("goes back to its default, and submits that", async () => {
+    render(
+      <Resettable>
+        <Demo name="fruit" defaultValue="Apple" />
+      </Resettable>,
+    );
+    await choose("Banana");
+    expect(submitted()).toEqual(["Banana"]);
+    await reset();
+    expect(fruitInput()).toHaveValue("Apple");
+    expect(submitted()).toEqual(["Apple"]);
+  });
+
+  it("is empty again without a default, and still works", async () => {
+    render(
+      <Resettable>
+        <Demo name="fruit" />
+      </Resettable>,
+    );
+    await choose("Banana");
+    await reset();
+    expect(fruitInput()).toHaveValue("");
+    expect(submitted()).toEqual([""]);
+    await choose("Apple");
+    expect(fruitInput()).toHaveValue("Apple");
+    expect(submitted()).toEqual(["Apple"]);
+  });
+
+  it("goes back to all of its defaults when it takes several values", async () => {
+    render(
+      <Resettable>
+        <Combobox items={fruits} multiple name="fruit" defaultValue={["Apple"]}>
+          <ComboboxInput aria-label="Fruit" />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </Resettable>,
+    );
+    await userEvent.click(fruitInput());
+    await userEvent.click(await screen.findByRole("option", { name: "Banana" }));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(submitted()).toEqual(["Apple", "Banana"]);
+    await reset();
+    expect(submitted()).toEqual(["Apple"]);
+    await userEvent.click(fruitInput());
+    expect(await screen.findByRole("option", { selected: true })).toHaveTextContent("Apple");
+  });
+
+  it("keeps showing and submitting a controlled value", async () => {
+    render(
+      <Resettable>
+        <Controlled name="fruit" />
+      </Resettable>,
+    );
+    await choose("Banana");
+    await reset();
+    expect(fruitInput()).toHaveValue("Banana");
+    expect(submitted()).toEqual(["Banana"]);
+  });
+
+  it("keeps its value when the page calls the reset off", async () => {
+    render(
+      <Resettable onReset={(event) => event.preventDefault()}>
+        <Demo name="fruit" defaultValue="Apple" />
+      </Resettable>,
+    );
+    await choose("Banana");
+    await reset();
+    expect(fruitInput()).toHaveValue("Banana");
+    expect(submitted()).toEqual(["Banana"]);
+  });
+
+  it("starts again after a form action, and the focus stays on it", async () => {
+    const saved: unknown[] = [];
+    render(
+      <Resettable action={(data: FormData) => void saved.push(data.get("fruit"))}>
+        <Demo name="fruit" defaultValue="Apple" />
+      </Resettable>,
+    );
+    await choose("Banana");
+    expect(fruitInput()).toHaveFocus();
+    await act(async () => form().requestSubmit());
+    await waitFor(() => expect(fruitInput()).toHaveValue("Apple"));
+    expect(fruitInput()).toHaveFocus();
+    await act(async () => form().requestSubmit());
+    expect(saved).toEqual(["Banana", "Apple"]);
+  });
+
+  it("stays closed when it started open", async () => {
+    render(
+      <Resettable>
+        <Demo name="fruit" defaultOpen />
+      </Resettable>,
+    );
+    await userEvent.click(await screen.findByRole("option", { name: "Banana" }));
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    await reset();
+    expect(fruitInput()).toHaveValue("");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("hands its hidden input to the caller's inputRef, after a reset too", async () => {
+    const inputRef = createRef<HTMLInputElement>();
+    render(
+      <Resettable>
+        <Demo name="fruit" defaultValue="Apple" inputRef={inputRef} />
+      </Resettable>,
+    );
+    expect(inputRef.current).toHaveValue("Apple");
+    await choose("Banana");
+    await reset();
+    expect(inputRef.current?.isConnected).toBe(true);
+    expect(inputRef.current).toHaveValue("Apple");
   });
 });
 
