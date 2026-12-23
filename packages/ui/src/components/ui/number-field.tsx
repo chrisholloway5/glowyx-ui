@@ -8,17 +8,15 @@ import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-// The steppers sit inside the frame, so it has less padding at its sides than Input. Its height is
-// the root's, where a caller's className can change it.
-const groupClasses = [
-  fieldClasses.box,
-  fieldClasses.frameStates,
-  "relative flex h-full items-center gap-1 px-1",
-];
+// The frame is the root, where a caller's className goes. The steppers sit inside it, so it has less
+// padding at its sides than Input.
+const frameClasses = [fieldClasses.box, fieldClasses.frameStates, "px-1 text-center"];
 
 const inputClasses = [
   fieldClasses.typing,
-  "h-full min-w-0 flex-1 border-0 bg-transparent text-center tabular-nums text-foreground",
+  // The text is the frame's. The width is there for narrow rows: without it, the input asks for the
+  // browser's 20 characters.
+  "h-full min-h-6 w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
   "outline-none disabled:cursor-not-allowed",
 ];
 
@@ -98,10 +96,16 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       key={key}
       ref={ref}
       data-slot="number-field"
-      className={mergeClassName(cn("w-full", fieldClasses.height[size]), className)}
+      className={mergeClassName(
+        cn(frameClasses, fieldClasses.height[size], fieldClasses.text[size]),
+        className,
+      )}
       {...props}
     >
-      <BaseNumberField.Group data-slot="number-field-group" className={cn(groupClasses)}>
+      <BaseNumberField.Group
+        data-slot="number-field-group"
+        className="relative flex h-full items-center gap-1"
+      >
         <BaseNumberField.Decrement
           data-slot="number-field-decrement"
           aria-label={decrementLabel}
@@ -119,7 +123,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           aria-errormessage={ariaErrorMessage}
           placeholder={placeholder}
           {...inputProps}
-          className={cn(inputClasses, fieldClasses.text[size])}
+          className={cn(inputClasses)}
         />
         <BaseNumberField.Increment
           data-slot="number-field-increment"

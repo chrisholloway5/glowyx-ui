@@ -189,7 +189,7 @@ function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid")
     {
       name: "number-field",
       focus: numberField.locator("[data-slot=number-field-input]"),
-      ring: numberField.locator("[data-slot=number-field-group]"),
+      ring: numberField,
     },
     itself("checkbox"),
     itself("radio"),
@@ -438,11 +438,10 @@ for (const [condition, host] of [
       page,
     }) => {
       await open(page, host);
-      const group = await page
+      const frame = await page
         .getByTestId("number-field")
-        .locator("[data-slot=number-field-group]")
         .evaluate((el) => el.getBoundingClientRect().height);
-      expect(group).toBe(40);
+      expect(frame).toBe(40);
       const input = await page
         .getByTestId("number-field")
         .locator("[data-slot=number-field-input]")
@@ -778,7 +777,7 @@ for (const [condition, host] of [
         ["combobox input", combobox.locator("[data-slot=combobox-input]")],
         ["combobox clear button", combobox.locator("[data-slot=combobox-clear]")],
         ["combobox trigger", combobox.locator("[data-slot=combobox-trigger]")],
-        ["number field frame", numberField.locator("[data-slot=number-field-group]")],
+        ["number field frame", numberField],
         ["number field input", numberField.locator("[data-slot=number-field-input]")],
         ["number field minus", numberField.locator("[data-slot=number-field-decrement]")],
         ["number field plus", numberField.locator("[data-slot=number-field-increment]")],

@@ -231,8 +231,6 @@ describe("NumberField", () => {
     rerender(<NumberField ref={ref} aria-label="Guests" size="lg" className="h-14" />);
     expect(ref.current).toHaveClass("h-14");
     expect(ref.current).not.toHaveClass("h-11");
-    // The frame people see follows it.
-    expect(document.querySelector("[data-slot=number-field-group]")).toHaveClass("h-full");
   });
 
   it("starts again from its default when its form resets, and keeps the focus", async () => {

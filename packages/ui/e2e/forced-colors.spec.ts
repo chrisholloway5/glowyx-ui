@@ -22,7 +22,7 @@ const stops = [
   "slider-thumb",
   "select-trigger",
   "combobox-frame",
-  "number-field-group",
+  "number-field",
   "toggle",
   "toggle",
   "tabs-trigger",

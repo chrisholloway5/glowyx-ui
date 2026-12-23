@@ -44,6 +44,38 @@ function Saved() {
   );
 }
 
+const gap = { display: "flex", gap: 8, width: 304 } as const;
+
+/** Rows as narrow as a phone, where a field has to give way. */
+function NarrowRows() {
+  const number = <NumberField aria-label="Guests" defaultValue={2} />;
+  return (
+    <>
+      <div data-testid="row-button" style={gap}>
+        <NumberField aria-label="Guests" defaultValue={2} size="lg" />
+        <Button size="lg" style={{ flexShrink: 0 }}>
+          Add to basket
+        </Button>
+      </div>
+      <div data-testid="row-two" style={gap}>
+        {number}
+        {number}
+      </div>
+      <div data-testid="row-wrapped" style={gap}>
+        <div style={{ flex: 1 }}>{number}</div>
+        <div style={{ flex: 1 }}>{number}</div>
+      </div>
+      <div
+        data-testid="row-grid"
+        style={{ ...gap, display: "grid", gridTemplateColumns: "1fr 1fr" }}
+      >
+        {number}
+        {number}
+      </div>
+    </>
+  );
+}
+
 function App() {
   return (
     <main style={{ display: "grid", gap: 16, maxWidth: 300 }}>
@@ -86,6 +118,13 @@ function App() {
         </div>
       ))}
       <NumberField data-testid="number-field-at-min" aria-label="Guests" defaultValue={1} min={1} />
+      <NarrowRows />
+      <NumberField
+        data-testid="number-field-host"
+        aria-label="Guests"
+        defaultValue={2}
+        className="host-look"
+      />
       <Label data-testid="label">
         <Checkbox /> Daily email
       </Label>

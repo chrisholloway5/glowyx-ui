@@ -4,9 +4,6 @@ import { fixture } from "./support.js";
 /** Input, Textarea, Number Field and Label in an app without Tailwind. */
 const open = fixture("fields");
 
-const group = (page: Page, testId: string) =>
-  page.getByTestId(testId).locator("[data-slot=number-field-group]");
-
 test.describe("sizes", () => {
   test("a field is as high as a button of the same size", async ({ page }) => {
     await open(page);
@@ -20,11 +17,11 @@ test.describe("sizes", () => {
       expect.soft(await height(`button-${size}`), `button ${size}`).toBe(high);
       expect.soft(await height(`input-${size}`), `input ${size}`).toBe(high);
       expect
-        .soft((await group(page, `number-field-${size}`).boundingBox())?.height, size)
+        .soft((await page.getByTestId(`number-field-${size}`).boundingBox())?.height, size)
         .toBe(high);
     }
     expect.soft(await height("input"), "input, no size").toBe(40);
-    expect.soft((await group(page, "number-field").boundingBox())?.height, "no size").toBe(40);
+    expect.soft((await page.getByTestId("number-field").boundingBox())?.height, "no size").toBe(40);
   });
 
   test("the step buttons grow with the field, inside its frame, and are never under 24px", async ({
@@ -37,7 +34,7 @@ test.describe("sizes", () => {
       ["number-field-md", 32],
       ["number-field-lg", 36],
     ] as const) {
-      const frame = group(page, testId);
+      const frame = page.getByTestId(testId);
       const outer = await frame.boundingBox();
       for (const button of await frame.getByRole("button").all()) {
         const box = await button.boundingBox();
@@ -50,8 +47,42 @@ test.describe("sizes", () => {
 
   test("a height in className sets the height of Number Field's frame", async ({ page }) => {
     await open(page);
-    expect((await group(page, "number-field-short").boundingBox())?.height).toBe(32);
+    expect((await page.getByTestId("number-field-short").boundingBox())?.height).toBe(32);
   });
+});
+
+test("Number Field gives way in a narrow row, as Input does", async ({ page }) => {
+  await open(page);
+  for (const row of ["row-button", "row-two", "row-wrapped", "row-grid"]) {
+    const width = await page.getByTestId(row).evaluate((el) => el.scrollWidth);
+    expect.soft(width, row).toBe(304);
+  }
+});
+
+test("className reaches the frame of Number Field and the number in it", async ({ page }) => {
+  await open(page, {
+    host: `.host-look { background: rgb(1, 2, 3); border-width: 5px; border-radius: 7px;
+      padding: 12px 24px; color: rgb(4, 5, 6); font-size: 19px; text-align: end; }`,
+  });
+  const frame = page.getByTestId("number-field-host");
+  await expect(frame).toHaveCSS("border-top-width", "5px");
+  // Nothing in front of it draws a second box.
+  const group = frame.locator("[data-slot=number-field-group]");
+  await expect.soft(group).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect.soft(group).toHaveCSS("border-top-width", "0px");
+  await expect.soft(group).toHaveCSS("box-shadow", "none");
+  const input = frame.getByRole("textbox");
+  await expect.soft(input).toHaveCSS("color", "rgb(4, 5, 6)");
+  await expect.soft(input).toHaveCSS("font-size", "19px");
+  await expect.soft(input).toHaveCSS("text-align", "end");
+  // Padding leaves 6px for the parts: they keep their size, in the middle and inside the frame.
+  const outer = await frame.boundingBox();
+  for (const part of await frame.locator("input, button").all()) {
+    const box = await part.boundingBox();
+    if (!outer || !box) throw new Error("a part has no box");
+    expect.soft(box.height).toBe(24);
+    expect.soft(box.y - outer.y).toBe(8);
+  }
 });
 
 test("a read-only field has the muted background, and no step buttons to press", async ({
@@ -63,7 +94,7 @@ test("a read-only field has the muted background, and no step buttons to press",
     probe.style.background = "var(--muted)";
     return getComputedStyle(probe).backgroundColor;
   });
-  const frame = group(page, "number-field-read-only");
+  const frame = page.getByTestId("number-field-read-only");
   for (const field of [
     page.getByTestId("input-read-only"),
     page.getByTestId("textarea-read-only"),
@@ -83,7 +114,7 @@ test("a read-only field has the muted background, and no step buttons to press",
     field
       .locator("[data-slot=number-field-input]")
       .evaluate((el) => el.getBoundingClientRect().left);
-  expect(await left(frame)).toBe(await left(group(page, "number-field-valid")));
+  expect(await left(frame)).toBe(await left(page.getByTestId("number-field-valid")));
 });
 
 test.describe("in forced colours", () => {
@@ -93,7 +124,7 @@ test.describe("in forced colours", () => {
     [
       ["input", page.getByTestId(`input-${state}`)],
       ["textarea", page.getByTestId(`textarea-${state}`)],
-      ["number field", group(page, `number-field-${state}`)],
+      ["number field", page.getByTestId(`number-field-${state}`)],
     ] as const;
 
   test("an invalid field has a dashed border, twice as thick", async ({ page }) => {
@@ -119,7 +150,7 @@ test.describe("in forced colours", () => {
       await expect.soft(field, name).toHaveCSS("color", gray);
       await expect.soft(field, name).toHaveCSS("opacity", "1");
     }
-    const inside = group(page, "number-field-disabled").locator("input, button");
+    const inside = page.getByTestId("number-field-disabled").locator("input, button");
     await expect(inside).toHaveCount(3);
     for (const part of await inside.all()) {
       await expect.soft(part).toHaveCSS("color", gray);
@@ -132,7 +163,7 @@ test.describe("in forced colours", () => {
   }) => {
     await open(page);
     const gray = await grayText(page);
-    const atMin = group(page, "number-field-at-min").getByRole("button", { name: "Decrease" });
+    const atMin = page.getByTestId("number-field-at-min").getByRole("button", { name: "Decrease" });
     for (const [name, part] of [
       ["step button", atMin],
       ["label", page.getByTestId("label-disabled")],
