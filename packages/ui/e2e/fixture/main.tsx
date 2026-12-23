@@ -569,6 +569,10 @@ function App() {
         </Avatar>
       </AvatarGroup>
       <Kbd data-testid="kbd">Ctrl</Kbd>
+      {/* Narrower than "Arrow Right" in any monospace font at 12px (79px or more before padding). */}
+      <div style={{ width: 64 }}>
+        <Kbd data-testid="kbd-narrow">Arrow Right</Kbd>
+      </div>
       <div style={{ width: 300 }}>
         <Separator data-testid="separator" />
       </div>

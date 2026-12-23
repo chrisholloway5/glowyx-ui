@@ -13,6 +13,11 @@ describe("Kbd", () => {
     expect(key).toHaveTextContent("Ctrl");
   });
 
+  it("keeps a key on one line", () => {
+    render(<Kbd>Arrow Right</Kbd>);
+    expect(screen.getByText("Arrow Right")).toHaveClass("whitespace-nowrap");
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLElement>();
     render(

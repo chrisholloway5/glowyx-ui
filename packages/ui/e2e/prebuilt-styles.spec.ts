@@ -328,6 +328,18 @@ for (const [condition, host] of [
       expect(key.fontFamily.startsWith(mono ?? "")).toBe(true);
     });
 
+    test("a two-word key stays on one line in a narrow box", async ({ page }) => {
+      await open(page, host);
+      const key = page.getByTestId("kbd-narrow");
+      const fit = await key.evaluate((el) => ({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+        height: el.getBoundingClientRect().height,
+      }));
+      expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight);
+      expect(fit.height).toBeLessThanOrEqual(20);
+    });
+
     test("a separator draws a 1px line across its container, and down it when vertical", async ({
       page,
     }) => {
