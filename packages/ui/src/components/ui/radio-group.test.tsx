@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Field,
   FieldDescription,
@@ -80,7 +81,7 @@ describe("RadioGroup", () => {
     );
     const group = screen.getByRole("radiogroup", { name: "Plan" });
     expect(groupRef.current).toBe(group);
-    expect(group).toHaveClass("relative", "gap-8");
+    expect(group).toHaveClass(holdHiddenInputs, "gap-8");
     expect(group.className).not.toMatch(/(^|\s)gap-3(\s|$)/);
     const radio = screen.getByRole("radio", { name: "A" });
     expect(itemRef.current).toBe(radio);

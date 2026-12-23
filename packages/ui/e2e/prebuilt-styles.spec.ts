@@ -1241,6 +1241,67 @@ for (const [condition, host] of [
       }
     });
 
+    test("a part hidden with sr-only takes no room", async ({ page }) => {
+      await open(page, host);
+      const box = page.getByTestId("hidden-parts");
+      // In the layout, each would add its height and a gap above the input.
+      const inLayout = await box
+        .locator("> .sr-only")
+        .evaluateAll((parts) =>
+          parts
+            .filter((part) => getComputedStyle(part).position !== "absolute")
+            .map((part) => part.getAttribute("data-slot")),
+        );
+      expect(inLayout).toEqual([]);
+      const input = await box.locator("> [data-slot=input]").boundingBox();
+      expect(input?.y).toBe((await box.boundingBox())?.y);
+    });
+
+    test("a field or label with no hidden input to hold stays under a sticky header", async ({
+      page,
+    }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      // With no z-index, as in many app layouts, the header shows under any positioned part after it.
+      await page.evaluate(() => {
+        const header = document.createElement("header");
+        header.style.cssText = "position: sticky; top: 0; height: 200px; background: white";
+        document.body.prepend(header);
+      });
+      const over: string[] = [];
+      for (const id of ["input-field-invalid", "field-unnamed", "label-unnamed"]) {
+        const onTop = await page.getByTestId(id).evaluate((el) => {
+          const part = el.closest("[data-slot=field]") ?? el;
+          window.scrollBy(0, part.getBoundingClientRect().top - 20);
+          const { left, top, height } = part.getBoundingClientRect();
+          return document.elementFromPoint(left + 8, top + height / 2)?.localName;
+        });
+        if (onTop !== "header") over.push(`${id}: ${onTop}`);
+      }
+      expect(over).toEqual([]);
+    });
+
+    test("what a caller pins in a scroll area stays put while the rest scrolls", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const gaps = await page.getByTestId("scroll-area").evaluate((area) => {
+        // While it holds a hidden input, the content is what a pinned child is placed against.
+        area.querySelector("input[name=seats]")?.remove();
+        const pinned = document.createElement("div");
+        pinned.style.cssText = "position: absolute; right: 0; bottom: 0; width: 20px; height: 20px";
+        area.querySelector("[data-slot=scroll-area-content]")?.append(pinned);
+        const viewport = area.querySelector("[data-slot=scroll-area-viewport]") as HTMLElement;
+        const gap = () =>
+          area.getBoundingClientRect().bottom - pinned.getBoundingClientRect().bottom;
+        const before = gap();
+        viewport.scrollTop = 100;
+        return { before, scrolled: viewport.scrollTop, after: gap() };
+      });
+      expect(gaps).toEqual({ before: 0, scrolled: 100, after: 0 });
+    });
+
     test("a chart's hidden table adds no scroll to a 320px page that ends with the chart", async ({
       page,
     }) => {

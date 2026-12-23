@@ -3,6 +3,7 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import { createContext, forwardRef, useContext } from "react";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { labelClasses } from "./label.js";
 
@@ -22,8 +23,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         ref={ref}
         data-slot="field"
         invalid={invalid}
-        // relative holds the control's hidden input, or it would escape a scrolling container.
-        className={mergeClassName("relative flex flex-col gap-1.5", className)}
+        className={mergeClassName([holdHiddenInputs, "flex flex-col gap-1.5"], className)}
         {...props}
       />
     </FieldInvalidContext.Provider>
@@ -119,9 +119,8 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
       ref={ref}
       data-slot="fieldset"
       className={mergeClassName(
-        // relative, as on Field.
         // min-w-0 cancels the browser's min-inline-size: min-content on fieldsets.
-        "relative flex min-w-0 flex-col gap-3",
+        [holdHiddenInputs, "flex min-w-0 flex-col gap-3"],
         className,
       )}
       {...props}

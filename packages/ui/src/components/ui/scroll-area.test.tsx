@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { ScrollArea, type ScrollAreaProps } from "./scroll-area.js";
 
 const releases = Array.from({ length: 30 }, (_, index) => `Release ${index + 1}`);
@@ -32,9 +33,11 @@ describe("ScrollArea", () => {
     expect(viewport?.style.overflow).toBe("scroll");
   });
 
-  it("holds the hidden inputs and text among its content, so they scroll with the rest", () => {
+  it("holds the hidden inputs among its content, so they scroll with the rest", () => {
     const { container } = render(<Example />);
-    expect(container.querySelector("[data-slot=scroll-area-content]")).toHaveClass("relative");
+    expect(container.querySelector("[data-slot=scroll-area-content]")).toHaveClass(
+      holdHiddenInputs,
+    );
   });
 
   it("gives viewportRef the scrolling element", () => {

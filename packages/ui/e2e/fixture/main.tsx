@@ -551,6 +551,29 @@ function App() {
       </Label>
       <InvalidControls />
       <DisabledControls />
+      {/* No name, so there is no input to hold, and these parts need no position. */}
+      <Field data-testid="field-unnamed">
+        <FieldLabel>
+          <Checkbox /> Weekly summary
+        </FieldLabel>
+      </Field>
+      <Label data-testid="label-unnamed">
+        <Checkbox /> Product news
+      </Label>
+      {/* Parts the caller hides. The box is relative because hidden text needs that in a scrolling shell. */}
+      <div
+        data-testid="hidden-parts"
+        style={{ position: "relative", display: "flex", flexDirection: "column", gap: 16 }}
+      >
+        <Label className="sr-only" htmlFor="search">
+          Search
+        </Label>
+        <Field className="sr-only" name="website">
+          <Switch aria-label="Leave this off" />
+        </Field>
+        <Spinner className="sr-only" />
+        <Input id="search" />
+      </div>
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}

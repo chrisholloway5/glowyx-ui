@@ -595,6 +595,18 @@
       ]
     },
     {
+      "name": "hold-hidden-inputs",
+      "type": "registry:lib",
+      "title": "Hold hidden inputs",
+      "description": "Keeps a control's hidden input inside the part around it, so it scrolls with the rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/hold-hidden-inputs.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "status-styles",
       "type": "registry:lib",
       "title": "Status styles",

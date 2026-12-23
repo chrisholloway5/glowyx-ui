@@ -1,7 +1,9 @@
 "use client";
 
+import { cn } from "cn";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 
 /** The look of every label-like part: Label, FieldLabel, FieldsetLegend, SelectLabel, SliderLabel. */
 export const labelClasses = [
@@ -16,6 +18,5 @@ export type LabelProps = PartProps<"label">;
 
 /** A native label. Inside a Field, use FieldLabel instead: it finds its control by itself. */
 export const Label = forwardRef<HTMLElement, LabelProps>(function Label(props, ref) {
-  // relative holds a control's hidden input, or it would escape a scrolling container.
-  return usePart("label", "label", `relative ${labelClasses}`, props, ref);
+  return usePart("label", "label", cn(holdHiddenInputs, labelClasses), props, ref);
 });

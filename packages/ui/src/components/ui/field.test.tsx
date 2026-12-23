@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Field,
   FieldDescription,
@@ -109,9 +110,9 @@ describe("Field", () => {
     const fieldset = screen.getByTestId("fieldset");
     expect(fieldRef.current).toBe(field);
     expect(fieldsetRef.current).toBe(fieldset);
-    expect(field).toHaveClass("relative", "gap-4");
+    expect(field).toHaveClass(holdHiddenInputs, "gap-4");
     expect(field.className).not.toMatch(/(^|\s)gap-1\.5(\s|$)/);
-    expect(fieldset).toHaveClass("relative", "gap-6");
+    expect(fieldset).toHaveClass(holdHiddenInputs, "gap-6");
     expect(fieldset.className).not.toMatch(/(^|\s)gap-3(\s|$)/);
   });
 
