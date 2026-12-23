@@ -236,6 +236,41 @@ describe("Toaster", () => {
     expect(screen.getByText("Stays")).toBeInTheDocument();
   });
 
+  it("keeps a toast with an action until it is closed, unless the call names a timeout", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const action = { label: "Undo", onClick() {} };
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action });
+      toast("Moved", { action, timeout: undefined });
+      toast("Copied", { action, timeout: 5000 });
+    });
+    await screen.findByText("Copied");
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    await waitFor(() => expect(screen.queryByText("Copied")).toBeNull());
+    expect(screen.getByText("Archived")).toBeInTheDocument();
+    expect(screen.getByText("Moved")).toBeInTheDocument();
+  });
+
+  it("brings back a toast with an action that newer ones pushed past the limit", async () => {
+    const onClick = vi.fn();
+    render(<Toaster limit={1} />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+      toast("Moved", { action: { label: "Undo", onClick() {} } });
+    });
+    const older = (await screen.findByText("Archived")).closest("[data-slot=toast]");
+    expect(older).toHaveAttribute("data-limited");
+    await userEvent.click(
+      within(screen.getByRole("dialog", { name: "Moved" })).getByRole("button", { name: "Undo" }),
+    );
+    await waitFor(() => expect(older).not.toHaveAttribute("data-limited"));
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it("calls onClose when the toast closes", async () => {
     const onClose = vi.fn();
     render(<Toaster />);

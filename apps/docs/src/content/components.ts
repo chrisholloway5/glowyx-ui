@@ -1019,12 +1019,14 @@ const toasterProps: PropDocs<ToasterProps> = {
   limit: {
     type: "number",
     default: "3",
-    description: "The most toasts on screen at once. Older ones wait out of sight.",
+    description:
+      "The most toasts on screen at once. The newest show; an older one comes back if a newer one closes before its time is up.",
   },
   timeout: {
     type: "number",
     default: "5000",
-    description: "Milliseconds before a toast goes away. 0 keeps toasts until they are closed.",
+    description:
+      "Milliseconds before a toast goes away. 0 keeps toasts until they are closed. A toast with an action stays until it is used or closed, unless it has a timeout of its own.",
   },
   label: {
     type: "string",
@@ -1046,12 +1048,13 @@ const toastOptionsProps: PropDocs<ToastOptions> = {
   description: { type: "ReactNode", description: "A line of detail under the title." },
   action: {
     type: "{ label: ReactNode; onClick: () => void }",
-    description: "A button that runs onClick, then closes the toast.",
+    description:
+      "A button that runs onClick once, then closes the toast. Without a timeout, the toast stays until it is used or closed. When more than the Toaster's limit are open, the oldest are out of sight until newer ones close.",
   },
   timeout: {
     type: "number",
     description:
-      "Milliseconds before this toast goes away. 0 keeps it until it is closed. Defaults to the Toaster's.",
+      "Milliseconds before this toast goes away. 0 keeps it until it is closed. Defaults to 0 with an action, and otherwise to the Toaster's.",
   },
   priority: {
     type: '"low" | "high"',
@@ -2366,7 +2369,8 @@ export const componentDocs: ComponentDoc[] = [
   {
     slug: "toast",
     title: "Toast",
-    description: "Short messages at the edge of the screen that go away on their own.",
+    description:
+      "Short messages at the edge of the screen that go away on their own, or wait for an answer.",
     category: "overlays",
     registryName: "toast",
     imports: ["Button", "Toaster", "toast"],
@@ -2378,11 +2382,11 @@ export const componentDocs: ComponentDoc[] = [
       { component: "toast()", rows: toastOptionsProps },
     ],
     keyboard: [
-      { keys: "F6", action: "Moves focus to the newest toast, and back." },
-      { keys: "Tab", action: "Moves between a toast's buttons." },
+      { keys: "F6", action: "Moves focus to the toasts, and back." },
+      { keys: "Tab", action: "Moves to each toast and its buttons, newest first." },
     ],
     accessibility:
-      'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it. It goes away, so don\'t make it the only way to do something.',
+      'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it, and one with an action stays until it is used or closed. A toast is easily missed or closed, so don\'t make it the only way to do something.',
     motion:
       "Toasts fade and slide in from their edge over 150 ms, and can be swiped away toward it. With reduced motion they appear and go at once.",
   },

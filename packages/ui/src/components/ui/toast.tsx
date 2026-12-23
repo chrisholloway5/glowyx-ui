@@ -100,8 +100,12 @@ function dismiss(id?: string): void {
 
 export interface ToastOptions {
   description?: ReactNode | undefined;
+  /** A button that runs `onClick` once, then closes the toast. The toast waits for it: see `timeout`. */
   action?: { label: ReactNode; onClick: () => void } | undefined;
-  /** Milliseconds before it goes away. 0 keeps it until it is closed. Default: the Toaster's. */
+  /**
+   * Milliseconds before it goes away. 0 keeps it until it is closed. Default: 0 with an `action`,
+   * so that everyone has the time to reach it, and otherwise the Toaster's.
+   */
   timeout?: number | undefined;
   /** `"high"` is read at once. Default `"low"`, and `"high"` for `toast.error`. */
   priority?: "low" | "high" | undefined;
@@ -145,10 +149,11 @@ function show(
     // Base UI merges a call with the id of a toast on screen into that toast. Each option starts
     // at its default, so the call replaces the toast and keeps nothing it leaves out.
     description: undefined,
-    timeout: undefined,
     onClose: undefined,
     actionProps: undefined,
     ...options,
+    // Undefined leaves it to the Toaster.
+    timeout: options.timeout ?? (action ? 0 : undefined),
     // The status's own priority holds unless the call names one.
     priority: options.priority ?? priority,
     id,
@@ -267,9 +272,15 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
 export interface ToasterProps {
   /** Where the toasts stack. Default `"bottom-right"`. */
   position?: ToastPosition | undefined;
-  /** The most toasts on screen at once. Default 3. */
+  /**
+   * The most toasts on screen at once. The newest show; an older one comes back if a newer one
+   * closes before its time is up. Default 3.
+   */
   limit?: number | undefined;
-  /** Milliseconds before a toast goes away. 0 keeps toasts until they are closed. Default 5000. */
+  /**
+   * Milliseconds before a toast goes away. 0 keeps toasts until they are closed. Default 5000.
+   * A toast with an `action` stays until it is used or closed, unless its own `timeout` says otherwise.
+   */
   timeout?: number | undefined;
   /** The landmark's accessible name. Default `"Notifications"`. */
   label?: string | undefined;
