@@ -15,6 +15,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  ScrollArea,
+  Separator,
+  Skeleton,
   Table,
   TableBody,
   TableCaption,
@@ -130,12 +133,44 @@ function LongText() {
   );
 }
 
+const badges = ["default", "secondary", "outline", "info", "success", "warning", "error"] as const;
+const alerts = ["info", "success", "warning", "error"] as const;
+
+/** What is drawn with a fill alone, or with one colour for each variant. */
+function Fills() {
+  return (
+    <div data-testid="fills" style={{ display: "grid", gap: 8 }}>
+      <Separator />
+      <div style={{ display: "flex", height: 24 }}>
+        <Separator orientation="vertical" />
+      </div>
+      <Skeleton style={{ height: 24, width: 120 }} />
+      <ScrollArea style={{ height: 80, width: 120 }}>
+        <div style={{ height: 300, width: 300 }}>Releases</div>
+      </ScrollArea>
+      <div>
+        {badges.map((variant) => (
+          <Badge key={variant} variant={variant}>
+            {variant}
+          </Badge>
+        ))}
+      </div>
+      {alerts.map((variant) => (
+        <Alert key={variant} variant={variant}>
+          {variant}
+        </Alert>
+      ))}
+    </div>
+  );
+}
+
 function App() {
   return (
     <main style={{ display: "grid", gap: 16, width: 288 }}>
       <Avatars />
       <Orders />
       <LongText />
+      <Fills />
     </main>
   );
 }

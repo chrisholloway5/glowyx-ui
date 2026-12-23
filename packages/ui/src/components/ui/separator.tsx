@@ -17,6 +17,8 @@ export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(function Sep
       data-slot="separator"
       className={mergeClassName(
         [
+          // The fill is the line, so it prints without backgrounds and shows in forced colours.
+          "[print-color-adjust:exact] forced-colors:bg-[CanvasText]",
           "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
         ],
         className,

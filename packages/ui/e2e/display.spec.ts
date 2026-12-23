@@ -95,6 +95,18 @@ test("long text and a row of buttons stay inside a card and an alert", async ({ 
   expect(past).toEqual([]);
 });
 
+test("separators print when the browser leaves out backgrounds", async ({ page }) => {
+  await open(page);
+  const lines = await page
+    .getByTestId("fills")
+    .locator("[data-slot=separator]")
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
+  expect(lines).toEqual(["exact", "exact"]);
+  // Safari and older versions of Chrome read only the prefixed name.
+  const styles = await page.locator("style").allTextContents();
+  expect(styles.join("")).toContain("-webkit-print-color-adjust:exact");
+});
+
 /** What a system colour is on this page. */
 function systemColor(page: Page, name: string) {
   return page.evaluate((color) => {
@@ -133,6 +145,37 @@ for (const colorScheme of ["light", "dark"] as const) {
       const [plain, selected] = rows;
       expect(selected?.fill).toBe(await systemColor(page, "Canvas"));
       expect(selected?.looks).toEqual(plain?.looks);
+    });
+
+    test("lines, scrollbars and skeletons show, and so do Badge's and Alert's variants", async ({
+      page,
+    }) => {
+      await open(page);
+      const fills = page.getByTestId("fills");
+      /** One style of every element in a slot. */
+      const all = (slot: string, name: "backgroundColor" | "borderTopColor" | "color") =>
+        fills
+          .locator(slot)
+          .evaluateAll((els, key) => els.map((el) => getComputedStyle(el)[key]), name);
+      const text = await systemColor(page, "CanvasText");
+      const button = await systemColor(page, "ButtonText");
+      expect(await all("[data-slot=separator]", "backgroundColor")).toEqual([text, text]);
+      await expect(fills.locator("[data-slot=scroll-area-thumb]")).toHaveCount(2);
+      expect(await all("[data-slot=scroll-area-thumb]", "backgroundColor")).toEqual([
+        button,
+        button,
+      ]);
+      await expect(fills.locator("[data-slot=skeleton]")).toHaveCSS("border-top-width", "1px");
+      expect(await all("[data-slot=skeleton]", "borderTopColor")).toEqual([text]);
+      // Their colours are gone, so the words and the icons tell the variants apart.
+      expect(await all("[data-slot=badge]", "borderTopColor")).toEqual(Array(7).fill(text));
+      expect(await all("[data-slot=badge]", "color")).toEqual(Array(7).fill(text));
+      expect(await all("[data-slot=alert]", "borderTopColor")).toEqual(Array(4).fill(text));
+      expect(await all("[data-slot=alert-icon] svg", "color")).toEqual(Array(4).fill(text));
+      const icons = await fills
+        .locator("[data-slot=alert-icon] svg")
+        .evaluateAll((els) => els.map((el) => el.innerHTML));
+      expect(new Set(icons).size).toBe(4);
     });
   });
 }

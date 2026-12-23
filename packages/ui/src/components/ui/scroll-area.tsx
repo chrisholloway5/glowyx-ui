@@ -15,7 +15,7 @@ export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
 const scrollbarClasses =
   "flex touch-none select-none p-0.5 data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5";
 const thumbClasses =
-  "rounded-full bg-input data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full";
+  "rounded-full bg-input forced-colors:bg-[ButtonText] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full";
 
 /**
  * A scrolling region with a slim scrollbar drawn in the theme. The caller sets its size, as in
