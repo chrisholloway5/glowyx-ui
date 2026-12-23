@@ -43,7 +43,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
 ) {
   return (
     <BaseDialog.Portal container={container}>
-      <BaseDialog.Backdrop data-slot="dialog-overlay" className={dialogClasses.backdrop} />
+      <BaseDialog.Backdrop data-slot="dialog-backdrop" className={dialogClasses.backdrop} />
       <BaseDialog.Viewport data-slot="dialog-viewport" className={dialogClasses.viewport}>
         <BaseDialog.Popup
           ref={ref}

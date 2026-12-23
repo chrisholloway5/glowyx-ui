@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { AlertDialog, AlertDialogContent, AlertDialogTitle } from "./alert-dialog.js";
 import {
   Dialog,
   DialogClose,
@@ -13,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./dialog.js";
+import { Drawer, DrawerContent, DrawerTitle } from "./drawer.js";
 
 interface DemoProps {
   defaultOpen?: boolean;
@@ -133,6 +135,40 @@ describe("Dialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
     await waitFor(() => expect(dialog).toHaveAttribute("data-closed"));
+  });
+
+  // The backdrop has no prop, so its slot is the only way to style it: one selector,
+  // [data-slot$="-backdrop"], has to reach all three.
+  it("names its backdrop as Alert Dialog and Drawer name theirs", async () => {
+    render(
+      <>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Dialog</DialogTitle>
+          </DialogContent>
+        </Dialog>
+        <AlertDialog defaultOpen>
+          <AlertDialogContent>
+            <AlertDialogTitle>Alert dialog</AlertDialogTitle>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Drawer defaultOpen>
+          <DrawerContent>
+            <DrawerTitle>Drawer</DrawerTitle>
+          </DrawerContent>
+        </Drawer>
+      </>,
+    );
+    await screen.findByText("Drawer");
+    const backdrops = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-slot$="-backdrop"]'),
+      (el) => el.dataset.slot,
+    );
+    expect(backdrops.sort()).toEqual([
+      "alert-dialog-backdrop",
+      "dialog-backdrop",
+      "drawer-backdrop",
+    ]);
   });
 
   it("renders nothing on the server while closed", () => {
