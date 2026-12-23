@@ -162,3 +162,21 @@ test.describe("forced colours", () => {
     expect(edge).toEqual({ width: "1px", style: "solid", shows: true });
   });
 });
+
+for (const how of ["mouse", "keyboard"]) {
+  test(`focusableWhenDisabled shows a disabled button's tooltip to the ${how}`, async ({
+    page,
+  }) => {
+    await open(page);
+    const button = page.getByRole("button", { name: "Publish" });
+    await expect(button).toBeDisabled();
+    if (how === "mouse") {
+      await button.hover({ force: true });
+    } else {
+      await page.getByRole("button", { name: "Long tooltip" }).focus();
+      await page.keyboard.press("Tab");
+      await expect(button).toBeFocused();
+    }
+    await expect(tooltipOf(page).filter({ hasText: "Add a title first" })).toBeVisible();
+  });
+}

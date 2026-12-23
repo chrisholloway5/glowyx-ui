@@ -110,6 +110,14 @@ function App() {
             <TooltipContent>{longWord}</TooltipContent>
           </Tooltip>
         </p>
+        <p>
+          <Tooltip>
+            <TooltipTrigger delay={0} render={<Button disabled focusableWhenDisabled />}>
+              Publish
+            </TooltipTrigger>
+            <TooltipContent>Add a title first</TooltipContent>
+          </Tooltip>
+        </p>
       </main>
     </>
   );

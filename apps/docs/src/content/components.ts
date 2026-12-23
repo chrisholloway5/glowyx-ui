@@ -2583,7 +2583,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Escape", action: "Closes it and returns focus to the trigger." },
     ],
     accessibility:
-      "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger.",
+      "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger. PopoverDescription is a paragraph: to put a list or several paragraphs in it, pass render={<div />}.",
     motion: "The popover fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
@@ -2596,7 +2596,7 @@ export const componentDocs: ComponentDoc[] = [
     usageImports: [{ from: "lucide-react", names: ["Plus"] }],
     usage:
       'export function AddItem() {\n  return (\n    <Tooltip>\n      <TooltipTrigger render={<Button size="icon" variant="outline" aria-label="Add item" />}>\n        <Plus aria-hidden="true" />\n      </TooltipTrigger>\n      <TooltipContent>Add item</TooltipContent>\n    </Tooltip>\n  );\n}',
-    examples: ["tooltip-basic", "tooltip-toolbar"],
+    examples: ["tooltip-basic", "tooltip-disabled", "tooltip-toolbar"],
     props: [
       { component: "TooltipProvider", rows: tooltipProviderProps },
       {
@@ -2616,7 +2616,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Escape", action: "Hides it." },
     ],
     accessibility:
-      "A tooltip is a visual label only: screen readers don't read it, and touch screens never show it. Give the trigger an aria-label with the same words, and never put the only copy of something in a tooltip.",
+      "A tooltip is a visual label only: screen readers don't read it, and touch screens never show it. Give the trigger an aria-label with the same words, and never put the only copy of something in a tooltip. A disabled Button shows no tooltip. With focusableWhenDisabled it stays in the tab order, and its tooltip shows on hover and on keyboard focus. Put the reason in visible text as well, and point the button's aria-describedby at it.",
     motion: "The tooltip fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {

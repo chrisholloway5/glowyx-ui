@@ -85,6 +85,7 @@ import ToggleGroupBasic from "./toggle-group-basic";
 import ToggleGroupMultiple from "./toggle-group-multiple";
 import ToggleOutline from "./toggle-outline";
 import TooltipBasic from "./tooltip-basic";
+import TooltipDisabled from "./tooltip-disabled";
 import TooltipToolbar from "./tooltip-toolbar";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
@@ -175,5 +176,6 @@ export const examples: Record<string, ComponentType> = {
   "toggle-group-multiple": ToggleGroupMultiple,
   "toggle-outline": ToggleOutline,
   "tooltip-basic": TooltipBasic,
+  "tooltip-disabled": TooltipDisabled,
   "tooltip-toolbar": TooltipToolbar,
 };
