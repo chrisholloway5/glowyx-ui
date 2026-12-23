@@ -199,6 +199,7 @@ const api = [
   "DialogPartProps",
   "DialogTitle",
   "DialogTrigger",
+  "DialogProps",
   "FieldDescriptionProps",
   "FieldItemProps",
   "FieldLabelProps",

@@ -345,6 +345,67 @@ describe("Toaster", () => {
     },
   );
 
+  it.each(["Dialog", "Drawer"] as const)(
+    "a non-modal %s returns focus to its trigger after a toast press",
+    async (kind) => {
+      const popup =
+        kind === "Dialog" ? (
+          <Dialog modal={false}>
+            <DialogTrigger>Open</DialogTrigger>
+            <DialogContent>
+              <DialogTitle>Popup</DialogTitle>
+              <button type="button">Inside</button>
+            </DialogContent>
+          </Dialog>
+        ) : (
+          <Drawer modal={false}>
+            <DrawerTrigger>Open</DrawerTrigger>
+            <DrawerContent>
+              <DrawerTitle>Popup</DrawerTitle>
+              <button type="button">Inside</button>
+            </DrawerContent>
+          </Drawer>
+        );
+      render(
+        <>
+          <Toaster />
+          {popup}
+        </>,
+      );
+      const trigger = screen.getByRole("button", { name: "Open" });
+      await userEvent.click(trigger);
+      await screen.findByRole("dialog", { name: "Popup" });
+      act(() => {
+        toast("Copied", { action: { label: "Undo", onClick() {} } });
+      });
+      await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+      await userEvent.click(screen.getByRole("button", { name: "Inside" }));
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(trigger).toHaveFocus());
+    },
+  );
+
+  it("pressing a toast's action or close keeps focus where it was", async () => {
+    render(
+      <>
+        <Toaster />
+        <button
+          type="button"
+          onClick={() => toast("Copied", { timeout: 0, action: { label: "Undo", onClick() {} } })}
+        >
+          Notify
+        </button>
+      </>,
+    );
+    const notify = screen.getByRole("button", { name: "Notify" });
+    await userEvent.click(notify);
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(notify).toHaveFocus();
+    await userEvent.click(notify);
+    await userEvent.click(await screen.findByLabelText("Close"));
+    expect(notify).toHaveFocus();
+  });
+
   it("merges className onto the viewport", () => {
     render(<Toaster className="extra" />);
     const viewport = screen.getByRole("region", { name: "Notifications" });

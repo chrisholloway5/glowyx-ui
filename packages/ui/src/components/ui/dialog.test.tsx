@@ -178,35 +178,6 @@ describe("keepOpenOnToastPress", () => {
     expect(escapeKey.cancel).not.toHaveBeenCalled();
   });
 
-  it("cancels a focus-out whose focus moved into the toast viewport", () => {
-    const viewport = document.createElement("div");
-    viewport.dataset.slot = "toast-viewport";
-    const button = viewport.appendChild(document.createElement("button"));
-    const onOpenChange = vi.fn();
-    const details = {
-      reason: "focus-out",
-      event: { relatedTarget: button } as unknown as Event,
-      cancel: vi.fn(),
-    };
-    keepOpenOnToastPress(onOpenChange)(false, details);
-    expect(details.cancel).toHaveBeenCalledTimes(1);
-    expect(onOpenChange).not.toHaveBeenCalled();
-  });
-
-  it("passes a focus-out through when focus moved anywhere else, or nowhere", () => {
-    const onOpenChange = vi.fn();
-    for (const relatedTarget of [document.createElement("button"), null]) {
-      const details = {
-        reason: "focus-out",
-        event: { relatedTarget } as unknown as Event,
-        cancel: vi.fn(),
-      };
-      keepOpenOnToastPress(onOpenChange)(false, details);
-      expect(details.cancel).not.toHaveBeenCalled();
-    }
-    expect(onOpenChange).toHaveBeenCalledTimes(2);
-  });
-
   it("works without an onOpenChange", () => {
     expect(() => keepOpenOnToastPress()(true, press(document.body))).not.toThrow();
   });

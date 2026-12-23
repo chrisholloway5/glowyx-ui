@@ -194,6 +194,14 @@ export const toast: Toast = Object.assign(
   },
 );
 
+/**
+ * A pointer press on a toast's button must not move focus. Focus leaving an open non-modal Dialog or
+ * Drawer would close it, and a closing toast would drop focus to the page. Keyboard focus is unchanged.
+ */
+function keepFocus(event: { preventDefault(): void }) {
+  event.preventDefault();
+}
+
 function ToastIcon({ type }: { type?: string }) {
   if (type === "loading") {
     return (
@@ -229,12 +237,17 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       <BaseToast.Content data-slot="toast-content" className={toastClasses.content}>
         <BaseToast.Title data-slot="toast-title" className={toastClasses.title} />
         <BaseToast.Description data-slot="toast-description" className={toastClasses.description} />
-        <BaseToast.Action data-slot="toast-action" className={toastClasses.action} />
+        <BaseToast.Action
+          data-slot="toast-action"
+          className={toastClasses.action}
+          onMouseDown={keepFocus}
+        />
       </BaseToast.Content>
       <BaseToast.Close
         data-slot="toast-close"
         aria-label={closeLabel}
         className={toastClasses.close}
+        onMouseDown={keepFocus}
       >
         <XIcon aria-hidden="true" />
       </BaseToast.Close>

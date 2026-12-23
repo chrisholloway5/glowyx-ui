@@ -84,6 +84,7 @@ export {
   DialogFooter,
   DialogHeader,
   type DialogPartProps,
+  type DialogProps,
   DialogTitle,
   DialogTrigger,
 } from "./components/ui/dialog.js";
