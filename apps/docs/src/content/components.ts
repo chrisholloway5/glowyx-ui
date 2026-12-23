@@ -1789,7 +1789,7 @@ export const componentDocs: ComponentDoc[] = [
     imports: ["Card", "CardContent", "CardDescription", "CardHeader", "CardTitle"],
     usage:
       "export function PlanCard() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle render={<h2 />}>Pro plan</CardTitle>\n        <CardDescription>For teams that ship every week.</CardDescription>\n      </CardHeader>\n      <CardContent>Unlimited projects and priority support.</CardContent>\n    </Card>\n  );\n}",
-    examples: ["card-basic"],
+    examples: ["card-basic", "card-team"],
     props: [
       {
         component: "Card",

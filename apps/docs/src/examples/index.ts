@@ -14,6 +14,7 @@ import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
 import CardBasic from "./card-basic";
+import CardTeam from "./card-team";
 import CheckboxBasic from "./checkbox-basic";
 import CheckboxDescription from "./checkbox-description";
 import CheckboxGroupExample from "./checkbox-group";
@@ -84,6 +85,7 @@ export const examples: Record<string, ComponentType> = {
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,
   "card-basic": CardBasic,
+  "card-team": CardTeam,
   "checkbox-basic": CheckboxBasic,
   "checkbox-description": CheckboxDescription,
   "checkbox-group": CheckboxGroupExample,
