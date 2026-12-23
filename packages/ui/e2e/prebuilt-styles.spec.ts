@@ -1589,6 +1589,49 @@ for (const [condition, host] of [
       }
     });
 
+    test("horizontal labels sit beside the bars from 28rem of the chart's own width, and above them when it is narrower", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("bar-chart-horizontal");
+      for (const width of [447, 448]) {
+        await root.evaluate((el, width) => {
+          el.style.width = `${width}px`;
+        }, width);
+        const rows = await root.locator("[data-slot=bar-chart-row]").evaluateAll((els) =>
+          els.map((row) => {
+            const [label, bar, value] = ["row-label", "bar", "value"].map(
+              (part) => row.querySelector(`[data-slot=bar-chart-${part}]`) as HTMLElement,
+            ) as [HTMLElement, HTMLElement, HTMLElement];
+            const digits = document.createRange();
+            digits.selectNodeContents(value);
+            return {
+              name: value.textContent as string,
+              label: label.getBoundingClientRect().toJSON() as DOMRect,
+              bar: bar.getBoundingClientRect().toJSON() as DOMRect,
+              // How far the digits end from the row's end.
+              gap: row.getBoundingClientRect().right - digits.getBoundingClientRect().right,
+              numerals: getComputedStyle(value).fontVariantNumeric,
+            };
+          }),
+        );
+        expect(rows).toHaveLength(5);
+        for (const { name, label, bar, gap, numerals } of rows) {
+          if (width < 448) {
+            expect(label.bottom, name).toBeLessThanOrEqual(bar.top + 0.5);
+            expect(Math.abs(label.left - bar.left), name).toBeLessThan(0.5);
+          } else {
+            expect(label.right, name).toBeLessThan(bar.left);
+            expect(label.width, name).toBeGreaterThanOrEqual(96);
+            expect(label.width, name).toBeLessThanOrEqual(192.5);
+          }
+          expect(Math.abs(gap), name).toBeLessThan(0.5);
+          expect(numerals, name).toBe("tabular-nums");
+        }
+      }
+    });
+
     test("horizontal bars end or start at zero, however small the loss", async ({ page }) => {
       // On a phone the smallest losses are under a pixel long, but for their borders.
       await page.setViewportSize({ width: 320, height: 640 });
