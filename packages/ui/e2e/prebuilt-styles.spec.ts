@@ -596,5 +596,29 @@ for (const [condition, host] of [
         320,
       );
     });
+
+    test("a drawer fits a 320px phone screen and scrolls its content", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("drawer-trigger").click();
+      const popup = page.locator("[data-slot=drawer-content]");
+      await expect(popup).toBeVisible();
+      await expect(async () => {
+        const box = await popup.boundingBox();
+        expect(box?.x).toBeGreaterThan(0);
+        expect(box ? box.x + box.width : 0).toBe(320);
+      }).toPass();
+      const box = await popup.boundingBox();
+      expect(box?.width).toBeLessThanOrEqual(272);
+      const inner = await page.locator("[data-slot=drawer-inner]").evaluate((el) => {
+        const before = { clientHeight: el.clientHeight, scrollHeight: el.scrollHeight };
+        el.scrollTop = 200;
+        return { ...before, scrollTop: el.scrollTop };
+      });
+      expect(inner.scrollHeight).toBeGreaterThan(inner.clientHeight);
+      expect(inner.scrollTop).toBe(200);
+    });
   });
 }

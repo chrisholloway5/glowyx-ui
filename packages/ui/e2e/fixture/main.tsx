@@ -29,6 +29,11 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
   Field,
   FieldLabel,
   Fieldset,
@@ -302,6 +307,18 @@ function App() {
           <AlertDescription>We emailed you a receipt.</AlertDescription>
         </Alert>
       </div>
+      <Drawer>
+        <DrawerTrigger data-testid="drawer-trigger">Open drawer</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Terms</DrawerTitle>
+          <DrawerDescription>Scroll to read them all.</DrawerDescription>
+          {/* 40 paragraphs, taller than a phone screen, so the drawer has to scroll its own content. */}
+          {Array.from({ length: 40 }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a fixed, static list
+            <p key={i}>Paragraph {i + 1} of the terms.</p>
+          ))}
+        </DrawerContent>
+      </Drawer>
       <Dialog defaultOpen>
         <DialogContent data-testid="dialog">
           <DialogHeader>
