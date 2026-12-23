@@ -1,5 +1,5 @@
 // Toggle, Toggle Group and Kbd in the states and places that toggles.spec.ts measures.
-import { Kbd, Toggle, ToggleGroup } from "glowyx-ui";
+import { Input, Kbd, Toggle, ToggleGroup } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const icon = (
@@ -52,6 +52,14 @@ function App() {
             </Toggle>
           ))}
         </ToggleGroup>
+      </div>
+      <div style={{ display: "flex", gap: 8, width: 640 }}>
+        <ToggleGroup aria-label="Beside an input">
+          <Toggle value="day">Day</Toggle>
+          <Toggle value="week">Week</Toggle>
+          <Toggle value="month">Month</Toggle>
+        </ToggleGroup>
+        <Input aria-label="Search" />
       </div>
       <div style={{ height: 100 }}>
         <ToggleGroup aria-label="Down" orientation="vertical" style={{ height: "100%" }}>

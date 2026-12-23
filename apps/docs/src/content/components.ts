@@ -2054,7 +2054,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "layout",
         title: "Size and layout",
-        text: "Toggles that don't fit side by side go on to the next line. A vertical group stays one column.",
+        text: "Toggles that don't fit side by side go on to the next line. In a flex row the group doesn't shrink to make room for what is beside it: give a row that has to fit a phone flex-wrap. A vertical group stays one column.",
       },
       {
         id: "toggle",

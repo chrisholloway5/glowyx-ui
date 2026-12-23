@@ -162,6 +162,15 @@ test.describe("in normal colours", () => {
     expect(toggles[0]?.corner).not.toBe("0px");
   });
 
+  test("a group beside a wide field keeps its toggles on one line", async ({ page }) => {
+    await open(page);
+    const toggles = group(page, "Beside an input").getByRole("button");
+    const tops = await toggles.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().y));
+    expect(new Set(tops).size).toBe(1);
+    const field = await box(page.getByRole("textbox", { name: "Search" }));
+    expect((await box(group(page, "Beside an input"))).right).toBeLessThan(field.x);
+  });
+
   test("a vertical group stays one column in a short box", async ({ page }) => {
     await open(page);
     const tops = await group(page, "Down")
