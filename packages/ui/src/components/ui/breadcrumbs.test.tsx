@@ -86,6 +86,13 @@ describe("Breadcrumbs", () => {
     expect(screen.getByText("Plus de pages")).toHaveClass("sr-only");
   });
 
+  it("takes no children in the ellipsis, where label is the way in", () => {
+    // @ts-expect-error label names it
+    render(<BreadcrumbsEllipsis>Mehr</BreadcrumbsEllipsis>);
+    expect(screen.getByText("More pages")).toBeInTheDocument();
+    expect(screen.queryByText("Mehr")).toBeNull();
+  });
+
   it("lets a long word shrink inside its item", () => {
     render(<Example />);
     expect(screen.getByRole("link", { name: "Home" })).toHaveClass("min-w-0");

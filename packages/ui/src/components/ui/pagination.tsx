@@ -106,7 +106,7 @@ export interface PaginationStepOwnProps {
    */
   disabled?: boolean | undefined;
 }
-export type PaginationPreviousProps = PaginationStepOwnProps & PartProps<"a">;
+export type PaginationPreviousProps = PaginationStepOwnProps & Omit<PartProps<"a">, "children">;
 
 const stepClasses = cn(
   buttonVariants({ variant: "ghost" }),
@@ -146,7 +146,7 @@ export const PaginationPrevious = forwardRef<HTMLElement, PaginationPreviousProp
   },
 );
 
-export type PaginationNextProps = PaginationStepOwnProps & PartProps<"a">;
+export type PaginationNextProps = PaginationStepOwnProps & Omit<PartProps<"a">, "children">;
 
 /**
  * The link to the page after. Below the sm breakpoint only its arrow shows; the name stays. Pass
@@ -185,7 +185,8 @@ export interface PaginationEllipsisOwnProps {
   /** Accessible name of the pages it stands for. Default "More pages". */
   label?: string | undefined;
 }
-export type PaginationEllipsisProps = PaginationEllipsisOwnProps & PartProps<"span">;
+export type PaginationEllipsisProps = PaginationEllipsisOwnProps &
+  Omit<PartProps<"span">, "children">;
 
 export const PaginationEllipsis = forwardRef<HTMLElement, PaginationEllipsisProps>(
   function PaginationEllipsis({ label = "More pages", ...props }, ref) {

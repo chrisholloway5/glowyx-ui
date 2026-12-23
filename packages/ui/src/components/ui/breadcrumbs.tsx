@@ -89,7 +89,8 @@ export interface BreadcrumbsEllipsisOwnProps {
   /** Accessible name of the pages it stands for. Default "More pages". */
   label?: string | undefined;
 }
-export type BreadcrumbsEllipsisProps = BreadcrumbsEllipsisOwnProps & PartProps<"span">;
+export type BreadcrumbsEllipsisProps = BreadcrumbsEllipsisOwnProps &
+  Omit<PartProps<"span">, "children">;
 
 export const BreadcrumbsEllipsis = forwardRef<HTMLElement, BreadcrumbsEllipsisProps>(
   function BreadcrumbsEllipsis({ label = "More pages", ...props }, ref) {

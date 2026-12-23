@@ -176,6 +176,22 @@ describe("Pagination", () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
+  it("takes no children where label is the way in", () => {
+    render(
+      <>
+        {/* @ts-expect-error label names it */}
+        <PaginationPrevious href="#4">Zurück</PaginationPrevious>
+        {/* @ts-expect-error label names it */}
+        <PaginationNext href="#6">Weiter</PaginationNext>
+        {/* @ts-expect-error label names it */}
+        <PaginationEllipsis>Mehr</PaginationEllipsis>
+      </>,
+    );
+    expect(screen.getByRole("link", { name: "Previous" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Next" })).toBeInTheDocument();
+    expect(screen.queryByText("Mehr")).toBeNull();
+  });
+
   it("says what the ellipsis stands for", () => {
     const { container, rerender } = render(<PaginationEllipsis />);
     expect(screen.getByText("More pages")).toHaveClass("sr-only");
