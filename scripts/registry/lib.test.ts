@@ -153,11 +153,11 @@ describe("registry lib", () => {
       'from "@/registry/glowyx/hooks/use-in-view"',
     );
     expect(rewriteImports(src, "components/ui/dialog.tsx")).not.toContain(".js");
-    // The label before it isn't the start of an import, and mustn't hide the one that follows.
-    const label = 'const label = "Where visitors come from";\n';
+    // Packages and other strings stay as they are, and hide no import that comes after them.
+    const before = 'import { cn } from "cn";\nconst part = "./from";\n';
     expect(
-      rewriteImports(`${label}export { Aurora } from "./aurora.js";`, "components/effects/x.tsx"),
-    ).toBe(`${label}export { Aurora } from "@/registry/glowyx/ui/aurora";`);
+      rewriteImports(`${before}export { Aurora } from "./aurora.js";`, "components/effects/x.tsx"),
+    ).toBe(`${before}export { Aurora } from "@/registry/glowyx/ui/aurora";`);
   });
 
   it("collects pinned npm deps and internal registry deps", () => {
@@ -563,7 +563,7 @@ export const title = cn("text-lg");
       'const action = { value: "import", label: "Import orders" };',
       'const range = ["from", "to"];',
       'const columns = [{ title: "Paid from" }, { title: "Paid to" }];',
-      '<p>Orders from "Online store"</p>',
+      '<p>Orders we import from "Online store"</p>',
       'const usage = `\nimport pad from "left-pad";\n`;',
       "const usage = 'await import(\"left-pad\")';",
       'orders.import("left-pad");',
