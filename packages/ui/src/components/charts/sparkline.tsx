@@ -39,11 +39,13 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
   const values = runs.flatMap((run) => run.values);
   const lo = Math.min(...values);
   const hi = Math.max(...values);
+  // Averages of equal values differ in their last digits: that is rounding, not a change to draw.
+  const flat = hi - lo <= Math.max(Math.abs(lo), Math.abs(hi)) * 1e-9;
   const lines = runs.map((run) =>
     run.values.map((value, k) => ({
       x: round(xPercent(run.start + k, data.length, "point")),
       // Equal values have no range to spread over, so they run at mid-height.
-      y: lo === hi ? 50 : round(yPercent(value, lo, hi)),
+      y: flat ? 50 : round(yPercent(value, lo, hi)),
     })),
   );
   const latest = lines.at(-1)?.at(-1);

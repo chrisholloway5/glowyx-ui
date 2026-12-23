@@ -102,6 +102,30 @@ describe("Sparkline", () => {
     expect(part("sparkline-dot").style.top).toBe("50%");
   });
 
+  it("draws a flat line when the values differ only by rounding", () => {
+    // Every order cost $9.99, so each day's average does too, but for the last digits of the sum.
+    const averages = [12, 14, 11, 15, 17, 13].map((orders) => {
+      let sum = 0;
+      for (let i = 0; i < orders; i++) sum += 9.99;
+      return sum / orders;
+    });
+    expect(new Set(averages).size).toBeGreaterThan(1);
+    const heights = () => new Set(pointsOf(part("sparkline-line")).map(([, y]) => y));
+    const { rerender } = render(<Sparkline data={averages} />);
+    expect(heights()).toEqual(new Set([50]));
+    rerender(<Sparkline data={averages.map((average) => -average)} />);
+    expect(heights()).toEqual(new Set([50]));
+    // A real change, however small beside the value, still fills the height: here a cent.
+    for (const data of [
+      [9.99, 10, 9.99],
+      [1_000_000, 1_000_000.01],
+    ]) {
+      rerender(<Sparkline data={data} />);
+      expect(heights(), String(data)).toContain(0);
+      expect(heights(), String(data)).toContain(100);
+    }
+  });
+
   it("puts the dot on the latest value", () => {
     const { rerender } = render(<Sparkline data={[1, 3, null]} />);
     const onLatest = (x: number, y: number) => {
