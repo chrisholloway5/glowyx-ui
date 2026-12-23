@@ -189,6 +189,13 @@ try {
   expectFile(app, "src/index.css", (text) =>
     text.includes("--glow-1") ? undefined : "lacks --glow-1",
   );
+  expectFile(app, "src/ui/chart-parts.tsx", (text) => {
+    if (!startsWithUseClient(text)) return 'must start with "use client"';
+    for (const path of ["@/lib/chart-utils", "@/lib/popup-styles"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return undefined;
+  });
   expectFile(app, "src/lib/chart-utils.ts", (text) =>
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );

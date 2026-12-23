@@ -1,0 +1,473 @@
+"use client";
+
+import { cn } from "cn";
+import type {
+  ChangeEvent,
+  CSSProperties,
+  KeyboardEvent,
+  PointerEvent,
+  ReactNode,
+  RefObject,
+} from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  barFills,
+  fitStride,
+  indexAt,
+  labelledIndices,
+  labelSlot,
+  lineDashes,
+  niceTicks,
+  serverStride,
+  xPercent,
+  yPercent,
+} from "../../lib/chart-utils.js";
+import { popupClasses } from "../../lib/popup-styles.js";
+
+const subscribeNothing = () => () => {};
+
+/** locale ?? ("en-US" until hydration ends, then undefined): the server's and the first client render agree. */
+export function useChartLocale(locale: Intl.LocalesArgument | undefined): Intl.LocalesArgument {
+  const hydrated = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
+  return locale ?? (hydrated ? undefined : "en-US");
+}
+
+export interface ChartSeriesView {
+  key: string;
+  label: string;
+  /** Already resolved: the series' own colour, or its default from the colour list. */
+  color: string;
+}
+
+const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
+
+/** The series' line sample (lineDashes) or fill (barFills), aria-hidden. */
+export function ChartSwatch({
+  swatch,
+  index,
+  color,
+}: {
+  swatch: "line" | "bar";
+  index: number;
+  color: string;
+}) {
+  if (swatch === "line") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 2"
+        className="block h-0.5 w-4 shrink-0 overflow-visible"
+        style={colorOf(color)}
+      >
+        <line
+          x1="0"
+          y1="1"
+          x2="16"
+          y2="1"
+          strokeWidth="2"
+          strokeDasharray={lineDashes[index % 5] || undefined}
+          strokeLinecap={index % 5 === 2 ? "round" : "butt"}
+          className="stroke-(--chart-color) forced-colors:stroke-[CanvasText]"
+        />
+      </svg>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] forced-colors:border forced-colors:border-[CanvasText]",
+        barFills[index % 3],
+      )}
+      style={colorOf(color)}
+    />
+  );
+}
+
+/** A ul of swatches and names, aria-hidden, wrapping long names; slot is its data-slot, e.g. "bar-chart-legend". */
+export function ChartLegend({
+  slot,
+  series,
+  swatch,
+}: {
+  slot: string;
+  series: readonly ChartSeriesView[];
+  swatch: "line" | "bar";
+}) {
+  return (
+    <ul
+      aria-hidden="true"
+      data-slot={slot}
+      className="flex list-none flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground"
+    >
+      {series.map((item, index) => (
+        <li key={item.key} className="flex min-w-0 items-center gap-1.5">
+          <ChartSwatch swatch={swatch} index={index} color={item.color} />
+          <span className="min-w-0 wrap-break-word">{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export interface ChartMarksView {
+  /** The row the cursor or pointer is on, or null. */
+  active: number | null;
+  /** y in percent from the top. */
+  ticks: readonly { value: number; y: number }[];
+  /** Percent from the top. */
+  y(value: number): number;
+  /** xPercent(index, rows.length, mode). */
+  x(index: number): number;
+}
+
+export interface CartesianChartProps {
+  chart: "line-chart" | "bar-chart";
+  mode: "point" | "band";
+  label: string;
+  description?: string;
+  descriptionId: string;
+  rows: readonly string[];
+  series: readonly ChartSeriesView[];
+  values: readonly (readonly (number | null)[])[];
+  formatValue(value: number): string;
+  formatTick(value: number): string;
+  legend: boolean;
+  swatch: "line" | "bar";
+  indexLabel: string;
+  noValueLabel: string;
+  emptyLabel: string;
+  children(view: ChartMarksView): ReactNode;
+}
+
+const IGNORED_KEYS = ["Tab", "Shift", "Control", "Alt", "Meta"];
+
+/** The data cursor's state: which row shows, and the events that move it (design §5.1). */
+function useChartCursor(
+  count: number,
+  mode: "point" | "band",
+  plotRef: RefObject<HTMLDivElement | null>,
+) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [shown, setShown] = useState(false);
+  const [touch, setTouch] = useState(false);
+  const mouseOver = useRef(false);
+  const focused = useRef(false);
+
+  // Rows can shrink under a selected one: the cursor stays on a row that exists.
+  const index = selected === null || count === 0 ? null : Math.min(selected, count - 1);
+  const active = shown ? index : null;
+
+  useEffect(() => {
+    if (!touch || !shown) return;
+    const onPress = (event: globalThis.PointerEvent) => {
+      if (event.target instanceof Node && plotRef.current?.contains(event.target)) return;
+      setShown(false);
+      setTouch(false);
+    };
+    document.addEventListener("pointerdown", onPress);
+    return () => document.removeEventListener("pointerdown", onPress);
+  }, [touch, shown, plotRef]);
+
+  const show = (next: number) => {
+    setSelected(next);
+    setShown(true);
+  };
+  const hide = () => {
+    setSelected(null);
+    setShown(false);
+    setTouch(false);
+  };
+
+  const track = (event: PointerEvent<HTMLElement>) => {
+    const rect = plotRef.current?.getBoundingClientRect();
+    if (!rect || !(rect.width > 0)) return;
+    const isTouch = event.pointerType === "touch";
+    mouseOver.current = !isTouch;
+    setTouch(isTouch);
+    show(indexAt((event.clientX - rect.left) / rect.width, count, mode));
+  };
+
+  return {
+    index,
+    active,
+    shown,
+    plot: {
+      onPointerDown: (event: PointerEvent<HTMLElement>) => {
+        if (event.pointerType === "touch") track(event);
+      },
+      onPointerMove: track,
+      onPointerLeave: (event: PointerEvent<HTMLElement>) => {
+        if (event.pointerType === "touch") return;
+        mouseOver.current = false;
+        if (!focused.current) hide();
+      },
+    },
+    input: {
+      onFocus: () => {
+        focused.current = true;
+        if (!shown) show(count - 1);
+      },
+      onBlur: () => {
+        focused.current = false;
+        if (!mouseOver.current) hide();
+      },
+      onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
+      },
+      onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === "Escape") {
+          if (!shown) return;
+          event.preventDefault();
+          event.stopPropagation();
+          setShown(false);
+          return;
+        }
+        if (event.key === "PageUp" || event.key === "PageDown") {
+          event.preventDefault();
+          const step = Math.max(1, Math.round(count / 10));
+          const from = index ?? count - 1;
+          const next = event.key === "PageUp" ? from + step : from - step;
+          show(Math.min(count - 1, Math.max(0, next)));
+          return;
+        }
+        if (!IGNORED_KEYS.includes(event.key)) setShown(true);
+      },
+    },
+  };
+}
+
+/** Everything inside a Line or vertical Bar root: legend, plot, x axis, description and table. */
+export function CartesianChart({
+  chart,
+  mode,
+  label,
+  description,
+  descriptionId,
+  rows,
+  series,
+  values,
+  formatValue,
+  formatTick,
+  legend,
+  swatch,
+  indexLabel,
+  noValueLabel,
+  emptyLabel,
+  children,
+}: CartesianChartProps) {
+  const count = rows.length;
+  const plotRef = useRef<HTMLDivElement>(null);
+  const axisRef = useRef<HTMLDivElement>(null);
+  const cursor = useChartCursor(count, mode, plotRef);
+  const [stride, setStride] = useState<number | null>(null);
+
+  const valueAt = (seriesIndex: number, row: number) => values[seriesIndex]?.[row] ?? null;
+  const finite = values.flatMap((line) =>
+    line.slice(0, count).filter((value): value is number => value !== null),
+  );
+  const empty = finite.length === 0;
+
+  useEffect(() => {
+    const axis = axisRef.current;
+    if (empty || !axis || typeof ResizeObserver === "undefined") return;
+    // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
+    const observer = new ResizeObserver(() => {
+      const widths = Array.from(axis.children, (item) => item.scrollWidth);
+      const next = fitStride(widths, axis.clientWidth, mode);
+      if (next !== null) setStride(next);
+    });
+    observer.observe(axis);
+    return () => observer.disconnect();
+  }, [empty, mode]);
+
+  if (empty) {
+    return (
+      <div
+        data-slot={`${chart}-plot`}
+        className="relative flex min-h-0 flex-1 items-center justify-center text-muted-foreground text-sm"
+      >
+        {emptyLabel}
+      </div>
+    );
+  }
+
+  const ticks = niceTicks(Math.min(...finite), Math.max(...finite));
+  const lo = ticks[0] as number;
+  const hi = ticks[ticks.length - 1] as number;
+  const y = (value: number) => yPercent(value, lo, hi);
+  const x = (row: number) => xPercent(row, count, mode);
+  const gutter = `calc(${Math.max(...ticks.map((tick) => formatTick(tick).length)) + 1}ch + 0.5rem)`;
+  const view: ChartMarksView = {
+    active: cursor.active,
+    ticks: ticks.map((value) => ({ value, y: y(value) })),
+    y,
+    x,
+  };
+
+  const currentStride = stride ?? serverStride(count);
+  const labelled = new Set(labelledIndices(count, currentStride));
+  const current = cursor.index ?? count - 1;
+  const textAt = (row: number) =>
+    series
+      .map((item, s) => {
+        const value = valueAt(s, row);
+        return `${item.label} ${value === null ? noValueLabel : formatValue(value)}`;
+      })
+      .join(", ");
+
+  const tipX = cursor.active === null ? 0 : x(cursor.active);
+
+  return (
+    <>
+      {legend ? <ChartLegend slot={`${chart}-legend`} series={series} swatch={swatch} /> : null}
+      <div
+        ref={plotRef}
+        data-slot={`${chart}-plot`}
+        className="@container/plot relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y rounded-md has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring"
+        style={{ "--chart-gutter": gutter } as CSSProperties}
+        {...cursor.plot}
+      >
+        <div
+          aria-hidden="true"
+          data-slot={`${chart}-y-axis`}
+          className="absolute inset-y-0 right-full w-(--chart-gutter)"
+        >
+          {view.ticks.map((tick) => (
+            <span
+              key={tick.value}
+              data-slot={`${chart}-tick`}
+              className="absolute inset-x-0 pr-2 text-right text-muted-foreground tabular-nums whitespace-nowrap"
+              style={{ top: `${tick.y}%`, translate: "0 -50%" }}
+            >
+              {formatTick(tick.value)}
+            </span>
+          ))}
+        </div>
+        {children(view)}
+        <input
+          type="range"
+          dir="ltr"
+          data-slot={`${chart}-cursor`}
+          className="sr-only"
+          aria-label={label}
+          aria-describedby={description ? descriptionId : undefined}
+          aria-valuetext={`${rows[current]}: ${textAt(current)}`}
+          min={0}
+          max={count - 1}
+          step={1}
+          value={current}
+          {...cursor.input}
+        />
+        {cursor.active === null ? null : (
+          <div
+            aria-hidden="true"
+            data-slot={`${chart}-tooltip`}
+            data-side={tipX < 50 ? "right" : "left"}
+            className={cn(
+              "pointer-events-none absolute top-0 left-(--chart-px) z-10 w-max max-w-[min(16rem,100%)] -translate-x-(--chart-x) rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
+              popupClasses.shadow,
+              "@md/plot:translate-x-0 @md/plot:data-[side=right]:left-[calc(var(--chart-px)+0.75rem)] @md/plot:data-[side=right]:max-w-[min(16rem,calc(100%-var(--chart-px)-1.5rem))]",
+              "@md/plot:data-[side=left]:right-[calc(100%-var(--chart-px)+0.75rem)] @md/plot:data-[side=left]:left-auto @md/plot:data-[side=left]:max-w-[min(16rem,calc(var(--chart-px)-1.5rem))]",
+            )}
+            style={
+              {
+                "--chart-px": `${tipX}%`,
+                "--chart-x": `${tipX}%`,
+              } as CSSProperties
+            }
+          >
+            <div className="font-medium">{rows[cursor.active]}</div>
+            <div className="flex flex-col gap-1">
+              {series.map((item, s) => {
+                const value = valueAt(s, cursor.active as number);
+                return (
+                  <div key={item.key} className="flex items-center justify-between gap-4">
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <ChartSwatch swatch={swatch} index={s} color={item.color} />
+                      <span className="min-w-0 wrap-break-word">{item.label}</span>
+                    </span>
+                    <span className="text-end tabular-nums">
+                      {value === null ? noValueLabel : formatValue(value)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+      <div
+        ref={axisRef}
+        aria-hidden="true"
+        data-slot={`${chart}-x-axis`}
+        data-measured={stride === null ? undefined : ""}
+        className="relative ml-(--chart-gutter) h-4 shrink-0"
+        style={
+          {
+            "--chart-gutter": gutter,
+            "--chart-label-slot": labelSlot(count, currentStride, mode),
+          } as CSSProperties
+        }
+      >
+        {rows.map((row, i) => {
+          const at = x(i);
+          return (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
+              key={i}
+              data-slot={`${chart}-x-label`}
+              data-hidden={labelled.has(i) ? undefined : ""}
+              className={cn(
+                "absolute top-0 max-w-[calc(100%*var(--chart-label-slot)-8px)] -translate-x-(--chart-x) truncate whitespace-nowrap text-muted-foreground",
+                !labelled.has(i) && "invisible",
+              )}
+              style={
+                {
+                  left: `${at}%`,
+                  "--chart-x": mode === "band" ? "50%" : `${at}%`,
+                } as CSSProperties
+              }
+            >
+              {row}
+            </span>
+          );
+        })}
+      </div>
+      {description ? (
+        <p data-slot={`${chart}-description`} id={descriptionId} className="sr-only">
+          {description}
+        </p>
+      ) : null}
+      <table data-slot={`${chart}-table`} className="sr-only">
+        <caption>{label}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{indexLabel}</th>
+            {series.map((item) => (
+              <th key={item.key} scope="col">
+                {item.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
+            <tr key={i}>
+              <th scope="row">{row}</th>
+              {series.map((item, s) => {
+                const value = valueAt(s, i);
+                return <td key={item.key}>{value === null ? noValueLabel : formatValue(value)}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}

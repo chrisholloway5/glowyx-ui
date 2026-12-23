@@ -511,6 +511,18 @@
       ]
     },
     {
+      "name": "chart-parts",
+      "type": "registry:component",
+      "title": "Chart parts",
+      "description": "The data cursor, legend, axes, tooltip and hidden table that Line Chart and Bar Chart share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-reduced-motion",
       "type": "registry:hook",
       "title": "useReducedMotion",

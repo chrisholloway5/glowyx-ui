@@ -30,6 +30,7 @@ import {
 } from "@/ui/breadcrumbs";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import { useChartLocale } from "@/ui/chart-parts";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/collapsible";
 import {
@@ -128,6 +129,10 @@ import "./index.css";
 const Note = forwardRef<HTMLElement, PartProps<"p">>(function Note(props, ref) {
   return usePart("p", "note", "text-muted-foreground text-sm", props, ref);
 });
+
+function ChartLocale() {
+  return <Note>{String(useChartLocale(undefined))}</Note>;
+}
 
 function App() {
   const reduced = useReducedMotion();
@@ -372,6 +377,7 @@ function App() {
           </ScrollArea>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
+          <ChartLocale />
         </CardContent>
       </Card>
     </main>

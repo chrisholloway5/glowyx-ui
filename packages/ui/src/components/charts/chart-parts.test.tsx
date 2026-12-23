@@ -1,0 +1,402 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Dialog, DialogContent, DialogTitle } from "../ui/dialog.js";
+import { CartesianChart, type CartesianChartProps, useChartLocale } from "./chart-parts.js";
+
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const rows30 = Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`);
+
+function Harness(props: Partial<CartesianChartProps>) {
+  return (
+    <figure aria-label="Revenue">
+      <CartesianChart
+        chart="line-chart"
+        mode="point"
+        label="Revenue"
+        descriptionId="d"
+        rows={days}
+        series={[
+          { key: "now", label: "This week", color: "red" },
+          { key: "before", label: "Last week", color: "blue" },
+        ]}
+        values={[
+          [1840, 1610, null, 2010, 1720],
+          [1610, 1500, 1700, 1900, 1650],
+        ]}
+        formatValue={(v) => `$${v}`}
+        formatTick={(v) => `$${v}`}
+        legend
+        swatch="line"
+        indexLabel="Day"
+        noValueLabel="No data"
+        emptyLabel="No data"
+        {...props}
+      >
+        {() => null}
+      </CartesianChart>
+    </figure>
+  );
+}
+
+const thirty = {
+  rows: rows30,
+  series: [{ key: "a", label: "A", color: "red" }],
+  values: [rows30.map((_, i) => i * 10)],
+};
+const eleven = {
+  rows: Array.from({ length: 11 }, (_, i) => `Day ${i + 1}`),
+  series: [{ key: "a", label: "A", color: "red" }],
+  values: [Array.from({ length: 11 }, (_, i) => i * 10)],
+};
+
+function Probe() {
+  return <p>{new Intl.NumberFormat(useChartLocale(undefined)).format(1840)}</p>;
+}
+
+const slider = () => screen.getByRole("slider");
+const tooltip = () => document.querySelector("[data-slot=line-chart-tooltip]");
+const plot = () => document.querySelector("[data-slot=line-chart-plot]") as HTMLElement;
+const shownLabels = () =>
+  Array.from(document.querySelectorAll("[data-slot=line-chart-x-label]"))
+    .filter((label) => !label.hasAttribute("data-hidden"))
+    .map((label) => label.textContent);
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("CartesianChart", () => {
+  it("reads every value in a table named by label", () => {
+    render(<Harness />);
+    const table = screen.getByRole("table", { name: "Revenue" });
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((h) => h.textContent),
+    ).toEqual(["Day", "This week", "Last week"]);
+    expect(
+      within(table)
+        .getAllByRole("rowheader")
+        .map((h) => h.textContent),
+    ).toEqual(days);
+    const wed = within(table).getByRole("rowheader", { name: "Wed" }).closest("tr") as HTMLElement;
+    expect(
+      within(wed)
+        .getAllByRole("cell")
+        .map((c) => c.textContent),
+    ).toEqual(["No data", "$1700"]);
+  });
+
+  it("hides the legend, axes and tooltip from assistive tech", () => {
+    render(<Harness />);
+    act(() => slider().focus());
+    for (const part of ["legend", "y-axis", "x-axis", "tooltip"]) {
+      expect(document.querySelector(`[data-slot=line-chart-${part}]`)).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+    }
+  });
+
+  it("is one tab stop, named by label, that starts at the latest point", () => {
+    render(<Harness />);
+    expect(screen.getAllByRole("slider")).toHaveLength(1);
+    expect(slider()).toHaveAccessibleName("Revenue");
+    expect(slider()).toHaveAttribute("min", "0");
+    expect(slider()).toHaveAttribute("max", "4");
+    act(() => slider().focus());
+    expect(slider()).toHaveAttribute("aria-valuetext", "Fri: This week $1720, Last week $1650");
+    expect(tooltip()).toHaveTextContent("Fri");
+  });
+
+  it("references the description from the cursor only when one is given", () => {
+    const { rerender } = render(<Harness />);
+    expect(slider()).not.toHaveAttribute("aria-describedby");
+    expect(document.querySelector("[data-slot=line-chart-description]")).toBeNull();
+    rerender(<Harness description="Takings by day." />);
+    expect(slider()).toHaveAttribute("aria-describedby", "d");
+    expect(document.getElementById("d")).toHaveTextContent("Takings by day.");
+    expect(slider()).toHaveAccessibleDescription("Takings by day.");
+  });
+
+  it("moves with the input's value, as the browser's arrows, Home and End set it", () => {
+    render(<Harness />);
+    fireEvent.change(slider(), { target: { value: "1" } });
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Tue:/);
+    expect(tooltip()).toHaveTextContent("Tue");
+  });
+
+  it("reads noValueLabel for a gap", () => {
+    const { rerender } = render(<Harness />);
+    fireEvent.change(slider(), { target: { value: "2" } });
+    expect(slider()).toHaveAttribute("aria-valuetext", "Wed: This week No data, Last week $1700");
+    rerender(<Harness noValueLabel="—" />);
+    expect(slider()).toHaveAttribute("aria-valuetext", "Wed: This week —, Last week $1700");
+  });
+
+  it("jumps a tenth of the points with Page Up and Page Down, at least one", () => {
+    const { unmount } = render(<Harness />);
+    act(() => slider().focus());
+    fireEvent.keyDown(slider(), { key: "PageDown" });
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Thu:/);
+    for (let i = 0; i < 4; i++) fireEvent.keyDown(slider(), { key: "PageDown" });
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Mon:/);
+    fireEvent.keyDown(slider(), { key: "PageUp" });
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Tue:/);
+    unmount();
+
+    render(<Harness {...thirty} />);
+    act(() => slider().focus());
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Day 30:/);
+    fireEvent.keyDown(slider(), { key: "PageDown" });
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Day 27:/);
+  });
+
+  it("hides the tooltip on Escape until the next key", () => {
+    render(<Harness />);
+    act(() => slider().focus());
+    expect(tooltip()).not.toBeNull();
+    fireEvent.keyDown(slider(), { key: "Escape" });
+    expect(tooltip()).toBeNull();
+    expect(slider()).toHaveFocus();
+    fireEvent.keyDown(slider(), { key: "ArrowLeft" });
+    expect(tooltip()).not.toBeNull();
+  });
+
+  it("lets Escape bubble when no tooltip shows", () => {
+    const onKeyDown = vi.fn();
+    render(
+      // biome-ignore lint/a11y/noStaticElementInteractions: a stand-in for a dialog's own key handling
+      <div onKeyDown={onKeyDown}>
+        <Harness />
+      </div>,
+    );
+    fireEvent.keyDown(slider(), { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("hides its tooltip on Escape without closing a surrounding dialog", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Sales</DialogTitle>
+          <Harness />
+        </DialogContent>
+      </Dialog>,
+    );
+    act(() => slider().focus());
+    expect(tooltip()).not.toBeNull();
+    await user.keyboard("{Escape}");
+    expect(tooltip()).toBeNull();
+    // Base UI closes a dialog a tick after Escape, so let it settle before asking.
+    await act(async () => {});
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("follows a pointer to the nearest point, and hides when it leaves", () => {
+    const { rerender } = render(<Harness />);
+    vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({
+      left: 0,
+      width: 400,
+    } as DOMRect);
+    fireEvent.pointerMove(plot(), { clientX: 210, pointerType: "mouse" });
+    expect(tooltip()).toHaveTextContent("Wed");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toBeNull();
+
+    rerender(<Harness mode="band" />);
+    vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({
+      left: 0,
+      width: 400,
+    } as DOMRect);
+    fireEvent.pointerMove(plot(), { clientX: 210, pointerType: "mouse" });
+    expect(tooltip()).toHaveTextContent("Wed");
+  });
+
+  it("keeps the tooltip while the input has focus after the pointer leaves", () => {
+    render(<Harness />);
+    vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
+    act(() => slider().focus());
+    fireEvent.pointerMove(plot(), { clientX: 100, pointerType: "mouse" });
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toHaveTextContent("Tue");
+  });
+
+  it("keeps a touch's tooltip after the finger lifts, until a press elsewhere", () => {
+    render(<Harness />);
+    vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
+    fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    fireEvent.pointerMove(plot(), { clientX: 100, pointerType: "touch" });
+    expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerLeave(plot(), { pointerType: "touch" });
+    expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerDown(plot(), { clientX: 300, pointerType: "touch" });
+    expect(tooltip()).toHaveTextContent("Thu");
+    fireEvent.pointerDown(document.body, { pointerType: "touch" });
+    expect(tooltip()).toBeNull();
+  });
+
+  it("lets the page scroll vertically over the plot", () => {
+    render(<Harness />);
+    expect(plot()).toHaveClass("touch-pan-y");
+  });
+
+  it("keeps the cursor on a real point when the data shrinks", () => {
+    const { rerender } = render(<Harness />);
+    act(() => slider().focus());
+    expect(slider()).toHaveAttribute("max", "4");
+    rerender(
+      <Harness
+        rows={["Mon", "Tue"]}
+        values={[
+          [1840, 1610],
+          [1610, 1500],
+        ]}
+      />,
+    );
+    expect(slider()).toHaveAttribute("max", "1");
+    expect(slider()).toHaveValue("1");
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Tue:/);
+    expect(tooltip()).toHaveTextContent("Tue");
+    rerender(<Harness rows={[]} values={[[], []]} />);
+    expect(screen.queryByRole("slider")).toBeNull();
+    expect(screen.getByText("No data")).toBeInTheDocument();
+  });
+
+  it("keeps the server's labels without ResizeObserver", () => {
+    vi.stubGlobal("ResizeObserver", undefined);
+    render(<Harness {...thirty} />);
+    expect(shownLabels()).toEqual(["Day 5", "Day 10", "Day 15", "Day 20", "Day 25", "Day 30"]);
+  });
+
+  describe("thinning", () => {
+    function observe() {
+      const callbacks: ResizeObserverCallback[] = [];
+      class Recording {
+        constructor(callback: ResizeObserverCallback) {
+          callbacks.push(callback);
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      }
+      vi.stubGlobal("ResizeObserver", Recording);
+      vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(40);
+      const axisWidth = { current: 1000 };
+      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(
+        () => axisWidth.current,
+      );
+      const fire = () =>
+        act(() => {
+          for (const callback of callbacks) callback([], {} as ResizeObserver);
+        });
+      return { axisWidth, fire };
+    }
+    const day = (...numbers: number[]) => numbers.map((n) => `Day ${n}`);
+
+    it("thins its labels to fit once it measures", () => {
+      const { axisWidth, fire } = observe();
+      render(<Harness {...eleven} />);
+      expect(shownLabels()).toEqual(day(1, 3, 5, 7, 9, 11));
+      expect(document.querySelector("[data-slot=line-chart-x-axis]")).not.toHaveAttribute(
+        "data-measured",
+      );
+      fire();
+      expect(shownLabels()).toEqual(day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11));
+      expect(document.querySelector("[data-slot=line-chart-x-axis]")).toHaveAttribute(
+        "data-measured",
+      );
+      axisWidth.current = 200;
+      fire();
+      expect(shownLabels()).toEqual(day(3, 7, 11));
+    });
+
+    it("thins its labels once a hidden chart gets a width", () => {
+      const { axisWidth, fire } = observe();
+      axisWidth.current = 0;
+      render(<Harness {...eleven} />);
+      fire();
+      expect(shownLabels()).toEqual(day(1, 3, 5, 7, 9, 11));
+      expect(document.querySelector("[data-slot=line-chart-x-axis]")).not.toHaveAttribute(
+        "data-measured",
+      );
+      axisWidth.current = 200;
+      fire();
+      expect(shownLabels()).toEqual(day(3, 7, 11));
+    });
+  });
+
+  it("shows emptyLabel, with no cursor, legend or table, without data", () => {
+    const { rerender } = render(
+      <Harness
+        values={[
+          [null, null],
+          [null, null],
+        ]}
+        rows={["a", "b"]}
+      />,
+    );
+    expect(screen.getByText("No data")).toBeInTheDocument();
+    expect(screen.queryByRole("slider")).toBeNull();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(document.querySelector("[data-slot=line-chart-legend]")).toBeNull();
+    expect(document.querySelector("[data-slot=line-chart-x-axis]")).toBeNull();
+    rerender(
+      <Harness
+        emptyLabel="Nothing yet"
+        values={[
+          [null, null],
+          [null, null],
+        ]}
+        rows={["a", "b"]}
+      />,
+    );
+    expect(screen.getByText("Nothing yet")).toBeInTheDocument();
+  });
+
+  it("hydrates without a mismatch in another locale", async () => {
+    const html = renderToString(<Probe />);
+    expect(html).toContain("1,840");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+
+    const Original = Intl.NumberFormat;
+    // A call with no locale formats in German, as a visitor's browser might.
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(container, <Probe />, { onRecoverableError });
+    });
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("1.840");
+    container.remove();
+  });
+
+  it("has no axe violations", async () => {
+    const { container, rerender } = render(<Harness />);
+    await expectNoA11yViolations(document.body);
+    act(() => slider().focus());
+    await expectNoA11yViolations(document.body);
+    rerender(<Harness rows={["Mon"]} values={[[1840], [1610]]} />);
+    await expectNoA11yViolations(document.body);
+    rerender(<Harness values={[[null], [null]]} rows={["Mon"]} />);
+    await expectNoA11yViolations(container);
+  });
+});
