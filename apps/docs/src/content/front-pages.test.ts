@@ -30,9 +30,6 @@ const registry = (JSON.parse(read("registry.json")) as { items: { name: string; 
 const { version } = JSON.parse(read("packages/ui/package.json")) as { version: string };
 const onTheWay = [
   { title: "Form", slug: "form", category: "forms" },
-  { title: "Bar Chart", slug: "bar-chart", category: "charts" },
-  { title: "Donut Chart", slug: "donut-chart", category: "charts" },
-  { title: "Sparkline", slug: "sparkline", category: "charts" },
   { title: "Analytics dashboard", slug: "analytics-dashboard", category: "blocks" },
 ];
 const landing =
