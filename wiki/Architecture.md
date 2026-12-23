@@ -4,15 +4,17 @@ One codebase produces two things: an **npm package** and a **copy registry** for
 
 ```
 glowyx-ui/
-├─ packages/ui/          the library: the single source of truth
-│  ├─ src/components/    core components (one file each where practical)
-│  ├─ src/effects/       animated effects
-│  ├─ src/lib/utils.ts   cn() helper and small utilities
-│  ├─ src/hooks/         shared hooks (reduced motion, in-view, …)
-│  └─ src/styles/        theme tokens and base styles
-├─ apps/docs/            the docs site (Next.js, static export → GitHub Pages)
-├─ registry.json         copy-registry manifest
-└─ wiki/                 this wiki's source (published by a GitHub Action)
+├─ packages/ui/                the library: the single source of truth
+│  ├─ src/components/ui/       core components (one file each)
+│  ├─ src/components/charts/   charts
+│  ├─ src/components/effects/  animated effects
+│  ├─ src/hooks/               shared hooks (reduced motion, in view, …)
+│  ├─ src/lib/                 what several components share
+│  └─ src/styles/              theme tokens and the two stylesheets
+├─ apps/docs/                  the docs site (Next.js, static export → GitHub Pages)
+├─ scripts/                    builds and checks for the package, the registry and the docs
+├─ registry.json               copy-registry manifest
+└─ wiki/                       this wiki's source (published by a GitHub Action)
 ```
 
 ## Building blocks
@@ -23,16 +25,17 @@ glowyx-ui/
 | React | 18.2+ and 19 |
 | Accessible behaviour | Base UI (`@base-ui/react`) |
 | Styling | Tailwind CSS v4 + CSS variables (OKLCH colours) |
-| Variants | `class-variance-authority`, merged with `clsx` + `tailwind-merge` |
-| Animation | Motion for React, CSS, canvas 2D, plain WebGL |
+| Variants and class names | `class-variance-authority` and `cn` |
+| Charts | SVG and HTML, with no chart library |
+| Animation | CSS |
 | Icons | `lucide-react` |
-| Tests | Vitest + Testing Library + axe; Playwright for the docs site |
+| Tests | Vitest + Testing Library + axe; Playwright for the docs site and the prebuilt stylesheet |
 
 ## Route 1: the npm package
 
 - ESM with type declarations. Modules are kept separate so tree-shaking and `"use client"` work.
 - `glowyx-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
-- `glowyx-ui/theme.css` holds tokens for Tailwind v4 apps, which point Tailwind at the package with `@source`.
+- `glowyx-ui/theme.css` is for Tailwind CSS v4 apps. It holds the theme tokens and tells Tailwind to scan the package for class names.
 
 ## Route 2: the copy registry
 
@@ -44,10 +47,11 @@ glowyx-ui/
 
 | Workflow | What it does |
 |---|---|
-| CI | Lint, typecheck, test and build on Node 22 and 24 |
+| CI | Lint, typecheck, test and build on Node 22 and 24, with the registry and browser checks; component tests on React 18 |
+| Release | Checks a version and stages it on npm, for the owner to approve |
 | Docs site | Builds and deploys the docs to GitHub Pages |
 | CodeQL | Security scanning of code and workflows |
 | Dependency review | Blocks pull requests that add vulnerable dependencies |
 | OpenSSF Scorecard | Weekly supply-chain security score |
 | Wiki | Publishes `wiki/` to this wiki |
-| Dependabot | Keeps pinned actions (and later npm packages) up to date |
+| Dependabot | Keeps GitHub Actions and npm packages up to date |

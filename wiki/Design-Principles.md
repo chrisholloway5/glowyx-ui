@@ -3,7 +3,7 @@
 Every Glowyx UI component follows these rules. A pull request that breaks one isn't ready to merge.
 
 ## 1. Accessible by default
-Core components are built on [Base UI](https://base-ui.com), which handles keyboard interaction, focus management and screen reader announcements. We test every component with an automated accessibility check and aim for WCAG 2.2 AA. Focus rings are always visible, and default theme text meets 4.5:1 contrast.
+Interactive components are built on [Base UI](https://base-ui.com), which handles keyboard interaction, focus management and screen reader announcements. Every core component and chart is tested with axe, and WCAG 2.2 AA is what we test for. Keyboard focus always shows a ring, and default theme text meets 4.5:1 contrast.
 
 ## 2. Motion with manners
 Every effect honours `prefers-reduced-motion`:
@@ -20,12 +20,12 @@ Every component accepts `className`, which always wins over our styles. Theme va
 Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…), and multi-part components use shadcn-style part names (`DialogTrigger`, `DialogContent`). Copied components pick up your existing theme without changes.
 
 ## 5. Light to install
-- Importing one component doesn't bundle the rest.
-- No 3D or WebGL libraries.
-- Runtime dependencies are kept to a short, well-known list.
+- Importing one component doesn't bundle the rest. (Next.js with webpack needs [one setting](FAQ#does-it-work-with-nextjs) for that.)
+- No 3D, WebGL, chart or animation libraries.
+- The runtime dependencies are Base UI, `class-variance-authority`, `cn` and `lucide-react`.
 
 ## 6. Works with server rendering
-Components never touch `window` or `document` when a module loads. Interactive components carry `"use client"`, so they work in Next.js App Router pages without extra setup.
+Components never touch `window` or `document` when a module loads. Interactive components carry `"use client"`, so a Next.js App Router page can import them directly.
 
 ## 7. Original work
 Everything is written fresh. We take inspiration from the wider ecosystem, but we don't copy anyone's code or signature designs.
