@@ -289,7 +289,7 @@ export function CartesianChart(props: CartesianChartProps) {
     return (
       <div
         data-slot={`${chart}-plot`}
-        className="relative flex min-h-0 flex-1 items-center justify-center text-muted-foreground text-sm"
+        className="wrap-anywhere relative flex min-h-0 flex-1 items-center justify-center text-center text-muted-foreground text-sm"
       >
         {emptyLabel}
       </div>
