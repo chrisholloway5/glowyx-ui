@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Glowyx UI is in early development and has not had a stable release yet. Until 1.0, only the **latest published 0.x version** gets security fixes.
+Until 1.0, only the **latest published 0.x version** gets security fixes.
 
 | Version | Supported |
 |---------|-----------|
