@@ -156,6 +156,26 @@ test.describe("a short screen", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   });
 
+  test("a popover laid out as a row lets its field give way to the button", async ({ page }) => {
+    await open(page, { host: shortPage });
+    await page.getByRole("button", { name: "Row" }).click();
+    await settled(popoverOf(page));
+    expect(await placeOf(popoverOf(page))).toEqual(inPlace);
+  });
+
+  test("a list that may shrink scrolls by itself between the title and the button", async ({
+    page,
+  }) => {
+    await open(page, { host: shortPage });
+    await page.getByRole("button", { name: "List" }).click();
+    const popup = popoverOf(page);
+    await settled(popup);
+    expect(await popup.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
+    const list = page.getByTestId("people");
+    expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    await expect(popup.getByRole("button", { name: "Apply" })).toBeInViewport({ ratio: 1 });
+  });
+
   // Browsers draw a scrollbar's track square, over the round corners.
   for (const { name, role, popupOf } of [
     { name: "Checkboxes", role: "button", popupOf: popoverOf },

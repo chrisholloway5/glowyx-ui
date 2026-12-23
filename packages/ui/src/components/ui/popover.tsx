@@ -31,9 +31,9 @@ const popoverClasses = [
   "relative",
   // Browsers draw a scrollbar's track square, over the round corners.
   "[scrollbar-color:var(--input)_transparent]",
-  // A part that scrolls itself, such as a text area, would otherwise be squashed before the popover
-  // scrolls. `:where` lets a class on the part win.
-  "[:where(&)>*]:shrink-0",
+  // In a column, a part that scrolls itself, such as a text area, would otherwise be squashed before
+  // the popover scrolls. `:where` lets a class on the part win.
+  "[:where(&.flex-col)>*]:shrink-0",
 ];
 
 export interface PopoverContentProps
@@ -44,7 +44,10 @@ export interface PopoverContentProps
     >,
     Pick<BasePopover.Portal.Props, "container"> {}
 
-/** The panel. It scrolls when it is taller than the space beside its trigger. */
+/**
+ * The panel. It scrolls when it is taller than the space beside its trigger. For a list that scrolls
+ * by itself between a title and a button, give the list `flex-1 overflow-y-auto`.
+ */
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
     {
