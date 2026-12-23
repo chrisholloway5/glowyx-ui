@@ -375,6 +375,18 @@
       ]
     },
     {
+      "name": "use-part",
+      "type": "registry:hook",
+      "title": "Use part",
+      "description": "Builds a component part on a plain element: its data-slot and classes, then the caller's className and props.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-part.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "merge-class-name",
       "type": "registry:lib",
       "title": "Merge className",

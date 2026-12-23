@@ -1,8 +1,9 @@
 // Imports every installed item so the production build compiles all of them.
-import { StrictMode } from "react";
+import { forwardRef, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
+import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
 import {
@@ -84,6 +85,10 @@ import { Toggle } from "@/ui/toggle";
 import { ToggleGroup } from "@/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/tooltip";
 import "./index.css";
+
+const Note = forwardRef<HTMLElement, PartProps<"p">>(function Note(props, ref) {
+  return usePart("p", "note", "text-muted-foreground text-sm", props, ref);
+});
 
 function App() {
   const reduced = useReducedMotion();
@@ -238,7 +243,7 @@ function App() {
             </ContextMenuContent>
           </ContextMenu>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
-          <p>{String(reduced && visible && inView)}</p>
+          <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>
       </Card>
     </main>

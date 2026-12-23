@@ -149,6 +149,12 @@ try {
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/hooks/use-in-view.ts");
+  expectFile(app, "src/ui/card.tsx", (text) =>
+    text.includes('from "@/hooks/use-part"') ? undefined : 'does not import "@/hooks/use-part"',
+  );
+  expectFile(app, "src/hooks/use-part.ts", (text) =>
+    startsWithUseClient(text) ? undefined : 'must start with "use client"',
+  );
   expectFile(app, "src/ui/alert.tsx", (text) =>
     text.includes('from "@/lib/status-styles"')
       ? undefined
