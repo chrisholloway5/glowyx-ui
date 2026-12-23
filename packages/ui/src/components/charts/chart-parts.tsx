@@ -223,7 +223,7 @@ function useChartCursor(
     if (!rect || !(rect.width > 0)) return;
     const isTouch = event.pointerType === "touch";
     // A finger, or a mouse that was elsewhere, starts a visit. A mouse already here does not.
-    if (!mouseOver.current) escaped.current = false;
+    if (isTouch || !mouseOver.current) escaped.current = false;
     mouseOver.current = !isTouch;
     setTouch(isTouch);
     show(indexAt((event.clientX - rect.left) / rect.width, count, mode));

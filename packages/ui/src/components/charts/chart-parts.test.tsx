@@ -307,7 +307,7 @@ describe("CartesianChart", () => {
     act(() => slider().blur());
     hover(210);
     expect(keepsEscape(), "mouse after focus").toBe(true);
-    leave();
+    // On a laptop with a touch screen, the mouse can still rest on the plot.
     for (const x of [100, 300]) {
       fireEvent.pointerDown(plot(), { clientX: x, pointerType: "touch" });
       expect(keepsEscape(), `finger at ${x}`).toBe(true);
