@@ -45,7 +45,7 @@ async function overlayLooks(page: Page) {
 }
 
 const light = {
-  backdrop: "oklab(0.18 -0.00174311 -0.0199239 / 0.22)",
+  backdrop: "oklch(0.18 0.02 265 / 0.22)",
   shadow: "oklch(0.18 0.02 265 / 0.2) 0px 12px 32px 0px",
 };
 const dark = {
@@ -76,6 +76,14 @@ test("without the two tokens, as in a copied component, both keep their light va
   await open(page, { host: ":root { --overlay: initial; --popup-shadow: initial }" });
   expect(await overlayLooks(page)).toEqual(light);
 });
+
+// Dark mode by an attribute, or shadcn's older tokens: channels, which are no colour by themselves.
+for (const foreground of ["oklch(0.985 0 0)", "0 0% 98%"]) {
+  test(`darkens the page behind a dialog when --foreground is ${foreground}`, async ({ page }) => {
+    await open(page, { host: `:root { --foreground: ${foreground} }` });
+    expect(await overlayLooks(page)).toEqual(light);
+  });
+}
 
 /** The corners of a card, a dialog, a popover and an input. */
 async function corners(page: Page) {

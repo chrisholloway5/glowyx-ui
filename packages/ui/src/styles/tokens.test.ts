@@ -228,13 +228,14 @@ describe("theme tokens", () => {
     expect(dark.seen).toBeGreaterThanOrEqual(light.seen);
   });
 
-  // In dark mode both are black: a near-white veil would light the page up behind a dialog.
+  // In dark mode both are black: a near-white veil would light the page up behind a dialog. Light
+  // mode has `foreground` written out. An app that switches to dark in another way than `.dark`
+  // keeps the light values, and its own `--foreground` is near-white then, or no colour at all.
   it("defines the dialog's backdrop and the popup's shadow in both modes", () => {
-    expect(modes.light.overlay).toBe("color-mix(in oklab, var(--foreground) 22%, transparent)");
+    const foreground = (alpha: number) => modes.light.foreground?.replace(")", ` / ${alpha})`);
+    expect(modes.light.overlay).toBe(foreground(0.22));
     expect(modes.dark.overlay).toBe("oklch(0 0 0 / 0.6)");
-    expect(modes.light["popup-shadow"]).toBe(
-      "0 12px 32px color-mix(in oklch, var(--foreground) 20%, transparent)",
-    );
+    expect(modes.light["popup-shadow"]).toBe(`0 12px 32px ${foreground(0.2)}`);
     expect(modes.dark["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.5)");
   });
 

@@ -2,7 +2,8 @@
  * Glowyx UI default theme: Signal's colours with Bloom's corners.
  * Values come from docs/superpowers/specs/2026-12-22-glowyx-ui-visual-direction.md.
  * Token names match shadcn's, plus success, warning, info, glow-1..3, chart-1..5, overlay (the
- * colour behind a dialog) and popup-shadow.
+ * colour behind a dialog) and popup-shadow. Those two are the foreground written out, not read from
+ * --foreground: an app whose dark mode doesn't reach them must not get a white veil and glow.
  *
  * color-scheme is for what the browser draws itself: scrollbars, date icons, autofill.
  * :host is for styles.css inside a shadow root, where :root matches nothing. A `dark` class on
@@ -44,8 +45,8 @@
   --chart-3: oklch(0.65 0.13 82);
   --chart-4: oklch(0.6 0.09 195);
   --chart-5: oklch(0.42 0.14 330);
-  --overlay: color-mix(in oklab, var(--foreground) 22%, transparent);
-  --popup-shadow: 0 12px 32px color-mix(in oklch, var(--foreground) 20%, transparent);
+  --overlay: oklch(0.18 0.02 265 / 0.22);
+  --popup-shadow: 0 12px 32px oklch(0.18 0.02 265 / 0.2);
   --radius: 1rem;
 }
 

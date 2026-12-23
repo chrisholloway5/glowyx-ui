@@ -87,7 +87,7 @@ How they are used:
 The shadows are quiet. Surfaces are separated by a 1px `border` line first and by shadow second.
 
 - **Card:** a 1px `border` edge plus `0 1px 2px` of `foreground` at 6%.
-- **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%. In dark mode both use black instead (shadow at 50%, backdrop at 60%). A near-white `foreground` veil would light the page up behind the dialog and flip its depth. Both are tokens, `--popup-shadow` and `--overlay`, so every dark value follows the tokens, however an app switches them.
+- **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%. In dark mode both use black instead (shadow at 50%, backdrop at 60%). A near-white `foreground` veil would light the page up behind the dialog and flip its depth. Both are tokens, `--popup-shadow` and `--overlay`, so every dark value follows the tokens, however an app switches them. Their light values are `foreground` written out rather than read from `--foreground`, so that an app that brings a `foreground` of its own and no dark values for these two never gets the white veil.
 - **Focus:** a 3px ring of `ring` at full strength, always visible (`focus-visible:ring-[3px] focus-visible:ring-ring`), never with an opacity modifier. Button adds `ring-offset-2 ring-offset-background` to keep the ring clear of its fill.
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%.
 

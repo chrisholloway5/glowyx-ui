@@ -6,10 +6,10 @@
 /**
  * The shadow popups and dialogs share, written once. The fallback is the light value: a copied
  * component may be in a project without our tokens. The `shadow:` hint tells `cn` that this is a
- * shadow, so a user's own `shadow-none` replaces it.
+ * shadow, so a user's own `shadow-none` replaces it. Tailwind can't see the colour inside a
+ * variable, so `shadow-red-500` does nothing here: another colour goes in `--popup-shadow`.
  */
-const shadow =
-  "shadow-[shadow:var(--popup-shadow,0_12px_32px_color-mix(in_oklch,var(--foreground)_20%,transparent))]";
+const shadow = "shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]";
 
 const motion = [
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
