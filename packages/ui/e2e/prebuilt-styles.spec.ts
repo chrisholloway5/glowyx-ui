@@ -1447,6 +1447,20 @@ for (const [condition, host] of [
       }
     });
 
+    /** Where each line of an element's first text is drawn. Runs in the page. */
+    const linesOf = (el: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(
+        document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Node,
+      );
+      return Array.from(range.getClientRects(), ({ left, right, top, bottom }) => ({
+        left,
+        right,
+        top,
+        bottom,
+      }));
+    };
+
     test("a donut's long name wraps in its legend, and its long total stays inside its ring", async ({
       page,
     }) => {
@@ -1457,10 +1471,11 @@ for (const [condition, host] of [
       const root = page.getByTestId("donut-chart-long");
       const names = root.locator("[data-slot=donut-chart-row] > th");
       const centre = root.locator("[data-slot=donut-chart-center]");
+      const total = centre.locator("> :first-child");
       const label = centre.locator("> :last-child");
       const hiddenHeight = (el: Element) => el.scrollHeight - el.clientHeight;
-      // The chart's own widths: a narrow card, with the legend below the ring, then two with it beside.
-      for (const width of [240, 384, 1200]) {
+      // The chart's own widths: two with the legend below the ring, then two with it beside.
+      for (const width of [240, 380, 384, 1200]) {
         await root.evaluate((el, px) => {
           el.style.width = `${px}px`;
         }, width);
@@ -1476,27 +1491,24 @@ for (const [condition, host] of [
           chart.x + chart.width + 0.5,
         );
         expect(ring.width, `at ${width}px`).toBeGreaterThan(96);
+        // From 24rem, 384px, the legend sits beside the ring.
+        if (width < 384)
+          expect(legend.y, `at ${width}px`).toBeGreaterThanOrEqual(ring.y + ring.height);
+        else expect(legend.x, `at ${width}px`).toBeGreaterThanOrEqual(ring.x + ring.width);
         // With room beside the ring, the long name takes it before it wraps.
         if (width === 1200) expect(long.width).toBeGreaterThan(chart.width / 2);
+        // A wrapped name's lines start together, where a header cell would centre them.
+        const starts = (await names.first().evaluate(linesOf)).map((line) => Math.round(line.left));
+        expect(new Set(starts).size, `at ${width}px`).toBe(1);
         // Beside the ring, a word that fits stays whole: one line is 24px tall, and two are 40px.
-        if (width > 240) expect(short.height, `at ${width}px`).toBeLessThan(32);
+        if (width >= 384) expect(short.height, `at ${width}px`).toBeLessThan(32);
         // The hole reaches 32% of the ring's width from its middle, and so may the corners of each line.
-        const reach = await centre.evaluate((el) => {
-          const box = el.getBoundingClientRect();
-          const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-          const range = document.createRange();
-          const corners = Array.from(el.children).flatMap((text) => {
-            range.selectNodeContents(text);
-            return Array.from(range.getClientRects(), (line) =>
-              Math.hypot(
-                Math.max(x - line.left, line.right - x),
-                Math.max(y - line.top, line.bottom - y),
-              ),
-            );
-          });
-          return Math.max(...corners);
-        });
-        expect(reach, `at ${width}px`).toBeLessThanOrEqual(ring.width * 0.32 + 0.5);
+        const [x, y] = [ring.x + ring.width / 2, ring.y + ring.height / 2];
+        const lines = [...(await total.evaluate(linesOf)), ...(await label.evaluate(linesOf))];
+        const corners = lines.map(({ left, right, top, bottom }) =>
+          Math.hypot(Math.max(x - left, right - x), Math.max(y - top, bottom - y)),
+        );
+        expect(Math.max(...corners), `at ${width}px`).toBeLessThanOrEqual(ring.width * 0.32 + 0.5);
         // No other part shows the total's label, so none of it is cut.
         expect(await label.evaluate(hiddenHeight), `at ${width}px`).toBeLessThanOrEqual(1);
       }
@@ -1521,30 +1533,21 @@ for (const [condition, host] of [
       await page.setViewportSize({ width: 1280, height: 900 });
       await open(page, host);
       const root = page.getByTestId("donut-chart-missing");
-      // How many lines each name and value takes, and where it ends.
-      const texts = (column: string) =>
-        root.locator(`[data-slot=donut-chart-row] > ${column}`).evaluateAll((cells) =>
-          cells.map((cell) => {
-            const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode() as Node;
-            const range = document.createRange();
-            range.selectNodeContents(text);
-            const lines = Array.from(range.getClientRects());
-            return {
-              lines: new Set(lines.map((line) => Math.round(line.bottom))).size,
-              end: Math.max(...lines.map((line) => line.right)),
-            };
-          }),
-        );
+      const names = root.locator("[data-slot=donut-chart-row] > th");
+      const values = root.locator("[data-slot=donut-chart-row] > td:nth-child(2)");
       // With room, the text keeps to one line too.
-      expect((await texts("td:nth-child(2)")).map(({ lines }) => lines)).toEqual([1, 1, 1]);
+      expect(await values.nth(1).evaluate(linesOf)).toHaveLength(1);
       await root.evaluate((el) => {
         el.style.width = "240px";
       });
-      expect((await texts("th")).map(({ lines }) => lines)).toEqual([1, 1, 1]);
-      const [number, text] = await texts("td:nth-child(2)");
-      expect(text?.lines).toBeGreaterThan(1);
+      for (const i of [0, 1, 2]) expect(await names.nth(i).evaluate(linesOf)).toHaveLength(1);
+      const text = await values.nth(1).evaluate(linesOf);
+      expect(text.length).toBeGreaterThan(1);
       // Its longest word breaks, so the text ends where the numbers do.
-      expect(text?.end).toBeLessThanOrEqual((number?.end as number) + 0.5);
+      const ends = [text, await values.nth(0).evaluate(linesOf)].map((lines) =>
+        Math.max(...lines.map((line) => line.right)),
+      );
+      expect(Math.abs((ends[0] as number) - (ends[1] as number))).toBeLessThanOrEqual(1);
     });
 
     test("a donut's numbers keep their own order on a right-to-left page", async ({ page }) => {
@@ -1585,19 +1588,12 @@ for (const [condition, host] of [
       await root.evaluate((el) => {
         el.style.width = "240px";
       });
-      const lines = await root.locator("[data-slot=donut-chart-body]").evaluate((el) => {
-        const box = el.getBoundingClientRect();
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        return Array.from(range.getClientRects(), (line) => ({
-          left: line.left - box.left,
-          right: box.right - line.right,
-        }));
-      });
+      const body = root.locator("[data-slot=donut-chart-body]");
+      const [box, lines] = await Promise.all([boxOf(body), body.evaluate(linesOf)]);
       expect(lines.length).toBeGreaterThan(1);
       for (const { left, right } of lines) {
-        expect(Math.min(left, right)).toBeGreaterThanOrEqual(-0.5);
-        expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+        expect(right - left).toBeLessThanOrEqual(box.width + 0.5);
+        expect(Math.abs((left + right) / 2 - (box.x + box.width / 2))).toBeLessThanOrEqual(1);
       }
     });
 
@@ -1661,11 +1657,16 @@ for (const [condition, host] of [
         }),
       );
       expect(canvasText).not.toBe(canvas);
-      const segments = await page
-        .getByTestId("donut-chart")
+      const donut = page.getByTestId("donut-chart");
+      const segments = await donut
         .locator("[data-slot=donut-chart-segment]")
         .evaluateAll((els) => els.map((el) => getComputedStyle(el).stroke));
       expect(segments).toEqual(Array(4).fill(canvasText));
+      // The mode paints over backgrounds, so a swatch is its border.
+      const borders = await donut
+        .locator("[data-slot=donut-chart-swatch]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).borderTopWidth));
+      expect(borders).toEqual(Array(4).fill("1px"));
     });
 
     test("charts change at once under reduced motion", async ({ page }) => {
@@ -1678,6 +1679,7 @@ for (const [condition, host] of [
         "transition-property",
         "stroke-dasharray, stroke-dashoffset, opacity",
       );
+      await expect(segment).toHaveCSS("transition-duration", "0.15s");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect(segment).toHaveCSS("transition-property", "none");
     });
