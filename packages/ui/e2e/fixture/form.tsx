@@ -196,6 +196,40 @@ function Options() {
   );
 }
 
+const longWord = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamten";
+
+/** A word wider than a phone in every text part, and fields laid out in a row. */
+function LongText() {
+  return (
+    <>
+      <Fieldset data-testid="long">
+        <FieldsetLegend>{longWord}</FieldsetLegend>
+        <Field invalid>
+          <FieldLabel>{longWord}</FieldLabel>
+          <Input />
+          <FieldDescription>{longWord}</FieldDescription>
+          <FieldError>{longWord}</FieldError>
+        </Field>
+        <Fieldset render={<RadioGroup />}>
+          <FieldsetLegend>{longWord}</FieldsetLegend>
+        </Fieldset>
+      </Fieldset>
+      <Field className="flex-row">
+        <FieldLabel>Width</FieldLabel>
+        <Input />
+      </Field>
+      <Field className="sm:flex-row">
+        <FieldLabel>Height</FieldLabel>
+        <Input />
+      </Field>
+      <Fieldset className="flex-row">
+        <FieldsetLegend>Dimensions</FieldsetLegend>
+        <Input aria-label="Width and height" />
+      </Fieldset>
+    </>
+  );
+}
+
 const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
@@ -204,6 +238,7 @@ if (root) {
       <EveryControl />
       <Action />
       <Options />
+      <LongText />
     </>,
   );
 }

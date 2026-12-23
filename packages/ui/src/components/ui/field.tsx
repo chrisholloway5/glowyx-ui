@@ -41,7 +41,16 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
     <BaseField.Label
       ref={ref}
       data-slot="field-label"
-      className={mergeClassName([labelClasses, "data-disabled:opacity-50"], className)}
+      className={mergeClassName(
+        [
+          labelClasses,
+          "data-disabled:opacity-50",
+          // A word wider than the page breaks, but only above the control: beside it, in a Field
+          // with flex-row, "Width" would break in mid-word too.
+          "[:where([data-slot=field]:not([class*=flex-row])>&)]:wrap-anywhere",
+        ],
+        className,
+      )}
       {...props}
     />
   );
@@ -56,7 +65,7 @@ export const FieldDescription = forwardRef<HTMLParagraphElement, FieldDescriptio
         ref={ref}
         data-slot="field-description"
         className={mergeClassName(
-          "ps-(--glowyx-field-indent,0px) text-muted-foreground text-sm",
+          "ps-(--glowyx-field-indent,0px) text-muted-foreground text-sm wrap-break-word",
           className,
         )}
         {...props}
@@ -81,7 +90,7 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
       ref={ref}
       match={match ?? (fieldInvalid ? true : undefined)}
       data-slot="field-error"
-      className={mergeClassName("text-destructive text-sm", className)}
+      className={mergeClassName("text-destructive text-sm wrap-break-word", className)}
       {...props}
     />
   );
@@ -141,7 +150,15 @@ export const FieldsetLegend = forwardRef<HTMLDivElement, FieldsetLegendProps>(
       <BaseFieldset.Legend
         ref={ref}
         data-slot="fieldset-legend"
-        className={mergeClassName([labelClasses, "font-semibold"], className)}
+        className={mergeClassName(
+          [
+            labelClasses,
+            "font-semibold",
+            // As in FieldLabel.
+            "[:where([data-slot=fieldset]:not([class*=flex-row])>&)]:wrap-anywhere",
+          ],
+          className,
+        )}
         {...props}
       />
     );

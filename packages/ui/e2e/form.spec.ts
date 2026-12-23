@@ -127,6 +127,37 @@ test("a group's title is heavier than its options", async ({ page }) => {
   await expect(page.getByTestId("radio").locator("label")).toHaveCSS("font-weight", "500");
 });
 
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test("a word wider than the page breaks in every text part of a Field", async ({ page }) => {
+    await open(page);
+    const wide = await page.getByTestId("long").evaluate((group) => {
+      const edge = group.getBoundingClientRect().right + 0.5;
+      return [...group.querySelectorAll("[data-slot]")]
+        .filter((part) => {
+          const range = document.createRange();
+          range.selectNodeContents(part);
+          return range.getBoundingClientRect().right > edge;
+        })
+        .map((part) => part.getAttribute("data-slot"));
+    });
+    expect(wide).toEqual([]);
+  });
+
+  test("a label or legend beside its control keeps its word on one line", async ({ page }) => {
+    await open(page, { host: "[class*=flex-row] { flex-direction: row }" });
+    for (const word of ["Width", "Height", "Dimensions"]) {
+      const lines = await page.getByText(word, { exact: true }).evaluate((label) => {
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        return range.getClientRects().length;
+      });
+      expect(lines, word).toBe(1);
+    }
+  });
+});
+
 test("after a React action, the server's error has the focus and nothing typed is lost", async ({
   page,
 }) => {
