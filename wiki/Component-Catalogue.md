@@ -25,15 +25,15 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 
 | Component | What it is | Status |
 |---|---|---|
-| Avatar | Image with fallback initials, plus groups | 🔲 |
-| Badge | Status and count labels | 🔲 |
+| Avatar | Image with fallback initials, plus groups | ✅ |
+| Badge | Status and count labels | ✅ |
 | Card | Content container with header, body and footer | ✅ |
-| Table | Styled semantic table with sortable headers | 🔲 |
-| Kbd | Keyboard key hint | 🔲 |
-| Separator | Horizontal or vertical divider | 🔲 |
-| Skeleton | Loading placeholder | 🔲 |
-| Progress | Determinate and indeterminate bar | 🔲 |
-| Spinner | Loading indicator | 🔲 |
+| Table | Styled semantic table with sortable headers | ✅ |
+| Kbd | Keyboard key hint | ✅ |
+| Separator | Horizontal or vertical divider | ✅ |
+| Skeleton | Loading placeholder | ✅ |
+| Progress | Determinate and indeterminate bar | ✅ |
+| Spinner | Loading indicator | ✅ |
 
 ## Core: overlays and feedback
 
@@ -54,12 +54,12 @@ Planned for the first release. Status moves from 🔲 planned to 🚧 in progres
 
 | Component | What it is | Status |
 |---|---|---|
-| Tabs | Tabbed panels | 🔲 |
-| Accordion | Expandable sections | 🔲 |
-| Collapsible | Single show/hide region | 🔲 |
-| Breadcrumbs | Location trail | 🔲 |
-| Pagination | Page navigation | 🔲 |
-| Scroll Area | Custom-styled scrolling region | 🔲 |
+| Tabs | Tabbed panels | ✅ |
+| Accordion | Expandable sections | ✅ |
+| Collapsible | Single show/hide region | ✅ |
+| Breadcrumbs | Location trail | ✅ |
+| Pagination | Page navigation | ✅ |
+| Scroll Area | Custom-styled scrolling region | ✅ |
 
 ## Effects: text
 
