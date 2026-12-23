@@ -31,7 +31,7 @@ export interface RegistryItem {
   description: string;
   dependencies: string[];
   registryDependencies: string[];
-  files: { path: string; type: string; content: string }[];
+  files: { path: string; type: string; target?: string; content: string }[];
   cssVars?: { light: TokenMap; dark: TokenMap };
 }
 
@@ -55,7 +55,7 @@ function pathUnder(root: string, repoPath: string): string | undefined {
 
 /**
  * Where a repo file is served: package sources at `registryPathFor(…)`, block files at
- * `registry/glowyx/components/<block>/<file>`, which keeps a block's files side by side.
+ * `registry/glowyx/components/<block>/<file>`.
  */
 export function outputPathFor(repoPath: string): string {
   const srcRelPath = pathUnder(SRC_ROOT, repoPath);
@@ -63,6 +63,16 @@ export function outputPathFor(repoPath: string): string {
   const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
   if (blockPath) return `registry/${NAMESPACE}/components/${blockPath}`;
   throw new Error(`${repoPath} is outside ${SRC_ROOT} and ${BLOCKS_ROOT}`);
+}
+
+/**
+ * Where the CLI puts a block's file: in the block's own folder, under the user's components alias.
+ * The path alone won't do. From that, shadcn 4.24.1 drops the block's folder on Windows, and
+ * wherever the components folder has another name. A package file's type says where it goes.
+ */
+function targetFor(repoPath: string): string | undefined {
+  const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
+  return blockPath && `@components/${blockPath}`;
 }
 
 const SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"']+)\2/g;
@@ -351,7 +361,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
         dark: { ...usedVars?.dark, ...vars.dark },
       };
     }
-    return { path, type: file.type, content: served.content };
+    return { path, type: file.type, target: targetFor(file.path), content: served.content };
   });
 
   const built: RegistryItem = {

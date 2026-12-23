@@ -362,6 +362,8 @@ export const title = cn("text-lg");
     expect(file?.path).toBe("registry/glowyx/ui/dialog.tsx");
     expect(file?.content).toContain('from "@/registry/glowyx/ui/button"');
     expect(file?.content).not.toContain("./button.js");
+    // Its type names its folder, so it needs no target.
+    expect(file?.target).toBeUndefined();
     expect(built.cssVars).toBeUndefined();
   });
 
@@ -407,14 +409,26 @@ export const title = cn("text-lg");
       {
         path: "registry/glowyx/components/sales/sales.tsx",
         type: "registry:component",
+        target: "@components/sales/sales.tsx",
         content:
           '"use client";\nimport { Card } from "@/registry/glowyx/ui/card";\nimport { LineChart } from "@/registry/glowyx/ui/line-chart";\nimport { ArrowUpIcon } from "lucide-react";\nimport { rows } from "./data";\n',
       },
       {
         path: "registry/glowyx/components/sales/data.ts",
         type: "registry:component",
+        target: "@components/sales/data.ts",
         content: "export const rows = [];\n",
       },
+    ]);
+  });
+
+  // From the path alone, shadcn 4.24.1 drops the block's folder on Windows, and wherever the
+  // user's components folder isn't called "components".
+  it("sends each of a block's files to the block's own folder", () => {
+    const built = buildBlock({ "sales.tsx": "", "parts/row.tsx": "" });
+    expect(built.files.map((file) => file.target)).toEqual([
+      "@components/sales/sales.tsx",
+      "@components/sales/parts/row.tsx",
     ]);
   });
 
