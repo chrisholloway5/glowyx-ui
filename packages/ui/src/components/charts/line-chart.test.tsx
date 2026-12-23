@@ -167,7 +167,7 @@ describe("LineChart", () => {
     expect(all("line-chart-dot").map((dot) => dot.getAttribute("data-series"))).toEqual(["before"]);
   });
 
-  it("puts the guide on the active row and each dot at its value", () => {
+  it("puts the guide on the active row, and each line and dot at its series' values", () => {
     const data = [
       { day: "Mon", in: 5, out: 40 },
       { day: "Tue", in: 25, out: 30 },
@@ -195,6 +195,9 @@ describe("LineChart", () => {
     const left = (2 / 5) * 100;
     expect(percent(all("line-chart-guide")[0], "left")).toBeCloseTo(left, 3);
     // The ticks run 0, 20, 40, 60, so a value v sits (60 - v) sixtieths of the way down.
+    // Each line starts at its own series' first value: 5 and 40.
+    const starts = all("line-chart-line").map((line) => line.getAttribute("d")?.split("C")[0]);
+    expect(starts).toEqual(["M0 91.667", "M0 33.333"]);
     const [into, out] = all("line-chart-dot");
     expect(into).toHaveAttribute("data-series", "in");
     expect(percent(into, "left")).toBeCloseTo(left, 3);
@@ -235,12 +238,17 @@ describe("LineChart", () => {
         ]}
       />,
     );
-    const stops = Array.from(document.querySelectorAll("[data-slot=line-chart-svg] stop"));
-    expect(stops.map((stop) => (stop as SVGElement).style.getPropertyValue("stop-color"))).toEqual([
-      "var(--chart-1, oklch(0.5 0.22 265))",
-      "var(--chart-1, oklch(0.5 0.22 265))",
-      "rebeccapurple",
-      "rebeccapurple",
+    // From each area to the gradient its fill names.
+    const colours = all("line-chart-area").map((area) => {
+      const id = /^url\(#(.+)\)$/.exec(area.getAttribute("fill") ?? "")?.[1];
+      return Array.from(document.querySelectorAll(`[id="${id}"] stop`), (stop) =>
+        (stop as SVGElement).style.getPropertyValue("stop-color"),
+      );
+    });
+    const first = "var(--chart-1, oklch(0.5 0.22 265))";
+    expect(colours).toEqual([
+      [first, first],
+      ["rebeccapurple", "rebeccapurple"],
     ]);
   });
 
