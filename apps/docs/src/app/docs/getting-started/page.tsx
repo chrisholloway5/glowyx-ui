@@ -11,6 +11,17 @@ const followSystem = `<script>
   document.documentElement.classList.toggle("dark", dark);
 </script>`;
 
+const scrollingLayout = `.main {
+  position: relative;
+  overflow: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}`;
+
 export default function GettingStarted() {
   return (
     <div className="flex flex-col gap-14">
@@ -96,6 +107,22 @@ export default function GettingStarted() {
           <InlineCode>useReducedMotion</InlineCode>, <InlineCode>useInView</InlineCode> and{" "}
           <InlineCode>usePageVisible</InlineCode>.
         </P>
+      </Section>
+
+      <Section id="scrolling-layouts" title="Scrolling layouts">
+        <P>
+          If your main area scrolls instead of the page, give that area{" "}
+          <InlineCode>position: relative</InlineCode>, and do the same for anything else you make
+          scroll. A Checkbox, Select or other custom control with a <InlineCode>name</InlineCode>{" "}
+          has a visually hidden input beside it, and text for screen readers is hidden the same way.
+          Without that position, hidden content can make the page itself longer and add a second
+          scrollbar.
+        </P>
+        <P>
+          Give a sticky header a <InlineCode>z-index</InlineCode>, and anything else you lay over a
+          form. Without one, some components show on top of it and take its clicks.
+        </P>
+        <CodeBlock lang="css" code={scrollingLayout} />
       </Section>
 
       <Section id="content-security-policy" title="Strict Content Security Policy">

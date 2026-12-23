@@ -1765,6 +1765,13 @@ export const componentDocs: ComponentDoc[] = [
         inherits: renderNote("label"),
       },
     ],
+    notes: [
+      {
+        id: "clickable-cards",
+        title: "Clickable cards",
+        text: "To make a whole card toggle its control, put relative on the card and after:absolute after:inset-0 on the Label or FieldLabel. If the control has a name, also put static on the Label or Field that holds it. Otherwise only that part of the card takes the click.",
+      },
+    ],
     accessibility:
       "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself.",
   },
@@ -2769,6 +2776,13 @@ export const componentDocs: ComponentDoc[] = [
         component: "ScrollArea",
         rows: scrollAreaProps,
         inherits: everyPropOf("scroll-area", "Base UI Scroll Area"),
+      },
+    ],
+    notes: [
+      {
+        id: "pinned-and-hidden",
+        title: "Pinned buttons and hidden text",
+        text: "To keep a button or a fade in place while the content scrolls, put it beside the Scroll Area, in a box with position: relative. Inside the Scroll Area, it scrolls away once the content has a form control with a name. If the content has visually hidden text of your own, wrap the content in a box with position: relative. Otherwise that text can add blank space at the end of the page.",
       },
     ],
     keyboard: [
