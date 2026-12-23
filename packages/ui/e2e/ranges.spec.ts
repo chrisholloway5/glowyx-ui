@@ -85,3 +85,24 @@ test("an invalid slider has a red thumb, and focus still shows on it", async ({ 
   await expect.poll(() => css(thumb, "box-shadow")).toContain(`${red} 0px 0px 0px 5px`);
   expect(await css(thumb, "border-top-color")).toBe(red);
 });
+
+test("tracks, fills and thumbs are square at radius 0 and round by default", async ({ page }) => {
+  const parts = [
+    ["low", "slider-track"],
+    ["low", "slider-range"],
+    ["low", "slider-thumb"],
+    ["progress-low", "progress-track"],
+    ["progress-low", "progress-indicator"],
+  ] as const;
+  await open(page);
+  for (const [testId, slot] of parts) {
+    const el = part(page, testId, slot);
+    const { height } = (await el.boundingBox()) ?? { height: 0 };
+    const radius = Number.parseFloat(await css(el, "border-top-left-radius"));
+    expect(radius, slot).toBeGreaterThanOrEqual(height / 2);
+  }
+  await open(page, { host: ":root { --radius: 0px }" });
+  for (const [testId, slot] of parts) {
+    expect(await css(part(page, testId, slot), "border-top-left-radius"), slot).toBe("0px");
+  }
+});

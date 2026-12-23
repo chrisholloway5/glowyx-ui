@@ -18,13 +18,13 @@ export type SliderProps<Value extends number | readonly number[] = number | read
   BaseSlider.Root.Props<Value> & SliderOwnProps;
 
 const trackClasses = [
-  "h-1.5 w-full rounded-full bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
+  "h-1.5 w-full rounded-[calc(var(--radius)*4)] bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
 ].join(" ");
 
-const rangeClasses = ["rounded-full bg-primary select-none"].join(" ");
+const rangeClasses = ["rounded-[calc(var(--radius)*4)] bg-primary select-none"].join(" ");
 
 const thumbClasses = [
-  "size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none",
+  "size-5 rounded-[calc(var(--radius)*4)] border-2 border-primary bg-background shadow-xs select-none",
   "transition-[box-shadow] duration-150 motion-reduce:transition-none",
   "has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
   "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",

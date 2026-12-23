@@ -9,6 +9,16 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 const keyframes =
   "@keyframes glowyx-progress-indeterminate{from{transform:translateX(calc(-100% * var(--glowyx-progress-dir, 1)))}to{transform:translateX(calc(250% * var(--glowyx-progress-dir, 1)))}}";
 
+const trackClasses = [
+  "relative h-2 w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
+].join(" ");
+
+const indicatorClasses = [
+  "h-full rounded-[calc(var(--radius)*4)] bg-primary transition-[width] duration-150 motion-reduce:transition-none",
+  "rtl:[--glowyx-progress-dir:-1] data-indeterminate:w-2/5 data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite]",
+  "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70",
+].join(" ");
+
 export type ProgressProps = BaseProgress.Root.Props;
 
 /** `value` is a number, or `null` for a task whose length isn't known. */
@@ -30,14 +40,8 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
           {children}
         </div>
       ) : null}
-      <BaseProgress.Track
-        data-slot="progress-track"
-        className="relative h-2 w-full overflow-hidden rounded-full bg-muted"
-      >
-        <BaseProgress.Indicator
-          data-slot="progress-indicator"
-          className="h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none data-indeterminate:w-2/5 rtl:[--glowyx-progress-dir:-1] data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite] motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70"
-        />
+      <BaseProgress.Track data-slot="progress-track" className={trackClasses}>
+        <BaseProgress.Indicator data-slot="progress-indicator" className={indicatorClasses} />
       </BaseProgress.Track>
       {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
       {value === null ? (
