@@ -122,7 +122,10 @@ export interface Toast {
   success(title: ReactNode, options?: ToastOptions): string;
   warning(title: ReactNode, options?: ToastOptions): string;
   error(title: ReactNode, options?: ToastOptions): string;
-  /** Shows loading, then the outcome, in one toast. Returns the promise it was given. */
+  /**
+   * Shows loading, then the outcome in its place, or as a new toast if the loading one was closed.
+   * Returns the promise it was given.
+   */
   promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T>;
   /** Closes one toast, or every toast when given no id. */
   dismiss(id?: string): void;
