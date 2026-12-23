@@ -408,7 +408,7 @@ const selectContentProps = {
 const selectValueProps = {
   placeholder: {
     type: "ReactNode",
-    description: "Shown while nothing is chosen. Show the form of an answer, not the label.",
+    description: "Shown while nothing is chosen.",
   },
 } satisfies Partial<PropDocs<SelectValueProps>>;
 
