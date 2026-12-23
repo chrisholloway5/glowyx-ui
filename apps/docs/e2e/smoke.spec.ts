@@ -110,6 +110,12 @@ test("the Accordion example opens a section and shows its answer", async ({ page
   await expect(page.getByText("The free plan covers one project.").first()).toBeVisible();
 });
 
+test("the Collapsible example shows its content when opened", async ({ page }) => {
+  await page.goto("/docs/components/collapsible/");
+  await page.getByRole("button", { name: "Show items" }).first().click();
+  await expect(page.getByText("Pen set").first()).toBeVisible();
+});
+
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/button/");

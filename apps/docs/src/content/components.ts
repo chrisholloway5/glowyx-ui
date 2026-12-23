@@ -496,6 +496,41 @@ const accordionTriggerProps = {
   },
 };
 
+const collapsibleProps = {
+  open: {
+    type: "boolean",
+    description: "Whether the content is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the content starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called with the new state when the content opens or closes.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the trigger and keeps the content from opening or closing.",
+  },
+};
+
+const collapsibleContentProps = {
+  keepMounted: {
+    type: "boolean",
+    default: "false",
+    description: "Keeps the content in the page, hidden, while it is closed.",
+  },
+  hiddenUntilFound: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Keeps closed content in the page, hidden until found, so find in page reaches its text. Leave it off when the content holds form fields, which a hidden field would still submit.",
+  },
+};
+
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
     type: "string[]",
@@ -2010,6 +2045,30 @@ export const componentDocs: ComponentDoc[] = [
       "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out.",
     motion:
       "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
+  },
+  {
+    slug: "collapsible",
+    title: "Collapsible",
+    description: "One section that opens and closes from a trigger.",
+    category: "navigation",
+    registryName: "collapsible",
+    imports: ["Collapsible", "CollapsibleContent", "CollapsibleTrigger"],
+    usage:
+      'export function OrderItems() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>Show items</CollapsibleTrigger>\n      <CollapsibleContent>Notebook, pen set and desk lamp.</CollapsibleContent>\n    </Collapsible>\n  );\n}',
+    examples: ["collapsible-basic"],
+    props: [
+      {
+        component: "Collapsible",
+        rows: collapsibleProps,
+        inherits: everyPropOf("collapsible", "Base UI Collapsible"),
+      },
+      { component: "CollapsibleContent", rows: collapsibleContentProps },
+    ],
+    keyboard: [{ keys: "Enter or Space", action: "Opens or closes the content." }],
+    accessibility:
+      "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens.",
+    motion:
+      "The content opens and closes over 150 ms; with reduced motion it appears and goes at once.",
   },
   {
     slug: "gradient-text",

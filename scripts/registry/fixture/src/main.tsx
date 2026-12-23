@@ -20,6 +20,7 @@ import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/collapsible";
 import {
   Combobox,
   ComboboxContent,
@@ -258,6 +259,12 @@ function App() {
               <AccordionContent>Returns are free for 30 days.</AccordionContent>
             </AccordionItem>
           </Accordion>
+          <Collapsible>
+            <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+              Show items
+            </CollapsibleTrigger>
+            <CollapsibleContent>Notebook, pen set and desk lamp.</CollapsibleContent>
+          </Collapsible>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>
