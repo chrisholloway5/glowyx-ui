@@ -1,10 +1,12 @@
 /**
- * Pure functions that turn packages/ui source files into shadcn registry items.
- * The registry and the npm package are built from the same files.
+ * Pure functions that turn packages/ui source files, and the docs' blocks, into shadcn registry
+ * items. The registry and the npm package are built from the same files; blocks are only in the
+ * registry.
  */
 import { posix } from "node:path";
 
 export const SRC_ROOT = "packages/ui/src";
+export const BLOCKS_ROOT = "apps/docs/src/blocks";
 const NAMESPACE = "glowyx";
 
 type TokenMap = Record<string, string>;
@@ -46,10 +48,31 @@ export function registryPathFor(srcRelPath: string): string {
   return `registry/${NAMESPACE}/${folderFor(srcRelPath)}/${posix.basename(srcRelPath)}`;
 }
 
+/** The part of `repoPath` under `root`, or `undefined` when it isn't in there. */
+function pathUnder(root: string, repoPath: string): string | undefined {
+  return repoPath.startsWith(`${root}/`) ? repoPath.slice(root.length + 1) : undefined;
+}
+
+/**
+ * Where a repo file is served: package sources at `registryPathFor(…)`, block files at
+ * `registry/glowyx/components/<block>/<file>`, which keeps a block's files side by side.
+ */
+export function outputPathFor(repoPath: string): string {
+  const srcRelPath = pathUnder(SRC_ROOT, repoPath);
+  if (srcRelPath) return registryPathFor(srcRelPath);
+  const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
+  if (blockPath) return `registry/${NAMESPACE}/components/${blockPath}`;
+  throw new Error(`${repoPath} is outside ${SRC_ROOT} and ${BLOCKS_ROOT}`);
+}
+
 const SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"']+)\2/g;
 
+function withoutExtension(path: string): string {
+  return path.replace(/\.(js|ts|tsx)$/, "");
+}
+
 function stem(path: string): string {
-  return posix.basename(path).replace(/\.(js|ts|tsx)$/, "");
+  return withoutExtension(posix.basename(path));
 }
 
 /** The source-relative path a relative specifier in `srcRelPath` points at (extension dropped). */
@@ -150,27 +173,66 @@ export function cssVarsFor(
   return { light: pick(tokens.light), dark: pick(tokens.dark) };
 }
 
-export function buildItem(
+interface BuildContext {
+  baseUrl: string;
+  tokens: Tokens;
+  pkgDeps: Record<string, string>;
+  read: (path: string) => string;
+}
+
+/** A file's content as the registry serves it, and the packages and items that content imports. */
+interface ServedFile {
+  content: string;
+  dependencies: string[];
+  registryNames: string[];
+}
+
+function servePackageFile(
+  source: string,
+  srcRelPath: string,
   item: ManifestItem,
-  ctx: {
-    baseUrl: string;
-    tokens: Tokens;
-    pkgDeps: Record<string, string>;
-    read: (path: string) => string;
-  },
-): RegistryItem {
+  ctx: BuildContext,
+): ServedFile {
+  const { dependencies, registryNames } = collectDependencies(source, srcRelPath, ctx.pkgDeps);
+  // An item's own files reach each other directly; only other items are dependencies.
+  const own = new Set(item.files.map((file) => stem(file.path)));
+  return {
+    content: rewriteImports(source, srcRelPath),
+    dependencies,
+    registryNames: registryNames.filter((name) => !own.has(name)),
+  };
+}
+
+/** A block's files are served side by side, so they keep their relative imports of each other. */
+function serveBlockFile(
+  source: string,
+  repoPath: string,
+  item: ManifestItem,
+  ctx: BuildContext,
+): ServedFile {
+  const own = new Set(item.files.map((file) => withoutExtension(file.path)));
+  for (const [, , , specifier] of source.matchAll(SPECIFIER)) {
+    if (specifier?.startsWith(".") && !own.has(resolveRelative(specifier, repoPath)))
+      throw new Error(`${repoPath} imports "${specifier}", which isn't a file of its item`);
+  }
+  const { dependencies } = collectDependencies(source, repoPath, ctx.pkgDeps);
+  return { content: source, dependencies, registryNames: [] };
+}
+
+export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>();
   let usedVars: { light: TokenMap; dark: TokenMap } | undefined;
 
   const files = item.files.map((file) => {
-    if (!file.path.startsWith(`${SRC_ROOT}/`))
-      throw new Error(`${file.path} is outside ${SRC_ROOT}`);
-    const srcRel = file.path.slice(SRC_ROOT.length + 1);
+    const path = outputPathFor(file.path);
     const source = ctx.read(file.path);
-    const deps = collectDependencies(source, srcRel, ctx.pkgDeps);
-    for (const d of deps.dependencies) dependencies.add(d);
-    for (const n of deps.registryNames) registryNames.add(n);
+    const srcRelPath = pathUnder(SRC_ROOT, file.path);
+    const served = srcRelPath
+      ? servePackageFile(source, srcRelPath, item, ctx)
+      : serveBlockFile(source, file.path, item, ctx);
+    for (const d of served.dependencies) dependencies.add(d);
+    for (const n of served.registryNames) registryNames.add(n);
     const vars = cssVarsFor(source, ctx.tokens);
     if (vars) {
       usedVars = {
@@ -178,15 +240,8 @@ export function buildItem(
         dark: { ...usedVars?.dark, ...vars.dark },
       };
     }
-    return {
-      path: registryPathFor(srcRel),
-      type: file.type,
-      content: rewriteImports(source, srcRel),
-    };
+    return { path, type: file.type, content: served.content };
   });
-
-  // An item's own files reach each other directly; only other items are dependencies.
-  for (const file of item.files) registryNames.delete(stem(file.path));
 
   const built: RegistryItem = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",

@@ -4,6 +4,7 @@ import {
   collectDependencies,
   cssVarsFor,
   type ManifestItem,
+  outputPathFor,
   parseTokens,
   registryPathFor,
   rewriteImports,
@@ -15,6 +16,29 @@ const tokens = parseTokens(
     ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--chart-1:oklch(0.7 0.16 265);--chart-2:oklch(0.72 0.15 38);--chart-3:oklch(0.87 0.14 90);--chart-4:oklch(0.8 0.1 190);--chart-5:oklch(0.6 0.15 330);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);--destructive:oklch(0.67 0.2 27);--destructive-foreground:oklch(0.15 0.03 27);}",
 );
 
+const BLOCK = "apps/docs/src/blocks/sales";
+
+/** Builds a block from its files, given by name. */
+const buildBlock = (sources: Record<string, string>, pkgDeps: Record<string, string> = {}) =>
+  buildItem(
+    {
+      name: "sales",
+      type: "registry:block",
+      title: "Sales",
+      description: "A sales page.",
+      files: Object.keys(sources).map((file) => ({
+        path: `${BLOCK}/${file}`,
+        type: "registry:component",
+      })),
+    },
+    {
+      baseUrl: "https://x.test",
+      tokens,
+      pkgDeps,
+      read: (path) => sources[path.slice(BLOCK.length + 1)] ?? "",
+    },
+  );
+
 describe("registry lib", () => {
   it("maps source paths into the registry layout", () => {
     expect(registryPathFor("components/ui/button.tsx")).toBe("registry/glowyx/ui/button.tsx");
@@ -22,6 +46,20 @@ describe("registry lib", () => {
     expect(registryPathFor("hooks/use-in-view.ts")).toBe("registry/glowyx/hooks/use-in-view.ts");
     expect(registryPathFor("lib/button-variants.ts")).toBe(
       "registry/glowyx/lib/button-variants.ts",
+    );
+  });
+
+  it("puts block files under components/<block>/, and refuses other folders", () => {
+    expect(outputPathFor("apps/docs/src/blocks/analytics-dashboard/analytics-dashboard.tsx")).toBe(
+      "registry/glowyx/components/analytics-dashboard/analytics-dashboard.tsx",
+    );
+    expect(outputPathFor("packages/ui/src/components/ui/card.tsx")).toBe(
+      "registry/glowyx/ui/card.tsx",
+    );
+    expect(() => outputPathFor("apps/docs/src/examples/card-basic.tsx")).toThrow(
+      new Error(
+        "apps/docs/src/examples/card-basic.tsx is outside packages/ui/src and apps/docs/src/blocks",
+      ),
     );
   });
 
@@ -174,6 +212,67 @@ describe("registry lib", () => {
     expect(file?.content).toContain('from "@/registry/glowyx/ui/button"');
     expect(file?.content).not.toContain("./button.js");
     expect(built.cssVars).toBeUndefined();
+  });
+
+  it("refuses an item's file from outside the package and the blocks", () => {
+    const item: ManifestItem = {
+      name: "card-basic",
+      type: "registry:component",
+      title: "Card basic",
+      description: "An example.",
+      files: [{ path: "apps/docs/src/examples/card-basic.tsx", type: "registry:component" }],
+    };
+    expect(() =>
+      buildItem(item, {
+        baseUrl: "https://x.test",
+        tokens,
+        pkgDeps: {},
+        read: () => "",
+      }),
+    ).toThrow(
+      new Error(
+        "apps/docs/src/examples/card-basic.tsx is outside packages/ui/src and apps/docs/src/blocks",
+      ),
+    );
+  });
+
+  it("builds a block item from its imports", () => {
+    const built = buildBlock(
+      {
+        "sales.tsx":
+          '"use client";\nimport { ArrowUpIcon } from "lucide-react";\nimport { rows } from "./data";\n',
+        "data.ts": "export const rows = [];\n",
+      },
+      { "lucide-react": "^1.95.0" },
+    );
+    expect(built.type).toBe("registry:block");
+    expect(built.registryDependencies).toEqual([]);
+    expect(built.dependencies).toEqual(["lucide-react@^1.95.0"]);
+    expect(built.files).toEqual([
+      {
+        path: "registry/glowyx/components/sales/sales.tsx",
+        type: "registry:component",
+        content:
+          '"use client";\nimport { ArrowUpIcon } from "lucide-react";\nimport { rows } from "./data";\n',
+      },
+      {
+        path: "registry/glowyx/components/sales/data.ts",
+        type: "registry:component",
+        content: "export const rows = [];\n",
+      },
+    ]);
+  });
+
+  it("refuses a block's relative import of a file outside its item", () => {
+    const build = (specifier: string) =>
+      buildBlock({ "sales.tsx": `import { a } from "${specifier}";\n`, "data.ts": "" });
+    // An example, another block's file of the same name, and one of its own its item doesn't list.
+    for (const specifier of ["../../examples/card-basic", "../returns/data", "./rows"]) {
+      expect(() => build(specifier)).toThrow(
+        new Error(`${BLOCK}/sales.tsx imports "${specifier}", which isn't a file of its item`),
+      );
+    }
+    expect(() => build("./data")).not.toThrow();
   });
 
   it("builds the theme item from the tokens", () => {

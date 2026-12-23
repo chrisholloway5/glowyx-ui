@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { buildItem, type ManifestItem, parseTokens, registryPathFor, SRC_ROOT } from "./lib.ts";
+import { buildItem, type ManifestItem, outputPathFor, parseTokens, SRC_ROOT } from "./lib.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const { values } = parseArgs({
@@ -37,10 +37,7 @@ const index = {
   ...manifest,
   items: manifest.items.map((item) => ({
     ...item,
-    files: item.files.map((file) => ({
-      ...file,
-      path: registryPathFor(file.path.slice(SRC_ROOT.length + 1)),
-    })),
+    files: item.files.map((file) => ({ ...file, path: outputPathFor(file.path) })),
   })),
 };
 writeFileSync(join(outDir, "registry.json"), `${JSON.stringify(index, null, 2)}\n`);
