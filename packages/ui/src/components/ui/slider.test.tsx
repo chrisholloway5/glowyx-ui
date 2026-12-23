@@ -159,6 +159,20 @@ describe("Slider", () => {
     expect(root.className).toContain("w-48");
   });
 
+  it("hands inputRef the first thumb's input, which takes the focus", async () => {
+    const inputRef = createRef<HTMLInputElement>();
+    render(
+      <Slider
+        inputRef={inputRef}
+        defaultValue={[20, 80]}
+        thumbLabels={["Minimum price", "Maximum price"]}
+      />,
+    );
+    const first = await screen.findByRole("slider", { name: "Minimum price" });
+    inputRef.current?.focus();
+    expect(first).toHaveFocus();
+  });
+
   it("puts data-slot on every part", () => {
     const { container } = render(
       <Slider defaultValue={50}>

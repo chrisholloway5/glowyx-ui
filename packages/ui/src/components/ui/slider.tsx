@@ -1,13 +1,15 @@
 "use client";
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { Children, forwardRef, type ReactElement, type RefAttributes } from "react";
+import { Children, forwardRef, type ReactElement, type Ref, type RefAttributes } from "react";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface SliderOwnProps {
   /** An accessible name for each thumb, in order. Needed for every thumb of a range. One thumb can take its name from SliderLabel or `aria-label` instead. */
   thumbLabels?: string[] | undefined;
+  /** A ref to the first thumb's input, for moving the focus to the slider from code. `ref` is the root element, which can't take the focus. */
+  inputRef?: Ref<HTMLInputElement> | undefined;
 }
 
 /** `Value` is a number for one thumb, or a list of numbers with one entry per thumb. */
@@ -19,6 +21,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     className,
     children,
     thumbLabels,
+    inputRef,
     value,
     defaultValue,
     thumbAlignment = "edge",
@@ -71,6 +74,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
               // biome-ignore lint/suspicious/noArrayIndexKey: index is the thumb's identity
               key={index}
               index={index}
+              inputRef={index === 0 ? inputRef : undefined}
               data-slot="slider-thumb"
               aria-label={namesThumb ? label : thumbLabels?.[index]}
               aria-labelledby={namesThumb ? labelledBy : undefined}

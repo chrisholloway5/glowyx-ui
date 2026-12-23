@@ -697,6 +697,11 @@ const sliderOwnProps: PropDocs<SliderOwnProps> = {
     description:
       "An accessible name for each thumb, in order. Needed for every thumb of a range. One thumb can take its name from SliderLabel or aria-label instead.",
   },
+  inputRef: {
+    type: "React.Ref<HTMLInputElement>",
+    description:
+      "A ref to the first thumb's input, for moving the focus to the slider from code. ref is the root element, which can't take the focus.",
+  },
 };
 
 const sliderProps = {
