@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { componentDocs } from "../src/content/components";
 
 const componentSlugs = componentDocs.map((doc) => doc.slug);
@@ -177,3 +177,44 @@ test("an open dialog covers the sticky site header", async ({ page }) => {
   });
   expect(covered).toBe(true);
 });
+
+const descriptionCases = [
+  {
+    page: "/docs/components/checkbox/",
+    control: "checkbox",
+    label: "Accept the terms",
+    description: "You can leave at any time.",
+  },
+] as const;
+
+async function textStart(locator: Locator) {
+  return locator.evaluate((element) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent?.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = range.getClientRects();
+      // The first line box: a text node's leading whitespace is collapsed away.
+      return rects[0]?.left ?? range.getBoundingClientRect().left;
+    }
+    throw new Error("no text node");
+  });
+}
+
+for (const item of descriptionCases) {
+  test(`${item.page} lines the description up under the label text`, async ({ page }) => {
+    await page.goto(item.page);
+    const label = page.locator("[data-slot=field-label]", { hasText: item.label });
+    const description = page.locator("[data-slot=field-description]", {
+      hasText: item.description,
+    });
+    await expect(label).toHaveCount(1);
+    await expect(description).toHaveCount(1);
+    const [labelLeft, descriptionLeft] = [await textStart(label), await textStart(description)];
+    expect(Math.abs(labelLeft - descriptionLeft)).toBeLessThanOrEqual(1);
+    await expect(page.getByRole(item.control, { name: item.label })).toHaveAccessibleDescription(
+      item.description,
+    );
+  });
+}
