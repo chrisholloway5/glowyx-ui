@@ -167,7 +167,7 @@ The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) has the 
 
 ## Versions
 
-Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything, and they are all that npm's default range, `^0.1.0`, lets in. You decide when to move to 0.2.0.
+Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything, and `npm update` takes only those.
 
 ## Contributing
 
