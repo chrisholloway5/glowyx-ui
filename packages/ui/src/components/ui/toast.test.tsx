@@ -1,0 +1,384 @@
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { statusChip, statusClasses } from "../../lib/status-styles.js";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./dialog.js";
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "./drawer.js";
+import { Toaster, toast } from "./toast.js";
+
+// Toasts are module state: nothing may carry over between tests.
+afterEach(() => {
+  vi.useRealTimers();
+  act(() => toast.dismiss());
+});
+
+const statuses = ["info", "success", "warning", "error"] as const;
+// The class lucide-react gives each status icon's svg.
+const iconClasses = {
+  info: "lucide-info",
+  success: "lucide-circle-check",
+  warning: "lucide-triangle-alert",
+  error: "lucide-circle-x",
+} as const;
+
+describe("Toaster", () => {
+  it("shows a toast with its title and description in the Notifications region", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast("Saved", { description: "Your profile is up to date." });
+    });
+    const region = screen.getByRole("region", { name: "Notifications" });
+    expect(await within(region).findByText("Saved")).toBeInTheDocument();
+    expect(within(region).getByText("Your profile is up to date.")).toBeInTheDocument();
+  });
+
+  it("names the region with label", () => {
+    render(<Toaster label="Notifications fr" />);
+    expect(screen.getByRole("region", { name: "Notifications fr" })).toBeInTheDocument();
+  });
+
+  it.each(statuses)("shows a %s toast with its chip and icon", async (status) => {
+    render(<Toaster />);
+    act(() => {
+      toast[status]("Done");
+    });
+    await waitFor(() => expect(document.querySelector("[data-slot=toast-icon]")).not.toBeNull());
+    const chip = document.querySelector("[data-slot=toast-icon]");
+    expect(chip).toHaveAttribute("aria-hidden", "true");
+    for (const name of [...statusChip.split(" "), ...statusClasses[status].split(" ")]) {
+      expect(chip, name).toHaveClass(name);
+    }
+    expect(chip?.querySelector("svg")).toHaveClass(iconClasses[status]);
+  });
+
+  it("shows a plain toast with no chip", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast("Plain");
+    });
+    await screen.findByText("Plain");
+    expect(document.querySelector("[data-slot=toast-icon]")).toBeNull();
+  });
+
+  it("reads an error at once", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.error("Payment failed");
+    });
+    // Base UI hides a high-priority toast from the tree until it has focus, and announces it from a separate alert.
+    const toastElement = await screen.findByRole("alertdialog", { hidden: true });
+    expect(toastElement).toHaveTextContent("Payment failed");
+    expect(toastElement).toHaveAttribute("aria-labelledby");
+  });
+
+  it("lets the options of an error say otherwise", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.error("Payment failed", { priority: "low" });
+    });
+    expect(await screen.findByRole("dialog", { name: "Payment failed" })).toBeInTheDocument();
+    expect(screen.queryByRole("alertdialog", { hidden: true })).toBeNull();
+  });
+
+  it("runs its action, then closes", async () => {
+    const onClick = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+    });
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByText("Archived")).toBeNull());
+  });
+
+  it("closes with its close button, named by closeLabel", async () => {
+    const { unmount } = render(<Toaster />);
+    act(() => {
+      toast("One");
+    });
+    await userEvent.click(await screen.findByLabelText("Close"));
+    await waitFor(() => expect(screen.queryByText("One")).toBeNull());
+    unmount();
+    render(<Toaster closeLabel="Fermer" />);
+    act(() => {
+      toast("Two");
+    });
+    expect(await screen.findByLabelText("Fermer")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Close")).toBeNull();
+  });
+
+  it("closes after its timeout", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<Toaster />);
+    act(() => {
+      toast("Soon gone", { timeout: 1000 });
+    });
+    expect(await screen.findByText("Soon gone")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(900);
+    });
+    expect(screen.getByText("Soon gone")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    await waitFor(() => expect(screen.queryByText("Soon gone")).toBeNull());
+  });
+
+  it("keeps a toast with timeout={0} on the Toaster until it is closed", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<Toaster timeout={0} />);
+    act(() => {
+      toast("Stays");
+    });
+    await screen.findByText("Stays");
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(screen.getByText("Stays")).toBeInTheDocument();
+  });
+
+  it("calls onClose when the toast closes", async () => {
+    const onClose = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Closing", { onClose });
+    });
+    await userEvent.click(await screen.findByLabelText("Close"));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows loading, then the outcome, for toast.promise", async () => {
+    let resolve: (value: string) => void = () => {};
+    const upload = new Promise<string>((done) => {
+      resolve = done;
+    });
+    render(<Toaster />);
+    let returned: Promise<string> | undefined;
+    act(() => {
+      returned = toast.promise(upload, {
+        loading: "Uploading…",
+        success: (name) => `Uploaded ${name}`,
+        error: "Upload failed",
+      });
+    });
+    expect(returned).toBe(upload);
+    await screen.findByText("Uploading…");
+    const chip = document.querySelector("[data-slot=toast-icon]");
+    for (const name of [...statusChip.split(" "), ...statusClasses.default.split(" ")]) {
+      expect(chip, name).toHaveClass(name);
+    }
+    expect(chip?.querySelector("svg")).toHaveClass("lucide-loader-circle", "animate-spin");
+    await act(async () => {
+      resolve("photo.png");
+      await upload;
+    });
+    expect(await screen.findByText("Uploaded photo.png")).toBeInTheDocument();
+    expect(screen.queryByText("Uploading…")).toBeNull();
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(document.querySelector("[data-slot=toast-icon] svg")).toHaveClass("lucide-circle-check");
+  });
+
+  it("shows the error message when the promise rejects", async () => {
+    const failed = Promise.reject(new Error("no network"));
+    failed.catch(() => {});
+    render(<Toaster />);
+    act(() => {
+      toast
+        .promise(failed, {
+          loading: "Uploading…",
+          success: "Uploaded",
+          error: (error) => `Failed: ${(error as Error).message}`,
+        })
+        .catch(() => {});
+    });
+    const failure = await screen.findByRole("alertdialog", { hidden: true });
+    expect(failure).toHaveTextContent("Failed: no network");
+  });
+
+  it("dismisses one toast, or every toast", async () => {
+    render(<Toaster />);
+    let first = "";
+    act(() => {
+      first = toast("First");
+      toast("Second");
+    });
+    await screen.findByText("Second");
+    act(() => toast.dismiss(first));
+    await waitFor(() => expect(screen.queryByText("First")).toBeNull());
+    expect(screen.getByText("Second")).toBeInTheDocument();
+    act(() => toast.dismiss());
+    await waitFor(() => expect(screen.queryByText("Second")).toBeNull());
+  });
+
+  it("uses the id it is given, and returns it", async () => {
+    render(<Toaster />);
+    let id = "";
+    act(() => {
+      id = toast("Mine", { id: "mine" });
+    });
+    expect(id).toBe("mine");
+    await screen.findByText("Mine");
+  });
+
+  it("puts at most limit toasts on screen", async () => {
+    render(<Toaster limit={2} />);
+    act(() => {
+      toast("A");
+      toast("B");
+      toast("C");
+    });
+    await screen.findByText("C");
+    expect(document.querySelectorAll("[data-slot=toast][data-limited]")).toHaveLength(1);
+  });
+
+  it("shows a toast() fired before the Toaster mounted", async () => {
+    act(() => {
+      toast("Welcome back");
+    });
+    render(<Toaster />);
+    expect(await screen.findByText("Welcome back")).toBeInTheDocument();
+  });
+
+  it("keeps a queued toast's changes, and drops a dismissed one, before the Toaster mounts", async () => {
+    act(() => {
+      toast("Kept", { id: "kept" });
+      toast("Kept, changed", { id: "kept" });
+      const gone = toast("Gone");
+      toast.dismiss(gone);
+    });
+    render(<Toaster />);
+    expect(await screen.findByText("Kept, changed")).toBeInTheDocument();
+    expect(screen.queryByText("Kept")).toBeNull();
+    expect(screen.queryByText("Gone")).toBeNull();
+  });
+
+  it("finishes a toast.promise that started before the Toaster mounted", async () => {
+    let resolve: () => void = () => {};
+    const work = new Promise<void>((done) => {
+      resolve = done;
+    });
+    act(() => {
+      toast.promise(work, { loading: "Working…", success: "Done", error: "Failed" });
+    });
+    render(<Toaster />);
+    await screen.findByText("Working…");
+    await act(async () => {
+      resolve();
+      await work;
+    });
+    expect(await screen.findByText("Done")).toBeInTheDocument();
+  });
+
+  it("puts the viewport at its position", async () => {
+    const { unmount } = render(<Toaster />);
+    const viewport = document.querySelector("[data-slot=toast-viewport]");
+    expect(viewport).toHaveClass("bottom-4", "right-4", "flex-col-reverse");
+    unmount();
+    render(<Toaster position="top-center" />);
+    expect(document.querySelector("[data-slot=toast-viewport]")).toHaveClass(
+      "top-4",
+      "left-1/2",
+      "-translate-x-1/2",
+      "flex-col",
+    );
+  });
+
+  // A modal with a backdrop already ignores a press that isn't on its backdrop; a non-modal one counts any
+  // press outside it, a toast included, as a dismissal. Both must stay open.
+  it.each([true, false])(
+    "pressing a toast's action keeps an open Dialog open (modal %s)",
+    async (modal) => {
+      const onClick = vi.fn();
+      render(
+        <>
+          <Toaster />
+          <Dialog modal={modal}>
+            <DialogTrigger>Open</DialogTrigger>
+            <DialogContent>
+              <DialogTitle>Edit profile</DialogTitle>
+            </DialogContent>
+          </Dialog>
+        </>,
+      );
+      // The Toaster is already on the page when the dialog opens, as it is in a root layout.
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      await screen.findByRole("dialog", { name: "Edit profile" });
+      act(() => {
+        toast("Copied", { action: { label: "Undo", onClick } });
+      });
+      await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("dialog", { name: "Edit profile" })).toBeInTheDocument();
+    },
+  );
+
+  it.each([true, false])(
+    "pressing a toast's action keeps an open Drawer open (modal %s)",
+    async (modal) => {
+      const onClick = vi.fn();
+      render(
+        <>
+          <Toaster />
+          <Drawer modal={modal}>
+            <DrawerTrigger>Open</DrawerTrigger>
+            <DrawerContent>
+              <DrawerTitle>Filters</DrawerTitle>
+            </DrawerContent>
+          </Drawer>
+        </>,
+      );
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      await screen.findByRole("dialog", { name: "Filters" });
+      act(() => {
+        toast("Copied", { action: { label: "Undo", onClick } });
+      });
+      await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
+    },
+  );
+
+  it("merges className onto the viewport", () => {
+    render(<Toaster className="extra" />);
+    const viewport = screen.getByRole("region", { name: "Notifications" });
+    expect(viewport).toHaveClass("extra", "fixed", "z-60");
+    expect(viewport.className.endsWith("extra")).toBe(true);
+    expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
+  });
+
+  it("puts data-slot on every part", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.success("Saved", { description: "All good.", action: { label: "Undo", onClick() {} } });
+    });
+    await screen.findByText("Saved");
+    for (const slot of [
+      "toast-viewport",
+      "toast",
+      "toast-icon",
+      "toast-content",
+      "toast-title",
+      "toast-description",
+      "toast-action",
+      "toast-close",
+    ]) {
+      expect(document.querySelector(`[data-slot=${slot}]`), slot).not.toBeNull();
+    }
+  });
+
+  it("server-renders without touching window", () => {
+    expect(() => renderToString(<Toaster />)).not.toThrow();
+  });
+
+  it("has no axe violations with no toast and with a toast showing", async () => {
+    render(<Toaster />);
+    await expectNoA11yViolations(document.body);
+    act(() => {
+      toast.success("Saved", { description: "All good.", action: { label: "Undo", onClick() {} } });
+    });
+    await screen.findByText("Saved");
+    await expectNoA11yViolations(document.body);
+  });
+});

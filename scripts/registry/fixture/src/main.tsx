@@ -79,6 +79,7 @@ import {
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
 import { Textarea } from "@/ui/textarea";
+import { Toaster, toast } from "@/ui/toast";
 import { Toggle } from "@/ui/toggle";
 import { ToggleGroup } from "@/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/tooltip";
@@ -236,6 +237,7 @@ function App() {
               <MenuItem>Rename</MenuItem>
             </ContextMenuContent>
           </ContextMenu>
+          <Button onClick={() => toast.success("Saved")}>Save</Button>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>
@@ -248,5 +250,6 @@ if (root)
   createRoot(root).render(
     <StrictMode>
       <App />
+      <Toaster />
     </StrictMode>,
   );

@@ -311,6 +311,13 @@ const api = [
   "ContextMenuProps",
   "ContextMenuTriggerProps",
   "ContextMenuContentProps",
+  "Toaster",
+  "toast",
+  "Toast",
+  "ToasterProps",
+  "ToastOptions",
+  "ToastPosition",
+  "ToastPromiseMessages",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.

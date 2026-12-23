@@ -153,6 +153,12 @@ try {
       ? undefined
       : 'does not import "@/lib/status-styles"',
   );
+  expectFile(app, "src/ui/toast.tsx", (text) => {
+    for (const path of ["@/lib/status-styles", "@/ui/button"]) {
+      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
+    }
+    return undefined;
+  });
   expectFile(app, "src/lib/status-styles.ts", (text) =>
     /^\s*["']use client["']/.test(text) ? 'must not start with "use client"' : undefined,
   );
