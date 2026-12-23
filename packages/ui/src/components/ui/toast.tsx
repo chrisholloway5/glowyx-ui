@@ -92,12 +92,6 @@ function add(options: AddOptions & { id: string }): string {
   return id;
 }
 
-function update(id: string, changes: Partial<AddOptions>): void {
-  const queued = pending.find((entry) => entry.id === id);
-  if (queued) Object.assign(queued, changes);
-  else manager.update(id, changes);
-}
-
 function dismiss(id?: string): void {
   pending = id === undefined ? [] : pending.filter((entry) => entry.id !== id);
   manager.close(id);
@@ -178,21 +172,11 @@ export const toast: Toast = Object.assign(
     error: (title: ReactNode, options?: ToastOptions) => show(title, options, "error", "high"),
     promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T> {
       const id = add({ title: messages.loading, type: "loading", id: newId() });
-      // `timeout: undefined` gives the settled toast the default timeout back.
+      // The outcome is shown with the loading toast's id: it replaces that toast while it is on
+      // screen, and shows as a toast again once it has been closed.
       promise.then(
-        (value) =>
-          update(id, {
-            title: resolve(messages.success, value),
-            type: "success",
-            timeout: undefined,
-          }),
-        (error: unknown) =>
-          update(id, {
-            title: resolve(messages.error, error),
-            type: "error",
-            priority: "high",
-            timeout: undefined,
-          }),
+        (value) => show(resolve(messages.success, value), { id }, "success"),
+        (error: unknown) => show(resolve(messages.error, error), { id }, "error", "high"),
       );
       return promise;
     },

@@ -197,6 +197,48 @@ describe("Toaster", () => {
     });
     const failure = await screen.findByRole("alertdialog", { hidden: true });
     expect(failure).toHaveTextContent("Failed: no network");
+    expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(1);
+  });
+
+  it("shows a toast.promise's error, read at once, when it rejects after its loading toast was closed", async () => {
+    let fail: (error: Error) => void = () => {};
+    const save = new Promise<void>((_, reject) => {
+      fail = reject;
+    });
+    save.catch(() => {});
+    render(<Toaster />);
+    act(() => {
+      toast.promise(save, { loading: "Saving…", success: "Saved", error: "Save failed" });
+    });
+    await userEvent.click(await screen.findByLabelText("Close"));
+    await waitFor(() => expect(screen.queryByText("Saving…")).toBeNull());
+    await act(async () => {
+      fail(new Error("offline"));
+      await save.catch(() => {});
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/^Save failed$/);
+    expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(1);
+  });
+
+  it("shows a toast.promise's success when it resolves while its loading toast is closing", async () => {
+    let finish: () => void = () => {};
+    const save = new Promise<void>((done) => {
+      finish = done;
+    });
+    render(<Toaster />);
+    act(() => {
+      toast.promise(save, { loading: "Saving…", success: "Saved", error: "Save failed" });
+    });
+    await screen.findByText("Saving…");
+    // Closed and settled in one turn, so the loading toast is still on its way out.
+    await act(async () => {
+      toast.dismiss();
+      finish();
+      await save;
+    });
+    expect(await screen.findByText("Saved")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("Saving…")).toBeNull());
+    expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(1);
   });
 
   it("dismisses one toast, or every toast", async () => {
