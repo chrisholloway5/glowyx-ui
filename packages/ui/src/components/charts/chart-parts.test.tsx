@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { userEvent } from "@testing-library/user-event";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog.js";
 import { CartesianChart, type CartesianChartProps, useChartLocale } from "./chart-parts.js";
@@ -60,6 +60,13 @@ function Probe() {
 const slider = () => screen.getByRole("slider");
 const tooltip = () => document.querySelector("[data-slot=line-chart-tooltip]");
 const plot = () => document.querySelector("[data-slot=line-chart-plot]") as HTMLElement;
+/** jsdom lays nothing out, so the plot is given a box 400px wide for a pointer to be over. */
+const layOut = () =>
+  vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
+const hover = (clientX: number) => {
+  layOut();
+  fireEvent.pointerMove(plot(), { clientX, pointerType: "mouse" });
+};
 const shownLabels = () =>
   Array.from(document.querySelectorAll("[data-slot=line-chart-x-label]"))
     .filter((label) => !label.hasAttribute("data-hidden"))
@@ -178,6 +185,15 @@ describe("CartesianChart", () => {
     );
     fireEvent.keyDown(slider(), { key: "Escape" });
     expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(tooltip()).toBeNull();
+    // Once Escape has hidden a tooltip, the next one passes through and doesn't bring it back.
+    act(() => slider().focus());
+    fireEvent.keyDown(slider(), { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(tooltip()).toBeNull();
+    expect(fireEvent.keyDown(slider(), { key: "Escape" })).toBe(true);
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
+    expect(tooltip()).toBeNull();
   });
 
   it("hides its tooltip on Escape without closing a surrounding dialog", async () => {
@@ -199,6 +215,75 @@ describe("CartesianChart", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("hides a hovered tooltip on Escape, wherever focus is, until the pointer moves", () => {
+    render(<Harness />);
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+    expect(document.body).toHaveFocus();
+    // fireEvent returns false when the default was prevented.
+    expect(fireEvent.keyDown(document.body, { key: "Escape" })).toBe(false);
+    expect(tooltip()).toBeNull();
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+  });
+
+  it("hides a tooltip shown by touch on Escape", () => {
+    render(<Harness />);
+    layOut();
+    fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    expect(tooltip()).toHaveTextContent("Tue");
+    expect(fireEvent.keyDown(document.body, { key: "Escape" })).toBe(false);
+    expect(tooltip()).toBeNull();
+  });
+
+  it("hides a hovered tooltip on Escape without closing a surrounding dialog", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Sales</DialogTitle>
+          <Harness />
+        </DialogContent>
+      </Dialog>,
+    );
+    // A tick after it opens, Base UI focuses the first control inside: let that land before moving focus.
+    await waitFor(() => expect(slider()).toHaveFocus());
+    const dialog = screen.getByRole("dialog");
+    act(() => dialog.focus());
+    hover(210);
+    expect(tooltip()).toHaveTextContent("Wed");
+    expect(dialog).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(tooltip()).toBeNull();
+    // Base UI closes a dialog a tick after Escape, so let it settle before asking.
+    await act(async () => {});
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("keeps Escape from other listeners only while a tooltip shows", () => {
+    const onKeyDown = vi.fn();
+    document.addEventListener("keydown", onKeyDown);
+    onTestFinished(() => document.removeEventListener("keydown", onKeyDown));
+    render(<Harness />);
+    hover(210);
+    fireEvent.keyDown(document.body, { key: "a" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(tooltip()).not.toBeNull();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(fireEvent.keyDown(document.body, { key: "Escape" })).toBe(true);
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves an Escape that ends text composition alone", () => {
+    render(<Harness />);
+    hover(210);
+    expect(fireEvent.keyDown(document.body, { key: "Escape", isComposing: true })).toBe(true);
+    expect(tooltip()).toHaveTextContent("Wed");
   });
 
   it("follows a pointer to the nearest point, and hides when it leaves", () => {

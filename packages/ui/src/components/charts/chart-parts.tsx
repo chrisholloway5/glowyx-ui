@@ -144,7 +144,8 @@ export interface CartesianChartProps {
   children(view: ChartMarksView): ReactNode;
 }
 
-const IGNORED_KEYS = ["Tab", "Shift", "Control", "Alt", "Meta"];
+/** Keys that never bring a hidden tooltip back. */
+const IGNORED_KEYS = ["Tab", "Shift", "Control", "Alt", "Meta", "Escape"];
 
 /** The data cursor's state: which row shows, and the events that move it (design §5.1). */
 function useChartCursor(
@@ -161,6 +162,23 @@ function useChartCursor(
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
   const index = selected === null || count === 0 ? null : Math.min(selected, count - 1);
   const active = shown ? index : null;
+  const showing = active !== null;
+
+  // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the document. That press
+  // only hides the tooltip: stopped while capturing, it never reaches a Base UI dialog around the chart, and
+  // prevented, it doesn't close a native one.
+  useEffect(() => {
+    if (!showing) return;
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      // An Escape that ends text composition belongs to the input method.
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setShown(false);
+    };
+    document.addEventListener("keydown", onEscape, true);
+    return () => document.removeEventListener("keydown", onEscape, true);
+  }, [showing]);
 
   useEffect(() => {
     if (!touch || !shown) return;
@@ -220,13 +238,6 @@ function useChartCursor(
         show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
       },
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === "Escape") {
-          if (!shown) return;
-          event.preventDefault();
-          event.stopPropagation();
-          setShown(false);
-          return;
-        }
         if (event.key === "PageUp" || event.key === "PageDown") {
           event.preventDefault();
           const step = Math.max(1, Math.round(count / 10));
