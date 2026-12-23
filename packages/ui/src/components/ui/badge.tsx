@@ -4,7 +4,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { statusClasses } from "../../lib/status-styles.js";
 
 export interface BadgeOwnProps {
-  /** Default "default". */
+  /** The look: a fill, an outline or a status. Default "default". */
   variant?:
     | "default"
     | "secondary"
