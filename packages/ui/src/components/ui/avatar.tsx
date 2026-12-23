@@ -6,7 +6,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface AvatarProps extends BaseAvatar.Root.Props {
-  /** Default "md". */
+  /** The avatar's size: 32, 40 or 48px. Default "md". */
   size?: "sm" | "md" | "lg" | undefined;
 }
 
@@ -81,7 +81,10 @@ export const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
 
 export type AvatarGroupProps = PartProps<"div">;
 
-/** Overlaps its avatars, each ringed in the page's background. */
+/**
+ * Overlaps its children, each ringed in the page's background. A child can be an avatar, a trigger
+ * that renders one, or a link around one.
+ */
 export const AvatarGroup = forwardRef<HTMLElement, AvatarGroupProps>(function AvatarGroup(
   props,
   ref: ForwardedRef<HTMLElement>,
@@ -89,7 +92,9 @@ export const AvatarGroup = forwardRef<HTMLElement, AvatarGroupProps>(function Av
   return usePart(
     "div",
     "avatar-group",
-    "flex items-center [&>[data-slot=avatar]]:ring-2 [&>[data-slot=avatar]]:ring-background [&>[data-slot=avatar]:not(:first-child)]:-ms-2",
+    // The children by place, not by data-slot: a trigger that renders an Avatar gives it its own. The
+    // round corners are for a link around one, and yield to any corner the child has.
+    "flex items-center [&>*]:ring-2 [&>*]:ring-background [&>*:not(:first-child)]:-ms-2 [:where(&>*)]:rounded-full",
     props,
     ref,
   );
