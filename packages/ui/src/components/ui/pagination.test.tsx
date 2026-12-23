@@ -93,6 +93,14 @@ describe("Pagination", () => {
     expect(link).not.toHaveAttribute("href");
   });
 
+  it("takes a disabled Next out of use", () => {
+    render(<PaginationNext disabled href="?page=6" />);
+    const link = screen.getByRole("link", { name: "Next" });
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link).toHaveAttribute("data-disabled");
+    expect(link).not.toHaveAttribute("href");
+  });
+
   it("takes a disabled page link out of use", () => {
     render(
       <PaginationLink disabled href="?page=2">

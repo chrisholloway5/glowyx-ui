@@ -49,4 +49,33 @@ describe("paginationRange", () => {
     );
     expect(paginationRange({ page: 1, pageCount: 0 })).toEqual([]);
   });
+
+  it("treats a page that is not a number as page 1, and drops its fraction", () => {
+    expect(paginationRange({ page: Number.NaN, pageCount: 10 })).toEqual(
+      paginationRange({ page: 1, pageCount: 10 }),
+    );
+    expect(paginationRange({ page: 2.7, pageCount: 10 })).toEqual(
+      paginationRange({ page: 2, pageCount: 10 }),
+    );
+  });
+
+  it("gives no pages for a count that is not a whole, positive number", () => {
+    expect(paginationRange({ page: 1, pageCount: Number.NaN })).toEqual([]);
+    expect(paginationRange({ page: 1, pageCount: Number.POSITIVE_INFINITY })).toEqual([]);
+    expect(paginationRange({ page: 1, pageCount: -1 })).toEqual([]);
+  });
+
+  it("shortens from one page past the slots", () => {
+    expect(paginationRange({ page: 4, pageCount: 7 })).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(paginationRange({ page: 1, pageCount: 8 })).toEqual([1, 2, 3, 4, 5, "ellipsis", 8]);
+  });
+
+  it("treats a negative or unusable siblings as the default or 0", () => {
+    expect(paginationRange({ page: 5, pageCount: 10, siblings: -1 })).toEqual(
+      paginationRange({ page: 5, pageCount: 10, siblings: 0 }),
+    );
+    expect(paginationRange({ page: 5, pageCount: 10, siblings: Number.NaN })).toEqual(
+      paginationRange({ page: 5, pageCount: 10 }),
+    );
+  });
 });
