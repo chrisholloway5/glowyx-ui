@@ -5,6 +5,7 @@ import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { paginationRange } from "@/lib/pagination-range";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
 import {
@@ -69,6 +70,15 @@ import {
   MenuTrigger,
 } from "@/ui/menu";
 import { NumberField } from "@/ui/number-field";
+import {
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/ui/pagination";
 import {
   Popover,
   PopoverClose,
@@ -284,6 +294,28 @@ function App() {
               </BreadcrumbsItem>
             </BreadcrumbsList>
           </Breadcrumbs>
+          <Pagination>
+            <PaginationList>
+              <PaginationItem>
+                <PaginationPrevious href="?page=4" />
+              </PaginationItem>
+              {paginationRange({ page: 5, pageCount: 10 }).map((item, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: the range never reorders
+                <PaginationItem key={index}>
+                  {item === "ellipsis" ? (
+                    <PaginationEllipsis />
+                  ) : (
+                    <PaginationLink href={`?page=${item}`} current={item === 5}>
+                      {item}
+                    </PaginationLink>
+                  )}
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <PaginationNext href="?page=6" />
+              </PaginationItem>
+            </PaginationList>
+          </Pagination>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>

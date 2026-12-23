@@ -124,6 +124,15 @@ test("the Breadcrumbs example opens its collapsed pages in a menu", async ({ pag
   await expect(page.getByRole("menuitem", { name: "Getting started" })).toBeVisible();
 });
 
+test("the Pagination example moves to the page you press", async ({ page }) => {
+  await page.goto("/docs/components/pagination/");
+  await page.getByRole("button", { name: "6", exact: true }).click();
+  await expect(page.getByRole("button", { name: "6", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/button/");

@@ -31,6 +31,11 @@ import type {
   MenuTriggerProps,
   NumberFieldOwnProps,
   NumberFieldProps,
+  PaginationEllipsisOwnProps,
+  PaginationLinkOwnProps,
+  PaginationOwnProps,
+  PaginationRangeOptions,
+  PaginationStepOwnProps,
   PopoverContentProps,
   PopoverProps,
   PopoverTriggerProps,
@@ -554,6 +559,53 @@ const breadcrumbsEllipsisOwnProps: PropDocs<BreadcrumbsEllipsisOwnProps> = {
     type: "string",
     default: '"More pages"',
     description: "Accessible name of the pages it stands for.",
+  },
+};
+
+const paginationOwnProps: PropDocs<PaginationOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Pagination"',
+    description: "Accessible name of the navigation landmark.",
+  },
+};
+
+const paginationLinkProps: PropDocs<PaginationLinkOwnProps> = {
+  current: {
+    type: "boolean",
+    description: 'Marks the current page: aria-current="page", in the outline style.',
+  },
+  disabled: {
+    type: "boolean",
+    description:
+      'Dims the link and takes it out of use: no href, role="link", aria-disabled="true" and data-disabled. On a part rendered as a button, put disabled on the button instead.',
+  },
+};
+
+const paginationStepProps: PropDocs<PaginationStepOwnProps> = {
+  label: {
+    type: "string",
+    default: '"Previous" or "Next"',
+    description: "Accessible name, and the text shown from the sm breakpoint up.",
+  },
+  disabled: paginationLinkProps.disabled,
+};
+
+const paginationEllipsisOwnProps: PropDocs<PaginationEllipsisOwnProps> = {
+  label: {
+    type: "string",
+    default: '"More pages"',
+    description: "Accessible name of the pages it stands for.",
+  },
+};
+
+const paginationRangeProps: PropDocs<PaginationRangeOptions> = {
+  page: { type: "number", description: "The current page, counting from 1." },
+  pageCount: { type: "number", description: "How many pages there are." },
+  siblings: {
+    type: "number",
+    default: "1",
+    description: "How many pages to show on each side of the current one.",
   },
 };
 
@@ -2121,6 +2173,38 @@ export const componentDocs: ComponentDoc[] = [
     keyboard: [{ keys: "Tab", action: "Moves between the links in the trail." }],
     accessibility:
       'Breadcrumbs is a navigation landmark named "Breadcrumbs" (set label to rename it) holding an ordered list. BreadcrumbsPage marks the current page with aria-current. Separators are hidden from screen readers, and their chevrons point the other way in right-to-left pages.',
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description: "Links to the pages of a long list, with the current page marked.",
+    category: "navigation",
+    registryName: "pagination",
+    imports: [
+      "Pagination",
+      "PaginationEllipsis",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationList",
+      "PaginationNext",
+      "PaginationPrevious",
+      "paginationRange",
+    ],
+    usage:
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: the usage is source code to show
+      'export function ResultsPages({ page }: { page: number }) {\n  return (\n    <Pagination>\n      <PaginationList>\n        <PaginationItem>\n          <PaginationPrevious href={`?page=${page - 1}`} disabled={page === 1} />\n        </PaginationItem>\n        {paginationRange({ page, pageCount: 12 }).map((item, index) => (\n          <PaginationItem key={index}>\n            {item === "ellipsis" ? (\n              <PaginationEllipsis />\n            ) : (\n              <PaginationLink href={`?page=${item}`} current={item === page}>\n                {item}\n              </PaginationLink>\n            )}\n          </PaginationItem>\n        ))}\n        <PaginationItem>\n          <PaginationNext href={`?page=${page + 1}`} disabled={page === 12} />\n        </PaginationItem>\n      </PaginationList>\n    </Pagination>\n  );\n}',
+    examples: ["pagination-basic"],
+    props: [
+      { component: "Pagination", rows: paginationOwnProps, inherits: partsNote },
+      { component: "PaginationLink", rows: paginationLinkProps },
+      { component: "PaginationPrevious and PaginationNext", rows: paginationStepProps },
+      { component: "PaginationEllipsis", rows: paginationEllipsisOwnProps },
+      { component: "paginationRange()", rows: paginationRangeProps },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves between the page links." }],
+    accessibility:
+      'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {

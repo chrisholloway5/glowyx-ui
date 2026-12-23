@@ -34,6 +34,7 @@ import MenuCheckboxRadio from "./menu-checkbox-radio";
 import MenuSubmenu from "./menu-submenu";
 import NumberFieldBasic from "./number-field-basic";
 import NumberFieldCurrency from "./number-field-currency";
+import PaginationBasic from "./pagination-basic";
 import PopoverBasic from "./popover-basic";
 import PreviewCardBasic from "./preview-card-basic";
 import RadioGroupBasic from "./radio-group-basic";
@@ -96,6 +97,7 @@ export const examples: Record<string, ComponentType> = {
   "menu-submenu": MenuSubmenu,
   "number-field-basic": NumberFieldBasic,
   "number-field-currency": NumberFieldCurrency,
+  "pagination-basic": PaginationBasic,
   "popover-basic": PopoverBasic,
   "preview-card-basic": PreviewCardBasic,
   "radio-group-basic": RadioGroupBasic,

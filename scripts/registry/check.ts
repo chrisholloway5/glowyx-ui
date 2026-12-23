@@ -140,6 +140,13 @@ try {
   expectFile(app, "src/lib/button-variants.ts", (text) =>
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
+  expectFile(app, "src/ui/pagination.tsx", (text) =>
+    text.includes('from "@/ui/button"') ? undefined : 'does not import "@/ui/button"',
+  );
+  // Pagination doesn't import its range helper: the item ships it beside the component.
+  expectFile(app, "src/lib/pagination-range.ts", (text) =>
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
+  );
   expectFile(app, "src/ui/input.tsx", (text) =>
     text.includes('from "@/lib/merge-class-name"')
       ? undefined
