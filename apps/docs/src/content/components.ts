@@ -1550,7 +1550,6 @@ const lineChartSeriesProps = {
 } satisfies PropDocs<LineChartSeries>;
 
 const donutChartProps = {
-  ...chartRows,
   data: {
     type: "readonly T[]",
     description:
@@ -1564,6 +1563,8 @@ const donutChartProps = {
     type: "{ key, label }",
     description: "The number field, and its column header in the legend.",
   },
+  label: chartRows.label,
+  description: chartRows.description,
   colors: {
     type: "readonly string[]",
     default: "chart-1 to chart-5",
@@ -1589,6 +1590,11 @@ const donutChartProps = {
     default: '"Share"',
     description: "Text read as the share column's header.",
   },
+  format: chartRows.format,
+  locale: chartRows.locale,
+  indexLabel: chartRows.indexLabel,
+  noValueLabel: chartRows.noValueLabel,
+  emptyLabel: chartRows.emptyLabel,
 } satisfies PropDocs<DonutChartOwnProps<object>>;
 
 const donutChartSeriesProps = {
