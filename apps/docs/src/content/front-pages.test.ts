@@ -123,6 +123,11 @@ describe("the front pages", () => {
     expect(Number(row?.[1])).toBe(own.length);
   });
 
+  it.each(groups)("the package README names the components under %s", (name, own) => {
+    const line = read("packages/ui/README.md").match(`\\*\\*${name}:\\*\\* (.+)`);
+    expect((line?.[1] ?? "").split(", ").sort()).toEqual(own.map(({ title }) => title).sort());
+  });
+
   it("the catalogue plans only effects that have no docs page yet", () => {
     expect(planned.length).toBeGreaterThan(0);
     const released = components.map(({ title }) => title);

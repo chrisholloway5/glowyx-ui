@@ -1,6 +1,6 @@
 # glowyx-ui
 
-46 components for React: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com) and have light and dark mode. Free under the MIT licence.
+46 components for React: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -78,6 +78,17 @@ npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
 ```
 
 The files are then yours to edit, and they take the colours of the shadcn/ui theme your project already has. Every component's page in the docs has its command.
+
+## Components
+
+- **Forms and inputs:** Button, Input, Textarea, Label, Field, Form, Checkbox, Radio Group, Switch, Slider, Select, Combobox, Toggle, Toggle Group, Number Field
+- **Data display:** Avatar, Badge, Card, Table, Kbd, Separator, Skeleton, Progress, Spinner
+- **Overlays and feedback:** Alert, Toast, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Preview Card, Menu, Context Menu
+- **Navigation and layout:** Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area
+- **Charts:** Line Chart, Bar Chart, Donut Chart, Sparkline
+- **Effects:** Gradient Text, Aurora
+
+Each has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) with a live preview, its props and accessibility notes.
 
 ## Versions
 
