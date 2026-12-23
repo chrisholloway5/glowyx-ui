@@ -91,6 +91,23 @@ describe("Breadcrumbs", () => {
     expect(screen.getByRole("list")).toHaveClass("flex-wrap");
   });
 
+  it("shows the pointer on a link, and on one rendered as a button", () => {
+    render(
+      <Breadcrumbs>
+        <BreadcrumbsList>
+          <BreadcrumbsItem>
+            <BreadcrumbsLink href="/">Home</BreadcrumbsLink>
+          </BreadcrumbsItem>
+          <BreadcrumbsItem>
+            <BreadcrumbsLink render={<button type="button" />}>More</BreadcrumbsLink>
+          </BreadcrumbsItem>
+        </BreadcrumbsList>
+      </Breadcrumbs>,
+    );
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("cursor-pointer");
+    expect(screen.getByRole("button", { name: "More" })).toHaveClass("cursor-pointer");
+  });
+
   it("merges className last and forwards ref", () => {
     const navRef = createRef<HTMLElement>();
     const linkRef = createRef<HTMLElement>();

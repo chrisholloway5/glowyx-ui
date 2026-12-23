@@ -54,7 +54,7 @@ export const BreadcrumbsLink = forwardRef<HTMLElement, BreadcrumbsLinkProps>(
     return usePart(
       "a",
       "breadcrumbs-link",
-      "min-w-0 rounded-sm outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
+      "min-w-0 cursor-pointer rounded-sm outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
       props,
       ref,
     );
