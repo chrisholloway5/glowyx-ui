@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
-import { componentDocs } from "./components";
+import { componentDocs, partsNote, renderNote } from "./components";
 import { nav } from "./nav";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
@@ -56,6 +56,27 @@ describe("componentDocs", () => {
       for (const table of doc.props)
         expect(Object.keys(table.rows).length, doc.slug).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("props table notes", () => {
+  const useRender = {
+    label: "Base UI's useRender",
+    href: "https://base-ui.com/react/utils/use-render",
+  };
+
+  it("names the element a part renders", () => {
+    expect(renderNote("nav")).toEqual({
+      text: "Also takes any nav attribute. More on render in",
+      ...useRender,
+    });
+  });
+
+  it("gives a component whose parts render different elements one note for them all", () => {
+    expect(partsNote("table")).toEqual({
+      text: "Every part also takes render, className and any attribute of its element. More on render in",
+      ...useRender,
+    });
   });
 });
 

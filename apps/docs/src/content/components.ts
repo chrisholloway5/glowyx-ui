@@ -57,10 +57,17 @@ import type {
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
 const baseUi = (part: string) => `https://base-ui.com/react/components/${part}`;
-const renderNote = (element: "div" | "span" | "label") => ({
+/** The elements a useRender part renders, which the note under its props table names. */
+type PartElement = "button" | "div" | "kbd" | "label" | "nav" | "ol" | "span" | "table";
+export const renderNote = (element: PartElement) => ({
   text: `Also takes any ${element} attribute. More on render in`,
   label: "Base UI's useRender",
   href: "https://base-ui.com/react/utils/use-render",
+});
+/** The note under the one props table of a component whose parts render different elements. */
+export const partsNote = (element: PartElement) => ({
+  ...renderNote(element),
+  text: "Every part also takes render, className and any attribute of its element. More on render in",
 });
 const everyPropOf = (part: string, label: string) => ({
   text: "Also takes every prop of",
