@@ -280,7 +280,10 @@ describe("Menu", () => {
       expect(menu.closest("[data-slot=menu-positioner]")).not.toBeNull();
     }
     expect(slot(screen.getByRole("menuitem", { name: /Edit/ }))).toBe("menu-item");
-    expect(screen.getByText("⌘E")).toHaveAttribute("data-slot", "menu-shortcut");
+    // The keys have an element of their own for their direction: see MenuShortcut.
+    const keys = screen.getByText("⌘E");
+    expect(keys.tagName).toBe("BDI");
+    expect(keys.parentElement).toHaveAttribute("data-slot", "menu-shortcut");
     expect(slot(screen.getByRole("menuitem", { name: "Settings" }))).toBe("menu-link-item");
     const checkbox = screen.getByRole("menuitemcheckbox", { name: "Grid" });
     expect(slot(checkbox)).toBe("menu-checkbox-item");

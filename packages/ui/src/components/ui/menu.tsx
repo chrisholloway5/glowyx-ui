@@ -273,14 +273,17 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
 export type MenuShortcutProps = PartProps<"span">;
 
 /** The keys that run an item, shown at its end. Decoration only: it binds no keys. */
-export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(
-  function MenuShortcut(props, ref) {
-    return usePart(
-      "span",
-      "menu-shortcut",
-      "ms-auto shrink-0 whitespace-nowrap ps-4 [unicode-bidi:plaintext] text-muted-foreground text-xs tracking-widest",
-      props,
-      ref,
-    );
-  },
-);
+export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(function MenuShortcut(
+  { children, ...props },
+  ref,
+) {
+  return usePart(
+    "span",
+    "menu-shortcut",
+    "ms-auto shrink-0 whitespace-nowrap ps-4 text-muted-foreground text-xs tracking-widest",
+    // `bdi` keeps the keys in order in a right-to-left page. On the padded span itself, WebKit
+    // would draw them a padding's width away from the item's end.
+    { ...props, children: <bdi>{children}</bdi> },
+    ref,
+  );
+});
