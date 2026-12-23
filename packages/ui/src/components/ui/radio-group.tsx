@@ -54,6 +54,7 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
           "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+          "not-forced-colors:aria-invalid:data-checked:border-destructive",
           "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",

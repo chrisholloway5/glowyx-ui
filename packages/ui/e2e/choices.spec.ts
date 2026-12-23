@@ -380,6 +380,17 @@ test("what is on prints without background graphics too", async ({ page }) => {
   }
 });
 
+test("an invalid control has the same edge on and off", async ({ page }) => {
+  await open(page);
+  const edge = (state: string) =>
+    control(page, state).evaluate((el) => getComputedStyle(el).borderTopColor);
+  const red = await edge("checkbox-off-invalid");
+  expect(red).not.toBe(await edge("checkbox-off-plain"));
+  for (const kind of kinds.slice(0, 5)) {
+    expect(await edge(`${kind}-invalid`), kind).toBe(red);
+  }
+});
+
 test("a read-only control offers nothing to press", async ({ page }) => {
   await open(page, { host: "main { cursor: pointer; }" });
   const cursor = (state: string) =>
