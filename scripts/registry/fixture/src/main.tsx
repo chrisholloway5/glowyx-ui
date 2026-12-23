@@ -49,6 +49,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/ui/popover";
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/ui/preview-card";
 import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
 import {
   Select,
@@ -184,6 +185,10 @@ function App() {
             <TooltipTrigger render={<Button />}>Hint</TooltipTrigger>
             <TooltipContent>A short hint</TooltipContent>
           </Tooltip>
+          <PreviewCard>
+            <PreviewCardTrigger href="https://base-ui.com">Base UI</PreviewCardTrigger>
+            <PreviewCardContent>Unstyled, accessible components.</PreviewCardContent>
+          </PreviewCard>
           <p>{String(reduced && visible && inView)}</p>
         </CardContent>
       </Card>

@@ -267,6 +267,18 @@
       ]
     },
     {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "A preview of a link's destination that appears on hover.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",

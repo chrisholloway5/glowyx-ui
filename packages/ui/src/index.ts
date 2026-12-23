@@ -135,6 +135,14 @@ export {
   type PopoverTriggerProps,
 } from "./components/ui/popover.js";
 export {
+  PreviewCard,
+  PreviewCardContent,
+  type PreviewCardContentProps,
+  type PreviewCardProps,
+  PreviewCardTrigger,
+  type PreviewCardTriggerProps,
+} from "./components/ui/preview-card.js";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
