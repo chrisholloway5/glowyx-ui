@@ -1,0 +1,295 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import {
+  areaPath,
+  barFills,
+  chartColors,
+  fitStride,
+  indexAt,
+  labelledIndices,
+  labelSlot,
+  lineDashes,
+  linePath,
+  type NumericKey,
+  niceTicks,
+  type Point,
+  readValue,
+  ringDashes,
+  seriesColor,
+  serverStride,
+  shares,
+  smoothSegments,
+  tickFormat,
+  valueFormat,
+  valueRuns,
+  xPercent,
+  yPercent,
+} from "./chart-utils.js";
+
+/** A small seeded generator, so the random rows are the same on every run. */
+function seeded(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+describe("niceTicks", () => {
+  it.each([
+    [0, 30, [0, 10, 20, 30]],
+    [0, 48_920, [0, 20_000, 40_000, 60_000]],
+    [0, 1_840, [0, 500, 1_000, 1_500, 2_000]],
+    [-30, 50, [-40, -20, 0, 20, 40, 60]],
+    [-50, -10, [-60, -40, -20, 0]],
+    [7, 7, [0, 2, 4, 6, 8]],
+    [0, 0, [0, 0.25, 0.5, 0.75, 1]],
+    [0, 4.2e9, [0, 2e9, 4e9, 6e9]],
+    [0, 0.003, [0, 0.001, 0.002, 0.003]],
+  ])("picks nice ticks from %d to %d that include zero", (min, max, ticks) => {
+    expect(niceTicks(min, max)).toEqual(ticks);
+  });
+
+  it("never picks fewer than three ticks or more than six", () => {
+    const random = seeded(7);
+    for (let i = 0; i < 500; i++) {
+      const a = (random() - 0.5) * 10 ** Math.floor(random() * 12 - 4);
+      const b = (random() - 0.5) * 10 ** Math.floor(random() * 12 - 4);
+      const min = Math.min(a, b);
+      const max = Math.max(a, b);
+      const ticks = niceTicks(min, max);
+      const context = `${min} to ${max}: ${ticks.join(", ")}`;
+      expect(ticks.length, context).toBeGreaterThanOrEqual(3);
+      expect(ticks.length, context).toBeLessThanOrEqual(6);
+      expect(ticks, context).toContain(0);
+      const first = ticks[0] ?? Number.NaN;
+      const last = ticks[ticks.length - 1] ?? Number.NaN;
+      const step = (last - first) / (ticks.length - 1);
+      const slack = step * 1e-9;
+      expect(first, context).toBeLessThanOrEqual(Math.min(0, min) + slack);
+      expect(last, context).toBeGreaterThanOrEqual(Math.max(0, max) - slack);
+    }
+  });
+});
+
+describe("readValue", () => {
+  it("treats null, undefined, a missing field, NaN, Infinity and non-numbers as missing", () => {
+    expect(readValue({ a: 3 }, "a")).toBe(3);
+    expect(readValue({ a: 0 }, "a")).toBe(0);
+    expect(readValue({ a: 3 }, "b")).toBeNull();
+    expect(readValue({ a: null }, "a")).toBeNull();
+    expect(readValue({ a: undefined }, "a")).toBeNull();
+    expect(readValue({ a: Number.NaN }, "a")).toBeNull();
+    expect(readValue({ a: Number.POSITIVE_INFINITY }, "a")).toBeNull();
+    expect(readValue({ a: Number.NEGATIVE_INFINITY }, "a")).toBeNull();
+    expect(readValue({ a: "3" }, "a")).toBeNull();
+  });
+});
+
+describe("valueRuns", () => {
+  it("splits runs at missing values", () => {
+    expect(valueRuns([1, null, 2, 3, null, null, 4])).toEqual([
+      { start: 0, values: [1] },
+      { start: 2, values: [2, 3] },
+      { start: 6, values: [4] },
+    ]);
+  });
+
+  it("gives no runs for no values", () => {
+    expect(valueRuns([])).toEqual([]);
+    expect(valueRuns([null, null])).toEqual([]);
+  });
+});
+
+describe("smoothSegments", () => {
+  it("draws a smooth curve through every point that never overshoots", () => {
+    const random = seeded(11);
+    for (let run = 0; run < 200; run++) {
+      const count = 2 + Math.floor(random() * 11);
+      const points: Point[] = [];
+      let x = 0;
+      for (let i = 0; i < count; i++) {
+        x += 1 + random() * 20;
+        points.push({ x, y: random() * 100 });
+      }
+      const segments = smoothSegments(points);
+      expect(segments).toHaveLength(count - 1);
+      segments.forEach((segment, i) => {
+        const from = points[i] as Point;
+        const to = points[i + 1] as Point;
+        expect(segment.from).toEqual(from);
+        expect(segment.to).toEqual(to);
+        const lo = Math.min(from.y, to.y) - 1e-9;
+        const hi = Math.max(from.y, to.y) + 1e-9;
+        for (const control of [segment.c1, segment.c2]) {
+          expect(control.x).toBeGreaterThanOrEqual(from.x - 1e-9);
+          expect(control.x).toBeLessThanOrEqual(to.x + 1e-9);
+          expect(control.y).toBeGreaterThanOrEqual(lo);
+          expect(control.y).toBeLessThanOrEqual(hi);
+        }
+      });
+    }
+  });
+
+  it("gives no segments for fewer than two points", () => {
+    expect(smoothSegments([])).toEqual([]);
+    expect(smoothSegments([{ x: 1, y: 1 }])).toEqual([]);
+  });
+});
+
+describe("linePath and areaPath", () => {
+  const points: Point[] = [
+    { x: 0, y: 50 },
+    { x: 50, y: 20 },
+    { x: 100, y: 60 },
+  ];
+
+  it("writes straight or smooth paths, and closes areas to the baseline", () => {
+    const linear = linePath(points, "linear");
+    expect(linear.match(/M/g)).toHaveLength(1);
+    expect(linear.match(/L/g)).toHaveLength(2);
+    expect(linear).not.toContain("C");
+    const smooth = linePath(points, "smooth");
+    expect(smooth.match(/M/g)).toHaveLength(1);
+    expect(smooth.match(/C/g)).toHaveLength(2);
+    expect(smooth).not.toContain("L");
+    for (const curve of ["linear", "smooth"] as const) {
+      const area = areaPath(points, curve, 100);
+      expect(area.startsWith(linePath(points, curve))).toBe(true);
+      expect(area).toMatch(/L\s*100[ ,]100\s*L\s*0[ ,]100\s*Z$/);
+    }
+  });
+
+  it("draws a lone point as a bare move", () => {
+    expect(linePath([{ x: 5, y: 6 }], "linear")).toBe("M5 6");
+  });
+});
+
+describe("ringDashes", () => {
+  it("closes the circle with arcs plus gaps", () => {
+    const dashes = ringDashes([1, 1, 2], 100, 1);
+    expect(dashes.map((d) => d.length)).toEqual([24, 24, 49]);
+    expect(dashes.map((d) => d.offset)).toEqual([0, 25, 50]);
+    const total = dashes.reduce((sum, d) => sum + d.length, 0) + 3;
+    expect(total).toBe(100);
+    expect(ringDashes([5], 100, 1)).toEqual([{ length: 100, offset: 0 }]);
+  });
+});
+
+describe("shares", () => {
+  it("rounds shares to add up to 100", () => {
+    expect(shares([1, 1, 1])).toEqual([34, 33, 33]);
+    expect(shares([2, 1])).toEqual([67, 33]);
+    expect(shares([50, 30, 20])).toEqual([50, 30, 20]);
+    expect(shares([0, 0])).toEqual([0, 0]);
+    expect(shares([])).toEqual([]);
+  });
+
+  it("treats near-equal remainders as ties, which go to the earlier row", () => {
+    expect(shares([4200, 2600, 1500, 700])).toEqual([47, 29, 16, 8]);
+  });
+});
+
+describe("label strides", () => {
+  it("keeps the latest point labelled at every stride", () => {
+    expect(serverStride(30)).toBe(5);
+    expect(serverStride(7)).toBe(2);
+    expect(serverStride(6)).toBe(1);
+    expect(serverStride(1)).toBe(1);
+    expect(serverStride(0)).toBe(1);
+    expect(labelledIndices(30, 5)).toEqual([4, 9, 14, 19, 24, 29]);
+    expect(labelledIndices(7, 2)).toEqual([0, 2, 4, 6]);
+    expect(labelledIndices(8, 3)).toEqual([1, 4, 7]);
+  });
+
+  it("fits labels with 8px between neighbours", () => {
+    expect(fitStride(Array(11).fill(40), 500, "point")).toBe(2);
+    expect(fitStride(Array(10).fill(40), 500, "band")).toBe(2);
+    expect(labelSlot(1, 1, "point")).toBe(1);
+    expect(fitStride([600, 600], 500, "point")).toBe(2);
+  });
+
+  it("keeps the server's labels on an axis with no width", () => {
+    expect(fitStride(Array(11).fill(40), 0, "point")).toBeNull();
+  });
+});
+
+describe("positions", () => {
+  it("maps the pointer to the nearest point or band", () => {
+    expect(indexAt(0.49, 5, "point")).toBe(2);
+    expect(indexAt(1, 5, "point")).toBe(4);
+    expect(indexAt(0.26, 4, "band")).toBe(1);
+    expect(indexAt(1, 4, "band")).toBe(3);
+    expect(indexAt(0.7, 1, "point")).toBe(0);
+    expect(indexAt(0.7, 1, "band")).toBe(0);
+    expect(indexAt(-0.2, 5, "point")).toBe(0);
+  });
+
+  it("places points edge to edge and bands at their centres", () => {
+    expect(xPercent(0, 5, "point")).toBe(0);
+    expect(xPercent(4, 5, "point")).toBe(100);
+    expect(xPercent(0, 4, "band")).toBe(12.5);
+    expect(xPercent(0, 1, "point")).toBe(50);
+  });
+
+  it("measures percent from the top of the axis", () => {
+    expect(yPercent(0, 0, 100)).toBe(100);
+    expect(yPercent(100, 0, 100)).toBe(0);
+    expect(yPercent(25, 0, 100)).toBe(75);
+  });
+});
+
+describe("number formats", () => {
+  it("formats compact ticks in the given locale", () => {
+    const currency = { style: "currency", currency: "USD" } as const;
+    expect(tickFormat("en-US", currency).format(12_500)).toBe("$12.5K");
+    const fixed = { ...currency, minimumFractionDigits: 2 } as const;
+    expect(tickFormat("en-US", fixed).format(12_500)).toBe("$12.5K");
+    const german = tickFormat("de-DE", currency).resolvedOptions();
+    expect(german.locale).toBe("de-DE");
+    expect(german.notation).toBe("compact");
+    const own = { style: "percent" } as const;
+    expect(tickFormat("en-US", currency, own).format(0.5)).toBe("50%");
+  });
+
+  it("builds a value format in the given locale", () => {
+    expect(valueFormat("en-US").format(1_840)).toBe("1,840");
+    expect(valueFormat("de-DE").format(1_840)).toBe("1.840");
+  });
+});
+
+describe("colours and styles", () => {
+  it("falls back to the theme's light values", () => {
+    const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
+    const root = /:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    chartColors.forEach((color, i) => {
+      const n = i + 1;
+      const value = new RegExp(`--chart-${n}:\\s*([^;]+);`).exec(root)?.[1];
+      expect(value, `--chart-${n} in :root`).toBeDefined();
+      expect(color).toBe(`var(--chart-${n}, ${value})`);
+    });
+  });
+
+  it("picks a series colour, repeating past five", () => {
+    expect(seriesColor(undefined, 0)).toBe(chartColors[0]);
+    expect(seriesColor(undefined, 7)).toBe(chartColors[2]);
+    expect(seriesColor("red", 0)).toBe("red");
+  });
+
+  it("lists the dashes and bar fills", () => {
+    expect(lineDashes).toEqual(["", "6 4", "2 3", "12 4", "8 3 2 3"]);
+    expect(barFills).toHaveLength(3);
+    for (const fill of barFills) expect(fill).toContain("--chart-color");
+  });
+});
+
+describe("types", () => {
+  it("keeps only number fields as series keys", () => {
+    expectTypeOf<NumericKey<{ a: number; b: string; c?: number | null }>>().toEqualTypeOf<
+      "a" | "c"
+    >();
+  });
+});

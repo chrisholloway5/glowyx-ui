@@ -1,0 +1,276 @@
+/** The keys of `T` whose values are numbers, `null` or `undefined`: what a series may read. */
+export type NumericKey<T> = {
+  [K in keyof T]-?: T[K] extends number | null | undefined ? K : never;
+}[keyof T] &
+  string;
+
+/** One series: the row key it reads, its name, and an optional colour (any CSS colour). */
+export interface ChartSeries<K extends string = string> {
+  key: K;
+  label: string;
+  color?: string;
+}
+
+/** A finite number, or null for null, undefined, a missing field, NaN, ±Infinity and anything not a number. */
+export function readValue(row: object, key: string): number | null {
+  const value = (row as Record<string, unknown>)[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+const STEPS = [1, 2, 2.5, 5, 10];
+
+/** Three to six ticks at 1, 2, 2.5 or 5 × 10ⁿ, always spanning 0; all-zero data gets 0 to 1. */
+export function niceTicks(min: number, max: number): number[] {
+  const lo = Math.min(0, min);
+  const hi = lo === 0 && max <= 0 ? 1 : Math.max(0, max);
+  const raw = (hi - lo) / 4;
+  const unit = 10 ** Math.floor(Math.log10(raw));
+  const step = (STEPS.map((s) => s * unit).find((s) => s >= raw * (1 - 1e-9)) ??
+    10 * unit) as number;
+  const ticks: number[] = [];
+  const last = Math.ceil(hi / step - 1e-9);
+  for (let i = Math.floor(lo / step + 1e-9); i <= last; i++) {
+    ticks.push(Number((i * step).toPrecision(12)));
+  }
+  return ticks;
+}
+
+/** Percent from the top for `value` on a [lo, hi] axis. */
+export function yPercent(value: number, lo: number, hi: number): number {
+  return ((hi - value) / (hi - lo)) * 100;
+}
+
+/** x in percent: points run edge to edge, bands sit at their centres, and a single row sits at 50. */
+export function xPercent(index: number, count: number, mode: "point" | "band"): number {
+  if (mode === "band") return ((index + 0.5) / count) * 100;
+  return count <= 1 ? 50 : (index / (count - 1)) * 100;
+}
+
+/** The row nearest a pointer at `fraction` (0–1) across the plot: round for points, floor for bands, clamped. */
+export function indexAt(fraction: number, count: number, mode: "point" | "band"): number {
+  if (count <= 1) return 0;
+  const index = mode === "band" ? Math.floor(fraction * count) : Math.round(fraction * (count - 1));
+  return Math.min(count - 1, Math.max(0, index));
+}
+
+/** Stretches of consecutive values that aren't missing, each with the index it starts at. */
+export function valueRuns(
+  values: readonly (number | null)[],
+): { start: number; values: number[] }[] {
+  const runs: { start: number; values: number[] }[] = [];
+  let current: { start: number; values: number[] } | undefined;
+  values.forEach((value, index) => {
+    if (value === null) {
+      current = undefined;
+    } else if (current) {
+      current.values.push(value);
+    } else {
+      current = { start: index, values: [value] };
+      runs.push(current);
+    }
+  });
+  return runs;
+}
+
+export interface Point {
+  x: number;
+  y: number;
+}
+export interface CubicSegment {
+  from: Point;
+  c1: Point;
+  c2: Point;
+  to: Point;
+}
+
+const signOf = (n: number) => (n < 0 ? -1 : 1);
+
+/** Steffen's monotone cubic through every point (d3's monotoneX): each segment's control points stay within its ends. */
+export function smoothSegments(points: readonly Point[]): CubicSegment[] {
+  const n = points.length;
+  if (n < 2) return [];
+  const at = (i: number) => points[i] as Point;
+  const slopes: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    const h = at(i + 1).x - at(i).x;
+    slopes.push(h === 0 ? 0 : (at(i + 1).y - at(i).y) / h);
+  }
+  const tangents: number[] = new Array(n).fill(0);
+  if (n === 2) {
+    tangents[0] = slopes[0] as number;
+    tangents[1] = slopes[0] as number;
+  } else {
+    for (let i = 1; i < n - 1; i++) {
+      const h0 = at(i).x - at(i - 1).x;
+      const h1 = at(i + 1).x - at(i).x;
+      const s0 = slopes[i - 1] as number;
+      const s1 = slopes[i] as number;
+      const p = h0 + h1 === 0 ? 0 : (s0 * h1 + s1 * h0) / (h0 + h1);
+      tangents[i] =
+        (signOf(s0) + signOf(s1)) * Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0;
+    }
+    tangents[0] = (3 * (slopes[0] as number) - (tangents[1] as number)) / 2 || 0;
+    tangents[n - 1] = (3 * (slopes[n - 2] as number) - (tangents[n - 2] as number)) / 2 || 0;
+  }
+  return slopes.map((_, i) => {
+    const from = at(i);
+    const to = at(i + 1);
+    const third = (to.x - from.x) / 3;
+    return {
+      from,
+      c1: { x: from.x + third, y: from.y + third * (tangents[i] as number) },
+      c2: { x: to.x - third, y: to.y - third * (tangents[i + 1] as number) },
+      to,
+    };
+  });
+}
+
+/** Numbers in a path, to three decimals and with no trailing zeros. */
+const num = (n: number) => String(Math.round(n * 1000) / 1000);
+
+/** One run as an SVG path: "M…L…" for linear, "M…C…" for smooth. */
+export function linePath(points: readonly Point[], curve: "smooth" | "linear"): string {
+  const first = points[0];
+  if (!first) return "";
+  let path = `M${num(first.x)} ${num(first.y)}`;
+  if (curve === "smooth") {
+    for (const { c1, c2, to } of smoothSegments(points)) {
+      path += `C${num(c1.x)} ${num(c1.y)} ${num(c2.x)} ${num(c2.y)} ${num(to.x)} ${num(to.y)}`;
+    }
+  } else {
+    for (const point of points.slice(1)) path += `L${num(point.x)} ${num(point.y)}`;
+  }
+  return path;
+}
+
+/** The same line, closed down to `baseline` (a y in viewBox units) with "Z". */
+export function areaPath(
+  points: readonly Point[],
+  curve: "smooth" | "linear",
+  baseline: number,
+): string {
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (!first || !last) return "";
+  return `${linePath(points, curve)}L${num(last.x)} ${num(baseline)}L${num(first.x)} ${num(baseline)}Z`;
+}
+
+/** Each value's arc on a ring: its dash length and its offset from 12 o'clock, with `gap` after each arc; one value is a full ring. */
+export function ringDashes(
+  values: readonly number[],
+  circumference: number,
+  gap: number,
+): { length: number; offset: number }[] {
+  if (values.length === 1) return [{ length: circumference, offset: 0 }];
+  const total = values.reduce((sum, value) => sum + value, 0);
+  let offset = 0;
+  return values.map((value) => {
+    const arc = total > 0 ? (value / total) * circumference : 0;
+    const dash = { length: Math.max(0, arc - gap), offset };
+    offset += arc;
+    return dash;
+  });
+}
+
+/** Whole percentages that add up to 100 (largest remainder, ties to the earlier); all 0 when the total isn't positive. */
+export function shares(values: readonly number[]): number[] {
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (!(total > 0)) return values.map(() => 0);
+  const exact = values.map((value) => (value / total) * 100);
+  const whole = exact.map((value) => Math.floor(value + 1e-9));
+  const remainders = exact.map((value, i) => Math.max(0, value - (whole[i] as number)));
+  let left = 100 - whole.reduce((sum, value) => sum + value, 0);
+  const order = remainders
+    .map((remainder, index) => ({ remainder, index }))
+    .sort((a, b) =>
+      Math.abs(a.remainder - b.remainder) < 1e-9 ? a.index - b.index : b.remainder - a.remainder,
+    );
+  for (const { index } of order) {
+    if (left <= 0) break;
+    whole[index] = (whole[index] as number) + 1;
+    left -= 1;
+  }
+  return whole;
+}
+
+/** The server's stride: Math.max(1, Math.ceil(count / 6)), so at most six labels. */
+export function serverStride(count: number): number {
+  return Math.max(1, Math.ceil(count / 6));
+}
+
+/** The rows labelled at `stride`, counted back from the latest, in ascending order. */
+export function labelledIndices(count: number, stride: number): number[] {
+  const indices: number[] = [];
+  for (let i = count - 1; i >= 0; i -= stride) indices.unshift(i);
+  return indices;
+}
+
+/** The share of the axis one label may take at `stride` (1 when one label shows). */
+export function labelSlot(count: number, stride: number, mode: "point" | "band"): number {
+  if (labelledIndices(count, stride).length <= 1) return 1;
+  const gap = mode === "point" ? stride / (count - 1) : stride / count;
+  return gap / (1 + gap);
+}
+
+/** The smallest stride whose labels all fit uncut with `gap` px between them; count when none does; null when the axis has no width. */
+export function fitStride(
+  widths: readonly number[],
+  axisWidth: number,
+  mode: "point" | "band",
+  gap = 8,
+): number | null {
+  if (!(axisWidth > 0)) return null;
+  const count = widths.length;
+  for (let stride = 1; stride < count; stride++) {
+    const cap = labelSlot(count, stride, mode) * axisWidth - gap;
+    if (labelledIndices(count, stride).every((i) => (widths[i] as number) <= cap)) return stride;
+  }
+  return Math.max(1, count);
+}
+
+export function valueFormat(
+  locale: Intl.LocalesArgument,
+  format?: Intl.NumberFormatOptions,
+): Intl.NumberFormat {
+  return new Intl.NumberFormat(locale, format);
+}
+
+/** axisFormat as given, or else `{ ...format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 }`. */
+export function tickFormat(
+  locale: Intl.LocalesArgument,
+  format?: Intl.NumberFormatOptions,
+  axisFormat?: Intl.NumberFormatOptions,
+): Intl.NumberFormat {
+  return new Intl.NumberFormat(
+    locale,
+    axisFormat ?? {
+      ...format,
+      notation: "compact",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 1,
+    },
+  );
+}
+
+/** "var(--chart-1, oklch(0.5 0.22 265))" … "var(--chart-5, oklch(0.42 0.14 330))": the light values of the theme. */
+export const chartColors = [
+  "var(--chart-1, oklch(0.5 0.22 265))",
+  "var(--chart-2, oklch(0.59 0.17 38))",
+  "var(--chart-3, oklch(0.65 0.13 82))",
+  "var(--chart-4, oklch(0.6 0.09 195))",
+  "var(--chart-5, oklch(0.42 0.14 330))",
+] as const;
+
+export function seriesColor(color: string | undefined, index: number): string {
+  return color ?? (chartColors[index % 5] as string);
+}
+
+/** stroke-dasharray by series: solid, "6 4", "2 3" (round caps), "12 4", "8 3 2 3". */
+export const lineDashes = ["", "6 4", "2 3", "12 4", "8 3 2 3"] as const;
+
+/** Bar fills as whole class strings, read through --chart-color: solid; the colour at 30% inside a 1.5px border; 135° stripes inside the same border. */
+export const barFills = [
+  "bg-(--chart-color)",
+  "border-[1.5px] border-(--chart-color) bg-[color-mix(in_oklch,var(--chart-color)_30%,transparent)]",
+  "border-[1.5px] border-(--chart-color) bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)]",
+] as const;
