@@ -218,6 +218,16 @@ export {
 } from "./components/ui/slider.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
+  Tabs,
+  TabsContent,
+  type TabsContentProps,
+  TabsList,
+  type TabsListProps,
+  type TabsProps,
+  TabsTrigger,
+  type TabsTriggerProps,
+} from "./components/ui/tabs.js";
+export {
   Textarea,
   type TextareaOwnProps,
   type TextareaProps,

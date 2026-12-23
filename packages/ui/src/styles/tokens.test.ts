@@ -81,9 +81,12 @@ const pairs = [
  * track is `input`, and its thumb is `background`; contrast is symmetric, so the `input` against
  * `background` row already holds that pair at 3:1.
  */
-const nonTextPairs = ["ring", "destructive", "input", "primary", "accent-foreground"].flatMap(
-  (mark) => ["background", "card", "popover"].map((surface) => [mark, surface] as const),
-);
+const nonTextPairs = [
+  ...["ring", "destructive", "input", "primary", "accent-foreground"].flatMap((mark) =>
+    ["background", "card", "popover"].map((surface) => [mark, surface] as const),
+  ),
+  ["ring", "muted"] as const, // a tab's focus ring on its list
+];
 
 describe("theme tokens", () => {
   it.each(pairs)("%s on %s meets 4.5:1 in light and dark", (fg, bg) => {
