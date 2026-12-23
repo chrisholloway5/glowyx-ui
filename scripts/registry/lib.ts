@@ -297,14 +297,21 @@ function declarations(block: string): TokenMap {
   return out;
 }
 
+/** The tokens in the block whose selector ends in `selector`. A theme without them is a mistake. */
+function tokensIn(css: string, selector: ":root" | ".dark"): TokenMap {
+  const block = new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
+  const tokens = declarations(block ?? "");
+  if (Object.keys(tokens).length === 0)
+    throw new Error(`tokens.css has no \`${selector} {\` block with tokens`);
+  return tokens;
+}
+
 /**
  * Splits tokens.css into light (`:root`) and dark (`.dark`). Light-only tokens such as radius
  * stay in light: the shadcn CLI writes light into :root, where they take effect.
  */
 export function parseTokens(css: string): Tokens {
-  const light = declarations(/:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
-  const dark = declarations(/\.dark\s*\{([^}]*)\}/.exec(css)?.[1] ?? "");
-  return { light, dark };
+  return { light: tokensIn(css, ":root"), dark: tokensIn(css, ".dark") };
 }
 
 /** The Tailwind utilities that take a colour, as in `bg-<colour>`. */

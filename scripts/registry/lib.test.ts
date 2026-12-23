@@ -346,6 +346,24 @@ export const title = cn("text-lg");
     });
   });
 
+  // A theme item with no light tokens would install without a word and leave the app unstyled.
+  it("refuses a stylesheet without a light or a dark block", () => {
+    const light = ":host, :root { --primary: red; }";
+    const dark = ":host(.dark), .dark { --primary: blue; }";
+    expect(parseTokens(`${light}\n${dark}`)).toEqual({
+      light: { primary: "red" },
+      dark: { primary: "blue" },
+    });
+    expect(() => parseTokens(dark)).toThrow(
+      new Error("tokens.css has no `:root {` block with tokens"),
+    );
+    expect(() => parseTokens(light)).toThrow(
+      new Error("tokens.css has no `.dark {` block with tokens"),
+    );
+    // The selectors the other way round, which the pattern doesn't read.
+    expect(() => parseTokens(`:root, :host { --primary: red; }\n${dark}`)).toThrow(/:root/);
+  });
+
   it("adds glow tokens only for sources that use them", () => {
     const vars = cssVarsFor('const c = "var(--glow-2, oklch(0.7 0.19 30))";', tokens);
     expect(Object.keys(vars?.light ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);

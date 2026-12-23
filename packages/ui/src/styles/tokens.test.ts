@@ -220,4 +220,10 @@ describe("theme tokens", () => {
     expect(css).toMatch(/:root\s*\{\s*color-scheme: light;/);
     expect(css).toMatch(/\.dark\s*\{\s*color-scheme: dark;/);
   });
+
+  // `:root` matches nothing in a shadow tree. There the host element carries the tokens.
+  it("sets both modes on a shadow root's host too", () => {
+    expect(css).toMatch(/^:host,\s+:root \{/m);
+    expect(css).toMatch(/^:host\(\.dark\),\s+\.dark \{/m);
+  });
 });

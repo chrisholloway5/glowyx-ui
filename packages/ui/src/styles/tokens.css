@@ -4,8 +4,11 @@
  * Token names match shadcn's, plus success, warning, info, glow-1..3 and chart-1..5.
  *
  * color-scheme is for what the browser draws itself: scrollbars, date icons, autofill.
+ * :host is for styles.css inside a shadow root, where :root matches nothing. A `dark` class on
+ * the host element, or on anything inside, turns it dark.
  */
 
+:host,
 :root {
   color-scheme: light;
   --background: oklch(0.99 0.003 260);
@@ -44,6 +47,7 @@
   --radius: 1rem;
 }
 
+:host(.dark),
 .dark {
   color-scheme: dark;
   --background: oklch(0.15 0.01 265);
