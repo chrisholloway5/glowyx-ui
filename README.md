@@ -13,16 +13,21 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+[Get started](#get-started) ·
+[Components](#whats-in-it) ·
 [Docs](https://chrisholloway5.github.io/glowyx-ui/) ·
-[Components](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) ·
 [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
-[Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
-[Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions) ·
-[Request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml)
+[Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)
 
 </div>
 
-Glowyx UI is a free React library of 46 components: buttons, form controls, dialogs, menus, tables, charts and animated effects. shadcn/ui is source code you copy, and MUI is a package you install. Every Glowyx UI component comes both ways, from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of 46 components: buttons, form controls, dialogs, menus, tables, charts and animated effects, built on [Base UI](https://base-ui.com). Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+
+```bash
+npm install glowyx-ui
+```
+
+[Get started](#get-started) has the styles and a first example. To own the code instead, [copy the source](#or-copy-the-source) with the shadcn CLI.
 
 <!-- A picture of the components goes here. -->
 

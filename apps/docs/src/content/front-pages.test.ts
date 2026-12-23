@@ -220,6 +220,10 @@ describe("the front pages", () => {
     expect(given.filter((css) => !guide.includes(css))).toEqual([]);
   });
 
+  it("README.md gives the install command before its first heading", () => {
+    expect(read("README.md").split(/^## /m)[0]).toContain("```bash\nnpm install glowyx-ui\n```");
+  });
+
   it.each([
     "README.md",
     "packages/ui/README.md",
