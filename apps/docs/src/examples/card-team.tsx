@@ -23,7 +23,7 @@ export default function CardTeam() {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle render={<h4 />}>Team</CardTitle>
-        <CardDescription>Three people can edit this project.</CardDescription>
+        <CardDescription>Three people have access to this project.</CardDescription>
         <CardAction>
           <Badge variant="secondary">3 members</Badge>
         </CardAction>
