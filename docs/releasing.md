@@ -8,6 +8,8 @@ The examples use 0.1.0. For a later release, use its number.
 
 ## Set up once
 
+Steps 2 and 3 are done for this repository, since 23 December 2026. They are written down in case it ever has to be set up again.
+
 1. **Second factor.** On npmjs.com, turn on two-factor authentication for the account that owns `glowyx-ui`.
 2. **The GitHub environment.** In the repository, open **Settings → Environments → New environment** and name it `npm`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a rule of the type **Tag**: `v*`. You don't need reviewers, because you approve on npm. Do this first: if the environment is missing when a release runs, GitHub makes one with no rules.
 3. **The tag rule.** In the repository, open **Settings → Rulesets → New ruleset → New tag ruleset**. Name it `Release tags`, set its enforcement status to **Active**, and add **Repository admin** to the bypass list. Under **Target tags**, add the pattern `v*`. Then tick **Restrict creations**, **Restrict updates** and **Restrict deletions**. Then only you can make, move or delete a release tag.
