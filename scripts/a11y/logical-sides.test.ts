@@ -2,10 +2,17 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const src = join(import.meta.dirname, "..", "..", "packages", "ui", "src");
-const files = readdirSync(src, { recursive: true, encoding: "utf8" })
-  .map((name) => name.replaceAll("\\", "/"))
-  .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name));
+const root = join(import.meta.dirname, "..", "..");
+const src = join(root, "packages", "ui", "src");
+const docs = join(root, "apps", "docs", "src");
+
+function sources(dir: string, extension: RegExp): string[] {
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .map((name) => name.replaceAll("\\", "/"))
+    .filter((name) => extension.test(name) && !/\.test\.tsx?$/.test(name));
+}
+
+const files = sources(src, /\.tsx?$/);
 
 /** A class that names the left or the right: a padding, margin, inset, border, corner, float or text side. */
 const physicalSide =
@@ -70,6 +77,16 @@ describe("sides", () => {
         .filter((side) => !fine.has(side))
         .map((side) => `${file}: ${side}`);
     });
+    expect(stray).toEqual([]);
+  });
+
+  // Only .tsx: the content files hold prose about top-right corners and the like.
+  it("follow the writing direction on the docs site, whose examples people copy", () => {
+    const pages = sources(docs, /\.tsx$/);
+    expect(pages.length).toBeGreaterThan(100);
+    const stray = pages.flatMap((file) =>
+      physicalSides(readFileSync(join(docs, file), "utf8")).map((side) => `${file}: ${side}`),
+    );
     expect(stray).toEqual([]);
   });
 

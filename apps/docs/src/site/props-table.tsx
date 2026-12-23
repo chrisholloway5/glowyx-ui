@@ -15,8 +15,8 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
     <div className="flex flex-col gap-2">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll a wide table */}
       <div tabIndex={0} className={scroller}>
-        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-          <caption className="px-4 pt-3 pb-2 text-left font-semibold">
+        <table className="w-full min-w-[36rem] border-collapse text-start text-sm">
+          <caption className="px-4 pt-3 pb-2 text-start font-semibold">
             {table.component} props
           </caption>
           <thead>
@@ -92,7 +92,7 @@ function Keys({ keys }: { keys: string }) {
 export function KeyboardTable({ keys }: { keys: NonNullable<ComponentDoc["keyboard"]> }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border">
-      <table className="w-full border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-start text-sm">
         <caption className="sr-only">Keys</caption>
         <thead>
           <tr>

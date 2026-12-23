@@ -25,7 +25,7 @@ export function SiteHeader() {
             GitHub
           </a>
         </nav>
-        <div className="ml-auto">
+        <div className="ms-auto">
           <ThemeToggle />
         </div>
       </div>
