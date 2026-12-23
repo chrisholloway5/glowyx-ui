@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CodeBlock } from "../../../site/code-block";
 import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
 import { InlineCode, P, PageHeader, Section, SubHeading } from "../../../site/prose";
+import { ShadcnNames } from "./shadcn-names";
 
 export const metadata: Metadata = { title: "Getting started" };
 
@@ -144,6 +145,11 @@ export default function GettingStarted() {
           in a project without Tailwind. The CLI leaves most of our classes without your prefix, and
           v3 doesn&apos;t know all of them.
         </P>
+      </Section>
+
+      <Section id="coming-from-shadcn-ui" title="Coming from shadcn/ui">
+        <P>Most parts have the names you know. These differ:</P>
+        <ShadcnNames />
       </Section>
 
       <Section id="dark-mode" title="Dark mode">
