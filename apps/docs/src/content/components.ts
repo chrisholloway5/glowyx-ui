@@ -10,6 +10,8 @@ import type {
   ComboboxContentProps,
   ComboboxInputProps,
   ComboboxProps,
+  ContextMenuContentProps,
+  ContextMenuProps,
   DialogContentProps,
   DrawerContentProps,
   DrawerProps,
@@ -92,9 +94,9 @@ const sideOffsetRow = (popup: string, anchor: string): PropRow => ({
   description: `The gap between ${anchor} and ${popup}, in pixels.`,
 });
 /** The Positioner's `align`. */
-const alignRow = (popup: string, anchor: string): PropRow => ({
+const alignRow = (popup: string, anchor: string, defaultAlign = '"center"'): PropRow => ({
   type: '"start" | "center" | "end"',
-  default: '"center"',
+  default: defaultAlign,
   description: `How ${popup} lines up with ${anchor} along that side.`,
 });
 /** The Positioner's `alignOffset`. */
@@ -858,6 +860,32 @@ const menuContentProps: PropDocs<
   sideOffset: sideOffsetRow("the menu", "the trigger"),
   align: alignRow("the menu", "the trigger"),
   alignOffset: alignOffsetRow("the menu"),
+  collisionPadding: collisionPaddingRow("the menu"),
+  container: containerRow("the menu"),
+};
+
+const contextMenuProps: PropDocs<Pick<ContextMenuProps, "open" | "defaultOpen" | "onOpenChange">> =
+  {
+    open: {
+      type: "boolean",
+      description: "Whether the menu is open. Use with onOpenChange to control it.",
+    },
+    defaultOpen: {
+      type: "boolean",
+      default: "false",
+      description: "Whether it starts open, when you do not control it.",
+    },
+    onOpenChange: {
+      type: "(open: boolean, details) => void",
+      description: "Called when it opens or closes.",
+    },
+  };
+
+const contextMenuContentProps: PropDocs<
+  Pick<ContextMenuContentProps, "side" | "align" | "collisionPadding" | "container">
+> = {
+  side: sideRow("the menu", "the pointer"),
+  align: alignRow("the menu", "the pointer", '"start"'),
   collisionPadding: collisionPaddingRow("the menu"),
   container: containerRow("the menu"),
 };
@@ -1673,6 +1701,51 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Read as a menu of menu items. Checkbox and radio items say whether they're checked. Name the trigger with its text or an aria-label. Use MenuLinkItem for an item that goes to another page.",
+    motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "context-menu",
+    title: "Context Menu",
+    description: "A menu of actions that opens at the pointer on right-click or long press.",
+    category: "overlays",
+    registryName: "context-menu",
+    imports: [
+      "ContextMenu",
+      "ContextMenuContent",
+      "ContextMenuTrigger",
+      "MenuItem",
+      "MenuSeparator",
+    ],
+    usage:
+      'export function FileCard() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="rounded-lg border p-6">Q3 report.pdf</ContextMenuTrigger>\n      <ContextMenuContent>\n        <MenuItem>Open</MenuItem>\n        <MenuItem>Rename</MenuItem>\n        <MenuSeparator />\n        <MenuItem variant="destructive">Delete</MenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
+    examples: ["context-menu-basic"],
+    props: [
+      {
+        component: "ContextMenu",
+        rows: contextMenuProps,
+        inherits: {
+          text: "For the other props of Context Menu and its parts, see",
+          label: "Base UI Context Menu",
+          href: baseUi("context-menu"),
+        },
+      },
+      {
+        component: "ContextMenuContent",
+        rows: contextMenuContentProps,
+        inherits: {
+          text: "Its items are Menu's parts (MenuItem, MenuCheckboxItem, MenuSub…). Their props are on",
+          label: "the Menu page",
+          href: "../menu/",
+        },
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow Up and Arrow Down", action: "Move between items." },
+      { keys: "Enter", action: "Chooses the item." },
+      { keys: "Escape", action: "Closes the menu." },
+    ],
+    accessibility:
+      "A context menu is an extra path. Keyboard and touch users may never find it, so put each of its actions somewhere visible too, such as a Menu on a button.",
     motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {

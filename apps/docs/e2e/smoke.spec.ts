@@ -184,6 +184,16 @@ test("the Menu example opens with the keyboard and returns focus on Escape", asy
   await expect(trigger).toBeFocused();
 });
 
+test("the Context Menu example opens on right-click", async ({ page }) => {
+  await page.goto("/docs/components/context-menu/");
+  await page.getByText("Q3 report.pdf").first().click({ button: "right" });
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Rename" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();

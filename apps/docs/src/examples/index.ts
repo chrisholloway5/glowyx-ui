@@ -12,6 +12,7 @@ import CheckboxDescription from "./checkbox-description";
 import CheckboxGroupExample from "./checkbox-group";
 import ComboboxBasic from "./combobox-basic";
 import ComboboxField from "./combobox-field";
+import ContextMenuBasic from "./context-menu-basic";
 import DialogBasic from "./dialog-basic";
 import DrawerBasic from "./drawer-basic";
 import DrawerSides from "./drawer-sides";
@@ -73,6 +74,7 @@ export const examples: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
   "label-basic": LabelBasic,
+  "context-menu-basic": ContextMenuBasic,
   "menu-basic": MenuBasic,
   "menu-checkbox-radio": MenuCheckboxRadio,
   "menu-submenu": MenuSubmenu,
