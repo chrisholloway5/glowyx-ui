@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { LineChart, type LineChartProps, type LineChartSeries } from "./line-chart.js";
 
@@ -558,6 +558,8 @@ describe("LineChart", () => {
     const container = document.createElement("div");
     container.innerHTML = html;
     document.body.append(container);
+    // Also when the test fails, or what it leaves would break the next one.
+    onTestFinished(() => container.remove());
 
     const Original = Intl.NumberFormat;
     // A call with no locale formats in German, as a visitor's browser might.
@@ -576,7 +578,6 @@ describe("LineChart", () => {
     expect(onRecoverableError).not.toHaveBeenCalled();
     await act(async () => {});
     expect(container).toHaveTextContent("1.840");
-    container.remove();
   });
 
   it("has no axe violations", async () => {

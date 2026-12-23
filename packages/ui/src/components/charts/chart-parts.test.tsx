@@ -822,6 +822,8 @@ describe("CartesianChart", () => {
     const container = document.createElement("div");
     container.innerHTML = html;
     document.body.append(container);
+    // Also when the test fails, or what it leaves would break the next one.
+    onTestFinished(() => container.remove());
 
     const Original = Intl.NumberFormat;
     // A call with no locale formats in German, as a visitor's browser might.
@@ -840,7 +842,6 @@ describe("CartesianChart", () => {
     expect(onRecoverableError).not.toHaveBeenCalled();
     await act(async () => {});
     expect(container).toHaveTextContent("1.840");
-    container.remove();
   });
 
   it("has no axe violations", async () => {
