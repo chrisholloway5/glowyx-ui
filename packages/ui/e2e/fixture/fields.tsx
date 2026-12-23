@@ -1,5 +1,14 @@
-// Input, Textarea and Number Field, for fields.spec.ts.
-import { Button, Input, NumberField, Textarea } from "glowyx-ui";
+// Input, Textarea, Number Field and Label, for fields.spec.ts.
+import {
+  Button,
+  Checkbox,
+  Field,
+  FieldLabel,
+  Input,
+  Label,
+  NumberField,
+  Textarea,
+} from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -8,6 +17,8 @@ const sizes = ["sm", "md", "lg"] as const;
 const states = [
   ["valid", {}],
   ["read-only", { readOnly: true }],
+  ["invalid", { "aria-invalid": true }],
+  ["disabled", { disabled: true }],
 ] as const;
 
 /** React resets the form itself once the action is done. */
@@ -74,6 +85,17 @@ function App() {
           />
         </div>
       ))}
+      <NumberField data-testid="number-field-at-min" aria-label="Guests" defaultValue={1} min={1} />
+      <Label data-testid="label">
+        <Checkbox /> Daily email
+      </Label>
+      <Label data-testid="label-disabled">
+        <Checkbox disabled /> Weekly email
+      </Label>
+      <Field disabled>
+        <FieldLabel data-testid="field-label-disabled">City</FieldLabel>
+        <Input />
+      </Field>
     </main>
   );
 }

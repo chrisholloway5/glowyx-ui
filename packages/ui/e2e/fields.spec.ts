@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
-/** Input, Textarea and Number Field in an app without Tailwind. */
+/** Input, Textarea, Number Field and Label in an app without Tailwind. */
 const open = fixture("fields");
 
 const group = (page: Page, testId: string) =>
@@ -84,6 +84,65 @@ test("a read-only field has the muted background, and no step buttons to press",
       .locator("[data-slot=number-field-input]")
       .evaluate((el) => el.getBoundingClientRect().left);
   expect(await left(frame)).toBe(await left(group(page, "number-field-valid")));
+});
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  const fields = (page: Page, state: string) =>
+    [
+      ["input", page.getByTestId(`input-${state}`)],
+      ["textarea", page.getByTestId(`textarea-${state}`)],
+      ["number field", group(page, `number-field-${state}`)],
+    ] as const;
+
+  test("an invalid field has a dashed border, twice as thick", async ({ page }) => {
+    await open(page);
+    for (const [name, field] of fields(page, "valid"))
+      await expect.soft(field, name).toHaveCSS("border", /^1px solid/);
+    for (const [name, field] of fields(page, "invalid"))
+      await expect.soft(field, name).toHaveCSS("border", /^2px dashed/);
+  });
+
+  const grayText = (page: Page) =>
+    page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("div"));
+      probe.style.color = "GrayText";
+      return getComputedStyle(probe).color;
+    });
+
+  test("a disabled field is GrayText at full strength", async ({ page }) => {
+    await open(page);
+    const gray = await grayText(page);
+    for (const [name, field] of fields(page, "disabled")) {
+      await expect.soft(field, name).toHaveCSS("border-top-color", gray);
+      await expect.soft(field, name).toHaveCSS("color", gray);
+      await expect.soft(field, name).toHaveCSS("opacity", "1");
+    }
+    const inside = group(page, "number-field-disabled").locator("input, button");
+    await expect(inside).toHaveCount(3);
+    for (const part of await inside.all()) {
+      await expect.soft(part).toHaveCSS("color", gray);
+      await expect.soft(part).toHaveCSS("opacity", "1");
+    }
+  });
+
+  test("so are a step button at its limit and the label of a disabled control", async ({
+    page,
+  }) => {
+    await open(page);
+    const gray = await grayText(page);
+    const atMin = group(page, "number-field-at-min").getByRole("button", { name: "Decrease" });
+    for (const [name, part] of [
+      ["step button", atMin],
+      ["label", page.getByTestId("label-disabled")],
+      ["label in a disabled field", page.getByTestId("field-label-disabled")],
+    ] as const) {
+      await expect.soft(part, name).toHaveCSS("color", gray);
+      await expect.soft(part, name).toHaveCSS("opacity", "1");
+    }
+    await expect(page.getByTestId("label")).not.toHaveCSS("color", gray);
+  });
 });
 
 test.describe("when a form resets", () => {

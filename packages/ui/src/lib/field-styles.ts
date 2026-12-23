@@ -35,6 +35,9 @@ export const fieldClasses = {
     // Not `read-only:`, which also matches a file input.
     "[&[readonly]]:bg-muted data-readonly:bg-muted",
     "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    // Forced colours have a colour of their own for what is disabled, which a fade would weaken.
+    "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+    "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
   ].join(" "),
   /** The same states on a frame, where the focus is on the input inside. */
   frameStates: [
@@ -46,6 +49,7 @@ export const fieldClasses = {
     "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
     "data-readonly:bg-muted",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     // A disabled frame dims its input and buttons with it, so they don't dim themselves again.
     "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
   ].join(" "),
