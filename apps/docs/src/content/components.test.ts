@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
-import { componentDocs, partsNote, renderNote } from "./components";
+import { chartColoursNote, componentDocs, partsNote, renderNote } from "./components";
 import { nav } from "./nav";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
@@ -74,6 +74,33 @@ describe("componentDocs", () => {
   });
 });
 
+describe("chart pages", () => {
+  const charts = componentDocs.filter((doc) => doc.category === "charts");
+
+  it("gives every chart page its layout and chart colours notes", () => {
+    expect(charts.length).toBeGreaterThan(0);
+    for (const doc of charts) {
+      expect(
+        doc.notes?.map((note) => note.id),
+        doc.slug,
+      ).toEqual(["layout", "chart-colours"]);
+      expect(doc.notes?.at(-1), doc.slug).toEqual(chartColoursNote);
+    }
+  });
+
+  it("explains the chart colours in the words the plan gives", () => {
+    expect(chartColoursNote).toEqual({
+      id: "chart-colours",
+      title: "Chart colours",
+      text: "Charts draw their series in five colour tokens, --chart-1 to --chart-5. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+    });
+  });
+
+  it("names the figure a chart renders", () => {
+    expect(renderNote("figure").text).toBe("Also takes any figure attribute. More on render in");
+  });
+});
+
 describe("props table notes", () => {
   const useRender = {
     label: "Base UI's useRender",
@@ -125,6 +152,7 @@ describe("nav", () => {
       "Navigation and layout",
       "Text effects",
       "Background effects",
+      "Charts and dashboard",
     ]);
   });
 });

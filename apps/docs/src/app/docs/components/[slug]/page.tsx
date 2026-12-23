@@ -58,6 +58,12 @@ export default async function ComponentPage({ params }: { params: Params }) {
         <CodeBlock lang="tsx" code={usage} />
       </Section>
 
+      {doc.notes?.map((note) => (
+        <Section key={note.id} id={note.id} title={note.title}>
+          <P>{note.text}</P>
+        </Section>
+      ))}
+
       {more.length > 0 ? (
         <Section id="examples" title="Examples">
           {more.map((key) => {

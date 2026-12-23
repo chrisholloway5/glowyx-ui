@@ -34,6 +34,8 @@ import type {
   InputProps,
   KbdProps,
   LabelProps,
+  LineChartOwnProps,
+  LineChartSeries,
   MenuCheckboxItemProps,
   MenuContentProps,
   MenuItemProps,
@@ -90,7 +92,7 @@ import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
 const baseUi = (part: string) => `https://base-ui.com/react/components/${part}`;
 /** The elements a useRender part renders, which the note under its props table names. */
-type PartElement = "button" | "div" | "kbd" | "label" | "nav" | "ol" | "span" | "table";
+type PartElement = "button" | "div" | "figure" | "kbd" | "label" | "nav" | "ol" | "span" | "table";
 export const renderNote = (element: PartElement) => ({
   text: `Also takes any ${element} attribute. More on render in`,
   label: "Base UI's useRender",
@@ -1438,6 +1440,110 @@ const auroraProps: PropDocs<AuroraOwnProps> = {
   },
 };
 
+/** The note every chart page ends its notes with. */
+export const chartColoursNote = {
+  id: "chart-colours",
+  title: "Chart colours",
+  text: "Charts draw their series in five colour tokens, --chart-1 to --chart-5. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+};
+
+/** A chart page's "Size and layout" note: what is its own, then what charts share. */
+const layoutNote = (size: string) => ({
+  id: "layout",
+  title: "Size and layout",
+  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content: in a flex row, give it flex-1 or a width. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip and tables follow the page.`,
+});
+
+const chartRows = {
+  label: {
+    type: "string",
+    description:
+      "Accessible name of the chart, and of its data cursor and table where it has them.",
+  },
+  description: {
+    type: "string",
+    description: "What the chart shows, read after its name.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: 'How values are written as text, such as { style: "currency", currency: "USD" }.',
+  },
+  locale: {
+    type: "Intl.LocalesArgument",
+    default: "the visitor's",
+    description:
+      "The language numbers are written in. Without it they are in US English until the page hydrates, then in the visitor's language. Pass it to keep numbers in one language from the first paint.",
+  },
+  indexLabel: {
+    type: "string",
+    default: "the index field's name",
+    description: "Header of the table's first column.",
+  },
+  emptyLabel: {
+    type: "string",
+    default: '"No data"',
+    description: "Text shown, and read, when there is no data.",
+  },
+  noValueLabel: {
+    type: "string",
+    default: '"No data"',
+    description: "Text shown, and read, for a missing value.",
+  },
+} satisfies Record<string, PropRow>;
+
+const lineChartProps = {
+  ...chartRows,
+  data: {
+    type: "readonly T[]",
+    description:
+      "One row per point, in the order they are drawn. The chart never sorts. It is built for up to a few hundred rows, so aggregate larger data first.",
+  },
+  index: {
+    type: "keyof T & string",
+    description:
+      "The field that names each row: shown as written on the x axis, in the tooltip and in the table. Format dates yourself, because there is no time scale.",
+  },
+  series: {
+    type: "LineChartSeries[]",
+    description:
+      "The number fields to draw, one line each, up to five. Their order sets the legend, the colours and the line styles. Past five they repeat, and the chart gets hard to read.",
+  },
+  curve: {
+    type: '"smooth" | "linear"',
+    default: '"smooth"',
+    description:
+      "smooth passes through every point without overshooting; linear joins them with straight lines.",
+  },
+  legend: {
+    type: "boolean",
+    default: "more than one series",
+    description: "Shows the series' names above the plot.",
+  },
+  axisFormat: {
+    type: "Intl.NumberFormatOptions",
+    default: "format, compact, at most one decimal",
+    description: "How the y axis writes its ticks.",
+  },
+} satisfies PropDocs<LineChartOwnProps<object>>;
+
+const lineChartSeriesProps = {
+  key: { type: "string", description: "The number field this series draws." },
+  label: {
+    type: "string",
+    description: "Its name in the legend, tooltip, data cursor and table.",
+  },
+  color: {
+    type: "string",
+    default: "var(--chart-<n>)",
+    description: "Any CSS colour. Keep it at 3:1 against the surface the chart sits on.",
+  },
+  area: {
+    type: "boolean",
+    default: "false",
+    description: "Fills the area under the line, fading to its base.",
+  },
+} satisfies PropDocs<LineChartSeries>;
+
 const pausesNote =
   "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion.";
 
@@ -2561,5 +2667,38 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Decorative: hidden from assistive tech, and clicks pass through it. Put it in a parent with relative and isolate, and check your text's contrast over the brightest part of the light.",
     motion: `Three blurred layers drift using transform only; the blur is the costly part. ${pausesNote}`,
+  },
+  {
+    slug: "line-chart",
+    title: "Line Chart",
+    description:
+      "A trend over an ordered axis, with up to five series, any of which can fill the area beneath it.",
+    category: "charts",
+    registryName: "line-chart",
+    imports: ["LineChart"],
+    usage:
+      'export function Visitors() {\n  const days = [\n    { day: "Mon", visitors: 120 },\n    { day: "Tue", visitors: 180 },\n    { day: "Wed", visitors: 150 },\n  ];\n\n  return (\n    <LineChart\n      data={days}\n      index="day"\n      series={[{ key: "visitors", label: "Visitors" }]}\n      label="Visitors per day"\n    />\n  );\n}',
+    examples: ["line-chart-basic", "line-chart-comparison", "line-chart-gaps"],
+    props: [
+      { component: "LineChart", rows: lineChartProps, inherits: renderNote("figure") },
+      { component: "LineChart series", rows: lineChartSeriesProps },
+    ],
+    notes: [
+      layoutNote(
+        "A Line Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by its own width.",
+      ),
+      chartColoursNote,
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves to the plot, at the latest point." },
+      { keys: "Arrow Right or Arrow Up", action: "Moves to the next point." },
+      { keys: "Arrow Left or Arrow Down", action: "Moves to the previous point." },
+      { keys: "Page Up or Page Down", action: "Jumps a tenth of the points." },
+      { keys: "Home or End", action: "Moves to the first or last point." },
+      { keys: "Escape", action: "Hides the tooltip." },
+    ],
+    accessibility:
+      "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from point to point, and screen readers read each point's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, line style and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language.",
+    motion: "Nothing animates in. The tooltip follows the pointer at once.",
   },
 ];

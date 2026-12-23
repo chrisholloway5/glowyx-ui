@@ -1,7 +1,16 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { componentDocs } from "../src/content/components";
 
 const componentSlugs = componentDocs.map((doc) => doc.slug);
+
+/** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
+async function tabTo(page: Page, target: Locator) {
+  for (let presses = 0; presses < 100; presses += 1) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((el) => el === document.activeElement)) return;
+  }
+  throw new Error("Tab never reached the control");
+}
 
 for (const path of [
   "/",
@@ -310,6 +319,20 @@ test("an open dialog covers the sticky site header", async ({ page }) => {
     return !document.elementFromPoint(box.left + 8, box.top + 8)?.closest("header");
   });
   expect(covered).toBe(true);
+});
+
+test("the line chart example reads each point with the arrow keys", async ({ page }) => {
+  await page.goto("/docs/components/line-chart/");
+  const cursor = page.getByRole("slider", { name: "Visitors per day" });
+  await tabTo(page, cursor);
+  const latest = (await cursor.getAttribute("aria-valuetext")) ?? "";
+  await page.keyboard.press("ArrowLeft");
+  await expect(cursor).not.toHaveAttribute("aria-valuetext", latest);
+  await page.keyboard.press("Home");
+  await expect(cursor).toHaveAttribute("aria-valuetext", /^1 Dec: /);
+  await page.keyboard.press("End");
+  await expect(cursor).toHaveAttribute("aria-valuetext", latest);
+  await expect(page.locator("[data-slot=line-chart-tooltip]").first()).toBeVisible();
 });
 
 const descriptionCases = [

@@ -34,6 +34,9 @@ import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
 import KbdBasic from "./kbd-basic";
 import LabelBasic from "./label-basic";
+import LineChartBasic from "./line-chart-basic";
+import LineChartComparison from "./line-chart-comparison";
+import LineChartGaps from "./line-chart-gaps";
 import MenuBasic from "./menu-basic";
 import MenuCheckboxRadio from "./menu-checkbox-radio";
 import MenuSubmenu from "./menu-submenu";
@@ -111,6 +114,9 @@ export const examples: Record<string, ComponentType> = {
   "input-invalid": InputInvalid,
   "kbd-basic": KbdBasic,
   "label-basic": LabelBasic,
+  "line-chart-basic": LineChartBasic,
+  "line-chart-comparison": LineChartComparison,
+  "line-chart-gaps": LineChartGaps,
   "menu-basic": MenuBasic,
   "menu-checkbox-radio": MenuCheckboxRadio,
   "menu-submenu": MenuSubmenu,

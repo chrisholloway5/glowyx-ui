@@ -5,7 +5,8 @@ export type Category =
   | "navigation"
   | "text-effects"
   | "background-effects"
-  | "interactive-effects";
+  | "interactive-effects"
+  | "charts";
 
 /** Sidebar group names, in the order the spec lists the categories. */
 export const categoryTitles: Record<Category, string> = {
@@ -16,6 +17,7 @@ export const categoryTitles: Record<Category, string> = {
   "text-effects": "Text effects",
   "background-effects": "Background effects",
   "interactive-effects": "Interactive effects",
+  charts: "Charts and dashboard",
 };
 
 export interface PropRow {
@@ -56,4 +58,6 @@ export interface ComponentDoc {
   accessibility?: string;
   /** Effects and animated parts: reduced-motion behaviour and performance. */
   motion?: string;
+  /** Sections shown after Usage, in order. */
+  notes?: { id: string; title: string; text: string }[];
 }
