@@ -143,3 +143,22 @@ for (const { screen, width, host } of [
     });
   });
 }
+
+test.describe("forced colours", () => {
+  test.use({ forcedColors: "active", viewport: { width: 640, height: 640 } });
+
+  test("a tooltip has an edge", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Long tooltip" }).hover();
+    await settled(tooltipOf(page));
+    const edge = await tooltipOf(page).evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        width: s.borderWidth,
+        style: s.borderStyle,
+        shows: s.borderColor !== s.backgroundColor,
+      };
+    });
+    expect(edge).toEqual({ width: "1px", style: "solid", shows: true });
+  });
+});
