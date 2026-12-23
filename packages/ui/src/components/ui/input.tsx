@@ -1,35 +1,44 @@
 "use client";
 
 import { Input as BaseInput } from "@base-ui/react/input";
+import { cn } from "cn";
 import { forwardRef } from "react";
+import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const inputClasses = [
-  "flex h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-foreground shadow-xs",
-  // 16px on small screens stops iOS zooming into the field on focus.
-  "text-base sm:text-sm",
-  "focus-visible:outline-hidden transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
+  "flex py-1",
   "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm",
-  "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
-  "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-  // Focused while invalid: the ring turns full-strength red, so focus still shows.
-  "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-  "disabled:cursor-not-allowed disabled:opacity-50",
 ];
 
-export type InputProps = BaseInput.Props;
+export interface InputOwnProps {
+  /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
+  size?: FieldSize | undefined;
+}
+
+/** Every prop of Base UI's Input, but with our `size` in place of HTML's, which counts characters. */
+export type InputProps = Omit<BaseInput.Props, "size"> & InputOwnProps;
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { className, ...props },
+  { size = "md", className, ...props },
   ref,
 ) {
   return (
     <BaseInput
       ref={ref}
       data-slot="input"
-      className={mergeClassName(inputClasses, className)}
+      className={mergeClassName(
+        cn(
+          fieldClasses.box,
+          fieldClasses.height[size],
+          fieldClasses.padding[size],
+          fieldClasses.text[size],
+          fieldClasses.typing,
+          fieldClasses.states,
+          inputClasses,
+        ),
+        className,
+      )}
       {...props}
     />
   );

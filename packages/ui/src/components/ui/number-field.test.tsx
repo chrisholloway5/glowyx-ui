@@ -168,6 +168,21 @@ describe("NumberField", () => {
     expect(ref.current?.className.endsWith("w-48")).toBe(true);
   });
 
+  it("takes its height from size, and lets a height in className win", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { rerender } = render(<NumberField ref={ref} aria-label="Guests" />);
+    expect(ref.current).toHaveClass("h-10");
+    rerender(<NumberField ref={ref} aria-label="Guests" size="sm" />);
+    expect(ref.current).toHaveClass("h-8");
+    rerender(<NumberField ref={ref} aria-label="Guests" size="lg" />);
+    expect(ref.current).toHaveClass("h-11");
+    rerender(<NumberField ref={ref} aria-label="Guests" size="lg" className="h-14" />);
+    expect(ref.current).toHaveClass("h-14");
+    expect(ref.current).not.toHaveClass("h-11");
+    // The frame people see follows it.
+    expect(document.querySelector("[data-slot=number-field-group]")).toHaveClass("h-full");
+  });
+
   it("puts data-slot on every part", () => {
     render(<NumberField aria-label="Guests" />);
     for (const slot of [

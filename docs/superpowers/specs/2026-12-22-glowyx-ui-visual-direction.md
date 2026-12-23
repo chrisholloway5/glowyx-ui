@@ -93,7 +93,8 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 
 ## Form controls
 
-- **Frames** look like Input: `h-10` (Textarea `min-h-20`), `rounded-md`, `border border-input`, `bg-background`, `px-3`, `shadow-xs`, `text-base sm:text-sm` and `placeholder:text-muted-foreground`.
+- **Frames** look like Input: `rounded-md`, `border border-input`, `bg-background`, `shadow-xs` and `placeholder:text-muted-foreground`. They come in Button's three heights: `h-8`, `h-10` (the default) and `h-11`; Textarea is `min-h-20`. The text is 16px on a small screen and under a finger, so that iOS doesn't zoom in, and 13, 14 or 16px otherwise. The classes are in `lib/field-styles.ts`.
+- **Read-only:** `bg-muted`, with full-strength text.
 - **Focus:** a frame adds `border-ring` to the full-strength ring. A control drawn as a filled shape (Toggle, Checkbox, Radio, Switch, the Slider thumb) adds `ring-offset-2 ring-offset-background`, as Button does. A frame around a focused inner input uses `focus-within:`.
 - **Disabled:** `cursor-not-allowed opacity-50`.
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%. Error text is `text-destructive text-sm`.

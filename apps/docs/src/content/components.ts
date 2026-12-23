@@ -34,6 +34,7 @@ import type {
   FieldErrorProps,
   FieldProps,
   GradientTextOwnProps,
+  InputOwnProps,
   InputProps,
   KbdProps,
   LabelProps,
@@ -175,6 +176,15 @@ const buttonProps: PropDocs<ButtonOwnProps> = {
     type: "boolean",
     default: "false",
     description: "Shows a spinner and ignores clicks. The button keeps focus and its name.",
+  },
+};
+
+const inputOwnProps: PropDocs<InputOwnProps> = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description:
+      "The height: 32, 40 or 44px, as Button's. It replaces HTML's size, which counts characters. Set a width with a class.",
   },
 };
 
@@ -751,6 +761,11 @@ const selectValueProps = {
 } satisfies Partial<PropDocs<SelectValueProps>>;
 
 const numberFieldOwnProps: PropDocs<NumberFieldOwnProps> = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "The height: 32, 40 or 44px, as Button's. The step buttons grow with it.",
+  },
   decrementLabel: {
     type: "string",
     default: '"Decrease"',
@@ -1792,7 +1807,11 @@ export const componentDocs: ComponentDoc[] = [
       'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" autoComplete="email" />\n    </Field>\n  );\n}',
     examples: ["input-basic", "input-invalid"],
     props: [
-      { component: "Input", rows: inputProps, inherits: everyPropOf("input", "Base UI Input") },
+      {
+        component: "Input",
+        rows: { ...inputOwnProps, ...inputProps },
+        inherits: everyPropOf("input", "Base UI Input"),
+      },
     ],
     accessibility:
       "Give every input a visible label. Put it in a Field with a FieldLabel: the label names the input, and a FieldDescription or FieldError is read after it. See Field.",

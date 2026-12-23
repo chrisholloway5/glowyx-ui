@@ -3,20 +3,16 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "cn";
 import { type ComponentPropsWithoutRef, forwardRef, type Ref } from "react";
+import { fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const textareaClasses = [
-  "flex min-h-20 w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-foreground shadow-xs",
-  // 16px on small screens stops iOS zooming into the field on focus.
-  "text-base sm:text-sm",
-  "focus-visible:outline-hidden transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
-  "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
-  "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-  // Focused while invalid: the ring turns full-strength red, so focus still shows.
-  "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-  "disabled:cursor-not-allowed disabled:opacity-50",
+  fieldClasses.box,
+  fieldClasses.padding.md,
+  fieldClasses.text.md,
+  fieldClasses.typing,
+  fieldClasses.states,
+  "flex min-h-20 resize-y py-2",
 ];
 
 export interface TextareaOwnProps {

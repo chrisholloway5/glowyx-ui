@@ -130,6 +130,7 @@ const api = [
   "ButtonProps",
   "ButtonOwnProps",
   "InputProps",
+  "InputOwnProps",
   "Textarea",
   "TextareaProps",
   "TextareaOwnProps",

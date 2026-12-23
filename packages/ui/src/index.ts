@@ -203,7 +203,7 @@ export {
   type FieldsetLegendProps,
   type FieldsetProps,
 } from "./components/ui/field.js";
-export { Input, type InputProps } from "./components/ui/input.js";
+export { Input, type InputOwnProps, type InputProps } from "./components/ui/input.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {

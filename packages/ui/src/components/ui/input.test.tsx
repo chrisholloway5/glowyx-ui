@@ -32,6 +32,31 @@ describe("Input", () => {
     expect(input.className).not.toMatch(/(^|\s)border-input(\s|$)/);
   });
 
+  it("is as high as a button of the same size, and lets a height in className win", () => {
+    render(
+      <>
+        <Input aria-label="Small" size="sm" />
+        <Input aria-label="Middle" />
+        <Input aria-label="Large" size="lg" />
+        <Input aria-label="Tall" size="lg" className="h-14" />
+      </>,
+    );
+    expect(screen.getByLabelText("Small")).toHaveClass("h-8");
+    expect(screen.getByLabelText("Middle")).toHaveClass("h-10");
+    expect(screen.getByLabelText("Large")).toHaveClass("h-11");
+    expect(screen.getByLabelText("Tall")).toHaveClass("h-14");
+    expect(screen.getByLabelText("Tall")).not.toHaveClass("h-11");
+    // HTML's size is a number of characters.
+    expect(screen.getByLabelText("Small")).not.toHaveAttribute("size");
+  });
+
+  // Its type check runs in npm run typecheck; Vitest itself does not check types.
+  it("does not take HTML's size", () => {
+    // @ts-expect-error size is "sm", "md" or "lg"
+    const characters = <Input aria-label="Postcode" size={20} />;
+    expect(characters.props).toHaveProperty("size", 20);
+  });
+
   it("marks invalid state for assistive tech", () => {
     render(<Input aria-label="Email" aria-invalid="true" />);
     expect(screen.getByLabelText("Email")).toBeInvalid();
