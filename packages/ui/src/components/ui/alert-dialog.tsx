@@ -7,13 +7,18 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-/** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
+/**
+ * Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. With several
+ * triggers, give each a `payload` and pass a function as `children`: it gets the payload of the one
+ * that opened it.
+ */
 export const AlertDialog = BaseAlertDialog.Root;
 
 export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Payload>;
 
 export type AlertDialogTriggerProps<Payload = unknown> = BaseAlertDialog.Trigger.Props<Payload>;
 
+/** Opens the alert dialog. It has no classes of its own: render a Button through `render`. */
 export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTriggerProps>(
   function AlertDialogTrigger(props, ref) {
     return <BaseAlertDialog.Trigger ref={ref} data-slot="alert-dialog-trigger" {...props} />;
@@ -71,6 +76,7 @@ export const AlertDialogFooter = forwardRef<HTMLElement, AlertDialogFooterProps>
 
 export type AlertDialogTitleProps = BaseAlertDialog.Title.Props;
 
+/** The alert dialog's heading and its accessible name. */
 export const AlertDialogTitle = forwardRef<HTMLHeadingElement, AlertDialogTitleProps>(
   function AlertDialogTitle({ className, ...props }, ref) {
     return (
@@ -86,6 +92,7 @@ export const AlertDialogTitle = forwardRef<HTMLHeadingElement, AlertDialogTitleP
 
 export type AlertDialogDescriptionProps = BaseAlertDialog.Description.Props;
 
+/** What a screen reader reads after the alert dialog's name. A paragraph: for a list or several paragraphs, pass `render={<div />}`. */
 export const AlertDialogDescription = forwardRef<HTMLParagraphElement, AlertDialogDescriptionProps>(
   function AlertDialogDescription({ className, ...props }, ref) {
     return (

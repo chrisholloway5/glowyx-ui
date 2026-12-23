@@ -4,7 +4,12 @@ import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { AlertDialog, AlertDialogContent, AlertDialogTitle } from "./alert-dialog.js";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "./alert-dialog.js";
 import {
   Dialog,
   DialogClose,
@@ -17,7 +22,7 @@ import {
   DialogTrigger,
   type DialogTriggerProps,
 } from "./dialog.js";
-import { Drawer, DrawerContent, DrawerTitle } from "./drawer.js";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "./drawer.js";
 
 interface Member {
   name: string;
@@ -189,6 +194,46 @@ describe("Dialog", () => {
       "dialog-backdrop",
       "drawer-backdrop",
     ]);
+  });
+
+  // React logs invalid nesting: a list cannot go inside a paragraph.
+  it("takes a list in its description with render, as Alert Dialog and Drawer do", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const list = (
+      <ul>
+        <li>12 files</li>
+      </ul>
+    );
+    render(
+      <>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Dialog</DialogTitle>
+            <DialogDescription render={<div />}>{list}</DialogDescription>
+          </DialogContent>
+        </Dialog>
+        <AlertDialog defaultOpen>
+          <AlertDialogContent>
+            <AlertDialogTitle>Alert dialog</AlertDialogTitle>
+            <AlertDialogDescription render={<div />}>{list}</AlertDialogDescription>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Drawer defaultOpen>
+          <DrawerContent>
+            <DrawerTitle>Drawer</DrawerTitle>
+            <DrawerDescription render={<div />}>{list}</DrawerDescription>
+          </DrawerContent>
+        </Drawer>
+      </>,
+    );
+    for (const name of ["Dialog", "Alert dialog", "Drawer"]) {
+      const popup = (await screen.findByText(name)).closest(
+        '[role="dialog"], [role="alertdialog"]',
+      );
+      await waitFor(() => expect(popup).toHaveAccessibleDescription("12 files"));
+    }
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
   });
 
   // The type checks run in npm run typecheck; Vitest itself does not check types.

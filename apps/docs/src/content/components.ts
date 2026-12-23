@@ -1446,6 +1446,13 @@ const auroraProps: PropDocs<AuroraOwnProps> = {
   },
 };
 
+/** The note Dialog, Alert Dialog and Drawer share, about the description each has. */
+const descriptionNote = (part: string) => ({
+  id: "description",
+  title: "Lists in the description",
+  text: `${part} is a paragraph, so a list or a second paragraph inside it is invalid HTML. For those, give it render={<div />}.`,
+});
+
 /** The note every chart page ends its notes with. */
 export const chartColoursNote = {
   id: "chart-colours",
@@ -2320,6 +2327,7 @@ export const componentDocs: ComponentDoc[] = [
     usage:
       'export function DeleteDialog() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="destructive" />}>\n        Delete project\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Delete project?</DialogTitle>\n          <DialogDescription>Its files and history go too.</DialogDescription>\n        </DialogHeader>\n      </DialogContent>\n    </Dialog>\n  );\n}',
     examples: ["dialog-basic"],
+    notes: [descriptionNote("DialogDescription")],
     props: [
       {
         component: "DialogContent",
@@ -2362,6 +2370,7 @@ export const componentDocs: ComponentDoc[] = [
     usage:
       'export function DeleteProject() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline" />}>\n        Delete project\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Delete this project?</AlertDialogTitle>\n          <AlertDialogDescription>\n            Its files and settings are removed for good. This can\'t be undone.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>\n          <AlertDialogClose render={<Button variant="destructive" />}>Delete</AlertDialogClose>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
     examples: ["alert-dialog-basic"],
+    notes: [descriptionNote("AlertDialogDescription")],
     props: [
       {
         component: "AlertDialog",
@@ -2404,6 +2413,7 @@ export const componentDocs: ComponentDoc[] = [
     usage:
       'export function FilterDrawer() {\n  return (\n    <Drawer>\n      <DrawerTrigger render={<Button variant="outline" />}>Filters</DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Filters</DrawerTitle>\n          <DrawerDescription>Narrow the list of results.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter>\n          <DrawerClose render={<Button />}>Apply filters</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}',
     examples: ["drawer-basic", "drawer-sides"],
+    notes: [descriptionNote("DrawerDescription")],
     props: [
       {
         component: "Drawer",

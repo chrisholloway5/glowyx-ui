@@ -34,7 +34,11 @@ export interface DrawerProps<Payload = unknown>
   side?: DrawerSide | undefined;
 }
 
-/** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
+/**
+ * Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. With several
+ * triggers, give each a `payload` and pass a function as `children`: it gets the payload of the one
+ * that opened it.
+ */
 export function Drawer<Payload = unknown>({
   side = "right",
   onOpenChange,
@@ -51,6 +55,7 @@ export function Drawer<Payload = unknown>({
 
 export type DrawerTriggerProps<Payload = unknown> = BaseDrawer.Trigger.Props<Payload>;
 
+/** Opens the drawer. It has no classes of its own: render a Button through `render`. */
 export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
   function DrawerTrigger(props, ref) {
     return <BaseDrawer.Trigger ref={ref} data-slot="drawer-trigger" {...props} />;
@@ -149,6 +154,7 @@ export const DrawerFooter = forwardRef<HTMLElement, DrawerFooterProps>(
 
 export type DrawerTitleProps = BaseDrawer.Title.Props;
 
+/** The drawer's heading and its accessible name. */
 export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(function DrawerTitle(
   { className, ...props },
   ref,
@@ -165,6 +171,7 @@ export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(func
 
 export type DrawerDescriptionProps = BaseDrawer.Description.Props;
 
+/** What a screen reader reads after the drawer's name. A paragraph: for a list or several paragraphs, pass `render={<div />}`. */
 export const DrawerDescription = forwardRef<HTMLParagraphElement, DrawerDescriptionProps>(
   function DrawerDescription({ className, ...props }, ref) {
     return (

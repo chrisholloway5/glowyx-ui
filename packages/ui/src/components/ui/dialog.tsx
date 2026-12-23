@@ -10,13 +10,18 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload>;
 
-/** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
+/**
+ * Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. With several
+ * triggers, give each a `payload` and pass a function as `children`: it gets the payload of the one
+ * that opened it.
+ */
 export function Dialog<Payload = unknown>({ onOpenChange, ...props }: DialogProps<Payload>) {
   return <BaseDialog.Root onOpenChange={keepOpenOnToastPress(onOpenChange)} {...props} />;
 }
 
 export type DialogTriggerProps<Payload = unknown> = BaseDialog.Trigger.Props<Payload>;
 
+/** Opens the dialog. It has no classes of its own: render a Button through `render`. */
 export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger(props, ref) {
     return <BaseDialog.Trigger ref={ref} data-slot="dialog-trigger" {...props} />;
@@ -27,6 +32,7 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
 
 export type DialogCloseProps = BaseDialog.Close.Props;
 
+/** Closes the dialog. It has no classes of its own: render a Button through `render`. */
 export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
   function DialogClose(props, ref) {
     return <BaseDialog.Close ref={ref} data-slot="dialog-close" {...props} />;
@@ -93,6 +99,7 @@ export const DialogFooter = forwardRef<HTMLElement, DialogFooterProps>(
 
 export type DialogTitleProps = BaseDialog.Title.Props;
 
+/** The dialog's heading and its accessible name. */
 export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
   { className, ...props },
   ref,
@@ -109,6 +116,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(func
 
 export type DialogDescriptionProps = BaseDialog.Description.Props;
 
+/** What a screen reader reads after the dialog's name. A paragraph: for a list or several paragraphs, pass `render={<div />}`. */
 export const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
   function DialogDescription({ className, ...props }, ref) {
     return (
