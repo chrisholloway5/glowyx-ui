@@ -112,8 +112,10 @@ test("the Accordion example opens a section and shows its answer", async ({ page
 
 test("the Collapsible example shows its content when opened", async ({ page }) => {
   await page.goto("/docs/components/collapsible/");
-  await page.getByRole("button", { name: "Show items" }).first().click();
-  await expect(page.getByText("Pen set").first()).toBeVisible();
+  const trigger = page.getByRole("button", { name: "Show items" }).first();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("listitem").filter({ hasText: /^Pen set$/ })).toBeVisible();
 });
 
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {

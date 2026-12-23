@@ -2,7 +2,7 @@ import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "glo
 
 export default function CollapsibleBasic() {
   return (
-    <Collapsible className="w-full max-w-xs">
+    <Collapsible className="w-full max-w-sm">
       <div className="flex items-center justify-between gap-4">
         <span className="font-medium text-sm">Order #4021</span>
         <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
