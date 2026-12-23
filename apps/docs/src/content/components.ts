@@ -1454,6 +1454,7 @@ const layoutNote = (size: string) => ({
   text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content: in a flex row, give it flex-1 or a width. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
 });
 
+/** The rows charts share. A table that lists its rows in its props' own order names each one, rather than spreading them. */
 const chartRows = {
   label: {
     type: "string",
@@ -1492,7 +1493,6 @@ const chartRows = {
 } satisfies Record<string, PropRow>;
 
 const lineChartProps = {
-  ...chartRows,
   data: {
     type: "readonly T[]",
     description:
@@ -1508,6 +1508,8 @@ const lineChartProps = {
     description:
       "The number fields to draw, one line each, up to five. Their order sets the legend, the colours and the line styles. Past five they repeat, and the chart gets hard to read.",
   },
+  label: chartRows.label,
+  description: chartRows.description,
   curve: {
     type: '"smooth" | "linear"',
     default: '"smooth"',
@@ -1519,11 +1521,16 @@ const lineChartProps = {
     default: "more than one series",
     description: "Shows the series' names above the plot.",
   },
+  format: chartRows.format,
   axisFormat: {
     type: "Intl.NumberFormatOptions",
     default: "format, compact, at most one decimal",
     description: "How the y axis writes its ticks.",
   },
+  locale: chartRows.locale,
+  indexLabel: chartRows.indexLabel,
+  noValueLabel: chartRows.noValueLabel,
+  emptyLabel: chartRows.emptyLabel,
 } satisfies PropDocs<LineChartOwnProps<object>>;
 
 const lineChartSeriesProps = {
