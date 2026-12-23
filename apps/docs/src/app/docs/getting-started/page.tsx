@@ -112,10 +112,11 @@ export default function GettingStarted() {
       <Section id="scrolling-layouts" title="Scrolling layouts">
         <P>
           If your main area scrolls instead of the page, give that area{" "}
-          <InlineCode>position: relative</InlineCode>. A Checkbox, Select or other custom control
-          with a <InlineCode>name</InlineCode> has a visually hidden input beside it, and text for
-          screen readers is hidden the same way. Without that position, hidden content can make the
-          page itself longer and add a second scrollbar.
+          <InlineCode>position: relative</InlineCode>, and do the same for anything else you make
+          scroll. A Checkbox, Select or other custom control with a <InlineCode>name</InlineCode>{" "}
+          has a visually hidden input beside it, and text for screen readers is hidden the same way.
+          Without that position, hidden content can make the page itself longer and add a second
+          scrollbar.
         </P>
         <P>
           Give a sticky header a <InlineCode>z-index</InlineCode>, and anything else you lay over a
