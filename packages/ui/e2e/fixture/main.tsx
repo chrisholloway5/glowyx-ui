@@ -149,6 +149,14 @@ const subscribers = months.map((month, i) => ({
   paid: 30 + i * 5,
 }));
 
+// Three series over a year, the most that fit a phone. Refunds are tiny beside sales, and June's aren't in yet.
+const takings = months.map((month, i) => ({
+  month,
+  online: 8200 + i * 300,
+  shop: 6100 + i * 150,
+  refunds: month === "Jun" ? null : -(20 + i * 5),
+}));
+
 // Best sellers, one of them named by a 60-character word with nowhere to break.
 const products = [
   { product: "Stoneware teapot", sold: 1840 },
@@ -163,6 +171,13 @@ const weeks = [5, 12, 19, 26, 2, 9, 16, 23, 2, 9, 16, 23, 30].map((day, i) => ({
   week: `Week from Monday ${day} ${i < 4 ? "January" : i < 8 ? "February" : "March"}`,
   visits: 20 + i * 5,
 }));
+
+// Profit by product, in two years. Trivets' losses are tiny beside what the kettles make.
+const profits = [
+  { product: "Enamel kettle", profit: 12400, before: 9800 },
+  { product: "Trivet", profit: -40, before: -60 },
+  { product: "Bamboo tray", profit: -2800, before: 1900 },
+];
 
 function GrowingPanel() {
   const [rows, setRows] = useState(0);
@@ -783,6 +798,19 @@ function App() {
           locale="en-US"
         />
       </div>
+      <div data-testid="bar-chart-three-series" style={{ width: "100%" }}>
+        <BarChart
+          data={takings}
+          index="month"
+          series={[
+            { key: "online", label: "Online" },
+            { key: "shop", label: "Shop" },
+            { key: "refunds", label: "Refunds" },
+          ]}
+          label="Takings by month"
+          locale="en-US"
+        />
+      </div>
       <div data-testid="bar-chart-long-labels" style={{ width: "100%" }}>
         <BarChart
           data={weeks}
@@ -802,63 +830,19 @@ function App() {
           locale="en-US"
         />
       </div>
-      <div data-testid="donut-chart" style={{ width: "100%" }}>
-        <DonutChart
-          data={[
-            { source: "Search", visits: 4200 },
-            { source: "Direct", visits: 2600 },
-            { source: "Social", visits: 1500 },
-            { source: "Email", visits: 700 },
+      <div data-testid="bar-chart-horizontal-losses" style={{ width: "100%" }}>
+        <BarChart
+          data={profits}
+          index="product"
+          series={[
+            { key: "profit", label: "This year" },
+            { key: "before", label: "Last year" },
           ]}
-          index="source"
-          series={{ key: "visits", label: "Visits" }}
-          label="Traffic sources"
+          orientation="horizontal"
+          label="Profit by product"
           locale="en-US"
         />
       </div>
-      {/* In any font, the first name is wider than a phone, the second fits beside the ring, and the total and its label are wider than the ring's hole. */}
-      <div data-testid="donut-chart-long" style={{ width: "100%" }}>
-        <DonutChart
-          data={[
-            { file: longUrl, bytes: 8245678901 },
-            { file: "Spreadsheets", bytes: 4100200300 },
-          ]}
-          index="file"
-          series={{ key: "bytes", label: "Bytes" }}
-          label="Storage"
-          totalLabel="Bytes stored for every project this year"
-          locale="en-US"
-        />
-      </div>
-      {/* German, for its long words and the space before its signs. In any font, the missing value's text is much wider than a name, and one of its words is wider than 5.5rem. */}
-      <div data-testid="donut-chart-missing" style={{ width: "100%" }}>
-        <DonutChart
-          data={[
-            { product: "Downloads", sales: 4200 },
-            { product: "Lizenzen", sales: null },
-            { product: "Retouren", sales: -700 },
-          ]}
-          index="product"
-          series={{ key: "sales", label: "Umsatz" }}
-          label="Umsatz nach Produkt"
-          noValueLabel="Im Erhebungszeitraum nicht gemessen"
-          format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
-          locale="de-DE"
-        />
-      </div>
-      <div data-testid="donut-chart-empty" style={{ width: "100%" }}>
-        <DonutChart
-          data={[] as { product: string; sales: number }[]}
-          index="product"
-          series={{ key: "sales", label: "Sales" }}
-          label="Sales by product"
-          emptyLabel={`No sales yet. Import the first ones from ${longUrl}`}
-        />
-      </div>
-      {/* The first value stands alone, so it is a point; the last is the highest, so its dot is in the corner. */}
-      <p>
-        Revenue <Sparkline data-testid="sparkline" data={[12, null, 14, 18, 16, 21, 26]} /> $48,920
-      </p>
       {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
       <Dialog modal={false}>
         <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>

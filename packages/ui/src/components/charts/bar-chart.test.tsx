@@ -107,6 +107,16 @@ describe("BarChart", () => {
     expect(slider()).toHaveAccessibleDescription("New customers fell in March");
   });
 
+  it("is named by aria-labelledby when the caller gives one", () => {
+    render(
+      <>
+        <h2 id="t">Who came back</h2>
+        <Customers aria-labelledby="t" />
+      </>,
+    );
+    expect(screen.getByRole("figure", { name: "Who came back" })).toBeInTheDocument();
+  });
+
   it("steps category by category, reading every series", () => {
     render(<Customers />);
     expect(slider()).toHaveAttribute("max", "5");
@@ -129,9 +139,11 @@ describe("BarChart", () => {
 
     const negative = all("bar-chart-bar", groups[2])[0];
     expect(negative).toHaveAttribute("data-sign", "negative");
-    expect(percent(negative, "bottom")).toBeCloseTo(100 - y(-30), 2);
+    // Held by its top edge, so however thick its borders, none of it is above zero.
+    expect(percent(negative, "top")).toBeCloseTo(y(0), 2);
+    expect(negative?.style.bottom).toBe("");
     expect(percent(negative, "height")).toBeCloseTo(y(-30) - y(0), 2);
-    expect(negative).toHaveClass(roundedBottom);
+    expect(negative).toHaveClass("self-start", roundedBottom);
     expect(negative).not.toHaveClass(roundedTop);
   });
 
@@ -216,13 +228,24 @@ describe("BarChart", () => {
 
   it("changes bars over 150 ms, and at once with reduced motion", () => {
     const { rerender } = render(<Customers />);
-    const moves = ["duration-150", "motion-reduce:transition-none"];
-    for (const bar of all("bar-chart-bar")) {
-      expect(bar).toHaveClass("transition-[height,bottom]", ...moves);
-    }
-    rerender(<Customers orientation="horizontal" />);
-    for (const bar of all("bar-chart-bar")) {
-      expect(bar).toHaveClass("transition-[margin-inline-start,width]", ...moves);
+    for (const [orientation, positive, negative] of [
+      ["vertical", "transition-[height,bottom]", "transition-[height,top]"],
+      [
+        "horizontal",
+        "transition-[margin-inline-start,width]",
+        "transition-[margin-inline-end,width]",
+      ],
+    ] as const) {
+      rerender(<Customers orientation={orientation} />);
+      const bars = all("bar-chart-bar");
+      expect(bars).toHaveLength(11);
+      for (const bar of bars) {
+        expect(bar).toHaveClass(
+          bar.dataset.sign === "negative" ? negative : positive,
+          "duration-150",
+          "motion-reduce:transition-none",
+        );
+      }
     }
   });
 
@@ -277,6 +300,13 @@ describe("BarChart", () => {
     expect(slider()).toHaveAttribute("aria-valuetext", "Feb: New 95, Returning Not counted");
   });
 
+  it("gives every bar in a group one width, from 2px to 3rem", () => {
+    render(<Customers />);
+    for (const group of all("bar-chart-group")) {
+      expect(group).toHaveClass("grid", "grid-flow-col", "auto-cols-[minmax(0.125rem,3rem)]");
+    }
+  });
+
   it("keeps a missing bar's place, so the bars beside it keep their width and side", () => {
     render(
       <Customers
@@ -293,21 +323,16 @@ describe("BarChart", () => {
       [null, "returning"],
       ["new", null],
     ]);
-    for (const place of document.querySelectorAll("[data-slot=bar-chart-group] > *")) {
-      expect(place).toHaveClass("min-w-0.5", "max-w-12", "flex-1");
-    }
   });
 
-  it("draws one row as one centred group, its bars at most 3rem wide", () => {
+  it("draws one row as one centred group", () => {
     render(<Customers data={customers.slice(0, 1)} />);
     const groups = all("bar-chart-group");
     expect(groups).toHaveLength(1);
     expect(groups[0]?.style.left).toBe("10%");
     expect(groups[0]?.style.width).toBe("80%");
     expect(groups[0]).toHaveClass("justify-center", "gap-0.5");
-    const bars = all("bar-chart-bar", groups[0]);
-    expect(bars).toHaveLength(2);
-    for (const bar of bars) expect(bar).toHaveClass("min-w-0.5", "max-w-12", "flex-1");
+    expect(all("bar-chart-bar", groups[0])).toHaveLength(2);
   });
 
   it("keeps a group's bars in legend order, left to right, in a right-to-left page", () => {
@@ -336,9 +361,37 @@ describe("BarChart", () => {
     }
   });
 
+  it("shows each series' own fill and colour in the legend and the tooltip", () => {
+    const { rerender } = render(<Customers />);
+    const expectSwatches = (slot: string) => {
+      const swatches = document.querySelectorAll(`[data-slot=${slot}] span[aria-hidden]`);
+      expect(swatches, slot).toHaveLength(2);
+      for (const [i, swatch] of swatches.entries()) {
+        expect(swatch).toHaveClass(barFills[i] as string);
+        expect(colour(swatch)).toBe(chartColors[i]);
+      }
+    };
+    act(() => slider().focus());
+    expectSwatches("bar-chart-legend");
+    expectSwatches("bar-chart-tooltip");
+    rerender(<Customers orientation="horizontal" />);
+    expectSwatches("bar-chart-legend");
+  });
+
+  it("heads the table's first column with the index field, or indexLabel", () => {
+    const { rerender } = render(<Customers />);
+    const header = () => screen.getAllByRole("columnheader")[0];
+    expect(header()).toHaveTextContent(/^month$/);
+    rerender(<Customers indexLabel="Month of 2026" />);
+    expect(header()).toHaveTextContent(/^Month of 2026$/);
+  });
+
   it("lists every row's label and value as text, with no cursor or tooltip, when horizontal", () => {
     render(<Views />);
-    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    const list = screen.getByRole("list");
+    // Said outright, because Safari stops calling a list without bullets a list.
+    expect(list).toHaveAttribute("role", "list");
+    const items = within(list).getAllByRole("listitem");
     expect(items.map((item) => item.textContent)).toEqual([
       "Kettles1,840",
       `${longTitle}920`,
@@ -394,9 +447,11 @@ describe("BarChart", () => {
     expect(percent(gained, "margin-inline-start")).toBe(25);
     expect(percent(gained, "width")).toBe(75);
     expect(lost).toHaveAttribute("data-sign", "negative");
-    expect(percent(lost, "margin-inline-start") + percent(lost, "width")).toBe(25);
+    // Held by its end, three quarters of the way back, so its borders can't cross zero.
+    expect(percent(lost, "margin-inline-end")).toBe(75);
+    expect(lost?.style.marginInlineStart).toBe("");
     expect(percent(lost, "width")).toBe(25);
-    expect(lost).toHaveClass(roundedStart);
+    expect(lost).toHaveClass("justify-self-end", roundedStart);
     expect(lost).not.toHaveClass(roundedEnd);
   });
 
@@ -410,9 +465,9 @@ describe("BarChart", () => {
       />,
     );
     // Zero is the end of the column, and every bar ends there.
-    for (const bar of all("bar-chart-bar")) {
-      expect(percent(bar, "margin-inline-start") + percent(bar, "width")).toBe(100);
-    }
+    const losses = all("bar-chart-bar");
+    expect(losses.map((bar) => percent(bar, "margin-inline-end"))).toEqual([0, 0]);
+    expect(losses.map((bar) => percent(bar, "width"))).toEqual([50, 100]);
     rerender(
       <Views
         data={[
@@ -445,6 +500,27 @@ describe("BarChart", () => {
     const label = all("bar-chart-row-label")[1];
     expect(label).toHaveClass("line-clamp-2", "wrap-break-word", "min-w-0", "text-start");
     expect(label?.textContent).toBe(longTitle);
+  });
+
+  it("sizes the label and value columns by their longest text, a full-width character as two", () => {
+    const { rerender } = render(<Views />);
+    const [list] = all("bar-chart-list") as [HTMLElement];
+    const columns = () =>
+      ["--chart-label-column", "--chart-value-column"].map((name) =>
+        list.style.getPropertyValue(name),
+      );
+    // "1,840" is five characters, and one more keeps it off the bars.
+    expect(columns()).toEqual([`clamp(6rem, ${longTitle.length}ch, 12rem)`, "min(6ch, 40%)"]);
+    rerender(
+      <Views
+        data={[
+          { title: "電気ケトル（大）", views: 1840 },
+          { title: "マグ", views: null },
+        ]}
+        noValueLabel="データなし"
+      />,
+    );
+    expect(columns()).toEqual(["clamp(6rem, 16ch, 12rem)", "min(11ch, 40%)"]);
   });
 
   it("describes a horizontal chart", () => {
@@ -530,6 +606,18 @@ describe("BarChart", () => {
     expect(ref.current).toHaveClass("gap-6", ...shared);
     expect(ref.current).not.toHaveClass("h-64");
     expect(ref.current).not.toHaveClass("gap-3");
+  });
+
+  it("renders as another element through the render prop", () => {
+    const { rerender } = render(<Customers render={<section id="customers" />} />);
+    for (const orientation of ["vertical", "horizontal"] as const) {
+      rerender(<Customers orientation={orientation} render={<section id="customers" />} />);
+      const [chart] = all("bar-chart");
+      expect(chart?.tagName).toBe("SECTION");
+      expect(chart).toHaveAttribute("id", "customers");
+      expect(chart).toBe(screen.getByRole("region", { name: "Customers" }));
+      expect(all("bar-chart-bar", chart)).toHaveLength(11);
+    }
   });
 
   it("takes a caller's style beside its own", () => {

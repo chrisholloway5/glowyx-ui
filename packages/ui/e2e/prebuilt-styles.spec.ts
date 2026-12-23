@@ -70,6 +70,18 @@ function style(page: Page, testId: string) {
   });
 }
 
+/** The colour that marks and text take in the forced palette. */
+function canvasText(page: Page) {
+  return page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.color = "CanvasText";
+    document.body.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
+}
+
 const transparent = "rgba(0, 0, 0, 0)";
 
 /** The element's box, which must exist. */
@@ -1587,27 +1599,62 @@ for (const [condition, host] of [
     test("bars rise from the zero line, and a negative bar hangs below it", async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await open(page, host);
-      const root = page.getByTestId("bar-chart");
-      const zero = await root.locator("[data-slot=bar-chart-grid] [data-zero]").evaluate((line) => {
-        const box = line.getBoundingClientRect();
-        return box.top + box.height / 2;
-      });
-      const bars = await root.locator("[data-slot=bar-chart-bar]").evaluateAll((els) =>
-        els.map((el) => {
-          const box = el.getBoundingClientRect();
-          return { sign: el.getAttribute("data-sign"), top: box.top, bottom: box.bottom };
-        }),
-      );
-      expect(bars).toHaveLength(24);
-      expect(bars.filter((bar) => bar.sign === "negative")).toHaveLength(1);
-      for (const [i, bar] of bars.entries()) {
-        if (bar.sign === "negative") {
-          expect(Math.abs(bar.top - zero), `bar ${i}`).toBeLessThanOrEqual(1);
-          expect(bar.bottom, `bar ${i}`).toBeGreaterThan(zero + 1);
-        } else {
-          expect(Math.abs(bar.bottom - zero), `bar ${i}`).toBeLessThanOrEqual(1);
-          expect(bar.top, `bar ${i}`).toBeLessThan(zero - 1);
+      for (const [chart, count, negatives] of [
+        ["bar-chart", 24, 1],
+        // Eleven months of refunds, each less than a pixel tall but for its border.
+        ["bar-chart-three-series", 35, 11],
+      ] as const) {
+        const root = page.getByTestId(chart);
+        const zero = await root
+          .locator("[data-slot=bar-chart-grid] [data-zero]")
+          .evaluate((line) => {
+            const box = line.getBoundingClientRect();
+            return box.top + box.height / 2;
+          });
+        const bars = await root.locator("[data-slot=bar-chart-bar]").evaluateAll((els) =>
+          els.map((el) => {
+            const box = el.getBoundingClientRect();
+            return { sign: el.getAttribute("data-sign"), top: box.top, bottom: box.bottom };
+          }),
+        );
+        expect(bars).toHaveLength(count);
+        expect(bars.filter((bar) => bar.sign === "negative")).toHaveLength(negatives);
+        for (const [i, bar] of bars.entries()) {
+          if (bar.sign === "negative") {
+            expect(Math.abs(bar.top - zero), `${chart} bar ${i}`).toBeLessThanOrEqual(1);
+            expect(bar.bottom, `${chart} bar ${i}`).toBeGreaterThan(zero + 1);
+          } else {
+            expect(Math.abs(bar.bottom - zero), `${chart} bar ${i}`).toBeLessThanOrEqual(1);
+            expect(bar.top, `${chart} bar ${i}`).toBeLessThan(zero - 1);
+          }
         }
+      }
+    });
+
+    test("three series' bars are all one width on a 320px phone, and no group reaches the next", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      const groups = await page
+        .getByTestId("bar-chart-three-series")
+        .locator("[data-slot=bar-chart-group]")
+        .evaluateAll((els) =>
+          els.map((group) =>
+            Array.from(group.querySelectorAll("[data-slot=bar-chart-bar]"), (bar) => {
+              const { left, right, width } = bar.getBoundingClientRect();
+              return { left, right, width };
+            }),
+          ),
+        );
+      // June's refunds are missing, and the two bars beside their place are no wider.
+      expect(groups.map((bars) => bars.length)).toEqual([3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3]);
+      const widths = groups.flat().map((bar) => bar.width);
+      expect(Math.min(...widths)).toBeGreaterThanOrEqual(2);
+      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(0.1);
+      for (const [i, bars] of groups.slice(1).entries()) {
+        const before = groups[i]?.at(-1)?.right as number;
+        expect(bars[0]?.left, `group ${i + 1}`).toBeGreaterThan(before + 1);
       }
     });
 
@@ -1680,6 +1727,146 @@ for (const [condition, host] of [
             `${row.value} at ${width}px`,
           ).toBeLessThan(0.5);
         }
+      }
+    });
+
+    test("horizontal labels sit beside the bars from 28rem of the chart's own width, and above them when it is narrower", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, host);
+      const root = page.getByTestId("bar-chart-horizontal");
+      for (const width of [447, 448]) {
+        await root.evaluate((el, width) => {
+          el.style.width = `${width}px`;
+        }, width);
+        const rows = await root.locator("[data-slot=bar-chart-row]").evaluateAll((els) =>
+          els.map((row) => {
+            const [label, bar, value] = ["row-label", "bar", "value"].map(
+              (part) => row.querySelector(`[data-slot=bar-chart-${part}]`) as HTMLElement,
+            ) as [HTMLElement, HTMLElement, HTMLElement];
+            const digits = document.createRange();
+            digits.selectNodeContents(value);
+            return {
+              name: value.textContent as string,
+              label: label.getBoundingClientRect().toJSON() as DOMRect,
+              bar: bar.getBoundingClientRect().toJSON() as DOMRect,
+              // How far the digits end from the row's end.
+              gap: row.getBoundingClientRect().right - digits.getBoundingClientRect().right,
+              numerals: getComputedStyle(value).fontVariantNumeric,
+            };
+          }),
+        );
+        expect(rows).toHaveLength(5);
+        for (const { name, label, bar, gap, numerals } of rows) {
+          if (width < 448) {
+            expect(label.bottom, name).toBeLessThanOrEqual(bar.top + 0.5);
+            expect(Math.abs(label.left - bar.left), name).toBeLessThan(0.5);
+          } else {
+            expect(label.right, name).toBeLessThan(bar.left);
+            expect(label.width, name).toBeGreaterThanOrEqual(96);
+            expect(label.width, name).toBeLessThanOrEqual(192.5);
+          }
+          expect(Math.abs(gap), name).toBeLessThan(0.5);
+          expect(numerals, name).toBe("tabular-nums");
+        }
+      }
+    });
+
+    test("horizontal bars end or start at zero, however small the loss", async ({ page }) => {
+      // On a phone the smallest losses are under a pixel long, but for their borders.
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      const bars = await page
+        .getByTestId("bar-chart-horizontal-losses")
+        .locator("[data-slot=bar-chart-bar]")
+        .evaluateAll((els) =>
+          els.map((el) => {
+            const { left, right } = el.getBoundingClientRect();
+            return { negative: el.getAttribute("data-sign") === "negative", left, right };
+          }),
+        );
+      expect(bars.map((bar) => bar.negative)).toEqual([false, false, true, true, true, false]);
+      const zero = bars[0]?.left as number;
+      for (const [i, bar] of bars.entries()) {
+        expect(Math.abs((bar.negative ? bar.right : bar.left) - zero), `bar ${i}`).toBeLessThan(
+          0.5,
+        );
+        expect(bar.right - bar.left, `bar ${i}`).toBeGreaterThan(0);
+      }
+    });
+
+    test("horizontal values keep their own order on a right-to-left page", async ({ page }) => {
+      await open(page, host);
+      const root = page.getByTestId("bar-chart-horizontal-losses");
+      await root.evaluate((el) => {
+        el.dir = "rtl";
+      });
+      // Each value as it reads from left to right: the page would turn "-40" into "40-".
+      const drawn = await root.locator("[data-slot=bar-chart-value]").evaluateAll((els) =>
+        els.map((el) => {
+          const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          // The value comes last, after its series' name.
+          while (texts.nextNode());
+          const node = texts.currentNode as Text;
+          const chars = Array.from(node.data, (char, i) => {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            return { char, x: range.getBoundingClientRect().x };
+          });
+          const read = chars.sort((a, b) => a.x - b.x).map(({ char }) => char);
+          return read.join("");
+        }),
+      );
+      expect(drawn).toEqual(["12,400", "9,800", "-40", "-60", "-2,800", "1,900"]);
+    });
+
+    test("a bar chart's bars print with background graphics off", async ({ page }) => {
+      await open(page, host);
+      // They are backgrounds, which browsers leave out of print unless asked for the exact colours.
+      const bars = await page
+        .locator("[data-slot=bar-chart-bar]")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
+      expect([...new Set(bars)]).toEqual(["exact"]);
+    });
+
+    test("a bar chart's series differ by fill in forced-colours mode: solid, hollow and striped", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const january = page
+        .getByTestId("bar-chart-three-series")
+        .locator("[data-slot=bar-chart-group]")
+        .first();
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ forcedColors: "active", colorScheme });
+        const ink = await canvasText(page);
+        const fills = await january.evaluate(
+          (group, ink) =>
+            Array.from(group.children, (bar) => {
+              const s = getComputedStyle(bar);
+              return { solid: s.backgroundColor === ink, striped: s.backgroundImage.includes(ink) };
+            }),
+          ink,
+        );
+        expect(fills, `${colorScheme} palette`).toEqual([
+          { solid: true, striped: false },
+          { solid: false, striped: false },
+          { solid: false, striped: true },
+        ]);
+      }
+    });
+
+    test("a bar chart's zero line shows in a forced palette that doesn't match the page's theme", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const zero = page.getByTestId("bar-chart").locator("[data-slot=bar-chart-grid] [data-zero]");
+      // The page is light, and its own near-black line would be lost on a dark palette.
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ forcedColors: "active", colorScheme });
+        await expect(zero).toHaveCSS("stroke", await canvasText(page));
       }
     });
 

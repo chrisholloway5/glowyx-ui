@@ -48,6 +48,7 @@ export interface BarChartOwnProps<T extends object> {
   /** Vertical only. */
   axisFormat?: Intl.NumberFormatOptions;
   locale?: Intl.LocalesArgument;
+  /** Vertical only. */
   indexLabel?: string;
   noValueLabel?: string;
   emptyLabel?: string;
@@ -84,6 +85,13 @@ const xLabelClasses = [
 const round = (n: number) => Math.round(n * 1000) / 1000;
 const percent = (n: number) => `${round(n)}%`;
 
+/** Forced colours take barFills' colours and stripes away, so there the palette tells the series apart: solid, hollow, striped. */
+const forcedFills = [
+  "forced-colors:bg-[CanvasText]",
+  "",
+  "forced-colors:forced-color-adjust-none forced-colors:bg-[repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_6px)]",
+];
+
 /** One bar in its series' colour and fill. The caller places it, sizes it and rounds its value end. */
 function Bar({
   series,
@@ -105,8 +113,9 @@ function Bar({
       data-sign={value < 0 ? "negative" : "positive"}
       aria-hidden="true"
       className={cn(
-        "duration-150 motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]",
+        "duration-150 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]",
         barFills[index % 3],
+        forcedFills[index % 3],
         // Borders have a size of their own, and a zero draws nothing.
         value === 0 && "border-0 forced-colors:border-0",
         className,
@@ -115,9 +124,6 @@ function Bar({
     />
   );
 }
-
-/** A column's share of its group, so the group sets its width. */
-const barWidth = "min-w-0.5 max-w-12 flex-1";
 
 /** Vertical: the gridlines, the band behind the active category, and a group of bars for each row. */
 function BarMarks({
@@ -132,6 +138,7 @@ function BarMarks({
   values: readonly (readonly (number | null)[])[];
 }) {
   const negative = (view.ticks[0]?.value ?? 0) < 0;
+  const baseline = view.y(0);
 
   return (
     <>
@@ -154,7 +161,7 @@ function BarMarks({
               y2={round(tick.y)}
               className={
                 zero
-                  ? "stroke-foreground/30 [vector-effect:non-scaling-stroke]"
+                  ? "stroke-foreground/30 [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
                   : "stroke-border [vector-effect:non-scaling-stroke]"
               }
             />
@@ -174,31 +181,31 @@ function BarMarks({
           // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
           key={row}
           data-slot="bar-chart-group"
-          // Plots don't mirror, and a flex row would.
+          // Plots don't mirror, and a grid would.
           dir="ltr"
-          className="absolute inset-y-0 flex items-end justify-center gap-0.5"
+          // Equal columns, whatever their bars' borders take: a wider bar would look like more.
+          className="absolute inset-y-0 grid auto-cols-[minmax(0.125rem,3rem)] grid-flow-col grid-rows-1 items-end justify-center gap-0.5"
           style={{ left: percent(((row + 0.1) / count) * 100), width: percent(80 / count) }}
         >
           {series.map((item, s) => {
             const value = values[s]?.[row] ?? null;
             // A missing bar keeps its place, so the bars beside it keep their width and side.
-            if (value === null) return <span key={item.key} className={barWidth} />;
+            if (value === null) return <span key={item.key} />;
             return (
               <Bar
                 key={item.key}
                 series={item}
                 index={s}
                 value={value}
-                className={cn(
-                  "relative transition-[height,bottom]",
-                  barWidth,
+                // The edge at zero holds it, because borders can make a small bar taller than its value.
+                className={
                   value < 0
-                    ? "rounded-b-[calc(var(--radius)/4)]"
-                    : "rounded-t-[calc(var(--radius)/4)]",
-                )}
+                    ? "relative self-start rounded-b-[calc(var(--radius)/4)] transition-[height,top]"
+                    : "relative rounded-t-[calc(var(--radius)/4)] transition-[height,bottom]"
+                }
                 style={{
-                  bottom: percent(100 - view.y(Math.min(0, value))),
-                  height: percent(Math.abs(view.y(0) - view.y(value))),
+                  ...(value < 0 ? { top: percent(baseline) } : { bottom: percent(100 - baseline) }),
+                  height: percent(Math.abs(baseline - view.y(value))),
                 }}
               />
             );
@@ -209,7 +216,13 @@ function BarMarks({
   );
 }
 
-const longest = (texts: readonly string[]) => Math.max(...texts.map((text) => text.length));
+/** Chinese, Japanese and Korean characters, and full-width punctuation: each is about as wide as two digits. */
+const fullWidth =
+  /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
+
+/** The width of the longest text in `ch`, which is a digit's width. */
+const longest = (texts: readonly string[]) =>
+  Math.max(...texts.map((text) => text.length + (text.match(fullWidth)?.length ?? 0)));
 
 /** Horizontal: a list, in which every label and value is text. */
 function BarRows({
@@ -228,12 +241,15 @@ function BarRows({
   const present = values.flat().filter((value): value is number => value !== null);
   const lo = Math.min(0, ...present);
   const span = Math.max(0, ...present) - lo || 1;
+  const zero = (-lo / span) * 100;
   const texts = values.map((line) =>
     line.map((value) => (value === null ? noValueLabel : formatValue(value))),
   );
 
   return (
     <ul
+      // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list styled list-none, outside a nav
+      role="list"
       data-slot="bar-chart-list"
       className="flex list-none flex-col gap-3"
       style={
@@ -267,14 +283,17 @@ function BarRows({
                     series={item}
                     index={s}
                     value={value}
+                    // Held at zero, as a column is.
                     className={cn(
-                      "col-start-1 h-4 transition-[margin-inline-start,width] @md:col-start-2",
+                      "col-start-1 h-4 @md:col-start-2",
                       value < 0
-                        ? "rounded-s-[calc(var(--radius)/4)]"
-                        : "rounded-e-[calc(var(--radius)/4)]",
+                        ? "justify-self-end rounded-s-[calc(var(--radius)/4)] transition-[margin-inline-end,width]"
+                        : "rounded-e-[calc(var(--radius)/4)] transition-[margin-inline-start,width]",
                     )}
                     style={{
-                      marginInlineStart: percent(((Math.min(0, value) - lo) / span) * 100),
+                      ...(value < 0
+                        ? { marginInlineEnd: percent(100 - zero) }
+                        : { marginInlineStart: percent(zero) }),
                       width: percent((Math.abs(value) / span) * 100),
                     }}
                   />
@@ -284,7 +303,8 @@ function BarRows({
                   className="col-start-2 min-w-0 text-end wrap-break-word tabular-nums @md:col-start-3"
                 >
                   {series.length > 1 ? <span className="sr-only">{item.label} </span> : null}
-                  {texts[s]?.[i]}
+                  {/* A right-to-left page would move a minus sign to the number's other end. */}
+                  <bdi>{texts[s]?.[i]}</bdi>
                 </span>
               </Fragment>
             );
