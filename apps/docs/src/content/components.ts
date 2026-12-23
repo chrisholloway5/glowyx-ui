@@ -67,6 +67,7 @@ import type {
   SkeletonProps,
   SliderOwnProps,
   SliderProps,
+  SparklineOwnProps,
   SpinnerOwnProps,
   SwitchProps,
   TableHeadOwnProps,
@@ -1544,6 +1545,28 @@ const lineChartSeriesProps = {
   },
 } satisfies PropDocs<LineChartSeries>;
 
+const sparklineProps: PropDocs<SparklineOwnProps> = {
+  data: {
+    type: "readonly (number | null)[]",
+    description: "The values, oldest first. null leaves a gap.",
+  },
+  label: {
+    type: "string",
+    description:
+      "Accessible name. With it, the sparkline is an image named by it. Without it, it is hidden as decoration, so say the trend in text beside it.",
+  },
+  area: {
+    type: "boolean",
+    default: "false",
+    description: "Fills a soft glow under the line.",
+  },
+  color: {
+    type: "string",
+    default: "var(--chart-1)",
+    description: "Any CSS colour.",
+  },
+};
+
 const pausesNote =
   "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion.";
 
@@ -2700,5 +2723,28 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from point to point, and screen readers read each point's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, line style and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language.",
     motion: "Nothing animates in. The tooltip follows the pointer at once.",
+  },
+  {
+    slug: "sparkline",
+    title: "Sparkline",
+    description: "The shape of a trend, small enough to sit beside a number.",
+    category: "charts",
+    registryName: "sparkline",
+    imports: ["Sparkline"],
+    usage:
+      "export function WeeklySales() {\n  const sales = [1480, 1620, 1550, 1790, 1860, 2040, 2140];\n\n  return (\n    <p>\n      $12,480 <Sparkline data={sales} /> up 8% on last week\n    </p>\n  );\n}",
+    examples: ["sparkline-basic", "sparkline-area"],
+    props: [{ component: "Sparkline", rows: sparklineProps, inherits: renderNote("span") }],
+    notes: [
+      {
+        id: "layout",
+        title: "Size and layout",
+        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. It doesn't mirror in right-to-left pages, so time runs left to right.",
+      },
+      chartColoursNote,
+    ],
+    accessibility:
+      'Without label it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With label it is an image with that name, so let the label say the trend, such as "Revenue, rising over 30 days".',
+    motion: "It doesn't move.",
   },
 ];

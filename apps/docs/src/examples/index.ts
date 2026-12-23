@@ -57,6 +57,8 @@ import SeparatorBasic from "./separator-basic";
 import SkeletonBasic from "./skeleton-basic";
 import SliderBasic from "./slider-basic";
 import SliderRange from "./slider-range";
+import SparklineArea from "./sparkline-area";
+import SparklineBasic from "./sparkline-basic";
 import SpinnerBasic from "./spinner-basic";
 import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
@@ -137,6 +139,8 @@ export const examples: Record<string, ComponentType> = {
   "skeleton-basic": SkeletonBasic,
   "slider-basic": SliderBasic,
   "slider-range": SliderRange,
+  "sparkline-area": SparklineArea,
+  "sparkline-basic": SparklineBasic,
   "spinner-basic": SpinnerBasic,
   "switch-basic": SwitchBasic,
   "switch-description": SwitchDescription,
