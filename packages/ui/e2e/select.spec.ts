@@ -9,21 +9,42 @@ const trigger = (page: Page, name: string) => page.getByRole("combobox", { name,
 const look = (page: Page, name: string) =>
   trigger(page, name).evaluate((el) => {
     const s = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    const arrow = el.querySelector("[data-slot=select-icon] svg")?.getBoundingClientRect();
     return {
-      height: el.getBoundingClientRect().height,
-      arrow: el.querySelector("svg")?.getBoundingClientRect().width,
+      height: box.height,
+      arrow: arrow?.width,
+      // How far the arrow's middle is from the trigger's.
+      offset: arrow && Math.round(arrow.y + arrow.height / 2 - box.y - box.height / 2),
       fontSize: s.fontSize,
       background: s.backgroundColor,
     };
   });
 
 test.describe("Select", () => {
-  test("a trigger is 32, 40 or 44px high, and its arrow fits it", async ({ page }) => {
+  test("a trigger is 32, 40 or 44px high, and its arrow fits it and stands in its middle", async ({
+    page,
+  }) => {
     await open(page);
     expect(await look(page, "Default")).toEqual(await look(page, "Middle"));
-    expect(await look(page, "Small")).toMatchObject({ height: 32, fontSize: "13px", arrow: 14 });
-    expect(await look(page, "Middle")).toMatchObject({ height: 40, fontSize: "14px", arrow: 16 });
-    expect(await look(page, "Large")).toMatchObject({ height: 44, fontSize: "16px", arrow: 16 });
+    expect(await look(page, "Small")).toMatchObject({
+      height: 32,
+      fontSize: "13px",
+      arrow: 14,
+      offset: 0,
+    });
+    expect(await look(page, "Middle")).toMatchObject({
+      height: 40,
+      fontSize: "14px",
+      arrow: 16,
+      offset: 0,
+    });
+    expect(await look(page, "Large")).toMatchObject({
+      height: 44,
+      fontSize: "16px",
+      arrow: 16,
+      offset: 0,
+    });
   });
 
   test("the options are the same size under every trigger", async ({ page }) => {

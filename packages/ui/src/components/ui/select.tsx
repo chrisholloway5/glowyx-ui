@@ -135,7 +135,8 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         {children}
         <BaseSelect.Icon
           data-slot="select-icon"
-          className={cn("text-muted-foreground", arrowSize[size])}
+          // A flex box, or without Tailwind's reset the arrow stands on the text's baseline.
+          className={cn("flex text-muted-foreground", arrowSize[size])}
         >
           <ChevronDownIcon aria-hidden="true" />
         </BaseSelect.Icon>
