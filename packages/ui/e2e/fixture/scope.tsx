@@ -142,6 +142,9 @@ function Controls() {
           </ui.FieldItem>
         </ui.Field>
       </ui.Fieldset>
+      <ui.Form>
+        <ui.Button type="submit">Send</ui.Button>
+      </ui.Form>
       <ui.Label htmlFor="message">Message</ui.Label>
       <ui.Textarea id="message" autoGrow />
       <ui.CheckboxGroup aria-label="Files">

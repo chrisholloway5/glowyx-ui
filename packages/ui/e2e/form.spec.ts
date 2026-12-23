@@ -1,0 +1,121 @@
+import { expect, type Locator, test } from "@playwright/test";
+import { fixture } from "./support.js";
+
+const open = fixture("form");
+
+const errors = (form: Locator) => form.locator("[data-slot=field-error]");
+const send = (form: Locator) => form.getByRole("button", { name: "Send" }).click();
+const nameError = "Enter your name.";
+const emailError = "Enter an email address.";
+
+// What Field's page promises of each validationMode, in a plain form and in Form.
+for (const mode of ["default", "onBlur", "onChange"]) {
+  test(`in a plain form (${mode}), a required field left empty shows no error of ours`, async ({
+    page,
+  }) => {
+    await open(page);
+    const form = page.getByTestId(`plain-${mode}`);
+    const name = form.getByRole("textbox", { name: "Name" });
+    await name.focus();
+    await page.keyboard.press("Tab");
+    await send(form);
+    // The browser stops the submit and puts the focus here, so it has had its say.
+    await expect(name).toBeFocused();
+    await expect(name).not.toHaveAttribute("aria-invalid");
+    await expect(errors(form)).toHaveCount(0);
+  });
+
+  test(`in Form (${mode}), a submit shows every error and focuses the first`, async ({ page }) => {
+    await open(page);
+    const form = page.getByTestId(`form-${mode}`);
+    const name = form.getByRole("textbox", { name: "Name" });
+    await form.getByRole("textbox", { name: "Email" }).fill("nope");
+    // Leave the field first: in onBlur its error comes now, and would move the button under a click.
+    await page.keyboard.press("Tab");
+    await send(form);
+    await expect(errors(form)).toHaveText([nameError, emailError]);
+    await expect(name).toBeFocused();
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(name).toHaveAccessibleDescription(nameError);
+    // Whatever the mode, a field is checked again at each change once it has been sent.
+    await name.fill("Ada");
+    await expect(errors(form)).toHaveText([emailError]);
+  });
+
+  test(`a wrong address (${mode}) shows when the mode says, in a plain form and in Form`, async ({
+    page,
+  }) => {
+    await open(page);
+    for (const kind of ["plain", "form"]) {
+      const form = page.getByTestId(`${kind}-${mode}`);
+      const email = form.getByRole("textbox", { name: "Email" });
+      await email.pressSequentially("nope");
+      await expect(errors(form), `${kind}, typed`).toHaveText(
+        mode === "onChange" ? [emailError] : [],
+      );
+      await page.keyboard.press("Tab");
+      await expect(form.getByRole("button", { name: "Send" })).toBeFocused();
+      await expect(errors(form), `${kind}, left`).toHaveText(
+        mode === "default" ? [] : [emailError],
+      );
+    }
+  });
+}
+
+test("Form shows the error of every kind of control and focuses the first", async ({ page }) => {
+  await open(page);
+  const form = page.getByTestId("every");
+  await send(form);
+  await expect(errors(form)).toHaveText([
+    "Pick a fruit.",
+    "Pick a city.",
+    "Say how many.",
+    "Choose a plan.",
+    "Agree to the terms.",
+  ]);
+  const fruit = form.getByRole("combobox", { name: "Fruit" });
+  await expect(fruit).toBeFocused();
+  await expect(fruit).toHaveAccessibleDescription("Pick a fruit.");
+  await expect(form).toHaveAttribute("data-values", "");
+
+  await page.keyboard.press("Enter");
+  await page.getByRole("option", { name: "Fig" }).click();
+  await form.getByRole("combobox", { name: "City" }).fill("Lis");
+  await page.getByRole("option", { name: "Lisbon" }).click();
+  await form.getByRole("textbox", { name: "Guests" }).fill("2");
+  await form.getByRole("radio", { name: "Team" }).click();
+  await form.getByRole("checkbox", { name: "I agree" }).click();
+  await send(form);
+  await expect(errors(form)).toHaveCount(0);
+  expect(JSON.parse((await form.getAttribute("data-values")) ?? "")).toEqual({
+    fruit: "fig",
+    city: "Lisbon",
+    guests: 2,
+    plan: "team",
+    terms: true,
+  });
+});
+
+test("after a React action, the server's error has the focus and nothing typed is lost", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.getByTestId("action");
+  const name = form.getByRole("textbox", { name: "Name" });
+  const email = form.getByRole("textbox", { name: "Email" });
+  await name.fill("Ada");
+  await email.fill("ada@example.com");
+  await send(form);
+  await expect(errors(form)).toHaveText(["Taken already."]);
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAccessibleDescription("Taken already.");
+  await expect(email).toHaveValue("ada@example.com");
+  await expect(name).toHaveValue("Ada");
+
+  await email.fill("bob@example.com");
+  await expect(errors(form)).toHaveCount(0);
+  await send(form);
+  await expect(form).toHaveAttribute("data-saved", "bob@example.com");
+  await expect(name).toHaveValue("Ada");
+  await expect(email).toHaveValue("bob@example.com");
+});

@@ -57,6 +57,7 @@ import {
   DrawerTrigger,
 } from "@/ui/drawer";
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
+import { Form } from "@/ui/form";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Kbd } from "@/ui/kbd";
@@ -164,10 +165,12 @@ function App() {
             <Input type="email" />
             <FieldDescription>We send receipts here.</FieldDescription>
           </Field>
-          <Field>
-            <FieldLabel>Message</FieldLabel>
-            <Textarea />
-          </Field>
+          <Form aria-label="Message">
+            <Field name="message">
+              <FieldLabel>Message</FieldLabel>
+              <Textarea />
+            </Field>
+          </Form>
           <Label>
             <Checkbox /> Subscribe
           </Label>

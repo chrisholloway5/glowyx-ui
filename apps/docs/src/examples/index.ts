@@ -35,6 +35,9 @@ import DrawerSides from "./drawer-sides";
 import FieldBasic from "./field-basic";
 import FieldErrorExample from "./field-error";
 import FieldFieldset from "./field-fieldset";
+import FormBasic from "./form-basic";
+import FormReactAction from "./form-react-action";
+import FormServerErrors from "./form-server-errors";
 import GradientTextBasic from "./gradient-text-basic";
 import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
@@ -126,6 +129,9 @@ export const examples: Record<string, ComponentType> = {
   "field-basic": FieldBasic,
   "field-error": FieldErrorExample,
   "field-fieldset": FieldFieldset,
+  "form-basic": FormBasic,
+  "form-react-action": FormReactAction,
+  "form-server-errors": FormServerErrors,
   "gradient-text-basic": GradientTextBasic,
   "gradient-text-custom": GradientTextCustom,
   "input-basic": InputBasic,

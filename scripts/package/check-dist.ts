@@ -234,6 +234,8 @@ const api = [
   "FieldLabelProps",
   "FieldsetLegendProps",
   "FieldsetProps",
+  "Form",
+  "FormProps",
   "SelectGroupLabelProps",
   "SelectGroupProps",
   "SelectItemProps",

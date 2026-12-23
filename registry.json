@@ -71,6 +71,18 @@
       ]
     },
     {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A form that shows the error of every wrong field on submit and focuses the first.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
