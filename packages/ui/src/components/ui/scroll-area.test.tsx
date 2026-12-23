@@ -32,6 +32,11 @@ describe("ScrollArea", () => {
     expect(viewport?.style.overflow).toBe("scroll");
   });
 
+  it("holds the hidden inputs and text among its content, so they scroll with the rest", () => {
+    const { container } = render(<Example />);
+    expect(container.querySelector("[data-slot=scroll-area-content]")).toHaveClass("relative");
+  });
+
   it("gives viewportRef the scrolling element", () => {
     const viewportRef = createRef<HTMLDivElement>();
     const { container } = render(<Example viewportRef={viewportRef} />);
