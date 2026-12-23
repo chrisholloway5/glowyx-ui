@@ -66,6 +66,11 @@ export {
 export { Input, type InputProps } from "./components/ui/input.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {
+  NumberField,
+  type NumberFieldOwnProps,
+  type NumberFieldProps,
+} from "./components/ui/number-field.js";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
