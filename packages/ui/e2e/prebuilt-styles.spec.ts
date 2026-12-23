@@ -1198,6 +1198,34 @@ for (const [condition, host] of [
       await expect(container).not.toHaveAttribute("tabindex");
     });
 
+    test("a chart's hidden table adds no scroll to a 320px page that ends with the chart", async ({
+      page,
+    }) => {
+      // Shorter than the chart, so the page's height is the chart's.
+      await page.setViewportSize({ width: 320, height: 200 });
+      for (const chart of ["line-chart"]) {
+        await open(page, host);
+        await page.keyboard.press("Escape");
+        await expect(page.getByTestId("dialog")).toBeHidden();
+        // Only this chart shows, and its table's columns are too wide for a phone in any font.
+        await page.addStyleTag({
+          content:
+            `body{margin:0}#root>:not([data-testid=${chart}]){display:none!important}` +
+            `[data-slot=${chart}-table] th{min-width:200px}`,
+        });
+        const height = (await page.getByTestId(chart).boundingBox())?.height ?? 0;
+        const table = await page.getByTestId(chart).locator("table").boundingBox();
+        expect(height, chart).toBeGreaterThan(200);
+        expect(table?.height, chart).toBeGreaterThan(height);
+        expect(table?.width, chart).toBeGreaterThan(320);
+        const size = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          scrollHeight: document.documentElement.scrollHeight,
+        }));
+        expect(size, chart).toEqual({ scrollWidth: 320, scrollHeight: Math.round(height) });
+      }
+    });
+
     test("a progress bar fills to its value, and an indeterminate one slides unless motion is reduced", async ({
       page,
     }) => {
