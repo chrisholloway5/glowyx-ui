@@ -28,7 +28,7 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
         data-slot="collapsible-trigger"
         className={mergeClassName(
           [
-            "outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
             "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           ],
           className,

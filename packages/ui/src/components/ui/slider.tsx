@@ -59,7 +59,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 index={index}
                 data-slot="slider-thumb"
                 getAriaLabel={name === undefined ? undefined : () => name}
-                className="size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none transition-[box-shadow] duration-150 motion-reduce:transition-none has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
+                className="size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none transition-[box-shadow] duration-150 motion-reduce:transition-none has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
               />
             );
           })}

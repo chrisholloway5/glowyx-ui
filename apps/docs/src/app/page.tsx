@@ -6,7 +6,7 @@ import { SubHeading } from "../site/prose";
 
 export default function Home() {
   return (
-    <main id="content" tabIndex={-1} className="outline-hidden">
+    <main id="content" tabIndex={-1} className="outline-none">
       <section className="relative isolate overflow-hidden border-border border-b">
         <Aurora />
         <div className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-36">

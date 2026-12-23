@@ -20,7 +20,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       className={mergeClassName(
         [
           "peer inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)/3)] border border-input bg-background p-0 text-primary-foreground shadow-xs",
-          "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+          "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
           "data-indeterminate:border-primary data-indeterminate:bg-primary",

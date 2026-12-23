@@ -31,7 +31,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     "span",
     "badge",
     cn(
-      "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
+      "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
       variantClasses[variant],
     ),
     props,

@@ -63,7 +63,7 @@ function ThemeNote() {
       Add the theme first, as{" "}
       <Link
         href="/docs/getting-started/"
-        className="rounded-sm underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         Getting started
       </Link>{" "}

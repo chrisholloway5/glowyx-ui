@@ -82,7 +82,7 @@ describe("Collapsible", () => {
     const contentRef = createRef<HTMLDivElement>();
     render(
       <Collapsible ref={rootRef} className="flex-col" defaultOpen>
-        <CollapsibleTrigger ref={triggerRef} className="outline-solid">
+        <CollapsibleTrigger ref={triggerRef} className="focus-visible:outline-solid">
           Show items
         </CollapsibleTrigger>
         <CollapsibleContent ref={contentRef} className="overflow-visible">
@@ -93,8 +93,8 @@ describe("Collapsible", () => {
     expect(rootRef.current).toBeInstanceOf(HTMLDivElement);
     expect(rootRef.current).toHaveClass("flex-col");
     expect(triggerRef.current).toBeInstanceOf(HTMLButtonElement);
-    expect(triggerRef.current).toHaveClass("outline-solid");
-    expect(triggerRef.current).not.toHaveClass("outline-hidden");
+    expect(triggerRef.current).toHaveClass("focus-visible:outline-solid");
+    expect(triggerRef.current).not.toHaveClass("focus-visible:outline-hidden");
     expect(contentRef.current).toHaveClass(holdHiddenInputs, "overflow-visible");
     expect(contentRef.current).not.toHaveClass("overflow-hidden");
   });

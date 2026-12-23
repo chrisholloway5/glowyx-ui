@@ -4,7 +4,7 @@ import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types
 
 // relative holds the hidden "None" of a prop with no default, or it would widen a phone's page.
 const scroller =
-  "relative overflow-x-auto rounded-lg border border-border outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+  "relative overflow-x-auto rounded-lg border border-border focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
 const headCell = "border-border border-b px-4 py-2.5 font-medium text-muted-foreground";
 const cell = "border-border border-t px-4 py-3 align-top";
 const code = "font-mono text-code";
@@ -65,7 +65,7 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
           {table.inherits.text}{" "}
           <a
             href={table.inherits.href}
-            className="rounded-sm text-foreground underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="rounded-sm text-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             {table.inherits.label}
           </a>

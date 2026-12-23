@@ -51,7 +51,7 @@ const drawerClasses = {
   ),
   viewport: "fixed inset-0 z-50",
   popup: [
-    "fixed flex flex-col bg-popover text-popover-foreground outline-hidden",
+    "fixed flex flex-col bg-popover text-popover-foreground outline-none",
     popupClasses.shadow,
     "transition-transform duration-150 ease-out motion-reduce:transition-none data-swiping:transition-none data-swiping:select-none",
     // right

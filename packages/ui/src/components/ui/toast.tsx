@@ -45,7 +45,7 @@ const swipeDirections: Record<ToastPosition, SwipeDirections> = {
 };
 
 const toastClasses = {
-  viewport: "fixed z-60 flex w-[calc(100vw-2rem)] gap-2 outline-hidden sm:w-90",
+  viewport: "fixed z-60 flex w-[calc(100vw-2rem)] gap-2 outline-none sm:w-90",
   root: [
     "relative flex w-full items-start gap-3 rounded-lg border border-border bg-popover p-4 pr-10 text-popover-foreground",
     popupClasses.shadow,

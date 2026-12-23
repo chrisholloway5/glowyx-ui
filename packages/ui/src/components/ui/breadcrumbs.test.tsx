@@ -116,7 +116,7 @@ describe("Breadcrumbs", () => {
       <Breadcrumbs ref={navRef} className="w-full">
         <BreadcrumbsList>
           <BreadcrumbsItem>
-            <BreadcrumbsLink ref={linkRef} href="/" className="outline-solid">
+            <BreadcrumbsLink ref={linkRef} href="/" className="focus-visible:outline-solid">
               Home
             </BreadcrumbsLink>
           </BreadcrumbsItem>
@@ -127,8 +127,8 @@ describe("Breadcrumbs", () => {
     expect(navRef.current?.tagName).toBe("NAV");
     expect(navRef.current).toHaveClass("w-full");
     expect(linkRef.current?.tagName).toBe("A");
-    expect(linkRef.current).toHaveClass("outline-solid");
-    expect(linkRef.current).not.toHaveClass("outline-hidden");
+    expect(linkRef.current).toHaveClass("focus-visible:outline-solid");
+    expect(linkRef.current).not.toHaveClass("focus-visible:outline-hidden");
   });
 
   it("puts data-slot on every part", () => {

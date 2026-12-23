@@ -10,7 +10,7 @@ import { popupClasses } from "../../lib/popup-styles.js";
 const frameClasses = [
   "relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background text-foreground shadow-xs",
   "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring",
+  "focus-within:border-ring focus-within:outline-hidden focus-within:ring-[3px] focus-within:ring-ring",
   "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
   "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
   // Focused while invalid: the ring turns full-strength red, so focus still shows.
@@ -24,14 +24,14 @@ const inputClasses = [
   "h-full min-w-0 flex-1 border-0 bg-transparent py-1 pr-1 pl-3 text-foreground",
   // 16px on small screens stops iOS zooming into the field on focus.
   "text-base sm:text-sm",
-  "outline-hidden placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
+  "outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
   "disabled:cursor-not-allowed",
 ];
 
 // Button's ghost look at size-7: the hover fill and the full-strength focus ring.
 const iconButtonClasses = [
   "mr-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
-  "outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -159,7 +159,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
       ref={ref}
       data-slot="combobox-list"
       className={mergeClassName(
-        "min-h-0 flex-1 overflow-y-auto outline-hidden data-empty:p-0",
+        "min-h-0 flex-1 overflow-y-auto outline-none data-empty:p-0",
         className,
       )}
       {...props}

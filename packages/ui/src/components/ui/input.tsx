@@ -8,7 +8,7 @@ const inputClasses = [
   "flex h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-foreground shadow-xs",
   // 16px on small screens stops iOS zooming into the field on focus.
   "text-base sm:text-sm",
-  "outline-hidden transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "focus-visible:outline-hidden transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
   "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm",
   "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",

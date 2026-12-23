@@ -49,7 +49,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="block rounded-md px-3 py-1.5 text-muted-foreground outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                    className="block rounded-md px-3 py-1.5 text-muted-foreground focus-visible:outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                   >
                     {item.title}
                   </Link>

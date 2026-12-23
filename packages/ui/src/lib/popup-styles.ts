@@ -13,17 +13,17 @@ const motion = [
 ].join(" ");
 
 export const popupClasses = {
-  positioner: "z-50 outline-hidden",
+  positioner: "z-50 outline-none",
   shadow,
   /** The fade and scale from 95% every popup shares, from its own anchor point. */
   motion,
   surface: [
-    "rounded-lg border border-border bg-popover p-1 text-popover-foreground outline-hidden",
+    "rounded-lg border border-border bg-popover p-1 text-popover-foreground outline-none",
     shadow,
     motion,
   ].join(" "),
   item: [
-    "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden",
+    "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none",
     "data-highlighted:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50",
   ].join(" "),
   itemIndicator: "absolute right-2 flex size-4 items-center justify-center",

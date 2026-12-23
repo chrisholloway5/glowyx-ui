@@ -35,7 +35,7 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
       className={mergeClassName(
         [
           "peer inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background p-0 text-primary-foreground shadow-xs",
-          "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+          "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
           "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",

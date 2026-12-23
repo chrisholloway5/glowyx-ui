@@ -14,7 +14,7 @@ export const toggleVariants = cva(
   [
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
     "rounded-[calc(var(--radius)*4)] border font-medium text-foreground",
-    "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+    "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     "hover:bg-muted",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "data-pressed:border-accent-foreground data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:hover:bg-accent",

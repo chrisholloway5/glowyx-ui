@@ -69,7 +69,7 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
           data-slot="accordion-trigger"
           className={mergeClassName(
             [
-              "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-start font-medium text-sm wrap-anywhere outline-hidden",
+              "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-start font-medium text-sm wrap-anywhere focus-visible:outline-hidden",
               "focus-visible:ring-[3px] focus-visible:ring-ring",
               "data-disabled:cursor-not-allowed data-disabled:opacity-50",
               "[&>svg]:text-muted-foreground hover:[&>svg]:text-foreground data-panel-open:[&>svg]:rotate-180",

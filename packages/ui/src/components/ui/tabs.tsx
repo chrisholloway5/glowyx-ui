@@ -64,7 +64,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
       data-slot="tabs-trigger"
       className={mergeClassName(
         [
-          "relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius)*4)] px-3.5 font-medium text-muted-foreground text-sm outline-hidden transition-[color,background-color,box-shadow] duration-150",
+          "relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius)*4)] px-3.5 font-medium text-muted-foreground text-sm focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150",
           "hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring",
           "data-active:bg-background data-active:text-foreground data-active:shadow-foreground/6 data-active:shadow-xs",
           "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:opacity-0 data-active:after:opacity-100",
@@ -91,7 +91,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
       className={mergeClassName(
         [
           holdHiddenInputs,
-          "min-w-0 flex-1 wrap-break-word rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "min-w-0 flex-1 wrap-break-word rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
         ],
         className,
       )}

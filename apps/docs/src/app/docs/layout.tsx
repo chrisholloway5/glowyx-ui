@@ -10,7 +10,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
           <Sidebar groups={nav} />
         </div>
       </aside>
-      <main id="content" tabIndex={-1} className="min-w-0 py-10 outline-hidden">
+      <main id="content" tabIndex={-1} className="min-w-0 py-10 outline-none">
         {children}
       </main>
     </div>

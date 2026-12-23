@@ -20,7 +20,7 @@ export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTrigg
         ref={ref}
         data-slot="preview-card-trigger"
         className={mergeClassName(
-          "rounded-xs font-medium underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "rounded-xs font-medium underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
           className,
         )}
         {...props}

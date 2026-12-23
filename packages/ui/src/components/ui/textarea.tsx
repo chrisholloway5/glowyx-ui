@@ -9,7 +9,7 @@ const textareaClasses = [
   "flex min-h-20 w-full min-w-0 resize-y rounded-md border border-input bg-background px-3 py-2 text-foreground shadow-xs",
   // 16px on small screens stops iOS zooming into the field on focus.
   "text-base sm:text-sm",
-  "outline-hidden transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "focus-visible:outline-hidden transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
   "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
   "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",

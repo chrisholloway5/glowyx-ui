@@ -11,7 +11,7 @@ export const buttonVariants = cva(
     "box-border no-underline",
     // Pill at the default radius; follows --radius down to square at 0.
     "rounded-[calc(var(--radius)*4)] font-medium",
-    "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+    "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     // The ring colour is set per variant, so the raw class string never carries two. The offset
     // keeps the ring clear of a fill of nearly its colour.
     "focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background",

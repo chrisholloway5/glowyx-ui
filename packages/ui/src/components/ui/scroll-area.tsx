@@ -33,7 +33,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       <BaseScrollArea.Viewport
         ref={viewportRef}
         data-slot="scroll-area-viewport"
-        className="min-h-0 flex-auto rounded-[inherit] outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <BaseScrollArea.Content data-slot="scroll-area-content" className={holdHiddenInputs}>
           {children}

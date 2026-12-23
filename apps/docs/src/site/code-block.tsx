@@ -41,7 +41,7 @@ export async function CodeBlock({ code, lang, title }: CodeBlockProps) {
       ) : null}
       <div className="relative">
         <div
-          className="font-mono text-code leading-relaxed [&_pre:focus-visible]:ring-[3px] [&_pre:focus-visible]:ring-ring [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:py-3 [&_pre]:pr-14 [&_pre]:pl-4 [&_pre]:outline-hidden"
+          className="font-mono text-code leading-relaxed [&_pre:focus-visible]:outline-hidden [&_pre:focus-visible]:ring-[3px] [&_pre:focus-visible]:ring-ring [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:py-3 [&_pre]:pr-14 [&_pre]:pl-4"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: shiki escapes the code; the source is this repo's own files
           dangerouslySetInnerHTML={{ __html: html }}
         />

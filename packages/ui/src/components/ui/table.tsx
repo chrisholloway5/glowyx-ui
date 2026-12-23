@@ -33,7 +33,7 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(props, r
       ref={container}
       data-slot="table-container"
       tabIndex={overflows ? 0 : undefined}
-      className="relative w-full overflow-x-auto rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+      className="relative w-full overflow-x-auto rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
     >
       {usePart("table", "table", "w-full border-collapse text-start text-sm", props, ref)}
     </div>
@@ -136,7 +136,7 @@ export const TableSortButton = forwardRef<HTMLElement, TableSortButtonProps>(
     return usePart(
       "button",
       "table-sort-button",
-      "-mx-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium outline-hidden transition-[color,background-color,box-shadow] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-sort:text-foreground motion-reduce:transition-none [&>svg]:size-3.5 [&>svg]:shrink-0",
+      "-mx-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-sort:text-foreground motion-reduce:transition-none [&>svg]:size-3.5 [&>svg]:shrink-0",
       {
         ...props,
         children: (

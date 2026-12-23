@@ -17,7 +17,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
       className={mergeClassName(
         [
           "peer inline-flex h-6 w-10 shrink-0 items-center rounded-[calc(var(--radius)*4)] bg-input p-0.5 shadow-xs",
-          "outline-hidden transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
+          "focus-visible:outline-hidden transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-checked:bg-primary",
           // The track has no border to colour, so the ring alone marks it invalid.

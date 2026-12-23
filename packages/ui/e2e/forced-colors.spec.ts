@@ -1,0 +1,66 @@
+import { expect, type Page, test } from "@playwright/test";
+import { fixture } from "./support.js";
+
+/** Windows High Contrast. The browser draws no shadows in it, so focus shows by an outline alone. */
+test.use({ forcedColors: "active" });
+
+const open = fixture("forced-colors");
+
+/** What shows the focus at each press of Tab: the control, or the frame drawn round it. */
+const stops = [
+  "button",
+  "a",
+  "badge",
+  "breadcrumbs-link",
+  "pagination-link",
+  "preview-card-trigger",
+  "input",
+  "textarea",
+  "checkbox",
+  "radio-group-item",
+  "switch",
+  "slider-thumb",
+  "select-trigger",
+  "combobox-frame",
+  "number-field-group",
+  "toggle",
+  "toggle",
+  "tabs-trigger",
+  "tabs-content",
+  "accordion-trigger",
+  "collapsible-trigger",
+  "scroll-area-viewport",
+  "table-container",
+  "table-sort-button",
+  "line-chart-plot",
+  "bar-chart-plot",
+];
+
+/** Each element that draws an outline, by data-slot or tag, and whether focus is on it or inside it. */
+function outlines(page: Page) {
+  return page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLElement>("body *"))
+      .filter((el) => {
+        const s = getComputedStyle(el);
+        // A hidden input, such as a slider's, is clipped to nothing, and its outline with it.
+        if (s.clipPath === "inset(50%)") return false;
+        return s.outlineStyle !== "none" && Number.parseFloat(s.outlineWidth) > 0;
+      })
+      .map((el) => ({
+        part: el.dataset.slot ?? el.localName,
+        focused: el.contains(document.activeElement),
+      })),
+  );
+}
+
+test("only the focused control is outlined, as Tab moves along", async ({ page }) => {
+  await open(page);
+  // The charts and the table join the Tab order once they have measured themselves.
+  await expect(page.locator("[data-slot=table-container]")).toHaveAttribute("tabindex", "0");
+  await expect(page.locator("[data-slot=scroll-area-viewport]")).toHaveAttribute("tabindex", "0");
+  expect(await outlines(page), "before any focus").toEqual([]);
+  for (const [i, part] of stops.entries()) {
+    await page.keyboard.press("Tab");
+    expect(await outlines(page), `Tab ${i + 1}`).toEqual([{ part, focused: true }]);
+  }
+});

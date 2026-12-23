@@ -12,7 +12,7 @@ const triggerClasses = [
   "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-background px-3 py-1 text-foreground shadow-xs",
   // 16px on small screens stops iOS zooming into the field on focus.
   "text-base sm:text-sm",
-  "cursor-default select-none whitespace-nowrap outline-hidden",
+  "cursor-default select-none whitespace-nowrap focus-visible:outline-hidden",
   "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
   "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
