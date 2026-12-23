@@ -137,6 +137,26 @@ for (const [condition, host] of [
       expect(input.fontFamily).toContain("Georgia");
     });
 
+    test("the number field's frame matches the input's, and its inner input draws no border", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const group = await page
+        .getByTestId("number-field")
+        .locator("[data-slot=number-field-group]")
+        .evaluate((el) => el.getBoundingClientRect().height);
+      expect(group).toBe(40);
+      const input = await page
+        .getByTestId("number-field")
+        .locator("[data-slot=number-field-input]")
+        .evaluate((el) => {
+          const s = getComputedStyle(el);
+          return { borderWidth: s.borderTopWidth, fontFamily: s.fontFamily };
+        });
+      expect(input.borderWidth).toBe("0px");
+      expect(input.fontFamily).toContain("Georgia");
+    });
+
     test("a checkbox is a 16px box with its own border", async ({ page }) => {
       await open(page, host);
       const checkbox = await style(page, "checkbox");

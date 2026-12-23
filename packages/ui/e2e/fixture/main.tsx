@@ -24,6 +24,7 @@ import {
   FieldsetLegend,
   Input,
   Label,
+  NumberField,
   RadioGroup,
   RadioGroupItem,
   Select,
@@ -106,6 +107,9 @@ function App() {
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
+      </div>
+      <div style={{ width: 300 }}>
+        <NumberField data-testid="number-field" aria-label="Guests" defaultValue={2} />
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
       <Toggle data-testid="toggle">Bold</Toggle>
