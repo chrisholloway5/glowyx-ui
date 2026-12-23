@@ -114,6 +114,17 @@ function ring(locator: Locator) {
   });
 }
 
+/** How faintly the element is drawn: its own opacity times every ancestor's. */
+function effectiveOpacity(locator: Locator) {
+  return locator.evaluate((el) => {
+    let opacity = 1;
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      opacity *= Number(getComputedStyle(node).opacity);
+    }
+    return opacity;
+  });
+}
+
 /** A Select scroll arrow's box, and the inside of its popup's border (the popup's padding box). */
 function arrowAndPopup(arrow: Locator) {
   return arrow.evaluate((el) => {
@@ -355,6 +366,38 @@ for (const [condition, host] of [
     test("a label around a disabled control is dimmed", async ({ page }) => {
       await open(page, host);
       expect((await style(page, "label-disabled")).opacity).toBe("0.5");
+    });
+
+    test("a disabled control is dimmed once, inside a label or frame or on its own", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const id = (testId: string) => page.getByTestId(testId);
+      const combobox = id("combobox-input-disabled").locator("..");
+      const numberField = id("number-field-disabled");
+      const dimmed: [string, Locator][] = [
+        ["switch in a Label", id("switch-disabled-in-label")],
+        ["checkbox in a Label", id("checkbox-disabled-in-label")],
+        ["switch in a FieldLabel", id("switch-disabled-in-field-label")],
+        ["switch on its own", id("switch-disabled")],
+        ["checkbox on its own", id("checkbox-disabled")],
+        ["combobox frame", combobox],
+        ["combobox input", combobox.locator("[data-slot=combobox-input]")],
+        ["combobox clear button", combobox.locator("[data-slot=combobox-clear]")],
+        ["combobox trigger", combobox.locator("[data-slot=combobox-trigger]")],
+        ["number field frame", numberField.locator("[data-slot=number-field-group]")],
+        ["number field input", numberField.locator("[data-slot=number-field-input]")],
+        ["number field minus", numberField.locator("[data-slot=number-field-decrement]")],
+        ["number field plus", numberField.locator("[data-slot=number-field-increment]")],
+        // In an enabled field, a stepper disabled at the limit still dims itself.
+        [
+          "minus at the minimum",
+          id("number-field-at-min").locator("[data-slot=number-field-decrement]"),
+        ],
+      ];
+      for (const [name, part] of dimmed) {
+        expect.soft(await effectiveOpacity(part), name).toBe(0.5);
+      }
     });
 
     test("an invalid control with keyboard focus shows a full-strength ring", async ({ page }) => {

@@ -22,6 +22,8 @@ const groupClasses = [
   // Focused while invalid: the ring turns full-strength red, so focus still shows.
   "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  // A disabled frame dims its input and buttons with it, so the buttons do not dim themselves again.
+  "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
 ];
 
 const inputClasses = [

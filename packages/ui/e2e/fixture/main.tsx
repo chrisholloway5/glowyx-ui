@@ -119,6 +119,38 @@ function InvalidControls() {
   );
 }
 
+/** Disabled controls inside a label, on their own, and inside their frames, for the dimming check. */
+function DisabledControls() {
+  return (
+    <div style={{ width: 300 }}>
+      <Label>
+        <Switch data-testid="switch-disabled-in-label" disabled /> Wi-Fi
+      </Label>
+      <Label>
+        <Checkbox data-testid="checkbox-disabled-in-label" disabled /> Subscribe
+      </Label>
+      <Field disabled>
+        <FieldLabel>
+          <Switch data-testid="switch-disabled-in-field-label" /> Bluetooth
+        </FieldLabel>
+      </Field>
+      <Switch data-testid="switch-disabled" aria-label="Alerts" disabled />
+      <Checkbox data-testid="checkbox-disabled" aria-label="Newsletter" disabled />
+      <Combobox items={["Apple"]} defaultValue="Apple" disabled>
+        <ComboboxInput data-testid="combobox-input-disabled" aria-label="Fruit" showClear />
+      </Combobox>
+      <NumberField
+        data-testid="number-field-disabled"
+        aria-label="Guests"
+        defaultValue={2}
+        disabled
+      />
+      {/* Enabled, at its minimum: only the minus button is disabled. */}
+      <NumberField data-testid="number-field-at-min" aria-label="Rooms" defaultValue={1} min={1} />
+    </div>
+  );
+}
+
 function App() {
   return (
     <>
@@ -215,6 +247,7 @@ function App() {
         <input type="checkbox" disabled /> Subscribe
       </Label>
       <InvalidControls />
+      <DisabledControls />
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}
