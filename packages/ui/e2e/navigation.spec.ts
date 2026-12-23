@@ -88,6 +88,23 @@ test("a vertical tab list ends with its last tab, unless it is told to stretch",
   expect(await heightOf(page.getByTestId("stretched"))).toBeGreaterThanOrEqual(320);
 });
 
+test("a vertical tab list with more tabs than Tabs has room for scrolls inside it", async ({
+  page,
+}) => {
+  await open(page);
+  // Stretched, it also keeps to a max-height, which a percentage can't see.
+  for (const id of ["set height", "set max-height"]) {
+    const list = page.getByTestId(id);
+    expect(await heightOf(list), id).toBeCloseTo(150, 0);
+    const last = list.getByRole("tab", { name: "Section 7" });
+    await expect(last).not.toBeInViewport();
+    await list.getByRole("tab", { name: "Section 1" }).focus();
+    await page.keyboard.press("End");
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport();
+  }
+});
+
 test("the arrow keys follow the page's direction inside DirectionProvider", async ({ page }) => {
   await open(page, { dir: "rtl" });
   const list = page.getByTestId("provider");

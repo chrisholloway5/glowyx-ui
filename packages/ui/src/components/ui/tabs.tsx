@@ -45,8 +45,8 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
           [
             "inline-flex w-fit max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-[calc(var(--radius)*4)] bg-muted p-1 scroll-px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
             "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:rounded-xl",
-            // Only as tall as its tabs. By state, as a data variant would beat the caller's self-stretch.
-            state.orientation === "vertical" ? "self-start" : "",
+            // Only as tall as its tabs, and no taller than Tabs. By state, as a data variant would beat the caller's self-stretch.
+            state.orientation === "vertical" ? "max-h-full self-start" : "",
           ],
           className,
         )(state)
