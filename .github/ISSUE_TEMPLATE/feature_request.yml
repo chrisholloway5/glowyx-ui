@@ -6,7 +6,7 @@ body:
     id: area
     attributes:
       label: Component or area
-      placeholder: e.g. Select, theming, docs search, registry
+      placeholder: e.g. Select, Line Chart, theming, docs site, registry
     validations:
       required: true
   - type: textarea

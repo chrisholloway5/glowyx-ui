@@ -12,6 +12,7 @@ body:
       label: Kind
       options:
         - Core component (forms, overlays, navigation, data display)
+        - Chart
         - Text effect
         - Background effect
         - Interactive effect
