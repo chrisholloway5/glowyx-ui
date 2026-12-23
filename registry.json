@@ -14,7 +14,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button in six variants and four sizes, with a loading state that keeps focus.",
+      "description": "A button in six variants, three heights and four icon sizes, with a loading state that keeps focus.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/button.tsx",

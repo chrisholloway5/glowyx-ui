@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { cloneElement, createRef } from "react";
+import { cloneElement, createRef, type FormEvent } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Button, type ButtonProps, buttonVariants } from "./button.js";
@@ -203,6 +203,20 @@ describe("Button", () => {
       "hover:bg-red-600",
       "active:bg-red-700",
     ]);
+  });
+
+  it("submits its form only with type=submit", async () => {
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Button>Preview</Button>
+        <Button type="submit">Save</Button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Preview" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
   it("renders another element through the render prop, keeping button semantics", () => {

@@ -6,6 +6,10 @@ import { Children, forwardRef } from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
+/**
+ * Button's classes, for a link that should look like one. This file is a client module, so a server
+ * component imports it from `lib/button-variants` instead.
+ */
 export { buttonVariants };
 
 export interface ButtonOwnProps {
@@ -13,8 +17,8 @@ export interface ButtonOwnProps {
   variant?: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link" | undefined;
   /**
    * Height and padding: `sm` 32px, `md` 40px, `lg` 44px. The icon sizes are squares of 24, 32, 40
-   * and 44px; give them an `aria-label`. `"default"` is another name for `"md"`, for code written
-   * for shadcn/ui. Default `"md"`.
+   * and 44px; name them with an `aria-label`. `"default"` is another name for `"md"`, for code
+   * written for shadcn/ui. Default `"md"`.
    */
   size?: "sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | undefined;
   /** Shows a spinner and blocks clicks while keeping focus and the accessible name. Default `false`. */

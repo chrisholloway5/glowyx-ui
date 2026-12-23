@@ -14,6 +14,7 @@ import BarChartHorizontal from "./bar-chart-horizontal";
 import BarChartNegative from "./bar-chart-negative";
 import BreadcrumbsBasic from "./breadcrumbs-basic";
 import BreadcrumbsCollapsed from "./breadcrumbs-collapsed";
+import ButtonInAForm from "./button-in-a-form";
 import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
@@ -114,6 +115,7 @@ export const examples: Record<string, ComponentType> = {
   "bar-chart-negative": BarChartNegative,
   "breadcrumbs-basic": BreadcrumbsBasic,
   "breadcrumbs-collapsed": BreadcrumbsCollapsed,
+  "button-in-a-form": ButtonInAForm,
   "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,

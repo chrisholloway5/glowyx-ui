@@ -16,6 +16,7 @@ import type {
   BreadcrumbsOwnProps,
   BreadcrumbsSeparatorProps,
   ButtonOwnProps,
+  ButtonProps,
   CardProps,
   ChartSeries,
   CheckboxGroupProps,
@@ -163,16 +164,17 @@ const collisionPaddingRow = (popup: string): PropRow => ({
   description: `How close ${popup} may come to the edge of the screen before it moves, in pixels.`,
 });
 
-const buttonProps: PropDocs<ButtonOwnProps> = {
+const buttonOwnProps: PropDocs<ButtonOwnProps> = {
   variant: {
     type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
     default: '"default"',
     description: "How much the button stands out.",
   },
   size: {
-    type: '"sm" | "md" | "lg" | "icon"',
+    type: '"sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
     default: '"md"',
-    description: '"icon" makes a square button. Give it an aria-label.',
+    description:
+      'The height: sm 32px, md 40px, lg 44px. The icon sizes are squares: icon-xs 24px, icon-sm 32px, icon 40px, icon-lg 44px. Name them with an aria-label. "default" is another name for "md", there for code written for shadcn/ui.',
   },
   loading: {
     type: "boolean",
@@ -180,6 +182,22 @@ const buttonProps: PropDocs<ButtonOwnProps> = {
     description: "Shows a spinner and ignores clicks. The button keeps focus and its name.",
   },
 };
+
+const buttonProps = {
+  ...buttonOwnProps,
+  type: {
+    type: '"button" | "submit" | "reset"',
+    default: '"button"',
+    description:
+      'A plain HTML button in a form submits it; this one does only with type="submit". A form with several fields needs one for Enter to submit it, too.',
+  },
+  focusableWhenDisabled: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Keeps a disabled button in the Tab order. A tooltip on a disabled button never shows without it.",
+  },
+} satisfies Partial<PropDocs<ButtonProps>>;
 
 const inputOwnProps: PropDocs<InputOwnProps> = {
   size: {
@@ -1927,18 +1945,35 @@ export const componentDocs: ComponentDoc[] = [
     slug: "button",
     title: "Button",
     description:
-      "A button in six variants and four sizes, with a loading state that keeps focus and its name.",
+      "A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name.",
     category: "forms",
     registryName: "button",
     imports: ["Button"],
     usage: "export function SaveButton() {\n  return <Button>Save changes</Button>;\n}",
-    examples: ["button-variants", "button-sizes", "button-loading"],
+    examples: ["button-variants", "button-sizes", "button-in-a-form", "button-loading"],
+    notes: [
+      {
+        id: "links",
+        title: "A link that looks like a button",
+        text: 'Put className={buttonVariants({ variant: "outline" })} on the link instead of rendering a Button as one. It takes variant and size, and its class glowyx is what lets styles.css style the link, so keep it. From the package, import it from "glowyx-ui" anywhere. If you copied the source, a server component has to import it from "@/lib/button-variants": your button file is a client module, and calling a function from one on the server fails.',
+      },
+      {
+        id: "long-labels",
+        title: "Long labels",
+        text: 'A button stays on one line, so a long label can run past a narrow screen. Shorten it and put the rest in the text beside it. Where it has to be long, pass className="h-auto min-h-10 shrink whitespace-normal py-2" to let it wrap.',
+      },
+      {
+        id: "colours",
+        title: "Your own colours",
+        text: "To recolour one button, set its hover and pressed fills as well, such as bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900. Change only bg-, and it turns back to the theme's colour under a pointer.",
+      },
+    ],
     props: [
       { component: "Button", rows: buttonProps, inherits: everyPropOf("button", "Base UI Button") },
     ],
     keyboard: [{ keys: "Enter or Space", action: "Activates the button." }],
     accessibility:
-      'Renders a native button with type="button". While loading it stays focusable and sets aria-busy. To style a link like a button, put buttonVariants() on the link instead of rendering a Button as one.',
+      'Renders a native button with type="button". While loading it stays focusable and sets aria-busy. Name an icon button with an aria-label, or with text in an sr-only span: both stay while it loads.',
     motion: "The loading spinner stops turning when reduced motion is on.",
   },
   {
