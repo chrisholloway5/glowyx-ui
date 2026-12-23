@@ -2504,9 +2504,9 @@ export const componentDocs: ComponentDoc[] = [
     description: "A scrolling region with a slim scrollbar drawn in the theme.",
     category: "navigation",
     registryName: "scroll-area",
-    imports: ["ScrollArea"],
+    imports: ["ScrollArea", "Separator"],
     usage:
-      'export function Releases() {\n  return (\n    <ScrollArea className="h-72 w-48 rounded-md border border-border">\n      <div className="p-4">\n        <h4 className="mb-4 font-medium text-sm">Releases</h4>\n        {releases.map((release) => (\n          <div key={release} className="py-2 text-sm">\n            {release}\n          </div>\n        ))}\n      </div>\n    </ScrollArea>\n  );\n}',
+      'export function Changes() {\n  const changes = [\n    { version: "1.12.0", date: "9 Dec", note: "Tables sort by any column." },\n    { version: "1.11.2", date: "28 Nov", note: "Fixed the focus ring on small tabs." },\n    { version: "1.11.1", date: "21 Nov", note: "Toasts wrap long web addresses." },\n    // …\n  ];\n\n  return (\n    <ScrollArea className="h-64 w-full max-w-sm rounded-xl border border-border">\n      <div className="flex flex-col gap-3 p-4">\n        <p className="font-medium text-sm">Recent changes</p>\n        {changes.map((change) => (\n          <div key={change.version} className="flex flex-col gap-3">\n            <Separator />\n            <div className="flex flex-col gap-1">\n              <div className="flex items-baseline justify-between gap-3">\n                <span className="font-medium font-mono text-sm">{change.version}</span>\n                <span className="text-muted-foreground text-xs tabular-nums">{change.date}</span>\n              </div>\n              <span className="text-muted-foreground text-sm">{change.note}</span>\n            </div>\n          </div>\n        ))}\n      </div>\n    </ScrollArea>\n  );\n}',
     examples: ["scroll-area-basic", "scroll-area-horizontal"],
     props: [
       {
