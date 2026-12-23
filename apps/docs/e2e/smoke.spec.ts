@@ -133,6 +133,19 @@ test("the Pagination example moves to the page you press", async ({ page }) => {
   );
 });
 
+test("the sortable Table example sorts by a column", async ({ page }) => {
+  await page.goto("/docs/components/table/");
+  const table = page
+    .getByRole("table")
+    .filter({ has: page.getByRole("button", { name: "Amount" }) });
+  await table.getByRole("button", { name: "Amount" }).click();
+  await expect(table.getByRole("columnheader", { name: "Amount" })).toHaveAttribute(
+    "aria-sort",
+    "ascending",
+  );
+  await expect(table.getByRole("row").nth(1)).toContainText("$35.00");
+});
+
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/button/");

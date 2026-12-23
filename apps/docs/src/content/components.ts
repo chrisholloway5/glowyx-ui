@@ -877,6 +877,24 @@ const badgeProps: PropDocs<BadgeOwnProps> = {
   },
 };
 
+const tableProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<TableProps>>;
+
+const tableHeadProps: PropDocs<TableHeadOwnProps> = {
+  sort: {
+    type: '"ascending" | "descending"',
+    description:
+      "How this column is sorted, when it is the sorted one. Sets aria-sort. Leave it out on every other column.",
+  },
+};
+
+const tableSortButtonProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<TableSortButtonProps>>;
+
 const kbdProps = {
   render: renderRow,
   className: classNameRow,
@@ -1802,6 +1820,40 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",
+  },
+  {
+    slug: "table",
+    title: "Table",
+    description: "A semantic table with a caption, header, body, footer and sortable columns.",
+    category: "data-display",
+    registryName: "table",
+    imports: [
+      "Table",
+      "TableBody",
+      "TableCaption",
+      "TableCell",
+      "TableHead",
+      "TableHeader",
+      "TableRow",
+    ],
+    usage:
+      "export function Orders() {\n  return (\n    <Table>\n      <TableCaption>Recent orders</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Order</TableHead>\n          <TableHead>Customer</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>#1042</TableCell>\n          <TableCell>Ana Silva</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}",
+    examples: ["table-basic", "table-sortable"],
+    props: [
+      { component: "Table", rows: tableProps, inherits: partsNote },
+      { component: "TableHead", rows: tableHeadProps },
+      { component: "TableSortButton", rows: tableSortButtonProps, inherits: renderNote("button") },
+    ],
+    keyboard: [
+      { keys: "Enter or Space", action: "On a sort button, sorts its column." },
+      {
+        keys: "Arrow keys",
+        action: "Scroll a table that is wider than its container, once the table has focus.",
+      },
+    ],
+    accessibility:
+      "Name the table with TableCaption, and use TableHead for header cells. In a sortable column, sort on TableHead sets aria-sort, and TableSortButton is the button that changes it; its arrow is hidden from screen readers. A table wider than its container scrolls sideways, and joins the Tab order so keyboard users can scroll it.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
     slug: "kbd",

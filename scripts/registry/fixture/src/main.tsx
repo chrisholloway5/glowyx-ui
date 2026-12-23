@@ -104,6 +104,16 @@ import {
 import { Separator } from "@/ui/separator";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableSortButton,
+} from "@/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/tabs";
 import { Textarea } from "@/ui/textarea";
 import { Toaster, toast } from "@/ui/toast";
@@ -205,6 +215,21 @@ function App() {
           <Badge variant="success">Paid</Badge>
           <Kbd>Ctrl</Kbd>
           <Separator />
+          <Table>
+            <TableCaption>Orders</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead sort="ascending">
+                  <TableSortButton>Order</TableSortButton>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell>#1042</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

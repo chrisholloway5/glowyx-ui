@@ -53,6 +53,8 @@ import SliderBasic from "./slider-basic";
 import SliderRange from "./slider-range";
 import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
+import TableBasic from "./table-basic";
+import TableSortable from "./table-sortable";
 import TabsBasic from "./tabs-basic";
 import TabsVertical from "./tabs-vertical";
 import TextareaAutoGrow from "./textarea-auto-grow";
@@ -124,6 +126,8 @@ export const examples: Record<string, ComponentType> = {
   "slider-range": SliderRange,
   "switch-basic": SwitchBasic,
   "switch-description": SwitchDescription,
+  "table-basic": TableBasic,
+  "table-sortable": TableSortable,
   "tabs-basic": TabsBasic,
   "tabs-vertical": TabsVertical,
   "textarea-auto-grow": TextareaAutoGrow,
