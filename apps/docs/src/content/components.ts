@@ -1451,7 +1451,8 @@ const gradientTextProps: PropDocs<GradientTextOwnProps> = {
   duration: {
     type: "number",
     default: "6",
-    description: "Seconds for one pass of the gradient. A bigger number is slower.",
+    description:
+      "Seconds for one pass of the gradient. A bigger number is slower. Another number while it moves puts the gradient in another place. To stop it, use paused.",
   },
   paused: {
     type: "boolean",
@@ -2908,6 +2909,11 @@ export const componentDocs: ComponentDoc[] = [
         id: "emoji",
         title: "Emoji",
         text: "Emoji inside Gradient Text turn into flat shapes in the gradient's colours. Put them next to it instead.",
+      },
+      {
+        id: "whole-headings",
+        title: "Whole headings",
+        text: "Put Gradient Text inside the heading, as above. If you make it the heading with render, give it some padding at the bottom: with a tight line height the tails of g and y are cut off.",
       },
     ],
     examples: ["gradient-text-basic", "gradient-text-custom"],

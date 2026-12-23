@@ -24,7 +24,10 @@ const keyframes = [
 export interface GradientTextOwnProps {
   /** Colours of the gradient, in order. It loops back to the first. Default: the theme's cobalt and coral glows. */
   colors?: string[] | undefined;
-  /** Seconds for one pass of the gradient: a bigger number is slower. Default `6`. */
+  /**
+   * Seconds for one pass of the gradient: a bigger number is slower. Default `6`. Another number
+   * while it moves puts the gradient in another place. To stop it, use `paused`.
+   */
   duration?: number | undefined;
   /** Holds the gradient where it is. It goes on from there. Default `false`. */
   paused?: boolean | undefined;

@@ -88,8 +88,11 @@ describe("effect pages", () => {
     );
   });
 
-  it("says that emoji lose their colours inside Gradient Text", () => {
-    expect(page("gradient-text")?.notes?.map((note) => note.id)).toEqual(["emoji"]);
+  it("says what Gradient Text does to emoji and to the tails of a whole heading", () => {
+    const notes = page("gradient-text")?.notes;
+    expect(notes?.map((note) => note.id)).toEqual(["emoji", "whole-headings"]);
+    expect(notes?.[0]?.text).toMatch(/flat shapes.*next to it/);
+    expect(notes?.[1]?.text).toMatch(/render.*padding at the bottom/);
   });
 });
 
