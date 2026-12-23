@@ -60,6 +60,13 @@ import {
   MenuLinkItem,
   MenuTrigger,
   NumberField,
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -68,6 +75,7 @@ import {
   PreviewCard,
   PreviewCardContent,
   PreviewCardTrigger,
+  paginationRange,
   RadioGroup,
   RadioGroupItem,
   Select,
@@ -413,6 +421,31 @@ function App() {
             </BreadcrumbsItem>
           </BreadcrumbsList>
         </Breadcrumbs>
+      </div>
+      {/* No width of its own: ten pages, with Previous and Next, take the page's. */}
+      <div data-testid="pagination">
+        <Pagination>
+          <PaginationList>
+            <PaginationItem>
+              <PaginationPrevious href="#" />
+            </PaginationItem>
+            {paginationRange({ page: 5, pageCount: 10 }).map((item, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the range never reorders
+              <PaginationItem key={index}>
+                {item === "ellipsis" ? (
+                  <PaginationEllipsis />
+                ) : (
+                  <PaginationLink href="#" current={item === 5}>
+                    {item}
+                  </PaginationLink>
+                )}
+              </PaginationItem>
+            ))}
+            <PaginationItem>
+              <PaginationNext href="#" />
+            </PaginationItem>
+          </PaginationList>
+        </Pagination>
       </div>
       <div data-testid="tabs-narrow" style={{ width: 240 }}>
         <Tabs defaultValue="1">

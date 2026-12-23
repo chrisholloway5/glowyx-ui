@@ -995,6 +995,36 @@ for (const [condition, host] of [
       ).toBe("none");
     });
 
+    test("a ten-page pagination fits a 320px phone, and Previous and Next keep their names", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const nav = page.getByRole("navigation", { name: "Pagination" });
+      const previous = nav.getByRole("link", { name: "Previous" });
+      await expect(previous).toBeVisible();
+      await expect(nav.getByRole("link", { name: "Next" })).toBeVisible();
+      expect((await previous.boundingBox())?.width).toBeLessThanOrEqual(36.5);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      // Every item, wrapped or not, ends inside the phone.
+      const rights = await nav
+        .locator("[data-slot=pagination-item]")
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().right));
+      expect(rights.length).toBe(9);
+      for (const right of rights) expect(right).toBeLessThanOrEqual(320);
+      // The prebuilt stylesheet has no preflight to take the bullets off the list.
+      expect(
+        await nav
+          .locator("[data-slot=pagination-list]")
+          .evaluate((el) => getComputedStyle(el).listStyleType),
+      ).toBe("none");
+      await page.setViewportSize({ width: 1280, height: 720 });
+      expect((await previous.boundingBox())?.width).toBeGreaterThan(60);
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);
