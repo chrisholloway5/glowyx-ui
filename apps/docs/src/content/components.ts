@@ -26,6 +26,7 @@ import type {
   ContextMenuContentProps,
   ContextMenuProps,
   DialogContentProps,
+  DonutChartOwnProps,
   DrawerContentProps,
   DrawerProps,
   FieldErrorProps,
@@ -1447,6 +1448,10 @@ export const chartColoursNote = {
   text: "Charts draw their series in five colour tokens, --chart-1 to --chart-5. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
 };
 
+/** The motion note Bar Chart and Donut Chart share. */
+const chartMotionNote =
+  "Bars or segments change over 150 ms when the data changes, and at once with reduced motion.";
+
 /** A chart page's "Size and layout" note: what is its own, then what charts share. */
 const layoutNote = (size: string) => ({
   id: "layout",
@@ -1543,6 +1548,53 @@ const lineChartSeriesProps = {
     description: "Fills the area under the line, fading to its base.",
   },
 } satisfies PropDocs<LineChartSeries>;
+
+const donutChartProps = {
+  ...chartRows,
+  data: {
+    type: "readonly T[]",
+    description:
+      "One row per segment, drawn clockwise from the top in the order given. The chart never sorts.",
+  },
+  index: {
+    type: "keyof T & string",
+    description: "The field that names each segment.",
+  },
+  series: {
+    type: "{ key, label }",
+    description: "The number field, and its column header in the legend.",
+  },
+  colors: {
+    type: "readonly string[]",
+    default: "chart-1 to chart-5",
+    description: "A colour per segment, in order.",
+  },
+  maxSegments: {
+    type: "number",
+    default: "5",
+    description: "How many segments to draw before the smallest of the rest merge into Other.",
+  },
+  otherLabel: {
+    type: "string",
+    default: '"Other"',
+    description: "Text shown, and read, for the merged segment.",
+  },
+  totalLabel: {
+    type: "string",
+    default: '"Total"',
+    description: "Text shown, and read, for the total.",
+  },
+  shareLabel: {
+    type: "string",
+    default: '"Share"',
+    description: "Text read as the share column's header.",
+  },
+} satisfies PropDocs<DonutChartOwnProps<object>>;
+
+const donutChartSeriesProps = {
+  key: { type: "string", description: "The number field this series draws." },
+  label: { type: "string", description: "Its name, read as the header of the value column." },
+} satisfies PropDocs<DonutChartOwnProps<object>["series"]>;
 
 const pausesNote =
   "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion.";
@@ -2700,5 +2752,29 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from point to point, and screen readers read each point's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, line style and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language.",
     motion: "Nothing animates in. The tooltip follows the pointer at once.",
+  },
+  {
+    slug: "donut-chart",
+    title: "Donut Chart",
+    description: "Parts of a whole as a ring, with a legend that lists each value and its share.",
+    category: "charts",
+    registryName: "donut-chart",
+    imports: ["DonutChart"],
+    usage:
+      'export function TrafficSources() {\n  const sources = [\n    { source: "Search", visits: 4200 },\n    { source: "Direct", visits: 2600 },\n    { source: "Social", visits: 1500 },\n    { source: "Email", visits: 700 },\n  ];\n\n  return (\n    <DonutChart\n      data={sources}\n      index="source"\n      series={{ key: "visits", label: "Visits" }}\n      label="Traffic sources"\n    />\n  );\n}',
+    examples: ["donut-chart-basic", "donut-chart-other"],
+    props: [
+      { component: "DonutChart", rows: donutChartProps, inherits: renderNote("figure") },
+      { component: "DonutChart series", rows: donutChartSeriesProps },
+    ],
+    notes: [
+      layoutNote(
+        "A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower.",
+      ),
+      chartColoursNote,
+    ],
+    accessibility:
+      "The legend is a table of each segment's label, value and share, so the ring is never the only way in. Segments follow the legend's order, clockwise from the top. Hovering shows a segment in the centre, but nothing depends on it.",
+    motion: chartMotionNote,
   },
 ];
