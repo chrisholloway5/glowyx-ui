@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
@@ -15,7 +15,7 @@ import {
   FieldsetLegend,
 } from "./field.js";
 import { Label } from "./label.js";
-import { RadioGroup, RadioGroupItem } from "./radio-group.js";
+import { RadioGroup, RadioGroupItem, type RadioGroupProps } from "./radio-group.js";
 
 function Owned() {
   const [plan, setPlan] = useState("pro");
@@ -223,6 +223,29 @@ describe("RadioGroup", () => {
       </>,
     );
     await expectNoA11yViolations(container);
+  });
+
+  it("hands the type of its value back", () => {
+    type Plan = "starter" | "pro";
+    const plan = "pro" as Plan;
+    const setPlan = (_: Plan) => {};
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <>
+        <RadioGroup ref={ref} value={plan} onValueChange={setPlan} />
+        <RadioGroup value={plan} onValueChange={(v) => expectTypeOf(v).toEqualTypeOf<Plan>()} />
+        <RadioGroup
+          defaultValue={2}
+          onValueChange={(v) => expectTypeOf(v).toEqualTypeOf<number>()}
+        />
+        <RadioGroup onValueChange={(v) => expectTypeOf(v).toEqualTypeOf<unknown>()} />
+        {/* @ts-expect-error A number can't be a plan */}
+        <RadioGroup<Plan> value={2} />
+      </>,
+    );
+    expect(ref.current).toHaveAttribute("role", "radiogroup");
+    expectTypeOf<RadioGroupProps["value"]>().toEqualTypeOf<unknown>();
+    expectTypeOf<RadioGroupProps<Plan>["value"]>().toEqualTypeOf<Plan | undefined>();
   });
 
   it("takes no children in an item: its text goes in a label", () => {

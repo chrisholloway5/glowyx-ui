@@ -2,14 +2,14 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-export type RadioGroupProps = BaseRadioGroup.Props;
+export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value>;
 
-export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+const Group = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
   { className, ...props },
   forwardedRef,
 ) {
@@ -24,6 +24,11 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     />
   );
 });
+
+// forwardRef loses the type of the value, so that onValueChange would not know what it is given.
+export const RadioGroup = Group as <Value>(
+  props: RadioGroupProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;
 
 export type RadioGroupItemProps = Omit<BaseRadio.Root.Props, "children">;
 
