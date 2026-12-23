@@ -135,7 +135,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           className={mergeClassName(
             cn(
               popupClasses.surface,
-              "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col",
+              "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col data-[side=none]:max-h-none",
             ),
             className,
           )}

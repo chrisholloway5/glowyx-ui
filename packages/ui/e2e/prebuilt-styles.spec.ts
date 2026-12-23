@@ -432,6 +432,52 @@ for (const [condition, host] of [
       expect(box.bottom).toBeLessThanOrEqual(box.viewport);
     });
 
+    test("a long Select opened by mouse lines its selected item up with the trigger", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const trigger = page.getByTestId("select-long-trigger");
+      // Pad the page and put the trigger mid-screen: within 20px of an edge, Base UI places the
+      // popup beside the trigger instead of lining the selected item up with it.
+      await page.evaluate(() => {
+        document.body.style.padding = "3000px 0";
+      });
+      await trigger.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        window.scrollBy(0, box.top + box.height / 2 - window.innerHeight / 2);
+      });
+      await trigger.click();
+      await page.getByRole("option", { name: "Row 28" }).click();
+      const popup = page.locator("[data-slot=select-content]");
+      await expect(popup).toBeHidden();
+      await trigger.click();
+      await expect(popup).toBeVisible();
+      await expect(popup).toHaveAttribute("data-side", "none");
+      const offset = () =>
+        page.evaluate(() => {
+          const centre = (selector: string) => {
+            const box = document.querySelector(selector)?.getBoundingClientRect();
+            return box ? box.top + box.height / 2 : Number.NaN;
+          };
+          return (
+            centre("[data-slot=select-item][data-selected] [data-slot=select-item-text]") -
+            centre("[data-testid=select-long-trigger] [data-slot=select-value]")
+          );
+        });
+      await expect.poll(async () => Math.abs(await offset())).toBeLessThanOrEqual(2);
+      const box = await popup.evaluate((el) => ({
+        top: el.getBoundingClientRect().top,
+        bottom: el.getBoundingClientRect().bottom,
+        viewport: window.innerHeight,
+      }));
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      expect(box.bottom).toBeLessThanOrEqual(box.viewport);
+    });
+
     test("a long Combobox popup ends inside the viewport", async ({ page }) => {
       // Short enough that the space below the input is under the popup's 20rem cap.
       const box = await openLongPopup(page, 300, "combobox-long-input", "combobox-content");
