@@ -1684,7 +1684,7 @@ export const componentDocs: ComponentDoc[] = [
       { component: "SelectValue", rows: selectValueProps },
     ],
     keyboard: [
-      { keys: "Enter, Space or Arrow Down on the trigger", action: "Opens the list." },
+      { keys: "Enter, Space or Arrow Down", action: "Opens the list when the trigger has focus." },
       { keys: "Arrow keys", action: "Move between options." },
       { keys: "Typing", action: "Jumps to the option that starts with the letters typed." },
       { keys: "Enter or Space", action: "Chooses the option." },
