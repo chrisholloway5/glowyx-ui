@@ -17,6 +17,21 @@ export interface SliderOwnProps {
 export type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
   BaseSlider.Root.Props<Value> & SliderOwnProps;
 
+const trackClasses = [
+  "h-1.5 w-full rounded-full bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
+].join(" ");
+
+const rangeClasses = ["rounded-full bg-primary select-none"].join(" ");
+
+const thumbClasses = [
+  "size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none",
+  "transition-[box-shadow] duration-150 motion-reduce:transition-none",
+  "has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+  // Focused while invalid: the ring turns full-strength red, so focus still shows.
+  "data-invalid:has-[:focus-visible]:ring-destructive",
+].join(" ");
+
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   {
     className,
@@ -49,7 +64,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       aria-label={namesThumb ? undefined : label}
       aria-labelledby={namesThumb ? undefined : labelledBy}
       className={mergeClassName(
-        "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        ["flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50"],
         className,
       )}
       {...props}
@@ -63,14 +78,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         data-slot="slider-control"
         className="flex w-full touch-none select-none items-center py-2 data-[orientation=vertical]:h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:justify-center data-[orientation=vertical]:px-2 data-[orientation=vertical]:py-0"
       >
-        <BaseSlider.Track
-          data-slot="slider-track"
-          className="h-1.5 w-full rounded-full bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
-        >
-          <BaseSlider.Indicator
-            data-slot="slider-range"
-            className="rounded-full bg-primary select-none"
-          />
+        <BaseSlider.Track data-slot="slider-track" className={trackClasses}>
+          <BaseSlider.Indicator data-slot="slider-range" className={rangeClasses} />
           {Array.from({ length: count }, (_, index) => (
             <BaseSlider.Thumb
               // The thumbs are positional and never reorder.
@@ -81,7 +90,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
               data-slot="slider-thumb"
               aria-label={namesThumb ? label : thumbLabels?.[index]}
               aria-labelledby={namesThumb ? labelledBy : undefined}
-              className="size-5 rounded-full border-2 border-primary bg-background shadow-xs select-none transition-[box-shadow] duration-150 motion-reduce:transition-none has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
+              className={thumbClasses}
             />
           ))}
         </BaseSlider.Track>
