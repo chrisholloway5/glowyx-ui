@@ -1173,7 +1173,11 @@ const popoverTriggerProps: PropDocs<Pick<PopoverTriggerProps, "openOnHover" | "d
 const popoverContentProps: PropDocs<
   Pick<PopoverContentProps, "side" | "sideOffset" | "align" | "collisionPadding" | "container">
 > = {
-  side: sideRow("the popover", "the trigger"),
+  side: {
+    ...sideRow("the popover", "the trigger"),
+    description:
+      'Which side of the trigger the popover opens on. "left" and "right" suit wide screens: a phone has little room beside the trigger.',
+  },
   sideOffset: sideOffsetRow("the popover", "the trigger"),
   align: alignRow("the popover", "the trigger"),
   collisionPadding: collisionPaddingRow("the popover"),
@@ -1287,7 +1291,11 @@ const previewCardTriggerProps: PropDocs<
 const previewCardContentProps: PropDocs<
   Pick<PreviewCardContentProps, "side" | "sideOffset" | "align" | "container">
 > = {
-  side: sideRow("the preview card", "the link", '"bottom"'),
+  side: {
+    ...sideRow("the preview card", "the link"),
+    description:
+      'Which side of the link the preview card opens on. "left" and "right" suit wide screens: a phone has little room beside the link.',
+  },
   sideOffset: sideOffsetRow("the preview card", "the link"),
   align: alignRow("the preview card", "the link"),
   container: containerRow("the preview card"),
@@ -2583,7 +2591,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Escape", action: "Closes it and returns focus to the trigger." },
     ],
     accessibility:
-      "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger. PopoverDescription is a paragraph: to put a list or several paragraphs in it, pass render={<div />}.",
+      "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger. PopoverDescription is a paragraph: to put a list or several paragraphs in it, pass render={<div />}. Focus moves to the first control, so a popover with a long text above its only button opens scrolled to the end. To open it at the beginning, give PopoverTitle a ref and tabIndex={-1}, and pass the ref to PopoverContent as initialFocus.",
     motion: "The popover fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
@@ -2616,7 +2624,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Escape", action: "Hides it." },
     ],
     accessibility:
-      "A tooltip is a visual label only: screen readers don't read it, and touch screens never show it. Give the trigger an aria-label with the same words, and never put the only copy of something in a tooltip. A disabled Button shows no tooltip. With focusableWhenDisabled it stays in the tab order, and its tooltip shows on hover and on keyboard focus. Put the reason in visible text as well, and point the button's aria-describedby at it.",
+      "A tooltip is a visual label only: screen readers don't read it, and touch screens never show it. Give an icon-only trigger an aria-label with the same words. Keep a tooltip to a few words, and never put the only copy of something in one. A disabled Button can't be reached with the keyboard, and its tooltip mostly doesn't show on hover either. With focusableWhenDisabled it stays in the tab order, and its tooltip shows on hover and on keyboard focus. Put the reason in visible text as well, and point the button's aria-describedby at it.",
     motion: "The tooltip fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {

@@ -16,8 +16,8 @@ export type TooltipProps<Payload = unknown> = BaseTooltip.Root.Props<Payload>;
 export type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload>;
 
 /**
- * The control the tooltip labels. A disabled Button shows no tooltip unless it also has
- * `focusableWhenDisabled`.
+ * The control the tooltip labels. A disabled Button can't be reached with the keyboard, and its
+ * tooltip mostly doesn't show on hover either, unless it also has `focusableWhenDisabled`.
  */
 export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
   function TooltipTrigger(props, ref) {
@@ -35,7 +35,7 @@ export interface TooltipContentProps
     >,
     Pick<BaseTooltip.Portal.Props, "container"> {}
 
-/** A visual label: screen readers don't read it, so name the trigger with `aria-label` too. */
+/** A visual label: screen readers don't read it, so give an icon-only trigger an `aria-label` too. */
 export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
   function TooltipContent(
     {
