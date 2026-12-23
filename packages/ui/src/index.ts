@@ -1,4 +1,9 @@
 export {
+  DonutChart,
+  type DonutChartOwnProps,
+  type DonutChartProps,
+} from "./components/charts/donut-chart.js";
+export {
   LineChart,
   type LineChartOwnProps,
   type LineChartProps,

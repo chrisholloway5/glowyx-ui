@@ -1,0 +1,306 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  type CSSProperties,
+  type ForwardedRef,
+  forwardRef,
+  type ReactNode,
+  type RefAttributes,
+  useId,
+  useMemo,
+  useState,
+} from "react";
+import { type PartProps, usePart } from "../../hooks/use-part.js";
+import {
+  type ChartSeries,
+  chartColors,
+  type NumericKey,
+  readValue,
+  ringDashes,
+  shares,
+  valueFormat,
+} from "../../lib/chart-utils.js";
+import { useChartLocale } from "./chart-parts.js";
+
+export interface DonutChartOwnProps<T extends object> {
+  /** One row per segment, drawn clockwise from the top in the order given. The chart never sorts. */
+  data: readonly T[];
+  /** The field that names each segment: shown as written in the legend and the centre. */
+  index: keyof T & string;
+  /** The number field, and its column header in the legend. */
+  series: Omit<ChartSeries<NumericKey<T>>, "color">;
+  /** Accessible name of the chart, and of its legend table. */
+  label: string;
+  /** What the chart shows, read after its name. */
+  description?: string;
+  /** A colour per segment, in order. Default: the five chart colours. */
+  colors?: readonly string[];
+  /** How many segments to draw before the smallest of the rest merge into Other. Default 5. */
+  maxSegments?: number;
+  otherLabel?: string;
+  totalLabel?: string;
+  shareLabel?: string;
+  format?: Intl.NumberFormatOptions;
+  locale?: Intl.LocalesArgument;
+  indexLabel?: string;
+  noValueLabel?: string;
+  emptyLabel?: string;
+}
+
+export type DonutChartProps<T extends object> = DonutChartOwnProps<T> &
+  Omit<PartProps<"figure">, "children">;
+
+/** The props with the row type erased, which `forwardRef` needs: the exported chart is cast back to its generic form. */
+type ErasedProps = Omit<DonutChartOwnProps<object>, "data" | "index" | "series"> &
+  Omit<PartProps<"figure">, "children"> & {
+    data: readonly object[];
+    index: string;
+    series: Omit<ChartSeries, "color">;
+  };
+
+const RADIUS = 41;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+/** The merged row's id: no row of the data has it. */
+const OTHER = -1;
+
+interface DonutRow {
+  /** The row's place in the data, which labels can't be: two rows may share one. */
+  id: number;
+  label: string;
+  value: number | null;
+}
+
+const isDrawn = (row: DonutRow): row is DonutRow & { value: number } =>
+  row.value !== null && row.value > 0;
+
+/** The rows as listed: past `max` positive ones, the largest `max` stay where they are and the rest become one last row. */
+function mergeRows(rows: readonly DonutRow[], max: number, otherLabel: string): DonutRow[] {
+  const drawn = rows.filter(isDrawn);
+  if (!(drawn.length > max)) return [...rows];
+  // Sorting is stable, so the earlier of two equal rows stays.
+  const rest = drawn.sort((a, b) => b.value - a.value).slice(Math.max(0, max));
+  const merged = new Set(rest.map((row) => row.id));
+  return [
+    ...rows.filter((row) => !merged.has(row.id)),
+    { id: OTHER, label: otherLabel, value: rest.reduce((sum, row) => sum + row.value, 0) },
+  ];
+}
+
+const colorOf = (color: string) => ({ "--chart-color": color }) as CSSProperties;
+/** Dash lengths to three decimals, so the markup stays short. */
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
+const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
+  {
+    data,
+    index,
+    series,
+    label,
+    description,
+    colors,
+    maxSegments = 5,
+    otherLabel = "Other",
+    totalLabel = "Total",
+    shareLabel = "Share",
+    format,
+    locale,
+    indexLabel,
+    noValueLabel = "No data",
+    emptyLabel = "No data",
+    ...props
+  },
+  ref,
+) {
+  const descriptionId = useId();
+  const resolved = useChartLocale(locale);
+  const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
+  const formatShare = useMemo(() => valueFormat(resolved, { style: "percent" }), [resolved]);
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  const rows = mergeRows(
+    data.map((row, id) => ({
+      id,
+      label: String((row as Record<string, unknown>)[index]),
+      value: readValue(row, series.key),
+    })),
+    maxSegments,
+    otherLabel,
+  );
+  const drawn = rows.filter(isDrawn);
+  const values = drawn.map((row) => row.value);
+  const percents = shares(values);
+  const palette = colors?.length ? colors : chartColors;
+  const segments = ringDashes(values, CIRCUMFERENCE, 1).map((dash, i) => {
+    const { id, label } = drawn[i] as DonutRow;
+    const color =
+      id === OTHER ? "var(--muted-foreground)" : (palette[i % palette.length] as string);
+    return { ...dash, id, label, color, share: formatShare.format((percents[i] as number) / 100) };
+  });
+  const segmentOf = new Map(segments.map((segment) => [segment.id, segment]));
+
+  const active = hovered === null ? undefined : segmentOf.get(hovered);
+  // A row that leaves the ring under the pointer fires no pointerleave: without this, it would light up again on its return.
+  if (hovered !== null && !active) setHovered(null);
+  const hover = (id: number) => ({
+    onPointerEnter: () => setHovered(id),
+    onPointerLeave: () => setHovered(null),
+  });
+
+  const hasData = rows.some((row) => row.value !== null);
+  const total = formatValue.format(values.reduce((sum, value) => sum + value, 0));
+  const headline = active ? active.share : total;
+
+  return usePart(
+    "figure",
+    "donut-chart",
+    "relative @container min-w-0",
+    {
+      ...props,
+      children: hasData ? (
+        <>
+          <div
+            data-slot="donut-chart-body"
+            className="flex flex-col items-center gap-4 @sm:flex-row"
+          >
+            <div data-slot="donut-chart-ring" className="relative w-full max-w-48">
+              <svg
+                data-slot="donut-chart-svg"
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                className="-rotate-90 block aspect-square w-full"
+              >
+                {segments.map(({ id, color, length, offset }) => (
+                  <circle
+                    key={id}
+                    data-slot="donut-chart-segment"
+                    data-dimmed={active && active.id !== id ? "" : undefined}
+                    cx={50}
+                    cy={50}
+                    r={RADIUS}
+                    strokeWidth={18}
+                    className="fill-none stroke-(--chart-color) transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-150 data-dimmed:opacity-35 motion-reduce:transition-none forced-colors:stroke-[CanvasText]"
+                    style={{
+                      ...colorOf(color),
+                      strokeDasharray: `${round(length)} ${round(CIRCUMFERENCE - length)}`,
+                      strokeDashoffset: -round(offset),
+                    }}
+                    {...hover(id)}
+                  />
+                ))}
+              </svg>
+              <div
+                data-slot="donut-chart-center"
+                aria-hidden="true"
+                className="@container pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
+              >
+                {/* The hole is 64% of the ring: a total longer than seven characters shrinks to stay inside it. */}
+                <span
+                  className="whitespace-nowrap font-semibold text-2xl tabular-nums"
+                  style={{ fontSize: `min(1.5rem, ${round(88 / headline.length)}cqi)` }}
+                >
+                  {headline}
+                </span>
+                <span className="line-clamp-2 max-w-1/2 wrap-break-word text-muted-foreground text-xs">
+                  {active ? active.label : totalLabel}
+                </span>
+              </div>
+            </div>
+            <table data-slot="donut-chart-legend" className="border-collapse text-xs">
+              <caption className="sr-only">{label}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="p-0">
+                    <span className="sr-only">{indexLabel ?? index}</span>
+                  </th>
+                  <th scope="col" className="p-0">
+                    <span className="sr-only">{series.label}</span>
+                  </th>
+                  <th scope="col" className="p-0">
+                    <span className="sr-only">{shareLabel}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const segment = segmentOf.get(row.id);
+                  return (
+                    <tr
+                      key={row.id}
+                      data-slot="donut-chart-row"
+                      {...(segment ? hover(row.id) : undefined)}
+                    >
+                      <th
+                        scope="row"
+                        className="py-1 ps-0 pe-3 text-start font-normal text-muted-foreground"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span
+                            data-slot="donut-chart-swatch"
+                            aria-hidden="true"
+                            className={cn(
+                              "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] bg-(--chart-color) forced-colors:border forced-colors:border-[CanvasText]",
+                              !segment && "invisible",
+                            )}
+                            style={segment ? colorOf(segment.color) : undefined}
+                          />
+                          {/* A column is never narrower than its longest word, so a long one breaks at a share of the chart's width. */}
+                          <span className="min-w-0 max-w-[45cqi] wrap-break-word @sm:max-w-[25cqi]">
+                            {row.label}
+                          </span>
+                        </span>
+                      </th>
+                      <td className="py-1 ps-0 pe-3 text-end tabular-nums">
+                        {row.value === null ? (
+                          noValueLabel
+                        ) : (
+                          <span className="whitespace-nowrap">{formatValue.format(row.value)}</span>
+                        )}
+                      </td>
+                      <td className="py-1 ps-0 pe-0 text-end text-muted-foreground tabular-nums">
+                        {segment?.share}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" className="p-0">
+                    <span className="sr-only">{totalLabel}</span>
+                  </th>
+                  <td className="p-0">
+                    <span className="sr-only">{total}</span>
+                  </td>
+                  <td className="p-0" />
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          {description ? (
+            <p data-slot="donut-chart-description" id={descriptionId} className="sr-only">
+              {description}
+            </p>
+          ) : null}
+        </>
+      ) : (
+        <div
+          data-slot="donut-chart-body"
+          className="flex min-h-48 items-center justify-center text-muted-foreground text-sm"
+        >
+          {emptyLabel}
+        </div>
+      ),
+    },
+    ref as ForwardedRef<HTMLElement>,
+    {
+      "aria-label": label,
+      ...(description && hasData ? { "aria-describedby": descriptionId } : {}),
+    },
+  );
+});
+
+/** Parts of a whole as a ring, with a legend that lists each value and its share. */
+export const DonutChart = Chart as unknown as <T extends object>(
+  props: DonutChartProps<T> & RefAttributes<HTMLElement>,
+) => ReactNode;

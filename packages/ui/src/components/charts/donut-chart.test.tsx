@@ -1,0 +1,456 @@
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { createRef } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { DonutChart, type DonutChartProps } from "./donut-chart.js";
+
+interface Source {
+  source: string;
+  visits: number | null;
+}
+
+const sources: Source[] = [
+  { source: "Search", visits: 4200 },
+  { source: "Direct", visits: 2600 },
+  { source: "Social", visits: 1500 },
+  { source: "Email", visits: 700 },
+];
+
+function Sources(props: Partial<DonutChartProps<Source>>) {
+  return (
+    <DonutChart
+      data={sources}
+      index="source"
+      series={{ key: "visits", label: "Visits" }}
+      label="Traffic sources"
+      locale="en-US"
+      {...props}
+    />
+  );
+}
+
+/** Rows named A, B, C… with these values. */
+const rowsOf = (values: (number | null)[]): Source[] =>
+  values.map((visits, i) => ({ source: String.fromCharCode(65 + i), visits }));
+
+/** Eight rows out of order: the five largest are A, C, D, E and F, and the rest add up to 12. */
+const eight = rowsOf([30, 5, 25, 10, 8, 15, 4, 3]);
+
+const all = (slot: string) =>
+  Array.from(document.querySelectorAll<HTMLElement>(`[data-slot=${slot}]`));
+const centre = () => document.querySelector("[data-slot=donut-chart-center]") as HTMLElement;
+/** Each legend row as it reads: name, value and share. */
+const legend = () =>
+  all("donut-chart-row").map((row) => Array.from(row.children, (cell) => cell.textContent));
+const legendRow = (name: string) =>
+  screen.getByRole("rowheader", { name }).closest("tr") as HTMLElement;
+const coloursOf = (slot: string) =>
+  all(slot).map((mark) => mark.style.getPropertyValue("--chart-color"));
+const dimmed = () => all("donut-chart-segment").map((mark) => mark.hasAttribute("data-dimmed"));
+const slotsOf = (root: Element) =>
+  Array.from(root.querySelectorAll("[data-slot]")).map((el) => el.getAttribute("data-slot"));
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("DonutChart", () => {
+  it("is a figure whose legend is a table of every value and share", () => {
+    render(<Sources />);
+    const figure = screen.getByRole("figure", { name: "Traffic sources" });
+    const table = within(figure).getByRole("table", { name: "Traffic sources" });
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((header) => header.textContent),
+    ).toEqual(["source", "Visits", "Share"]);
+    for (const { source } of sources) {
+      expect(within(table).getByRole("rowheader", { name: source })).toHaveAttribute(
+        "scope",
+        "row",
+      );
+    }
+    expect(legend()).toEqual([
+      ["Search", "4,200", "47%"],
+      ["Direct", "2,600", "29%"],
+      ["Social", "1,500", "16%"],
+      ["Email", "700", "8%"],
+    ]);
+    // The footer gives the total that the centre shows.
+    const footer = within(table).getByRole("rowheader", { name: "Total" }).closest("tr");
+    expect(within(footer as HTMLElement).getAllByRole("cell")[0]).toHaveTextContent("9,000");
+  });
+
+  it("reads its header and footer rows without showing them, and keeps them rows", () => {
+    render(<Sources />);
+    const table = screen.getByRole<HTMLTableElement>("table");
+    for (const row of [table.querySelector("thead tr"), table.querySelector("tfoot tr")]) {
+      expect(row).not.toHaveClass("sr-only");
+      for (const cell of Array.from(row?.children ?? [])) {
+        expect(cell).toHaveClass("p-0");
+        if (cell.textContent) expect(cell.firstElementChild).toHaveClass("sr-only");
+      }
+    }
+    for (const part of [table, table.tHead, table.tFoot]) expect(part).not.toHaveClass("sr-only");
+  });
+
+  it("is named by aria-labelledby when the caller gives one", () => {
+    render(
+      <>
+        <h2 id="t">Where visits come from</h2>
+        <Sources aria-labelledby="t" />
+      </>,
+    );
+    expect(screen.getByRole("figure", { name: "Where visits come from" })).toBeInTheDocument();
+  });
+
+  it("describes the figure only when there is a description and data", () => {
+    const { rerender } = render(<Sources />);
+    const figure = () => screen.getByRole("figure", { name: "Traffic sources" });
+    expect(figure()).not.toHaveAttribute("aria-describedby");
+    rerender(<Sources description="Search brings almost half of all visits." />);
+    expect(figure()).toHaveAccessibleDescription("Search brings almost half of all visits.");
+    rerender(<Sources description="Search brings almost half of all visits." data={[]} />);
+    expect(figure()).not.toHaveAttribute("aria-describedby");
+    expect(all("donut-chart-description")).toHaveLength(0);
+  });
+
+  it("hides the ring, its centre and the swatches from assistive tech", () => {
+    render(<Sources />);
+    for (const mark of [
+      ...all("donut-chart-svg"),
+      ...all("donut-chart-center"),
+      ...all("donut-chart-swatch"),
+    ]) {
+      expect(mark).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+
+  it("rounds shares to add up to 100%", () => {
+    render(<Sources data={rowsOf([1, 1, 1])} />);
+    expect(legend().map((row) => row[2])).toEqual(["34%", "33%", "33%"]);
+  });
+
+  it("draws the segments end to end in the legend's order, a unit apart", () => {
+    render(<Sources data={rowsOf([1, 1, 2])} />);
+    // 2π × 41 is 257.611 units round, so the arcs are 64.403, 64.403 and 128.805, each less its gap.
+    const expected = [
+      { length: 63.403, offset: 0 },
+      { length: 63.403, offset: -64.403 },
+      { length: 127.805, offset: -128.805 },
+    ];
+    const segments = all("donut-chart-segment");
+    expect(segments).toHaveLength(3);
+    for (const [i, segment] of segments.entries()) {
+      const { length, offset } = expected[i] as (typeof expected)[number];
+      expect(segment).toHaveAttribute("r", "41");
+      expect(segment).toHaveAttribute("stroke-width", "18");
+      const [dash, rest] = segment.style
+        .getPropertyValue("stroke-dasharray")
+        .split(" ")
+        .map(Number) as [number, number];
+      expect(dash).toBeCloseTo(length, 2);
+      // One dash a turn: the dash and the space after it go once round the ring.
+      expect(dash + rest).toBeCloseTo(257.611, 2);
+      expect(Number(segment.style.getPropertyValue("stroke-dashoffset"))).toBeCloseTo(offset, 2);
+    }
+  });
+
+  it("colours the segments in order, each like its swatch", () => {
+    const { rerender } = render(<Sources />);
+    expect(coloursOf("donut-chart-segment")).toEqual([
+      "var(--chart-1, oklch(0.5 0.22 265))",
+      "var(--chart-2, oklch(0.59 0.17 38))",
+      "var(--chart-3, oklch(0.65 0.13 82))",
+      "var(--chart-4, oklch(0.6 0.09 195))",
+    ]);
+    expect(coloursOf("donut-chart-swatch")).toEqual(coloursOf("donut-chart-segment"));
+
+    // A shorter list starts again at its end, and an empty one is no list at all.
+    rerender(<Sources colors={["red", "var(--brand)", "blue"]} />);
+    expect(coloursOf("donut-chart-segment")).toEqual(["red", "var(--brand)", "blue", "red"]);
+    expect(coloursOf("donut-chart-swatch")).toEqual(["red", "var(--brand)", "blue", "red"]);
+    rerender(<Sources colors={[]} />);
+    expect(coloursOf("donut-chart-segment")[0]).toBe("var(--chart-1, oklch(0.5 0.22 265))");
+  });
+
+  it("merges the smallest segments into Other past maxSegments", () => {
+    const { rerender } = render(<Sources data={eight} />);
+    expect(legend()).toEqual([
+      ["A", "30", "30%"],
+      ["C", "25", "25%"],
+      ["D", "10", "10%"],
+      ["E", "8", "8%"],
+      ["F", "15", "15%"],
+      ["Other", "12", "12%"],
+    ]);
+    expect(coloursOf("donut-chart-segment")).toHaveLength(6);
+    expect(coloursOf("donut-chart-segment").at(-1)).toBe("var(--muted-foreground)");
+    expect(coloursOf("donut-chart-swatch").at(-1)).toBe("var(--muted-foreground)");
+    expect(centre()).toHaveTextContent("100");
+
+    rerender(<Sources data={eight} otherLabel="Everything else" />);
+    expect(legend().at(-1)?.[0]).toBe("Everything else");
+
+    rerender(<Sources data={eight} maxSegments={8} />);
+    expect(legend().map((row) => row[0])).toEqual(["A", "B", "C", "D", "E", "F", "G", "H"]);
+    expect(coloursOf("donut-chart-segment")).not.toContain("var(--muted-foreground)");
+  });
+
+  it("keeps the earlier of two equal rows, and puts Other after the rows that aren't drawn", () => {
+    const { rerender } = render(<Sources data={rowsOf([5, 5, 5, 0])} maxSegments={2} />);
+    expect(legend().map((row) => row[0])).toEqual(["A", "B", "D", "Other"]);
+    // With nothing kept, everything is Other: one full ring.
+    for (const maxSegments of [0, -1]) {
+      rerender(<Sources data={rowsOf([5, 5, 5])} maxSegments={maxSegments} />);
+      expect(legend()).toEqual([["Other", "15", "100%"]]);
+    }
+  });
+
+  it("lists a zero, negative or missing value without drawing it", () => {
+    const data = rowsOf([0, 10, -5, null, 30]);
+    const { rerender } = render(<Sources data={data} />);
+    expect(legend()).toEqual([
+      ["A", "0", ""],
+      ["B", "10", "25%"],
+      ["C", "-5", ""],
+      ["D", "No data", ""],
+      ["E", "30", "75%"],
+    ]);
+    // Two segments, in the first two colours; a row with no segment has no colour to match.
+    const [first, second] = [
+      "var(--chart-1, oklch(0.5 0.22 265))",
+      "var(--chart-2, oklch(0.59 0.17 38))",
+    ];
+    expect(coloursOf("donut-chart-segment")).toEqual([first, second]);
+    expect(coloursOf("donut-chart-swatch")).toEqual(["", first, "", "", second]);
+    // In forced colours a swatch is only its border, so one with no segment to match isn't drawn at all.
+    expect(all("donut-chart-swatch").map((mark) => mark.classList.contains("invisible"))).toEqual([
+      true,
+      false,
+      true,
+      true,
+      false,
+    ]);
+    // The total is what the ring draws.
+    expect(centre()).toHaveTextContent("40");
+    rerender(<Sources data={data} noValueLabel="Not counted" />);
+    expect(legend()[3]).toEqual(["D", "Not counted", ""]);
+  });
+
+  it("lists values that are all zero, with an empty ring and a total of 0", () => {
+    render(<Sources data={rowsOf([0, 0])} />);
+    expect(legend()).toEqual([
+      ["A", "0", ""],
+      ["B", "0", ""],
+    ]);
+    expect(all("donut-chart-segment")).toHaveLength(0);
+    expect(centre()).toHaveTextContent("0Total");
+  });
+
+  it("shows the total in the centre", () => {
+    const { rerender } = render(<Sources />);
+    expect(centre()).toHaveTextContent("9,000");
+    expect(centre()).toHaveTextContent("Total");
+    rerender(<Sources totalLabel="All visits" />);
+    expect(centre()).toHaveTextContent("All visits");
+    expect(screen.getByRole("rowheader", { name: "All visits" })).toBeInTheDocument();
+  });
+
+  it("shows a hovered row's label and share in the centre, and dims the others", () => {
+    render(<Sources />);
+    expect(dimmed()).toEqual([false, false, false, false]);
+    fireEvent.pointerEnter(legendRow("Social"));
+    expect(centre()).toHaveTextContent("Social");
+    expect(centre()).toHaveTextContent("16%");
+    expect(centre()).not.toHaveTextContent("9,000");
+    expect(dimmed()).toEqual([true, true, false, true]);
+    fireEvent.pointerLeave(legendRow("Social"));
+    expect(centre()).toHaveTextContent("9,000");
+    expect(centre()).toHaveTextContent("Total");
+    expect(dimmed()).toEqual([false, false, false, false]);
+  });
+
+  it("does the same for a hovered segment, Other included", () => {
+    render(<Sources data={eight} />);
+    const other = all("donut-chart-segment").at(-1) as HTMLElement;
+    fireEvent.pointerEnter(other);
+    expect(centre()).toHaveTextContent("Other");
+    expect(centre()).toHaveTextContent("12%");
+    expect(dimmed()).toEqual([true, true, true, true, true, false]);
+    fireEvent.pointerLeave(other);
+    expect(centre()).toHaveTextContent("Total");
+  });
+
+  it("keeps the total in the centre over a row that isn't drawn", () => {
+    render(<Sources data={rowsOf([10, 0, 30])} />);
+    fireEvent.pointerEnter(legendRow("B"));
+    expect(centre()).toHaveTextContent("40");
+    expect(centre()).toHaveTextContent("Total");
+    expect(dimmed()).toEqual([false, false]);
+  });
+
+  it("goes back to the total when the hovered row leaves the data, and stays there when it returns", () => {
+    const { rerender } = render(<Sources />);
+    fireEvent.pointerEnter(legendRow("Email"));
+    expect(centre()).toHaveTextContent("Email");
+    // A removed row fires no pointerleave.
+    rerender(<Sources data={sources.slice(0, 2)} />);
+    expect(centre()).toHaveTextContent("6,800");
+    expect(centre()).toHaveTextContent("Total");
+    expect(dimmed()).toEqual([false, false]);
+    rerender(<Sources />);
+    expect(centre()).toHaveTextContent("9,000");
+    expect(dimmed()).toEqual([false, false, false, false]);
+  });
+
+  it("draws a full ring for one row, and emptyLabel for none", () => {
+    const { rerender } = render(<Sources data={rowsOf([7])} />);
+    const segments = all("donut-chart-segment");
+    expect(segments).toHaveLength(1);
+    expect(
+      Number.parseFloat(segments[0]?.style.getPropertyValue("stroke-dasharray") ?? ""),
+    ).toBeCloseTo(2 * Math.PI * 41, 2);
+    expect(legend()).toEqual([["A", "7", "100%"]]);
+
+    // No rows, and rows with no value at all, are both no data.
+    for (const data of [[], rowsOf([null, null])]) {
+      rerender(<Sources data={data} />);
+      expect(screen.getByRole("figure", { name: "Traffic sources" })).toHaveTextContent(
+        /^No data$/,
+      );
+      expect(screen.queryByRole("table")).toBeNull();
+      expect(all("donut-chart-ring")).toHaveLength(0);
+    }
+    rerender(<Sources data={[]} emptyLabel="Nothing yet" />);
+    expect(screen.getByText("Nothing yet")).toBeInTheDocument();
+  });
+
+  it("renames the headers of its legend", () => {
+    render(<Sources indexLabel="Source" shareLabel="Part" />);
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual([
+      "Source",
+      "Visits",
+      "Part",
+    ]);
+  });
+
+  it("formats values and shares in the given format and locale", () => {
+    render(
+      <Sources
+        locale="de-DE"
+        format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
+      />,
+    );
+    expect(legendRow("Search")).toHaveTextContent("4.200 €");
+    expect(legendRow("Search")).toHaveTextContent("47 %");
+    expect(centre()).toHaveTextContent("9.000 €");
+  });
+
+  it("only takes a number field as its series key", () => {
+    render(
+      <DonutChart
+        data={[{ source: "Search", visits: 3 }]}
+        index="source"
+        // @ts-expect-error "source" holds strings
+        series={{ key: "source", label: "Source" }}
+        label="x"
+      />,
+    );
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLElement>();
+    render(
+      <DonutChart
+        ref={ref}
+        className="min-w-40"
+        data={sources}
+        index="source"
+        series={{ key: "visits", label: "Visits" }}
+        label="Traffic sources"
+      />,
+    );
+    const figure = screen.getByRole("figure", { name: "Traffic sources" });
+    expect(figure).toHaveClass("relative", "@container", "min-w-40");
+    expect(figure).not.toHaveClass("min-w-0");
+    expect(ref.current).toBe(figure);
+  });
+
+  it("puts data-slot on every part", () => {
+    const { container, rerender } = render(<Sources description="Mostly search." />);
+    const row = ["donut-chart-row", "donut-chart-swatch"];
+    expect(slotsOf(container)).toEqual([
+      "donut-chart",
+      "donut-chart-body",
+      "donut-chart-ring",
+      "donut-chart-svg",
+      "donut-chart-segment",
+      "donut-chart-segment",
+      "donut-chart-segment",
+      "donut-chart-segment",
+      "donut-chart-center",
+      "donut-chart-legend",
+      ...row,
+      ...row,
+      ...row,
+      ...row,
+      "donut-chart-description",
+    ]);
+    rerender(<Sources description="Mostly search." data={[]} />);
+    expect(slotsOf(container)).toEqual(["donut-chart", "donut-chart-body"]);
+  });
+
+  it("server-renders without touching window", () => {
+    const html = renderToString(<Sources locale={undefined} />);
+    expect(html).toContain("<figure");
+    expect(html).toContain("<table");
+    for (const text of ["Search", "4,200", "47%", "9,000"]) expect(html).toContain(text);
+    expect(html.match(/data-slot="donut-chart-segment"/g)).toHaveLength(4);
+    expect(() => renderToString(<Sources data={[]} />)).not.toThrow();
+  });
+
+  it("hydrates without a mismatch in another locale", async () => {
+    const chart = <Sources locale={undefined} />;
+    const html = renderToString(chart);
+    expect(html).toContain("9,000");
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+
+    const Original = Intl.NumberFormat;
+    // A call with no locale formats in German, as a visitor's browser might.
+    class German extends Original {
+      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+        super(locales ?? "de-DE", options);
+      }
+    }
+    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+      hydrateRoot(container, chart, { onRecoverableError });
+    });
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(container).toHaveTextContent("9.000");
+    expect(container).toHaveTextContent("47 %");
+    container.remove();
+  });
+
+  it("has no axe violations", async () => {
+    const { rerender } = render(<Sources description="Search brings almost half." />);
+    await expectNoA11yViolations(document.body);
+    fireEvent.pointerEnter(legendRow("Social"));
+    await expectNoA11yViolations(document.body);
+    rerender(<Sources data={rowsOf([0, 10, null])} />);
+    await expectNoA11yViolations(document.body);
+    rerender(<Sources data={rowsOf([7])} />);
+    await expectNoA11yViolations(document.body);
+    rerender(<Sources data={[]} />);
+    await expectNoA11yViolations(document.body);
+  });
+});

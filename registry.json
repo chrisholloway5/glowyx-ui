@@ -523,6 +523,18 @@
       ]
     },
     {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut Chart",
+      "description": "Parts of a whole as a ring, with a legend that lists each value and its share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-parts",
       "type": "registry:component",
       "title": "Chart parts",
