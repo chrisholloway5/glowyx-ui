@@ -244,4 +244,17 @@ test.describe("Select on a phone held sideways", () => {
       expect((await look(page, name)).fontSize, name).toBe("16px");
     }
   });
+
+  test("a list wider than its trigger starts where the trigger starts", async ({ page }) => {
+    await open(page);
+    const narrow = trigger(page, "Narrow");
+    await narrow.tap();
+    const list = page.locator("[data-slot=select-content]");
+    await expect(list).toBeVisible();
+    // Its scale-in would move the edge.
+    await list.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    const [box, listBox] = [await narrow.boundingBox(), await list.boundingBox()];
+    expect(listBox?.width).toBeGreaterThan(box?.width ?? 0);
+    expect(Math.abs((listBox?.x ?? 0) - (box?.x ?? 0))).toBeLessThanOrEqual(1);
+  });
 });

@@ -93,6 +93,7 @@ function App() {
           <SelectValue />
         </SelectTrigger>
       </Select>
+      <Fruit label="Narrow" trigger={{ style: { width: 48, marginInlineStart: 120 } }} />
     </main>
   );
 }

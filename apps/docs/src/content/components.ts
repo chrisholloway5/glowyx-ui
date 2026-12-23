@@ -810,6 +810,7 @@ const selectContentProps = {
       "Which side of the trigger the list opens on. Used when alignItemWithTrigger is false, or when the list can't line up with the trigger. A list opened by touch always uses it.",
   },
   sideOffset: sideOffsetRow("the list", "the trigger"),
+  align: alignRow("the list", "the trigger", '"start"'),
   collisionPadding: collisionPaddingRow("the list"),
   container: containerRow("the list"),
 } satisfies Partial<PropDocs<SelectContentProps>>;

@@ -173,12 +173,7 @@ export interface SelectContentProps
   extends BaseSelect.Popup.Props,
     Pick<
       BaseSelect.Positioner.Props,
-      | "sideOffset"
-      | "align"
-      | "alignOffset"
-      | "alignItemWithTrigger"
-      | "collisionPadding"
-      | "anchor"
+      "sideOffset" | "alignOffset" | "alignItemWithTrigger" | "collisionPadding" | "anchor"
     >,
     Pick<BaseSelect.Portal.Props, "container"> {
   /**
@@ -187,6 +182,8 @@ export interface SelectContentProps
    * `"bottom"`.
    */
   side?: BaseSelect.Positioner.Props["side"] | undefined;
+  /** How the list lines up with the trigger along that side. Default `"start"`. */
+  align?: BaseSelect.Positioner.Props["align"] | undefined;
 }
 
 /** The list that opens. Opened with a mouse, it lines the chosen option up with the trigger. */
@@ -196,7 +193,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
     children,
     side,
     sideOffset = 4,
-    align,
+    align = "start",
     alignOffset,
     alignItemWithTrigger,
     collisionPadding,
