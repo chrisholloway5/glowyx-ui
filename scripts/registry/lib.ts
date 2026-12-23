@@ -149,7 +149,7 @@ export function rewriteImports(source: string, srcRelPath: string): string {
 
 /** The names in an import's or export's braces, each as written, such as `type CardProps`. */
 function namesIn(braces: string): string[] {
-  return withoutComments(braces)
+  return braces
     .split(",")
     .map((name) => name.trim().replace(/\s+/g, " "))
     .filter(Boolean);
@@ -179,7 +179,8 @@ export function parseBarrel(
     }
   }
   const barrel = new Map<string, BarrelEntry>();
-  for (const [, braces = "", , specifier = ""] of indexSource.matchAll(BARREL_EXPORT)) {
+  const code = withoutComments(indexSource);
+  for (const [, braces = "", , specifier = ""] of code.matchAll(BARREL_EXPORT)) {
     const path = resolveRelative(specifier, "index.ts");
     const entry = shipped.get(path);
     if (!entry)
@@ -206,11 +207,12 @@ function linesAt(source: string, start: number, end: number): string {
 }
 
 /** The one form that can be split: one or more names in braces, type-only or not. */
-const BARREL_IMPORT = /^import\s+(type\s+)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/gm;
+const BARREL_IMPORT = /^import\s+(type\s+)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/;
 
 /**
  * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so
- * a copied block uses the copied components. `registryNames` are the items those files are in.
+ * a copied block uses the copied components. Any other string that names the library is refused.
+ * `registryNames` are the items those files are in.
  */
 export function splitBarrelImports(
   source: string,
@@ -218,7 +220,19 @@ export function splitBarrelImports(
   barrel: ReadonlyMap<string, BarrelEntry>,
 ): { content: string; registryNames: string[] } {
   const registryNames = new Set<string>();
-  const content = source.replace(BARREL_IMPORT, (_, type: string | undefined, braces: string) => {
+  const code = withoutComments(source);
+  const starts = moduleNames(source);
+  let content = "";
+  let copied = 0;
+  for (const { 0: string, index } of code.matchAll(STRING_OR_COMMENT)) {
+    if (!LIBRARY.test(string)) continue;
+    const start = starts.get(index) ?? index;
+    const found = BARREL_IMPORT.exec(code.slice(start));
+    if (!found) {
+      const lines = linesAt(source, start, index + string.length);
+      throw new Error(`${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`);
+    }
+    const [statement, type, braces = ""] = found;
     const namesByPath = new Map<string, string[]>();
     for (const name of namesIn(braces)) {
       const exported = name.replace(/^type /, "").replace(/ as .+$/, "");
@@ -230,25 +244,13 @@ export function splitBarrelImports(
       registryNames.add(entry.item);
       namesByPath.set(entry.path, [...(namesByPath.get(entry.path) ?? []), name]);
     }
-    return [...namesByPath]
-      .map(([path, names]) =>
-        importStatement(type ? "import type" : "import", names, aliasFor(path)),
-      )
-      .join("\n");
-  });
-
-  const unsplit = LIBRARY.exec(withoutComments(content));
-  if (unsplit) {
-    const { 0: name, index } = unsplit;
-    const statement = linesAt(
-      content,
-      moduleNames(content).get(index) ?? index,
-      index + name.length,
+    const imports = [...namesByPath].map(([path, names]) =>
+      importStatement(type ? "import type" : "import", names, aliasFor(path)),
     );
-    throw new Error(
-      `${repoPath} imports glowyx-ui in a form the registry can't split: ${statement}`,
-    );
+    content += source.slice(copied, start) + imports.join("\n");
+    copied = start + statement.length;
   }
+  content += source.slice(copied);
   return { content, registryNames: [...registryNames].sort() };
 }
 

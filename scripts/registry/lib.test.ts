@@ -214,9 +214,11 @@ describe("registry lib", () => {
     expect(
       parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button]),
     ).toEqual(new Map([["buttonVariants", { path: "lib/button-variants.ts", item: "button" }]]));
-    expect(() => parseBarrel('export { Kbd } from "./components/ui/kbd.js";', barrelItems)).toThrow(
+    const kbd = 'export { Kbd } from "./components/ui/kbd.js";';
+    expect(() => parseBarrel(kbd, barrelItems)).toThrow(
       new Error("components/ui/kbd is exported from glowyx-ui, but no registry item ships it"),
     );
+    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems)).toEqual(barrel);
   });
 
   it("splits a glowyx-ui import into one import per source file", () => {
@@ -255,6 +257,16 @@ export const title = cn("text-lg");
 `,
       registryNames: ["card", "line-chart"],
     });
+  });
+
+  it("splits an import whatever comments and spaces it has", () => {
+    const cardImport = 'import { Card } from "@/registry/glowyx/ui/card";';
+    expect(split('import { Card } /* a frame */ from "glowyx-ui";').content).toBe(cardImport);
+    expect(split('import { Card /* } */ } from "glowyx-ui";').content).toBe(cardImport);
+    expect(split('  import { Card } from "glowyx-ui";').content).toBe(`  ${cardImport}`);
+    expect(
+      split('import { cn } from "cn"; import { Card } from "glowyx-ui"; // a frame').content,
+    ).toBe(`import { cn } from "cn"; ${cardImport} // a frame`);
   });
 
   it("prints a long import one name per line, as the formatter does", () => {
@@ -298,6 +310,7 @@ export const title = cn("text-lg");
       'import { Card } from "glowyx-ui/card";',
       'import G /* all of it */ from "glowyx-ui"; // The library',
       'import * as G from "glowyx-ui"',
+      'const usage = `\nimport { Card } from "glowyx-ui";\n`;',
     ]) {
       expect(() =>
         split(
@@ -484,7 +497,8 @@ export const title = cn("text-lg");
   it("reads no imports from a block's comments, and leaves them as they are", () => {
     const comments =
       '/** Built from "glowyx-ui", with rows from "./rows" and padding from "left-pad". */\n' +
-      '// import { Card, LineChart } from "glowyx-ui";\n';
+      '// import { Card, LineChart } from "glowyx-ui";\n' +
+      '/*\nimport { Card } from "glowyx-ui";\nimport pad from "left-pad";\n*/\n';
     const built = buildBlock(
       { "sales.tsx": `${comments}import { cn } from "cn";\n` },
       { cn: "^0.5.2" },
