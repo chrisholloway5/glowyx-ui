@@ -6,6 +6,24 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { startsWithUseClient } from "../registry/lib.ts";
+import { serverSafeProblems } from "./server-safe.ts";
+
+/**
+ * The components and hooks with no state, no effects and no handlers: they have no "use client", so
+ * a server component renders them and the page ships none of their code.
+ */
+const serverSafe = [
+  "dist/components/ui/alert.js",
+  "dist/components/ui/badge.js",
+  "dist/components/ui/breadcrumbs.js",
+  "dist/components/ui/card.js",
+  "dist/components/ui/kbd.js",
+  "dist/components/ui/label.js",
+  "dist/components/ui/pagination.js",
+  "dist/components/ui/skeleton.js",
+  "dist/components/ui/spinner.js",
+  "dist/hooks/use-part.js",
+];
 
 const dist = join(import.meta.dirname, "..", "..", "packages", "ui", "dist");
 const problems: string[] = [];
@@ -29,13 +47,10 @@ for (const required of ["index.js", "index.d.ts", "styles.css", "theme.css", "to
 const files = walk(dist);
 const scripts = files.filter((file) => file.endsWith(".js"));
 
-for (const file of scripts) {
-  const source = readFileSync(file, "utf8");
-  const path = rel(file);
+const sources = new Map(scripts.map((file) => [rel(file), readFileSync(file, "utf8")]));
+problems.push(...serverSafeProblems(sources, serverSafe));
 
-  if (/^dist\/(components\/.+|hooks\/[^/]+)\.js$/.test(path) && !startsWithUseClient(source)) {
-    problems.push(`${path} does not start with "use client";`);
-  }
+for (const [path, source] of sources) {
   // lib/ holds plain functions a server component may call, such as buttonVariants.
   if (path.startsWith("dist/lib/") && startsWithUseClient(source)) {
     problems.push(`${path} starts with "use client", so server components could not call it`);

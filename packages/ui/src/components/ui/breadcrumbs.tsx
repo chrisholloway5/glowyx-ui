@@ -1,5 +1,3 @@
-"use client";
-
 import { ChevronRightIcon, EllipsisIcon } from "lucide-react";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";

@@ -170,14 +170,17 @@ try {
   expectFile(app, "src/lib/hold-hidden-inputs.ts", (text) =>
     startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
-  expectFile(app, "src/hooks/use-in-view.ts");
+  // This holds only because shadcn 4.24.1 keeps "use client"; under `rsc: false`. If it fails,
+  // the CLI dropped the directive, and copied hooks would break in server components.
+  expectFile(app, "src/hooks/use-in-view.ts", (text) =>
+    startsWithUseClient(text) ? undefined : 'must start with "use client"',
+  );
   expectFile(app, "src/ui/card.tsx", (text) =>
     text.includes('from "@/hooks/use-part"') ? undefined : 'does not import "@/hooks/use-part"',
   );
-  // This holds only because shadcn 4.24.1 keeps "use client"; under `rsc: false`. If it fails,
-  // the CLI dropped the directive, and copied hooks would break in server components.
+  // Card and the other parts that only draw markup are server components, and use-part with them.
   expectFile(app, "src/hooks/use-part.ts", (text) =>
-    startsWithUseClient(text) ? undefined : 'must start with "use client"',
+    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
   );
   expectFile(app, "src/ui/alert.tsx", (text) =>
     text.includes('from "@/lib/status-styles"')

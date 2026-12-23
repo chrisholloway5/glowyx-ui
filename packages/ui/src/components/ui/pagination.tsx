@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from "lucide-react";
 import { forwardRef } from "react";

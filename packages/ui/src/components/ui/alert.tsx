@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "cn";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
