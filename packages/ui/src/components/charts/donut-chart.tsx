@@ -34,7 +34,7 @@ export interface DonutChartOwnProps<T extends object> {
   label: string;
   /** What the chart shows, read after its name. */
   description?: string;
-  /** A colour per segment, in order. Default: the five chart colours. */
+  /** A colour for each row of `data`, in order. A shorter list goes to the segments as drawn and starts again past its end, as the default five chart colours do. */
   colors?: readonly string[];
   /** How many segments to draw before the smallest of the rest merge into Other. Default 5. */
   maxSegments?: number;
@@ -143,10 +143,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   const values = drawn.map((row) => row.value);
   const percents = shares(values);
   const palette = colors?.length ? colors : chartColors;
+  // With a colour for every row, a row keeps its own whichever others are drawn. A shorter list goes to the segments as drawn.
+  const byRow = palette.length >= data.length;
   const segments = ringDashes(values, CIRCUMFERENCE, 1).map((dash, i) => {
     const { id, label } = drawn[i] as DonutRow;
     const color =
-      id === OTHER ? "var(--muted-foreground)" : (palette[i % palette.length] as string);
+      id === OTHER
+        ? "var(--muted-foreground)"
+        : (palette[(byRow ? id : i) % palette.length] as string);
     return { ...dash, id, label, color, share: formatShare.format((percents[i] as number) / 100) };
   });
   const segmentOf = new Map(segments.map((segment) => [segment.id, segment]));

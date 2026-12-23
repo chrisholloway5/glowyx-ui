@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { chartColors } from "../../lib/chart-utils.js";
 import { DonutChart, type DonutChartProps } from "./donut-chart.js";
 
 interface Source {
@@ -176,6 +177,49 @@ describe("DonutChart", () => {
     expect(coloursOf("donut-chart-segment")[0]).toBe("var(--chart-1, oklch(0.5 0.22 265))");
   });
 
+  it("keeps each row's colour when another row isn't drawn", () => {
+    // A colour for each status: the failed tests stay red on a day when none passed.
+    const colors = ["green", "red", "grey"];
+    const { rerender } = render(<Sources colors={colors} data={rowsOf([12, 3, 1])} />);
+    expect(coloursOf("donut-chart-segment")).toEqual(["green", "red", "grey"]);
+    for (const passed of [0, -12, null]) {
+      rerender(<Sources colors={colors} data={rowsOf([passed, 3, 1])} />);
+      expect(coloursOf("donut-chart-segment")).toEqual(["red", "grey"]);
+      expect(coloursOf("donut-chart-swatch")).toEqual(["", "red", "grey"]);
+    }
+    // The default colours do the same while there is one for every row.
+    rerender(<Sources data={rowsOf([4200, 0, 1500, 700])} />);
+    expect(coloursOf("donut-chart-segment")).toEqual([
+      chartColors[0],
+      chartColors[2],
+      chartColors[3],
+    ]);
+    // So do rows left on the ring when the others merge.
+    const each = ["a", "b", "c", "d", "e", "f", "g", "h"];
+    rerender(<Sources data={eight} colors={each} />);
+    expect(coloursOf("donut-chart-segment")).toEqual([
+      "a",
+      "c",
+      "d",
+      "e",
+      "f",
+      "var(--muted-foreground)",
+    ]);
+  });
+
+  it("gives a list of colours shorter than the data to the segments as drawn", () => {
+    // Five colours for the five of eight rows that are drawn: none is used twice.
+    render(<Sources data={eight} colors={["a", "b", "c", "d", "e"]} />);
+    expect(coloursOf("donut-chart-segment")).toEqual([
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "var(--muted-foreground)",
+    ]);
+  });
+
   it("merges the smallest segments into Other past maxSegments", () => {
     const { rerender } = render(<Sources data={eight} />);
     expect(legend()).toEqual([
@@ -219,13 +263,10 @@ describe("DonutChart", () => {
       ["D", "No data", ""],
       ["E", "30", "75%"],
     ]);
-    // Two segments, in the first two colours; a row with no segment has no colour to match.
-    const [first, second] = [
-      "var(--chart-1, oklch(0.5 0.22 265))",
-      "var(--chart-2, oklch(0.59 0.17 38))",
-    ];
-    expect(coloursOf("donut-chart-segment")).toEqual([first, second]);
-    expect(coloursOf("donut-chart-swatch")).toEqual(["", first, "", "", second]);
+    // Two segments, in their rows' colours; a row with no segment has no colour to match.
+    const [, second, , , fifth] = chartColors;
+    expect(coloursOf("donut-chart-segment")).toEqual([second, fifth]);
+    expect(coloursOf("donut-chart-swatch")).toEqual(["", second, "", "", fifth]);
     // In forced colours a swatch is only its border, so one with no segment to match isn't drawn at all.
     expect(all("donut-chart-swatch").map((mark) => mark.classList.contains("invisible"))).toEqual([
       true,

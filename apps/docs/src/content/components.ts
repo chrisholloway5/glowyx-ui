@@ -1568,7 +1568,8 @@ const donutChartProps = {
   colors: {
     type: "readonly string[]",
     default: "chart-1 to chart-5",
-    description: "A colour per segment, in order.",
+    description:
+      "A colour for each row of data, in order: a row keeps its own when another isn't drawn. A shorter list goes to the segments as drawn and starts again past its end, as the default does past five segments.",
   },
   maxSegments: {
     type: "number",
