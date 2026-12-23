@@ -33,8 +33,10 @@ const styles = [
 export interface AuroraOwnProps {
   /** One colour per layer. Default: the theme's three glow colours. */
   colors?: [string, string, string] | undefined;
-  /** Drift speed multiplier: `2` is twice as fast. Default `1` (a 20-second cycle). */
+  /** Drift speed multiplier: `2` is twice as fast, `0` or less holds still. Default `1` (a 20-second cycle). */
   speed?: number | undefined;
+  /** Holds the light where it is. It goes on from there. Default `false`. */
+  paused?: boolean | undefined;
   /** Softness of the light, in pixels. Default `80`. */
   blur?: number | undefined;
 }
@@ -52,18 +54,29 @@ function seconds(value: number): string {
  * `relative isolate` container: it fills the container and sits behind its content.
  */
 export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
-  { colors = defaultColors, speed = 1, blur = 80, render, className, style, ...props },
+  {
+    colors = defaultColors,
+    speed = 1,
+    paused = false,
+    blur = 80,
+    render,
+    className,
+    style,
+    ...props
+  },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   const pageVisible = usePageVisible();
-  const rate = speed > 0 ? speed : 1;
+  const moves = speed > 0;
+  // A still light needs a real duration too: its animation is paused, not gone.
+  const rate = moves ? speed : 1;
 
   const own: Record<string, unknown> = {
     "aria-hidden": "true",
     "data-glowyx-aurora": "",
-    "data-paused": inView && pageVisible ? undefined : "",
+    "data-paused": moves && !paused && inView && pageVisible ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
     className: cn("glowyx pointer-events-none absolute inset-0 -z-10 overflow-hidden", className),
     style: { "--glowyx-aurora-blur": `${blur}px`, ...style } as CSSProperties,

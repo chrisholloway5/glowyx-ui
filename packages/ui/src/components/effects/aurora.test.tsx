@@ -95,6 +95,28 @@ describe("Aurora", () => {
     expect(first?.style.getPropertyValue("--glowyx-aurora-duration")).toBe("10s");
   });
 
+  it.each([0, -1, Number.NaN])("holds still at speed %s", (speed) => {
+    render(<Aurora data-testid="a" speed={speed} />);
+    const a = screen.getByTestId("a");
+    act(() => triggerIntersection(a, true));
+    expect(a).toHaveAttribute("data-paused");
+    // Still a real time, so the light rests on a frame of its drift.
+    expect(layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration")).toBe("20s");
+  });
+
+  it("stays paused while paused is set, and goes on at its own speed when it isn't", () => {
+    const { rerender } = render(<Aurora data-testid="a" speed={2} paused />);
+    const a = screen.getByTestId("a");
+    const duration = () => layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration");
+    act(() => triggerIntersection(a, true));
+    expect(a).toHaveAttribute("data-paused");
+    // The same duration in both states: another one would move the light to another place.
+    expect(duration()).toBe("10s");
+    rerender(<Aurora data-testid="a" speed={2} />);
+    expect(a).not.toHaveAttribute("data-paused");
+    expect(duration()).toBe("10s");
+  });
+
   it("sets the blur radius", () => {
     render(<Aurora data-testid="a" blur={40} />);
     expect(screen.getByTestId("a").style.getPropertyValue("--glowyx-aurora-blur")).toBe("40px");
