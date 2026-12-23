@@ -1,0 +1,52 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { blocks } from "../blocks/index";
+import { blockDocs } from "./blocks";
+import { componentDocs } from "./components";
+
+const docsRoot = join(import.meta.dirname, "..", "..");
+const registry = JSON.parse(readFileSync(join(docsRoot, "..", "..", "registry.json"), "utf8")) as {
+  items: { name: string; type: string; description: string; files: { path: string }[] }[];
+};
+const registryBlocks = registry.items.filter((item) => item.type === "registry:block");
+
+describe("blockDocs", () => {
+  it("gives every registry block a page, and every page a real block item", () => {
+    expect(registryBlocks.length).toBeGreaterThan(0);
+    expect(blockDocs.map((doc) => doc.registryName).sort()).toEqual(
+      registryBlocks.map((item) => item.name).sort(),
+    );
+  });
+
+  it("points every block page at a real block and its files", () => {
+    for (const doc of blockDocs) {
+      expect(blocks[doc.slug], doc.slug).toBeTypeOf("function");
+      expect(doc.files.length, doc.slug).toBeGreaterThan(0);
+      for (const file of doc.files)
+        expect(existsSync(join(docsRoot, "src", "blocks", doc.slug, file)), file).toBe(true);
+    }
+    expect(Object.keys(blocks).sort()).toEqual(blockDocs.map((doc) => doc.slug).sort());
+  });
+
+  it("shows the files and the description the registry gives", () => {
+    for (const doc of blockDocs) {
+      const item = registryBlocks.find(({ name }) => name === doc.registryName);
+      expect(item?.description).toBe(doc.description);
+      expect(item?.files.map(({ path }) => path)).toEqual(
+        doc.files.map((file) => `apps/docs/src/blocks/${doc.slug}/${file}`),
+      );
+    }
+  });
+
+  it("links every component it is built with", () => {
+    const slugs = componentDocs.map((doc) => doc.slug);
+    for (const doc of blockDocs) {
+      expect(doc.builtWith.length, doc.slug).toBeGreaterThan(0);
+      for (const { region, components } of doc.builtWith) {
+        expect(components.length, region).toBeGreaterThan(0);
+        for (const component of components) expect(slugs, region).toContain(component);
+      }
+    }
+  });
+});

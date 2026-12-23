@@ -61,3 +61,23 @@ export interface ComponentDoc {
   /** Sections shown after Usage, in order. */
   notes?: { id: string; title: string; text: string }[];
 }
+
+/** A block: a whole page to copy, made of the components. */
+export interface BlockDoc {
+  slug: string;
+  title: string;
+  description: string;
+  /** The sidebar group its page is in, after that group's components. */
+  category: Category;
+  /** A registry:block in registry.json. */
+  registryName: string;
+  /** Its files in src/blocks/<slug>/, the component first. */
+  files: string[];
+  /** Each region of the block, with the slugs of the components it uses. */
+  builtWith: { region: string; components: string[] }[];
+  /** What to change, and where. */
+  makeItYours: { text: string; code?: string }[];
+  keyboard: { keys: string; action: string }[];
+  accessibility: string;
+  motion: string;
+}
