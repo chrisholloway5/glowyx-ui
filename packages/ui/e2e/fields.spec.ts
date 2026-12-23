@@ -54,6 +54,44 @@ test.describe("sizes", () => {
   });
 });
 
+test.describe("a file input on a narrow screen", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test("has a button to press, inside the field, clear of a long file name", async ({ page }) => {
+    await open(page);
+    const secondary = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("div"));
+      probe.style.background = "var(--secondary)";
+      return getComputedStyle(probe).backgroundColor;
+    });
+    for (const [size, high] of [
+      ["sm", 22],
+      ["md", 30],
+      ["lg", 34],
+    ] as const) {
+      const input = page.getByTestId(`file-${size}`);
+      await input.setInputFiles({
+        name: `${"a-long-name-with-no-space-in-it-".repeat(4)}.pdf`,
+        mimeType: "application/pdf",
+        buffer: Buffer.from("x"),
+      });
+      const button = await input.evaluate((el) => {
+        const { backgroundColor, height, marginInlineEnd, paddingInlineStart, fontFamily } =
+          getComputedStyle(el, "::file-selector-button");
+        return { backgroundColor, height, marginInlineEnd, paddingInlineStart, fontFamily };
+      });
+      expect.soft(button, size).toEqual({
+        backgroundColor: secondary,
+        height: `${high}px`,
+        marginInlineEnd: "12px",
+        paddingInlineStart: "12px",
+        fontFamily: "Georgia, serif",
+      });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+});
+
 test.describe("on a phone turned sideways", () => {
   // Wide enough for the `sm:` text size.
   test.use({ viewport: { width: 750, height: 340 }, hasTouch: true, isMobile: true });

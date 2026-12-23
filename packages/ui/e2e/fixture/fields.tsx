@@ -19,6 +19,7 @@ function App() {
             defaultValue={2}
             size={size}
           />
+          <Input data-testid={`file-${size}`} aria-label="Photo" type="file" size={size} />
         </div>
       ))}
       <Input data-testid="input" aria-label="Name" />

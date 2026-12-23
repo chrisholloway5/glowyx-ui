@@ -8,7 +8,11 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const inputClasses = [
   "flex py-1",
-  "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm",
+  // A file input's button: a pill as high as the padding leaves room for, in the field's own font.
+  "file:me-3 file:h-full file:rounded-[calc(var(--radius)*4)] file:border-0 file:bg-secondary file:px-3",
+  "file:font-[family-name:inherit] file:font-medium file:text-[length:inherit] file:text-secondary-foreground",
+  // Forced colours paint over the fill, so an edge shows where the button is.
+  "forced-colors:file:border",
 ];
 
 export interface InputOwnProps {
