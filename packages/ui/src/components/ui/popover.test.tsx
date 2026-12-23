@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
@@ -206,6 +206,26 @@ describe("Popover", () => {
       children: ({ payload }) => payload.name,
     };
     expect(props.children).toBeTypeOf("function");
+  });
+
+  it("takes a list in its description when that renders a div", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <Popover defaultOpen>
+        <PopoverContent>
+          <PopoverTitle>Delete project</PopoverTitle>
+          <PopoverDescription render={<div />}>
+            <ul>
+              <li>12 files</li>
+            </ul>
+          </PopoverDescription>
+        </PopoverContent>
+      </Popover>,
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Delete project" });
+    expect(dialog).toHaveAccessibleDescription("12 files");
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it("renders nothing on the server while closed", () => {

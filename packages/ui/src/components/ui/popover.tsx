@@ -38,6 +38,7 @@ export interface PopoverContentProps
     >,
     Pick<BasePopover.Portal.Props, "container"> {}
 
+/** The panel. It scrolls when it is taller than the space beside its trigger. */
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
     {
@@ -79,6 +80,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
 
 export type PopoverTitleProps = BasePopover.Title.Props;
 
+/** Names the popover for screen readers. */
 export const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>(function PopoverTitle(
   { className, ...props },
   ref,
@@ -95,6 +97,10 @@ export const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>(fu
 
 export type PopoverDescriptionProps = BasePopover.Description.Props;
 
+/**
+ * Describes the popover to screen readers. It is a paragraph, so it can't hold a list or another
+ * paragraph: for those, pass `render={<div />}`.
+ */
 export const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionProps>(
   function PopoverDescription({ className, ...props }, ref) {
     return (

@@ -39,6 +39,7 @@ export interface PreviewCardContentProps
     >,
     Pick<BasePreviewCard.Portal.Props, "container"> {}
 
+/** The card, for sighted mouse and keyboard users: put nothing in it that the linked page doesn't have. */
 export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentProps>(
   function PreviewCardContent(
     {
