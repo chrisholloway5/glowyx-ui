@@ -114,6 +114,26 @@ function ring(locator: Locator) {
   });
 }
 
+/** A Select scroll arrow's box, and the inside of its popup's border (the popup's padding box). */
+function arrowAndPopup(arrow: Locator) {
+  return arrow.evaluate((el) => {
+    const popup = el.closest("[data-slot=select-content]");
+    if (!popup) throw new Error("the scroll arrow is not inside a Select popup");
+    const outer = popup.getBoundingClientRect();
+    const s = getComputedStyle(popup);
+    const box = el.getBoundingClientRect();
+    return {
+      arrow: { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
+      inside: {
+        left: outer.left + Number.parseFloat(s.borderLeftWidth),
+        top: outer.top + Number.parseFloat(s.borderTopWidth),
+        right: outer.right - Number.parseFloat(s.borderRightWidth),
+        bottom: outer.bottom - Number.parseFloat(s.borderBottomWidth),
+      },
+    };
+  });
+}
+
 /** Each invalid control in the fixture: where keyboard focus lands, and the element that draws its ring. */
 function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid") {
   const part = (id: string) => page.getByTestId(`${id}-${markedBy}`);
@@ -288,6 +308,38 @@ for (const [condition, host] of [
       await open(page, host);
       for (const id of ["card-title", "card-description", "dialog-title", "dialog-description"]) {
         expect((await style(page, id)).margin, id).toBe("0px 0px");
+      }
+    });
+
+    test("a long Select list keeps its scroll arrows inside the popup's border", async ({
+      page,
+    }) => {
+      // A short screen, so the list is taller than the space. Reduced motion, so the popup
+      // opens at full size rather than scaling up.
+      await page.setViewportSize({ width: 900, height: 240 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("select-long-trigger").focus();
+      await page.keyboard.press("ArrowDown");
+      const popup = page.locator("[data-slot=select-content]");
+      await expect(popup).toBeVisible();
+      // The list opens at its top, where only the down arrow shows; End scrolls it to the
+      // bottom, where only the up arrow does.
+      for (const [slot, key] of [
+        ["select-scroll-down-arrow", ""],
+        ["select-scroll-up-arrow", "End"],
+      ] as const) {
+        if (key) await page.keyboard.press(key);
+        const arrow = popup.locator(`[data-slot=${slot}]`);
+        await expect(arrow).toHaveAttribute("data-visible", "");
+        const { arrow: box, inside } = await arrowAndPopup(arrow);
+        expect.soft(box.left, `${slot} left`).toBeGreaterThanOrEqual(inside.left);
+        expect.soft(box.right, `${slot} right`).toBeLessThanOrEqual(inside.right);
+        expect.soft(box.top, `${slot} top`).toBeGreaterThanOrEqual(inside.top);
+        expect.soft(box.bottom, `${slot} bottom`).toBeLessThanOrEqual(inside.bottom);
       }
     });
 

@@ -30,8 +30,10 @@ const triggerClasses = [
 ];
 
 // Kept mounted so the part is always there to style; hidden until the list can scroll that way.
+// Base UI positions the arrows absolutely. The popup is `relative`, so inset-x-0 and top-0 or
+// bottom-0 hold them inside its border, and they take its corner radius at their outer edge.
 const scrollArrowClasses =
-  "z-1 flex h-6 w-full cursor-default items-center justify-center rounded-t-sm bg-popover text-muted-foreground not-data-visible:hidden [&_svg]:size-4";
+  "inset-x-0 z-1 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground not-data-visible:hidden [&_svg]:size-4";
 
 /** Holds the value and the open state. Pass `items` so the trigger can show the chosen option's label. */
 export const Select = BaseSelect.Root;
@@ -115,13 +117,16 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
         <BaseSelect.Popup
           ref={ref}
           data-slot="select-content"
-          className={mergeClassName(cn(popupClasses.surface, "min-w-(--anchor-width)"), className)}
+          className={mergeClassName(
+            cn(popupClasses.surface, "relative min-w-(--anchor-width)"),
+            className,
+          )}
           {...props}
         >
           <BaseSelect.ScrollUpArrow
             keepMounted
             data-slot="select-scroll-up-arrow"
-            className={cn(scrollArrowClasses, "top-0")}
+            className={cn(scrollArrowClasses, "top-0 rounded-t-[inherit]")}
           >
             <ChevronUpIcon aria-hidden="true" />
           </BaseSelect.ScrollUpArrow>
@@ -134,7 +139,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           <BaseSelect.ScrollDownArrow
             keepMounted
             data-slot="select-scroll-down-arrow"
-            className={cn(scrollArrowClasses, "bottom-0 rounded-t-none rounded-b-sm")}
+            className={cn(scrollArrowClasses, "bottom-0 rounded-b-[inherit]")}
           >
             <ChevronDownIcon aria-hidden="true" />
           </BaseSelect.ScrollDownArrow>

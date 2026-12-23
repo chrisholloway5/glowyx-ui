@@ -40,6 +40,8 @@ import {
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 
+const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
+
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Field invalid>
@@ -165,6 +167,21 @@ function App() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="apple">Apple</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div style={{ width: 300 }}>
+        {/* Longer than a short screen is tall, so the list scrolls and shows its scroll arrows. */}
+        <Select>
+          <SelectTrigger data-testid="select-long-trigger" aria-label="Seat">
+            <SelectValue placeholder="Pick a seat" />
+          </SelectTrigger>
+          <SelectContent>
+            {seats.map((seat) => (
+              <SelectItem key={seat} value={seat}>
+                {seat}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
