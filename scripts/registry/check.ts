@@ -435,18 +435,24 @@ try {
   expectBuiltCss(app, ".text-destructive-foreground");
 
   // 7. The installed files lint clean, and shadcn's own components keep working beside them.
-  const problems = (await beside).filter((result) => result.status === "rejected");
-  if (problems.length > 0) throw new Error(problems.map(({ reason }) => reason.message).join("\n"));
+  for (const result of await beside) {
+    if (result.status === "rejected") throw result.reason;
+  }
 
   console.log(`\nregistry check passed (${items.length + themes.length} items)`);
 } catch (error) {
-  console.error(
-    `\nregistry check failed: ${error instanceof Error ? error.message : String(error)}`,
-  );
+  // What ran beside may have failed as well, whichever came first.
+  const failures = new Set([error]);
+  for (const result of (await beside) ?? []) {
+    if (result.status === "rejected") failures.add(result.reason);
+  }
+  for (const failure of failures) {
+    const message = failure instanceof Error ? failure.message : String(failure);
+    console.error(`\nregistry check failed: ${message}`);
+  }
   if (keep) console.error(`apps kept at ${app} and ${shadcnApp}`);
   process.exitCode = 1;
 } finally {
-  await beside;
   await server?.close();
   rmSync(registryOut, { recursive: true, force: true });
   if (!keep) {
