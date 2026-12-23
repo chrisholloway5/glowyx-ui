@@ -148,6 +148,17 @@ test.describe("Select", () => {
     expect(await opacity("Off input")).toBe("0.5");
     expect(await opacity("Off select")).toBe("0.5");
   });
+
+  test("the value stands beside an icon put before it", async ({ page }) => {
+    await open(page);
+    const gaps = await trigger(page, "With an icon").evaluate((el) => {
+      const [icon, value, arrow] = [...el.children].map((child) => child.getBoundingClientRect());
+      const end = el.getBoundingClientRect().right;
+      return icon && value && arrow && [value.left - icon.right, end - arrow.right];
+    });
+    // The gap between the parts, and the trigger's padding and border.
+    expect(gaps).toEqual([8, 13]);
+  });
 });
 
 test.describe("Select in forced colours", () => {

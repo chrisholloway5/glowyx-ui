@@ -87,6 +87,12 @@ function App() {
           </SelectTrigger>
         </Select>
       </Field>
+      <Select items={fruits} defaultValue="apple">
+        <SelectTrigger aria-label="With an icon">
+          <svg aria-hidden="true" width="16" height="16" />
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
     </main>
   );
 }
