@@ -170,6 +170,50 @@ test.describe("in normal colours", () => {
     expect(tops[1]).toBeGreaterThan(tops[0] ?? 0);
     expect(tops[2]).toBeGreaterThan(tops[1] ?? 0);
   });
+
+  test("a key has a key's corners, not a pill's", async ({ page }) => {
+    await open(page);
+    const corner = () =>
+      page.getByTestId("key").evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+    expect(Number.parseFloat(await corner())).toBeCloseTo(5.33, 1);
+    await open(page, { host: ":root { --radius: 3rem; }" });
+    expect(await corner(), "at a large radius").toBe("6px");
+    await open(page, { host: ":root { --radius: 0rem; }" });
+    expect(await corner(), "at no radius").toBe("0px");
+  });
+
+  test("a key's text is centred, also in a taller key", async ({ page }) => {
+    await open(page);
+    for (const id of ["key", "tall-key"]) {
+      const off = await page.getByTestId(id).evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const [text, key] = [range.getBoundingClientRect(), el.getBoundingClientRect()];
+        return [text.x + text.right - key.x - key.right, text.y + text.bottom - key.y - key.bottom];
+      });
+      for (const by of off) expect(Math.abs(by), id).toBeLessThanOrEqual(1);
+    }
+    await expect(page.getByTestId("hidden-key")).toBeHidden();
+  });
+
+  test("keys keep their order in a right-to-left page", async ({ page }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await open(page, { dir });
+      const symbol = await page.getByTestId("symbol").evaluate((el) =>
+        [0, 1].map((at) => {
+          const range = document.createRange();
+          range.setStart(el.firstChild as Text, at);
+          range.setEnd(el.firstChild as Text, at + 1);
+          return range.getBoundingClientRect().x;
+        }),
+      );
+      expect(symbol[0], `⌘ comes before R, ${dir}`).toBeLessThan(symbol[1] ?? 0);
+      const parts = await page
+        .getByTestId("icon-key")
+        .evaluate((el) => [...el.children].map((child) => child.getBoundingClientRect().x));
+      expect(parts[0], `the icon comes before R, ${dir}`).toBeLessThan(parts[1] ?? 0);
+    }
+  });
 });
 
 test.describe("in forced colours", () => {

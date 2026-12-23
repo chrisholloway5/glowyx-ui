@@ -18,6 +18,24 @@ describe("Kbd", () => {
     expect(screen.getByText("Arrow Right")).toHaveClass("whitespace-nowrap");
   });
 
+  // Firefox ignores the unicode-bidi of a flex container, so ⌘R would turn round in a right-to-left page.
+  it("sets bare text in a block, and an icon with its text in a row", () => {
+    render(
+      <>
+        <Kbd>⌘{"R"}</Kbd>
+        <Kbd data-testid="icon">
+          <svg aria-hidden="true" />K
+        </Kbd>
+        <Kbd className="hidden">Esc</Kbd>
+      </>,
+    );
+    const text = screen.getByText("⌘R");
+    expect(text).toHaveClass("inline-block", "[unicode-bidi:plaintext]");
+    expect(text).not.toHaveAttribute("dir");
+    expect(screen.getByTestId("icon")).toHaveClass("inline-flex");
+    expect(screen.getByText("Esc")).not.toHaveClass("inline-block");
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLElement>();
     render(
