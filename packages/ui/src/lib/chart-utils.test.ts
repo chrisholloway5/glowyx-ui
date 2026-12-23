@@ -406,9 +406,9 @@ describe("colours and styles", () => {
   it("lists the dashes and bar fills", () => {
     expect(lineDashes).toEqual(["", "6 4", "2 3", "12 4", "8 3 2 3"]);
     expect(barFills).toEqual([
-      "bg-(--chart-color)",
+      "bg-(--chart-color) forced-colors:bg-[CanvasText]",
       "border-[1.5px] border-(--chart-color) bg-[color-mix(in_oklch,var(--chart-color)_30%,transparent)]",
-      "border-[1.5px] border-(--chart-color) bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)]",
+      "border-[1.5px] border-(--chart-color) bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)] forced-colors:forced-color-adjust-none forced-colors:bg-[repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_6px)]",
     ]);
   });
 });

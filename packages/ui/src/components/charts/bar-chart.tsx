@@ -84,13 +84,6 @@ const xLabelClasses = [
 
 const percent = (n: number) => `${round(n)}%`;
 
-/** Forced colours take barFills' colours and stripes away, so there the palette tells the series apart: solid, hollow, striped. */
-const forcedFills = [
-  "forced-colors:bg-[CanvasText]",
-  "",
-  "forced-colors:forced-color-adjust-none forced-colors:bg-[repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_6px)]",
-];
-
 /** One bar in its series' colour and fill. The caller places it, sizes it and rounds its value end. */
 function Bar({
   series,
@@ -114,7 +107,6 @@ function Bar({
       className={cn(
         "duration-150 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]",
         barFills[index % 3],
-        forcedFills[index % 3],
         // Borders have a size of their own, and a zero draws nothing.
         value === 0 && "border-0 forced-colors:border-0",
         className,
