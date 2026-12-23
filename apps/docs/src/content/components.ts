@@ -1,5 +1,7 @@
 import type {
+  AccordionItemProps,
   AccordionProps,
+  AccordionTriggerProps,
   AlertDialogContentProps,
   AlertDialogProps,
   AlertOwnProps,
@@ -11,10 +13,13 @@ import type {
   BadgeOwnProps,
   BreadcrumbsEllipsisOwnProps,
   BreadcrumbsOwnProps,
+  BreadcrumbsSeparatorProps,
   ButtonOwnProps,
   CardPartProps,
   CheckboxGroupProps,
   CheckboxProps,
+  CollapsibleContentProps,
+  CollapsibleProps,
   ComboboxContentProps,
   ComboboxInputProps,
   ComboboxProps,
@@ -52,6 +57,7 @@ import type {
   ProgressValueProps,
   RadioGroupItemProps,
   RadioGroupProps,
+  ScrollAreaProps,
   SelectContentProps,
   SelectProps,
   SelectValueProps,
@@ -64,8 +70,10 @@ import type {
   TableHeadOwnProps,
   TableProps,
   TableSortButtonProps,
+  TabsContentProps,
   TabsListProps,
   TabsProps,
+  TabsTriggerProps,
   TextareaOwnProps,
   TextareaProps,
   ToasterProps,
@@ -450,7 +458,7 @@ const tabsTriggerProps = {
     default: "false",
     description: "Dims the tab and keeps it from being chosen.",
   },
-};
+} satisfies Partial<PropDocs<TabsTriggerProps>>;
 
 const tabsContentProps = {
   value: {
@@ -462,7 +470,7 @@ const tabsContentProps = {
     default: "false",
     description: "Keeps the panel in the page, hidden, while its tab is not selected.",
   },
-};
+} satisfies Partial<PropDocs<TabsContentProps>>;
 
 const accordionProps = {
   value: {
@@ -506,7 +514,7 @@ const accordionItemProps = {
     default: "false",
     description: "Dims the section and keeps it from opening or closing.",
   },
-};
+} satisfies Partial<PropDocs<AccordionItemProps>>;
 
 const accordionTriggerProps = {
   headingLevel: {
@@ -515,7 +523,7 @@ const accordionTriggerProps = {
     description:
       "The level of the heading that holds the trigger. Choose the one that fits your page.",
   },
-};
+} satisfies Partial<PropDocs<AccordionTriggerProps>>;
 
 const collapsibleProps = {
   open: {
@@ -536,7 +544,7 @@ const collapsibleProps = {
     default: "false",
     description: "Dims the trigger and keeps the content from opening or closing.",
   },
-};
+} satisfies Partial<PropDocs<CollapsibleProps>>;
 
 const collapsibleContentProps = {
   keepMounted: {
@@ -550,7 +558,7 @@ const collapsibleContentProps = {
     description:
       "Keeps closed content in the page, hidden until found, so find in page reaches its text. Leave it off when the content holds form fields, which a hidden field would still submit.",
   },
-};
+} satisfies Partial<PropDocs<CollapsibleContentProps>>;
 
 const breadcrumbsOwnProps: PropDocs<BreadcrumbsOwnProps> = {
   label: {
@@ -566,7 +574,7 @@ const breadcrumbsSeparatorProps = {
     default: "a chevron",
     description: "The mark between two items.",
   },
-};
+} satisfies Partial<PropDocs<BreadcrumbsSeparatorProps>>;
 
 const breadcrumbsEllipsisOwnProps: PropDocs<BreadcrumbsEllipsisOwnProps> = {
   label: {
@@ -628,7 +636,7 @@ const scrollAreaProps = {
     type: "React.Ref<HTMLDivElement>",
     description: "A ref to the scrolling element, for scrolling it from code.",
   },
-};
+} satisfies Partial<PropDocs<ScrollAreaProps>>;
 
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
