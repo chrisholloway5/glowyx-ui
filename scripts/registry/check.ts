@@ -130,6 +130,8 @@ try {
     if (!text.includes('from "@/lib/label-classes"'))
       return 'does not import "@/lib/label-classes"';
     if (!text.includes('from "@/lib/field-styles"')) return 'does not import "@/lib/field-styles"';
+    if (!text.includes('from "@/hooks/use-form-reset"'))
+      return 'does not import "@/hooks/use-form-reset"';
     return undefined;
   });
   expectFile(app, "src/ui/combobox.tsx", (text) =>

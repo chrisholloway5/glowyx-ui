@@ -748,7 +748,8 @@ const selectProps = {
   },
   defaultValue: {
     type: "Value",
-    description: "The starting value, when you do not control it.",
+    description:
+      "The starting value, when you do not control it. The Select goes back to it when its form resets.",
   },
   onValueChange: {
     type: "(value: Value, details) => void",

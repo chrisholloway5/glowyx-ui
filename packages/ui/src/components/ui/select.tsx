@@ -4,6 +4,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -25,12 +26,32 @@ const arrowSize = { sm: "[&>svg]:size-3.5", md: "[&>svg]:size-4", lg: "[&>svg]:s
 const scrollArrowClasses =
   "inset-x-0 z-1 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground not-data-visible:hidden [&_svg]:size-4";
 
-/** Holds the value and the open state. Pass `items` so the trigger can show the chosen option's label. */
-export const Select = BaseSelect.Root;
+/** `Multiple` is `true` for several values. */
 export type SelectProps<
   Value = unknown,
   Multiple extends boolean | undefined = false,
 > = BaseSelect.Root.Props<Value, Multiple>;
+
+/**
+ * Holds the value and the open state. Pass `items` so the trigger can show the chosen option's label.
+ * When its form resets, it goes back to `defaultValue`.
+ */
+export function Select<Value, Multiple extends boolean | undefined = false>({
+  inputRef,
+  defaultOpen,
+  ...props
+}: SelectProps<Value, Multiple>) {
+  const { key, ref } = useFormReset(inputRef);
+  return (
+    <BaseSelect.Root
+      key={key}
+      // Starting again after a reset must not open the list again.
+      defaultOpen={key === 0 && defaultOpen}
+      {...props}
+      inputRef={ref}
+    />
+  );
+}
 
 export type SelectFieldLabelProps = BaseSelect.Label.Props;
 

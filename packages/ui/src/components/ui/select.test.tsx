@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { type ComponentPropsWithoutRef, createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -48,6 +48,29 @@ function Wrapped<Value, Multiple extends boolean | undefined = false>(
   props: SelectProps<Value, Multiple>,
 ) {
   return <Select {...props} />;
+}
+
+function ControlledDemo(props: Partial<SelectProps<string>>) {
+  const [value, setValue] = useState<string | null>(null);
+  return <Demo value={value} onValueChange={setValue} {...props} />;
+}
+
+function Form({ children, ...props }: ComponentPropsWithoutRef<"form">) {
+  return (
+    <form aria-label="Order" {...props}>
+      {children}
+      <button type="reset">Reset</button>
+    </form>
+  );
+}
+
+const fruitTrigger = () => screen.getByRole("combobox", { name: /Fruit/ });
+const submitted = () =>
+  new FormData(screen.getByRole<HTMLFormElement>("form", { name: "Order" })).getAll("fruit");
+
+async function choose(option: string) {
+  await userEvent.click(fruitTrigger());
+  await userEvent.click(await screen.findByRole("option", { name: option }));
 }
 
 describe("Select", () => {
@@ -153,6 +176,127 @@ describe("Select", () => {
     );
     const form = container.querySelector("form") as HTMLFormElement;
     expect(new FormData(form).get("fruit")).toBe("pear");
+  });
+
+  it("goes back to its default when its form resets, and submits that", async () => {
+    render(
+      <Form>
+        <Demo name="fruit" defaultValue="apple" />
+      </Form>,
+    );
+    await choose("Pear");
+    expect(submitted()).toEqual(["pear"]);
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).toHaveTextContent("Apple");
+    expect(submitted()).toEqual(["apple"]);
+  });
+
+  it("without a default, goes back to its placeholder when its form resets", async () => {
+    render(
+      <Form>
+        <Demo name="fruit" />
+      </Form>,
+    );
+    await choose("Pear");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).toHaveTextContent("Pick a fruit");
+    expect(submitted()).toEqual([""]);
+    // It still works: the new choice is shown and submitted.
+    await choose("Apple");
+    expect(fruitTrigger()).toHaveTextContent("Apple");
+    expect(submitted()).toEqual(["apple"]);
+  });
+
+  it("goes back to all of its defaults when it takes several values", async () => {
+    render(
+      <Form>
+        <Select items={fruits} multiple name="fruit" defaultValue={["apple"]}>
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="apple">Apple</SelectItem>
+            <SelectItem value="pear">Pear</SelectItem>
+          </SelectContent>
+        </Select>
+      </Form>,
+    );
+    await choose("Pear");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(fruitTrigger()).toHaveTextContent("Apple, Pear");
+    expect(submitted()).toEqual(["apple", "pear"]);
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).toHaveTextContent(/^Apple$/);
+    expect(submitted()).toEqual(["apple"]);
+  });
+
+  it("keeps showing and submitting a controlled value when its form resets", async () => {
+    render(
+      <Form>
+        <ControlledDemo name="fruit" />
+      </Form>,
+    );
+    await choose("Pear");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).toHaveTextContent("Pear");
+    expect(submitted()).toEqual(["pear"]);
+  });
+
+  it("keeps its value when the page calls the reset off", async () => {
+    render(
+      <Form onReset={(event) => event.preventDefault()}>
+        <Demo name="fruit" defaultValue="apple" />
+      </Form>,
+    );
+    await choose("Pear");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).toHaveTextContent("Pear");
+    expect(submitted()).toEqual(["pear"]);
+  });
+
+  it("starts again after a form action, and the focus stays on it", async () => {
+    const saved: unknown[] = [];
+    render(
+      <Form action={(data: FormData) => void saved.push(data.get("fruit"))}>
+        <Demo name="fruit" defaultValue="apple" />
+      </Form>,
+    );
+    await choose("Pear");
+    await waitFor(() => expect(fruitTrigger()).toHaveFocus());
+    const form = screen.getByRole<HTMLFormElement>("form", { name: "Order" });
+    await act(async () => form.requestSubmit());
+    await waitFor(() => expect(fruitTrigger()).toHaveTextContent("Apple"));
+    expect(fruitTrigger()).toHaveFocus();
+    await act(async () => form.requestSubmit());
+    expect(saved).toEqual(["pear", "apple"]);
+  });
+
+  it("stays closed after a reset when it started open", async () => {
+    render(
+      <Form>
+        <Demo name="fruit" defaultOpen />
+      </Form>,
+    );
+    await userEvent.click(await screen.findByRole("option", { name: "Pear" }));
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).toHaveTextContent("Pick a fruit");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("hands its hidden input to the caller's inputRef, after a reset too", async () => {
+    const inputRef = createRef<HTMLInputElement>();
+    render(
+      <Form>
+        <Demo name="fruit" defaultValue="apple" inputRef={inputRef} />
+      </Form>,
+    );
+    expect(inputRef.current).toHaveValue("apple");
+    await choose("Pear");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(inputRef.current?.isConnected).toBe(true);
+    expect(inputRef.current).toHaveValue("apple");
   });
 
   it("is named and described inside a Field", () => {
