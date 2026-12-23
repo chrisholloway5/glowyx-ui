@@ -41,6 +41,7 @@ import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
+const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
 
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -242,6 +243,25 @@ function App() {
         </Combobox>
       </div>
       <div style={{ width: 300 }}>
+        {/* 40 options, taller than a short screen, so the popup has to cap its own height. */}
+        <Combobox items={cities}>
+          <ComboboxInput
+            data-testid="combobox-long-input"
+            aria-label="City"
+            placeholder="Pick a city"
+          />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+      <div style={{ width: 300 }}>
         <NumberField data-testid="number-field" aria-label="Guests" defaultValue={2} />
       </div>
       <Switch data-testid="switch" aria-label="Wi-Fi" />
@@ -273,6 +293,31 @@ function App() {
               Changes are saved when you close this.
             </DialogDescription>
           </DialogHeader>
+          {/* Popups opened from inside the dialog: the prebuilt check pins that they paint above it. */}
+          <Select items={[{ value: "apple", label: "Apple" }]}>
+            <SelectTrigger data-testid="dialog-select" aria-label="Dialog fruit">
+              <SelectValue placeholder="Pick a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="apple">Apple</SelectItem>
+            </SelectContent>
+          </Select>
+          <Combobox items={["Apple"]}>
+            <ComboboxInput
+              data-testid="dialog-combobox"
+              aria-label="Dialog fruit search"
+              placeholder="Search fruit"
+            />
+            <ComboboxContent>
+              <ComboboxList>
+                {(item: string) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
         </DialogContent>
       </Dialog>
     </>

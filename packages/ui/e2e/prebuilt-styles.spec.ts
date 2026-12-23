@@ -166,6 +166,43 @@ function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid")
   ];
 }
 
+/**
+ * Popups that open from a trigger inside the fixture's open Dialog. Later components add their
+ * row: a trigger inside the dialog, how to open its popup, and where the popup is.
+ */
+interface InsideDialogRow {
+  name: string;
+  open(page: Page): Promise<void>;
+  popup(page: Page): Locator;
+  trigger(page: Page): Locator;
+}
+
+const insideDialog: InsideDialogRow[] = [
+  {
+    name: "select",
+    open: (page) => page.getByTestId("dialog-select").click(),
+    popup: (page) => page.locator("[data-slot=select-content]"),
+    trigger: (page) => page.getByTestId("dialog-select"),
+  },
+  {
+    name: "combobox",
+    open: (page) =>
+      page
+        .getByTestId("dialog-combobox")
+        .click({ position: { x: 20, y: 10 } })
+        .then(() => page.keyboard.press("ArrowDown")),
+    popup: (page) => page.locator("[data-slot=combobox-content]"),
+    trigger: (page) => page.getByTestId("dialog-combobox"),
+  },
+];
+
+/** Presses ArrowDown on the focused trigger, scrolled to the top of the screen, to open its popup. */
+async function openFromTop(page: Page, trigger: Locator) {
+  await trigger.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+}
+
 for (const [condition, host] of [
   ["with no base styles on the page", ""],
   ["under an unlayered reset", hostReset],
@@ -346,6 +383,50 @@ for (const [condition, host] of [
         expect.soft(box.right, `${slot} right`).toBeLessThanOrEqual(inside.right);
         expect.soft(box.top, `${slot} top`).toBeGreaterThanOrEqual(inside.top);
         expect.soft(box.bottom, `${slot} bottom`).toBeLessThanOrEqual(inside.bottom);
+      }
+    });
+
+    for (const row of insideDialog) {
+      test(`a ${row.name} opened inside the open dialog paints above it, and Escape closes only it`, async ({
+        page,
+      }) => {
+        await open(page, host);
+        await row.open(page);
+        const popup = row.popup(page);
+        await expect(popup).toBeVisible();
+        // Whatever is drawn at the popup's centre must belong to the popup, not the dialog.
+        const paintsAbove = await popup.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+          return hit !== null && el.contains(hit);
+        });
+        expect(paintsAbove).toBe(true);
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
+        await expect(page.getByTestId("dialog")).toBeVisible();
+        await expect(row.trigger(page)).toBeFocused();
+      });
+    }
+
+    test("a long Select or Combobox popup ends inside the viewport", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 480 });
+      // Reduced motion, so the popup opens at full size rather than scaling up.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      for (const [trigger, popup] of [
+        [page.getByTestId("select-long-trigger"), page.locator("[data-slot=select-content]")],
+        [page.getByTestId("combobox-long-input"), page.locator("[data-slot=combobox-content]")],
+      ] as const) {
+        await openFromTop(page, trigger);
+        await expect(popup).toBeVisible();
+        const bottom = await popup.evaluate((el) => el.getBoundingClientRect().bottom);
+        const viewport = await page.evaluate(() => window.innerHeight);
+        expect(bottom).toBeLessThanOrEqual(viewport);
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
       }
     });
 
