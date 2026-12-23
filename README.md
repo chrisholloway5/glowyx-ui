@@ -46,6 +46,16 @@ Each name links to its page in the docs, with a live preview, the code, the prop
 
 The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/) is a whole page built from these components. It isn't in the package: copy it with `npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json`.
 
+## What makes it different
+
+- **Accessibility is tested.** WCAG 2.2 AA is what we test for. [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode.
+- **One source, two routes.** The package and the copied files are the same components. CI copies every one into a new app with the shadcn CLI, then type-checks and builds it.
+- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in.
+- **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
+- **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
+- **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
+- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](#install-the-package) for that.)
+
 ## Get started
 
 ### Install the package
@@ -109,6 +119,8 @@ export default function App() {
 
 `glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours.
 
+If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports`. Without it, a server component that imports one component sends all of them to the browser.
+
 ### Or copy the source
 
 This route needs Tailwind CSS v4 and the `components.json` that `npx shadcn@latest init` writes. `init` can also start a new app that has both.
@@ -138,17 +150,6 @@ Copied components take the colours your project already has. For the Glowyx colo
 ### Dark mode
 
 Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. The docs show [how to follow the system setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#dark-mode).
-
-## What makes it different
-
-- **One source, two routes.** The package and the copied files are the same components. CI copies every one into a new app with the shadcn CLI, then type-checks and builds it.
-- **Tailwind CSS is optional.** The package carries a finished stylesheet for apps without it.
-- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in.
-- **Accessibility is tested.** [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode. WCAG 2.2 AA is what we test for.
-- **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
-- **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
-- **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
-- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports` for the same result.
 
 ## What comes next
 
