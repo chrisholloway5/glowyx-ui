@@ -5,6 +5,16 @@ export {
   type GradientTextProps,
 } from "./components/effects/gradient-text.js";
 export {
+  Accordion,
+  AccordionContent,
+  type AccordionContentProps,
+  AccordionItem,
+  type AccordionItemProps,
+  type AccordionProps,
+  AccordionTrigger,
+  type AccordionTriggerProps,
+} from "./components/ui/accordion.js";
+export {
   Alert,
   AlertDescription,
   type AlertDescriptionProps,
