@@ -2326,8 +2326,15 @@ export const componentDocs: ComponentDoc[] = [
     ],
     usage:
       'export function DeleteDialog() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="destructive" />}>\n        Delete project\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Delete project?</DialogTitle>\n          <DialogDescription>Its files and history go too.</DialogDescription>\n        </DialogHeader>\n      </DialogContent>\n    </Dialog>\n  );\n}',
-    examples: ["dialog-basic"],
-    notes: [descriptionNote("DialogDescription")],
+    examples: ["dialog-basic", "dialog-several-triggers"],
+    notes: [
+      {
+        id: "payload",
+        title: "Payload",
+        text: "One Dialog can have several triggers. Give each DialogTrigger a payload, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. Dialog<Member> gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
+      },
+      descriptionNote("DialogDescription"),
+    ],
     props: [
       {
         component: "DialogContent",
