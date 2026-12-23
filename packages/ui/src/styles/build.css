@@ -39,6 +39,11 @@
   opacity: 1;
 }
 
+:where(a[data-slot]) {
+  color: inherit;
+  text-decoration: inherit;
+}
+
 :where(h1[data-slot], h2[data-slot], h3[data-slot], h4[data-slot], h5[data-slot], h6[data-slot]) {
   font-size: inherit;
   font-weight: inherit;
