@@ -40,7 +40,7 @@
     "accessibility"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts",
+    "build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts",
     "prepack": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

@@ -43,6 +43,8 @@ function rel(path: string): string {
 for (const required of ["index.js", "index.d.ts", "styles.css", "theme.css", "tokens.css"]) {
   if (!existsSync(join(dist, required))) problems.push(`missing dist/${required}`);
 }
+// Blocks import this package, so only the registry ships them.
+if (existsSync(join(dist, "blocks"))) problems.push("dist/blocks must not exist");
 
 const files = walk(dist);
 const scripts = files.filter((file) => file.endsWith(".js"));
