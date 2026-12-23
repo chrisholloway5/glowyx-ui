@@ -280,7 +280,7 @@ export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(funct
   return usePart(
     "span",
     "menu-shortcut",
-    "ms-auto shrink-0 whitespace-nowrap ps-4 text-muted-foreground text-xs tracking-widest",
+    "ms-auto shrink-0 ps-4 text-muted-foreground text-xs tracking-widest",
     // `bdi` keeps the keys in order in a right-to-left page. On the padded span itself, WebKit
     // would draw them a padding's width away from the item's end.
     { ...props, children: <bdi>{children}</bdi> },

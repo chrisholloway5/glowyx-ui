@@ -316,13 +316,14 @@ for (const dir of ["ltr", "rtl"] as const) {
   test.describe(`a shortcut, ${dir}`, () => {
     test.use({ viewport: { width: 320, height: 720 } });
 
-    /** How far the shortcut's end is from its item's, and the height of its text in lines. */
-    const place = (shortcut: Locator, rtl: boolean) =>
-      shortcut.evaluate((el, isRtl) => {
-        const own = el.getBoundingClientRect();
-        const item = (el.parentElement as Element).getBoundingClientRect();
+    /** How far the keys end from their item's end, and the height of their text in lines. */
+    const place = (keys: Locator, rtl: boolean) =>
+      keys.evaluate((el, isRtl) => {
+        const item = (el.closest("[role^=menuitem]") as Element).getBoundingClientRect();
         const range = document.createRange();
         range.selectNodeContents(el);
+        // The text and not its box: WebKit can draw the one away from the other.
+        const own = range.getBoundingClientRect();
         const tops = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)));
         return {
           gap: isRtl ? own.left - item.left : item.right - own.right,
@@ -346,6 +347,9 @@ for (const dir of ["ltr", "rtl"] as const) {
       });
       expect(lefts[0]).toBeLessThan(lefts[1] as number);
       expect((await place(shortcut, dir === "rtl")).gap).toBeCloseTo(8, 0);
+      // Beside its label, where there is room.
+      const height = async (text: string) => (await itemOf(page, text).boundingBox())?.height;
+      expect(await height("Edit")).toBe(await height("Grid"));
     });
 
     test("stays on one line beside a long label", async ({ page }) => {
@@ -357,6 +361,26 @@ for (const dir of ["ltr", "rtl"] as const) {
         expect(lines, keys).toBe(1);
         expect(gap, keys).toBeCloseTo(8, 0);
       }
+    });
+
+    test("leaves its label whole words when the text is twice as large", async ({ page }) => {
+      await open(page, { dir, host: "html { font-size: 32px }" });
+      await page.getByRole("button", { name: "Keys" }).click();
+      const box = await popup(page);
+      expect(await box.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+      for (const word of ["Preferences", "private", "Restart"]) {
+        const lines = await itemOf(page, word).evaluate((el, text) => {
+          const label = el.firstChild as Text;
+          const range = document.createRange();
+          range.setStart(label, label.data.indexOf(text));
+          range.setEnd(label, label.data.indexOf(text) + text.length);
+          return range.getClientRects().length;
+        }, word);
+        expect(lines, word).toBe(1);
+      }
+      // On a line of its own, and still at the item's end.
+      const { gap } = await place(page.getByText("Ctrl+Shift+P"), dir === "rtl");
+      expect(gap).toBeCloseTo(16, 0);
     });
   });
 }

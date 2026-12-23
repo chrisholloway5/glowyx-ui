@@ -225,6 +225,20 @@ function App() {
           </MenuRadioGroup>
         </MenuContent>
       </Menu>
+      <Menu>
+        <MenuTrigger>Keys</MenuTrigger>
+        <MenuContent>
+          <MenuItem>
+            Preferences <MenuShortcut>Ctrl+Shift+P</MenuShortcut>
+          </MenuItem>
+          <MenuItem>
+            New private window <MenuShortcut>Ctrl+Shift+N</MenuShortcut>
+          </MenuItem>
+          <MenuItem>
+            Restart <MenuShortcut>Ctrl+Shift+Alt+Delete</MenuShortcut>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
       <Popover>
         <PopoverTrigger>Size</PopoverTrigger>
         <PopoverContent aria-label="Size">
