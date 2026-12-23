@@ -398,7 +398,8 @@ function DrawnChart({
               className="absolute inset-x-0 pr-2 text-right text-muted-foreground tabular-nums whitespace-nowrap"
               style={{ top: `${tick.y}%`, translate: "0 -50%" }}
             >
-              {tickTexts[i]}
+              {/* A right-to-left page would move a minus sign to the number's other end. */}
+              <bdi>{tickTexts[i]}</bdi>
             </span>
           ))}
         </div>
@@ -460,7 +461,7 @@ function DrawnChart({
                       </span>
                     </span>
                     <span data-slot={`${chart}-tooltip-value`} className="text-end tabular-nums">
-                      {value === null ? noValueLabel : formatValue(value)}
+                      {value === null ? noValueLabel : <bdi>{formatValue(value)}</bdi>}
                     </span>
                   </div>
                 );
