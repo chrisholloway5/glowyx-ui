@@ -228,6 +228,12 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       key={item.id}
       toast={item}
       swipeDirection={swipeDirections[position]}
+      // Base UI hides a high-priority toast, and every close button, until focus or the pointer is in
+      // the stack: it expects a pile that opens then, and ours is always open. Undefined undoes it.
+      aria-hidden={undefined}
+      // Base UI reads a high-priority toast out from an alert of its own. Off, so that the region
+      // around this one doesn't read it a second time.
+      aria-live={item.priority === "high" ? "off" : undefined}
       data-slot="toast"
       className={`${toastClasses.root} ${enterClasses[position]}`}
     >
@@ -244,6 +250,7 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       <BaseToast.Close
         data-slot="toast-close"
         aria-label={closeLabel}
+        aria-hidden={undefined}
         className={toastClasses.close}
         onMouseDown={keepFocus}
       >

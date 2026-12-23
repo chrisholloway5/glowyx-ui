@@ -23,6 +23,17 @@ const iconClasses = {
   error: "lucide-circle-x",
 } as const;
 
+/** How many live regions read `text` out: an alert, or a polite region the text isn't switched off in. */
+function announcements(text: string): number {
+  return Array.from(document.querySelectorAll("body *")).filter((el) => {
+    if (el.childElementCount > 0 || el.textContent !== text) return false;
+    const live = el.closest("[aria-live], [role=alert]");
+    return (
+      live !== null && live.getAttribute("aria-live") !== "off" && !el.closest("[aria-hidden]")
+    );
+  }).length;
+}
+
 describe("Toaster", () => {
   it("shows a toast with its title and description in the Notifications region", async () => {
     render(<Toaster />);
@@ -67,12 +78,56 @@ describe("Toaster", () => {
     act(() => {
       toast.error("Payment failed");
     });
-    // Base UI hides a high-priority toast from the tree until it has focus, and announces it from a separate alert.
-    const toastElement = await screen.findByRole("alertdialog", { hidden: true });
+    const toastElement = await screen.findByRole("alertdialog", { name: "Payment failed" });
     expect(toastElement).toHaveTextContent("Payment failed");
-    expect(toastElement).toHaveAttribute("aria-labelledby");
     // What makes it read at once: Base UI renders a visually hidden alert with its text.
     expect(screen.getByRole("alert")).toHaveTextContent(/^Payment failed$/);
+  });
+
+  describe.each(["plain", "loading", ...statuses] as const)("%s toasts", (type) => {
+    const role = type === "error" ? "alertdialog" : "dialog";
+    const action = { label: "Retry", onClick() {} };
+    function show(title: string) {
+      if (type === "loading") {
+        toast.promise(new Promise(() => {}), { loading: title, success: "", error: "" });
+      } else {
+        const make = type === "plain" ? toast : toast[type];
+        make(title, { description: `More on ${title}`, timeout: 0, action });
+      }
+    }
+
+    it.each([1, 3])(
+      "shows a screen reader its buttons without focus, %s on screen",
+      async (count) => {
+        const titles = ["First", "Second", "Third"].slice(0, count);
+        render(<Toaster />);
+        act(() => {
+          for (const title of titles) show(title);
+        });
+        // findByRole and getByRole leave out what assistive technology can't reach.
+        const region = screen.getByRole("region", { name: "Notifications" });
+        for (const title of titles) {
+          const item = within(await within(region).findByRole(role, { name: title }));
+          expect(item.getByRole("button", { name: "Close" })).toBeInTheDocument();
+          if (type !== "loading") {
+            expect(item.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+          }
+        }
+        await expectNoA11yViolations(document.body);
+      },
+    );
+
+    it("are announced once", async () => {
+      render(<Toaster />);
+      act(() => {
+        for (const title of ["First", "Second", "Third"]) show(title);
+      });
+      await screen.findByRole(role, { name: "Third" });
+      for (const title of ["First", "Second", "Third"]) {
+        expect(announcements(title), title).toBe(1);
+        if (type !== "loading") expect(announcements(`More on ${title}`)).toBe(1);
+      }
+    });
   });
 
   it("reads an error at once when its options leave priority undefined", async () => {
@@ -89,7 +144,7 @@ describe("Toaster", () => {
       toast.error("Payment failed", { priority: "low" });
     });
     expect(await screen.findByRole("dialog", { name: "Payment failed" })).toBeInTheDocument();
-    expect(screen.queryByRole("alertdialog", { hidden: true })).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
   it("runs its action, then closes", async () => {
@@ -204,7 +259,7 @@ describe("Toaster", () => {
         })
         .catch(() => {});
     });
-    const failure = await screen.findByRole("alertdialog", { hidden: true });
+    const failure = await screen.findByRole("alertdialog");
     expect(failure).toHaveTextContent("Failed: no network");
     expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(1);
   });
