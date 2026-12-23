@@ -830,6 +830,63 @@ function App() {
           locale="en-US"
         />
       </div>
+      <div data-testid="donut-chart" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { source: "Search", visits: 4200 },
+            { source: "Direct", visits: 2600 },
+            { source: "Social", visits: 1500 },
+            { source: "Email", visits: 700 },
+          ]}
+          index="source"
+          series={{ key: "visits", label: "Visits" }}
+          label="Traffic sources"
+          locale="en-US"
+        />
+      </div>
+      {/* In any font, the first name is wider than a phone, the second fits beside the ring, and the total and its label are wider than the ring's hole. */}
+      <div data-testid="donut-chart-long" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { file: longUrl, bytes: 8245678901 },
+            { file: "Spreadsheets", bytes: 4100200300 },
+          ]}
+          index="file"
+          series={{ key: "bytes", label: "Bytes" }}
+          label="Storage"
+          totalLabel="Bytes stored for every project this year"
+          locale="en-US"
+        />
+      </div>
+      {/* German, for its long words and the space before its signs. In any font, the missing value's text is much wider than a name, and one of its words is wider than 5.5rem. */}
+      <div data-testid="donut-chart-missing" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { product: "Downloads", sales: 4200 },
+            { product: "Lizenzen", sales: null },
+            { product: "Retouren", sales: -700 },
+          ]}
+          index="product"
+          series={{ key: "sales", label: "Umsatz" }}
+          label="Umsatz nach Produkt"
+          noValueLabel="Im Erhebungszeitraum nicht gemessen"
+          format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
+          locale="de-DE"
+        />
+      </div>
+      <div data-testid="donut-chart-empty" style={{ width: "100%" }}>
+        <DonutChart
+          data={[] as { product: string; sales: number }[]}
+          index="product"
+          series={{ key: "sales", label: "Sales" }}
+          label="Sales by product"
+          emptyLabel={`No sales yet. Import the first ones from ${longUrl}`}
+        />
+      </div>
+      {/* The first value stands alone, so it is a point; the last is the highest, so its dot is in the corner. */}
+      <p>
+        Revenue <Sparkline data-testid="sparkline" data={[12, null, 14, 18, 16, 21, 26]} /> $48,920
+      </p>
       <div data-testid="bar-chart-horizontal-losses" style={{ width: "100%" }}>
         <BarChart
           data={profits}
