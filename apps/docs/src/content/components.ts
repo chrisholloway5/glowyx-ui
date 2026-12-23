@@ -11,11 +11,13 @@ import type {
   AvatarImageProps,
   AvatarProps,
   BadgeOwnProps,
+  BarChartOwnProps,
   BreadcrumbsEllipsisOwnProps,
   BreadcrumbsOwnProps,
   BreadcrumbsSeparatorProps,
   ButtonOwnProps,
   CardPartProps,
+  ChartSeries,
   CheckboxGroupProps,
   CheckboxProps,
   CollapsibleContentProps,
@@ -1447,6 +1449,10 @@ export const chartColoursNote = {
   text: "Charts draw their series in five colour tokens, --chart-1 to --chart-5. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
 };
 
+/** The motion note Bar Chart and Donut Chart share. */
+const chartMotionNote =
+  "Bars or segments change over 150 ms when the data changes, and at once with reduced motion.";
+
 /** A chart page's "Size and layout" note: what is its own, then what charts share. */
 const layoutNote = (size: string) => ({
   id: "layout",
@@ -1543,6 +1549,44 @@ const lineChartSeriesProps = {
     description: "Fills the area under the line, fading to its base.",
   },
 } satisfies PropDocs<LineChartSeries>;
+
+const barChartProps = {
+  data: {
+    type: "readonly T[]",
+    description:
+      "One row per bar, in the order they are drawn. The chart never sorts. It is built for up to a few hundred rows, so aggregate larger data first.",
+  },
+  index: lineChartProps.index,
+  series: {
+    type: "ChartSeries[]",
+    description:
+      "The number fields to draw, one bar in each group, up to three. Their order sets the legend, the colours and the fills. Past three they repeat, and the chart gets hard to read.",
+  },
+  label: chartRows.label,
+  description: chartRows.description,
+  orientation: {
+    type: '"vertical" | "horizontal"',
+    default: '"vertical"',
+    description:
+      "Columns over categories or time, or horizontal rows for ranked items with long names.",
+  },
+  legend: lineChartProps.legend,
+  format: chartRows.format,
+  axisFormat: {
+    ...lineChartProps.axisFormat,
+    description: "How the y axis writes its ticks. Vertical only.",
+  },
+  locale: chartRows.locale,
+  indexLabel: chartRows.indexLabel,
+  noValueLabel: chartRows.noValueLabel,
+  emptyLabel: chartRows.emptyLabel,
+} satisfies PropDocs<BarChartOwnProps<object>>;
+
+const barChartSeriesProps = {
+  key: lineChartSeriesProps.key,
+  label: lineChartSeriesProps.label,
+  color: lineChartSeriesProps.color,
+} satisfies PropDocs<ChartSeries>;
 
 const pausesNote =
   "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion.";
@@ -2700,5 +2744,42 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from point to point, and screen readers read each point's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, line style and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language.",
     motion: "Nothing animates in. The tooltip follows the pointer at once.",
+  },
+  {
+    slug: "bar-chart",
+    title: "Bar Chart",
+    description: "Bars that compare categories or periods, as columns or as ranked rows.",
+    category: "charts",
+    registryName: "bar-chart",
+    imports: ["BarChart"],
+    usage:
+      'export function OrdersByDay() {\n  const days = [\n    { day: "Mon", orders: 42 },\n    { day: "Tue", orders: 51 },\n    { day: "Wed", orders: 48 },\n  ];\n\n  return (\n    <BarChart\n      data={days}\n      index="day"\n      series={[{ key: "orders", label: "Orders" }]}\n      label="Orders by day"\n    />\n  );\n}',
+    examples: [
+      "bar-chart-basic",
+      "bar-chart-grouped",
+      "bar-chart-horizontal",
+      "bar-chart-negative",
+    ],
+    props: [
+      { component: "BarChart", rows: barChartProps, inherits: renderNote("figure") },
+      { component: "BarChart series", rows: barChartSeriesProps },
+    ],
+    notes: [
+      layoutNote(
+        "A vertical Bar Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it. A horizontal one grows with its rows.",
+      ),
+      chartColoursNote,
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves to the plot, at the latest bar." },
+      { keys: "Arrow Right or Arrow Up", action: "Moves to the next bar." },
+      { keys: "Arrow Left or Arrow Down", action: "Moves to the previous bar." },
+      { keys: "Page Up or Page Down", action: "Jumps a tenth of the bars." },
+      { keys: "Home or End", action: "Moves to the first or last bar." },
+      { keys: "Escape", action: "Hides the tooltip." },
+    ],
+    accessibility:
+      "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from bar to bar, and screen readers read each bar's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, fill and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language. Horizontal bars show every label and value as text, so nothing waits behind hover, and they add no tab stop.",
+    motion: chartMotionNote,
   },
 ];

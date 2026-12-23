@@ -8,6 +8,10 @@ import AuroraHero from "./aurora-hero";
 import AvatarBasic from "./avatar-basic";
 import AvatarGroupExample from "./avatar-group";
 import BadgeVariants from "./badge-variants";
+import BarChartBasic from "./bar-chart-basic";
+import BarChartGrouped from "./bar-chart-grouped";
+import BarChartHorizontal from "./bar-chart-horizontal";
+import BarChartNegative from "./bar-chart-negative";
 import BreadcrumbsBasic from "./breadcrumbs-basic";
 import BreadcrumbsCollapsed from "./breadcrumbs-collapsed";
 import ButtonLoading from "./button-loading";
@@ -88,6 +92,10 @@ export const examples: Record<string, ComponentType> = {
   "avatar-basic": AvatarBasic,
   "avatar-group": AvatarGroupExample,
   "badge-variants": BadgeVariants,
+  "bar-chart-basic": BarChartBasic,
+  "bar-chart-grouped": BarChartGrouped,
+  "bar-chart-horizontal": BarChartHorizontal,
+  "bar-chart-negative": BarChartNegative,
   "breadcrumbs-basic": BreadcrumbsBasic,
   "breadcrumbs-collapsed": BreadcrumbsCollapsed,
   "button-loading": ButtonLoading,
