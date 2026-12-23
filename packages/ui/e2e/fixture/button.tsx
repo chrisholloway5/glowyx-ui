@@ -1,0 +1,55 @@
+// The Buttons that button.spec.ts looks at, found by their test ids.
+import { Button, buttonVariants } from "glowyx-ui";
+import { createRoot } from "react-dom/client";
+
+const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
+
+function Trash() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M5 7h14l-1 13H6z" />
+    </svg>
+  );
+}
+
+function App() {
+  return (
+    <main style={{ display: "grid", gap: 16, justifyItems: "start" }}>
+      <Button data-testid="loading" loading>
+        <span>Save</span>
+      </Button>
+      <Button data-testid="loading-gap" loading style={{ gap: 24 }}>
+        <span>Save</span>
+      </Button>
+      <Button data-testid="loading-reversed" loading style={{ flexDirection: "row-reverse" }}>
+        <span>Save</span>
+      </Button>
+      {iconSizes.map((size) => (
+        <div key={size}>
+          <Button data-testid={size} size={size} variant="outline">
+            <Trash />
+            <span className="sr-only">Remove row</span>
+          </Button>
+          <Button data-testid={`${size}-loading`} size={size} variant="outline" loading>
+            <Trash />
+            <span className="sr-only">Remove row</span>
+          </Button>
+        </div>
+      ))}
+      <div data-testid="scroller" style={{ height: 40, overflow: "auto" }}>
+        <div style={{ height: 3000 }} />
+        <Button size="icon">
+          <Trash />
+          <span className="sr-only">Remove row</span>
+        </Button>
+        <a href="#remove" className={buttonVariants({ size: "icon" })}>
+          <Trash />
+          <span className="sr-only">Remove row</span>
+        </a>
+      </div>
+    </main>
+  );
+}
+
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);

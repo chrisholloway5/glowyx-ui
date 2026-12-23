@@ -2,7 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { LoaderCircle } from "lucide-react";
-import { forwardRef } from "react";
+import { Children, forwardRef } from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -36,13 +36,8 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   },
   ref,
 ) {
-  const spinner = (
-    <LoaderCircle
-      aria-hidden="true"
-      data-slot="button-spinner"
-      className="animate-spin motion-reduce:animate-none"
-    />
-  );
+  const icon = size.startsWith("icon");
+  const text = Children.toArray(children).some((child) => typeof child !== "object");
   return (
     <BaseButton
       ref={ref}
@@ -55,13 +50,23 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
       className={mergeClassName(buttonVariants({ variant, size }), className)}
       {...props}
     >
-      {loading && size.startsWith("icon") ? (
-        spinner
-      ) : (
-        <>
-          {loading && spinner}
+      {/* A page translator puts elements of its own in place of text, and React then throws when it
+          has to move that text or put something before it. So the spinner comes last and is shown
+          first by its order, and text in an icon size has its span from the start. */}
+      {icon && (loading || text) ? (
+        // There is room for one icon: the spinner takes its place, and hidden text keeps naming it.
+        <span data-slot="button-label" className={loading ? "sr-only" : "contents"}>
           {children}
-        </>
+        </span>
+      ) : (
+        children
+      )}
+      {loading && (
+        <LoaderCircle
+          aria-hidden="true"
+          data-slot="button-spinner"
+          className="-order-1 animate-spin motion-reduce:animate-none"
+        />
       )}
     </BaseButton>
   );

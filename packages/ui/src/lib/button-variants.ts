@@ -11,7 +11,9 @@ export const buttonVariants = cva(
     // Not a utility: it marks the element as ours, as data-slot marks a part, so that styles.css can
     // keep its utilities to our own elements. A link styled with these classes has no data-slot.
     "glowyx",
-    "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    // relative holds hidden text, or it would escape a scrolling container. In :where() it loses to
+    // the caller's sr-only.
+    "[:where(&)]:relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
     // A no-op under Tailwind's preflight; keeps a plain <a> in step with <Button> without it.
     "box-border no-underline",
     // Pill at the default radius; follows --radius down to square at 0.
