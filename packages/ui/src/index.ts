@@ -288,6 +288,27 @@ export {
 } from "./components/ui/slider.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
+  Table,
+  TableBody,
+  type TableBodyProps,
+  TableCaption,
+  type TableCaptionProps,
+  TableCell,
+  type TableCellProps,
+  TableFooter,
+  type TableFooterProps,
+  TableHead,
+  TableHeader,
+  type TableHeaderProps,
+  type TableHeadOwnProps,
+  type TableHeadProps,
+  type TableProps,
+  TableRow,
+  type TableRowProps,
+  TableSortButton,
+  type TableSortButtonProps,
+} from "./components/ui/table.js";
+export {
   Tabs,
   TabsContent,
   type TabsContentProps,
