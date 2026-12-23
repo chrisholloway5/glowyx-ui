@@ -133,7 +133,10 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           ref={ref}
           data-slot="select-content"
           className={mergeClassName(
-            cn(popupClasses.surface, "relative min-w-(--anchor-width)"),
+            cn(
+              popupClasses.surface,
+              "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col",
+            ),
             className,
           )}
           {...props}
@@ -147,7 +150,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           </BaseSelect.ScrollUpArrow>
           <BaseSelect.List
             data-slot="select-list"
-            className="relative max-h-(--available-height) scroll-py-6 overflow-y-auto"
+            className="relative min-h-0 flex-1 scroll-py-6 overflow-y-auto"
           >
             {children}
           </BaseSelect.List>

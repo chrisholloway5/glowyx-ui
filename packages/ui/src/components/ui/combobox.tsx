@@ -133,7 +133,13 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           <BaseCombobox.Popup
             ref={ref}
             data-slot="combobox-content"
-            className={mergeClassName(cn(popupClasses.surface, "w-(--anchor-width)"), className)}
+            className={mergeClassName(
+              cn(
+                popupClasses.surface,
+                "flex max-h-(--available-height) w-(--anchor-width) flex-col",
+              ),
+              className,
+            )}
             {...props}
           />
         </BaseCombobox.Positioner>
@@ -149,7 +155,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, BaseCombobox.List.Props>(
         ref={ref}
         data-slot="combobox-list"
         className={mergeClassName(
-          "max-h-[min(var(--available-height),20rem)] overflow-y-auto outline-hidden data-empty:p-0",
+          "min-h-0 flex-1 overflow-y-auto outline-hidden data-empty:p-0",
           className,
         )}
         {...props}
