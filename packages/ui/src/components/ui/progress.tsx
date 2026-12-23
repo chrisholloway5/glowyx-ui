@@ -83,7 +83,11 @@ export const ProgressValue = forwardRef<HTMLSpanElement, ProgressValueProps>(fun
     <BaseProgress.Value
       ref={ref}
       data-slot="progress-value"
-      className={mergeClassName("text-muted-foreground text-sm tabular-nums", className)}
+      className={mergeClassName(
+        // The label's line height, so that the two stand on one baseline.
+        "text-muted-foreground text-sm leading-snug tabular-nums",
+        className,
+      )}
       {...props}
     />
   );

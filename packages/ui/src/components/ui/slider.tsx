@@ -148,7 +148,8 @@ export const SliderValue = forwardRef<HTMLOutputElement, SliderValueProps>(funct
       ref={ref}
       data-slot="slider-value"
       className={mergeClassName(
-        ["text-muted-foreground text-sm tabular-nums", disabledText],
+        // The label's line height, so that the two stand on one baseline.
+        ["text-muted-foreground text-sm leading-snug tabular-nums", disabledText],
         className,
       )}
       {...props}

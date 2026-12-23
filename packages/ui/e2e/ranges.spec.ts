@@ -86,6 +86,28 @@ test("an invalid slider has a red thumb, and focus still shows on it", async ({ 
   expect(await css(thumb, "border-top-color")).toBe(red);
 });
 
+test("a label and its value stand on one baseline", async ({ page }) => {
+  await open(page);
+  /** Where the text's baseline is: an empty inline block stands on it. */
+  const baseline = (locator: Locator) =>
+    locator.evaluate((el) => {
+      const mark = document.createElement("span");
+      mark.style.display = "inline-block";
+      const text = document.createElement("span");
+      text.append(...el.childNodes, mark);
+      el.append(text);
+      return mark.getBoundingClientRect().bottom;
+    });
+  for (const [testId, component] of [
+    ["labelled", "slider"],
+    ["progress-labelled", "progress"],
+  ] as const) {
+    const label = await baseline(part(page, testId, `${component}-label`));
+    const value = await baseline(part(page, testId, `${component}-value`));
+    expect(value, component).toBeCloseTo(label, 2);
+  }
+});
+
 test("tracks, fills and thumbs are square at radius 0 and round by default", async ({ page }) => {
   const parts = [
     ["low", "slider-track"],

@@ -5,6 +5,7 @@ import {
   FieldError,
   Progress,
   ProgressLabel,
+  ProgressValue,
   Slider,
   SliderLabel,
   SliderValue,
@@ -50,6 +51,10 @@ function App() {
       <Progress data-testid="progress-low" value={20} aria-label="Low progress" />
       <Progress data-testid="progress-high" value={80} aria-label="High progress" />
       <Progress data-testid="progress-full" value={100} aria-label="Full progress" />
+      <Progress data-testid="progress-labelled" value={40}>
+        <ProgressLabel>Upload</ProgressLabel>
+        <ProgressValue />
+      </Progress>
       <Progress data-testid="progress-busy" value={null}>
         <ProgressLabel>Preparing</ProgressLabel>
       </Progress>
