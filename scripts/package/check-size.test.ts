@@ -74,7 +74,12 @@ export { Button } from "./button.js";
 /** Runs the check on the app, from the app: run from this repo, it could find this repo's package. */
 function check() {
   const script = join(import.meta.dirname, "check-size.ts");
-  const run = spawnSync(process.execPath, [script, app], { cwd: app, encoding: "utf8" });
+  // Node reports on itself in the same place as the check, some of it for what the environment sets.
+  const run = spawnSync(process.execPath, ["--no-warnings", script, app], {
+    cwd: app,
+    encoding: "utf8",
+    env: {},
+  });
   return { code: run.status, printed: run.stdout, problems: run.stderr };
 }
 
