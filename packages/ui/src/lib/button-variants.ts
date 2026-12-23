@@ -1,5 +1,7 @@
 import { cva } from "class-variance-authority";
 
+const middleSize = "h-10 gap-2 px-5 text-sm";
+
 /**
  * Button classes for any element, such as a link that should look like a button.
  * Kept free of "use client" so server components can call it.
@@ -37,9 +39,14 @@ export const buttonVariants = cva(
       },
       size: {
         sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem]",
-        md: "h-10 gap-2 px-5 text-sm",
+        md: middleSize,
+        // shadcn/ui's name for its middle size, which its own components pass to Button.
+        default: middleSize,
         lg: "h-11 gap-2 px-6 text-base",
+        "icon-xs": "size-6 gap-1 text-xs",
+        "icon-sm": "size-8 gap-1.5 text-[0.8125rem]",
         icon: "size-10 gap-2 text-sm",
+        "icon-lg": "size-11 gap-2 text-base",
       },
     },
     defaultVariants: { variant: "default", size: "md" },

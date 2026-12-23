@@ -26,6 +26,19 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveAttribute("data-size", size);
   });
 
+  it.each(["icon-xs", "icon-sm", "icon", "icon-lg"] as const)(
+    "%s has room for one icon, so the spinner takes its place",
+    (size) => {
+      render(
+        <Button loading size={size} aria-label="Refresh">
+          <svg data-testid="icon" aria-hidden="true" />
+        </Button>,
+      );
+      expect(screen.queryByTestId("icon")).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Refresh" }).children).toHaveLength(1);
+    },
+  );
+
   it("merges className last so callers can override", () => {
     render(<Button className="bg-red-500">X</Button>);
     const cls = screen.getByRole("button").className;

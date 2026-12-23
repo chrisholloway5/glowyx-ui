@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buttonVariants } from "./button-variants.js";
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
-const sizes = ["sm", "md", "lg", "icon"] as const;
+const sizes = ["sm", "md", "default", "lg", "icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
 describe("buttonVariants", () => {
   // A link styled with the raw class string must match <Button>, which runs it through cn.
@@ -19,6 +19,23 @@ describe("buttonVariants", () => {
   // A link styled with these classes has no data-slot, so this is what marks it as ours.
   it("starts with the class glowyx", () => {
     expect(buttonVariants().split(" ")[0]).toBe("glowyx");
+  });
+
+  // shadcn/ui calls its middle size "default", and its own components pass that and the icon sizes.
+  it("takes default as another name for md", () => {
+    expect(buttonVariants({ size: "default" })).toBe(buttonVariants({ size: "md" }));
+    expect(buttonVariants({ size: "default" })).toBe(buttonVariants());
+  });
+
+  it.each([
+    ["icon-xs", "size-6"],
+    ["icon-sm", "size-8"],
+    ["icon", "size-10"],
+    ["icon-lg", "size-11"],
+  ] as const)("%s is a square of %s without padding", (size, square) => {
+    const classes = buttonVariants({ size }).split(" ");
+    expect(classes).toContain(square);
+    expect(classes.filter((name) => /^(p|px|h)-/.test(name))).toEqual([]);
   });
 
   // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on
