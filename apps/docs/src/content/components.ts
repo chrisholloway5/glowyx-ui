@@ -571,7 +571,7 @@ const breadcrumbsOwnProps: PropDocs<BreadcrumbsOwnProps> = {
 const breadcrumbsSeparatorProps = {
   children: {
     type: "ReactNode",
-    default: "a chevron",
+    default: "an arrow",
     description: "The mark between two items.",
   },
 } satisfies Partial<PropDocs<BreadcrumbsSeparatorProps>>;
@@ -2471,7 +2471,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [{ keys: "Tab", action: "Moves between the links in the trail." }],
     accessibility:
-      'Breadcrumbs is a navigation landmark named "Breadcrumbs" (set label to rename it) holding an ordered list. BreadcrumbsPage marks the current page with aria-current. Separators are hidden from screen readers, and their chevrons point the other way in right-to-left pages.',
+      'Breadcrumbs is a navigation landmark named "Breadcrumbs" (set label to rename it) holding an ordered list. BreadcrumbsPage marks the current page with aria-current. Separators are hidden from screen readers, and their arrows point the other way in right-to-left pages.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
