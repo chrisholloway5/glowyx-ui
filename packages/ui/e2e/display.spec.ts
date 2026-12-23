@@ -8,28 +8,98 @@ const open = fixture("display");
 for (const dir of ["ltr", "rtl"] as const) {
   test(`avatars in a group overlap whatever they are drawn as, in ${dir}`, async ({ page }) => {
     await open(page, { dir });
-    // Two plain ones, one that opens a tooltip, one in a link, and one with corners of its own.
+    // Two plain ones, one that opens a tooltip, one in a link, one in a tooltip's button, and one
+    // with corners of its own.
     const avatars = await page.getByTestId("avatars").evaluate((group) =>
       Array.from(group.children, (el) => {
         const { left, right, width, height } = el.getBoundingClientRect();
         const s = getComputedStyle(el);
-        return { left, right, width, height, ring: s.boxShadow, corner: s.borderRadius };
+        const line = s.textDecorationLine;
+        return { left, right, width, height, ring: s.boxShadow, corner: s.borderRadius, line };
       }),
     );
-    expect(avatars).toHaveLength(5);
+    expect(avatars).toHaveLength(6);
     for (const [i, avatar] of avatars.entries()) {
       expect([avatar.width, avatar.height], `avatar ${i}`).toEqual([40, 40]);
       expect(avatar.ring, `the ring of avatar ${i}`).toContain("0px 0px 0px 2px");
+      expect(avatar.line, `the line under avatar ${i}`).toBe("none");
       const before = avatars[i - 1];
       if (!before) continue;
       const overlap = dir === "ltr" ? before.right - avatar.left : avatar.right - before.left;
       expect(overlap, `avatar ${i} over the one before it`).toBeCloseTo(8, 1);
     }
     const corners = avatars.map((avatar) => Number.parseFloat(avatar.corner));
-    expect(Math.min(...corners.slice(0, 4)), "the round ones").toBeGreaterThanOrEqual(20);
-    expect(corners[4], "the one with its own corners").toBeLessThan(20);
+    expect(Math.min(...corners.slice(0, 5)), "the round ones").toBeGreaterThanOrEqual(20);
+    expect(corners[5], "the one with its own corners").toBeLessThan(20);
   });
 }
+
+/** The colours of points in the viewport, as red, green and blue. */
+async function pixels(page: Page, points: { x: number; y: number }[]) {
+  const picture = (await page.screenshot()).toString("base64");
+  return page.evaluate(
+    async ([data, at]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d") as CanvasRenderingContext2D;
+      context.drawImage(image, 0, 0);
+      return at.map(({ x, y }) => [...context.getImageData(x, y, 1, 1).data].slice(0, 3));
+    },
+    [picture, points] as const,
+  );
+}
+
+test("the ring of each avatar in a group shows over the one before it", async ({ page }) => {
+  // One fill for all, so that only the ring can tell two neighbours apart.
+  await open(page, {
+    host: "[data-slot=avatar-fallback] { background: blue; color: transparent }",
+  });
+  const seams = await page.getByTestId("avatars").evaluate((group) =>
+    Array.from(group.children)
+      .slice(1)
+      .map((el) => {
+        const { left, top, height } = el.getBoundingClientRect();
+        return { x: Math.floor(left) - 1, y: Math.floor(top + height / 2) };
+      }),
+  );
+  expect(seams).toHaveLength(5);
+  for (const [i, [red]] of (await pixels(page, seams)).entries())
+    expect(red, `the ring of avatar ${i + 1}`).toBeGreaterThan(200);
+});
+
+test("words after the avatars in a group keep a margin of their own", async ({ page }) => {
+  await open(page);
+  const [gap, off] = await page.getByTestId("counted").evaluate((group) => {
+    const [, last, others] = Array.from(group.children, (el) => el.getBoundingClientRect());
+    if (!last || !others) throw new Error("no words");
+    const words = document.createRange();
+    words.selectNodeContents(group.children[1]?.firstChild as Element);
+    const text = words.getBoundingClientRect();
+    return [others.left - last.right, (text.left + text.right) / 2 - (last.left + last.right) / 2];
+  });
+  expect(gap).toBeCloseTo(12, 1);
+  // Nothing covers the last avatar, so its initials are in its middle.
+  expect(off).toBeCloseTo(0, 0);
+});
+
+test("small avatars overlap less, which leaves room for their initials", async ({ page }) => {
+  await open(page);
+  const [overlap, off] = await page.getByTestId("small").evaluate((group) => {
+    const [, wide, next] = Array.from(group.children, (el) => el.getBoundingClientRect());
+    if (!wide || !next) throw new Error("no avatars");
+    const words = document.createRange();
+    words.selectNodeContents(group.children[1]?.firstChild as Element);
+    const text = words.getBoundingClientRect();
+    const middle = (wide.left + next.left - 2) / 2;
+    return [wide.right - next.left, (text.left + text.right) / 2 - middle];
+  });
+  expect(overlap).toBeCloseTo(6, 1);
+  expect(off).toBeCloseTo(0, 0);
+});
 
 for (const dir of ["ltr", "rtl"] as const) {
   test(`initials stand in the middle of what shows of their avatar, in ${dir}`, async ({
@@ -50,7 +120,7 @@ for (const dir of ["ltr", "rtl"] as const) {
         return (text.left + text.right) / 2 - (left + right) / 2;
       });
     });
-    expect(off).toHaveLength(5);
+    expect(off).toHaveLength(6);
     for (const [i, by] of off.entries()) expect(by, `avatar ${i}`).toBeCloseTo(0, 0);
   });
 }
@@ -191,6 +261,17 @@ for (const colorScheme of ["light", "dark"] as const) {
       const [plain, selected] = rows;
       expect(selected?.fill).toBe(await systemColor(page, "Canvas"));
       expect(selected?.looks).toEqual(plain?.looks);
+    });
+
+    test("every avatar in a group has an edge", async ({ page }) => {
+      await open(page);
+      const edges = await page.getByTestId("avatars").evaluate((group) =>
+        Array.from(group.querySelectorAll("[data-size]"), (el) => {
+          const { borderTopWidth, borderTopColor } = getComputedStyle(el);
+          return [borderTopWidth, borderTopColor === getComputedStyle(el).color];
+        }),
+      );
+      expect(edges).toEqual(Array(6).fill(["1px", true]));
     });
 
     test("lines, scrollbars and skeletons show, and so do Badge's and Alert's variants", async ({

@@ -52,6 +52,13 @@ function Avatars() {
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
       </a>
+      <Tooltip>
+        <TooltipTrigger>
+          <Avatar>
+            <AvatarFallback>BO</AvatarFallback>
+          </Avatar>
+        </TooltipTrigger>
+      </Tooltip>
       <Avatar className="rounded-md">
         <AvatarFallback>GX</AvatarFallback>
       </Avatar>
@@ -72,6 +79,31 @@ function People() {
         </Popover>
       ))}
     </AvatarGroup>
+  );
+}
+
+/** Small avatars, and two that are followed by words with a margin of their own. */
+function Counted() {
+  return (
+    <>
+      <AvatarGroup data-testid="small">
+        {["AL", "WM", "+2"].map((initials) => (
+          <Avatar key={initials} size="sm">
+            <AvatarFallback>{initials}</AvatarFallback>
+          </Avatar>
+        ))}
+      </AvatarGroup>
+      <style>{".others { margin-inline-start: 12px }"}</style>
+      <AvatarGroup data-testid="counted">
+        <Avatar>
+          <AvatarFallback>AL</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>MK</AvatarFallback>
+        </Avatar>
+        <span className="others">+5 others</span>
+      </AvatarGroup>
+    </>
   );
 }
 
@@ -188,6 +220,7 @@ function App() {
     <main style={{ display: "grid", gap: 16, width: 288 }}>
       <Avatars />
       <People />
+      <Counted />
       <Orders />
       <LongText />
       <Fills />

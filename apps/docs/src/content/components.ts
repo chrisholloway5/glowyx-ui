@@ -897,7 +897,11 @@ const avatarFallbackProps = {
 
 const avatarGroupProps = {
   render: renderRow,
-  className: classNameRow,
+  className: {
+    ...classNameRow,
+    description:
+      "Classes added after the component's own, so yours win. On a card, pass [&>*]:ring-card so the gaps match it.",
+  },
 } satisfies Partial<PropDocs<AvatarGroupProps>>;
 
 const badgeProps: PropDocs<BadgeOwnProps> = {
@@ -2142,7 +2146,14 @@ export const componentDocs: ComponentDoc[] = [
       { component: "Avatar", rows: avatarProps, inherits: everyPropOf("avatar", "Base UI Avatar") },
       { component: "AvatarImage", rows: avatarImageProps },
       { component: "AvatarFallback", rows: avatarFallbackProps },
-      { component: "AvatarGroup", rows: avatarGroupProps, inherits: renderNote("div") },
+      {
+        component: "AvatarGroup",
+        rows: avatarGroupProps,
+        inherits: {
+          ...renderNote("div"),
+          text: 'Put words such as "+5 others" after the group, not in it. Also takes any div attribute. More on render in',
+        },
+      },
     ],
     accessibility:
       "Give AvatarImage an alt with the person's name. Until the picture loads, or if it fails, the fallback's initials show instead. When the name is written next to the avatar, pass alt=\"\" and aria-hidden on Avatar so the name isn't read twice.",

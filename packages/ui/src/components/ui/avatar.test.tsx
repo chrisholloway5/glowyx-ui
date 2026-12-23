@@ -147,9 +147,9 @@ describe("Avatar", () => {
     for (const name of [
       "flex",
       "items-center",
-      "[&>*]:ring-2",
-      "[&>*]:ring-background",
-      "[&>:not([style*=fixed])~:not([style*=fixed])]:-ms-2",
+      "[:where(&>*):not(br)]:ring-2",
+      "[:where(&>*):not(br)]:ring-background",
+      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-overlap)",
     ]) {
       expect(group, name).toHaveClass(name);
     }
