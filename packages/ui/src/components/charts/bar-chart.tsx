@@ -39,19 +39,19 @@ export interface BarChartOwnProps<T extends object> {
   /** Accessible name of the chart, and of its data cursor and table. */
   label: string;
   /** What the chart shows, read after its name. */
-  description?: string;
+  description?: string | undefined;
   /** Columns, or a list of rows for long names. Default "vertical". */
-  orientation?: "vertical" | "horizontal";
+  orientation?: "vertical" | "horizontal" | undefined;
   /** Default: more than one series. */
-  legend?: boolean;
-  format?: Intl.NumberFormatOptions;
+  legend?: boolean | undefined;
+  format?: Intl.NumberFormatOptions | undefined;
   /** Vertical only. */
-  axisFormat?: Intl.NumberFormatOptions;
-  locale?: Intl.LocalesArgument;
+  axisFormat?: Intl.NumberFormatOptions | undefined;
+  locale?: Intl.LocalesArgument | undefined;
   /** Vertical only. */
-  indexLabel?: string;
-  noValueLabel?: string;
-  emptyLabel?: string;
+  indexLabel?: string | undefined;
+  noValueLabel?: string | undefined;
+  emptyLabel?: string | undefined;
 }
 
 export type BarChartProps<T extends object> = BarChartOwnProps<T> &

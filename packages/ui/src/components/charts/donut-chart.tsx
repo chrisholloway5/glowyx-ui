@@ -33,19 +33,19 @@ export interface DonutChartOwnProps<T extends object> {
   /** Accessible name of the chart, and of its legend table. */
   label: string;
   /** What the chart shows, read after its name. */
-  description?: string;
+  description?: string | undefined;
   /** A colour for each row of `data`, in order. A shorter list goes to the segments as drawn and starts again past its end, as the default five chart colours do. */
-  colors?: readonly string[];
+  colors?: readonly string[] | undefined;
   /** How many segments to draw before the smallest of the rest merge into Other. Default 5. */
-  maxSegments?: number;
-  otherLabel?: string;
-  totalLabel?: string;
-  shareLabel?: string;
-  format?: Intl.NumberFormatOptions;
-  locale?: Intl.LocalesArgument;
-  indexLabel?: string;
-  noValueLabel?: string;
-  emptyLabel?: string;
+  maxSegments?: number | undefined;
+  otherLabel?: string | undefined;
+  totalLabel?: string | undefined;
+  shareLabel?: string | undefined;
+  format?: Intl.NumberFormatOptions | undefined;
+  locale?: Intl.LocalesArgument | undefined;
+  indexLabel?: string | undefined;
+  noValueLabel?: string | undefined;
+  emptyLabel?: string | undefined;
 }
 
 export type DonutChartProps<T extends object> = DonutChartOwnProps<T> &

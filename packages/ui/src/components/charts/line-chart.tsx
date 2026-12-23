@@ -31,7 +31,7 @@ import {
 
 export interface LineChartSeries<K extends string = string> extends ChartSeries<K> {
   /** Fills the area under the line, fading to its base. Default false. */
-  area?: boolean;
+  area?: boolean | undefined;
 }
 
 export interface LineChartOwnProps<T extends object> {
@@ -44,17 +44,17 @@ export interface LineChartOwnProps<T extends object> {
   /** Accessible name of the chart, and of its data cursor and table. */
   label: string;
   /** What the chart shows, read after its name. */
-  description?: string;
+  description?: string | undefined;
   /** Default "smooth". */
-  curve?: "smooth" | "linear";
+  curve?: "smooth" | "linear" | undefined;
   /** Default: more than one series. */
-  legend?: boolean;
-  format?: Intl.NumberFormatOptions;
-  axisFormat?: Intl.NumberFormatOptions;
-  locale?: Intl.LocalesArgument;
-  indexLabel?: string;
-  noValueLabel?: string;
-  emptyLabel?: string;
+  legend?: boolean | undefined;
+  format?: Intl.NumberFormatOptions | undefined;
+  axisFormat?: Intl.NumberFormatOptions | undefined;
+  locale?: Intl.LocalesArgument | undefined;
+  indexLabel?: string | undefined;
+  noValueLabel?: string | undefined;
+  emptyLabel?: string | undefined;
 }
 
 export type LineChartProps<T extends object> = LineChartOwnProps<T> &

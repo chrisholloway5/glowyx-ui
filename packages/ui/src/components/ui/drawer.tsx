@@ -21,7 +21,7 @@ const swipeDirections = {
 
 export interface DrawerProps extends Omit<BaseDrawer.Root.Props, "swipeDirection"> {
   /** The edge it slides in from, and the way it is swiped away. Default `"right"`. */
-  side?: DrawerSide;
+  side?: DrawerSide | undefined;
 }
 
 /** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
@@ -74,9 +74,9 @@ export interface DrawerContentProps
   extends BaseDrawer.Popup.Props,
     Pick<BaseDrawer.Portal.Props, "container"> {
   /** Shows an icon button, named by `closeLabel`, in the top-right corner (top-left in right-to-left text). Default `true`. */
-  showCloseButton?: boolean;
+  showCloseButton?: boolean | undefined;
   /** Accessible name of the close button. Default `"Close"`. */
-  closeLabel?: string;
+  closeLabel?: string | undefined;
 }
 
 /** The drawer itself, with its backdrop. It slides in from the edge `Drawer`'s `side` names and scrolls its own content. */

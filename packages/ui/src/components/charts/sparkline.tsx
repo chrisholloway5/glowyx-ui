@@ -16,11 +16,11 @@ export interface SparklineOwnProps {
   /** The values, oldest first. `null` leaves a gap. */
   data: readonly (number | null)[];
   /** Accessible name: with it, an image named by it. Without it, hidden as decoration. */
-  label?: string;
+  label?: string | undefined;
   /** Fills a soft glow under the line. Default false. */
-  area?: boolean;
+  area?: boolean | undefined;
   /** Any CSS colour. Default the first chart colour. */
-  color?: string;
+  color?: string | undefined;
 }
 
 export type SparklineProps = SparklineOwnProps & Omit<PartProps<"span">, "children">;

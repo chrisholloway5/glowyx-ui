@@ -7,7 +7,7 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
   /** A ref to the scrolling element, for scrolling it from code. */
-  viewportRef?: React.Ref<HTMLDivElement>;
+  viewportRef?: React.Ref<HTMLDivElement> | undefined;
 }
 
 const scrollbarClasses =

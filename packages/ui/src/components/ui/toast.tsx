@@ -99,15 +99,15 @@ function dismiss(id?: string): void {
 }
 
 export interface ToastOptions {
-  description?: ReactNode;
-  action?: { label: ReactNode; onClick: () => void };
+  description?: ReactNode | undefined;
+  action?: { label: ReactNode; onClick: () => void } | undefined;
   /** Milliseconds before it goes away. 0 keeps it until it is closed. Default: the Toaster's. */
-  timeout?: number;
+  timeout?: number | undefined;
   /** `"high"` is read at once. Default `"low"`, and `"high"` for `toast.error`. */
-  priority?: "low" | "high";
+  priority?: "low" | "high" | undefined;
   /** Showing a toast with an id that is already showing replaces it in place. */
-  id?: string;
-  onClose?: () => void;
+  id?: string | undefined;
+  onClose?: (() => void) | undefined;
 }
 
 export interface ToastPromiseMessages<T> {
@@ -197,7 +197,7 @@ function keepFocus(event: { preventDefault(): void }) {
   event.preventDefault();
 }
 
-function ToastIcon({ type }: { type?: string }) {
+function ToastIcon({ type }: { type?: string | undefined }) {
   if (type === "loading") {
     return (
       <span
@@ -255,17 +255,17 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
 
 export interface ToasterProps {
   /** Where the toasts stack. Default `"bottom-right"`. */
-  position?: ToastPosition;
+  position?: ToastPosition | undefined;
   /** The most toasts on screen at once. Default 3. */
-  limit?: number;
+  limit?: number | undefined;
   /** Milliseconds before a toast goes away. 0 keeps toasts until they are closed. Default 5000. */
-  timeout?: number;
+  timeout?: number | undefined;
   /** The landmark's accessible name. Default `"Notifications"`. */
-  label?: string;
+  label?: string | undefined;
   /** Accessible name of each toast's close button. Default `"Close"`. */
-  closeLabel?: string;
+  closeLabel?: string | undefined;
   /** Merged onto the viewport. */
-  className?: string;
+  className?: string | undefined;
 }
 
 /** Shows the toasts `toast()` makes. Render it once, in the root layout. */

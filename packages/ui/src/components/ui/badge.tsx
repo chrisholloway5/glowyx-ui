@@ -5,7 +5,15 @@ import { statusClasses } from "../../lib/status-styles.js";
 
 export interface BadgeOwnProps {
   /** Default "default". */
-  variant?: "default" | "secondary" | "outline" | "info" | "success" | "warning" | "error";
+  variant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | undefined;
 }
 
 export type BadgeProps = BadgeOwnProps & PartProps<"span">;

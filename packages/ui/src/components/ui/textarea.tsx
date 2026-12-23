@@ -21,7 +21,7 @@ const textareaClasses = [
 
 export interface TextareaOwnProps {
   /** Grows with its content instead of scrolling, where the browser supports CSS field-sizing. Default `false`. */
-  autoGrow?: boolean;
+  autoGrow?: boolean | undefined;
 }
 
 /** A textarea's own attributes and events, plus Base UI Input's className, render and onValueChange. */

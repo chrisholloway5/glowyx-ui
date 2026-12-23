@@ -4,7 +4,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 export interface SpinnerOwnProps {
   /** Text a screen reader reads for the spinner. Default "Loading". */
-  label?: string;
+  label?: string | undefined;
 }
 export type SpinnerProps = SpinnerOwnProps & PartProps<"span">;
 

@@ -53,7 +53,7 @@ const headings = {
 
 export interface AccordionTriggerProps extends BaseAccordion.Trigger.Props {
   /** The level of the heading that holds the trigger. Default 3. */
-  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
 }
 
 export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(

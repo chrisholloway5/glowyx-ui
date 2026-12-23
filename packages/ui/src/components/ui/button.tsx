@@ -10,15 +10,15 @@ export { buttonVariants };
 
 export interface ButtonOwnProps {
   /** How much the button stands out. Default `"default"`. */
-  variant?: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
+  variant?: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link" | undefined;
   /**
    * Height and padding: `sm` 32px, `md` 40px, `lg` 44px. The icon sizes are squares of 24, 32, 40
    * and 44px; give them an `aria-label`. `"default"` is another name for `"md"`, for code written
    * for shadcn/ui. Default `"md"`.
    */
-  size?: "sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg";
+  size?: "sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | undefined;
   /** Shows a spinner and blocks clicks while keeping focus and the accessible name. Default `false`. */
-  loading?: boolean;
+  loading?: boolean | undefined;
 }
 
 export type ButtonProps = BaseButton.Props & ButtonOwnProps;

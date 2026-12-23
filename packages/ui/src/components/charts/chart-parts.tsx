@@ -135,7 +135,7 @@ export interface CartesianChartProps {
   chart: "line-chart" | "bar-chart";
   mode: "point" | "band";
   label: string;
-  description?: string;
+  description?: string | undefined;
   descriptionId: string;
   rows: readonly string[];
   series: readonly ChartSeriesView[];

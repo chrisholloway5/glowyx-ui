@@ -32,11 +32,11 @@ const styles = [
 
 export interface AuroraOwnProps {
   /** One colour per layer. Default: the theme's three glow colours. */
-  colors?: [string, string, string];
+  colors?: [string, string, string] | undefined;
   /** Drift speed multiplier: `2` is twice as fast. Default `1` (a 20-second cycle). */
-  speed?: number;
+  speed?: number | undefined;
   /** Softness of the light, in pixels. Default `80`. */
-  blur?: number;
+  blur?: number | undefined;
 }
 
 /** No children: Aurora sits beside the content it lights, and its root is hidden from assistive tech. */

@@ -23,11 +23,11 @@ const keyframes = [
 
 export interface GradientTextOwnProps {
   /** Colours of the gradient, in order. It loops back to the first. Default: the theme's cobalt and coral glows. */
-  colors?: string[];
+  colors?: string[] | undefined;
   /** Seconds per cycle. Default `6`. */
-  speed?: number;
+  speed?: number | undefined;
   /** Set `false` for a still gradient. Default `true`. */
-  animate?: boolean;
+  animate?: boolean | undefined;
 }
 
 export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &

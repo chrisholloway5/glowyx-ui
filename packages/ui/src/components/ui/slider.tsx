@@ -7,7 +7,7 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface SliderOwnProps {
   /** An accessible name for each thumb, in order. Needed for range sliders, and when there is no SliderLabel. */
-  thumbLabels?: string[];
+  thumbLabels?: string[] | undefined;
 }
 
 export type SliderProps = BaseSlider.Root.Props & SliderOwnProps;

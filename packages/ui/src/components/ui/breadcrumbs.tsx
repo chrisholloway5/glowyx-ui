@@ -4,7 +4,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 export interface BreadcrumbsOwnProps {
   /** Accessible name of the navigation landmark. Default "Breadcrumbs". */
-  label?: string;
+  label?: string | undefined;
 }
 export type BreadcrumbsProps = BreadcrumbsOwnProps & PartProps<"nav">;
 
@@ -87,7 +87,7 @@ export const BreadcrumbsSeparator = forwardRef<HTMLElement, BreadcrumbsSeparator
 
 export interface BreadcrumbsEllipsisOwnProps {
   /** Accessible name of the pages it stands for. Default "More pages". */
-  label?: string;
+  label?: string | undefined;
 }
 export type BreadcrumbsEllipsisProps = BreadcrumbsEllipsisOwnProps & PartProps<"span">;
 

@@ -76,7 +76,7 @@ export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow
 
 export interface TableHeadOwnProps {
   /** How this column is sorted, when it is the sorted one. Sets aria-sort; leave it out on every other column. */
-  sort?: "ascending" | "descending";
+  sort?: "ascending" | "descending" | undefined;
 }
 export type TableHeadProps = TableHeadOwnProps & PartProps<"th">;
 

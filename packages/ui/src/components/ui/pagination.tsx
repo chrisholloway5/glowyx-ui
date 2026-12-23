@@ -6,7 +6,7 @@ import { buttonVariants } from "../../lib/button-variants.js";
 
 export interface PaginationOwnProps {
   /** Accessible name of the navigation landmark. Default "Pagination". */
-  label?: string;
+  label?: string | undefined;
 }
 export type PaginationProps = PaginationOwnProps & PartProps<"nav">;
 
@@ -47,12 +47,12 @@ const outOfUse = { role: "link", "aria-disabled": "true", "data-disabled": "" };
 
 export interface PaginationLinkOwnProps {
   /** Marks the current page: aria-current="page", in the outline style. */
-  current?: boolean;
+  current?: boolean | undefined;
   /**
    * Dims the link and takes it out of use: no href, role="link", aria-disabled="true" and
    * data-disabled. On a part rendered as a button, put disabled on the button instead.
    */
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 export type PaginationLinkProps = PaginationLinkOwnProps & PartProps<"a">;
 
@@ -79,9 +79,9 @@ export const PaginationLink = forwardRef<HTMLElement, PaginationLinkProps>(funct
 
 export interface PaginationStepOwnProps {
   /** Accessible name, and the text shown from the sm breakpoint up. Default "Previous", or "Next". */
-  label?: string;
+  label?: string | undefined;
   /** As on PaginationLink. */
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 export type PaginationPreviousProps = PaginationStepOwnProps & PartProps<"a">;
 
@@ -152,7 +152,7 @@ export const PaginationNext = forwardRef<HTMLElement, PaginationNextProps>(funct
 
 export interface PaginationEllipsisOwnProps {
   /** Accessible name of the pages it stands for. Default "More pages". */
-  label?: string;
+  label?: string | undefined;
 }
 export type PaginationEllipsisProps = PaginationEllipsisOwnProps & PartProps<"span">;
 

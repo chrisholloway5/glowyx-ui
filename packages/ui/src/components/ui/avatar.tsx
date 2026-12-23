@@ -7,7 +7,7 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface AvatarProps extends BaseAvatar.Root.Props {
   /** Default "md". */
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | undefined;
 }
 
 const sizeClasses: Record<NonNullable<AvatarProps["size"]>, string> = {

@@ -6,7 +6,7 @@ export interface PaginationRangeOptions {
   /** How many pages there are. */
   pageCount: number;
   /** How many pages to show on each side of the current one. Default 1. */
-  siblings?: number;
+  siblings?: number | undefined;
 }
 
 function run(from: number, to: number): number[] {

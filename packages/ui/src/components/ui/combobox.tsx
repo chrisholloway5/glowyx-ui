@@ -44,11 +44,11 @@ export type ComboboxProps<Value = unknown> = BaseCombobox.Root.Props<Value>;
 
 export interface ComboboxInputProps extends BaseCombobox.Input.Props {
   /** Shows a button that clears the choice. Default `false`. */
-  showClear?: boolean;
+  showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
-  clearLabel?: string;
+  clearLabel?: string | undefined;
   /** Accessible name of the button that opens the list. Default `"Show options"`. */
-  triggerLabel?: string;
+  triggerLabel?: string | undefined;
 }
 
 /** The text field, with its buttons. `className` styles the frame; every other prop goes to the input. */

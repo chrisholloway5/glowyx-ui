@@ -6,9 +6,9 @@ import { type Status, statusChip, statusClasses, statusIcons } from "../../lib/s
 
 export interface AlertOwnProps {
   /** Default "default". */
-  variant?: Status;
+  variant?: Status | undefined;
   /** The icon in the status chip. The four statuses show their own; null shows none. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
 }
 
 export type AlertProps = AlertOwnProps & PartProps<"div">;

@@ -4,7 +4,7 @@ import { type RefObject, useEffect, useState } from "react";
 
 export interface UseInViewOptions {
   /** Grows or shrinks the viewport box, in CSS margin syntax. Default `"0px"`. */
-  rootMargin?: string;
+  rootMargin?: string | undefined;
 }
 
 /**

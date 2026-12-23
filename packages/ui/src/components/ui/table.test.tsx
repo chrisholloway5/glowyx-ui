@@ -16,7 +16,7 @@ import {
   TableSortButton,
 } from "./table.js";
 
-function Example({ sort }: { sort?: "ascending" | "descending" }) {
+function Example({ sort }: { sort?: "ascending" | "descending" | undefined }) {
   return (
     <Table>
       <TableCaption>Recent orders</TableCaption>

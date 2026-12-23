@@ -40,11 +40,11 @@ const stepperClasses = [
 
 export interface NumberFieldOwnProps {
   /** Accessible name of the minus button. Default "Decrease". */
-  decrementLabel?: string;
+  decrementLabel?: string | undefined;
   /** Accessible name of the plus button. Default "Increase". */
-  incrementLabel?: string;
+  incrementLabel?: string | undefined;
   /** Shown while the input is empty. */
-  placeholder?: string;
+  placeholder?: string | undefined;
 }
 
 export type NumberFieldProps = BaseNumberField.Root.Props & NumberFieldOwnProps;

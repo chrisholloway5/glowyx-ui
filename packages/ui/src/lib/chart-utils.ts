@@ -8,7 +8,7 @@ export type NumericKey<T> = {
 export interface ChartSeries<K extends string = string> {
   key: K;
   label: string;
-  color?: string;
+  color?: string | undefined;
 }
 
 /** A finite number, or null for null, undefined, a missing field, NaN, ±Infinity and anything not a number. */

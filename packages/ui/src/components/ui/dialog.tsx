@@ -31,9 +31,9 @@ export interface DialogContentProps
   extends BaseDialog.Popup.Props,
     Pick<BaseDialog.Portal.Props, "container"> {
   /** Shows an icon button, named by `closeLabel`, in the top-right corner (top-left in right-to-left text). Default `true`. */
-  showCloseButton?: boolean;
+  showCloseButton?: boolean | undefined;
   /** Accessible name of the close button. Default `"Close"`. */
-  closeLabel?: string;
+  closeLabel?: string | undefined;
 }
 
 /** The dialog itself, with its backdrop, centred in a scrollable viewport. */

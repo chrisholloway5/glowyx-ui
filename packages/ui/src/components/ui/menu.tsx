@@ -76,7 +76,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
 const itemClasses = cn(popupClasses.item, "pe-2 [&_svg]:size-4 [&_svg]:shrink-0");
 
 export interface MenuItemProps extends BaseMenu.Item.Props {
-  variant?: "default" | "destructive";
+  variant?: "default" | "destructive" | undefined;
 }
 
 export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
