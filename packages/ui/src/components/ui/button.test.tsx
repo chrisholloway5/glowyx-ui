@@ -4,6 +4,7 @@ import { cloneElement, createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Button, type ButtonProps, buttonVariants } from "./button.js";
+import { Menu, MenuTrigger } from "./menu.js";
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
 const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
@@ -159,6 +160,49 @@ describe("Button", () => {
     expect(b).toHaveFocus();
     await userEvent.click(b);
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("gives a disabled or loading button no hover or pressed look", () => {
+    const { rerender } = render(<Button variant="secondary">Save</Button>);
+    const b = screen.getByRole("button");
+    const look = () => b.className.split(" ").filter((name) => /^(hover|active):/.test(name));
+    expect(look()).toHaveLength(2);
+    for (const props of [{ disabled: true }, { loading: true }]) {
+      rerender(
+        <Button variant="secondary" {...props}>
+          Save
+        </Button>,
+      );
+      expect(look()).toEqual([]);
+    }
+    // The caller's own classes stay: they may be there for just this.
+    rerender(
+      <Button disabled className="hover:bg-red-500">
+        Save
+      </Button>,
+    );
+    expect(look()).toEqual(["hover:bg-red-500"]);
+  });
+
+  it("a menu's disabled trigger has no hover or pressed look either", () => {
+    render(
+      <Menu>
+        <MenuTrigger disabled render={<Button />}>
+          Actions
+        </MenuTrigger>
+      </Menu>,
+    );
+    expect(screen.getByRole("button").className).not.toMatch(/(^|\s)(hover|active):/);
+  });
+
+  it("the caller's own hover and pressed fills replace ours", () => {
+    render(<Button className="bg-red-500 hover:bg-red-600 active:bg-red-700">X</Button>);
+    const fills = screen.getByRole("button").className.split(" ");
+    expect(fills.filter((name) => /^(hover:|active:)?bg-/.test(name))).toEqual([
+      "bg-red-500",
+      "hover:bg-red-600",
+      "active:bg-red-700",
+    ]);
   });
 
   it("renders another element through the render prop, keeping button semantics", () => {

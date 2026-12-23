@@ -61,7 +61,54 @@ test.describe("a loading button", () => {
 test("a button's hidden text stays in a scrolling container", async ({ page }) => {
   await open(page);
   await expect(page.getByTestId("scroller").getByText("Remove row")).toHaveCount(2);
-  expect(
-    await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
-  ).toBeLessThanOrEqual(0);
+  // Escaped, it would make the page as tall as the scroller's 3000px of content.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(2000);
+});
+
+/** The fill of the button with this test id, once its transition is over. */
+async function fill(page: Page, id: string) {
+  return page.getByTestId(id).evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((animation) => animation.finished));
+    return getComputedStyle(el).backgroundColor;
+  });
+}
+
+for (const dark of [false, true]) {
+  const theme = dark ? "dark" : "light";
+  for (const variant of ["default", "secondary", "outline", "ghost", "destructive"]) {
+    test(`${variant} shows a pointer and a press in the ${theme} theme`, async ({ page }) => {
+      await open(page, { dark });
+      const rest = await fill(page, variant);
+      await page.getByTestId(variant).hover();
+      const hover = await fill(page, variant);
+      await page.mouse.down();
+      const pressed = await fill(page, variant);
+      expect(new Set([rest, hover, pressed]).size, `${rest}, ${hover}, ${pressed}`).toBe(3);
+    });
+  }
+}
+
+for (const id of ["disabled", "disabled-focusable", "loading"]) {
+  test(`a button that is ${id} answers neither`, async ({ page }) => {
+    await open(page);
+    const rest = await fill(page, id);
+    await page.getByTestId(id).hover({ force: true });
+    expect(await fill(page, id)).toBe(rest);
+    await page.mouse.down();
+    expect(await fill(page, id)).toBe(rest);
+  });
+}
+
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test("a link button is underlined while it is pressed", async ({ page }) => {
+    await open(page);
+    const link = page.getByTestId("link");
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+    await link.hover();
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+    await page.mouse.down();
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+  });
 });

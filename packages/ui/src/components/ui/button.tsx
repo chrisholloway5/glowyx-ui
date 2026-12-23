@@ -36,6 +36,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   },
   ref,
 ) {
+  const classes = buttonVariants({ variant, size });
   const icon = size.startsWith("icon");
   const text = Children.toArray(children).some((child) => typeof child !== "object");
   return (
@@ -47,7 +48,12 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
       aria-busy={loading || undefined}
       disabled={disabled || loading}
       focusableWhenDisabled={loading || focusableWhenDisabled}
-      className={mergeClassName(buttonVariants({ variant, size }), className)}
+      // Out of use, it answers neither pointer nor press. Taken out rather than overridden, so that
+      // the caller's own colours still win.
+      className={mergeClassName(
+        disabled || loading ? classes.replace(/ (?:hover|active):\S+/g, "") : classes,
+        className,
+      )}
       {...props}
     >
       {/* A page translator puts elements of its own in place of text, and React then throws when it

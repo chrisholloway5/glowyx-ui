@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { clampRgb, differenceCiede2000, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { buttonVariants } from "../lib/button-variants.js";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
 const css = readFileSync(join(import.meta.dirname, "tokens.css"), "utf8");
@@ -183,6 +184,43 @@ describe("theme tokens", () => {
       expect(ratio, `foreground on the held fill in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+  // Button's fills under a pointer and under a press: a token mixed with the text colour, with the
+  // label on top.
+  it.each([
+    ["default", "active", "primary", "primary-foreground"],
+    ["destructive", "active", "destructive", "destructive-foreground"],
+    ["secondary", "hover", "secondary", "secondary-foreground"],
+    ["secondary", "active", "secondary", "secondary-foreground"],
+    ["outline", "active", "muted", "foreground"],
+    ["ghost", "active", "muted", "foreground"],
+  ] as const)(
+    "the %s button's %s fill shows, and keeps its label at 4.5:1",
+    (variant, state, fill, label) => {
+      const mix = new RegExp(
+        `^${state}:bg-\\[color-mix\\(in_oklab,var\\(--${fill}\\)_(\\d+)%,var\\(--foreground\\)\\)\\]$`,
+      );
+      const percent = buttonVariants({ variant })
+        .split(" ")
+        .map((name) => mix.exec(name)?.[1])
+        .find(Boolean);
+      if (!percent) throw new Error(`${variant} mixes no ${state} fill from ${fill}`);
+      for (const [mode, tokens] of Object.entries(modes)) {
+        const mixed = interpolate(
+          [tokens[fill] ?? "", tokens.foreground ?? ""],
+          "oklab",
+        )(1 - Number(percent) / 100);
+        expect(
+          wcagContrast(tokens[label] ?? "", mixed),
+          `${label} on it in ${mode} mode`,
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+          wcagContrast(tokens[fill] ?? "", mixed),
+          `it against ${fill} in ${mode} mode`,
+        ).toBeGreaterThanOrEqual(1.15);
+      }
+    },
+  );
 
   it("chart marks keep 3:1 on the band behind the active category", () => {
     const source = readFileSync(

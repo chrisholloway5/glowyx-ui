@@ -27,17 +27,19 @@ export const buttonVariants = cva(
   ],
   {
     variants: {
+      // A press mixes in the text colour: a fill that fades towards the page loses its label's contrast.
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:ring-ring",
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:bg-[color-mix(in_oklab,var(--primary)_85%,var(--foreground))] focus-visible:ring-ring",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring",
+          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--secondary)_93%,var(--foreground))] active:bg-[color-mix(in_oklab,var(--secondary)_86%,var(--foreground))] focus-visible:ring-ring",
         outline:
-          "border border-input bg-background text-foreground hover:bg-muted focus-visible:ring-ring",
-        ghost: "text-foreground hover:bg-muted focus-visible:ring-ring",
+          "border border-input bg-background text-foreground hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))] focus-visible:ring-ring",
+        ghost:
+          "text-foreground hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))] focus-visible:ring-ring",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive",
-        link: "text-primary underline-offset-4 hover:underline focus-visible:ring-ring",
+          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 active:bg-[color-mix(in_oklab,var(--destructive)_85%,var(--foreground))] focus-visible:ring-destructive",
+        link: "text-primary underline-offset-4 hover:underline active:underline focus-visible:ring-ring",
       },
       size: {
         sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem]",

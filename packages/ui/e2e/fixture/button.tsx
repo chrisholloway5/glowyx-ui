@@ -2,6 +2,7 @@
 import { Button, buttonVariants } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
+const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
 const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
 function Trash() {
@@ -15,6 +16,17 @@ function Trash() {
 function App() {
   return (
     <main style={{ display: "grid", gap: 16, justifyItems: "start" }}>
+      {variants.map((variant) => (
+        <Button key={variant} data-testid={variant} variant={variant}>
+          Save
+        </Button>
+      ))}
+      <Button data-testid="disabled" disabled>
+        Save
+      </Button>
+      <Button data-testid="disabled-focusable" disabled focusableWhenDisabled>
+        Save
+      </Button>
       <Button data-testid="loading" loading>
         <span>Save</span>
       </Button>
