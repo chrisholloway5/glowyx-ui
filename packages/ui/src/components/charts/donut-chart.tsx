@@ -336,7 +336,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
       ) : (
         <div
           data-slot="donut-chart-body"
-          className="flex min-h-48 items-center justify-center text-muted-foreground text-sm"
+          className="wrap-anywhere flex min-h-48 items-center justify-center text-center text-muted-foreground text-sm"
         >
           {emptyLabel}
         </div>

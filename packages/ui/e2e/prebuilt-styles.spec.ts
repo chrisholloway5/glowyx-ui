@@ -1513,6 +1513,30 @@ for (const [condition, host] of [
       await expect(total).toHaveCSS("font-size", "28px");
     });
 
+    test("a donut's empty text wraps inside its chart, with every line centred", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const root = page.getByTestId("donut-chart-empty");
+      await root.evaluate((el) => {
+        el.style.width = "240px";
+      });
+      const lines = await root.locator("[data-slot=donut-chart-body]").evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return Array.from(range.getClientRects(), (line) => ({
+          left: line.left - box.left,
+          right: box.right - line.right,
+        }));
+      });
+      expect(lines.length).toBeGreaterThan(1);
+      for (const { left, right } of lines) {
+        expect(Math.min(left, right)).toBeGreaterThanOrEqual(-0.5);
+        expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+      }
+    });
+
     test("a donut shows the segment under the pointer in its centre", async ({ page }) => {
       await open(page, host);
       await page.keyboard.press("Escape");

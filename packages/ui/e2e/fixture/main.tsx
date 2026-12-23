@@ -693,6 +693,15 @@ function App() {
           locale="en-US"
         />
       </div>
+      <div data-testid="donut-chart-empty" style={{ width: "100%" }}>
+        <DonutChart
+          data={[] as { product: string; sales: number }[]}
+          index="product"
+          series={{ key: "sales", label: "Sales" }}
+          label="Sales by product"
+          emptyLabel={`No sales yet. Import the first ones from ${longUrl}`}
+        />
+      </div>
       {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
       <Dialog modal={false}>
         <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>
