@@ -2744,7 +2744,7 @@ export const componentDocs: ComponentDoc[] = [
       chartColoursNote,
     ],
     accessibility:
-      'Without label it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With label it is an image with that name, so let the label say the trend, such as "Revenue, rising over 30 days".',
+      'Without label it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With label it is an image with that name, so let the label say the trend, such as "Revenue, rising over 30 days". To link it, put it inside a link instead of rendering it as one.',
     motion: "It doesn't move.",
   },
 ];
