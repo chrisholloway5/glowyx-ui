@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -666,6 +667,46 @@ describe("Toaster", () => {
     expect(viewport).toHaveClass("extra", "fixed", "z-60");
     expect(viewport.className.endsWith("extra")).toBe(true);
     expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
+  });
+
+  it("passes its ref, attributes and handlers to the viewport", async () => {
+    const ref = createRef<HTMLDivElement>();
+    const onKeyDown = vi.fn();
+    render(
+      <Toaster
+        ref={ref}
+        id="toasts"
+        style={{ zIndex: 100 }}
+        data-testid="toasts"
+        data-slot="mine"
+        aria-describedby="hint"
+        onKeyDown={onKeyDown}
+      />,
+    );
+    const viewport = screen.getByRole("region", { name: "Notifications" });
+    expect(ref.current).toBe(viewport);
+    expect(viewport).toHaveAttribute("id", "toasts");
+    expect(viewport).toHaveStyle({ zIndex: "100" });
+    expect(viewport).toHaveAttribute("data-testid", "toasts");
+    expect(viewport).toHaveAttribute("aria-describedby", "hint");
+    // An open Dialog knows a press on a toast by it.
+    expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
+    act(() => viewport.focus());
+    await userEvent.keyboard("a");
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("puts the toasts in its container", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const { unmount } = render(<Toaster container={root} />);
+    act(() => {
+      toast("Saved");
+    });
+    await waitFor(() => expect(root.querySelector("[data-slot=toast]")).toHaveTextContent("Saved"));
+    expect(document.querySelector("[data-slot=toast-viewport]")).toBeNull();
+    unmount();
+    host.remove();
   });
 
   it("puts data-slot on every part", async () => {

@@ -82,6 +82,7 @@ import type {
   TabsTriggerProps,
   TextareaOwnProps,
   TextareaProps,
+  ToasterOwnProps,
   ToasterProps,
   ToastOptions,
   ToggleGroupProps,
@@ -1009,7 +1010,7 @@ const alertProps: PropDocs<AlertOwnProps> = {
   },
 };
 
-const toasterProps: PropDocs<ToasterProps> = {
+const toasterProps: PropDocs<ToasterOwnProps & Pick<ToasterProps, "className">> = {
   position: {
     type: '"top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right"',
     default: '"bottom-right"',
@@ -1038,6 +1039,7 @@ const toasterProps: PropDocs<ToasterProps> = {
     default: '"Close"',
     description: "The accessible name of each toast's close button.",
   },
+  container: containerRow("the viewport that holds the toasts"),
   className: {
     type: "string",
     description: "Added to the viewport that holds the toasts, after the defaults.",
@@ -2382,7 +2384,15 @@ export const componentDocs: ComponentDoc[] = [
       '// Render <Toaster /> once, in your root layout, after {children}.\n// toast() also has info, warning, error, promise and dismiss.\nexport function SaveButton() {\n  return (\n    <Button onClick={() => toast.success("Changes saved")}>\n      Save changes\n    </Button>\n  );\n}',
     examples: ["toast-basic", "toast-status", "toast-action", "toast-promise"],
     props: [
-      { component: "Toaster", rows: toasterProps },
+      {
+        component: "Toaster",
+        rows: toasterProps,
+        inherits: {
+          text: "The ref and the other props go to the viewport. It also takes every prop but children of",
+          label: "Base UI Toast's Viewport",
+          href: baseUi("toast"),
+        },
+      },
       { component: "toast()", rows: toastOptionsProps },
     ],
     keyboard: [

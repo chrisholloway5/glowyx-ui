@@ -3,7 +3,7 @@
 import { Toast as BaseToast, type ToastManagerAddOptions } from "@base-ui/react/toast";
 import { cn } from "cn";
 import { LoaderCircleIcon, XIcon } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import { forwardRef, type ReactNode, useEffect } from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -283,7 +283,7 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
   ));
 }
 
-export interface ToasterProps {
+export interface ToasterOwnProps extends Pick<BaseToast.Portal.Props, "container"> {
   /** Where the toasts stack. Default `"bottom-right"`. */
   position?: ToastPosition | undefined;
   /**
@@ -300,19 +300,26 @@ export interface ToasterProps {
   label?: string | undefined;
   /** Accessible name of each toast's close button. Default `"Close"`. */
   closeLabel?: string | undefined;
-  /** Merged onto the viewport. */
-  className?: string | undefined;
 }
+export type ToasterProps = ToasterOwnProps & Omit<BaseToast.Viewport.Props, "children">;
 
-/** Shows the toasts `toast()` makes. Render it once, in the root layout. */
-export function Toaster({
-  position = "bottom-right",
-  limit = 3,
-  timeout = 5000,
-  label = "Notifications",
-  closeLabel = "Close",
-  className,
-}: ToasterProps) {
+/**
+ * Shows the toasts `toast()` makes. Render it once, in the root layout. Its ref, `className` and
+ * the props that aren't its own go to the viewport, the box that holds the toasts.
+ */
+export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster(
+  {
+    position = "bottom-right",
+    limit = 3,
+    timeout = 5000,
+    label = "Notifications",
+    closeLabel = "Close",
+    container,
+    className,
+    ...props
+  },
+  ref,
+) {
   // A child's effects run before its parent's, so the Provider has subscribed by the time this flushes.
   useEffect(() => {
     mountedToasters++;
@@ -325,10 +332,13 @@ export function Toaster({
   }, []);
   return (
     <BaseToast.Provider toastManager={manager} limit={limit} timeout={timeout}>
-      <BaseToast.Portal>
+      <BaseToast.Portal container={container}>
         <BaseToast.Viewport
-          data-slot="toast-viewport"
+          ref={ref}
           aria-label={label}
+          {...props}
+          // After the props: an open Dialog knows a press on a toast by it, and stays open.
+          data-slot="toast-viewport"
           className={mergeClassName(
             cn(toastClasses.viewport, positionClasses[position]),
             className,
@@ -339,4 +349,4 @@ export function Toaster({
       </BaseToast.Portal>
     </BaseToast.Provider>
   );
-}
+});

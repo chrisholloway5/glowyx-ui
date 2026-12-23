@@ -373,6 +373,7 @@ export {
 } from "./components/ui/textarea.js";
 export {
   Toaster,
+  type ToasterOwnProps,
   type ToasterProps,
   type ToastOptions,
   type ToastPosition,
