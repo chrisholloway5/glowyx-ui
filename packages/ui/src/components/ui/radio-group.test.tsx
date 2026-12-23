@@ -248,6 +248,43 @@ describe("RadioGroup", () => {
     expectTypeOf<RadioGroupProps<Plan>["value"]>().toEqualTypeOf<Plan | undefined>();
   });
 
+  it("takes the focus from code through inputRef, before and after its form resets", async () => {
+    const inputRef = createRef<HTMLInputElement>();
+    const { container } = render(
+      <form>
+        <RadioGroup aria-label="Plan" inputRef={inputRef} defaultValue="pro">
+          <RadioGroupItem aria-label="Starter" value="starter" />
+          <RadioGroupItem aria-label="Pro" value="pro" />
+        </RadioGroup>
+      </form>,
+    );
+    const focusFromCode = () =>
+      act(() => {
+        (document.activeElement as HTMLElement).blur();
+        inputRef.current?.focus();
+      });
+    focusFromCode();
+    expect(screen.getByRole("radio", { name: "Pro" })).toHaveFocus();
+    await userEvent.click(screen.getByRole("radio", { name: "Starter" }));
+    focusFromCode();
+    expect(screen.getByRole("radio", { name: "Starter" })).toHaveFocus();
+    await act(async () => (container.querySelector("form") as HTMLFormElement).reset());
+    focusFromCode();
+    expect(screen.getByRole("radio", { name: "Pro" })).toHaveFocus();
+  });
+
+  it("takes the focus on its first option through inputRef while none is checked", () => {
+    const inputRef = createRef<HTMLInputElement>();
+    render(
+      <RadioGroup aria-label="Plan" inputRef={inputRef}>
+        <RadioGroupItem aria-label="Starter" value="starter" />
+        <RadioGroupItem aria-label="Pro" value="pro" />
+      </RadioGroup>,
+    );
+    act(() => inputRef.current?.focus());
+    expect(screen.getByRole("radio", { name: "Starter" })).toHaveFocus();
+  });
+
   it("takes no children in an item: its text goes in a label", () => {
     render(
       <RadioGroup aria-label="Plan">

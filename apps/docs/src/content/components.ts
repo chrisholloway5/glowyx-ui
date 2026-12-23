@@ -383,6 +383,11 @@ const radioGroupProps = {
     default: "false",
     description: "Stops every option from being checked.",
   },
+  inputRef: {
+    type: "React.Ref<HTMLInputElement>",
+    description:
+      "Moves the focus from code: inputRef.current.focus() goes to the checked option, or to the first while none is checked. The group's own ref is a div, which can't take the focus.",
+  },
 } satisfies Partial<PropDocs<RadioGroupProps>>;
 
 const radioGroupItemProps = {
