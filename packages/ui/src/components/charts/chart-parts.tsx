@@ -310,7 +310,7 @@ function DrawnChart({
       const widths = Array.from(axis.children, (item) => item.scrollWidth);
       const next = fitStride(widths, axis.clientWidth, mode);
       if (next === null) return;
-      // The same answer keeps the same object, so a resize that changes nothing draws nothing.
+      // The same answer keeps the same object, so a new width that changes nothing draws nothing.
       setMeasured((last) =>
         last?.key === labelsKey && last.stride === next ? last : { key: labelsKey, stride: next },
       );
