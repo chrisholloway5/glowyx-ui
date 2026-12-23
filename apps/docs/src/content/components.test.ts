@@ -50,6 +50,21 @@ describe("componentDocs", () => {
     for (const doc of componentDocs) expect(doc.slug).toBe(doc.registryName);
   });
 
+  it("imports every component its usage renders", () => {
+    for (const doc of componentDocs) {
+      const imported = new Set([
+        ...doc.imports,
+        ...(doc.usageImports ?? []).flatMap((i) => i.names),
+      ]);
+      const declared = new Set(
+        [...doc.usage.matchAll(/(?:function|const)\s+([A-Z]\w*)/g)].map((match) => match[1]),
+      );
+      const used = [...doc.usage.matchAll(/<([A-Z]\w*)/g)].map((match) => match[1] as string);
+      for (const name of used)
+        expect(imported.has(name) || declared.has(name), `${doc.slug}: ${name}`).toBe(true);
+    }
+  });
+
   it("gives every page at least one props table", () => {
     for (const doc of componentDocs) {
       expect(doc.props.length, doc.slug).toBeGreaterThan(0);

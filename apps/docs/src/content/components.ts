@@ -2421,7 +2421,7 @@ export const componentDocs: ComponentDoc[] = [
     description: "One section that opens and closes from a trigger.",
     category: "navigation",
     registryName: "collapsible",
-    imports: ["Collapsible", "CollapsibleContent", "CollapsibleTrigger"],
+    imports: ["Button", "Collapsible", "CollapsibleContent", "CollapsibleTrigger"],
     usage:
       'export function OrderItems() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>Show items</CollapsibleTrigger>\n      <CollapsibleContent>Notebook, pen set and desk lamp.</CollapsibleContent>\n    </Collapsible>\n  );\n}',
     examples: ["collapsible-basic"],
