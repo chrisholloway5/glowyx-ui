@@ -125,6 +125,8 @@ function App() {
         defaultValue={2}
         className="host-look"
       />
+      <Input data-testid="file-padded" aria-label="Photo" type="file" className="host-padding" />
+      <Input data-testid="file-disabled" aria-label="Photo" type="file" disabled />
       <fieldset disabled>
         <Input data-testid="input-fieldset" aria-label="Name" />
         <NumberField data-testid="number-field-fieldset" aria-label="Guests" defaultValue={2} />

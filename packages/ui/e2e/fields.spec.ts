@@ -193,13 +193,23 @@ test.describe("in forced colours", () => {
     }
   });
 
-  test("so is Number Field in a disabled fieldset", async ({ page }) => {
+  test("so are Number Field in a disabled fieldset and the button of a file input", async ({
+    page,
+  }) => {
     await open(page);
     const gray = await grayText(page);
     const frame = page.getByTestId("number-field-fieldset");
     await expect.soft(frame).toHaveCSS("border-top-color", gray);
     await expect.soft(frame).toHaveCSS("color", gray);
     await expect.soft(frame).toHaveCSS("opacity", "1");
+    const button = await page.getByTestId("file-disabled").evaluate((el) => {
+      const { color, borderTopColor, borderTopWidth } = getComputedStyle(
+        el,
+        "::file-selector-button",
+      );
+      return { color, borderTopColor, borderTopWidth };
+    });
+    expect(button).toEqual({ color: gray, borderTopColor: gray, borderTopWidth: "1px" });
   });
 
   test("so are a step button at its limit and the label of a disabled control", async ({
@@ -294,6 +304,48 @@ test.describe("a file input on a narrow screen", () => {
       });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+});
+
+test.describe("the button of a file input", () => {
+  const button = (page: Page, testId: string) =>
+    page.getByTestId(testId).evaluate((el) => {
+      const { backgroundColor, cursor, height, lineHeight, fontSize } = getComputedStyle(
+        el,
+        "::file-selector-button",
+      );
+      return { backgroundColor, cursor, height, lineHeight, fontSize };
+    });
+
+  test("answers the mouse, but not when it is disabled", async ({ page }) => {
+    await open(page);
+    for (const [testId, cursor, answers] of [
+      ["file-md", "pointer", true],
+      ["file-disabled", "not-allowed", false],
+    ] as const) {
+      const rest = await button(page, testId);
+      expect.soft(rest.cursor, testId).toBe(cursor);
+      // Over the button, at the start of the field.
+      await page.getByTestId(testId).hover({ position: { x: 30, y: 20 }, force: true });
+      const hovered = await button(page, testId);
+      expect.soft(hovered.backgroundColor !== rest.backgroundColor, testId).toBe(answers);
+    }
+  });
+
+  test("sits as far from the field's start as from its top", async ({ page }) => {
+    await open(page);
+    for (const size of ["sm", "md", "lg"])
+      await expect
+        .soft(page.getByTestId(`file-${size}`), size)
+        .toHaveCSS("padding-inline-start", "4px");
+    await expect.soft(page.getByTestId("input-md")).toHaveCSS("padding-inline-start", "12px");
+  });
+
+  test("holds its line of text, whatever the padding", async ({ page }) => {
+    await open(page, { host: ".host-padding { padding-block: 12px }" });
+    expect((await button(page, "file-padded")).height).toBe("20px");
+    const { lineHeight, fontSize } = await button(page, "file-sm");
+    expect(lineHeight).toBe(fontSize);
   });
 });
 

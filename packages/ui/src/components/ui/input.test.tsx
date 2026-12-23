@@ -55,6 +55,7 @@ describe("Input", () => {
       <>
         <Input aria-label="Size" className="text-lg" />
         <Input aria-label="Background" readOnly className="bg-transparent" />
+        <Input aria-label="File" type="file" className="px-6" />
       </>,
     );
     const classes = (name: string, part: RegExp) =>
@@ -64,6 +65,7 @@ describe("Input", () => {
         .filter((one) => part.test(one) && !/file:|selection:|GrayText/.test(one));
     expect(classes("Size", /(^|:)text-(base|sm|lg|\[|\()/)).toEqual(["text-lg"]);
     expect(classes("Background", /(^|:)bg-/)).toEqual(["bg-transparent"]);
+    expect(classes("File", /(^|:)p[xse]-/)).toEqual(["px-6"]);
   });
 
   // Its type check runs in npm run typecheck; Vitest itself does not check types.

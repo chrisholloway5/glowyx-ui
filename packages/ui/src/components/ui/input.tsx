@@ -9,10 +9,22 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 const inputClasses = [
   "flex py-1",
   // A file input's button: a pill as high as the padding leaves room for, in the field's own font.
-  "file:me-3 file:h-full file:rounded-[calc(var(--radius)*4)] file:border-0 file:bg-secondary file:px-3",
-  "file:font-[family-name:inherit] file:font-medium file:text-[length:inherit] file:text-secondary-foreground",
+  "file:me-3 file:h-full file:min-h-5 file:rounded-[calc(var(--radius)*4)] file:border-0 file:bg-secondary file:px-3",
+  "file:font-[family-name:inherit] file:font-medium file:text-[length:inherit] file:text-secondary-foreground file:leading-none",
+  // It answers the mouse as a secondary Button does.
+  "file:cursor-pointer disabled:file:cursor-not-allowed",
+  "enabled:file:hover:bg-[color-mix(in_oklab,var(--secondary)_93%,var(--foreground))]",
   // Forced colours paint over the fill, so an edge shows where the button is.
   "forced-colors:file:border",
+  "forced-colors:disabled:file:border-[GrayText] forced-colors:disabled:file:text-[GrayText]",
+];
+
+const fileClasses = [
+  // The button sits as far from the field's start as from its top and bottom.
+  "ps-1",
+  // Safari places the file's name without the button's margin, so the text's indent makes up the
+  // gap. It is the only browser that knows hanging-punctuation.
+  "supports-[hanging-punctuation:first]:indent-2 file:indent-0",
 ];
 
 export interface InputOwnProps {
@@ -40,6 +52,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           fieldClasses.typing,
           fieldClasses.states,
           inputClasses,
+          props.type === "file" && fileClasses,
         ),
         className,
       )}
