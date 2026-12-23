@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { blockDocs } from "../src/content/blocks";
 import { componentDocs } from "../src/content/components";
 
 const componentSlugs = componentDocs.map((doc) => doc.slug);
@@ -16,6 +17,7 @@ for (const path of [
   "/",
   "/docs/getting-started/",
   ...componentSlugs.map((slug) => `/docs/components/${slug}/`),
+  ...blockDocs.flatMap(({ slug }) => [`/docs/blocks/${slug}/`, `/blocks/${slug}/`]),
 ]) {
   test(`${path} renders without console errors`, async ({ page }) => {
     const errors: string[] = [];
@@ -24,7 +26,8 @@ for (const path of [
     });
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(path);
-    await expect(page.locator("main h1")).toBeVisible();
+    // A block page has two: its own, and the block's.
+    await expect(page.locator("main h1").first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -81,7 +84,7 @@ for (const slug of componentSlugs) {
 test("the sidebar lists every component page and marks the current one", async ({ page }) => {
   await page.goto("/docs/components/dialog/");
   const sidebar = page.getByRole("navigation", { name: "Docs" });
-  for (const { title: name } of componentDocs) {
+  for (const { title: name } of [...componentDocs, ...blockDocs]) {
     await expect(sidebar.getByRole("link", { name, exact: true })).toBeVisible();
   }
   await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toHaveAttribute(
@@ -343,6 +346,161 @@ test("the line chart example reads each point with the arrow keys", async ({ pag
   await page.keyboard.press("End");
   await expect(cursor).toHaveAttribute("aria-valuetext", latest);
   await expect(page.locator("[data-slot=line-chart-tooltip]").first()).toBeVisible();
+});
+
+/** How many columns the elements stand in: the number of different left edges they have. */
+async function distinctLefts(locator: Locator): Promise<number> {
+  const lefts = await locator.evaluateAll((elements) =>
+    elements.map((element) => Math.round(element.getBoundingClientRect().x)),
+  );
+  return new Set(lefts).size;
+}
+
+for (const [width, columns, tiles] of [
+  [320, 1, 1],
+  [768, 2, 2],
+  [1280, 3, 4],
+] as const) {
+  test(`the dashboard fits ${width}px, with its cards in ${columns} and its key numbers in ${tiles}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/blocks/analytics-dashboard/");
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await expect(page.locator("main [data-slot=card]:has(h2)")).toHaveCount(6);
+    expect(await distinctLefts(page.locator("main [data-slot=card]:has(h2)"))).toBe(columns);
+    await expect(page.locator("main dl > [data-slot=card]")).toHaveCount(4);
+    expect(await distinctLefts(page.locator("main dl > [data-slot=card]"))).toBe(tiles);
+
+    // Each number is whole, inside its own tile.
+    const outside = await page.locator("main dl > [data-slot=card]").evaluateAll(
+      (cards) =>
+        cards.filter((card) => {
+          const value = card.querySelector("dd > span") as HTMLElement;
+          const range = document.createRange();
+          range.selectNodeContents(value);
+          const [text, tile] = [range.getBoundingClientRect(), card.getBoundingClientRect()];
+          return text.width === 0 || text.left < tile.left || text.right > tile.right;
+        }).length,
+    );
+    expect(outside).toBe(0);
+
+    // Labels thin out once a chart knows its width.
+    const axes = page.locator("main [data-slot$=-x-axis]");
+    await expect(axes).toHaveCount(2);
+    for (const axis of await axes.all()) {
+      await expect
+        .poll(() =>
+          axis.evaluate((el) => {
+            const boxes = [...el.querySelectorAll("[data-slot$=-x-label]:not([data-hidden])")].map(
+              (label) => label.getBoundingClientRect(),
+            );
+            const overlaps = boxes.filter((box, i) => box.left < (boxes[i - 1]?.right ?? 0));
+            return { some: boxes.length > 0, overlaps: overlaps.length };
+          }),
+        )
+        .toEqual({ some: true, overlaps: 0 });
+    }
+
+    // The orders table scrolls in its own box, and only then is that box a tab stop.
+    const orders = page.locator("main [data-slot=table-container]").last();
+    const scrolls = width === 320;
+    if (scrolls) await expect(orders).toHaveAttribute("tabindex", "0");
+    else await expect(orders).not.toHaveAttribute("tabindex");
+    expect(await orders.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(scrolls);
+  });
+}
+
+test("the dashboard fits a 320px phone at twice the text size", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/blocks/analytics-dashboard/");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await page.evaluate(() => document.fonts.ready);
+  // The dashboard alone: the site's header isn't part of it.
+  const dashboard = page.locator("main > div");
+  expect(await dashboard.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  const card = page.locator("[data-slot=card]", {
+    has: page.getByRole("group", { name: "Revenue view" }),
+  });
+  const title = await card.getByRole("heading", { name: "Revenue" }).boundingBox();
+  const view = await card.getByRole("group", { name: "Revenue view" }).boundingBox();
+  if (!title || !view) throw new Error("the revenue card has no title or no switch");
+  expect(view.y).toBeGreaterThanOrEqual(title.y + title.height);
+});
+
+test("the period switch updates the numbers and the charts", async ({ page }) => {
+  await page.goto("/blocks/analytics-dashboard/");
+  const revenue = page.locator("main dl > [data-slot=card]").first();
+  await expect(revenue).toContainText("$48,920");
+  await page.getByRole("button", { name: "7 days" }).click();
+  await expect(
+    page.getByText("Sales for the last 7 days, against the 7 days before"),
+  ).toBeVisible();
+  await expect(revenue).toContainText("$10,023");
+  await expect(page.getByRole("slider", { name: "Revenue" })).toHaveAttribute("max", "6");
+});
+
+test("the block page previews the dashboard at phone width", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  const frame = page.getByRole("group", { name: "Analytics dashboard preview" });
+  const cards = frame.locator("[data-slot=card]:has(h2)");
+  const phone = page.getByRole("button", { name: "Phone 360" });
+  expect(await distinctLefts(cards)).toBe(3);
+
+  await phone.click();
+  await expect.poll(async () => (await frame.boundingBox())?.width).toBeCloseTo(360, 0);
+  expect(await distinctLefts(cards)).toBe(1);
+
+  // Dragging the frame's corner sets its width by hand. The pressed button puts it back.
+  await frame.evaluate((el) => {
+    el.style.width = "500px";
+  });
+  await phone.click();
+  await expect(phone).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(async () => (await frame.boundingBox())?.width).toBeCloseTo(360, 0);
+
+  await page.getByRole("link", { name: "Open full page" }).click();
+  await expect(page).toHaveURL(/\/blocks\/analytics-dashboard\/$/);
+  await expect(page.getByRole("navigation", { name: "Docs" })).toHaveCount(0);
+  await expect(page.locator("main h1")).toHaveText("Overview");
+});
+
+test("the block page shows the code and three ways to install it", async ({ page }) => {
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  await page.getByRole("tab", { name: "Code" }).click();
+  const code = page.getByRole("tabpanel", { name: "Code" });
+  await expect(code.getByText("analytics-dashboard-data.ts", { exact: true })).toBeVisible();
+  await expect(code).toContainText('from "glowyx-ui"');
+
+  await expect(page.getByRole("tabpanel", { name: "Package" })).toContainText(
+    "npm install glowyx-ui cn lucide-react",
+  );
+  await page.getByRole("tab", { name: "CLI" }).click();
+  await expect(page.getByRole("tabpanel", { name: "CLI" })).toContainText(
+    "npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json",
+  );
+  await page.getByRole("tab", { name: "Manual" }).click();
+  const manual = page.getByRole("tabpanel", { name: "Manual" });
+  await expect(manual.getByRole("link", { name: "Donut Chart" })).toHaveAttribute(
+    "href",
+    /\/docs\/components\/donut-chart\/$/,
+  );
+  await expect(
+    manual.getByText("components/analytics-dashboard/analytics-dashboard-data.ts", { exact: true }),
+  ).toBeVisible();
+  await expect(manual).toContainText('from "@/components/ui/line-chart"');
+  await expect(manual).not.toContainText("@/registry/");
+
+  // Hundreds of lines scroll in their own box, so the sections below stay within reach.
+  for (const file of [code.locator("pre").first(), manual.locator("pre").last()]) {
+    const box = await file.evaluate((el) => [el.clientHeight, el.scrollHeight]);
+    expect(box[0]).toBeLessThan(400);
+    expect(box[1]).toBeGreaterThan(1000);
+  }
 });
 
 const descriptionCases = [
