@@ -118,6 +118,18 @@ test("the Dialog example opens and closes with the keyboard", async ({ page }) =
   await expect(trigger).toBeFocused();
 });
 
+test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
+  await page.goto("/docs/components/select/");
+  const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const list = page.getByRole("listbox");
+  await expect(list).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
   page,
 }) => {

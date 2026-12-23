@@ -12,6 +12,9 @@ import type {
   LabelProps,
   RadioGroupItemProps,
   RadioGroupProps,
+  SelectContentProps,
+  SelectProps,
+  SelectValueProps,
   SliderOwnProps,
   SliderProps,
   SwitchProps,
@@ -291,6 +294,61 @@ const sliderProps = {
   },
 } satisfies Partial<PropDocs<SliderProps>>;
 
+const selectProps = {
+  items: {
+    type: "{ value, label }[]",
+    description:
+      "The options as data. The trigger shows the chosen option's label, and the list is not rendered until it opens.",
+  },
+  value: {
+    type: "Value",
+    description: "The chosen value. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "Value",
+    description: "The starting value, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: Value, details) => void",
+    description: "Called with the new value when the user chooses an option.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops the user opening the list.",
+  },
+} satisfies Partial<PropDocs<SelectProps>>;
+
+const selectContentProps = {
+  alignItemWithTrigger: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Lines the chosen option up with the trigger when opened with a mouse. Set false to open the list below the trigger.",
+  },
+  side: {
+    type: '"top" | "bottom" | "left" | "right"',
+    default: '"bottom"',
+    description: "Which side of the trigger the list opens on.",
+  },
+  sideOffset: {
+    type: "number",
+    default: "4",
+    description: "The gap between the trigger and the list, in pixels.",
+  },
+} satisfies Partial<PropDocs<SelectContentProps>>;
+
+const selectValueProps = {
+  placeholder: {
+    type: "ReactNode",
+    description: "Shown while nothing is chosen. Show the form of an answer, not the label.",
+  },
+} satisfies Partial<PropDocs<SelectValueProps>>;
+
 const cardProps = {
   render: renderRow,
   className: classNameRow,
@@ -551,6 +609,44 @@ export const componentDocs: ComponentDoc[] = [
     accessibility:
       "Name it with SliderLabel. Without a visible label, and for every thumb of a range, pass thumbLabels.",
     motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "select",
+    title: "Select",
+    description: "Pick one option from a list that opens from a button.",
+    category: "forms",
+    registryName: "select",
+    imports: [
+      "Select",
+      "SelectContent",
+      "SelectItem",
+      "SelectLabel",
+      "SelectTrigger",
+      "SelectValue",
+    ],
+    usage:
+      'const fruits = [\n  { value: "apple", label: "Apple" },\n  { value: "pear", label: "Pear" },\n];\n\nexport function FruitSelect() {\n  return (\n    <Select items={fruits}>\n      <SelectLabel>Fruit</SelectLabel>\n      <SelectTrigger>\n        <SelectValue placeholder="Pick a fruit" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit.value} value={fruit.value}>\n            {fruit.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}',
+    examples: ["select-basic", "select-groups"],
+    props: [
+      {
+        component: "Select",
+        rows: selectProps,
+        inherits: everyPropOf("select", "Base UI Select"),
+      },
+      { component: "SelectContent", rows: selectContentProps },
+      { component: "SelectValue", rows: selectValueProps },
+    ],
+    keyboard: [
+      { keys: "Enter, Space or Arrow Down on the trigger", action: "Opens the list." },
+      { keys: "Arrow keys", action: "Move between options." },
+      { keys: "Typing", action: "Jumps to the option that starts with the letters typed." },
+      { keys: "Enter or Space", action: "Chooses the option." },
+      { keys: "Escape", action: "Closes the list." },
+    ],
+    accessibility:
+      "Name it with SelectLabel, or with aria-label on SelectTrigger. The trigger is read as a combobox with its value.",
+    motion:
+      "The list fades and scales in over 150 ms; with reduced motion it appears at once. With a mouse, the open list lines the chosen option up with the trigger; set alignItemWithTrigger={false} to open it below.",
   },
   {
     slug: "card",

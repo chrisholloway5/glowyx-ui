@@ -84,6 +84,11 @@ try {
   expectFile(app, "src/ui/slider.tsx", (text) =>
     text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
   );
+  expectFile(app, "src/ui/select.tsx", (text) => {
+    if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
+    if (!text.includes('from "@/ui/label"')) return 'does not import "@/ui/label"';
+    return undefined;
+  });
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
       ? undefined
