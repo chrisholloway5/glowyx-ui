@@ -207,6 +207,14 @@ describe("LineChart", () => {
     expect(percent(out, "top")).toBeCloseTo(((60 - 15) / 60) * 100, 3);
   });
 
+  it("lets the pointer through its guide and dots, which can go while the mouse is on them", () => {
+    render(<Visits />);
+    act(() => slider().focus());
+    const marks = [...all("line-chart-guide"), ...all("line-chart-dot")];
+    expect(marks).toHaveLength(3);
+    for (const mark of marks) expect(mark).toHaveClass("pointer-events-none");
+  });
+
   it("fills an area from its own gradient", () => {
     const { container } = render(
       <>

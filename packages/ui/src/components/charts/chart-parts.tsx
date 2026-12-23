@@ -115,7 +115,10 @@ export function ChartLegend({
 }
 
 export interface ChartMarksView {
-  /** The row the cursor or pointer is on, or null. */
+  /**
+   * The row the cursor or pointer is on, or null. A mark drawn only while there is one takes
+   * `pointer-events-none`: removed from under the mouse, it would hide from React that the mouse then left.
+   */
   active: number | null;
   /** y in percent from the top. */
   ticks: readonly { value: number; y: number }[];
