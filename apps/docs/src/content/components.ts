@@ -1002,7 +1002,7 @@ const comboboxInputProps: PropDocs<
   showClear: {
     type: "boolean",
     default: "false",
-    description: "Shows a button that clears the choice. It has no effect with multiple.",
+    description: "Shows a button that clears the choice. With multiple, it clears them all.",
   },
   clearLabel: {
     type: "string",
@@ -2279,7 +2279,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "several-values",
         title: "Several values",
-        text: "With multiple, the user ticks as many options as they like, and a form submits them all under the one name. The field itself shows none of them once it is closed, and showClear shows no button, so show the choices beside it. The Multiple example lists them in the field's description and counts them in the placeholder.",
+        text: "With multiple, the user ticks as many options as they like, and a form submits them all under the one name. The field itself shows none of them once it is closed, so show the choices beside it. showClear adds a button that clears them all. The Multiple example lists them in the field's description and counts them in the placeholder.",
       },
       {
         id: "objects",

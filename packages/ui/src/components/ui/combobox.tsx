@@ -163,7 +163,7 @@ export interface ComboboxInputProps
   extends Omit<BaseCombobox.Input.Props, "size" | "disabled" | "readOnly" | "required"> {
   /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
   size?: FieldSize | undefined;
-  /** Shows a button that clears the choice. Default `false`. */
+  /** Shows a button that clears the choice, or all of them with `multiple`. Default `false`. */
   showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
   clearLabel?: string | undefined;

@@ -267,6 +267,34 @@ describe("Combobox", () => {
     expect(input).toHaveValue("");
   });
 
+  it("clears every choice with its clear button when it takes several values", async () => {
+    render(
+      <form aria-label="Order">
+        <Combobox items={fruits} multiple name="fruit">
+          <ComboboxInput aria-label="Fruit" showClear />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </form>,
+    );
+    const clear = () => screen.queryByRole("button", { name: "Clear selection" });
+    expect(clear()).toBeNull();
+    const input = screen.getByRole("combobox", { name: "Fruit" });
+    await userEvent.type(input, "apple{Enter}");
+    await userEvent.type(input, "banana{Enter}");
+    expect(submitted()).toEqual(["Apple", "Banana"]);
+    await userEvent.click(clear() as HTMLElement);
+    expect(submitted()).toEqual([]);
+    await waitFor(() => expect(clear()).toBeNull());
+  });
+
   it("names its buttons with triggerLabel and clearLabel", () => {
     render(
       <Combobox items={fruits} defaultValue="Banana">
