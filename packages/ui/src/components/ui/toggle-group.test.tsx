@@ -118,7 +118,7 @@ describe("ToggleGroup", () => {
     const group = screen.getByRole("group", { name: "Align" });
     expect(ref.current).toBe(group);
     expect(group.className).toContain("gap-4");
-    expect(group.className).not.toMatch(/(^|\s)gap-1(\s|$)/);
+    expect(group.className).not.toMatch(/(^|\s)gap-1\.5(\s|$)/);
   });
 
   it("leaves a vertical group's width and alignment to the caller", () => {

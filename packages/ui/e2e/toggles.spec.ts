@@ -152,11 +152,11 @@ test.describe("in normal colours", () => {
     for (const toggle of toggles) expect(toggle.right).toBeLessThanOrEqual(frame.right);
     const lines = [...new Set(toggles.map((toggle) => toggle.y))];
     expect(lines.length).toBeGreaterThan(1);
-    // Each line starts at the edge, 4px below the one above, and every toggle keeps its own corners.
+    // Each line starts at the edge, 6px below the one above, and every toggle keeps its own corners.
     for (const [i, y] of lines.entries()) {
       const line = toggles.filter((toggle) => toggle.y === y);
       expect(line[0]?.x).toBe(frame.x);
-      if (i > 0) expect(y - (toggles.find((t) => t.y === lines[i - 1])?.bottom ?? 0)).toBe(4);
+      if (i > 0) expect(y - (toggles.find((t) => t.y === lines[i - 1])?.bottom ?? 0)).toBe(6);
     }
     expect(new Set(toggles.map((toggle) => toggle.corner)).size).toBe(1);
     expect(toggles[0]?.corner).not.toBe("0px");
@@ -338,7 +338,7 @@ test.describe("in forced colours", () => {
     );
     for (const [i, toggle] of toggles.entries()) {
       expect(toggle.line).toBe("1px");
-      if (i > 0) expect(toggle.x - (toggles[i - 1]?.right ?? 0)).toBeCloseTo(4, 1);
+      if (i > 0) expect(toggle.x - (toggles[i - 1]?.right ?? 0)).toBeCloseTo(6, 1);
     }
   });
 });
