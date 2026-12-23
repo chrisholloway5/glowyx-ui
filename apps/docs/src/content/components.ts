@@ -249,7 +249,7 @@ const fieldProps = {
     type: '"onSubmit" | "onBlur" | "onChange"',
     default: '"onSubmit"',
     description:
-      "When the field first checks its constraints, such as required. onSubmit works only inside a Form.",
+      "When the field first checks its constraints, such as required. onSubmit works only inside a Form. In onBlur an error can appear as a person presses the submit button and move it from under the click: leave room for it, or keep the default.",
   },
 } satisfies Partial<PropDocs<FieldProps>>;
 
@@ -275,7 +275,7 @@ const formProps = {
     type: '"onSubmit" | "onBlur" | "onChange"',
     default: '"onSubmit"',
     description:
-      "When its Fields first check their constraints. A Field's own validationMode wins over this one.",
+      "When its Fields first check their constraints. A Field's own validationMode wins over this one. In onBlur an error can move the submit button from under a click, so leave room for it.",
   },
   actionsRef: {
     type: "RefObject<{ validate: (name?) => void } | null>",
@@ -1941,7 +1941,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "own-checks",
         title: "Your own checks",
-        text: "Set invalid to show the FieldError yourself. A screen reader doesn't announce an error that appears this way: it is read only when the person comes back to the control. For what a server says after a submit, use the errors of Form, which moves the focus to the first wrong control.",
+        text: "Set invalid to show the FieldError yourself. A screen reader doesn't announce an error that appears this way: it is read only when the person comes back to the control. For what a server says after a submit, use the errors of Form, which a screen reader does read. Its page says how.",
       },
       {
         id: "long-descriptions",
@@ -1975,22 +1975,32 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "validation",
         title: "Checking on submit",
-        text: 'On submit, each Field checks its constraints, such as required or type="email", and its validate function. While one fails, nothing is sent: every wrong Field shows its FieldError, and the first wrong control gets the focus. After that a Field checks again at each change. A FieldError with no text of its own shows the browser\'s message, or what validate returns. The submit button needs type="submit", because a Button is type="button" unless you say so.',
+        text: 'On submit, each Field checks its constraints, such as required or type="email", and its validate function. While one fails, nothing is sent: every wrong Field shows its FieldError, and the first wrong control gets the focus. After that a Field checks again at each change. A FieldError with no text of its own shows the browser\'s message, or what validate returns. The submit button needs type="submit", because a Button is type="button" unless you say so. All this runs in the browser once the page has loaded, so check the values on your server too.',
       },
       {
         id: "values",
         title: "Reading the values",
-        text: "onFormSubmit gets the values by the name of each Field, in the type its control holds: a number from Number Field, true or false from Checkbox. To let the browser or a React action send the form instead, leave it out. onSubmit runs only once every Field is right, too.",
+        text: "onFormSubmit gets the values by the name of each Field, in the type its control holds: a number from Number Field, true or false from Checkbox. To let the browser or a React action send the form instead, leave onFormSubmit out. onSubmit runs only once every Field is right, too.",
       },
       {
         id: "server-errors",
         title: "Errors from a server",
-        text: "Set errors to a new object for each reply, with a message under the name of each wrong Field. The first of them gets the focus, so a screen reader reads its message. A message goes away once its Field changes, and until then the form isn't sent again. Leave FieldError empty, because text inside it takes the place of the server's. Don't set invalid on the Field for this: the error would show, but nothing would announce it, and the form can't be sent until you take invalid off. A message that belongs to no Field isn't shown: put that one in an Alert.",
+        text: "When the reply comes, set errors to a new object with a message under the name of each wrong Field. The first of them gets the focus, so a screen reader reads its message. Don't clear errors when you submit: the focus moves only at the first change after a submit. A message goes away by itself once its Field changes, and until then the form isn't sent again. Don't set invalid on the Field for this: the error would show, but nothing would announce it, and the form can't be sent until you take invalid off. A message that belongs to no Field isn't shown: put that one in an Alert.",
+      },
+      {
+        id: "own-messages",
+        title: "Your own wording and a server's",
+        text: "A server's message shows only in a FieldError with no text and no match. Text inside a FieldError takes the place of the server's, and one with match never shows for a server's error. To have your own wording as well, return it from the Field's validate and leave out required, whose message is the browser's: one empty FieldError then shows both. Pass aria-required to the control in its place.",
+      },
+      {
+        id: "reset",
+        title: "Resetting the form",
+        text: "A reset button puts the values back but leaves the errors, and a server's error goes on blocking the form. In onReset, give the Form a new key and set errors to {}: it then starts clean. Don't do this in a form with a React action, which React resets after each action.",
       },
       {
         id: "react-actions",
         title: "React 19 form actions",
-        text: "Pass the action as action, and the errors it returns as errors. After an action React puts the form back to its defaults, whether it saved or not. Return the values with the errors and pass them as the new defaultValue of each control (defaultChecked for a Checkbox or Switch), or what the person typed is gone.",
+        text: "Give Form your action in its action prop, and what the action found wrong in its errors prop. After an action React puts the form back to its defaults, whether it saved or not. Return the values with the errors and pass them as the new defaultValue of each control (defaultChecked for a Checkbox or Switch), or what the person typed is gone. For a control other than Input and Textarea, Base UI then warns in development that a default changed. You can ignore that here.",
       },
       {
         id: "shadcn-form",
@@ -2000,7 +2010,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     props: [{ component: "Form", rows: formProps, inherits: everyPropOf("form", "Base UI Form") }],
     accessibility:
-      "When a submit fails, a screen reader reads the first wrong control with its error, because the focus moves there. The other errors are read with their controls. The browser's own messages stay off.",
+      "When a submit fails, a screen reader reads the first wrong control with its error, because the focus moves there. When the focus is there already, as after Enter in that field, a live region says the error. The other errors are read with their controls. The browser's own messages stay off.",
   },
   {
     slug: "checkbox",
