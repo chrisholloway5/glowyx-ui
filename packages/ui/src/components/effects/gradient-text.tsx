@@ -50,6 +50,8 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
     // takes the size and weight off a heading that has one.
     className: cn(
       "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-colors))] bg-clip-text text-transparent",
+      // Browsers leave backgrounds out of a printed page, and here the background is the words.
+      "[print-color-adjust:exact]",
       "motion-reduce:animate-none",
       className,
     ),
