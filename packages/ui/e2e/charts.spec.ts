@@ -358,6 +358,42 @@ test("negative numbers keep their minus sign in front on a right-to-left page", 
   expect(await drawn(root.locator("[data-slot=bar-chart-tooltip-value]").last())).toBe("-100");
 });
 
+for (const width of [320, 500, 800, 1200]) {
+  test(`a line chart's labels stand under their points at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page, { host: `[data-testid]{width:${width}px}` });
+    const root = page.getByTestId("line");
+    const axis = root.locator("[data-slot=line-chart-x-axis]");
+    await expect(axis).toHaveAttribute("data-measured", "");
+    const { box, labels } = await axis.evaluate((el) => {
+      const edges = (node: Element) => {
+        const { left, right } = node.getBoundingClientRect();
+        return { left, right, middle: (left + right) / 2 };
+      };
+      const labels = Array.from(el.children, (label, row) => ({ row, ...edges(label), label }));
+      return {
+        box: edges(el),
+        labels: labels
+          .filter(({ label }) => !label.hasAttribute("data-hidden"))
+          .map(({ label, ...place }) => place),
+      };
+    });
+    expect(labels.length).toBeGreaterThan(2);
+    const last = labels.length - 1;
+    for (const [i, { row, left, right, middle }] of labels.entries()) {
+      const point = box.left + (row / 11) * (box.right - box.left);
+      const half = (right - left) / 2;
+      // The first and the last label that show stop at the axis's edges. The others need no moving.
+      const free = point - half >= box.left && point + half <= box.right;
+      if (i !== 0 && i !== last) expect(free, `row ${row}`).toBe(true);
+      const at = free ? point : i === 0 ? box.left + half : box.right - half;
+      expect(Math.abs(middle - at), `row ${row}`).toBeLessThanOrEqual(0.5);
+      const next = labels[i + 1];
+      if (next) expect(next.left - right, `after row ${row}`).toBeGreaterThanOrEqual(7.5);
+    }
+  });
+}
+
 test("a long word in emptyLabel wraps inside its chart", async ({ page }) => {
   await open(page, { host: "[data-testid=empty]{width:288px}" });
   const text = await page.getByTestId("empty").evaluate((el) => {

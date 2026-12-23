@@ -246,9 +246,11 @@ describe("label strides", () => {
   });
 
   it("gives each label a slot its neighbours never reach into", () => {
-    // Eleven points sit a tenth of the axis apart. Labels of width w, shifted from one edge to the other, then
-    // start a tenth of (1 - w) apart, which leaves room for w up to an eleventh.
-    expect(labelSlot(11, 1, "point")).toBeCloseTo(0.090909, 6);
+    // Eleven points sit a tenth of the axis apart. The first label starts at the axis's edge and the second is
+    // centred, so one and a half labels share that tenth.
+    expect(labelSlot(11, 1, "point")).toBeCloseTo(0.1 / 1.5, 6);
+    // Of two points, each label starts or ends at an edge.
+    expect(labelSlot(2, 1, "point")).toBe(0.5);
   });
 
   it("keeps the server's labels on an axis with no width", () => {

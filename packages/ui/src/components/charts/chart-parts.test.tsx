@@ -664,10 +664,10 @@ describe("CartesianChart", () => {
       render(<Harness {...eleven} />);
       const slot = () => Number(part("x-axis")?.style.getPropertyValue("--chart-label-slot"));
       // Every second one of eleven points is labelled, so labels sit a fifth of the axis apart.
-      expect(slot()).toBeCloseTo(0.2 / 1.2, 6);
+      expect(slot()).toBeCloseTo(0.2 / 1.5, 6);
       fire();
       // Measured, they all fit, a tenth apart.
-      expect(slot()).toBeCloseTo(0.1 / 1.1, 6);
+      expect(slot()).toBeCloseTo(0.1 / 1.5, 6);
     });
 
     it("measures again when the rows change", () => {

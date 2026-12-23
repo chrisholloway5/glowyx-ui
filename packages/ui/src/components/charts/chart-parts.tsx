@@ -308,6 +308,16 @@ function useChartCursor(
   };
 }
 
+/**
+ * How far to move a label that starts at `at` percent of a line's axis: back by half its width, or by what keeps it
+ * between the axis's edges, which only the first and the last label that show ever need. The axis is as wide as the
+ * chart, less the gutter.
+ */
+const centredInside = (at: number) => {
+  const axis = "(100cqi - var(--chart-gutter))";
+  return `max(${axis} * ${-at / 100}, min(-50%, ${axis} * ${1 - at / 100} - 100%))`;
+};
+
 /** Everything inside a Line or vertical Bar root: legend, plot, x axis, description and table, or emptyLabel alone. */
 export function CartesianChart(props: CartesianChartProps) {
   const { chart, rows, values, emptyLabel } = props;
@@ -536,13 +546,13 @@ function DrawnChart({
               data-slot={`${chart}-x-label`}
               data-hidden={labelled.has(i) ? undefined : ""}
               className={cn(
-                "absolute top-0 max-w-[calc(100%*var(--chart-label-slot)-8px)] -translate-x-(--chart-x) truncate whitespace-nowrap text-muted-foreground",
+                "absolute top-0 max-w-[calc(100%*var(--chart-label-slot)-8px)] translate-x-(--chart-x) truncate whitespace-nowrap text-muted-foreground",
                 !labelled.has(i) && "invisible",
               )}
               style={
                 {
                   left: `${at}%`,
-                  "--chart-x": mode === "band" ? "50%" : `${at}%`,
+                  "--chart-x": mode === "band" ? "-50%" : centredInside(at),
                 } as CSSProperties
               }
             >
