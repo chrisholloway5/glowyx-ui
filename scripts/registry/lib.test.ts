@@ -189,6 +189,8 @@ describe("registry lib", () => {
       'export { pad } from "left-pad";',
       'export * from "left-pad";',
       'import { cn } from "cn"; import pad from "left-pad";',
+      // Some Windows editors start a file with a byte-order mark.
+      '\uFEFFimport pad from "left-pad";',
       'const pad = await import("left-pad");',
       'type Pad = typeof import("left-pad");',
     ]) {

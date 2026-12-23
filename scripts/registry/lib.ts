@@ -108,11 +108,12 @@ function withoutComments(source: string): string {
 }
 
 /**
- * What leads up to a module's name: an import or a re-export, which starts its line or follows a
- * semicolon, or an `import(`. The group is the import or re-export alone.
+ * What leads up to a module's name: an import or a re-export, which starts its line (after any
+ * spaces or a byte-order mark) or follows a semicolon, or an `import(`. The group is the import or
+ * re-export alone.
  */
 const MODULE_LEAD =
-  /(?:^|;)[ \t]*((?:(?:import|export)\b[\w$\s,*]*(?:\{[^{}]*\}\s*)?\bfrom|import)\s*)(?=["'])|(?<![\w$.])import\s*\(\s*(?=["'])/gm;
+  /(?:^|;)[^\S\r\n]*((?:(?:import|export)\b[\w$\s,*]*(?:\{[^{}]*\}\s*)?\bfrom|import)\s*)(?=["'])|(?<![\w$.])import\s*\(\s*(?=["'])/gm;
 
 /**
  * Where the strings that name modules start, in imports, re-exports and `import()`s, each with
