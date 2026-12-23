@@ -87,14 +87,17 @@ function LineMarks({
 }) {
   const baseline = round(view.y(0));
   const negative = (view.ticks[0]?.value ?? 0) < 0;
-  const runsOf = (s: number) =>
-    valueRuns(values[s] ?? []).map((run) => ({
+  // Worked out once: a series' area, line and lone points all read the same runs.
+  const lines = series.map((item, s) => ({
+    ...item,
+    runs: valueRuns(values[s] ?? []).map((run) => ({
       start: run.start,
       points: run.values.map((value, k) => ({
         x: round(view.x(run.start + k)),
         y: round(view.y(value)),
       })),
-    }));
+    })),
+  }));
   const active = view.active;
 
   return (
@@ -133,13 +136,13 @@ function LineMarks({
             </linearGradient>
           ) : null,
         )}
-        {series.map((item, s) =>
+        {lines.map((item, s) =>
           item.area ? (
             <path
               key={item.key}
               data-slot="line-chart-area"
               data-series={item.key}
-              d={runsOf(s)
+              d={item.runs
                 .filter((run) => run.points.length > 1)
                 .map((run) => areaPath(run.points, curve, baseline))
                 .join("")}
@@ -147,12 +150,12 @@ function LineMarks({
             />
           ) : null,
         )}
-        {series.map((item, s) => (
+        {lines.map((item, s) => (
           <path
             key={item.key}
             data-slot="line-chart-line"
             data-series={item.key}
-            d={runsOf(s)
+            d={item.runs
               .filter((run) => run.points.length > 1)
               .map((run) => linePath(run.points, curve))
               .join("")}
@@ -163,8 +166,8 @@ function LineMarks({
           />
         ))}
       </svg>
-      {series.flatMap((item, s) =>
-        runsOf(s)
+      {lines.flatMap((item) =>
+        item.runs
           .filter((run) => run.points.length === 1)
           .map((run) => {
             const point = run.points[0] as { x: number; y: number };
