@@ -72,7 +72,15 @@ describe("Toaster", () => {
     expect(toastElement).toHaveTextContent("Payment failed");
     expect(toastElement).toHaveAttribute("aria-labelledby");
     // What makes it read at once: Base UI renders a visually hidden alert with its text.
-    expect(screen.getByRole("alert")).toHaveTextContent("Payment failed");
+    expect(screen.getByRole("alert")).toHaveTextContent(/^Payment failed$/);
+  });
+
+  it("reads an error at once when its options leave priority undefined", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.error("Payment failed", { priority: undefined });
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/^Payment failed$/);
   });
 
   it("lets the options of an error say otherwise", async () => {

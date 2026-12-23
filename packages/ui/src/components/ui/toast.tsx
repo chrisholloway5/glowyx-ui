@@ -136,7 +136,6 @@ function show(
   return add({
     title,
     type,
-    priority,
     // Base UI merges a call with the id of a toast on screen into that toast. Each option starts
     // at its default, so the call replaces the toast and keeps nothing it leaves out.
     description: undefined,
@@ -144,6 +143,8 @@ function show(
     onClose: undefined,
     actionProps: undefined,
     ...options,
+    // The status's own priority holds unless the call names one.
+    priority: options.priority ?? priority,
     id,
     // Pressing the action runs it, then closes the toast.
     ...(action && {
