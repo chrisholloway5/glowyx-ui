@@ -1,0 +1,137 @@
+import { expect, type Page, test } from "@playwright/test";
+import { fixture } from "./support.js";
+
+// styles.css in a page that already has styles of its own: it draws our components, and nothing
+// else on the page changes.
+const open = fixture("package");
+
+test.use({ viewport: { width: 1280, height: 800 } });
+
+/** The app's own classes, as Tailwind 3, Bootstrap or a person might write them. */
+const classes: [name: string, declarations: string][] = [
+  ["hidden", "display:none"],
+  ["block", "padding:8px"],
+  ["flex", "display:flex;gap:4px"],
+  ["container", "max-width:1100px;margin:0 auto;padding:0 20px"],
+  ["table", "border-collapse:collapse;margin-bottom:16px"],
+  ["text-sm", "font-size:15px"],
+  ["p-4", "padding:17px"],
+  ["rounded-lg", "border-radius:8px"],
+  ["filter", "opacity:0.9"],
+  ["transition", "transition:opacity 1s"],
+  ["shadow", "box-shadow:0 1px 2px black"],
+  ["sr-only", "position:absolute;left:-9999px"],
+  ["absolute", "position:absolute"],
+  ["left-1/2", "left:50%"],
+  ["-translate-x-1/2", "transform:translateX(-50%)"],
+];
+const wide: typeof classes = [
+  ["md:flex", "display:flex"],
+  ["md:hidden", "display:none"],
+  ["lg:p-8", "padding:32px"],
+];
+
+function hostStyles(): string {
+  const rules = (list: typeof classes) =>
+    list
+      .flatMap(([name, declarations]) =>
+        [name, `app-${name}`].map((each) => `.${each.replace(/[:/]/g, "\\$&")}{${declarations}}`),
+      )
+      .join("");
+  return `${rules(classes)}@media (min-width:768px){${rules(wide)}}`;
+}
+
+/**
+ * Everything the browser computes for each element in the part, and for its ::before and ::after,
+ * but for variables: the tokens are on the root for the whole page to use.
+ */
+function computed(page: Page, testId: string) {
+  return page.getByTestId(testId).evaluate((part) =>
+    Array.from(part.querySelectorAll("*")).flatMap((el, i) =>
+      [null, "::before", "::after"].flatMap((pseudo) => {
+        const style = getComputedStyle(el, pseudo);
+        const name = `${i} ${el.localName}${pseudo ?? ""}`;
+        return Array.from(style)
+          .filter((key) => !key.startsWith("--"))
+          .map((key) => `${name} ${key}: ${style.getPropertyValue(key)}`);
+      }),
+    ),
+  );
+}
+
+/** The page has two sheets: ours, then the app's. Puts ours last, or takes it away. */
+function ours(page: Page, change: "last" | "gone") {
+  return page.evaluate((to) => {
+    const sheet = Array.from(document.querySelectorAll("style")).find((style) =>
+      style.textContent?.includes("--primary-foreground:"),
+    );
+    if (!sheet) throw new Error("The page has no stylesheet of ours");
+    if (to === "last") document.head.append(sheet);
+    else sheet.remove();
+  }, change);
+}
+
+/** What only one of two lists holds. */
+function differences(one: string[], other: string[]) {
+  const [first, second] = [new Set(one), new Set(other)];
+  return [
+    ...one.filter((line) => !second.has(line)).map((line) => `- ${line}`),
+    ...other.filter((line) => !first.has(line)).map((line) => `+ ${line}`),
+  ];
+}
+
+for (const order of ["first", "last"] as const) {
+  test(`an app's own elements keep their styles when ours load ${order}`, async ({ page }) => {
+    await open(page, { host: hostStyles() });
+    if (order === "last") await ours(page, "last");
+    await expect(page.getByTestId("host").getByRole("link", { name: "Pricing" })).toBeVisible();
+
+    const inCard = await computed(page, "card-host");
+    const renamed = await computed(page, "card-host-renamed");
+    expect.soft(differences(renamed, inCard), "inside a Card").toEqual([]);
+
+    const withOurs = await computed(page, "host");
+    expect(withOurs.length).toBeGreaterThan(10_000);
+    await ours(page, "gone");
+    const without = await computed(page, "host");
+    expect(differences(without, withOurs), "beside our components").toEqual([]);
+  });
+}
+
+test("Aurora fills its section, behind the text and out of the pointer's way", async ({ page }) => {
+  await open(page);
+  const aurora = page.getByTestId("aurora");
+  await expect(aurora).toHaveCSS("position", "absolute");
+  await expect(aurora).toHaveCSS("z-index", "-10");
+  await expect(aurora).toHaveCSS("pointer-events", "none");
+  await expect(aurora).toHaveCSS("overflow", "hidden");
+  expect(await aurora.boundingBox()).toEqual(await page.getByTestId("lit").boundingBox());
+});
+
+test("Gradient Text paints its words, at the heading's own size", async ({ page }) => {
+  await open(page);
+  const heading = page.getByTestId("gradient");
+  await expect(heading).toHaveCSS("background-clip", "text");
+  await expect(heading).toHaveCSS("background-image", /^linear-gradient\(90deg/);
+  await expect(heading).toHaveCSS("color", "rgba(0, 0, 0, 0)");
+  await expect(heading).toHaveCSS("font-size", "24px");
+});
+
+// @property, which sets the initial value of Tailwind's variables, does nothing in a shadow root.
+test("borders and shadows are drawn in a shadow root", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    const sheet = Array.from(document.querySelectorAll("style")).find((style) =>
+      style.textContent?.includes("--primary-foreground:"),
+    );
+    const parts = document.querySelector("[data-testid=parts]");
+    if (!sheet || !parts) throw new Error("The page has no stylesheet of ours, or no parts");
+    const host = document.createElement("div");
+    // The page itself goes without the stylesheet, as a widget's page does.
+    host.attachShadow({ mode: "open" }).append(sheet, parts.cloneNode(true));
+    document.body.replaceChildren(host);
+  });
+  await expect(page.getByRole("button", { name: "Save" })).toHaveCSS("border", /^1px solid/);
+  await expect(page.getByRole("textbox")).toHaveCSS("border", /^1px solid/);
+  await expect(page.getByRole("textbox")).toHaveCSS("box-shadow", /0px 1px 2px/);
+});

@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import { scopeStyles, unscopedSelectors } from "./scope-css.ts";
+
+const ours = ":where([data-slot],.glowyx)";
+
+/** What the Tailwind CLI writes for browsers without @property, here with one variable. */
+function fallback(selectors = "*,:before,:after,::backdrop"): string {
+  return `@layer properties{@supports (-webkit-hyphens:none){${selectors}{--tw-border-style:solid}}}`;
+}
+const scopedFallback =
+  `@layer properties{:where([data-slot],.glowyx),${ours}:before,${ours}:after,` +
+  `${ours}::backdrop{--tw-border-style:solid}}`;
+
+/** The stylesheet's rules once they are scoped, without the fallback that every sheet has. */
+function scoped(css: string): string {
+  return scopeStyles(fallback() + css).replace(scopedFallback, "");
+}
+
+describe("scopeStyles", () => {
+  it("limits a utility to the elements that are ours", () => {
+    expect(scoped(".flex{display:flex}")).toBe(`.flex${ours}{display:flex}`);
+    expect(scoped(".flex,.grid{gap:4px}")).toBe(`.flex${ours},.grid${ours}{gap:4px}`);
+  });
+
+  it("keeps what follows the class behind it", () => {
+    expect(scoped(".hover\\:underline:hover{color:red}")).toBe(
+      `.hover\\:underline${ours}:hover{color:red}`,
+    );
+    expect(scoped(".file\\:p-0::file-selector-button{padding:0}")).toBe(
+      `.file\\:p-0${ours}::file-selector-button{padding:0}`,
+    );
+  });
+
+  it("puts the condition on the element with the class, not on the one it draws", () => {
+    expect(scoped(".\\[\\&\\>svg\\]\\:size-4>svg{width:16px}")).toBe(
+      `.\\[\\&\\>svg\\]\\:size-4${ours}>svg{width:16px}`,
+    );
+    expect(scoped(".has-disabled\\:p-0:has(:disabled){padding:0}")).toBe(
+      `.has-disabled\\:p-0${ours}:has(:disabled){padding:0}`,
+    );
+  });
+
+  it("finds a class inside :where()", () => {
+    expect(scoped(":where(.\\[\\:where\\(\\&\\)\\]\\:relative){position:relative}")).toBe(
+      `:where(.\\[\\:where\\(\\&\\)\\]\\:relative${ours}){position:relative}`,
+    );
+  });
+
+  it("reaches the rules inside media, container and feature queries", () => {
+    expect(scoped("@media print{@supports (gap:1px){.flex{display:flex}}}")).toBe(
+      `@media print{@supports (gap:1px){.flex${ours}{display:flex}}}`,
+    );
+  });
+
+  it("takes the classes that a variant looks for as they are", () => {
+    expect(scoped(".dark\\:p-0:where(.dark,.dark *){padding:0}")).toBe(
+      `.dark\\:p-0${ours}:where(.dark,.dark *){padding:0}`,
+    );
+    expect(scoped(":where(.group\\/row):hover .p-0{padding:0}")).toBe(
+      `:where(.group\\/row):hover .p-0${ours}{padding:0}`,
+    );
+  });
+
+  it("leaves the tokens, our own element rules and keyframes alone", () => {
+    const css =
+      ":root,:host{--primary:red}.dark,:host(.dark){--primary:blue}:where(a[data-slot]){color:inherit}" +
+      "@keyframes glowyx-spin{to{rotate:360deg}}";
+    expect(scoped(css)).toBe(css);
+  });
+
+  it("stops at a selector with two classes that could be the utility", () => {
+    expect(() => scoped(".\\[\\&_\\.icon\\]\\:p-0 .icon{padding:0}")).toThrow(
+      "can't tell which class is ours in",
+    );
+  });
+
+  // A shadow root has no @property defaults, so our elements there need the fallback in every browser.
+  it("gives our elements Tailwind's initial values in every browser, and the page's own none", () => {
+    expect(scopeStyles(fallback())).toBe(scopedFallback);
+  });
+
+  it("stops when Tailwind writes that fallback another way", () => {
+    for (const css of [
+      ".flex{display:flex}",
+      "@layer properties{*,:before,:after,::backdrop{--tw-border-style:solid}}",
+      fallback(":root"),
+    ]) {
+      expect(() => scopeStyles(css)).toThrow("Tailwind's @property fallback");
+    }
+  });
+});
+
+describe("unscopedSelectors", () => {
+  it("passes a scoped stylesheet", () => {
+    const css =
+      ".flex,.dark\\:p-0:where(.dark,.dark *){gap:4px}:root,:host{--primary:red}.dark{--a:b}";
+    expect(unscopedSelectors(scopeStyles(fallback() + css))).toEqual([]);
+  });
+
+  it("names what could match an element that isn't ours", () => {
+    const css = `*,::before{margin:0}@media print{.flex{display:flex}}h1 ${ours}{color:red}.dark a{color:red}`;
+    expect(unscopedSelectors(css)).toEqual(["*", ":before", ".flex", ".dark a"]);
+  });
+});

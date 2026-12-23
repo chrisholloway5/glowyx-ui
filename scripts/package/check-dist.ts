@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { startsWithUseClient } from "../registry/lib.ts";
+import { unscopedSelectors } from "./scope-css.ts";
 import { serverSafeProblems } from "./server-safe.ts";
 
 /**
@@ -68,18 +69,18 @@ for (const [path, source] of sources) {
   }
 }
 
-// Prebuilt route: the utilities and both modes' tokens, without Tailwind's
-// preflight reset (its `*,:after,:before` rule), so the host page keeps its base styles.
+// Prebuilt route: the utilities and both modes' tokens, and nothing that could match an element of
+// the host page, such as a utility of its own name or Tailwind's preflight reset.
 const styles = existsSync(join(dist, "styles.css"))
   ? readFileSync(join(dist, "styles.css"), "utf8")
   : "";
 if (styles) {
-  if (!styles.includes(".bg-primary{")) problems.push("dist/styles.css lacks .bg-primary");
+  if (!styles.includes(".bg-primary:where(")) problems.push("dist/styles.css lacks .bg-primary");
   if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
   // Classes that only tests use (className overrides) must not ship.
   if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
-  if (/\*\s*,\s*:?:after\s*,\s*:?:before/.test(styles)) {
-    problems.push("dist/styles.css contains Tailwind's preflight reset");
+  for (const selector of unscopedSelectors(styles)) {
+    problems.push(`dist/styles.css could restyle the host page: ${selector} isn't limited to ours`);
   }
 }
 
