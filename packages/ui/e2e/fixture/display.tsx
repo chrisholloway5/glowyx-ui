@@ -145,7 +145,11 @@ function Orders() {
               {id} <a href="#ana">Ana</a> <span style={{ color: "gray" }}>Silva</span>
             </TableCell>
             <TableCell>
-              <Badge variant="success">Paid</Badge>
+              <Badge variant="success">Paid</Badge> <Badge variant="secondary">New</Badge>
+              <Avatar size="sm">
+                <AvatarFallback>AS</AvatarFallback>
+              </Avatar>
+              <Skeleton style={{ height: 8 }} />
             </TableCell>
           </TableRow>
         ))}

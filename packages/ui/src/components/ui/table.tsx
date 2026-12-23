@@ -79,7 +79,8 @@ export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow
     "tr",
     "table-row",
     cn(
-      "border-border border-b data-selected:bg-muted aria-selected:bg-muted",
+      // Not muted: an avatar, a skeleton or a secondary badge would disappear in the row.
+      "border-border border-b data-selected:bg-primary/12 aria-selected:bg-primary/12",
       // Forced colours draw no fill of ours. A frame does it there and not Highlight behind the row,
       // which would leave the links, badges and muted text in its cells hard to read.
       "forced-colors:data-selected:outline-2 forced-colors:aria-selected:outline-2",
@@ -138,7 +139,7 @@ export type TableCaptionProps = PartProps<"caption">;
 
 export const TableCaption = forwardRef<HTMLElement, TableCaptionProps>(
   function TableCaption(props, ref) {
-    return usePart("caption", "table-caption", "pb-3 text-start font-medium", props, ref);
+    return usePart("caption", "table-caption", "px-3 pb-3 text-start font-medium", props, ref);
   },
 );
 

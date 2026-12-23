@@ -198,6 +198,52 @@ test("a selected row has a background, and one that says false has none", async 
   expect(fills[1]).toBe(fills[3]);
 });
 
+for (const dark of [false, true]) {
+  test(`what a selected row holds stands out from it, ${dark ? "dark" : "light"}`, async ({
+    page,
+  }) => {
+    await open(page, { dark });
+    const found = await page.getByTestId("orders").evaluate((table) => {
+      const row = table.querySelector("[data-selected=true]") as Element;
+      const context = document.createElement("canvas").getContext("2d", {
+        willReadFrequently: true,
+      }) as CanvasRenderingContext2D;
+      /** The contrast of a fill with the row's own, both over the page's background. */
+      const light = (...fills: string[]) => {
+        for (const fill of fills) {
+          context.fillStyle = fill;
+          context.fillRect(0, 0, 1, 1);
+        }
+        const [r = 0, g = 0, b = 0] = [...context.getImageData(0, 0, 1, 1).data].map((byte) => {
+          const part = byte / 255;
+          return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+      };
+      const page = getComputedStyle(document.documentElement).getPropertyValue("--background");
+      const fill = getComputedStyle(row).backgroundColor;
+      return ["avatar-fallback", "skeleton", "badge][data-variant=secondary"].map((slot) => {
+        const part = row.querySelector(`[data-slot=${slot}]`) as Element;
+        const own = light(page, fill, getComputedStyle(part).backgroundColor);
+        const behind = light(page, fill);
+        return [slot, Math.max(own, behind) / Math.min(own, behind)] as const;
+      });
+    });
+    for (const [slot, contrast] of found) expect(contrast, slot).toBeGreaterThan(1.03);
+  });
+}
+
+test("a table's caption starts where its cells do, clear of the round corner", async ({ page }) => {
+  await open(page);
+  const [caption, cell] = await page.getByTestId("orders").evaluate((table) => {
+    const box = table.querySelector("th [data-slot=checkbox]") as Element;
+    const words = document.createRange();
+    words.selectNodeContents(table.querySelector("caption") as Element);
+    return [words.getBoundingClientRect().left, box.getBoundingClientRect().left];
+  });
+  expect(caption).toBeCloseTo(cell ?? 0, 0);
+});
+
 test("a field or a text beside a button in a card's footer keeps to one line", async ({ page }) => {
   await open(page);
   const rows = await page
@@ -291,7 +337,9 @@ for (const colorScheme of ["light", "dark"] as const) {
       const frame = `2px ${await systemColor(page, "Highlight")}`;
       expect(rows.map((row) => row.frame)).toEqual(["", frame, "", frame, "", ""]);
       const [plain, selected] = rows;
-      expect(selected?.fill).toBe(await systemColor(page, "Canvas"));
+      // The fill keeps its transparency and takes the page's colour, so it is not seen.
+      const rgb = (color = "") => color.match(/\d+/g)?.slice(0, 3);
+      expect(rgb(selected?.fill)).toEqual(rgb(await systemColor(page, "Canvas")));
       expect(selected?.looks).toEqual(plain?.looks);
     });
 

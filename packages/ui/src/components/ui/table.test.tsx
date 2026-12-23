@@ -106,7 +106,7 @@ describe("Table", () => {
     const [selected, plain, unselected] = screen.getAllByRole("row");
     expect(selected).toHaveAttribute("data-selected", "true");
     expect(selected).toHaveClass("data-selected:bg-accent");
-    expect(selected).not.toHaveClass("data-selected:bg-muted");
+    expect(selected).not.toHaveClass("data-selected:bg-primary/12");
     expect(plain).not.toHaveAttribute("data-selected");
     expect(unselected).toHaveAttribute("aria-selected", "false");
   });
