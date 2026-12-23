@@ -158,6 +158,38 @@ describe("Toaster", () => {
     await waitFor(() => expect(screen.queryByText("Archived")).toBeNull());
   });
 
+  it("runs its action once when it is double-clicked", async () => {
+    const onClick = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+    });
+    const undo = await screen.findByRole("button", { name: "Undo" });
+    // Both presses land before the toast has faded.
+    act(() => {
+      undo.click();
+      undo.click();
+    });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByText("Archived")).toBeNull());
+  });
+
+  it("runs the action of a toast shown again with its id", async () => {
+    const onClick = vi.fn();
+    const retry = { label: "Retry", onClick };
+    render(<Toaster />);
+    act(() => {
+      toast.error("Upload failed", { id: "upload", action: retry });
+    });
+    await userEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    act(() => {
+      toast.error("Failed again", { id: "upload", action: retry });
+    });
+    const again = await screen.findByRole("alertdialog", { name: "Failed again" });
+    await userEvent.click(within(again).getByRole("button", { name: "Retry" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
   it("closes with its close button, named by closeLabel", async () => {
     const { unmount } = render(<Toaster />);
     act(() => {

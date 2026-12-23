@@ -137,6 +137,8 @@ function show(
   type?: Status,
   priority?: ToastOptions["priority"],
 ): string {
+  // The toast can still be pressed while it fades, so a double click reaches its action twice.
+  let ran = false;
   return add({
     title,
     type,
@@ -150,11 +152,13 @@ function show(
     // The status's own priority holds unless the call names one.
     priority: options.priority ?? priority,
     id,
-    // Pressing the action runs it, then closes the toast.
+    // Pressing the action runs it once, then closes the toast.
     ...(action && {
       actionProps: {
         children: action.label,
         onClick: () => {
+          if (ran) return;
+          ran = true;
           action.onClick();
           dismiss(id);
         },
