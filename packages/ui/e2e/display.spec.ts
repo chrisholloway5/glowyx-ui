@@ -305,13 +305,15 @@ test("long text and a row of buttons stay inside a card and an alert", async ({ 
   expect(past).toEqual([]);
 });
 
-test("separators print when the browser leaves out backgrounds", async ({ page }) => {
+test("separators, badges and alert icons print when the browser leaves out backgrounds", async ({
+  page,
+}) => {
   await open(page);
-  const lines = await page
+  const prints = await page
     .getByTestId("fills")
-    .locator("[data-slot=separator]")
+    .locator("[data-slot=separator], [data-slot=badge], [data-slot=alert-icon]")
     .evaluateAll((els) => els.map((el) => getComputedStyle(el).printColorAdjust));
-  expect(lines).toEqual(["exact", "exact"]);
+  expect(prints).toEqual(Array(13).fill("exact"));
   // Safari and older versions of Chrome read only the prefixed name.
   const styles = await page.locator("style").allTextContents();
   expect(styles.join("")).toContain("-webkit-print-color-adjust:exact");
