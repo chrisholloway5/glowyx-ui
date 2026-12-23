@@ -3,7 +3,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useRef } from "react";
+import { type CSSProperties, forwardRef, useRef, useState } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
 
@@ -33,7 +33,10 @@ const styles = [
 export interface AuroraOwnProps {
   /** One colour per layer. Default: the theme's three glow colours. */
   colors?: [string, string, string] | undefined;
-  /** Drift speed multiplier: `2` is twice as fast, `0` or less holds still. Default `1` (a 20-second cycle). */
+  /**
+   * Drift speed multiplier: `2` is twice as fast, `0` or less holds the light where it is. Default
+   * `1` (a 20-second cycle). Another speed while the light moves puts it in another place.
+   */
   speed?: number | undefined;
   /** Holds the light where it is. It goes on from there. Default `false`. */
   paused?: boolean | undefined;
@@ -71,8 +74,9 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
   const inView = useInView(ref);
   const pageVisible = usePageVisible();
   const moves = speed > 0;
-  // A still light needs a real duration too: its animation is paused, not gone.
-  const rate = moves ? speed : 1;
+  // A still light keeps the pace it had: with another duration it would jump to another place.
+  const [rate, setRate] = useState(moves ? speed : 1);
+  if (moves && speed !== rate) setRate(speed);
 
   const own: Record<string, unknown> = {
     "aria-hidden": "true",

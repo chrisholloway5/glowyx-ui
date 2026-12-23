@@ -69,6 +69,37 @@ test("Aurora holds still at speed 0", async ({ page }) => {
   expect(await states(page, "still")).toEqual(["paused", "paused", "paused"]);
 });
 
+test("Aurora stops where it is at speed 0, and goes on from there", async ({ page }) => {
+  await open(page);
+  await expect.poll(() => states(page, "paced")).toEqual(["running", "running", "running"]);
+  const places = () =>
+    page
+      .getByTestId("paced")
+      .evaluate((root) =>
+        root
+          .getAnimations({ subtree: true })
+          .map((animation) => Number(animation.effect?.getComputedTiming().progress)),
+      );
+  // Well into the drift, where another duration means another place.
+  await page.getByTestId("paced").evaluate((root) => {
+    for (const animation of root.getAnimations({ subtree: true })) animation.currentTime = 6000;
+  });
+  const expectNear = (now: number[], before: number[]) => {
+    expect(now).toHaveLength(3);
+    now.forEach((place, i) => {
+      expect(Math.abs(place - (before[i] ?? Number.NaN))).toBeLessThan(0.1);
+    });
+  };
+  const running = await places();
+  await page.getByRole("button", { name: "Calm" }).click();
+  await expect.poll(() => states(page, "paced")).toEqual(["paused", "paused", "paused"]);
+  const still = await places();
+  expectNear(still, running);
+  await page.getByRole("button", { name: "Calm" }).click();
+  await expect.poll(() => states(page, "paced")).toEqual(["running", "running", "running"]);
+  expectNear(await places(), still);
+});
+
 test("Aurora stays inside a parent with the three declarations its page names", async ({
   page,
 }) => {

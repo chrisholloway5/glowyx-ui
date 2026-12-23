@@ -1471,7 +1471,7 @@ const auroraProps: PropDocs<AuroraOwnProps> = {
     type: "number",
     default: "1",
     description:
-      "Drift speed: 2 is twice as fast, and 0 or less holds still. At 1 a cycle takes 20 seconds.",
+      "Drift speed: 2 is twice as fast, and 0 or less holds the light where it is. At 1 a cycle takes 20 seconds. Another speed while the light moves puts it in another place.",
   },
   paused: {
     type: "boolean",

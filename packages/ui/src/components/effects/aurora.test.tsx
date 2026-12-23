@@ -104,6 +104,20 @@ describe("Aurora", () => {
     expect(layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration")).toBe("20s");
   });
 
+  it("keeps its pace when speed goes to 0, so the light stops where it is", () => {
+    const { rerender } = render(<Aurora data-testid="a" speed={2} />);
+    const a = screen.getByTestId("a");
+    const duration = () => layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration");
+    act(() => triggerIntersection(a, true));
+    rerender(<Aurora data-testid="a" speed={0} />);
+    expect(a).toHaveAttribute("data-paused");
+    // Another duration would move the light to another place.
+    expect(duration()).toBe("10s");
+    rerender(<Aurora data-testid="a" speed={4} />);
+    expect(a).not.toHaveAttribute("data-paused");
+    expect(duration()).toBe("5s");
+  });
+
   it("stays paused while paused is set, and goes on at its own speed when it isn't", () => {
     const { rerender } = render(<Aurora data-testid="a" speed={2} paused />);
     const a = screen.getByTestId("a");

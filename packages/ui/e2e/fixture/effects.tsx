@@ -18,6 +18,19 @@ function LateSection() {
   );
 }
 
+/** A light whose speed changes while it runs. */
+function Paced() {
+  const [speed, setSpeed] = useState(2);
+  return (
+    <section style={{ position: "relative", isolation: "isolate", overflow: "hidden" }}>
+      <Aurora data-testid="paced" speed={speed} />
+      <button type="button" onClick={() => setSpeed(speed ? 0 : 2)}>
+        Calm
+      </button>
+    </section>
+  );
+}
+
 function App() {
   const [paused, setPaused] = useState(false);
   return (
@@ -43,6 +56,7 @@ function App() {
         <p>Still light</p>
       </section>
       <LateSection />
+      <Paced />
     </main>
   );
 }
