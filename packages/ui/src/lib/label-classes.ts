@@ -1,4 +1,4 @@
-/** The look every label shares: Label, and the label parts of Field, Select, Slider and Progress. */
+/** The look of a label, shared by Label and the label parts of other components. */
 export const labelClasses = [
   "inline-flex items-center gap-2 font-medium text-foreground text-sm leading-snug select-none",
   "has-disabled:cursor-not-allowed has-disabled:opacity-50",
