@@ -7,14 +7,14 @@ The first release: 45 free, MIT-licensed React components. (0.0.0 was a placehol
 - **Two ways to use them.** Install the package, or copy a component's source into your project with the shadcn CLI. Both come from the same code.
 - **With or without Tailwind CSS.** Import `glowyx-ui/theme.css` into a Tailwind CSS v4 app, or the ready-made `glowyx-ui/styles.css` into any other.
 - **Yours to theme.** Colours and corners are CSS variables, for light and dark mode. They keep shadcn/ui's names, so a shadcn/ui theme works as it is.
-- **Accessible.** The interactive parts are built on [Base UI](https://base-ui.com). The components and charts are tested with axe, and their controls with a keyboard.
+- **Accessible.** The interactive parts are built on [Base UI](https://base-ui.com). The components and charts are tested with axe, and most controls with a keyboard too.
 - **Ready for server rendering.** Works in the Next.js App Router without extra setup.
 
 It needs React 18.2 or later, and it ships as ES modules with TypeScript types. Every component has a live preview and its props in the [docs](https://chrisholloway5.github.io/glowyx-ui/).
 
 Until 1.0, a minor version such as 0.2.0 may change how a component is used. This changelog will mark each such change "Breaking:" and say what to do. A patch version such as 0.1.1 only fixes things.
 
-#### Forms and inputs
+### Forms and inputs
 
 - **Button**: six variants, four sizes and a loading state that keeps focus. `buttonVariants` gives a link the same look.
 - **Input**: a text field with clear focus and invalid states.
@@ -31,7 +31,7 @@ Until 1.0, a minor version such as 0.2.0 may change how a component is used. Thi
 - **Toggle Group**: a row of toggles where one or several can be pressed.
 - **Number Field**: a number input with minus and plus buttons, limits and formatting.
 
-#### Data display
+### Data display
 
 - **Avatar**: a person's picture, or their initials, alone or in a group.
 - **Badge**: a short label for a status, a count or a category.
@@ -43,7 +43,7 @@ Until 1.0, a minor version such as 0.2.0 may change how a component is used. Thi
 - **Progress**: shows how far a task has got, or that it is under way.
 - **Spinner**: says that something is loading.
 
-#### Overlays and feedback
+### Overlays and feedback
 
 - **Alert**: a message that stands out from the page, with an optional status.
 - **Toast**: short messages that go away on their own. Call `toast()` from anywhere.
@@ -56,7 +56,7 @@ Until 1.0, a minor version such as 0.2.0 may change how a component is used. Thi
 - **Menu**: a list of actions that opens from a button, with submenus, checkboxes and radio items.
 - **Context Menu**: the same menu, opened by a right-click or a long press.
 
-#### Navigation and layout
+### Navigation and layout
 
 - **Tabs**: panels shown one at a time, chosen from a row of tabs.
 - **Accordion**: a stack of sections that each open to show more.
@@ -65,7 +65,7 @@ Until 1.0, a minor version such as 0.2.0 may change how a component is used. Thi
 - **Pagination**: links to the pages of a long list. `paginationRange` works out which pages to show.
 - **Scroll Area**: a scrolling region with a slim scrollbar in the theme's colours.
 
-#### Charts
+### Charts
 
 Drawn in SVG and HTML, with no charting library. Every chart but Sparkline, which sits beside a number, also gives its values as text to screen readers.
 
@@ -78,7 +78,7 @@ Their colours are five new theme variables, `--chart-1` to `--chart-5`, for ligh
 
 The copy registry also has `analytics-dashboard`, a whole dashboard built from these components. It isn't in the package.
 
-#### Effects
+### Effects
 
 - **Aurora**: a drifting light background.
 - **Gradient Text**: text painted with a slowly moving gradient.
