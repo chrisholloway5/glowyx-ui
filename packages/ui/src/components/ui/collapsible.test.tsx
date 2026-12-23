@@ -7,21 +7,17 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   Collapsible,
   CollapsibleContent,
-  type CollapsibleContentProps,
   type CollapsibleProps,
   CollapsibleTrigger,
 } from "./collapsible.js";
 
 const items = "Notebook, pen set and desk lamp.";
 
-function Example({
-  content,
-  ...props
-}: Partial<CollapsibleProps> & { content?: Partial<CollapsibleContentProps> }) {
+function Example({ keepMounted, ...props }: Partial<CollapsibleProps> & { keepMounted?: boolean }) {
   return (
     <Collapsible {...props}>
       <CollapsibleTrigger>Show items</CollapsibleTrigger>
-      <CollapsibleContent {...content}>{items}</CollapsibleContent>
+      <CollapsibleContent keepMounted={keepMounted}>{items}</CollapsibleContent>
     </Collapsible>
   );
 }
@@ -58,7 +54,7 @@ describe("Collapsible", () => {
   });
 
   it("keeps its content in the page with keepMounted", () => {
-    render(<Example content={{ keepMounted: true }} />);
+    render(<Example keepMounted />);
     const content = screen.getByText(items, { selector: "[data-slot=collapsible-content]" });
     expect(content).toHaveAttribute("hidden");
     expect(content).not.toBeVisible();
