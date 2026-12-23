@@ -369,6 +369,26 @@ describe("Select", () => {
     await waitFor(() => expect(fruitTrigger()).toHaveFocus());
   });
 
+  // A text input more in the form would stop Enter from submitting it, and password managers would
+  // look at every Select on the page.
+  it("adds no text input to the page while it has no name", () => {
+    const { container } = render(<Demo />);
+    const types = [...container.querySelectorAll("input")].map((input) => input.type);
+    expect(new Set(types)).toEqual(new Set(["hidden"]));
+  });
+
+  it("follows the form that its form prop names, without a name of its own", async () => {
+    render(
+      <>
+        <form id="elsewhere" aria-label="Order" />
+        <Demo form="elsewhere" />
+      </>,
+    );
+    await choose("Pear");
+    await act(async () => screen.getByRole<HTMLFormElement>("form", { name: "Order" }).reset());
+    expect(fruitTrigger()).toHaveTextContent("Pick a fruit");
+  });
+
   it("stays closed after a reset when it started open", async () => {
     render(
       <Form>

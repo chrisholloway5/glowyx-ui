@@ -1,5 +1,6 @@
 // Selects in the states that only a browser can show: select.spec.ts opens this page.
 import {
+  Input,
   Select,
   SelectContent,
   SelectItem,
@@ -8,6 +9,7 @@ import {
   type SelectTriggerProps,
   SelectValue,
 } from "glowyx-ui";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const fruits = [
@@ -38,6 +40,23 @@ function Fruit({ label, trigger, ...props }: FruitProps) {
   );
 }
 
+/** A search with one text field and no button, which a browser submits on Enter. */
+function Search() {
+  const [searches, setSearches] = useState(0);
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSearches(searches + 1);
+      }}
+    >
+      <Input aria-label="Search" />
+      <Fruit label="Filter" />
+      <output>{searches} searches</output>
+    </form>
+  );
+}
+
 function App() {
   return (
     <main style={{ display: "grid", gap: 16, width: 320 }}>
@@ -52,6 +71,7 @@ function App() {
       <form action={async () => {}} aria-label="Order">
         <Fruit label="In a form" name="fruit" defaultValue="apple" />
       </form>
+      <Search />
     </main>
   );
 }

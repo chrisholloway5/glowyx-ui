@@ -53,13 +53,12 @@ export type SelectProps<
  * When its form resets, it goes back to `defaultValue`.
  */
 export function Select<Value, Multiple extends boolean | undefined = false>({
-  inputRef,
   defaultOpen,
   open,
   onOpenChange,
   ...props
 }: SelectProps<Value, Multiple>) {
-  const { key, ref } = useFormReset(inputRef);
+  const { key, ref } = useFormReset<HTMLInputElement>();
   /** The key of the root whose list is open. */
   const openIn = useRef(defaultOpen ? 0 : null);
 
@@ -71,18 +70,22 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
   }, [key, open, onOpenChange]);
 
   return (
-    <BaseSelect.Root
-      key={key}
-      // Starting again after a reset must not open the list again.
-      defaultOpen={key === 0 && defaultOpen}
-      open={open}
-      onOpenChange={(next, details) => {
-        onOpenChange?.(next, details);
-        if (!details.isCanceled) openIn.current = next ? key : null;
-      }}
-      {...props}
-      inputRef={ref}
-    />
+    <>
+      <BaseSelect.Root
+        key={key}
+        // Starting again after a reset must not open the list again.
+        defaultOpen={key === 0 && defaultOpen}
+        open={open}
+        onOpenChange={(next, details) => {
+          onOpenChange?.(next, details);
+          if (!details.isCanceled) openIn.current = next ? key : null;
+        }}
+        {...props}
+      />
+      {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
+          and a second text field stops Enter from submitting a form that has no submit button. */}
+      <input ref={ref} type="hidden" form={props.form} />
+    </>
   );
 }
 

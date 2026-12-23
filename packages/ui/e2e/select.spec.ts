@@ -111,6 +111,14 @@ test.describe("Select", () => {
     await page.keyboard.press("ArrowDown");
     await expect(apple).toBeFocused();
   });
+
+  test("Enter in the only text field submits its form, beside a Select without a name", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.getByRole("textbox", { name: "Search" }).press("Enter");
+    await expect(page.getByText("1 searches")).toBeVisible();
+  });
 });
 
 test.describe("Select in forced colours", () => {
