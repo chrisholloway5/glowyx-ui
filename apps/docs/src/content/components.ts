@@ -952,8 +952,14 @@ const comboboxContentProps = {
 } satisfies Partial<PropDocs<ComboboxContentProps>>;
 
 const comboboxInputProps: PropDocs<
-  Pick<ComboboxInputProps, "showClear" | "clearLabel" | "triggerLabel">
+  Pick<ComboboxInputProps, "size" | "showClear" | "clearLabel" | "triggerLabel">
 > = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description:
+      "The height, the same as Button's: 32, 40 or 44 pixels. The options in the list stay the same size.",
+  },
   showClear: {
     type: "boolean",
     default: "false",

@@ -4,39 +4,43 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 const frameClasses = [
-  "relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background text-foreground shadow-xs",
-  "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-within:border-ring focus-within:outline-hidden focus-within:ring-[3px] focus-within:ring-ring",
-  "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-  // Focused while invalid: the ring turns full-strength red, so focus still shows.
-  "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  // A disabled frame dims its input and buttons with it, so the buttons do not dim themselves again.
-  "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
+  "relative flex items-center",
+  fieldClasses.box,
+  fieldClasses.frameStates,
+  // Forced colours paint over the dimming, so a disabled frame says it in the system's own grey.
+  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",
 ];
 
 const inputClasses = [
-  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 ps-3 pe-1 text-foreground",
-  // 16px on small screens stops iOS zooming into the field on focus.
-  "text-base sm:text-sm",
-  "outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
-  "disabled:cursor-not-allowed",
+  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 text-foreground",
+  // The browser paints an autofilled input in a colour of its own, right into its corners.
+  "rounded-s-[inherit]",
+  "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  fieldClasses.typing,
 ];
 
-// Button's ghost look at size-7: the hover fill and the full-strength focus ring.
+// Button's ghost look: the hover fill and the full-strength focus ring.
 const iconButtonClasses = [
-  "me-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText]",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
+
+// Buttons of 24, 28 and 32px. The last one's margin puts the arrow as far from the frame's end as
+// the text is from its start, which is where Select's arrow is.
+const iconButtonSizes: Record<FieldSize, string> = {
+  sm: "size-6 last:me-[5px] [&_svg]:size-3.5",
+  md: "me-1 size-7 last:me-1.5 [&_svg]:size-4",
+  lg: "me-1 size-8 last:me-2 [&_svg]:size-4",
+};
 
 function ComboboxRoot({
   autoHighlight = true,
@@ -58,7 +62,9 @@ export type ComboboxProps<
   Item = Value,
 > = BaseCombobox.Root.Props<Value, Multiple, Item>;
 
-export interface ComboboxInputProps extends BaseCombobox.Input.Props {
+export interface ComboboxInputProps extends Omit<BaseCombobox.Input.Props, "size"> {
+  /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
+  size?: FieldSize | undefined;
   /** Shows a button that clears the choice. Default `false`. */
   showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
@@ -71,6 +77,7 @@ export interface ComboboxInputProps extends BaseCombobox.Input.Props {
 export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(
     {
+      size = "md",
       className,
       showClear = false,
       clearLabel = "Clear selection",
@@ -82,19 +89,24 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
     return (
       <BaseCombobox.InputGroup
         data-slot="combobox-frame"
-        className={mergeClassName(frameClasses, className)}
+        className={mergeClassName([...frameClasses, fieldClasses.height[size]], className)}
       >
         <BaseCombobox.Input
           ref={ref}
           data-slot="combobox-input"
-          className={inputClasses.join(" ")}
+          className={cn(inputClasses, fieldClasses.padding[size], "pe-1", fieldClasses.text[size])}
           {...props}
         />
         {showClear ? (
           <BaseCombobox.Clear
             data-slot="combobox-clear"
             aria-label={clearLabel}
-            className={cn(iconButtonClasses)}
+            // It keeps its place when it can't be used, so the frame's text doesn't shift.
+            className={cn(
+              iconButtonClasses,
+              iconButtonSizes[size],
+              "[[data-readonly]>&]:invisible",
+            )}
           >
             <XIcon aria-hidden="true" />
           </BaseCombobox.Clear>
@@ -104,7 +116,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
           aria-label={triggerLabel}
           // Base UI points it at the field's label, which would win over the name above.
           aria-labelledby={undefined}
-          className={cn(iconButtonClasses)}
+          className={cn(iconButtonClasses, iconButtonSizes[size])}
         >
           <ChevronDownIcon aria-hidden="true" />
         </BaseCombobox.Trigger>
