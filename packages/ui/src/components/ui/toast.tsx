@@ -99,7 +99,8 @@ function dismiss(id?: string): void {
 }
 
 export interface ToastOptions {
-  description?: ReactNode | undefined;
+  /** A line of detail under the title. Given an Error, it shows its message. */
+  description?: ReactNode | Error | undefined;
   /** A button that runs `onClick` once, then closes the toast. The toast waits for it: see `timeout`. */
   action?: { label: ReactNode; onClick: () => void } | undefined;
   /**
@@ -111,21 +112,27 @@ export interface ToastOptions {
   priority?: "low" | "high" | undefined;
   /** Showing a toast with an id that is already showing replaces it in place. */
   id?: string | undefined;
+  /** Called when it closes: by its button, its action, a swipe, its timeout or `toast.dismiss`. */
   onClose?: (() => void) | undefined;
 }
 
 export interface ToastPromiseMessages<T> {
+  /** The title while the promise is pending. */
   loading: ReactNode;
+  /** The title once it resolves, or a function that makes it from the value. */
   success: ReactNode | ((value: T) => ReactNode);
-  error: ReactNode | ((error: unknown) => ReactNode);
+  /** The title once it rejects, or a function that makes it from the reason. Given an Error, it shows its message. */
+  error: ReactNode | Error | ((error: unknown) => ReactNode | Error);
 }
 
 export interface Toast {
-  (title: ReactNode, options?: ToastOptions): string;
-  info(title: ReactNode, options?: ToastOptions): string;
-  success(title: ReactNode, options?: ToastOptions): string;
-  warning(title: ReactNode, options?: ToastOptions): string;
-  error(title: ReactNode, options?: ToastOptions): string;
+  /** Shows a toast and returns its id. Given an Error as its title, it shows the error's message. */
+  (title: ReactNode | Error, options?: ToastOptions): string;
+  info(title: ReactNode | Error, options?: ToastOptions): string;
+  success(title: ReactNode | Error, options?: ToastOptions): string;
+  warning(title: ReactNode | Error, options?: ToastOptions): string;
+  /** An error is read at once, over what a screen reader is saying. */
+  error(title: ReactNode | Error, options?: ToastOptions): string;
   /**
    * Shows loading, then the outcome in its place, or as a new toast if the loading one was closed.
    * Returns the promise it was given.
@@ -135,20 +142,25 @@ export interface Toast {
   dismiss(id?: string): void;
 }
 
+/** React can't render an Error, and `.catch((e) => toast.error(e))` type-checks: its message is what to show. */
+function text(content: ReactNode | Error): ReactNode {
+  return content instanceof Error ? content.message : content;
+}
+
 function show(
-  title: ReactNode,
-  { action, id = newId(), ...options }: ToastOptions = {},
+  title: ReactNode | Error,
+  { action, description, id = newId(), ...options }: ToastOptions = {},
   type?: Status,
   priority?: ToastOptions["priority"],
 ): string {
   // The toast can still be pressed while it fades, so a double click reaches its action twice.
   let ran = false;
   return add({
-    title,
+    title: text(title),
     type,
     // Base UI merges a call with the id of a toast on screen into that toast. Each option starts
     // at its default, so the call replaces the toast and keeps nothing it leaves out.
-    description: undefined,
+    description: text(description),
     onClose: undefined,
     actionProps: undefined,
     ...options,
@@ -178,12 +190,13 @@ function resolve<A, T>(message: T | ((arg: A) => T), arg: A): T {
 
 /** Shows a toast and returns its id. `<Toaster />` must be rendered somewhere to show it. */
 export const toast: Toast = Object.assign(
-  (title: ReactNode, options?: ToastOptions) => show(title, options),
+  (title: ReactNode | Error, options?: ToastOptions) => show(title, options),
   {
-    info: (title: ReactNode, options?: ToastOptions) => show(title, options, "info"),
-    success: (title: ReactNode, options?: ToastOptions) => show(title, options, "success"),
-    warning: (title: ReactNode, options?: ToastOptions) => show(title, options, "warning"),
-    error: (title: ReactNode, options?: ToastOptions) => show(title, options, "error", "high"),
+    info: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "info"),
+    success: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "success"),
+    warning: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "warning"),
+    error: (title: ReactNode | Error, options?: ToastOptions) =>
+      show(title, options, "error", "high"),
     promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T> {
       const id = add({ title: messages.loading, type: "loading", id: newId() });
       // The outcome is shown with the loading toast's id: it replaces that toast while it is on

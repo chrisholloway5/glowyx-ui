@@ -271,6 +271,29 @@ describe("Toaster", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("shows the message of an Error given as its title or description", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.error(new Error("Card declined"), { description: new TypeError("Try another card") });
+    });
+    const failure = await screen.findByRole("alertdialog", { name: "Card declined" });
+    expect(within(failure).getByText("Try another card")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Card declinedTry another card");
+  });
+
+  it.each([
+    ["error function", (error: unknown) => error as Error],
+    ["error message", new Error("no network")],
+  ])("shows the message of an Error that is toast.promise's %s", async (_, error) => {
+    const failed = Promise.reject(new Error("no network"));
+    failed.catch(() => {});
+    render(<Toaster />);
+    act(() => {
+      toast.promise(failed, { loading: "Uploading…", success: "Uploaded", error });
+    });
+    expect(await screen.findByRole("alertdialog", { name: "no network" })).toBeInTheDocument();
+  });
+
   it("calls onClose when the toast closes", async () => {
     const onClose = vi.fn();
     render(<Toaster />);

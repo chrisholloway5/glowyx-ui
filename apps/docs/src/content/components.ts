@@ -1045,7 +1045,11 @@ const toasterProps: PropDocs<ToasterProps> = {
 };
 
 const toastOptionsProps: PropDocs<ToastOptions> = {
-  description: { type: "ReactNode", description: "A line of detail under the title." },
+  description: {
+    type: "ReactNode | Error",
+    description:
+      "A line of detail under the title. Here, as the title and as the error of toast.promise, an Error shows its message.",
+  },
   action: {
     type: "{ label: ReactNode; onClick: () => void }",
     description:
