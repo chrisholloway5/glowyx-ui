@@ -386,7 +386,7 @@ const radioGroupProps = {
   inputRef: {
     type: "React.Ref<HTMLInputElement>",
     description:
-      "Moves the focus from code: inputRef.current.focus() goes to the checked option, or to the first while none is checked. The group's own ref is a div, which can't take the focus.",
+      "Moves the focus from code: inputRef.current.focus() goes to the checked option, or to the first enabled one while none is checked. The group's own ref is a div, which can't take the focus.",
   },
 } satisfies Partial<PropDocs<RadioGroupProps>>;
 
