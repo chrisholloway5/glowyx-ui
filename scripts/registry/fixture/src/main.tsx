@@ -212,7 +212,9 @@ function App() {
             </ComboboxContent>
           </Combobox>
           <NumberField aria-label="Guests" defaultValue={2} />
-          <Toggle aria-label="Bold">B</Toggle>
+          <Toggle size="icon" aria-label="Bold">
+            B
+          </Toggle>
           <ToggleGroup aria-label="Align" variant="outline">
             <Toggle value="left">Left</Toggle>
             <Toggle value="right">Right</Toggle>

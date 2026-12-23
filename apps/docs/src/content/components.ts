@@ -371,9 +371,10 @@ const toggleOwnProps: PropDocs<ToggleOwnProps> = {
     description: '"default" has no border until pressed; "outline" has an input-coloured border.',
   },
   size: {
-    type: '"sm" | "md" | "lg"',
+    type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
     default: '"md"',
-    description: "Height: 32, 40 or 44 px. A toggle with only an icon is square.",
+    description:
+      "Height: 32, 40 or 44 px. The icon sizes are squares of the same heights, for a toggle with only an icon.",
   },
 };
 
@@ -2016,7 +2017,8 @@ export const componentDocs: ComponentDoc[] = [
     category: "forms",
     registryName: "toggle",
     imports: ["Toggle"],
-    usage: 'export function BoldToggle() {\n  return <Toggle aria-label="Bold">B</Toggle>;\n}',
+    usage:
+      'export function BoldToggle() {\n  return <Toggle size="icon" aria-label="Bold">B</Toggle>;\n}',
     examples: ["toggle-basic", "toggle-outline"],
     props: [
       {

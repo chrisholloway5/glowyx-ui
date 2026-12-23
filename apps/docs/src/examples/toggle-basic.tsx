@@ -3,7 +3,7 @@ import { Bold } from "lucide-react";
 
 export default function ToggleBasic() {
   return (
-    <Toggle aria-label="Bold">
+    <Toggle size="icon" aria-label="Bold">
       <Bold aria-hidden="true" />
     </Toggle>
   );

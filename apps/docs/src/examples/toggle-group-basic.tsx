@@ -3,7 +3,7 @@ import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 
 export default function ToggleGroupBasic() {
   return (
-    <ToggleGroup aria-label="Text alignment" defaultValue={["left"]}>
+    <ToggleGroup aria-label="Text alignment" size="icon" defaultValue={["left"]}>
       <Toggle value="left" aria-label="Align left">
         <AlignLeft aria-hidden="true" />
       </Toggle>

@@ -3,7 +3,7 @@ import { Bold, Italic, Underline } from "lucide-react";
 
 export default function ToggleGroupMultiple() {
   return (
-    <ToggleGroup aria-label="Text formatting" variant="outline" multiple>
+    <ToggleGroup aria-label="Text formatting" variant="outline" size="icon" multiple>
       <Toggle value="bold" aria-label="Bold">
         <Bold aria-hidden="true" />
       </Toggle>

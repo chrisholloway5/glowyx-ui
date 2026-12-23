@@ -109,6 +109,31 @@ test.describe("in normal colours", () => {
       await page.mouse.up();
     }
   });
+
+  test("words have room, and an icon size is a square", async ({ page }) => {
+    await open(page);
+    for (const [name, height, padding] of [
+      ["sm", 32, "12px"],
+      ["md", 40, "16px"],
+      ["lg", 44, "20px"],
+    ] as const) {
+      const toggle = button(page, name);
+      expect((await box(toggle)).height, name).toBe(height);
+      await expect(toggle, name).toHaveCSS("padding-left", padding);
+      await expect(toggle, name).toHaveCSS("padding-right", padding);
+    }
+    for (const [name, side] of [
+      ["icon-sm", 32],
+      ["icon", 40],
+      ["icon-lg", 44],
+    ] as const) {
+      const { width, height } = await box(button(page, name));
+      expect([width, height], name).toEqual([side, side]);
+    }
+    // A 16px icon, 16px on either side of it and the border.
+    const wide = await box(button(page, "no icon size"));
+    expect([wide.width, wide.height]).toEqual([50, 40]);
+  });
 });
 
 test.describe("in forced colours", () => {

@@ -9,7 +9,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Toggle, toggleVariants } from "./toggle.js";
 
 const variants = ["default", "outline"] as const;
-const sizes = ["sm", "md", "lg"] as const;
+const sizes = ["sm", "md", "lg", "icon-sm", "icon", "icon-lg"] as const;
 const variantsBySizes = variants.flatMap((variant) =>
   sizes.map((size) => [variant, size] as const),
 );
@@ -75,7 +75,7 @@ describe("Toggle", () => {
 
   it("an icon-only toggle is named by its aria-label", async () => {
     const { container } = render(
-      <Toggle aria-label="Bold">
+      <Toggle size="icon" aria-label="Bold">
         <Bold aria-hidden="true" />
       </Toggle>,
     );
@@ -96,6 +96,14 @@ describe("Toggle", () => {
     expect(toggle.className).not.toMatch(/(^|\s)h-10(\s|$)/);
   });
 
+  it("leaves a caller's own padding and press fill alone", () => {
+    render(<Toggle className="px-2 active:bg-muted">Bold</Toggle>);
+    const { className } = screen.getByRole("button", { name: "Bold" });
+    expect(className).toMatch(/(^|\s)px-2(\s|$)/);
+    expect(className).not.toMatch(/(^|\s)px-4(\s|$)/);
+    expect(className.match(/(^|\s)active:bg-\S+/g)).toEqual([" active:bg-muted"]);
+  });
+
   it("merges a className function with the state", () => {
     render(
       <Toggle defaultPressed className={(state) => (state.pressed ? "is-on" : "is-off")}>
@@ -113,7 +121,7 @@ describe("Toggle", () => {
   it("server-renders without touching window", () => {
     expect(() =>
       renderToString(
-        <Toggle aria-label="Bold">
+        <Toggle size="icon" aria-label="Bold">
           <Bold aria-hidden="true" />
         </Toggle>,
       ),
