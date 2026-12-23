@@ -208,7 +208,7 @@ function linesAt(source: string, start: number, end: number): string {
 }
 
 /** The one form that can be split: one or more names in braces, type-only or not. */
-const BARREL_IMPORT = /^import\s+(type\s+)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/;
+const BARREL_IMPORT = /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glowyx-ui\3;?/;
 
 /**
  * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so

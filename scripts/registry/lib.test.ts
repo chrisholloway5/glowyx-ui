@@ -265,6 +265,7 @@ export const title = cn("text-lg");
     const cardImport = 'import { Card } from "@/registry/glowyx/ui/card";';
     expect(split('import { Card } /* a frame */ from "glowyx-ui";').content).toBe(cardImport);
     expect(split('import { Card /* } */ } from "glowyx-ui";').content).toBe(cardImport);
+    expect(split('import{Card}from"glowyx-ui"').content).toBe(cardImport);
     expect(split('  import { Card } from "glowyx-ui";').content).toBe(`  ${cardImport}`);
     expect(
       split('import { cn } from "cn"; import { Card } from "glowyx-ui"; // a frame').content,
