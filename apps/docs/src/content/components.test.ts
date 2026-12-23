@@ -74,6 +74,21 @@ describe("componentDocs", () => {
   });
 });
 
+describe("effect pages", () => {
+  const page = (slug: string) => componentDocs.find((doc) => doc.slug === slug);
+
+  // Without Tailwind, relative isolate overflow-hidden does nothing on an element of the reader's own.
+  it("shows Aurora in a parent that holds the light in, with and without Tailwind", () => {
+    const aurora = page("aurora");
+    expect(aurora?.usage).toContain(
+      '<section style={{ position: "relative", isolation: "isolate", overflow: "hidden" }}>',
+    );
+    expect(aurora?.notes?.[0]?.text).toContain(
+      "position: relative, isolation: isolate and overflow: hidden",
+    );
+  });
+});
+
 describe("chart pages", () => {
   const charts = componentDocs.filter((doc) => doc.category === "charts");
 

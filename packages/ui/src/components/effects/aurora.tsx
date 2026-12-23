@@ -50,8 +50,9 @@ function seconds(value: number): string {
 }
 
 /**
- * Slowly drifting light for the background of a section. Put it first inside a
- * `relative isolate` container: it fills the container and sits behind its content.
+ * Slowly drifting light for the background of a section. Put it first inside its parent, which it
+ * fills, behind the rest of the content. The parent needs `position: relative; isolation: isolate;
+ * overflow: hidden`, or `className="relative isolate overflow-hidden"` with Tailwind.
  */
 export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
   {
