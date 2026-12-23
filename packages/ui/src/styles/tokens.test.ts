@@ -64,14 +64,22 @@ const pairs = [
   ["success-foreground", "success"],
   ["warning-foreground", "warning"],
   ["info-foreground", "info"],
+  ["destructive", "background"],
+  ["destructive", "card"],
+  ["destructive", "popover"],
+  ["muted-foreground", "popover"],
+  ["popover-foreground", "muted"],
 ] as const;
 
 /**
  * Colours that mark out a control or its state (WCAG 1.4.11, 3:1): the focus ring, the ring on
- * a destructive button and an invalid field, and a field's border, on every surface they sit on.
+ * a destructive button and an invalid field, a field's border, the fill of a checked control
+ * and the slider, and a pressed toggle's border, on every surface they sit on. A switch's off
+ * track is `input`, and its thumb is `background`; contrast is symmetric, so the `input` against
+ * `background` row already holds that pair at 3:1.
  */
-const nonTextPairs = ["ring", "destructive", "input"].flatMap((mark) =>
-  ["background", "card", "popover"].map((surface) => [mark, surface] as const),
+const nonTextPairs = ["ring", "destructive", "input", "primary", "accent-foreground"].flatMap(
+  (mark) => ["background", "card", "popover"].map((surface) => [mark, surface] as const),
 );
 
 describe("theme tokens", () => {

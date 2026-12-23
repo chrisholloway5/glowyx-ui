@@ -39,6 +39,150 @@
       ]
     },
     {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that can grow with its content.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A form label that dims when its control is disabled.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Wires a control to its label, description and error message, and groups controls in a fieldset.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox with an indeterminate state, and a group a parent checkbox can check all at once.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of options where only one can be chosen.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on/off control for settings that take effect at once.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Pick a value or a range by dragging or with the arrow keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick one option from a list that opens from a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A select you can type in to filter the options.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed until it is pressed again.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A row of toggles where one or several can be pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number input with minus and plus buttons, limits and formatting.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -119,6 +263,18 @@
         {
           "path": "packages/ui/src/hooks/use-page-visible.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "popup-styles",
+      "type": "registry:lib",
+      "title": "Popup styles",
+      "description": "Shared classes for the Select and Combobox popups.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
         }
       ]
     }

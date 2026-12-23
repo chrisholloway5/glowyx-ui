@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
 
 /**
@@ -55,6 +55,8 @@ function style(page: Page, testId: string) {
       fontSize: s.fontSize,
       height: box.height,
       margin: `${s.marginTop} ${s.marginBottom}`,
+      opacity: s.opacity,
+      padding: s.padding,
       paddingLeft: s.paddingLeft,
       textDecoration: s.textDecorationLine,
       width: box.width,
@@ -63,6 +65,106 @@ function style(page: Page, testId: string) {
 }
 
 const transparent = "rgba(0, 0, 0, 0)";
+
+/** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
+async function tabTo(page: Page, target: Locator) {
+  for (let presses = 0; presses < 100; presses += 1) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((el) => el === document.activeElement)) return;
+  }
+  throw new Error("Tab never reached the control");
+}
+
+/** The element's box-shadow, its border colour, and the alpha (0 to 1) of its focus or invalid ring. */
+function ring(locator: Locator) {
+  return locator.evaluate((el) => {
+    const s = getComputedStyle(el);
+    // Split the shadow list at top-level commas; Chromium writes each layer colour first.
+    const layers: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < s.boxShadow.length; i += 1) {
+      const char = s.boxShadow[i];
+      if (char === "(") depth += 1;
+      if (char === ")") depth -= 1;
+      if (char === "," && depth === 0) {
+        layers.push(s.boxShadow.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    layers.push(s.boxShadow.slice(start).trim());
+    // The ring is the widest layer that sits flush with the box: no offset, no blur.
+    let ringColour = "";
+    let widest = 0;
+    for (const layer of layers) {
+      const flush = layer.match(/^(.+?)\s+0px 0px 0px (\d+(?:\.\d+)?)px$/);
+      if (flush?.[1] && Number(flush[2]) > widest) {
+        widest = Number(flush[2]);
+        ringColour = flush[1];
+      }
+    }
+    // Paint the colour on a canvas that starts transparent, so a colour it cannot read fails.
+    const canvas = document.createElement("canvas").getContext("2d");
+    if (!canvas || !ringColour) return { boxShadow: s.boxShadow, borderColor: s.borderTopColor };
+    canvas.fillStyle = "rgba(0, 0, 0, 0)";
+    canvas.fillStyle = ringColour;
+    canvas.fillRect(0, 0, 1, 1);
+    const ringAlpha = (canvas.getImageData(0, 0, 1, 1).data[3] ?? 0) / 255;
+    return { boxShadow: s.boxShadow, borderColor: s.borderTopColor, ringColour, ringAlpha };
+  });
+}
+
+/** How faintly the element is drawn: its own opacity times every ancestor's. */
+function effectiveOpacity(locator: Locator) {
+  return locator.evaluate((el) => {
+    let opacity = 1;
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      opacity *= Number(getComputedStyle(node).opacity);
+    }
+    return opacity;
+  });
+}
+
+/** A Select scroll arrow's box, and the inside of its popup's border (the popup's padding box). */
+function arrowAndPopup(arrow: Locator) {
+  return arrow.evaluate((el) => {
+    const popup = el.closest("[data-slot=select-content]");
+    if (!popup) throw new Error("the scroll arrow is not inside a Select popup");
+    const outer = popup.getBoundingClientRect();
+    const s = getComputedStyle(popup);
+    const box = el.getBoundingClientRect();
+    return {
+      arrow: { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
+      inside: {
+        left: outer.left + Number.parseFloat(s.borderLeftWidth),
+        top: outer.top + Number.parseFloat(s.borderTopWidth),
+        right: outer.right - Number.parseFloat(s.borderRightWidth),
+        bottom: outer.bottom - Number.parseFloat(s.borderBottomWidth),
+      },
+    };
+  });
+}
+
+/** Each invalid control in the fixture: where keyboard focus lands, and the element that draws its ring. */
+function invalidControls(page: Page, markedBy: "aria-invalid" | "field-invalid") {
+  const part = (id: string) => page.getByTestId(`${id}-${markedBy}`);
+  const itself = (id: string) => ({ name: id, focus: part(id), ring: part(id) });
+  const numberField = part("number-field");
+  return [
+    itself("input"),
+    itself("textarea"),
+    itself("select-trigger"),
+    { name: "combobox", focus: part("combobox-input"), ring: part("combobox-input").locator("..") },
+    {
+      name: "number-field",
+      focus: numberField.locator("[data-slot=number-field-input]"),
+      ring: numberField.locator("[data-slot=number-field-group]"),
+    },
+    itself("checkbox"),
+    itself("radio"),
+    itself("switch"),
+  ];
+}
 
 for (const [condition, host] of [
   ["with no base styles on the page", ""],
@@ -104,12 +206,213 @@ for (const [condition, host] of [
       expect(input.fontFamily).toContain("Georgia");
     });
 
+    test("the textarea fills its container, uses the page's font and draws its own border", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const textarea = await style(page, "textarea");
+      expect(textarea.width).toBe(300);
+      expect(textarea.fontFamily).toContain("Georgia");
+      expect(textarea.borderWidth).toBe("1px");
+    });
+
+    test("the select trigger matches the input's frame and font", async ({ page }) => {
+      await open(page, host);
+      const trigger = await style(page, "select-trigger");
+      expect(trigger.height).toBe(40);
+      expect(trigger.fontFamily).toContain("Georgia");
+      expect(trigger.borderWidth).toBe("1px");
+    });
+
+    test("the combobox frame matches the input's, and its inner input draws no border", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const frame = await page
+        .getByTestId("combobox-input")
+        .evaluate((el) => (el.parentElement as HTMLElement).getBoundingClientRect().height);
+      expect(frame).toBe(40);
+      const input = await style(page, "combobox-input");
+      expect(input.borderWidth).toBe("0px");
+      expect(input.fontFamily).toContain("Georgia");
+    });
+
+    test("the number field's frame matches the input's, and its inner input draws no border", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const group = await page
+        .getByTestId("number-field")
+        .locator("[data-slot=number-field-group]")
+        .evaluate((el) => el.getBoundingClientRect().height);
+      expect(group).toBe(40);
+      const input = await page
+        .getByTestId("number-field")
+        .locator("[data-slot=number-field-input]")
+        .evaluate((el) => {
+          const s = getComputedStyle(el);
+          return { borderWidth: s.borderTopWidth, fontFamily: s.fontFamily };
+        });
+      expect(input.borderWidth).toBe("0px");
+      expect(input.fontFamily).toContain("Georgia");
+    });
+
+    test("a checkbox is a 16px box with its own border", async ({ page }) => {
+      await open(page, host);
+      const checkbox = await style(page, "checkbox");
+      expect(checkbox.width).toBe(16);
+      expect(checkbox.height).toBe(16);
+      expect(checkbox.borderWidth).toBe("1px");
+    });
+
+    test("a radio is a 16px circle with its own border", async ({ page }) => {
+      await open(page, host);
+      const radio = await style(page, "radio");
+      expect(radio.width).toBe(16);
+      expect(radio.height).toBe(16);
+      expect(radio.borderWidth).toBe("1px");
+    });
+
+    test("a switch keeps its 40 by 24 track", async ({ page }) => {
+      await open(page, host);
+      const toggle = await style(page, "switch");
+      expect(toggle.width).toBe(40);
+      expect(toggle.height).toBe(24);
+    });
+
+    test("an unpressed toggle has no browser fill, and a pressed one shows the accent", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const off = await style(page, "toggle");
+      expect(off.backgroundColor).toBe(transparent);
+      expect(off.fontFamily).toContain("Georgia");
+      const on = await style(page, "toggle-pressed");
+      expect(on.backgroundColor).not.toBe(transparent);
+      expect(on.fontFamily).toContain("Georgia");
+    });
+
+    test("a slider's thumb is a 20px circle on a 6px track", async ({ page }) => {
+      await open(page, host);
+      const size = (slot: string) =>
+        page
+          .getByTestId("slider")
+          .locator(`[data-slot=${slot}]`)
+          .evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            return { width: box.width, height: box.height };
+          });
+      const thumb = await size("slider-thumb");
+      expect(thumb.width).toBe(20);
+      expect(thumb.height).toBe(20);
+      expect((await size("slider-track")).height).toBe(6);
+    });
+
     test("titles and descriptions drawn as headings and paragraphs have no margins", async ({
       page,
     }) => {
       await open(page, host);
       for (const id of ["card-title", "card-description", "dialog-title", "dialog-description"]) {
         expect((await style(page, id)).margin, id).toBe("0px 0px");
+      }
+    });
+
+    test("a long Select list keeps its scroll arrows inside the popup's border", async ({
+      page,
+    }) => {
+      // A short screen, so the list is taller than the space. Reduced motion, so the popup
+      // opens at full size rather than scaling up.
+      await page.setViewportSize({ width: 900, height: 240 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("select-long-trigger").focus();
+      await page.keyboard.press("ArrowDown");
+      const popup = page.locator("[data-slot=select-content]");
+      await expect(popup).toBeVisible();
+      // The list opens at its top, where only the down arrow shows; End scrolls it to the
+      // bottom, where only the up arrow does.
+      for (const [slot, key] of [
+        ["select-scroll-down-arrow", ""],
+        ["select-scroll-up-arrow", "End"],
+      ] as const) {
+        if (key) await page.keyboard.press(key);
+        const arrow = popup.locator(`[data-slot=${slot}]`);
+        await expect(arrow).toHaveAttribute("data-visible", "");
+        const { arrow: box, inside } = await arrowAndPopup(arrow);
+        expect.soft(box.left, `${slot} left`).toBeGreaterThanOrEqual(inside.left);
+        expect.soft(box.right, `${slot} right`).toBeLessThanOrEqual(inside.right);
+        expect.soft(box.top, `${slot} top`).toBeGreaterThanOrEqual(inside.top);
+        expect.soft(box.bottom, `${slot} bottom`).toBeLessThanOrEqual(inside.bottom);
+      }
+    });
+
+    test("a fieldset draws no browser frame and fits its container", async ({ page }) => {
+      await open(page, host);
+      const fieldset = await style(page, "fieldset");
+      expect(fieldset.borderWidth).toBe("0px");
+      expect(fieldset.padding).toBe("0px");
+      expect(fieldset.margin).toBe("0px 0px");
+      expect(fieldset.width).toBeLessThanOrEqual(300);
+    });
+
+    test("a label around a disabled control is dimmed", async ({ page }) => {
+      await open(page, host);
+      expect((await style(page, "label-disabled")).opacity).toBe("0.5");
+    });
+
+    test("a disabled control is dimmed once, inside a label or frame or on its own", async ({
+      page,
+    }) => {
+      await open(page, host);
+      const id = (testId: string) => page.getByTestId(testId);
+      const combobox = id("combobox-input-disabled").locator("..");
+      const numberField = id("number-field-disabled");
+      const dimmed: [string, Locator][] = [
+        ["switch in a Label", id("switch-disabled-in-label")],
+        ["checkbox in a Label", id("checkbox-disabled-in-label")],
+        ["switch in a FieldLabel", id("switch-disabled-in-field-label")],
+        ["switch on its own", id("switch-disabled")],
+        ["checkbox on its own", id("checkbox-disabled")],
+        ["combobox frame", combobox],
+        ["combobox input", combobox.locator("[data-slot=combobox-input]")],
+        ["combobox clear button", combobox.locator("[data-slot=combobox-clear]")],
+        ["combobox trigger", combobox.locator("[data-slot=combobox-trigger]")],
+        ["number field frame", numberField.locator("[data-slot=number-field-group]")],
+        ["number field input", numberField.locator("[data-slot=number-field-input]")],
+        ["number field minus", numberField.locator("[data-slot=number-field-decrement]")],
+        ["number field plus", numberField.locator("[data-slot=number-field-increment]")],
+        // In an enabled field, a stepper disabled at the limit still dims itself.
+        [
+          "minus at the minimum",
+          id("number-field-at-min").locator("[data-slot=number-field-decrement]"),
+        ],
+      ];
+      for (const [name, part] of dimmed) {
+        expect.soft(await effectiveOpacity(part), name).toBe(0.5);
+      }
+    });
+
+    test("an invalid control with keyboard focus shows a full-strength ring", async ({ page }) => {
+      // Reduced motion drops the 150 ms transition, so each reading is the settled style.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      for (const markedBy of ["aria-invalid", "field-invalid"] as const) {
+        for (const control of invalidControls(page, markedBy)) {
+          const where = `${control.name} (${markedBy})`;
+          const unfocused = await ring(control.ring);
+          await tabTo(page, control.focus);
+          const focused = await ring(control.ring);
+          // Soft, so one run reports every control that falls short.
+          expect.soft(focused.boxShadow, where).not.toBe(unfocused.boxShadow);
+          expect.soft(focused.ringAlpha, where).toBe(1);
+          expect.soft(focused.borderColor, `${where} keeps its border`).toBe(unfocused.borderColor);
+        }
       }
     });
 

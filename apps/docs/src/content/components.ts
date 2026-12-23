@@ -2,14 +2,36 @@ import type {
   AuroraOwnProps,
   ButtonOwnProps,
   CardPartProps,
+  CheckboxGroupProps,
+  CheckboxProps,
+  ComboboxInputProps,
+  ComboboxProps,
   DialogContentProps,
+  FieldErrorProps,
+  FieldProps,
   GradientTextOwnProps,
   InputProps,
+  LabelProps,
+  NumberFieldOwnProps,
+  NumberFieldProps,
+  RadioGroupItemProps,
+  RadioGroupProps,
+  SelectContentProps,
+  SelectProps,
+  SelectValueProps,
+  SliderOwnProps,
+  SliderProps,
+  SwitchProps,
+  TextareaOwnProps,
+  TextareaProps,
+  ToggleGroupProps,
+  ToggleOwnProps,
+  ToggleProps,
 } from "glowyx-ui";
 import type { ComponentDoc, PropDocs, PropRow } from "./types";
 
 const baseUi = (part: string) => `https://base-ui.com/react/components/${part}`;
-const renderNote = (element: "div" | "span") => ({
+const renderNote = (element: "div" | "span" | "label") => ({
   text: `Also takes any ${element} attribute. More on render in`,
   label: "Base UI's useRender",
   href: "https://base-ui.com/react/utils/use-render",
@@ -60,6 +82,441 @@ const inputProps = {
   render: renderRow,
   className: classNameRow,
 } satisfies Partial<PropDocs<InputProps>>;
+
+const textareaOwnProps: PropDocs<TextareaOwnProps> = {
+  autoGrow: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Grows with its content instead of scrolling, where the browser supports CSS field-sizing.",
+  },
+};
+
+const textareaProps = {
+  rows: {
+    type: "number",
+    description: "How many lines tall the field is before it scrolls or grows.",
+  },
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Called with the new value as the user types.",
+  },
+  "aria-invalid": {
+    type: "boolean",
+    description: "Marks the value as wrong: the border and focus ring turn red.",
+  },
+} satisfies Partial<PropDocs<TextareaProps>>;
+
+const labelProps = {
+  render: renderRow,
+  className: classNameRow,
+} satisfies Partial<PropDocs<LabelProps>>;
+
+const fieldProps = {
+  invalid: {
+    type: "boolean",
+    description: "Marks the field invalid: its control turns red and its FieldError shows.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Disables the control inside and dims its label.",
+  },
+  name: {
+    type: "string",
+    description: "The name the control's value is submitted under in a form.",
+  },
+  validationMode: {
+    type: '"onSubmit" | "onBlur" | "onChange"',
+    default: '"onSubmit"',
+    description: "When the field checks its constraints, such as required.",
+  },
+} satisfies Partial<PropDocs<FieldProps>>;
+
+const fieldErrorProps = {
+  match: {
+    type: 'boolean | "valueMissing" | "typeMismatch" | \u2026',
+    description:
+      "Without match, the error shows whenever its Field is invalid, whether from the invalid prop or a failed constraint. Give match a constraint name to show it for that failure only.",
+  },
+} satisfies Partial<PropDocs<FieldErrorProps>>;
+
+const checkboxProps = {
+  checked: {
+    type: "boolean",
+    description: "Whether the box is checked. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the box starts checked, when you do not control it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called when the user checks or unchecks the box.",
+  },
+  indeterminate: {
+    type: "boolean",
+    default: "false",
+    description: "Shows a dash and is read as mixed. Use it for a box that stands for several.",
+  },
+  parent: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Inside a CheckboxGroup with allValues: checks every option, and is mixed while only some are.",
+  },
+  name: {
+    type: "string",
+    description: "The name its value is submitted under in a form.",
+  },
+  value: {
+    type: "string",
+    description: "Its value in a CheckboxGroup, and the value submitted when checked.",
+  },
+} satisfies Partial<PropDocs<CheckboxProps>>;
+
+const checkboxGroupProps = {
+  value: {
+    type: "string[]",
+    description: "The values of the checked boxes. Use with onValueChange to control the group.",
+  },
+  defaultValue: {
+    type: "string[]",
+    description: "The values checked at the start, when you do not control the group.",
+  },
+  onValueChange: {
+    type: "(value: string[], details) => void",
+    description: "Called when the checked boxes change.",
+  },
+  allValues: {
+    type: "string[]",
+    description: "Every value in the group. A box with parent uses it to check them all.",
+  },
+} satisfies Partial<PropDocs<CheckboxGroupProps>>;
+
+const radioGroupProps = {
+  value: {
+    type: "string",
+    description: "The value of the checked option. Use with onValueChange to control the group.",
+  },
+  defaultValue: {
+    type: "string",
+    description: "The value checked at the start, when you do not control the group.",
+  },
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Called with the new value when another option is checked.",
+  },
+  name: {
+    type: "string",
+    description: "The name the checked value is submitted under in a form.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops every option from being checked.",
+  },
+} satisfies Partial<PropDocs<RadioGroupProps>>;
+
+const radioGroupItemProps = {
+  value: {
+    type: "string",
+    description: "The value the group holds when this option is checked.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops this option from being checked.",
+  },
+} satisfies Partial<PropDocs<RadioGroupItemProps>>;
+
+const switchProps = {
+  checked: {
+    type: "boolean",
+    description: "Whether the switch is on. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the switch starts on, when you do not control it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called with the new state when the switch is turned on or off.",
+  },
+  name: {
+    type: "string",
+    description:
+      "The name the value is submitted under in a form. A checked switch submits the value on.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops the switch from being turned on or off.",
+  },
+} satisfies Partial<PropDocs<SwitchProps>>;
+
+const toggleOwnProps: PropDocs<ToggleOwnProps> = {
+  variant: {
+    type: '"default" | "outline"',
+    default: '"default"',
+    description: '"default" has no border until pressed; "outline" has an input-coloured border.',
+  },
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "Height: 32, 40 or 44 px. A toggle with only an icon is square.",
+  },
+};
+
+const toggleProps = {
+  pressed: {
+    type: "boolean",
+    description: "Whether the toggle is pressed. Use with onPressedChange to control it.",
+  },
+  defaultPressed: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the toggle starts pressed, when you do not control it.",
+  },
+  onPressedChange: {
+    type: "(pressed: boolean, details) => void",
+    description: "Called with the new state when the toggle is pressed or released.",
+  },
+} satisfies Partial<PropDocs<ToggleProps>>;
+
+const toggleGroupProps = {
+  value: {
+    type: "string[]",
+    description: "The values of the pressed toggles. Use with onValueChange to control the group.",
+  },
+  defaultValue: {
+    type: "string[]",
+    description: "The values of the toggles that start pressed, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string[], details) => void",
+    description: "Called with the values of every pressed toggle when one changes.",
+  },
+  multiple: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Lets several toggles be pressed at once. Otherwise pressing one releases the rest.",
+  },
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description: "The direction the toggles run, and which arrow keys move between them.",
+  },
+} satisfies Partial<PropDocs<ToggleGroupProps>>;
+
+const sliderOwnProps: PropDocs<SliderOwnProps> = {
+  thumbLabels: {
+    type: "string[]",
+    description:
+      "An accessible name for each thumb, in order. Needed for range sliders, and when there is no SliderLabel.",
+  },
+};
+
+const sliderProps = {
+  value: {
+    type: "number | number[]",
+    description:
+      "The value. An array makes a range, with one thumb per entry. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "number | number[]",
+    description: "The starting value, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: number | number[], details) => void",
+    description: "Called with the new value as the user drags or presses a key.",
+  },
+  min: { type: "number", default: "0", description: "The lowest value." },
+  max: { type: "number", default: "100", description: "The highest value." },
+  step: { type: "number", default: "1", description: "How far one arrow key press moves a thumb." },
+  largeStep: {
+    type: "number",
+    default: "10",
+    description: "How far Page Up and Page Down move a thumb.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: "How SliderValue and the thumbs' value text write a number, such as a currency.",
+  },
+  orientation: {
+    type: '"horizontal" | "vertical"',
+    default: '"horizontal"',
+    description: "The direction the slider runs.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+} satisfies Partial<PropDocs<SliderProps>>;
+
+const selectProps = {
+  items: {
+    type: "{ value, label }[]",
+    description:
+      "The options as data. The trigger shows the chosen option's label, and the list is not rendered until it opens.",
+  },
+  value: {
+    type: "Value",
+    description: "The chosen value. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "Value",
+    description: "The starting value, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: Value, details) => void",
+    description: "Called with the new value when the user chooses an option.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Stops the user opening the list.",
+  },
+} satisfies Partial<PropDocs<SelectProps>>;
+
+const selectContentProps = {
+  alignItemWithTrigger: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Lines the chosen option up with the trigger when opened with a mouse. Set false to open the list below the trigger.",
+  },
+  side: {
+    type: '"top" | "bottom" | "left" | "right"',
+    default: '"bottom"',
+    description: "Which side of the trigger the list opens on.",
+  },
+  sideOffset: {
+    type: "number",
+    default: "4",
+    description: "The gap between the trigger and the list, in pixels.",
+  },
+} satisfies Partial<PropDocs<SelectContentProps>>;
+
+const selectValueProps = {
+  placeholder: {
+    type: "ReactNode",
+    description: "Shown while nothing is chosen.",
+  },
+} satisfies Partial<PropDocs<SelectValueProps>>;
+
+const numberFieldOwnProps: PropDocs<NumberFieldOwnProps> = {
+  decrementLabel: {
+    type: "string",
+    default: '"Decrease"',
+    description: "Accessible name of the minus button.",
+  },
+  incrementLabel: {
+    type: "string",
+    default: '"Increase"',
+    description: "Accessible name of the plus button.",
+  },
+  placeholder: {
+    type: "string",
+    description: "Shown while the input is empty. Show the form of an answer, not the label.",
+  },
+};
+
+const numberFieldProps = {
+  value: {
+    type: "number | null",
+    description: "The number. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "number",
+    description: "The starting number, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: number | null, details) => void",
+    description: "Called with the new number, or null when the input is empty.",
+  },
+  min: {
+    type: "number",
+    description: "The smallest number. The minus button is disabled there.",
+  },
+  max: {
+    type: "number",
+    description: "The largest number. The plus button is disabled there.",
+  },
+  step: {
+    type: 'number | "any"',
+    default: "1",
+    description: "Amount added or subtracted by the buttons and the arrow keys.",
+  },
+  largeStep: {
+    type: "number",
+    default: "10",
+    description: "How far Shift with an arrow key moves the value.",
+  },
+  format: {
+    type: "Intl.NumberFormatOptions",
+    description: 'How the number is written, for example { style: "currency", currency: "USD" }.',
+  },
+  locale: {
+    type: "Intl.LocalesArgument",
+    description: "The locale the number is formatted and read in. Defaults to the browser's.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+} satisfies Partial<PropDocs<NumberFieldProps>>;
+
+const comboboxProps = {
+  items: {
+    type: "Value[]",
+    description:
+      "The options as data. Typing filters them, and the list function child renders each one.",
+  },
+  value: {
+    type: "Value",
+    description: "The chosen value. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "Value",
+    description: "The starting value, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: Value, details) => void",
+    description: "Called with the new value when the user chooses an option.",
+  },
+  name: {
+    type: "string",
+    description: "The name the value is submitted under in a form.",
+  },
+} satisfies Partial<PropDocs<ComboboxProps>>;
+
+const comboboxInputProps: PropDocs<
+  Pick<ComboboxInputProps, "showClear" | "clearLabel" | "triggerLabel">
+> = {
+  showClear: {
+    type: "boolean",
+    default: "false",
+    description: "Shows a button that clears the choice.",
+  },
+  clearLabel: {
+    type: "string",
+    default: '"Clear selection"',
+    description: "Accessible name of the clear button.",
+  },
+  triggerLabel: {
+    type: "string",
+    default: '"Show options"',
+    description: "Accessible name of the button that opens the list.",
+  },
+};
 
 const cardProps = {
   render: renderRow,
@@ -131,17 +588,359 @@ export const componentDocs: ComponentDoc[] = [
     description: "A text field with a visible focus ring and an invalid state.",
     category: "forms",
     registryName: "input",
-    imports: ["Input"],
+    imports: ["Field", "FieldLabel", "Input"],
     usage:
-      'export function EmailField() {\n  return (\n    <label className="grid gap-1.5 font-medium text-sm">\n      Email\n      <Input type="email" autoComplete="email" />\n    </label>\n  );\n}',
+      'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" autoComplete="email" />\n    </Field>\n  );\n}',
     examples: ["input-basic", "input-invalid"],
     props: [
       { component: "Input", rows: inputProps, inherits: everyPropOf("input", "Base UI Input") },
     ],
     accessibility:
-      "Give every input a visible label. When the value is wrong, set aria-invalid and point aria-describedby at the message, so screen readers read the problem too.",
+      "Give every input a visible label. Put it in a Field with a FieldLabel: the label names the input, and a FieldDescription or FieldError is read after it. See Field.",
     motion:
       "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
+  },
+  {
+    slug: "textarea",
+    title: "Textarea",
+    description: "A multi-line text field that can grow with its content.",
+    category: "forms",
+    registryName: "textarea",
+    imports: ["Field", "FieldDescription", "FieldLabel", "Textarea"],
+    usage:
+      "export function MessageField() {\n  return (\n    <Field>\n      <FieldLabel>Message</FieldLabel>\n      <Textarea rows={4} />\n      <FieldDescription>We reply within one working day.</FieldDescription>\n    </Field>\n  );\n}",
+    examples: ["textarea-basic", "textarea-auto-grow"],
+    props: [
+      {
+        component: "Textarea",
+        rows: { ...textareaOwnProps, ...textareaProps },
+        inherits: everyPropOf("input", "Base UI Input"),
+      },
+    ],
+    accessibility:
+      "Label it like Input. autoGrow uses CSS field-sizing; in browsers without it, the field keeps its height and scrolls. Give it a max height so it cannot push the page down without limit.",
+    motion:
+      "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
+  },
+  {
+    slug: "label",
+    title: "Label",
+    description: "A form label that dims when its control is disabled.",
+    category: "forms",
+    registryName: "label",
+    imports: ["Input", "Label"],
+    usage:
+      'export function NameInput() {\n  return (\n    <div className="grid gap-1.5">\n      <Label htmlFor="name">Name</Label>\n      <Input id="name" />\n    </div>\n  );\n}',
+    examples: ["label-basic"],
+    props: [
+      {
+        component: "Label",
+        rows: labelProps,
+        inherits: renderNote("label"),
+      },
+    ],
+    accessibility:
+      "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself.",
+  },
+  {
+    slug: "field",
+    title: "Field",
+    description:
+      "Wires a control to its label, description and error message, and groups controls in a fieldset.",
+    category: "forms",
+    registryName: "field",
+    imports: ["Field", "FieldDescription", "FieldLabel", "Input"],
+    usage:
+      'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" />\n      <FieldDescription>We send receipts here.</FieldDescription>\n    </Field>\n  );\n}',
+    examples: ["field-basic", "field-error", "field-fieldset"],
+    props: [
+      { component: "Field", rows: fieldProps, inherits: everyPropOf("field", "Base UI Field") },
+      {
+        component: "FieldError",
+        rows: fieldErrorProps,
+        inherits: everyPropOf("field", "Base UI Field"),
+      },
+    ],
+    accessibility:
+      "FieldLabel names the control. FieldDescription and FieldError are read after its name. FieldError shows when the field is invalid: set invalid from your own checks, or let a constraint such as required decide.",
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    description:
+      "A checkbox with an indeterminate state, and a group a parent checkbox can check all at once.",
+    category: "forms",
+    registryName: "checkbox",
+    imports: ["Checkbox", "Label"],
+    usage:
+      'export function EmailOptIn() {\n  return (\n    <Label>\n      <Checkbox name="updates" /> Email me about new components\n    </Label>\n  );\n}',
+    examples: ["checkbox-basic", "checkbox-group", "checkbox-description"],
+    props: [
+      {
+        component: "Checkbox",
+        rows: checkboxProps,
+        inherits: everyPropOf("checkbox", "Base UI Checkbox"),
+      },
+      {
+        component: "CheckboxGroup",
+        rows: checkboxGroupProps,
+        inherits: everyPropOf("checkbox-group", "Base UI Checkbox Group"),
+      },
+    ],
+    keyboard: [{ keys: "Space", action: "Checks or unchecks the box." }],
+    accessibility:
+      "Name it with an enclosing Label or FieldLabel. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "radio-group",
+    title: "Radio Group",
+    description: "A set of options where only one can be chosen.",
+    category: "forms",
+    registryName: "radio-group",
+    imports: [
+      "Field",
+      "FieldItem",
+      "FieldLabel",
+      "Fieldset",
+      "FieldsetLegend",
+      "RadioGroup",
+      "RadioGroupItem",
+    ],
+    usage:
+      'export function PlanPicker() {\n  return (\n    <Field>\n      <Fieldset render={<RadioGroup name="plan" defaultValue="pro" />}>\n        <FieldsetLegend>Plan</FieldsetLegend>\n        <FieldItem>\n          <FieldLabel>\n            <RadioGroupItem value="starter" /> Starter\n          </FieldLabel>\n        </FieldItem>\n        <FieldItem>\n          <FieldLabel>\n            <RadioGroupItem value="pro" /> Pro\n          </FieldLabel>\n        </FieldItem>\n      </Fieldset>\n    </Field>\n  );\n}',
+    examples: ["radio-group-basic", "radio-group-description"],
+    props: [
+      {
+        component: "RadioGroup",
+        rows: radioGroupProps,
+        inherits: everyPropOf("radio-group", "Base UI Radio Group"),
+      },
+      {
+        component: "RadioGroupItem",
+        rows: radioGroupItemProps,
+        inherits: everyPropOf("radio-group", "Base UI Radio"),
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves into the group, to the checked option." },
+      { keys: "Arrow keys", action: "Move to the next or previous option and check it." },
+      { keys: "Space", action: "Checks the focused option." },
+    ],
+    accessibility:
+      "Name the group with a Fieldset's FieldsetLegend, and each option with an enclosing FieldLabel or Label.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "switch",
+    title: "Switch",
+    description: "An on/off control for settings that take effect at once.",
+    category: "forms",
+    registryName: "switch",
+    imports: ["Label", "Switch"],
+    usage:
+      'export function AirplaneMode() {\n  return (\n    <Label>\n      <Switch name="airplane" /> Airplane mode\n    </Label>\n  );\n}',
+    examples: ["switch-basic", "switch-description"],
+    props: [
+      {
+        component: "Switch",
+        rows: switchProps,
+        inherits: everyPropOf("switch", "Base UI Switch"),
+      },
+    ],
+    keyboard: [{ keys: "Space", action: "Turns it on or off." }],
+    accessibility:
+      "A switch changes a setting at once. For a choice saved with a form's submit button, use a Checkbox.",
+    motion: "The thumb slides over 150 ms; with reduced motion it jumps.",
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    description: "Pick a value or a range by dragging or with the arrow keys.",
+    category: "forms",
+    registryName: "slider",
+    imports: ["Slider", "SliderLabel", "SliderValue"],
+    usage:
+      "export function Volume() {\n  return (\n    <Slider defaultValue={40}>\n      <SliderLabel>Volume</SliderLabel>\n      <SliderValue />\n    </Slider>\n  );\n}",
+    examples: ["slider-basic", "slider-range"],
+    props: [
+      {
+        component: "Slider",
+        rows: { ...sliderOwnProps, ...sliderProps },
+        inherits: everyPropOf("slider", "Base UI Slider"),
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Change the value by one step." },
+      { keys: "Page Up, Page Down", action: "Change it by largeStep, 10 by default." },
+      { keys: "Home, End", action: "Jump to the minimum or maximum." },
+    ],
+    accessibility:
+      "Name it with SliderLabel. Without a visible label, and for every thumb of a range, pass thumbLabels.",
+    motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "select",
+    title: "Select",
+    description: "Pick one option from a list that opens from a button.",
+    category: "forms",
+    registryName: "select",
+    imports: [
+      "Select",
+      "SelectContent",
+      "SelectItem",
+      "SelectLabel",
+      "SelectTrigger",
+      "SelectValue",
+    ],
+    usage:
+      'const fruits = [\n  { value: "apple", label: "Apple" },\n  { value: "pear", label: "Pear" },\n];\n\nexport function FruitSelect() {\n  return (\n    <Select items={fruits}>\n      <SelectLabel>Fruit</SelectLabel>\n      <SelectTrigger>\n        <SelectValue placeholder="Pick a fruit" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit.value} value={fruit.value}>\n            {fruit.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}',
+    examples: ["select-basic", "select-groups"],
+    props: [
+      {
+        component: "Select",
+        rows: selectProps,
+        inherits: everyPropOf("select", "Base UI Select"),
+      },
+      { component: "SelectContent", rows: selectContentProps },
+      { component: "SelectValue", rows: selectValueProps },
+    ],
+    keyboard: [
+      { keys: "Enter, Space or Arrow Down on the trigger", action: "Opens the list." },
+      { keys: "Arrow keys", action: "Move between options." },
+      { keys: "Typing", action: "Jumps to the option that starts with the letters typed." },
+      { keys: "Enter or Space", action: "Chooses the option." },
+      { keys: "Escape", action: "Closes the list." },
+    ],
+    accessibility:
+      "Name it with SelectLabel, or with aria-label on SelectTrigger. The trigger is read as a combobox with its value.",
+    motion:
+      "The list fades and scales in over 150 ms; with reduced motion it appears at once. With a mouse, the open list lines the chosen option up with the trigger; set alignItemWithTrigger={false} to open it below.",
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    description: "A select you can type in to filter the options.",
+    category: "forms",
+    registryName: "combobox",
+    imports: [
+      "Combobox",
+      "ComboboxContent",
+      "ComboboxEmpty",
+      "ComboboxInput",
+      "ComboboxItem",
+      "ComboboxList",
+      "Field",
+      "FieldLabel",
+    ],
+    usage:
+      'const fruits = ["Apple", "Apricot", "Banana"];\n\nexport function FruitCombobox() {\n  return (\n    <Field>\n      <FieldLabel>Fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInput placeholder="e.g. Apple" />\n        <ComboboxContent>\n          <ComboboxEmpty>No fruit found.</ComboboxEmpty>\n          <ComboboxList>\n            {(fruit: string) => (\n              <ComboboxItem key={fruit} value={fruit}>\n                {fruit}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </Field>\n  );\n}',
+    examples: ["combobox-basic", "combobox-field"],
+    props: [
+      {
+        component: "Combobox",
+        rows: comboboxProps,
+        inherits: everyPropOf("combobox", "Base UI Combobox"),
+      },
+      {
+        component: "ComboboxInput",
+        rows: comboboxInputProps,
+        inherits: {
+          text: "Every other prop goes to the input; className styles the frame. More on the input in",
+          label: "Base UI Combobox",
+          href: baseUi("combobox"),
+        },
+      },
+    ],
+    keyboard: [
+      { keys: "Typing", action: "Filters the options." },
+      { keys: "Arrow Down or Arrow Up", action: "Opens the list and moves between options." },
+      { keys: "Enter", action: "Chooses the highlighted option." },
+      { keys: "Escape", action: "Closes the list." },
+    ],
+    accessibility:
+      "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches.",
+    motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "toggle",
+    title: "Toggle",
+    description: "A button that stays pressed until it is pressed again.",
+    category: "forms",
+    registryName: "toggle",
+    imports: ["Toggle"],
+    usage: 'export function BoldToggle() {\n  return <Toggle aria-label="Bold">B</Toggle>;\n}',
+    examples: ["toggle-basic", "toggle-outline"],
+    props: [
+      {
+        component: "Toggle",
+        rows: { ...toggleOwnProps, ...toggleProps },
+        inherits: everyPropOf("toggle", "Base UI Toggle"),
+      },
+    ],
+    keyboard: [{ keys: "Enter or Space", action: "Presses or releases it." }],
+    accessibility:
+      "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "toggle-group",
+    title: "Toggle Group",
+    description: "A row of toggles where one or several can be pressed.",
+    category: "forms",
+    registryName: "toggle-group",
+    imports: ["Toggle", "ToggleGroup"],
+    usage:
+      'export function Alignment() {\n  return (\n    <ToggleGroup aria-label="Text alignment" defaultValue={["left"]}>\n      <Toggle value="left">Left</Toggle>\n      <Toggle value="right">Right</Toggle>\n    </ToggleGroup>\n  );\n}',
+    examples: ["toggle-group-basic", "toggle-group-multiple"],
+    props: [
+      {
+        component: "ToggleGroup",
+        rows: { ...toggleOwnProps, ...toggleGroupProps },
+        inherits: everyPropOf("toggle-group", "Base UI Toggle Group"),
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow keys", action: "Move between toggles." },
+      { keys: "Enter or Space", action: "Presses or releases the focused toggle." },
+    ],
+    accessibility:
+      "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
+    motion: "Colours change over 150 ms; at once with reduced motion.",
+  },
+  {
+    slug: "number-field",
+    title: "Number Field",
+    description: "A number input with minus and plus buttons, limits and formatting.",
+    category: "forms",
+    registryName: "number-field",
+    imports: ["Field", "FieldLabel", "NumberField"],
+    usage:
+      'export function GuestsField() {\n  return (\n    <Field>\n      <FieldLabel>Guests</FieldLabel>\n      <NumberField name="guests" defaultValue={2} min={1} max={10} />\n    </Field>\n  );\n}',
+    examples: ["number-field-basic", "number-field-currency"],
+    props: [
+      {
+        component: "NumberField",
+        rows: { ...numberFieldOwnProps, ...numberFieldProps },
+        inherits: {
+          text: "aria-label, aria-labelledby, aria-describedby, aria-invalid, aria-required, aria-errormessage and placeholder go to the input; every other prop goes to the root. More in",
+          label: "Base UI Number Field",
+          href: baseUi("number-field"),
+        },
+      },
+    ],
+    keyboard: [
+      { keys: "Arrow Up or Arrow Down", action: "Adds or subtracts one step." },
+      {
+        keys: "Shift + Arrow Up or Arrow Down",
+        action: "Adds or subtracts largeStep, 10 by default.",
+      },
+      { keys: "Home or End", action: "The minimum or maximum, when set." },
+    ],
+    accessibility:
+      "Label it with FieldLabel, or with a Label whose htmlFor matches the id you pass. Tab skips the minus and plus buttons; the arrow keys do the same job. Pass locale when the page renders on the server, so the server and the browser format the number the same way.",
+    motion:
+      "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
   },
   {
     slug: "card",

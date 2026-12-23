@@ -7,9 +7,35 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Aurora } from "@/ui/aurora";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/ui/combobox";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
+import { Field, FieldDescription, FieldLabel } from "@/ui/field";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
+import { Label } from "@/ui/label";
+import { NumberField } from "@/ui/number-field";
+import { RadioGroup, RadioGroupItem } from "@/ui/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/ui/select";
+import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
+import { Switch } from "@/ui/switch";
+import { Textarea } from "@/ui/textarea";
+import { Toggle } from "@/ui/toggle";
+import { ToggleGroup } from "@/ui/toggle-group";
 import "./index.css";
 
 function App() {
@@ -27,6 +53,67 @@ function App() {
         </CardHeader>
         <CardContent>
           <Input aria-label="Name" />
+          <Label htmlFor="nickname">Nickname</Label>
+          <Input id="nickname" />
+          <Field>
+            <FieldLabel>Email</FieldLabel>
+            <Input type="email" />
+            <FieldDescription>We send receipts here.</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel>Message</FieldLabel>
+            <Textarea />
+          </Field>
+          <Label>
+            <Checkbox /> Subscribe
+          </Label>
+          <CheckboxGroup aria-label="Toppings" allValues={["ham"]}>
+            <Checkbox aria-label="All toppings" parent />
+            <Checkbox aria-label="Ham" value="ham" />
+          </CheckboxGroup>
+          <RadioGroup aria-label="Plan" defaultValue="pro">
+            <Label>
+              <RadioGroupItem value="starter" /> Starter
+            </Label>
+            <Label>
+              <RadioGroupItem value="pro" /> Pro
+            </Label>
+          </RadioGroup>
+          <Label>
+            <Switch /> Airplane mode
+          </Label>
+          <Slider defaultValue={40}>
+            <SliderLabel>Volume</SliderLabel>
+            <SliderValue />
+          </Slider>
+          <Select items={[{ value: "apple", label: "Apple" }]}>
+            <SelectLabel>Fruit</SelectLabel>
+            <SelectTrigger>
+              <SelectValue placeholder="Pick a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="apple">Apple</SelectItem>
+            </SelectContent>
+          </Select>
+          <Combobox items={["Apple"]}>
+            <ComboboxInput aria-label="Fruit" showClear />
+            <ComboboxContent>
+              <ComboboxEmpty>No fruit found.</ComboboxEmpty>
+              <ComboboxList>
+                {(item: string) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+          <NumberField aria-label="Guests" defaultValue={2} />
+          <Toggle aria-label="Bold">B</Toggle>
+          <ToggleGroup aria-label="Align" variant="outline">
+            <Toggle value="left">Left</Toggle>
+            <Toggle value="right">Right</Toggle>
+          </ToggleGroup>
           <Dialog>
             <DialogTrigger render={<Button />}>Open</DialogTrigger>
             <DialogContent>

@@ -58,3 +58,29 @@ jobs:
       - run: npm run docs:build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+
+  react18:
+    name: Component tests (React 18)
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The peer range promises React 18.2, so run the ui tests on 18.3 too.
+      - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1
+      # That install can quietly keep React 19, so stop unless both packages are on React 18.
+      - name: Check that React 18 is installed
+        run: |
+          node -e '
+            const found = { react: require("react").version, "react-dom": require("react-dom").version };
+            console.log("Installed:", found);
+            if (!Object.values(found).every((version) => version.startsWith("18."))) process.exit(1);
+          '
+      - run: npx vitest run --project ui

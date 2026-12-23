@@ -1,0 +1,69 @@
+"use client";
+
+import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
+import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
+import { cn } from "cn";
+import { CheckIcon, MinusIcon } from "lucide-react";
+import { forwardRef } from "react";
+
+export type CheckboxProps = BaseCheckbox.Root.Props;
+
+export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseCheckbox.Root
+      ref={ref}
+      data-slot="checkbox"
+      className={(state) =>
+        cn(
+          "peer inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)/3)] border border-input bg-background p-0 text-primary-foreground shadow-xs",
+          "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+          "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "data-checked:border-primary data-checked:bg-primary",
+          "data-indeterminate:border-primary data-indeterminate:bg-primary",
+          "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+          "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+          // Focused while invalid: the ring turns full-strength red, so focus still shows.
+          "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
+      {...props}
+    >
+      <BaseCheckbox.Indicator
+        data-slot="checkbox-indicator"
+        className="flex items-center justify-center text-current"
+        render={(indicatorProps, state) => (
+          <span {...indicatorProps}>
+            {state.indeterminate ? (
+              <MinusIcon aria-hidden="true" className="size-3.5" />
+            ) : (
+              <CheckIcon aria-hidden="true" className="size-3.5" />
+            )}
+          </span>
+        )}
+      />
+    </BaseCheckbox.Root>
+  );
+});
+
+export type CheckboxGroupProps = BaseCheckboxGroup.Props;
+
+export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseCheckboxGroup
+      ref={ref}
+      data-slot="checkbox-group"
+      className={(state) =>
+        cn("flex flex-col gap-3", typeof className === "function" ? className(state) : className)
+      }
+      {...props}
+    />
+  );
+});

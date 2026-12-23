@@ -1,0 +1,212 @@
+import { render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
+import { Label } from "./label.js";
+import { NumberField } from "./number-field.js";
+
+describe("NumberField", () => {
+  it("steps with its buttons and the arrow keys", async () => {
+    render(<NumberField aria-label="Guests" defaultValue={2} />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    await userEvent.click(screen.getByRole("button", { name: "Increase" }));
+    expect(input).toHaveValue("3");
+    input.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(input).toHaveValue("2");
+  });
+
+  it("steps by ten with Shift and jumps to the limits with Home and End", async () => {
+    render(<NumberField aria-label="Guests" defaultValue={20} min={1} max={50} />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    input.focus();
+    await userEvent.keyboard("{Shift>}{ArrowUp}{/Shift}");
+    expect(input).toHaveValue("30");
+    await userEvent.keyboard("{End}");
+    expect(input).toHaveValue("50");
+    await userEvent.keyboard("{Home}");
+    expect(input).toHaveValue("1");
+  });
+
+  it("stops at min and max", () => {
+    const atMin = render(<NumberField aria-label="Guests" min={1} defaultValue={1} />);
+    expect(screen.getByRole("button", { name: "Decrease" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Increase" })).toBeEnabled();
+    atMin.unmount();
+    render(<NumberField aria-label="Guests" max={3} defaultValue={3} />);
+    expect(screen.getByRole("button", { name: "Increase" })).toBeDisabled();
+  });
+
+  it("formats its value with Intl options", () => {
+    render(
+      <NumberField
+        aria-label="Price"
+        locale="en-US"
+        format={{ style: "currency", currency: "USD" }}
+        defaultValue={5}
+      />,
+    );
+    expect(screen.getByRole("textbox", { name: "Price" })).toHaveValue("$5.00");
+  });
+
+  it("names its buttons with decrementLabel and incrementLabel", () => {
+    render(
+      <NumberField
+        aria-label="Guests"
+        defaultValue={2}
+        decrementLabel="Moins"
+        incrementLabel="Plus"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Moins" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Plus" })).toBeInTheDocument();
+  });
+
+  it("shows its placeholder on the input while empty", () => {
+    render(<NumberField aria-label="Guests" placeholder="e.g. 2" />);
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAttribute(
+      "placeholder",
+      "e.g. 2",
+    );
+  });
+
+  it("is controlled through value and onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(<NumberField aria-label="Guests" value={2} onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Increase" }));
+    expect(onValueChange).toHaveBeenCalledWith(3, expect.anything());
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveValue("2");
+  });
+
+  it("submits its value under its name in a native form", () => {
+    const { container } = render(
+      <form>
+        <NumberField aria-label="Guests" name="guests" defaultValue={4} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(new FormData(form).get("guests")).toBe("4");
+  });
+
+  it("is named and described inside a Field", () => {
+    render(
+      <Field>
+        <FieldLabel>Guests</FieldLabel>
+        <NumberField defaultValue={2} />
+        <FieldDescription>Up to ten.</FieldDescription>
+      </Field>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAccessibleDescription(
+      "Up to ten.",
+    );
+  });
+
+  it("is named by a Label whose htmlFor matches the id prop", () => {
+    render(
+      <>
+        <Label htmlFor="guests">Guests</Label>
+        <NumberField id="guests" defaultValue={2} />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAttribute("id", "guests");
+  });
+
+  it("sends aria-describedby to the input and every other prop to the root", () => {
+    const { container } = render(
+      <>
+        <span id="hint">A hint</span>
+        <NumberField aria-label="Guests" aria-describedby="hint" data-testid="root" />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAccessibleDescription("A hint");
+    expect(container.querySelector("[data-slot=number-field]")).toHaveAttribute(
+      "data-testid",
+      "root",
+    );
+  });
+
+  it("sends aria-invalid, aria-required and aria-errormessage to the input, not the root", () => {
+    const { container } = render(
+      <>
+        <NumberField
+          aria-label="Guests"
+          aria-invalid
+          aria-required
+          aria-errormessage="guests-error"
+        />
+        <span id="guests-error">Enter a number of guests.</span>
+      </>,
+    );
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute("aria-required", "true");
+    expect(input).toHaveAttribute("aria-errormessage", "guests-error");
+    const root = container.querySelector("[data-slot=number-field]");
+    for (const name of ["aria-invalid", "aria-required", "aria-errormessage"]) {
+      expect(root, name).not.toHaveAttribute(name);
+    }
+  });
+
+  it("still takes its invalid state from an invalid Field", () => {
+    render(
+      <Field invalid>
+        <FieldLabel>Guests</FieldLabel>
+        <NumberField defaultValue={3} />
+      </Field>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("merges className last and forwards ref on the root", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<NumberField ref={ref} aria-label="Guests" className="w-48" />);
+    expect(ref.current).toHaveAttribute("data-slot", "number-field");
+    expect(ref.current?.className).toContain("w-48");
+    expect(ref.current?.className.endsWith("w-48")).toBe(true);
+  });
+
+  it("puts data-slot on every part", () => {
+    render(<NumberField aria-label="Guests" />);
+    for (const slot of [
+      "number-field",
+      "number-field-group",
+      "number-field-decrement",
+      "number-field-input",
+      "number-field-increment",
+    ]) {
+      expect(document.querySelector(`[data-slot=${slot}]`), slot).not.toBeNull();
+    }
+  });
+
+  it("server-renders without touching window", () => {
+    expect(() =>
+      renderToString(<NumberField aria-label="Guests" defaultValue={2} locale="en-US" />),
+    ).not.toThrow();
+  });
+
+  it("has no axe violations", async () => {
+    const { unmount } = render(<NumberField aria-label="Guests" />);
+    await expectNoA11yViolations(document.body);
+    unmount();
+
+    const filled = render(<NumberField aria-label="Guests" defaultValue={3} min={1} max={10} />);
+    await expectNoA11yViolations(document.body);
+    filled.unmount();
+
+    const disabled = render(<NumberField aria-label="Guests" defaultValue={3} disabled />);
+    await expectNoA11yViolations(document.body);
+    disabled.unmount();
+
+    render(
+      <Field invalid>
+        <FieldLabel>Guests</FieldLabel>
+        <NumberField defaultValue={3} />
+        <FieldError>Enter a number of guests.</FieldError>
+      </Field>,
+    );
+    await expectNoA11yViolations(document.body);
+  });
+});

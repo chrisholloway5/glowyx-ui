@@ -37,7 +37,7 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 | `destructive` | `oklch(0.53 0.21 27)` | `oklch(0.67 0.2 27)` |
 | `destructive-foreground` | `oklch(0.99 0.004 27)` | `oklch(0.15 0.03 27)` |
 | `border` | `oklch(0.9 0.008 265)` | `oklch(0.3 0.012 265)` |
-| `input` | `oklch(0.85 0.01 265)` | `oklch(0.35 0.012 265)` |
+| `input` | `oklch(0.65 0.015 265)` | `oklch(0.52 0.015 265)` |
 | `ring` | `oklch(0.55 0.22 265)` | `oklch(0.7 0.16 265)` |
 | `success` | `oklch(0.5 0.13 150)` | `oklch(0.75 0.15 150)` |
 | `success-foreground` | `oklch(0.99 0.004 150)` | `oklch(0.18 0.04 150)` |
@@ -68,8 +68,20 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 
 - **Card:** a 1px `border` edge plus `0 1px 2px` of `foreground` at 6%.
 - **Dialog and popover:** `0 12px 32px` of `foreground` at 20%, over a backdrop of `foreground` at 22%. In dark mode both use black instead (shadow at 50%, backdrop at 60%). A near-white `foreground` veil would light the page up behind the dialog and flip its depth.
-- **Focus:** a 3px ring of `ring` at 50%, always visible (`focus-visible:ring-[3px] ring-ring/50`).
+- **Focus:** a 3px ring of `ring` at full strength, always visible (`focus-visible:ring-[3px] focus-visible:ring-ring`), never with an opacity modifier. Button adds `ring-offset-2 ring-offset-background` to keep the ring clear of its fill.
 - **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%.
+
+## Form controls
+
+- **Frames** look like Input: `h-10` (Textarea `min-h-20`), `rounded-md`, `border border-input`, `bg-background`, `px-3`, `shadow-xs`, `text-base sm:text-sm` and `placeholder:text-muted-foreground`.
+- **Focus:** a frame adds `border-ring` to the full-strength ring. A control drawn as a filled shape (Toggle, Checkbox, Radio, Switch, the Slider thumb) adds `ring-offset-2 ring-offset-background`, as Button does. A frame around a focused inner input uses `focus-within:`.
+- **Disabled:** `cursor-not-allowed opacity-50`.
+- **Invalid:** the `destructive` border plus a 3px ring of `destructive` at 25%. Error text is `text-destructive text-sm`.
+- **Checked** (Checkbox, Radio, Switch): `bg-primary` and `border-primary`, with marks in `primary-foreground`.
+- **Pressed** (Toggle): `bg-accent text-accent-foreground border-accent-foreground`.
+- **Highlighted option** in a list: `bg-muted`, the hover colour of Button's ghost and outline variants.
+- **Motion:** state transitions take 150 ms and respect reduced motion.
+- **Overlays** (dialog, select and combobox popups) sit at `z-50`, so page chrome with a z-index cannot cover them.
 
 ## Type
 
@@ -80,20 +92,25 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 
 ## Contrast
 
-These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is 5.39:1 in light mode and 6.02:1 in dark mode. Task 3's contrast test checks these pairs.
+These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is 5.50:1 in light mode (`success-foreground` on `success`) and 5.40:1 in dark mode (`destructive` on `popover`). Task 3's contrast test checks these pairs.
 
 | Text on surface | Light | Dark |
 | --- | --- | --- |
 | `foreground` on `background` | 18.29:1 | 18.04:1 |
 | `card-foreground` on `card` | 18.82:1 | 16.93:1 |
 | `popover-foreground` on `popover` | 18.82:1 | 16.25:1 |
-| `primary-foreground` on `primary` | 6.20:1 | 7.21:1 |
+| `primary-foreground` on `primary` | 6.20:1 | 7.23:1 |
 | `secondary-foreground` on `secondary` | 16.26:1 | 14.67:1 |
 | `muted-foreground` on `background` | 6.64:1 | 8.22:1 |
 | `muted-foreground` on `muted` | 5.99:1 | 6.88:1 |
-| `accent-foreground` on `accent` | 7.41:1 | 10.46:1 |
+| `accent-foreground` on `accent` | 7.51:1 | 10.51:1 |
 | `destructive-foreground` on `destructive` | 5.71:1 | 6.02:1 |
 | `success-foreground` on `success` | 5.50:1 | 8.89:1 |
 | `warning-foreground` on `warning` | 9.49:1 | 10.39:1 |
-| `info-foreground` on `info` | 5.39:1 | 8.18:1 |
+| `info-foreground` on `info` | 5.66:1 | 8.18:1 |
+| `destructive` on `background` | 5.72:1 | 6.00:1 |
+| `destructive` on `card` | 5.89:1 | 5.63:1 |
+| `destructive` on `popover` | 5.89:1 | 5.40:1 |
+| `muted-foreground` on `popover` | 6.83:1 | 7.41:1 |
+| `popover-foreground` on `muted` | 16.50:1 | 15.09:1 |
 

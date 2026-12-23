@@ -28,7 +28,7 @@
   border: 0 solid;
 }
 
-:where(button[data-slot], input[data-slot]) {
+:where(button[data-slot], input[data-slot], textarea[data-slot]) {
   font: inherit;
   font-feature-settings: inherit;
   font-variation-settings: inherit;

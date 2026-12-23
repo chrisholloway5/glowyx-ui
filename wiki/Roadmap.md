@@ -6,7 +6,7 @@ Glowyx UI is built in milestones. Each one ends with everything passing in CI an
 |---|---|---|
 | 0 | ✅ **Look and feel** | The default theme and the docs site's visual direction |
 | 1 | ✅ **Foundation** | Theme tokens, package build, copy registry, docs site on GitHub Pages, CI. Button, Input, Card, Dialog, Gradient Text and Aurora working through both install routes |
-| 2 | **Forms and inputs** | Textarea, Label, Field, Checkbox, Radio Group, Switch, Slider, Select, Combobox, Toggle, Toggle Group, Number Field |
+| 2 | ✅ **Forms and inputs** | Textarea, Label, Field, Checkbox, Radio Group, Switch, Slider, Select, Combobox, Toggle, Toggle Group, Number Field |
 | 3 | **Overlays and feedback** | Alert, Toast, Alert Dialog, Drawer, Popover, Tooltip, Preview Card, Menu, Context Menu |
 | 4 | **Navigation, layout and data display** | Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area, Avatar, Badge, Table, Kbd, Separator, Skeleton, Progress, Spinner |
 | 5 | **Effects** | The remaining text, background and interactive effects |

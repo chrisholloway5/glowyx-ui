@@ -7,14 +7,155 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Checkbox,
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  Field,
+  FieldLabel,
+  Fieldset,
+  FieldsetLegend,
   Input,
+  Label,
+  NumberField,
+  RadioGroup,
+  RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Slider,
+  Switch,
+  Textarea,
+  Toggle,
 } from "glowyx-ui";
+import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+
+const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
+
+function InvalidField({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Field invalid>
+      <FieldLabel>{label}</FieldLabel>
+      {children}
+    </Field>
+  );
+}
+
+/** Invalid controls, marked by aria-invalid and by an invalid Field, for the focus-ring check. */
+function InvalidControls() {
+  return (
+    <>
+      <div style={{ width: 300 }}>
+        <Input data-testid="input-aria-invalid" aria-label="Email" aria-invalid />
+        <Textarea data-testid="textarea-aria-invalid" aria-label="Bio" aria-invalid />
+        <Select>
+          <SelectTrigger data-testid="select-trigger-aria-invalid" aria-label="Fruit" aria-invalid>
+            <SelectValue placeholder="Pick a fruit" />
+          </SelectTrigger>
+        </Select>
+        <Combobox items={["Apple"]}>
+          <ComboboxInput
+            data-testid="combobox-input-aria-invalid"
+            aria-label="Fruit"
+            aria-invalid
+          />
+        </Combobox>
+        <NumberField
+          data-testid="number-field-aria-invalid"
+          aria-label="Guests"
+          defaultValue={2}
+          aria-invalid
+        />
+        <Checkbox data-testid="checkbox-aria-invalid" aria-label="Terms" aria-invalid />
+        <RadioGroup aria-label="Plan">
+          <RadioGroupItem
+            data-testid="radio-aria-invalid"
+            aria-label="Pro"
+            value="pro"
+            aria-invalid
+          />
+        </RadioGroup>
+        <Switch data-testid="switch-aria-invalid" aria-label="Alerts" aria-invalid />
+      </div>
+      <div style={{ width: 300 }}>
+        <InvalidField label="Email">
+          <Input data-testid="input-field-invalid" />
+        </InvalidField>
+        <InvalidField label="Bio">
+          <Textarea data-testid="textarea-field-invalid" />
+        </InvalidField>
+        <InvalidField label="Fruit">
+          <Select>
+            <SelectTrigger data-testid="select-trigger-field-invalid">
+              <SelectValue placeholder="Pick a fruit" />
+            </SelectTrigger>
+          </Select>
+        </InvalidField>
+        <InvalidField label="Fruit">
+          <Combobox items={["Apple"]}>
+            <ComboboxInput data-testid="combobox-input-field-invalid" />
+          </Combobox>
+        </InvalidField>
+        <InvalidField label="Guests">
+          <NumberField data-testid="number-field-field-invalid" defaultValue={2} />
+        </InvalidField>
+        <InvalidField label="Terms">
+          <Checkbox data-testid="checkbox-field-invalid" />
+        </InvalidField>
+        <InvalidField label="Plan">
+          <RadioGroup>
+            <RadioGroupItem data-testid="radio-field-invalid" aria-label="Pro" value="pro" />
+          </RadioGroup>
+        </InvalidField>
+        <InvalidField label="Alerts">
+          <Switch data-testid="switch-field-invalid" />
+        </InvalidField>
+      </div>
+    </>
+  );
+}
+
+/** Disabled controls inside a label, on their own, and inside their frames, for the dimming check. */
+function DisabledControls() {
+  return (
+    <div style={{ width: 300 }}>
+      <Label>
+        <Switch data-testid="switch-disabled-in-label" disabled /> Wi-Fi
+      </Label>
+      <Label>
+        <Checkbox data-testid="checkbox-disabled-in-label" disabled /> Subscribe
+      </Label>
+      <Field disabled>
+        <FieldLabel>
+          <Switch data-testid="switch-disabled-in-field-label" /> Bluetooth
+        </FieldLabel>
+      </Field>
+      <Switch data-testid="switch-disabled" aria-label="Alerts" disabled />
+      <Checkbox data-testid="checkbox-disabled" aria-label="Newsletter" disabled />
+      <Combobox items={["Apple"]} defaultValue="Apple" disabled>
+        <ComboboxInput data-testid="combobox-input-disabled" aria-label="Fruit" showClear />
+      </Combobox>
+      <NumberField
+        data-testid="number-field-disabled"
+        aria-label="Guests"
+        defaultValue={2}
+        disabled
+      />
+      {/* Enabled, at its minimum: only the minus button is disabled. */}
+      <NumberField data-testid="number-field-at-min" aria-label="Rooms" defaultValue={1} min={1} />
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -38,6 +179,81 @@ function App() {
       <div style={{ width: 300 }}>
         <Input data-testid="input" aria-label="Name" />
       </div>
+      <div style={{ width: 300 }}>
+        <Textarea data-testid="textarea" aria-label="Message" />
+      </div>
+      <div style={{ width: 300 }}>
+        <Fieldset data-testid="fieldset">
+          <FieldsetLegend>Shipping address</FieldsetLegend>
+          <Field>
+            <FieldLabel>Street</FieldLabel>
+            <Input />
+          </Field>
+        </Fieldset>
+      </div>
+      <Checkbox data-testid="checkbox" aria-label="Subscribe" />
+      <RadioGroup aria-label="Plan" defaultValue="pro">
+        <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
+      </RadioGroup>
+      <div style={{ width: 300 }}>
+        <Slider data-testid="slider" defaultValue={50} thumbLabels={["Volume"]} />
+      </div>
+      <div style={{ width: 300 }}>
+        <Select items={[{ value: "apple", label: "Apple" }]}>
+          <SelectTrigger data-testid="select-trigger" aria-label="Fruit">
+            <SelectValue placeholder="Pick a fruit" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="apple">Apple</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div style={{ width: 300 }}>
+        {/* Longer than a short screen is tall, so the list scrolls and shows its scroll arrows. */}
+        <Select>
+          <SelectTrigger data-testid="select-long-trigger" aria-label="Seat">
+            <SelectValue placeholder="Pick a seat" />
+          </SelectTrigger>
+          <SelectContent>
+            {seats.map((seat) => (
+              <SelectItem key={seat} value={seat}>
+                {seat}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div style={{ width: 300 }}>
+        <Combobox items={["Apple"]}>
+          <ComboboxInput
+            data-testid="combobox-input"
+            aria-label="Fruit"
+            placeholder="Pick a fruit"
+          />
+          <ComboboxContent>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+      <div style={{ width: 300 }}>
+        <NumberField data-testid="number-field" aria-label="Guests" defaultValue={2} />
+      </div>
+      <Switch data-testid="switch" aria-label="Wi-Fi" />
+      <Toggle data-testid="toggle">Bold</Toggle>
+      <Toggle data-testid="toggle-pressed" defaultPressed>
+        Italic
+      </Toggle>
+      <Label data-testid="label-disabled">
+        <input type="checkbox" disabled /> Subscribe
+      </Label>
+      <InvalidControls />
+      <DisabledControls />
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}

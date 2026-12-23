@@ -1,6 +1,7 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
+import { componentDocs } from "../src/content/components";
 
-const componentSlugs = ["button", "input", "card", "dialog", "gradient-text", "aurora"];
+const componentSlugs = componentDocs.map((doc) => doc.slug);
 
 for (const path of [
   "/",
@@ -61,7 +62,7 @@ for (const slug of componentSlugs) {
 test("the sidebar lists every component page and marks the current one", async ({ page }) => {
   await page.goto("/docs/components/dialog/");
   const sidebar = page.getByRole("navigation", { name: "Docs" });
-  for (const name of ["Button", "Input", "Card", "Dialog", "Gradient Text", "Aurora"]) {
+  for (const { title: name } of componentDocs) {
     await expect(sidebar.getByRole("link", { name, exact: true })).toBeVisible();
   }
   await expect(sidebar.getByRole("link", { name: "Dialog" })).toHaveAttribute(
@@ -117,6 +118,38 @@ test("the Dialog example opens and closes with the keyboard", async ({ page }) =
   await expect(trigger).toBeFocused();
 });
 
+test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
+  await page.goto("/docs/components/select/");
+  const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const list = page.getByRole("listbox");
+  await expect(list).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("the Combobox example filters as you type and closes with Escape", async ({ page }) => {
+  await page.goto("/docs/components/combobox/");
+  const input = page.getByRole("combobox", { name: "Fruit" }).first();
+  await input.fill("ap");
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox")).toBeHidden();
+});
+
+test("the Combobox's empty message stays rendered while options show", async ({ page }) => {
+  await page.goto("/docs/components/combobox/");
+  await page.getByRole("combobox", { name: "Fruit" }).first().focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("listbox")).toBeVisible();
+  const empty = page.locator("[data-slot=combobox-empty]").first();
+  await expect(empty).toBeAttached();
+  expect(await empty.evaluate((el) => getComputedStyle(el).display)).not.toBe("none");
+  expect(await empty.evaluate((el) => getComputedStyle(el).paddingTop)).toBe("0px");
+});
+
 test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
   page,
 }) => {
@@ -132,3 +165,62 @@ test("on a phone the sidebar opens from a Browse docs button and closes after a 
   await expect(page.locator("main h1")).toHaveText("Dialog");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
+
+test("an open dialog covers the sticky site header", async ({ page }) => {
+  await page.goto("/docs/components/dialog/");
+  await page.getByRole("button", { name: "Edit profile" }).first().click();
+  await expect(page.getByRole("dialog", { name: "Edit profile" })).toBeVisible();
+  const covered = await page.evaluate(() => {
+    const box = document.querySelector("header")?.getBoundingClientRect();
+    if (!box) return false;
+    return !document.elementFromPoint(box.left + 8, box.top + 8)?.closest("header");
+  });
+  expect(covered).toBe(true);
+});
+
+const descriptionCases = [
+  {
+    page: "/docs/components/checkbox/",
+    control: "checkbox",
+    label: "Accept the terms",
+    description: "You can leave at any time.",
+  },
+  {
+    page: "/docs/components/switch/",
+    control: "switch",
+    label: "Wi-Fi",
+    description: "Joins known networks automatically.",
+  },
+] as const;
+
+async function textStart(locator: Locator) {
+  return locator.evaluate((element) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent?.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = range.getClientRects();
+      // The first line box: a text node's leading whitespace is collapsed away.
+      return rects[0]?.left ?? range.getBoundingClientRect().left;
+    }
+    throw new Error("no text node");
+  });
+}
+
+for (const item of descriptionCases) {
+  test(`${item.page} lines the description up under the label text`, async ({ page }) => {
+    await page.goto(item.page);
+    const label = page.locator("[data-slot=field-label]", { hasText: item.label });
+    const description = page.locator("[data-slot=field-description]", {
+      hasText: item.description,
+    });
+    await expect(label).toHaveCount(1);
+    await expect(description).toHaveCount(1);
+    const [labelLeft, descriptionLeft] = [await textStart(label), await textStart(description)];
+    expect(Math.abs(labelLeft - descriptionLeft)).toBeLessThanOrEqual(1);
+    await expect(page.getByRole(item.control, { name: item.label })).toHaveAccessibleDescription(
+      item.description,
+    );
+  });
+}

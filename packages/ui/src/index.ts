@@ -16,6 +16,26 @@ export {
   CardTitle,
 } from "./components/ui/card.js";
 export {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxGroupProps,
+  type CheckboxProps,
+} from "./components/ui/checkbox.js";
+export {
+  Combobox,
+  ComboboxContent,
+  type ComboboxContentProps,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  type ComboboxInputProps,
+  ComboboxItem,
+  ComboboxList,
+  type ComboboxProps,
+  ComboboxSeparator,
+} from "./components/ui/combobox.js";
+export {
   Dialog,
   DialogClose,
   DialogContent,
@@ -27,7 +47,69 @@ export {
   DialogTitle,
   DialogTrigger,
 } from "./components/ui/dialog.js";
+export {
+  Field,
+  FieldDescription,
+  type FieldDescriptionProps,
+  FieldError,
+  type FieldErrorProps,
+  FieldItem,
+  type FieldItemProps,
+  FieldLabel,
+  type FieldLabelProps,
+  type FieldProps,
+  Fieldset,
+  FieldsetLegend,
+  type FieldsetLegendProps,
+  type FieldsetProps,
+} from "./components/ui/field.js";
 export { Input, type InputProps } from "./components/ui/input.js";
+export { Label, type LabelProps } from "./components/ui/label.js";
+export {
+  NumberField,
+  type NumberFieldOwnProps,
+  type NumberFieldProps,
+} from "./components/ui/number-field.js";
+export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+} from "./components/ui/radio-group.js";
+export {
+  Select,
+  SelectContent,
+  type SelectContentProps,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  type SelectItemProps,
+  SelectLabel,
+  type SelectLabelProps,
+  type SelectProps,
+  SelectSeparator,
+  SelectTrigger,
+  type SelectTriggerProps,
+  SelectValue,
+  type SelectValueProps,
+} from "./components/ui/select.js";
+export {
+  Slider,
+  SliderLabel,
+  type SliderLabelProps,
+  type SliderOwnProps,
+  type SliderProps,
+  SliderValue,
+  type SliderValueProps,
+} from "./components/ui/slider.js";
+export { Switch, type SwitchProps } from "./components/ui/switch.js";
+export {
+  Textarea,
+  type TextareaOwnProps,
+  type TextareaProps,
+} from "./components/ui/textarea.js";
+export { Toggle, type ToggleOwnProps, type ToggleProps } from "./components/ui/toggle.js";
+export { ToggleGroup, type ToggleGroupProps } from "./components/ui/toggle-group.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
 export { useReducedMotion } from "./hooks/use-reduced-motion.js";

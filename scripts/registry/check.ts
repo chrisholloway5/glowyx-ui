@@ -3,9 +3,9 @@
  * type-checks and builds that app. Run: `node scripts/registry/check.ts [--keep]`.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
@@ -78,6 +78,23 @@ try {
     if (text.includes("@/registry/")) return "still imports from @/registry/";
     return undefined;
   });
+  expectFile(app, "src/ui/field.tsx", (text) =>
+    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+  );
+  expectFile(app, "src/ui/slider.tsx", (text) =>
+    text.includes('from "@/ui/label"') ? undefined : 'does not import "@/ui/label"',
+  );
+  expectFile(app, "src/ui/select.tsx", (text) => {
+    if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
+    if (!text.includes('from "@/ui/label"')) return 'does not import "@/ui/label"';
+    return undefined;
+  });
+  expectFile(app, "src/ui/combobox.tsx", (text) =>
+    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
+  );
+  expectFile(app, "src/ui/toggle-group.tsx", (text) =>
+    text.includes('from "@/ui/toggle"') ? undefined : 'does not import "@/ui/toggle"',
+  );
   expectFile(app, "src/ui/aurora.tsx", (text) =>
     text.includes('from "@/hooks/use-in-view"')
       ? undefined
@@ -103,6 +120,19 @@ try {
   expectFile(app, "src/index.css", (text) =>
     /:root\s*\{[^}]*--radius:\s*1rem;/.test(text) ? undefined : "has no --radius: 1rem in :root",
   );
+
+  // 5c. The fixture's main.tsx imports every installed file, so step 6 compiles all of them.
+  const main = readFileSync(join(app, "src/main.tsx"), "utf8");
+  for (const [dir, alias, extension] of [
+    ["src/ui", "@/ui", ".tsx"],
+    ["src/hooks", "@/hooks", ".ts"],
+  ] as const) {
+    for (const file of readdirSync(join(app, dir)).filter((name) => name.endsWith(extension))) {
+      const stem = basename(file, extension);
+      if (!main.includes(`from "${alias}/${stem}"`))
+        throw new Error(`src/main.tsx does not import ${alias}/${stem}`);
+    }
+  }
 
   // 6. The app type-checks and builds.
   await run("npx", ["tsc", "--noEmit"], app);

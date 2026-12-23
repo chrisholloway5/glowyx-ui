@@ -1,0 +1,182 @@
+import { render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldItem,
+  FieldLabel,
+  Fieldset,
+  FieldsetLegend,
+} from "./field.js";
+import { Label } from "./label.js";
+import { RadioGroup, RadioGroupItem } from "./radio-group.js";
+
+describe("RadioGroup", () => {
+  it("checks one option at a time", async () => {
+    render(
+      <RadioGroup aria-label="Plan">
+        <Label>
+          <RadioGroupItem value="a" /> A
+        </Label>
+        <Label>
+          <RadioGroupItem value="b" /> B
+        </Label>
+      </RadioGroup>,
+    );
+    await userEvent.click(screen.getByText("A"));
+    expect(screen.getByRole("radio", { name: "A" })).toBeChecked();
+    await userEvent.click(screen.getByText("B"));
+    expect(screen.getByRole("radio", { name: "B" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "A" })).not.toBeChecked();
+  });
+
+  it("moves to and checks the next option with the arrow keys", async () => {
+    render(
+      <RadioGroup aria-label="Plan" defaultValue="a">
+        <Label>
+          <RadioGroupItem value="a" /> A
+        </Label>
+        <Label>
+          <RadioGroupItem value="b" /> B
+        </Label>
+      </RadioGroup>,
+    );
+    screen.getByRole("radio", { name: "A" }).focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const b = screen.getByRole("radio", { name: "B" });
+    expect(b).toHaveFocus();
+    expect(b).toBeChecked();
+  });
+
+  it("is controlled through value and onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <RadioGroup aria-label="Plan" value="a" onValueChange={onValueChange}>
+        <Label>
+          <RadioGroupItem value="a" /> A
+        </Label>
+        <Label>
+          <RadioGroupItem value="b" /> B
+        </Label>
+      </RadioGroup>,
+    );
+    await userEvent.click(screen.getByText("B"));
+    expect(onValueChange).toHaveBeenCalledWith("b", expect.anything());
+    expect(screen.getByRole("radio", { name: "A" })).toBeChecked();
+  });
+
+  it("merges className last and forwards ref", () => {
+    const groupRef = createRef<HTMLDivElement>();
+    const itemRef = createRef<HTMLElement>();
+    render(
+      <RadioGroup ref={groupRef} aria-label="Plan" className="gap-8">
+        <RadioGroupItem ref={itemRef} aria-label="A" value="a" className="border-red-500" />
+      </RadioGroup>,
+    );
+    const group = screen.getByRole("radiogroup", { name: "Plan" });
+    expect(groupRef.current).toBe(group);
+    expect(group.className).toContain("gap-8");
+    expect(group.className).not.toMatch(/(^|\s)gap-3(\s|$)/);
+    const radio = screen.getByRole("radio", { name: "A" });
+    expect(itemRef.current).toBe(radio);
+    expect(radio.className).toContain("border-red-500");
+    expect(radio.className).not.toMatch(/(^|\s)border-input(\s|$)/);
+  });
+
+  it("puts data-slot on every part", () => {
+    render(
+      <RadioGroup aria-label="Plan" defaultValue="a" data-testid="group">
+        <RadioGroupItem aria-label="A" value="a" />
+      </RadioGroup>,
+    );
+    expect(screen.getByTestId("group")).toHaveAttribute("data-slot", "radio-group");
+    const radio = screen.getByRole("radio", { name: "A" });
+    expect(radio).toHaveAttribute("data-slot", "radio-group-item");
+    expect(radio.querySelector("[data-slot=radio-group-indicator]")).not.toBeNull();
+  });
+
+  it("server-renders without touching window", () => {
+    expect(() =>
+      renderToString(
+        <RadioGroup aria-label="Plan" defaultValue="a">
+          <Label>
+            <RadioGroupItem value="a" /> A
+          </Label>
+        </RadioGroup>,
+      ),
+    ).not.toThrow();
+  });
+
+  it("submits its value under its name in a native form", () => {
+    const { container } = render(
+      <form>
+        <RadioGroup aria-label="Plan" name="plan" defaultValue="pro">
+          <RadioGroupItem aria-label="Starter" value="starter" />
+          <RadioGroupItem aria-label="Pro" value="pro" />
+        </RadioGroup>
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(new FormData(form).get("plan")).toBe("pro");
+  });
+
+  it("is named and described inside a Field", () => {
+    render(
+      <Field>
+        <Fieldset render={<RadioGroup defaultValue="ssd" />}>
+          <FieldsetLegend>Storage</FieldsetLegend>
+          <FieldItem>
+            <FieldLabel>
+              <RadioGroupItem value="ssd" /> SSD
+            </FieldLabel>
+            <FieldDescription>Faster</FieldDescription>
+          </FieldItem>
+          <FieldItem>
+            <FieldLabel>
+              <RadioGroupItem value="hdd" /> HDD
+            </FieldLabel>
+          </FieldItem>
+        </Fieldset>
+      </Field>,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Storage" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "SSD" })).toHaveAccessibleDescription("Faster");
+  });
+
+  it("has no axe violations", async () => {
+    const { container } = render(
+      <>
+        <RadioGroup aria-label="Checked" defaultValue="a">
+          <RadioGroupItem aria-label="A" value="a" />
+          <RadioGroupItem aria-label="B" value="b" />
+        </RadioGroup>
+        <RadioGroup aria-label="With a disabled option">
+          <RadioGroupItem aria-label="C" value="c" />
+          <RadioGroupItem aria-label="D" value="d" disabled />
+        </RadioGroup>
+        <Field invalid>
+          <Fieldset render={<RadioGroup defaultValue="ssd" />}>
+            <FieldsetLegend>Storage</FieldsetLegend>
+            <FieldItem>
+              <FieldLabel>
+                <RadioGroupItem value="ssd" /> SSD
+              </FieldLabel>
+            </FieldItem>
+            <FieldItem>
+              <FieldLabel>
+                <RadioGroupItem value="hdd" /> HDD
+              </FieldLabel>
+            </FieldItem>
+          </Fieldset>
+          <FieldError match>Choose a storage type.</FieldError>
+        </Field>
+      </>,
+    );
+    await expectNoA11yViolations(container);
+  });
+});

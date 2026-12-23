@@ -1,0 +1,167 @@
+import { render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Field, FieldDescription } from "./field.js";
+import { Slider, SliderLabel, SliderValue } from "./slider.js";
+
+describe("Slider", () => {
+  // thumbAlignment "edge" positions each thumb from measured sizes and keeps it hidden until it
+  // has them. jsdom has no layout, so give every element a size.
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 200, 20),
+    );
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("steps with the arrow keys and jumps with Page Up and End", async () => {
+    render(<Slider defaultValue={50} thumbLabels={["Volume"]} />);
+    const thumb = await screen.findByRole("slider", { name: "Volume" });
+    thumb.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(thumb).toHaveProperty("value", "51");
+    await userEvent.keyboard("{PageUp}");
+    expect(thumb).toHaveProperty("value", "61");
+    await userEvent.keyboard("{End}");
+    expect(thumb).toHaveProperty("value", "100");
+  });
+
+  it("is named by SliderLabel and shows its value in SliderValue", async () => {
+    render(
+      <Slider defaultValue={30}>
+        <SliderLabel>Zoom</SliderLabel>
+        <SliderValue />
+      </Slider>,
+    );
+    expect(await screen.findByRole("slider", { name: "Zoom" })).toBeInTheDocument();
+    expect(screen.getByText("30")).toHaveAttribute("data-slot", "slider-value");
+  });
+
+  it("renders one named thumb per value for a range", async () => {
+    render(<Slider defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />);
+    expect(
+      (await screen.findAllByRole("slider")).map((thumb) => thumb.getAttribute("aria-label")),
+    ).toEqual(["Minimum price", "Maximum price"]);
+  });
+
+  it("is controlled through value and onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(<Slider value={50} onValueChange={onValueChange} thumbLabels={["Volume"]} />);
+    const thumb = await screen.findByRole("slider", { name: "Volume" });
+    thumb.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(onValueChange).toHaveBeenCalledWith(51, expect.anything());
+    expect(thumb).toHaveProperty("value", "50");
+  });
+
+  it("lays out vertically when orientation is vertical", async () => {
+    const { container } = render(
+      <Slider defaultValue={50} orientation="vertical" thumbLabels={["Volume"]} />,
+    );
+    expect(container.querySelector("[data-slot=slider]")).toHaveAttribute(
+      "data-orientation",
+      "vertical",
+    );
+    expect(await screen.findByRole("slider", { name: "Volume" })).toHaveAttribute(
+      "aria-orientation",
+      "vertical",
+    );
+  });
+
+  it("renders the header only when there are children", () => {
+    const { container, rerender } = render(<Slider defaultValue={50} thumbLabels={["Volume"]} />);
+    expect(container.querySelector("[data-slot=slider-header]")).toBeNull();
+    rerender(
+      <Slider defaultValue={50}>
+        <SliderLabel>Volume</SliderLabel>
+      </Slider>,
+    );
+    expect(container.querySelector("[data-slot=slider-header]")).not.toBeNull();
+  });
+
+  it("merges className last and forwards ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(
+      <Slider ref={ref} defaultValue={50} thumbLabels={["Volume"]} className="w-48" />,
+    );
+    const root = container.querySelector("[data-slot=slider]") as HTMLElement;
+    expect(ref.current).toBe(root);
+    expect(root.className).toContain("w-48");
+  });
+
+  it("puts data-slot on every part", () => {
+    const { container } = render(
+      <Slider defaultValue={50}>
+        <SliderLabel>Volume</SliderLabel>
+        <SliderValue />
+      </Slider>,
+    );
+    for (const slot of [
+      "slider",
+      "slider-header",
+      "slider-label",
+      "slider-value",
+      "slider-control",
+      "slider-track",
+      "slider-range",
+      "slider-thumb",
+    ]) {
+      expect(container.querySelector(`[data-slot=${slot}]`), slot).not.toBeNull();
+    }
+  });
+
+  it("server-renders without touching window", () => {
+    expect(() =>
+      renderToString(
+        <Slider defaultValue={50}>
+          <SliderLabel>Volume</SliderLabel>
+          <SliderValue />
+        </Slider>,
+      ),
+    ).not.toThrow();
+  });
+
+  it("submits its value under its name in a native form", () => {
+    const { container } = render(
+      <form>
+        <Slider name="volume" defaultValue={40} thumbLabels={["Volume"]} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(new FormData(form).get("volume")).toBe("40");
+  });
+
+  it("is named and described inside a Field", async () => {
+    render(
+      <Field>
+        <Slider defaultValue={50}>
+          <SliderLabel>Zoom</SliderLabel>
+        </Slider>
+        <FieldDescription>Sizes the whole interface.</FieldDescription>
+      </Field>,
+    );
+    expect(await screen.findByRole("slider", { name: "Zoom" })).toHaveAccessibleDescription(
+      "Sizes the whole interface.",
+    );
+  });
+
+  it("has no axe violations", async () => {
+    const { container } = render(
+      <>
+        <Slider defaultValue={50}>
+          <SliderLabel>Zoom</SliderLabel>
+          <SliderValue />
+        </Slider>
+        <Slider defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />
+        <Slider defaultValue={50} disabled thumbLabels={["Volume"]} />
+      </>,
+    );
+    await screen.findAllByRole("slider", { name: /./ });
+    await expectNoA11yViolations(container);
+  });
+});

@@ -4,11 +4,36 @@ import ButtonLoading from "./button-loading";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
 import CardBasic from "./card-basic";
+import CheckboxBasic from "./checkbox-basic";
+import CheckboxDescription from "./checkbox-description";
+import CheckboxGroupExample from "./checkbox-group";
+import ComboboxBasic from "./combobox-basic";
+import ComboboxField from "./combobox-field";
 import DialogBasic from "./dialog-basic";
+import FieldBasic from "./field-basic";
+import FieldErrorExample from "./field-error";
+import FieldFieldset from "./field-fieldset";
 import GradientTextBasic from "./gradient-text-basic";
 import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
+import LabelBasic from "./label-basic";
+import NumberFieldBasic from "./number-field-basic";
+import NumberFieldCurrency from "./number-field-currency";
+import RadioGroupBasic from "./radio-group-basic";
+import RadioGroupDescription from "./radio-group-description";
+import SelectBasic from "./select-basic";
+import SelectGroups from "./select-groups";
+import SliderBasic from "./slider-basic";
+import SliderRange from "./slider-range";
+import SwitchBasic from "./switch-basic";
+import SwitchDescription from "./switch-description";
+import TextareaAutoGrow from "./textarea-auto-grow";
+import TextareaBasic from "./textarea-basic";
+import ToggleBasic from "./toggle-basic";
+import ToggleGroupBasic from "./toggle-group-basic";
+import ToggleGroupMultiple from "./toggle-group-multiple";
+import ToggleOutline from "./toggle-outline";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
@@ -17,9 +42,34 @@ export const examples: Record<string, ComponentType> = {
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,
   "card-basic": CardBasic,
+  "checkbox-basic": CheckboxBasic,
+  "checkbox-description": CheckboxDescription,
+  "checkbox-group": CheckboxGroupExample,
+  "combobox-basic": ComboboxBasic,
+  "combobox-field": ComboboxField,
   "dialog-basic": DialogBasic,
+  "field-basic": FieldBasic,
+  "field-error": FieldErrorExample,
+  "field-fieldset": FieldFieldset,
   "gradient-text-basic": GradientTextBasic,
   "gradient-text-custom": GradientTextCustom,
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
+  "label-basic": LabelBasic,
+  "number-field-basic": NumberFieldBasic,
+  "number-field-currency": NumberFieldCurrency,
+  "radio-group-basic": RadioGroupBasic,
+  "radio-group-description": RadioGroupDescription,
+  "select-basic": SelectBasic,
+  "select-groups": SelectGroups,
+  "slider-basic": SliderBasic,
+  "slider-range": SliderRange,
+  "switch-basic": SwitchBasic,
+  "switch-description": SwitchDescription,
+  "textarea-auto-grow": TextareaAutoGrow,
+  "textarea-basic": TextareaBasic,
+  "toggle-basic": ToggleBasic,
+  "toggle-group-basic": ToggleGroupBasic,
+  "toggle-group-multiple": ToggleGroupMultiple,
+  "toggle-outline": ToggleOutline,
 };

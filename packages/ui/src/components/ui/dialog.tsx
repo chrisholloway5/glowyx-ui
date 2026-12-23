@@ -59,7 +59,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
       <BaseDialog.Backdrop
         data-slot="dialog-overlay"
         className={cn(
-          "fixed inset-0 bg-foreground/22 dark:bg-black/60",
+          "fixed inset-0 z-50 bg-foreground/22 dark:bg-black/60",
           "transition-opacity duration-150 ease-out motion-reduce:transition-none",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
           // iOS Safari: keep the backdrop covering the page while the toolbar resizes.
@@ -68,7 +68,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
       />
       <BaseDialog.Viewport
         data-slot="dialog-viewport"
-        className="fixed inset-0 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6"
+        className="fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6"
       >
         <BaseDialog.Popup
           ref={ref}
