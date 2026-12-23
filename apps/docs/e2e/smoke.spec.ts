@@ -96,6 +96,12 @@ test("the code toggle shows an example's source", async ({ page }) => {
   );
 });
 
+test("the Tabs example shows the panel of the tab you choose", async ({ page }) => {
+  await page.goto("/docs/components/tabs/");
+  await page.getByRole("tab", { name: "Activity" }).first().click();
+  await expect(page.getByText("The last change was merged two hours ago.")).toBeVisible();
+});
+
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/button/");

@@ -107,6 +107,7 @@ describe("nav", () => {
       "Forms and inputs",
       "Data display",
       "Overlays and feedback",
+      "Navigation and layout",
       "Text effects",
       "Background effects",
     ]);

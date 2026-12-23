@@ -315,6 +315,18 @@
       ]
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Panels of content shown one at a time, chosen from a row of tabs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",
@@ -377,7 +389,7 @@
     {
       "name": "use-part",
       "type": "registry:hook",
-      "title": "Use part",
+      "title": "usePart",
       "description": "Builds a component part on a plain element: its data-slot and classes, then the caller's className and props.",
       "files": [
         {

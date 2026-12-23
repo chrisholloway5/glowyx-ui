@@ -79,6 +79,7 @@ import {
 } from "@/ui/select";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
 import { Switch } from "@/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/tabs";
 import { Textarea } from "@/ui/textarea";
 import { Toaster, toast } from "@/ui/toast";
 import { Toggle } from "@/ui/toggle";
@@ -242,6 +243,14 @@ function App() {
               <MenuItem>Rename</MenuItem>
             </ContextMenuContent>
           </ContextMenu>
+          <Tabs defaultValue="one">
+            <TabsList aria-label="Sections">
+              <TabsTrigger value="one">One</TabsTrigger>
+              <TabsTrigger value="two">Two</TabsTrigger>
+            </TabsList>
+            <TabsContent value="one">First panel</TabsContent>
+            <TabsContent value="two">Second panel</TabsContent>
+          </Tabs>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
         </CardContent>
