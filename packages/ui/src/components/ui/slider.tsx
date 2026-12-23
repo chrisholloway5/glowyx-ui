@@ -1,7 +1,7 @@
 "use client";
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { Children, forwardRef } from "react";
+import { Children, forwardRef, type ReactElement, type RefAttributes } from "react";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -10,7 +10,9 @@ export interface SliderOwnProps {
   thumbLabels?: string[] | undefined;
 }
 
-export type SliderProps = BaseSlider.Root.Props & SliderOwnProps;
+/** `Value` is a number for one thumb, or a list of numbers with one entry per thumb. */
+export type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
+  BaseSlider.Root.Props<Value> & SliderOwnProps;
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   { className, children, thumbLabels, value, defaultValue, thumbAlignment = "edge", ...props },
@@ -67,7 +69,10 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       </BaseSlider.Control>
     </BaseSlider.Root>
   );
-});
+  // forwardRef loses the value's type, which onValueChange has to hand back.
+}) as <Value extends number | readonly number[]>(
+  props: SliderProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;
 
 export type SliderLabelProps = BaseSlider.Label.Props;
 

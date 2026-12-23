@@ -701,17 +701,18 @@ const sliderOwnProps: PropDocs<SliderOwnProps> = {
 
 const sliderProps = {
   value: {
-    type: "number | number[]",
+    type: "number | readonly number[]",
     description:
       "The value. An array makes a range, with one thumb per entry. Use with onValueChange to control it.",
   },
   defaultValue: {
-    type: "number | number[]",
+    type: "number | readonly number[]",
     description: "The starting value, when you do not control it.",
   },
   onValueChange: {
-    type: "(value: number | number[], details) => void",
-    description: "Called with the new value as the user drags or presses a key.",
+    type: "(value, details) => void",
+    description:
+      "Called with the new value as the user drags or presses a key: a number for one thumb, an array for a range.",
   },
   min: { type: "number", default: "0", description: "The lowest value." },
   max: { type: "number", default: "100", description: "The highest value." },

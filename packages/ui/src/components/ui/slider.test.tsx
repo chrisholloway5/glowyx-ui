@@ -1,11 +1,44 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { type ComponentProps, createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Field, FieldDescription } from "./field.js";
-import { Slider, SliderLabel, SliderValue } from "./slider.js";
+import { Slider, SliderLabel, type SliderProps, SliderValue } from "./slider.js";
+
+/** Checked by tsc, never rendered. */
+export function TypeChecks() {
+  const [volume, setVolume] = useState(40);
+  const [price, setPrice] = useState<number[]>([20, 80]);
+  const [fixed, setFixed] = useState<readonly number[]>([20, 80]);
+  const ref = createRef<HTMLDivElement>();
+  const byDefault: SliderProps = {
+    value: 40,
+    onValueChange: (value: number | readonly number[]) => value,
+  };
+  const single: SliderProps<number> = { value: 40, onValueChange: setVolume };
+  const props: ComponentProps<typeof Slider> = byDefault;
+  return (
+    <>
+      <Slider ref={ref} value={volume} onValueChange={setVolume} onValueCommitted={setVolume} />
+      <Slider value={volume} onValueChange={(value) => setVolume(value + 1)} />
+      <Slider defaultValue={40} onValueChange={(value) => value.toFixed()} />
+      <Slider value={price} onValueChange={setPrice} />
+      <Slider value={price} onValueChange={(value) => setPrice(value)} />
+      <Slider value={fixed} onValueChange={setFixed} />
+      <Slider />
+      <Slider {...props} />
+      <Slider {...single} />
+      {/* @ts-expect-error one thumb hands back a number, not a list */}
+      <Slider value={volume} onValueChange={setPrice} />
+      {/* @ts-expect-error a value whose type isn't given may be either */}
+      <Slider onValueChange={(value) => value.toFixed()} />
+      {/* @ts-expect-error a slider's value is a number */}
+      <Slider defaultValue="40" />
+    </>
+  );
+}
 
 describe("Slider", () => {
   // thumbAlignment "edge" positions each thumb from measured sizes and keeps it hidden until it
