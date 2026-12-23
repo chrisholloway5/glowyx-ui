@@ -181,6 +181,9 @@ function Options() {
         <span>{name}</span>
       </FieldLabel>
       <FieldDescription className={className}>Read it first.</FieldDescription>
+      <FieldError match className={className}>
+        Turn it on.
+      </FieldError>
     </FieldItem>
   );
   return (
@@ -197,6 +200,25 @@ function Options() {
 }
 
 const longWord = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamten";
+
+/** Options whose text takes several lines on a phone. */
+function LongOptions() {
+  const sentence = "I agree to the Terms of Service and the Privacy Policy of this shop";
+  return (
+    <Field data-testid="long-options">
+      <FieldLabel>
+        <Checkbox />
+        <span>{sentence}</span>
+      </FieldLabel>
+      <RadioGroup aria-label="Terms">
+        <FieldLabel>
+          <RadioGroupItem value="yes" />
+          <span>{sentence}</span>
+        </FieldLabel>
+      </RadioGroup>
+    </Field>
+  );
+}
 
 /** A word wider than a phone in every text part, and fields laid out in a row. */
 function LongText() {
@@ -226,22 +248,6 @@ function LongText() {
         <FieldsetLegend>Dimensions</FieldsetLegend>
         <Input aria-label="Width and height" />
       </Fieldset>
-    </>
-  );
-}
-
-const root = document.getElementById("root");
-if (root) {
-  createRoot(root).render(
-    <>
-      <Settings />
-      <EveryControl />
-      <Action />
-      <Options />
-      <LongText />
-    </>,
-  );
-}
       <Field className="settings">
         <FieldLabel>Depth</FieldLabel>
         <Input />
@@ -258,3 +264,20 @@ if (root) {
         <FieldLabel>Send me a summary of everything that happened in the last week</FieldLabel>
         <Switch />
       </Field>
+    </>
+  );
+}
+
+const root = document.getElementById("root");
+if (root) {
+  createRoot(root).render(
+    <>
+      <Settings />
+      <EveryControl />
+      <Action />
+      <Options />
+      <LongOptions />
+      <LongText />
+    </>,
+  );
+}

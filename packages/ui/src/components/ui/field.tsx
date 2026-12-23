@@ -56,6 +56,9 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
           labelClasses,
           labelText,
           "data-disabled:opacity-50",
+          // A checkbox or radio stands on the first line of a long label. In :where, so that a class
+          // on the control still wins.
+          "[:where(&>:is([data-slot=checkbox],[data-slot=radio-group-item]))]:mt-[calc((1lh-1rem)/2)] [:where(&>:is([data-slot=checkbox],[data-slot=radio-group-item]))]:self-start",
         ],
         className,
       )}
@@ -92,7 +95,7 @@ export type FieldErrorProps = BaseField.Error.Props;
  * The message of a Field that is wrong. Left empty, it shows the browser's message, what `validate`
  * returned or what `Form`'s `errors` say. Without `match`, shows whenever its Field is invalid,
  * whether from the `invalid` prop or a failed constraint. Give `match` a constraint name to show it
- * for that failure only.
+ * for that failure only, and never for an error from a server.
  */
 export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function FieldError(
   { className, match, ...props },
@@ -104,7 +107,11 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
       ref={ref}
       match={match ?? (fieldInvalid ? true : undefined)}
       data-slot="field-error"
-      className={mergeClassName("text-destructive text-sm wrap-break-word", className)}
+      className={mergeClassName(
+        // Forced colours paint over the red, so the weight tells it from the description.
+        "ps-(--glowyx-field-indent,0px) text-destructive text-sm wrap-break-word forced-colors:font-semibold",
+        className,
+      )}
       {...props}
     />
   );
@@ -113,9 +120,9 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
 export type FieldItemProps = BaseField.Item.Props;
 
 /**
- * Holds one checkbox, radio or switch with its label, and a description that starts under the label.
- * A checkbox and a radio find the description by themselves. A `Switch` doesn't: give the
- * description an `id` and pass it to the Switch as `aria-describedby`.
+ * Holds one checkbox, radio or switch with its label, and a description or an error that starts
+ * under the label. A checkbox and a radio find the description by themselves. A `Switch` doesn't:
+ * give the description an `id` and pass it to the Switch as `aria-describedby`.
  */
 export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function FieldItem(
   { className, ...props },
@@ -128,10 +135,10 @@ export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function Fie
       className={mergeClassName(
         [
           "flex flex-col gap-1",
-          // The description lines up under the label's text: a 16px checkbox or radio, or a 40px
-          // switch, and the label's 8px gap. A variable, so a padding on the description still wins.
-          "[&>[data-slot=field-description]]:[--glowyx-field-indent:calc(var(--spacing)*6)]",
-          "has-[[data-slot=switch]]:[&>[data-slot=field-description]]:[--glowyx-field-indent:calc(var(--spacing)*12)]",
+          // Both line up under the label's text: a 16px checkbox or radio, or a 40px switch, and
+          // the label's 8px gap. A variable, so a padding of their own still wins.
+          "[&>:is([data-slot=field-description],[data-slot=field-error])]:[--glowyx-field-indent:calc(var(--spacing)*6)]",
+          "has-[[data-slot=switch]]:[&>:is([data-slot=field-description],[data-slot=field-error])]:[--glowyx-field-indent:calc(var(--spacing)*12)]",
         ],
         className,
       )}

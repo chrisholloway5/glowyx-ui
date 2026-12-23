@@ -97,26 +97,31 @@ test("Form shows the error of every kind of control and focuses the first", asyn
 });
 
 for (const dir of ["ltr", "rtl"] as const) {
-  test(`FieldItem's description starts under its label's text (${dir})`, async ({ page }) => {
+  test(`FieldItem's description and error start under its label's text (${dir})`, async ({
+    page,
+  }) => {
     await open(page, { dir, host: ".flush { padding-inline-start: 0 }" });
     // How far the description's text starts from the label's text and from the item's own edge.
     const starts = (name: string) =>
       page.getByTestId(name).evaluate((item, rtl) => {
         const start = (rect: DOMRect) => (rtl ? -rect.right : rect.left);
-        const range = document.createRange();
-        range.selectNodeContents(item.querySelector("[data-slot=field-description]") as Element);
-        const text = start(range.getBoundingClientRect());
+        const textStart = (slot: string) => {
+          const range = document.createRange();
+          range.selectNodeContents(item.querySelector(`[data-slot=${slot}]`) as Element);
+          return start(range.getBoundingClientRect());
+        };
+        const text = textStart("field-description");
         const label = item.querySelector("[data-slot=field-label] > span:last-child") as Element;
         return {
           fromLabel: Math.round(text - start(label.getBoundingClientRect())),
           fromItem: Math.round(text - start(item.getBoundingClientRect())),
         };
       }, dir === "rtl");
-    expect(await starts("checkbox")).toEqual({ fromLabel: 0, fromItem: 24 });
-    expect(await starts("radio")).toEqual({ fromLabel: 0, fromItem: 24 });
-    expect(await starts("switch")).toEqual({ fromLabel: 0, fromItem: 48 });
-    // A class on the description still wins.
-    expect((await starts("caller")).fromItem).toBe(0);
+    expect(await starts("checkbox")).toEqual({ fromLabel: 0, fromItem: 24, error: 0 });
+    expect(await starts("radio")).toEqual({ fromLabel: 0, fromItem: 24, error: 0 });
+    expect(await starts("switch")).toEqual({ fromLabel: 0, fromItem: 48, error: 0 });
+    // A class on the description or the error still wins.
+    expect(await starts("caller")).toMatchObject({ fromItem: 0, error: 0 });
   });
 }
 
@@ -137,6 +142,7 @@ test.describe("on a phone", () => {
       return [...group.querySelectorAll("[data-slot]")]
         .filter((part) => {
           const range = document.createRange();
+          error: Math.round(textStart("field-error") - text),
           range.selectNodeContents(part);
           return range.getBoundingClientRect().right > edge;
         })
@@ -182,3 +188,39 @@ test("after a React action, the server's error has the focus and nothing typed i
   await expect(name).toHaveValue("Ada");
   await expect(email).toHaveValue("bob@example.com");
 });
+    // A sentence still wraps between its words, and leaves the control its place.
+    const past = await page.getByTestId("sentence").evaluate((field) => {
+      const control = field.querySelector("[data-slot=switch]") as Element;
+      return control.getBoundingClientRect().right - field.getBoundingClientRect().right;
+    });
+    expect(past).toBeLessThanOrEqual(0);
+  });
+
+  test("a checkbox and a radio stand on the first line of a long label", async ({ page }) => {
+    await open(page);
+    const offsets = await page.getByTestId("long-options").evaluate((field) =>
+      [...field.querySelectorAll("label")].map((label) => {
+        const box = (label.querySelector("[data-slot]") as Element).getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(label.querySelector("span:last-child") as Element);
+        const [first, second] = range.getClientRects();
+        const middle = (rect: DOMRect | undefined) => (rect ? rect.top + rect.height / 2 : 0);
+        return { lines: second !== undefined, off: Math.abs(middle(box) - middle(first)) };
+      }),
+    );
+    expect(offsets).toHaveLength(2);
+    for (const { lines, off } of offsets) {
+      expect(lines).toBe(true);
+      expect(off).toBeLessThan(2);
+    }
+  });
+});
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  test("an error is heavier than the description above it", async ({ page }) => {
+    await open(page);
+    const item = page.getByTestId("checkbox");
+    await expect(item.locator("[data-slot=field-error]")).toHaveCSS("font-weight", "600");
+    await expect(item.locator("[data-slot=field-description]")).toHaveCSS("font-weight", "400");
