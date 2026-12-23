@@ -368,19 +368,31 @@ for (const dir of ["ltr", "rtl"] as const) {
       await page.getByRole("button", { name: "Keys" }).click();
       const box = await popup(page);
       expect(await box.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
-      for (const word of ["Preferences", "private", "Restart"]) {
-        const lines = await itemOf(page, word).evaluate((el, text) => {
-          const label = el.firstChild as Text;
+      for (const word of ["Preferences", "private", "Restart", "Downloads", "Browsing"]) {
+        const { lines, beside } = await itemOf(page, word).evaluate((el, text) => {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let label = walker.nextNode() as Text;
+          while (!label.data.includes(text)) label = walker.nextNode() as Text;
           const range = document.createRange();
           range.setStart(label, label.data.indexOf(text));
           range.setEnd(label, label.data.indexOf(text) + text.length);
-          return range.getClientRects().length;
+          const own = range.getBoundingClientRect();
+          range.selectNodeContents(label);
+          const all = range.getBoundingClientRect();
+          const icon = el.querySelector("svg")?.getBoundingClientRect();
+          return {
+            lines: Math.round(own.height / (range.getClientRects()[0] as DOMRect).height),
+            beside: !icon || (icon.top >= all.top - 8 && icon.bottom <= all.bottom + 8),
+          };
         }, word);
         expect(lines, word).toBe(1);
+        expect(beside, `${word}'s icon is beside it`).toBe(true);
       }
-      // On a line of its own, and still at the item's end.
-      const { gap } = await place(page.getByText("Ctrl+Shift+P"), dir === "rtl");
-      expect(gap).toBeCloseTo(16, 0);
+      // On a line of their own, and still at the item's end.
+      for (const keys of ["Ctrl+Shift+P", "Ctrl+Shift+J", "Ctrl+Shift+H"]) {
+        const { gap } = await place(page.getByText(keys), dir === "rtl");
+        expect(gap, keys).toBeCloseTo(16, 0);
+      }
     });
   });
 }

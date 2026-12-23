@@ -238,6 +238,13 @@ function App() {
           <MenuItem>
             Restart <MenuShortcut>Ctrl+Shift+Alt+Delete</MenuShortcut>
           </MenuItem>
+          <MenuItem>
+            <FileIcon aria-hidden="true" /> Downloads <MenuShortcut>Ctrl+Shift+J</MenuShortcut>
+          </MenuItem>
+          <MenuItem>
+            <FileIcon aria-hidden="true" /> <span>Browsing history of today</span>{" "}
+            <MenuShortcut>Ctrl+Shift+H</MenuShortcut>
+          </MenuItem>
         </MenuContent>
       </Menu>
       <Popover>
