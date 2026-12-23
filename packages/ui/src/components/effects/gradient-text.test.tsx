@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";
 import { interpolate, wcagContrast } from "culori";
+import { version } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { triggerIntersection } from "../../../test/observers.js";
@@ -31,14 +32,32 @@ describe("GradientText", () => {
     Reflect.deleteProperty(document, "visibilityState");
   });
 
-  it("keeps the words as ordinary text for screen readers", () => {
+  // React 19 only: it hoists <style precedence> into <head>. React 18 leaves the
+  // <style> where it was rendered, so the strict textContent check cannot hold there.
+  it.skipIf(Number(version.split(".")[0]) < 19)(
+    "keeps the words as ordinary text for screen readers",
+    () => {
+      const { container } = render(
+        <p>
+          Build something <GradientText>brilliant</GradientText>
+        </p>,
+      );
+      // Exactly the words: the effect's <style> is hoisted to <head>, not left in the text.
+      expect(container.querySelector("p")?.textContent).toBe("Build something brilliant");
+      expect(screen.getByText("brilliant").tagName).toBe("SPAN");
+    },
+  );
+
+  it("keeps the words as ordinary text apart from the style element, on any React", () => {
     const { container } = render(
       <p>
         Build something <GradientText>brilliant</GradientText>
       </p>,
     );
-    // Exactly the words: the effect's <style> is hoisted to <head>, not left in the text.
-    expect(container.querySelector("p")?.textContent).toBe("Build something brilliant");
+    const copy = container.querySelector("p")?.cloneNode(true) as HTMLElement;
+    for (const style of copy.querySelectorAll("style")) style.remove();
+    const words = copy.textContent;
+    expect(words).toBe("Build something brilliant");
     expect(screen.getByText("brilliant").tagName).toBe("SPAN");
   });
 
