@@ -397,7 +397,8 @@ const toggleProps = {
 const toggleGroupProps = {
   value: {
     type: "string[]",
-    description: "The values of the pressed toggles. Use with onValueChange to control the group.",
+    description:
+      "The values of the pressed toggles. Use with onValueChange to control the group. Both keep the type of your values, such as a union of strings.",
   },
   defaultValue: {
     type: "string[]",
