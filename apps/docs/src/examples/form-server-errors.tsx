@@ -12,6 +12,7 @@ async function register(values: { username: string }): Promise<Record<string, st
 export default function FormServerErrors() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [welcome, setWelcome] = useState("");
 
   return (
     <Form<{ username: string }>
@@ -20,18 +21,25 @@ export default function FormServerErrors() {
       errors={errors}
       onFormSubmit={async (values) => {
         setLoading(true);
-        setErrors(await register(values));
+        const wrong = await register(values);
+        setErrors(wrong);
         setLoading(false);
+        setWelcome(wrong.username ? "" : `Welcome, ${values.username}.`);
       }}
     >
-      <Field name="username">
+      {/* validate instead of required and a FieldError with match: one FieldError shows both messages. */}
+      <Field name="username" validate={(value) => (value ? null : "Choose a username.")}>
         <FieldLabel>Username</FieldLabel>
-        <Input autoComplete="username" defaultValue="ada" required />
+        {/* Read-only while it waits, so that the reply is about what the field holds. */}
+        <Input autoComplete="username" defaultValue="ada" aria-required readOnly={loading} />
         <FieldError />
       </Field>
       <Button type="submit" loading={loading} className="self-start">
         Register
       </Button>
+      <p role="status" className="text-sm empty:-mt-6">
+        {welcome}
+      </p>
     </Form>
   );
 }

@@ -66,7 +66,7 @@ export default function FormBasic() {
       <Button type="submit" className="self-start">
         Sign up
       </Button>
-      <p role="status" className="text-sm">
+      <p role="status" className="text-sm empty:-mt-6">
         {name ? `Welcome, ${name}.` : null}
       </p>
     </Form>
