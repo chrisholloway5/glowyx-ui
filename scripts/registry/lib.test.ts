@@ -274,6 +274,13 @@ export const title = cn("text-lg");
     expect(split(`import { ${names.join(", ")} } from "glowyx-ui";`).content).toBe(
       'import {\n  Card as Panel,\n  CardContent as PanelContent,\n  CardTitle as PanelTitle,\n} from "@/registry/glowyx/ui/card";',
     );
+    // A line of 100 characters still fits. One of 101 doesn't.
+    const line = (name: string) => `import { ${name} } from "@/registry/glowyx/ui/card";`;
+    const name = "Card as C".padEnd(100 - line("").length, "C");
+    expect(split(`import { ${name} } from "glowyx-ui";`).content).toBe(line(name));
+    expect(split(`import { ${name}C } from "glowyx-ui";`).content).toBe(
+      `import {\n  ${name}C,\n} from "@/registry/glowyx/ui/card";`,
+    );
   });
 
   it("keeps type-only imports type-only", () => {
@@ -465,6 +472,28 @@ export const title = cn("text-lg");
         content: "export const rows = [];\n",
       },
     ]);
+  });
+
+  it("joins what a block's files import, and the tokens they use", () => {
+    const built = buildBlock(
+      {
+        "sales.tsx":
+          'import { cn } from "cn";\nimport { Card } from "glowyx-ui";\nimport type { ChartSeries } from "glowyx-ui";\nconst up = "text-success";\n',
+        "trend.tsx":
+          'import { LineChart } from "glowyx-ui";\nimport { ArrowUpIcon } from "lucide-react";\nconst line = "var(--chart-1)";\n',
+      },
+      { cn: "^0.5.2", "lucide-react": "^1.95.0" },
+    );
+    expect(built.dependencies).toEqual(["cn@^0.5.2", "lucide-react@^1.95.0"]);
+    expect(built.registryDependencies).toEqual([
+      "https://x.test/r/card.json",
+      "https://x.test/r/chart-utils.json",
+      "https://x.test/r/line-chart.json",
+    ]);
+    expect(built.cssVars).toMatchObject({
+      light: { success: "oklch(0.5 0.1 150)", "chart-1": "oklch(0.5 0.22 265)" },
+      dark: { success: "oklch(0.8 0.1 150)", "chart-1": "oklch(0.7 0.16 265)" },
+    });
   });
 
   // From the path alone, shadcn 4.24.1 drops the block's folder on Windows, and wherever the
