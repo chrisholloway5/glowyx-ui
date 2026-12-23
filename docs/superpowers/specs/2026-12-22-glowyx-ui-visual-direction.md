@@ -92,20 +92,25 @@ The shadows are quiet. Surfaces are separated by a 1px `border` line first and b
 
 ## Contrast
 
-These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is 5.39:1 in light mode and 6.02:1 in dark mode. Task 3's contrast test checks these pairs.
+These are WCAG 2.2 contrast ratios computed from the OKLCH values above. Every text pair clears AA's 4.5:1 in both modes. The lowest is 5.50:1 in light mode (`success-foreground` on `success`) and 5.40:1 in dark mode (`destructive` on `popover`). Task 3's contrast test checks these pairs.
 
 | Text on surface | Light | Dark |
 | --- | --- | --- |
 | `foreground` on `background` | 18.29:1 | 18.04:1 |
 | `card-foreground` on `card` | 18.82:1 | 16.93:1 |
 | `popover-foreground` on `popover` | 18.82:1 | 16.25:1 |
-| `primary-foreground` on `primary` | 6.20:1 | 7.21:1 |
+| `primary-foreground` on `primary` | 6.20:1 | 7.23:1 |
 | `secondary-foreground` on `secondary` | 16.26:1 | 14.67:1 |
 | `muted-foreground` on `background` | 6.64:1 | 8.22:1 |
 | `muted-foreground` on `muted` | 5.99:1 | 6.88:1 |
-| `accent-foreground` on `accent` | 7.41:1 | 10.46:1 |
+| `accent-foreground` on `accent` | 7.51:1 | 10.51:1 |
 | `destructive-foreground` on `destructive` | 5.71:1 | 6.02:1 |
 | `success-foreground` on `success` | 5.50:1 | 8.89:1 |
 | `warning-foreground` on `warning` | 9.49:1 | 10.39:1 |
-| `info-foreground` on `info` | 5.39:1 | 8.18:1 |
+| `info-foreground` on `info` | 5.66:1 | 8.18:1 |
+| `destructive` on `background` | 5.72:1 | 6.00:1 |
+| `destructive` on `card` | 5.89:1 | 5.63:1 |
+| `destructive` on `popover` | 5.89:1 | 5.40:1 |
+| `muted-foreground` on `popover` | 6.83:1 | 7.41:1 |
+| `popover-foreground` on `muted` | 16.50:1 | 15.09:1 |
 
