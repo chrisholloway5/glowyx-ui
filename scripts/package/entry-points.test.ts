@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import { entryPointProblems } from "./entry-points.ts";
+
+const index =
+  'export { Button } from "./components/ui/button.js";\nexport { Card, CardTitle, } from "./components/ui/card.js";\n';
+const entry = (module: string) => ({
+  types: `./dist/${module}.d.ts`,
+  default: `./dist/${module}.js`,
+});
+const good = {
+  ".": entry("index"),
+  "./button": entry("components/ui/button"),
+  "./card": entry("components/ui/card"),
+  "./styles.css": { types: "./dist/styles.css.d.ts", default: "./dist/styles.css" },
+  "./package.json": "./package.json",
+};
+const files = new Set(
+  Object.values(good).flatMap((each) => (typeof each === "string" ? [each] : Object.values(each))),
+);
+
+describe("entryPointProblems", () => {
+  it("passes one entry for each module the barrel takes something from", () => {
+    expect(entryPointProblems(good, index, files)).toEqual([]);
+  });
+
+  it("names a module that has no entry", () => {
+    const { "./card": _, ...exports } = good;
+    expect(entryPointProblems(exports, index, files)).toEqual([
+      'package.json lacks the export "./card": {"types":"./dist/components/ui/card.d.ts","default":"./dist/components/ui/card.js"}',
+    ]);
+  });
+
+  it("names an entry for something the barrel doesn't have", () => {
+    const exports = { ...good, "./merge-class-name": entry("lib/merge-class-name") };
+    const all = new Set([...files, ...Object.values(entry("lib/merge-class-name"))]);
+    expect(entryPointProblems(exports, index, all)).toEqual([
+      'package.json exports "./merge-class-name", which dist/index.js doesn\'t',
+    ]);
+  });
+
+  it("names an entry that leads to another module, lacks its types or has a pattern", () => {
+    for (const wrong of [
+      entry("components/ui/card"),
+      "./dist/components/ui/button.js",
+      { default: "./dist/components/ui/button.js" },
+      { default: "./dist/components/ui/button.js", types: "./dist/components/ui/button.d.ts" },
+    ]) {
+      expect(entryPointProblems({ ...good, "./button": wrong }, index, files)).toEqual([
+        expect.stringMatching(/^package\.json lacks the export "\.\/button": /),
+      ]);
+    }
+    expect(entryPointProblems({ ...good, "./*": entry("components/ui/*") }, index, files)).toEqual([
+      'package.json exports "./*", which dist/index.js doesn\'t',
+      "package.json exports ./dist/components/ui/*.d.ts, which the build didn't write",
+      "package.json exports ./dist/components/ui/*.js, which the build didn't write",
+    ]);
+  });
+
+  it("names a file that isn't there", () => {
+    const some = new Set([...files].filter((file) => file !== "./dist/styles.css.d.ts"));
+    expect(entryPointProblems(good, index, some)).toEqual([
+      "package.json exports ./dist/styles.css.d.ts, which the build didn't write",
+    ]);
+  });
+
+  it("names two modules that would share a path", () => {
+    const twice = `${index}export { button } from "./lib/button.js";\n`;
+    expect(entryPointProblems(good, twice, files)).toContain(
+      'dist/index.js takes from two modules called "button"',
+    );
+  });
+});

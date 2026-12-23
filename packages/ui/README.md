@@ -69,6 +69,19 @@ export default function App() {
 
 **For dark mode**, add the class `dark` to `<html>`.
 
+## Next.js with webpack
+
+If you build with webpack, the default before Next.js 16, a server component that imports a `Button` from `glowyx-ui` sends every component to the browser. Name the package in your Next.js config to send only what the page uses:
+
+```js
+// next.config.mjs
+export default {
+  experimental: { optimizePackageImports: ["glowyx-ui"] },
+};
+```
+
+Without the setting, import each component from its own path instead, such as `glowyx-ui/button`. Turbopack needs neither.
+
 ## Or copy the source
 
 This route needs Tailwind CSS v4 and a `components.json`. If you don't have one, run this first:
