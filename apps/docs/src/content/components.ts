@@ -2204,7 +2204,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Home or End", action: "The minimum or maximum, when set." },
     ],
     accessibility:
-      "Label it with FieldLabel, or with a Label whose htmlFor matches the id you pass. Tab skips the minus and plus buttons; the arrow keys do the same job. Pass locale when the page renders on the server, so the server and the browser format the number the same way.",
+      "Label it with FieldLabel, or with a Label whose htmlFor matches the id you pass. Don't put a Label around it: the input's name would hold the names of its buttons too. Tab skips the minus and plus buttons; the arrow keys do the same job. Pass locale when the page renders on the server, so the server and the browser format the number the same way.",
     motion:
       "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
   },

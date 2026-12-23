@@ -93,6 +93,20 @@ test("a number that doesn't fit ends in an ellipsis, not in the middle", async (
   );
 });
 
+test("a click on a Label around Number Field goes to its input", async ({ page }) => {
+  await open(page);
+  const input = page.getByTestId("label-around").getByRole("textbox");
+  await page.getByText("Rooms").click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("5");
+  // The minus button is after the input in the document, but before it on the screen.
+  const [minus, number] = await Promise.all([
+    page.getByTestId("label-around").getByRole("button", { name: "Decrease" }).boundingBox(),
+    input.boundingBox(),
+  ]);
+  expect(minus?.x).toBeLessThan(number?.x ?? 0);
+});
+
 test("a read-only field has the muted background, and no step buttons to press", async ({
   page,
 }) => {

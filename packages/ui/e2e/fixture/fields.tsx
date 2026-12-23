@@ -125,6 +125,9 @@ function App() {
         defaultValue={2}
         className="host-look"
       />
+      <Label data-testid="label-around">
+        <span>Rooms</span> <NumberField defaultValue={5} />
+      </Label>
       <Label data-testid="label">
         <Checkbox /> Daily email
       </Label>

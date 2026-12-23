@@ -114,6 +114,15 @@ describe("NumberField", () => {
     expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAttribute("id", "guests");
   });
 
+  it("is named by a Label around it", () => {
+    render(
+      <Label>
+        Guests <NumberField defaultValue={2} />
+      </Label>,
+    );
+    expect(screen.getByRole("textbox", { name: /^Guests/ })).toHaveValue("2");
+  });
+
   it("sends aria-describedby to the input and every other prop to the root", () => {
     const { container } = render(
       <>

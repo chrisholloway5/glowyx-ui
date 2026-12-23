@@ -107,13 +107,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
         data-slot="number-field-group"
         className="relative flex h-full items-center gap-1"
       >
-        <BaseNumberField.Decrement
-          data-slot="number-field-decrement"
-          aria-label={decrementLabel}
-          className={cn(stepperClasses)}
-        >
-          <MinusIcon aria-hidden="true" />
-        </BaseNumberField.Decrement>
+        {/* First in the document, because a label around the field belongs to the first control in it. */}
         <BaseNumberField.Input
           data-slot="number-field-input"
           aria-label={ariaLabel}
@@ -126,6 +120,13 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           {...inputProps}
           className={cn(inputClasses)}
         />
+        <BaseNumberField.Decrement
+          data-slot="number-field-decrement"
+          aria-label={decrementLabel}
+          className={cn(stepperClasses, "-order-1")}
+        >
+          <MinusIcon aria-hidden="true" />
+        </BaseNumberField.Decrement>
         <BaseNumberField.Increment
           data-slot="number-field-increment"
           aria-label={incrementLabel}
