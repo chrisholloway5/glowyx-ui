@@ -93,6 +93,24 @@ describe("Table", () => {
     }
   });
 
+  it("marks a selected row, and drops a data-selected that is false", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow data-selected={true} className="data-selected:bg-accent" />
+          <TableRow data-selected={false} />
+          <TableRow aria-selected={false} />
+        </TableBody>
+      </Table>,
+    );
+    const [selected, plain, unselected] = screen.getAllByRole("row");
+    expect(selected).toHaveAttribute("data-selected", "true");
+    expect(selected).toHaveClass("data-selected:bg-accent");
+    expect(selected).not.toHaveClass("data-selected:bg-muted");
+    expect(plain).not.toHaveAttribute("data-selected");
+    expect(unselected).toHaveAttribute("aria-selected", "false");
+  });
+
   it("doesn't submit a surrounding form", async () => {
     const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
     render(

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react";
 import { createContext, forwardRef, useContext, useEffect, useRef, useState } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -71,7 +72,21 @@ export const TableFooter = forwardRef<HTMLElement, TableFooterProps>(
 export type TableRowProps = PartProps<"tr">;
 
 export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow(props, ref) {
-  return usePart("tr", "table-row", "border-border border-b", props, ref);
+  // React writes data-selected={false} out as "false", which the classes would take for selected.
+  const { "data-selected": selected } = props as { "data-selected"?: unknown };
+  const marked = selected === false ? { ...props, "data-selected": undefined } : props;
+  return usePart(
+    "tr",
+    "table-row",
+    cn(
+      "border-border border-b data-selected:bg-muted aria-selected:bg-muted",
+      // The fill alone: in forced colours the browser sets the text on a plate of the page's colour,
+      // so whatever a cell holds stays readable. forced-color-adjust-none would take that away.
+      "forced-colors:data-selected:bg-[Highlight] forced-colors:aria-selected:bg-[Highlight]",
+    ),
+    marked,
+    ref,
+  );
 });
 
 export interface TableHeadOwnProps {
@@ -79,6 +94,13 @@ export interface TableHeadOwnProps {
   sort?: "ascending" | "descending" | undefined;
 }
 export type TableHeadProps = TableHeadOwnProps & PartProps<"th">;
+
+/**
+ * A checkbox in a cell stands in the middle of the line, where the text is. It stays inline, so
+ * words can follow it and it goes where the cell's text goes.
+ */
+const checkboxInLine =
+  "[&>[data-slot=checkbox]]:my-[calc((1lh-1rem)/2)] [&>[data-slot=checkbox]]:align-top";
 
 /** The sort of the TableHead around a TableSortButton. */
 const SortContext = createContext<TableHeadOwnProps["sort"]>(undefined);
@@ -93,7 +115,10 @@ export const TableHead = forwardRef<HTMLElement, TableHeadProps>(function TableH
       {usePart(
         "th",
         "table-head",
-        "h-10 whitespace-nowrap px-3 text-start align-middle font-medium text-muted-foreground",
+        cn(
+          "h-10 whitespace-nowrap px-3 text-start align-middle font-medium text-muted-foreground",
+          checkboxInLine,
+        ),
         props,
         ref,
         { "aria-sort": sort },
@@ -105,7 +130,7 @@ export const TableHead = forwardRef<HTMLElement, TableHeadProps>(function TableH
 export type TableCellProps = PartProps<"td">;
 
 export const TableCell = forwardRef<HTMLElement, TableCellProps>(function TableCell(props, ref) {
-  return usePart("td", "table-cell", "px-3 py-2.5 align-middle", props, ref);
+  return usePart("td", "table-cell", cn("px-3 py-2.5 align-middle", checkboxInLine), props, ref);
 });
 
 export type TableCaptionProps = PartProps<"caption">;

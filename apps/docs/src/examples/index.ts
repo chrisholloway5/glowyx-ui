@@ -70,6 +70,7 @@ import SpinnerBasic from "./spinner-basic";
 import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
 import TableBasic from "./table-basic";
+import TableSelectable from "./table-selectable";
 import TableSortable from "./table-sortable";
 import TabsBasic from "./tabs-basic";
 import TabsVertical from "./tabs-vertical";
@@ -159,6 +160,7 @@ export const examples: Record<string, ComponentType> = {
   "switch-basic": SwitchBasic,
   "switch-description": SwitchDescription,
   "table-basic": TableBasic,
+  "table-selectable": TableSelectable,
   "table-sortable": TableSortable,
   "tabs-basic": TabsBasic,
   "tabs-vertical": TabsVertical,

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
 test.use({ viewport: { width: 320, height: 800 } });
@@ -28,5 +28,100 @@ for (const dir of ["ltr", "rtl"] as const) {
     const corners = avatars.map((avatar) => Number.parseFloat(avatar.corner));
     expect(Math.min(...corners.slice(0, 4)), "the round ones").toBeGreaterThanOrEqual(20);
     expect(corners[4], "the one with its own corners").toBeLessThan(20);
+  });
+}
+
+/** How far the middle of a checkbox is below the middle of the line it stands in. */
+function offsets(page: Page) {
+  return page.getByTestId("orders").evaluate((table) =>
+    Array.from(table.querySelectorAll("[data-slot=checkbox]"), (box) => {
+      const cell = box.parentElement as HTMLElement;
+      const at = (el: Element) => {
+        const { top, height } = el.getBoundingClientRect();
+        return top + height / 2;
+      };
+      return [box.getAttribute("aria-label"), at(box) - at(cell)] as const;
+    }),
+  );
+}
+
+test("a checkbox in a table cell lines up with the text of its row", async ({ page }) => {
+  await open(page);
+  const found = await offsets(page);
+  expect(found).toHaveLength(8);
+  for (const [name, offset] of found) expect(Math.abs(offset), name ?? "").toBeLessThanOrEqual(0.5);
+});
+
+test("a checkbox stays in the line of its cell", async ({ page }) => {
+  await open(page);
+  // The words after it are beside it, not below it.
+  const drop = await page.getByRole("checkbox", { name: "Gift" }).evaluate((box) => {
+    const words = document.createRange();
+    words.selectNodeContents(box.parentElement?.lastChild as Text);
+    const at = ({ top, height }: DOMRect) => top + height / 2;
+    return at(words.getBoundingClientRect()) - at(box.getBoundingClientRect());
+  });
+  expect(Math.abs(drop)).toBeLessThanOrEqual(0.5);
+  // And it goes where the cell's text goes.
+  const middle = await page.getByRole("checkbox", { name: "Paid" }).evaluate((box) => {
+    const at = ({ left, width }: DOMRect) => left + width / 2;
+    const cell = box.parentElement as HTMLElement;
+    return at(box.getBoundingClientRect()) - at(cell.getBoundingClientRect());
+  });
+  expect(Math.abs(middle)).toBeLessThanOrEqual(0.5);
+});
+
+test("a selected row has a background, and one that says false has none", async ({ page }) => {
+  await open(page);
+  const fills = await page
+    .getByTestId("orders")
+    .locator("tbody tr")
+    .evaluateAll((rows) => rows.map((row) => getComputedStyle(row).backgroundColor));
+  const none = "rgba(0, 0, 0, 0)";
+  expect(fills.map((fill) => fill !== none)).toEqual([false, true, false, true, false, false]);
+  expect(fills[1]).toBe(fills[3]);
+});
+
+/** What a system colour is on this page. */
+function systemColor(page: Page, name: string) {
+  return page.evaluate((color) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.backgroundColor = color;
+    const { backgroundColor } = getComputedStyle(probe);
+    probe.remove();
+    return backgroundColor;
+  }, name);
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`in a ${colorScheme} contrast theme`, () => {
+    test.use({ forcedColors: "active", colorScheme });
+
+    test("a selected row is highlighted, and its cells keep the theme's own text", async ({
+      page,
+    }) => {
+      await open(page);
+      const rows = await page
+        .getByTestId("orders")
+        .locator("tbody tr")
+        .evaluateAll((all) =>
+          all.map((row) => {
+            const { color, forcedColorAdjust } = getComputedStyle(row.children[1] ?? row);
+            return { fill: getComputedStyle(row).backgroundColor, color, forcedColorAdjust };
+          }),
+        );
+      const highlight = await systemColor(page, "Highlight");
+      expect(rows.map((row) => row.fill === highlight)).toEqual([
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+      ]);
+      // With "auto" the browser puts the page's colour behind the text, on any fill.
+      const text = await systemColor(page, "CanvasText");
+      for (const row of rows) expect(row).toMatchObject({ color: text, forcedColorAdjust: "auto" });
+    });
   });
 }
