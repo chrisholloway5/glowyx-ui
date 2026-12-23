@@ -52,6 +52,16 @@ function isInPopupOf(opener: Element, active: Element): boolean {
   return controlled.contains(active) || (active.contains(controlled) && !active.contains(opener));
 }
 
+/** Gives a control's element to the ref its user passed. Returns the ref's own clean-up, if it has one. */
+function attach<E>(ref: Ref<E> | undefined, node: E | null): (() => void) | null {
+  if (typeof ref === "function") {
+    const returned: unknown = ref(node);
+    return typeof returned === "function" ? (returned as () => void) : null;
+  }
+  if (ref) (ref as MutableRefObject<E | null>).current = node;
+  return null;
+}
+
 /**
  * Starts a control again when its form resets: a reset button, or React 19 after a form action.
  * The browser resets the hidden input a control submits, but can't reach what the control shows, so
@@ -77,18 +87,13 @@ export function useFormReset<E extends Element>(
   const ref = useCallback(
     (node: E | null) => {
       element.current = node;
-      if (typeof forwardedRef === "function") {
-        // A ref function may return its own clean-up (React 19), and then expects no call with null.
-        if (node === null && cleanUp.current) {
-          cleanUp.current();
-          cleanUp.current = null;
-          return;
-        }
-        const returned: unknown = forwardedRef(node);
-        cleanUp.current = typeof returned === "function" ? (returned as () => void) : null;
-      } else if (forwardedRef) {
-        (forwardedRef as MutableRefObject<E | null>).current = node;
+      // A ref function may return its own clean-up (React 19), and then expects no call with null.
+      if (node === null && cleanUp.current) {
+        cleanUp.current();
+        cleanUp.current = null;
+        return;
       }
+      cleanUp.current = attach(forwardedRef, node);
     },
     [forwardedRef],
   );
