@@ -239,7 +239,20 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                 >
                   {headline}
                 </span>
-                <span className="line-clamp-2 max-w-1/2 wrap-break-word text-muted-foreground text-xs">
+                {/* The legend shows a segment's name whole, so it may be cut here. Nothing else shows the total's label, so a long one shrinks instead: it wraps, so by the root of its length. */}
+                <span
+                  className={cn(
+                    "max-w-1/2 wrap-break-word text-muted-foreground text-xs",
+                    active && "line-clamp-2",
+                  )}
+                  style={
+                    active
+                      ? undefined
+                      : {
+                          fontSize: `min(var(--text-xs, 0.75rem), ${round(36 / Math.sqrt(totalLabel.length))}cqi)`,
+                        }
+                  }
+                >
                   {active ? active.label : totalLabel}
                 </span>
               </div>
