@@ -68,6 +68,13 @@ describe("Collapsible", () => {
     expect(screen.queryByText(items)).toBeNull();
   });
 
+  it("sets its content in the accordion panel's text size and wraps long words", () => {
+    render(<Example defaultOpen />);
+    const content = screen.getByText(items, { selector: "[data-slot=collapsible-content]" });
+    expect(content).toHaveClass("text-sm");
+    expect(content).toHaveClass("wrap-break-word");
+  });
+
   it("merges className last and forwards ref", () => {
     const rootRef = createRef<HTMLDivElement>();
     const triggerRef = createRef<HTMLButtonElement>();

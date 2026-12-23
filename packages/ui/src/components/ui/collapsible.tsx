@@ -48,7 +48,7 @@ export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentP
         data-slot="collapsible-content"
         className={mergeClassName(
           [
-            "h-(--collapsible-panel-height) overflow-hidden wrap-break-word transition-[height] duration-150 ease-out",
+            "h-(--collapsible-panel-height) overflow-hidden text-sm wrap-break-word transition-[height] duration-150 ease-out",
             "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
           ],
           className,
