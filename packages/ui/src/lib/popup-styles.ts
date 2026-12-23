@@ -22,12 +22,12 @@ export const popupClasses = {
   /** The fade and scale from 95% every popup shares, from its own anchor point. */
   motion,
   surface: [
-    "rounded-lg border border-border bg-popover p-1 text-popover-foreground outline-none",
+    "max-w-(--available-width) wrap-break-word rounded-lg border border-border bg-popover p-1 text-popover-foreground outline-none",
     shadow,
     motion,
   ].join(" "),
   item: [
-    "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none",
+    "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none",
     // The fill alone is 1.1:1 against the popup, so a line in `input` (3:1) marks the item.
     "data-highlighted:bg-muted data-highlighted:inset-ring data-highlighted:inset-ring-input",
     "data-disabled:pointer-events-none data-disabled:opacity-50",

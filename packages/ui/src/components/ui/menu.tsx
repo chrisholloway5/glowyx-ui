@@ -247,7 +247,7 @@ export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(
     return usePart(
       "span",
       "menu-shortcut",
-      "ms-auto ps-4 text-muted-foreground text-xs tracking-widest",
+      "ms-auto shrink-0 whitespace-nowrap ps-4 text-muted-foreground text-xs tracking-widest",
       props,
       ref,
     );

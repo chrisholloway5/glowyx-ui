@@ -187,3 +187,101 @@ test.describe("in forced colours", () => {
     expect(await css(locked, "background-color")).not.toBe(await colour(page, "Highlight"));
   });
 });
+
+/** The open popup, at its full size. */
+async function popup(page: Page) {
+  const box = page.locator("[data-slot$=-content][data-open]");
+  await expect(box).toBeVisible();
+  await expect(box).toHaveCSS("scale", "none");
+  return box;
+}
+
+test.describe("one long word on a 320px screen", () => {
+  test.use({ viewport: { width: 320, height: 720 } });
+
+  const long = [
+    { name: "Menu", show: (page: Page) => page.getByRole("button", { name: "Long menu" }).click() },
+    {
+      name: "Context Menu",
+      show: (page: Page) => page.getByText("Long area").click({ button: "right" }),
+    },
+    {
+      name: "Select",
+      show: (page: Page) => page.getByRole("combobox", { name: "Long select" }).click(),
+    },
+    {
+      name: "Combobox",
+      show: (page: Page) => page.getByRole("combobox", { name: "Long combobox" }).click(),
+    },
+  ];
+
+  for (const dir of ["ltr", "rtl"] as const) {
+    for (const { name, show } of long) {
+      test(`${name} stays on the screen with its text inside, ${dir}`, async ({ page }) => {
+        await open(page, { dir });
+        await show(page);
+        const box = await popup(page);
+        const measured = await box.evaluate((el) => {
+          const range = document.createRange();
+          const texts = Array.from(el.querySelectorAll("[role^=menuitem], [role=option]"));
+          const edges = texts.flatMap((item) => {
+            range.selectNodeContents(item);
+            return Array.from(range.getClientRects());
+          });
+          const rect = el.getBoundingClientRect();
+          return {
+            left: rect.left,
+            right: rect.right,
+            textLeft: Math.min(...edges.map((edge) => edge.left)),
+            textRight: Math.max(...edges.map((edge) => edge.right)),
+            page: document.documentElement.scrollWidth,
+          };
+        });
+        expect(measured.left).toBeGreaterThanOrEqual(0);
+        expect(measured.right).toBeLessThanOrEqual(320);
+        expect(measured.textLeft).toBeGreaterThanOrEqual(measured.left);
+        expect(measured.textRight).toBeLessThanOrEqual(measured.right);
+        expect(measured.page).toBe(320);
+      });
+    }
+  }
+
+  test("a list still lines up with the field it belongs to", async ({ page }) => {
+    await open(page);
+    const width = async (selector: string) =>
+      (await page.locator(selector).evaluate((el) => el.getBoundingClientRect())).width;
+    await page.getByRole("combobox", { name: "Fruit" }).click();
+    await popup(page);
+    expect(await width("[data-slot=select-content]")).toBeGreaterThanOrEqual(
+      await width("[data-slot=select-trigger][aria-label=Fruit]"),
+    );
+    await page.keyboard.press("Escape");
+    await expect(page.locator("[data-slot=select-content]")).toBeHidden();
+    await page.getByRole("combobox", { name: "Long combobox" }).click();
+    await popup(page);
+    expect(await width("[data-slot=combobox-content]")).toBe(
+      await width("[data-slot=combobox-frame]:has([aria-label='Long combobox'])"),
+    );
+  });
+
+  test("a popover breaks a long word, but not the label beside a field", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Size" }).click();
+    const box = await popup(page);
+    const measured = await box.evaluate((el) => {
+      const lines = (target: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        return Array.from(range.getClientRects());
+      };
+      const text = lines(el.querySelector("p") as Element);
+      return {
+        right: el.getBoundingClientRect().right,
+        textRight: Math.max(...text.map((line) => line.right)),
+        labelLines: lines(el.querySelector("label") as Element).length,
+      };
+    });
+    expect(measured.textRight).toBeLessThanOrEqual(measured.right);
+    expect(measured.labelLines).toBe(1);
+  });
+});
