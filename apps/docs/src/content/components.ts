@@ -18,6 +18,12 @@ import type {
   GradientTextOwnProps,
   InputProps,
   LabelProps,
+  MenuCheckboxItemProps,
+  MenuContentProps,
+  MenuItemProps,
+  MenuProps,
+  MenuRadioGroupProps,
+  MenuTriggerProps,
   NumberFieldOwnProps,
   NumberFieldProps,
   PopoverContentProps,
@@ -90,6 +96,12 @@ const alignRow = (popup: string, anchor: string): PropRow => ({
   type: '"start" | "center" | "end"',
   default: '"center"',
   description: `How ${popup} lines up with ${anchor} along that side.`,
+});
+/** The Positioner's `alignOffset`. */
+const alignOffsetRow = (popup: string): PropRow => ({
+  type: "number",
+  default: "0",
+  description: `How far ${popup} moves from that alignment, in pixels.`,
 });
 /** The Positioner's `collisionPadding`. */
 const collisionPaddingRow = (popup: string): PropRow => ({
@@ -801,6 +813,120 @@ const previewCardContentProps: PropDocs<
   container: containerRow("the preview card"),
 };
 
+const menuProps: PropDocs<Pick<MenuProps, "open" | "defaultOpen" | "onOpenChange" | "modal">> = {
+  open: {
+    type: "boolean",
+    description: "Whether it is open. Use with onOpenChange to control it.",
+  },
+  defaultOpen: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts open, when you do not control it.",
+  },
+  onOpenChange: {
+    type: "(open: boolean, details) => void",
+    description: "Called when it opens or closes.",
+  },
+  modal: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Whether the rest of the page is locked while it is open. Pass false to let the page keep scrolling and take presses.",
+  },
+};
+
+const menuTriggerProps: PropDocs<Pick<MenuTriggerProps, "openOnHover" | "delay">> = {
+  openOnHover: {
+    type: "boolean",
+    default: "false",
+    description: "Also opens it when the pointer rests on the trigger.",
+  },
+  delay: {
+    type: "number",
+    default: "100",
+    description: "How long the pointer rests on the trigger before it opens, in milliseconds.",
+  },
+};
+
+const menuContentProps: PropDocs<
+  Pick<
+    MenuContentProps,
+    "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "container"
+  >
+> = {
+  side: sideRow("the menu", "the trigger"),
+  sideOffset: sideOffsetRow("the menu", "the trigger"),
+  align: alignRow("the menu", "the trigger"),
+  alignOffset: alignOffsetRow("the menu"),
+  collisionPadding: collisionPaddingRow("the menu"),
+  container: containerRow("the menu"),
+};
+
+const menuItemProps: PropDocs<
+  Pick<MenuItemProps, "variant" | "onClick" | "closeOnClick" | "disabled">
+> = {
+  variant: {
+    type: '"default" | "destructive"',
+    default: '"default"',
+    description:
+      'How the item looks. "destructive" colours it red, for an action that removes something.',
+  },
+  onClick: {
+    type: "(event) => void",
+    description: "Called when the item is chosen, by a press or by Enter or Space.",
+  },
+  closeOnClick: {
+    type: "boolean",
+    default: "true",
+    description: "Whether choosing the item closes the menu.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Dims the item and skips it when moving through the menu.",
+  },
+};
+
+const menuCheckboxItemProps: PropDocs<
+  Pick<MenuCheckboxItemProps, "checked" | "defaultChecked" | "onCheckedChange" | "closeOnClick">
+> = {
+  checked: {
+    type: "boolean",
+    description: "Whether it is checked. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether it starts checked, when you do not control it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called when it is checked or unchecked.",
+  },
+  closeOnClick: {
+    type: "boolean",
+    default: "false",
+    description: "Whether choosing the item closes the menu.",
+  },
+};
+
+const menuRadioGroupProps: PropDocs<
+  Pick<MenuRadioGroupProps, "value" | "defaultValue" | "onValueChange">
+> = {
+  value: {
+    type: "string",
+    description: "The chosen item's value. Use with onValueChange to control it.",
+  },
+  defaultValue: {
+    type: "string",
+    description: "The value chosen at first, when you do not control it.",
+  },
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Called when another item is chosen.",
+  },
+};
+
 const dialogContentProps: PropDocs<Pick<DialogContentProps, "showCloseButton" | "closeLabel">> = {
   showCloseButton: {
     type: "boolean",
@@ -1502,6 +1628,52 @@ export const componentDocs: ComponentDoc[] = [
       "The preview is for sighted mouse and keyboard users. Screen readers and touch screens get only the link, so put nothing in the card that the linked page doesn't also have.",
     motion:
       "The preview card fades and scales in over 150 ms; with reduced motion it appears at once.",
+  },
+  {
+    slug: "menu",
+    title: "Menu",
+    description: "A list of actions that opens from a button.",
+    category: "overlays",
+    registryName: "menu",
+    imports: [
+      "Button",
+      "Menu",
+      "MenuContent",
+      "MenuItem",
+      "MenuSeparator",
+      "MenuShortcut",
+      "MenuTrigger",
+    ],
+    usage:
+      'export function OptionsMenu() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant="outline" />}>Options</MenuTrigger>\n      <MenuContent>\n        <MenuItem>\n          Edit <MenuShortcut>⌘E</MenuShortcut>\n        </MenuItem>\n        <MenuItem>\n          Duplicate <MenuShortcut>⌘D</MenuShortcut>\n        </MenuItem>\n        <MenuSeparator />\n        <MenuItem>Archive</MenuItem>\n        <MenuItem variant="destructive">Delete</MenuItem>\n      </MenuContent>\n    </Menu>\n  );\n}',
+    examples: ["menu-basic", "menu-checkbox-radio", "menu-submenu"],
+    props: [
+      {
+        component: "Menu",
+        rows: menuProps,
+        inherits: {
+          text: "For the other props of Menu and its parts, see",
+          label: "Base UI Menu",
+          href: baseUi("menu"),
+        },
+      },
+      { component: "MenuTrigger", rows: menuTriggerProps },
+      { component: "MenuContent", rows: menuContentProps },
+      { component: "MenuItem", rows: menuItemProps },
+      { component: "MenuCheckboxItem", rows: menuCheckboxItemProps },
+      { component: "MenuRadioGroup", rows: menuRadioGroupProps },
+    ],
+    keyboard: [
+      { keys: "Enter, Space or Arrow Down", action: "On the trigger, opens the menu." },
+      { keys: "Arrow Up and Arrow Down", action: "Move between items." },
+      { keys: "Arrow Right and Arrow Left", action: "Open and close a submenu." },
+      { keys: "Typing", action: "Jumps to the item that starts with the letters typed." },
+      { keys: "Enter or Space", action: "Chooses the item." },
+      { keys: "Escape", action: "Closes the menu." },
+    ],
+    accessibility:
+      "Read as a menu of menu items. Checkbox and radio items say whether they're checked. Name the trigger with its text or an aria-label. Use MenuLinkItem for an item that goes to another page.",
+    motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
   },
   {
     slug: "gradient-text",

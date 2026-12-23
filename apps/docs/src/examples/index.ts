@@ -23,6 +23,9 @@ import GradientTextCustom from "./gradient-text-custom";
 import InputBasic from "./input-basic";
 import InputInvalid from "./input-invalid";
 import LabelBasic from "./label-basic";
+import MenuBasic from "./menu-basic";
+import MenuCheckboxRadio from "./menu-checkbox-radio";
+import MenuSubmenu from "./menu-submenu";
 import NumberFieldBasic from "./number-field-basic";
 import NumberFieldCurrency from "./number-field-currency";
 import PopoverBasic from "./popover-basic";
@@ -70,6 +73,9 @@ export const examples: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "input-invalid": InputInvalid,
   "label-basic": LabelBasic,
+  "menu-basic": MenuBasic,
+  "menu-checkbox-radio": MenuCheckboxRadio,
+  "menu-submenu": MenuSubmenu,
   "number-field-basic": NumberFieldBasic,
   "number-field-currency": NumberFieldCurrency,
   "popover-basic": PopoverBasic,

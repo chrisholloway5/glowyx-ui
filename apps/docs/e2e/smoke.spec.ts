@@ -171,6 +171,19 @@ test("the Preview Card example shows its card on keyboard focus and keeps focus 
   await expect(link).toBeFocused();
 });
 
+test("the Menu example opens with the keyboard and returns focus on Escape", async ({ page }) => {
+  await page.goto("/docs/components/menu/");
+  const trigger = page.getByRole("button", { name: "Options" }).first();
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: /Edit/ })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
