@@ -1,8 +1,8 @@
 # Getting Glowyx UI seen
 
-Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React developers find it. Written 2026-12-23, when milestones 0–2 are live and nothing is on npm yet.
+Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React developers find it. Written on 2026-12-23. The order has changed since: `0.1.0` now comes first, with the components, the charts and two effects. The other effects (`0.2.0`, milestone 6) and the complete docs (milestone 7) follow.
 
-**The rule:** launch once, loudly, when people can install it. That means `0.1.0` is on npm and the docs are complete (milestone 7). A Show HN or a Reddit post about something people can't install yet uses up the one chance to be new. Until then, do the quiet steps below. Each one helps later.
+**The rule:** launch once, loudly, when people can install it. Make `0.1.0` a quiet release, and launch when milestones 6 and 7 are done too: the effects are what a launch shows. A Show HN or a Reddit post about something unfinished uses up the one chance to be new. Until then, do the quiet steps below. Each one helps later.
 
 ## Already in place
 
@@ -19,7 +19,7 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
 
 | What | Why it helps | When | Who |
 |---|---|---|---|
-| A short screen recording of the effects at the top of the README, plus badges (npm version, CI, licence, Scorecard) | The README is the landing page for everyone who arrives from a link or a search | Milestone 8 (release prep) | me |
+| A short screen recording of the effects at the top of the README. The badges are there already | The README is the landing page for everyone who arrives from a link or a search | With `0.2.0` | me |
 | A **GitHub Release** for each version, with notes from the changelog | Watchers get notified. Releases show in the repo's sidebar and in feeds and newsletters that track releases | From `0.1.0` | me |
 | An **Announcements** post in Discussions for each milestone, with a GIF | Notifies everyone watching the repo. Issue #1's comment reaches only that issue's subscribers | From milestone 3 | me |
 | **Starter apps** in the repo (`examples/vite`, `examples/next`), with "Open in StackBlitz" and "Open in CodeSandbox" links. Both sites open a GitHub folder directly | "Try it in ten seconds, no install" turns a visitor into a user | Milestone 7 (docs complete) | me |
@@ -64,7 +64,7 @@ Each is a pull request or a short form. Read each list's contributing rules firs
 - [Best of JS](https://bestofjs.org): suggest it with a GitHub issue on their repo
 - [best-of-react](https://github.com/LukasMasuch/best-of-react): pull request to its project list
 
-## Launch week, after milestone 7 and `0.1.0`
+## Launch week, after `0.2.0` and milestone 7
 
 Spread the posts over a week, each linking the docs. Every post needs your accounts. I can draft each one.
 
