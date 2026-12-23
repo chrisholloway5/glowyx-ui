@@ -64,10 +64,12 @@ import {
   Slider,
   Switch,
   Textarea,
+  Toaster,
   Toggle,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  toast,
 } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -364,6 +366,7 @@ function App() {
           ))}
         </DrawerContent>
       </Drawer>
+      <Toaster />
       <Dialog defaultOpen>
         <DialogContent data-testid="dialog">
           <DialogHeader>
@@ -410,6 +413,9 @@ function App() {
               <MenuItem>Rename</MenuItem>
             </MenuContent>
           </Menu>
+          <Button data-testid="dialog-toast" onClick={() => toast("Saved")}>
+            Show toast
+          </Button>
           <Tooltip>
             <TooltipTrigger data-testid="dialog-tooltip" delay={0}>
               Tip

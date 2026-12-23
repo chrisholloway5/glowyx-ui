@@ -458,6 +458,24 @@ for (const [condition, host] of [
       });
     }
 
+    test("a toast paints above an open dialog and closes without closing it", async ({ page }) => {
+      await open(page, host);
+      await page.getByTestId("dialog-toast").click();
+      const toast = page.locator("[data-slot=toast]");
+      await expect(toast).toBeVisible();
+      // Whatever is drawn at the toast's centre must belong to the toast, not the dialog's backdrop.
+      const paintsAbove = await toast.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return hit !== null && el.contains(hit);
+      });
+      expect(paintsAbove).toBe(true);
+      // Pressing the toast is an outside press of the dialog: the dialog must stay open.
+      await toast.locator("[data-slot=toast-close]").click();
+      await expect(toast).toBeHidden();
+      await expect(page.getByTestId("dialog")).toBeVisible();
+    });
+
     /** Opens a fixture popup from a trigger at the top of a `height`-tall phone screen. */
     async function openLongPopup(page: Page, height: number, trigger: string, popup: string) {
       await page.setViewportSize({ width: 320, height });
