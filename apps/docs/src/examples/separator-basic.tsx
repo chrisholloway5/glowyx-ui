@@ -3,17 +3,17 @@ import { Separator } from "glowyx-ui";
 export default function SeparatorBasic() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3 text-sm">
-      <p className="font-medium">Order 1042</p>
-      <div className="flex justify-between">
+      <p className="font-medium">Order #5217</p>
+      <div className="flex justify-between gap-4">
         <span className="text-muted-foreground">Subtotal</span>
         <span className="tabular-nums">$48.00</span>
       </div>
-      <div className="flex justify-between">
+      <div className="flex justify-between gap-4">
         <span className="text-muted-foreground">Shipping</span>
         <span className="tabular-nums">$4.00</span>
       </div>
       <Separator />
-      <div className="flex justify-between font-medium">
+      <div className="flex justify-between gap-4 font-medium">
         <span>Total</span>
         <span className="tabular-nums">$52.00</span>
       </div>
