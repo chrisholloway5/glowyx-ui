@@ -20,6 +20,8 @@ export const dialogClasses = {
     // min-w-0: as the viewport's grid item, content wider than the screen would otherwise widen it.
     "relative flex w-full min-w-0 max-w-lg flex-col gap-5 rounded-xl bg-popover p-6 text-popover-foreground outline-none",
     popupClasses.shadow,
+    // Forced colours draw no shadow, so the edge needs a line.
+    "forced-colors:border",
     "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
     "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
   ].join(" "),

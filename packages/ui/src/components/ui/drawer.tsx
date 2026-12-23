@@ -69,6 +69,7 @@ const drawerClasses = {
   popup: [
     "fixed flex flex-col bg-popover text-popover-foreground outline-none",
     popupClasses.shadow,
+    "forced-colors:border",
     "transition-transform duration-150 ease-out motion-reduce:transition-none data-swiping:transition-none data-swiping:select-none",
     // right
     "data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
