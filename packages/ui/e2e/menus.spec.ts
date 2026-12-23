@@ -334,3 +334,19 @@ for (const dir of ["ltr", "rtl"] as const) {
     });
   });
 }
+
+for (const { name, show, item } of lists) {
+  test(`${name}'s separator is as wide as its items`, async ({ page }) => {
+    await open(page);
+    await show(page);
+    await popup(page);
+    const edges = (target: Locator) =>
+      target.evaluate((el) => {
+        const { left, right } = el.getBoundingClientRect();
+        return { left, right };
+      });
+    expect(await edges(page.locator("[data-slot$=-separator]"))).toEqual(
+      await edges(itemOf(page, item)),
+    );
+  });
+}

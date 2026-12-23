@@ -41,5 +41,5 @@ export const popupClasses = {
   ].join(" "),
   itemIndicator: "absolute end-2 flex size-4 items-center justify-center [&>svg]:size-4",
   groupLabel: "px-2 py-1.5 font-medium text-muted-foreground text-xs",
-  separator: "-mx-1 my-1 h-px bg-border forced-colors:bg-[CanvasText]",
+  separator: "my-1 h-px bg-border forced-colors:bg-[CanvasText]",
 };
