@@ -39,10 +39,9 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
           className="h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none data-indeterminate:w-2/5 rtl:[--glowyx-progress-dir:-1] data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite] motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70"
         />
       </BaseProgress.Track>
+      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
       {value === null ? (
-        <style href="glowyx-progress" precedence="default">
-          {keyframes}
-        </style>
+        <style {...{ href: "glowyx-progress", precedence: "default" }}>{keyframes}</style>
       ) : null}
     </BaseProgress.Root>
   );

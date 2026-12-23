@@ -73,14 +73,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The peer range promises React 18.2, so run the ui tests on 18.3 too.
-      - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1
-      # That install can quietly keep React 19, so stop unless both packages are on React 18.
+      # The peer range promises React 18.2, so run the ui tests on 18.3 too, with its types.
+      - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1 @types/react@18.3 @types/react-dom@18.3
+      # That install can quietly keep React 19, so stop unless all four packages are on React 18.
       - name: Check that React 18 is installed
         run: |
           node -e '
-            const found = { react: require("react").version, "react-dom": require("react-dom").version };
+            const found = {
+              react: require("react").version,
+              "react-dom": require("react-dom").version,
+              "@types/react": require("@types/react/package.json").version,
+              "@types/react-dom": require("@types/react-dom/package.json").version,
+            };
             console.log("Installed:", found);
             if (!Object.values(found).every((version) => version.startsWith("18."))) process.exit(1);
           '
+      # A person who copies these files into a React 18 project compiles them against its types.
+      - name: Type-check the copied sources against React 18's types
+        run: npx tsc -p packages/ui/tsconfig.build.json --noEmit
       - run: npx vitest run --project ui

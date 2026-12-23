@@ -60,9 +60,8 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
     children: (
       <>
         {children}
-        <style href="glowyx-gradient-text" precedence="default">
-          {keyframes}
-        </style>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-gradient-text", precedence: "default" }}>{keyframes}</style>
       </>
     ),
   };
