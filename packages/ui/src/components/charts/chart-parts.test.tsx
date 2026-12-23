@@ -280,14 +280,59 @@ describe("CartesianChart", () => {
     // Base UI closes a dialog a tick after Escape, so let it settle before asking.
     await act(async () => {});
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+    // The mouse drifts and brings the tooltip back, but the next Escape is the dialog's all the same.
+    hover(212);
+    expect(tooltip()).toHaveTextContent("Wed");
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("keeps one Escape for each visit, however often the mouse brings the tooltip back", () => {
+    render(<Harness />);
+    /** Whether the chart kept the press: fireEvent returns false when the default was prevented. */
+    const keepsEscape = () => {
+      expect(tooltip()).not.toBeNull();
+      const kept = !fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+      expect(tooltip()).toBeNull();
+      return kept;
+    };
+    const leave = () => fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    hover(210);
+    expect(keepsEscape()).toBe(true);
+    for (const x of [212, 214]) {
+      hover(x);
+      expect(keepsEscape(), `mouse at ${x}`).toBe(false);
+    }
+
+    // The mouse coming back, focus, a key, a new value and a finger each start another visit.
+    leave();
+    hover(210);
+    expect(keepsEscape(), "mouse again").toBe(true);
+    leave();
+    act(() => slider().focus());
+    expect(keepsEscape(), "focus").toBe(true);
+    for (const key of ["ArrowLeft", "PageDown"]) {
+      fireEvent.keyDown(slider(), { key });
+      expect(keepsEscape(), key).toBe(true);
+    }
+    // Assistive tech can move a slider with no key at all.
+    fireEvent.change(slider(), { target: { value: "1" } });
+    expect(keepsEscape(), "a new value").toBe(true);
+    act(() => slider().blur());
+    hover(210);
+    expect(keepsEscape(), "mouse after focus").toBe(true);
+    // On a laptop with a touch screen, the mouse can still rest on the plot.
+    for (const x of [100, 300]) {
+      fireEvent.pointerDown(plot(), { clientX: x, pointerType: "touch" });
+      expect(keepsEscape(), `finger at ${x}`).toBe(true);
+    }
+  });
+
   it("keeps Escape from other listeners only while a tooltip shows", () => {
     const onKeyDown = vi.fn();
-    document.addEventListener("keydown", onKeyDown);
-    onTestFinished(() => document.removeEventListener("keydown", onKeyDown));
+    // As a Radix dialog listens: capturing, on the document, since before the tooltip showed.
+    document.addEventListener("keydown", onKeyDown, true);
+    onTestFinished(() => document.removeEventListener("keydown", onKeyDown, true));
     render(<Harness />);
     hover(210);
     fireEvent.keyDown(document.body, { key: "a" });
@@ -376,6 +421,33 @@ describe("CartesianChart", () => {
     expect(tooltip()).toHaveTextContent("Thu");
     fireEvent.pointerDown(document.body, { pointerType: "touch" });
     expect(tooltip()).toBeNull();
+  });
+
+  it("hides a touch's tooltip when focus goes elsewhere, not when it goes into or around the plot", () => {
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <section aria-label="Sales" tabIndex={-1}>
+          <Harness />
+        </section>
+      </>,
+    );
+    layOut();
+    const tap = () => fireEvent.pointerDown(plot(), { clientX: 100, pointerType: "touch" });
+    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    tap();
+    // A tap inside a dialog moves focus to the dialog itself, which is around the plot.
+    act(() => screen.getByRole("region", { name: "Sales" }).focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    act(() => elsewhere.focus());
+    expect(tooltip()).toBeNull();
+    tap();
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Tue");
+    // A mouse's tooltip stays for as long as the mouse does.
+    hover(210);
+    act(() => elsewhere.focus());
+    expect(tooltip()).toHaveTextContent("Wed");
   });
 
   it("lets the page scroll vertically over the plot", () => {
@@ -475,14 +547,16 @@ describe("CartesianChart", () => {
       vi.stubGlobal("ResizeObserver", Recording);
       vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(40);
       const axisWidth = { current: 1000 };
-      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(
-        () => axisWidth.current,
-      );
-      const fire = () =>
-        act(() => {
-          for (const callback of callbacks) callback([], {} as ResizeObserver);
-        });
-      return { axisWidth, fire };
+      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        // As in a browser, an element taken out of the page has no width.
+        return this.isConnected ? axisWidth.current : 0;
+      });
+      const notify = () => {
+        for (const callback of callbacks) callback([], {} as ResizeObserver);
+      };
+      return { axisWidth, notify, fire: () => act(notify) };
     }
     const day = (...numbers: number[]) => numbers.map((n) => `Day ${n}`);
 
@@ -571,6 +645,30 @@ describe("CartesianChart", () => {
       commits.length = 0;
       rerender(page({ ...thirty, mode: "band" }));
       expect(commits[0]).toEqual({ measured: false, labels: day(5, 10, 15, 20, 25, 30) });
+    });
+
+    it("never takes other labels' stride for its own", () => {
+      const { axisWidth, notify, fire } = observe();
+      let onCommit = () => {};
+      const page = (props: Partial<CartesianChartProps>) => (
+        <>
+          <Harness {...props} />
+          <Commits onCommit={() => onCommit()} />
+        </>
+      );
+      const { rerender } = render(page(eleven));
+      fire();
+      const all = day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+      expect(shownLabels()).toEqual(all);
+      // A browser can still call the old labels' observer once the new ones are in, before the effect replaces it.
+      onCommit = () => {
+        axisWidth.current = 200;
+        notify();
+      };
+      rerender(page(thirty));
+      onCommit = () => {};
+      rerender(page(eleven));
+      expect(shownLabels()).toEqual(all);
     });
 
     it("draws nothing again when a resize leaves the stride as it was", () => {

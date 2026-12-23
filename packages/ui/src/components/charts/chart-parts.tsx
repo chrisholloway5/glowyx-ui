@@ -115,7 +115,10 @@ export function ChartLegend({
 }
 
 export interface ChartMarksView {
-  /** The row the cursor or pointer is on, or null. */
+  /**
+   * The row the cursor or pointer is on, or null. A mark drawn only while there is one takes
+   * `pointer-events-none`: removed from under the mouse, it would hide from React that the mouse then left.
+   */
   active: number | null;
   /** y in percent from the top. */
   ticks: readonly { value: number; y: number }[];
@@ -158,6 +161,8 @@ function useChartCursor(
   const [touch, setTouch] = useState(false);
   const mouseOver = useRef(false);
   const focused = useRef(false);
+  /** Whether this visit to the chart has already kept an Escape. */
+  const escaped = useRef(false);
 
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
   const index = selected === null ? null : Math.min(selected, count - 1);
@@ -166,29 +171,41 @@ function useChartCursor(
 
   // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the window. That press only
   // hides the tooltip: stopped there while capturing, it never reaches a dialog around the chart, not even a
-  // Radix one, which captures on the document, and prevented, it doesn't close a native one.
+  // Radix one, which captures on the document, and prevented, it doesn't close a native one. A visit keeps one
+  // press only: a drifting mouse brings the tooltip straight back, and the next press must still reach the dialog.
   useEffect(() => {
     if (!showing) return;
     const onEscape = (event: globalThis.KeyboardEvent) => {
       // An Escape that ends text composition belongs to the input method.
       if (event.key !== "Escape" || event.isComposing) return;
+      setShown(false);
+      if (escaped.current) return;
+      escaped.current = true;
       event.preventDefault();
       event.stopPropagation();
-      setShown(false);
     };
     window.addEventListener("keydown", onEscape, true);
     return () => window.removeEventListener("keydown", onEscape, true);
   }, [showing]);
 
+  // A tapped tooltip outlasts the finger, until a press or focus elsewhere. A dialog that opens over the chart
+  // takes focus, so the tooltip isn't left behind it to take its first Escape.
   useEffect(() => {
     if (!touch || !shown) return;
-    const onPress = (event: globalThis.PointerEvent) => {
-      if (event.target instanceof Node && plotRef.current?.contains(event.target)) return;
+    const onElsewhere = ({ type, target }: Event) => {
+      const plot = plotRef.current;
+      if (target instanceof Node && plot?.contains(target)) return;
+      // A tap inside a dialog focuses the dialog itself, which is around the plot, not elsewhere.
+      if (type === "focusin" && target instanceof Node && target.contains(plot)) return;
       setShown(false);
       setTouch(false);
     };
-    document.addEventListener("pointerdown", onPress);
-    return () => document.removeEventListener("pointerdown", onPress);
+    document.addEventListener("pointerdown", onElsewhere);
+    document.addEventListener("focusin", onElsewhere);
+    return () => {
+      document.removeEventListener("pointerdown", onElsewhere);
+      document.removeEventListener("focusin", onElsewhere);
+    };
   }, [touch, shown, plotRef]);
 
   const show = (next: number) => {
@@ -205,6 +222,8 @@ function useChartCursor(
     const rect = plotRef.current?.getBoundingClientRect();
     if (!rect || !(rect.width > 0)) return;
     const isTouch = event.pointerType === "touch";
+    // A finger, or a mouse that was elsewhere, starts a visit. A mouse already here does not.
+    if (isTouch || !mouseOver.current) escaped.current = false;
     mouseOver.current = !isTouch;
     setTouch(isTouch);
     show(indexAt((event.clientX - rect.left) / rect.width, count, mode));
@@ -228,6 +247,7 @@ function useChartCursor(
     input: {
       onFocus: () => {
         focused.current = true;
+        escaped.current = false;
         if (!shown) show(count - 1);
       },
       onBlur: () => {
@@ -235,9 +255,12 @@ function useChartCursor(
         if (!mouseOver.current) hide();
       },
       onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        escaped.current = false;
         show(Math.min(count - 1, Math.max(0, Number(event.target.value))));
       },
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
+        if (IGNORED_KEYS.includes(event.key)) return;
+        escaped.current = false;
         if (event.key === "PageUp" || event.key === "PageDown") {
           event.preventDefault();
           const step = Math.max(1, Math.round(count / 10));
@@ -246,7 +269,7 @@ function useChartCursor(
           show(Math.min(count - 1, Math.max(0, next)));
           return;
         }
-        if (!IGNORED_KEYS.includes(event.key)) setShown(true);
+        setShown(true);
       },
     },
   };
@@ -424,7 +447,9 @@ function DrawnChart({
           </div>
         )}
       </div>
+      {/* New labels get an axis of their own: the old labels' observer can still be called, and must not see them. */}
       <div
+        key={labelsKey}
         ref={axisRef}
         aria-hidden="true"
         data-slot={`${chart}-x-axis`}
