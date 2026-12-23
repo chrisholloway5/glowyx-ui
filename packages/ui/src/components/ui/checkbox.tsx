@@ -8,7 +8,7 @@ import { useFormReset } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-export type CheckboxProps = BaseCheckbox.Root.Props;
+export type CheckboxProps = Omit<BaseCheckbox.Root.Props, "children">;
 
 export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
   { className, ...props },

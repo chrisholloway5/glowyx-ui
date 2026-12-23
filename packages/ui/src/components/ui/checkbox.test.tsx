@@ -239,4 +239,10 @@ describe("Checkbox", () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it("takes no children: its text goes in a label", () => {
+    // @ts-expect-error The box draws only its own mark, so the text would be lost.
+    render(<Checkbox aria-label="Terms">Accept</Checkbox>);
+    expect(screen.getByRole("checkbox")).toHaveTextContent("");
+  });
 });

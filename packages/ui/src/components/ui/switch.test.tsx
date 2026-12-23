@@ -135,4 +135,10 @@ describe("Switch", () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it("takes no children: its text goes in a label", () => {
+    // @ts-expect-error The track draws only its thumb, so the text would be lost.
+    render(<Switch aria-label="Wi-Fi">Wi-Fi</Switch>);
+    expect(screen.getByRole("switch")).toHaveTextContent("");
+  });
 });

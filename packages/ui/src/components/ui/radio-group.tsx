@@ -25,7 +25,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
   );
 });
 
-export type RadioGroupItemProps = BaseRadio.Root.Props;
+export type RadioGroupItemProps = Omit<BaseRadio.Root.Props, "children">;
 
 export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function RadioGroupItem(
   { className, ...props },

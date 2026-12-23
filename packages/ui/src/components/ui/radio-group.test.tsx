@@ -224,4 +224,16 @@ describe("RadioGroup", () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it("takes no children in an item: its text goes in a label", () => {
+    render(
+      <RadioGroup aria-label="Plan">
+        {/* @ts-expect-error The circle draws only its own dot, so the text would be lost. */}
+        <RadioGroupItem aria-label="Pro" value="pro">
+          Pro
+        </RadioGroupItem>
+      </RadioGroup>,
+    );
+    expect(screen.getByRole("radio")).toHaveTextContent("");
+  });
 });

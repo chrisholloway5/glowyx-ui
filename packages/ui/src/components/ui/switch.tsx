@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-export type SwitchProps = BaseSwitch.Root.Props;
+export type SwitchProps = Omit<BaseSwitch.Root.Props, "children">;
 
 // Not in className itself: there the shadcn CLI's --rtl adds the rtl: class a second time.
 const thumbClasses = [
