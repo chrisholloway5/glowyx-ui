@@ -5,7 +5,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { buildItem, type ManifestItem, parseTokens, registryPathFor, SRC_ROOT } from "./lib.ts";
+import {
+  buildItem,
+  type ManifestItem,
+  outputPathFor,
+  parseBarrel,
+  parseTokens,
+  SRC_ROOT,
+} from "./lib.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const { values } = parseArgs({
@@ -26,10 +33,11 @@ const pkg = JSON.parse(read("packages/ui/package.json")) as {
   dependencies: Record<string, string>;
 };
 const tokens = parseTokens(read(`${SRC_ROOT}/styles/tokens.css`));
+const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
 
 mkdirSync(outDir, { recursive: true });
 for (const item of manifest.items) {
-  const built = buildItem(item, { baseUrl, tokens, pkgDeps: pkg.dependencies, read });
+  const built = buildItem(item, { baseUrl, tokens, pkgDeps: pkg.dependencies, barrel, read });
   writeFileSync(join(outDir, `${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`);
 }
 
@@ -37,10 +45,7 @@ const index = {
   ...manifest,
   items: manifest.items.map((item) => ({
     ...item,
-    files: item.files.map((file) => ({
-      ...file,
-      path: registryPathFor(file.path.slice(SRC_ROOT.length + 1)),
-    })),
+    files: item.files.map((file) => ({ ...file, path: outputPathFor(file.path) })),
   })),
 };
 writeFileSync(join(outDir, "registry.json"), `${JSON.stringify(index, null, 2)}\n`);

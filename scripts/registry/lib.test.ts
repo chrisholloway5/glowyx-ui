@@ -4,9 +4,12 @@ import {
   collectDependencies,
   cssVarsFor,
   type ManifestItem,
+  outputPathFor,
+  parseBarrel,
   parseTokens,
   registryPathFor,
   rewriteImports,
+  splitBarrelImports,
   startsWithUseClient,
 } from "./lib.ts";
 
@@ -15,6 +18,69 @@ const tokens = parseTokens(
     ".dark{--background:oklch(0.1 0 0);--glow-1:oklch(0.7 0.2 265);--glow-2:oklch(0.8 0.2 30);--glow-3:oklch(0.9 0.1 95);--chart-1:oklch(0.7 0.16 265);--chart-2:oklch(0.72 0.15 38);--chart-3:oklch(0.87 0.14 90);--chart-4:oklch(0.8 0.1 190);--chart-5:oklch(0.6 0.15 330);--success:oklch(0.8 0.1 150);--success-foreground:oklch(0.2 0 0);--destructive:oklch(0.67 0.2 27);--destructive-foreground:oklch(0.15 0.03 27);}",
 );
 
+/** An item that ships these files of packages/ui/src. */
+const packageItem = (name: string, ...files: string[]): ManifestItem => ({
+  name,
+  type: "registry:ui",
+  title: name,
+  description: name,
+  files: files.map((file) => ({ path: `packages/ui/src/${file}`, type: "registry:ui" })),
+});
+
+const barrelSource = `export {
+  Card,
+  CardContent,
+  type CardPartProps,
+  CardTitle,
+} from "./components/ui/card.js";
+export { LineChart, type LineChartProps } from "./components/charts/line-chart.js";
+export type { ChartSeries, NumericKey } from "./lib/chart-utils.js";
+`;
+const barrelItems = [
+  packageItem("card", "components/ui/card.tsx"),
+  packageItem("line-chart", "components/charts/line-chart.tsx"),
+  packageItem("chart-utils", "lib/chart-utils.ts"),
+];
+const card = { path: "components/ui/card.tsx", item: "card" };
+const lineChart = { path: "components/charts/line-chart.tsx", item: "line-chart" };
+const chartUtils = { path: "lib/chart-utils.ts", item: "chart-utils" };
+/** What `barrelSource` and `barrelItems` make. */
+const barrel = new Map([
+  ["Card", card],
+  ["CardContent", card],
+  ["CardPartProps", card],
+  ["CardTitle", card],
+  ["LineChart", lineChart],
+  ["LineChartProps", lineChart],
+  ["ChartSeries", chartUtils],
+  ["NumericKey", chartUtils],
+]);
+
+const BLOCK = "apps/docs/src/blocks/sales";
+const split = (source: string) => splitBarrelImports(source, `${BLOCK}/sales.tsx`, barrel);
+
+/** Builds a block from its files, given by name. */
+const buildBlock = (sources: Record<string, string>, pkgDeps: Record<string, string> = {}) =>
+  buildItem(
+    {
+      name: "sales",
+      type: "registry:block",
+      title: "Sales",
+      description: "A sales page.",
+      files: Object.keys(sources).map((file) => ({
+        path: `${BLOCK}/${file}`,
+        type: "registry:component",
+      })),
+    },
+    {
+      baseUrl: "https://x.test",
+      tokens,
+      pkgDeps,
+      barrel,
+      read: (path) => sources[path.slice(BLOCK.length + 1)] ?? "",
+    },
+  );
+
 describe("registry lib", () => {
   it("maps source paths into the registry layout", () => {
     expect(registryPathFor("components/ui/button.tsx")).toBe("registry/glowyx/ui/button.tsx");
@@ -22,6 +88,20 @@ describe("registry lib", () => {
     expect(registryPathFor("hooks/use-in-view.ts")).toBe("registry/glowyx/hooks/use-in-view.ts");
     expect(registryPathFor("lib/button-variants.ts")).toBe(
       "registry/glowyx/lib/button-variants.ts",
+    );
+  });
+
+  it("puts block files under components/<block>/, and refuses other folders", () => {
+    expect(outputPathFor("apps/docs/src/blocks/analytics-dashboard/analytics-dashboard.tsx")).toBe(
+      "registry/glowyx/components/analytics-dashboard/analytics-dashboard.tsx",
+    );
+    expect(outputPathFor("packages/ui/src/components/ui/card.tsx")).toBe(
+      "registry/glowyx/ui/card.tsx",
+    );
+    expect(() => outputPathFor("apps/docs/src/examples/card-basic.tsx")).toThrow(
+      new Error(
+        "apps/docs/src/examples/card-basic.tsx is outside packages/ui/src and apps/docs/src/blocks",
+      ),
     );
   });
 
@@ -48,6 +128,7 @@ describe("registry lib", () => {
         baseUrl: "https://x.test",
         tokens,
         pkgDeps: { cn: "^0.5.2", "class-variance-authority": "^0.7.1" },
+        barrel: new Map(),
         read: (path) =>
           path.endsWith("button.tsx")
             ? 'import { buttonVariants } from "../../lib/button-variants.js";'
@@ -72,6 +153,11 @@ describe("registry lib", () => {
       'from "@/registry/glowyx/hooks/use-in-view"',
     );
     expect(rewriteImports(src, "components/ui/dialog.tsx")).not.toContain(".js");
+    // Packages and other strings stay as they are, and hide no import that comes after them.
+    const before = 'import { cn } from "cn";\nconst part = "./from";\n';
+    expect(
+      rewriteImports(`${before}export { Aurora } from "./aurora.js";`, "components/effects/x.tsx"),
+    ).toBe(`${before}export { Aurora } from "@/registry/glowyx/ui/aurora";`);
   });
 
   it("collects pinned npm deps and internal registry deps", () => {
@@ -89,6 +175,163 @@ describe("registry lib", () => {
     expect(() => collectDependencies('import x from "left-pad";', "hooks/x.ts", {})).toThrow(
       /left-pad/,
     );
+  });
+
+  it("reads the module's name in every form of import", () => {
+    for (const statement of [
+      'import pad from "left-pad";',
+      "import pad from 'left-pad'",
+      'import "left-pad";',
+      'import * as pad from "left-pad";',
+      'import pad, { type Options } from "left-pad";',
+      'import {\n  type Options, // what {pad} takes\n  pad,\n} from "left-pad";',
+      'import type { Options } from "left-pad";',
+      'export { pad } from "left-pad";',
+      'export * from "left-pad";',
+      'import { cn } from "cn"; import pad from "left-pad";',
+      // Some Windows editors start a file with a byte-order mark.
+      '\uFEFFimport pad from "left-pad";',
+      'const pad = await import("left-pad");',
+      'type Pad = typeof import("left-pad");',
+    ]) {
+      expect(() => collectDependencies(statement, "hooks/x.ts", { cn: "^0.5.2" })).toThrow(
+        new Error('hooks/x.ts imports "left-pad", which glowyx-ui does not depend on'),
+      );
+    }
+  });
+
+  it("skips imports already pointed at the registry", () => {
+    const src =
+      'import { Card } from "@/registry/glowyx/ui/card";\nimport type { ChartSeries } from "@/registry/glowyx/lib/chart-utils";';
+    expect(collectDependencies(src, `${BLOCK}/sales.tsx`, {})).toEqual({
+      dependencies: [],
+      registryNames: [],
+    });
+  });
+
+  it("maps every name the barrel exports to its file and item", () => {
+    expect(parseBarrel(barrelSource, barrelItems)).toEqual(barrel);
+    // The item is the one that lists the file, whatever the file is called.
+    const button = packageItem("button", "components/ui/button.tsx", "lib/button-variants.ts");
+    expect(
+      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button]),
+    ).toEqual(new Map([["buttonVariants", { path: "lib/button-variants.ts", item: "button" }]]));
+    const kbd = 'export { Kbd } from "./components/ui/kbd.js";';
+    expect(() => parseBarrel(kbd, barrelItems)).toThrow(
+      new Error("components/ui/kbd is exported from glowyx-ui, but no registry item ships it"),
+    );
+    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems)).toEqual(barrel);
+  });
+
+  it("splits a glowyx-ui import into one import per source file", () => {
+    expect(split('import { Card, CardContent, LineChart } from "glowyx-ui";')).toEqual({
+      content:
+        'import { Card, CardContent } from "@/registry/glowyx/ui/card";\n' +
+        'import { LineChart } from "@/registry/glowyx/ui/line-chart";',
+      registryNames: ["card", "line-chart"],
+    });
+  });
+
+  // A comment inside the braces goes, because the names around it end up in different imports.
+  it("splits an import over many lines, and leaves the rest of the file as it is", () => {
+    const source = `"use client";
+
+import { cn } from "cn";
+import {
+  LineChart, // the trend, by day
+  Card as Panel,
+  type LineChartProps,
+  CardTitle,
+} from "glowyx-ui";
+import { rows } from "./data";
+
+export const title = cn("text-lg");
+`;
+    expect(split(source)).toEqual({
+      content: `"use client";
+
+import { cn } from "cn";
+import { LineChart, type LineChartProps } from "@/registry/glowyx/ui/line-chart";
+import { Card as Panel, CardTitle } from "@/registry/glowyx/ui/card";
+import { rows } from "./data";
+
+export const title = cn("text-lg");
+`,
+      registryNames: ["card", "line-chart"],
+    });
+  });
+
+  it("splits an import whatever comments and spaces it has", () => {
+    const cardImport = 'import { Card } from "@/registry/glowyx/ui/card";';
+    expect(split('import { Card } /* a frame */ from "glowyx-ui";').content).toBe(cardImport);
+    expect(split('import { Card /* } */ } from "glowyx-ui";').content).toBe(cardImport);
+    expect(split('import{Card}from"glowyx-ui"').content).toBe(cardImport);
+    expect(split('  import { Card } from "glowyx-ui";').content).toBe(`  ${cardImport}`);
+    expect(
+      split('import { cn } from "cn"; import { Card } from "glowyx-ui"; // a frame').content,
+    ).toBe(`import { cn } from "cn"; ${cardImport} // a frame`);
+  });
+
+  it("prints a long import one name per line, as the formatter does", () => {
+    const names = ["Card as Panel", "CardContent as PanelContent", "CardTitle as PanelTitle"];
+    expect(split(`import { ${names.join(", ")} } from "glowyx-ui";`).content).toBe(
+      'import {\n  Card as Panel,\n  CardContent as PanelContent,\n  CardTitle as PanelTitle,\n} from "@/registry/glowyx/ui/card";',
+    );
+    // A line of 100 characters still fits. One of 101 doesn't.
+    const line = (name: string) => `import { ${name} } from "@/registry/glowyx/ui/card";`;
+    const name = "Card as C".padEnd(100 - line("").length, "C");
+    expect(split(`import { ${name} } from "glowyx-ui";`).content).toBe(line(name));
+    expect(split(`import { ${name}C } from "glowyx-ui";`).content).toBe(
+      `import {\n  ${name}C,\n} from "@/registry/glowyx/ui/card";`,
+    );
+  });
+
+  it("keeps type-only imports type-only", () => {
+    expect(split('import type { ChartSeries } from "glowyx-ui";').content).toBe(
+      'import type { ChartSeries } from "@/registry/glowyx/lib/chart-utils";',
+    );
+    expect(split('import { LineChart, type LineChartProps } from "glowyx-ui";').content).toBe(
+      'import { LineChart, type LineChartProps } from "@/registry/glowyx/ui/line-chart";',
+    );
+  });
+
+  it("fails on a name the barrel doesn't export", () => {
+    for (const name of ["Chart", "type Chart", "Chart as Plot"]) {
+      expect(() => split(`import { Card, ${name} } from "glowyx-ui";`)).toThrow(
+        new Error(
+          `${BLOCK}/sales.tsx imports "Chart" from glowyx-ui, which its barrel doesn't export`,
+        ),
+      );
+    }
+  });
+
+  it("fails on a glowyx-ui import it can't split", () => {
+    for (const statement of [
+      'import * as G from "glowyx-ui";',
+      'import G from "glowyx-ui";',
+      'import G, { Card } from "glowyx-ui";',
+      'import "glowyx-ui";',
+      'import {} from "glowyx-ui";',
+      'import G, {\n  Card,\n} from "glowyx-ui";',
+      'const G = await import("glowyx-ui");',
+      'export { Card } from "glowyx-ui";',
+      'export * from "glowyx-ui";',
+      'import "glowyx-ui/styles.css";',
+      'import { Card } from "glowyx-ui/card";',
+      'import G /* all of it */ from "glowyx-ui"; // The library',
+      'import * as G from "glowyx-ui"',
+      'const usage = `\nimport { Card } from "glowyx-ui";\n`;',
+    ]) {
+      expect(() =>
+        split(
+          `import { cn } from "cn";\nfunction total() {}\n// The library.\n${statement}\ncn();\n`,
+        ),
+      ).toThrow(
+        new Error(
+          `${BLOCK}/sales.tsx imports glowyx-ui in a form the registry can't split: ${statement}`,
+        ),
+      );
+    }
   });
 
   // The shadcn CLI writes cssVars.light into :root, where --radius takes effect; cssVars.theme
@@ -163,6 +406,7 @@ describe("registry lib", () => {
       baseUrl: "https://x.test",
       tokens,
       pkgDeps: { "@base-ui/react": "^1.10.0", cn: "^0.5.2" },
+      barrel: new Map(),
       read: () =>
         '"use client";\nimport { Dialog as BaseDialog } from "@base-ui/react/dialog";\nimport { cn } from "cn";\nimport { buttonVariants } from "./button.js";\n',
     });
@@ -173,13 +417,183 @@ describe("registry lib", () => {
     expect(file?.path).toBe("registry/glowyx/ui/dialog.tsx");
     expect(file?.content).toContain('from "@/registry/glowyx/ui/button"');
     expect(file?.content).not.toContain("./button.js");
+    // Its type names its folder, so it needs no target.
+    expect(file?.target).toBeUndefined();
     expect(built.cssVars).toBeUndefined();
+  });
+
+  it("refuses an item's file from outside the package and the blocks", () => {
+    const item: ManifestItem = {
+      name: "card-basic",
+      type: "registry:component",
+      title: "Card basic",
+      description: "An example.",
+      files: [{ path: "apps/docs/src/examples/card-basic.tsx", type: "registry:component" }],
+    };
+    expect(() =>
+      buildItem(item, {
+        baseUrl: "https://x.test",
+        tokens,
+        pkgDeps: {},
+        barrel: new Map(),
+        read: () => "",
+      }),
+    ).toThrow(
+      new Error(
+        "apps/docs/src/examples/card-basic.tsx is outside packages/ui/src and apps/docs/src/blocks",
+      ),
+    );
+  });
+
+  it("builds a block item from its imports", () => {
+    const built = buildBlock(
+      {
+        "sales.tsx":
+          '"use client";\nimport { Card, LineChart } from "glowyx-ui";\nimport { ArrowUpIcon } from "lucide-react";\nimport { rows } from "./data";\n',
+        "data.ts": "export const rows = [];\n",
+      },
+      { "lucide-react": "^1.95.0" },
+    );
+    expect(built.type).toBe("registry:block");
+    expect(built.registryDependencies).toEqual([
+      "https://x.test/r/card.json",
+      "https://x.test/r/line-chart.json",
+    ]);
+    expect(built.dependencies).toEqual(["lucide-react@^1.95.0"]);
+    expect(built.files).toEqual([
+      {
+        path: "registry/glowyx/components/sales/sales.tsx",
+        type: "registry:component",
+        target: "@components/sales/sales.tsx",
+        content:
+          '"use client";\nimport { Card } from "@/registry/glowyx/ui/card";\nimport { LineChart } from "@/registry/glowyx/ui/line-chart";\nimport { ArrowUpIcon } from "lucide-react";\nimport { rows } from "./data";\n',
+      },
+      {
+        path: "registry/glowyx/components/sales/data.ts",
+        type: "registry:component",
+        target: "@components/sales/data.ts",
+        content: "export const rows = [];\n",
+      },
+    ]);
+  });
+
+  it("joins what a block's files import, and the tokens they use", () => {
+    const built = buildBlock(
+      {
+        "sales.tsx":
+          'import { cn } from "cn";\nimport { Card } from "glowyx-ui";\nimport type { ChartSeries } from "glowyx-ui";\nconst up = "text-success";\n',
+        "trend.tsx":
+          'import { LineChart } from "glowyx-ui";\nimport { ArrowUpIcon } from "lucide-react";\nconst line = "var(--chart-1)";\n',
+      },
+      { cn: "^0.5.2", "lucide-react": "^1.95.0" },
+    );
+    expect(built.dependencies).toEqual(["cn@^0.5.2", "lucide-react@^1.95.0"]);
+    expect(built.registryDependencies).toEqual([
+      "https://x.test/r/card.json",
+      "https://x.test/r/chart-utils.json",
+      "https://x.test/r/line-chart.json",
+    ]);
+    expect(built.cssVars).toMatchObject({
+      light: { success: "oklch(0.5 0.1 150)", "chart-1": "oklch(0.5 0.22 265)" },
+      dark: { success: "oklch(0.8 0.1 150)", "chart-1": "oklch(0.7 0.16 265)" },
+    });
+  });
+
+  // From the path alone, shadcn 4.24.1 drops the block's folder on Windows, and wherever the
+  // user's components folder isn't called "components".
+  it("sends each of a block's files to the block's own folder", () => {
+    const built = buildBlock({ "sales.tsx": "", "parts/row.tsx": "" });
+    expect(built.files.map((file) => file.target)).toEqual([
+      "@components/sales/sales.tsx",
+      "@components/sales/parts/row.tsx",
+    ]);
+  });
+
+  it("depends on an item that shares its name with one of the block's files", () => {
+    const built = buildBlock({ "card.tsx": 'import { Card as Surface } from "glowyx-ui";\n' });
+    expect(built.registryDependencies).toEqual(["https://x.test/r/card.json"]);
+  });
+
+  it("refuses a block's relative import of a file outside its item", () => {
+    const build = (specifier: string) =>
+      buildBlock({ "sales.tsx": `import { a } from "${specifier}";\n`, "data.ts": "" });
+    // An example, another block's file of the same name, and one of its own its item doesn't list.
+    for (const specifier of ["../../examples/card-basic", "../returns/data", "./rows"]) {
+      expect(() => build(specifier)).toThrow(
+        new Error(`${BLOCK}/sales.tsx imports "${specifier}", which isn't a file of its item`),
+      );
+    }
+    expect(() => build("./data")).not.toThrow();
+  });
+
+  it("takes a folder in a block's import for the folder's index file", () => {
+    const build = (specifier: string, index: string) =>
+      buildBlock({
+        "sales.tsx": "",
+        "parts/row.tsx": `import { a } from "${specifier}";\n`,
+        [index]: "",
+      });
+    for (const specifier of ["..", "../", "../index"]) {
+      expect(() => build(specifier, "index.ts")).not.toThrow();
+    }
+    for (const specifier of [".", "./", "../parts", "../parts/"]) {
+      expect(() => build(specifier, "parts/index.tsx")).not.toThrow();
+      expect(() => build(specifier, "index.ts")).toThrow(
+        new Error(`${BLOCK}/parts/row.tsx imports "${specifier}", which isn't a file of its item`),
+      );
+    }
+  });
+
+  it("reads no imports from a block's comments, and leaves them as they are", () => {
+    const comments =
+      '/** Built from "glowyx-ui", with rows from "./rows" and padding from "left-pad". */\n' +
+      '// import { Card, LineChart } from "glowyx-ui";\n' +
+      '/*\nimport { Card } from "glowyx-ui";\nimport pad from "left-pad";\n*/\n';
+    const built = buildBlock(
+      { "sales.tsx": `${comments}import { cn } from "cn";\n` },
+      { cn: "^0.5.2" },
+    );
+    expect(built.files[0]?.content).toBe(`${comments}import { cn } from "cn";\n`);
+    expect(built.dependencies).toEqual(["cn@^0.5.2"]);
+    expect(built.registryDependencies).toEqual([]);
+  });
+
+  // Charts, filters and menus are full of these.
+  it("takes no label, value or text in a block for an import", () => {
+    for (const source of [
+      '<LineChart label="Where visitors come from" description="By day" />',
+      '<Label htmlFor="from">From</Label><Input id="from" />',
+      'const action = { value: "import", label: "Import orders" };',
+      'const range = ["from", "to"];',
+      'const columns = [{ title: "Paid from" }, { title: "Paid to" }];',
+      '<p>Orders we import from "Online store"</p>',
+      'const usage = `\nimport pad from "left-pad";\n`;',
+      "const usage = 'await import(\"left-pad\")';",
+      'orders.import("left-pad");',
+    ]) {
+      const built = buildBlock({ "sales.tsx": source, "rows.json": '[{ "from": "2025-12-01" }]' });
+      expect(built.dependencies).toEqual([]);
+      expect(built.registryDependencies).toEqual([]);
+    }
+  });
+
+  it("takes no // or /* in a block's strings for a comment", () => {
+    for (const string of [
+      '"https://x.test"',
+      '"image/*"',
+      "'image/*'",
+      "`image/*`",
+      "`\nimage/*`",
+    ]) {
+      const source = `const from = ${string}; const pad = import("left-pad"); /* The end. */\n`;
+      expect(() => buildBlock({ "sales.tsx": source })).toThrow(/left-pad/);
+    }
   });
 
   it("builds the theme item from the tokens", () => {
     const built = buildItem(
       { name: "theme", type: "registry:theme", title: "Theme", description: "Tokens.", files: [] },
-      { baseUrl: "https://x.test", tokens, pkgDeps: {}, read: () => "" },
+      { baseUrl: "https://x.test", tokens, pkgDeps: {}, barrel: new Map(), read: () => "" },
     );
     expect(built.files).toEqual([]);
     expect(built.cssVars).toEqual({ light: tokens.light, dark: tokens.dark });
