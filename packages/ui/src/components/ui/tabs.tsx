@@ -88,7 +88,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
       ref={ref}
       data-slot="tabs-content"
       className={mergeClassName(
-        "min-w-0 flex-1 rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "min-w-0 flex-1 wrap-break-word rounded-md outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
         className,
       )}
       {...props}

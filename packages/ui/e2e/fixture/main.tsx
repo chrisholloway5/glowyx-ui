@@ -481,6 +481,15 @@ function App() {
           ))}
         </Tabs>
       </div>
+      {/* One unbroken word as a panel's text, in a 280px column. */}
+      <div data-testid="tabs-long" style={{ width: 280 }}>
+        <Tabs defaultValue="url">
+          <TabsList aria-label="Links">
+            <TabsTrigger value="url">Link</TabsTrigger>
+          </TabsList>
+          <TabsContent value="url">{longUrl}</TabsContent>
+        </Tabs>
+      </div>
       <ScrollArea data-testid="scroll-area" style={{ height: 120, width: 240 }}>
         {seats.map((seat) => (
           <p key={seat} style={{ margin: 0 }}>

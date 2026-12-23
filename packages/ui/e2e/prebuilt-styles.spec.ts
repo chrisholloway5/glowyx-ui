@@ -1014,6 +1014,18 @@ for (const [condition, host] of [
       await expect(content).toBeHidden();
     });
 
+    test("a long unbroken word in a tab panel stays inside it at 320px", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const panel = page.getByTestId("tabs-long").locator("[data-slot=tabs-content]");
+      await expect(panel).toBeVisible();
+      expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
     test("a long unbroken word in a collapsible's content stays inside it at 320px", async ({
       page,
     }) => {
