@@ -50,12 +50,14 @@ export default function GettingStarted() {
 
         <SubHeading>Without Tailwind</SubHeading>
         <P>
-          Import the prebuilt stylesheet once, above your own stylesheet, for example in your root
-          layout. In that order, a class you pass with <InlineCode>className</InlineCode> wins over
-          ours. It holds the theme and every class the components use, and it leaves your own base
-          styles alone.
+          Import the prebuilt stylesheet once, for example in your root layout. It holds the theme
+          and every class the components use, and it leaves your own base styles alone.
         </P>
         <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
+        <P>
+          Put it above your own stylesheet. Then a class you pass with{" "}
+          <InlineCode>className</InlineCode> wins over ours.
+        </P>
 
         <SubHeading>In a new app</SubHeading>
         <P>
