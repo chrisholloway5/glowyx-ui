@@ -23,6 +23,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Combobox,
   ComboboxContent,
   ComboboxInput,
@@ -363,6 +366,23 @@ function App() {
             <AccordionContent>{longUrl}</AccordionContent>
           </AccordionItem>
         </Accordion>
+      </div>
+      <div data-testid="collapsible" style={{ width: 300 }}>
+        <Collapsible>
+          <CollapsibleTrigger>Show items</CollapsibleTrigger>
+          <CollapsibleContent>
+            <p style={{ margin: 0 }}>Notebook</p>
+            <p style={{ margin: 0 }}>Pen set</p>
+            <p style={{ margin: 0 }}>Desk lamp</p>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
+      {/* One unbroken word as the content's text, in a 280px column. */}
+      <div data-testid="collapsible-long" style={{ width: 280 }}>
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger>Link</CollapsibleTrigger>
+          <CollapsibleContent>{longUrl}</CollapsibleContent>
+        </Collapsible>
       </div>
       <div data-testid="tabs-narrow" style={{ width: 240 }}>
         <Tabs defaultValue="1">

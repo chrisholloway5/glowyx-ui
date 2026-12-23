@@ -926,6 +926,43 @@ for (const [condition, host] of [
       ).toBe(true);
     });
 
+    test("an open collapsible shows all of its content, and none once closed", async ({ page }) => {
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const collapsible = page.getByTestId("collapsible");
+      const content = collapsible.locator("[data-slot=collapsible-content]");
+      await collapsible.getByRole("button", { name: "Show items" }).click();
+      await expect(async () => {
+        expect(
+          await content.evaluate((el) => el.style.getPropertyValue("--collapsible-panel-height")),
+        ).toBe("auto");
+      }).toPass();
+      const { client, scroll } = await content.evaluate((el) => ({
+        client: el.clientHeight,
+        scroll: el.scrollHeight,
+      }));
+      expect(client).toBe(scroll);
+      expect(client).toBeGreaterThan(0);
+      await collapsible.getByRole("button", { name: "Show items" }).click();
+      await expect(content).toBeHidden();
+    });
+
+    test("a long unbroken word in a collapsible's content stays inside it at 320px", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, host);
+      await page.keyboard.press("Escape");
+      const content = page
+        .getByTestId("collapsible-long")
+        .locator("[data-slot=collapsible-content]");
+      await expect(content).toBeVisible();
+      expect(await content.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+    });
+
     test("a drawer follows Base UI's swipe variables", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, host);
