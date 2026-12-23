@@ -219,6 +219,25 @@ test.describe("in forced colours", () => {
       await page.close();
     });
 
+    test(`an edge lights up under the pointer, but not on a disabled button (${colorScheme})`, async ({
+      browser,
+    }) => {
+      const page = await browser.newPage({ colorScheme, forcedColors: "active" });
+      await open(page);
+      for (const id of [...filled, "outline", "filled-link"]) {
+        const rest = (await look(page, id)).edge;
+        await page.getByTestId(id).hover();
+        await expect.poll(async () => (await look(page, id)).edge, id).not.toBe(rest);
+      }
+      for (const id of ["disabled", "disabled-outline", "fieldset-default", "fieldset-outline"]) {
+        const rest = (await look(page, id)).edge;
+        await page.getByTestId(id).hover({ force: true });
+        await page.waitForTimeout(200);
+        expect((await look(page, id)).edge, id).toBe(rest);
+      }
+      await page.close();
+    });
+
     test(`a disabled button is grey, at full strength (${colorScheme})`, async ({ browser }) => {
       const page = await browser.newPage({ colorScheme, forcedColors: "active" });
       await open(page);

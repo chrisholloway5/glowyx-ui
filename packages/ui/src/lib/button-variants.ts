@@ -4,10 +4,11 @@ const middleSize = "h-10 gap-2 px-5 text-sm [&_svg:not([class*='size-'])]:size-4
 
 /**
  * Forced colours paint every fill away, and a filled button would look like plain text. A line
- * drawn inside it takes no room, where a border would.
+ * drawn inside it takes no room, where a border would. Browsers light up a real border under the
+ * pointer, so this one does the same.
  */
 const forcedEdge =
-  "forced-colors:[:where(&)]:relative forced-colors:before:absolute forced-colors:before:inset-0 forced-colors:before:rounded-[inherit] forced-colors:before:border";
+  "[:where(&:not(:disabled,[data-disabled]))]:hover:forced-colors:before:border-[Highlight] forced-colors:[:where(&)]:relative forced-colors:before:absolute forced-colors:before:inset-0 forced-colors:before:rounded-[inherit] forced-colors:before:border";
 
 /**
  * A press lays the page's text colour thinly over whatever fill is there, the caller's or a gradient
@@ -65,7 +66,7 @@ export const buttonVariants = cva(
           forcedEdge,
         ],
         outline: [
-          "border border-input bg-background text-foreground [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted focus-visible:ring-ring",
+          "border border-input bg-background text-foreground [:where(&:not(:disabled,[data-disabled]))]:hover:forced-colors:border-[Highlight] [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted focus-visible:ring-ring",
           press.soft,
         ],
         ghost: [
