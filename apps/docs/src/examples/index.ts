@@ -41,6 +41,10 @@ import SwitchBasic from "./switch-basic";
 import SwitchDescription from "./switch-description";
 import TextareaAutoGrow from "./textarea-auto-grow";
 import TextareaBasic from "./textarea-basic";
+import ToastAction from "./toast-action";
+import ToastBasic from "./toast-basic";
+import ToastPromise from "./toast-promise";
+import ToastStatus from "./toast-status";
 import ToggleBasic from "./toggle-basic";
 import ToggleGroupBasic from "./toggle-group-basic";
 import ToggleGroupMultiple from "./toggle-group-multiple";
@@ -92,6 +96,10 @@ export const examples: Record<string, ComponentType> = {
   "switch-description": SwitchDescription,
   "textarea-auto-grow": TextareaAutoGrow,
   "textarea-basic": TextareaBasic,
+  "toast-action": ToastAction,
+  "toast-basic": ToastBasic,
+  "toast-promise": ToastPromise,
+  "toast-status": ToastStatus,
   "toggle-basic": ToggleBasic,
   "toggle-group-basic": ToggleGroupBasic,
   "toggle-group-multiple": ToggleGroupMultiple,

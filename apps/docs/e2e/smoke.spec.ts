@@ -171,6 +171,14 @@ test("the Preview Card example shows its card on keyboard focus and keeps focus 
   await expect(link).toBeFocused();
 });
 
+test("the Toast example shows a toast in the Notifications region", async ({ page }) => {
+  await page.goto("/docs/components/toast/");
+  await page.getByRole("button", { name: "Save changes" }).first().click();
+  const region = page.getByRole("region", { name: "Notifications" });
+  await expect(region.getByText("Changes saved")).toBeVisible();
+  await expect(region.getByText("Your profile is up to date.")).toBeVisible();
+});
+
 test("the Menu example opens with the keyboard and returns focus on Escape", async ({ page }) => {
   await page.goto("/docs/components/menu/");
   const trigger = page.getByRole("button", { name: "Options" }).first();

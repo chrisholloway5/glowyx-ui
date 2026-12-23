@@ -44,6 +44,8 @@ import type {
   SwitchProps,
   TextareaOwnProps,
   TextareaProps,
+  ToasterProps,
+  ToastOptions,
   ToggleGroupProps,
   ToggleOwnProps,
   ToggleProps,
@@ -595,6 +597,62 @@ const alertProps: PropDocs<AlertOwnProps> = {
     type: "ReactNode",
     description: "Replaces the status icon. Pass null to show no icon.",
   },
+};
+
+const toasterProps: PropDocs<ToasterProps> = {
+  position: {
+    type: '"top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right"',
+    default: '"bottom-right"',
+    description:
+      "Where the toasts stack, and the edge they slide in from and are swiped away toward.",
+  },
+  limit: {
+    type: "number",
+    default: "3",
+    description: "The most toasts on screen at once. Older ones wait out of sight.",
+  },
+  timeout: {
+    type: "number",
+    default: "5000",
+    description: "Milliseconds before a toast goes away. 0 keeps toasts until they are closed.",
+  },
+  label: {
+    type: "string",
+    default: '"Notifications"',
+    description: "The landmark's accessible name.",
+  },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The accessible name of each toast's close button.",
+  },
+  className: {
+    type: "string",
+    description: "Added to the viewport that holds the toasts, after the defaults.",
+  },
+};
+
+const toastOptionsProps: PropDocs<ToastOptions> = {
+  description: { type: "ReactNode", description: "A line of detail under the title." },
+  action: {
+    type: "{ label: ReactNode; onClick: () => void }",
+    description: "A button that runs onClick, then closes the toast.",
+  },
+  timeout: {
+    type: "number",
+    description:
+      "Milliseconds before this toast goes away. 0 keeps it until it is closed. Defaults to the Toaster's.",
+  },
+  priority: {
+    type: '"low" | "high"',
+    default: '"low"',
+    description: 'A "high" toast is read at once. toast.error makes its toasts high.',
+  },
+  id: {
+    type: "string",
+    description: "Showing a toast with the id of one that is on screen updates it in place.",
+  },
+  onClose: { type: "() => void", description: "Called when the toast closes." },
 };
 
 const alertDialogProps: PropDocs<Pick<AlertDialogProps, "open" | "defaultOpen" | "onOpenChange">> =
@@ -1426,6 +1484,29 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       'Alert has role alert, so screen readers announce it when it appears. For a message that is part of the page from the start, or isn\'t urgent, pass role="status". The icon is decorative, so say what happened in AlertTitle.',
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    description: "Short messages at the edge of the screen that go away on their own.",
+    category: "overlays",
+    registryName: "toast",
+    imports: ["Button", "Toaster", "toast"],
+    usage:
+      '// Render <Toaster /> once, in your root layout, after {children}.\n// toast() also has info, warning, error, promise and dismiss.\nexport function SaveButton() {\n  return (\n    <Button onClick={() => toast.success("Changes saved")}>\n      Save changes\n    </Button>\n  );\n}',
+    examples: ["toast-basic", "toast-status", "toast-action", "toast-promise"],
+    props: [
+      { component: "Toaster", rows: toasterProps },
+      { component: "toast()", rows: toastOptionsProps },
+    ],
+    keyboard: [
+      { keys: "F6", action: "Moves focus to the newest toast, and back." },
+      { keys: "Tab", action: "Moves between a toast's buttons." },
+    ],
+    accessibility:
+      'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it. It goes away, so don\'t make it the only way to do something.',
+    motion:
+      "Toasts fade and slide in from their edge over 150 ms, and can be swiped away toward it. With reduced motion they appear and go at once.",
   },
   {
     slug: "dialog",

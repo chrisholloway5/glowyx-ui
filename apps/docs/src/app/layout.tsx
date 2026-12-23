@@ -1,3 +1,4 @@
+import { Toaster } from "glowyx-ui";
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SiteHeader />
         {children}
+        <Toaster />
       </body>
     </html>
   );
