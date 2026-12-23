@@ -338,3 +338,24 @@ test("what is on prints without background graphics too", async ({ page }) => {
     expect(new Set(kept), kind).toEqual(new Set(["exact"]));
   }
 });
+
+test("a read-only control offers nothing to press", async ({ page }) => {
+  await open(page, { host: "main { cursor: pointer; }" });
+  const cursor = (state: string) =>
+    control(page, state).evaluate((el) => getComputedStyle(el).cursor);
+  for (const kind of kinds) {
+    expect(await cursor(`${kind}-plain`), kind).toBe("pointer");
+    expect(await cursor(`${kind}-readonly`), kind).toBe("default");
+    expect(await cursor(`${kind}-disabled`), kind).toBe("not-allowed");
+    const target = control(page, `${kind}-readonly`);
+    const look = () =>
+      target.evaluate((el) => {
+        const { backgroundColor, borderColor, boxShadow, opacity } = getComputedStyle(el);
+        return { backgroundColor, borderColor, boxShadow, opacity };
+      });
+    const before = await look();
+    expect(before.opacity, kind).toBe("1");
+    await target.hover();
+    expect(await look(), kind).toEqual(before);
+  }
+});

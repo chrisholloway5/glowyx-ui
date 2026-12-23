@@ -37,7 +37,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           "data-invalid:ring-[3px] data-invalid:ring-destructive/25",
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
           // The fill says what is on, so it prints without the browser's "background graphics" too.
           "[print-color-adjust:exact]",
           // Forced colours keep only the system's: the track gets a border, which takes its room from
