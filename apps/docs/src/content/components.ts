@@ -319,6 +319,12 @@ const checkboxProps = {
     type: "(checked: boolean, details) => void",
     description: "Called when the user checks or unchecks the box.",
   },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Stops the box from being checked or unchecked. A native disabled fieldset around it does not: pass disabled here, to its group or to its Field.",
+  },
   indeterminate: {
     type: "boolean",
     default: "false",
@@ -381,7 +387,8 @@ const radioGroupProps = {
   disabled: {
     type: "boolean",
     default: "false",
-    description: "Stops every option from being checked.",
+    description:
+      "Stops every option from being checked. A native disabled fieldset around the group does not: pass disabled here or to its Field.",
   },
   inputRef: {
     type: "React.Ref<HTMLInputElement>",
@@ -425,7 +432,8 @@ const switchProps = {
   disabled: {
     type: "boolean",
     default: "false",
-    description: "Stops the switch from being turned on or off.",
+    description:
+      "Stops the switch from being turned on or off. A native disabled fieldset around it does not: pass disabled here or to its Field.",
   },
 } satisfies Partial<PropDocs<SwitchProps>>;
 
