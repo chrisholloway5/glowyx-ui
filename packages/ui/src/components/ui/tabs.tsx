@@ -73,6 +73,10 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
           "data-active:bg-background data-active:text-foreground data-active:shadow-foreground/6 data-active:shadow-xs",
           "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:opacity-0 data-active:after:opacity-100",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[orientation=vertical]:justify-start",
+          // Forced colours drop the fills and the ring, so the selected tab is drawn as a selection.
+          "data-active:forced-color-adjust-none forced-colors:data-active:bg-[Highlight] forced-colors:data-active:text-[HighlightText] forced-colors:data-active:[box-shadow:none] forced-colors:data-active:focus-visible:outline-[CanvasText] forced-colors:after:bg-current",
+          "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+          "forced-colors:data-active:data-disabled:bg-[GrayText] forced-colors:data-active:data-disabled:text-[Canvas]",
           "motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         ],
         className,

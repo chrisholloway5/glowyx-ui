@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
 const open = fixture("navigation");
@@ -54,3 +54,93 @@ test("the arrow keys follow the page's direction inside DirectionProvider", asyn
   await page.keyboard.press("ArrowLeft");
   await expect(alone.getByRole("tab", { name: "Third" })).toBeFocused();
 });
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`in forced colours, ${colorScheme}`, () => {
+    test.use({ forcedColors: "active", colorScheme, viewport: { width: 640, height: 900 } });
+
+    /** How the browser draws an element. */
+    const drawn = (locator: Locator) =>
+      locator.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          fill: style.backgroundColor,
+          text: style.color,
+          bar: getComputedStyle(element, "::after").backgroundColor,
+          outline: `${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor}`,
+          shadow: style.boxShadow,
+          opacity: style.opacity,
+        };
+      });
+
+    /** The states as they should be drawn, in this palette's colours. */
+    async function states(page: Page) {
+      const system = (name: string) =>
+        page.evaluate((color) => {
+          const probe = document.createElement("i");
+          probe.style.cssText = `forced-color-adjust: none; color: ${color}`;
+          document.body.append(probe);
+          const value = getComputedStyle(probe).color;
+          probe.remove();
+          return value;
+        }, name);
+      const text = await system("HighlightText");
+      const grey = await system("GrayText");
+      return {
+        chosen: { fill: await system("Highlight"), text, opacity: "1" },
+        outOfUse: { text: grey, opacity: "1" },
+        chosenOutOfUse: { fill: grey, text: await system("Canvas"), opacity: "1" },
+        focused: { outline: `solid 2px ${await system("CanvasText")}`, shadow: "none" },
+      };
+    }
+
+    test("the selected tab stands out, under the mouse and with the focus too", async ({
+      page,
+    }) => {
+      await open(page);
+      const { chosen, outOfUse, chosenOutOfUse, focused } = await states(page);
+      const tabs = page.getByRole("tablist", { name: "Settings" });
+      const account = tabs.getByRole("tab", { name: "Account" });
+      expect(await drawn(account)).toMatchObject({ ...chosen, bar: chosen.text });
+      expect(await drawn(tabs.getByRole("tab", { name: "Password" }))).not.toMatchObject(chosen);
+      expect(await drawn(tabs.getByRole("tab", { name: "Billing" }))).toMatchObject(outOfUse);
+      const closed = page.getByRole("tab", { name: "Closed" });
+      expect(await drawn(closed)).toMatchObject({ ...chosenOutOfUse, bar: chosenOutOfUse.text });
+      await account.hover();
+      await page.waitForTimeout(200);
+      expect(await drawn(account)).toMatchObject(chosen);
+      await tabs.getByRole("tab", { name: "Password" }).focus();
+      await page.keyboard.press("ArrowLeft");
+      await expect(account).toBeFocused();
+      await page.waitForTimeout(200);
+      expect(await drawn(account)).toMatchObject({ ...chosen, ...focused });
+    });
+
+    test("the current page stands out, and one that is out of use is grey", async ({ page }) => {
+      await open(page);
+      const { chosen, outOfUse, chosenOutOfUse, focused } = await states(page);
+      const pages = page.getByRole("navigation", { name: "Pagination" });
+      const current = pages.getByRole("link", { name: "1" });
+      expect(await drawn(current)).toMatchObject(chosen);
+      expect(await drawn(pages.getByRole("link", { name: "2" }))).not.toMatchObject(chosen);
+      expect(await drawn(pages.getByRole("link", { name: "3" }))).toMatchObject(outOfUse);
+      expect(await drawn(pages.getByRole("link", { name: "Previous" }))).toMatchObject(outOfUse);
+      await current.hover();
+      await page.waitForTimeout(200);
+      expect(await drawn(current)).toMatchObject(chosen);
+      await pages.getByRole("link", { name: "Previous" }).focus();
+      await page.keyboard.press("Tab");
+      await expect(current).toBeFocused();
+      await page.waitForTimeout(200);
+      expect(await drawn(current)).toMatchObject({ ...chosen, ...focused });
+
+      const buttons = page.getByRole("navigation", { name: "Buttons" });
+      expect(await drawn(buttons.getByRole("button", { name: "1" }))).toMatchObject(chosen);
+      expect(await drawn(buttons.getByRole("button", { name: "2" }))).toMatchObject(chosenOutOfUse);
+      expect(await drawn(buttons.getByRole("link", { name: "3" }))).toMatchObject(chosenOutOfUse);
+      expect(await drawn(buttons.getByRole("button", { name: "Previous" }))).toMatchObject(
+        outOfUse,
+      );
+    });
+  });
+}

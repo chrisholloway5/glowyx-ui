@@ -63,6 +63,21 @@ function linkParts({
   return { props: plain, own: outOfUse };
 }
 
+/** Out of use: `disabled` on a rendered button, and in forced colours grey for a link too. */
+const outOfUseClasses = [
+  "disabled:cursor-not-allowed disabled:opacity-50",
+  "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+  "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:not-aria-busy:opacity-100",
+];
+
+/** The current page in forced colours, which leave it nothing but a border otherwise. */
+const currentClasses = [
+  "forced-color-adjust-none forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:hover:bg-[Highlight]",
+  "forced-colors:focus-visible:[box-shadow:none] forced-colors:focus-visible:outline-[CanvasText]",
+  "forced-colors:disabled:border-[GrayText] forced-colors:disabled:bg-[GrayText] forced-colors:disabled:text-[Canvas]",
+  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText] forced-colors:data-disabled:text-[Canvas]",
+];
+
 export interface PaginationLinkOwnProps {
   /** Marks the current page: aria-current="page", in the outline style. */
   current?: boolean | undefined;
@@ -89,7 +104,9 @@ export const PaginationLink = forwardRef<HTMLElement, PaginationLinkProps>(funct
     "pagination-link",
     cn(
       buttonVariants({ variant: current ? "outline" : "ghost" }),
-      "h-9 min-w-9 px-2.5 tabular-nums sm:h-10 sm:min-w-10 sm:px-3 disabled:cursor-not-allowed disabled:opacity-50",
+      "h-9 min-w-9 px-2.5 tabular-nums sm:h-10 sm:min-w-10 sm:px-3",
+      outOfUseClasses,
+      current && currentClasses,
     ),
     link.props,
     ref,
@@ -111,7 +128,8 @@ export type PaginationPreviousProps = PaginationStepOwnProps & Omit<PartProps<"a
 const stepClasses = cn(
   buttonVariants({ variant: "ghost" }),
   // relative holds the name while it is hidden, or it would escape a scrolling container.
-  "relative h-9 min-w-9 gap-1 px-2.5 sm:h-10 disabled:cursor-not-allowed disabled:opacity-50",
+  "relative h-9 min-w-9 gap-1 px-2.5 sm:h-10",
+  outOfUseClasses,
 );
 
 /**

@@ -87,6 +87,11 @@ function App() {
               2
             </PaginationLink>
           </Item>
+          <Item>
+            <PaginationLink current disabled href="#3">
+              3
+            </PaginationLink>
+          </Item>
         </PaginationList>
       </Pagination>
       <Tabs defaultValue="account">
