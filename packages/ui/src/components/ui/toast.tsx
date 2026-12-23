@@ -57,8 +57,9 @@ const toastClasses = {
     "[transform:translate(var(--toast-swipe-movement-x,0px),var(--toast-swipe-movement-y,0px))]",
   ].join(" "),
   content: "flex min-w-0 flex-1 flex-col gap-1",
-  title: "font-medium text-sm",
-  description: "text-muted-foreground text-sm",
+  // A long URL or id breaks to fit the column, which min-w-0 lets shrink below the word's width.
+  title: "wrap-break-word font-medium text-sm",
+  description: "wrap-break-word text-muted-foreground text-sm",
   action: cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-2 self-start"),
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),

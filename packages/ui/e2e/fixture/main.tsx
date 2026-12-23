@@ -76,6 +76,8 @@ import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
 const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
+// The kind of text an error message holds: its long id has nowhere a line may break.
+const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
 
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -336,6 +338,17 @@ function App() {
           <AlertDescription>We emailed you a receipt.</AlertDescription>
         </Alert>
       </div>
+      {/* As wide as the page, so on a phone the URL has to wrap inside it. */}
+      <Alert data-testid="alert-long-url" variant="error">
+        <AlertTitle>Upload failed</AlertTitle>
+        <AlertDescription>{longUrl}</AlertDescription>
+      </Alert>
+      <Button
+        data-testid="toast-long-url"
+        onClick={() => toast("Upload failed", { description: longUrl, timeout: 0 })}
+      >
+        Show a long toast
+      </Button>
       <Menu>
         <MenuTrigger data-testid="menu-trigger">Menu</MenuTrigger>
         <MenuContent>

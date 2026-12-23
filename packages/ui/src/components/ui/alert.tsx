@@ -62,7 +62,7 @@ export const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>(function A
 ) {
   const own: Record<string, unknown> = {
     "data-slot": "alert-title",
-    className: cn("font-medium leading-6", className),
+    className: cn("wrap-break-word font-medium leading-6", className),
   };
   return useRender({
     defaultTagName: "div",
@@ -78,7 +78,7 @@ export const AlertDescription = forwardRef<HTMLDivElement, AlertDescriptionProps
   function AlertDescription({ render, className, ...props }, ref) {
     const own: Record<string, unknown> = {
       "data-slot": "alert-description",
-      className: cn("text-muted-foreground", className),
+      className: cn("wrap-break-word text-muted-foreground", className),
     };
     return useRender({
       defaultTagName: "div",

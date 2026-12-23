@@ -476,6 +476,36 @@ for (const [condition, host] of [
       await expect(page.getByTestId("dialog")).toBeVisible();
     });
 
+    test("a long unbroken URL wraps inside a toast and an alert on a 320px phone screen", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      // Reduced motion, so the toast is measured where it settles rather than mid-slide.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      await page.getByTestId("toast-long-url").click();
+      const toast = page.locator("[data-slot=toast]");
+      await expect(toast).toBeVisible();
+      const alert = page.getByTestId("alert-long-url");
+      const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const [name, surface, description] of [
+        ["toast", toast, toast.locator("[data-slot=toast-description]")],
+        ["alert", alert, alert.locator("[data-slot=alert-description]")],
+      ] as const) {
+        const text = await description.evaluate((el) => ({
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+        }));
+        // Soft, so one run reports both surfaces.
+        expect.soft(text.scrollWidth, `${name} description`).toBeLessThanOrEqual(text.clientWidth);
+        const right = await surface.evaluate((el) => el.getBoundingClientRect().right);
+        expect.soft(right, `${name} right edge`).toBeLessThanOrEqual(viewportWidth);
+      }
+    });
+
     /** Opens a fixture popup from a trigger at the top of a `height`-tall phone screen. */
     async function openLongPopup(page: Page, height: number, trigger: string, popup: string) {
       await page.setViewportSize({ width: 320, height });
