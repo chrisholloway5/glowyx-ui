@@ -494,6 +494,24 @@ export const title = cn("text-lg");
     expect(() => build("./data")).not.toThrow();
   });
 
+  it("takes a folder in a block's import for the folder's index file", () => {
+    const build = (specifier: string, index: string) =>
+      buildBlock({
+        "sales.tsx": "",
+        "parts/row.tsx": `import { a } from "${specifier}";\n`,
+        [index]: "",
+      });
+    for (const specifier of ["..", "../", "../index"]) {
+      expect(() => build(specifier, "index.ts")).not.toThrow();
+    }
+    for (const specifier of [".", "./", "../parts", "../parts/"]) {
+      expect(() => build(specifier, "parts/index.tsx")).not.toThrow();
+      expect(() => build(specifier, "index.ts")).toThrow(
+        new Error(`${BLOCK}/parts/row.tsx imports "${specifier}", which isn't a file of its item`),
+      );
+    }
+  });
+
   it("reads no imports from a block's comments, and leaves them as they are", () => {
     const comments =
       '/** Built from "glowyx-ui", with rows from "./rows" and padding from "left-pad". */\n' +

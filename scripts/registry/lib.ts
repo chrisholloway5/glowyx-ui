@@ -383,7 +383,10 @@ function serveBlockFile(
   const { content, registryNames } = splitBarrelImports(source, repoPath, ctx.barrel);
   const own = new Set(item.files.map((file) => withoutExtension(file.path)));
   for (const specifier of modulesIn(content)) {
-    if (specifier.startsWith(".") && !own.has(resolveRelative(specifier, repoPath)))
+    if (!specifier.startsWith(".")) continue;
+    const path = resolveRelative(specifier, repoPath);
+    // A folder stands for its index file.
+    if (!own.has(path) && !own.has(posix.join(path, "index")))
       throw new Error(`${repoPath} imports "${specifier}", which isn't a file of its item`);
   }
   const { dependencies } = collectDependencies(content, repoPath, ctx.pkgDeps);
