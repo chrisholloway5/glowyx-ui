@@ -2,7 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "glowyx-ui";
 
 export default function TabsVertical() {
   return (
-    <Tabs defaultValue="general" orientation="vertical">
+    <Tabs defaultValue="general" orientation="vertical" className="w-full max-w-sm">
       <TabsList aria-label="Account settings">
         <TabsTrigger value="general">General</TabsTrigger>
         <TabsTrigger value="notifications">Notifications</TabsTrigger>
