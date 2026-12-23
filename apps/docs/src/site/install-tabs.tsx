@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { importStatement } from "../content/snippets";
 import type { BlockDoc, ComponentDoc } from "../content/types";
-import { readBlockFiles } from "./block-files";
+import { BlockFiles, readBlockFiles } from "./block-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
 import { InlineCode, P, TextLink } from "./prose";
@@ -145,9 +145,7 @@ export function BlockInstallTabs({ block }: { block: BlockDoc }) {
               </P>
               <CodeBlock lang="bash" code={`npm install glowyx-ui ${packages}`} />
               <P>Then copy these files into one folder of your project.</P>
-              {readBlockFiles(block).map(({ name, code }) => (
-                <CodeBlock key={name} title={name} lang="tsx" code={code} />
-              ))}
+              <BlockFiles files={readBlockFiles(block)} />
             </div>
           ),
         },
@@ -185,14 +183,12 @@ export function BlockInstallTabs({ block }: { block: BlockDoc }) {
                 Then copy each file into your project. The imports assume shadcn&apos;s default{" "}
                 <InlineCode>@/</InlineCode> aliases.
               </P>
-              {files.map(({ path, content }) => (
-                <CodeBlock
-                  key={path}
-                  title={targetPath(path)}
-                  lang="tsx"
-                  code={withDefaultAliases(content)}
-                />
-              ))}
+              <BlockFiles
+                files={files.map(({ path, content }) => ({
+                  name: targetPath(path),
+                  code: withDefaultAliases(content),
+                }))}
+              />
             </div>
           ),
         },
