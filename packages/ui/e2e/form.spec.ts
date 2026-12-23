@@ -62,6 +62,33 @@ for (const mode of ["default", "onBlur", "onChange"]) {
   });
 }
 
+test("Enter in the first wrong field says its error, as the focus is there already", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.getByTestId("form-default");
+  const spoken = form.locator("[aria-live=polite]");
+  const name = form.getByRole("textbox", { name: "Name" });
+  const email = form.getByRole("textbox", { name: "Email" });
+  await name.press("Enter");
+  await expect(name).toBeFocused();
+  await expect(spoken).toHaveText(nameError);
+  // From another field the focus moves, which reads the error by itself.
+  await email.press("Enter");
+  await expect(name).toBeFocused();
+  await expect(spoken).toHaveText("");
+  await page.waitForTimeout(300);
+  await expect(spoken).toHaveText("");
+
+  // The same for an error that comes back from a server.
+  const action = page.getByTestId("action");
+  const taken = action.getByRole("textbox", { name: "Email" });
+  await taken.fill("ada@example.com");
+  await taken.press("Enter");
+  await expect(action.locator("[aria-live=polite]")).toHaveText("Taken already.");
+  await expect(taken).toBeFocused();
+});
+
 test("Form shows the error of every kind of control and focuses the first", async ({ page }) => {
   await open(page);
   const form = page.getByTestId("every");
@@ -115,6 +142,7 @@ for (const dir of ["ltr", "rtl"] as const) {
         return {
           fromLabel: Math.round(text - start(label.getBoundingClientRect())),
           fromItem: Math.round(text - start(item.getBoundingClientRect())),
+          error: Math.round(textStart("field-error") - text),
         };
       }, dir === "rtl");
     expect(await starts("checkbox")).toEqual({ fromLabel: 0, fromItem: 24, error: 0 });
@@ -142,7 +170,6 @@ test.describe("on a phone", () => {
       return [...group.querySelectorAll("[data-slot]")]
         .filter((part) => {
           const range = document.createRange();
-          error: Math.round(textStart("field-error") - text),
           range.selectNodeContents(part);
           return range.getBoundingClientRect().right > edge;
         })
@@ -162,32 +189,6 @@ test.describe("on a phone", () => {
       });
       expect(lines, word).toBe(1);
     }
-  });
-});
-
-test("after a React action, the server's error has the focus and nothing typed is lost", async ({
-  page,
-}) => {
-  await open(page);
-  const form = page.getByTestId("action");
-  const name = form.getByRole("textbox", { name: "Name" });
-  const email = form.getByRole("textbox", { name: "Email" });
-  await name.fill("Ada");
-  await email.fill("ada@example.com");
-  await send(form);
-  await expect(errors(form)).toHaveText(["Taken already."]);
-  await expect(email).toBeFocused();
-  await expect(email).toHaveAccessibleDescription("Taken already.");
-  await expect(email).toHaveValue("ada@example.com");
-  await expect(name).toHaveValue("Ada");
-
-  await email.fill("bob@example.com");
-  await expect(errors(form)).toHaveCount(0);
-  await send(form);
-  await expect(form).toHaveAttribute("data-saved", "bob@example.com");
-  await expect(name).toHaveValue("Ada");
-  await expect(email).toHaveValue("bob@example.com");
-});
     // A sentence still wraps between its words, and leaves the control its place.
     const past = await page.getByTestId("sentence").evaluate((field) => {
       const control = field.querySelector("[data-slot=switch]") as Element;
@@ -224,3 +225,29 @@ test.describe("in forced colours", () => {
     const item = page.getByTestId("checkbox");
     await expect(item.locator("[data-slot=field-error]")).toHaveCSS("font-weight", "600");
     await expect(item.locator("[data-slot=field-description]")).toHaveCSS("font-weight", "400");
+  });
+});
+
+test("after a React action, the server's error has the focus and nothing typed is lost", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.getByTestId("action");
+  const name = form.getByRole("textbox", { name: "Name" });
+  const email = form.getByRole("textbox", { name: "Email" });
+  await name.fill("Ada");
+  await email.fill("ada@example.com");
+  await send(form);
+  await expect(errors(form)).toHaveText(["Taken already."]);
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAccessibleDescription("Taken already.");
+  await expect(email).toHaveValue("ada@example.com");
+  await expect(name).toHaveValue("Ada");
+
+  await email.fill("bob@example.com");
+  await expect(errors(form)).toHaveCount(0);
+  await send(form);
+  await expect(form).toHaveAttribute("data-saved", "bob@example.com");
+  await expect(name).toHaveValue("Ada");
+  await expect(email).toHaveValue("bob@example.com");
+});

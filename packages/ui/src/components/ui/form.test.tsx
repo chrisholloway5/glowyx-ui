@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -57,6 +57,34 @@ function SignUp() {
         <FieldError />
       </Field>
       <Button type="submit">Sign up</Button>
+    </Form>
+  );
+}
+
+/** A form that a reset leaves without errors, as Form's page describes. */
+function Resettable({ onFormSubmit }: { onFormSubmit: (values: object) => void }) {
+  const [round, setRound] = useState(0);
+  const [errors, setErrors] = useState({});
+  return (
+    <Form
+      key={round}
+      errors={errors}
+      onReset={() => {
+        setRound(round + 1);
+        setErrors({});
+      }}
+      onFormSubmit={(values) => {
+        onFormSubmit(values);
+        setErrors({ email: "This email has an account already." });
+      }}
+    >
+      <Field name="email">
+        <FieldLabel>Email</FieldLabel>
+        <Input defaultValue="ada" />
+        <FieldError />
+      </Field>
+      <Button type="submit">Sign up</Button>
+      <Button type="reset">Reset</Button>
     </Form>
   );
 }
@@ -127,15 +155,84 @@ describe("Form", () => {
     );
   });
 
+  it("says the error of the field that Enter was pressed in, once for each submit", async () => {
+    const { container } = render(<SignUp />);
+    const spoken = container.querySelector("[aria-live=polite]");
+    await userEvent.type(field("Email"), "ada@example.com{Enter}");
+    expect(await screen.findByText("This email has an account already.")).toBeVisible();
+    expect(field("Email")).toHaveFocus();
+    await waitFor(() => expect(spoken).toHaveTextContent("This email has an account already."));
+    // The server's error still stands in the way, and is said again.
+    await userEvent.keyboard("{Enter}");
+    expect(spoken).toBeEmptyDOMElement();
+    await waitFor(() => expect(spoken).toHaveTextContent("This email has an account already."));
+  });
+
+  it("says nothing when the focus moves to the first wrong field", async () => {
+    const { container } = render(
+      <Form>
+        <Fields />
+      </Form>,
+    );
+    await submit();
+    expect(field("Name")).toHaveFocus();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(container.querySelector("[aria-live=polite]")).toBeEmptyDOMElement();
+  });
+
+  // The two patterns that Form's page gives.
+  it("shows an own message from validate and a server's error in one empty FieldError", async () => {
+    render(
+      <Form errors={{ email: "This email has an account already." }}>
+        <Field name="email" validate={(value) => (value ? null : "Enter your email.")}>
+          <FieldLabel>Email</FieldLabel>
+          <Input />
+          <FieldError />
+        </Field>
+        <Button type="submit">Sign up</Button>
+      </Form>,
+    );
+    expect(field("Email")).toHaveAccessibleDescription("This email has an account already.");
+    await userEvent.type(field("Email"), "a");
+    await userEvent.clear(field("Email"));
+    await submit();
+    expect(field("Email")).toHaveAccessibleDescription("Enter your email.");
+  });
+
+  it("starts clean after a reset that gives it a new key and no errors", async () => {
+    const onFormSubmit = vi.fn();
+    render(<Resettable onFormSubmit={onFormSubmit} />);
+    await userEvent.type(field("Email"), "x");
+    await submit();
+    expect(field("Email")).toHaveAttribute("aria-invalid", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(field("Email")).not.toHaveAttribute("aria-invalid");
+    expect(field("Email")).toHaveValue("ada");
+    expect(screen.queryByText("This email has an account already.")).toBeNull();
+    await submit();
+    expect(onFormSubmit).toHaveBeenCalledTimes(2);
+  });
+
   it("sets data-slot, merges className last, forwards ref and spreads the rest", () => {
     const ref = createRef<HTMLFormElement>();
-    render(<Form ref={ref} className="gap-8" aria-label="Sign up" id="sign-up" />);
+    const onSubmitCapture = vi.fn();
+    render(
+      <Form
+        ref={ref}
+        className="gap-8"
+        onSubmitCapture={onSubmitCapture}
+        aria-label="Sign up"
+        id="sign-up"
+      />,
+    );
     const form = screen.getByRole("form", { name: "Sign up" });
     expect(ref.current).toBe(form);
     expect(form).toHaveAttribute("data-slot", "form");
     expect(form).toHaveAttribute("id", "sign-up");
     expect(form).toHaveClass("flex", "flex-col", "gap-8");
-    expect(form).not.toHaveClass("gap-4");
+    expect(form).not.toHaveClass("gap-6");
+    fireEvent.submit(form);
+    expect(onSubmitCapture).toHaveBeenCalledTimes(1);
   });
 
   it("types onFormSubmit's values as its caller says", () => {
