@@ -506,6 +506,35 @@ for (const [condition, host] of [
       }
     });
 
+    test("a mouse press on a toast's action keeps a non-modal dialog open, with focus inside it", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, host);
+      // The fixture's dialog opens modal and holds focus; close it to reach the page.
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("dialog")).toBeHidden();
+      const trigger = page.getByTestId("non-modal-dialog-trigger");
+      await trigger.click();
+      const dialog = page.getByTestId("non-modal-dialog");
+      await expect(dialog).toHaveAttribute("data-open", "");
+      await page.getByTestId("non-modal-dialog-toast").click();
+      const toast = page.locator("[data-slot=toast]");
+      // A real mouse press: had the action taken focus, focus would have left the dialog and closed it.
+      await toast.getByRole("button", { name: "Undo" }).click();
+      // The action closes its toast; once it is gone, the press has played out.
+      await expect(toast).toHaveCount(0);
+      await expect(dialog).toHaveAttribute("data-open", "");
+      const focus = await dialog.evaluate((el) => ({
+        inside: el.contains(document.activeElement),
+        on: document.activeElement?.tagName ?? "nothing",
+      }));
+      expect(focus.inside, `focus is on ${focus.on}`).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+    });
+
     /** Opens a fixture popup from a trigger at the top of a `height`-tall phone screen. */
     async function openLongPopup(page: Page, height: number, trigger: string, popup: string) {
       await page.setViewportSize({ width: 320, height });

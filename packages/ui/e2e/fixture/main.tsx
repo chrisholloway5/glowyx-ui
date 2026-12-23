@@ -29,6 +29,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
   Drawer,
   DrawerContent,
   DrawerDescription,
@@ -379,6 +380,21 @@ function App() {
           ))}
         </DrawerContent>
       </Drawer>
+      {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
+      <Dialog modal={false}>
+        <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>
+        <DialogContent data-testid="non-modal-dialog">
+          <DialogTitle>Share this page</DialogTitle>
+          <Button
+            data-testid="non-modal-dialog-toast"
+            onClick={() =>
+              toast("Link copied", { timeout: 0, action: { label: "Undo", onClick() {} } })
+            }
+          >
+            Copy link
+          </Button>
+        </DialogContent>
+      </Dialog>
       <Toaster />
       <Dialog defaultOpen>
         <DialogContent data-testid="dialog">
