@@ -61,6 +61,13 @@ type ErasedProps = Omit<DonutChartOwnProps<object>, "data" | "index" | "series">
 
 const RADIUS = 41;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+/** The space after each segment. */
+const GAP = 1;
+/**
+ * The least of the ring that a value takes: its gap, and as much again to be seen. An arc no longer
+ * than its gap would draw nothing. The larger segments make the room.
+ */
+const LEAST_SHARE = (2 * GAP) / CIRCUMFERENCE;
 /** The merged row's id: no row of the data has it. */
 const OTHER = -1;
 
@@ -159,9 +166,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   );
   const drawn = rows.filter(isDrawn);
   const values = drawn.map((row) => row.value);
+  const sum = values.reduce((total, value) => total + value, 0);
   const percents = shares(values);
   const palette = ringColors(drawn, data.length, colors?.length ? colors : chartColors);
-  const segments = ringDashes(values, CIRCUMFERENCE, 1).map((dash, i) => {
+  const drawnShares = values.map((value) => Math.max(value / sum, LEAST_SHARE));
+  const segments = ringDashes(drawnShares, CIRCUMFERENCE, GAP).map((dash, i) => {
     const { id, label } = drawn[i] as DonutRow;
     const color = palette[i] as string;
     return { ...dash, id, label, color, share: formatShare.format((percents[i] as number) / 100) };
@@ -177,7 +186,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   });
 
   const hasData = rows.some((row) => row.value !== null);
-  const total = formatValue.format(values.reduce((sum, value) => sum + value, 0));
+  const total = formatValue.format(sum);
   const headline = active ? active.share : total;
 
   return usePart(

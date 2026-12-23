@@ -159,6 +159,27 @@ describe("DonutChart", () => {
     }
   });
 
+  it("draws every positive value, however small its share", () => {
+    // The last two are 0.38% and 0.29% of the total: arcs of 0.98 and 0.75 units, no longer than the gap after them.
+    for (const values of [
+      [98420, 910, 380, 290],
+      [1e12, 1, 1, 1e-6],
+    ]) {
+      const { unmount } = render(<Sources data={rowsOf(values)} />);
+      const arcs = all("donut-chart-segment").map((segment) => ({
+        length: Number.parseFloat(segment.style.getPropertyValue("stroke-dasharray")),
+        start: -Number(segment.style.getPropertyValue("stroke-dashoffset")),
+      }));
+      expect(arcs).toHaveLength(4);
+      for (const [i, { length, start }] of arcs.entries()) {
+        // Close to a unit, as long as the gap. The segments still run end to end, a unit apart.
+        expect(length).toBeGreaterThan(0.95);
+        expect(start + length + 1).toBeCloseTo(arcs[i + 1]?.start ?? 2 * Math.PI * 41, 2);
+      }
+      unmount();
+    }
+  });
+
   it("colours the segments in order, each like its swatch", () => {
     const { rerender } = render(<Sources />);
     expect(coloursOf("donut-chart-segment")).toEqual([
