@@ -119,6 +119,21 @@ describe("Toggle", () => {
     expect(className.match(/(^|\s)active:bg-\S+/g)).toEqual([" active:bg-muted"]);
   });
 
+  it("keeps its fills for the pointer and the press while it can be used", () => {
+    render(
+      <>
+        <Toggle>On</Toggle>
+        <Toggle disabled className="hover:underline">
+          Off
+        </Toggle>
+      </>,
+    );
+    const fills = (name: string) =>
+      screen.getByRole("button", { name }).className.match(/(?:hover|active):\S+/g);
+    expect(fills("On")).toHaveLength(4);
+    expect(fills("Off")).toEqual(["hover:underline"]);
+  });
+
   it("merges a className function with the state", () => {
     render(
       <Toggle defaultPressed className={(state) => (state.pressed ? "is-on" : "is-off")}>

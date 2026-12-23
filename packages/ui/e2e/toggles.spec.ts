@@ -97,6 +97,16 @@ test.describe("in normal colours", () => {
     }
   });
 
+  test("a disabled toggle answers neither pointer nor press", async ({ page }) => {
+    await open(page);
+    for (const name of ["Off, disabled", "On, disabled", "Justify"]) {
+      const toggle = button(page, name);
+      const { fill } = await look(toggle);
+      await toggle.hover({ force: true });
+      expect((await look(toggle)).fill, `${name}, hovered`).toBe(fill);
+    }
+  });
+
   test("a disabled toggle shows no press, and a className sets another", async ({ page }) => {
     await open(page);
     for (const name of ["Off, disabled", "On, disabled", "Justify", "Own press"]) {

@@ -15,9 +15,9 @@ export const toggleVariants = cva(
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
     "rounded-[calc(var(--radius)*4)] border font-medium text-foreground",
     "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-    "hover:bg-muted",
+    "hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground data-pressed:hover:bg-primary/15",
+    "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground data-pressed:hover:bg-primary/15 data-pressed:active:bg-primary/20",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
     // Forced colours take a fill away, so a pressed toggle keeps its own, in system colours. The
     // fills are important because the hover and active ones above are more specific.
@@ -46,10 +46,6 @@ export const toggleVariants = cva(
   },
 );
 
-/** The fill while a toggle is held down, one step past its hover. A disabled one leaves it out. */
-const pressFill =
-  "active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))] data-pressed:active:bg-primary/20";
-
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { variant, size, className, ...props },
   ref,
@@ -64,8 +60,15 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
       data-slot="toggle"
       data-variant={resolvedVariant}
       data-size={resolvedSize}
+      // A disabled one answers neither pointer nor press. Taken out rather than overridden, so that
+      // the caller's own colours still win.
       className={(state) =>
-        mergeClassName([classes, state.disabled ? "" : pressFill], className)(state)
+        mergeClassName(
+          state.disabled
+            ? classes.replace(/ (?:data-pressed:)?(?:hover|active):\S+/g, "")
+            : classes,
+          className,
+        )(state)
       }
       {...props}
     />
