@@ -47,6 +47,8 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
             "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:rounded-xl",
             // Only as tall as its tabs, and no taller than Tabs. By state, as a data variant would beat the caller's self-stretch.
             state.orientation === "vertical" ? "max-h-full self-start" : "",
+            // Forced colours drop the fill. The padding keeps the edge clear of a tab's focus outline.
+            "forced-colors:border forced-colors:border-[CanvasText] forced-colors:p-1.5 forced-colors:scroll-px-1.5",
           ],
           className,
         )(state)

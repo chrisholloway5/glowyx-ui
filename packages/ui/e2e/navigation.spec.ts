@@ -212,6 +212,21 @@ for (const colorScheme of ["light", "dark"] as const) {
       }
     });
 
+    test("a tab list has an edge", async ({ page }) => {
+      await open(page);
+      const { focused } = await states(page);
+      for (const list of [
+        page.getByRole("tablist", { name: "Settings" }),
+        page.getByTestId("vertical"),
+      ]) {
+        const edge = await list.evaluate((element) => {
+          const { borderTopStyle, borderTopWidth, borderTopColor } = getComputedStyle(element);
+          return `${borderTopStyle} ${borderTopWidth} ${borderTopColor}`;
+        });
+        expect(edge).toBe(focused.outline.replace("2px", "1px"));
+      }
+    });
+
     test("the current page stands out, and one that is out of use is grey", async ({ page }) => {
       await open(page);
       const { chosen, outOfUse, chosenOutOfUse, focused } = await states(page);
