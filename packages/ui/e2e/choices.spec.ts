@@ -170,10 +170,21 @@ test("a save that resets the form and says so above it leaves the focus where it
 const control = (page: Page, state: string) =>
   page.getByTestId(state).locator("[role=checkbox], [role=radio], [role=switch]");
 
-for (const dir of ["ltr", "rtl"] as const) {
-  test(`a switch keeps its thumb inside its track in ${dir}`, async ({ page }) => {
+for (const [dir, where] of [
+  ["ltr", "a left-to-right page"],
+  ["rtl", "a right-to-left page"],
+  ["ltr", "a left-to-right part of a right-to-left page"],
+  ["rtl", "a right-to-left part of a left-to-right page"],
+] as const) {
+  test(`a switch keeps its thumb inside its track in ${where}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await open(page, { dir });
+    const part = where.includes("part");
+    await open(page, { dir: part ? (dir === "ltr" ? "rtl" : "ltr") : dir });
+    if (part) {
+      for (const state of ["switch-off-plain", "switch-on-plain"]) {
+        await page.getByTestId(state).evaluate((el, own) => el.setAttribute("dir", own), dir);
+      }
+    }
     const gaps = (state: string) =>
       control(page, state).evaluate((track) => {
         const outer = track.getBoundingClientRect();

@@ -7,11 +7,11 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type SwitchProps = Omit<BaseSwitch.Root.Props, "children">;
 
-// Not in className itself: there the shadcn CLI's --rtl adds the rtl: class a second time.
 const thumbClasses = [
-  "pointer-events-none block size-5 rounded-[calc(var(--radius)*4)] bg-background shadow-xs",
-  "transition-transform duration-150 motion-reduce:transition-none",
-  "data-checked:translate-x-4 rtl:data-checked:-translate-x-4 data-checked:bg-primary-foreground",
+  "pointer-events-none block size-5 shrink-0 rounded-[calc(var(--radius)*4)] bg-background shadow-xs",
+  "transition-[margin] duration-150 motion-reduce:transition-none",
+  // A margin follows the switch's own direction. rtl: also matches a left-to-right part of a right-to-left page.
+  "data-checked:ms-4 data-checked:bg-primary-foreground",
   "forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText]",
   "forced-colors:data-disabled:bg-[GrayText] forced-colors:data-checked:data-disabled:bg-[Canvas]",
 ].join(" ");
