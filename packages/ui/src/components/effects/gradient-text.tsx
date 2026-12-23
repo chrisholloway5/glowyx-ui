@@ -54,7 +54,8 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
       // more, and a 72px heading would make a page with 16px at its sides scroll sideways.
       "-mx-[0.22em] px-[0.22em]",
       // Browsers leave backgrounds out of a printed page, and here the background is the words.
-      "[print-color-adjust:exact]",
+      // Paper is white in dark mode too, so there the glows are deepened with black.
+      "[print-color-adjust:exact] print:[--foreground:black]",
       "motion-reduce:animate-none",
       className,
     ),

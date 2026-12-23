@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { wcagContrast } from "culori";
 import { fixture } from "./support.js";
 
 const open = fixture("effects");
@@ -189,8 +192,24 @@ test("Gradient Text asks for its background in print", async ({ page }) => {
   await open(page);
   const adjust = await page
     .getByTestId("gradient")
-    .evaluate((el) => getComputedStyle(el).getPropertyValue("-webkit-print-color-adjust"));
+    .evaluate((el) => getComputedStyle(el).getPropertyValue("print-color-adjust"));
   expect(adjust).toBe("exact");
+  // Chromium answers to both names, so only the file shows that the older one is there.
+  const styles = readFileSync(join(import.meta.dirname, "..", "dist", "styles.css"), "utf8");
+  expect(styles).toMatch(/-webkit-print-color-adjust:\s*exact/);
+});
+
+test("Gradient Text prints dark enough for white paper from dark mode", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  await open(page, { dark: true });
+  const gradient = await page
+    .getByTestId("gradient")
+    .evaluate((el) => getComputedStyle(el).backgroundImage);
+  const colours = gradient.match(/okl[a-z]+\([^)]*\)/g) ?? [];
+  expect(colours).toHaveLength(3);
+  for (const colour of colours) {
+    expect(wcagContrast(colour, "white"), colour).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test("useInView notices an element that mounts late, and that it goes away", async ({ page }) => {
