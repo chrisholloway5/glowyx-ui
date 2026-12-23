@@ -180,6 +180,7 @@ test.describe("a short screen", () => {
   for (const { name, role, popupOf } of [
     { name: "Checkboxes", role: "button", popupOf: popoverOf },
     { name: "Topics", role: "link", popupOf: previewOf },
+    { name: "Wordy", role: "button", popupOf: tooltipOf },
   ] as const) {
     test(`${name}: the scrollbar has a clear track`, async ({ page }) => {
       await open(page, { host: shortPage });
@@ -191,6 +192,37 @@ test.describe("a short screen", () => {
       expect(colours).toMatch(/ rgba\(0, 0, 0, 0\)$/);
     });
   }
+});
+
+test.describe("a small screen with its text at 200%", () => {
+  test.use({ viewport: { width: 320, height: 400 } });
+
+  test("a tooltip with too many words scrolls inside itself", async ({ page }) => {
+    await open(page, { host: `${shortPage} html { font-size: 200% }` });
+    await page.getByRole("button", { name: "Wordy" }).hover();
+    const popup = tooltipOf(page);
+    await settled(popup);
+    expect(await placeOf(popup)).toEqual(inPlace);
+    await popup.hover();
+    await page.mouse.wheel(0, 2000);
+    await expect
+      .poll(() => popup.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop))
+      .toBeLessThanOrEqual(1);
+  });
+});
+
+test("a tooltip keeps clear of its button's focus ring", async ({ page }) => {
+  await open(page);
+  const button = page.getByRole("button", { name: "Publish" });
+  await page.getByRole("button", { name: "Long tooltip" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(button).toBeFocused();
+  const popup = tooltipOf(page).filter({ hasText: "Add a title first" });
+  await settled(popup);
+  const [tip, box] = await Promise.all([popup.boundingBox(), button.boundingBox()]);
+  if (!tip || !box) throw new Error("not drawn");
+  // The ring is 3px with a gap of 2px.
+  expect(box.y - (tip.y + tip.height)).toBeGreaterThan(5);
 });
 
 test.describe("320px wide", () => {

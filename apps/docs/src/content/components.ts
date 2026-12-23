@@ -1243,7 +1243,7 @@ const tooltipContentProps: PropDocs<
   Pick<TooltipContentProps, "side" | "sideOffset" | "align" | "container">
 > = {
   side: sideRow("the tooltip", "the trigger", '"top"'),
-  sideOffset: sideOffsetRow("the tooltip", "the trigger"),
+  sideOffset: { ...sideOffsetRow("the tooltip", "the trigger"), default: "8" },
   align: alignRow("the tooltip", "the trigger"),
   container: containerRow("the tooltip"),
 };

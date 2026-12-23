@@ -41,7 +41,8 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
     {
       className,
       side,
-      sideOffset = 4,
+      // Clear of a Button's focus ring, which reaches 5px out.
+      sideOffset = 8,
       align,
       alignOffset,
       collisionPadding,
@@ -67,7 +68,12 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
             ref={ref}
             data-slot="tooltip-content"
             className={mergeClassName(
-              `${popupClasses.motion} wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1 text-background text-xs forced-colors:border`,
+              [
+                popupClasses.motion,
+                "wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1.5 text-background text-xs forced-colors:border",
+                // Too many words scroll. Browsers draw a scrollbar's track square, over the corners.
+                "max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]",
+              ],
               className,
             )}
             {...props}
