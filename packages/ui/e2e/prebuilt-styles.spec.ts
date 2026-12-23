@@ -206,6 +206,12 @@ const insideDialog: InsideDialogRow[] = [
     popup: (page) => page.locator("[data-slot=popover-content]"),
     trigger: (page) => page.getByTestId("dialog-popover"),
   },
+  {
+    name: "tooltip",
+    open: (page) => page.getByTestId("dialog-tooltip").focus(),
+    popup: (page) => page.locator("[data-slot=tooltip-content]"),
+    trigger: (page) => page.getByTestId("dialog-tooltip"),
+  },
 ];
 
 /** Presses ArrowDown on the focused trigger, scrolled to the top of the screen, to open its popup. */

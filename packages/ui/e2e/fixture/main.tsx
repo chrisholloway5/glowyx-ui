@@ -57,6 +57,9 @@ import {
   Switch,
   Textarea,
   Toggle,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -364,6 +367,12 @@ function App() {
               <PopoverDescription>They get an email.</PopoverDescription>
             </PopoverContent>
           </Popover>
+          <Tooltip>
+            <TooltipTrigger data-testid="dialog-tooltip" delay={0}>
+              Tip
+            </TooltipTrigger>
+            <TooltipContent>A short tip</TooltipContent>
+          </Tooltip>
           <AlertDialog>
             <AlertDialogTrigger data-testid="dialog-alert-dialog">
               Discard changes
