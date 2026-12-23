@@ -1623,6 +1623,13 @@ export const componentDocs: ComponentDoc[] = [
         inherits: renderNote("label"),
       },
     ],
+    notes: [
+      {
+        id: "clickable-cards",
+        title: "Clickable cards",
+        text: "To make a whole card toggle its control, put relative on the card and after:absolute after:inset-0 on the Label or FieldLabel. If the control has a name, also put static on the Label or Field that holds it. Otherwise only that part of the card takes the click.",
+      },
+    ],
     accessibility:
       "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself.",
   },
