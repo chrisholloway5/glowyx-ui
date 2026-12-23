@@ -1890,7 +1890,7 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     accessibility:
-      "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself. Put a sentence with links into one <span>: a label sets its parts side by side, so each link and each run of text would get a column of its own.",
+      "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself. Put a sentence with links into one <span>: a label sets its parts side by side, so each link and each run of text would get a column of its own. If the sentence wraps, give the label items-start and the checkbox mt-px, so the box stays beside the first line.",
   },
   {
     slug: "field",
