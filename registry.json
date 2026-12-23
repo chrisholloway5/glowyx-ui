@@ -745,6 +745,22 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "analytics-dashboard",
+      "type": "registry:block",
+      "title": "Analytics dashboard",
+      "description": "A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard-data.ts",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
