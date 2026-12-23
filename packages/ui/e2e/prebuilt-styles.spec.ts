@@ -1154,6 +1154,41 @@ for (const [condition, host] of [
       expect(await sliding.evaluate((el) => getComputedStyle(el).opacity)).toBe("0.5");
     });
 
+    test("an indeterminate progress bar slides from the inline start to the inline end", async ({
+      page,
+    }) => {
+      await open(page, host);
+      /** Pauses the bar at the start and near the end of its slide and reports where it is, against its track. */
+      const slide = async (testId: string) => {
+        const root = page.getByTestId(testId);
+        const track = await root.locator("[data-slot=progress-track]").boundingBox();
+        const ends = await root.locator("[data-slot=progress-indicator]").evaluate((el) => {
+          const animation = el.getAnimations()[0] as CSSAnimation;
+          animation.pause();
+          const at = (time: number) => {
+            animation.currentTime = time;
+            const box = el.getBoundingClientRect();
+            return { left: box.left, right: box.right };
+          };
+          return { start: at(0), end: at(1499) };
+        });
+        return { track: track as NonNullable<typeof track>, ...ends };
+      };
+      const ltr = await slide("progress-indeterminate");
+      // It begins clear of the track's left edge, and ends clear of its right edge.
+      expect(ltr.start.right).toBeLessThanOrEqual(ltr.track.x + 2);
+      expect(ltr.end.left).toBeGreaterThanOrEqual(ltr.track.x + ltr.track.width - 2);
+      const rtl = await slide("progress-indeterminate-rtl");
+      // In a right-to-left page the inline start is the right edge: it runs the other way.
+      expect(rtl.start.left).toBeGreaterThanOrEqual(rtl.track.x + rtl.track.width - 2);
+      expect(rtl.end.right).toBeLessThanOrEqual(rtl.track.x + 2);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const still = page
+        .getByTestId("progress-indeterminate-rtl")
+        .locator("[data-slot=progress-indicator]");
+      expect(await still.evaluate((el) => el.getAnimations().length)).toBe(0);
+    });
+
     test("a spinner spins and a skeleton pulses, and both hold still under reduced motion", async ({
       page,
     }) => {
