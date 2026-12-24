@@ -23,7 +23,7 @@ export const dialogClasses = {
     // Forced colours draw no shadow, so the edge needs a line.
     "forced-colors:border",
     "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
-    "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+    "data-ending-style:scale-(--glowyx-pop-scale,0.95) data-ending-style:opacity-0 data-starting-style:scale-(--glowyx-pop-scale,0.95) data-starting-style:opacity-0",
   ].join(" "),
   header: "flex flex-col gap-1.5",
   footer: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",

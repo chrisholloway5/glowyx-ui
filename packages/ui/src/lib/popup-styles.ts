@@ -14,7 +14,7 @@ const shadow = "shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_26
 
 const motion = [
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
-  "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+  "data-ending-style:scale-(--glowyx-pop-scale,0.95) data-ending-style:opacity-0 data-starting-style:scale-(--glowyx-pop-scale,0.95) data-starting-style:opacity-0",
 ].join(" ");
 
 export const popupClasses = {
