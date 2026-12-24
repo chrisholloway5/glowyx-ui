@@ -415,8 +415,7 @@ export default function GettingStarted() {
         <CodeBlock lang="tsx" code={jestConfig} />
         <P>
           The transform has to take <InlineCode>.js</InlineCode> files too. With ts-jest, that is
-          the preset <InlineCode>ts-jest/presets/js-with-ts</InlineCode> and{" "}
-          <InlineCode>allowJs</InlineCode> in <InlineCode>tsconfig.json</InlineCode>.
+          the preset <InlineCode>ts-jest/presets/js-with-ts</InlineCode>.
         </P>
         <P>
           <InlineCode>next/jest</InlineCode> keeps its own list. There, add{" "}
