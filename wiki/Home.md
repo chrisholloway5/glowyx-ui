@@ -6,7 +6,7 @@
 - **Charts:** line, bar and donut charts, and sparklines.
 - **Effects:** animated text and backgrounds that respect reduced-motion settings.
 
-Counted in every variant, size and state, that makes <!-- sync:looks -->182 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state, that makes <!-- sync:looks -->390 components and variants<!-- /sync:looks -->.
 
 Every component can be used **two ways**:
 

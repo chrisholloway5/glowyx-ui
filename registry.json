@@ -289,8 +289,7 @@
           "path": "packages/ui/src/components/ui/pagination.tsx",
           "type": "registry:ui"
         }
-      ],
-      "registryDependencies": ["pagination-range"]
+      ]
     },
     {
       "name": "tabs",
@@ -629,6 +628,18 @@
       ]
     },
     {
+      "name": "card-classes",
+      "type": "registry:lib",
+      "title": "Card classes",
+      "description": "The look of a card's root, shared by Card and the effects that are cards.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-parts",
       "type": "registry:component",
       "title": "Chart parts",
@@ -665,6 +676,18 @@
       ]
     },
     {
+      "name": "create-icon",
+      "type": "registry:lib",
+      "title": "Create icon",
+      "description": "Makes an icon's component from its paths, with a size, a title and a mirror image.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/create-icon.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog-frame",
       "type": "registry:lib",
       "title": "Dialog frame",
@@ -677,6 +700,18 @@
       ]
     },
     {
+      "name": "effect-numbers",
+      "type": "registry:lib",
+      "title": "Effect numbers",
+      "description": "Makes the speeds, lengths and seconds an effect is given safe to calculate with.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/effect-numbers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "field-styles",
       "type": "registry:lib",
       "title": "Field styles",
@@ -684,6 +719,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/field-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "glow",
+      "type": "registry:lib",
+      "title": "Glow",
+      "description": "The theme's three lights, with help to deepen one for text and to fill in missing colours.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/glow.ts",
           "type": "registry:lib"
         }
       ]
@@ -773,6 +820,18 @@
       ]
     },
     {
+      "name": "text-pieces",
+      "type": "registry:lib",
+      "title": "Text pieces",
+      "description": "Cuts text into words and letters, the same way on the server and in every browser.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/text-pieces.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "toggle-style",
       "type": "registry:lib",
       "title": "Toggle style",
@@ -785,6 +844,30 @@
       ]
     },
     {
+      "name": "use-attach",
+      "type": "registry:hook",
+      "title": "useAttach",
+      "description": "Runs a function on an element and undoes it again, also when another element takes its place.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-attach.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-format-locale",
+      "type": "registry:hook",
+      "title": "useFormatLocale",
+      "description": "The locale numbers are written in: the caller's, or the visitor's own once the page has hydrated.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-format-locale.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-form-reset",
       "type": "registry:hook",
       "title": "useFormReset",
@@ -792,6 +875,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-form-reset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-frame",
+      "type": "registry:hook",
+      "title": "useFrame",
+      "description": "Calls a function once a frame, with the seconds since the last one, while an effect runs.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-frame.ts",
           "type": "registry:hook"
         }
       ]
@@ -809,6 +904,30 @@
       ]
     },
     {
+      "name": "use-pointer-follow",
+      "type": "registry:hook",
+      "title": "usePointerFollow",
+      "description": "Follows a mouse, a pen or the keyboard's focus over an element with a spring, without rendering.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-pointer-follow.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-reveal",
+      "type": "registry:hook",
+      "title": "useReveal",
+      "description": "Says when a CSS reveal should wait, play and rest: it plays once, when its element is first seen. Without script it plays at load.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-reveal.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-reveal-invalid",
       "type": "registry:hook",
       "title": "useRevealInvalid",
@@ -816,6 +935,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-reveal-invalid.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-running",
+      "type": "registry:hook",
+      "title": "useRunning",
+      "description": "Whether an effect should move: on screen, in a visible tab and not stopped by its speed or by the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-running.ts",
           "type": "registry:hook"
         }
       ]

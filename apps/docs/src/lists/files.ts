@@ -35,7 +35,9 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "components/ui/table",
     "components/ui/toggle",
     "components/ui/toggle-group",
+    "hooks/use-format-locale",
     "hooks/use-part",
+    "lib/card-classes",
     "lib/chart-utils",
     "lib/hold-hidden-inputs",
     "lib/label-classes",
@@ -50,13 +52,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "bar-chart": [
     "components/charts/bar-chart",
     "components/charts/chart-parts",
+    "hooks/use-format-locale",
     "hooks/use-part",
     "lib/chart-utils",
     "lib/popup-styles",
   ],
   breadcrumbs: ["components/ui/breadcrumbs", "hooks/use-part"],
   button: ["components/ui/button", "lib/button-variants", "lib/merge-class-name"],
-  card: ["components/ui/card", "hooks/use-part", "lib/hold-hidden-inputs"],
+  card: ["components/ui/card", "hooks/use-part", "lib/card-classes", "lib/hold-hidden-inputs"],
   checkbox: [
     "components/ui/checkbox",
     "hooks/use-form-reset",
@@ -95,10 +98,9 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "donut-chart": [
     "components/charts/donut-chart",
-    "components/charts/chart-parts",
+    "hooks/use-format-locale",
     "hooks/use-part",
     "lib/chart-utils",
-    "lib/popup-styles",
   ],
   drawer: [
     "components/ui/drawer",
@@ -128,6 +130,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "line-chart": [
     "components/charts/line-chart",
     "components/charts/chart-parts",
+    "hooks/use-format-locale",
     "hooks/use-part",
     "lib/chart-utils",
     "lib/popup-styles",
@@ -139,12 +142,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-styles",
     "lib/merge-class-name",
   ],
-  pagination: [
-    "components/ui/pagination",
-    "hooks/use-part",
-    "lib/button-variants",
-    "lib/pagination-range",
-  ],
+  pagination: ["components/ui/pagination", "hooks/use-part", "lib/button-variants"],
   popover: [
     "components/ui/popover",
     "lib/keep-open-on-toast-press",

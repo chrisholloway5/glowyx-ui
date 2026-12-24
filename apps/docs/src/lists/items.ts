@@ -13,6 +13,7 @@ import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
 import cardItem from "../content/items/card.ts";
+import cardClassesItem from "../content/items/card-classes.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import checkboxItem from "../content/items/checkbox.ts";
@@ -20,14 +21,17 @@ import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
+import createIconItem from "../content/items/create-icon.ts";
 import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
 import drawerItem from "../content/items/drawer.ts";
+import effectNumbersItem from "../content/items/effect-numbers.ts";
 import fieldItem from "../content/items/field.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
 import formItem from "../content/items/form.ts";
+import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import inputItem from "../content/items/input.ts";
@@ -57,6 +61,7 @@ import statusStylesItem from "../content/items/status-styles.ts";
 import switchItem from "../content/items/switch.ts";
 import tableItem from "../content/items/table.ts";
 import tabsItem from "../content/items/tabs.ts";
+import textPiecesItem from "../content/items/text-pieces.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import toastItem from "../content/items/toast.ts";
@@ -64,13 +69,20 @@ import toggleItem from "../content/items/toggle.ts";
 import toggleGroupItem from "../content/items/toggle-group.ts";
 import toggleStyleItem from "../content/items/toggle-style.ts";
 import tooltipItem from "../content/items/tooltip.ts";
+import useAttachItem from "../content/items/use-attach.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
+import useFormatLocaleItem from "../content/items/use-format-locale.ts";
+import useFrameItem from "../content/items/use-frame.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
 import usePageVisibleItem from "../content/items/use-page-visible.ts";
 import usePartItem from "../content/items/use-part.ts";
+import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
+import useRevealItem from "../content/items/use-reveal.ts";
 import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
+import useRunningItem from "../content/items/use-running.ts";
 
+/** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items: readonly Item[] = [
   buttonItem,
   checkboxItem,
@@ -124,12 +136,16 @@ export const items: readonly Item[] = [
   usePageVisibleItem,
   useReducedMotionItem,
   buttonVariantsItem,
+  cardClassesItem,
   chartPartsItem,
   chartUtilsItem,
   clipWhileMovingItem,
+  createIconItem,
   dialogFrameItem,
   directionProviderItem,
+  effectNumbersItem,
   fieldStylesItem,
+  glowItem,
   holdHiddenInputsItem,
   keepOpenOnToastPressItem,
   labelClassesItem,
@@ -137,8 +153,15 @@ export const items: readonly Item[] = [
   paginationRangeItem,
   popupStylesItem,
   statusStylesItem,
+  textPiecesItem,
   toggleStyleItem,
+  useAttachItem,
+  useFormatLocaleItem,
   useFormResetItem,
+  useFrameItem,
   usePartItem,
+  usePointerFollowItem,
+  useRevealItem,
   useRevealInvalidItem,
+  useRunningItem,
 ];

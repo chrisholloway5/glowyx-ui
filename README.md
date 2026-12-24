@@ -36,7 +36,7 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, that makes <!-- sync:looks -->182 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state you can ask for with props, that makes <!-- sync:looks -->390 components and variants<!-- /sync:looks -->.
 
 <!-- sync:groups -->
 

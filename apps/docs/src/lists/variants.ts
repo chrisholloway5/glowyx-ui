@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 
+/** What draws one combination of a piece's variants, for each piece that has some. */
 export const drawings = {
   accordion: () => import("../variants/accordion.tsx"),
   alert: () => import("../variants/alert.tsx"),
