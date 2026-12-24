@@ -1629,6 +1629,18 @@
       "types": "./dist/components/icons/theme-icon.d.ts",
       "default": "./dist/components/icons/theme-icon.js"
     },
+    "./theme-provider": {
+      "types": "./dist/components/ui/theme-provider.d.ts",
+      "default": "./dist/components/ui/theme-provider.js"
+    },
+    "./theme-scope": {
+      "types": "./dist/components/ui/theme-scope.d.ts",
+      "default": "./dist/components/ui/theme-scope.js"
+    },
+    "./theme-script": {
+      "types": "./dist/lib/theme-script.d.ts",
+      "default": "./dist/lib/theme-script.js"
+    },
     "./theme-settings": {
       "types": "./dist/lib/theme-settings.d.ts",
       "default": "./dist/lib/theme-settings.js"
@@ -2104,6 +2116,10 @@
     "./use-text-format": {
       "types": "./dist/hooks/use-text-format.d.ts",
       "default": "./dist/hooks/use-text-format.js"
+    },
+    "./use-theme-scope": {
+      "types": "./dist/hooks/use-theme-scope.d.ts",
+      "default": "./dist/hooks/use-theme-scope.js"
     },
     "./use-throttled-callback": {
       "types": "./dist/hooks/use-throttled-callback.d.ts",

@@ -1,18 +1,7 @@
 "use client";
 
-import { createContext, useContext } from "react";
-import type { ThemeSettings } from "../lib/theme-settings.js";
-
-export interface ThemeScopeValue {
-  /** What the scopes around have set, the inner ones over the outer ones. */
-  settings: ThemeSettings & { mode?: "light" | "dark" | undefined };
-  /** Those settings as classes. */
-  classes: string | undefined;
-  popups: "inherit" | "page";
-}
-
-/** A file of its own, so that a popup needn't bring Theme Scope with it. */
-export const ThemeScopeContext = createContext<ThemeScopeValue | null>(null);
+import { useContext } from "react";
+import { ThemeScopeContext } from "../lib/theme-scope-context.js";
 
 /**
  * The classes of the Theme Scope around, for the outermost element of a portal of your own: what stands

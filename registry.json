@@ -2024,6 +2024,30 @@
       ]
     },
     {
+      "name": "theme-provider",
+      "type": "registry:ui",
+      "title": "Theme Provider",
+      "description": "Remembers a person's mode, theme and settings, and sets them before the first paint.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/theme-provider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-scope",
+      "type": "registry:ui",
+      "title": "Theme Scope",
+      "description": "Gives one part of a page its own theme, mode or density, popups included.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/theme-scope.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -10434,6 +10458,30 @@
       ]
     },
     {
+      "name": "theme-scope-context",
+      "type": "registry:lib",
+      "title": "Theme Scope Context",
+      "description": "What a Theme Scope tells the popups opened inside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/theme-scope-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:lib",
+      "title": "Theme script",
+      "description": "Sets the stored mode and theme before the first paint, so that no page flashes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/theme-script.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "theme-settings",
       "type": "registry:lib",
       "title": "Theme Settings",
@@ -10837,6 +10885,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-section-pointer.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-theme-scope",
+      "type": "registry:hook",
+      "title": "useThemeScope",
+      "description": "Hands the classes of a Theme Scope to the popups opened inside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-theme-scope.ts",
           "type": "registry:hook"
         }
       ]

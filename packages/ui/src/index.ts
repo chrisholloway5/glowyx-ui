@@ -3338,6 +3338,17 @@ export {
 } from "./components/ui/tags-input.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
+  ThemeProvider,
+  type ThemeProviderProps,
+  type ThemeState,
+  useTheme,
+} from "./components/ui/theme-provider.js";
+export {
+  ThemeScope,
+  type ThemeScopeOwnProps,
+  type ThemeScopeProps,
+} from "./components/ui/theme-scope.js";
+export {
   TimeField,
   type TimeFieldLabels,
   type TimeFieldOwnProps,
@@ -4026,6 +4037,7 @@ export {
   type UseTextFormatReturn,
   useTextFormat,
 } from "./hooks/use-text-format.js";
+export { useThemeScope } from "./hooks/use-theme-scope.js";
 export {
   type UseThrottledCallbackOptions,
   useThrottledCallback,
@@ -4680,6 +4692,14 @@ export {
   unmask,
 } from "./lib/text-mask.js";
 export { type TextRect, textRects } from "./lib/text-rects.js";
+export {
+  settingsFromCookie,
+  type ThemeMode,
+  ThemeScript,
+  type ThemeScriptOptions,
+  type ThemeScriptProps,
+  themeScript,
+} from "./lib/theme-script.js";
 export { type ThemeSettings, themeClasses, themeSettings } from "./lib/theme-settings.js";
 export { noOrphan, type TidyTextOptions, tidyQuotes, tidyText } from "./lib/tidy-text.js";
 export {

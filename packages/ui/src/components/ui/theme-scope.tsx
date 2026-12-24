@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { type ForwardedRef, forwardRef, useContext, useMemo } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { ThemeScopeContext } from "../../hooks/use-theme-scope.js";
+import { ThemeScopeContext } from "../../lib/theme-scope-context.js";
 import { type ThemeSettings, themeClasses, themeSettings } from "../../lib/theme-settings.js";
 
 export { useThemeScope } from "../../hooks/use-theme-scope.js";

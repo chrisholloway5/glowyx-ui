@@ -203,6 +203,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Split Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-layout/) | A main part with a narrower one beside it, which goes below when space runs out. |
 | [Stack](https://chrisholloway5.github.io/glowyx-ui/docs/components/stack/) | Lines things up in a row or a column, with a gap, padding, alignment and wrapping. |
 | [Sticky Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sticky-bar/) | Keeps a bar in sight while people scroll, and lets it look different once it sticks. |
+| [Theme Provider](https://chrisholloway5.github.io/glowyx-ui/docs/components/theme-provider/) | Remembers a person's mode, theme and settings, and sets them before the first paint. |
+| [Theme Scope](https://chrisholloway5.github.io/glowyx-ui/docs/components/theme-scope/) | Gives one part of a page its own theme, mode or density, popups included. |
 
 ## Overlays
 

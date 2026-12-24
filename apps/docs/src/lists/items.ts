@@ -685,6 +685,10 @@ import textRectsItem from "../content/items/text-rects.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
+import themeProviderItem from "../content/items/theme-provider.ts";
+import themeScopeItem from "../content/items/theme-scope.ts";
+import themeScopeContextItem from "../content/items/theme-scope-context.ts";
+import themeScriptItem from "../content/items/theme-script.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
@@ -829,6 +833,7 @@ import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
+import useThemeScopeItem from "../content/items/use-theme-scope.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
 import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
@@ -1032,6 +1037,8 @@ export const items: readonly Item[] = [
   splitLayoutItem,
   stackItem,
   stickyBarItem,
+  themeProviderItem,
+  themeScopeItem,
   alertDialogItem,
   bottomSheetItem,
   confirmItem,
@@ -1682,6 +1689,8 @@ export const items: readonly Item[] = [
   textMaskItem,
   textPiecesItem,
   textRectsItem,
+  themeScopeContextItem,
+  themeScriptItem,
   themeSettingsItem,
   tidyTextItem,
   timeZoneItem,
@@ -1716,6 +1725,7 @@ export const items: readonly Item[] = [
   useRevealInvalidItem,
   useRunningItem,
   useSectionPointerItem,
+  useThemeScopeItem,
   useTightRowItem,
   variantOptionsItem,
   waffleCellsItem,
