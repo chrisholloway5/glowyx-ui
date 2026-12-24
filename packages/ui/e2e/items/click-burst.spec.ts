@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { effectPage, picture, testEffectPage } from "./page.js";
+import { itemPage, picture, testEffectPage } from "./page.js";
 
-const { open } = effectPage("click-burst");
+const { open } = itemPage("click-burst");
 testEffectPage("click-burst", open, { scene: "Save" });
 
 const layers = (page: Page) => page.locator("[data-click-burst-layer]");
@@ -42,9 +42,9 @@ const at = (page: Page, ms: number) =>
     };
   }, ms);
 
-test("lights the beads over the button, sends them outwards, and fades them out", async ({
-  page,
-}) => {
+test("lights the beads over the button, sends them outwards, and fades them out", {
+  tag: "@engines",
+}, async ({ page }) => {
   await openStill(page, "Save");
   const box = await page.getByRole("button").boundingBox();
   if (!box) throw new Error("The button has no box");
@@ -94,7 +94,7 @@ for (const [scene, what] of [
   ["Inline", "an inline element that can't clip"],
   ["Contents", "an element without a box that can't clip"],
 ] as const) {
-  test(`shows a whole burst in ${what}`, async ({ page }) => {
+  test(`shows a whole burst in ${what}`, { tag: "@engines" }, async ({ page }) => {
     await openStill(page, scene);
     const button = page.getByRole("button");
     await button.click();
@@ -114,7 +114,9 @@ for (const [scene, place] of [
   ["FixedPanel", "panel"],
 ] as const) {
   const name = scene === "FixedPanel" ? "fixed panel" : place;
-  test(`gives a ${name} no scrollbar when the button is in its corner`, async ({ page }) => {
+  test(`gives a ${name} no scrollbar when the button is in its corner`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await open(page, scene);
     const found = await page.getByTestId(place).evaluate(async (el, whole) => {
       const scroller = whole ? document.documentElement : el;
@@ -146,9 +148,9 @@ for (const [scene, place] of [
   });
 }
 
-test("lets 40 fast clicks through, shows six bursts at most, and leaves nothing", async ({
-  page,
-}) => {
+test("lets 40 fast clicks through, shows six bursts at most, and leaves nothing", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Save");
   const box = await page.getByRole("button").boundingBox();
   if (!box) throw new Error("The button has no box");
@@ -176,7 +178,9 @@ test("lets 40 fast clicks through, shows six bursts at most, and leaves nothing"
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
-test("starts where the pointer is, or in the middle of the button for a key", async ({ page }) => {
+test("starts where the pointer is, or in the middle of the button for a key", {
+  tag: "@engines",
+}, async ({ page }) => {
   await openStill(page, "Save");
   const button = page.getByRole("button");
   const box = await button.boundingBox();
@@ -202,14 +206,14 @@ test("starts where the pointer is, or in the middle of the button for a key", as
   expect(await button.boundingBox()).toEqual(box);
 });
 
-test("answers a click on a label once", async ({ page }) => {
+test("answers a click on a label once", { tag: "@engines" }, async ({ page }) => {
   await openStill(page, "Label");
   await page.getByText("Send me news").click();
   await expect(page.getByRole("checkbox")).toBeChecked();
   await expect(layers(page)).toHaveCount(1);
 });
 
-test("answers a like but not an unlike", async ({ page }) => {
+test("answers a like but not an unlike", { tag: "@engines" }, async ({ page }) => {
   await openStill(page, "Like");
   const like = page.getByRole("button", { name: "Like" });
   await like.click();
@@ -221,10 +225,9 @@ test("answers a like but not an unlike", async ({ page }) => {
   expect(await layers(page).count()).toBe(0);
 });
 
-test("adds nothing under reduced motion, and shows nothing in forced colours", async ({
-  page,
-  browserName,
-}) => {
+test("adds nothing under reduced motion, and shows nothing in forced colours", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Save");
   await page.getByRole("button").click();
