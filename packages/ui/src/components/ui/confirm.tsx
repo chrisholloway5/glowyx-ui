@@ -119,6 +119,9 @@ const promptLabels: PromptTextLabels = { required: "Fill this in.", failed };
 const isPromise = <T,>(value: T | PromiseLike<T>): value is PromiseLike<T> =>
   typeof (value as PromiseLike<unknown> | null | undefined)?.then === "function";
 
+/** `false` and an empty text come from a condition, such as `isOwner && "Also delete its files"`. */
+const isShown = (node: ReactNode) => node != null && node !== false && node !== "";
+
 function messageOf(error: unknown, fallback: string): string {
   const message = error instanceof Error ? error.message : error;
   return typeof message === "string" && message ? message : fallback;
@@ -196,9 +199,19 @@ const Question = forwardRef<HTMLDivElement, QuestionProps>(function Question(
   /** Set while something is under way. */
   const work = useRef<AbortController | null>(null);
 
-  // Closed or gone while something was under way: nobody waits for it any more.
+  // Each opening starts anew, also one that comes while the last is still fading.
+  const [opening, setOpening] = useState({ open, count: 0 });
+  if (opening.open !== open) setOpening({ open, count: opening.count + (open ? 1 : 0) });
+
+  // Closed or gone while something was under way: nobody waits for it any more, even if it never ends.
   // biome-ignore lint/correctness/useExhaustiveDependencies: closing it ends what the opening began
-  useEffect(() => () => work.current?.abort(), [open]);
+  useEffect(
+    () => () => {
+      work.current?.abort();
+      work.current = null;
+    },
+    [open],
+  );
 
   const start = focus ?? (field ? "field" : variant === "destructive" ? "cancel" : "action");
   return (
@@ -222,8 +235,8 @@ const Question = forwardRef<HTMLDivElement, QuestionProps>(function Question(
         initialFocus={{ field: input, cancel: cancelButton, action: actionButton }[start]}
         {...props}
       >
-        {/* Goes with the popup, so each opening starts anew. */}
         <QuestionForm
+          key={opening.count}
           {...{ title, description, action, cancel, variant, icon, abortable, checkbox, field }}
           {...{ failed, run, onDone, open, work, input, cancelButton, actionButton }}
           close={() => actions.current?.close()}
@@ -291,6 +304,7 @@ function QuestionForm({
       if (signal.aborted) return;
       if (problem) {
         setWrong(problem);
+        setFailure(null);
         input.current?.focus();
         return;
       }
@@ -328,7 +342,7 @@ function QuestionForm({
   return (
     <form noValidate data-slot="confirm-form" className="contents" onSubmit={submit}>
       <div data-slot="confirm-head" className="flex flex-col gap-4">
-        {icon != null && icon !== false && (
+        {isShown(icon) && (
           <span
             data-slot="confirm-icon"
             aria-hidden="true"
@@ -339,7 +353,7 @@ function QuestionForm({
         )}
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
-          {description != null && (
+          {isShown(description) && (
             // Not a paragraph, so that a list can stand in it.
             <AlertDialogDescription render={<div />}>{description}</AlertDialogDescription>
           )}
@@ -372,7 +386,7 @@ function QuestionForm({
           )}
         </Field>
       )}
-      {checkbox != null && (
+      {isShown(checkbox) && (
         <Field>
           <FieldLabel>
             <Checkbox checked={checked} onCheckedChange={setChecked} readOnly={pending} />

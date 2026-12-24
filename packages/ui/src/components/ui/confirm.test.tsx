@@ -294,6 +294,16 @@ describe("promptText", () => {
     expect(field()).toHaveValue("Plans");
     expect(onConfirm).toHaveBeenCalledWith(expect.objectContaining({ text: "Plans" }));
   });
+
+  it("says only what is wrong now", async () => {
+    const onConfirm = vi.fn().mockRejectedValueOnce(new Error("No connection."));
+    await prompt({ onConfirm, required: true, defaultValue: "Plans" });
+    await userEvent.click(button("Rename"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("No connection.");
+    await userEvent.clear(field());
+    await userEvent.click(button("Rename"));
+    expect(screen.getByRole("alert")).toHaveTextContent("Fill this in.");
+  });
 });
 
 describe("ConfirmDialog", () => {
@@ -347,6 +357,29 @@ describe("ConfirmDialog", () => {
     expect(seen?.aborted).toBe(false);
     unmount();
     expect(seen?.aborted).toBe(true);
+  });
+
+  it("starts anew after a cancelled work that never ends", async () => {
+    const onConfirm = vi.fn(() => new Promise(() => {}));
+    show({ abortable: true, onConfirm, checkbox: "Tell the others" });
+    await userEvent.click(button("Leave"));
+    await dialog();
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(button("Confirm"));
+    // Opened again at once, while the closing one may still be there.
+    fireEvent.click(button("Cancel"));
+    fireEvent.click(screen.getByRole("button", { name: "Leave", hidden: true }));
+    await dialog();
+    expect(button("Confirm")).not.toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
+    await userEvent.click(button("Confirm"));
+    expect(onConfirm).toHaveBeenCalledTimes(2);
+  });
+
+  it("draws nothing for what a condition leaves out", async () => {
+    show({ defaultOpen: true, description: false, checkbox: false, icon: false });
+    expect(await dialog()).not.toHaveAttribute("aria-describedby");
+    expect(screen.queryByRole("checkbox")).toBeNull();
   });
 
   it("doesn't submit a form around it", async () => {
