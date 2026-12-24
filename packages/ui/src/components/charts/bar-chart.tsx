@@ -20,7 +20,7 @@ import {
   readValue,
   round,
   seriesColor,
-  tickFormat,
+  tickTexts,
   valueFormat,
 } from "../../lib/chart-utils.js";
 import {
@@ -336,10 +336,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
   const descriptionId = `${useId()}-description`;
   const resolved = useChartLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
-  const formatTicks = (ticks: readonly number[]) => {
-    const step = (ticks[1] as number) - (ticks[0] as number);
-    return ticks.map(tickFormat(step, resolved, format, axisFormat).format);
-  };
+  const formatTicks = (ticks: readonly number[]) => tickTexts(ticks, resolved, format, axisFormat);
 
   const rows = data.map((row) => String((row as Record<string, unknown>)[index]));
   const views = series.map((item, s) => ({

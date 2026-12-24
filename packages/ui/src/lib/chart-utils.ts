@@ -284,6 +284,17 @@ export function tickFormat(
   );
 }
 
+/** An axis's ticks as `tickFormat` writes them, with the step between the first two. */
+export function tickTexts(
+  ticks: readonly number[],
+  locale: Intl.LocalesArgument,
+  format?: Intl.NumberFormatOptions,
+  axisFormat?: Intl.NumberFormatOptions,
+): string[] {
+  const step = (ticks[1] as number) - (ticks[0] as number);
+  return ticks.map(tickFormat(step, locale, format, axisFormat).format);
+}
+
 /** "var(--chart-1, oklch(0.5 0.22 265))" … "var(--chart-5, oklch(0.42 0.14 330))": the light values of the theme. */
 export const chartColors = [
   "var(--chart-1, oklch(0.5 0.22 265))",

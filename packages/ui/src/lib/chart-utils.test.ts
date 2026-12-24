@@ -21,6 +21,7 @@ import {
   shares,
   smoothSegments,
   tickFormat,
+  tickTexts,
   valueFormat,
   valueRuns,
   xPercent,
@@ -309,11 +310,8 @@ describe("number formats", () => {
     expect(tickFormat(0.0025, "en-US", currency, own).format(0.0025)).toBe("0%");
   });
 
-  const printed = (max: number, format?: Intl.NumberFormatOptions, min = 0) => {
-    const ticks = niceTicks(min, max);
-    const step = (ticks[1] as number) - (ticks[0] as number);
-    return ticks.map(tickFormat(step, "en-US", format).format);
-  };
+  const printed = (max: number, format?: Intl.NumberFormatOptions, min = 0) =>
+    tickTexts(niceTicks(min, max), "en-US", format);
 
   it.each([
     ["cents", 0.05, currency, ["$0.00", "$0.02", "$0.04", "$0.06"]],

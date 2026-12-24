@@ -19,7 +19,7 @@ import {
   readValue,
   round,
   seriesColor,
-  tickFormat,
+  tickTexts,
   valueFormat,
   valueRuns,
 } from "../../lib/chart-utils.js";
@@ -235,10 +235,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
   const descriptionId = `${id}-description`;
   const resolved = useChartLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
-  const formatTicks = (ticks: readonly number[]) => {
-    const step = (ticks[1] as number) - (ticks[0] as number);
-    return ticks.map(tickFormat(step, resolved, format, axisFormat).format);
-  };
+  const formatTicks = (ticks: readonly number[]) => tickTexts(ticks, resolved, format, axisFormat);
 
   const views = series.map((item, s) => ({
     key: item.key,
