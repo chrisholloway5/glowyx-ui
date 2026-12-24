@@ -6,7 +6,8 @@ const options: PropDocs<UseScrollRestoreOptions> = {
   id: {
     type: "string",
     default: '"main"',
-    description: "Tells two areas of one page apart.",
+    description:
+      "Tells two areas of one page apart, or two contents of one area: with the open tab's name, each tab keeps its own place.",
   },
   entry: {
     type: "string",
@@ -51,7 +52,7 @@ export default {
     {
       id: "visits",
       title: "New links start at the top",
-      text: "Each step in the history is a visit of its own. A pressed link makes a new one, which has no stored position, so the area starts at the top, also when the same element shows the next page. If the new address has a hash, the area is left where it is, for the browser or your router to find the place.",
+      text: "Each step in the history is a visit of its own. A pressed link makes a new one, which has no stored position, so the area starts at the top, also when the same element shows the next page. If the new address has a hash, the area is left where it is, for the browser or your router to find the place. A step that is replaced stays the same visit to the browser, so if you redirect with `replace`, pass your router's key as below.",
     },
     {
       id: "router",
@@ -82,5 +83,6 @@ export default {
   returns: { type: "void", description: "Nothing: it moves the element by itself." },
   accessibility:
     "It moves the content only, never the focus. Move that yourself when the page changes, with `preventScroll` where a position comes back.",
-  motion: "The position is set before the first paint and never glides.",
+  motion:
+    "The position is set at once and never glides: before the browser paints what React renders, or, on a page that comes from a server, as soon as the script runs.",
 } as const satisfies Item;
