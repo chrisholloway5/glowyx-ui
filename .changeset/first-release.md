@@ -11,7 +11,7 @@ The first release: 46 free, MIT-licensed React components. (0.0.0 was a placehol
 - **Ready for server rendering.** It works in the Next.js App Router, and parts that are only markup, such as Card and Badge, stay server components. If you build with webpack, one setting keeps the components you don't use out of the page: [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack) has it.
 - **Right to left.** The components follow the page's writing direction. Wrap your app in `DirectionProvider` so that the arrow keys do too.
 
-It needs React 18.2 or later, and it ships as ES modules with TypeScript types. Import everything from `glowyx-ui`, or a component from a path of its own, such as `glowyx-ui/button`. The [docs](https://chrisholloway5.github.io/glowyx-ui/) have a live preview and the props of every component.
+It needs React 18.2 or later, and it ships as ES modules with TypeScript types. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4. Import everything from `glowyx-ui`, or a component from a path of its own, such as `glowyx-ui/button`. The [docs](https://chrisholloway5.github.io/glowyx-ui/) have a live preview and the props of every component.
 
 Until 1.0, a minor version such as 0.2.0 may change how a component is used. This changelog will mark each such change "Breaking:" and say what to do. A patch version such as 0.1.1 only fixes things.
 

@@ -63,7 +63,7 @@ The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks
 
 ### Install the package
 
-Glowyx UI needs React 18.2 or later. Its TypeScript types are included.
+Glowyx UI needs React 18.2 or later. Its TypeScript types are included. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
 
 ```bash
 npm install glowyx-ui

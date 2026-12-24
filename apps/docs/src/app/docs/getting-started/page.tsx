@@ -153,7 +153,10 @@ export default function GettingStarted() {
       </nav>
 
       <Section id="install-the-package" title="Install the package">
-        <P>Glowyx UI needs React 18.2 or later.</P>
+        <P>
+          Glowyx UI needs React 18.2 or later. The oldest browsers it supports are Chrome and Edge
+          111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
+        </P>
         <CodeBlock lang="bash" code="npm install glowyx-ui" />
 
         <SubHeading>With Tailwind CSS v4</SubHeading>

@@ -224,6 +224,19 @@ describe("the front pages", () => {
     "README.md",
     "packages/ui/README.md",
     "apps/docs/src/app/docs/getting-started/page.tsx",
+    ".changeset/first-release.md",
+  ])("%s names the oldest browsers", (page) => {
+    // Tailwind CSS v4's own, whose CSS ours is. What Base UI supports is no newer.
+    if (!existsSync(join(repo, page))) return; // The note goes into the changelog at a release.
+    expect(read(page).replace(/\s+/g, " ")).toContain(
+      "Chrome and Edge 111, Safari 16.4 and Firefox 128",
+    );
+  });
+
+  it.each([
+    "README.md",
+    "packages/ui/README.md",
+    "apps/docs/src/app/docs/getting-started/page.tsx",
     "wiki/FAQ.md",
   ])("%s says the same of Next.js with webpack", (page) => {
     expect(read(page).replace(/\s+/g, " ")).toContain(

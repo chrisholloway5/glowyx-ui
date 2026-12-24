@@ -10,7 +10,7 @@ Use them in one of two ways: install this package, with or without Tailwind CSS,
 
 ## Install the package
 
-You need React 18.2 or later. TypeScript types are included.
+You need React 18.2 or later. TypeScript types are included. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
 
 ```bash
 npm install glowyx-ui
