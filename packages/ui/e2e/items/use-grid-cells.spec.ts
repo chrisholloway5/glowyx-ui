@@ -11,7 +11,7 @@ const middleOf = async (locator: Locator) => {
   if (!box) throw new Error("It has no box");
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 };
-const range = (page: Page) => page.evaluate(() => window.range);
+const range = (page: Page) => page.evaluate(() => window.markedCells);
 
 test("marks by dragging in any direction, and no text", everywhere, async ({ page }) => {
   await open(page);

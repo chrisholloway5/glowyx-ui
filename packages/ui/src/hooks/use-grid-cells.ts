@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type RefCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { isApple } from "../lib/hotkey.js";
@@ -262,7 +263,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
       ? null
       : { start: clamp(ownRange.start, 0), end: clamp(ownRange.end, 0) };
 
-  const [held] = useState(() => ({
+  const held = useRef({
     root: null as HTMLElement | null,
     observer: null as MutationObserver | null,
     /** Whether the focus is in the grid. Something that is taken away while it has the focus says no goodbye. */
@@ -272,7 +273,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     /** A cell that Tab reaches in place of the active one, which isn't drawn. */
     standIn: null as Element | null,
     endDrag: null as (() => void) | null,
-  }));
+  });
 
   const setActive = (next: CellPosition) =>
     setOwnActive((last) => (isSame(last, next) ? last : next));
@@ -284,14 +285,16 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
   /** The cell of this grid that something stands in. One of a grid inside a cell is that grid's. */
   function cellOf(target: EventTarget | null): HTMLElement | null {
     const cell = (target as Element | null)?.closest?.<HTMLElement>(CELL);
-    return cell && cell.closest(GRID) === held.root ? cell : null;
+    return cell && cell.closest(GRID) === held.current.root ? cell : null;
   }
   const placeOf = (cell: Element): CellPosition => {
     const [row, column] = (cell.getAttribute("data-grid-cell") ?? "").split(":").map(Number);
     return { row: row ?? 0, column: column ?? 0 };
   };
   function find(cell: CellPosition): HTMLElement | null {
-    const all = held.root?.querySelectorAll<HTMLElement>(`[data-grid-cell="${nameOf(cell)}"]`);
+    const all = held.current.root?.querySelectorAll<HTMLElement>(
+      `[data-grid-cell="${nameOf(cell)}"]`,
+    );
     return [...(all ?? [])].find((each) => cellOf(each) === each) ?? null;
   }
 
@@ -307,7 +310,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
   /** Leaves one stop for Tab in the whole grid: the active cell, or what is used in it. */
   const arrange = useStableCallback((focused: Element | null) => {
-    const { root, observer } = held;
+    const { root, observer } = held.current;
     if (!root) return;
     const cell = active && find(active);
     for (const each of root.querySelectorAll(CELL)) {
@@ -324,21 +327,22 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     const standIn = cell
       ? null
       : ([...root.querySelectorAll(CELL)].find((each) => cellOf(each) === each) ?? null);
-    if (held.standIn !== standIn && held.standIn !== cell) setTabIndex(held.standIn, "-1");
+    if (held.current.standIn !== standIn && held.current.standIn !== cell)
+      setTabIndex(held.current.standIn, "-1");
     setTabIndex(standIn, "0");
-    held.standIn = standIn;
+    held.current.standIn = standIn;
     // What was changed here is no news.
     observer?.takeRecords();
   });
 
   /** Gives the focus to the cell that waits for it, or that has lost it. */
   const settle = useStableCallback(() => {
-    const { root, isInside, wanted, endDrag } = held;
+    const { root, isInside, wanted, endDrag } = held.current;
     if (!root || endDrag || !active) return;
     if (wanted) {
       const cell = isSame(wanted, active) ? find(wanted) : null;
       if (cell) {
-        held.wanted = null;
+        held.current.wanted = null;
         cell.focus();
       }
       return;
@@ -357,13 +361,13 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
   useIsomorphicLayoutEffect(() => {
     settle();
-    if (held.root) arrange(focusedIn(held.root));
+    if (held.current.root) arrange(focusedIn(held.current.root));
   });
 
   // Held as state, so that another element is found, whatever `render` does.
   const [element, setElement] = useState<HTMLElement | null>(null);
   useIsomorphicLayoutEffect(() => {
-    held.root = element;
+    held.current.root = element;
     if (!element) return;
     arrange(focusedIn(element));
     if (typeof MutationObserver === "undefined") return;
@@ -377,15 +381,15 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
       childList: true,
       attributeFilter: ["tabindex", "disabled", "hidden"],
     });
-    held.observer = observer;
+    held.current.observer = observer;
     return () => {
       observer.disconnect();
-      held.observer = null;
-      held.root = null;
+      held.current.observer = null;
+      held.current.root = null;
     };
-  }, [element, held, arrange, settle]);
+  }, [element, arrange, settle]);
 
-  useEffect(() => () => held.endDrag?.(), [held]);
+  useEffect(() => () => held.current.endDrag?.(), []);
 
   // ---- Moving.
 
@@ -408,10 +412,10 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
     if (isSame(next, active) && !isAsked) return;
     onReveal?.(next);
     setActive(next);
-    held.wanted = next;
+    held.current.wanted = next;
     const cell = find(next);
     if (cell) {
-      held.wanted = null;
+      held.current.wanted = null;
       cell.focus();
     }
   }
@@ -513,12 +517,12 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
   function onFocus(event: FocusEvent<HTMLElement>) {
     // What opens from a cell, such as a menu, is React's child of it and stands elsewhere on the page.
-    if (!held.root?.contains(event.target)) return;
-    held.isInside = true;
+    if (!held.current.root?.contains(event.target)) return;
+    held.current.isInside = true;
     const cell = cellOf(event.target);
-    if (!cell || held.endDrag) return;
+    if (!cell || held.current.endDrag) return;
     const place = placeOf(cell);
-    held.wanted = null;
+    held.current.wanted = null;
     setActive(place);
     // Its controls are taken out of the Tab order until this cell is the active one.
     controlsOf(cell).forEach(putBack);
@@ -528,12 +532,12 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
   }
 
   function onBlur(event: FocusEvent<HTMLElement>) {
-    const { root } = held;
+    const { root } = held.current;
     if (!root?.contains(event.target)) return;
     const next = event.relatedTarget as Element | null;
     if (next && root.contains(next)) return;
-    held.isInside = false;
-    held.wanted = null;
+    held.current.isInside = false;
+    held.current.wanted = null;
     arrange(null);
   }
 
@@ -541,7 +545,7 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
   /** The cell under a pointer, or the nearest one while it is outside the grid. */
   function cellAt(x: number, y: number): CellPosition | null {
-    const { root } = held;
+    const { root } = held.current;
     if (!root) return null;
     let area = windowOf(root);
     for (let at = root.parentElement; at; at = at.parentElement) {
@@ -577,9 +581,9 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
 
   /** Follows a pointer that is down, and scrolls what it comes to the edge of. */
   function drag(kind: "mouse" | "pointer", anchor: CellPosition, x: number, y: number) {
-    const { root } = held;
+    const { root } = held.current;
     if (!root) return;
-    held.endDrag?.();
+    held.current.endDrag?.();
     const page = root.ownerDocument;
     let point = { x, y };
     let moved = false;
@@ -620,14 +624,14 @@ export function useGridCells(options: UseGridCellsOptions): UseGridCellsReturn {
       page.removeEventListener(`${kind}move`, move);
       page.removeEventListener(`${kind}up`, end);
       page.removeEventListener("pointercancel", end);
-      held.endDrag = null;
+      held.current.endDrag = null;
       if (moved) land();
     };
     page.addEventListener(`${kind}move`, move);
     page.addEventListener(`${kind}up`, end);
     page.addEventListener("pointercancel", end);
     frame = requestAnimationFrame(tick);
-    held.endDrag = end;
+    held.current.endDrag = end;
   }
 
   // Not pointerdown: a finger's comes before it is known whether it scrolls, its mousedown after a tap.

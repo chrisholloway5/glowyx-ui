@@ -6,13 +6,13 @@ import { createRoot } from "react-dom/client";
 declare global {
   interface Window {
     /** The last range, such as "1:0>2:3". */
-    range: string;
+    markedCells: string;
   }
 }
-window.range = "";
+window.markedCells = "";
 
 const tell = (range: CellRange | null) => {
-  window.range = range
+  window.markedCells = range
     ? `${range.start.row}:${range.start.column}>${range.end.row}:${range.end.column}`
     : "none";
 };
