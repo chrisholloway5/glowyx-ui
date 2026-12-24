@@ -8,8 +8,10 @@ export type Exports = Record<string, string | Record<string, string>>;
  * something from has a path of its own, named like its file: `glowyx-ui/button`. In Next.js with
  * webpack, a server component that takes a Button from the barrel ships every component, and one
  * such import undoes the rest, so none may be missing. A module that gives the barrel only types needs
- * none: types add nothing to a page. The two stylesheets have types beside them, because TypeScript 7
- * rejects an import it knows nothing about. `files` holds the package's files, each starting with "./".
+ * none: types add nothing to a page. Each stylesheet that is for an app to import has a path too, with
+ * types beside it, because TypeScript 7 rejects an import it knows nothing about: the first two always,
+ * the theme without the scan and the other themes when they were built. `files` holds the package's
+ * files, each starting with "./".
  */
 export function entryPointProblems(
   exports: Exports,
@@ -21,7 +23,13 @@ export function entryPointProblems(
     [".", JSON.stringify({ types: "./dist/index.d.ts", default: "./dist/index.js" })],
     ["./package.json", JSON.stringify("./package.json")],
   ]);
-  for (const name of ["styles.css", "theme.css"]) {
+  const themes = Array.from(
+    files,
+    (file) => file.match(/^\.\/dist\/(theme-only|themes\/[^/]+)\.css$/)?.[1],
+  )
+    .filter((name) => name !== undefined)
+    .map((name) => `${name}.css`);
+  for (const name of ["styles.css", "theme.css", ...themes]) {
     const entry = { types: `./dist/${name}.d.ts`, default: `./dist/${name}` };
     expected.set(`./${name}`, JSON.stringify(entry));
   }
@@ -53,7 +61,19 @@ export function entryPointProblems(
   return problems;
 }
 
-/** The names a .d.ts file exports, as tsc writes it. */
+/** Where the names of the barrel, src/index.ts, and those of the types built from it differ. */
+export function barrelProblems(barrel: string, types: string): string[] {
+  const named = new Set(exportedNames(barrel));
+  const built = new Set(exportedNames(types));
+  return [
+    ...[...named].filter((name) => !built.has(name)).map((name) => `lacks ${name}`),
+    ...[...built]
+      .filter((name) => !named.has(name))
+      .map((name) => `has ${name}, and src/index.ts doesn't`),
+  ].map((problem) => `dist/index.d.ts ${problem}`);
+}
+
+/** The names a .d.ts file exports, as tsc writes it, or the barrel, which has the same form. */
 export function exportedNames(types: string): string[] {
   const statement =
     /^export (?:(?:type )?\{([^}]*)\}|(\*|default\b)|(?:declare )?(?:abstract )?[a-z]+ ([\w$]+))/gm;
