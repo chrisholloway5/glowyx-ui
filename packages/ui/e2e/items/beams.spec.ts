@@ -1,19 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
-import {
-  effectPage,
-  expectGoesOnFromPause,
-  picture,
-  testEffectPage,
-  worstContrast,
-} from "./page.js";
+import { expectGoesOnFromPause, itemPage, picture, testEffectPage, worstContrast } from "./page.js";
 
-const { open } = effectPage("beams");
+const { open } = itemPage("beams");
 testEffectPage("beams", open, { scene: "Hero", continuous: true });
 
-test("fills its section, lets clicks through, and is gone on paper and in forced colours", async ({
-  page,
-  browserName,
-}) => {
+test("fills its section, lets clicks through, and is gone on paper and in forced colours", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Hero");
   const section = page.locator("section");
   expect(await root.boundingBox()).toEqual(await section.boundingBox());
@@ -30,9 +23,9 @@ test("fills its section, lets clicks through, and is gone on paper and in forced
   await expect(root).toBeHidden();
 });
 
-test("with a height of its own it stays at the top, and a link in its light still works", async ({
-  page,
-}) => {
+test("with a height of its own it stays at the top, and a link in its light still works", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Tall");
   const { x, y, height } = (await root.boundingBox()) ?? {};
   expect({ x, y, height }).toEqual({ x: 0, y: 0, height: 900 });
@@ -83,7 +76,9 @@ async function hold(page: Page, share: number): Promise<void> {
   }, share);
 }
 
-test("shows its first frame when it stands still, and without script", async ({ page }) => {
+test("shows its first frame when it stands still, and without script", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 960, height: 480 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Bare");
@@ -101,9 +96,9 @@ test("shows its first frame when it stands still, and without script", async ({ 
 });
 
 for (const dark of [false, true]) {
-  test(`its light has faded out where the section ends, ${dark ? "dark" : "light"}`, async ({
-    page,
-  }) => {
+  test(`its light has faded out where the section ends, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     // The page goes on below this section in the same colour, so a cut would show as a line.
     const root = await open(page, "Hero", { dark });
     const box = await root.boundingBox();
@@ -123,12 +118,16 @@ for (const dark of [false, true]) {
   });
 }
 
-test("pausing holds the frame it is on, and playing goes on from there", async ({ page }) => {
+test("pausing holds the frame it is on, and playing goes on from there", {
+  tag: "@engines",
+}, async ({ page }) => {
   await expectGoesOnFromPause(page, await open(page, "Hero"));
 });
 
 for (const dark of [false, true]) {
-  test(`muted text stays readable anywhere on it, ${dark ? "dark" : "light"}`, async ({ page }) => {
+  test(`muted text stays readable anywhere on it, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     test.setTimeout(90_000);
     for (const [width, height] of [
       [320, 560],
@@ -148,7 +147,7 @@ for (const dark of [false, true]) {
   });
 }
 
-test("a style makes the light come from the right", async ({ page }) => {
+test("a style makes the light come from the right", { tag: "@engines" }, async ({ page }) => {
   await page.setViewportSize({ width: 960, height: 480 });
   const edges = () =>
     page.locator("[data-beams-beam]").evaluateAll((beams) =>
