@@ -10,23 +10,27 @@ const MOST = 300_000;
 
 const src = join(import.meta.dirname, "..", "src");
 
-/** The words that only one piece's examples have, for examples that run in the browser. */
-const words = items.filter(isDrawn).flatMap((item) => {
-  const texts = item.examples
-    .map((name) => readFileSync(join(src, "examples", `${name}.tsx`), "utf8"))
-    .filter((text) => text.startsWith('"use client"'))
-    .flatMap((text) => [...text.matchAll(/"([^"\n]{12,})"/g)].map(([, word = ""]) => word))
-    .filter((word) => /^[\w ]*[a-z] [\w ]*$/.test(word));
-  return texts.map((word) => ({ item, word }));
-});
+/** What each piece's examples say, and whether the example runs in the browser. */
+const words = items.filter(isDrawn).flatMap((item) =>
+  item.examples.flatMap((name) => {
+    const text = readFileSync(join(src, "examples", `${name}.tsx`), "utf8");
+    return [...text.matchAll(/"([^"\n]{12,})"/g)]
+      .map(([, word = ""]) => word)
+      .filter((word) => /^[\w ]*[a-z] [\w ]*$/.test(word))
+      .map((word) => ({ item, word, runs: text.startsWith('"use client"') }));
+  }),
+);
 /** What the site itself says on every page, such as in its sidebar. */
 const siteWords = readdirSync(join(src, "site"), { recursive: true, encoding: "utf8" })
   .filter((name) => name.endsWith(".tsx"))
   .map((name) => readFileSync(join(src, "site", name), "utf8"))
   .join("\n");
+/** The words that tell whose code a script holds: only one piece says them, in an example that runs there. */
 const wordsOfOne = words.filter(
-  ({ item, word }) =>
-    !siteWords.includes(word) && !words.some((other) => other.word === word && other.item !== item),
+  ({ item, word, runs }) =>
+    runs &&
+    !siteWords.includes(word) &&
+    !words.some((other) => other.word === word && other.item !== item),
 );
 
 /** Every script the page brings at first. */

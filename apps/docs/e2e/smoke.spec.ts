@@ -10,23 +10,32 @@ async function tabTo(page: Page, target: Locator) {
   throw new Error("Tab never reached the control");
 }
 
-for (const [slug, examples] of [
+/** Opens a page and waits until its script is there: a press before that is lost. */
+const open = (page: Page, path: string) => page.goto(path, { waitUntil: "networkidle" });
+
+for (const [slug, count] of [
   ["aurora", 1],
   ["gradient-text", 2],
 ] as const) {
   test(`every example of ${slug} has a button that stops it`, async ({ page }) => {
-    await page.goto(`/docs/components/${slug}/`);
-    const running = () =>
-      page.evaluate(
-        () => document.getAnimations().filter(({ playState }) => playState === "running").length,
-      );
-    const pause = page.getByRole("button", { name: "Pause motion" });
-    await expect(pause).toHaveCount(examples);
-    for (let left = examples; left > 0; left -= 1) {
-      await pause.first().scrollIntoViewIfNeeded();
+    await open(page, `/docs/components/${slug}/`);
+    const button = page.getByRole("button", { name: /^(Pause|Resume) motion$/ });
+    const examples = page.locator("[data-slot=tabs]").filter({ has: button });
+    await expect(examples).toHaveCount(count);
+    for (const example of await examples.all()) {
+      const running = () =>
+        example.evaluate(
+          (box) =>
+            document
+              .getAnimations()
+              .filter(({ playState }) => playState === "running")
+              .filter(({ effect }) => box.contains((effect as KeyframeEffect).target)).length,
+        );
+      const pause = example.getByRole("button", { name: "Pause motion" });
+      await pause.scrollIntoViewIfNeeded();
       await expect.poll(running).toBeGreaterThan(0);
-      await pause.first().click();
-      await expect(pause).toHaveCount(left - 1);
+      await pause.click();
+      await expect(pause).toBeHidden();
       await expect.poll(running).toBe(0);
     }
   });
@@ -131,7 +140,7 @@ test("serves the copy registry", async ({ request }) => {
 });
 
 test("install tabs switch with the arrow keys", async ({ page }) => {
-  await page.goto("/docs/components/button/");
+  await open(page, "/docs/components/button/");
   const tablist = page.getByRole("tablist", { name: "Installation" });
   await tablist.getByRole("tab", { name: "Package" }).click();
   await page.keyboard.press("ArrowRight");
@@ -148,7 +157,7 @@ test("install tabs switch with the arrow keys", async ({ page }) => {
 });
 
 test("the code toggle shows an example's source", async ({ page }) => {
-  await page.goto("/docs/components/button/");
+  await open(page, "/docs/components/button/");
   await page.getByRole("tab", { name: "Code" }).first().click();
   await expect(page.getByRole("tabpanel", { name: "Code" }).first()).toContainText(
     'from "glowyx-ui"',
@@ -156,7 +165,7 @@ test("the code toggle shows an example's source", async ({ page }) => {
 });
 
 test("the Tabs example shows the panel of the tab you choose", async ({ page }) => {
-  await page.goto("/docs/components/tabs/");
+  await open(page, "/docs/components/tabs/");
   await page.getByRole("tab", { name: "Activity" }).first().click();
   await expect(page.getByRole("tabpanel", { name: "Activity" })).toHaveText(
     "The last change was merged two hours ago.",
@@ -164,13 +173,13 @@ test("the Tabs example shows the panel of the tab you choose", async ({ page }) 
 });
 
 test("the Accordion example opens a section and shows its answer", async ({ page }) => {
-  await page.goto("/docs/components/accordion/");
+  await open(page, "/docs/components/accordion/");
   await page.getByRole("button", { name: "Is there a free plan?" }).first().click();
   await expect(page.getByText("The free plan covers one project.").first()).toBeVisible();
 });
 
 test("the Collapsible example shows its content when opened", async ({ page }) => {
-  await page.goto("/docs/components/collapsible/");
+  await open(page, "/docs/components/collapsible/");
   const trigger = page.getByRole("button", { name: "Show items" }).first();
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -178,13 +187,13 @@ test("the Collapsible example shows its content when opened", async ({ page }) =
 });
 
 test("the Breadcrumbs example opens its collapsed pages in a menu", async ({ page }) => {
-  await page.goto("/docs/components/breadcrumbs/");
+  await open(page, "/docs/components/breadcrumbs/");
   await page.getByRole("button", { name: "More pages" }).first().click();
   await expect(page.getByRole("menuitem", { name: "Getting started" })).toBeVisible();
 });
 
 test("the Pagination example moves to the page you press", async ({ page }) => {
-  await page.goto("/docs/components/pagination/");
+  await open(page, "/docs/components/pagination/");
   await page.getByRole("button", { name: "6", exact: true }).click();
   await expect(page.getByRole("button", { name: "6", exact: true })).toHaveAttribute(
     "aria-current",
@@ -193,7 +202,7 @@ test("the Pagination example moves to the page you press", async ({ page }) => {
 });
 
 test("the sortable Table example sorts by a column", async ({ page }) => {
-  await page.goto("/docs/components/table/");
+  await open(page, "/docs/components/table/");
   const table = page
     .getByRole("table")
     .filter({ has: page.getByRole("button", { name: "Amount" }) });
@@ -207,7 +216,7 @@ test("the sortable Table example sorts by a column", async ({ page }) => {
 
 withClipboard("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/docs/components/card/");
+  await open(page, "/docs/components/card/");
   const usage = page.locator("#usage").locator("..");
   await usage.getByRole("button", { name: "Copy" }).click();
   await expect(usage.getByRole("status")).toHaveText("Copied");
@@ -216,7 +225,7 @@ withClipboard("Copy puts the code on the clipboard and says so", async ({ page, 
 });
 
 test("the Dialog example opens and closes with the keyboard", async ({ page }) => {
-  await page.goto("/docs/components/dialog/");
+  await open(page, "/docs/components/dialog/");
   const trigger = page.getByRole("button", { name: "Edit profile" }).first();
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -230,7 +239,7 @@ test("the Dialog example opens and closes with the keyboard", async ({ page }) =
 test("the Drawer example opens from the right and Escape returns focus to its trigger", async ({
   page,
 }) => {
-  await page.goto("/docs/components/drawer/");
+  await open(page, "/docs/components/drawer/");
   const trigger = page.getByRole("button", { name: "Filters" }).first();
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -243,7 +252,7 @@ test("the Drawer example opens from the right and Escape returns focus to its tr
 });
 
 test("the Popover example opens and Escape returns focus to its trigger", async ({ page }) => {
-  await page.goto("/docs/components/popover/");
+  await open(page, "/docs/components/popover/");
   const trigger = page.getByRole("button", { name: "Invite" }).first();
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -255,7 +264,7 @@ test("the Popover example opens and Escape returns focus to its trigger", async 
 });
 
 test("the Tooltip example shows its tip on keyboard focus", async ({ page }) => {
-  await page.goto("/docs/components/tooltip/");
+  await open(page, "/docs/components/tooltip/");
   const trigger = page.getByRole("button", { name: "Add item" }).first();
   await trigger.focus();
   const tip = page.locator("[data-slot=tooltip-content]", { hasText: "Add item" });
@@ -268,7 +277,7 @@ test("the Tooltip example shows its tip on keyboard focus", async ({ page }) => 
 test("the Preview Card example shows its card on keyboard focus and keeps focus on the link", async ({
   page,
 }) => {
-  await page.goto("/docs/components/preview-card/");
+  await open(page, "/docs/components/preview-card/");
   const link = page.getByRole("link", { name: "Base UI" }).first();
   await link.focus();
   const card = page.locator("[data-slot=preview-card-content]");
@@ -281,15 +290,16 @@ test("the Preview Card example shows its card on keyboard focus and keeps focus 
 });
 
 test("the Toast example shows a toast in the Notifications region", async ({ page }) => {
-  await page.goto("/docs/components/toast/");
-  await page.getByRole("button", { name: "Save changes" }).first().click();
+  await open(page, "/docs/components/toast/");
+  // The first is that of the live panel, whose toast has no second line.
+  await page.getByRole("button", { name: "Save changes" }).last().click();
   const region = page.getByRole("region", { name: "Notifications" });
   await expect(region.getByText("Changes saved")).toBeVisible();
   await expect(region.getByText("Your profile is up to date.")).toBeVisible();
 });
 
 test("the Menu example opens with the keyboard and returns focus on Escape", async ({ page }) => {
-  await page.goto("/docs/components/menu/");
+  await open(page, "/docs/components/menu/");
   const trigger = page.getByRole("button", { name: "Options" }).first();
   await trigger.focus();
   await page.keyboard.press("ArrowDown");
@@ -302,7 +312,7 @@ test("the Menu example opens with the keyboard and returns focus on Escape", asy
 });
 
 test("the Context Menu example opens on right-click", async ({ page }) => {
-  await page.goto("/docs/components/context-menu/");
+  await open(page, "/docs/components/context-menu/");
   await page.getByText("Q3 report.pdf").first().click({ button: "right" });
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
@@ -312,7 +322,7 @@ test("the Context Menu example opens on right-click", async ({ page }) => {
 });
 
 test("the Select example opens with the keyboard and closes with Escape", async ({ page }) => {
-  await page.goto("/docs/components/select/");
+  await open(page, "/docs/components/select/");
   const trigger = page.getByRole("combobox", { name: "Fruit" }).first();
   await trigger.focus();
   await page.keyboard.press("ArrowDown");
@@ -326,7 +336,7 @@ test("the Select example opens with the keyboard and closes with Escape", async 
 test("the Form's Reset example clears the errors and leaves the focus on its button", async ({
   page,
 }) => {
-  await page.goto("/docs/components/form/");
+  await open(page, "/docs/components/form/");
   const form = page.getByRole("form", { name: "Invite" });
   const name = form.getByRole("textbox", { name: "Name" });
   const errors = form.locator("[data-slot=field-error]");
@@ -351,7 +361,7 @@ test("the Form's Reset example clears the errors and leaves the focus on its but
 });
 
 test("the Combobox example filters as you type and closes with Escape", async ({ page }) => {
-  await page.goto("/docs/components/combobox/");
+  await open(page, "/docs/components/combobox/");
   const input = page.getByRole("combobox", { name: "Fruit" }).first();
   await input.fill("ap");
   await expect(page.getByRole("option")).toHaveCount(2);
@@ -360,7 +370,7 @@ test("the Combobox example filters as you type and closes with Escape", async ({
 });
 
 test("the Combobox's empty message stays rendered while options show", async ({ page }) => {
-  await page.goto("/docs/components/combobox/");
+  await open(page, "/docs/components/combobox/");
   await page.getByRole("combobox", { name: "Fruit" }).first().focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("listbox")).toBeVisible();
@@ -371,7 +381,7 @@ test("the Combobox's empty message stays rendered while options show", async ({ 
 });
 
 test("an open dialog covers the sticky site header", async ({ page }) => {
-  await page.goto("/docs/components/dialog/");
+  await open(page, "/docs/components/dialog/");
   await page.getByRole("button", { name: "Edit profile" }).first().click();
   await expect(page.getByRole("dialog", { name: "Edit profile" })).toBeVisible();
   const covered = await page.evaluate(() => {
@@ -383,8 +393,11 @@ test("an open dialog covers the sticky site header", async ({ page }) => {
 });
 
 test("the line chart example reads each point with the arrow keys", async ({ page }) => {
-  await page.goto("/docs/components/line-chart/");
+  await open(page, "/docs/components/line-chart/");
   const cursor = page.getByRole("slider", { name: "Visitors per day" });
+  // Past the header and the sidebar, which has more links than there are stops on the way.
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
   await tabTo(page, cursor);
   const latest = (await cursor.getAttribute("aria-valuetext")) ?? "";
   await page.keyboard.press("ArrowLeft");
@@ -495,7 +508,7 @@ test("the dashboard's revenue table shows a whole week on a desktop, and says wh
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/blocks/analytics-dashboard/");
+  await open(page, "/blocks/analytics-dashboard/");
   await page.getByRole("button", { name: "Table" }).click();
   const table = page.locator("main [data-slot=scroll-area-viewport]");
   // Of 30 days, the last row in view is cut through its text, not along its edge.
@@ -550,7 +563,7 @@ test("the dashboard fits a 320px phone at twice the text size", async ({ page })
 });
 
 test("the period switch updates the numbers and the charts", async ({ page }) => {
-  await page.goto("/blocks/analytics-dashboard/");
+  await open(page, "/blocks/analytics-dashboard/");
   const revenue = page.locator("main dl > [data-slot=card]").first();
   await expect(revenue).toContainText("$48,920");
   await page.getByRole("button", { name: "7 days" }).click();
