@@ -166,9 +166,14 @@ export function buildTrace<T extends TraceSpan>(
       : above
         ? above.start - above.shift
         : fallback(span);
-    let start = said + (above?.shift ?? 0);
-    if (above && start < above.start) start = above.start;
-    const shift = start - said;
+    let shift = above?.shift ?? 0;
+    let start = said + shift;
+    // Only one that moves further gets a shift of its own. The others share their parent's to the last
+    // digit, so that what followed right after another still does.
+    if (above && start < above.start) {
+      start = above.start;
+      shift = start - said;
+    }
     if (shift > 0) node.flags.push("shifted");
     const ended = finite(span.end);
     const end = ended ? Math.max(start, (span.end as number) + shift) : start;
@@ -232,7 +237,7 @@ export function buildTrace<T extends TraceSpan>(
     byId,
     start,
     end,
-    gaps: findGaps(order, end - start),
+    gaps: findGaps(order, start, end, timesOf),
     path: findPath(order, roots, timesOf),
   };
 }
@@ -246,6 +251,9 @@ function link<T extends TraceSpan>(byId: ReadonlyMap<string, Draft<T>>): Draft<T
     if (!node.parent) node.flags.push("orphan");
   }
 
+  // One whose start can't be read comes after the others.
+  const startOf = ({ span }: Draft<T>) =>
+    finite(span.start) ? span.start : Number.POSITIVE_INFINITY;
   // The walk that a span was met on. A walk that meets itself has gone round.
   const met = new Map<Draft<T>, Draft<T>>();
   for (const from of byId.values()) {
@@ -257,7 +265,7 @@ function link<T extends TraceSpan>(byId: ReadonlyMap<string, Draft<T>>): Draft<T
     if (!at || met.get(at) !== from) continue;
     let earliest = at;
     for (let next = at.parent; next && next !== at; next = next.parent) {
-      if (next.span.start < earliest.span.start) earliest = next;
+      if (startOf(next) < startOf(earliest)) earliest = next;
     }
     earliest.parent = null;
     earliest.flags.push("cycle");
@@ -268,20 +276,28 @@ function link<T extends TraceSpan>(byId: ReadonlyMap<string, Draft<T>>): Draft<T
   return roots;
 }
 
-function findGaps<T extends TraceSpan>(order: readonly Draft<T>[], length: number): TraceGap[] {
+function findGaps<T extends TraceSpan>(
+  order: readonly Draft<T>[],
+  start: number,
+  end: number,
+  timesOf: (node: Draft<T>) => Times,
+): TraceGap[] {
   const steps = order.filter((node) => node.children.length === 0);
-  steps.sort((a, b) => a.offset - b.offset);
+  steps.sort((a, b) => timesOf(a).start - timesOf(b).start);
   const gaps: TraceGap[] = [];
-  let reached = 0;
+  // On the scale of the spans: offset + length isn't always the end, which would leave gaps of
+  // nearly nothing between steps that follow each other.
+  let reached = start;
   const reach = (from: number, to: number) => {
-    if (from > reached) gaps.push({ offset: reached, length: from - reached });
+    if (from > reached) gaps.push({ offset: reached - start, length: from - reached });
     reached = Math.max(reached, to);
   };
-  for (const { offset, length: took, span } of steps) {
+  for (const node of steps) {
+    const time = timesOf(node);
     // Where somebody begins to wait is still something that happened.
-    reach(offset, span.status === "waiting" ? offset : offset + took);
+    reach(time.start, node.span.status === "waiting" ? time.start : time.end);
   }
-  reach(length, length);
+  reach(end, end);
   return gaps;
 }
 

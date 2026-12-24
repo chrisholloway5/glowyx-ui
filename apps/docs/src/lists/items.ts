@@ -499,6 +499,7 @@ import toggleStyleItem from "../content/items/toggle-style.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
+import traceTreeItem from "../content/items/trace-tree.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
@@ -1181,6 +1182,7 @@ export const items: readonly Item[] = [
   timeZoneSelectDataItem,
   toggleStyleItem,
   toneStylesItem,
+  traceTreeItem,
   treeDataItem,
   treeLayoutItem,
   treemapLayoutItem,

@@ -2719,6 +2719,15 @@ export {
   toneSurfaces,
 } from "./lib/tone-styles.js";
 export {
+  buildTrace,
+  type TraceFlag,
+  type TraceGap,
+  type TraceNode,
+  type TraceOptions,
+  type TraceSpan,
+  type TraceTree,
+} from "./lib/trace-tree.js";
+export {
   type FlattenTreeOptions,
   flattenTree,
   isDescendant,

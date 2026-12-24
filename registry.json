@@ -7415,6 +7415,18 @@
       ]
     },
     {
+      "name": "trace-tree",
+      "type": "registry:lib",
+      "title": "Trace Tree",
+      "description": "Turns the loose steps of a run into a tree with own times and the longest path.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/trace-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tree-data",
       "type": "registry:lib",
       "title": "Tree Data",

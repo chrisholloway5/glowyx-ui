@@ -1065,6 +1065,10 @@
       "types": "./dist/components/ui/tooltip-extras.d.ts",
       "default": "./dist/components/ui/tooltip-extras.js"
     },
+    "./trace-tree": {
+      "types": "./dist/lib/trace-tree.d.ts",
+      "default": "./dist/lib/trace-tree.js"
+    },
     "./tree-data": {
       "types": "./dist/lib/tree-data.d.ts",
       "default": "./dist/lib/tree-data.js"

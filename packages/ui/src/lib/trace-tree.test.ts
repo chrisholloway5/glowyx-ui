@@ -78,6 +78,11 @@ describe("buildTrace: the tree", () => {
     expect(at(tree, "a").flags).not.toContain("cycle");
   });
 
+  it("doesn't cut a loop at a span whose start can't be read", () => {
+    const tree = buildTrace([span("a", "b", Number.NaN, 9), span("b", "a", 2, 9)]);
+    expect(ids(tree.roots)).toEqual(["b"]);
+  });
+
   it("makes a root of a span that names itself as its parent", () => {
     const tree = buildTrace([span("a", "a", 0, 1)]);
     expect(ids(tree.roots)).toEqual(["a"]);
@@ -242,6 +247,13 @@ describe("buildTrace: gaps", () => {
     expect(buildTrace([span("a", null, 0, 5)]).gaps).toEqual([]);
   });
 
+  it("finds none between steps that follow each other in fractions", () => {
+    const steps = Array.from({ length: 50 }, (_, i) => span(`s${i}`, "run", i / 7, (i + 1) / 7));
+    expect(buildTrace([span("run", null, 0, 50 / 7), ...steps]).gaps).toEqual([]);
+    const later = steps.slice(1);
+    expect(buildTrace([span("run", null, 1 / 7, 50 / 7), ...later]).gaps).toEqual([]);
+  });
+
   it("counts the time a step waits for a person as a gap", () => {
     const tree = buildTrace(
       [
@@ -288,6 +300,17 @@ describe("buildTrace: the path", () => {
       const tree = buildTrace([span("run", null, 0.1, 100.3), span("step", "run", start, 100.3)]);
       expect(tree.path).toEqual(["run", "step"]);
     }
+  });
+
+  it("isn't led astray by fractions below a span that was moved", () => {
+    const steps = Array.from({ length: 50 }, (_, i) => span(`s${i}`, "agent", i / 7, (i + 1) / 7));
+    const tree = buildTrace([
+      span("run", null, 1.1, 20),
+      span("agent", "run", 0, 50 / 7),
+      ...steps,
+    ]);
+    expect(tree.path).toEqual(["run", "agent", ...steps.map(({ id }) => id)]);
+    expect(tree.gaps).toHaveLength(1);
   });
 
   it("goes from root to root", () => {
