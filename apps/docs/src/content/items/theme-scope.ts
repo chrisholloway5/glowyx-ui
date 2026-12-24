@@ -55,11 +55,13 @@ const rows: PropDocs<ThemeScopeOwnProps> = {
   night: { type: '"normal" | "dim" | "black"', description: "How dark the dark mode is." },
   contrast: {
     type: '"system" | "more" | "normal"',
-    description: "More contrast, or as the device asks.",
+    description:
+      "More contrast, or the normal one. system leaves it as it is around the part: as the device asks, unless a scope says more.",
   },
   signals: {
     type: "boolean",
-    description: "Signal colours that people who mix up red and green can tell apart.",
+    description:
+      "Signal colours that people who mix up red and green can tell apart. false leaves it as it is around the part.",
   },
   wireframe: {
     type: "boolean",
@@ -109,6 +111,13 @@ export default {
       id: "background",
       title: "The background",
       text: "Where a setting changes the colours, the part gets `bg-background` and `text-foreground`, or light text would stand on a light page. Give it another surface with `className`, such as `bg-card`. With only a density or corners it paints nothing.",
+    },
+    {
+      id: "own-colours",
+      title: "Light parts and your own colours",
+      text: 'If your own stylesheet sets the colours, as it does after shadcn\'s `init` too, a part with `mode="light"` in a dark page needs yours by name. Write `.dark .light` beside `:root`, or it stays dark. A dark part takes what stands in `.dark`.',
+      lang: "css",
+      code: ":root,\n.dark .light {\n  --primary: oklch(0.5 0.13 155);\n}\n\n.dark {\n  --primary: oklch(0.78 0.14 155);\n}",
     },
     {
       id: "own-portal",

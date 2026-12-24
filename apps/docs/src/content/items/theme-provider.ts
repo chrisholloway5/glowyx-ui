@@ -71,7 +71,8 @@ const provider: PropDocs<ThemeProviderProps> = {
 const state: PropDocs<ThemeState> = {
   mode: {
     type: '"light" | "dark" | "system" | undefined',
-    description: "What the person chose, or the default. undefined until hydration is over.",
+    description:
+      "What the person chose, or the default. undefined until hydration is over, unless you give the provider its mode.",
   },
   resolvedMode: {
     type: '"light" | "dark" | undefined',
@@ -141,7 +142,7 @@ export default {
     {
       id: "before-hydration",
       title: "Until the mode is known",
-      text: "A server can't know the mode, so `mode`, `resolvedMode` and `systemMode` are undefined until hydration is over. The page itself has the right colours by then. Draw your control so that it fits either way: leave out `aria-pressed`, or mark no choice. To show one of two icons, let the class decide: `dark:hidden` on the one and `hidden dark:block` on the other.",
+      text: "A server can't know the mode, so `mode`, `resolvedMode` and `systemMode` are undefined until hydration is over. The page itself has the right colours by then. Draw your control so that it fits either way: leave out `aria-pressed`, or mark no choice. To show one of two icons, let the class decide: `dark:hidden` on the one and `hidden dark:block` on the other. In Tailwind that needs the line with `@custom-variant dark` that Getting started shows, or `dark:` follows the device.",
     },
     {
       id: "settings",
