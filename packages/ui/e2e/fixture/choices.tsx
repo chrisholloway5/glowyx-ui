@@ -19,6 +19,8 @@ declare global {
   interface Window {
     /** What each save sent, as "name=value" pairs. */
     saves: string[];
+    /** How many controls were on after each change to the page, in the test that counts them. */
+    steps: number[];
   }
 }
 window.saves = [];

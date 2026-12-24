@@ -22,6 +22,15 @@ function formOf(element: Element | null): HTMLFormElement | null {
   return element.closest("form");
 }
 
+const passed = new WeakMap<Event, Promise<void>>();
+
+/** When `event` has been all through the page: once for every control, so that all start again together. */
+function hasPassed(event: Event): Promise<void> {
+  const known = passed.get(event) ?? new Promise<void>((done) => setTimeout(done, 0));
+  passed.set(event, known);
+  return known;
+}
+
 /**
  * A selector that leads from `from` to `to`, empty if they are the same. It counts elements of one
  * kind at each level: an open control has extra ones, such as a hidden button to close its list,
@@ -109,7 +118,7 @@ export function useFormReset<E extends Element>(
       // Later, if the reset is still on its way through the page: a listener may call it off, and the
       // browser resets its own inputs last. A microtask can run between two listeners.
       if (event.eventPhase !== Event.NONE) {
-        setTimeout(restart, 0, event);
+        hasPassed(event).then(() => restart(event));
         return;
       }
       if (event.defaultPrevented || (busy && element.current?.matches(busy))) return;

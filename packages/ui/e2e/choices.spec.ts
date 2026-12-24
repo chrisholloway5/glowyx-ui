@@ -70,6 +70,34 @@ for (const [name, form, area] of [
   });
 }
 
+test("all the controls of a form start again in one step, however busy the page is", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.getByTestId("inside");
+  await changeAll(form);
+  await page.evaluate(() => {
+    // Every new timer waits longer than the last, as if the page had work to do in between.
+    const later = window.setTimeout.bind(window);
+    let count = 0;
+    window.setTimeout = ((run: () => void, delay = 0, ...rest: []) => {
+      count += 1;
+      return later(run, delay + count * 20, ...rest);
+    }) as typeof window.setTimeout;
+    window.steps = [];
+    new MutationObserver(() => {
+      window.steps.push(document.querySelectorAll("#inside [aria-checked=true]").length);
+    }).observe(document.getElementById("inside") as HTMLElement, {
+      subtree: true,
+      attributeFilter: ["aria-checked"],
+      childList: true,
+    });
+  });
+  await form.getByRole("button", { name: "Reset" }).click();
+  await expect.poll(() => shown(form)).toEqual(reset.shown);
+  expect(await page.evaluate(() => new Set(window.steps).size)).toBe(1);
+});
+
 test("a reset that the page's onReset calls off changes nothing", async ({ page }) => {
   await open(page);
   const form = page.getByTestId("refused");
