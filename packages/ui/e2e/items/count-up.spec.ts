@@ -203,23 +203,30 @@ test.describe("for a visitor from Germany", () => {
   test.use({ locale: "de-DE" });
 
   test("switches the language in mid-count, and doesn't start again", async ({ page }) => {
+    // Noted in the page, frame by frame: a slow machine could miss the first language altogether.
     await page.addInitScript(() => {
       const clock: number[] = [];
-      Object.assign(window, { clock });
+      const texts = new Set<string>();
+      Object.assign(window, { clock, texts });
       const look = () => {
         const reel = document
           .getAnimations()
           .find((a) => (a as CSSAnimation).animationName === "glowyx-count-up-reel");
-        if (reel) clock.push(Number(reel.currentTime));
+        if (reel) {
+          clock.push(Number(reel.currentTime));
+          texts.add(document.querySelector("[aria-hidden]")?.textContent ?? "");
+        }
         requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
     });
     const root = await open(page, "Visitor", { hydrate: 300 });
-    await expect(root.locator("[aria-hidden]")).toHaveText("$12,480.50");
-    await expect(root.locator("[aria-hidden]")).toHaveText(/^12\.480,50\s\$$/);
     await expect(root).toHaveAttribute("data-reveal", "done");
-    const clock = await page.evaluate(() => (window as unknown as { clock: number[] }).clock);
+    const { clock, texts } = await page.evaluate(() => {
+      const { clock, texts } = window as unknown as { clock: number[]; texts: Set<string> };
+      return { clock, texts: [...texts].map((text) => text.replace(/\s/g, " ")) };
+    });
+    expect(texts).toEqual(["$12,480.50", "12.480,50 $"]);
     expect(clock.length).toBeGreaterThan(20);
     expect(clock).toEqual([...clock].sort((a, b) => a - b));
   });
@@ -277,12 +284,21 @@ test("waits below the fold, counts when it is seen, and again with replay", asyn
   const root = await open(page, "Below");
   await expect(root).toHaveAttribute("data-reveal", "armed");
   expect(await running(root)).toBe(0);
+  // Noted in the page: "playing" lasts about a second, which a slow machine could miss.
+  const states = await root.evaluateHandle((el) => {
+    const states: (string | null)[] = [];
+    new MutationObserver(() => states.push(el.getAttribute("data-reveal"))).observe(el, {
+      attributeFilter: ["data-reveal"],
+    });
+    return states;
+  });
   await root.scrollIntoViewIfNeeded();
   await expect(root).toHaveAttribute("data-reveal", "done");
   await page.evaluate(() => scrollTo(0, 0));
   await expect(root).toHaveAttribute("data-reveal", "armed");
   await root.scrollIntoViewIfNeeded();
-  await expect(root).toHaveAttribute("data-reveal", "playing");
+  await expect(root).toHaveAttribute("data-reveal", "done");
+  expect(await states.jsonValue()).toEqual(["playing", "done", "armed", "playing", "done"]);
 });
 
 /** Expects the final number and nothing over it. */
@@ -381,7 +397,7 @@ test("counts as painted from the start, though its digits still wait", async ({
   browserName,
 }) => {
   test.skip(browserName === "webkit", "WebKit doesn't count text this faint");
-  const root = await open(page, "Big", { hydrate: "never" });
+  const root = await open(page, "Large", { hydrate: "never" });
   await expect.poll(() => running(root)).toBe(0);
   const { first, largest } = await paints(page);
   expect(largest).toBeLessThanOrEqual(first + 50);
