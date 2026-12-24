@@ -155,6 +155,36 @@ describe("WaterfallChart", () => {
     expect(renderToString(chart())).toContain("8,800");
   });
 
+  it("takes two steps of one name", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const twice = { item: "Adjustment", amount: 100 };
+    render(chart({ data: [...rows, twice, twice, { item: "Adjustment", amount: 0 }] }));
+    expect(error).not.toHaveBeenCalled();
+    expect(slots("connector")).toHaveLength(6);
+    error.mockRestore();
+  });
+
+  it("stands totals below zero on an axis that ends below it", () => {
+    const debt = [
+      { item: "Debt", amount: -1000, kind: "total" },
+      { item: "Paid", amount: 100 },
+    ];
+    render(chart({ data: debt, max: -800 }));
+    expect(slots("break")).toHaveLength(2);
+    // From the upper edge down, and not from a zero far above it.
+    expect(ends(slots("bar")[0])[1]).toBeCloseTo(100, 2);
+  });
+
+  it("leaves room above the highest bar for its label", () => {
+    const data = [{ item: "Sales", amount: 9900 }];
+    const { rerender } = render(chart({ data, labels: "none" }));
+    expect(ends(slots("bar")[0])[1]).toBeCloseTo(99, 2);
+    rerender(chart({ data }));
+    expect(ends(slots("bar")[0])[1]).toBeLessThan(90);
+    rerender(chart({ data, max: 10_000 }));
+    expect(ends(slots("bar")[0])[1]).toBeCloseTo(99, 2);
+  });
+
   it("lets a row be picked, the added total too", () => {
     const onValueChange = vi.fn();
     render(chart({ onValueChange }));

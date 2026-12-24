@@ -1,7 +1,7 @@
 import { WaterfallChart } from "glowyx-ui";
 
 const estimate = [
-  { change: "First estimate", days: 64, kind: "total" },
+  { change: "First guess", days: 64, kind: "total" },
   { change: "Reuse the old forms", days: -14 },
   { change: "Import from a file", days: 9 },
   { change: "Drop the phone app", days: -21 },

@@ -122,6 +122,9 @@ const TOTAL = 0;
 const UP = 1;
 const DOWN = 2;
 
+/** The height of a label, as a share of a plot of each size. */
+const airs = { sm: 0.22, md: 0.1, lg: 0.06 } as const;
+
 const percent = (n: number) => `${round(n)}%`;
 /** A minus sign: beside a plus the hyphen of most languages is short and low. */
 const minus = (text: string) => text.replace("-", "\u2212");
@@ -181,7 +184,7 @@ function Joints({ steps, connectors }: { steps: readonly WaterfallStep[]; connec
         const next = visible[i + 1];
         const zero = step.change === 0;
         return (
-          <span key={ids[row] ?? row} data-slot={`${slot}-joint`}>
+          <span key={row} data-slot={`${slot}-joint`}>
             {connectors && next !== undefined ? (
               <span
                 data-slot={`${slot}-connector`}
@@ -254,6 +257,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaterfallChart(
     goodWhen = "up",
     min,
     max,
+    size = "md",
     legend = true,
     upLabel = "Increase",
     downLabel = "Decrease",
@@ -292,7 +296,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaterfallChart(
   );
   const low = min === undefined ? undefined : Math.min(min, ...levels);
   const high = max === undefined ? undefined : Math.max(max, ...levels);
-  const floor = Math.max(low ?? 0, Math.min(high ?? 0, 0));
+  const floor = Math.max(low ?? Number.NEGATIVE_INFINITY, Math.min(high ?? 0, 0));
+  // A label beyond the outermost bar needs some of the plot, or it would cover the bar's end.
+  const [bottom, top] = [low ?? Math.min(0, ...levels), high ?? Math.max(0, ...levels)];
+  const air =
+    labels === "none" ? 0 : (top - bottom) * (orientation === "vertical" ? airs[size] : 0.12);
   const spans = (shown: readonly number[]): (StackSpan | null)[][] =>
     shown.map((s) =>
       steps.map((step) => {
@@ -376,8 +384,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaterfallChart(
       orientation={orientation}
       swatch="bar"
       legend={legend}
+      size={size}
       min={low}
       max={high}
+      reach={[...(top > 0 ? [top + air] : []), ...(bottom < 0 ? [bottom - air] : [])]}
       format={format}
       locale={given}
       noValueLabel={noValueLabel}
