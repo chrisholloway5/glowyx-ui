@@ -165,7 +165,7 @@ export default {
     {
       id: "without-room",
       title: "More tabs than fit",
-      text: 'By default the row scrolls and nothing says so. For more than a handful of tabs, take `overflow="arrows"` when people browse through them, or `overflow="menu"` when they look for one by its name. Both draw a box around the list, which takes the whole width. `ref` and `className` stay on the list. A tab may come from a component of your own, one for each component: with a menu it is drawn a second time as a line of that menu.',
+      text: 'By default the row scrolls and nothing says so. For more than a handful of tabs, take `overflow="arrows"` when people browse through them, or `overflow="menu"` when they look for one by its name. Both draw a box around the list, which takes the whole width. `ref` and `className` stay on the list. A tab may come from a component of your own, one for each component: with a menu it is drawn a second time as a line of that menu. The code of the menu is a file of its own, which the page loads once a tab has no room. If that fails, as without a network, the row scrolls instead.',
     },
     {
       id: "enclosed-tabs",
