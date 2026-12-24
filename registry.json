@@ -893,6 +893,42 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Shows code with colours, line numbers, marked lines and a copy button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "comment",
+      "type": "registry:ui",
+      "title": "Comment",
+      "description": "One comment or a thread of them, with replies, editing and a box to answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/comment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-toolbar",
+      "type": "registry:ui",
+      "title": "Data Table Toolbar",
+      "description": "The bar above a table: search, filters, view options and actions, folding on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-item",
       "type": "registry:ui",
       "title": "File Item",
@@ -7790,6 +7826,18 @@
         {
           "path": "packages/ui/src/lib/clip-while-moving.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "code-block-parts",
+      "type": "registry:component",
+      "title": "Code Block Parts",
+      "description": "What a code block runs in the browser: its copy button, and its frame.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/code-block-parts.tsx",
+          "type": "registry:ui"
         }
       ]
     },

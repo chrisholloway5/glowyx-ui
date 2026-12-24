@@ -116,6 +116,8 @@ import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
+import codeBlockItem from "../content/items/code-block.ts";
+import codeBlockPartsItem from "../content/items/code-block-parts.ts";
 import codeFieldItem from "../content/items/code-field.ts";
 import codeFrameItem from "../content/items/code-frame.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
@@ -125,6 +127,7 @@ import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
+import commentItem from "../content/items/comment.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confirmItem from "../content/items/confirm.ts";
@@ -145,6 +148,7 @@ import createIconItem from "../content/items/create-icon.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
+import dataTableToolbarItem from "../content/items/data-table-toolbar.ts";
 import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
 import dateFormatItem from "../content/items/date-format.ts";
@@ -877,6 +881,9 @@ export const items: readonly Item[] = [
   avatarItem,
   badgeItem,
   cardItem,
+  codeBlockItem,
+  commentItem,
+  dataTableToolbarItem,
   fileItemItem,
   fileTypeIconItem,
   iconTileItem,
@@ -1400,6 +1407,7 @@ export const items: readonly Item[] = [
   choiceStylesItem,
   chordLayoutItem,
   clipWhileMovingItem,
+  codeBlockPartsItem,
   codeFrameItem,
   colorMathItem,
   columnMatchItem,

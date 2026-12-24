@@ -329,6 +329,10 @@
       "types": "./dist/components/effects/click-burst.d.ts",
       "default": "./dist/components/effects/click-burst.js"
     },
+    "./code-block": {
+      "types": "./dist/components/ui/code-block.d.ts",
+      "default": "./dist/components/ui/code-block.js"
+    },
     "./code-field": {
       "types": "./dist/components/ui/code-field.d.ts",
       "default": "./dist/components/ui/code-field.js"
@@ -360,6 +364,10 @@
     "./command": {
       "types": "./dist/components/ui/command.d.ts",
       "default": "./dist/components/ui/command.js"
+    },
+    "./comment": {
+      "types": "./dist/components/ui/comment.d.ts",
+      "default": "./dist/components/ui/comment.js"
     },
     "./complete-markdown": {
       "types": "./dist/lib/complete-markdown.d.ts",
@@ -424,6 +432,10 @@
     "./coupon-field": {
       "types": "./dist/components/ui/coupon-field.d.ts",
       "default": "./dist/components/ui/coupon-field.js"
+    },
+    "./data-table-toolbar": {
+      "types": "./dist/components/ui/data-table-toolbar.d.ts",
+      "default": "./dist/components/ui/data-table-toolbar.js"
     },
     "./date-field": {
       "types": "./dist/components/ui/date-field.d.ts",

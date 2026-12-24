@@ -94,6 +94,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
+| [Code Block](https://chrisholloway5.github.io/glowyx-ui/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
+| [Comment](https://chrisholloway5.github.io/glowyx-ui/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
+| [Data Table Toolbar](https://chrisholloway5.github.io/glowyx-ui/docs/components/data-table-toolbar/) | The bar above a table: search, filters, view options and actions, folding on phones. |
 | [File Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
 | [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |

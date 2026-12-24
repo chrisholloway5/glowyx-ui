@@ -558,10 +558,10 @@ export const CodeBlockTabs = forwardRef<HTMLDivElement, CodeBlockTabsProps>(func
           ))}
         </TabsList>
       </div>
-      {files.map(({ title, value: _, ...file }, i) => (
+      {files.map(({ title, value: name = title, ...file }) => (
         <TabsContent
-          key={nameOfFile(files[i] as CodeBlockFile)}
-          value={nameOfFile(files[i] as CodeBlockFile)}
+          key={name}
+          value={name}
           keepMounted
           // The button in it can be reached already.
           {...(copy && { tabIndex: -1 })}
