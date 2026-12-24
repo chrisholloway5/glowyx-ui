@@ -17,6 +17,7 @@ import {
   useState,
 } from "react";
 import {
+  ChartGroupContext,
   type ChartHandle,
   ChartPanelContext,
   type ChartPanelValue,
@@ -198,28 +199,34 @@ export const ChartPanel = forwardRef<HTMLElement, ChartPanelProps>(function Char
     void Promise.resolve(answer).finally(() => setTrying(false));
   }
 
-  // What the reader did to the chart. It outlives the chart, which goes while the table shows.
+  // What the reader did to the chart. It outlives the chart, which goes while the table shows. A group
+  // that shares it holds it for all: kept here as well, it would hide what is done to the others.
+  const group = useContext(ChartGroupContext);
+  const groupHasRange = group?.range !== undefined;
+  const groupHasSeries = group?.hiddenSeries !== undefined;
   const [chart, setChart] = useState<ChartHandle | null>(null);
   const [range, setRange] = useState<ChartRange>();
   const [hiddenSeries, setHiddenSeries] = useState<readonly string[]>();
   const [last, setLast] = useState(status);
   if (last !== status) {
     setLast(status);
-    // Other rows: a stretch of the old ones says nothing about them.
-    if (last === "loading") setRange(undefined);
+    // Other rows: a stretch of the old ones says nothing about them. After a short load the chart is still
+    // there, and left to itself would go back to the first stretch it had.
+    if (last === "loading") setRange(chart && range ? wholeRange : undefined);
   }
   const hasTable = table != null;
   const forChart = useMemo(
     () => ({
       titleId: namedBy,
       hasTable,
-      range,
-      onRangeChange: (next: ChartRange) => setRange(next ?? wholeRange),
-      hiddenSeries,
-      onHiddenSeriesChange: setHiddenSeries,
+      ...(!groupHasRange && {
+        range,
+        onRangeChange: (next: ChartRange) => setRange(next ?? wholeRange),
+      }),
+      ...(!groupHasSeries && { hiddenSeries, onHiddenSeriesChange: setHiddenSeries }),
       register: setChart,
     }),
-    [namedBy, hasTable, range, hiddenSeries],
+    [namedBy, hasTable, range, hiddenSeries, groupHasRange, groupHasSeries],
   );
 
   const panel: PanelValue = {
@@ -419,7 +426,10 @@ function ChartStage({ className, children }: { className: string; children: Reac
     // It has a height of its own, and may need another one than the last chart.
     area?.style.removeProperty(heightName);
     // This runs while the chart is still in the page, the last moment at which it can be asked.
-    return () => area?.style.setProperty(heightName, `${area.offsetHeight}px`);
+    return () => {
+      // None in a closed tab, and the panel would have none either when that opens.
+      if (area?.offsetHeight) area.style.setProperty(heightName, `${area.offsetHeight}px`);
+    };
   }, []);
   return (
     <div ref={stage} data-slot="chart-panel-stage" className={className}>
@@ -487,11 +497,13 @@ export const ChartPanelContent = forwardRef<HTMLElement, ChartPanelContentProps>
       const { loading, updated, announcement } = labels;
       const said = { loading, ready: updated, empty: emptyLabel, error: errorLabel };
       const text = now === "refreshing" ? "" : said[now];
+      // An empty one takes back what still waits: that it loads is wrong by now.
+      if (!text) return announce("");
       const root = body.current?.closest("[data-slot=chart-panel]");
       const title =
         root?.querySelector("[data-slot=chart-panel-title]")?.textContent ??
         root?.getAttribute("aria-label");
-      if (text) announce(title ? announcement(title, text) : text);
+      announce(title ? announcement(title, text) : text);
     });
     const phase = retrying ? "loading" : status;
     const told = useRef(phase);

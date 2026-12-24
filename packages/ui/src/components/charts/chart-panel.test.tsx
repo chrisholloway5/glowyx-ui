@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { StatValue } from "../ui/stat.js";
+import { ChartGroup } from "./chart-group.js";
 import {
   ChartPanel,
   ChartPanelActions,
@@ -59,6 +60,12 @@ const slider = () => screen.getByRole("slider");
 const handle: { current: ReturnType<typeof useChartPanel> | undefined } = { current: null };
 function Reader() {
   handle.current = useChartPanel();
+  return null;
+}
+
+const handles: Record<string, ReturnType<typeof useChartPanel>> = {};
+function Keep({ name }: { name: string }) {
+  handles[name] = useChartPanel();
   return null;
 }
 
@@ -292,6 +299,83 @@ describe("ChartPanel", () => {
     // Other rows, so the old stretch says nothing.
     expect(handle.current?.chart?.visible).toHaveLength(101);
     expect(steps().getAttribute("aria-pressed")).not.toBe(pressed);
+  });
+
+  it("shows all of the new rows after a short load, too", async () => {
+    const { show } = setup({ children: <Reader /> });
+    fireEvent.change(slider(), { target: { value: "20" } });
+    fireEvent.keyDown(slider(), { key: "+" });
+    await wait(50);
+    expect(handle.current?.chart?.visible.length).toBeLessThan(101);
+    show({ status: "loading" });
+    await wait(100);
+    show({ status: "ready" });
+    await wait(50);
+    // The chart was never taken out, and must not go back to a stretch of its own.
+    expect(handle.current?.chart?.visible).toHaveLength(101);
+  });
+
+  it("leaves the stretch and the series to a Chart Group around it", async () => {
+    render(
+      <ChartGroup>
+        {["Visits", "Sales"].map((name) => (
+          <ChartPanel key={name} table={<ChartTable {...figures} />}>
+            <ChartPanelHeader>
+              <ChartPanelTitle>{name}</ChartPanelTitle>
+              <Keep name={name} />
+            </ChartPanelHeader>
+            <ChartPanelContent>{chart}</ChartPanelContent>
+          </ChartPanel>
+        ))}
+      </ChartGroup>,
+    );
+    const sight = () => ["Visits", "Sales"].map((name) => handles[name]?.chart?.visible.length);
+    const off = () =>
+      screen
+        .getAllByRole("button", { name: "Steps" })
+        .map((button) => button.getAttribute("aria-pressed"));
+    const [first, second] = screen.getAllByRole("slider") as [HTMLElement, HTMLElement];
+    fireEvent.keyDown(first, { key: "+" });
+    await wait(50);
+    const once = sight();
+    expect(once[0]).toBeLessThan(101);
+    expect(once[1]).toBe(once[0]);
+    fireEvent.keyDown(second, { key: "+" });
+    await wait(50);
+    const twice = sight();
+    expect(twice[0]).toBeLessThan(once[0] as number);
+    expect(twice[1]).toBe(twice[0]);
+
+    const before = off();
+    expect(before[1]).toBe(before[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "Steps" })[0] as HTMLElement);
+    expect(off()[1]).toBe(off()[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "Steps" })[1] as HTMLElement);
+    expect(off()).toEqual(before);
+  });
+
+  it("holds the height of the last chart, but not that of one in a closed tab", async () => {
+    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(300);
+    const held = () =>
+      slot("chart-panel-content")?.style.getPropertyValue("--glowyx-chart-panel-height");
+    const { show } = setup();
+    expect(held()).toBe("");
+    show({ status: "empty" });
+    expect(held()).toBe("300px");
+    show({ status: "ready" });
+    expect(held()).toBe("");
+    height.mockReturnValue(0);
+    show({ status: "empty" });
+    expect(held()).toBe("");
+  });
+
+  it("no longer says that it loads once it has, though the new figures are not said", async () => {
+    const { show, said } = setup({ labels: { updated: "" } });
+    show({ status: "loading" });
+    await wait(300);
+    show({ status: "ready" });
+    await wait(2000);
+    expect(said).toEqual([]);
   });
 
   it("stays in the view its owner holds, and has no switch without a table", () => {
