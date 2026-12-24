@@ -10,7 +10,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.emulateMedia({ reducedMotion });
     await openPage(page);
     const front = page.getByText("Valid thru").first();
-    const back = page.getByText("Write to us.");
+    const back = page.locator("[data-slot=payment-card-back-text]").first();
     await expect(front).toBeVisible();
     await expect(back).toBeHidden();
     // In the middle of the card, where a word could lie over the button.
@@ -50,4 +50,20 @@ test("a card fits its place, keeps its shape, and cuts what is too long", async 
     });
     expect(overflowing).toEqual([]);
   }
+});
+
+test("from right to left all of it begins at the right", async ({ page }) => {
+  await openPage(page);
+  const card = page.getByRole("img", { name: /^Mirrored/ });
+  const ends = await card.evaluate((root) =>
+    ["chip", "number", "name", "date"].map((part) => {
+      const range = document.createRange();
+      const found = root.querySelector(`[data-slot=payment-card-${part}]`);
+      if (found) range.selectNodeContents(found);
+      return part === "chip"
+        ? found?.getBoundingClientRect().right
+        : range.getBoundingClientRect().right;
+    }),
+  );
+  for (const end of ends) expect(Math.abs((end ?? 0) - (ends[0] ?? 0))).toBeLessThan(3);
 });

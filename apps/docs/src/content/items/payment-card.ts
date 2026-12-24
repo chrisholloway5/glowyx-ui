@@ -79,8 +79,9 @@ const card: PropDocs<PaymentCardOwnProps> = {
       "Puts a button over the card that turns it, and runs with the side that shows then.",
   },
   backText: {
-    type: "ReactNode",
-    description: "A word for the back, such as where to call. Never a code.",
+    type: "string",
+    description:
+      "A word for the back, such as where to call. Never a code. Screen readers say it when the card has turned.",
   },
   status: {
     type: '"active" | "expired" | "frozen" | "loading"',
@@ -165,7 +166,7 @@ export default {
   },
   keyboard: [{ keys: "Enter / Space", action: "Turns the card, when it has onSideChange." }],
   accessibility:
-    'One image to a screen reader, with a name that says it all: "Debit card, Fjord Bank, ending in 4242, Mara Klein, expires 04/2029". Its parts are hidden, or people would hear every dot. A long name ends in dots on the card and is whole in that name. A card that turns has a button over it with the same name, and "Show the back" as its description. The words have a contrast of 4.5:1 or more on every ground. Digits run from left to right in every language.',
+    'One image to a screen reader, with a name that says it all: "Debit card, Fjord Bank, ending in 4242, Mara Klein, expires 04/2029". Its parts are hidden, or people would hear every dot. A long name ends in dots on the card and is whole in that name. A card that turns has a button over it with the same name, and "Show the back" as its description, and what is on the back is said once it shows. With the colours of the library the words have a contrast of 4.5:1 or more on every ground. Digits run from left to right in every language.',
   motion:
     "A card with `onSideChange` turns in 400 ms. With reduced motion one side fades into the other.",
   size: {

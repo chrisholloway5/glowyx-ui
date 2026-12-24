@@ -210,7 +210,7 @@ export interface PaymentCardOwnProps {
   /** Puts a button over the card that turns it, and runs with the side that shows then. */
   onSideChange?: ((side: PaymentCardSide) => void) | undefined;
   /** A word for the back, such as where to call. Never a code. */
-  backText?: ReactNode | undefined;
+  backText?: string | undefined;
   /** Past its month an active card is expired by itself. Default `"active"`. */
   status?: PaymentCardStatus | undefined;
   /** How many digits the number has. Default `16`. */
@@ -337,6 +337,7 @@ export const PaymentCard = forwardRef<HTMLElement, PaymentCardProps>(function Pa
   const canTurn = onSideChange !== undefined && !isLoading;
   const side = isLoading ? "front" : wanted;
   const hint = useId();
+  const backId = useId();
 
   const look = looks[variant];
   const isPortrait = orientation === "portrait";
@@ -439,20 +440,22 @@ export const PaymentCard = forwardRef<HTMLElement, PaymentCardProps>(function Pa
         numberLength={numberLength}
         grouping={grouping}
         short={isPortrait}
-        className="mt-auto self-start font-medium text-[6.4cqmax] rtl:self-end"
+        className="mt-auto self-start font-medium text-[6.4cqmax]"
       />
       <span
         data-slot="payment-card-foot"
         className={cn(
           "flex min-w-0 justify-between gap-[3cqmax]",
-          isPortrait ? "mt-[4cqmax] flex-col gap-[2.5cqmax]" : "mt-[3.5cqmax] items-end",
+          isPortrait
+            ? "mt-[4cqmax] flex-col items-start gap-[2.5cqmax]"
+            : "mt-[3.5cqmax] items-end",
         )}
       >
         <span
           dir="auto"
           data-slot="payment-card-name"
           className={cn(
-            "min-w-0 truncate",
+            "min-w-0 max-w-full truncate",
             hasCapitals(owner) && "uppercase tracking-[0.04em]",
             // Once smaller, and what doesn't fit then ends in dots. The accessible name has all of it.
             Array.from(owner).length > (isPortrait ? 16 : 22) && "text-[max(3.5cqmax,0.5rem)]",
@@ -487,6 +490,8 @@ export const PaymentCard = forwardRef<HTMLElement, PaymentCardProps>(function Pa
         className="block h-[11cqmax] shrink-0 border-y border-transparent bg-black/85 [print-color-adjust:exact]"
       />
       <span
+        id={backId}
+        dir="auto"
         data-slot="payment-card-back-text"
         className="mt-[5cqmax] line-clamp-4 min-h-0 px-[6cqmax] wrap-anywhere"
       >
@@ -550,6 +555,10 @@ export const PaymentCard = forwardRef<HTMLElement, PaymentCardProps>(function Pa
               <span id={hint} hidden>
                 {side === "front" ? words.showBack : words.showFront}
               </span>
+              {/* The sides are hidden from screen readers, and the name says what is on the front. */}
+              <span role="status" data-slot="payment-card-said" className="sr-only">
+                {side === "back" ? backText : null}
+              </span>
             </>
           )}
         </>
@@ -557,7 +566,11 @@ export const PaymentCard = forwardRef<HTMLElement, PaymentCardProps>(function Pa
     },
     ref,
     {
-      ...(!canTurn && { role: "img", "aria-label": accessibleName }),
+      ...(!canTurn && {
+        role: "img",
+        "aria-label": accessibleName,
+        "aria-describedby": side === "back" && backText ? backId : undefined,
+      }),
       "aria-busy": isLoading || undefined,
       "data-variant": variant,
       "data-size": size,

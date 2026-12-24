@@ -17,6 +17,15 @@ function App() {
       <div style={{ width: 160 }}>
         <PaymentCard label="Narrow" issuer={name} last4="4242" name={name} expires="2099-04" />
       </div>
+      <div dir="rtl">
+        <PaymentCard
+          orientation="portrait"
+          label="Mirrored"
+          last4="4242"
+          name="Mara"
+          expires="2099-04"
+        />
+      </div>
       <div style={{ width: 420 }}>
         <PaymentCard className="w-full" label="Wide" last4="4242" name={name} expires="2099-04" />
       </div>

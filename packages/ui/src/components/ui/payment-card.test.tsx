@@ -130,6 +130,20 @@ describe("PaymentCard", () => {
     expect(slot("back-text")).toHaveTextContent("Call us");
   });
 
+  it("lets a screen reader have the words on the back", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<PaymentCard last4="4242" side="back" backText="Write to us." />);
+    expect(image()).toHaveAccessibleDescription("Write to us.");
+    rerender(
+      <PaymentCard key="turns" last4="4242" onSideChange={() => {}} backText="Write to us." />,
+    );
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByRole("status")).toHaveTextContent("Write to us.");
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
   it("says that it loads, and nothing of the card", () => {
     render(<PaymentCard last4="" status="loading" onSideChange={() => {}} />);
     expect(image()).toHaveAccessibleName("Loading card");
