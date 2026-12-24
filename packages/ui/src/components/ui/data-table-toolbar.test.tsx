@@ -59,7 +59,10 @@ const field = () => screen.getByRole<HTMLInputElement>("searchbox");
 const rows = () => screen.getAllByRole("listitem").map((row) => row.textContent);
 const wait = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)));
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe("DataTableToolbar", () => {
   it("gives its size to what is in it", () => {
@@ -155,16 +158,25 @@ describe("DataTableSearch", () => {
     expect(onSearch).toHaveBeenLastCalledWith(text);
   });
 
-  it("sends once people stop typing, and at once on Enter", async () => {
+  it("sends once people stop typing, and at once on Enter", () => {
+    // Its own clock: a busy computer takes longer for a word than people do.
+    vi.useFakeTimers();
     const onValueChange = vi.fn();
     render(<DataTableSearch delay={80} onValueChange={onValueChange} />);
-    await userEvent.type(field(), "ash ");
+    const type = (value: string) => fireEvent.input(field(), { target: { value } });
+    const pass = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+    for (const typed of ["a", "as", "ash", "ash "]) {
+      type(typed);
+      pass(79);
+    }
     expect(onValueChange).not.toHaveBeenCalled();
-    await waitFor(() => expect(onValueChange).toHaveBeenCalledWith("ash"));
+    pass(1);
+    expect(onValueChange.mock.calls).toEqual([["ash"]]);
     expect(field()).toHaveValue("ash ");
-    await userEvent.type(field(), "tree{Enter}");
+    type("ash tree");
+    fireEvent.keyDown(field(), { key: "Enter" });
     expect(onValueChange).toHaveBeenLastCalledWith("ash tree");
-    await wait(120);
+    pass(1000);
     expect(onValueChange).toHaveBeenCalledTimes(2);
   });
 
