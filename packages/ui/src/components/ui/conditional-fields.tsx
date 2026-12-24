@@ -171,7 +171,12 @@ function sendHidden(body: HTMLFieldSetElement, data: FormData) {
   for (const element of Array.from(body.elements)) {
     const control = element as HTMLInputElement;
     const { name, type } = control;
-    if (!name || control.disabled || /^(submit|button|reset|image|fieldset)$/.test(type)) continue;
+    if (
+      !name ||
+      control.disabled ||
+      /^(submit|button|reset|image|fieldset|output|object)$/.test(type)
+    )
+      continue;
     // What is hidden in there once more is the business of that one.
     if (control.closest(closed) !== body.closest(closed)) continue;
     if (type === "checkbox" || type === "radio") {

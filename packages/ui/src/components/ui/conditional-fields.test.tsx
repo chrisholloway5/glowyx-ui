@@ -142,6 +142,7 @@ describe("ConditionalFields", () => {
             <Input aria-label="Floor" required />
           </Field>
           <input name="off" defaultValue="x" disabled />
+          <output name="sum">12</output>
           <input name="tick" type="checkbox" defaultChecked />
           <input name="untick" type="checkbox" />
           <ConditionalFields when={false}>
