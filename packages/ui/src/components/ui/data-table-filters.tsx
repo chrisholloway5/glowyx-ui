@@ -774,7 +774,7 @@ function shortText(
   const { operator, value } = filter;
   const values = Array.isArray(value) ? value : [value];
   const named = { ...field, options: options ?? field.options };
-  const { describe: _, ...plain } = named;
+  const plain = { ...named, describe: undefined };
   /** One value as a sentence writes it, without the rest of the sentence. */
   const write = (one: unknown) =>
     queryToText({ id: "", field: field.id, operator: "is", value: one }, [plain], {

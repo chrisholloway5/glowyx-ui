@@ -197,6 +197,7 @@ function useOverHeader(
       const { display, rowGap, direction } = getComputedStyle(parent);
       const gap = /flex|grid/.test(display) ? Number.parseFloat(rowGap) || 0 : 0;
       // Where it would stand by itself, and not where it is stuck now.
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       style.position = "relative";
       style.top = "0";
       style.marginTop = "0";
@@ -214,6 +215,7 @@ function useOverHeader(
       const isBack = direction === "rtl";
       const left = tick && !isBack ? tick.right : around.left;
       const right = tick && isBack ? tick.left : around.right;
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       inner.left = `${left - own.left}px`;
       inner.width = `${right - left}px`;
       inner.setProperty("--glowyx-data-table-bulk-bar-height", `${head.offsetHeight}px`);
@@ -420,6 +422,7 @@ const BulkBar = forwardRef(function DataTableBulkBar<Row>(
         )}
       </SelectionBarCount>
       <SelectionBarActions>
+        {/* eslint-disable-next-line -- only a press reads the ref, and not the render */}
         {flatten(actions).map((child) =>
           isValidElement<{ onClick?: unknown }>(child) && typeof child.props.onClick === "function"
             ? cloneElement(child, {
