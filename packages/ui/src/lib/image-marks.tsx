@@ -473,7 +473,7 @@ export function paintMarks(
     return own || (paint.token === "background" ? "#fff" : foreground);
   };
   /** A canvas ignores a colour it doesn't know, and would go on with the last one. */
-  const use = (style: "fillStyle" | "strokeStyle", paint: Paint) => {
+  const dip = (style: "fillStyle" | "strokeStyle", paint: Paint) => {
     context[style] = "#000";
     context[style] = colorOf(paint);
   };
@@ -500,20 +500,20 @@ export function paintMarks(
         context.direction = shape.isRtl ? "rtl" : "ltr";
         context.textAlign = shape.align === "middle" ? "center" : shape.align;
         if (shape.halo) {
-          use("strokeStyle", GROUND);
+          dip("strokeStyle", GROUND);
           context.lineWidth = round(shape.halo);
           context.strokeText(shape.text, round(shape.x), round(shape.y));
         }
-        use("fillStyle", shape.paint);
+        dip("fillStyle", shape.paint);
         context.fillText(shape.text, round(shape.x), round(shape.y));
       } else if (shape.kind === "bar") {
         paintBar(context, shape);
       } else if (shape.kind === "line") {
-        use("strokeStyle", shape.paint);
+        dip("strokeStyle", shape.paint);
         context.lineWidth = round(shape.width);
         context.stroke(new Path2D(shape.d));
       } else {
-        use("fillStyle", shape.paint);
+        dip("fillStyle", shape.paint);
         context.fill(new Path2D(shape.d));
       }
     }
