@@ -104,7 +104,9 @@ function checkNames({ byId }: Library, item: Item, say: (what: string) => void) 
       }
     }
   }
-  const examples: readonly string[] = "examples" in item ? item.examples : [];
+  const examples: string[] = "examples" in item ? [...item.examples] : [];
+  // The table of variants is a page of its own.
+  if ("variants" in item && item.variants) examples.push("variants");
   for (const exception of ("exceptions" in item ? item.exceptions : undefined) ?? []) {
     if (exception.example !== undefined && !examples.includes(exception.example)) {
       say(`an exception is about "${exception.example}", which isn't one of its examples`);

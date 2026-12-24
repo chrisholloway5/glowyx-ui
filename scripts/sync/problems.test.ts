@@ -113,8 +113,13 @@ const wrong: [string, Record<string, string>, string[], string[]?][] = [
     {
       ...entry("component", "menu", {
         needs: ["gone", "only"],
-        exceptions: [{ check: "axe", example: "menu-gone", why: "" }],
+        variants: { axes: { size: ["sm", "md"] } },
+        exceptions: [
+          { check: "axe", example: "menu-gone", why: "" },
+          { check: "axe", example: "variants", why: "" },
+        ],
       }),
+      "apps/docs/src/variants/menu.tsx": "",
       ...entry("lib", "only", { packageOnly: true }),
       [`${lib}/only.ts`]: "",
       ...entry("block", "page", { builtWith: [{ region: "Head", components: ["menu", "card"] }] }),

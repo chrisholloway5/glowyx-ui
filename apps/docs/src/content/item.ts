@@ -360,7 +360,7 @@ export type CheckName =
 /** A check that a piece can't pass for a good reason. */
 export interface CheckException {
   check: CheckName;
-  /** The one example it is about. Without it, all of them and the table of variants. */
+  /** The one example it is about, or "variants" for their table. Without it, all of them. */
   example?: string;
   why: string;
 }
