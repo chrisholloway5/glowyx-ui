@@ -22,7 +22,7 @@ import { type LeaveRouter, useLeaveGuard } from "../../hooks/use-leave-guard.js"
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import {
-  changedNames,
+  changedIn,
   type FormSnapshot,
   invalidFields,
   restoreFormSnapshot,
@@ -104,7 +104,10 @@ export interface SaveBarOwnProps {
   error?: ReactNode | undefined;
   /** The ids of the forms it saves, when it stands outside of them. Default: the form around it. */
   forms?: readonly string[] | undefined;
-  /** The edge it keeps to. At the bottom it goes last in the form, at the top first. Default `"bottom"`. */
+  /**
+   * The edge it keeps to. At the bottom it goes last in the form, at the top first,
+   * where it lies over what comes next: leave room there. Default `"bottom"`.
+   */
   side?: "bottom" | "top" | undefined;
   /**
    * How it stays in view: `sticky` within the form, `fixed` in the window, `static` not at all.
@@ -160,6 +163,8 @@ interface Followed {
   saved: FormSnapshot;
   /** Whether anybody has used it since. A field that comes before that belongs to what was saved. */
   isTouched: boolean;
+  /** The names that differed when it was looked at last. */
+  changed: readonly string[];
 }
 
 /** A form that was sent, with what was in it then. */
@@ -190,7 +195,9 @@ function uncover(element: Element | null, bar: Element | null) {
   if (!(element instanceof HTMLElement) || !bar || bar.contains(element)) return;
   const over = bar.getBoundingClientRect();
   const at = element.getBoundingClientRect();
-  if (at.bottom <= over.top || at.top >= over.bottom || at.height > over.top) return;
+  // On the page's side of the bar, which stands at the top or at the bottom.
+  const room = Math.max(over.top, window.innerHeight - over.bottom);
+  if (at.bottom <= over.top || at.top >= over.bottom || at.height > room) return;
   const before = element.style.scrollMarginBlock;
   element.style.scrollMarginBlock = `${over.height + 32}px`;
   element.scrollIntoView?.({ block: "nearest" });
@@ -321,12 +328,13 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
     if (isByHand) return isDirty ? 1 : 0;
     let sum = 0;
     for (const [form, state] of followed.current) {
-      const now = takeFormSnapshot(form);
       if (!state.isTouched) {
+        const now = takeFormSnapshot(form);
         const late = [...now].filter(([name]) => !state.saved.has(name));
         if (late.length > 0) state.saved = new Map([...state.saved, ...late]);
       }
-      sum += changedNames(state.saved, now).length;
+      state.changed = changedIn(form, state.saved, state.changed);
+      sum += state.changed.length;
     }
     setFound(sum);
     if (sum === 0) setFailure(null);
@@ -396,7 +404,7 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
   function accept(arrived: ReadonlyMap<HTMLFormElement, Sent>, isKnown = true) {
     for (const [form, { values }] of arrived) {
       if (followed.current.has(form)) {
-        followed.current.set(form, { saved: values, isTouched: false });
+        followed.current.set(form, { saved: values, isTouched: false, changed: [] });
       }
     }
     setFailure(null);
@@ -435,16 +443,13 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
 
   const save = useStableCallback(() => {
     if (isBusy.current || isSaving || look() === 0) return;
-    if (isByHand && onSave) {
-      const data = new FormData();
-      for (const form of forms)
-        for (const [name, value] of new FormData(form)) data.append(name, value);
-      void run(data, new Map());
+    if (forms.length === 0) {
+      if (onSave) void run(new FormData(), new Map());
       return;
     }
     for (const form of forms) {
       const state = followed.current.get(form);
-      if (state && changedNames(state.saved, takeFormSnapshot(form)).length === 0) continue;
+      if (state?.changed.length === 0) continue;
       asked.current.add(form);
       form.requestSubmit();
     }
@@ -498,7 +503,7 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
     const [{ ownerDocument: page }] = forms as [HTMLFormElement];
     if (!isByHand) {
       for (const form of forms) {
-        states.set(form, { saved: takeFormSnapshot(form), isTouched: false });
+        states.set(form, { saved: takeFormSnapshot(form), isTouched: false, changed: [] });
       }
     }
     let frame = 0;
@@ -509,12 +514,14 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
         lookAtWrong();
       });
     };
-    const onEvent = ({ target }: Event) => {
+    const onEvent = ({ target, type }: Event) => {
       const own = forms.find(
         (form) => form.contains(target as Node) || (target as HTMLInputElement).form === form,
       );
       const state = own && states.get(own);
       if (state) state.isTouched = true;
+      // A field that is out of use goes back as well.
+      if (state && type === "reset") state.changed = [];
       lookSoon();
     };
     const onSubmit = (event: Event) => {
@@ -563,12 +570,17 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
   // The form saves by itself, and says so.
   const wasSaving = useRef(false);
   const onSavingEnds = useStableCallback(() => {
-    const arrived = underway.current;
+    // Quick as it was, the form may not have been looked at yet.
+    const arrived = underway.current ?? (sent.current.size > 0 ? new Map(sent.current) : null);
     underway.current = null;
     if (errorProp) {
       announce(typeof errorProp === "string" ? errorProp : say.failed);
       stay();
-    } else if (arrived || isByHand) accept(arrived ?? new Map());
+    } else if (arrived || isByHand) {
+      asked.current.clear();
+      sent.current.clear();
+      accept(arrived ?? new Map());
+    }
   });
   useEffect(() => {
     if (wasSaving.current && !savingProp) onSavingEnds();
@@ -913,7 +925,7 @@ export const SaveBarActions = forwardRef<HTMLDivElement, SaveBarActionsProps>(
         ref={ref}
         data-slot="save-bar-actions"
         className={cn(
-          "flex shrink-0 items-center gap-1.5",
+          "flex shrink-0 flex-wrap items-center gap-1.5",
           // They keep their room, or the bar would jump to another width for a moment.
           state === "saved" && "invisible",
           className,

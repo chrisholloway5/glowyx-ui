@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { StrictMode, useState } from "react";
+import { flushSync } from "react-dom";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
@@ -39,6 +40,44 @@ function SavesItself({ reply }: { reply: { end: (reason?: string) => void } }) {
     >
       <input aria-label="Name" name="name" />
       <SaveBar saving={saving} error={error} />
+    </form>
+  );
+}
+
+/** Its answer is there at once, as one that is kept in the browser. */
+function Quick() {
+  const [saving, setSaving] = useState(false);
+  return (
+    <form
+      onSubmit={async (event) => {
+        event.preventDefault();
+        flushSync(() => setSaving(true));
+        await null;
+        flushSync(() => setSaving(false));
+      }}
+    >
+      <input aria-label="Name" name="name" />
+      <SaveBar saving={saving} />
+    </form>
+  );
+}
+
+/** Out of use while it saves, and a little longer than that. */
+function Locks({ answer }: { answer: Promise<void> }) {
+  const [isLocked, setIsLocked] = useState(false);
+  return (
+    <form>
+      <fieldset disabled={isLocked}>
+        <input aria-label="Name" name="name" />
+        <input aria-label="City" name="city" />
+        <input aria-label="Street" name="street" />
+      </fieldset>
+      <SaveBar
+        onSave={async () => {
+          setIsLocked(true);
+          await answer.finally(() => setTimeout(() => act(() => setIsLocked(false)), 80));
+        }}
+      />
     </form>
   );
 }
@@ -313,7 +352,59 @@ describe("SaveBar", () => {
     rerender(<SaveBar dirty onSave={onSave} />);
     expect(screen.getByRole("region")).toHaveTextContent("Unsaved changes");
     expect(screen.queryByRole("button", { name: "Discard" })).toBeNull();
+    rerender(<SaveBar dirty />);
+    await userEvent.click(button("Save"));
+    await wait();
+    expect(screen.getByRole("region")).toHaveTextContent("Unsaved changes");
     rerender(<SaveBar dirty={false} onSave={onSave} />);
+    await gone();
+  });
+
+  it("holds back a wrong field also when `dirty` is given", async () => {
+    const onSave = vi.fn();
+    render(
+      <form>
+        <input aria-label="Name" name="name" required />
+        <SaveBar dirty={1} onSave={onSave} />
+      </form>,
+    );
+    await bar();
+    await userEvent.click(button("Save"));
+    await waitFor(() =>
+      expect(screen.getByRole("region")).toHaveTextContent("1 field needs a look"),
+    );
+    expect(onSave).not.toHaveBeenCalled();
+    await type("Name", "x");
+    await userEvent.click(button("Save"));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0]?.[0].get("name")).toBe("x");
+  });
+
+  it("knows of a form that has saved before anybody could look", async () => {
+    render(<Quick />);
+    await type("Name", "x");
+    await bar();
+    await userEvent.click(button("Save"));
+    await waitFor(() => expect(screen.getByRole("region")).toHaveTextContent("Saved"));
+    await gone();
+  });
+
+  it("keeps its count while the form is out of use, and after it failed", async () => {
+    const { promise, reject } = later();
+    render(<Locks answer={promise} />);
+    await type("Name", "x");
+    await bar();
+    await userEvent.click(button("Save"));
+    await waitFor(() => expect(field("City")).toBeDisabled());
+    await wait();
+    expect(screen.getByRole("region")).toHaveTextContent("1 unsaved change");
+    await act(async () => reject(new Error("No room.")));
+    await wait();
+    expect(screen.getByRole("region")).toHaveTextContent("No room.");
+    await waitFor(() => expect(field("City")).toBeEnabled());
+    await wait();
+    expect(screen.getByRole("region")).toHaveTextContent("No room.");
+    await userEvent.click(button("Discard"));
     await gone();
   });
 

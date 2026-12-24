@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  changedIn,
   changedNames,
   invalidFields,
   restoreFormSnapshot,
@@ -55,6 +56,23 @@ describe("changedNames", () => {
     field("[name=name]").value = "Mara";
     await new Promise((done) => setTimeout(done, 5));
     expect(changedNames(before, takeFormSnapshot(form))).toEqual([]);
+  });
+});
+
+describe("changedIn", () => {
+  it("counts a field that went out of use as it did before", () => {
+    const saved = takeFormSnapshot(form);
+    field("[name=name]").value = "Tom";
+    const last = changedIn(form, saved);
+    expect(last).toEqual(["name"]);
+    field("[name=name]").disabled = true;
+    field("textarea").setAttribute("disabled", "");
+    field("[name=news]").click();
+    expect(changedIn(form, saved, last)).toEqual(["name", "news"]);
+    expect(changedIn(form, saved)).toEqual(["news"]);
+    field("[name=name]").disabled = false;
+    field("[name=name]").value = "Mara";
+    expect(changedIn(form, saved, last)).toEqual(["news"]);
   });
 });
 

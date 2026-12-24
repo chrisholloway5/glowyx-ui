@@ -1,10 +1,13 @@
 import {
+  Button,
   Combobox,
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
   SaveBar,
+  SaveBarActions,
+  SaveBarMessage,
   type SaveBarProps,
   Select,
   SelectContent,
@@ -21,6 +24,15 @@ const cities = ["Bern", "Basel", "Geneva"];
 
 function Settings({ rows = 14, ...props }: Partial<SaveBarProps> & { rows?: number }) {
   const [saves, setSaves] = useState(0);
+  const bar = (
+    <SaveBar
+      onSave={async () => {
+        await pause();
+        setSaves((now) => now + 1);
+      }}
+      {...props}
+    />
+  );
   return (
     <>
       <output>{saves}</output>
@@ -29,6 +41,7 @@ function Settings({ rows = 14, ...props }: Partial<SaveBarProps> & { rows?: numb
       </a>
       <a href="/elsewhere">Elsewhere</a>
       <form style={{ maxWidth: 480 }}>
+        {props.side === "top" && bar}
         <Select name="plan" defaultValue="s" items={{ s: "Small", l: "Large" }}>
           <SelectTrigger aria-label="Plan">
             <SelectValue />
@@ -59,13 +72,7 @@ function Settings({ rows = 14, ...props }: Partial<SaveBarProps> & { rows?: numb
             </label>
           </p>
         ))}
-        <SaveBar
-          onSave={async () => {
-            await pause();
-            setSaves((now) => now + 1);
-          }}
-          {...props}
-        />
+        {props.side !== "top" && bar}
       </form>
     </>
   );
@@ -74,6 +81,17 @@ function Settings({ rows = 14, ...props }: Partial<SaveBarProps> & { rows?: numb
 export const Sticky = () => <Settings />;
 export const Edge = () => <Settings variant="edge" />;
 export const Fixed = () => <Settings strategy="fixed" />;
+export const Top = () => <Settings side="top" />;
+
+export const Crowded = () => (
+  <SaveBar dirty={2} onDiscard={() => {}} strategy="static">
+    <SaveBarMessage />
+    <SaveBarActions>
+      <Button size="sm">Preview the page</Button>
+      <Button size="sm">Compare</Button>
+    </SaveBarActions>
+  </SaveBar>
+);
 
 /** Sent by the browser itself, to a page of its own. */
 export function Native() {

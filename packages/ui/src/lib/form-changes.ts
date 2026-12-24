@@ -27,6 +27,27 @@ export function changedNames(before: FormSnapshot, now: FormSnapshot): string[] 
   });
 }
 
+/**
+ * The names whose values in `form` differ from those of `saved`. A field that is out of use sends
+ * nothing, which nobody did to it: it counts as it did in `last`, what this said before. So a form that
+ * is locked while it saves keeps its number.
+ */
+export function changedIn(
+  form: HTMLFormElement,
+  saved: FormSnapshot,
+  last: readonly string[] = [],
+): string[] {
+  const now = takeFormSnapshot(form);
+  const resting = new Set(
+    [...form.elements]
+      .filter((element) => element.matches(":disabled"))
+      .map((element) => (element as Control).name),
+  );
+  return changedNames(saved, now).filter(
+    (name) => now.has(name) || !resting.has(name) || last.includes(name),
+  );
+}
+
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 /** Past React, which has a setter of its own on each element and would miss the change. */
@@ -52,7 +73,7 @@ export function restoreFormSnapshot(form: HTMLFormElement, snapshot: FormSnapsho
   /** How many fields of a name have had their value. */
   const places = new Map<string, number>();
   for (const control of [...form.elements] as Control[]) {
-    if (!changed.has(control.name) || control.disabled) continue;
+    if (!changed.has(control.name) || control.matches(":disabled")) continue;
     const values = snapshot.get(control.name) ?? [];
     if (control.type === "checkbox" || control.type === "radio") {
       const box = control as HTMLInputElement;

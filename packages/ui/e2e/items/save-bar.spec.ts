@@ -114,6 +114,34 @@ for (const name of ["Sticky", "Edge", "Fixed"]) {
   });
 }
 
+test("at the top it doesn't cover the field in use either", async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 500 });
+  await open(page, "Top");
+  await field(page, "Field 14").fill("x");
+  await expect(bar(page)).toBeInViewport({ ratio: 1 });
+  const own = field(page, "Field 3");
+  // Within the window, so that the browser sees no need to scroll, but behind the bar.
+  await own.evaluate((element: HTMLElement) => {
+    window.scrollBy(0, element.getBoundingClientRect().top - 24);
+    element.focus();
+  });
+  await expect
+    .poll(async () => {
+      const over = await bar(page).boundingBox();
+      const at = await own.boundingBox();
+      return (at?.y ?? 0) >= (over?.y ?? 0) + (over?.height ?? 0);
+    })
+    .toBe(true);
+});
+
+test("with more buttons than fit side by side, all can be reached", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "Crowded");
+  for (const each of await bar(page).getByRole("button").all()) {
+    await expect(each).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("a link waits for an answer", async ({ page }) => {
   await open(page, "Sticky");
   await answer(page, "**/elsewhere");
