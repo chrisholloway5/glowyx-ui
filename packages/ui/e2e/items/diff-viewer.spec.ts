@@ -20,14 +20,16 @@ async function copy(page: Page, from: Locator, to: Locator): Promise<string> {
   await page.mouse.down();
   await page.mouse.move(end.x + end.width + 4, end.y + end.height / 2, { steps: 5 });
   await page.mouse.up();
-  return page.evaluate(() => {
-    const data = new DataTransfer();
-    const event = new ClipboardEvent("copy", {
-      ...{ clipboardData: data, bubbles: true, cancelable: true },
-    });
-    getSelection()?.anchorNode?.parentElement?.dispatchEvent(event);
-    return data.getData("text/plain");
+  // Read on its way out: not every browser lets a test look at the clipboard.
+  await page.evaluate(() => {
+    document.body.dataset.copied = "";
+    const read = (event: ClipboardEvent) => {
+      document.body.dataset.copied = event.clipboardData?.getData("text/plain");
+    };
+    window.addEventListener("copy", read, { once: true });
   });
+  await page.keyboard.press("ControlOrMeta+c");
+  return page.evaluate(() => document.body.dataset.copied ?? "");
 }
 
 test("copying from one side gives the text of that side alone", async ({ page }) => {
