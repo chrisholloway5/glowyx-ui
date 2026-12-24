@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { allOf, categoryHeading, hasWords } from "../src/content/category-words";
 import { categories, hasPage, isDrawn, itemHref } from "../src/content/kinds";
+import { themeVersion } from "../src/generated/theme-version";
 import { counts } from "../src/lists/counts";
 import { items } from "../src/lists/items";
 
@@ -341,7 +342,7 @@ test("an effect plays over its picture while it is pointed at, or its link has t
   await aurora.hover();
   await expect(scene).toHaveAttribute("data-scene", "aurora");
   const [over, under] = [await scene.boundingBox(), await aurora.locator(".plate").boundingBox()];
-  expect(Math.abs((over?.width ?? 0) - (under?.width ?? 0))).toBeLessThanOrEqual(2);
+  expect(Math.abs((over?.width ?? 0) - (under?.width ?? 0))).toBeLessThanOrEqual(3);
   await heading(page).hover();
   await expect(scene).toHaveCount(0);
 
@@ -461,16 +462,18 @@ test("on paper a page has its content, without the ways to others", async ({ pag
 });
 
 test("the header stays one line high, also in a theme of the visitor's", async ({ page }) => {
-  await page.addInitScript(() => {
+  // Of this version, or the site makes it anew and finds that nobody can.
+  await page.addInitScript((v) => {
     const worn = (id: string, title: string) =>
-      JSON.stringify({ id, title, css: "html:root{--x:1}", v: "" });
+      JSON.stringify({ id, title, css: "html:root{--x:1}", v });
     localStorage.setItem("glowyx-custom-theme", worn("custom:c=a", "A theme with a long name"));
     localStorage.setItem("glowyx-custom-fonts", worn("font-onest", "Onest and Lora"));
-  });
+  }, themeVersion);
   for (const width of [320, 640, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/docs/components/");
     if (width >= 640) await expect(page.locator("body > header a[title]")).toBeVisible();
+    await expect(page.locator("main")).toContainText("The pictures show our own theme");
     const height = await page.locator("body > header").evaluate((el) => el.clientHeight);
     expect(height, `${width} px wide`).toBeLessThanOrEqual(64);
   }

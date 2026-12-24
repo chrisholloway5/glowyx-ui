@@ -7,6 +7,7 @@ import type { PageItem } from "../../content/item.ts";
 import { categories, hasPage, isDrawn, itemHref } from "../../content/kinds.ts";
 import { items } from "../../lists/items.ts";
 import { ListFilter } from "../list-filter";
+import { PictureNote } from "../picture-note";
 import { PieceCard } from "../piece-card";
 import { PieceTile } from "../piece-tile";
 import { PlayOnPoint } from "../play-on-point";
@@ -53,7 +54,10 @@ export function CategoryPage({ category }: { category: ListedCategory }) {
             <TextLink href="/docs/components/">Components</TextLink>
           </p>
         )}
-        <PageHeader title={categoryHeading(category, pieces.length)}>{lead}</PageHeader>
+        <PageHeader title={categoryHeading(category, pieces.length)}>
+          {lead}
+          {hooks ? null : <PictureNote />}
+        </PageHeader>
       </div>
       {pieces.length >= FILTER_FROM ? (
         <ListFilter

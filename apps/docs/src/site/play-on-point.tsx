@@ -53,7 +53,7 @@ function Scene({ id, plate }: Playing) {
       data-scene={id}
       data-fills={fills ? "" : undefined}
       className="scene"
-      style={{ width: `${width}rem`, scale: plate.clientWidth / (width * rem) }}
+      style={{ width: `${width}rem`, scale: (plate.clientWidth + 1) / (width * rem) }}
     >
       <Piece />
     </div>,

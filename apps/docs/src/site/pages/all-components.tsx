@@ -3,6 +3,7 @@ import type { DrawnItem } from "../../content/item.ts";
 import { categories, isDrawn } from "../../content/kinds.ts";
 import { isNew } from "../../content/on-npm.ts";
 import { items } from "../../lists/items.ts";
+import { PictureNote } from "../picture-note";
 import { PieceCard } from "../piece-card";
 import { PieceFinder } from "../piece-finder";
 import { PieceIndex } from "../piece-index";
@@ -30,6 +31,7 @@ export function AllComponents() {
       <PageHeader title="All components">
         {inDigits(drawn.length)} components, from a button to a chart. Find one by its looks or its
         job.
+        <PictureNote />
       </PageHeader>
       <PieceFinder
         total={drawn.length}
