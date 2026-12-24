@@ -15,7 +15,7 @@ async function built(css: string): Promise<string> {
 
 /** Whether the element itself has to have a class, an id or a tag, or be the root or a host. */
 function isNamed(selector: Selector): boolean {
-  const last = selector.slice(selector.findLastIndex(({ type }) => type === "combinator") + 1);
+  const last = selector.slice(selector.map(({ type }) => type).lastIndexOf("combinator") + 1);
   return last.some(
     (part) =>
       part.type === "class" ||

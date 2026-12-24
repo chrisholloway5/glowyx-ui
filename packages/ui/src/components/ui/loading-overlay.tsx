@@ -284,8 +284,6 @@ export const LoadingOverlay = forwardRef<HTMLElement, LoadingOverlayProps>(funct
       "relative outline-none",
       // The veil lies over all of the content, and under a header that sticks to the window.
       scope === "element" && "data-loading:isolate",
-      // An empty part has room for the indicator.
-      "data-loading:has-[>[data-slot=loading-overlay-content]:empty]:min-h-32",
     ),
     {
       ...props,
@@ -305,7 +303,10 @@ export const LoadingOverlay = forwardRef<HTMLElement, LoadingOverlayProps>(funct
               data-slot="loading-overlay-content"
               aria-busy={loading || undefined}
               // Not a box of its own, so that the children lie in the wrapper as if it weren't there.
-              className="contents"
+              // Without any it is one while it works, and has room for the indicator. The wrapper can't
+              // ask for that: with `:empty` in a `:has()`, Chrome looks at the whole page again whenever
+              // a text on it changes.
+              className={cn("contents", (loading || isPending) && "empty:block empty:min-h-32")}
               {...(isBlocked ? inert : undefined)}
             >
               {children}
