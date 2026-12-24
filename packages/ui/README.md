@@ -84,6 +84,8 @@ With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Ge
 
 **For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme).
 
+**If you test with Jest**, it needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#tests-with-jest). Vitest needs none.
+
 ## Next.js with webpack
 
 If you build with webpack, the default before Next.js 16, a server component that imports an interactive component, such as Button, sends every component to the browser. Name the package in your Next.js config to send only what the page uses:

@@ -107,6 +107,17 @@ describe("Getting started", () => {
     expect(paths.filter((path) => !(path in exports))).toEqual([]);
   });
 
+  it("has Jest transform our package and no other, as npm and as pnpm install it", () => {
+    const [, pattern = ""] = snippetWith("transformIgnorePatterns").match(/"(.+)"/) ?? [];
+    const left = (path: string) => new RegExp(pattern).test(path);
+    const pnpm = (name: string) =>
+      `/app/node_modules/.pnpm/${name}@1.0.0/node_modules/${name}/a.js`;
+    expect(left("/app/node_modules/glowyx-ui/dist/index.js")).toBe(false);
+    expect(left(pnpm("glowyx-ui"))).toBe(false);
+    expect(left("/app/node_modules/react/index.js")).toBe(true);
+    expect(left(pnpm("react"))).toBe(true);
+  });
+
   // A code block is 356px wide on a 390px phone: 39 characters, less its padding. A URL can't break.
   it("keeps its code within the width of a phone", () => {
     const lines = snippets.flatMap((snippet) => snippet.split("\n"));

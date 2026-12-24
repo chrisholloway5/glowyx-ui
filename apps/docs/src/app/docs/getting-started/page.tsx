@@ -117,6 +117,10 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;`;
 
+const jestConfig = `transformIgnorePatterns: [
+  "/node_modules/(?!.pnpm|glowyx-ui)",
+],`;
+
 /** Every section below, in its order on the page. */
 const contents: [id: string, title: string][] = [
   ["install-the-package", "Install the package"],
@@ -128,6 +132,7 @@ const contents: [id: string, title: string][] = [
   ["style-a-part", "Style a part of a component"],
   ["right-to-left", "Right-to-left"],
   ["nextjs-with-webpack", "Next.js with webpack"],
+  ["tests-with-jest", "Tests with Jest"],
   ["reduced-motion", "Reduced motion"],
   ["scrolling-layouts", "Scrolling layouts"],
   ["content-security-policy", "Strict Content Security Policy"],
@@ -398,6 +403,25 @@ export default function GettingStarted() {
           <InlineCode>glowyx-ui/button</InlineCode> and{" "}
           <InlineCode>glowyx-ui/button-variants</InlineCode>: a single import from{" "}
           <InlineCode>glowyx-ui</InlineCode> in a server component can bring the rest back.
+        </P>
+      </Section>
+
+      <Section id="tests-with-jest" title="Tests with Jest">
+        <P>
+          Vitest needs nothing. Jest can stop at the import with &ldquo;Must use import to load ES
+          Module&rdquo;, because the package holds ES modules only and Jest leaves installed
+          packages as they are. Let it transform this one in your Jest config:
+        </P>
+        <CodeBlock lang="tsx" code={jestConfig} />
+        <P>
+          The transform has to take <InlineCode>.js</InlineCode> files too. With ts-jest, that is
+          the preset <InlineCode>ts-jest/presets/js-with-ts</InlineCode> and{" "}
+          <InlineCode>allowJs</InlineCode> in <InlineCode>tsconfig.json</InlineCode>.
+        </P>
+        <P>
+          <InlineCode>next/jest</InlineCode> keeps its own list. There, add{" "}
+          <InlineCode>transpilePackages: [&quot;glowyx-ui&quot;]</InlineCode> to{" "}
+          <InlineCode>next.config.ts</InlineCode> instead.
         </P>
       </Section>
 
