@@ -514,6 +514,48 @@ for (const width of [320, 500, 800, 1200]) {
   });
 }
 
+test("rows that move on keep their labels in every frame", async ({ page }) => {
+  await open(page, { host: "[data-testid=minutes]{width:700px}" });
+  const root = page.getByTestId("minutes");
+  for (const chart of ["line-chart", "bar-chart"])
+    await expect(root.locator(`[data-slot=${chart}-x-axis]`)).toHaveAttribute("data-measured", "");
+  const updates = await root.evaluate(async (el) => {
+    const seen = () =>
+      ["line-chart", "bar-chart"].map(
+        (chart) =>
+          Array.from(el.querySelectorAll(`[data-slot=${chart}-x-label]`)).filter(
+            (label) => getComputedStyle(label).visibility === "visible",
+          ).length,
+      );
+    /** The next frame, once it is painted. */
+    const painted = () =>
+      new Promise((done) => {
+        requestAnimationFrame(() => {
+          const { port1, port2 } = new MessageChannel();
+          port1.onmessage = done;
+          port2.postMessage(null);
+        });
+      });
+    const updates: number[][][] = [];
+    for (let i = 0; i < 10; i++) {
+      el.querySelector("button")?.click();
+      const frames: number[][] = [];
+      for (let frame = 0; frame < 5; frame++) {
+        await painted();
+        frames.push(seen());
+      }
+      updates.push(frames);
+    }
+    return updates;
+  });
+  for (const frames of updates) {
+    const settled = frames.at(-1) as number[];
+    // More than the server's six, so a frame with the server's labels would show.
+    expect(Math.min(...settled)).toBeGreaterThan(6);
+    expect(frames).toEqual(frames.map(() => settled));
+  }
+});
+
 test("a long word in emptyLabel wraps inside its chart", async ({ page }) => {
   await open(page, { host: "[data-testid=empty]{width:288px}" });
   const text = await page.getByTestId("empty").evaluate((el) => {

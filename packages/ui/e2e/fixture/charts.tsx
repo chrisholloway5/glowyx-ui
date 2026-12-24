@@ -1,5 +1,6 @@
 // Charts whose tooltip, marks and swatches charts.spec.ts reaches with a finger, a mouse, a key and a printer.
 import { BarChart, DonutChart, LineChart } from "glowyx-ui";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const days = Array.from({ length: 12 }, (_, i) => ({
@@ -42,6 +43,30 @@ const salesProps = {
   format: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
   locale: "en-US",
 } as const;
+
+/** The last forty minutes. A press moves them on by one, as a page that keeps itself up to date does. */
+function LastMinutes() {
+  const [from, setFrom] = useState(0);
+  const rows = Array.from({ length: 40 }, (_, i) => ({
+    minute: `12:${String(10 + from + i).padStart(2, "0")}`,
+    visits: 40 + ((from + i) % 7),
+  }));
+  const props = {
+    data: rows,
+    index: "minute",
+    series: [{ key: "visits", label: "Visits" }],
+    locale: "en-US",
+  } as const;
+  return (
+    <div data-testid="minutes">
+      <button type="button" onClick={() => setFrom(from + 1)}>
+        Next minute
+      </button>
+      <LineChart {...props} label="Visits per minute, as a line" />
+      <BarChart {...props} label="Visits per minute, as columns" />
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -145,6 +170,7 @@ function App() {
           style={{ maxWidth: "20rem" }}
         />
       </div>
+      <LastMinutes />
       <div data-testid="tail" />
     </main>
   );

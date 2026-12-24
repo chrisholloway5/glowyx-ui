@@ -677,26 +677,26 @@ describe("CartesianChart", () => {
 
   describe("thinning", () => {
     function observe() {
-      const callbacks: ResizeObserverCallback[] = [];
+      const live = new Set<ResizeObserverCallback>();
       class Recording {
-        constructor(callback: ResizeObserverCallback) {
-          callbacks.push(callback);
+        constructor(private callback: ResizeObserverCallback) {}
+        observe() {
+          live.add(this.callback);
         }
-        observe() {}
         unobserve() {}
-        disconnect() {}
+        disconnect() {
+          live.delete(this.callback);
+        }
       }
       vi.stubGlobal("ResizeObserver", Recording);
       vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(40);
       const axisWidth = { current: 1000 };
-      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
-        this: HTMLElement,
-      ) {
-        // As in a browser, an element taken out of the page has no width.
-        return this.isConnected ? axisWidth.current : 0;
-      });
+      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(
+        () => axisWidth.current,
+      );
+      // The oldest last, so that one left behind has the last word.
       const notify = () => {
-        for (const callback of callbacks) callback([], {} as ResizeObserver);
+        for (const callback of [...live].reverse()) callback([], {} as ResizeObserver);
       };
       return { axisWidth, notify, fire: () => act(notify) };
     }
@@ -802,7 +802,7 @@ describe("CartesianChart", () => {
       fire();
       const all = day(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
       expect(shownLabels()).toEqual(all);
-      // A browser can still call the old labels' observer once the new ones are in, before the effect replaces it.
+      // By the time the new labels are in, only their own observer is there to call.
       onCommit = () => {
         axisWidth.current = 200;
         notify();
@@ -810,7 +810,8 @@ describe("CartesianChart", () => {
       rerender(page(thirty));
       onCommit = () => {};
       rerender(page(eleven));
-      expect(shownLabels()).toEqual(all);
+      // The server's, until these are measured again.
+      expect(shownLabels()).toEqual(day(1, 3, 5, 7, 9, 11));
     });
 
     it("draws nothing again when a resize leaves the stride as it was", () => {

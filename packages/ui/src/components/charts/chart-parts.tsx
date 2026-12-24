@@ -10,7 +10,8 @@ import type {
   ReactNode,
   RefObject,
 } from "react";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import {
   barFills,
   colorOf,
@@ -25,6 +26,9 @@ import {
   yPercent,
 } from "../../lib/chart-utils.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+
+/** `useLayoutEffect`, but on a server, where React 18 warns about it. */
+const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
 const subscribeNothing = () => () => {};
 
@@ -391,11 +395,11 @@ function DrawnChart({
 
   const valueAt = (seriesIndex: number, row: number) => values[seriesIndex]?.[row] ?? null;
 
-  useEffect(() => {
+  // Before the browser paints, or new rows would show a frame with the server's labels first.
+  useBrowserLayoutEffect(() => {
     const axis = axisRef.current;
     if (!axis || typeof ResizeObserver === "undefined") return;
-    // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
-    const observer = new ResizeObserver(() => {
+    const measure = () => {
       const widths = Array.from(axis.children, (item) => item.scrollWidth);
       const next = fitStride(widths, axis.clientWidth, mode);
       if (next === null) return;
@@ -403,7 +407,9 @@ function DrawnChart({
       setMeasured((last) =>
         last?.key === labelsKey && last.stride === next ? last : { key: labelsKey, stride: next },
       );
-    });
+    };
+    // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
+    const observer = new ResizeObserver(() => flushSync(measure));
     observer.observe(axis);
     return () => observer.disconnect();
   }, [mode, labelsKey]);
@@ -545,9 +551,7 @@ function DrawnChart({
           </div>
         )}
       </div>
-      {/* New labels get an axis of their own: the old labels' observer can still be called, and must not see them. */}
       <div
-        key={labelsKey}
         ref={axisRef}
         aria-hidden="true"
         data-slot={`${chart}-x-axis`}
