@@ -1,8 +1,8 @@
 # Getting Glowyx UI seen
 
-Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React developers find it. Written on 2026-12-23. The order has changed since: `0.1.0` came out first, with 46 components. `0.2.0` follows, and completes milestones 6 and 7 together: 370 more components, charts, effects and animated icons, a set of 1,245 icons, and the new docs.
+Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React developers find it. Written on 2026-12-23. The order has changed since: `0.1.0` now comes first, with the components, the charts and two effects. The other effects (`0.2.0`, milestone 6) and the complete docs (milestone 7) follow.
 
-**The rule:** launch once, loudly, when people can install it. `0.1.0` was a quiet release. The launch comes after `0.2.0`, when milestones 6 and 7 are done too: the effects are what a launch shows. A Show HN or a Reddit post about something unfinished uses up the one chance to be new. Until then, do the quiet steps below. Each one helps later.
+**The rule:** launch once, loudly, when people can install it. Make `0.1.0` a quiet release, and launch when milestones 6 and 7 are done too: the effects are what a launch shows. A Show HN or a Reddit post about something unfinished uses up the one chance to be new. Until then, do the quiet steps below. Each one helps later.
 
 ## Already in place
 
@@ -64,7 +64,7 @@ Each is a pull request or a short form. Read each list's contributing rules firs
 - [Best of JS](https://bestofjs.org): suggest it with a GitHub issue on their repo
 - [best-of-react](https://github.com/LukasMasuch/best-of-react): pull request to its project list
 
-## Launch week, after `0.2.0`
+## Launch week, after `0.2.0` and milestone 7
 
 Spread the posts over a week, each linking the docs. Every post needs your accounts. I can draft each one.
 
