@@ -8,6 +8,7 @@ import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import articleDataItem from "../content/items/article-data.ts";
+import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
 import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
@@ -15,6 +16,7 @@ import avatarInitialsItem from "../content/items/avatar-initials.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
 import barChartItem from "../content/items/bar-chart.ts";
+import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
@@ -33,12 +35,14 @@ import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
+import commandItem from "../content/items/command.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
 import createIconItem from "../content/items/create-icon.ts";
+import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
@@ -61,20 +65,176 @@ import fieldVariantsItem from "../content/items/field-variants.ts";
 import fileKindItem from "../content/items/file-kind.ts";
 import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
+import fileTypeIconItem from "../content/items/file-type-icon.ts";
 import findTextItem from "../content/items/find-text.ts";
+import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
+import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
+import fontAmiriItem from "../content/items/font-amiri.ts";
+import fontAntonItem from "../content/items/font-anton.ts";
+import fontArchivoItem from "../content/items/font-archivo.ts";
+import fontAtkinsonHyperlegibleMonoItem from "../content/items/font-atkinson-hyperlegible-mono.ts";
+import fontAtkinsonHyperlegibleNextItem from "../content/items/font-atkinson-hyperlegible-next.ts";
+import fontBeVietnamProItem from "../content/items/font-be-vietnam-pro.ts";
+import fontBebasNeueItem from "../content/items/font-bebas-neue.ts";
+import fontBigShouldersItem from "../content/items/font-big-shoulders.ts";
+import fontBitterItem from "../content/items/font-bitter.ts";
+import fontBodoniModaItem from "../content/items/font-bodoni-moda.ts";
+import fontBricolageGrotesqueItem from "../content/items/font-bricolage-grotesque.ts";
+import fontCairoItem from "../content/items/font-cairo.ts";
+import fontCascadiaCodeItem from "../content/items/font-cascadia-code.ts";
+import fontCaveatItem from "../content/items/font-caveat.ts";
+import fontCinzelItem from "../content/items/font-cinzel.ts";
+import fontCormorantGaramondItem from "../content/items/font-cormorant-garamond.ts";
+import fontCourierPrimeItem from "../content/items/font-courier-prime.ts";
+import fontDancingScriptItem from "../content/items/font-dancing-script.ts";
+import fontDmSansItem from "../content/items/font-dm-sans.ts";
+import fontDmSerifDisplayItem from "../content/items/font-dm-serif-display.ts";
+import fontDotoItem from "../content/items/font-doto.ts";
+import fontEbGaramondItem from "../content/items/font-eb-garamond.ts";
+import fontFigtreeItem from "../content/items/font-figtree.ts";
+import fontFiraCodeItem from "../content/items/font-fira-code.ts";
+import fontFrankRuhlLibreItem from "../content/items/font-frank-ruhl-libre.ts";
+import fontFrauncesItem from "../content/items/font-fraunces.ts";
+import fontFredokaItem from "../content/items/font-fredoka.ts";
+import fontGeistItem from "../content/items/font-geist.ts";
+import fontGeistMonoItem from "../content/items/font-geist-mono.ts";
+import fontGoogleSansFlexItem from "../content/items/font-google-sans-flex.ts";
+import fontGreatVibesItem from "../content/items/font-great-vibes.ts";
+import fontHankenGroteskItem from "../content/items/font-hanken-grotesk.ts";
+import fontHeeboItem from "../content/items/font-heebo.ts";
+import fontIbmPlexMonoItem from "../content/items/font-ibm-plex-mono.ts";
+import fontIbmPlexSansItem from "../content/items/font-ibm-plex-sans.ts";
+import fontIbmPlexSansArabicItem from "../content/items/font-ibm-plex-sans-arabic.ts";
+import fontInstrumentSansItem from "../content/items/font-instrument-sans.ts";
+import fontInstrumentSerifItem from "../content/items/font-instrument-serif.ts";
+import fontInterItem from "../content/items/font-inter.ts";
+import fontJetbrainsMonoItem from "../content/items/font-jetbrains-mono.ts";
+import fontJosefinSansItem from "../content/items/font-josefin-sans.ts";
+import fontKalamItem from "../content/items/font-kalam.ts";
+import fontKanitItem from "../content/items/font-kanit.ts";
+import fontLatoItem from "../content/items/font-lato.ts";
+import fontLexendItem from "../content/items/font-lexend.ts";
+import fontLibreBaskervilleItem from "../content/items/font-libre-baskerville.ts";
+import fontLimelightItem from "../content/items/font-limelight.ts";
+import fontLiterataItem from "../content/items/font-literata.ts";
+import fontLoraItem from "../content/items/font-lora.ts";
+import fontLxgwWenkaiTcItem from "../content/items/font-lxgw-wenkai-tc.ts";
+import fontManropeItem from "../content/items/font-manrope.ts";
+import fontMartianMonoItem from "../content/items/font-martian-mono.ts";
+import fontMerriweatherItem from "../content/items/font-merriweather.ts";
+import fontMonaSansItem from "../content/items/font-mona-sans.ts";
+import fontMontserratItem from "../content/items/font-montserrat.ts";
+import fontMuktaItem from "../content/items/font-mukta.ts";
+import fontNewsreaderItem from "../content/items/font-newsreader.ts";
+import fontNotoNaskhArabicItem from "../content/items/font-noto-naskh-arabic.ts";
+import fontNotoNastaliqUrduItem from "../content/items/font-noto-nastaliq-urdu.ts";
+import fontNotoSansItem from "../content/items/font-noto-sans.ts";
+import fontNotoSansArabicItem from "../content/items/font-noto-sans-arabic.ts";
+import fontNotoSansArmenianItem from "../content/items/font-noto-sans-armenian.ts";
+import fontNotoSansBengaliItem from "../content/items/font-noto-sans-bengali.ts";
+import fontNotoSansDevanagariItem from "../content/items/font-noto-sans-devanagari.ts";
+import fontNotoSansEthiopicItem from "../content/items/font-noto-sans-ethiopic.ts";
+import fontNotoSansGeorgianItem from "../content/items/font-noto-sans-georgian.ts";
+import fontNotoSansGujaratiItem from "../content/items/font-noto-sans-gujarati.ts";
+import fontNotoSansGurmukhiItem from "../content/items/font-noto-sans-gurmukhi.ts";
+import fontNotoSansHebrewItem from "../content/items/font-noto-sans-hebrew.ts";
+import fontNotoSansJpItem from "../content/items/font-noto-sans-jp.ts";
+import fontNotoSansKannadaItem from "../content/items/font-noto-sans-kannada.ts";
+import fontNotoSansKhmerItem from "../content/items/font-noto-sans-khmer.ts";
+import fontNotoSansKrItem from "../content/items/font-noto-sans-kr.ts";
+import fontNotoSansLaoItem from "../content/items/font-noto-sans-lao.ts";
+import fontNotoSansMalayalamItem from "../content/items/font-noto-sans-malayalam.ts";
+import fontNotoSansMonoItem from "../content/items/font-noto-sans-mono.ts";
+import fontNotoSansMyanmarItem from "../content/items/font-noto-sans-myanmar.ts";
+import fontNotoSansOriyaItem from "../content/items/font-noto-sans-oriya.ts";
+import fontNotoSansScItem from "../content/items/font-noto-sans-sc.ts";
+import fontNotoSansSinhalaItem from "../content/items/font-noto-sans-sinhala.ts";
+import fontNotoSansTamilItem from "../content/items/font-noto-sans-tamil.ts";
+import fontNotoSansTcItem from "../content/items/font-noto-sans-tc.ts";
+import fontNotoSansTeluguItem from "../content/items/font-noto-sans-telugu.ts";
+import fontNotoSansThaiItem from "../content/items/font-noto-sans-thai.ts";
+import fontNotoSerifItem from "../content/items/font-noto-serif.ts";
+import fontNotoSerifJpItem from "../content/items/font-noto-serif-jp.ts";
+import fontNotoSerifKrItem from "../content/items/font-noto-serif-kr.ts";
+import fontNotoSerifScItem from "../content/items/font-noto-serif-sc.ts";
+import fontNotoSerifTcItem from "../content/items/font-noto-serif-tc.ts";
+import fontNunitoItem from "../content/items/font-nunito.ts";
+import fontOnestItem from "../content/items/font-onest.ts";
+import fontOpenSansItem from "../content/items/font-open-sans.ts";
+import fontOrbitronItem from "../content/items/font-orbitron.ts";
+import fontOswaldItem from "../content/items/font-oswald.ts";
+import fontOutfitItem from "../content/items/font-outfit.ts";
+import fontPacificoItem from "../content/items/font-pacifico.ts";
+import fontPairingAcademicItem from "../content/items/font-pairing-academic.ts";
+import fontPairingBookishItem from "../content/items/font-pairing-bookish.ts";
+import fontPairingClassicItem from "../content/items/font-pairing-classic.ts";
+import fontPairingClearItem from "../content/items/font-pairing-clear.ts";
+import fontPairingEditorialItem from "../content/items/font-pairing-editorial.ts";
+import fontPairingElegantItem from "../content/items/font-pairing-elegant.ts";
+import fontPairingEnterpriseItem from "../content/items/font-pairing-enterprise.ts";
+import fontPairingEssayItem from "../content/items/font-pairing-essay.ts";
+import fontPairingFriendlyItem from "../content/items/font-pairing-friendly.ts";
+import fontPairingGalleryItem from "../content/items/font-pairing-gallery.ts";
+import fontPairingLaunchItem from "../content/items/font-pairing-launch.ts";
+import fontPairingManyLanguagesItem from "../content/items/font-pairing-many-languages.ts";
+import fontPairingNewsroomItem from "../content/items/font-pairing-newsroom.ts";
+import fontPairingPosterItem from "../content/items/font-pairing-poster.ts";
+import fontPairingPublicItem from "../content/items/font-pairing-public.ts";
+import fontPairingQuietItem from "../content/items/font-pairing-quiet.ts";
+import fontPairingSpaceItem from "../content/items/font-pairing-space.ts";
+import fontPairingTechnicalItem from "../content/items/font-pairing-technical.ts";
+import fontPairingTwoAlphabetsItem from "../content/items/font-pairing-two-alphabets.ts";
+import fontPairingYoungItem from "../content/items/font-pairing-young.ts";
+import fontPermanentMarkerItem from "../content/items/font-permanent-marker.ts";
+import fontPixelifySansItem from "../content/items/font-pixelify-sans.ts";
+import fontPlayfairDisplayItem from "../content/items/font-playfair-display.ts";
+import fontPlaywriteUsModernItem from "../content/items/font-playwrite-us-modern.ts";
+import fontPlusJakartaSansItem from "../content/items/font-plus-jakarta-sans.ts";
+import fontPoppinsItem from "../content/items/font-poppins.ts";
+import fontPublicSansItem from "../content/items/font-public-sans.ts";
+import fontQuicksandItem from "../content/items/font-quicksand.ts";
+import fontRalewayItem from "../content/items/font-raleway.ts";
+import fontRecursiveItem from "../content/items/font-recursive.ts";
+import fontRobotoItem from "../content/items/font-roboto.ts";
+import fontRobotoCondensedItem from "../content/items/font-roboto-condensed.ts";
+import fontRobotoMonoItem from "../content/items/font-roboto-mono.ts";
+import fontRobotoSlabItem from "../content/items/font-roboto-slab.ts";
+import fontRubikItem from "../content/items/font-rubik.ts";
+import fontSarabunItem from "../content/items/font-sarabun.ts";
+import fontShantellSansItem from "../content/items/font-shantell-sans.ts";
+import fontSourceCodeProItem from "../content/items/font-source-code-pro.ts";
+import fontSourceSans3Item from "../content/items/font-source-sans-3.ts";
+import fontSourceSerif4Item from "../content/items/font-source-serif-4.ts";
+import fontSpaceGroteskItem from "../content/items/font-space-grotesk.ts";
+import fontSpaceMonoItem from "../content/items/font-space-mono.ts";
+import fontSpectralItem from "../content/items/font-spectral.ts";
+import fontStixTwoMathItem from "../content/items/font-stix-two-math.ts";
+import fontStixTwoTextItem from "../content/items/font-stix-two-text.ts";
+import fontSyneItem from "../content/items/font-syne.ts";
+import fontUnboundedItem from "../content/items/font-unbounded.ts";
+import fontVazirmatnItem from "../content/items/font-vazirmatn.ts";
+import fontVictorMonoItem from "../content/items/font-victor-mono.ts";
+import fontWorkSansItem from "../content/items/font-work-sans.ts";
+import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.ts";
+import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
 import formItem from "../content/items/form.ts";
 import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
+import heroPartsItem from "../content/items/hero-parts.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
+import iconButtonItem from "../content/items/icon-button.ts";
 import iconPartsItem from "../content/items/icon-parts.ts";
 import iconSwapItem from "../content/items/icon-swap.ts";
+import iconTileItem from "../content/items/icon-tile.ts";
 import illustrationItem from "../content/items/illustration.ts";
+import imageExportItem from "../content/items/image-export.ts";
+import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import kbdItem from "../content/items/kbd.ts";
@@ -82,10 +242,13 @@ import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.
 import labelItem from "../content/items/label.ts";
 import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
+import languageStylesItem from "../content/items/language-styles.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
 import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
+import linkOverlayItem from "../content/items/link-overlay.ts";
+import listItem from "../content/items/list.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
@@ -104,10 +267,13 @@ import otpFieldItem from "../content/items/otp-field.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
+import panelSizesItem from "../content/items/panel-sizes.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
+import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import popoverItem from "../content/items/popover.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
+import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import progressItem from "../content/items/progress.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
@@ -118,12 +284,19 @@ import ratingItem from "../content/items/rating.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import rememberedItem from "../content/items/remembered.ts";
+import resizablePanelsItem from "../content/items/resizable-panels.ts";
+import resultMarkItem from "../content/items/result-mark.ts";
+import retryItem from "../content/items/retry.ts";
 import runStatusItem from "../content/items/run-status.ts";
+import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
 import sampleArticlesItem from "../content/items/sample-articles.ts";
+import samplePicturesItem from "../content/items/sample-pictures.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
+import sampleSeriesItem from "../content/items/sample-series.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
+import searchHighlightItem from "../content/items/search-highlight.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
 import selectItem from "../content/items/select.ts";
@@ -131,6 +304,7 @@ import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import skeletonItem from "../content/items/skeleton.ts";
+import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
 import skipLinkItem from "../content/items/skip-link.ts";
 import skipLinkTargetItem from "../content/items/skip-link-target.ts";
 import slashToggleIconsItem from "../content/items/slash-toggle-icons.ts";
@@ -155,6 +329,7 @@ import textPiecesItem from "../content/items/text-pieces.ts";
 import textRectsItem from "../content/items/text-rects.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
+import themeIconItem from "../content/items/theme-icon.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
@@ -164,25 +339,44 @@ import toneStylesItem from "../content/items/tone-styles.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import treeDataItem from "../content/items/tree-data.ts";
+import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
+import useAnnounceItem from "../content/items/use-announce.ts";
+import useAsyncActionItem from "../content/items/use-async-action.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
+import useBreakpointItem from "../content/items/use-breakpoint.ts";
+import useClickOutsideItem from "../content/items/use-click-outside.ts";
+import useControllableStateItem from "../content/items/use-controllable-state.ts";
+import useCopyItem from "../content/items/use-copy.ts";
 import useDateSettingsItem from "../content/items/use-date-settings.ts";
 import useDeadlineItem from "../content/items/use-deadline.ts";
+import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts";
+import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
+import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
+import useFitScaleItem from "../content/items/use-fit-scale.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
+import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
 import useFrameItem from "../content/items/use-frame.ts";
+import useFullscreenItem from "../content/items/use-fullscreen.ts";
+import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
+import useImageStatusItem from "../content/items/use-image-status.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
+import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
+import useMediaQueryItem from "../content/items/use-media-query.ts";
+import useMediaStateItem from "../content/items/use-media-state.ts";
+import useMergedRefsItem from "../content/items/use-merged-refs.ts";
 import useMoneyItem from "../content/items/use-money.ts";
 import useMotionScopeItem from "../content/items/use-motion-scope.ts";
 import useNowItem from "../content/items/use-now.ts";
@@ -190,8 +384,13 @@ import useObjectUrlItem from "../content/items/use-object-url.ts";
 import useOptimisticValueItem from "../content/items/use-optimistic-value.ts";
 import useOverflowItemsItem from "../content/items/use-overflow-items.ts";
 import usePageVisibleItem from "../content/items/use-page-visible.ts";
+import usePanZoomItem from "../content/items/use-pan-zoom.ts";
 import usePartItem from "../content/items/use-part.ts";
+import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
+import usePreviousItem from "../content/items/use-previous.ts";
+import usePrintItem from "../content/items/use-print.ts";
+import useRateLimitedItem from "../content/items/use-rate-limited.ts";
 import useRecordsItem from "../content/items/use-records.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRememberedItem from "../content/items/use-remembered.ts";
@@ -206,10 +405,16 @@ import useScrollStateItem from "../content/items/use-scroll-state.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
+import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
+import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
+import useTimeoutItem from "../content/items/use-timeout.ts";
+import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
+import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
+import webvttItem from "../content/items/webvtt.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items: readonly Item[] = [
@@ -221,10 +426,12 @@ export const items: readonly Item[] = [
   fieldItem,
   formItem,
   formLayoutItem,
+  iconButtonItem,
   inputItem,
   labelItem,
   numberFieldItem,
   otpFieldItem,
+  preferenceMatrixItem,
   radioGroupItem,
   ratingItem,
   segmentedControlItem,
@@ -239,19 +446,24 @@ export const items: readonly Item[] = [
   avatarItem,
   badgeItem,
   cardItem,
+  fileTypeIconItem,
+  iconTileItem,
   illustrationItem,
   kbdItem,
   tableItem,
   avatarExtrasItem,
+  imagePlaceholderItem,
   accordionItem,
   breadcrumbsItem,
   collapsibleItem,
+  commandItem,
   navListItem,
   paginationItem,
   skipLinkItem,
   tabsItem,
   labelledSeparatorItem,
   layoutItemItem,
+  resizablePanelsItem,
   scrollAreaItem,
   separatorItem,
   stackItem,
@@ -271,7 +483,9 @@ export const items: readonly Item[] = [
   calloutItem,
   inlineMessageItem,
   progressItem,
+  resultMarkItem,
   skeletonItem,
+  skeletonLayoutsItem,
   spinnerItem,
   toastItem,
   barChartItem,
@@ -285,26 +499,200 @@ export const items: readonly Item[] = [
   favoriteIconsItem,
   iconSwapItem,
   menuCloseIconItem,
+  playPauseIconItem,
   plusToggleIconItem,
   sendStopIconItem,
   slashToggleIconsItem,
   taskStatusIconItem,
+  themeIconItem,
   analyticsDashboardItem,
   themeItem,
+  fontAbrilFatfaceItem,
+  fontPairingAcademicItem,
+  fontAlfaSlabOneItem,
+  fontAmiriItem,
+  fontAntonItem,
+  fontArchivoItem,
+  fontAtkinsonHyperlegibleMonoItem,
+  fontAtkinsonHyperlegibleNextItem,
+  fontBeVietnamProItem,
+  fontBebasNeueItem,
+  fontBigShouldersItem,
+  fontBitterItem,
+  fontBodoniModaItem,
+  fontPairingBookishItem,
+  fontBricolageGrotesqueItem,
+  fontCairoItem,
+  fontCascadiaCodeItem,
+  fontCaveatItem,
+  fontCinzelItem,
+  fontPairingClassicItem,
+  fontPairingClearItem,
+  fontCormorantGaramondItem,
+  fontCourierPrimeItem,
+  fontDancingScriptItem,
+  fontDmSansItem,
+  fontDmSerifDisplayItem,
+  fontDotoItem,
+  fontEbGaramondItem,
+  fontPairingEditorialItem,
+  fontPairingElegantItem,
+  fontPairingEnterpriseItem,
+  fontPairingEssayItem,
+  fontFigtreeItem,
+  fontFiraCodeItem,
+  fontFrankRuhlLibreItem,
+  fontFrauncesItem,
+  fontFredokaItem,
+  fontPairingFriendlyItem,
+  fontPairingGalleryItem,
+  fontGeistItem,
+  fontGeistMonoItem,
+  fontGoogleSansFlexItem,
+  fontGreatVibesItem,
+  fontHankenGroteskItem,
+  fontHeeboItem,
+  fontIbmPlexMonoItem,
+  fontIbmPlexSansItem,
+  fontIbmPlexSansArabicItem,
+  fontInstrumentSansItem,
+  fontInstrumentSerifItem,
+  fontInterItem,
+  fontJetbrainsMonoItem,
+  fontJosefinSansItem,
+  fontKalamItem,
+  fontKanitItem,
+  fontLatoItem,
+  fontPairingLaunchItem,
+  fontLexendItem,
+  fontLibreBaskervilleItem,
+  fontLimelightItem,
   linkItem,
+  linkOverlayItem,
+  listItem,
+  fontLiterataItem,
+  fontLoraItem,
+  fontLxgwWenkaiTcItem,
+  fontManropeItem,
+  fontPairingManyLanguagesItem,
+  fontMartianMonoItem,
+  fontMerriweatherItem,
+  fontMonaSansItem,
+  fontMontserratItem,
+  fontMuktaItem,
+  fontNewsreaderItem,
+  fontPairingNewsroomItem,
+  fontNotoNaskhArabicItem,
+  fontNotoNastaliqUrduItem,
+  fontNotoSansItem,
+  fontNotoSansArabicItem,
+  fontNotoSansArmenianItem,
+  fontNotoSansBengaliItem,
+  fontNotoSansDevanagariItem,
+  fontNotoSansEthiopicItem,
+  fontNotoSansGeorgianItem,
+  fontNotoSansGujaratiItem,
+  fontNotoSansGurmukhiItem,
+  fontNotoSansHebrewItem,
+  fontNotoSansJpItem,
+  fontNotoSansKannadaItem,
+  fontNotoSansKhmerItem,
+  fontNotoSansKrItem,
+  fontNotoSansLaoItem,
+  fontNotoSansMalayalamItem,
+  fontNotoSansMonoItem,
+  fontNotoSansMyanmarItem,
+  fontNotoSansOriyaItem,
+  fontNotoSansScItem,
+  fontNotoSansSinhalaItem,
+  fontNotoSansTamilItem,
+  fontNotoSansTcItem,
+  fontNotoSansTeluguItem,
+  fontNotoSansThaiItem,
+  fontNotoSerifItem,
+  fontNotoSerifJpItem,
+  fontNotoSerifKrItem,
+  fontNotoSerifScItem,
+  fontNotoSerifTcItem,
   numberTextItem,
+  fontNunitoItem,
+  fontOnestItem,
+  fontOpenSansItem,
+  fontOrbitronItem,
+  fontOswaldItem,
+  fontOutfitItem,
+  fontPacificoItem,
+  fontPermanentMarkerItem,
+  fontPixelifySansItem,
+  fontPlayfairDisplayItem,
+  fontPlaywriteUsModernItem,
+  fontPlusJakartaSansItem,
+  fontPoppinsItem,
+  fontPairingPosterItem,
+  fontPairingPublicItem,
+  fontPublicSansItem,
+  fontQuicksandItem,
+  fontPairingQuietItem,
+  fontRalewayItem,
+  fontRecursiveItem,
+  fontRobotoItem,
+  fontRobotoCondensedItem,
+  fontRobotoMonoItem,
+  fontRobotoSlabItem,
+  fontRubikItem,
+  fontSarabunItem,
+  searchHighlightItem,
+  fontShantellSansItem,
+  fontSourceCodeProItem,
+  fontSourceSans3Item,
+  fontSourceSerif4Item,
+  fontSpaceGroteskItem,
+  fontSpaceMonoItem,
+  fontPairingSpaceItem,
+  fontSpectralItem,
+  fontStixTwoMathItem,
+  fontStixTwoTextItem,
+  fontSyneItem,
+  fontPairingTechnicalItem,
+  truncateItem,
+  fontPairingTwoAlphabetsItem,
+  fontUnboundedItem,
+  fontVazirmatnItem,
+  fontVictorMonoItem,
+  fontWorkSansItem,
+  fontPairingYoungItem,
+  fontZenKakuGothicNewItem,
+  fontZillaSlabItem,
   useAddressStateItem,
+  useAnnounceItem,
+  useAsyncActionItem,
   useAudioLevelItem,
+  useBreakpointItem,
+  useClickOutsideItem,
+  useControllableStateItem,
+  useCopyItem,
   useDateSettingsItem,
   useDeadlineItem,
+  useDebouncedCallbackItem,
+  useDebouncedValueItem,
   useDismissedItem,
   useDraftItem,
   useEdgeInsetItem,
+  useEventListenerItem,
   useFieldGroupItem,
+  useFitScaleItem,
+  useFormSubmitItem,
+  useFullscreenItem,
+  useHotkeyItem,
   useHydratedItem,
+  useImageStatusItem,
+  useIntervalItem,
   useInViewItem,
   useIsCutItem,
   useIsomorphicLayoutEffectItem,
+  useMediaQueryItem,
+  useMediaStateItem,
+  useMergedRefsItem,
   useMoneyItem,
   useMotionScopeItem,
   useNowItem,
@@ -312,6 +700,10 @@ export const items: readonly Item[] = [
   useOptimisticValueItem,
   useOverflowItemsItem,
   usePageVisibleItem,
+  usePanZoomItem,
+  usePointerDragItem,
+  usePreviousItem,
+  usePrintItem,
   useRecordsItem,
   useReducedMotionItem,
   useRememberedItem,
@@ -323,12 +715,19 @@ export const items: readonly Item[] = [
   useStableCallbackItem,
   useSteadyPendingItem,
   useStepsItem,
+  useStepUpItem,
   useTargetRectItem,
+  useThrottledCallbackItem,
+  useTimeoutItem,
+  useToggleItem,
   useVirtualRowsItem,
+  useWindowSizeItem,
   addressFormatsItem,
   articleDataItem,
+  audioPeaksItem,
   avatarInitialsItem,
   backgroundFrameItem,
+  boxGeometryItem,
   buttonVariantsItem,
   cardClassesItem,
   chartPartsItem,
@@ -342,6 +741,7 @@ export const items: readonly Item[] = [
   copyTextItem,
   countTextItem,
   createIconItem,
+  dashboardMathItem,
   dateFormatItem,
   datePeriodsItem,
   dateUtilsItem,
@@ -362,12 +762,15 @@ export const items: readonly Item[] = [
   formDataItem,
   formValueItem,
   glowItem,
+  heroPartsItem,
   highlightCodeItem,
   holdHiddenInputsItem,
   hotkeyItem,
   iconPartsItem,
+  imageExportItem,
   keepOpenOnToastPressItem,
   labelClassesItem,
+  languageStylesItem,
   layoutPropsItem,
   matchScoreItem,
   mediaStoreItem,
@@ -380,6 +783,7 @@ export const items: readonly Item[] = [
   observeSizeItem,
   overlayFrameItem,
   paginationRangeItem,
+  panelSizesItem,
   pathPulseItem,
   popupStylesItem,
   qrEncodeItem,
@@ -387,10 +791,14 @@ export const items: readonly Item[] = [
   readSpamTrapItem,
   regionDataItem,
   rememberedItem,
+  retryItem,
   runStatusItem,
+  safeReturnPathItem,
   safeUrlItem,
   sampleArticlesItem,
+  samplePicturesItem,
   sampleScenesItem,
+  sampleSeriesItem,
   scrollRangeItem,
   seededRandomItem,
   skipLinkTargetItem,
@@ -417,9 +825,11 @@ export const items: readonly Item[] = [
   useLoaderItem,
   usePartItem,
   usePointerFollowItem,
+  useRateLimitedItem,
   useRevealItem,
   useRevealInvalidItem,
   useRunningItem,
   useSectionPointerItem,
   variantOptionsItem,
+  webvttItem,
 ];

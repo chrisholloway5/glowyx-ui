@@ -32,7 +32,10 @@ function words(source: string): string[] {
   const templates = Array.from(code.matchAll(/`([^`]*)`/g), ([, text = ""]) =>
     text.replace(/\$\{[^}]*\}/g, " "),
   );
-  return [...strings, ...templates].flatMap((text) => text.split(/\s+/));
+  // A word that ends in a comma or a stop makes the whole text a sentence: no class does.
+  return [...strings, ...templates]
+    .filter((text) => !/[a-z][.,:;!?](\s|$)/.test(text))
+    .flatMap((text) => text.split(/\s+/));
 }
 
 describe("words", () => {
@@ -65,6 +68,7 @@ describe("words", () => {
       'usePart(\n    "tr",\n    "table-row",\n    "border-b",\n    props,\n  )',
       '<div data-slot="table" />',
       '<input type="hidden" />',
+      'console.warn("Take the hidden table off, or put it outside.")',
     ]) {
       expect(
         words(source).filter((word) => names.test(word)),

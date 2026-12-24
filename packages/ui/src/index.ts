@@ -62,6 +62,11 @@ export {
   type MenuCloseIconProps,
 } from "./components/icons/menu-close-icon.js";
 export {
+  PlayPauseIcon,
+  type PlayPauseIconOwnProps,
+  type PlayPauseIconProps,
+} from "./components/icons/play-pause-icon.js";
+export {
   PlusToggleIcon,
   type PlusToggleIconOwnProps,
   type PlusToggleIconProps,
@@ -97,6 +102,11 @@ export {
   type TaskStatusIconOwnProps,
   type TaskStatusIconProps,
 } from "./components/icons/task-status-icon.js";
+export {
+  ThemeIcon,
+  type ThemeIconOwnProps,
+  type ThemeIconProps,
+} from "./components/icons/theme-icon.js";
 export {
   Accordion,
   AccordionContent,
@@ -255,6 +265,38 @@ export {
   type ComboboxSeparatorProps,
 } from "./components/ui/combobox.js";
 export {
+  Command,
+  CommandEmpty,
+  type CommandEmptyOwnProps,
+  type CommandEmptyProps,
+  CommandFooter,
+  type CommandFooterProps,
+  CommandGroup,
+  CommandGroupLabel,
+  type CommandGroupLabelProps,
+  type CommandGroupProps,
+  CommandInput,
+  type CommandInputOwnProps,
+  type CommandInputProps,
+  CommandItem,
+  type CommandItemGroup,
+  type CommandItemProps,
+  CommandItemText,
+  type CommandItemTextOwnProps,
+  type CommandItemTextProps,
+  type CommandLabels,
+  CommandList,
+  type CommandListOwnProps,
+  type CommandListProps,
+  type CommandOwnProps,
+  type CommandProps,
+  CommandShortcut,
+  type CommandShortcutOwnProps,
+  type CommandShortcutProps,
+  CommandStatus,
+  type CommandStatusProps,
+} from "./components/ui/command.js";
+export {
   ContextMenu,
   ContextMenuContent,
   type ContextMenuContentProps,
@@ -337,6 +379,11 @@ export {
   type FieldsetLegendProps,
   type FieldsetProps,
 } from "./components/ui/field.js";
+export {
+  FileTypeIcon,
+  type FileTypeIconOwnProps,
+  type FileTypeIconProps,
+} from "./components/ui/file-type-icon.js";
 export { Form, type FormProps } from "./components/ui/form.js";
 export {
   FieldMark,
@@ -387,10 +434,24 @@ export {
   type HoverCardTriggerProps,
 } from "./components/ui/hover-card.js";
 export {
+  IconButton,
+  type IconButtonOwnProps,
+  type IconButtonProps,
+  IconToggle,
+  type IconToggleOwnProps,
+  type IconToggleProps,
+} from "./components/ui/icon-button.js";
+export { IconTile, type IconTileOwnProps, type IconTileProps } from "./components/ui/icon-tile.js";
+export {
   Illustration,
   type IllustrationOwnProps,
   type IllustrationProps,
 } from "./components/ui/illustration.js";
+export {
+  ImagePlaceholder,
+  type ImagePlaceholderOwnProps,
+  type ImagePlaceholderProps,
+} from "./components/ui/image-placeholder.js";
 export {
   InlineMessage,
   type InlineMessageOwnProps,
@@ -402,6 +463,21 @@ export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
 export { Link, type LinkOwnProps, type LinkProps } from "./components/ui/link.js";
+export {
+  LinkArea,
+  type LinkAreaOwnProps,
+  type LinkAreaProps,
+  LinkOverlay,
+  type LinkOverlayProps,
+} from "./components/ui/link-overlay.js";
+export {
+  List,
+  ListItem,
+  type ListItemOwnProps,
+  type ListItemProps,
+  type ListOwnProps,
+  type ListProps,
+} from "./components/ui/list.js";
 export {
   Menu,
   MenuCheckboxItem,
@@ -521,6 +597,18 @@ export {
   type PopoverTriggerProps,
 } from "./components/ui/popover.js";
 export {
+  PreferenceMatrix,
+  type PreferenceMatrixCell,
+  type PreferenceMatrixChange,
+  type PreferenceMatrixColumn,
+  type PreferenceMatrixGroup,
+  type PreferenceMatrixLabels,
+  type PreferenceMatrixOwnProps,
+  type PreferenceMatrixProps,
+  type PreferenceMatrixRow,
+  type PreferenceMatrixValue,
+} from "./components/ui/preference-matrix.js";
+export {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
@@ -551,7 +639,37 @@ export {
   type RatingOwnProps,
   type RatingProps,
 } from "./components/ui/rating.js";
+export {
+  type PanelSize,
+  type PanelSizes,
+  ResizableHandle,
+  type ResizableHandleLabels,
+  type ResizableHandleOwnProps,
+  type ResizableHandleProps,
+  ResizablePanel,
+  type ResizablePanelOwnProps,
+  type ResizablePanelProps,
+  ResizablePanels,
+  type ResizablePanelsOwnProps,
+  type ResizablePanelsProps,
+  type UseResizablePanelsReturn,
+  useResizablePanels,
+} from "./components/ui/resizable-panels.js";
+export {
+  ResultMark,
+  type ResultMarkOwnProps,
+  type ResultMarkProps,
+} from "./components/ui/result-mark.js";
 export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
+export {
+  Mark,
+  type MarkOwnProps,
+  type MarkProps,
+  SearchHighlight,
+  type SearchHighlightOwnProps,
+  type SearchHighlightProps,
+  type SearchHighlightRange,
+} from "./components/ui/search-highlight.js";
 export {
   SegmentedControl,
   SegmentedControlItem,
@@ -608,6 +726,21 @@ export {
   type SettingsRowProps,
 } from "./components/ui/settings-list.js";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.js";
+export {
+  type SkeletonAnimation,
+  SkeletonCards,
+  type SkeletonCardsOwnProps,
+  type SkeletonCardsProps,
+  SkeletonFit,
+  type SkeletonFitOwnProps,
+  type SkeletonFitProps,
+  SkeletonRows,
+  type SkeletonRowsOwnProps,
+  type SkeletonRowsProps,
+  SkeletonText,
+  type SkeletonTextOwnProps,
+  type SkeletonTextProps,
+} from "./components/ui/skeleton-layouts.js";
 export {
   SkipLink,
   type SkipLinkItem,
@@ -695,6 +828,7 @@ export {
   TooltipTitle,
   type TooltipTitleProps,
 } from "./components/ui/tooltip-extras.js";
+export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
   FieldVariantContext,
   FieldVariantProvider,
@@ -714,11 +848,40 @@ export {
   writeAddress,
 } from "./hooks/use-address-state.js";
 export {
+  type UseAnnounceOptions,
+  type UseAnnounceReturn,
+  useAnnounce,
+} from "./hooks/use-announce.js";
+export {
+  type AsyncActionResult,
+  type UseAsyncActionOptions,
+  type UseAsyncActionReturn,
+  useAsyncAction,
+} from "./hooks/use-async-action.js";
+export {
   type AudioLevel,
   type AudioLevelSource,
   type UseAudioLevelOptions,
   useAudioLevel,
 } from "./hooks/use-audio-level.js";
+export {
+  type Breakpoint,
+  breakpoints,
+  type UseBreakpointOptions,
+  useBreakpoint,
+  useBreakpointValue,
+} from "./hooks/use-breakpoint.js";
+export { type UseClickOutsideOptions, useClickOutside } from "./hooks/use-click-outside.js";
+export {
+  type ControllableStateOptions,
+  useControllableState,
+} from "./hooks/use-controllable-state.js";
+export {
+  type CopyStatus,
+  type UseCopyOptions,
+  type UseCopyReturn,
+  useCopy,
+} from "./hooks/use-copy.js";
 export {
   type DateCalendarSystem,
   type DateLabels,
@@ -734,6 +897,11 @@ export {
   useDeadline,
 } from "./hooks/use-deadline.js";
 export {
+  type UseDebouncedCallbackOptions,
+  useDebouncedCallback,
+} from "./hooks/use-debounced-callback.js";
+export { type UseDebouncedValueOptions, useDebouncedValue } from "./hooks/use-debounced-value.js";
+export {
   type UseDismissedOptions,
   type UseDismissedReturn,
   useDismissed,
@@ -746,6 +914,7 @@ export {
   useDraft,
 } from "./hooks/use-draft.js";
 export { type UseEdgeInsetOptions, useEdgeInset } from "./hooks/use-edge-inset.js";
+export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";
 export {
   FieldGroupInput,
   type FieldGroupInputProps,
@@ -757,11 +926,43 @@ export {
   type UseFieldGroupReturn,
   useFieldGroup,
 } from "./hooks/use-field-group.js";
+export { type UseFitScaleOptions, useFitScale } from "./hooks/use-fit-scale.js";
+export {
+  type FormResult,
+  type SubmitAction,
+  type UseFormSubmitOptions,
+  type UseFormSubmitReturn,
+  useFormSubmit,
+} from "./hooks/use-form-submit.js";
+export {
+  type UseFullscreenOptions,
+  type UseFullscreenReturn,
+  useFullscreen,
+} from "./hooks/use-fullscreen.js";
+export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
+export {
+  type ImageStatus,
+  type UseImageStatusOptions,
+  type UseImageStatusReturn,
+  useImageStatus,
+} from "./hooks/use-image-status.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
+export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
-export { type LoaderOwnProps, useLoader } from "./hooks/use-loader.js";
+export { type LoaderOwnProps, loaderFill, useLoader } from "./hooks/use-loader.js";
+export { type UseMediaQueryOptions, useMediaQuery } from "./hooks/use-media-query.js";
+export {
+  createMediaStore,
+  type MediaRange,
+  type MediaState,
+  type MediaStore,
+  type UseMediaTimeOptions,
+  useMediaState,
+  useMediaTime,
+} from "./hooks/use-media-state.js";
+export { useMergedRefs } from "./hooks/use-merged-refs.js";
 export {
   MoneyProvider,
   type MoneyProviderProps,
@@ -794,6 +995,21 @@ export {
   useOverflowItems,
 } from "./hooks/use-overflow-items.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
+export {
+  type PanZoomView,
+  type UsePanZoomOptions,
+  type UsePanZoomReturn,
+  usePanZoom,
+} from "./hooks/use-pan-zoom.js";
+export {
+  type PointerDragEnd,
+  type PointerDragPoint,
+  type UsePointerDragOptions,
+  type UsePointerDragReturn,
+  usePointerDrag,
+} from "./hooks/use-pointer-drag.js";
+export { type UsePreviousOptions, usePrevious } from "./hooks/use-previous.js";
+export { type UsePrintOptions, type UsePrintReturn, usePrint } from "./hooks/use-print.js";
 export {
   type RecordsChange,
   type RecordsModel,
@@ -829,6 +1045,15 @@ export { type SectionPointerHandlers, useSectionPointer } from "./hooks/use-sect
 export { useStableCallback } from "./hooks/use-stable-callback.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
 export {
+  type ConfirmIdentityProps,
+  type Protect,
+  type StepUpAccount,
+  type StepUpMethod,
+  StepUpProvider,
+  type StepUpProviderProps,
+  useStepUp,
+} from "./hooks/use-step-up.js";
+export {
   type StepStatus,
   type UseStepsOptions,
   type UseStepsReturn,
@@ -841,11 +1066,19 @@ export {
   useTargetRect,
 } from "./hooks/use-target-rect.js";
 export {
+  type UseThrottledCallbackOptions,
+  useThrottledCallback,
+} from "./hooks/use-throttled-callback.js";
+export { type UseTimeoutReturn, useTimeout } from "./hooks/use-timeout.js";
+export { useToggle } from "./hooks/use-toggle.js";
+export {
   useVirtualRows,
   type VirtualRow,
   type VirtualRows,
   type VirtualRowsOptions,
 } from "./hooks/use-virtual-rows.js";
+export { useWindowSize } from "./hooks/use-window-size.js";
+export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
 export { initialsOf } from "./lib/avatar-initials.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export type { ChartSeries, LabelKey, NumericKey } from "./lib/chart-utils.js";
@@ -1005,6 +1238,16 @@ export {
   parseHotkey,
 } from "./lib/hotkey.js";
 export {
+  adjustMatrix,
+  type ColorMatrix,
+  type ExportImageOptions,
+  exportImage,
+  type ImageAdjustments,
+  ImageExportError,
+  loadBitmap,
+} from "./lib/image-export.js";
+export { joinsLetters, needsLineRoom } from "./lib/language-styles.js";
+export {
   type LayoutItemOwnProps,
   layoutItemStyle,
   layoutStyle,
@@ -1090,6 +1333,7 @@ export {
   readRemembered,
   rememberedScript,
 } from "./lib/remembered.js";
+export { backoffDelay, type RetryOptions, retry, wait } from "./lib/retry.js";
 export {
   type ChatStatus,
   isActive,
@@ -1099,6 +1343,11 @@ export {
   runStatusLabels,
   toRunStatus,
 } from "./lib/run-status.js";
+export {
+  type SafeReturnPathOptions,
+  safeReturnPath,
+  withReturnPath,
+} from "./lib/safe-return-path.js";
 export { type SafeUrl, type SafeUrlOptions, safeUrl, sourceHost } from "./lib/safe-url.js";
 export { findScroller, rangeProgress, type ScrollEdge } from "./lib/scroll-range.js";
 export {
@@ -1189,3 +1438,4 @@ export {
   type ProductOption,
   type ProductVariant,
 } from "./lib/variant-options.js";
+export { type MediaCue, type MediaThumbnail, parseVtt, thumbnailAt } from "./lib/webvtt.js";

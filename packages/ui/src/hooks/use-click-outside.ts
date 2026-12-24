@@ -19,9 +19,9 @@ interface Press {
   start: PointerEvent;
   outside: boolean;
   /** Set once it is lifted, while the click is on its way. */
-  end?: PointerEvent;
+  end?: PointerEvent | undefined;
   /** The focus that this press took outside. */
-  focused?: FocusEvent;
+  focused?: FocusEvent | undefined;
 }
 
 /** How far a finger may slip, in px. */

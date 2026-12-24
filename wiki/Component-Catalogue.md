@@ -18,10 +18,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
 | [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
+| [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
 | [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
+| [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
 | [Segmented Control](https://chrisholloway5.github.io/glowyx-ui/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
@@ -41,6 +43,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
+| [File Type Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
+| [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
 | [Illustration](https://chrisholloway5.github.io/glowyx-ui/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | A semantic table with a caption, header, body, footer and sortable columns. |
@@ -50,6 +54,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Avatar Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-extras/) | Avatars in more sizes and shapes, with a corner mark or a name beside them. |
+| [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 
 ## Navigation
 
@@ -58,6 +63,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/) | A stack of sections that each open to show more. |
 | [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/) | The trail of pages that leads to the current one. |
 | [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/) | One section that opens and closes from a trigger. |
+| [Command](https://chrisholloway5.github.io/glowyx-ui/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
@@ -69,6 +75,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 |---|---|
 | [Labelled Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
 | [Layout Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/layout-item/) | A child of Stack or Grid that hugs its content, fills the space or keeps a size. |
+| [Resizable Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-panels/) | Panes beside or above each other whose borders can be dragged or moved by keys. |
 | [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) | A scrolling region with a slim scrollbar drawn in the theme. |
 | [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/) | A thin line between sections, across or down. |
 | [Stack](https://chrisholloway5.github.io/glowyx-ui/docs/components/stack/) | Lines things up in a row or a column, with a gap, padding, alignment and wrapping. |
@@ -98,7 +105,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
+| [Result Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
 | [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
+| [Skeleton Layouts](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
 | [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) | A spinning mark that says something is loading. |
 | [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
 
@@ -132,10 +141,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Favourite Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/favorite-icons/) | Heart, star, bookmark, thumb and pin that fill when they are chosen. |
 | [Icon Swap](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-swap/) | Changes one icon for another with a short movement, whatever the icons are. |
 | [Menu Close Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu-close-icon/) | Menu lines that turn into a cross when the menu opens. |
+| [Play Pause Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/play-pause-icon/) | A play triangle that turns into two pause bars. |
 | [Plus Toggle Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/plus-toggle-icon/) | A plus that turns into a minus, a cross or a tick. |
 | [Send Stop Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/send-stop-icon/) | A send arrow that turns into a stop square while an answer is written. |
 | [Slash Toggle Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/slash-toggle-icons/) | Eye, microphone, camera, bell and others that are struck through when off. |
 | [Task Status Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/task-status-icon/) | One icon from waiting to working to done or failed. |
+| [Theme Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/theme-icon/) | A sun that turns into a moon with the theme, without a flash on loading. |
 
 ## App templates
 
@@ -153,25 +164,197 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Abril Fatface](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-abril-fatface/) | A fat poster serif with fine hairlines, for magazine titles and big numbers. |
+| [Academic Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-academic/) | A science serif for titles and text, for papers, theses and teaching. |
+| [Alfa Slab One](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-alfa-slab-one/) | A single, very heavy slab weight, for badges and packaging. |
+| [Amiri](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-amiri/) | A classical Arabic book face with full vowel signs, for poems and scripture. |
+| [Anton](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-anton/) | A single heavy, narrow weight after old adverts, for sale banners. |
+| [Archivo](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-archivo/) | A grotesque from condensed to wide, for headlines and text in one family. |
+| [Atkinson Hyperlegible Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-atkinson-hyperlegible-mono/) | Fixed-width signs that are hard to mix up, for codes people read and type. |
+| [Atkinson Hyperlegible Next](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-atkinson-hyperlegible-next/) | Letters kept hard to mix up, drawn with the Braille Institute for low vision. |
+| [Be Vietnam Pro](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-be-vietnam-pro/) | A clean sans whose Vietnamese accents get as much care as its letters. |
+| [Bebas Neue](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-bebas-neue/) | Tall, narrow capitals with no small letters, for short and loud headlines. |
+| [Big Shoulders](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-big-shoulders/) | Tall, condensed letters drawn for the city of Chicago, for events and large figures. |
+| [Bitter](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-bitter/) | A slab serif made for comfortable reading, even on small screens. |
+| [Bodoni Moda](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-bodoni-moda/) | Hairlines against strong stems, for fashion titles at very large sizes. |
+| [Bookish Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-bookish/) | Soft Fraunces titles over plain Source Sans text, for blogs, food and crafts. |
+| [Bricolage Grotesque](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-bricolage-grotesque/) | An expressive grotesque whose odd joints show at large sizes. |
+| [Cairo](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-cairo/) | A modern Arabic sans for headings and brands, with Latin that fits beside it. |
+| [Cascadia Code](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-cascadia-code/) | Microsoft's terminal font, with ligatures and letters for Arabic and Hebrew. |
+| [Caveat](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-caveat/) | Quick handwriting for notes, arrows and remarks beside a picture. |
+| [Cinzel](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-cinzel/) | Roman stone capitals, large and small, for titles of a few words. |
+| [Classic Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-classic/) | Garamond for titles and text, in the manner of a printed book. |
+| [Clear Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-clear/) | The Atkinson Hyperlegible family throughout, for readers with low vision. |
+| [Cormorant Garamond](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-cormorant-garamond/) | A delicate display serif with tiny small letters, for sizes from 24 px. |
+| [Courier Prime](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-courier-prime/) | A typewriter face in the measure of Courier, for screenplays and letters. |
+| [Dancing Script](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-dancing-script/) | A lively script with letters that bounce, for invitations and small shops. |
+| [DM Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-dm-sans/) | A low-contrast geometric sans, drawn for small text as well as headings. |
+| [DM Serif Display](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-dm-serif-display/) | A confident, high-contrast serif in one weight, for headlines and menus. |
+| [Doto](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-doto/) | Letters made of dots, like a departure board, for clocks and big figures. |
+| [EB Garamond](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-eb-garamond/) | A revival of Garamond's 16th-century book face, with rich small details. |
+| [Editorial Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-editorial/) | Elegant Playfair titles with warm Lato text, for magazines and travel. |
+| [Elegant Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-elegant/) | Fine Cormorant titles over light Raleway, for hotels and weddings. |
+| [Enterprise Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-enterprise/) | IBM Plex for text, code and Arabic, for large tools and reports. |
+| [Essay Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-essay/) | Newsreader from title to footnote, for essays and newsletters. |
+| [Figtree](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-figtree/) | A simple, cheerful sans in a small file, for apps and start pages. |
+| [Fira Code](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-fira-code/) | A code font that joins arrows and comparisons into single signs. |
+| [Frank Ruhl Libre](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-frank-ruhl-libre/) | The classic face of Hebrew books and newspapers, now in many weights. |
+| [Fraunces](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-fraunces/) | A soft old-style serif whose quirks you can turn up or down. |
+| [Fredoka](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-fredoka/) | Big, round, cheerful letters for children's sites, with Hebrew too. |
+| [Friendly Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-friendly/) | Rounded Nunito for titles and text, for learning, families and health. |
+| [Gallery Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-gallery/) | Wide Syne titles with calm Work Sans text, for portfolios and culture. |
+| [Geist](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-geist/) | A crisp, even sans for developer sites, with a code font to match. |
+| [Geist Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-geist-mono/) | A precise fixed-width partner to Geist, for code, figures and small labels. |
+| [Google Sans Flex](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-google-sans-flex/) | Google's sans, with axes for width, slant, roundness and size. |
+| [Great Vibes](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-great-vibes/) | A flowing formal script with large capitals, for weddings and certificates. |
+| [Hanken Grotesk](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-hanken-grotesk/) | A quiet sans in the classic manner, for agencies and portfolios. |
+| [Heebo](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-heebo/) | Roboto's Latin with Hebrew letters to match, for apps in both. |
+| [IBM Plex Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-ibm-plex-mono/) | A code font with typewriter details and an italic of its own. |
+| [IBM Plex Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-ibm-plex-sans/) | An engineered sans with squared details, for enterprise tools and technical writing. |
+| [IBM Plex Sans Arabic](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-ibm-plex-sans-arabic/) | The Arabic companion to IBM Plex Sans, for tools in two languages. |
+| [Instrument Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-instrument-sans/) | A sharp, slightly playful sans that can also be set narrow. |
+| [Instrument Serif](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-instrument-serif/) | A narrow display serif in one weight, for large headlines on launch pages. |
+| [Inter](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-inter/) | A neutral sans drawn for screens, clear in dense tables and small labels. |
+| [JetBrains Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-jetbrains-mono/) | A code font with tall small letters, so code stays legible at small sizes. |
+| [Josefin Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-josefin-sans/) | A 1920s geometric sans with low small letters, for menus and invitations. |
+| [Kalam](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-kalam/) | A pen hand for notes and comics in English and Hindi. |
+| [Kanit](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-kanit/) | A square, modern Thai face without loops, for shops, sport and brands. |
+| [Lato](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-lato/) | A warm sans with half-round details that still looks serious in a report. |
+| [Launch Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-launch/) | A narrow serif headline over its sister sans, for landing pages. |
+| [Lexend](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-lexend/) | A widely spaced sans designed to make short texts easier to read. |
+| [Libre Baskerville](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-libre-baskerville/) | A wide Baskerville made for body text, for law, universities and letters. |
+| [Limelight](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-limelight/) | Theatre-poster letters in the style of the 1920s, for cinemas and bars. |
 | [Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/link/) | A text link with clear looks for reading, menus and pages outside. |
+| [Link Overlay](https://chrisholloway5.github.io/glowyx-ui/docs/components/link-overlay/) | Makes a whole card or row open one link, with other links in it still working. |
+| [List](https://chrisholloway5.github.io/glowyx-ui/docs/components/list/) | Bulleted, numbered and icon lists for text, with marks that line up at any length. |
+| [Literata](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-literata/) | A book serif drawn for e-readers, with Greek and Cyrillic as well as Latin. |
+| [Lora](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-lora/) | A serif with brushed curves and moderate contrast, for stories and blogs. |
+| [LXGW WenKai TC](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-lxgw-wenkai-tc/) | A gentle, brush-like kai face for poems and learning in traditional Chinese. |
+| [Manrope](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-manrope/) | A sans between geometric and classic, with clear figures for finance and dashboards. |
+| [Many Languages Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-many-languages/) | Noto for text and code, ready to grow by a font for each script. |
+| [Martian Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-martian-mono/) | A wide, sturdy code font that you can also set narrower. |
+| [Merriweather](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-merriweather/) | A sturdy serif with open letters, for long articles on screens. |
+| [Mona Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-mona-sans/) | GitHub's sans, which stretches from narrow to wide for confident headlines. |
+| [Montserrat](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-montserrat/) | A wide sans modelled on old signs in Buenos Aires, for headings and navigation. |
+| [Mukta](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-mukta/) | A friendly sans for Hindi, Marathi and Nepali, with open signs. |
+| [Newsreader](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-newsreader/) | A text serif drawn for news, essays and newsletters read on screens. |
+| [Newsroom Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-newsroom/) | Firm sans headlines over a reading serif, for news and long articles. |
+| [Noto Naskh Arabic](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-naskh-arabic/) | Arabic in the traditional naskh style, for articles and longer texts. |
+| [Noto Nastaliq Urdu](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-nastaliq-urdu/) | Urdu in its hanging, sloping nastaliq hand; give its lines plenty of height. |
+| [Noto Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans/) | An even sans for sites in many languages, with a sister font for most scripts. |
+| [Noto Sans Arabic](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-arabic/) | A sans for interfaces in Arabic, Persian, Urdu, Pashto and Kurdish. |
+| [Noto Sans Armenian](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-armenian/) | A sans for Armenian, large and small letters, in nine weights. |
+| [Noto Sans Bengali](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-bengali/) | A sans that serves both Bengali and Assamese, for apps and forms. |
+| [Noto Sans Devanagari](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-devanagari/) | A sans for interfaces in Hindi, Marathi, Nepali and Sanskrit. |
+| [Noto Sans Ethiopic](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-ethiopic/) | A sans for the Ethiopic script, as Amharic and Tigrinya use it. |
+| [Noto Sans Georgian](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-georgian/) | A sans for Georgian, from body text to heavy titles. |
+| [Noto Sans Gujarati](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-gujarati/) | An even sans for Gujarati, in apps, shops and forms. |
+| [Noto Sans Gurmukhi](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-gurmukhi/) | A sans for Punjabi as India writes it, in Gurmukhi letters. |
+| [Noto Sans Hebrew](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-hebrew/) | A plain Hebrew sans for apps, in every weight from thin to black. |
+| [Noto Sans JP](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-jp/) | A plain Japanese gothic for interfaces, from thin to black. |
+| [Noto Sans Kannada](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-kannada/) | A sans for Kannada text and controls, normal or narrow. |
+| [Noto Sans Khmer](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-khmer/) | A sans for Khmer, the script of Cambodia, for controls and running text. |
+| [Noto Sans KR](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-kr/) | An even Korean gothic for apps, forms and labels. |
+| [Noto Sans Lao](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-lao/) | A sans for Lao interfaces that matches the Noto one for Thai. |
+| [Noto Sans Malayalam](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-malayalam/) | A sans for the rounded letters of Malayalam, for interfaces and labels. |
+| [Noto Sans Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-mono/) | A plain code font that also covers Greek, Cyrillic and Vietnamese. |
+| [Noto Sans Myanmar](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-myanmar/) | A Unicode sans for Burmese, for apps and sites in Myanmar. |
+| [Noto Sans Oriya](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-oriya/) | A sans for Odia, the script that Unicode calls Oriya. |
+| [Noto Sans SC](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-sc/) | A plain sans for interfaces in simplified Chinese. |
+| [Noto Sans Sinhala](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-sinhala/) | A sans for Sinhala, to stand beside Tamil and English in Sri Lanka. |
+| [Noto Sans Tamil](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-tamil/) | An even sans for Tamil, for apps in India, Sri Lanka and Singapore. |
+| [Noto Sans TC](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-tc/) | A plain sans for interfaces in traditional Chinese, in the forms used in Taiwan. |
+| [Noto Sans Telugu](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-telugu/) | A sans for Telugu interfaces, from light labels to black headlines. |
+| [Noto Sans Thai](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-sans-thai/) | A Thai sans without loops, for menus, buttons and forms. |
+| [Noto Serif](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-serif/) | The serif beside Noto Sans, for reading in Latin, Greek and Cyrillic. |
+| [Noto Serif JP](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-serif-jp/) | A Japanese mincho for articles, books and quiet titles. |
+| [Noto Serif KR](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-serif-kr/) | A Korean myeongjo for books, articles and quiet titles. |
+| [Noto Serif SC](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-serif-sc/) | A Songti serif for long reading in simplified Chinese. |
+| [Noto Serif TC](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-noto-serif-tc/) | A Mingti serif for books and articles in traditional Chinese. |
 | [Number Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-text/) | Writes numbers, percentages, units and file sizes as the reader's language does. |
+| [Nunito](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-nunito/) | A soft sans with rounded ends, for learning, health and families. |
+| [Onest](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-onest/) | A sans that treats Latin and Cyrillic as equals, for interfaces and texts. |
+| [Open Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-open-sans/) | An open, friendly sans for body text, services and emails. |
+| [Orbitron](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-orbitron/) | Squared, futuristic letters for games, clocks and control rooms. |
+| [Oswald](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-oswald/) | A narrow gothic in several weights, for news headlines and tight columns. |
+| [Outfit](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-outfit/) | A geometric sans with a calm rhythm, for wordmarks and landing pages. |
+| [Pacifico](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pacifico/) | A round brush script with a holiday mood, for names and short signs. |
+| [Permanent Marker](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-permanent-marker/) | Thick felt-pen letters, for a strong word on a sign or label. |
+| [Pixelify Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pixelify-sans/) | Pixel letters that stay readable in the headings of games and retro pages. |
+| [Playfair Display](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-playfair-display/) | A high-contrast serif for elegant titles; too fine for small text. |
+| [Playwrite US Modern](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-playwrite-us-modern/) | A joined school hand as taught in the US, for writing exercises. |
+| [Plus Jakarta Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-plus-jakarta-sans/) | A round, modern sans with lively shapes, for consumer apps and landing pages. |
+| [Poppins](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-poppins/) | A geometric sans built on near-perfect circles, for short and bold words. |
+| [Poster Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-poster/) | Tall capitals over plain Open Sans, for events, sport and film. |
+| [Public Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-public/) | Slab titles over a neutral sans, for public services and reports. |
+| [Public Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-public-sans/) | A strong, neutral sans made by the US government for its own websites. |
+| [Quicksand](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-quicksand/) | A light sans of circles and rounded ends, for short words from 16 px. |
+| [Quiet Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-quiet/) | Inter for titles and text with JetBrains Mono: a neutral voice for any tool. |
+| [Raleway](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-raleway/) | A slender sans with a crossed w, at home in light headings and portfolios. |
+| [Recursive](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-recursive/) | One family that slides from strict to casual, and from natural to fixed widths. |
+| [Roboto](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-roboto/) | Android's sans, with enough weights and widths for a whole app. |
+| [Roboto Condensed](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-roboto-condensed/) | A narrow Roboto for dense tables, timetables and chart labels. |
+| [Roboto Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-roboto-mono/) | The fixed-width member of the Roboto family, for code and columns of figures. |
+| [Roboto Slab](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-roboto-slab/) | A geometric slab serif with an open rhythm, for headings and technical blogs. |
+| [Rubik](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-rubik/) | A sans with slightly rounded corners, for games and sites in Hebrew. |
+| [Sarabun](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-sarabun/) | A Thai face in the manner of official documents, for forms and letters. |
+| [Search Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |
+| [Shantell Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-shantell-sans/) | A marker hand whose bounce and looseness you can set. |
+| [Source Code Pro](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-source-code-pro/) | A quiet code font that keeps signs such as 0 and O, or 1 and l, well apart. |
+| [Source Sans 3](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-source-sans-3/) | A plain working sans for forms, reports and long documentation. |
+| [Source Serif 4](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-source-serif-4/) | A sober reading serif with shapes for captions, text and headlines. |
+| [Space Grotesk](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-space-grotesk/) | A quirky, technical sans that grew out of Space Mono. |
+| [Space Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-space-mono/) | A geometric fixed-width face with a retro streak, for labels and short titles. |
+| [Space Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-space/) | Quirky Space Grotesk titles over neutral Inter, for technology and hardware. |
+| [Spectral](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-spectral/) | A light, elegant text serif for essays and quiet pages. |
+| [STIX Two Math](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-stix-two-math/) | The signs of mathematics, for formulas written in MathML. |
+| [STIX Two Text](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-stix-two-text/) | A serif for science, with the signs and letters that papers need. |
+| [Syne](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-syne/) | An art-centre sans that turns very wide in its boldest weight. |
+| [Technical Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-technical/) | Geist with its own code font, for developer tools and documentation. |
+| [Truncate](https://chrisholloway5.github.io/glowyx-ui/docs/components/truncate/) | Shortens a name, path or code to one line and shows all of it on demand. |
+| [Two Alphabets Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-two-alphabets/) | Unbounded and Onest, both at home in Latin and Cyrillic. |
+| [Unbounded](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-unbounded/) | Very wide, rounded letters for short titles in Latin and Cyrillic. |
+| [Vazirmatn](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-vazirmatn/) | A Persian and Arabic sans for screens, with Latin letters included. |
+| [Victor Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-victor-mono/) | A slim code font whose italics join up like handwriting. |
+| [Work Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-work-sans/) | A sans after early grotesques, tuned for body text from 14 to 48 px. |
+| [Young Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-young/) | Plus Jakarta Sans throughout, with bold weights to carry the titles. |
+| [Zen Kaku Gothic New](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-zen-kaku-gothic-new/) | A calm Japanese gothic with a classic touch, for brands and portfolios. |
+| [Zilla Slab](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-zilla-slab/) | A smooth slab serif with a technical air, for headings and reports. |
 
 ## Hooks
 
 | Name | What it is |
 |---|---|
 | [useAddressState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-address-state/) | Keeps filters, sorting, tab and page in the address, so Back and links work. |
+| [useAnnounce](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-announce/) | Says a short message to screen readers, politely and without repeating itself. |
+| [useAsyncAction](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-async-action/) | Runs something that takes time: with its state, its error, and no double sending. |
 | [useAudioLevel](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-audio-level/) | Measures how loud a microphone or a player is, from 0 to 1, for drawing a voice. |
+| [useBreakpoint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-breakpoint/) | Tells which of Tailwind's widths the window has reached, or picks a value by width. |
+| [useClickOutside](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |
+| [useControllableState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
+| [useCopy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
 | [useDateSettings](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-date-settings/) | One place to set language, time zone, first weekday and clock for all date pieces. |
 | [useDeadline](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-deadline/) | Counts down to a moment in time, right even after the computer has slept. |
+| [useDebouncedCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-callback/) | Waits for a pause before it calls your function, and cleans up after itself. |
+| [useDebouncedValue](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-value/) | A value that follows another once it has been quiet for a while. |
 | [useDismissed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-dismissed/) | Remembers that somebody closed a thing, and when it may come back. |
 | [useDraft](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
+| [useEventListener](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-event-listener/) | Adds an event listener to the window, the document or an element, and removes it. |
 | [useFieldGroup](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-field-group/) | Lets a control made of several inputs act as one inside Field and Form. |
+| [useFitScale](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fit-scale/) | Gives the factor that fits a screen of a fixed width into the room it has. |
+| [useFormSubmit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-form-submit/) | Sends a form once, keeps its state and sorts the reply into field and form errors. |
+| [useFullscreen](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fullscreen/) | Shows one element over the whole screen, and says when that begins and ends. |
+| [useHotkey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hotkey/) | Runs something on a shortcut such as mod+k, on every keyboard layout. |
 | [useHydrated](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hydrated/) | Tells whether React has taken over the page, for what only a browser knows. |
+| [useImageStatus](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-image-status/) | Says whether a picture is loading, loaded or broken, on server-rendered pages too. |
+| [useInterval](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-interval/) | Repeats something at a steady pace, and rests when you want it to. |
 | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/) | Whether an element is on screen. |
 | [useIsCut](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-is-cut/) | Tells whether a text is cut off by its box, and keeps telling as either changes. |
 | [useIsomorphicLayoutEffect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-isomorphic-layout-effect/) | A layout effect that doesn't warn when a server renders it on React 18. |
+| [useMediaQuery](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-media-query/) | Tells whether a CSS media query matches, and follows it while it changes. |
+| [useMediaState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-media-state/) | Follows a video or audio element: playing, time, length, volume, speed, errors. |
+| [useMergedRefs](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-merged-refs/) | Gives one element to several refs: the caller's, your own and a hook's. |
 | [useMoney](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-money/) | Sets currency, locale and tax wording once for every price below it. |
 | [useMotionScope](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-motion-scope/) | Whether the page, or a part of it, has been asked to stand still. |
 | [useNow](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-now/) | The current time and the current day, ticking only as often as needed, safe on a server. |
@@ -179,6 +362,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useOptimisticValue](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-optimistic-value/) | Shows a change at once, sends the last one, and goes back when saving fails. |
 | [useOverflowItems](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-overflow-items/) | Finds out how many items of a row fit, so that the rest can go into a menu. |
 | [usePageVisible](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-page-visible/) | Whether the browser tab is visible. |
+| [usePanZoom](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-pan-zoom/) | Moves and enlarges what is in a frame by pointer, wheel, pinch and keys. |
+| [usePointerDrag](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-pointer-drag/) | Follows a finger, pen or mouse over an area, as fractions of its size. |
+| [usePrevious](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-previous/) | The value a prop or state had before its last change. |
+| [usePrint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-print/) | Prints one part of the page as it looks, without the rest. |
 | [useRecords](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-records/) | Changes a list at once, sends each change, and puts it back when that fails. |
 | [useReducedMotion](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-reduced-motion/) | Whether the user has asked their system for reduced motion. |
 | [useRemembered](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-remembered/) | Remembers a small choice, such as a panel's width, over visits and tabs. |
@@ -190,8 +377,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useStableCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-stable-callback/) | A function that keeps its identity and still sees the newest props and state. |
 | [useSteadyPending](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steady-pending/) | Turns a loading flag into one that never flickers: it waits, then stays a moment. |
 | [useSteps](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steps/) | Keeps the place in a list of steps: where you are, what is done, where you may go. |
+| [useStepUp](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-step-up/) | Runs a sensitive action, asks who you are if the server wants it, then runs it again. |
 | [useTargetRect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
+| [useThrottledCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
+| [useTimeout](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
+| [useToggle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |
 | [useVirtualRows](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
+| [useWindowSize](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-window-size/) | The width and height of the window, at most once a frame. |
 
 <!-- /sync:catalogue -->
 

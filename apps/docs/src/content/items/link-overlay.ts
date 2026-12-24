@@ -73,9 +73,15 @@ export default {
     { component: "LinkArea", rows: areaProps, inherits: renderNote("div") },
     {
       component: "LinkOverlay",
-      rows: {},
+      rows: {
+        variant: {
+          type: '"underline" | "quiet" | "plain"',
+          default: '"plain"',
+          description: "How the link looks. plain looks like the text around it.",
+        },
+      },
       inherits: {
-        text: 'Takes every prop of a Link. Its variant is "plain" by default. More in',
+        text: "Takes every other prop of a Link. More in",
         label: "Link",
         href: "/docs/components/link/",
       },

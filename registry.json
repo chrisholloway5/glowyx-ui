@@ -100,6 +100,18 @@
       ]
     },
     {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "A button with only an icon, that always has a name and shows it in a tooltip.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -143,6 +155,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preference-matrix",
+      "type": "registry:ui",
+      "title": "Preference Matrix",
+      "description": "A table of switches or ticks: what against where, or who against what.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/preference-matrix.tsx",
           "type": "registry:ui"
         }
       ]
@@ -316,6 +340,30 @@
       ]
     },
     {
+      "name": "file-type-icon",
+      "type": "registry:ui",
+      "title": "File Type Icon",
+      "description": "A sheet that shows what kind of file something is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/file-type-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:ui",
+      "title": "Icon Tile",
+      "description": "An icon on a tinted shape, for features, lists, cards and empty states.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icon-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "illustration",
       "type": "registry:ui",
       "title": "Illustration",
@@ -364,6 +412,18 @@
       ]
     },
     {
+      "name": "image-placeholder",
+      "type": "registry:ui",
+      "title": "Image Placeholder",
+      "description": "A calm stand-in where a picture is missing, still to come or not allowed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-placeholder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -395,6 +455,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field over a list of commands or pages, worked from the keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/command.tsx",
           "type": "registry:ui"
         }
       ]
@@ -469,6 +541,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/layout-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "Resizable Panels",
+      "description": "Panes beside or above each other whose borders can be dragged or moved by keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/resizable-panels.tsx",
           "type": "registry:ui"
         }
       ]
@@ -703,6 +787,18 @@
       ]
     },
     {
+      "name": "result-mark",
+      "type": "registry:ui",
+      "title": "Result Mark",
+      "description": "A large tick, cross or sign that draws itself for the end of a task.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/result-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -710,6 +806,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-layouts",
+      "type": "registry:ui",
+      "title": "Skeleton Layouts",
+      "description": "Loading shapes for text, rows and cards, or for any content you already have.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/skeleton-layouts.tsx",
           "type": "registry:ui"
         }
       ]
@@ -871,6 +979,18 @@
       ]
     },
     {
+      "name": "play-pause-icon",
+      "type": "registry:ui",
+      "title": "Play Pause Icon",
+      "description": "A play triangle that turns into two pause bars.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/play-pause-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "plus-toggle-icon",
       "type": "registry:ui",
       "title": "Plus Toggle Icon",
@@ -919,6 +1039,18 @@
       ]
     },
     {
+      "name": "theme-icon",
+      "type": "registry:ui",
+      "title": "Theme Icon",
+      "description": "A sun that turns into a moon with the theme, without a flash on loading.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/theme-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
@@ -942,6 +1074,941 @@
       "files": []
     },
     {
+      "name": "font-abril-fatface",
+      "type": "registry:font",
+      "title": "Abril Fatface",
+      "description": "A fat poster serif with fine hairlines, for magazine titles and big numbers.",
+      "files": [],
+      "font": {
+        "family": "'Abril Fatface', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Abril_Fatface",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/abril-fatface"
+      }
+    },
+    {
+      "name": "font-pairing-academic",
+      "type": "registry:font",
+      "title": "Academic Pairing",
+      "description": "A science serif for titles and text, for papers, theses and teaching.",
+      "files": [],
+      "registryDependencies": ["font-stix-two-text", "font-source-code-pro"],
+      "font": {
+        "family": "'STIX Two Text Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "STIX_Two_Text",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/stix-two-text"
+      }
+    },
+    {
+      "name": "font-alfa-slab-one",
+      "type": "registry:font",
+      "title": "Alfa Slab One",
+      "description": "A single, very heavy slab weight, for badges and packaging.",
+      "files": [],
+      "font": {
+        "family": "'Alfa Slab One', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Alfa_Slab_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/alfa-slab-one"
+      }
+    },
+    {
+      "name": "font-amiri",
+      "type": "registry:font",
+      "title": "Amiri",
+      "description": "A classical Arabic book face with full vowel signs, for poems and scripture.",
+      "files": [],
+      "font": {
+        "family": "'Amiri', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Amiri",
+        "variable": "--font-arabic",
+        "weight": ["400", "700"],
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource/amiri"
+      }
+    },
+    {
+      "name": "font-anton",
+      "type": "registry:font",
+      "title": "Anton",
+      "description": "A single heavy, narrow weight after old adverts, for sale banners.",
+      "files": [],
+      "font": {
+        "family": "'Anton', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Anton",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/anton"
+      }
+    },
+    {
+      "name": "font-archivo",
+      "type": "registry:font",
+      "title": "Archivo",
+      "description": "A grotesque from condensed to wide, for headlines and text in one family.",
+      "files": [],
+      "font": {
+        "family": "'Archivo Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Archivo",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/archivo"
+      }
+    },
+    {
+      "name": "font-atkinson-hyperlegible-mono",
+      "type": "registry:font",
+      "title": "Atkinson Hyperlegible Mono",
+      "description": "Fixed-width signs that are hard to mix up, for codes people read and type.",
+      "files": [],
+      "font": {
+        "family": "'Atkinson Hyperlegible Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Atkinson_Hyperlegible_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/atkinson-hyperlegible-mono"
+      }
+    },
+    {
+      "name": "font-atkinson-hyperlegible-next",
+      "type": "registry:font",
+      "title": "Atkinson Hyperlegible Next",
+      "description": "Letters kept hard to mix up, drawn with the Braille Institute for low vision.",
+      "files": [],
+      "font": {
+        "family": "'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Atkinson_Hyperlegible_Next",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/atkinson-hyperlegible-next"
+      }
+    },
+    {
+      "name": "font-be-vietnam-pro",
+      "type": "registry:font",
+      "title": "Be Vietnam Pro",
+      "description": "A clean sans whose Vietnamese accents get as much care as its letters.",
+      "files": [],
+      "font": {
+        "family": "'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Be_Vietnam_Pro",
+        "variable": "--font-sans",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/be-vietnam-pro"
+      }
+    },
+    {
+      "name": "font-bebas-neue",
+      "type": "registry:font",
+      "title": "Bebas Neue",
+      "description": "Tall, narrow capitals with no small letters, for short and loud headlines.",
+      "files": [],
+      "font": {
+        "family": "'Bebas Neue', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bebas_Neue",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/bebas-neue"
+      }
+    },
+    {
+      "name": "font-big-shoulders",
+      "type": "registry:font",
+      "title": "Big Shoulders",
+      "description": "Tall, condensed letters drawn for the city of Chicago, for events and large figures.",
+      "files": [],
+      "font": {
+        "family": "'Big Shoulders Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Big_Shoulders",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/big-shoulders"
+      }
+    },
+    {
+      "name": "font-bitter",
+      "type": "registry:font",
+      "title": "Bitter",
+      "description": "A slab serif made for comfortable reading, even on small screens.",
+      "files": [],
+      "font": {
+        "family": "'Bitter Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Bitter",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/bitter"
+      }
+    },
+    {
+      "name": "font-bodoni-moda",
+      "type": "registry:font",
+      "title": "Bodoni Moda",
+      "description": "Hairlines against strong stems, for fashion titles at very large sizes.",
+      "files": [],
+      "font": {
+        "family": "'Bodoni Moda Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Bodoni_Moda",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/bodoni-moda"
+      }
+    },
+    {
+      "name": "font-pairing-bookish",
+      "type": "registry:font",
+      "title": "Bookish Pairing",
+      "description": "Soft Fraunces titles over plain Source Sans text, for blogs, food and crafts.",
+      "files": [],
+      "registryDependencies": ["font-source-sans-3", "font-source-code-pro"],
+      "font": {
+        "family": "'Fraunces Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Fraunces",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/fraunces"
+      }
+    },
+    {
+      "name": "font-bricolage-grotesque",
+      "type": "registry:font",
+      "title": "Bricolage Grotesque",
+      "description": "An expressive grotesque whose odd joints show at large sizes.",
+      "files": [],
+      "font": {
+        "family": "'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bricolage_Grotesque",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/bricolage-grotesque"
+      }
+    },
+    {
+      "name": "font-cairo",
+      "type": "registry:font",
+      "title": "Cairo",
+      "description": "A modern Arabic sans for headings and brands, with Latin that fits beside it.",
+      "files": [],
+      "font": {
+        "family": "'Cairo Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Cairo",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource-variable/cairo"
+      }
+    },
+    {
+      "name": "font-cascadia-code",
+      "type": "registry:font",
+      "title": "Cascadia Code",
+      "description": "Microsoft's terminal font, with ligatures and letters for Arabic and Hebrew.",
+      "files": [],
+      "font": {
+        "family": "'Cascadia Code Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Cascadia_Code",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/cascadia-code"
+      }
+    },
+    {
+      "name": "font-caveat",
+      "type": "registry:font",
+      "title": "Caveat",
+      "description": "Quick handwriting for notes, arrows and remarks beside a picture.",
+      "files": [],
+      "font": {
+        "family": "'Caveat Variable', cursive",
+        "provider": "google",
+        "import": "Caveat",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/caveat"
+      }
+    },
+    {
+      "name": "font-cinzel",
+      "type": "registry:font",
+      "title": "Cinzel",
+      "description": "Roman stone capitals, large and small, for titles of a few words.",
+      "files": [],
+      "font": {
+        "family": "'Cinzel Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Cinzel",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/cinzel"
+      }
+    },
+    {
+      "name": "font-pairing-classic",
+      "type": "registry:font",
+      "title": "Classic Pairing",
+      "description": "Garamond for titles and text, in the manner of a printed book.",
+      "files": [],
+      "registryDependencies": ["font-eb-garamond", "font-ibm-plex-mono"],
+      "font": {
+        "family": "'EB Garamond Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "EB_Garamond",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/eb-garamond"
+      }
+    },
+    {
+      "name": "font-pairing-clear",
+      "type": "registry:font",
+      "title": "Clear Pairing",
+      "description": "The Atkinson Hyperlegible family throughout, for readers with low vision.",
+      "files": [],
+      "registryDependencies": [
+        "font-atkinson-hyperlegible-next",
+        "font-atkinson-hyperlegible-mono"
+      ],
+      "font": {
+        "family": "'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Atkinson_Hyperlegible_Next",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/atkinson-hyperlegible-next"
+      }
+    },
+    {
+      "name": "font-cormorant-garamond",
+      "type": "registry:font",
+      "title": "Cormorant Garamond",
+      "description": "A delicate display serif with tiny small letters, for sizes from 24 px.",
+      "files": [],
+      "font": {
+        "family": "'Cormorant Garamond Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Cormorant_Garamond",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/cormorant-garamond"
+      }
+    },
+    {
+      "name": "font-courier-prime",
+      "type": "registry:font",
+      "title": "Courier Prime",
+      "description": "A typewriter face in the measure of Courier, for screenplays and letters.",
+      "files": [],
+      "font": {
+        "family": "'Courier Prime', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Courier_Prime",
+        "variable": "--font-mono",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/courier-prime"
+      }
+    },
+    {
+      "name": "font-dancing-script",
+      "type": "registry:font",
+      "title": "Dancing Script",
+      "description": "A lively script with letters that bounce, for invitations and small shops.",
+      "files": [],
+      "font": {
+        "family": "'Dancing Script Variable', cursive",
+        "provider": "google",
+        "import": "Dancing_Script",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/dancing-script"
+      }
+    },
+    {
+      "name": "font-dm-sans",
+      "type": "registry:font",
+      "title": "DM Sans",
+      "description": "A low-contrast geometric sans, drawn for small text as well as headings.",
+      "files": [],
+      "font": {
+        "family": "'DM Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "DM_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/dm-sans"
+      }
+    },
+    {
+      "name": "font-dm-serif-display",
+      "type": "registry:font",
+      "title": "DM Serif Display",
+      "description": "A confident, high-contrast serif in one weight, for headlines and menus.",
+      "files": [],
+      "font": {
+        "family": "'DM Serif Display', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "DM_Serif_Display",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/dm-serif-display"
+      }
+    },
+    {
+      "name": "font-doto",
+      "type": "registry:font",
+      "title": "Doto",
+      "description": "Letters made of dots, like a departure board, for clocks and big figures.",
+      "files": [],
+      "font": {
+        "family": "'Doto Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Doto",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/doto"
+      }
+    },
+    {
+      "name": "font-eb-garamond",
+      "type": "registry:font",
+      "title": "EB Garamond",
+      "description": "A revival of Garamond's 16th-century book face, with rich small details.",
+      "files": [],
+      "font": {
+        "family": "'EB Garamond Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "EB_Garamond",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/eb-garamond"
+      }
+    },
+    {
+      "name": "font-pairing-editorial",
+      "type": "registry:font",
+      "title": "Editorial Pairing",
+      "description": "Elegant Playfair titles with warm Lato text, for magazines and travel.",
+      "files": [],
+      "registryDependencies": ["font-lato", "font-ibm-plex-mono"],
+      "font": {
+        "family": "'Playfair Display Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Playfair_Display",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/playfair-display"
+      }
+    },
+    {
+      "name": "font-pairing-elegant",
+      "type": "registry:font",
+      "title": "Elegant Pairing",
+      "description": "Fine Cormorant titles over light Raleway, for hotels and weddings.",
+      "files": [],
+      "registryDependencies": ["font-raleway", "font-ibm-plex-mono"],
+      "font": {
+        "family": "'Cormorant Garamond Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Cormorant_Garamond",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/cormorant-garamond"
+      }
+    },
+    {
+      "name": "font-pairing-enterprise",
+      "type": "registry:font",
+      "title": "Enterprise Pairing",
+      "description": "IBM Plex for text, code and Arabic, for large tools and reports.",
+      "files": [],
+      "registryDependencies": [
+        "font-ibm-plex-sans",
+        "font-ibm-plex-sans-arabic",
+        "font-ibm-plex-mono"
+      ],
+      "font": {
+        "family": "'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "IBM_Plex_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/ibm-plex-sans"
+      }
+    },
+    {
+      "name": "font-pairing-essay",
+      "type": "registry:font",
+      "title": "Essay Pairing",
+      "description": "Newsreader from title to footnote, for essays and newsletters.",
+      "files": [],
+      "registryDependencies": ["font-newsreader", "font-ibm-plex-mono"],
+      "font": {
+        "family": "'Newsreader Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Newsreader",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/newsreader"
+      }
+    },
+    {
+      "name": "font-figtree",
+      "type": "registry:font",
+      "title": "Figtree",
+      "description": "A simple, cheerful sans in a small file, for apps and start pages.",
+      "files": [],
+      "font": {
+        "family": "'Figtree Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Figtree",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/figtree"
+      }
+    },
+    {
+      "name": "font-fira-code",
+      "type": "registry:font",
+      "title": "Fira Code",
+      "description": "A code font that joins arrows and comparisons into single signs.",
+      "files": [],
+      "font": {
+        "family": "'Fira Code Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Fira_Code",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/fira-code"
+      }
+    },
+    {
+      "name": "font-frank-ruhl-libre",
+      "type": "registry:font",
+      "title": "Frank Ruhl Libre",
+      "description": "The classic face of Hebrew books and newspapers, now in many weights.",
+      "files": [],
+      "font": {
+        "family": "'Frank Ruhl Libre Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Frank_Ruhl_Libre",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "dependency": "@fontsource-variable/frank-ruhl-libre"
+      }
+    },
+    {
+      "name": "font-fraunces",
+      "type": "registry:font",
+      "title": "Fraunces",
+      "description": "A soft old-style serif whose quirks you can turn up or down.",
+      "files": [],
+      "font": {
+        "family": "'Fraunces Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Fraunces",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/fraunces"
+      }
+    },
+    {
+      "name": "font-fredoka",
+      "type": "registry:font",
+      "title": "Fredoka",
+      "description": "Big, round, cheerful letters for children's sites, with Hebrew too.",
+      "files": [],
+      "font": {
+        "family": "'Fredoka Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Fredoka",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/fredoka"
+      }
+    },
+    {
+      "name": "font-pairing-friendly",
+      "type": "registry:font",
+      "title": "Friendly Pairing",
+      "description": "Rounded Nunito for titles and text, for learning, families and health.",
+      "files": [],
+      "registryDependencies": ["font-nunito", "font-fira-code"],
+      "font": {
+        "family": "'Nunito Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nunito",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/nunito"
+      }
+    },
+    {
+      "name": "font-pairing-gallery",
+      "type": "registry:font",
+      "title": "Gallery Pairing",
+      "description": "Wide Syne titles with calm Work Sans text, for portfolios and culture.",
+      "files": [],
+      "registryDependencies": ["font-work-sans", "font-space-mono"],
+      "font": {
+        "family": "'Syne Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Syne",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/syne"
+      }
+    },
+    {
+      "name": "font-geist",
+      "type": "registry:font",
+      "title": "Geist",
+      "description": "A crisp, even sans for developer sites, with a code font to match.",
+      "files": [],
+      "font": {
+        "family": "'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Geist",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/geist"
+      }
+    },
+    {
+      "name": "font-geist-mono",
+      "type": "registry:font",
+      "title": "Geist Mono",
+      "description": "A precise fixed-width partner to Geist, for code, figures and small labels.",
+      "files": [],
+      "font": {
+        "family": "'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Geist_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/geist-mono"
+      }
+    },
+    {
+      "name": "font-google-sans-flex",
+      "type": "registry:font",
+      "title": "Google Sans Flex",
+      "description": "Google's sans, with axes for width, slant, roundness and size.",
+      "files": [],
+      "font": {
+        "family": "'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Google_Sans_Flex",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/google-sans-flex"
+      }
+    },
+    {
+      "name": "font-great-vibes",
+      "type": "registry:font",
+      "title": "Great Vibes",
+      "description": "A flowing formal script with large capitals, for weddings and certificates.",
+      "files": [],
+      "font": {
+        "family": "'Great Vibes', cursive",
+        "provider": "google",
+        "import": "Great_Vibes",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/great-vibes"
+      }
+    },
+    {
+      "name": "font-hanken-grotesk",
+      "type": "registry:font",
+      "title": "Hanken Grotesk",
+      "description": "A quiet sans in the classic manner, for agencies and portfolios.",
+      "files": [],
+      "font": {
+        "family": "'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hanken_Grotesk",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/hanken-grotesk"
+      }
+    },
+    {
+      "name": "font-heebo",
+      "type": "registry:font",
+      "title": "Heebo",
+      "description": "Roboto's Latin with Hebrew letters to match, for apps in both.",
+      "files": [],
+      "font": {
+        "family": "'Heebo Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Heebo",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "dependency": "@fontsource-variable/heebo"
+      }
+    },
+    {
+      "name": "font-ibm-plex-mono",
+      "type": "registry:font",
+      "title": "IBM Plex Mono",
+      "description": "A code font with typewriter details and an italic of its own.",
+      "files": [],
+      "font": {
+        "family": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "IBM_Plex_Mono",
+        "variable": "--font-mono",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/ibm-plex-mono"
+      }
+    },
+    {
+      "name": "font-ibm-plex-sans",
+      "type": "registry:font",
+      "title": "IBM Plex Sans",
+      "description": "An engineered sans with squared details, for enterprise tools and technical writing.",
+      "files": [],
+      "font": {
+        "family": "'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "IBM_Plex_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/ibm-plex-sans"
+      }
+    },
+    {
+      "name": "font-ibm-plex-sans-arabic",
+      "type": "registry:font",
+      "title": "IBM Plex Sans Arabic",
+      "description": "The Arabic companion to IBM Plex Sans, for tools in two languages.",
+      "files": [],
+      "font": {
+        "family": "'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "IBM_Plex_Sans_Arabic",
+        "variable": "--font-arabic",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource/ibm-plex-sans-arabic"
+      }
+    },
+    {
+      "name": "font-instrument-sans",
+      "type": "registry:font",
+      "title": "Instrument Sans",
+      "description": "A sharp, slightly playful sans that can also be set narrow.",
+      "files": [],
+      "font": {
+        "family": "'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Instrument_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/instrument-sans"
+      }
+    },
+    {
+      "name": "font-instrument-serif",
+      "type": "registry:font",
+      "title": "Instrument Serif",
+      "description": "A narrow display serif in one weight, for large headlines on launch pages.",
+      "files": [],
+      "font": {
+        "family": "'Instrument Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Instrument_Serif",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/instrument-serif"
+      }
+    },
+    {
+      "name": "font-inter",
+      "type": "registry:font",
+      "title": "Inter",
+      "description": "A neutral sans drawn for screens, clear in dense tables and small labels.",
+      "files": [],
+      "font": {
+        "family": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/inter"
+      }
+    },
+    {
+      "name": "font-jetbrains-mono",
+      "type": "registry:font",
+      "title": "JetBrains Mono",
+      "description": "A code font with tall small letters, so code stays legible at small sizes.",
+      "files": [],
+      "font": {
+        "family": "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "JetBrains_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/jetbrains-mono"
+      }
+    },
+    {
+      "name": "font-josefin-sans",
+      "type": "registry:font",
+      "title": "Josefin Sans",
+      "description": "A 1920s geometric sans with low small letters, for menus and invitations.",
+      "files": [],
+      "font": {
+        "family": "'Josefin Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Josefin_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/josefin-sans"
+      }
+    },
+    {
+      "name": "font-kalam",
+      "type": "registry:font",
+      "title": "Kalam",
+      "description": "A pen hand for notes and comics in English and Hindi.",
+      "files": [],
+      "font": {
+        "family": "'Kalam', cursive",
+        "provider": "google",
+        "import": "Kalam",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/kalam"
+      }
+    },
+    {
+      "name": "font-kanit",
+      "type": "registry:font",
+      "title": "Kanit",
+      "description": "A square, modern Thai face without loops, for shops, sport and brands.",
+      "files": [],
+      "font": {
+        "family": "'Kanit', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Kanit",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "dependency": "@fontsource/kanit"
+      }
+    },
+    {
+      "name": "font-lato",
+      "type": "registry:font",
+      "title": "Lato",
+      "description": "A warm sans with half-round details that still looks serious in a report.",
+      "files": [],
+      "font": {
+        "family": "'Lato', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Lato",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/lato"
+      }
+    },
+    {
+      "name": "font-pairing-launch",
+      "type": "registry:font",
+      "title": "Launch Pairing",
+      "description": "A narrow serif headline over its sister sans, for landing pages.",
+      "files": [],
+      "registryDependencies": ["font-instrument-sans", "font-geist-mono"],
+      "font": {
+        "family": "'Instrument Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Instrument_Serif",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/instrument-serif"
+      }
+    },
+    {
+      "name": "font-lexend",
+      "type": "registry:font",
+      "title": "Lexend",
+      "description": "A widely spaced sans designed to make short texts easier to read.",
+      "files": [],
+      "font": {
+        "family": "'Lexend Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Lexend",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/lexend"
+      }
+    },
+    {
+      "name": "font-libre-baskerville",
+      "type": "registry:font",
+      "title": "Libre Baskerville",
+      "description": "A wide Baskerville made for body text, for law, universities and letters.",
+      "files": [],
+      "font": {
+        "family": "'Libre Baskerville Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Libre_Baskerville",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/libre-baskerville"
+      }
+    },
+    {
+      "name": "font-limelight",
+      "type": "registry:font",
+      "title": "Limelight",
+      "description": "Theatre-poster letters in the style of the 1920s, for cinemas and bars.",
+      "files": [],
+      "font": {
+        "family": "'Limelight', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Limelight",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/limelight"
+      }
+    },
+    {
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
@@ -952,6 +2019,694 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "link-overlay",
+      "type": "registry:ui",
+      "title": "Link Overlay",
+      "description": "Makes a whole card or row open one link, with other links in it still working.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link-overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Bulleted, numbered and icon lists for text, with marks that line up at any length.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "font-literata",
+      "type": "registry:font",
+      "title": "Literata",
+      "description": "A book serif drawn for e-readers, with Greek and Cyrillic as well as Latin.",
+      "files": [],
+      "font": {
+        "family": "'Literata Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Literata",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/literata"
+      }
+    },
+    {
+      "name": "font-lora",
+      "type": "registry:font",
+      "title": "Lora",
+      "description": "A serif with brushed curves and moderate contrast, for stories and blogs.",
+      "files": [],
+      "font": {
+        "family": "'Lora Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Lora",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/lora"
+      }
+    },
+    {
+      "name": "font-lxgw-wenkai-tc",
+      "type": "registry:font",
+      "title": "LXGW WenKai TC",
+      "description": "A gentle, brush-like kai face for poems and learning in traditional Chinese.",
+      "files": [],
+      "font": {
+        "family": "'LXGW WenKai TC', cursive",
+        "provider": "google",
+        "import": "LXGW_WenKai_TC",
+        "variable": "--font-chinese-traditional",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/lxgw-wenkai-tc"
+      }
+    },
+    {
+      "name": "font-manrope",
+      "type": "registry:font",
+      "title": "Manrope",
+      "description": "A sans between geometric and classic, with clear figures for finance and dashboards.",
+      "files": [],
+      "font": {
+        "family": "'Manrope Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Manrope",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/manrope"
+      }
+    },
+    {
+      "name": "font-pairing-many-languages",
+      "type": "registry:font",
+      "title": "Many Languages Pairing",
+      "description": "Noto for text and code, ready to grow by a font for each script.",
+      "files": [],
+      "registryDependencies": ["font-noto-sans", "font-noto-sans-mono"],
+      "font": {
+        "family": "'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans"
+      }
+    },
+    {
+      "name": "font-martian-mono",
+      "type": "registry:font",
+      "title": "Martian Mono",
+      "description": "A wide, sturdy code font that you can also set narrower.",
+      "files": [],
+      "font": {
+        "family": "'Martian Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Martian_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/martian-mono"
+      }
+    },
+    {
+      "name": "font-merriweather",
+      "type": "registry:font",
+      "title": "Merriweather",
+      "description": "A sturdy serif with open letters, for long articles on screens.",
+      "files": [],
+      "font": {
+        "family": "'Merriweather Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Merriweather",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/merriweather"
+      }
+    },
+    {
+      "name": "font-mona-sans",
+      "type": "registry:font",
+      "title": "Mona Sans",
+      "description": "GitHub's sans, which stretches from narrow to wide for confident headlines.",
+      "files": [],
+      "font": {
+        "family": "'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mona_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/mona-sans"
+      }
+    },
+    {
+      "name": "font-montserrat",
+      "type": "registry:font",
+      "title": "Montserrat",
+      "description": "A wide sans modelled on old signs in Buenos Aires, for headings and navigation.",
+      "files": [],
+      "font": {
+        "family": "'Montserrat Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Montserrat",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/montserrat"
+      }
+    },
+    {
+      "name": "font-mukta",
+      "type": "registry:font",
+      "title": "Mukta",
+      "description": "A friendly sans for Hindi, Marathi and Nepali, with open signs.",
+      "files": [],
+      "font": {
+        "family": "'Mukta', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mukta",
+        "variable": "--font-devanagari",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["devanagari", "latin"],
+        "dependency": "@fontsource/mukta"
+      }
+    },
+    {
+      "name": "font-newsreader",
+      "type": "registry:font",
+      "title": "Newsreader",
+      "description": "A text serif drawn for news, essays and newsletters read on screens.",
+      "files": [],
+      "font": {
+        "family": "'Newsreader Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Newsreader",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/newsreader"
+      }
+    },
+    {
+      "name": "font-pairing-newsroom",
+      "type": "registry:font",
+      "title": "Newsroom Pairing",
+      "description": "Firm sans headlines over a reading serif, for news and long articles.",
+      "files": [],
+      "registryDependencies": ["font-literata", "font-roboto-mono"],
+      "font": {
+        "family": "'Archivo Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Archivo",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/archivo"
+      }
+    },
+    {
+      "name": "font-noto-naskh-arabic",
+      "type": "registry:font",
+      "title": "Noto Naskh Arabic",
+      "description": "Arabic in the traditional naskh style, for articles and longer texts.",
+      "files": [],
+      "font": {
+        "family": "'Noto Naskh Arabic Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Naskh_Arabic",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource-variable/noto-naskh-arabic"
+      }
+    },
+    {
+      "name": "font-noto-nastaliq-urdu",
+      "type": "registry:font",
+      "title": "Noto Nastaliq Urdu",
+      "description": "Urdu in its hanging, sloping nastaliq hand; give its lines plenty of height.",
+      "files": [],
+      "font": {
+        "family": "'Noto Nastaliq Urdu Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Nastaliq_Urdu",
+        "variable": "--font-urdu",
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource-variable/noto-nastaliq-urdu"
+      }
+    },
+    {
+      "name": "font-noto-sans",
+      "type": "registry:font",
+      "title": "Noto Sans",
+      "description": "An even sans for sites in many languages, with a sister font for most scripts.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans"
+      }
+    },
+    {
+      "name": "font-noto-sans-arabic",
+      "type": "registry:font",
+      "title": "Noto Sans Arabic",
+      "description": "A sans for interfaces in Arabic, Persian, Urdu, Pashto and Kurdish.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Arabic Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Arabic",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-arabic"
+      }
+    },
+    {
+      "name": "font-noto-sans-armenian",
+      "type": "registry:font",
+      "title": "Noto Sans Armenian",
+      "description": "A sans for Armenian, large and small letters, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Armenian Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Armenian",
+        "variable": "--font-armenian",
+        "subsets": ["armenian", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-armenian"
+      }
+    },
+    {
+      "name": "font-noto-sans-bengali",
+      "type": "registry:font",
+      "title": "Noto Sans Bengali",
+      "description": "A sans that serves both Bengali and Assamese, for apps and forms.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Bengali",
+        "variable": "--font-bengali",
+        "subsets": ["bengali", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-bengali"
+      }
+    },
+    {
+      "name": "font-noto-sans-devanagari",
+      "type": "registry:font",
+      "title": "Noto Sans Devanagari",
+      "description": "A sans for interfaces in Hindi, Marathi, Nepali and Sanskrit.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Devanagari Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Devanagari",
+        "variable": "--font-devanagari",
+        "subsets": ["devanagari", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-devanagari"
+      }
+    },
+    {
+      "name": "font-noto-sans-ethiopic",
+      "type": "registry:font",
+      "title": "Noto Sans Ethiopic",
+      "description": "A sans for the Ethiopic script, as Amharic and Tigrinya use it.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Ethiopic Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Ethiopic",
+        "variable": "--font-ethiopic",
+        "subsets": ["ethiopic", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-ethiopic"
+      }
+    },
+    {
+      "name": "font-noto-sans-georgian",
+      "type": "registry:font",
+      "title": "Noto Sans Georgian",
+      "description": "A sans for Georgian, from body text to heavy titles.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Georgian Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Georgian",
+        "variable": "--font-georgian",
+        "subsets": ["georgian", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-georgian"
+      }
+    },
+    {
+      "name": "font-noto-sans-gujarati",
+      "type": "registry:font",
+      "title": "Noto Sans Gujarati",
+      "description": "An even sans for Gujarati, in apps, shops and forms.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Gujarati Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Gujarati",
+        "variable": "--font-gujarati",
+        "subsets": ["gujarati", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-gujarati"
+      }
+    },
+    {
+      "name": "font-noto-sans-gurmukhi",
+      "type": "registry:font",
+      "title": "Noto Sans Gurmukhi",
+      "description": "A sans for Punjabi as India writes it, in Gurmukhi letters.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Gurmukhi Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Gurmukhi",
+        "variable": "--font-gurmukhi",
+        "subsets": ["gurmukhi", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-gurmukhi"
+      }
+    },
+    {
+      "name": "font-noto-sans-hebrew",
+      "type": "registry:font",
+      "title": "Noto Sans Hebrew",
+      "description": "A plain Hebrew sans for apps, in every weight from thin to black.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Hebrew Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Hebrew",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-hebrew"
+      }
+    },
+    {
+      "name": "font-noto-sans-jp",
+      "type": "registry:font",
+      "title": "Noto Sans JP",
+      "description": "A plain Japanese gothic for interfaces, from thin to black.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans JP Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_JP",
+        "variable": "--font-japanese",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans-jp"
+      }
+    },
+    {
+      "name": "font-noto-sans-kannada",
+      "type": "registry:font",
+      "title": "Noto Sans Kannada",
+      "description": "A sans for Kannada text and controls, normal or narrow.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Kannada Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Kannada",
+        "variable": "--font-kannada",
+        "subsets": ["kannada", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-kannada"
+      }
+    },
+    {
+      "name": "font-noto-sans-khmer",
+      "type": "registry:font",
+      "title": "Noto Sans Khmer",
+      "description": "A sans for Khmer, the script of Cambodia, for controls and running text.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Khmer Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Khmer",
+        "variable": "--font-khmer",
+        "subsets": ["khmer", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-khmer"
+      }
+    },
+    {
+      "name": "font-noto-sans-kr",
+      "type": "registry:font",
+      "title": "Noto Sans KR",
+      "description": "An even Korean gothic for apps, forms and labels.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans KR Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_KR",
+        "variable": "--font-korean",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans-kr"
+      }
+    },
+    {
+      "name": "font-noto-sans-lao",
+      "type": "registry:font",
+      "title": "Noto Sans Lao",
+      "description": "A sans for Lao interfaces that matches the Noto one for Thai.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Lao Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Lao",
+        "variable": "--font-lao",
+        "subsets": ["lao", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-lao"
+      }
+    },
+    {
+      "name": "font-noto-sans-malayalam",
+      "type": "registry:font",
+      "title": "Noto Sans Malayalam",
+      "description": "A sans for the rounded letters of Malayalam, for interfaces and labels.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Malayalam Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Malayalam",
+        "variable": "--font-malayalam",
+        "subsets": ["malayalam", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-malayalam"
+      }
+    },
+    {
+      "name": "font-noto-sans-mono",
+      "type": "registry:font",
+      "title": "Noto Sans Mono",
+      "description": "A plain code font that also covers Greek, Cyrillic and Vietnamese.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Noto_Sans_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans-mono"
+      }
+    },
+    {
+      "name": "font-noto-sans-myanmar",
+      "type": "registry:font",
+      "title": "Noto Sans Myanmar",
+      "description": "A Unicode sans for Burmese, for apps and sites in Myanmar.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Myanmar Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Myanmar",
+        "variable": "--font-myanmar",
+        "subsets": ["myanmar", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-myanmar"
+      }
+    },
+    {
+      "name": "font-noto-sans-oriya",
+      "type": "registry:font",
+      "title": "Noto Sans Oriya",
+      "description": "A sans for Odia, the script that Unicode calls Oriya.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Oriya Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Oriya",
+        "variable": "--font-oriya",
+        "subsets": ["oriya", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-oriya"
+      }
+    },
+    {
+      "name": "font-noto-sans-sc",
+      "type": "registry:font",
+      "title": "Noto Sans SC",
+      "description": "A plain sans for interfaces in simplified Chinese.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans SC Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_SC",
+        "variable": "--font-chinese-simplified",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans-sc"
+      }
+    },
+    {
+      "name": "font-noto-sans-sinhala",
+      "type": "registry:font",
+      "title": "Noto Sans Sinhala",
+      "description": "A sans for Sinhala, to stand beside Tamil and English in Sri Lanka.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Sinhala Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Sinhala",
+        "variable": "--font-sinhala",
+        "subsets": ["sinhala", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-sinhala"
+      }
+    },
+    {
+      "name": "font-noto-sans-tamil",
+      "type": "registry:font",
+      "title": "Noto Sans Tamil",
+      "description": "An even sans for Tamil, for apps in India, Sri Lanka and Singapore.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Tamil Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Tamil",
+        "variable": "--font-tamil",
+        "subsets": ["tamil", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-tamil"
+      }
+    },
+    {
+      "name": "font-noto-sans-tc",
+      "type": "registry:font",
+      "title": "Noto Sans TC",
+      "description": "A plain sans for interfaces in traditional Chinese, in the forms used in Taiwan.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans TC Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_TC",
+        "variable": "--font-chinese-traditional",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-sans-tc"
+      }
+    },
+    {
+      "name": "font-noto-sans-telugu",
+      "type": "registry:font",
+      "title": "Noto Sans Telugu",
+      "description": "A sans for Telugu interfaces, from light labels to black headlines.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Telugu Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Telugu",
+        "variable": "--font-telugu",
+        "subsets": ["telugu", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-telugu"
+      }
+    },
+    {
+      "name": "font-noto-sans-thai",
+      "type": "registry:font",
+      "title": "Noto Sans Thai",
+      "description": "A Thai sans without loops, for menus, buttons and forms.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Thai Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Thai",
+        "variable": "--font-thai",
+        "subsets": ["thai", "latin"],
+        "dependency": "@fontsource-variable/noto-sans-thai"
+      }
+    },
+    {
+      "name": "font-noto-serif",
+      "type": "registry:font",
+      "title": "Noto Serif",
+      "description": "The serif beside Noto Sans, for reading in Latin, Greek and Cyrillic.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-serif"
+      }
+    },
+    {
+      "name": "font-noto-serif-jp",
+      "type": "registry:font",
+      "title": "Noto Serif JP",
+      "description": "A Japanese mincho for articles, books and quiet titles.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif JP Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_JP",
+        "variable": "--font-japanese",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-serif-jp"
+      }
+    },
+    {
+      "name": "font-noto-serif-kr",
+      "type": "registry:font",
+      "title": "Noto Serif KR",
+      "description": "A Korean myeongjo for books, articles and quiet titles.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif KR Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_KR",
+        "variable": "--font-korean",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-serif-kr"
+      }
+    },
+    {
+      "name": "font-noto-serif-sc",
+      "type": "registry:font",
+      "title": "Noto Serif SC",
+      "description": "A Songti serif for long reading in simplified Chinese.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif SC Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_SC",
+        "variable": "--font-chinese-simplified",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-serif-sc"
+      }
+    },
+    {
+      "name": "font-noto-serif-tc",
+      "type": "registry:font",
+      "title": "Noto Serif TC",
+      "description": "A Mingti serif for books and articles in traditional Chinese.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif TC Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_TC",
+        "variable": "--font-chinese-traditional",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/noto-serif-tc"
+      }
     },
     {
       "name": "number-text",
@@ -966,6 +2721,738 @@
       ]
     },
     {
+      "name": "font-nunito",
+      "type": "registry:font",
+      "title": "Nunito",
+      "description": "A soft sans with rounded ends, for learning, health and families.",
+      "files": [],
+      "font": {
+        "family": "'Nunito Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nunito",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/nunito"
+      }
+    },
+    {
+      "name": "font-onest",
+      "type": "registry:font",
+      "title": "Onest",
+      "description": "A sans that treats Latin and Cyrillic as equals, for interfaces and texts.",
+      "files": [],
+      "font": {
+        "family": "'Onest Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Onest",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/onest"
+      }
+    },
+    {
+      "name": "font-open-sans",
+      "type": "registry:font",
+      "title": "Open Sans",
+      "description": "An open, friendly sans for body text, services and emails.",
+      "files": [],
+      "font": {
+        "family": "'Open Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Open_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/open-sans"
+      }
+    },
+    {
+      "name": "font-orbitron",
+      "type": "registry:font",
+      "title": "Orbitron",
+      "description": "Squared, futuristic letters for games, clocks and control rooms.",
+      "files": [],
+      "font": {
+        "family": "'Orbitron Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Orbitron",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/orbitron"
+      }
+    },
+    {
+      "name": "font-oswald",
+      "type": "registry:font",
+      "title": "Oswald",
+      "description": "A narrow gothic in several weights, for news headlines and tight columns.",
+      "files": [],
+      "font": {
+        "family": "'Oswald Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Oswald",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/oswald"
+      }
+    },
+    {
+      "name": "font-outfit",
+      "type": "registry:font",
+      "title": "Outfit",
+      "description": "A geometric sans with a calm rhythm, for wordmarks and landing pages.",
+      "files": [],
+      "font": {
+        "family": "'Outfit Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Outfit",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/outfit"
+      }
+    },
+    {
+      "name": "font-pacifico",
+      "type": "registry:font",
+      "title": "Pacifico",
+      "description": "A round brush script with a holiday mood, for names and short signs.",
+      "files": [],
+      "font": {
+        "family": "'Pacifico', cursive",
+        "provider": "google",
+        "import": "Pacifico",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/pacifico"
+      }
+    },
+    {
+      "name": "font-permanent-marker",
+      "type": "registry:font",
+      "title": "Permanent Marker",
+      "description": "Thick felt-pen letters, for a strong word on a sign or label.",
+      "files": [],
+      "font": {
+        "family": "'Permanent Marker', cursive",
+        "provider": "google",
+        "import": "Permanent_Marker",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/permanent-marker"
+      }
+    },
+    {
+      "name": "font-pixelify-sans",
+      "type": "registry:font",
+      "title": "Pixelify Sans",
+      "description": "Pixel letters that stay readable in the headings of games and retro pages.",
+      "files": [],
+      "font": {
+        "family": "'Pixelify Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Pixelify_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/pixelify-sans"
+      }
+    },
+    {
+      "name": "font-playfair-display",
+      "type": "registry:font",
+      "title": "Playfair Display",
+      "description": "A high-contrast serif for elegant titles; too fine for small text.",
+      "files": [],
+      "font": {
+        "family": "'Playfair Display Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Playfair_Display",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/playfair-display"
+      }
+    },
+    {
+      "name": "font-playwrite-us-modern",
+      "type": "registry:font",
+      "title": "Playwrite US Modern",
+      "description": "A joined school hand as taught in the US, for writing exercises.",
+      "files": [],
+      "font": {
+        "family": "'Playwrite US Modern Variable', cursive",
+        "provider": "google",
+        "import": "Playwrite_US_Modern",
+        "variable": "--font-heading",
+        "subsets": [],
+        "dependency": "@fontsource-variable/playwrite-us-modern"
+      }
+    },
+    {
+      "name": "font-plus-jakarta-sans",
+      "type": "registry:font",
+      "title": "Plus Jakarta Sans",
+      "description": "A round, modern sans with lively shapes, for consumer apps and landing pages.",
+      "files": [],
+      "font": {
+        "family": "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Plus_Jakarta_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "font-poppins",
+      "type": "registry:font",
+      "title": "Poppins",
+      "description": "A geometric sans built on near-perfect circles, for short and bold words.",
+      "files": [],
+      "font": {
+        "family": "'Poppins', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Poppins",
+        "variable": "--font-sans",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/poppins"
+      }
+    },
+    {
+      "name": "font-pairing-poster",
+      "type": "registry:font",
+      "title": "Poster Pairing",
+      "description": "Tall capitals over plain Open Sans, for events, sport and film.",
+      "files": [],
+      "registryDependencies": ["font-open-sans", "font-roboto-mono"],
+      "font": {
+        "family": "'Bebas Neue', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bebas_Neue",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/bebas-neue"
+      }
+    },
+    {
+      "name": "font-pairing-public",
+      "type": "registry:font",
+      "title": "Public Pairing",
+      "description": "Slab titles over a neutral sans, for public services and reports.",
+      "files": [],
+      "registryDependencies": ["font-public-sans", "font-source-code-pro"],
+      "font": {
+        "family": "'Zilla Slab', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Zilla_Slab",
+        "variable": "--font-heading",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/zilla-slab"
+      }
+    },
+    {
+      "name": "font-public-sans",
+      "type": "registry:font",
+      "title": "Public Sans",
+      "description": "A strong, neutral sans made by the US government for its own websites.",
+      "files": [],
+      "font": {
+        "family": "'Public Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Public_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/public-sans"
+      }
+    },
+    {
+      "name": "font-quicksand",
+      "type": "registry:font",
+      "title": "Quicksand",
+      "description": "A light sans of circles and rounded ends, for short words from 16 px.",
+      "files": [],
+      "font": {
+        "family": "'Quicksand Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Quicksand",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/quicksand"
+      }
+    },
+    {
+      "name": "font-pairing-quiet",
+      "type": "registry:font",
+      "title": "Quiet Pairing",
+      "description": "Inter for titles and text with JetBrains Mono: a neutral voice for any tool.",
+      "files": [],
+      "registryDependencies": ["font-inter", "font-jetbrains-mono"],
+      "font": {
+        "family": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/inter"
+      }
+    },
+    {
+      "name": "font-raleway",
+      "type": "registry:font",
+      "title": "Raleway",
+      "description": "A slender sans with a crossed w, at home in light headings and portfolios.",
+      "files": [],
+      "font": {
+        "family": "'Raleway Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Raleway",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/raleway"
+      }
+    },
+    {
+      "name": "font-recursive",
+      "type": "registry:font",
+      "title": "Recursive",
+      "description": "One family that slides from strict to casual, and from natural to fixed widths.",
+      "files": [],
+      "font": {
+        "family": "'Recursive Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Recursive",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/recursive"
+      }
+    },
+    {
+      "name": "font-roboto",
+      "type": "registry:font",
+      "title": "Roboto",
+      "description": "Android's sans, with enough weights and widths for a whole app.",
+      "files": [],
+      "font": {
+        "family": "'Roboto Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Roboto",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/roboto"
+      }
+    },
+    {
+      "name": "font-roboto-condensed",
+      "type": "registry:font",
+      "title": "Roboto Condensed",
+      "description": "A narrow Roboto for dense tables, timetables and chart labels.",
+      "files": [],
+      "font": {
+        "family": "'Roboto Condensed Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Roboto_Condensed",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/roboto-condensed"
+      }
+    },
+    {
+      "name": "font-roboto-mono",
+      "type": "registry:font",
+      "title": "Roboto Mono",
+      "description": "The fixed-width member of the Roboto family, for code and columns of figures.",
+      "files": [],
+      "font": {
+        "family": "'Roboto Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Roboto_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/roboto-mono"
+      }
+    },
+    {
+      "name": "font-roboto-slab",
+      "type": "registry:font",
+      "title": "Roboto Slab",
+      "description": "A geometric slab serif with an open rhythm, for headings and technical blogs.",
+      "files": [],
+      "font": {
+        "family": "'Roboto Slab Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Roboto_Slab",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/roboto-slab"
+      }
+    },
+    {
+      "name": "font-rubik",
+      "type": "registry:font",
+      "title": "Rubik",
+      "description": "A sans with slightly rounded corners, for games and sites in Hebrew.",
+      "files": [],
+      "font": {
+        "family": "'Rubik Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Rubik",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/rubik"
+      }
+    },
+    {
+      "name": "font-sarabun",
+      "type": "registry:font",
+      "title": "Sarabun",
+      "description": "A Thai face in the manner of official documents, for forms and letters.",
+      "files": [],
+      "font": {
+        "family": "'Sarabun', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Sarabun",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "dependency": "@fontsource/sarabun"
+      }
+    },
+    {
+      "name": "search-highlight",
+      "type": "registry:ui",
+      "title": "Search Highlight",
+      "description": "Marks the words somebody searched for inside a result's text.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/search-highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "font-shantell-sans",
+      "type": "registry:font",
+      "title": "Shantell Sans",
+      "description": "A marker hand whose bounce and looseness you can set.",
+      "files": [],
+      "font": {
+        "family": "'Shantell Sans Variable', cursive",
+        "provider": "google",
+        "import": "Shantell_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/shantell-sans"
+      }
+    },
+    {
+      "name": "font-source-code-pro",
+      "type": "registry:font",
+      "title": "Source Code Pro",
+      "description": "A quiet code font that keeps signs such as 0 and O, or 1 and l, well apart.",
+      "files": [],
+      "font": {
+        "family": "'Source Code Pro Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Source_Code_Pro",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/source-code-pro"
+      }
+    },
+    {
+      "name": "font-source-sans-3",
+      "type": "registry:font",
+      "title": "Source Sans 3",
+      "description": "A plain working sans for forms, reports and long documentation.",
+      "files": [],
+      "font": {
+        "family": "'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Source_Sans_3",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/source-sans-3"
+      }
+    },
+    {
+      "name": "font-source-serif-4",
+      "type": "registry:font",
+      "title": "Source Serif 4",
+      "description": "A sober reading serif with shapes for captions, text and headlines.",
+      "files": [],
+      "font": {
+        "family": "'Source Serif 4 Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Source_Serif_4",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/source-serif-4"
+      }
+    },
+    {
+      "name": "font-space-grotesk",
+      "type": "registry:font",
+      "title": "Space Grotesk",
+      "description": "A quirky, technical sans that grew out of Space Mono.",
+      "files": [],
+      "font": {
+        "family": "'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Space_Grotesk",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/space-grotesk"
+      }
+    },
+    {
+      "name": "font-space-mono",
+      "type": "registry:font",
+      "title": "Space Mono",
+      "description": "A geometric fixed-width face with a retro streak, for labels and short titles.",
+      "files": [],
+      "font": {
+        "family": "'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Space_Mono",
+        "variable": "--font-mono",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/space-mono"
+      }
+    },
+    {
+      "name": "font-pairing-space",
+      "type": "registry:font",
+      "title": "Space Pairing",
+      "description": "Quirky Space Grotesk titles over neutral Inter, for technology and hardware.",
+      "files": [],
+      "registryDependencies": ["font-inter", "font-space-mono"],
+      "font": {
+        "family": "'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Space_Grotesk",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/space-grotesk"
+      }
+    },
+    {
+      "name": "font-spectral",
+      "type": "registry:font",
+      "title": "Spectral",
+      "description": "A light, elegant text serif for essays and quiet pages.",
+      "files": [],
+      "font": {
+        "family": "'Spectral', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Spectral",
+        "variable": "--font-serif",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/spectral"
+      }
+    },
+    {
+      "name": "font-stix-two-math",
+      "type": "registry:font",
+      "title": "STIX Two Math",
+      "description": "The signs of mathematics, for formulas written in MathML.",
+      "files": [],
+      "font": {
+        "family": "'STIX Two Math', math",
+        "provider": "google",
+        "import": "STIX_Two_Math",
+        "variable": "--font-math",
+        "weight": ["400"],
+        "subsets": [],
+        "dependency": "@fontsource/stix-two-math"
+      }
+    },
+    {
+      "name": "font-stix-two-text",
+      "type": "registry:font",
+      "title": "STIX Two Text",
+      "description": "A serif for science, with the signs and letters that papers need.",
+      "files": [],
+      "font": {
+        "family": "'STIX Two Text Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "STIX_Two_Text",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/stix-two-text"
+      }
+    },
+    {
+      "name": "font-syne",
+      "type": "registry:font",
+      "title": "Syne",
+      "description": "An art-centre sans that turns very wide in its boldest weight.",
+      "files": [],
+      "font": {
+        "family": "'Syne Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Syne",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/syne"
+      }
+    },
+    {
+      "name": "font-pairing-technical",
+      "type": "registry:font",
+      "title": "Technical Pairing",
+      "description": "Geist with its own code font, for developer tools and documentation.",
+      "files": [],
+      "registryDependencies": ["font-geist", "font-geist-mono"],
+      "font": {
+        "family": "'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Geist",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/geist"
+      }
+    },
+    {
+      "name": "truncate",
+      "type": "registry:ui",
+      "title": "Truncate",
+      "description": "Shortens a name, path or code to one line and shows all of it on demand.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/truncate.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "font-pairing-two-alphabets",
+      "type": "registry:font",
+      "title": "Two Alphabets Pairing",
+      "description": "Unbounded and Onest, both at home in Latin and Cyrillic.",
+      "files": [],
+      "registryDependencies": ["font-onest", "font-jetbrains-mono"],
+      "font": {
+        "family": "'Unbounded Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Unbounded",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/unbounded"
+      }
+    },
+    {
+      "name": "font-unbounded",
+      "type": "registry:font",
+      "title": "Unbounded",
+      "description": "Very wide, rounded letters for short titles in Latin and Cyrillic.",
+      "files": [],
+      "font": {
+        "family": "'Unbounded Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Unbounded",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/unbounded"
+      }
+    },
+    {
+      "name": "font-vazirmatn",
+      "type": "registry:font",
+      "title": "Vazirmatn",
+      "description": "A Persian and Arabic sans for screens, with Latin letters included.",
+      "files": [],
+      "font": {
+        "family": "'Vazirmatn Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Vazirmatn",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "dependency": "@fontsource-variable/vazirmatn"
+      }
+    },
+    {
+      "name": "font-victor-mono",
+      "type": "registry:font",
+      "title": "Victor Mono",
+      "description": "A slim code font whose italics join up like handwriting.",
+      "files": [],
+      "font": {
+        "family": "'Victor Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Victor_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/victor-mono"
+      }
+    },
+    {
+      "name": "font-work-sans",
+      "type": "registry:font",
+      "title": "Work Sans",
+      "description": "A sans after early grotesques, tuned for body text from 14 to 48 px.",
+      "files": [],
+      "font": {
+        "family": "'Work Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Work_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/work-sans"
+      }
+    },
+    {
+      "name": "font-pairing-young",
+      "type": "registry:font",
+      "title": "Young Pairing",
+      "description": "Plus Jakarta Sans throughout, with bold weights to carry the titles.",
+      "files": [],
+      "registryDependencies": ["font-plus-jakarta-sans", "font-jetbrains-mono"],
+      "font": {
+        "family": "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Plus_Jakarta_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "font-zen-kaku-gothic-new",
+      "type": "registry:font",
+      "title": "Zen Kaku Gothic New",
+      "description": "A calm Japanese gothic with a classic touch, for brands and portfolios.",
+      "files": [],
+      "font": {
+        "family": "'Zen Kaku Gothic New', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Zen_Kaku_Gothic_New",
+        "variable": "--font-japanese",
+        "weight": ["400", "500", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/zen-kaku-gothic-new"
+      }
+    },
+    {
+      "name": "font-zilla-slab",
+      "type": "registry:font",
+      "title": "Zilla Slab",
+      "description": "A smooth slab serif with a technical air, for headings and reports.",
+      "files": [],
+      "font": {
+        "family": "'Zilla Slab', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Zilla_Slab",
+        "variable": "--font-serif",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/zilla-slab"
+      }
+    },
+    {
       "name": "use-address-state",
       "type": "registry:hook",
       "title": "useAddressState",
@@ -978,6 +3465,30 @@
       ]
     },
     {
+      "name": "use-announce",
+      "type": "registry:hook",
+      "title": "useAnnounce",
+      "description": "Says a short message to screen readers, politely and without repeating itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-announce.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-async-action",
+      "type": "registry:hook",
+      "title": "useAsyncAction",
+      "description": "Runs something that takes time: with its state, its error, and no double sending.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-async-action.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-audio-level",
       "type": "registry:hook",
       "title": "useAudioLevel",
@@ -985,6 +3496,54 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-audio-level.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-breakpoint",
+      "type": "registry:hook",
+      "title": "useBreakpoint",
+      "description": "Tells which of Tailwind's widths the window has reached, or picks a value by width.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-breakpoint.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-click-outside",
+      "type": "registry:hook",
+      "title": "useClickOutside",
+      "description": "Calls you when somebody presses outside an element, but not when they scroll.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-click-outside.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "registry:hook",
+      "title": "useControllableState",
+      "description": "State that a component keeps itself, or leaves to its owner, with one line.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-copy",
+      "type": "registry:hook",
+      "title": "useCopy",
+      "description": "Copies text and tells for two seconds whether it worked.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-copy.ts",
           "type": "registry:hook"
         }
       ]
@@ -1009,6 +3568,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-deadline.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-debounced-callback",
+      "type": "registry:hook",
+      "title": "useDebouncedCallback",
+      "description": "Waits for a pause before it calls your function, and cleans up after itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-debounced-callback.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-debounced-value",
+      "type": "registry:hook",
+      "title": "useDebouncedValue",
+      "description": "A value that follows another once it has been quiet for a while.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-debounced-value.ts",
           "type": "registry:hook"
         }
       ]
@@ -1050,6 +3633,18 @@
       ]
     },
     {
+      "name": "use-event-listener",
+      "type": "registry:hook",
+      "title": "useEventListener",
+      "description": "Adds an event listener to the window, the document or an element, and removes it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-listener.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-field-group",
       "type": "registry:hook",
       "title": "useFieldGroup",
@@ -1062,6 +3657,54 @@
       ]
     },
     {
+      "name": "use-fit-scale",
+      "type": "registry:hook",
+      "title": "useFitScale",
+      "description": "Gives the factor that fits a screen of a fixed width into the room it has.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-fit-scale.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-form-submit",
+      "type": "registry:hook",
+      "title": "useFormSubmit",
+      "description": "Sends a form once, keeps its state and sorts the reply into field and form errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-form-submit.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-fullscreen",
+      "type": "registry:hook",
+      "title": "useFullscreen",
+      "description": "Shows one element over the whole screen, and says when that begins and ends.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-fullscreen.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hotkey",
+      "type": "registry:hook",
+      "title": "useHotkey",
+      "description": "Runs something on a shortcut such as mod+k, on every keyboard layout.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hotkey.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-hydrated",
       "type": "registry:hook",
       "title": "useHydrated",
@@ -1069,6 +3712,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-hydrated.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-image-status",
+      "type": "registry:hook",
+      "title": "useImageStatus",
+      "description": "Says whether a picture is loading, loaded or broken, on server-rendered pages too.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-image-status.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-interval",
+      "type": "registry:hook",
+      "title": "useInterval",
+      "description": "Repeats something at a steady pace, and rests when you want it to.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-interval.ts",
           "type": "registry:hook"
         }
       ]
@@ -1105,6 +3772,42 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-isomorphic-layout-effect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "Tells whether a CSS media query matches, and follows it while it changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-state",
+      "type": "registry:hook",
+      "title": "useMediaState",
+      "description": "Follows a video or audio element: playing, time, length, volume, speed, errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-media-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-merged-refs",
+      "type": "registry:hook",
+      "title": "useMergedRefs",
+      "description": "Gives one element to several refs: the caller's, your own and a hook's.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-merged-refs.ts",
           "type": "registry:hook"
         }
       ]
@@ -1189,6 +3892,54 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-page-visible.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-pan-zoom",
+      "type": "registry:hook",
+      "title": "usePanZoom",
+      "description": "Moves and enlarges what is in a frame by pointer, wheel, pinch and keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-pan-zoom.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-pointer-drag",
+      "type": "registry:hook",
+      "title": "usePointerDrag",
+      "description": "Follows a finger, pen or mouse over an area, as fractions of its size.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-pointer-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-previous",
+      "type": "registry:hook",
+      "title": "usePrevious",
+      "description": "The value a prop or state had before its last change.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-previous.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-print",
+      "type": "registry:hook",
+      "title": "usePrint",
+      "description": "Prints one part of the page as it looks, without the rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-print.ts",
           "type": "registry:hook"
         }
       ]
@@ -1326,6 +4077,18 @@
       ]
     },
     {
+      "name": "use-step-up",
+      "type": "registry:hook",
+      "title": "useStepUp",
+      "description": "Runs a sensitive action, asks who you are if the server wants it, then runs it again.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-step-up.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-target-rect",
       "type": "registry:hook",
       "title": "useTargetRect",
@@ -1338,6 +4101,42 @@
       ]
     },
     {
+      "name": "use-throttled-callback",
+      "type": "registry:hook",
+      "title": "useThrottledCallback",
+      "description": "Calls your function at most once in a while, or once a frame, however often it fires.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-throttled-callback.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-timeout",
+      "type": "registry:hook",
+      "title": "useTimeout",
+      "description": "Runs something once after a while, unless the component goes away first.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-timeout.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-toggle",
+      "type": "registry:hook",
+      "title": "useToggle",
+      "description": "On and off, or the next of a few values, with functions safe to hand to onClick.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-toggle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-virtual-rows",
       "type": "registry:hook",
       "title": "useVirtualRows",
@@ -1345,6 +4144,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-virtual-rows.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-window-size",
+      "type": "registry:hook",
+      "title": "useWindowSize",
+      "description": "The width and height of the window, at most once a frame.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-window-size.ts",
           "type": "registry:hook"
         }
       ]
@@ -1374,6 +4185,18 @@
       ]
     },
     {
+      "name": "audio-peaks",
+      "type": "registry:lib",
+      "title": "Audio Peaks",
+      "description": "Turns a recording into the few hundred heights a waveform draws.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/audio-peaks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "avatar-initials",
       "type": "registry:lib",
       "title": "Avatar Initials",
@@ -1393,6 +4216,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/background-frame.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "box-geometry",
+      "type": "registry:lib",
+      "title": "Box Geometry",
+      "description": "Moves, resizes and turns rectangles within limits, for cropping and marking.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/box-geometry.ts",
           "type": "registry:lib"
         }
       ]
@@ -1549,6 +4384,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/create-icon.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-math",
+      "type": "registry:lib",
+      "title": "Dashboard Math",
+      "description": "Changes, rates, weighted means and forecasts, worked out so that figures stay honest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dashboard-math.ts",
           "type": "registry:lib"
         }
       ]
@@ -1782,6 +4629,18 @@
       ]
     },
     {
+      "name": "hero-parts",
+      "type": "registry:component",
+      "title": "Hero Parts",
+      "description": "The frame, headline, text and actions every hero and page opening is made of.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/hero-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "highlight-code",
       "type": "registry:lib",
       "title": "Highlight Code",
@@ -1830,6 +4689,18 @@
       ]
     },
     {
+      "name": "image-export",
+      "type": "registry:lib",
+      "title": "Image Export",
+      "description": "Cuts, turns and shrinks a picture in the browser and gives back a file.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/image-export.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "keep-open-on-toast-press",
       "type": "registry:lib",
       "title": "Keep open on toast press",
@@ -1849,6 +4720,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/label-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "language-styles",
+      "type": "registry:lib",
+      "title": "Language Styles",
+      "description": "Line height, breaks, spacing and emphasis that suit each script, set by lang alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/language-styles.ts",
           "type": "registry:lib"
         }
       ]
@@ -1998,6 +4881,18 @@
       ]
     },
     {
+      "name": "panel-sizes",
+      "type": "registry:lib",
+      "title": "Panel Sizes",
+      "description": "The sums behind Resizable Panels: units, limits, and what a moved border does.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/panel-sizes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "path-pulse",
       "type": "registry:lib",
       "title": "Path Pulse",
@@ -2082,6 +4977,18 @@
       ]
     },
     {
+      "name": "retry",
+      "type": "registry:lib",
+      "title": "Retry",
+      "description": "Tries something again after growing pauses, and stops when it is told to.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/retry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "run-status",
       "type": "registry:lib",
       "title": "Run Status",
@@ -2089,6 +4996,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/run-status.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "safe-return-path",
+      "type": "registry:lib",
+      "title": "Safe Return Path",
+      "description": "Reads where to go after signing in, and refuses addresses of other sites.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/safe-return-path.ts",
           "type": "registry:lib"
         }
       ]
@@ -2118,6 +5037,18 @@
       ]
     },
     {
+      "name": "sample-pictures",
+      "type": "registry:component",
+      "title": "Sample Pictures",
+      "description": "Original drawn scenes that stand in for photographs in templates, in the theme's colours.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-pictures.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sample-scenes",
       "type": "registry:component",
       "title": "Sample Scenes",
@@ -2126,6 +5057,18 @@
         {
           "path": "packages/ui/src/components/ui/sample-scenes.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sample-series",
+      "type": "registry:lib",
+      "title": "Sample Series",
+      "description": "Believable invented figures that are the same on every machine and every day.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sample-series.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -2442,6 +5385,18 @@
       ]
     },
     {
+      "name": "use-rate-limited",
+      "type": "registry:hook",
+      "title": "useRateLimited",
+      "description": "What useDebouncedCallback and useThrottledCallback share.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-rate-limited.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-reveal",
       "type": "registry:hook",
       "title": "useReveal",
@@ -2497,6 +5452,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/variant-options.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "webvtt",
+      "type": "registry:lib",
+      "title": "WebVTT",
+      "description": "Reads a WebVTT file into cues: captions, chapters or preview pictures.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/webvtt.ts",
           "type": "registry:lib"
         }
       ]
