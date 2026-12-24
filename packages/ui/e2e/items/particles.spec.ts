@@ -97,6 +97,28 @@ test("shows light and dust without script", async ({ page }) => {
   }
 });
 
+test("the light is as large as its own section asks for, not the window", async ({ page }) => {
+  const root = await open(page, "Hero", { hydrate: "never" });
+  // 65% of the longer side, from 300 to 850 px. 65% of the window's would be 832.
+  expect(page.viewportSize()?.width).toBe(1280);
+  for (const [width, height, size] of [
+    [700, 480, 455],
+    [200, 600, 390],
+    [280, 180, 300],
+    [1400, 480, 850],
+  ] as const) {
+    await page.locator("section").evaluate(
+      (el, [width, height]) => {
+        Object.assign(el.style, { width: `${width}px`, height: `${height}px` });
+      },
+      [width, height] as const,
+    );
+    const box = await root.locator("[data-particles-light]").boundingBox();
+    expect(Math.abs((box?.width ?? 0) - size)).toBeLessThan(1);
+    expect(Math.abs((box?.height ?? 0) - size)).toBeLessThan(1);
+  }
+});
+
 test("the canvas takes over with the same specks in the same places", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const root = await open(page, "Hero", { hydrate: "never" });
