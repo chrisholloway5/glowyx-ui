@@ -11,7 +11,7 @@ const markup: PropDocs<ImageMarkupOwnProps> = {
   src: {
     type: "string | Blob",
     description:
-      "The picture: a file that somebody chose, or an address. While it is empty, the picture is on its way.",
+      "The picture: a file that somebody chose, or an address. While it is empty, the picture is on its way. Another one keeps the marks, so give the markup a key of its own for each picture.",
   },
   label: {
     type: "string",

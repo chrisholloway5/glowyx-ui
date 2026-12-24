@@ -200,6 +200,8 @@ import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
+import documentViewerItem from "../content/items/document-viewer.ts";
+import documentViewerLayoutItem from "../content/items/document-viewer-layout.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
@@ -436,6 +438,8 @@ import imageColorsItem from "../content/items/image-colors.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imageMarksItem from "../content/items/image-marks.ts";
+import imageMarkupItem from "../content/items/image-markup.ts";
+import imageMarkupEditItem from "../content/items/image-markup-edit.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import imageTrailItem from "../content/items/image-trail.ts";
 import indicatorItem from "../content/items/indicator.ts";
@@ -1055,9 +1059,11 @@ export const items: readonly Item[] = [
   callGridItem,
   cameraCaptureItem,
   deviceFrameItem,
+  documentViewerItem,
   figureItem,
   imageItem,
   imageCropperItem,
+  imageMarkupItem,
   imagePlaceholderItem,
   lightboxItem,
   mediaPlayerItem,
@@ -1655,6 +1661,7 @@ export const items: readonly Item[] = [
   diffLinesItem,
   directionProviderItem,
   dockLensItem,
+  documentViewerLayoutItem,
   downloadFileItem,
   durationFormatItem,
   edgeInsetItem,
@@ -1695,6 +1702,7 @@ export const items: readonly Item[] = [
   imageColorsItem,
   imageExportItem,
   imageMarksItem,
+  imageMarkupEditItem,
   inputGroupContextItem,
   journeyMapMoodItem,
   keepOpenOnToastPressItem,

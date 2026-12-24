@@ -78,6 +78,13 @@ function Held({ told }: { told: (readonly ImageMark[])[] }) {
     </>
   );
 }
+/** Holds them as text, so that each answer is a copy. */
+function Stored() {
+  const [marks, setMarks] = useState(() => JSON.stringify(boxes));
+  return (
+    <Markup marks={JSON.parse(marks)} onMarksChange={(next) => setMarks(JSON.stringify(next))} />
+  );
+}
 const canvas = () => screen.getByRole("group", { name: "Screenshot of the checkout" });
 const layer = () => document.querySelector("[data-slot=image-markup-layer]") as HTMLElement;
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
@@ -287,4 +294,45 @@ it("has its marks on the server when it knows the picture's size", () => {
   );
   expect(html).toContain('data-mark="a"');
   expect(html).toContain("aspect-ratio:2");
+});
+
+it("shows the colour of the chosen mark, and gives it the one for new marks", () => {
+  render(<Markup defaultTool="select" defaultMarks={[mark("a", "box", { color: "chart-1" })]} />);
+  expect(button("Orange")).toHaveAttribute("aria-pressed", "true");
+  act(() => button("Box 1").focus());
+  expect(button("Blue")).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(button("Orange"));
+  expect(markup.marks[0]?.color).toBe("chart-2");
+});
+
+it("keeps its steps when its owner answers with a copy of the marks", () => {
+  render(<Stored />);
+  act(() => markup.remove("a"));
+  expect(markup.marks).toHaveLength(3);
+  expect(markup.canUndo).toBe(true);
+  act(markup.undo);
+  expect(markup.marks).toEqual(boxes);
+});
+
+it("writes on in a text that is pressed with the tool for texts", () => {
+  render(
+    <Markup
+      defaultTool="text"
+      defaultMarks={[mark("t", "text", { width: 0, text: "Too small" })]}
+    />,
+  );
+  drag([60, 55]);
+  expect(screen.getByRole("textbox")).toHaveValue("Too small");
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "Too large" } });
+  fireEvent.keyDown(screen.getByRole("textbox"), { key: "Escape" });
+  expect(names()).toEqual(["Text: Too large"]);
+});
+
+it("shows a text that was being written once it is only shown", () => {
+  const marks = [mark("t", "text", { text: "Too small" })];
+  const { container, rerender } = render(<Markup defaultTool="select" defaultMarks={marks} />);
+  fireEvent.click(button("Text: Too small"));
+  rerender(<Markup readOnly defaultMarks={marks} />);
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(container.querySelector("[data-mark=t]")).toHaveTextContent("Too small");
 });

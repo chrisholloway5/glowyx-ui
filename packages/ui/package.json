@@ -589,6 +589,10 @@
       "types": "./dist/components/effects/dock.d.ts",
       "default": "./dist/components/effects/dock.js"
     },
+    "./document-viewer": {
+      "types": "./dist/components/ui/document-viewer.d.ts",
+      "default": "./dist/components/ui/document-viewer.js"
+    },
     "./donut-chart": {
       "types": "./dist/components/charts/donut-chart.d.ts",
       "default": "./dist/components/charts/donut-chart.js"
@@ -852,6 +856,10 @@
     "./image-marks": {
       "types": "./dist/lib/image-marks.d.ts",
       "default": "./dist/lib/image-marks.js"
+    },
+    "./image-markup": {
+      "types": "./dist/components/ui/image-markup.d.ts",
+      "default": "./dist/components/ui/image-markup.js"
     },
     "./image-placeholder": {
       "types": "./dist/components/ui/image-placeholder.d.ts",

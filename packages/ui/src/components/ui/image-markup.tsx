@@ -392,8 +392,9 @@ export const ImageMarkup = forwardRef<HTMLElement, ImageMarkupProps>(function Im
   useIsomorphicLayoutEffect(() => {
     if (marksProp === given.current) return;
     given.current = marksProp;
-    // Not our own answer: other marks begin anew, with no step back to the last ones.
-    if (!marksProp || marksProp === told.current) return;
+    // Our own answer, or a copy of it, as an owner has who stores them as JSON.
+    if (!marksProp || JSON.stringify(marksProp) === JSON.stringify(told.current)) return;
+    // Other marks begin anew, with no step back to the last ones.
     const copy = [...marksProp];
     told.current = copy;
     reset(copy);
@@ -543,7 +544,7 @@ export const ImageMarkup = forwardRef<HTMLElement, ImageMarkupProps>(function Im
     change,
     nameOf,
     announce,
-    editing,
+    editing: readOnly ? null : editing,
     edit,
     finish,
     focus,
@@ -643,6 +644,8 @@ export const ImageMarkupToolbar = forwardRef<HTMLElement, ImageMarkupToolbarProp
     const isOff = readOnly || status !== "loaded";
     const chosen = markup.marks.find(({ id }) => id === markup.selected);
     const isBlack = chosen ? chosen.type === "redact" : tool === "redact";
+    // That of the chosen mark, or a press on the one for new marks would change nothing.
+    const shownColor = chosen && !isBlack ? chosen.color : color;
     return usePart(
       "div",
       "image-markup-toolbar",
@@ -676,7 +679,7 @@ export const ImageMarkupToolbar = forwardRef<HTMLElement, ImageMarkupToolbarProp
                   size="icon-sm"
                   // A black bar is black in every colour.
                   disabled={isOff || isBlack}
-                  value={[color]}
+                  value={[shownColor]}
                   onValueChange={([next]) => {
                     if (next) markup.setColor(next);
                   }}
@@ -871,7 +874,11 @@ export const ImageMarkupCanvas = forwardRef<HTMLElement, ImageMarkupCanvasProps>
       if (handle && chosen) {
         return { ...base, kind: "resize", id: chosen.id, mark: chosen, box: boxOf(chosen), handle };
       }
-      if (tool === "text") return { ...base, kind: "text", id: newId() };
+      if (tool === "text") {
+        // On a text one writes on in it, and lays no second one over it.
+        const texts = marks.filter(({ type }) => type === "text");
+        return { ...base, kind: "text", id: newId(), mark: markAt(texts, boxOf, from, 0) };
+      }
       if (tool !== "select") return { ...base, kind: "draw", id: newId() };
       const mark = markAt(marks, boxOf, from, REACH * scale);
       return mark ? { ...base, kind: "move", id: mark.id, mark, box: boxOf(mark) } : null;
@@ -914,7 +921,7 @@ export const ImageMarkupCanvas = forwardRef<HTMLElement, ImageMarkupCanvasProps>
         if (!from || canceled || !size) return;
         const { result } = from;
         if (from.kind === "text") {
-          startText(drawMark("text", from.id, color, [from.from], size));
+          startText(from.mark ?? drawMark("text", from.id, color, [from.from], size));
         } else if (!result) return;
         else if (from.mark) change(marks.map((mark) => (mark.id === result.id ? result : mark)));
         else {

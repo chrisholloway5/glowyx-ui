@@ -1481,6 +1481,18 @@
       ]
     },
     {
+      "name": "document-viewer",
+      "type": "registry:ui",
+      "title": "Document Viewer",
+      "description": "Pages of a document to read, enlarge, turn and leaf through.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/document-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "figure",
       "type": "registry:ui",
       "title": "Figure",
@@ -1512,6 +1524,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-markup",
+      "type": "registry:ui",
+      "title": "Image Markup",
+      "description": "Draws arrows, boxes, text and black bars on a screenshot before it is sent.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-markup.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9296,6 +9320,18 @@
       ]
     },
     {
+      "name": "document-viewer-layout",
+      "type": "registry:lib",
+      "title": "Document Viewer Layout",
+      "description": "Where the pages of a document stand at each zoom, and which of them show.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/document-viewer-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "download-file",
       "type": "registry:lib",
       "title": "Download File",
@@ -9771,6 +9807,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/image-marks.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "image-markup-edit",
+      "type": "registry:lib",
+      "title": "Image Markup Edit",
+      "description": "The sums behind Image Markup: drawing, moving, resizing and finding marks.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/image-markup-edit.ts",
           "type": "registry:lib"
         }
       ]

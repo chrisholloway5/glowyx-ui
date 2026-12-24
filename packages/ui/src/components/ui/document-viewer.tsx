@@ -253,12 +253,12 @@ export type DocumentViewerOwnProps = DocumentViewerBaseProps &
          * outside of the component or in `useMemo`: another source is another document.
          */
         source: DocumentSource;
-        pages?: undefined;
+        pages?: undefined | undefined;
       }
     | {
         /** Pictures of the pages, in place of a `source`. */
         pages: readonly DocumentPicture[];
-        source?: undefined;
+        source?: undefined | undefined;
       }
   );
 

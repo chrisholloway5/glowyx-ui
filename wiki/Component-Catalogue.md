@@ -148,9 +148,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Call Grid](https://chrisholloway5.github.io/glowyx-ui/docs/components/call-grid/) | Tiles for the people in a video call: who speaks, who is muted, whose camera is off. |
 | [Camera Capture](https://chrisholloway5.github.io/glowyx-ui/docs/components/camera-capture/) | Takes a photo with the device's camera, with a guide and a second try. |
 | [Device Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
+| [Document Viewer](https://chrisholloway5.github.io/glowyx-ui/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
 | [Figure](https://chrisholloway5.github.io/glowyx-ui/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
 | [Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
 | [Image Cropper](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
+| [Image Markup](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |
 | [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Lightbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/lightbox/) | Shows a page's pictures and videos large, one after the other. |
 | [Media Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |

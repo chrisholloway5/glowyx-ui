@@ -1659,6 +1659,23 @@ export {
 } from "./components/ui/dialog-host.js";
 export { DialogBody, type DialogBodyProps } from "./components/ui/dialog-layout.js";
 export {
+  type DocumentHighlight,
+  type DocumentPicture,
+  type DocumentRotation,
+  DocumentViewer,
+  type DocumentViewerLabels,
+  type DocumentViewerOwnProps,
+  DocumentViewerPages,
+  type DocumentViewerPagesProps,
+  type DocumentViewerProps,
+  type DocumentViewerTool,
+  DocumentViewerToolbar,
+  type DocumentViewerToolbarOwnProps,
+  type DocumentViewerToolbarProps,
+  type UseDocumentViewerReturn,
+  useDocumentViewer,
+} from "./components/ui/document-viewer.js";
+export {
   Drawer,
   DrawerClose,
   type DrawerCloseProps,
@@ -1962,6 +1979,25 @@ export {
   type UseImageCropperReturn,
   useImageCropper,
 } from "./components/ui/image-cropper.js";
+export {
+  ImageMarkup,
+  type ImageMarkupActions,
+  ImageMarkupCanvas,
+  type ImageMarkupCanvasOwnProps,
+  type ImageMarkupCanvasProps,
+  type ImageMarkupColor,
+  type ImageMarkupFileOptions,
+  type ImageMarkupLabels,
+  type ImageMarkupMark,
+  type ImageMarkupOwnProps,
+  type ImageMarkupProps,
+  type ImageMarkupTool,
+  ImageMarkupToolbar,
+  type ImageMarkupToolbarOwnProps,
+  type ImageMarkupToolbarProps,
+  type UseImageMarkupReturn,
+  useImageMarkup,
+} from "./components/ui/image-markup.js";
 export {
   ImagePlaceholder,
   type ImagePlaceholderOwnProps,
