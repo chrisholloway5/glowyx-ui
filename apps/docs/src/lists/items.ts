@@ -8,6 +8,7 @@ import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
+import animatedListItem from "../content/items/animated-list.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
@@ -598,6 +599,7 @@ export const items: readonly Item[] = [
   gridPatternItem,
   particlesItem,
   wavesItem,
+  animatedListItem,
   borderBeamItem,
   clickBurstItem,
   dockItem,

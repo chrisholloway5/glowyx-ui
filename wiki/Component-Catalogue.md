@@ -176,6 +176,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Animated List](https://chrisholloway5.github.io/glowyx-ui/docs/components/animated-list/) | A list whose items arrive one by one, each lit from behind. |
 | [Border Beam](https://chrisholloway5.github.io/glowyx-ui/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://chrisholloway5.github.io/glowyx-ui/docs/components/click-burst/) | A small burst of light from the point you click. |
 | [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |

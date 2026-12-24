@@ -79,6 +79,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/icon-parts",
     "lib/state-icon",
   ],
+  "animated-list": [
+    "components/effects/animated-list",
+    "hooks/use-attach",
+    "hooks/use-reduced-motion",
+    "hooks/use-reveal",
+    "lib/effect-numbers",
+    "lib/glow",
+  ],
   aurora: ["components/effects/aurora", "hooks/use-in-view", "hooks/use-page-visible"],
   autocomplete: [
     "components/ui/autocomplete",

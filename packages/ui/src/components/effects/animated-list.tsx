@@ -125,6 +125,8 @@ function placesOf(list: HTMLElement): Map<HTMLElement, Place> {
 interface BeforeProps {
   list: { readonly current: HTMLElement | null };
   places: { current: Map<HTMLElement, Place> | null };
+  /** Never drawn. They are new whenever the items are, so React Compiler can't keep an old element. */
+  children: ReactNode;
 }
 
 /**
@@ -307,7 +309,9 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
         {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
         <style {...{ href: "glowyx-animated-list", precedence: "default" }}>{styles}</style>
         {markItems(children, { index: 0 })}
-        <Before list={ref} places={places} />
+        <Before list={ref} places={places}>
+          {children}
+        </Before>
       </>
     ),
     onAnimationEnd: (event: AnimationEvent<HTMLElement>) => {

@@ -21,6 +21,11 @@ export {
   type SparklineOwnProps,
   type SparklineProps,
 } from "./components/charts/sparkline.js";
+export {
+  AnimatedList,
+  type AnimatedListOwnProps,
+  type AnimatedListProps,
+} from "./components/effects/animated-list.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
 export { Beams, type BeamsOwnProps, type BeamsProps } from "./components/effects/beams.js";
 export {

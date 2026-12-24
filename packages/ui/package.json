@@ -45,6 +45,10 @@
       "types": "./dist/components/icons/animated-icon.d.ts",
       "default": "./dist/components/icons/animated-icon.js"
     },
+    "./animated-list": {
+      "types": "./dist/components/effects/animated-list.d.ts",
+      "default": "./dist/components/effects/animated-list.js"
+    },
     "./audio-peaks": {
       "types": "./dist/lib/audio-peaks.d.ts",
       "default": "./dist/lib/audio-peaks.js"

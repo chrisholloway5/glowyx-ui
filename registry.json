@@ -1340,6 +1340,18 @@
       ]
     },
     {
+      "name": "animated-list",
+      "type": "registry:ui",
+      "title": "Animated List",
+      "description": "A list whose items arrive one by one, each lit from behind.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/animated-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "border-beam",
       "type": "registry:ui",
       "title": "Border Beam",
