@@ -2,7 +2,7 @@
  * What holds for every piece, checked on every example, every block and every table of variants. A new
  * piece needs no line here. An entry's `exceptions` are the only way out of a check.
  */
-import { expect, test } from "@playwright/test";
+import { test } from "@playwright/test";
 import type { CheckName } from "../../../../apps/docs/src/content/item.ts";
 import { hasWireframe } from "./build.ts";
 import { checks } from "./checks.ts";
@@ -17,7 +17,8 @@ for (const { item, pages } of await loadPieces()) {
       test(`${shown.id} ${shown.show}: ${name}`, async ({ page }) => {
         test.skip(why !== undefined, why);
         test.skip(name === "wireframe" && !wireframe, "tokens.css has no .wireframe yet");
-        expect(await check(page, shown)).toEqual([]);
+        const problems = await check(page, shown);
+        if (problems.length > 0) throw new Error(problems.join("\n"));
       });
     }
   }

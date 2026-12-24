@@ -30,11 +30,13 @@ export interface CommandOptions {
 
 function run(command: string, args: readonly string[], shell: boolean, options: CommandOptions) {
   const { cwd = ".", env = {}, log } = options;
+  // Plain text, whatever the terminal can do. With both set, Node warns about it.
+  const { FORCE_COLOR: _, ...surroundings } = process.env;
   appendFileSync(log, `$ ${command} ${args.join(" ")}\n`);
   return new Promise<Said>((done, fail) => {
     const child = spawn(command, args, {
       cwd: join(repo, cwd),
-      env: { ...process.env, NO_COLOR: "1", FORCE_COLOR: "0", ...env },
+      env: { ...surroundings, NO_COLOR: "1", ...env },
       stdio: ["ignore", "pipe", "pipe"],
       shell,
     });

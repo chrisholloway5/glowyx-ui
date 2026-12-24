@@ -1,5 +1,8 @@
 name: CI
 
+# A pull request may bring a piece's own files and nothing else: each job writes the lists for itself
+# first (npm run sync). docs/adding-a-piece.md tells the rest.
+
 on:
   push:
     branches: [main]
@@ -20,21 +23,50 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       has_code: ${{ steps.check.outputs.has_code }}
+      shards: ${{ steps.check.outputs.shards }}
+      parts: ${{ steps.check.outputs.parts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - id: check
         run: |
           if [ -f package.json ]; then
             echo "has_code=true" >> "$GITHUB_OUTPUT"
+            # As many jobs for the shared checks as the pieces need: "parts" is [1,2,…], "shards" how many.
+            node packages/ui/e2e/pieces/shards.ts >> "$GITHUB_OUTPUT"
           else
             echo "has_code=false" >> "$GITHUB_OUTPUT"
             echo "::notice::No package.json yet, so build and test are skipped."
           fi
 
-  build:
-    name: Lint, test and build (Node ${{ matrix.node }})
+  lint:
+    name: Lint and types
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # On main the lists are written: whoever lands pieces commits them.
+      - if: github.event_name == 'push'
+        run: npm run sync -- --check
+      - run: npm run sync
+      - run: npm run lint
+      - run: npm run typecheck
+
+  test:
+    name: Tests (Node ${{ matrix.node }})
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
@@ -51,20 +83,8 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
+      - run: npm run sync
       - run: npm test
-      - run: npm run build
-      - run: npm run package:check
-      - run: npm run registry:check
-      - run: npm run docs:build
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run test:e2e
-      # As docs.yml builds it for GitHub Pages. Last, because it replaces the site that the tests open.
-      - run: npm run docs:build
-        env:
-          DOCS_BASE_PATH: /glowyx-ui
-          REGISTRY_BASE_URL: https://chrisholloway5.github.io/glowyx-ui
 
   react18:
     name: Component tests (React 18)
@@ -80,6 +100,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run sync
       # The peer range promises React 18.2, so run the ui tests on 18.3 too, with its types.
       - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1 @types/react@18.3 @types/react-dom@18.3
       # That install can quietly keep React 19, so stop unless all four packages are on React 18.
@@ -99,3 +120,195 @@ jobs:
       - name: Type-check the copied sources against React 18's types
         run: npx tsc -p packages/ui/tsconfig.build.json --noEmit
       - run: npx vitest run --project ui
+
+  package:
+    name: Package (Node ${{ matrix.node }})
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: npm run package:check
+
+  registry:
+    name: Copy registry
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run registry:check
+
+  server:
+    name: Pieces on a server
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: node packages/ui/e2e/pieces/server.ts
+
+  pieces:
+    name: Pieces (${{ matrix.part }} of ${{ needs.detect.outputs.shards }})
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.detect.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=pieces --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
+
+  browser:
+    name: Browser tests (${{ matrix.part }} of 3)
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --project=package --project=items --project=items-firefox --project=items-webkit --shard=${{ matrix.part }}/3
+
+  docs:
+    name: Docs site
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run docs:build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site
+          path: apps/docs/out
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  docs-browser:
+    name: Docs site in a browser (${{ matrix.part }} of 2)
+    needs: docs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      # The site that the job before built.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site
+          path: apps/docs/out
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=docs --shard=${{ matrix.part }}/2
+
+  pages:
+    name: Docs site for GitHub Pages
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      # As docs.yml builds it, which looks for links that would leave the site.
+      - run: npm run docs:build
+        env:
+          DOCS_BASE_PATH: /glowyx-ui
+          REGISTRY_BASE_URL: https://chrisholloway5.github.io/glowyx-ui
+
+  # The one check to ask for in the rules of a branch: its name stays, whatever the jobs above become.
+  passed:
+    name: CI passed
+    needs: [detect, lint, test, react18, package, registry, server, pieces, browser, docs, docs-browser, pages]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          HAS_CODE: ${{ needs.detect.outputs.has_code }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in
+            *" failure "* | *" cancelled "*) exit 1 ;;
+            # Without code there is nothing to run. With code, a job that was left out is a mistake.
+            *" skipped "*) [ "$HAS_CODE" = "false" ] ;;
+          esac

@@ -66,7 +66,7 @@ describe("what the tools say", () => {
       file: "x",
       tests: [{ projectName, status, results: [{ errors: [{ message }] }] }],
     });
-    const list = 'Error: x\n\n- Array []\n+ Array [\n+   "one \\"a\\"",\n+   "two",\n+ ]\n';
+    const list = 'Error: one "a"\ntwo\n    at pieces.spec.ts:21\n\n  19 | const';
     const report = {
       errors: [],
       suites: [

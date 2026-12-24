@@ -132,5 +132,11 @@ for (page of job.pages) {
     say(String(error));
   }
 }
+// React says once more that something went wrong, without saying what.
+const echo = /An error occurred during hydration|There was an error while hydrating/;
+for (const each of job.pages) {
+  const causes = each.problems.filter((problem) => !echo.test(problem));
+  if (causes.length > 0) each.problems = causes;
+}
 writeFileSync(file, JSON.stringify(job));
 process.exit(0);

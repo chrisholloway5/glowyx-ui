@@ -38,19 +38,19 @@ export function tscProblems(folder: string, output: string): string[] {
   );
 }
 
+/** Without the colours that tools print. */
+// biome-ignore lint/suspicious/noControlCharactersInRegex: they are such characters.
+const plain = (text: string) => text.replace(/\u001b\[[0-9;]*m/g, "");
+
 /** The first lines of an error that say something, in one. */
 export function gist(message: string, lines = 6): string {
-  return (
-    message
-      // biome-ignore lint/suspicious/noControlCharactersInRegex: the colours that tools print are such.
-      .replace(/\u001b\[[0-9;]*m/g, "")
-      .split("\n")
-      .map((line) => line.trim())
-      .filter((line) => line !== "" && !/^at |^(- Expected|\+ Received)\b/.test(line))
-      .slice(0, lines)
-      .join(" ")
-      .slice(0, 500)
-  );
+  return plain(message)
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line !== "" && !/^at |^(- Expected|\+ Received)\b/.test(line))
+    .slice(0, lines)
+    .join(" ")
+    .slice(0, 500);
 }
 
 export interface VitestReport {
@@ -95,12 +95,14 @@ export interface PlaywrightReport {
   errors: { message?: string }[];
 }
 
-/** The lines that a check of pieces.spec.ts gave: they stand in the difference to an empty list. */
-function listed(message: string): string[] {
-  return Array.from(message.matchAll(/^.*?\+ {3}"(.*)",$/gm), ([, line = ""]) =>
-    line.replaceAll('\\"', '"').replaceAll("\\\\", "\\"),
-  );
-}
+/** pieces.spec.ts throws an error with a line for each thing that is wrong. */
+const listed = (message: string) => {
+  const [text = ""] = plain(message).split(/\n+(?=\s+at |\s*\d+ \|)/);
+  return text
+    .replace(/^Error: /, "")
+    .split("\n")
+    .filter(Boolean);
+};
 
 /** Playwright's JSON report. */
 export function playwrightProblems(report: PlaywrightReport): { problems: string[]; ran: number } {
@@ -112,8 +114,8 @@ export function playwrightProblems(report: PlaywrightReport): { problems: string
         if (status !== "unexpected") return [];
         const place = `${[...titles, title].join(" ")}${/-/.test(projectName) ? ` (${projectName})` : ""}`;
         const message = results.at(-1)?.errors?.[0]?.message ?? "failed";
-        const lines = listed(message);
-        return (lines.length > 0 ? lines : [gist(message)]).map((line) => `${place}: ${line}`);
+        const lines = projectName === "pieces" ? listed(message) : [gist(message)];
+        return lines.map((line) => `${place}: ${line}`);
       }),
     ),
     // The outermost suites are the files.

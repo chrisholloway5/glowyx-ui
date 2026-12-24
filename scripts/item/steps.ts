@@ -260,7 +260,13 @@ export const steps: readonly Step[] = [
       );
       return {
         problems,
-        notes: [`${ran} checks of ${drawn.flatMap(pagesOf).length} pages`, ...letOff],
+        notes: [
+          `${ran} checks, over ${drawn
+            .flatMap(pagesOf)
+            .map(({ show }) => show)
+            .join(", ")}`,
+          ...letOff,
+        ],
       };
     },
   },
