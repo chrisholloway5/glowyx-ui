@@ -758,6 +758,15 @@ describe("Toaster", () => {
     expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
   });
 
+  it("lets a caller's max-w- keep the toasts narrow at every width of the screen", () => {
+    render(<Toaster className="max-w-xs" />);
+    const viewport = screen.getByRole("region", { name: "Notifications" });
+    // One of ours behind a breakpoint would stay beside it, and win.
+    expect(viewport.className.split(" ").filter((name) => /(^|:)max-w-/.test(name))).toEqual([
+      "max-w-xs",
+    ]);
+  });
+
   it("passes its ref, attributes and handlers to the viewport", async () => {
     const ref = createRef<HTMLDivElement>();
     const onKeyDown = vi.fn();
