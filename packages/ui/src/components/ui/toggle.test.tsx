@@ -141,22 +141,8 @@ describe("Toggle", () => {
     );
     const { className } = screen.getByRole("button", { name: "Bold" });
     expect(className).toContain(own);
-    expect(className).not.toMatch(/-primary/);
-  });
-
-  it("keeps its fills for the pointer and the press while it can be used", () => {
-    render(
-      <>
-        <Toggle>On</Toggle>
-        <Toggle disabled className="hover:underline">
-          Off
-        </Toggle>
-      </>,
-    );
-    const fills = (name: string) =>
-      screen.getByRole("button", { name }).className.match(/(?:hover|active):\S+/g);
-    expect(fills("On")).toHaveLength(4);
-    expect(fills("Off")).toEqual(["hover:underline"]);
+    // Ours for the pointer and the press are still there, and lose to these: toggles.spec.ts.
+    expect(className).not.toMatch(/(^|\s)data-pressed:\S*-primary/);
   });
 
   it("merges a className function with the state", () => {

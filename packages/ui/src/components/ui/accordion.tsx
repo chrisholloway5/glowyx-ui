@@ -98,7 +98,9 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
               "focus-visible:before:rounded-[calc(var(--radius)-10px)] focus-visible:before:outline-[3px] focus-visible:before:outline-ring focus-visible:before:outline-offset-[5px]",
               // While the caller sets no `px-*`, which takes the place of our `px-0`.
               "focus-visible:[&[class~='px-0']]:before:inset-x-0",
-              "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+              // disabled: is for a disabled fieldset, which sets no data-disabled on the buttons in it.
+              "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+              "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
               "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
               "[&>svg]:text-muted-foreground hover:[&>svg]:text-foreground data-panel-open:[&>svg]:rotate-180",
               // The browser doesn't replace the colour of an svg.

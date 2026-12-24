@@ -25,16 +25,22 @@ export const toggleVariants = cva(
     "[:where(&:has(.sr-only))]:relative",
     "rounded-[calc(var(--radius)*4)] border font-medium text-foreground",
     "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-    "hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
+    // Still while it is out of use, in a disabled fieldset too, as in Button. No specificity of its
+    // own, so that the caller's hover: and active: win.
+    "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted [:where(&:not(:disabled,[data-disabled]))]:active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground data-pressed:hover:bg-primary/15 data-pressed:active:bg-primary/20",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground",
+    "[:where(&:not(:disabled,[data-disabled]))]:data-pressed:hover:bg-primary/15 [:where(&:not(:disabled,[data-disabled]))]:data-pressed:active:bg-primary/20",
+    // disabled: is for a disabled fieldset, which sets no data-disabled on the toggles in it.
+    "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
     // Forced colours take a fill away, so a pressed toggle keeps its own, in system colours. The
-    // fills are important because the hover and active ones above are more specific.
+    // fills are important because the hover and active ones above come after them in the CSS.
     "forced-colors:data-pressed:border-[Highlight] forced-colors:data-pressed:bg-[Highlight]! forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
     "forced-colors:data-pressed:outline-[CanvasText] forced-colors:data-pressed:[box-shadow:none]",
     // What is inside takes the toggle's colours: a count or a Badge would keep its own on the Highlight.
     "forced-colors:data-pressed:**:border-current! forced-colors:data-pressed:**:bg-transparent! forced-colors:data-pressed:**:text-inherit!",
+    "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+    "forced-colors:disabled:data-pressed:border-[GrayText] forced-colors:disabled:data-pressed:bg-[GrayText]! forced-colors:disabled:data-pressed:text-[Canvas]",
     "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     "forced-colors:data-disabled:data-pressed:border-[GrayText] forced-colors:data-disabled:data-pressed:bg-[GrayText]! forced-colors:data-disabled:data-pressed:text-[Canvas]",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -74,16 +80,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
       data-slot="toggle"
       data-variant={resolvedVariant}
       data-size={resolvedSize}
-      // A disabled one answers neither pointer nor press. Taken out rather than overridden, so that
-      // the caller's own colours still win.
-      className={(state) =>
-        mergeClassName(
-          state.disabled
-            ? classes.replace(/ (?:data-pressed:)?(?:hover|active):\S+/g, "")
-            : classes,
-          className,
-        )(state)
-      }
+      className={mergeClassName(classes, className)}
       {...props}
     />
   );

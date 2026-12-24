@@ -59,6 +59,8 @@ test("what is out of use doesn't light up under the mouse or a press", async ({ 
     buttons.getByRole("link", { name: "3" }),
     tabs.getByRole("tab", { name: "Billing" }),
     page.getByRole("tab", { name: "Closed" }),
+    page.getByRole("tab", { name: "Chosen" }),
+    page.getByRole("tab", { name: "Other" }),
   ]) {
     const rest = await look(part);
     expect(await underMouse(part), String(part)).toBe(rest);
@@ -74,6 +76,14 @@ test("what is out of use doesn't light up under the mouse or a press", async ({ 
   ]) {
     const rest = await look(part);
     expect(await underMouse(part), String(part)).not.toBe(rest);
+  }
+});
+
+test("a disabled fieldset dims the tabs in it", async ({ page }) => {
+  await open(page);
+  for (const name of ["Billing", "Chosen", "Other"]) {
+    await expect(page.getByRole("tab", { name }), name).toHaveCSS("opacity", "0.5");
+    await expect(page.getByRole("tab", { name }), name).toHaveCSS("cursor", "not-allowed");
   }
 });
 
@@ -183,6 +193,9 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(await drawn(tabs.getByRole("tab", { name: "Billing" }))).toMatchObject(outOfUse);
       const closed = page.getByRole("tab", { name: "Closed" });
       expect(await drawn(closed)).toMatchObject({ ...chosenOutOfUse, bar: chosenOutOfUse.text });
+      // The same, in a disabled fieldset.
+      expect(await drawn(page.getByRole("tab", { name: "Other" }))).toMatchObject(outOfUse);
+      expect(await drawn(page.getByRole("tab", { name: "Chosen" }))).toMatchObject(chosenOutOfUse);
       await account.hover();
       await page.waitForTimeout(200);
       expect(await drawn(account)).toMatchObject(chosen);

@@ -518,6 +518,16 @@ test.describe("the edges of a section", () => {
   });
 });
 
+test("a disabled fieldset dims the triggers in it", async ({ page }) => {
+  await open(page);
+  const states = page.getByTestId("states");
+  for (const name of ["Off", "Off too", "Off by fieldset", "Off by fieldset too"]) {
+    const trigger = states.getByRole("button", { name, exact: true });
+    await expect(trigger, name).toHaveCSS("opacity", "0.5");
+    await expect(trigger, name).toHaveCSS("cursor", "not-allowed");
+  }
+});
+
 for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`in forced colours, ${colorScheme}`, () => {
     test.use({ forcedColors: "active", colorScheme, viewport: { width: 800, height: 600 } });
@@ -556,7 +566,9 @@ for (const colorScheme of ["light", "dark"] as const) {
         icon: colours.gray,
         turn: "none",
       });
-      expect(await looks("Off too")).toMatchObject({ color: colours.gray, opacity: "1" });
+      for (const name of ["Off too", "Off by fieldset", "Off by fieldset too"]) {
+        expect(await looks(name), name).toMatchObject({ color: colours.gray, opacity: "1" });
+      }
 
       const divider = await states
         .locator("[data-slot=accordion-item]")

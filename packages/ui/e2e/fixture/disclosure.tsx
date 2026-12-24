@@ -438,6 +438,17 @@ function States() {
       <Collapsible disabled>
         <CollapsibleTrigger>Off too</CollapsibleTrigger>
       </Collapsible>
+      <fieldset disabled style={{ border: 0, margin: 0, padding: 0 }}>
+        <Accordion>
+          <AccordionItem value="fieldset">
+            <AccordionTrigger>Off by fieldset</AccordionTrigger>
+            <AccordionContent>Text</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <Collapsible>
+          <CollapsibleTrigger>Off by fieldset too</CollapsibleTrigger>
+        </Collapsible>
+      </fieldset>
     </div>
   );
 }

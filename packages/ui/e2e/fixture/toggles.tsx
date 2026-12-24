@@ -19,8 +19,18 @@ function App() {
       <Toggle disabled defaultPressed>
         On, disabled
       </Toggle>
+      <fieldset disabled style={{ border: 0, margin: 0, padding: 0 }}>
+        <Toggle>Off, in a fieldset</Toggle>
+        <Toggle defaultPressed>On, in a fieldset</Toggle>
+      </fieldset>
       <Toggle variant="outline">Outline</Toggle>
       <Toggle className="active:bg-muted">Own press</Toggle>
+      <Toggle
+        defaultPressed
+        className="data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700"
+      >
+        Own pressed fill
+      </Toggle>
       <Toggle defaultPressed data-testid="extras">
         <span>plain</span>
         <span style={{ color: "gray", border: "1px solid gray" }}>12</span>

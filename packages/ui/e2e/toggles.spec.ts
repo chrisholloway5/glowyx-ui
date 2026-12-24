@@ -4,6 +4,7 @@ import { fixture } from "./support.js";
 const open = fixture("toggles");
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const inFieldset = ["Off, in a fieldset", "On, in a fieldset"];
 const group = (page: Page, name: string) => page.getByRole("group", { name, exact: true });
 
 /** What `css` computes to on the page, so that a colour compares with one the browser wrote. */
@@ -97,9 +98,17 @@ test.describe("in normal colours", () => {
     }
   });
 
+  test("a disabled fieldset dims the toggles in it", async ({ page }) => {
+    await open(page);
+    for (const name of ["Off, disabled", ...inFieldset]) {
+      await expect(button(page, name), name).toHaveCSS("opacity", "0.5");
+      await expect(button(page, name), name).toHaveCSS("cursor", "not-allowed");
+    }
+  });
+
   test("a disabled toggle answers neither pointer nor press", async ({ page }) => {
     await open(page);
-    for (const name of ["Off, disabled", "On, disabled", "Justify"]) {
+    for (const name of ["Off, disabled", "On, disabled", "Justify", ...inFieldset]) {
       const toggle = button(page, name);
       const { fill } = await look(toggle);
       await toggle.hover({ force: true });
@@ -108,8 +117,25 @@ test.describe("in normal colours", () => {
   });
 
   test("a disabled toggle shows no press, and a className sets another", async ({ page }) => {
-    await open(page);
-    for (const name of ["Off, disabled", "On, disabled", "Justify", "Own press"]) {
+    // What the app's own Tailwind writes for the classes on the last two.
+    const green = "background-color: rgb(0, 130, 54)";
+    await open(page, {
+      host: [
+        ".active\\:bg-muted:active { background-color: var(--muted) }",
+        `.data-pressed\\:bg-green-700[data-pressed] { ${green} }`,
+        `.data-pressed\\:hover\\:bg-green-700[data-pressed]:hover { ${green} }`,
+        `.data-pressed\\:active\\:bg-green-700[data-pressed]:active { ${green} }`,
+      ].join("\n"),
+    });
+    await expect(button(page, "Own pressed fill")).toHaveCSS("background-color", "rgb(0, 130, 54)");
+    for (const name of [
+      "Off, disabled",
+      "On, disabled",
+      ...inFieldset,
+      "Justify",
+      "Own press",
+      "Own pressed fill",
+    ]) {
       const toggle = button(page, name);
       await toggle.hover({ force: true });
       const { fill } = await look(toggle);
@@ -331,7 +357,7 @@ test.describe("in forced colours", () => {
   test("a disabled toggle is grey, and still says whether it is pressed", async ({ page }) => {
     await open(page);
     const grey = await colour(page, "GrayText");
-    for (const name of ["Off, disabled", "Justify"]) {
+    for (const name of ["Off, disabled", "Justify", "Off, in a fieldset"]) {
       const off = await look(button(page, name));
       expect(off, name).toMatchObject({
         text: grey,
@@ -340,14 +366,16 @@ test.describe("in forced colours", () => {
       });
       expect(off.fill, name).not.toBe(grey);
     }
-    const toggle = button(page, "On, disabled");
-    await toggle.hover({ force: true });
-    expect(await look(toggle)).toMatchObject({
-      fill: grey,
-      text: await colour(page, "Canvas"),
-      sides: [grey, grey, grey, grey],
-      opacity: "1",
-    });
+    for (const name of ["On, disabled", "On, in a fieldset"]) {
+      const toggle = button(page, name);
+      await toggle.hover({ force: true });
+      expect(await look(toggle), name).toMatchObject({
+        fill: grey,
+        text: await colour(page, "Canvas"),
+        sides: [grey, grey, grey, grey],
+        opacity: "1",
+      });
+    }
   });
 
   test("a group draws one line round each toggle and none of its own", async ({ page }) => {

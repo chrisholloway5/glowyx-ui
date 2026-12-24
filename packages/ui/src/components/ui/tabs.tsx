@@ -75,12 +75,17 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
           "hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring",
           "data-active:bg-background data-active:text-foreground data-active:shadow-foreground/6 data-active:shadow-xs",
           "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:opacity-0 data-active:after:opacity-100",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[orientation=vertical]:justify-start",
+          "data-[orientation=vertical]:justify-start",
+          // disabled: is for a disabled fieldset, which sets no data-disabled on the tabs in it.
+          "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "not-forced-colors:disabled:not-data-active:hover:text-muted-foreground",
           "not-forced-colors:data-disabled:not-data-active:hover:text-muted-foreground",
           // Forced colours drop the fills and the ring, so the selected tab is drawn as a selection.
           "data-active:forced-color-adjust-none forced-colors:data-active:bg-[Highlight] forced-colors:data-active:text-[HighlightText] forced-colors:data-active:[box-shadow:none] forced-colors:data-active:focus-visible:outline-[CanvasText] forced-colors:after:bg-current",
           // What is inside takes the tab's colours: a count or a Badge would keep its own on the Highlight.
           "forced-colors:data-active:**:border-current! forced-colors:data-active:**:bg-transparent! forced-colors:data-active:**:text-inherit!",
+          "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+          "forced-colors:data-active:disabled:bg-[GrayText] forced-colors:data-active:disabled:text-[Canvas]",
           "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
           "forced-colors:data-active:data-disabled:bg-[GrayText] forced-colors:data-active:data-disabled:text-[Canvas]",
           "motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",

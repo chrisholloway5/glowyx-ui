@@ -176,6 +176,14 @@ function App() {
           <TabsTrigger value="open">Open</TabsTrigger>
         </TabsList>
       </Tabs>
+      <fieldset disabled style={{ border: 0, margin: 0, padding: 0 }}>
+        <Tabs defaultValue="chosen">
+          <TabsList aria-label="In a fieldset">
+            <TabsTrigger value="chosen">Chosen</TabsTrigger>
+            <TabsTrigger value="other">Other</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </fieldset>
       <VerticalTabs id="vertical" />
       <VerticalTabs id="stretched" className="self-stretch" />
       <CrowdedTabs id="set height" box={{ height: 150 }} />
