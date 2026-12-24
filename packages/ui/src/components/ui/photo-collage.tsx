@@ -16,7 +16,7 @@ import {
 
 /** One photo or video. The collage draws its `thumbnail`, or `src` without one. */
 export interface PhotoCollageItem extends LightboxItem {
-  /** How much is uploaded, from 0 to 100. `null` when that isn't known. Nothing shows without it, or at 100. */
+  /** How much is uploaded, from 0 to 100. `null` when that isn't known. Nothing shows without it, or from 100 on. */
   progress?: number | null | undefined;
 }
 
@@ -132,7 +132,7 @@ export const PhotoCollage = forwardRef<HTMLDivElement, PhotoCollageProps>(functi
       {shown.map((photo, index) => {
         const { src, alt, thumbnail, poster, type, progress } = photo;
         const isVideo = type === "video";
-        const isUploading = progress !== undefined && progress !== 100;
+        const isUploading = progress === null || (progress !== undefined && progress < 100);
         const more = index === count - 1 ? rest : 0;
         const drawn = (
           <>
@@ -141,6 +141,8 @@ export const PhotoCollage = forwardRef<HTMLDivElement, PhotoCollageProps>(functi
               alt={alt}
               shape="square"
               className="h-full"
+              // The drawing of a missing picture would lie right under what stands in the middle.
+              fallback={isVideo || isUploading || more > 0 ? null : undefined}
             />
             {more > 0 && (
               <>

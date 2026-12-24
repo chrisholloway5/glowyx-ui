@@ -108,8 +108,10 @@ describe("a photo", () => {
     expect(ring).toHaveAttribute("aria-valuenow", "40");
     rerender(<PhotoCollage photos={uploading(null)} />);
     expect(screen.getByRole("progressbar")).not.toHaveAttribute("aria-valuenow");
-    rerender(<PhotoCollage photos={uploading(100)} />);
-    expect(screen.queryByRole("progressbar")).toBeNull();
+    for (const done of [100, 100.4]) {
+      rerender(<PhotoCollage photos={uploading(done)} />);
+      expect(screen.queryByRole("progressbar")).toBeNull();
+    }
   });
 
   it("draws the small version, and the still picture of a video", () => {
@@ -125,6 +127,12 @@ describe("a photo", () => {
     const drawn = screen.getAllByRole("img").map((image) => image.getAttribute("src"));
     expect(drawn).toEqual(["/small.jpg", "/still.jpg"]);
     expect(document.querySelectorAll("[data-slot=photo-collage-video]")).toHaveLength(1);
+  });
+
+  it("draws nothing under the sign of a video that has no still picture", () => {
+    render(<PhotoCollage photos={[{ type: "video", src: "/film.mp4", alt: "Waves" }]} />);
+    expect(screen.getByRole("img", { name: "Waves" })).toBeInTheDocument();
+    expect(document.querySelectorAll("svg")).toHaveLength(1);
   });
 
   it("keeps its place when it is broken", async () => {
