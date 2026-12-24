@@ -99,7 +99,15 @@ afterEach(() => vi.useRealTimers());
 
 describe("ModelSettings", () => {
   it("leaves what nobody has touched out of the value, and shows its default", () => {
-    const { onValueChange } = setup({ settings: [temperature, tokens, search, effort] });
+    const { onValueChange } = setup({
+      settings: [
+        temperature,
+        tokens,
+        search,
+        effort,
+        { id: "style", label: "Style", type: "choice", options: [{ value: "a", label: "Plain" }] },
+      ],
+    });
     expect(onValueChange).not.toHaveBeenCalled();
     expect(row("Temperature")).toHaveAttribute("data-state", "default");
     expect(within(row("Temperature")).getByText("Default")).toBeInTheDocument();
@@ -107,7 +115,11 @@ describe("ModelSettings", () => {
     expect(number("Temperature")).toHaveAttribute("placeholder", "1");
     expect(slider("Temperature")).toHaveAttribute("aria-valuetext", "Default, 1");
     expect(number("Longest answer")).toHaveAttribute("placeholder", "1,024");
-    expect(screen.getByRole("combobox", { name: "Effort" })).toHaveTextContent("Default, High");
+    // The word stands beside it, once, and leaves the room to the choice.
+    expect(screen.getByRole("combobox", { name: "Effort" })).toHaveTextContent(/^High$/);
+    expect(within(row("Effort")).getByText("Default")).toBeInTheDocument();
+    expect(within(row("Style")).getAllByText("Default")).toHaveLength(1);
+    expect(screen.getByRole("combobox", { name: "Style" })).toHaveTextContent("Default");
   });
 
   it("keeps slider and number the same, and has only what was set in the value", () => {
@@ -145,6 +157,22 @@ describe("ModelSettings", () => {
     await userEvent.tab();
     expect(last()).toEqual({ temperature: 2 });
     expect(number("Temperature")).toHaveValue("2");
+  });
+
+  it("takes a plain number as it is typed, but for decimals it can't have", async () => {
+    const { last } = setup({ settings: [{ ...tokens, step: 256 }] });
+    const box = number("Longest answer");
+    await userEvent.type(box, "4096");
+    await userEvent.tab();
+    expect(last()).toEqual({ max_tokens: 4096 });
+    await userEvent.clear(box);
+    await userEvent.type(box, "100.6");
+    await userEvent.tab();
+    expect(last()).toEqual({ max_tokens: 101 });
+    await userEvent.click(button("Set Longest answer back to default"));
+    act(() => box.focus());
+    await userEvent.keyboard("{ArrowUp}");
+    expect(last()).toEqual({ max_tokens: 1280 });
   });
 
   it("goes back to the default when the number is emptied", async () => {
@@ -208,6 +236,34 @@ describe("ModelSettings", () => {
     expect(within(row("Top P")).queryByText(words)).toBeNull();
   });
 
+  it.each([
+    ["on its own", ModelSettings],
+    ["with an owner", Kept],
+  ])("never sends two that exclude each other, also when both come back, %s", (_, Settings) => {
+    const onValueChange = vi.fn();
+    const start = { temperature: 0.5, top_p: 0.3 };
+    const alone = [temperature, topP];
+    const draw = (settings: ModelSettingEntry[]) => (
+      <Settings
+        locale="en-US"
+        {...(Settings === Kept ? { start } : { defaultValue: start })}
+        settings={settings}
+        onValueChange={onValueChange}
+      />
+    );
+    const { rerender } = render(draw(alone));
+    rerender(draw([temperature, { ...topP, excludes: "temperature" }]));
+    expect(onValueChange.mock.calls).toEqual([[{ temperature: 0.5 }, { reason: "settings" }]]);
+    const words = "Top P is back at its default: it can't go together with Temperature";
+    expect(within(row("Top P")).getByText(words)).toBeInTheDocument();
+    // It doesn't come up again behind the back of whoever takes the other one back.
+    fireEvent.click(button("Set Temperature back to default"));
+    expect(onValueChange).toHaveBeenLastCalledWith({}, { reason: "reset" });
+    expect(row("Top P")).toHaveAttribute("data-state", "default");
+    rerender(draw(alone));
+    expect(row("Top P")).toHaveAttribute("data-state", "default");
+  });
+
   describe.each([
     ["on its own", ModelSettings],
     ["with an owner", Kept],
@@ -249,6 +305,19 @@ describe("ModelSettings", () => {
     again({ value: { top_p: 0.4 } });
     expect(row("Temperature")).toHaveAttribute("data-state", "default");
     expect(number("Top P")).toHaveValue("0.4");
+  });
+
+  it("tells an owner whose new value is outside the limits, once", () => {
+    const { again, onValueChange } = setup({ settings: [temperature], value: {} });
+    again({ value: { temperature: 5 } });
+    expect(number("Temperature")).toHaveValue("2");
+    expect(onValueChange.mock.calls).toEqual([[{ temperature: 2 }, { reason: "settings" }]]);
+    // One that doesn't listen isn't asked for ever.
+    again({ value: { temperature: 5 } });
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    again({ value: { temperature: 2 } });
+    again({ value: { temperature: 5 } });
+    expect(onValueChange).toHaveBeenCalledTimes(2);
   });
 
   it("shows a setting that isn't available with its reason, and doesn't send it", () => {

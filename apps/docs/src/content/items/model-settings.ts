@@ -21,7 +21,7 @@ const settingsProps: PropDocs<ModelSettingsOwnProps> = {
   onValueChange: {
     type: "(value, { reason }) => void",
     description:
-      'Called with what to send. reason is "set", "reset", or "settings" when others have come that don\'t allow what was set.',
+      'Called with what to send. reason is "set", "reset", or "settings" when your value and the settings don\'t fit together, as after a change of model.',
   },
   disabled: { type: "boolean", default: "false", description: "Takes all of them out of use." },
   size: {
@@ -73,7 +73,12 @@ const entryRows: Record<string, PropRow> = {
     type: "number",
     description: "For range, which needs it, and number. For words, how many there can be.",
   },
-  step: { type: "number", default: "1", description: "For range and number." },
+  step: {
+    type: "number",
+    default: "1",
+    description:
+      "For range, the values there are. For number, how far its buttons go: whatever lies between can be typed.",
+  },
   options: { type: "{ value: string; label: string }[]", description: "For choice." },
   description: {
     type: "ReactNode",
@@ -134,7 +139,7 @@ export default {
     {
       id: "models",
       title: "When the model changes",
-      text: "Names, limits and defaults are yours to pass, since every model has others. After new `settings`, what they don't have is left out of the value, and a number outside the limits is held within them, with a word about it. `onValueChange` is called with the result. Both come back with the first model, for as long as the component is on the page.",
+      text: "Names, limits and defaults are yours to pass, since every model has others. After new `settings`, what they don't have is left out of the value, and a number outside the limits is held within them, with a word about it. `onValueChange` is called with the result. Both come back with the first model, for as long as the component is on the page. When two values meet that exclude each other, the first in the order counts.",
     },
     {
       id: "words",

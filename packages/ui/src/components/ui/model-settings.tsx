@@ -60,7 +60,7 @@ export interface ModelNumberSetting extends SettingBase {
   type: "number";
   min?: number | undefined;
   max?: number | undefined;
-  /** Default `1`. */
+  /** How far its buttons and arrow keys go. Whatever lies between can be typed. Default `1`. */
   step?: number | undefined;
   default?: number | undefined;
 }
@@ -97,8 +97,8 @@ export type ModelSettingsValue = Readonly<Record<string, unknown>>;
 
 export interface ModelSettingsChangeDetails {
   /**
-   * Somebody `"set"` one, took one or all back (`"reset"`), or other `settings` have come, which don't
-   * have a value or don't allow it.
+   * Somebody `"set"` one, took one or all back (`"reset"`), or the value and the `settings` that you
+   * passed don't fit together.
    */
   reason: "set" | "reset" | "settings";
 }
@@ -107,7 +107,7 @@ export interface ModelSettingsChangeDetails {
 export interface ModelSettingsLabels {
   /** Beside a setting nobody has touched. Default `"Default"`. */
   default: string;
-  /** What a slider says then, and what a choice shows. Default `"Default, 1"`. */
+  /** What a slider says then. Default `"Default, 1"`. */
   defaultValue: (value: string) => string;
   /** The name of the cross. Default `"Set Temperature back to default"`. */
   reset: (label: string) => string;
@@ -162,6 +162,15 @@ function snap(
   return clamp(Number((min + steps * step).toFixed(digits)), min, max);
 }
 
+/** What becomes of a typed number. A range goes to a step, a plain one only loses decimals it can't have. */
+function settled(setting: ModelRangeSetting | ModelNumberSetting, value: number) {
+  const { type, min, max, step = 1, default: usual = 0 } = setting;
+  const held = clamp(value, min, max);
+  if (type === "range") return snap(held, setting);
+  const digits = Math.min(20, Math.max(...[step, min ?? 0, usual].map(decimalsOf)));
+  return clamp(Number(held.toFixed(digits)), min, max);
+}
+
 const isList = (value: unknown): value is readonly string[] =>
   Array.isArray(value) && value.every((word) => typeof word === "string");
 
@@ -186,14 +195,61 @@ function allowed(setting: ModelSettingEntry, value: unknown): unknown {
 const isUnavailable = ({ unavailable }: ModelSettingEntry) =>
   unavailable != null && unavailable !== false && unavailable !== "";
 
+const defaultLabelOf = ({ options, default: usual }: ModelChoiceSetting) =>
+  options.find(({ value }) => value === usual)?.label;
+
+const idsOf = (excludes: SettingBase["excludes"]): readonly string[] =>
+  typeof excludes === "string" ? [excludes] : (excludes ?? []);
+
+/** Whether two settings can't go together. It is enough that one of them says so. */
+const isEitherOr = (a: ModelSettingEntry, b: ModelSettingEntry) =>
+  a.id !== b.id && (idsOf(a.excludes).includes(b.id) || idsOf(b.excludes).includes(a.id));
+
+/** The setting that keeps this one out of the value. */
+const holderOf = (
+  setting: ModelSettingEntry,
+  settings: readonly ModelSettingEntry[],
+  value: ModelSettingsValue,
+) => settings.find((other) => other.id in value && isEitherOr(other, setting));
+
+/** What the model makes of what was set for one setting: nothing for one that isn't available. */
+const usable = (setting: ModelSettingEntry, all: ModelSettingsValue) =>
+  isUnavailable(setting) ? undefined : allowed(setting, all[setting.id]);
+
 /** What is sent: only what was set, only what the model has, and only as much as it allows. */
 function valueFor(settings: readonly ModelSettingEntry[], all: ModelSettingsValue) {
   const value: Record<string, unknown> = {};
   for (const setting of settings) {
-    const own = isUnavailable(setting) ? undefined : allowed(setting, all[setting.id]);
-    if (own !== undefined) value[setting.id] = own;
+    const own = usable(setting, all);
+    // Two that were set for other models can meet here. The first in the order counts.
+    if (own !== undefined && !holderOf(setting, settings, value)) value[setting.id] = own;
   }
   return value;
+}
+
+/** Those that would be in the value if another weren't, each with that other. */
+const waitingIn = (
+  settings: readonly ModelSettingEntry[],
+  all: ModelSettingsValue,
+  value: ModelSettingsValue,
+) =>
+  settings.flatMap((setting) => {
+    if (setting.id in value || usable(setting, all) === undefined) return [];
+    const by = holderOf(setting, settings, value);
+    return by ? [{ setting, by }] : [];
+  });
+
+/**
+ * Everything but one setting, and but what waited behind it: nothing comes up again that nobody has
+ * asked for.
+ */
+function without(id: string, settings: readonly ModelSettingEntry[], all: ModelSettingsValue) {
+  const rest: Record<string, unknown> = { ...all };
+  delete rest[id];
+  for (const { setting, by } of waitingIn(settings, all, valueFor(settings, all))) {
+    if (by.id === id) delete rest[setting.id];
+  }
+  return rest;
 }
 
 const same = (a: unknown, b: unknown): boolean =>
@@ -219,17 +275,14 @@ function takeIn(
   settings: readonly ModelSettingEntry[],
 ): Memory {
   const shown = valueFor(settings, all);
-  const next: Record<string, unknown> = { ...all };
-  for (const [id, own] of Object.entries(value)) if (!same(own, shown[id])) next[id] = own;
-  for (const setting of settings) {
-    const { id } = setting;
-    if (given && id in given && !(id in value) && !isUnavailable(setting)) delete next[id];
+  let next: Record<string, unknown> = { ...all };
+  // Only what was shown can have been taken out by them.
+  for (const id of Object.keys(shown)) {
+    if (given && id in given && !(id in value)) next = without(id, settings, next);
   }
+  for (const [id, own] of Object.entries(value)) if (!same(own, shown[id])) next[id] = own;
   return { given: value, all: next };
 }
-
-const idsOf = (excludes: SettingBase["excludes"]): readonly string[] =>
-  typeof excludes === "string" ? [excludes] : (excludes ?? []);
 
 // ---- What the parts share.
 
@@ -268,7 +321,7 @@ export interface ModelSettingsOwnProps {
   value?: ModelSettingsValue | undefined;
   /** Default `{}`: everything at its default. */
   defaultValue?: ModelSettingsValue | undefined;
-  /** Called with what to send: also when other `settings` have come that don't allow what was set. */
+  /** Called with what to send: also when your `value` and the `settings` don't fit together. */
   onValueChange?:
     | ((value: Record<string, unknown>, details: ModelSettingsChangeDetails) => void)
     | undefined;
@@ -342,16 +395,12 @@ export const ModelSettings = forwardRef<HTMLElement, ModelSettingsProps>(functio
   };
 
   const nameOf = (id: string) => settings.find((setting) => setting.id === id)?.label ?? id;
+  const waiting = waitingIn(settings, all, value);
 
   const set = (setting: ModelSettingEntry, own: unknown) => {
     if (same(value[setting.id], own)) return;
     const next = { ...all, [setting.id]: own };
-    const others = settings.filter(
-      ({ id, excludes }) =>
-        id in value &&
-        id !== setting.id &&
-        (idsOf(setting.excludes).includes(id) || idsOf(excludes).includes(setting.id)),
-    );
+    const others = settings.filter((other) => other.id in value && isEitherOr(other, setting));
     for (const { id } of others) delete next[id];
     if (others.length > 0) {
       setCleared((last) => ({
@@ -371,8 +420,7 @@ export const ModelSettings = forwardRef<HTMLElement, ModelSettingsProps>(functio
       change({}, "reset");
       return;
     }
-    const { [id]: _, ...rest } = all;
-    change(rest, "reset");
+    change(without(id, settings, all), "reset");
   };
 
   // Another model has other settings and limits. What is shown and what is sent stay the same thing.
@@ -384,30 +432,44 @@ export const ModelSettings = forwardRef<HTMLElement, ModelSettingsProps>(functio
       "min" in setting && setting.min,
       "max" in setting && setting.max,
       setting.type === "choice" && setting.options.map((option) => option.value),
+      idsOf(setting.excludes),
     ]),
   );
   const seen = useRef<string | undefined>(undefined);
+  /** What an owner was told doesn't fit. One that keeps it all the same is told once. */
+  const refused = useRef<string | undefined>(undefined);
   const settle = useStableCallback(() => {
-    const isNew = seen.current !== undefined && seen.current !== limits;
+    const isFirst = seen.current === undefined;
+    const isOther = seen.current !== limits;
     seen.current = limits;
-    if (!sameValues(valueProp ?? told.current, value)) {
+    const own = valueProp ?? told.current;
+    // What no setting speaks of is taken out with the settings, and else is the owner's.
+    const fits = isOther
+      ? sameValues(own, value)
+      : settings.every(({ id }) => same(own[id], value[id]));
+    const asked = JSON.stringify(settings.map(({ id }) => own[id] ?? null));
+    if (!fits && (isOther || refused.current !== asked)) {
       told.current = value;
       onValueChange?.(value, { reason: "settings" });
     }
-    const held = settings.flatMap(
-      (setting) => heldText(setting, { value, all, labels, locale }) ?? [],
-    );
-    if (isNew && held.length > 0) announce(held.join(". "));
+    refused.current = fits ? undefined : asked;
+    if (isFirst || !isOther) return;
+    const news = [
+      ...settings.flatMap((setting) => heldText(setting, { value, all, labels, locale }) ?? []),
+      ...waiting.map(({ setting: { label }, by }) => labels.cleared({ label, by: by.label })),
+    ];
+    if (news.length > 0) announce(news.join(". "));
   });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: it runs when the limits change
-  useEffect(() => settle(), [limits, settle]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it runs when the limits or the owner's value change
+  useEffect(() => settle(), [limits, valueProp, settle]);
 
   // A note goes with its reason: when the setting is set again, or the one that cleared it isn't.
-  const notes = Object.fromEntries(
-    Object.entries(cleared).flatMap(([id, by]) =>
+  const notes = Object.fromEntries([
+    ...Object.entries(cleared).flatMap(([id, by]) =>
       by in value && !(id in value) ? [[id, nameOf(by)]] : [],
     ),
-  );
+    ...waiting.map(({ setting, by }) => [setting.id, by.label]),
+  ]);
 
   return usePart(
     "div",
@@ -563,7 +625,9 @@ export const ModelSetting = forwardRef<HTMLDivElement, ModelSettingProps>(functi
               <XIcon />
             </IconButton>
           ) : (
-            !unavailable && (
+            !unavailable &&
+            // A choice whose default isn't known says the word itself.
+            !(type === "choice" && defaultLabelOf(setting) === undefined) && (
               <FieldDescription
                 render={<span />}
                 data-slot="model-setting-default"
@@ -624,7 +688,7 @@ function Amount({ setting, disabled }: ControlProps<ModelRangeSetting | ModelNum
     // The first step goes on from the default. The empty box would begin at 0.
     if (own === undefined && usual !== undefined && steps && key !== "Home" && key !== "End") {
       const by = details.reason === "decrement-press" || key === "ArrowDown" ? -1 : 1;
-      set(setting, snap(clamp(usual + by * (step ?? 1), min, max), setting));
+      set(setting, settled(setting, usual + by * (step ?? 1)));
       return;
     }
     set(setting, clamp(next, min, max));
@@ -633,10 +697,10 @@ function Amount({ setting, disabled }: ControlProps<ModelRangeSetting | ModelNum
     <NumberField
       value={own ?? null}
       onValueChange={onValueChange}
-      // A number between two steps goes to the nearest once it is typed.
+      // Only once it is typed, or the text would change under the hand.
       onValueCommitted={(next) => {
         if (next === null) return;
-        const near = snap(clamp(next, min, max), setting);
+        const near = settled(setting, next);
         if (near !== next) set(setting, near);
       }}
       min={min}
@@ -720,8 +784,7 @@ function OnOff({ setting, disabled }: ControlProps<ModelSwitchSetting>) {
 
 function Choice({ setting, disabled, labelId }: ControlProps<ModelChoiceSetting>) {
   const { value, set, size, labels } = useSettings("ModelSetting");
-  const { id, options, default: usual } = setting;
-  const usualLabel = options.find((option) => option.value === usual)?.label;
+  const { id, options } = setting;
   return (
     <Select
       items={options}
@@ -734,9 +797,7 @@ function Choice({ setting, disabled, labelId }: ControlProps<ModelChoiceSetting>
         size={size === "sm" ? "sm" : "md"}
         className="w-40 max-w-1/2 shrink-0"
       >
-        <SelectValue
-          placeholder={usualLabel === undefined ? labels.default : labels.defaultValue(usualLabel)}
-        />
+        <SelectValue placeholder={defaultLabelOf(setting) ?? labels.default} />
       </SelectTrigger>
       <SelectContent>
         {options.map((option) => (
