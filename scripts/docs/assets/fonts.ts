@@ -157,7 +157,8 @@ export function pairingRules(item: FontItem, byId: ReadonlyMap<string, FontItem>
   return [
     `html:root{--font-heading:${headings};--font-sans:${text};--font-mono:${stackOf(mono)};--font-archivo:${text}}`,
     "html:root body{font-family:var(--font-sans)}",
-    "html:root :is(h1,h2,h3,h4,h5,h6){font-family:var(--font-heading)}",
+    // A heading in a font of one weight stays as it was drawn, without a bold made up by the browser.
+    "html:root :is(h1,h2,h3,h4,h5,h6){font-family:var(--font-heading);font-synthesis-weight:none}",
     "html:root :is(code,kbd,pre,samp){font-family:var(--font-mono)}",
   ].join("\n");
 }
