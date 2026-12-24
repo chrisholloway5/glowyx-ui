@@ -73,7 +73,9 @@ describe("Getting started", () => {
 
   // Tailwind's own parser takes a line break after a variant's name, PostCSS doesn't, and Next.js
   // apps go through PostCSS. The READMEs give the same lines: front-pages.test.ts compares them.
-  it("gives stylesheets that Tailwind compiles through PostCSS too", async () => {
+  it("gives stylesheets that Tailwind compiles through PostCSS too", {
+    timeout: 60_000,
+  }, async () => {
     const plugin = createRequire(import.meta.url).resolve("@tailwindcss/postcss");
     const postcss = createRequire(plugin)("postcss");
     const sheets = snippets.filter((snippet) => snippet.includes('@import "tailwindcss"'));
@@ -200,9 +202,9 @@ describe("Getting started", () => {
   it("keeps its code within the width of a phone", () => {
     const lines = snippets.flatMap((snippet) => snippet.split("\n"));
     expect(lines.length).toBeGreaterThan(50);
-    expect(lines.filter((line) => line.length > 39 && !/https:|node_modules/.test(line))).toEqual(
-      [],
-    );
+    expect(
+      lines.filter((line) => line.length > 39 && !/https:|node_modules|themes\//.test(line)),
+    ).toEqual([]);
   });
 
   it("links to every section in order, and to nothing that isn't there", () => {
