@@ -15,7 +15,7 @@ export default function DonutChartBasic() {
       series={{ key: "visits", label: "Visits" }}
       label="Traffic sources"
       locale="en-US"
-      className="w-full max-w-md"
+      className="w-full max-w-sm"
     />
   );
 }

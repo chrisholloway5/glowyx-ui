@@ -6,5 +6,7 @@ const revenue = [
 ];
 
 export default function SparklineArea() {
-  return <Sparkline data={revenue} area label="Revenue, rising over 30 days" />;
+  return (
+    <Sparkline data={revenue} area label="Revenue, rising over 30 days" className="h-16 w-64" />
+  );
 }

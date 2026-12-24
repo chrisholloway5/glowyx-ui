@@ -20,7 +20,7 @@ export default function DonutChartOther() {
       label="Spending by category"
       format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
       locale="en-US"
-      className="w-full max-w-md"
+      className="w-full max-w-sm"
     />
   );
 }

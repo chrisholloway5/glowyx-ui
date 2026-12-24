@@ -3501,7 +3501,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass \`className\` to limit it, such as \`max-w-md\`. Without Tailwind, write \`style={{ maxWidth: "28rem" }}\` instead. To centre a donut, give it a width under 24rem, such as \`w-72\`: its ring then stands in the middle, above the legend.`,
+        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. In a wider chart the two stand at its start, with the space left over after them. To centre them side by side, give the chart just 24rem: \`className="mx-auto max-w-sm"\`, or without Tailwind \`style={{ maxWidth: "24rem", marginInline: "auto" }}\`. Under 24rem, as with \`w-72\`, the ring stands in the middle, above the legend.`,
         "In a right-to-left page the legend follows the page, and the ring still runs clockwise.",
       ),
       chartColoursNote,
