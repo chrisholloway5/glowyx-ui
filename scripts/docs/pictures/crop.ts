@@ -51,3 +51,16 @@ export function cropInside(box: Box, words = Number.POSITIVE_INFINITY): Box {
     height,
   };
 }
+
+/** Where Tailwind's layouts begin, as the pieces use them. */
+const LAYOUTS = [640, 768, 1024];
+
+/** How much wider a window may become on each side before another layout begins in it. */
+export function roomBeside(width: number): number {
+  const next = LAYOUTS.find((start) => start > width) ?? Number.POSITIVE_INFINITY;
+  return Math.min(160, Math.floor((next - 1 - width) / 2));
+}
+
+/** Whether a piece in less room is still laid out as before. Much higher means that a row has broken in two. */
+export const staysWhole = (before: Pick<Box, "height">, now: Pick<Box, "height">) =>
+  now.height <= 1.4 * before.height;

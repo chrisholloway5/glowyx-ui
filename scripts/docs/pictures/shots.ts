@@ -44,7 +44,7 @@ export const exampleOf = ({ picture, examples }: Pick<DrawnItem, "picture" | "ex
   picture?.example ?? examples[0];
 
 /** A change here takes every picture again: raise it when the script draws them in another way. */
-const LOOK = 2;
+const LOOK = 4;
 
 /** What every picture depends on: the colours, sizes and font of the site. */
 const COMMON = [

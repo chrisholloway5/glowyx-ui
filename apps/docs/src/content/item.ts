@@ -129,6 +129,8 @@ export interface PictureNotes {
   press?: string | false;
   hover?: string;
   after?: number;
+  /** For what plays once as it appears, such as a text that arrives: the moment to show, in milliseconds. */
+  during?: number;
   /** Shows the end of what is too long for a picture, and scrolls to the end of what scrolls. */
   end?: true;
 }

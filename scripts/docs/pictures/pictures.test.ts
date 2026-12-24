@@ -7,7 +7,7 @@ import type { Item } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
 import { loadLibrary } from "../../items/library.ts";
 import { picturesIn } from "../pages/pictures.ts";
-import { cropInside, cropRound, farApart, ROOM, SHAPE } from "./crop.ts";
+import { cropInside, cropRound, farApart, ROOM, roomBeside, SHAPE, staysWhole } from "./crop.ts";
 import { sayLittle } from "./look.ts";
 import {
   hashes,
@@ -69,6 +69,19 @@ describe("the crop round a piece", () => {
       width: 480,
       height: 300,
     });
+  });
+
+  it("gets room for a shadow beside a window, but no other layout", () => {
+    for (const width of [320, 400, 480, 688]) {
+      const wider = width + 2 * roomBeside(width);
+      expect(roomBeside(width), String(width)).toBeGreaterThan(30);
+      expect(wider, String(width)).toBeLessThan(width < 640 ? 640 : 768);
+    }
+  });
+
+  it("tells a row that has broken in two", () => {
+    expect(staysWhole({ height: 40 }, { height: 44 })).toBe(true);
+    expect(staysWhole({ height: 40 }, { height: 88 })).toBe(false);
   });
 
   it("doesn't cut the words on a background", () => {
