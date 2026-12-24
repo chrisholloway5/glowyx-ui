@@ -14,7 +14,7 @@ export default function IconTileTones() {
   return (
     <ul className="flex flex-col gap-3">
       {tones.map(({ tone, word, Icon }) => (
-        <li key={tone} className="flex flex-wrap items-center gap-3 text-sm">
+        <li key={tone} className="flex flex-wrap items-center gap-2 text-sm">
           {(["soft", "solid", "outline", "glow"] as const).map((variant) => (
             <IconTile key={variant} variant={variant} tone={tone}>
               <Icon />
