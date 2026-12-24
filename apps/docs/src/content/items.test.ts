@@ -56,8 +56,9 @@ describe("every entry", () => {
     const files = readdirSync(join(docsRoot, "src", "examples"))
       .filter((file) => file.endsWith(".tsx"))
       .map((file) => file.slice(0, -".tsx".length));
-    expect(withUsage.flatMap((item) => [...item.examples]).sort()).toEqual(files.sort());
-    for (const { id, examples } of withUsage)
+    const shown = items.flatMap((item) => ("examples" in item ? [item] : []));
+    expect(shown.flatMap((item) => [...item.examples]).sort()).toEqual(files.sort());
+    for (const { id, examples } of shown)
       for (const example of examples) expect(example.startsWith(`${id}-`), example).toBe(true);
   });
 

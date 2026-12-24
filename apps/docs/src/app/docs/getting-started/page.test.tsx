@@ -147,7 +147,7 @@ describe("Getting started", () => {
 
   // wireframe.spec.ts holds both in a browser.
   it("says what a layer of our own changes for wireframe mode and for a theme of ours", async () => {
-    const theme = { kind: "theme", id: "moss", title: "Moss" };
+    const theme = { kind: "theme", id: "theme-moss", title: "Moss" };
     vi.resetModules();
     vi.doMock("../../../lists/items", async (original) => {
       const { items } = await original<typeof import("../../../lists/items")>();
@@ -161,7 +161,7 @@ describe("Getting started", () => {
         .parseFromString(text, "text/html")
         .getElementById("prefix-or-v3");
       const said = section?.textContent.replace(/\s+/g, " ");
-      expect(said).toContain('@import "glowyx-ui/themes/moss.css" layer(glowyx);');
+      expect(said).toContain('@import "glowyx-ui/themes/theme-moss.css" layer(glowyx);');
       expect(said).toContain("grey only if they are in @layer glowyx");
     } finally {
       vi.doUnmock("../../../lists/items");
