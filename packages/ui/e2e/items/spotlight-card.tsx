@@ -43,6 +43,35 @@ export function Row() {
   );
 }
 
+/** A card that its own button pushes down, and one with a panel that scrolls. */
+export function Changes() {
+  const [pushed, setPushed] = useState(false);
+  const [gone, setGone] = useState(false);
+  return (
+    <main style={{ padding: 60 }}>
+      {pushed && <p style={{ height: 120, margin: 0 }}>Saved</p>}
+      <SpotlightCard style={{ width: 320 }}>
+        {words}
+        <CardContent>
+          <Button onClick={() => setPushed(true)}>Save</Button>
+          {!gone && <Button onClick={() => setGone(true)}>Dismiss</Button>}
+        </CardContent>
+      </SpotlightCard>
+      <SpotlightCard style={{ width: 320, marginTop: 300 }}>
+        <CardContent>
+          <div style={{ height: 120, overflow: "auto" }}>
+            {["One", "Two", "Three", "Four", "Five", "Six"].map((name) => (
+              <div key={name} style={{ height: 60 }}>
+                <Button>{name}</Button>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </SpotlightCard>
+    </main>
+  );
+}
+
 export function Link() {
   return (
     <main style={{ padding: 60 }}>

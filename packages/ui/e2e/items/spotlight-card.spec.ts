@@ -94,6 +94,42 @@ test("a click on a button leaves the light at the pointer, and one in a field mo
   await expectLampAt(second, 30, 30);
 });
 
+test("a card that its own button pushes down is lit under the pointer again", async ({ page }) => {
+  const root = await open(page, "Changes");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  // It looks where it is four times a second at most.
+  await page.waitForTimeout(300);
+  const { x, y } = await boxOf(root);
+  await page.mouse.move(x + 100, y + 50);
+  await page.mouse.move(x + 110, y + 55);
+  await expectLampAt(root, 110, 55);
+});
+
+test("goes out when the button that has the focus is taken away", async ({ page }) => {
+  const root = await open(page, "Changes");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const button = page.getByRole("button", { name: "Dismiss" });
+  await expect(button).toBeFocused();
+  await expect.poll(async () => (await lamp(root)).light).toBeGreaterThan(0.99);
+  await page.keyboard.press("Enter");
+  await expect(button).toHaveCount(0);
+  await expect.poll(async () => (await lamp(root)).light).toBe(0);
+});
+
+test("finds what has the focus in a panel that has scrolled", async ({ page }) => {
+  await open(page, "Changes");
+  const root = page.locator("[data-glowyx-spotlight-card]").nth(1);
+  const button = page.getByRole("button", { name: "Six" });
+  await page.keyboard.press("Shift");
+  await button.focus();
+  await button.scrollIntoViewIfNeeded();
+  const { x, y } = await middleOf(button, root);
+  expect(y).toBeLessThan((await boxOf(root)).height);
+  await expectLampAt(root, x, y);
+});
+
 test("a card that is one link is lit from its middle", async ({ page, browserName }) => {
   const root = await open(page, "Link");
   // WebKit's Tab leaves links out unless the reader asks for them.
@@ -127,7 +163,7 @@ for (const [how, hydrate, reducedMotion] of [
 }
 
 for (const dark of [false, true]) {
-  test(`its muted text stays readable under the light, ${dark ? "dark" : "light"}`, async ({
+  test(`its muted and error text stay readable under the light, ${dark ? "dark" : "light"}`, async ({
     page,
   }) => {
     const root = await open(page, "Row", { dark });
@@ -135,14 +171,16 @@ for (const dark of [false, true]) {
     for (const across of [0.1, 0.5, 0.9]) {
       await page.mouse.move(x + width * across, y + height / 2);
       await expectLampAt(root, width * across, height / 2);
-      expect(
-        await worstContrast(
-          page,
-          root.locator("[data-slot=card-content]").first(),
-          "var(--muted-foreground)",
-          [0],
-        ),
-      ).toBeGreaterThanOrEqual(4.5);
+      for (const text of ["muted-foreground", "destructive"])
+        expect(
+          await worstContrast(
+            page,
+            root.locator("[data-slot=card-content]").first(),
+            `var(--${text})`,
+            [0],
+          ),
+          text,
+        ).toBeGreaterThanOrEqual(4.5);
     }
   });
 }

@@ -45,6 +45,9 @@ describe("Spotlight Card", () => {
       ?.style.getPropertyValue(`--glowyx-spotlight-card-${name}`) ?? "";
   const read = (id: string, name: string) => Number.parseFloat(property(id, name) || "0");
 
+  /** The default strength: 0.14 in light mode and 0.1 in dark. */
+  const weaker = "calc(0.14 - 0.04 * var(--glow-dark, 0))";
+
   it("is a Card", () => {
     render(<SpotlightCard id="a">Fast</SpotlightCard>);
     expect(root("a")).toHaveAttribute("data-slot", "card");
@@ -112,7 +115,7 @@ describe("Spotlight Card", () => {
   it.each([
     { given: { size: 5000, intensity: 3 }, size: "1000px", intensity: "1" },
     { given: { size: -1, intensity: -1 }, size: "1px", intensity: "0" },
-    { given: { size: Number.NaN, intensity: Number.NaN }, size: "220px", intensity: "0.14" },
+    { given: { size: Number.NaN, intensity: Number.NaN }, size: "220px", intensity: weaker },
   ])("holds $given to its ranges", ({ given, size, intensity }) => {
     render(
       <SpotlightCard id="a" {...given}>
@@ -173,28 +176,39 @@ describe("text on Spotlight Card's light", () => {
   const token = (mode: string, name: string) =>
     new RegExp(`--${name}: ([^;]+);`).exec(mode)?.[1] ?? "";
 
-  // 0.2 is what the docs allow under text.
+  /** How much light the surface lets through in a mode, worked out as the browser does. */
+  const strengthIn = (mode: string, card: HTMLElement) => {
+    const value = card.style.getPropertyValue("--glowyx-spotlight-card-intensity");
+    const sum = /^calc\((.+) - (.+) \* var\(--glow-dark, 0\)\)$/.exec(value);
+    return sum ? Number(sum[1]) - Number(sum[2]) * Number(token(mode, "glow-dark")) : Number(value);
+  };
+
+  // What the docs promise: 0.2 is the most for muted text, and only on the card's own background.
   it.each([
-    { name: "light", mode: light, intensity: undefined },
-    { name: "dark", mode: dark, intensity: undefined },
-    { name: "light", mode: light, intensity: 0.2 },
-    { name: "dark", mode: dark, intensity: 0.2 },
-  ])("keeps 4.5:1 in $name mode at an intensity of $intensity", ({ mode, intensity }) => {
+    { intensity: undefined, on: ["card"], texts: ["muted-foreground", "destructive"] },
+    { intensity: undefined, on: ["muted", "secondary", "accent"], texts: ["muted-foreground"] },
+    { intensity: 0.2, on: ["card"], texts: ["muted-foreground"] },
+  ])("keeps 4.5:1 for $texts on $on at an intensity of $intensity", ({ intensity, on, texts }) => {
     render(
       <SpotlightCard data-testid="card" intensity={intensity}>
         Text
       </SpotlightCard>,
     );
-    const strength = Number(
-      screen.getByTestId("card").style.getPropertyValue("--glowyx-spotlight-card-intensity"),
-    );
-    for (const glow of ["glow-1", "glow-2", "glow-3"]) {
-      const lit = interpolate(
-        [token(mode, "card"), clampRgb(token(mode, glow)) ?? ""],
-        "rgb",
-      )(strength);
-      const ratio = wcagContrast(token(mode, "muted-foreground"), lit);
-      expect(ratio, glow).toBeGreaterThanOrEqual(4.5);
+    for (const mode of [light, dark]) {
+      const strength = strengthIn(mode, screen.getByTestId("card"));
+      expect(strength).toBeGreaterThan(0);
+      for (const paper of on)
+        for (const glow of ["glow-1", "glow-2", "glow-3"])
+          for (const text of texts) {
+            const lit = interpolate(
+              [token(mode, paper), clampRgb(token(mode, glow)) ?? ""],
+              "rgb",
+            )(strength);
+            expect(
+              wcagContrast(token(mode, text), lit),
+              `${text} on ${paper}, ${glow}, ${mode === dark ? "dark" : "light"}`,
+            ).toBeGreaterThanOrEqual(4.5);
+          }
     }
   });
 });

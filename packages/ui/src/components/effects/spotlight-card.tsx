@@ -31,6 +31,9 @@ const styles = [
   "{[data-spotlight-card-light],[data-spotlight-card-paper]{display:none}}",
 ].join("");
 
+// Weaker in dark mode, where the theme's error text has less contrast to give away.
+const ownIntensity = "calc(0.14 - 0.04 * var(--glow-dark, 0))";
+
 export interface SpotlightCardOwnProps {
   /**
    * The colours hidden in the card, from its top left to its bottom right. Default: the theme's
@@ -44,7 +47,7 @@ export interface SpotlightCardOwnProps {
   size?: number | undefined;
   /**
    * How much light the surface lets through, from 0 to 1. The edge always gets all of it. Default
-   * `0.14`.
+   * `0.14`, and `0.1` in dark mode.
    */
   intensity?: number | undefined;
 }
@@ -57,7 +60,7 @@ export type SpotlightCardProps = Omit<useRender.ComponentProps<"div">, "ref"> &
  * It takes the same parts as Card: `CardHeader`, `CardContent` and `CardFooter`.
  */
 export const SpotlightCard = forwardRef<HTMLElement, SpotlightCardProps>(function SpotlightCard(
-  { colors, size = 220, intensity = 0.14, render, className, style, children, ...props },
+  { colors, size = 220, intensity = Number.NaN, render, className, style, children, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
@@ -88,7 +91,9 @@ export const SpotlightCard = forwardRef<HTMLElement, SpotlightCardProps>(functio
     className: cn(cardClasses, "relative isolate", className),
     style: {
       "--glowyx-spotlight-card-size": `${radius}px`,
-      "--glowyx-spotlight-card-intensity": within(intensity, 0, 1, 0.14),
+      "--glowyx-spotlight-card-intensity": Number.isNaN(intensity)
+        ? ownIntensity
+        : within(intensity, 0, 1, 0),
       "--glowyx-spotlight-card-color-1": first,
       "--glowyx-spotlight-card-color-2": second,
       "--glowyx-spotlight-card-color-3": third,
