@@ -98,18 +98,27 @@ const boxClasses = [
   fieldClasses.typing,
 ];
 
-const sizes: Record<FieldSize, { box: string; strip: string }> = {
+/**
+ * Text that scrolls shows in the room below it as well. In front of the handle's strip or a footer,
+ * the tips of a line would stand there cut off, so that room belongs to those.
+ */
+const tightClasses = "[--glowyx-resizable-textarea-bottom:0.125rem]";
+
+const sizes: Record<FieldSize, { box: string; strip: string; footer: string }> = {
   sm: {
     box: "px-2.5 [--glowyx-resizable-textarea-top:0.375rem] [--glowyx-resizable-textarea-bottom:0.375rem]",
     strip: "px-1.5",
+    footer: "pt-1",
   },
   md: {
     box: "px-3 [--glowyx-resizable-textarea-top:0.5rem] [--glowyx-resizable-textarea-bottom:0.5rem]",
     strip: "px-2",
+    footer: "pt-1.5",
   },
   lg: {
     box: "px-4 [--glowyx-resizable-textarea-top:0.625rem] [--glowyx-resizable-textarea-bottom:0.625rem]",
     strip: "px-2.5",
+    footer: "pt-2",
   },
 };
 
@@ -341,7 +350,7 @@ export const ResizableTextarea = forwardRef<HTMLTextAreaElement, ResizableTextar
           <div
             data-slot="resizable-textarea-footer"
             aria-disabled={disabled || undefined}
-            className={cn(strip, resize === "none" && "pb-1.5")}
+            className={cn(strip, sizes[size].footer, resize === "none" && "pb-1.5")}
           >
             {footer}
           </div>
@@ -384,7 +393,7 @@ export const ResizableTextarea = forwardRef<HTMLTextAreaElement, ResizableTextar
           grows
             ? "field-sizing-content"
             : "h-[calc(var(--glowyx-resizable-textarea-rows)*1lh+var(--glowyx-resizable-textarea-pad))]",
-          resize === "vertical" && !hasFooter && "[--glowyx-resizable-textarea-bottom:0.125rem]",
+          (resize === "vertical" || hasFooter) && tightClasses,
         )}
         {...(props as BaseInput.Props)}
         id={id}

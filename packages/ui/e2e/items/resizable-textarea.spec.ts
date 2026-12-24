@@ -86,6 +86,14 @@ test("grows with its text up to its limit, and then the text scrolls", async ({ 
   ).toBeGreaterThan(0);
 });
 
+test("no cut line shows between the text and a footer", async ({ page }) => {
+  await open(page, "WithFooter");
+  expect(await linesOf(page)).toBeCloseTo(2, 1);
+  const below = await box(page).evaluate((element) => getComputedStyle(element).paddingBottom);
+  // The tips of the next line's letters begin lower than this.
+  expect(Number.parseFloat(below)).toBeLessThanOrEqual(2);
+});
+
 test("starts dragging from the height its text has made", async ({ page }) => {
   await open(page, "Grows");
   await handle(page).focus();

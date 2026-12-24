@@ -13,6 +13,19 @@ export function Plain() {
   );
 }
 
+export function WithFooter() {
+  return (
+    <main style={{ width: 400, padding: 20 }}>
+      <ResizableTextarea
+        aria-label="Message"
+        minRows={2}
+        defaultValue={lines(6)}
+        footer="0 of 200"
+      />
+    </main>
+  );
+}
+
 export function Grows() {
   return (
     <main style={{ width: 400, padding: 20 }}>
