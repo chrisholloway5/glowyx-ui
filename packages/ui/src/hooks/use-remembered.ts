@@ -19,7 +19,10 @@ import {
 
 type Text = string | null | undefined;
 
-/** A place of your own to keep things in, such as the person's account. Make it once, outside the component. */
+/**
+ * A place of your own to keep things in, such as the person's account. Make it once, outside the
+ * component: another one is taken up only together with another key.
+ */
 export interface RememberedStore {
   /** The text stored under the key, now or later. `null` or `undefined` when there is none. */
   get: (key: string) => Text | Promise<Text>;
@@ -92,7 +95,8 @@ interface Cell {
 /** The cells that have something to write. */
 const unwritten = new Set<() => void>();
 const writeAll = () => {
-  for (const write of unwritten) write();
+  // A copy: a write that has to wait comes back into the set.
+  for (const write of [...unwritten]) write();
 };
 /** Every piece on the page that reads a browser's store. */
 const readers = new Set<() => void>();
@@ -197,6 +201,7 @@ function ownCell(store: RememberedStore, key: string): Cell {
   let turn = 0;
   /** A write that the store hasn't taken, or never will: what it has is older. */
   let ahead = false;
+  let writing = false;
   let stop: (() => void) | undefined;
   const listeners = new Set<() => void>();
   const take = (next: string | null) => {
@@ -222,6 +227,12 @@ function ownCell(store: RememberedStore, key: string): Cell {
     if (mine === turn) take(answer ?? null);
   };
   const later = writeLater(async () => {
+    // Two at once could arrive in the wrong order. A page that is left can't wait.
+    if (writing && document.visibilityState !== "hidden") {
+      later();
+      return;
+    }
+    writing = true;
     const mine = turn;
     try {
       await store.set(key, text ?? null);
@@ -229,6 +240,7 @@ function ownCell(store: RememberedStore, key: string): Cell {
     } catch {
       // It stays for this visit.
     }
+    writing = false;
   });
   return {
     read: () => text,
@@ -322,7 +334,8 @@ export function useRemembered<T>(
     stored: decodeRemembered(text, { version, days, parse }),
   }));
   let { stored } = read;
-  if (read.text !== text || read.version !== version || read.days !== days) {
+  // Object.is, because NaN is never equal to itself and would render without an end.
+  if (read.text !== text || !Object.is(read.version, version) || !Object.is(read.days, days)) {
     stored = decodeRemembered(text, { version, days, parse });
     setRead({ text, version, days, stored });
   }
@@ -335,11 +348,11 @@ export function useRemembered<T>(
         ? defaultValue
         : stored;
 
-  const latest = useRef({ defaultValue, version, days, parse });
+  const latest = useRef({ defaultValue, version, days, parse, serverValue });
   const wasKnown = useRef(known);
   // Before all other effects, whose code may call setValue or start a transition.
   useInsertionEffect(() => {
-    latest.current = { defaultValue, version, days, parse };
+    latest.current = { defaultValue, version, days, parse, serverValue };
   });
   useInsertionEffect(() => {
     if (known && !wasKnown.current && stored !== undefined) restoring();
@@ -360,7 +373,9 @@ export function useRemembered<T>(
     (next: T | ((last: T) => T)) => {
       const now = latest.current;
       const last = () => {
-        const found = decodeRemembered(cell().read(), now);
+        const text = cell().read();
+        if (text === undefined && now.serverValue !== undefined) return now.serverValue;
+        const found = decodeRemembered(text, now);
         return found === undefined ? now.defaultValue : found;
       };
       const value = typeof next === "function" ? (next as (last: T) => T)(last()) : next;

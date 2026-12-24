@@ -183,6 +183,12 @@ describe("useRemembered", () => {
     expect(use(key).result.current.value).toBe(300);
   });
 
+  it("stands days and a version that aren't numbers", () => {
+    store(300);
+    expect(use(key, { days: Number.NaN }).result.current.value).toBe(240);
+    expect(use(key, { version: Number.NaN }).result.current.value).toBe(240);
+  });
+
   it("takes what parse refuses, and what isn't ours, for absent", () => {
     store("wide");
     const parse = (raw: unknown) => (typeof raw === "number" ? raw : undefined);
@@ -374,6 +380,44 @@ describe("useRemembered with a store of one's own", () => {
     expect(result.current.value).toBe(400);
     unmount();
     expect(own.followed()).toBe(false);
+  });
+
+  it("counts on from what the server has read while the answer isn't there", async () => {
+    const { result } = use(key, { store: account(null), serverValue: 300 });
+    act(() => result.current.setValue((last) => last + 10));
+    expect(result.current.value).toBe(310);
+  });
+
+  it("sends one write after the other, so that the last one wins", async () => {
+    const own = account(null);
+    const waits = [1000, 10];
+    own.set.mockImplementation(async (_key, next) => {
+      await new Promise((resolve) => setTimeout(resolve, waits.shift()));
+      own.text = next;
+    });
+    const { result } = use(key, { store: own });
+    await pass(50);
+    act(() => result.current.setValue(300));
+    await pass(250);
+    act(() => result.current.setValue(400));
+    await pass(3000);
+    expect(own.set).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(own.text ?? "").value).toBe(400);
+  });
+
+  it("doesn't wait for the write before when the page is left", async () => {
+    const own = account(null, 1000);
+    const { result } = use(key, { store: own });
+    act(() => result.current.setValue(300));
+    await pass(250);
+    act(() => result.current.setValue(400));
+    vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    act(() => {
+      window.dispatchEvent(new Event("pagehide"));
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(own.set).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(own.set.mock.lastCall?.[1] ?? "").value).toBe(400);
   });
 
   it("stays with the first of the stores that a render writes", async () => {
