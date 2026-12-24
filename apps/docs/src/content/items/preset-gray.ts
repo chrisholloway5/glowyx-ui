@@ -29,7 +29,7 @@ export default {
     {
       id: "own-greys",
       title: "Greys of your own",
-      text: "With the package, a `--background` that your own CSS sets in no layer wins over these classes. A copied file is in no layer itself, so there a class wins, also over the greys that shadcn's `init` wrote.",
+      text: "With the package, a `--background` that your own CSS sets in no layer wins over these classes. A file that the shadcn CLI copied is in no layer itself, so there a class wins, also over the greys that `init` wrote.",
     },
   ],
   examples: ["preset-gray-pair", "preset-gray-all"],
