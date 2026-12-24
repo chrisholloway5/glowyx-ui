@@ -101,6 +101,10 @@ const WORLD = [-180, -56, 180, 84] as const;
 
 const held = (n: number, end: number) => Math.min(end, Math.max(-end, n));
 
+/** The latitude of a sine. At a pole float noise may take it past 1. */
+const latitudeOf = (sine: number) =>
+  Math.asin(Math.abs(sine) <= 1 + 1e-9 ? held(sine, 1) : Number.NaN) / RAD;
+
 /** A longitude within 180° of the middle. Both edges stay what they are, with some room for float noise. */
 function wrap(lon: number): number {
   return Math.abs(lon) <= 180 + 1e-9 ? lon : lon - 360 * Math.round(lon / 360);
@@ -129,7 +133,7 @@ function flatten(name: GeoProjectionName, south: number, north: number): Flat {
         let t = -y / 1.340264;
         // Newton's method: four rounds are exact on the map, and beside it the answer only has to be off the map.
         for (let i = 0; i < 6; i++) t = held(t - (rise(t) + y) / slope(t), 1.2);
-        return [(x * ROOT * slope(t)) / Math.cos(t) / RAD, Math.asin(Math.sin(t) / ROOT) / RAD];
+        return [(x * ROOT * slope(t)) / Math.cos(t) / RAD, latitudeOf(Math.sin(t) / ROOT)];
       },
     };
   }
@@ -166,7 +170,7 @@ function flatten(name: GeoProjectionName, south: number, north: number): Flat {
     from(x, y) {
       const side = Math.sign(n);
       const lon = Math.atan2(side * x, side * y) / n / RAD;
-      return [lon, Math.asin((c - (x * x + y * y) * n * n) / (2 * n)) / RAD];
+      return [lon, latitudeOf((c - (x * x + y * y) * n * n) / (2 * n))];
     },
   };
 }
@@ -181,23 +185,28 @@ function viewOf(
   height: number,
 ): GeoView {
   const plane = name === "plane";
+  const end = name === "mercator" ? MERCATOR_END : 90;
+  const put = (lon: number, lat: number): Point => {
+    const [x, y] = flat.to(lon, lat);
+    return { x: x * scale + left, y: y * scale + top };
+  };
+  const project = ({ longitude, latitude }: GeoPlace): Point | null => {
+    if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) return null;
+    if (plane) return put(longitude, latitude);
+    return Math.abs(latitude) > 90 ? null : put(wrap(longitude - center), latitude);
+  };
   return {
     name,
     center,
     width,
     height,
-    project({ longitude, latitude }) {
-      if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) return null;
-      if (!plane && Math.abs(latitude) > 90) return null;
-      const [x, y] = flat.to(plane ? longitude : wrap(longitude - center), latitude);
-      return { x: x * scale + left, y: y * scale + top };
-    },
+    project,
     invert({ x, y }) {
       const [lon, lat] = flat.from((x - left) / scale, (y - top) / scale);
       if (plane) return { longitude: lon, latitude: lat };
       // Written so that NaN is outside too.
-      if (!(Math.abs(lon) <= 180 + 1e-9 && Math.abs(lat) <= 90)) return null;
-      return { longitude: wrap(lon + center), latitude: lat };
+      if (!(Math.abs(lon) <= 180 + 1e-9 && Math.abs(lat) <= end + 1e-9)) return null;
+      return { longitude: wrap(lon + center), latitude: held(lat, end) };
     },
   };
 }
@@ -267,7 +276,7 @@ const crossing = (a: Position, b: Position, lon: number): Position => [
   a[1] + ((b[1] - a[1]) * (lon - a[0])) / (b[0] - a[0]),
 ];
 
-/** The part of a ring on one side of a meridian. */
+/** The part of a ring on one side of a meridian, closed again: its new edge has to bend with the map like any other. */
 function clipRing(ring: readonly Position[], edge: number, side: 1 | -1): Position[] {
   const kept: Position[] = [];
   let a = ring[ring.length - 1];
@@ -277,6 +286,7 @@ function clipRing(ring: readonly Position[], edge: number, side: 1 | -1): Positi
     if (inside) kept.push(b);
     a = b;
   }
+  if (kept[0]) kept.push(kept[0]);
   return kept;
 }
 
@@ -360,6 +370,30 @@ function trace(piece: readonly Position[], view: GeoView, detail: number): Point
     from = to;
   }
   return points;
+}
+
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** What holds all the points, and the box so far. */
+function boxOf(points: readonly Point[], so?: Box): Box {
+  let { left, right, top, bottom } = so ?? {
+    left: Number.POSITIVE_INFINITY,
+    right: Number.NEGATIVE_INFINITY,
+    top: Number.POSITIVE_INFINITY,
+    bottom: Number.NEGATIVE_INFINITY,
+  };
+  for (const { x, y } of points) {
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  return { left, right, top, bottom };
 }
 
 /** The middle of the shortest stretch that holds all these longitudes, or 0 when they go around the world. */
@@ -474,22 +508,13 @@ function fitted(
 
   const flat = flatten(name, south, north);
   const unit = viewOf(name, center, flat, 1, [0, 0], 0, 0);
-  let left = Number.POSITIVE_INFINITY;
-  let right = Number.NEGATIVE_INFINITY;
-  let top = Number.POSITIVE_INFINITY;
-  let bottom = Number.NEGATIVE_INFINITY;
+  let box: Box | undefined;
   // A twenty-thousandth of what is shown.
   const detail = Math.max(most, north - south) * RAD * 5e-5;
   for (const shape of shapes) {
-    for (const piece of piecesOf(shape, name, center)) {
-      for (const { x, y } of trace(piece, unit, detail)) {
-        left = Math.min(left, x);
-        right = Math.max(right, x);
-        top = Math.min(top, y);
-        bottom = Math.max(bottom, y);
-      }
-    }
+    for (const piece of piecesOf(shape, name, center)) box = boxOf(trace(piece, unit, detail), box);
   }
+  const { left, right, top, bottom } = box as Box;
 
   const width = size.width > 0 && Number.isFinite(size.width) ? size.width : 1;
   const given = size.height !== undefined && size.height > 0 && Number.isFinite(size.height);
@@ -533,8 +558,9 @@ function thin(points: readonly Point[], detail: number): Point[] {
 /**
  * The path of a shape on a map, for a `path` with `fillRule="evenodd"`: holes stay open whichever way round they are
  * written. What lies over the map's edge comes in at the other side. Points closer than `detail` to the last one are
- * dropped, in units of the view (default 0.3): on a map that zooms to eight times its size, pass 0.3 / 8. An area too small to
- * draw is a dot one unit wide, never nothing. "" means there is no shape: `null`, an empty one, or points alone.
+ * dropped, in units of the view (default 0.3): on a map that zooms to eight times its size, pass 0.3 / 8. An area too
+ * small to see is a dot as large as a pixel there, never nothing. "" means there is no shape: `null`, an empty one, or
+ * points alone.
  */
 export function geoPath(
   geometry: GeoGeometry | null | undefined,
@@ -545,25 +571,37 @@ export function geoPath(
   const digits = least > 0 ? Math.min(3, Math.max(0, Math.ceil(-Math.log10(least)))) : 3;
   const factor = 10 ** digits;
   const write = (n: number) => Math.round(n * factor) / factor;
-  let path = "";
-  let lost: Point | undefined;
+  const pixel = Math.min(1, (least || 0.3) / 0.3);
+  const paths: string[] = [];
+  let largest = -1;
+  let dot = "";
+  let dotAt = 0;
   for (const shape of shapesOf(geometry)) {
     if (shape.kind === "point") continue;
     const area = shape.kind === "area";
     for (const piece of piecesOf(shape, view.name, view.center)) {
-      const points = thin(trace(piece, view, least || 0.3), least);
-      lost ??= points[0];
-      if (points.length < (area ? 3 : 2)) continue;
+      const all = trace(piece, view, least || 0.3);
+      const { left, right, top, bottom } = boxOf(all);
+      const across = Math.max(right - left, bottom - top);
+      if (!shape.hole && across > largest) {
+        largest = across;
+        dotAt = paths.length;
+        const [x, y] = [(left + right - pixel) / 2, (top + bottom - pixel) / 2].map(write);
+        dot = `M${x} ${y}h${write(pixel)}v${write(pixel)}h${-write(pixel)}Z`;
+      }
+      const points = thin(all, least);
       const [first, ...rest] = points.map(({ x, y }) => `${write(x)} ${write(y)}`);
-      path += `M${first}L${rest.join(" ")}${area ? "Z" : ""}`;
+      const drawn = points.length >= (area ? 3 : 2);
+      paths.push(drawn ? `M${first}L${rest.join(" ")}${area ? "Z" : ""}` : "");
     }
   }
-  if (path || !lost) return path;
-  return `M${write(lost.x - 0.5)} ${write(lost.y - 0.5)}h1v1h-1Z`;
+  if (largest >= 0 && largest < pixel) paths[dotAt] = dot;
+  return paths.join("");
 }
 
 /** Where to write an area's name, and how much room its largest part has. */
 export interface GeoCenter extends Point {
+  /** The size of the whole part, from edge to edge. */
   width: number;
   height: number;
 }
@@ -588,8 +626,7 @@ function weigh(points: readonly Point[]): { area: number; x: number; y: number }
 }
 
 /**
- * A point inside the largest part of an area, for its name or its mark, with that part's size on the map: a name that
- * is wider doesn't fit, and an area of a few pixels needs a ring to be found. `null` for a shape without areas.
+ * A point inside the largest part of an area, for its name or its mark, with that part's size on the map: an area of a few pixels needs a ring to be found. `null` for a shape without areas.
  */
 export function geoCenter(
   geometry: GeoGeometry | null | undefined,
@@ -613,20 +650,16 @@ export function geoCenter(
     }
   }
   if (!largest) return null;
-  let left = Number.POSITIVE_INFINITY;
-  let right = Number.NEGATIVE_INFINITY;
-  let top = Number.POSITIVE_INFINITY;
-  let bottom = Number.NEGATIVE_INFINITY;
-  for (const { x, y } of largest.points) {
-    left = Math.min(left, x);
-    right = Math.max(right, x);
-    top = Math.min(top, y);
-    bottom = Math.max(bottom, y);
-  }
+  const { left, right, top, bottom } = boxOf(largest.points);
   // A crescent's middle lies outside it, and a hole's inside it. So look along the line through the middle.
   const crossings: number[] = [];
   for (const { shape, points } of parts) {
-    if (points !== largest.points && !(shape.hole && shape.part === largest.shape.part)) continue;
+    if (points !== largest.points) {
+      if (!shape.hole || shape.part !== largest.shape.part) continue;
+      // Of a hole that the map's edge cuts, only the piece on this side.
+      const hole = boxOf(points);
+      if (hole.left < left - 1 || hole.right > right + 1) continue;
+    }
     let a = points[points.length - 1] as Point;
     for (const b of points) {
       if (a.y > middle.y !== b.y > middle.y) {
@@ -637,18 +670,16 @@ export function geoCenter(
   }
   crossings.sort((a, b) => a - b);
   let x = middle.x;
-  let widest = 0;
+  let room = 0;
   for (let i = 0; i + 1 < crossings.length; i += 2) {
     const from = crossings[i] as number;
     const to = crossings[i + 1] as number;
-    if (from < middle.x && middle.x < to) {
-      x = middle.x;
-      break;
+    const holds = from < middle.x && middle.x < to;
+    if (holds || to - from > room) {
+      room = to - from;
+      x = holds ? middle.x : (from + to) / 2;
     }
-    if (to - from > widest) {
-      widest = to - from;
-      x = (from + to) / 2;
-    }
+    if (holds) break;
   }
   return { x, y: middle.y, width: right - left, height: bottom - top };
 }

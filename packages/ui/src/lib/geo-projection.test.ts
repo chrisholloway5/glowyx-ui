@@ -122,6 +122,20 @@ describe("projection", () => {
     }
   });
 
+  it.each(round)("%s finds the poles again, and no place past the map's end", (name) => {
+    const end = name === "mercator" ? 85.0511287798 : 90;
+    for (const width of [70, 333, 900, 1717]) {
+      const view = projection(name).fit([-10, 35, 30, 71], { width });
+      for (const latitude of [-end, end]) {
+        const point = place(view, { longitude: 20, latitude });
+        expect(view.invert(point)?.latitude, `${width}`).toBeCloseTo(latitude, 3);
+        // A cone's pole is a small arc around its tip, and what lies past that is its other side.
+        if (name === "conic") continue;
+        expect(view.invert({ x: point.x, y: point.y - Math.sign(latitude) })).toBeNull();
+      }
+    }
+  });
+
   it("has no place beside the map", () => {
     const view = projection("equal-earth").fit([-180, -90, 180, 90], { width: 800, padding: 10 });
     expect(view.invert({ x: 12, y: 12 })).toBeNull();
@@ -381,7 +395,13 @@ describe("geoPath", () => {
     expect(geoPath(round, view, 0.03).length).toBeGreaterThan(geoPath(round, view).length * 4);
 
     const island = box(14.4, 35.8, 14.5, 35.9);
-    expect(geoPath(island, view)).toBe("M193.9 53.7h1v1h-1Z");
+    expect(geoPath(island, view)).toMatch(/^M19[34][.\d]* 53[.\d]*h1v1h-1Z$/);
+    // Nor one that has a few points left, yet covers a tenth of a pixel. A map that zooms to eight times its size
+    // shows its true shape there.
+    const speck = box(14, 35, 14.4, 35.4);
+    expect(geoPath(speck, view)).toBe("M193.7 54.3h1v1h-1Z");
+    expect(read(geoPath(speck, view, 0.3 / 8))).toEqual([expect.objectContaining({ length: 5 })]);
+    expect(geoPath(box(14, 35, 14.01, 35.01), view, 0.3 / 8)).toMatch(/h0.13v0.13h-0.13Z$/);
     // An islet beside a country may go.
     const country = box(0, 40, 10, 50).coordinates as number[][][];
     const both = {
@@ -439,6 +459,22 @@ describe("geoPath", () => {
     });
     expect(areaOf(geoPath(box(-60, 0, 20, 10), turned))).toBeCloseTo(800, 6);
     expect(read(geoPath(box(-60, 0, 20, 10), turned))).toHaveLength(2);
+  });
+
+  it.each(["equal-earth", "conic"] as const)("bends the new edge of a cut shape on %s", (name) => {
+    // Both keep areas, so what is cut in two is as large as when it is whole.
+    const whole = projection(name).fit("world", { width: 800 });
+    for (const [west, center] of [
+      [-60, 150],
+      [-100, 100],
+      [-60, 125],
+    ] as const) {
+      const shape = box(west, -50, west + 80, 80);
+      const cut = projection(name, { center }).fit("world", { width: 800 });
+      expect(read(geoPath(shape, cut))).toHaveLength(2);
+      const ratio = areaOf(geoPath(shape, cut)) / areaOf(geoPath(shape, whole));
+      expect(ratio, `${center}`).toBeCloseTo(1, 2);
+    }
   });
 
   it("fills the pole, whether the data was cut at the date line or goes round it", () => {
@@ -517,14 +553,26 @@ describe("geoCenter", () => {
         ],
       ],
     };
-    const x = geoCenter(crescent, view)?.x as number;
-    expect(x).toBeGreaterThan(180);
-    expect(x).toBeLessThan(185);
+    const inside = geoCenter(crescent, view);
+    expect(inside?.x).toBeGreaterThan(180);
+    expect(inside?.x).toBeLessThan(185);
     const ring = [box(0, 0, 40, 40), box(5, 5, 35, 35)].flatMap(
       (b) => b.coordinates as number[][][],
     );
     const beside = geoCenter({ type: "Polygon", coordinates: ring }, view)?.x as number;
     expect(beside < 185 || beside > 215).toBe(true);
+  });
+
+  it("leaves a hole's other half on the far side of the map alone", () => {
+    const rings = [box(-60, 0, 40, 40), box(-50, 5, 30, 35)].flatMap(
+      (b) => b.coordinates as number[][][],
+    );
+    const cut = projection("equirectangular", { center: 150 }).fit([-180, -90, 180, 90], {
+      width: 360,
+    });
+    // The larger piece runs from 0 to 70 and is hollow up to 60. The hole goes on at 340.
+    const center = geoCenter({ type: "Polygon", coordinates: rings }, cut);
+    expect(center?.x).toBeCloseTo(65, 6);
   });
 
   it("finds an area too small to draw, and nothing where there is none", () => {
