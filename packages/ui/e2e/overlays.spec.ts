@@ -9,6 +9,8 @@ const open = fixture("overlays");
 const overlay = (page: Page, name: string) =>
   page.locator("[role=dialog], [role=alertdialog]").and(page.getByLabel(name, { exact: true }));
 const trigger = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const note = (page: Page, name: string) => page.getByLabel(`Note in ${name}`, { exact: true });
+const toasts = (page: Page) => page.locator("[data-slot=toast]");
 const backdrops = (page: Page) => page.locator("[data-slot$=-backdrop]");
 
 /** Opens "Dialog > Drawer" from the Dialog it is in, and gives back the names, the outer one first. */
@@ -75,5 +77,46 @@ for (const name of ["Dialog > Dialog", "Drawer > Dialog", "Dialog > Drawer"]) {
     await expect(overlay(page, outer)).toBeVisible();
     await page.mouse.click(3, 3);
     await expect(overlay(page, outer)).toHaveCount(0);
+  });
+}
+
+for (const name of [
+  "Dialog",
+  "Alert Dialog",
+  "Drawer",
+  "Popover",
+  "Drawer > Dialog",
+  "Dialog > Popover",
+  "Popover > Dialog",
+]) {
+  test(`${name}: Escape in the toasts closes nothing behind them`, async ({ page }) => {
+    await open(page);
+    const names = await openAll(page, name);
+    const field = note(page, name);
+    await field.fill("typed");
+    await page.evaluate(() => {
+      window.show("First");
+      window.show("Second");
+    });
+    await expect(toasts(page)).toHaveCount(2);
+    // On the region round the toasts, where F6 goes first, it has nothing to close.
+    await page.keyboard.press("F6");
+    await expect(page.getByRole("region", { name: "Notifications" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(field).toBeVisible();
+    await expect(toasts(page)).toHaveCount(2);
+    // On a toast it closes that toast, and focus moves to the next one, then back.
+    await page.keyboard.press("Tab");
+    for (const left of [1, 0]) {
+      await expect(page.locator("[data-slot=toast]:focus")).toHaveCount(1);
+      await page.keyboard.press("Escape");
+      await expect(toasts(page)).toHaveCount(left);
+    }
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue("typed");
+    // The next one is for the overlay again.
+    await page.keyboard.press("Escape");
+    await expect(overlay(page, name)).toHaveCount(0);
+    await expect(overlay(page, names[0] as string)).toHaveCount(names.length - 1);
   });
 }

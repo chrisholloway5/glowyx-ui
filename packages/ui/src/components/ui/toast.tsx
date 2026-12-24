@@ -551,6 +551,7 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
     closeLabel = "Close",
     container,
     className,
+    onKeyDown,
     ...props
   },
   ref,
@@ -572,6 +573,12 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
           ref={ref}
           aria-label={label}
           {...props}
+          // Escape closes the toast that has focus. Heard by the page too, it would also close the
+          // Dialog, Drawer or Popover behind the toasts, with what was typed in it.
+          onKeyDown={(event) => {
+            onKeyDown?.(event);
+            if (event.key === "Escape") event.stopPropagation();
+          }}
           // After the props: an open Dialog knows a press on a toast by it, and stays open.
           data-slot="toast-viewport"
           className={mergeClassName(

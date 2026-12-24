@@ -2866,6 +2866,10 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "F6", action: "Moves focus to the toasts, which all show the focus ring, and back." },
       { keys: "Tab", action: "Moves to each toast and its buttons, newest first." },
       { keys: "Arrow keys", action: "Scroll a long message, once Tab has moved to it." },
+      {
+        keys: "Escape",
+        action: "Closes the toast that has focus, and leaves a dialog or popover behind it open.",
+      },
     ],
     accessibility:
       'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it, and one with an action stays until it is used or closed. A message taller than half the screen scrolls inside its toast, so that its buttons stay in view, and a stack taller than the screen scrolls too. A toast is easily missed or closed, so don\'t make it the only way to do something.',
