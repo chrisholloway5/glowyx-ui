@@ -13,6 +13,9 @@ interface Answer {
   error?: { code?: unknown; summary?: unknown };
 }
 
+/** The version that keeps the name until the first release. It has no components, and that is no mistake. */
+const RESERVED = "0.0.0";
+
 /** `NPM_VERSION=0.2.0` and `NPM_EXPORTS=. ./button ./theme.css`, a line each, from npm's answer. */
 export function npmAnswer(text: string): string {
   let answer: Answer = {};
@@ -27,7 +30,8 @@ export function npmAnswer(text: string): string {
   const paths = typeof exports === "object" && exports ? Object.keys(exports) : [];
   // The lines go into a file of variables, where a line of its own would set any other one.
   const plain = [version, ...paths].every((part) => typeof part === "string" && /^\S+$/.test(part));
-  if (!plain || !paths.includes(".") || !paths.includes("./button")) {
+  const whole = paths.includes(".") && (version === RESERVED || paths.includes("./button"));
+  if (!plain || !whole) {
     throw say("no version with its paths");
   }
   return `NPM_VERSION=${version}\nNPM_EXPORTS=${paths.join(" ")}\n`;

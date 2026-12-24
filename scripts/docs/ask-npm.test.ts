@@ -11,6 +11,12 @@ describe("npmAnswer", () => {
     );
   });
 
+  it("takes the version that only keeps the name for what it is", () => {
+    expect(npmAnswer(answer("0.0.0", ".", "./theme.css"))).toBe(
+      "NPM_VERSION=0.0.0\nNPM_EXPORTS=. ./theme.css\n",
+    );
+  });
+
   it("passes on what npm says is wrong", () => {
     expect(() => npmAnswer('{"error":{"code":"ECONNREFUSED"}}')).toThrow(
       "npm didn't say what glowyx-ui holds: ECONNREFUSED",
