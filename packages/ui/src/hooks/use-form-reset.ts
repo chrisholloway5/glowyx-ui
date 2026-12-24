@@ -86,8 +86,9 @@ function attach<E>(ref: Ref<E> | undefined, node: E | null): (() => void) | null
  * Starts a control again when its form resets: a reset button, or React 19 after a form action.
  * The browser resets the hidden input a control submits, but can't reach what the control shows, so
  * the two would disagree from then on. Put `key` and `ref` on the control's root. An uncontrolled
- * control goes back to its default and a controlled one keeps its value; the focus stays put. For
- * that, a control that takes `autoFocus` must heed it only while `key` is 0.
+ * control goes back to its default and a controlled one keeps its value; the focus stays put. A new
+ * root that takes the focus gives it back, but a control with a `part` must see to that itself: it
+ * heeds `autoFocus` only while `key` is 0.
  *
  * A control without an element around all of it puts `ref` on an input after its parts, and says with
  * the selector `part` which of them takes the focus. Nothing else beside it is the hook's business.
