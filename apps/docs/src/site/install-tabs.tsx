@@ -15,8 +15,8 @@ import { items } from "../lists/items.ts";
 import { codeFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 import { CodeBlock } from "./code-block";
-import { Command } from "./command";
 import { ComponentLinks } from "./component-links";
+import { InstallCommand } from "./install-command";
 import { isLive } from "./piece-links";
 import { readExample } from "./preview";
 import { InlineCode, P, TextLink } from "./prose";
@@ -146,9 +146,10 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           content: (
             <div className="flex flex-col gap-3">
               {onNpm(item.id) ? null : <P>{notOnNpm(item.title)}</P>}
-              <Command
+              <InstallCommand
                 command={["npm install glowyx-ui", ...used.packages].join(" ")}
                 what="the npm command"
+                choice
               />
               <CodeBlock lang="tsx" code={statement} />
               {item.kind === "hook" ? null : <ThemeNote />}
@@ -160,9 +161,10 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           title: "CLI",
           content: (
             <div className="flex flex-col gap-3">
-              <Command
+              <InstallCommand
                 command={`npx shadcn@latest add ${addressOf(item.id)}`}
                 what="the CLI command"
+                choice
               />
               <CliNeeds />
               {others.length > 0 || otherPackages.length > 0 ? (
@@ -172,13 +174,13 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                     <ComponentLinks slugs={[...others, ...otherPackages]} />:
                   </P>
                   {others.length > 0 ? (
-                    <Command
+                    <InstallCommand
                       command={`npx shadcn@latest add ${others.map(addressOf).join(" ")}`}
                       what="the command for what the code on this page needs"
                     />
                   ) : null}
                   {otherPackages.length > 0 ? (
-                    <Command
+                    <InstallCommand
                       command={`npm install ${otherPackages.join(" ")}`}
                       what="the npm command for what the code on this page needs"
                     />
@@ -194,7 +196,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                 It takes your project&apos;s colours. For ours, add the theme as well, and answer{" "}
                 <InlineCode>y</InlineCode> when it asks:
               </P>
-              <Command
+              <InstallCommand
                 command={`npx shadcn@latest add ${addressOf("theme")}`}
                 what="the command for the theme"
               />
@@ -206,7 +208,11 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           content: (
             <div className="flex flex-col gap-3">
               {toInstall.length > 0 ? (
-                <Command command={`npm install ${toInstall.join(" ")}`} what="the npm command" />
+                <InstallCommand
+                  command={`npm install ${toInstall.join(" ")}`}
+                  what="the npm command"
+                  choice
+                />
               ) : null}
               <P>
                 {toInstall.length > 0 ? "Then copy" : "Copy"}{" "}
