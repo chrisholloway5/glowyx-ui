@@ -1,0 +1,180 @@
+import type { TextStyle } from "./type-scale.js";
+
+/**
+ * The classes that Heading, Text, Link, List and Blockquote share for what words look like. Whole
+ * classes in tables, never put together from pieces: Tailwind only finds what stands in a source as it is.
+ */
+
+/** What a text looks like. What is left out adds no class, so the text keeps what is around it. */
+export interface TextLook {
+  /** A text style: its size with the line height, letter spacing and weight that belong to it. */
+  size?: TextStyle | undefined;
+  /** Instead of the weight that belongs to `size`. */
+  weight?: "normal" | "medium" | "semibold" | "bold" | undefined;
+  /** The colour. `inherit` takes the one around it. */
+  tone?: "default" | "muted" | "primary" | "success" | "warning" | "error" | "inherit" | undefined;
+  align?: "start" | "center" | "end" | undefined;
+  /** Where lines break: `balance` makes them equally long, `pretty` leaves no word alone on the last. */
+  wrap?: "wrap" | "balance" | "pretty" | "nowrap" | undefined;
+  /** Figures: `tabular` for columns, all of one width. A font without a kind keeps its own. */
+  numbers?: "normal" | "tabular" | "oldstyle" | undefined;
+  /** Takes the empty space above the capitals and below the base line away, where the browser can. */
+  trim?: boolean | undefined;
+  /** Cuts the text after so many lines. Over 6 it needs `textLines` in the element's `style` as well. */
+  lines?: number | undefined;
+}
+
+type Table<Key extends keyof TextLook> = Readonly<
+  Record<Extract<NonNullable<TextLook[Key]>, string>, string>
+>;
+
+/**
+ * Size, line height and spacing, then the weight, which `weight` replaces. Each reads the variable that a
+ * type scale sets, with the standard scale's value after the comma. `length:` and `number:` tell Tailwind and
+ * `cn` what stands behind the variable, so that a caller's text-lg replaces the size and text-red-600 doesn't.
+ */
+const sizes: Readonly<Record<TextStyle, readonly [text: string, weight: string]>> = {
+  "display-lg": [
+    "text-[length:var(--glowyx-text-display-lg-size,clamp(2.5rem,2.5rem_+_6.67cqi_-_21.344px,4.5rem))] leading-[calc(var(--glowyx-text-display-lg-line,1.05)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-lg-spacing,-0.025em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-display-lg-weight,650)]",
+  ],
+  "display-md": [
+    "text-[length:var(--glowyx-text-display-md-size,clamp(2.25rem,2.25rem_+_5cqi_-_16px,3.75rem))] leading-[calc(var(--glowyx-text-display-md-line,1.1)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-md-spacing,-0.0225em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-display-md-weight,650)]",
+  ],
+  "display-sm": [
+    "text-[length:var(--glowyx-text-display-sm-size,clamp(2rem,2rem_+_3.34cqi_-_10.688px,3rem))] leading-[calc(var(--glowyx-text-display-sm-line,1.15)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-sm-spacing,-0.02em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-display-sm-weight,650)]",
+  ],
+  "title-xl": [
+    "text-[length:var(--glowyx-text-title-xl-size,clamp(1.625rem,1.625rem_+_0.84cqi_-_2.688px,1.875rem))] leading-[calc(var(--glowyx-text-title-xl-line,1.2)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-xl-spacing,-0.015em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-title-xl-weight,600)]",
+  ],
+  "title-lg": [
+    "text-[length:var(--glowyx-text-title-lg-size,clamp(1.375rem,1.375rem_+_0.42cqi_-_1.344px,1.5rem))] leading-[calc(var(--glowyx-text-title-lg-line,1.3)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-lg-spacing,-0.01em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-title-lg-weight,600)]",
+  ],
+  "title-md": [
+    "text-[length:var(--glowyx-text-title-md-size,1.25rem)] leading-[calc(var(--glowyx-text-title-md-line,1.35)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-md-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-title-md-weight,600)]",
+  ],
+  "title-sm": [
+    "text-[length:var(--glowyx-text-title-sm-size,1.125rem)] leading-[calc(var(--glowyx-text-title-sm-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-sm-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-title-sm-weight,600)]",
+  ],
+  lead: [
+    "text-[length:var(--glowyx-text-lead-size,clamp(1.125rem,1.125rem_+_0.42cqi_-_1.344px,1.25rem))] leading-[calc(var(--glowyx-text-lead-line,1.5)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-lead-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-lead-weight,400)]",
+  ],
+  "body-lg": [
+    "text-[length:var(--glowyx-text-body-lg-size,1.125rem)] leading-[calc(var(--glowyx-text-body-lg-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-lg-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-body-lg-weight,400)]",
+  ],
+  body: [
+    "text-[length:var(--glowyx-text-body-size,1rem)] leading-[calc(var(--glowyx-text-body-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-body-weight,400)]",
+  ],
+  "body-sm": [
+    "text-[length:var(--glowyx-text-body-sm-size,0.875rem)] leading-[calc(var(--glowyx-text-body-sm-line,1.55)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-sm-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-body-sm-weight,400)]",
+  ],
+  label: [
+    "text-[length:var(--glowyx-text-label-size,0.875rem)] leading-[calc(var(--glowyx-text-label-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-label-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-label-weight,500)]",
+  ],
+  caption: [
+    "text-[length:var(--glowyx-text-caption-size,0.75rem)] leading-[calc(var(--glowyx-text-caption-line,1.45)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-caption-spacing,0.01em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-caption-weight,400)]",
+  ],
+  eyebrow: [
+    "text-[length:var(--glowyx-text-eyebrow-size,0.75rem)] leading-[calc(var(--glowyx-text-eyebrow-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-eyebrow-spacing,0.08em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-eyebrow-weight,600)]",
+  ],
+  code: [
+    "text-[length:var(--glowyx-text-code-size,0.875rem)] leading-[calc(var(--glowyx-text-code-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-code-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-text-code-weight,400)]",
+  ],
+};
+
+const weights: Table<"weight"> = {
+  normal: "font-normal",
+  medium: "font-medium",
+  semibold: "font-semibold",
+  bold: "font-bold",
+};
+
+const tones: Table<"tone"> = {
+  default: "text-foreground",
+  muted: "text-muted-foreground",
+  primary: "text-primary",
+  success: "text-success",
+  // The theme's yellow is a fill: as text on white nobody could read it.
+  warning: "text-[color-mix(in_oklab,--theme(--color-warning)_50%,--theme(--color-foreground))]",
+  error: "text-destructive",
+  inherit: "text-inherit",
+};
+
+const aligns: Table<"align"> = { start: "text-start", center: "text-center", end: "text-end" };
+
+const wraps: Table<"wrap"> = {
+  wrap: "text-wrap",
+  balance: "text-balance",
+  pretty: "text-pretty",
+  nowrap: "text-nowrap",
+};
+
+const figures: Table<"numbers"> = {
+  normal: "normal-nums",
+  tabular: "tabular-nums",
+  oldstyle: "oldstyle-nums",
+};
+
+const clamps = [
+  "line-clamp-1",
+  "line-clamp-2",
+  "line-clamp-3",
+  "line-clamp-4",
+  "line-clamp-5",
+  "line-clamp-6",
+] as const;
+
+/** A whole number of lines, or nothing for what is none, such as 0 or NaN. */
+const wholeLines = (lines: number | undefined) =>
+  lines !== undefined && lines >= 1 && lines < Number.POSITIVE_INFINITY
+    ? Math.floor(lines)
+    : undefined;
+
+/** The classes for a look, as one string: "" when nothing is asked for. A caller's own go after it, with `cn`. */
+export function textClasses({
+  size,
+  weight,
+  tone,
+  align,
+  wrap,
+  numbers,
+  trim,
+  lines,
+}: TextLook): string {
+  const [text, ownWeight] = size ? sizes[size] : [];
+  const count = wholeLines(lines);
+  return [
+    text,
+    weight ? weights[weight] : ownWeight,
+    tone && tones[tone],
+    align && aligns[align],
+    wrap && wraps[wrap],
+    numbers && figures[numbers],
+    trim && "[text-box:trim-both_cap_alphabetic]",
+    count && (clamps[count - 1] ?? "line-clamp-(--glowyx-text-lines)"),
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** The style that `lines` needs beside its class when it is over 6, and nothing otherwise. */
+export function textLines(
+  lines: number | undefined,
+): { "--glowyx-text-lines": number } | undefined {
+  const count = wholeLines(lines);
+  return count && count > clamps.length ? { "--glowyx-text-lines": count } : undefined;
+}
