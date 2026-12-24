@@ -69,6 +69,15 @@ const wrong: [string, Record<string, string>, string[], string[]?][] = [
     [`${ENTRIES}/icons.ts: "icons" can't be an id: it has a meaning of its own`],
   ],
   [
+    "two ids that are one name in code",
+    {
+      ...entry("font", "grid-2"),
+      ...entry("theme", "grid2"),
+      "packages/ui/src/themes/grid2.css": "",
+    },
+    [`${ENTRIES}/grid-2.ts: in code it is grid2, and so is "grid2": one of them needs another id`],
+  ],
+  [
     "a long description, and one without a full stop",
     {
       ...entry("font", "inter", { description: `${"a".repeat(160)}.` }),
