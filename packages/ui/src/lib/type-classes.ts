@@ -30,68 +30,71 @@ type Table<Key extends keyof TextLook> = Readonly<
 
 /**
  * Size, line height and spacing, then the weight, which `weight` replaces. Each reads the variable that a
- * type scale sets, with the standard scale's value after the comma. `length:` and `number:` tell Tailwind and
- * `cn` what stands behind the variable, so that a caller's text-lg replaces the size and text-red-600 doesn't.
+ * type scale sets, and then the standard scale's value, in which a theme can change the largest size by its
+ * own ladder (--glowyx-size-lg and so on). The two factors are a reader's and a theme's; however small they
+ * are, nothing goes under 12px. Code has none: its size is a part of the text around it, which has them.
+ * `length:` and `number:` tell Tailwind and `cn` what stands behind the variable, so that a caller's text-lg
+ * replaces the size and text-red-600 doesn't.
  */
 const sizes: Readonly<Record<TextStyle, readonly [text: string, weight: string]>> = {
   "display-lg": [
-    "text-[length:var(--glowyx-text-display-lg-size,clamp(2.5rem,2.5rem_+_6.67cqi_-_21.344px,4.5rem))] leading-[calc(var(--glowyx-text-display-lg-line,1.05)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-lg-spacing,-0.025em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-display-lg-weight,650)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-display-lg-size,clamp(2.3125rem,2.3125rem_+_4.8cqi_-_15.36px,var(--glowyx-size-7xl,3.75rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-lg-line,1.05)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-lg-spacing,-0.025em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-display-lg-weight,650))]",
   ],
   "display-md": [
-    "text-[length:var(--glowyx-text-display-md-size,clamp(2.25rem,2.25rem_+_5cqi_-_16px,3.75rem))] leading-[calc(var(--glowyx-text-display-md-line,1.1)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-md-spacing,-0.0225em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-display-md-weight,650)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-display-md-size,clamp(2rem,2rem_+_3.34cqi_-_10.688px,var(--glowyx-size-6xl,3rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-md-line,1.08)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-md-spacing,-0.022em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-display-md-weight,650))]",
   ],
   "display-sm": [
-    "text-[length:var(--glowyx-text-display-sm-size,clamp(2rem,2rem_+_3.34cqi_-_10.688px,3rem))] leading-[calc(var(--glowyx-text-display-sm-line,1.15)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-sm-spacing,-0.02em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-display-sm-weight,650)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-display-sm-size,clamp(1.75rem,1.75rem_+_1.67cqi_-_5.344px,var(--glowyx-size-5xl,2.25rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-display-sm-line,1.12)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-display-sm-spacing,-0.02em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-display-sm-weight,650))]",
   ],
   "title-xl": [
-    "text-[length:var(--glowyx-text-title-xl-size,clamp(1.625rem,1.625rem_+_0.84cqi_-_2.688px,1.875rem))] leading-[calc(var(--glowyx-text-title-xl-line,1.2)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-xl-spacing,-0.015em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-title-xl-weight,600)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-title-xl-size,clamp(1.625rem,1.625rem_+_0.84cqi_-_2.688px,var(--glowyx-size-4xl,1.875rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-title-xl-line,1.2)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-xl-spacing,-0.018em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-title-xl-weight,600))]",
   ],
   "title-lg": [
-    "text-[length:var(--glowyx-text-title-lg-size,clamp(1.375rem,1.375rem_+_0.42cqi_-_1.344px,1.5rem))] leading-[calc(var(--glowyx-text-title-lg-line,1.3)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-lg-spacing,-0.01em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-title-lg-weight,600)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-title-lg-size,clamp(1.375rem,1.375rem_+_0.42cqi_-_1.344px,var(--glowyx-size-3xl,1.5rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-title-lg-line,1.25)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-lg-spacing,-0.014em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-title-lg-weight,600))]",
   ],
   "title-md": [
-    "text-[length:var(--glowyx-text-title-md-size,1.25rem)] leading-[calc(var(--glowyx-text-title-md-line,1.35)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-md-spacing,0em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-title-md-weight,600)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-title-md-size,clamp(1.1875rem,1.1875rem_+_0.21cqi_-_0.672px,var(--glowyx-size-2xl,1.25rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-title-md-line,1.35)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-md-spacing,-0.01em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-title-md-weight,600))]",
   ],
   "title-sm": [
-    "text-[length:var(--glowyx-text-title-sm-size,1.125rem)] leading-[calc(var(--glowyx-text-title-sm-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-sm-spacing,0em)*var(--glowyx-text-tracking,1))]",
-    "font-[number:var(--glowyx-text-title-sm-weight,600)]",
+    "text-[length:max(0.75rem,var(--glowyx-text-title-sm-size,var(--glowyx-size-xl,1.125rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-title-sm-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-title-sm-spacing,-0.006em)*var(--glowyx-text-tracking,1))]",
+    "font-[number:var(--glowyx-heading-weight,var(--glowyx-text-title-sm-weight,600))]",
   ],
   lead: [
-    "text-[length:var(--glowyx-text-lead-size,clamp(1.125rem,1.125rem_+_0.42cqi_-_1.344px,1.25rem))] leading-[calc(var(--glowyx-text-lead-line,1.5)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-lead-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-lead-size,clamp(1.125rem,1.125rem_+_0.42cqi_-_1.344px,var(--glowyx-size-2xl,1.25rem)))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-lead-line,1.5)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-lead-spacing,0em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-lead-weight,400)]",
   ],
   "body-lg": [
-    "text-[length:var(--glowyx-text-body-lg-size,1.125rem)] leading-[calc(var(--glowyx-text-body-lg-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-lg-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-body-lg-size,var(--glowyx-size-xl,1.125rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-body-lg-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-lg-spacing,0em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-body-lg-weight,400)]",
   ],
   body: [
-    "text-[length:var(--glowyx-text-body-size,1rem)] leading-[calc(var(--glowyx-text-body-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-body-size,var(--glowyx-size-lg,1rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-body-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-spacing,0em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-body-weight,400)]",
   ],
   "body-sm": [
-    "text-[length:var(--glowyx-text-body-sm-size,0.875rem)] leading-[calc(var(--glowyx-text-body-sm-line,1.55)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-sm-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-body-sm-size,var(--glowyx-size-md,0.875rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-body-sm-line,1.5)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-body-sm-spacing,0em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-body-sm-weight,400)]",
   ],
   label: [
-    "text-[length:var(--glowyx-text-label-size,0.875rem)] leading-[calc(var(--glowyx-text-label-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-label-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-label-size,var(--glowyx-size-md,0.875rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-label-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-label-spacing,0em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-label-weight,500)]",
   ],
   caption: [
-    "text-[length:var(--glowyx-text-caption-size,0.75rem)] leading-[calc(var(--glowyx-text-caption-line,1.45)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-caption-spacing,0.01em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-caption-size,var(--glowyx-size-xs,0.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-caption-line,1.45)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-caption-spacing,0.005em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-caption-weight,400)]",
   ],
   eyebrow: [
-    "text-[length:var(--glowyx-text-eyebrow-size,0.75rem)] leading-[calc(var(--glowyx-text-eyebrow-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-eyebrow-spacing,0.08em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:max(0.75rem,var(--glowyx-text-eyebrow-size,var(--glowyx-size-xs,0.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[calc(var(--glowyx-text-eyebrow-line,1.4)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-eyebrow-spacing,0.08em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-eyebrow-weight,600)]",
   ],
   code: [
-    "text-[length:var(--glowyx-text-code-size,0.875rem)] leading-[calc(var(--glowyx-text-code-line,1.6)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-code-spacing,0em)*var(--glowyx-text-tracking,1))]",
+    "text-[length:var(--glowyx-text-code-size,0.875em)] leading-[calc(var(--glowyx-text-code-line,1.5)+var(--glowyx-text-leading-extra,0))] tracking-[calc(var(--glowyx-text-code-spacing,0em)*var(--glowyx-text-tracking,1))]",
     "font-[number:var(--glowyx-text-code-weight,400)]",
   ],
 };

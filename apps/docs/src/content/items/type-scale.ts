@@ -8,6 +8,7 @@ export default {
   exports: [
     "typeScale",
     "typeScaleCss",
+    "typeScales",
     "textStyles",
     "TextStyle",
     "TypeStep",

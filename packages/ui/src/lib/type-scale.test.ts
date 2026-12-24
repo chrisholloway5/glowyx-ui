@@ -8,6 +8,7 @@ import {
   textStyles,
   typeScale,
   typeScaleCss,
+  typeScales,
 } from "./type-scale.js";
 
 const names: TypeScaleName[] = ["compact", "standard", "reading", "editorial", "showcase"];
@@ -34,20 +35,28 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe("the ready scales", () => {
   it("have body text of 14, 16 and 18px, and nothing under 12px", () => {
-    expect(typeScale("compact").body.size).toBe("0.875rem");
-    expect(typeScale("standard").body.size).toBe("1rem");
-    expect(typeScale("reading").body.size).toBe("1.125rem");
+    expect(typeScales.compact.body.size).toBe("0.875rem");
+    expect(typeScales.standard.body.size).toBe("1rem");
+    expect(typeScales.reading.body.max).toBe(18 / 16);
     for (const name of names) {
-      for (const [style, { min }] of Object.entries(typeScale(name))) {
+      const { code, ...scale } = typeScales[name];
+      for (const [style, { min }] of Object.entries(scale)) {
         expect(min * 16, `${style} in ${name}`).toBeGreaterThanOrEqual(12);
       }
+      expect(scale["body-sm"].min * 16, name).toBeGreaterThanOrEqual(13);
+      expect(code.size, name).toBe("0.875em");
     }
+  });
+
+  it("standard has the steps that interfaces are used to", () => {
+    const sizes = Object.values(typeScales.standard).map(({ max }) => max * 16);
+    expect(sizes).toEqual([60, 48, 36, 30, 24, 20, 18, 20, 18, 16, 14, 14, 12, 12, 14]);
   });
 
   it("never let a larger style be smaller than the next, at any width", () => {
     const order: TextStyle[] = textStyles.slice(0, 7);
     for (const name of names) {
-      const scale = typeScale(name);
+      const scale = typeScales[name];
       for (const width of [320, 500, 800, 1280]) {
         const sizes = order.map((style) => measure(scale[style].size, width));
         expect(sizes, `${name} at ${width}px`).toEqual([...sizes].sort((a, b) => b - a));
@@ -57,7 +66,7 @@ describe("the ready scales", () => {
   });
 
   it.each(names)("%s: no largest size is over 2.5 times its smallest", (name) => {
-    for (const [style, { min, max }] of Object.entries(typeScale(name))) {
+    for (const [style, { min, max }] of Object.entries(typeScales[name])) {
       expect(max / min, style).toBeLessThanOrEqual(2.5);
     }
   });
@@ -65,7 +74,9 @@ describe("the ready scales", () => {
   it.each(names)(
     "%s: every size doubles with the browser's text, in a narrow window and a wide one",
     (name) => {
-      for (const [style, { size, min, max }] of Object.entries(typeScale(name))) {
+      for (const [style, { size, min, max }] of Object.entries(typeScales[name])) {
+        // A part of the text around it, whose size doubles.
+        if (style === "code") continue;
         for (const width of [320, 1280]) {
           const normal = measure(size, width);
           expect(measure(size, width, 32) / normal, `${style} at ${width}px`).toBeCloseTo(2, 5);
@@ -79,14 +90,20 @@ describe("the ready scales", () => {
 
 describe("type-scale.css", () => {
   it.each(names)("holds what typeScaleCss writes for %s", (name) => {
-    const selector = `[data-type-scale="${name}"]`;
-    const written = values(typeScaleCss(name, selector), selector);
+    const selector = `.type-${name}`;
+    const written = values(typeScaleCss(typeScales[name], selector), selector);
     expect(written).toHaveLength(60);
     expect(values(sheet, selector)).toEqual(written);
   });
 
   it("starts the page, and a shadow root, with the standard scale", () => {
-    expect(sheet).toMatch(/:host,\s+:root,\s+\[data-type-scale="standard"\] \{/);
+    expect(sheet).toMatch(/:host,\s+:root,\s+\.type-standard \{/);
+  });
+
+  it("takes another scale from a class on the element that holds a shadow root", () => {
+    for (const name of names.filter((name) => name !== "standard")) {
+      expect(sheet).toMatch(new RegExp(`:host\\(\\.type-${name}\\),\\s+\\.type-${name} \\{`));
+    }
   });
 
   it("gives every language it names more room, and joined letters no spacing", () => {
@@ -110,8 +127,12 @@ describe("a scale of your own", () => {
     const scale = typeScale({ base: 17, ratio: 1.2 });
     expect(scale.body).toMatchObject({ min: 17 / 16, max: 17 / 16, size: "1.0625rem" });
     expect(scale["title-md"].max * 16).toBe(20);
-    expect(scale["display-lg"].max * 16).toBe(42);
-    for (const { min, max } of Object.values(scale)) {
+    expect(scale["display-lg"].max * 16).toBe(51);
+    // 1.13, 0.65 of the way from 1 to 1.2, to the power of 6.
+    expect(scale["display-lg"].min * 16).toBe(35);
+    const { code, ...others } = scale;
+    expect(code.size).toBe("0.875em");
+    for (const { min, max } of Object.values(others)) {
       expect(min * 16).toBe(Math.round(min * 16));
       expect(max * 16).toBe(Math.round(max * 16));
     }
@@ -147,25 +168,24 @@ describe("a scale of your own", () => {
     (_, options, message) => {
       expect(() => typeScale(options)).toThrow(message);
       vi.stubEnv("NODE_ENV", "production");
-      expect(typeScale(options)).toEqual(typeScale("standard"));
+      expect(typeScale(options)).toEqual(typeScales.standard);
     },
   );
 
   it("text that grows too much throws in development, and grows less in production", () => {
     const options = { base: 16, ratio: 1.5, minRatio: 1.1 };
-    expect(() => typeScale(options)).toThrow(/display-lg grows from 26px to 122px/);
+    expect(() => typeScale(options)).toThrow(/display-lg grows from 28px to 182px/);
     vi.stubEnv("NODE_ENV", "production");
     const { min, max } = typeScale(options)["display-lg"];
-    expect([min * 16, max * 16]).toEqual([49, 122]);
+    expect([min * 16, max * 16]).toEqual([73, 182]);
   });
 
-  it("a name nobody knows throws in development, and is the standard scale in production", () => {
-    for (const name of ["huge", "toString"] as unknown as TypeScaleName[]) {
-      vi.stubEnv("NODE_ENV", "development");
-      expect(() => typeScale(name)).toThrow(`there is no scale "${name}"`);
-      vi.stubEnv("NODE_ENV", "production");
-      expect(typeScale(name)).toEqual(typeScale("standard"));
-    }
+  it("never makes text to read smaller than 14px, or notes smaller than 12px", () => {
+    const scale = typeScale({ base: 11, ratio: 1.2 });
+    const sizes = (["lead", "body-lg", "body", "body-sm", "label", "caption"] as const).map(
+      (style) => scale[style].min * 16,
+    );
+    expect(sizes).toEqual([14, 14, 14, 13, 12, 12]);
   });
 
   it("is CSS for the root, or for any selector", () => {

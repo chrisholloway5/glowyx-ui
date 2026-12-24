@@ -26,17 +26,18 @@ export type TextStyle = (typeof textStyles)[number];
 
 /**
  * `compact` has 14px text for dense tools, `standard` 16px, `reading` 18px for long texts. `editorial`
- * takes larger steps, and `showcase` has very large displays.
+ * takes larger steps, and `showcase` has very large displays. In the stylesheet each is a class:
+ * `type-compact` and so on.
  */
 export type TypeScaleName = "compact" | "standard" | "reading" | "editorial" | "showcase";
 
 /** One text style of a scale. */
 export interface TypeStep {
-  /** The size on a narrow screen or in a narrow container, in rem. */
+  /** The size on a narrow screen or in a narrow container, in rem. For `code` in em, of the text around it. */
   min: number;
   /** The size where there is room, in rem. The same as `min` for a style that doesn't grow. */
   max: number;
-  /** The two as CSS: `"1rem"`, or a `clamp()` between them. */
+  /** The two as CSS: `"1rem"`, or a `clamp()` between them. `"0.875em"` for `code`. */
   size: string;
   /** The line height, as a multiple of the size. */
   line: number;
@@ -54,7 +55,7 @@ export interface TypeScaleOptions {
   ratio: number;
   /** The size of body text at `from`. Default: `base`. */
   minBase?: number | undefined;
-  /** The ratio at `from`. Default: half as far above 1 as `ratio`. */
+  /** The ratio at `from`. Default: 0.65 times as far above 1 as `ratio`. */
   minRatio?: number | undefined;
   /** The width in px, of the container or else the window, up to which everything has its smallest size. Default 320. */
   from?: number | undefined;
@@ -69,97 +70,30 @@ interface Look {
   /** What the style is of the base: a power of the ratio, or a plain factor. */
   power?: number | undefined;
   factor?: number | undefined;
+  /** In px, what a small base never takes it under. Default 12, which is as small as text can be read. */
+  least?: number | undefined;
   line: number;
   spacing: number;
   weight: number;
 }
 
 const looks: Readonly<Record<TextStyle, Look>> = {
-  "display-lg": { power: 5, line: 1.05, spacing: -0.025, weight: 650 },
-  "display-md": { power: 4, line: 1.1, spacing: -0.0225, weight: 650 },
-  "display-sm": { power: 3, line: 1.15, spacing: -0.02, weight: 650 },
-  "title-xl": { power: 2, line: 1.2, spacing: -0.015, weight: 600 },
-  "title-lg": { power: 1.5, line: 1.3, spacing: -0.01, weight: 600 },
-  "title-md": { power: 1, line: 1.35, spacing: 0, weight: 600 },
-  "title-sm": { power: 0.5, line: 1.4, spacing: 0, weight: 600 },
-  lead: { factor: 1.25, line: 1.5, spacing: 0, weight: 400 },
-  "body-lg": { factor: 1.125, line: 1.6, spacing: 0, weight: 400 },
-  body: { factor: 1, line: 1.6, spacing: 0, weight: 400 },
-  "body-sm": { factor: 0.875, line: 1.55, spacing: 0, weight: 400 },
+  "display-lg": { power: 6, line: 1.05, spacing: -0.025, weight: 650 },
+  "display-md": { power: 5, line: 1.08, spacing: -0.022, weight: 650 },
+  "display-sm": { power: 4, line: 1.12, spacing: -0.02, weight: 650 },
+  "title-xl": { power: 3, line: 1.2, spacing: -0.018, weight: 600 },
+  "title-lg": { power: 2, line: 1.25, spacing: -0.014, weight: 600 },
+  "title-md": { power: 1, line: 1.35, spacing: -0.01, weight: 600 },
+  "title-sm": { power: 0.5, line: 1.4, spacing: -0.006, weight: 600 },
+  lead: { factor: 1.25, least: 14, line: 1.5, spacing: 0, weight: 400 },
+  "body-lg": { factor: 1.125, least: 14, line: 1.6, spacing: 0, weight: 400 },
+  body: { factor: 1, least: 14, line: 1.6, spacing: 0, weight: 400 },
+  "body-sm": { factor: 0.875, least: 13, line: 1.5, spacing: 0, weight: 400 },
   label: { factor: 0.875, line: 1.4, spacing: 0, weight: 500 },
-  caption: { factor: 0.75, line: 1.45, spacing: 0.01, weight: 400 },
+  caption: { factor: 0.75, line: 1.45, spacing: 0.005, weight: 400 },
   eyebrow: { factor: 0.75, line: 1.4, spacing: 0.08, weight: 600 },
-  code: { factor: 0.875, line: 1.6, spacing: 0, weight: 400 },
-};
-
-/** In px, `[smallest, largest]` for what grows. `lines` are those that differ from the table above. */
-interface Drawn {
-  sizes: Readonly<Record<TextStyle, number | readonly [number, number]>>;
-  lines?: Partial<Record<TextStyle, number>> | undefined;
-}
-
-const scales: Readonly<Record<TypeScaleName, Drawn | TypeScaleOptions>> = {
-  compact: {
-    sizes: {
-      "display-lg": [32, 48],
-      "display-md": [28, 40],
-      "display-sm": [26, 32],
-      "title-xl": [22, 24],
-      "title-lg": 20,
-      "title-md": 17,
-      "title-sm": 15,
-      lead: 16,
-      "body-lg": 15,
-      body: 14,
-      "body-sm": 13,
-      label: 13,
-      caption: 12,
-      eyebrow: 12,
-      code: 13,
-    },
-    lines: { lead: 1.45, "body-lg": 1.5, body: 1.5, "body-sm": 1.45, code: 1.5 },
-  },
-  standard: {
-    sizes: {
-      "display-lg": [40, 72],
-      "display-md": [36, 60],
-      "display-sm": [32, 48],
-      "title-xl": [26, 30],
-      "title-lg": [22, 24],
-      "title-md": 20,
-      "title-sm": 18,
-      lead: [18, 20],
-      "body-lg": 18,
-      body: 16,
-      "body-sm": 14,
-      label: 14,
-      caption: 12,
-      eyebrow: 12,
-      code: 14,
-    },
-  },
-  reading: {
-    sizes: {
-      "display-lg": [42, 80],
-      "display-md": [38, 64],
-      "display-sm": [34, 52],
-      "title-xl": [29, 36],
-      "title-lg": [25, 28],
-      "title-md": [22, 24],
-      "title-sm": 20,
-      lead: [21, 24],
-      "body-lg": 20,
-      body: 18,
-      "body-sm": 16,
-      label: 15,
-      caption: 14,
-      eyebrow: 13,
-      code: 16,
-    },
-    lines: { lead: 1.55, "body-lg": 1.65, body: 1.7, "body-sm": 1.6, caption: 1.5 },
-  },
-  editorial: { base: 18, ratio: 1.333, minBase: 17, minRatio: 1.2 },
-  showcase: { base: 16, ratio: 1.5, minRatio: 1.25 },
+  // Always of the text it stands in, so that it fits in a title as well as in a note.
+  code: { factor: 0.875, line: 1.5, spacing: 0, weight: 400 },
 };
 
 /**
@@ -180,7 +114,6 @@ function inDevelopment(): boolean {
   }
 }
 
-const rem = (px: number) => px / 16;
 /** Without the 0.30000000000000004 of a computer. */
 const tidy = (value: number) => Number(value.toFixed(4));
 
@@ -196,23 +129,21 @@ function fluid(min: number, max: number, from: number, to: number): string {
   return `clamp(${tidy(min)}rem, ${tidy(min)}rem + ${tidy(cqi)}cqi - ${tidy((cqi * from) / 100)}px, ${tidy(max)}rem)`;
 }
 
+/** `sizeOf` gives the smallest and the largest size of a style, in px. */
 function build(
-  size: (style: TextStyle) => readonly [number, number],
-  { lines, from = 320, to = 1280 }: Pick<Drawn, "lines"> & Pick<TypeScaleOptions, "from" | "to">,
+  sizeOf: (style: TextStyle) => readonly [min: number, max: number],
+  from = 320,
+  to = 1280,
 ): TypeScale {
   const steps = textStyles.map((style): [TextStyle, TypeStep] => {
-    const [min, max] = size(style).map(rem) as [number, number];
-    const { line, spacing, weight } = looks[style];
+    const { factor = 1, line, spacing, weight } = looks[style];
+    const looksLike = { line, spacing: `${spacing}em`, weight };
+    if (style === "code")
+      return [style, { min: factor, max: factor, size: `${factor}em`, ...looksLike }];
+    const [min, max] = sizeOf(style);
     return [
       style,
-      {
-        min,
-        max,
-        size: fluid(min, max, from, to),
-        line: lines?.[style] ?? line,
-        spacing: `${spacing}em`,
-        weight,
-      },
+      { min: min / 16, max: max / 16, size: fluid(min / 16, max / 16, from, to), ...looksLike },
     ];
   });
   return Object.fromEntries(steps) as Record<TextStyle, TypeStep>;
@@ -243,51 +174,80 @@ function problemWith({
   }
 }
 
-function ownScale(options: TypeScaleOptions): TypeScale {
-  const { base, ratio, minBase = base, minRatio } = options;
-  /** In whole px, and never under 12, which is as small as text can be read. */
-  const at = ({ power, factor = 1 }: Look, base: number, ratio: number) =>
-    Math.max(12, Math.round(base * (power === undefined ? factor : ratio ** power)));
-  return build((style) => {
-    const look = looks[style];
-    const max = at(look, base, ratio);
-    const min = at(look, minBase, minRatio ?? 1 + (ratio - 1) / 2);
-    // The halfway ratio is ours, so a small size it makes too small is ours to mend. One that somebody chose isn't.
-    if (max > min * MOST && minRatio !== undefined && inDevelopment()) {
-      throw new Error(
-        `typeScale: ${style} grows from ${min}px to ${max}px, over ${MOST} times as large, so zooming can't make it twice its size. Raise minRatio or lower ratio.`,
-      );
-    }
-    return [Math.max(min, Math.ceil(max / MOST)), max];
-  }, options);
+/** The sizes that a base and a ratio make, in whole px. */
+function fromRatio({
+  base,
+  ratio,
+  minBase = base,
+  minRatio,
+  from,
+  to,
+}: TypeScaleOptions): TypeScale {
+  const at = ({ power, factor = 1, least = 12 }: Look, base: number, ratio: number) =>
+    Math.max(least, Math.round(base * (power === undefined ? factor : ratio ** power)));
+  return build(
+    (style) => {
+      const look = looks[style];
+      const max = at(look, base, ratio);
+      const min = at(look, minBase, minRatio ?? 1 + (ratio - 1) * 0.65);
+      // The smaller ratio is ours, so a small size it makes too small is ours to mend. One that somebody chose isn't.
+      if (max > min * MOST && minRatio !== undefined && inDevelopment()) {
+        throw new Error(
+          `typeScale: ${style} grows from ${min}px to ${max}px, over ${MOST} times as large, so zooming can't make it twice its size. Raise minRatio or lower ratio.`,
+        );
+      }
+      return [Math.max(min, Math.ceil(max / MOST)), max];
+    },
+    from,
+    to,
+  );
 }
 
+/** In px. Drawn by hand: the round steps that interfaces are used to, which no ratio makes. */
+const standardSizes: Readonly<Record<TextStyle, readonly [min: number, max: number]>> = {
+  "display-lg": [37, 60],
+  "display-md": [32, 48],
+  "display-sm": [28, 36],
+  "title-xl": [26, 30],
+  "title-lg": [22, 24],
+  "title-md": [19, 20],
+  "title-sm": [18, 18],
+  lead: [18, 20],
+  "body-lg": [18, 18],
+  body: [16, 16],
+  "body-sm": [14, 14],
+  label: [14, 14],
+  caption: [12, 12],
+  eyebrow: [12, 12],
+  code: [14, 14],
+};
+
+const makeScales = (): Readonly<Record<TypeScaleName, TypeScale>> => ({
+  compact: fromRatio({ base: 14, ratio: 1.2, minRatio: 1.15 }),
+  standard: build((style) => standardSizes[style]),
+  reading: fromRatio({ base: 18, ratio: 1.2, minBase: 17, minRatio: 1.14 }),
+  editorial: fromRatio({ base: 17, ratio: 1.333, minBase: 16, minRatio: 1.18 }),
+  showcase: fromRatio({ base: 16, ratio: Math.SQRT2, minRatio: 1.22 }),
+});
+
+/** The five ready scales, as `styles/type-scale.css` has them. */
+export const typeScales = /* @__PURE__ */ makeScales();
+
 /**
- * The fifteen text styles of a ready scale, or of one of your own from a base and a ratio. Numbers that
- * can't make a scale throw in development; in production they give the standard one.
+ * The fifteen text styles of a scale of your own, from a base and a ratio. Numbers that can't make a
+ * scale throw in development; in production they give the standard one.
  */
-export function typeScale(scale: TypeScaleName | TypeScaleOptions): TypeScale {
-  const wanted =
-    typeof scale === "string" ? (Object.hasOwn(scales, scale) ? scales[scale] : undefined) : scale;
-  const problem = !wanted
-    ? `there is no scale "${scale}"`
-    : "sizes" in wanted
-      ? undefined
-      : problemWith(wanted);
-  if (problem && inDevelopment()) throw new Error(`typeScale: ${problem}.`);
-  const used = problem || !wanted ? scales.standard : wanted;
-  if (!("sizes" in used)) return ownScale(used);
-  return build((style) => {
-    const size = used.sizes[style];
-    return typeof size === "number" ? [size, size] : size;
-  }, used);
+export function typeScale(options: TypeScaleOptions): TypeScale {
+  const problem = problemWith(options);
+  if (!problem) return fromRatio(options);
+  if (inDevelopment()) throw new Error(`typeScale: ${problem}.`);
+  return typeScales.standard;
 }
 
 /** A scale as CSS: a rule that sets its sixty variables on `selector`, for a stylesheet or a style tag. */
-export function typeScaleCss(scale: TypeScaleName | TypeScale, selector = ":root"): string {
-  const steps = typeof scale === "string" ? typeScale(scale) : scale;
+export function typeScaleCss(scale: TypeScale, selector = ":root"): string {
   const lines = textStyles.flatMap((style) => {
-    const { size, line, spacing, weight } = steps[style];
+    const { size, line, spacing, weight } = scale[style];
     const values = { size, line, spacing, weight };
     return Object.entries(values).map(
       ([name, value]) => `  --glowyx-text-${style}-${name}: ${value};`,

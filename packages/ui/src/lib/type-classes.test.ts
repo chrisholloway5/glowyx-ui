@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { clampRgb, formatCss, interpolate, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
 import { type TextLook, textClasses, textLines } from "./type-classes.js";
-import { textStyles, typeScale } from "./type-scale.js";
+import { textStyles, typeScales } from "./type-scale.js";
 
 const lib = import.meta.dirname;
 const styles = join(lib, "..", "styles");
@@ -32,14 +32,30 @@ describe("textClasses", () => {
   });
 
   it("falls back to exactly the standard scale", () => {
-    const standard = typeScale("standard");
+    const steps = new Set<string>();
     for (const size of textStyles) {
-      const classes = textClasses({ size }).replaceAll("_", " ");
-      const { size: length, line, spacing, weight } = standard[size];
+      // The largest size can be a theme's own step, which is the standard one when there is none.
+      const classes = textClasses({ size })
+        .replaceAll("_", " ")
+        .replace(/var\(--glowyx-size-(\w+),([\d.]+rem)\)/, (_, step, length) => {
+          steps.add(`${step} ${length}`);
+          return length;
+        });
+      const { size: length, line, spacing, weight } = typeScales.standard[size];
       const values = { size: length.replaceAll(", ", ","), line, spacing, weight };
       for (const [part, value] of Object.entries(values)) {
         expect(classes).toContain(`var(--glowyx-text-${size}-${part},${value})`);
       }
+    }
+    // Two styles that share a step agree on what it is.
+    const names = [...steps].map((step) => step.split(" ")[0]);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("lets a theme's weight for headings go before the scale's, and leaves the rest alone", () => {
+    for (const size of textStyles) {
+      const heading = /^(display|title)/.test(size);
+      expect(textClasses({ size }).includes("var(--glowyx-heading-weight,"), size).toBe(heading);
     }
   });
 
