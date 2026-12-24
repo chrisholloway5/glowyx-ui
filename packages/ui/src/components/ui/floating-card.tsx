@@ -496,6 +496,8 @@ const onPicture = cn(
   "sm:[[data-slot=floating-card]:has(>[data-slot=floating-card-media])>&]:bg-popover",
   "sm:[[data-slot=floating-card]:has(>[data-slot=floating-card-media])>&]:text-popover-foreground",
   "sm:[[data-slot=floating-card]:has(>[data-slot=floating-card-media])>&]:shadow-sm",
+  // Its ground is the card's own there.
+  "forced-colors:sm:[[data-slot=floating-card]:has(>[data-slot=floating-card-media])>&]:border",
 );
 
 /** The cross in the corner. Put it last. */
