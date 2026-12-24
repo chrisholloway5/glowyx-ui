@@ -131,6 +131,15 @@ test("stands there without a flight when it is open from the start", async ({ pa
   expect(names).toBe(0);
 });
 
+test("a card that can't be opened doesn't look as if it could", async ({ page }) => {
+  await open(page, "Disabled");
+  await expect(page.getByRole("button", { name: "Story" })).toHaveCSS("cursor", "not-allowed");
+  const shadow = await card(page).evaluate((el) => getComputedStyle(el).boxShadow);
+  await card(page).hover();
+  await page.waitForTimeout(250);
+  await expect(card(page)).toHaveCSS("box-shadow", shadow);
+});
+
 test("only fades with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Plain");

@@ -55,6 +55,16 @@ export function Arrived() {
   return <Story defaultOpen duration={3} />;
 }
 
+export function Disabled() {
+  return (
+    <ExpandingCard>
+      <ExpandingCardPreview style={{ width: 220 }}>
+        <ExpandingCardTrigger disabled>Story</ExpandingCardTrigger>
+      </ExpandingCardPreview>
+    </ExpandingCard>
+  );
+}
+
 /** The owner takes the card away while its view is open. */
 export function Filtered() {
   const [open, setOpen] = useState(false);

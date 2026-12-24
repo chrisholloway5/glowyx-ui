@@ -124,7 +124,8 @@ export const ExpandingCardPreview = forwardRef<HTMLElement, ExpandingCardPreview
       cn(
         cardClasses,
         "relative isolate overflow-clip transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
-        "hover:border-input hover:shadow-md",
+        "not-has-[[data-slot=expanding-card-trigger][data-disabled]]:hover:border-input",
+        "not-has-[[data-slot=expanding-card-trigger][data-disabled]]:hover:shadow-md",
         // Not visibility: the focus has to come back to the button in it.
         "data-away:opacity-0",
         "outline-ring has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-[3px] has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-offset-2",
@@ -153,7 +154,7 @@ export const ExpandingCardTrigger = forwardRef<HTMLButtonElement, ExpandingCardT
         data-slot="expanding-card-trigger"
         className={mergeClassName(
           cn(
-            "cursor-pointer appearance-none border-0 bg-transparent p-0 text-start text-inherit [font:inherit] wrap-break-word",
+            "cursor-pointer appearance-none border-0 bg-transparent p-0 text-start text-inherit [font:inherit] wrap-break-word data-disabled:cursor-not-allowed",
             "after:absolute after:inset-0 after:z-1 after:content-['']",
             // The card draws the focus.
             "focus-visible:underline focus-visible:outline-0",
@@ -201,7 +202,7 @@ function Surface() {
         "pointer-events-none absolute inset-0 -z-1 box-border overflow-clip rounded-[inherit] border border-border bg-card max-sm:border-0",
         popupClasses.shadow,
         // In dark mode the upper edge catches some light.
-        "before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-foreground/20 before:opacity-(--glow-dark) before:content-['']",
+        "before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-foreground/20 before:opacity-[var(--glow-dark,0)] before:content-['']",
       )}
     />
   );
