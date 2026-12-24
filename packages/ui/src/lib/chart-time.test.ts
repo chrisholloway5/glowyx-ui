@@ -453,6 +453,48 @@ describe("timeUnit", () => {
     expect(timeUnit(read(["2026-01-01", "2026-02-01", "2026-02-01"]))).toBe("day");
   });
 
+  it("knows a day that begins later, because the clocks skip its midnight", () => {
+    for (const [zone, ...days] of [
+      ["Asia/Beirut", "2026-03-28", "2026-03-29", "2026-03-30"],
+      ["America/Havana", "2026-03-07", "2026-03-08", "2026-03-09"],
+      ["America/Sao_Paulo", "2018-11-03", "2018-11-04", "2018-11-05"],
+      // Its clocks skipped 44 minutes and 30 seconds.
+      ["Africa/Monrovia", "1972-01-06", "1972-01-07", "1972-01-08"],
+    ] as const) {
+      expect(timeUnit(read(days, zone), zone), zone).toBe("day");
+    }
+    // The second midnight of a day doesn't begin it.
+    const midnights = read(["2026-11-01T00:00-04:00", "2026-11-01T00:00-05:00"]);
+    expect(timeUnit(midnights, "America/Havana")).toBe("hour");
+  });
+
+  it("sees two rows in one second whichever comes first", () => {
+    for (const start of [0, 60_000, 61_000]) {
+      expect(timeUnit([start, start + 500])).toBe("millisecond");
+      expect(timeUnit([start + 500, start])).toBe("millisecond");
+    }
+    expect(timeUnit([61_000, 61_000])).toBe("second");
+    expect(timeUnit([Number.NaN, 61_000, null])).toBe("second");
+  });
+
+  it("lets formatTime write any two times apart, also where the clocks change", () => {
+    const steps = [500, 1_000, 60_000, 30 * 60_000, HOUR, 6 * HOUR, DAY, 7 * DAY];
+    for (const [zone, change] of [
+      ["Europe/Berlin", "2026-10-25T01:00Z"],
+      ["Asia/Beirut", "2026-03-28T22:00Z"],
+      ["America/Havana", "2026-11-01T05:00Z"],
+      ["Australia/Lord_Howe", "2026-04-04T15:00Z"],
+      ["Pacific/Apia", "2011-12-30T10:00Z"],
+    ] as const) {
+      for (const step of steps) {
+        const times = Array.from({ length: 13 }, (_, i) => at(change) + (i - 6) * step);
+        const unit = timeUnit(times, zone);
+        const texts = times.map((time) => formatTime(time, unit, "en-GB", zone));
+        expect(new Set(texts).size, `${zone} ${step} ${texts.join(" | ")}`).toBe(times.length);
+      }
+    }
+  });
+
   it("goes by the calendar of the zone and skips what is missing", () => {
     const days = read(["2026-03-28", "2026-03-29", "2026-03-30"], "Europe/Berlin");
     expect(timeUnit([null, ...days, null], "Europe/Berlin")).toBe("day");

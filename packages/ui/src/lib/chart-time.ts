@@ -57,7 +57,7 @@ function formatter(
 
 /**
  * How far a zone's clock is ahead of UTC over a stretch of six days: before a change, and from it on. No zone has
- * changed its clock twice in less than seven.
+ * changed its clock twice within that.
  */
 interface Stretch {
   before: number;
@@ -264,7 +264,7 @@ function stepsBetween(
 
 /**
  * About `count` round times between two others: whole minutes, midnights, Mondays, first days of a month, all on the
- * clock and calendar of `timeZone`. Never more than twice as many and one, and at least two if there is room for two.
+ * clock and calendar of `timeZone`. From a `count` of 3 on never more than twice as many and one, and at least two if there is room for two.
  * None are finer than `finest`: give it the unit of the rows, or three days get ticks at noon.
  */
 export function timeTicks(
@@ -404,7 +404,7 @@ export function formatTime(
 }
 
 /**
- * How exactly `formatTime` has to write these times to tell them apart: "day" when all are midnights in the zone, "month"
+ * How exactly `formatTime` has to write these times to tell them apart: "day" when all begin a day in the zone, "month"
  * or "year" when at least three all begin one, else "hour", "minute", "second" or, for two in one second, "millisecond".
  */
 export function timeUnit(times: readonly (number | null)[], timeZone = "UTC"): TimeUnit {
@@ -413,12 +413,12 @@ export function timeUnit(times: readonly (number | null)[], timeZone = "UTC"): T
   let minutes = true;
   let months = true;
   let years = true;
-  const seconds = new Map<number, number>();
   const starts = new Set<number>();
   for (const time of times) {
     if (time === null || !isTime(time)) continue;
     const wall = wallOf(time, timeZone);
-    days &&= wall % DAY === 0;
+    // Where the clocks skip midnight, a day begins at one o'clock. Where they show it twice, at the first.
+    days &&= whenShown(Math.floor(wall / DAY) * DAY, timeZone) === time;
     hours &&= wall % HOUR === 0;
     minutes &&= wall % MINUTE === 0;
     if (days) {
@@ -426,13 +426,19 @@ export function timeUnit(times: readonly (number | null)[], timeZone = "UTC"): T
       months &&= date.getUTCDate() === 1;
       years &&= months && date.getUTCMonth() === 0;
       if (months && starts.size < 3) starts.add(wall);
-    } else if (!minutes) {
-      const second = Math.floor(wall / SECOND);
+    }
+  }
+  if (!days && !minutes) {
+    const seconds = new Map<number, number>();
+    for (const time of times) {
+      if (time === null || !isTime(time)) continue;
+      const second = Math.floor(time / SECOND);
       if ((seconds.get(second) ?? time) !== time) return "millisecond";
       seconds.set(second, time);
     }
+    return "second";
   }
-  if (!days) return hours ? "hour" : minutes ? "minute" : "second";
+  if (!days) return hours ? "hour" : "minute";
   if (starts.size < 3 || !months) return "day";
   return years ? "year" : "month";
 }
