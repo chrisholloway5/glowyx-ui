@@ -239,6 +239,19 @@ describe("useAddressState", () => {
     expect(result.current[0]).toEqual(defaults);
   });
 
+  it("doesn't bring back what a router has written, once the address is as before", () => {
+    const navigate = (search: string) => go(search || location.pathname);
+    const { result, rerender } = use({ navigate });
+    act(() => result.current[1]({ q: "oak" }));
+    wait();
+    rerender({ navigate });
+    expect(result.current[0].q).toBe("oak");
+    // A link "Clear", which the router follows without a step in the history.
+    go("/orders");
+    rerender({ navigate });
+    expect(result.current[0].q).toBe("");
+  });
+
   it("tries again when the browser refuses", () => {
     const { result } = use();
     const replace = vi.spyOn(history, "replaceState").mockImplementationOnce(() => {

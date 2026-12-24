@@ -311,7 +311,12 @@ const tell = () => {
 function livePending(): Pending | undefined {
   if (!pending || pending.path !== location.pathname) return undefined;
   const { sentFrom, more } = pending;
-  return sentFrom !== undefined && !more && location.search !== sentFrom ? undefined : pending;
+  if (sentFrom !== undefined && !more && location.search !== sentFrom) {
+    // The router has it. Kept, it would show again whenever the address is what it was before.
+    drop();
+    return undefined;
+  }
+  return pending;
 }
 
 const currentSearch = () => {
