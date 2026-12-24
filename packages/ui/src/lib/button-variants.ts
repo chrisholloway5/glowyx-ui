@@ -22,6 +22,9 @@ const press = {
   strong:
     "[:where(&:not(:disabled,[data-disabled]))]:active:inset-shadow-[0_0_0_999px_--theme(--color-foreground/20%)]",
   soft: "[:where(&:not(:disabled,[data-disabled]))]:active:inset-shadow-[0_0_0_999px_--theme(--color-foreground/10%)]",
+  // For an icon in the brand colour over its hover fill, which a stronger one would bring too close.
+  faint:
+    "[:where(&:not(:disabled,[data-disabled]))]:active:inset-shadow-[0_0_0_999px_--theme(--color-foreground/8%)]",
 };
 
 /**
@@ -78,10 +81,7 @@ export const buttonVariants = cva(
           press.strong,
           forcedEdge,
         ],
-        link: [
-          "text-primary underline-offset-4 [:where(&:not(:disabled,[data-disabled]))]:hover:underline focus-visible:ring-ring",
-          press.soft,
-        ],
+        link: "text-primary underline-offset-4 [:where(&:not(:disabled,[data-disabled]))]:hover:underline focus-visible:ring-ring",
       },
       size: {
         sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-4",
@@ -96,11 +96,12 @@ export const buttonVariants = cva(
       },
     },
     compoundVariants: [
+      { variant: "link", size: ["sm", "md", "default", "lg"], class: press.soft },
       {
-        // There is no text to underline under a pointer, so it takes ghost's fill.
+        // There is no text to underline under a pointer, so it takes a fill, a little under ghost's.
         variant: "link",
         size: ["icon-xs", "icon-sm", "icon", "icon-lg"],
-        class: "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted",
+        class: ["[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted/80", press.faint],
       },
     ],
     defaultVariants: { variant: "default", size: "md" },
