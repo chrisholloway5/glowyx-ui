@@ -224,6 +224,7 @@ import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
 import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
+import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
 import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
@@ -539,6 +540,7 @@ import popoverLayoutContextItem from "../content/items/popover-layout-context.ts
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import presenceItem from "../content/items/presence.ts";
+import pressRippleItem from "../content/items/press-ripple.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
@@ -640,11 +642,13 @@ import sortableListItem from "../content/items/sortable-list.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
 import speedDialItem from "../content/items/speed-dial.ts";
+import sphereItem from "../content/items/sphere.ts";
 import spinnerItem from "../content/items/spinner.ts";
 import splitButtonItem from "../content/items/split-button.ts";
 import splitLayoutItem from "../content/items/split-layout.ts";
 import splitTextItem from "../content/items/split-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
+import springItem from "../content/items/spring.ts";
 import stackItem from "../content/items/stack.ts";
 import stackedBarChartItem from "../content/items/stacked-bar-chart.ts";
 import statItem from "../content/items/stat.ts";
@@ -742,6 +746,7 @@ import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDocumentOrderItem from "../content/items/use-document-order.ts";
 import useDocumentTitleItem from "../content/items/use-document-title.ts";
 import useDraftItem from "../content/items/use-draft.ts";
+import useDragGestureItem from "../content/items/use-drag-gesture.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
@@ -1131,10 +1136,12 @@ export const items: readonly Item[] = [
   borderBeamItem,
   clickBurstItem,
   dockItem,
+  flipCardItem,
   hoverHighlightItem,
   magneticItem,
   marqueeItem,
   orbitItem,
+  pressRippleItem,
   pulseRingItem,
   spotlightCardItem,
   tiltCardItem,
@@ -1370,6 +1377,7 @@ export const items: readonly Item[] = [
   useDocumentOrderItem,
   useDocumentTitleItem,
   useDraftItem,
+  useDragGestureItem,
   useDragOrderItem,
   useEdgeInsetItem,
   useElapsedItem,
@@ -1656,6 +1664,8 @@ export const items: readonly Item[] = [
   shopDataItem,
   sitePageItem,
   skipLinkTargetItem,
+  sphereItem,
+  springItem,
   statFigureItem,
   stateIconItem,
   statusStylesItem,

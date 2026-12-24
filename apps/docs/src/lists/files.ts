@@ -2285,6 +2285,22 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-classes",
     "lib/type-scale",
   ],
+  "flip-card": [
+    "components/effects/flip-card",
+    "components/ui/button",
+    "hooks/use-controllable-state",
+    "hooks/use-frame",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-part",
+    "hooks/use-reduced-motion",
+    "hooks/use-stable-callback",
+    "lib/button-variants",
+    "lib/card-classes",
+    "lib/effect-numbers",
+    "lib/glow",
+    "lib/hold-hidden-inputs",
+    "lib/merge-class-name",
+  ],
   "floating-card": [
     "components/ui/floating-card",
     "components/ui/button",
@@ -3692,6 +3708,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
   ],
+  "press-ripple": ["components/effects/press-ripple", "hooks/use-attach", "lib/effect-numbers"],
   "preview-card": ["components/ui/preview-card", "lib/merge-class-name", "lib/popup-styles"],
   "previous-next": [
     "components/ui/previous-next",
@@ -5158,6 +5175,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-document-order": ["hooks/use-document-order", "hooks/use-isomorphic-layout-effect"],
   "use-document-title": ["hooks/use-document-title", "hooks/use-isomorphic-layout-effect"],
   "use-draft": ["hooks/use-draft", "lib/remembered"],
+  "use-drag-gesture": ["hooks/use-drag-gesture", "hooks/use-attach", "lib/hotkey"],
   "use-drag-order": [
     "hooks/use-drag-order",
     "hooks/use-announce",

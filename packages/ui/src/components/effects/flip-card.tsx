@@ -328,6 +328,7 @@ export const FlipCard = forwardRef<HTMLElement, FlipCardProps>(function FlipCard
     defaultTagName: "div",
     render,
     ref: [forwardedRef, root],
+    // eslint-disable-next-line -- only its handlers read a ref, and nothing calls them while it renders
     props: mergeProps<"div">(own, props),
   });
 });

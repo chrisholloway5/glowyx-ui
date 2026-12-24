@@ -337,10 +337,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Border Beam](https://chrisholloway5.github.io/glowyx-ui/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://chrisholloway5.github.io/glowyx-ui/docs/components/click-burst/) | A small burst of light from the point you click. |
 | [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
+| [Flip Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/flip-card/) | A card with two sides that turns over when it is asked to. |
 | [Hover Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-highlight/) | A soft pane that glides to the item under the pointer or the focus. |
 | [Magnetic](https://chrisholloway5.github.io/glowyx-ui/docs/components/magnetic/) | Makes a button lean towards the pointer, with a little light on that side. |
 | [Marquee](https://chrisholloway5.github.io/glowyx-ui/docs/components/marquee/) | A row or a column of logos, quotes or links that scrolls without end. |
 | [Orbit](https://chrisholloway5.github.io/glowyx-ui/docs/components/orbit/) | Icons or pictures that circle round something in the middle. |
+| [Press Ripple](https://chrisholloway5.github.io/glowyx-ui/docs/components/press-ripple/) | A soft wave of light from the point where something is pressed. |
 | [Pulse Ring](https://chrisholloway5.github.io/glowyx-ui/docs/components/pulse-ring/) | Rings that spread from a small thing people should notice. |
 | [Spotlight Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
 | [Tilt Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
@@ -611,6 +613,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useDocumentOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-document-order/) | Numbers things that stand anywhere in a page by their order in it. |
 | [useDocumentTitle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-document-title/) | Sets the tab's title, for a number that changes or a call that comes in. |
 | [useDraft](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
+| [useDragGesture](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-drag-gesture/) | Follows a drag by mouse, pen or finger without stealing the page's scrolling. |
 | [useDragOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-drag-order/) | Lets people put things in another order by pointer, by touch and from the keyboard. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
 | [useElapsed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-elapsed/) | Counts the time since a moment, once a second, and stops when the work does. |

@@ -673,6 +673,10 @@
       "types": "./dist/components/ui/fit-text.d.ts",
       "default": "./dist/components/ui/fit-text.js"
     },
+    "./flip-card": {
+      "types": "./dist/components/effects/flip-card.d.ts",
+      "default": "./dist/components/effects/flip-card.js"
+    },
     "./floating-card": {
       "types": "./dist/components/ui/floating-card.d.ts",
       "default": "./dist/components/ui/floating-card.js"
@@ -1168,6 +1172,10 @@
     "./presence": {
       "types": "./dist/components/ui/presence.d.ts",
       "default": "./dist/components/ui/presence.js"
+    },
+    "./press-ripple": {
+      "types": "./dist/components/effects/press-ripple.d.ts",
+      "default": "./dist/components/effects/press-ripple.js"
     },
     "./preview-card": {
       "types": "./dist/components/ui/preview-card.d.ts",
@@ -1816,6 +1824,10 @@
     "./use-draft": {
       "types": "./dist/hooks/use-draft.d.ts",
       "default": "./dist/hooks/use-draft.js"
+    },
+    "./use-drag-gesture": {
+      "types": "./dist/hooks/use-drag-gesture.d.ts",
+      "default": "./dist/hooks/use-drag-gesture.js"
     },
     "./use-drag-order": {
       "types": "./dist/hooks/use-drag-order.d.ts",

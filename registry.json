@@ -3273,6 +3273,18 @@
       ]
     },
     {
+      "name": "flip-card",
+      "type": "registry:ui",
+      "title": "Flip Card",
+      "description": "A card with two sides that turns over when it is asked to.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/flip-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-highlight",
       "type": "registry:ui",
       "title": "Hover Highlight",
@@ -3316,6 +3328,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/orbit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "press-ripple",
+      "type": "registry:ui",
+      "title": "Press Ripple",
+      "description": "A soft wave of light from the point where something is pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/press-ripple.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6762,6 +6786,18 @@
       ]
     },
     {
+      "name": "use-drag-gesture",
+      "type": "registry:hook",
+      "title": "useDragGesture",
+      "description": "Follows a drag by mouse, pen or finger without stealing the page's scrolling.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-drag-gesture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-drag-order",
       "type": "registry:hook",
       "title": "useDragOrder",
@@ -10177,6 +10213,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/skip-link-target.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sphere",
+      "type": "registry:lib",
+      "title": "Sphere",
+      "description": "Turns places on a globe into points on a screen.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sphere.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "spring",
+      "type": "registry:lib",
+      "title": "Spring",
+      "description": "Steps a spring the same way at every frame rate.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/spring.ts",
           "type": "registry:lib"
         }
       ]

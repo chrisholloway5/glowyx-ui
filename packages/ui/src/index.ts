@@ -361,6 +361,18 @@ export {
   type DockProps,
 } from "./components/effects/dock.js";
 export {
+  FlipCard,
+  FlipCardBack,
+  type FlipCardBackProps,
+  type FlipCardChangeDetails,
+  FlipCardFront,
+  type FlipCardFrontProps,
+  type FlipCardOwnProps,
+  type FlipCardProps,
+  FlipCardTrigger,
+  type FlipCardTriggerProps,
+} from "./components/effects/flip-card.js";
+export {
   GradientText,
   type GradientTextOwnProps,
   type GradientTextProps,
@@ -399,6 +411,11 @@ export {
   type ParticlesOwnProps,
   type ParticlesProps,
 } from "./components/effects/particles.js";
+export {
+  PressRipple,
+  type PressRippleOwnProps,
+  type PressRippleProps,
+} from "./components/effects/press-ripple.js";
 export {
   PulseRing,
   type PulseRingOwnProps,
@@ -3744,6 +3761,11 @@ export {
   type UseDraftReturn,
   useDraft,
 } from "./hooks/use-draft.js";
+export {
+  type DragGestureFrame,
+  type UseDragGestureOptions,
+  useDragGesture,
+} from "./hooks/use-drag-gesture.js";
 export {
   type DragOrderChoice,
   type DragOrderGroup,

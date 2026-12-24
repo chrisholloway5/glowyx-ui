@@ -109,6 +109,7 @@ export const drawings = {
   "file-item": () => import("../variants/file-item.tsx"),
   "file-type-icon": () => import("../variants/file-type-icon.tsx"),
   "fit-text": () => import("../variants/fit-text.tsx"),
+  "flip-card": () => import("../variants/flip-card.tsx"),
   "floating-card": () => import("../variants/floating-card.tsx"),
   "form-layout": () => import("../variants/form-layout.tsx"),
   "funnel-chart": () => import("../variants/funnel-chart.tsx"),
