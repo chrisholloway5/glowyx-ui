@@ -489,8 +489,11 @@ export async function worstContrast(
 const measured =
   /^(width|height|inline-size|block-size|top|right|bottom|left|inset.*|transform|(perspective|transform)-origin|grid-template.*)$/;
 
-/** The computed styles of an effect's own pieces, with its animations taken off. */
-function pieces(root: Locator, slug: string): Promise<Record<string, string>[]> {
+/**
+ * The computed styles of an effect's own pieces, and of what they draw with `::before` and `::after`,
+ * with its animations taken off.
+ */
+export function pieces(root: Locator, slug: string): Promise<Record<string, string>[]> {
   return root.evaluate(
     (el, { slug, measured }) => {
       for (const animation of el.getAnimations({ subtree: true })) animation.cancel();
@@ -498,8 +501,13 @@ function pieces(root: Locator, slug: string): Promise<Record<string, string>[]> 
       const own = (piece: Element) =>
         piece.matches(".glowyx, [data-slot]") ||
         piece.getAttributeNames().some((name) => name.startsWith(`data-${slug}-`));
-      return [el, ...[...el.querySelectorAll("*")].filter(own)].map((piece) => {
-        const style = getComputedStyle(piece);
+      const drawn = [el, ...[...el.querySelectorAll("*")].filter(own)].flatMap((piece) => [
+        getComputedStyle(piece),
+        ...["::before", "::after"]
+          .map((pseudo) => getComputedStyle(piece, pseudo))
+          .filter(({ content }) => content !== "none" && content !== "normal"),
+      ]);
+      return drawn.map((style) => {
         const read = Object.fromEntries(
           [...style]
             .filter((name) => !name.startsWith("--") && !skip.test(name))
@@ -515,6 +523,95 @@ function pieces(root: Locator, slug: string): Promise<Record<string, string>[]> 
   );
 }
 
+/**
+ * Opens a page and expects that nothing under the root moves: no animation or transition runs, or has
+ * begun and is over already. Two pictures of the page have to be the same as well, which finds what
+ * script moves.
+ */
+export async function expectNothingMoves(
+  page: Page,
+  open: () => Promise<Locator>,
+  timeout?: number,
+): Promise<void> {
+  await page.addInitScript(() => {
+    const begun: Event[] = [];
+    Object.assign(window, { begun });
+    for (const type of ["animationstart", "transitionrun"]) {
+      window.addEventListener(type, (event) => begun.push(event), true);
+    }
+  });
+  const root = await open();
+  await page.waitForTimeout(200);
+  expect(await running(root), "running").toBe(0);
+  const begun = await root.evaluate((el) =>
+    (window as unknown as { begun: Event[] }).begun
+      .filter(({ target }) => el.contains(target as Node))
+      .map((event) => (event as AnimationEvent).animationName ?? event.type),
+  );
+  expect(begun, "begun since the page opened").toEqual([]);
+  const picture = () => page.screenshot({ animations: "allow" });
+  await expect
+    .poll(
+      async () => {
+        const before = await picture();
+        await page.waitForTimeout(300);
+        return before.equals(await picture());
+      },
+      { message: "two pictures are the same", ...(timeout && { timeout }) },
+    )
+    .toBe(true);
+}
+
+/**
+ * What is wrong with the words under the root on paper, with its animations held at their start. Words
+ * that are read aloud have to be seen, but for a copy in `sr-only`. Of those in `aria-hidden`, which may
+ * hold a word that waits for its turn, some have to be. An effect without words has no problem.
+ */
+export function printProblems(root: Locator): Promise<string[]> {
+  return root.evaluate((el) => {
+    for (const animation of el.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+    const alpha = (colour: string) =>
+      colour === "transparent"
+        ? 0
+        : Number(/^rgba\(.*, ([\d.]+)\)$|\/ ([\d.]+)\)$/.exec(colour)?.slice(1).find(Boolean) ?? 1);
+    const canBeSeen = (words: Node[], piece: Element) => {
+      const range = document.createRange();
+      const boxed = words.some((node) => {
+        range.selectNode(node);
+        return [...range.getClientRects()].some((box) => box.width > 0 && box.height > 0);
+      });
+      let opacity = 1;
+      for (let at: Element | null = piece; at; at = at.parentElement) {
+        opacity *= Number(getComputedStyle(at).opacity);
+      }
+      return boxed && opacity === 1 && getComputedStyle(piece).visibility === "visible";
+    };
+    const problems: string[] = [];
+    let words = 0;
+    let seen = 0;
+    for (const piece of [el, ...el.querySelectorAll("*")]) {
+      const say = (problem: string) => problems.push(`${piece.localName}: ${problem}`);
+      const style = getComputedStyle(piece);
+      if (style.getPropertyValue("print-color-adjust") === "exact") say("exact");
+      const own = [...piece.childNodes].filter(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+      );
+      if (!own.length || piece.localName === "style" || piece instanceof SVGElement) continue;
+      words++;
+      const paint = style.getPropertyValue("-webkit-text-fill-color");
+      if (alpha(style.color) < 1 || alpha(paint) < 1) say(`${style.color}, ${paint}`);
+      if (piece.closest(".sr-only")) continue;
+      if (canBeSeen(own, piece)) seen++;
+      else if (!piece.closest("[aria-hidden=true]")) say(`"${piece.textContent}" can't be seen`);
+    }
+    if (words && !seen) problems.push("no word can be seen");
+    return problems;
+  });
+}
+
 /** The checks that are the same for every effect. What stays readable without script is for each effect's own spec. */
 export function testEffectPage(
   slug: string,
@@ -526,9 +623,7 @@ export function testEffectPage(
     test("nothing runs under reduced motion, with script or without", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       for (const hydrate of ["never", "now"] as const) {
-        const root = await open(page, scene, { hydrate });
-        await page.waitForTimeout(200);
-        expect(await running(root), hydrate).toBe(0);
+        await expectNothingMoves(page, () => open(page, scene, { hydrate }));
       }
     });
 
@@ -549,30 +644,7 @@ export function testEffectPage(
 
     test("prints its words, and forces no colour onto paper", async ({ page }) => {
       await page.emulateMedia({ media: "print" });
-      const root = await open(page, scene);
-      const found = await root.evaluate((el) => {
-        const alpha = (colour: string) =>
-          colour === "transparent"
-            ? 0
-            : Number(
-                /^rgba\(.*, ([\d.]+)\)$|\/ ([\d.]+)\)$/.exec(colour)?.slice(1).find(Boolean) ?? 1,
-              );
-        return [el, ...el.querySelectorAll("*")].flatMap((piece) => {
-          const style = getComputedStyle(piece);
-          const problems: string[] = [];
-          if (style.getPropertyValue("print-color-adjust") === "exact") problems.push("exact");
-          const words = [...piece.childNodes].some(
-            (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
-          );
-          if (words && piece.localName !== "style") {
-            const paint = style.getPropertyValue("-webkit-text-fill-color");
-            if (alpha(style.color) < 1 || alpha(paint) < 1)
-              problems.push(`${style.color}, ${paint}`);
-          }
-          return problems.map((problem) => `${piece.localName}: ${problem}`);
-        });
-      });
-      expect(found).toEqual([]);
+      expect(await printProblems(await open(page, scene))).toEqual([]);
     });
 
     if (!continuous) return;

@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 import {
   contrastNextToText,
   effectPage,
+  expectNothingMoves,
   expectPausedStill,
+  pieces,
+  printProblems,
   states,
   worstContrast,
 } from "./page.js";
@@ -57,4 +60,35 @@ test("a contrast reading leaves the page as it was", async ({ page }) => {
     if (scene === "Pauses") await check;
     else await expect(check).rejects.toThrow("running after paused");
   }
+});
+
+test("words that nobody can see on paper are a problem", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  for (const scene of ["PrintsWords", "PrintsOneOfTwo"]) {
+    expect(await printProblems(await open(page, scene)), scene).toEqual([]);
+  }
+  for (const scene of [
+    "PrintsHidden",
+    "PrintsFaint",
+    "PrintsNothing",
+    "PrintsOneCopy",
+    "PrintsLater",
+  ]) {
+    expect(await printProblems(await open(page, scene)), scene).not.toEqual([]);
+  }
+});
+
+test("a short animation counts as motion, and so does what script moves", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expectNothingMoves(page, () => open(page, "Still"));
+  for (const scene of ["Short", "Script"]) {
+    const check = expectNothingMoves(page, () => open(page, scene), 2000);
+    await expect(check, scene).rejects.toThrow();
+  }
+});
+
+test("a reset that changes ::before is noticed", async ({ page }) => {
+  const plain = await pieces(await open(page, "Padded"), "helpers");
+  const reset = await pieces(await open(page, "Padded", { host: "reset" }), "helpers");
+  expect(reset).not.toEqual(plain);
 });
