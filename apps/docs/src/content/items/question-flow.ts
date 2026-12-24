@@ -79,7 +79,7 @@ const flowProps: PropDocs<QuestionFlowOwnProps> = {
 };
 
 const questionProps: PropDocs<FlowQuestionOwnProps> = {
-  name: { type: "string", required: true, description: "The name of its answer." },
+  name: { type: "string", description: "The name of its answer. Required." },
   required: {
     type: "boolean",
     default: "false",
