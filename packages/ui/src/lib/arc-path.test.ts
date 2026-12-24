@@ -92,11 +92,25 @@ describe("arcPath", () => {
     expect(arcPath({ start: 0, end: 360, inner: 30, outer: 50, gap: 4, corner: 4 })).toBe(whole);
   });
 
-  it("splits what is more than half a turn, so that no browser takes the short way round", () => {
-    const { length } = pieces(arcPath({ start: 0, end: 359.9, inner: 30, outer: 50 })).filter(
-      ({ command }) => command === "A",
-    );
-    expect(length).toBe(4);
+  it("keeps every arc on its circle, in spite of rounded ends", () => {
+    // The centre that a browser works out, as in SVG's own notes. Near half a turn a thousandth moves it far.
+    const centreOf = (from: Piece, { x, y, radius }: Piece, way: number) => {
+      const half = Math.hypot(x - from.x, y - from.y) / 2;
+      const off = (way * Math.sqrt(Math.max(0, radius ** 2 - half ** 2))) / (2 * half);
+      return Math.hypot(
+        (x + from.x) / 2 - off * (y - from.y),
+        (y + from.y) / 2 + off * (x - from.x),
+      );
+    };
+    for (let end = 91.3; end < 359.9; end += 4.43) {
+      const all = pieces(arcPath({ start: 0.7, end, inner: 197.3, outer: 203.7, gap: 2 }));
+      expect(all.length).toBeGreaterThan(3);
+      all.forEach((piece, i) => {
+        if (piece.command !== "A") return;
+        const way = piece.radius > 200 ? 1 : -1;
+        expect(centreOf(all[i - 1] as Piece, piece, way)).toBeLessThan(0.01);
+      });
+    }
   });
 
   it("draws the same whichever end comes first", () => {
@@ -128,7 +142,7 @@ describe("arcPath", () => {
     // Drawn on until they cross, they would cut a notch far into the slice.
     const all = pieces(arcPath({ start: 0, end: 350, inner: 0, outer: 50, gap: 2 }));
     const middle = all.filter(({ x, y }) => Math.hypot(x, y) < 25);
-    expect(middle).toHaveLength(2);
+    expect(middle.length).toBeGreaterThanOrEqual(2);
     for (const { x, y } of middle) expect(Math.hypot(x, y)).toBeCloseTo(1, 2);
   });
 
@@ -293,6 +307,19 @@ describe("shareAngles", () => {
       { start: 360, end: 270 },
       { start: 270, end: 0 },
     ]);
+  });
+
+  it("ends exactly where it is told to, whatever the angles", () => {
+    for (const [from, to] of [
+      [-100.1, 33.3],
+      [0.1, 0.7],
+      [77.7, -212.9],
+    ] as const) {
+      const arcs = shareAngles([3, 1, 0.7, 0], { from, to, least: 0.01 });
+      expect(arcs[0]?.start).toBe(from);
+      expect(arcs[2]?.end).toBe(to);
+      expect(arcs[3]).toEqual({ start: to, end: to });
+    }
   });
 
   it("gives one value all of it, and no value nothing", () => {

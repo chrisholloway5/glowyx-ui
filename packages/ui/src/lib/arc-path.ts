@@ -44,19 +44,30 @@ function written(angle: number, radius: number): string {
   return `${x} ${y}`;
 }
 
-/** An SVG arc around 0,0 from one angle to another, in halves past half a turn: from a point to itself SVG draws nothing. */
+const arcTo = (radius: number, way: 0 | 1, angle: number) =>
+  `A${round(radius)} ${round(radius)} 0 0 ${way} ${written(angle, radius)}`;
+
+/**
+ * An SVG arc around 0,0 from one angle to another, in stretches of a third of a turn at most. A browser works out the
+ * centre from the two ends and the radius. Near half a turn, a rounded thousandth in them moves it by half a unit, and
+ * past it an arc would need another flag.
+ */
 function turn(from: number, to: number, radius: number): string {
-  const r = round(radius);
+  const count = Math.max(1, Math.ceil(Math.abs(to - from) / 120));
   const way = to > from ? 1 : 0;
-  const half =
-    Math.abs(to - from) > 180 ? `A${r} ${r} 0 0 ${way} ${written((from + to) / 2, radius)}` : "";
-  return `${half}A${r} ${r} 0 0 ${way} ${written(to, radius)}`;
+  return Array.from({ length: count }, (_, i) =>
+    arcTo(radius, way, i === count - 1 ? to : from + ((to - from) * (i + 1)) / count),
+  ).join("");
 }
 
-/** A whole ring or disc. The hole turns the other way, so it stays open under any fill rule. */
+/**
+ * A whole ring or disc, each circle in two halves: from a point to itself SVG draws nothing. The hole turns the other
+ * way, so it stays open under any fill rule.
+ */
 function ringPath(inner: number, outer: number): string {
-  const circle = (radius: number, to: number) => `M${written(0, radius)}${turn(0, to, radius)}Z`;
-  return circle(outer, TURN) + (round(inner) > 0 ? circle(inner, -TURN) : "");
+  const circle = (radius: number, way: 0 | 1) =>
+    `M${written(0, radius)}${arcTo(radius, way, 180)}${arcTo(radius, way, 0)}Z`;
+  return circle(outer, 1) + (round(inner) > 0 ? circle(inner, 0) : "");
 }
 
 /**
@@ -188,12 +199,14 @@ export function shareAngles(
   sum = others.reduce((total, i) => total + (parts[i] as number), 0);
   for (const i of others) angles[i] = ((parts[i] as number) / sum) * room;
 
-  /** The last one with a size ends exactly at the arc's end, whatever the sum's rounding says. */
+  /** From the last one with a size on, all end exactly at `to`, whatever the sum's rounding says. */
   const last = sizes.reduce((found, size, i) => (size > 0 ? i : found), Number.POSITIVE_INFINITY);
   let at = 0;
+  let start = from;
   return angles.map((angle, i) => {
-    const start = from + way * at;
-    at = i >= last ? span : Math.min(span, at + angle);
-    return { start, end: from + way * at };
+    at = Math.min(span, at + angle);
+    const arc = { start, end: i >= last ? to : from + way * at };
+    start = arc.end;
+    return arc;
   });
 }
