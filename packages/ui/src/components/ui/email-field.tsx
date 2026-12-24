@@ -119,6 +119,8 @@ const defaultLabels: EmailFieldLabels = {
 
 const defaultText = (email: ReactNode) => <>Did you mean {email}?</>;
 
+// Physical sides: text-right. The input reads from the left on every page, but stands at the page's start.
+
 /** The most domains in the list. With more, typing one more letter is faster than reading. */
 const MOST = 6;
 
@@ -129,8 +131,8 @@ const Parts = ({
   localClassName,
 }: {
   email: string;
-  className?: string;
-  localClassName?: string;
+  className?: string | undefined;
+  localClassName?: string | undefined;
 }) => (
   <>
     <span data-slot="email-field-local" className={cn("shrink-[999] truncate", localClassName)}>
