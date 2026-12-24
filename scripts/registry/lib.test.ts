@@ -459,6 +459,14 @@ export const title = cn("text-lg");
     });
   });
 
+  it("adds the colour of the shadows to a stylesheet that reads it", () => {
+    const own = parseTokens(":root { --shadow-color: a; } .dark { --shadow-color: b; }");
+    expect(cssVarsFor(".x { color: var(--shadow-color, #000); }", own)).toEqual({
+      light: { "shadow-color": "a" },
+      dark: { "shadow-color": "b" },
+    });
+  });
+
   it("adds glow tokens only for sources that use them", () => {
     const vars = cssVarsFor('const c = "var(--glow-2, oklch(0.7 0.19 30))";', tokens);
     expect(Object.keys(vars?.light ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);

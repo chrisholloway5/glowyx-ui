@@ -424,6 +424,7 @@ const TOKEN_GROUPS = [
   ["destructive-foreground"],
   ["overlay"],
   ["popup-shadow"],
+  ["shadow-color"],
   ["glow-dark"],
 ];
 
