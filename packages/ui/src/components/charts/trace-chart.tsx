@@ -16,8 +16,8 @@ import {
   createContext,
   type ForwardedRef,
   forwardRef,
-  isValidElement,
   type KeyboardEvent,
+  type ReactElement,
   type ReactNode,
   type RefObject,
   useCallback,
@@ -866,7 +866,8 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
   };
   // What stands above the rows comes before them for the keyboard too.
   const parts = Children.toArray(children);
-  const isAfter = (part: ReactNode) => isValidElement(part) && typeOf(part) === TraceChartDetails;
+  // `toArray` leaves out what draws nothing, and a text has no type.
+  const isAfter = (part: ReactNode) => typeOf(part as ReactElement) === TraceChartDetails;
 
   const cells =
     "relative grid w-full min-w-0 [grid-template-columns:var(--trace-names)_minmax(0,1fr)_var(--trace-tracks)] @max-md:[grid-template-columns:minmax(0,1fr)]";
