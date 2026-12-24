@@ -208,6 +208,26 @@ test("draws the caller's line, on the text itself or on the link around it", asy
   ).toEqual(["rgb(255, 0, 0)", "wavy", "3px"]);
 });
 
+test("leaves the page's own layers in their order when it is mounted later", async ({ page }) => {
+  await open(page, "Later");
+  const colours = () =>
+    page.evaluate(() =>
+      [document.body, document.querySelector("main")].map(
+        (el) => el && getComputedStyle(el).backgroundColor,
+      ),
+    );
+  const own = ["rgb(255, 240, 200)", "rgb(200, 0, 0)"];
+  expect(await colours()).toEqual(own);
+  await page.getByRole("button", { name: "Show it" }).click();
+  const word = page.locator("[data-split-text-word]").first();
+  await expect(word).toHaveCSS("text-decoration-line", "underline");
+  // React 19 puts our CSS in front of the app's, so the layers that it names come first.
+  expect(await page.evaluate(() => document.head.querySelector("style")?.dataset.href)).toBe(
+    "glowyx-split-text",
+  );
+  expect(await colours()).toEqual(own);
+});
+
 test("a link's line comes with its words, under the spaces too", async ({ page }) => {
   await open(page, "Lines");
   const gaps = page.getByTestId("parent").locator("[data-split-text-gap]");

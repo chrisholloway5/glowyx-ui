@@ -25,7 +25,10 @@ const pieces = ":is([data-split-text-word],[data-split-text-letter],[data-split-
 const styles = [
   // Hands the line of a link around it on to the words, which are boxes that no line reaches into. In
   // the base layer, so that a class such as underline wins with Tailwind and without it. A root that
-  // brings a line of its own, as a link does, keeps it.
+  // brings a line of its own, as a link does, keeps it. React 19 can put this in front of the app's
+  // CSS, where naming base alone would make it the lowest layer: the app's colours in it would lose to
+  // ours in theme. So the order comes first, as Tailwind and the usual resets have it.
+  "@layer reset,theme,base;",
   "@layer base{[data-glowyx-split-text]:not(:any-link,del,ins,s,u){text-decoration:inherit}}",
   "@keyframes glowyx-split-text-rise{from{transform:translateY(.4em)}}",
   // Coral turns to cobalt in one short step, because between the two lies a mauve.

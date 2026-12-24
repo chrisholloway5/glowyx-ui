@@ -110,6 +110,24 @@ export function Lines() {
   );
 }
 
+/** An app that keeps its colours in `@layer base`, above a reset, and shows the effect later. */
+export function Later() {
+  const [shown, setShown] = useState(false);
+  return (
+    <main>
+      <style>
+        {
+          "@layer reset{main{background:white}}@layer base{:root{--background:rgb(255,240,200)}main{background:rgb(200,0,0)}}"
+        }
+      </style>
+      <button type="button" onClick={() => setShown(true)}>
+        Show it
+      </button>
+      {shown && <SplitText className="underline">Light that moves</SplitText>}
+    </main>
+  );
+}
+
 export function Panel() {
   return (
     <div style={{ height: 100, overflow: "auto" }}>
