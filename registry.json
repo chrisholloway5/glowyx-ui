@@ -11901,6 +11901,18 @@
       ]
     },
     {
+      "name": "print-area",
+      "type": "registry:component",
+      "title": "Print Area",
+      "description": "Prints one part of a page alone, on paper of the right size, in ink-saving colours.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/print-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "prompt-template-parts",
       "type": "registry:lib",
       "title": "Prompt Template Parts",

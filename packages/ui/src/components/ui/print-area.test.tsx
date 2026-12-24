@@ -50,7 +50,19 @@ function Shop({ children, ...props }: Partial<PrintAreaProps> & { children?: Rea
   );
 }
 
+/** An app with a use of its own for the keys. */
+function ShopWithKeys({ onKeys }: { onKeys: () => void }) {
+  useHotkey("mod+p", onKeys);
+  return <Shop whole />;
+}
+
 const button = (name = "Print the invoice") => screen.getByRole("button", { name });
+
+/** Presses a button, and waits until the dialog has been opened. */
+async function press(name?: string) {
+  await userEvent.click(button(name));
+  await waitFor(() => expect(button(name)).not.toHaveAttribute("aria-busy"));
+}
 
 /** Presses Ctrl+P. Returns whether the browser is left to open a dialog of its own. */
 async function pressKeys(on: Element = document.body): Promise<boolean> {
@@ -64,7 +76,7 @@ async function pressKeys(on: Element = document.body): Promise<boolean> {
 describe("PrintArea", () => {
   it("prints the area of the button under its title, and gives the page its own back", async () => {
     render(<Shop />, { wrapper: StrictMode });
-    await userEvent.click(button());
+    await press();
     expect(printed).toHaveBeenCalledTimes(1);
     expect(seen[0]).toMatchObject({ area: "invoice", title: "Invoice 2041" });
     expect(document.title).toBe("Shop");
@@ -78,13 +90,13 @@ describe("PrintArea", () => {
     [{ paper: "label-a6", margin: "0" }, "size: 105mm 148mm; margin: 0"],
   ] as const)("has its paper and margin: %o", async (props, css) => {
     render(<Shop {...props} />);
-    await userEvent.click(button());
+    await press();
     expect(seen[0]?.css).toContain(`@page { ${css} }`);
   });
 
   it("makes a receipt as long as what is on it", async () => {
     render(<Shop paper="receipt-80mm" />);
-    await userEvent.click(button());
+    await press();
     expect(seen[0]?.css).toMatch(/@page \{ size: 80mm \d+px; margin: 4mm \}/);
   });
 
@@ -97,8 +109,8 @@ describe("PrintArea", () => {
         <PrintButton for="label">Print the label</PrintButton>
       </Shop>,
     );
-    await userEvent.click(button("Print the label"));
-    await userEvent.click(button());
+    await press("Print the label");
+    await press();
     expect(seen.map(({ area }) => area)).toEqual(["label", "invoice"]);
     expect(seen[0]?.css).toContain("size: 105mm");
     expect(seen[0]?.css).not.toContain("size: A4");
@@ -110,13 +122,13 @@ describe("PrintArea", () => {
     const onAfterPrint = vi.fn();
     dialog = () => expect(onAfterPrint).not.toHaveBeenCalled();
     render(<Shop onAfterPrint={onAfterPrint} />);
-    await userEvent.click(button());
+    await press();
     expect(printed).toHaveBeenCalledTimes(1);
     expect(onAfterPrint).not.toHaveBeenCalled();
     act(() => void closed());
-    expect(onAfterPrint).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onAfterPrint).toHaveBeenCalledTimes(1));
     dialog = () => act(() => void closed());
-    await userEvent.click(button());
+    await press();
     await waitFor(() => expect(onAfterPrint).toHaveBeenCalledTimes(2));
   });
 
@@ -130,7 +142,7 @@ describe("PrintArea", () => {
     render(<Shop />);
     await user.tab();
     await user.keyboard("{Enter}");
-    expect(printed).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(printed).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(button()).toBe(document.activeElement));
   });
 
@@ -170,7 +182,7 @@ describe("Ctrl+P", () => {
       const held = { key: "p", ctrlKey: true, repeat: true };
       expect(fireEvent.keyDown(document.body, held)).toBe(false);
     });
-    expect(printed).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(printed).toHaveBeenCalledTimes(1));
     expect(seen[0]).toMatchObject({ area: "invoice", title: "Invoice 2041" });
     expect(seen[0]?.css).toContain("size: letter");
   });
@@ -191,7 +203,7 @@ describe("Ctrl+P", () => {
     expect(printed).not.toHaveBeenCalled();
     rerender(<Shop />);
     expect(await pressKeys()).toBe(false);
-    expect(seen[0]?.area).toBe("invoice");
+    await waitFor(() => expect(seen[0]?.area).toBe("invoice"));
   });
 
   it("doesn't count an area in a part of the page that is closed", async () => {
@@ -204,13 +216,13 @@ describe("Ctrl+P", () => {
       </>,
     );
     expect(await pressKeys()).toBe(false);
-    expect(seen[0]?.area).toBe("invoice");
+    await waitFor(() => expect(seen[0]?.area).toBe("invoice"));
   });
 
   it("prints an area that is only for paper", async () => {
     render(<Shop style={{ display: "none" }} />);
     expect(await pressKeys()).toBe(false);
-    expect(seen[0]?.area).toBe("invoice");
+    await waitFor(() => expect(seen[0]?.area).toBe("invoice"));
   });
 
   it("works from a field too", async () => {
@@ -220,7 +232,7 @@ describe("Ctrl+P", () => {
       </Shop>,
     );
     expect(await pressKeys(screen.getByLabelText("Note"))).toBe(false);
-    expect(printed).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(printed).toHaveBeenCalledTimes(1));
   });
 
   it("is the browser's again when the area has gone", async () => {
@@ -231,14 +243,9 @@ describe("Ctrl+P", () => {
 });
 
 describe("Ctrl+P of the app", () => {
-  function App({ onKeys, whole }: { onKeys: () => void; whole: boolean }) {
-    useHotkey("mod+p", onKeys);
-    return <Shop whole={whole} />;
-  }
-
   it("goes on working beside an area with whole", async () => {
     const onKeys = vi.fn();
-    render(<App onKeys={onKeys} whole />);
+    render(<ShopWithKeys onKeys={onKeys} />);
     expect(await pressKeys()).toBe(false);
     expect(onKeys).toHaveBeenCalledTimes(1);
     expect(printed).not.toHaveBeenCalled();
@@ -268,15 +275,16 @@ describe("PrintButton", () => {
     await userEvent.click(button("Print"));
     expect(printed).not.toHaveBeenCalled();
     await act(async () => void fireEvent.load(screen.getByRole("img")));
-    expect(printed).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(printed).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(button("Print")).not.toHaveAttribute("aria-busy"));
   });
 
   it("isn't busy any more once the dialog is open, where a browser doesn't say when it closes", async () => {
     dialog = () => {};
     render(<Shop />);
-    await userEvent.click(button());
-    expect(button()).not.toHaveAttribute("aria-busy");
+    await press();
+    expect(printed).toHaveBeenCalledTimes(1);
+    expect(document.querySelector("[data-glowyx-print]")).not.toBeNull();
   });
 
   it("lets a click handler stop it", async () => {
@@ -286,14 +294,14 @@ describe("PrintButton", () => {
         <PrintButton for="label" onClick={(event) => event.preventDefault()} />
       </>,
     );
-    await userEvent.click(button("Print"));
+    await press("Print");
     expect(printed).not.toHaveBeenCalled();
   });
 
   it("says in development when there is no such area", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<PrintButton for="nothing" />);
-    await userEvent.click(button("Print"));
+    await press("Print");
     expect(printed).not.toHaveBeenCalled();
     expect(warn.mock.calls).toEqual([[expect.stringContaining('id="nothing"')]]);
   });

@@ -674,6 +674,7 @@ import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
 import priceTiersItem from "../content/items/price-tiers.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
+import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
@@ -2025,6 +2026,7 @@ export const items = listOf(
   popoverLayoutContextItem,
   popupStylesItem,
   pricingMathItem,
+  printAreaItem,
   promptTemplatePartsItem,
   pyramidLayersItem,
   qrCodeRefreshItem,
