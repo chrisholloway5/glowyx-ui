@@ -194,6 +194,27 @@ test("a save that resets the form and says so above it leaves the focus where it
   }
 });
 
+for (const next of ["Email", "Which plan"]) {
+  test(`a page that puts the focus on ${next} after a save keeps it there`, async ({ page }) => {
+    await open(page);
+    const form = page.getByTestId("next");
+    await form.evaluate((element, name) => element.setAttribute("data-next", name), next);
+    for (const [saves, from] of [
+      ["1", form.getByRole("button", { name: "Send" })],
+      ["2", form.getByRole("textbox", { name: "City" })],
+    ] as const) {
+      await form.getByRole("switch", { name: "Weekly" }).click();
+      await from.focus();
+      await page.keyboard.press("Enter");
+      await expect(form).toHaveAttribute("data-saves", saves);
+      await expect.poll(() => shown(form)).toEqual([]);
+      // Long enough for a control that starts again to have moved the focus.
+      await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
+      await expect(form.locator(`[aria-label="${next}"]`)).toBeFocused();
+    }
+  });
+}
+
 test("a server's errors stay on controls that nobody touched when the action's reset follows them", async ({
   page,
 }) => {

@@ -12,7 +12,7 @@ import {
   RadioGroupItem,
   Switch,
 } from "glowyx-ui";
-import { type ComponentProps, useActionState, useState } from "react";
+import { type ComponentProps, useActionState, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 declare global {
@@ -181,6 +181,36 @@ function Rejected() {
   );
 }
 
+/** A form that saves, and then takes the person to the control that `data-next` names. */
+function Next() {
+  const [saves, action] = useActionState(async (count: number) => count + 1, 0);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (saves === 0) return;
+    form.current
+      ?.querySelector<HTMLElement>(`[aria-label="${form.current.dataset.next}"]`)
+      ?.focus();
+  }, [saves]);
+  return (
+    <form ref={form} data-testid="next" data-saves={saves} action={action}>
+      <Field name="email">
+        <Input aria-label="Email" />
+      </Field>
+      <Field name="city">
+        <Input aria-label="City" />
+      </Field>
+      <Checkbox aria-label="News" />
+      <Switch aria-label="Weekly" />
+      <RadioGroup aria-label="Plan">
+        <RadioGroupItem aria-label="Pro" value="pro" />
+        <RadioGroupItem aria-label="Another" value="another" />
+        <Input aria-label="Which plan" />
+      </RadioGroup>
+      <Button type="submit">Send</Button>
+    </form>
+  );
+}
+
 const modes = {
   plain: {},
   disabled: { disabled: true },
@@ -256,6 +286,7 @@ function App() {
       <Settings />
       <Saved />
       <Rejected />
+      <Next />
 
       <div onReset={(event) => event.stopPropagation()}>
         <form {...formProps} id="stopped" data-testid="stopped">

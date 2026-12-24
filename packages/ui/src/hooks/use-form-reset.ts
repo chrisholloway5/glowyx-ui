@@ -95,7 +95,7 @@ export function useFormReset<E extends Element>(
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
   const cleanUp = useRef<(() => void) | null>(null);
-  const focused = useRef<{ element: Element; path: string | null } | null>(null);
+  const focused = useRef<{ own: Element; element: Element; path: string | null } | null>(null);
 
   const ref = useCallback(
     (node: E | null) => {
@@ -128,6 +128,7 @@ export function useFormReset<E extends Element>(
       if (own && active) {
         const inPopup = part !== undefined && isInPopupOf(own, active);
         focused.current = {
+          own,
           element: active,
           path: own.contains(active) ? pathTo(own, active) : inPopup ? "" : null,
         };
@@ -149,7 +150,8 @@ export function useFormReset<E extends Element>(
   useEffect(() => {
     const was = focused.current;
     focused.current = null;
-    if (!was) return;
+    // A group stays, so it took nothing from anyone: the page has put the focus where it is now.
+    if (!was || was.own === focusableOf(element.current, part)) return;
     if (was.element.isConnected) {
       // Nothing to do, unless the new control has an autoFocus and took it.
       const own = focusableOf(element.current, part);
