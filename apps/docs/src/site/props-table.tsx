@@ -1,11 +1,8 @@
-import { Kbd } from "glowyx-ui";
+import { Kbd, Table, TableCaption } from "glowyx-ui";
 import { Fragment } from "react";
 import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
 import { TextLink } from "./prose";
 
-// relative holds the hidden "None" of a prop with no default, or it would widen a phone's page.
-const scroller =
-  "relative overflow-x-auto rounded-lg border border-border focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
 // text-start on the cells themselves: browsers centre a th whatever its table says.
 const headCell = "border-border border-b px-4 py-2.5 text-start font-medium text-muted-foreground";
 const cell = "border-border border-t px-4 py-3 text-start align-top";
@@ -14,54 +11,51 @@ const code = "font-mono text-code";
 /** A component's props, with the type and default of each, captioned "<component> props". */
 export function PropsTable({ table }: { table: PropsTableDoc }) {
   return (
-    <div className="flex flex-col gap-2">
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll a wide table */}
-      <div tabIndex={0} className={scroller}>
-        <table className="w-full min-w-[36rem] border-collapse text-sm">
-          <caption className="px-4 pt-3 pb-2 text-start font-semibold">
-            {table.component} props
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col" className={headCell}>
-                Prop
+    <div className="flex flex-col gap-2 *:data-[slot=table-container]:rounded-lg *:data-[slot=table-container]:border *:data-[slot=table-container]:border-border">
+      <Table className="min-w-[36rem]">
+        <TableCaption className="px-4 pt-3 pb-2 font-semibold">
+          {table.component} props
+        </TableCaption>
+        <thead>
+          <tr>
+            <th scope="col" className={headCell}>
+              Prop
+            </th>
+            <th scope="col" className={headCell}>
+              Type
+            </th>
+            <th scope="col" className={headCell}>
+              Default
+            </th>
+            <th scope="col" className={headCell}>
+              Description
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(table.rows).map(([name, row]) => (
+            <tr key={name}>
+              <th scope="row" className={`${cell} font-normal`}>
+                <code className={`${code} font-medium`}>{name}</code>
               </th>
-              <th scope="col" className={headCell}>
-                Type
-              </th>
-              <th scope="col" className={headCell}>
-                Default
-              </th>
-              <th scope="col" className={headCell}>
-                Description
-              </th>
+              <td className={cell}>
+                <code className={`${code} text-muted-foreground`}>{row.type}</code>
+              </td>
+              <td className={cell}>
+                {row.default ? (
+                  <code className={code}>{row.default}</code>
+                ) : (
+                  <>
+                    <span aria-hidden="true">–</span>
+                    <span className="sr-only">None</span>
+                  </>
+                )}
+              </td>
+              <td className={`${cell} leading-6`}>{row.description}</td>
             </tr>
-          </thead>
-          <tbody>
-            {Object.entries(table.rows).map(([name, row]) => (
-              <tr key={name}>
-                <th scope="row" className={`${cell} font-normal`}>
-                  <code className={`${code} font-medium`}>{name}</code>
-                </th>
-                <td className={cell}>
-                  <code className={`${code} text-muted-foreground`}>{row.type}</code>
-                </td>
-                <td className={cell}>
-                  {row.default ? (
-                    <code className={code}>{row.default}</code>
-                  ) : (
-                    <>
-                      <span aria-hidden="true">–</span>
-                      <span className="sr-only">None</span>
-                    </>
-                  )}
-                </td>
-                <td className={`${cell} leading-6`}>{row.description}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </Table>
       {table.inherits ? (
         <p className="text-muted-foreground text-sm">
           {table.inherits.text}{" "}
