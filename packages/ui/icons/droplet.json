@@ -1,0 +1,16 @@
+{
+  "id": "droplet",
+  "title": "Droplet",
+  "category": "weather",
+  "tags": ["water", "liquid", "rain", "humidity", "ink"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11 3a1.25 1.25 0 0 1 2 0c3 3.5 6.5 7 6.5 11.25a7.5 7.5 0 0 1-15 0C4.5 10 8 6.5 11 3z"
+    },
+    {
+      "role": "cut",
+      "arc": [12, 14.25, 3.75, 90, 180]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "moon",
+  "title": "Moon",
+  "category": "weather",
+  "tags": ["dark mode", "night", "evening", "sleep"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11.25 3A9 9 0 1 0 21 12.75A7 7 0 0 1 11.25 3Z"
+    }
+  ]
+}

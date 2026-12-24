@@ -1,0 +1,32 @@
+{
+  "id": "cloud-snow",
+  "title": "Snow",
+  "category": "weather",
+  "tags": ["snowy", "winter", "cold", "forecast"],
+  "shapes": [
+    {
+      "part": "cloud",
+      "move": [0, -3]
+    },
+    {
+      "role": "dot",
+      "circle": [6.5, 19, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 19, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [17.5, 19, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [9.25, 21.5, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [14.75, 21.5, 1]
+    }
+  ]
+}
