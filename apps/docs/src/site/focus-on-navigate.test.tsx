@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { FocusOnNavigate, focusPage } from "./focus-on-navigate";
+import { FocusOnNavigate, focusFilter, focusPage } from "./focus-on-navigate";
 
 let path = "/";
 vi.mock("next/navigation", () => ({ usePathname: () => path }));
@@ -42,6 +42,18 @@ beforeEach(() => {
   document.body.focus();
 });
 afterEach(cleanup);
+
+it("leads from a button that goes back to the field of its list, but only from the keyboard", () => {
+  render(
+    <main>
+      <input type="search" aria-label="Filter" />
+    </main>,
+  );
+  focusFilter({ detail: 1 });
+  expect(document.activeElement).toBe(document.body);
+  focusFilter({ detail: 0 });
+  expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+});
 
 describe("FocusOnNavigate", () => {
   it("leaves the first page alone, and a link within a page", () => {

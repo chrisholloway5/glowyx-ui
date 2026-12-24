@@ -11,6 +11,7 @@ import {
   chunkWith,
   judge,
   kindOf,
+  limits,
   type Page,
   scriptWeight,
   show,
@@ -124,6 +125,7 @@ it("tells a template's file on its page from a few lines to change", () => {
 });
 
 describe("judge", () => {
+  const { script, html, gz, average } = limits.drawn;
   const page = (path: string, weights: Partial<Page> = {}): Page => ({
     path,
     kind: "drawn",
@@ -144,25 +146,37 @@ describe("judge", () => {
     const { rows, problems } = judge(weights({ pages: [page("docs/components/a/index.html")] }));
     expect(problems).toEqual([]);
     expect(rows.every(({ state }) => state === "good")).toBe(true);
-    expect(rows[0]).toMatchObject({ count: 1, sum: 200_000, average: 200_000, limit: 300_000 });
+    expect(rows[0]).toMatchObject({ count: 1, sum: 200_000, average: 200_000, limit: script });
   });
 
-  it("names each page that is over, and warns from 90%", () => {
+  it("names each page that is over, and warns from 95%", () => {
     const { rows, problems } = judge(
       weights({
         pages: [
-          page("docs/components/a/index.html", { script: 300_001 }),
-          page("docs/components/b/index.html", { gz: 54_000 }),
-          page("docs/components/c/index.html", { html: 600_000 }),
+          page("docs/components/a/index.html", { script: script + 1 }),
+          page("docs/components/b/index.html", { gz: 0.95 * gz }),
+          page("docs/components/c/index.html", { html: 0.94 * html }),
         ],
       }),
     );
     expect(problems).toEqual([
-      "Component: HTML on average: 266.7 kB of HTML, over 250 kB",
-      "/docs/components/a/: 300 kB of script, gzipped, over 300 kB",
+      `/docs/components/a/: ${show(script)} of script, gzipped, over ${show(script)}`,
     ]);
-    expect(rows.slice(0, 4).map(({ state }) => state)).toEqual(["over", "near", "near", "over"]);
-    expect(rows[0]?.largest[0]).toEqual({ name: "/docs/components/a/", size: 300_001 });
+    expect(rows.slice(0, 3).map(({ state }) => state)).toEqual(["over", "good", "near"]);
+    expect(rows[0]?.largest[0]).toEqual({ name: "/docs/components/a/", size: script + 1 });
+  });
+
+  it("finds what has grown on every page in the average, where no single one is over", () => {
+    const heavier = { script: average.script + 1, html: average.html + 1 };
+    const { rows, problems } = judge(
+      weights({ pages: ["a", "b"].map((id) => page(`docs/components/${id}/index.html`, heavier)) }),
+    );
+    expect(problems).toEqual([
+      `Component: script, gzipped, on average: ${show(average.script)} of script, gzipped, over ${show(average.script)}`,
+      `Component: HTML on average: ${show(average.html)} of HTML, over ${show(average.html)}`,
+    ]);
+    const over = rows.filter(({ state }) => state === "over").map(({ title }) => title);
+    expect(over).toEqual(["Component: script, gzipped, on average", "Component: HTML on average"]);
   });
 
   it("adds up the lists of names, and holds each code file alone", () => {
@@ -201,12 +215,19 @@ describe("judge", () => {
 
   it("prints a table for the terminal and one for a run's summary", () => {
     const { rows, problems } = judge(
-      weights({ pages: [page("docs/components/a/index.html", { script: 310_000 })] }),
+      weights({ pages: [page("docs/components/a/index.html", { script: script + 10_000 })] }),
     );
-    expect(asText(rows)).toMatch(/^OVER: Component: script, gzipped +1 +310 kB/m);
+    const [weight, most] = [show(script + 10_000), show(script)];
+    expect(asText(rows)).toMatch(
+      new RegExp(`^OVER: Component: script, gzipped +1 +${weight}`, "m"),
+    );
     const summary = asMarkdown(rows, problems);
-    expect(summary).toContain("- **/docs/components/a/: 310 kB of script, gzipped, over 300 kB**");
-    expect(summary).toContain("| **Component: script, gzipped (over)** | 1 | 310 kB | 310 kB |");
+    expect(summary).toContain(
+      `- **/docs/components/a/: ${weight} of script, gzipped, over ${most}**`,
+    );
+    expect(summary).toContain(
+      `| **Component: script, gzipped (over)** | 1 | ${weight} | ${weight} |`,
+    );
   });
 });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, hotkeyAria, isApple, Kbd, toast, useHotkey } from "glowyx-ui";
+import { Button, hotkeyAria, isApple, Kbd, useHotkey } from "glowyx-ui";
 import { Search } from "lucide-react";
 import {
   type ComponentType,
@@ -81,6 +81,8 @@ export function SearchButton() {
       } catch {
         if (early.current !== mine) return;
         settle();
+        // It came after the page, so it is there also without a network now.
+        const { toast } = await import("../late-toaster");
         toast.error("Search couldn’t load", {
           id: "search",
           description:

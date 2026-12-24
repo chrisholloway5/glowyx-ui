@@ -43,6 +43,27 @@ export const guide: Guide = {
       ),
     },
     {
+      id: "in-development",
+      title: "A slow first start",
+      content: (
+        <>
+          <P>
+            An import from <InlineCode>glowyx-ui</InlineCode> makes Vite read every component the
+            first time you run <InlineCode>npm run dev</InlineCode>, which takes some seconds. From
+            a path of its own, such as <InlineCode>glowyx-ui/button</InlineCode>, it reads only what
+            that one needs. The build keeps what you use and no more, whichever you write.
+          </P>
+          <P>
+            For a smaller stylesheet too, name the components you use:{" "}
+            <GuideLink to="getting-started" hash="only-what-you-use">
+              only what you use
+            </GuideLink>
+            .
+          </P>
+        </>
+      ),
+    },
+    {
       id: "dark-mode",
       title: "Dark mode",
       content: (

@@ -44,6 +44,7 @@ import { isScreen, type Screen, screenNames, screens } from "./block-screens";
 import { PauseMotion } from "./block-tools";
 import { chipClass } from "./chosen";
 import { findPieces } from "./find-pieces";
+import { focusFilter, type Press } from "./focus-on-navigate";
 import { useListQuery } from "./list-query";
 import { LoadFailed } from "./load-failed";
 import { useMotionPaused, useStill } from "./motion";
@@ -422,7 +423,10 @@ export function BlockGallery({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => choose({ q: "", values: { kind: "", trade: "" } })}
+            onClick={(press) => {
+              choose({ q: "", values: { kind: "", trade: "" } });
+              focusFilter(press);
+            }}
           >
             Show all
           </Button>
@@ -435,7 +439,10 @@ export function BlockGallery({
         <NothingFound
           q={q.trim()}
           others={others}
-          onOthers={() => choose({ values: { kind: "", trade: "" } })}
+          onOthers={(press) => {
+            choose({ values: { kind: "", trade: "" } });
+            focusFilter(press);
+          }}
         />
       ) : null}
       <ul
@@ -479,7 +486,7 @@ function NothingFound({
   q: string;
   /** How many the words alone would find. */
   others: number;
-  onOthers: () => void;
+  onOthers: (press: Press) => void;
 }) {
   return (
     <div className="flex flex-col items-start gap-3 py-6">

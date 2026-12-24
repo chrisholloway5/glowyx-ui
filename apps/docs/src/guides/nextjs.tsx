@@ -75,9 +75,14 @@ import Link from "next/link";
           <P>
             Turbopack, the default in Next.js 16, needs nothing. With webpack, a server component
             that imports an interactive component, such as Button, sends every component to the
-            browser, unless you add this:
+            browser, unless you add this. The build is slow without it as well, and can run out of
+            memory:
           </P>
           <Snippet file="next-config.ts" title="next.config.ts" />
+          <P>
+            If your config has other settings, as a new app's does, keep them and add the{" "}
+            <InlineCode>experimental</InlineCode> line.
+          </P>
           <P>
             Or leave the config alone and import everything from a path of its own, such as{" "}
             <InlineCode>glowyx-ui/button</InlineCode> and{" "}
@@ -107,9 +112,9 @@ import Link from "next/link";
           </P>
           <Snippet file="next-layout.tsx" title="app/layout.tsx" />
           <P>
-            Keep your own fonts, metadata and stylesheet import. The script changes a class before
-            React starts, and <InlineCode>suppressHydrationWarning</InlineCode> tells React to
-            expect that. <GuideLink to="dark-mode">Dark mode</GuideLink> has a button to go with it.
+            Keep your own fonts and metadata. The script changes a class before React starts, and{" "}
+            <InlineCode>suppressHydrationWarning</InlineCode> tells React to expect that.{" "}
+            <GuideLink to="dark-mode">Dark mode</GuideLink> has a button to go with it.
           </P>
         </>
       ),
@@ -127,6 +132,13 @@ import Link from "next/link";
               If you send a strict policy, Next.js has to render the page for each request to put a
               nonce in it. See{" "}
               <GuideLink to="content-security-policy">Content Security Policy</GuideLink>.
+            </li>
+            <li>
+              For a smaller stylesheet, name the components you use:{" "}
+              <GuideLink to="getting-started" hash="only-what-you-use">
+                Getting started
+              </GuideLink>{" "}
+              shows how.
             </li>
           </List>
         </>
