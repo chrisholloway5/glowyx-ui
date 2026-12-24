@@ -21,6 +21,7 @@ export default function MeterList() {
     <ul className="flex w-full max-w-md flex-col gap-5">
       {quotas.map(({ name, used, limit }) => {
         const share = used === null ? null : (used / limit) * 100;
+        const count = used === null ? null : `${number.format(used)} of ${number.format(limit)}`;
         return (
           <li key={name}>
             <Meter
@@ -29,14 +30,10 @@ export default function MeterList() {
               size="sm"
               tone={share !== null && share > 100 ? "error" : "auto"}
               noValueLabel="Not counted yet"
-              getAriaValueText={(formatted) => `${formatted} of ${number.format(limit)}`}
+              getAriaValueText={(formatted) => count ?? formatted}
             >
               <MeterLabel>{name}</MeterLabel>
-              <MeterValue>
-                {(formatted) =>
-                  used === null ? formatted : `${number.format(used)} of ${number.format(limit)}`
-                }
-              </MeterValue>
+              <MeterValue>{(formatted) => count ?? formatted}</MeterValue>
             </Meter>
           </li>
         );
