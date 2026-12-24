@@ -150,6 +150,85 @@ test("an axis brings the file that has it, and the CSS to copy", async ({ page }
   await expect(page.getByText("font-weight: 900; font-variation-settings")).toBeVisible();
 });
 
+test("italics are the font's own, and come when somebody asks for them", async ({ page }) => {
+  const { files } = watchFonts(page);
+  await page.goto("/docs/fonts/font-fraunces/");
+  await page.waitForLoadState("networkidle");
+  const italics = () => [...files.keys()].filter((path) => path.includes("italic"));
+  expect(italics()).toEqual([]);
+  await page.getByRole("button", { name: "Italic" }).click();
+  await expect(page.getByText("font-style: italic;")).toBeVisible();
+  await expect.poll(italics).toHaveLength(1);
+  await expect(page.getByRole("slider", { name: "Softness" })).toBeDisabled();
+});
+
+test("a font's page and a pairing's say the visitor's words in every place for them", async ({
+  page,
+}) => {
+  await page.goto("/docs/fonts/font-lato/?text=Autumn%20menu");
+  await expect(page.locator("main li").filter({ hasText: "Autumn menu" })).toHaveCount(2);
+  await page.goto("/docs/fonts/?text=Autumn%20menu");
+  const link = page.getByRole("link", { name: "Bookish Pairing" });
+  await expect(link).toHaveAttribute("href", /text=/);
+  await link.click();
+  await expect(page).toHaveURL(/pairing-bookish\/\?text=/);
+  await expect(page.locator("main p").filter({ hasText: /^Autumn menu$/ })).toBeVisible();
+  await page.getByLabel("Your words").fill("Winter menu");
+  await expect(page.locator("main p").filter({ hasText: /^Winter menu$/ })).toBeVisible();
+});
+
+test("a font for Thai stands in Thai beside its partner for Latin letters", async ({ page }) => {
+  await page.goto("/docs/fonts/font-noto-sans-thai/");
+  const part = page.locator("section").filter({ has: page.locator("#goes-with") });
+  await expect(part.locator("[lang=th]")).toHaveCount(2);
+  await expect(part.getByText("Platform 4 has changed")).toHaveCSS("font-family", /^"Noto Sans/);
+});
+
+test("the field for words hides neither what a link leads to nor what has the focus", async ({
+  page,
+}) => {
+  await page.goto("/docs/fonts/");
+  const bar = page.locator("[data-words-bar]");
+  const isClear = (place: ReturnType<typeof line>) =>
+    expect
+      .poll(async () => {
+        const [above, box] = await Promise.all([bar.boundingBox(), place.boundingBox()]);
+        return above && box ? box.y - (above.y + above.height) : -1;
+      })
+      .toBeGreaterThanOrEqual(0);
+  await page.getByRole("link", { name: /^\d+ pairings$/ }).click();
+  const heading = page.getByRole("heading", { name: "Pairings" });
+  await expect(heading).toBeInViewport();
+  await isClear(heading);
+  // Up again with the keyboard, further than the window is high.
+  await page.getByRole("link", { name: "Academic Pairing" }).focus();
+  for (let i = 0; i < 12; i++) await page.keyboard.press("Shift+Tab");
+  const focused = page.locator("main li").filter({ has: page.locator("a:focus") });
+  await expect(focused).toBeInViewport();
+  await isClear(focused);
+});
+
+test("bold sets each line in the font's own bold", async ({ page }) => {
+  const { files } = watchFonts(page);
+  await page.goto("/docs/fonts/?class=sans&q=poppins");
+  await expect.poll(() => isLoaded(page, "Poppins", "Quay")).toBe(true);
+  expect([...files.keys()].some((path) => path.includes("-700-"))).toBe(false);
+  await page.getByRole("button", { name: "Bold" }).click();
+  await expect(sample(page, "Poppins")).toHaveCSS("font-weight", "700");
+  await expect.poll(() => [...files.keys()].some((path) => path.includes("-700-"))).toBe(true);
+});
+
+test("on a phone the font stands above what sets it", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/docs/fonts/font-inter/");
+  const words = await page
+    .locator("main p")
+    .filter({ hasText: /^Quay 7/ })
+    .boundingBox();
+  const field = await page.getByLabel("Your words").boundingBox();
+  expect(words?.y).toBeLessThan(field?.y ?? 0);
+});
+
 test("a font with weights of its own offers those and no slider", async ({ page }) => {
   await page.goto("/docs/fonts/font-poppins/");
   const weights = page.getByRole("group", { name: "Weight" });
