@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { contrastNextToText, effectPage, testEffectPage } from "./page.js";
+import { contrastNextToText, itemPage, testEffectPage } from "./page.js";
 
-const { open } = effectPage("dock");
+const { open } = itemPage("dock");
 testEffectPage("dock", open, { scene: "Few" });
 
 // On a machine without a mouse, such as a server, Firefox says that nothing can hover. Here it has a
@@ -59,7 +59,9 @@ for (const [scene, dir] of [
   ["Smaller", "ltr"],
   ["Zoomed", "ltr"],
 ] as const) {
-  test(`what you aim at is what you get, ${scene} ${dir}`, async ({ page }) => {
+  test(`what you aim at is what you get, ${scene} ${dir}`, { tag: "@engines" }, async ({
+    page,
+  }) => {
     test.slow();
     const root = await open(page, scene, { dir });
     const bar = await boxOf(root);
@@ -95,10 +97,9 @@ for (const [scene, dir] of [
   });
 }
 
-test("in a scaled parent the focus lights the item it is on, and so does the pointer after it", async ({
-  page,
-  browserName,
-}) => {
+test("in a scaled parent the focus lights the item it is on, and so does the pointer after it", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Larger");
   const rest = await middleOf(items(root).nth(3));
   await tabTo(page, browserName, root, 3);
@@ -119,9 +120,9 @@ for (const [scene, k] of [
   ["Larger", 1.5],
   ["Smaller", 0.7],
 ] as const)
-  test(`grown icons stay edge to edge, inside a bar that grows with them, ${scene}`, async ({
-    page,
-  }) => {
+  test(`grown icons stay edge to edge, inside a bar that grows with them, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, scene);
     const { x, y } = await middleOf(items(root).nth(2));
     const before = await boxOf(root);
@@ -144,7 +145,7 @@ for (const [scene, k] of [
     expect(await boxOf(root)).toEqual(before);
   });
 
-test("every target is at least 44 px each way", async ({ page }) => {
+test("every target is at least 44 px each way", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Few");
   // With the labels out of the way, the icon alone gives an item its height.
   for (let i = 0; i < 5; i++) {
@@ -154,10 +155,9 @@ test("every target is at least 44 px each way", async ({ page }) => {
   }
 });
 
-test("the pointer on one item and focus on another show two labels, and Escape hides both", async ({
-  page,
-  browserName,
-}) => {
+test("the pointer on one item and focus on another show two labels, and Escape hides both", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Few");
   await tabTo(page, browserName, root, 2);
   await expect.poll(() => showing(root)).toEqual(["Projects"]);
@@ -180,10 +180,9 @@ test("the pointer on one item and focus on another show two labels, and Escape h
   await expect.poll(() => showing(root)).toEqual(["Settings"]);
 });
 
-test("a second label goes with the focus or the pointer it belongs to", async ({
-  page,
-  browserName,
-}) => {
+test("a second label goes with the focus or the pointer it belongs to", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Few");
   const { x, y } = await middleOf(items(root).nth(0));
   // Left of the middle: the lens on the last item moves this one to the left.
@@ -194,7 +193,7 @@ test("a second label goes with the focus or the pointer it belongs to", async ({
   await expect.poll(() => showing(root)).toEqual(["Settings"]);
 });
 
-test("the pointer can go onto a label and along it", async ({ page }) => {
+test("the pointer can go onto a label and along it", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "End");
   const last = items(root).nth(2);
   const { x, y } = await middleOf(last);
@@ -217,9 +216,9 @@ for (const [scene, reducedMotion] of [
   ["EndLarger", "no-preference"],
   ["EndLarger", "reduce"],
 ] as const) {
-  test(`its longest label stays on the page and never makes it scroll sideways, ${scene} ${reducedMotion}`, async ({
-    page,
-  }) => {
+  test(`its longest label stays on the page and never makes it scroll sideways, ${scene} ${reducedMotion}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     const root = await open(page, scene);
     expect(await sideways(page)).toBe(0);
@@ -234,7 +233,9 @@ for (const [scene, reducedMotion] of [
 }
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
-  test(`never makes a box round it scroll sideways, ${reducedMotion}`, async ({ page }) => {
+  test(`never makes a box round it scroll sideways, ${reducedMotion}`, { tag: "@engines" }, async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion });
     await open(page, "Boxes");
     const dock = (name: string) => page.getByRole("navigation", { name });
@@ -260,7 +261,9 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
-test("goes back to rest when it is scrolled away from a still pointer", async ({ page }) => {
+test("goes back to rest when it is scrolled away from a still pointer", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Few");
   const { x, y } = await middleOf(items(root).nth(2));
   await page.mouse.move(x, y);
@@ -270,7 +273,7 @@ test("goes back to rest when it is scrolled away from a still pointer", async ({
   await expect.poll(() => showing(root)).toEqual([]);
 });
 
-test("grows with the reader's text size", async ({ page }) => {
+test("grows with the reader's text size", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Few");
   await page.addStyleTag({ content: "html{font-size:32px}" });
   expect((await boxOf(items(root).nth(2))).width).toBeGreaterThanOrEqual(88);
@@ -283,7 +286,7 @@ test("grows with the reader's text size", async ({ page }) => {
   expect(Math.abs(icon.y - label.y - label.height - 6)).toBeLessThan(1);
 });
 
-test("a window that grows doesn't flash every label", async ({ page }) => {
+test("a window that grows doesn't flash every label", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Few");
   await page.setViewportSize({ width: 600, height: 720 });
   await expect.poll(() => showing(root)).toHaveLength(5);
@@ -307,7 +310,9 @@ test("a window that grows doesn't flash every label", async ({ page }) => {
   await expect(page).toHaveTitle(/Projects/);
 });
 
-test("only the current page has a line, wherever the pointer is", async ({ page }) => {
+test("only the current page has a line, wherever the pointer is", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Few");
   const lines = () =>
     root.locator("[data-dock-lamp]").evaluateAll((all) =>
@@ -323,7 +328,7 @@ test("only the current page has a line, wherever the pointer is", async ({ page 
   expect(await lines()).toEqual([false, true, false, false, false]);
 });
 
-test("a disabled button shows its label too", async ({ page }) => {
+test("a disabled button shows its label too", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Tools");
   await expect(page.getByRole("button", { name: "Erase" })).toBeDisabled();
   const { x, y } = await middleOf(items(root).nth(1));
@@ -334,7 +339,7 @@ test("a disabled button shows its label too", async ({ page }) => {
   await expect(items(root).nth(1)).toHaveCSS("opacity", "1");
 });
 
-test("at the top of a page its labels hang below it", async ({ page }) => {
+test("at the top of a page its labels hang below it", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Below");
   const { x, y } = await middleOf(items(root).nth(2));
   await page.mouse.move(x, y);
@@ -345,7 +350,7 @@ test("at the top of a page its labels hang below it", async ({ page }) => {
   expect(Math.abs(label.y - icon.y - icon.height - 6)).toBeLessThan(1);
 });
 
-test("a floating label is one line, however long", async ({ page }) => {
+test("a floating label is one line, however long", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Long");
   await items(root).nth(1).hover();
   await expect.poll(() => showing(root)).toHaveLength(1);
@@ -355,9 +360,9 @@ test("a floating label is one line, however long", async ({ page }) => {
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
-  test("a label wider than the screen takes more lines, and the others keep to one", async ({
-    page,
-  }) => {
+  test("a label wider than the screen takes more lines, and the others keep to one", {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Long");
     expect(await sideways(page)).toBe(0);
     const [short, long, word] = [
@@ -374,7 +379,9 @@ test.describe("on a phone", () => {
     expect(word.height).toBeGreaterThan(30);
   });
 
-  test("every label shows, in one row of five or two of seven", async ({ page }) => {
+  test("every label shows, in one row of five or two of seven", { tag: "@engines" }, async ({
+    page,
+  }) => {
     let root = await open(page, "Fixed");
     expect(await showing(root)).toHaveLength(5);
     expect(await sideways(page)).toBe(0);
@@ -408,9 +415,9 @@ test.describe("on a phone", () => {
   });
 
   for (const dark of [false, true]) {
-    test(`its labels can be read over the lamps in ${dark ? "dark" : "light"} mode`, async ({
-      page,
-    }) => {
+    test(`its labels can be read over the lamps in ${dark ? "dark" : "light"} mode`, {
+      tag: "@engines",
+    }, async ({ page }) => {
       const root = await open(page, "Few", { dark });
       // Beside the line between two items: the lamp of the one that isn't nearest is at its brightest.
       const box = await boxOf(items(root).nth(2));
@@ -427,7 +434,7 @@ for (const [how, hydrate, reducedMotion] of [
   ["without script", "never", "no-preference"],
   ["under reduced motion", "now", "reduce"],
 ] as const) {
-  test(`${how} the label and the lamp still show, and nothing grows`, async ({
+  test(`${how} the label and the lamp still show, and nothing grows`, { tag: "@engines" }, async ({
     page,
     browserName,
   }) => {
@@ -444,7 +451,7 @@ for (const [how, hydrate, reducedMotion] of [
   });
 }
 
-test("Escape hides a label under reduced motion too", async ({ page }) => {
+test("Escape hides a label under reduced motion too", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const root = await open(page, "Few");
   await items(root).nth(3).hover();
@@ -453,7 +460,7 @@ test("Escape hides a label under reduced motion too", async ({ page }) => {
   await expect.poll(() => showing(root)).toEqual([]);
 });
 
-test("prints at rest, with every name", async ({ page }) => {
+test("prints at rest, with every name", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Few");
   const { x, y } = await middleOf(items(root).nth(2));
   await page.mouse.move(x, y);
@@ -473,7 +480,9 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "Safari has no forced colours");
 
-  test("one line for the current page, and an outline for the focus", async ({ page }) => {
+  test("one line for the current page, and an outline for the focus", { tag: "@engines" }, async ({
+    page,
+  }) => {
     const root = await open(page, "Few");
     const paints = await root.locator("[data-dock-lamp]").evaluateAll((all) => {
       const probe = document.createElement("i");
@@ -501,7 +510,7 @@ test.describe("on a tablet", () => {
     "Only Chromium plays a screen without hover",
   );
 
-  test("every label shows, and a tap grows nothing", async ({ page }) => {
+  test("every label shows, and a tap grows nothing", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Few");
     expect(await showing(root)).toHaveLength(5);
     await items(root).nth(3).tap();
