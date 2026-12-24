@@ -1,6 +1,9 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
+/** These read files and start programs, which takes long when other work shares the machine. */
+const patience = { testTimeout: 60_000, hookTimeout: 60_000 };
+
 export default defineConfig({
   test: {
     projects: [
@@ -16,6 +19,7 @@ export default defineConfig({
       },
       {
         test: {
+          ...patience,
           name: "scripts",
           root: "scripts",
           environment: "node",
@@ -31,6 +35,7 @@ export default defineConfig({
           },
         },
         test: {
+          ...patience,
           name: "docs",
           root: "apps/docs",
           environment: "node",

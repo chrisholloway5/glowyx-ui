@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import tailwindcss from "@tailwindcss/postcss";
 import { build, type InlineConfig, type Plugin } from "vite";
 
@@ -74,3 +75,5 @@ export const hasWireframe = (): boolean =>
   /\.wireframe\b/.test(
     readFileSync(join(repo, "packages", "ui", "src", "styles", "tokens.css"), "utf8"),
   );
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) await buildApp();
