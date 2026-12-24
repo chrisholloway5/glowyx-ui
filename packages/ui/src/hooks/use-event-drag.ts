@@ -751,19 +751,27 @@ export function useEventDrag<Data = unknown>(
     announce(labels.pickedUp(subject.title));
   };
 
+  /** The last place that the keys have brought into view. */
+  const seen = useRef<EventDragPreview<Data> | null>(null);
   // The event may be another element after each step, in another column. The focus goes with it.
   useIsomorphicLayoutEffect(() => {
     const now = run.current;
     const element = findHeld();
     const active = activeNow();
+    let isNew = false;
     if (element && element !== active) {
       const isFree = !active || active === active.ownerDocument.body || active === now?.source;
       // An empty slot that began a new event, or the piece of the event where it was.
       if (isFree || (now?.byKeys && gridRef.current?.contains(active))) {
         element.focus({ preventScroll: true });
-        element.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+        isNew = true;
       }
     }
+    if (now?.byKeys && now.result !== seen.current) {
+      seen.current = now.result;
+      isNew = true;
+    }
+    if (isNew) element?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     if (!now && waiting.length === 0) held.current = null;
   });
 
