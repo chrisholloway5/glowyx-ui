@@ -176,7 +176,7 @@ const toneClasses: Record<AnchoredToastTone, string> = {
 };
 
 /** It comes the last 4px from the button's side. */
-// Physical sides: the positioner says on which side of the button it stands on the screen.
+// Physical, not logical: the positioner says on which side of the button it stands on the screen.
 const moveClasses = [
   "group-data-[side=top]/anchored-toast:data-starting-style:translate-y-1",
   "group-data-[side=bottom]/anchored-toast:data-starting-style:-translate-y-1",
@@ -276,7 +276,7 @@ function AnchoredToastItem({ item }: { item: ToastItem }) {
   );
 }
 
-function AnchoredToastList({ container }: Pick<AnchoredToasterProps, "container">) {
+function AnchoredToastList({ container }: AnchoredToasterProps) {
   const { toasts } = BaseToast.useToastManager<ToastData>();
   // The button that was pressed changes its own name at times. This comes after it.
   const { announce: say, region } = useAnnounce({ delay: 100 });
@@ -332,10 +332,8 @@ function ActiveToaster({ container }: AnchoredToasterProps) {
   );
 }
 
-export interface AnchoredToasterProps {
-  /** Where the toasts are put in the page, such as an element in a shadow root. Default: the body. */
-  container?: BaseToast.Portal.Props["container"] | undefined;
-}
+/** `container` is where the toasts go in the page, such as an element in a shadow root. Default: the body. */
+export type AnchoredToasterProps = Pick<BaseToast.Portal.Props, "container">;
 
 /**
  * Shows what `useAnchoredToast` says. Render it once, in the root layout, beside the Toaster: the two
