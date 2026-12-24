@@ -3,7 +3,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 export type KbdProps = PartProps<"kbd">;
 
-/** A key or shortcut, set in the keyboard's own type. */
+/** A key or a shortcut, drawn as a small key. */
 export const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd(props, ref) {
   // Bare text sits in a block, because Firefox ignores the unicode-bidi of a flex container.
   const text = Children.toArray(props.children).every((child) => typeof child !== "object");

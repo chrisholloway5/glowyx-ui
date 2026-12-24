@@ -32,7 +32,7 @@ Every component in Glowyx UI, and every effect planned for the next release. The
 | [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/) | A short label for a status, a count or a category. |
 | [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
 | [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | A semantic table with a caption, header, body, footer and sortable columns. |
-| [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or shortcut, set in the keyboard's own type. |
+| [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/) | A thin line between sections, across or down. |
 | [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |

@@ -2647,7 +2647,7 @@ export const componentDocs: ComponentDoc[] = [
   {
     slug: "kbd",
     title: "Kbd",
-    description: "A key or shortcut, set in the keyboard's own type.",
+    description: "A key or a shortcut, drawn as a small key.",
     category: "data-display",
     registryName: "kbd",
     imports: ["Kbd"],

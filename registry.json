@@ -242,7 +242,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "A key or shortcut, set in the keyboard's own type.",
+      "description": "A key or a shortcut, drawn as a small key.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/kbd.tsx",
