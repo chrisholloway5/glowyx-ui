@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { CDPSession, Page } from "@playwright/test";
 import sharp from "sharp";
 import type { CheckName } from "../../../../apps/docs/src/content/item.ts";
 import { few } from "./app/probes/describe.ts";
@@ -20,10 +20,25 @@ interface Picture extends Box {
   data: Buffer;
 }
 
-async function pixels(page: Page, clip?: Box): Promise<Picture> {
-  const png = await page.screenshot({ scale: "css", ...(clip && { clip }) });
+async function read(png: Buffer, { x, y } = { x: 0, y: 0 }): Promise<Picture> {
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  return { png, data, x: clip?.x ?? 0, y: clip?.y ?? 0, width: info.width, height: info.height };
+  return { png, data, x, y, width: info.width, height: info.height };
+}
+
+const pixels = async (page: Page) => read(await page.screenshot({ scale: "css" }));
+
+/**
+ * A part of the window, straight from Chromium. On a page of five thousand elements Playwright's own
+ * picture takes a quarter of a second, and this one a thirtieth. A caret has to be hidden beforehand.
+ */
+async function quickPixels(browser: CDPSession, clip: Box): Promise<Picture> {
+  const { cssVisualViewport: view } = await browser.send("Page.getLayoutMetrics");
+  const { data } = await browser.send("Page.captureScreenshot", {
+    format: "png",
+    optimizeForSpeed: true,
+    clip: { ...clip, x: clip.x + view.pageX, y: clip.y + view.pageY, scale: 1 },
+  });
+  return read(Buffer.from(data, "base64"), clip);
 }
 
 /** Makes the window as tall as the page, so that a picture holds all of it, at the places the page says. */
@@ -122,21 +137,24 @@ const visible = { least: 10 };
 async function focusFaults(page: Page): Promise<{ unseen: string[]; nameless: string[] }> {
   const unseen: string[] = [];
   const { kinds, nameless } = await page.evaluate(() => window.probes.focusStops());
+  const browser = await page.context().newCDPSession(page);
+  const all = { x: 0, y: 0, ...(page.viewportSize() ?? { width: 1280, height: 720 }) };
   for (const at of kinds) {
-    const change = async (clip?: Box) => {
-      const before = await pixels(page, clip);
+    const change = async (clip: Box) => {
+      const before = await quickPixels(browser, clip);
       const is = await page.evaluate((at) => window.probes.enter(at), at);
-      return { is, seen: changed(before, await pixels(page, clip), visible) !== undefined };
+      return { is, seen: changed(before, await quickPixels(browser, clip), visible) !== undefined };
     };
     const leave = () => page.evaluate((at) => window.probes.leave(at), at);
     const box = await leave();
     const near = box && around(page, box, 12);
     if (near && (await change(near)).seen) continue;
     await leave();
-    const { is, seen } = await change();
+    const { is, seen } = await change(all);
     if (is && !seen) unseen.push(is);
   }
   await page.evaluate(() => window.probes.leave(-1));
+  await browser.detach();
   return { unseen, nameless };
 }
 

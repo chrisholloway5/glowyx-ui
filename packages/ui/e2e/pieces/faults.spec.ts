@@ -28,6 +28,7 @@ const faults: Readonly<Record<string, RegExp>> = {
   "focus-pressed": /^button "Italic" doesn't show its focus$/,
   "focus-checked": /^input "Parcels" doesn't show its focus$/,
   "focus-row": /^button "Tuesday" doesn't show its focus$/,
+  "focus-caret": /^textarea "Notes" doesn't show its focus$/,
   "focus-nameless": /^button takes focus and has no name$/,
   "reduced-motion-css": /^spin runs on div$/,
   "reduced-motion-script": /^div moves or changes by itself, at \d+,\d+ \(\d+ × \d+ px\)$/,

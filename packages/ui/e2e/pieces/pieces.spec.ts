@@ -17,6 +17,8 @@ for (const { item, pages } of await loadPieces()) {
       test(`${shown.id} ${shown.show}: ${name}`, async ({ page }) => {
         test.skip(why !== undefined, why);
         test.skip(name === "wireframe" && !wireframe, "tokens.css has no .wireframe yet");
+        // Two pictures of each kind of thing that takes the focus: a large table has a hundred kinds.
+        if (name === "focus") test.slow();
         const problems = await check(page, shown);
         if (problems.length > 0) throw new Error(problems.join("\n"));
       });

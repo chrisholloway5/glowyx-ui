@@ -104,12 +104,13 @@ function focus(el: HTMLElement): boolean {
 
 /**
  * Finds everything that takes focus: the number of one stop of each kind, and what has no name for a
- * screen reader to say. From here on nothing on the page moves, so that what changes with the focus is
- * what shows it.
+ * screen reader to say. From here on nothing on the page moves and no caret blinks, so that what
+ * changes with the focus is what shows it.
  */
 export async function focusStops(): Promise<{ kinds: number[]; nameless: string[] }> {
   const quiet = document.createElement("style");
-  quiet.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}";
+  quiet.textContent =
+    "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}";
   document.head.append(quiet);
   stops = Array.from(document.querySelectorAll<HTMLElement>(focusable)).filter(
     (el) => !guard(el) && !offTheWay(el),
