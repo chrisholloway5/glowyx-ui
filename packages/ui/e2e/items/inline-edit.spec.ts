@@ -43,6 +43,22 @@ test("no letter moves when text and field change places", everywhere, async ({ p
   expect(await page.getByTestId("below").boundingBox()).toEqual(below);
 });
 
+for (const [label, align] of [
+  ["name", "right"],
+  ["title", "center"],
+] as const) {
+  test(`the text stays at its side, ${align}`, everywhere, async ({ page }) => {
+    await open(page, "Sides");
+    const button = page.getByRole("button", { name: `Edit ${label}` });
+    const text = page.locator("[data-slot=inline-edit]", { has: button });
+    const before = await linesOf(text.locator("[data-slot=inline-edit-text]"));
+    await button.click();
+    expect(await linesOf(page.locator("[data-slot=inline-edit-size]"))).toEqual(before);
+    // The field's own letters can't be measured, so its alignment is asked for.
+    await expect(page.getByRole("textbox", { name: label })).toHaveCSS("text-align", align);
+  });
+}
+
 test("the Enter that opens it doesn't write over the text", everywhere, async ({ page }) => {
   await open(page, "Heading");
   const button = page.getByRole("button", { name: "Edit title" });

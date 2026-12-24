@@ -48,7 +48,8 @@ const inlineEditProps: PropDocs<InlineEditOwnProps> = {
   selectOnEdit: {
     type: "boolean",
     default: "true",
-    description: "Selects the whole text when the field opens. Otherwise the caret is at its end.",
+    description:
+      "Selects the whole text when the field opens. Otherwise, and after saving failed, the caret is at its end.",
   },
   placeholder: {
     type: "string",

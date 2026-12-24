@@ -72,7 +72,10 @@ export interface InlineEditOwnProps {
   onSave?: ((value: string) => unknown) | undefined;
   /** Whether the field is open, when you keep that yourself. */
   editing?: boolean | undefined;
-  /** Whether the field is open at first. Default `false`. */
+  /**
+   * Whether the field is open at first. It takes the focus only with `autoFocus` on InlineEditInput.
+   * Default `false`.
+   */
   defaultEditing?: boolean | undefined;
   onEditingChange?: ((editing: boolean, details: InlineEditEditingDetails) => void) | undefined;
   /**
@@ -80,7 +83,10 @@ export interface InlineEditOwnProps {
    * `"blur"`, leaving the field, which InlineEditActions turns off. Default `["enter", "blur"]`.
    */
   submitOn?: readonly ("enter" | "blur")[] | undefined;
-  /** Selects the whole text when the field opens. Otherwise the caret is at its end. Default `true`. */
+  /**
+   * Selects the whole text when the field opens. Otherwise, and after saving failed, the caret is at
+   * its end. Default `true`.
+   */
   selectOnEdit?: boolean | undefined;
   /** Shown while there is no text, in the field too. Default `"Empty"`. */
   placeholder?: string | undefined;
@@ -172,8 +178,12 @@ const defaultSubmitOn = ["enter", "blur"] as const;
 // Text and field share the font, the lines and the room around them, so that no letter moves when they
 // change places. The room before the text reaches out of the column: the text lines up with what stands
 // above and below it. Nothing scrolls sideways for what sticks out where reading starts.
-const boxClasses =
-  "-ms-1.5 min-w-0 rounded-md py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit]";
+// The side comes from the page and not from the language of the text: English on an Arabic page would
+// stand at the right in the narrow box of the text and at the left in the wide one of the field.
+const boxClasses = [
+  "-ms-1.5 min-w-0 rounded-md py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit]",
+  "[text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]",
+];
 const lineClasses = "whitespace-pre-wrap wrap-break-word [unicode-bidi:plaintext]";
 
 const textSizes: Record<Size, string> = {
@@ -353,17 +363,18 @@ export const InlineEdit = forwardRef<HTMLElement, InlineEditProps>(function Inli
   useEffect(() => {
     live.current = editing;
   });
-  // Closed by its owner: what was typed goes.
+  // Closed by its owner: what was typed goes. Not while it is only out of use.
   useEffect(() => {
-    if (!editing && sending === null) setDraft(null);
-  }, [editing, sending]);
+    if (!wanted && sending === null) setDraft(null);
+  }, [wanted, sending]);
 
-  const was = useRef(editing);
+  const was = useRef({ editing, wanted });
   useIsomorphicLayoutEffect(() => {
-    if (was.current === editing) return;
-    was.current = editing;
-    // Opened by the page, the field is what people want next.
-    const follow = follows.current ?? (editing || holdsFocus());
+    const before = was.current;
+    was.current = { editing, wanted };
+    if (before.editing === editing) return;
+    // Opened by the page, the field is what people want next. Back in use, it calls nobody back.
+    const follow = follows.current ?? ((editing && !before.wanted) || holdsFocus());
     follows.current = undefined;
     if (!follow) return;
     if (!editing) {
@@ -375,12 +386,14 @@ export const InlineEdit = forwardRef<HTMLElement, InlineEditProps>(function Inli
     const target = box.matches("textarea,input") ? box : tabbableIn(box)[0];
     if (!box.contains(box.ownerDocument.activeElement)) target?.focus();
     if (!(target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement)) return;
+    // A text that couldn't be saved is mended, and not written anew.
+    const whole = selectOnEdit && error === null;
     try {
-      target.setSelectionRange(selectOnEdit ? 0 : target.value.length, target.value.length);
+      target.setSelectionRange(whole ? 0 : target.value.length, target.value.length);
     } catch {
       // An input for numbers or dates has no caret that a script can move.
     }
-  }, [editing, selectOnEdit]);
+  }, [editing, wanted, selectOnEdit, error]);
 
   const state: InlineEditState = {
     value: text,
@@ -594,7 +607,7 @@ export const InlineEditInput = forwardRef<HTMLTextAreaElement, InlineEditInputPr
       "inline-edit-input",
       cn(
         "absolute inset-0 m-0 block size-full resize-none overflow-hidden border-0 bg-background text-inherit",
-        "ms-0 rounded-md py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit]",
+        "rounded-md py-1 ps-1.5 pe-8 [font:inherit] [letter-spacing:inherit] [text-align:inherit]",
         lineClasses,
         // The frame is drawn outside, where it takes no room from the letters.
         "outline-1 outline-input",

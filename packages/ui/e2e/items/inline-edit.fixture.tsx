@@ -30,6 +30,22 @@ export function Heading() {
   );
 }
 
+/** English on an Arabic page, and a title in the middle of its box. */
+export function Sides() {
+  return (
+    <main style={{ width: 300, padding: 20 }}>
+      <div dir="rtl">
+        <InlineEdit label="name" defaultValue="Plans" />
+      </div>
+      <InlineEdit
+        label="title"
+        defaultValue="Plans"
+        style={{ alignItems: "center", textAlign: "center" }}
+      />
+    </main>
+  );
+}
+
 export function Lines() {
   return (
     <main style={{ width: 300, padding: 20 }}>

@@ -237,7 +237,9 @@ describe("InlineEdit", () => {
     expect(field()).toBeInvalid();
     expect(field()).toHaveAccessibleDescription("Another page has this title.");
     expect(onEditingChange).toHaveBeenLastCalledWith(true, { reason: "failed" });
+    // The next key mends the text and doesn't write over it.
     await userEvent.keyboard("!");
+    expect(field()).toHaveValue("Ideas!");
     expect(field()).not.toBeInvalid();
     await userEvent.keyboard("{Escape}");
     expect(screen.getByText("Plans")).toBeInTheDocument();
@@ -362,6 +364,24 @@ describe("InlineEdit", () => {
       </Title>,
     );
     expect(screen.getByRole("heading", { level: 2, name: "Plans" })).toBeInTheDocument();
+  });
+
+  it("keeps what was typed while it is out of use, and calls nobody back after", async () => {
+    const page = (disabled: boolean) => (
+      <>
+        <Title submitOn={["enter"]} disabled={disabled} />
+        <input aria-label="Next" />
+      </>
+    );
+    const { rerender } = render(page(false));
+    await userEvent.click(editButton());
+    await userEvent.keyboard("Ideas");
+    rerender(page(true));
+    expect(screen.getByText("Plans")).toBeInTheDocument();
+    await userEvent.click(screen.getByLabelText("Next"));
+    rerender(page(false));
+    expect(field()).toHaveValue("Ideas");
+    expect(screen.getByLabelText("Next")).toHaveFocus();
   });
 
   it("can't be edited when it is disabled or read-only", async () => {
