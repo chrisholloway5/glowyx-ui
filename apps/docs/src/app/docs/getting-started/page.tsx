@@ -217,7 +217,7 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY}/button.json`} />
         <P>
-          Then import it from there. Some names{" "}
+          Then import it from your own folder. Some names{" "}
           <a href="#coming-from-shadcn-ui" className={linkClasses}>
             differ from shadcn/ui&apos;s
           </a>

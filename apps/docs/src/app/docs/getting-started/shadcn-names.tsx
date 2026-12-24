@@ -34,8 +34,8 @@ export const shadcnNames: NameRow[] = [
     glowyx: ["<Select items={…}>"],
     note: (
       <>
-        Such as <InlineCode>{'{ pro: "Pro plan" }'}</InlineCode>. Without it, a closed Select shows
-        the value, not its label.
+        Such as <InlineCode>{'{ pro: "Pro" }'}</InlineCode>. Without it, a closed Select shows the
+        value, not its label.
       </>
     ),
   },
