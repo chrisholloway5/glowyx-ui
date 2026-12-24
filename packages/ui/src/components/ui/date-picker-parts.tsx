@@ -56,6 +56,7 @@ interface DatePopupContextValue {
   button: MutableRefObject<HTMLButtonElement | null>;
   /** An arrow key was pressed last in the popup: radio buttons choose by it, and that ends nothing. */
   isByArrow: MutableRefObject<boolean>;
+  setByArrow: (isByArrow: boolean) => void;
 }
 
 const DatePopupContext = createContext<DatePopupContextValue | null>(null);
@@ -98,6 +99,9 @@ export function DatePopup({
   const actions = useRef<BasePopover.Root.Actions | null>(null);
   const frameRef = useMergedRefs<HTMLElement>(frame, resetRef);
   const close = useStableCallback(() => actions.current?.close());
+  const setByArrow = useStableCallback((next: boolean) => {
+    isByArrow.current = next;
+  });
   useEffect(() => {
     if (resets > 0) close();
   }, [resets, close]);
@@ -106,8 +110,8 @@ export function DatePopup({
   }, [disabled, close]);
 
   const context = useMemo(
-    () => ({ open, close, frame, frameRef, popup, button, isByArrow }),
-    [open, close, frameRef],
+    () => ({ open, close, frame, frameRef, popup, button, isByArrow, setByArrow }),
+    [open, close, frameRef, setByArrow],
   );
   return (
     <DatePopupContext.Provider value={context}>
@@ -285,14 +289,17 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
     const {
       "aria-labelledby": fieldLabel,
       "aria-describedby": described,
-      // One button is no group.
-      role: _role,
       ...rootProps
     } = group.rootProps;
     const labelledBy = ownLabelledBy ?? (ownLabel ? undefined : fieldLabel);
     return (
       <div
-        {...mergeProps<"div">(rootProps as ComponentPropsWithoutRef<"div">, frameProps)}
+        {...mergeProps<"div">(
+          rootProps as ComponentPropsWithoutRef<"div">,
+          // One button is no group.
+          { role: undefined },
+          frameProps,
+        )}
         ref={frameRef}
         data-slot="date-popup-frame"
         className={cn("relative w-full min-w-0", className)}
@@ -300,7 +307,7 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
         <PopoverTrigger
           ref={buttonRef}
           disabled={group.disabled}
-          render={({ color: _color, ...trigger }) => (
+          render={(trigger) => (
             <FieldTrigger
               // Handlers of both run: somebody's own `onClick` doesn't keep the popup shut.
               {...(mergeProps<"button">(
@@ -348,7 +355,7 @@ export const DatePopupContent = forwardRef<HTMLDivElement, DatePopupContentProps
     { label, className, children, onKeyDown, onKeyDownCapture, onPointerDownCapture, ...props },
     ref,
   ) {
-    const { frame, popup, isByArrow } = useDatePopup();
+    const { frame, popup, setByArrow } = useDatePopup();
     const popupRef = useMergedRefs<HTMLDivElement>(popup, ref);
     return (
       <PopoverContent
@@ -360,11 +367,11 @@ export const DatePopupContent = forwardRef<HTMLDivElement, DatePopupContentProps
         className={mergeClassName("w-auto gap-2 p-2", className)}
         onKeyDownCapture={(event) => {
           onKeyDownCapture?.(event);
-          isByArrow.current = event.key.startsWith("Arrow");
+          setByArrow(event.key.startsWith("Arrow"));
         }}
         onPointerDownCapture={(event) => {
           onPointerDownCapture?.(event);
-          isByArrow.current = false;
+          setByArrow(false);
         }}
         onKeyDown={(event) => {
           onKeyDown?.(event);

@@ -833,6 +833,18 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date to type or to pick from a calendar that opens below the field.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-presets",
       "type": "registry:ui",
       "title": "Date Presets",
@@ -852,6 +864,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/date-range-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date Range Picker",
+      "description": "A first and a last day in one field, with two months and ready periods.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-range-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -900,6 +924,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/opening-hours.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "period-picker",
+      "type": "registry:ui",
+      "title": "Period Picker",
+      "description": "A report's period with its comparison: last 30 days against the 30 days before.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/period-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9188,6 +9224,18 @@
       ]
     },
     {
+      "name": "date-picker-parts",
+      "type": "registry:component",
+      "title": "Date Picker Parts",
+      "description": "The popup of the date pickers, and how a field and its popup work as one control.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-picker-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-presets-link",
       "type": "registry:lib",
       "title": "Date Presets Link",
@@ -9196,6 +9244,18 @@
         {
           "path": "packages/ui/src/lib/date-presets-link.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker-parts",
+      "type": "registry:component",
+      "title": "Date Range Picker Parts",
+      "description": "The panel of the pickers for a period: ready periods beside one month or two.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-range-picker-parts.tsx",
+          "type": "registry:ui"
         }
       ]
     },

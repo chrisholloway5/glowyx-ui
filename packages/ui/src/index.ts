@@ -1565,6 +1565,25 @@ export {
   type DateFieldProps,
 } from "./components/ui/date-field.js";
 export {
+  DatePicker,
+  DatePickerCalendar,
+  type DatePickerCalendarProps,
+  DatePickerContent,
+  type DatePickerContentProps,
+  DatePickerField,
+  type DatePickerFieldProps,
+  DatePickerFooter,
+  type DatePickerFooterOwnProps,
+  type DatePickerFooterProps,
+  type DatePickerLabels,
+  type DatePickerMultipleProps,
+  type DatePickerProps,
+  type DatePickerSingleProps,
+  DatePickerTrigger,
+  type DatePickerTriggerOwnProps,
+  type DatePickerTriggerProps,
+} from "./components/ui/date-picker.js";
+export {
   DatePresets,
   type DatePresetsOwnProps,
   type DatePresetsProps,
@@ -1577,6 +1596,24 @@ export {
   type DateRangeFieldProps,
   type DateRangeSide,
 } from "./components/ui/date-range-field.js";
+export {
+  DateRangePicker,
+  DateRangePickerCalendar,
+  type DateRangePickerCalendarProps,
+  DateRangePickerContent,
+  type DateRangePickerContentOwnProps,
+  type DateRangePickerContentProps,
+  DateRangePickerField,
+  type DateRangePickerFieldProps,
+  DateRangePickerFooter,
+  type DateRangePickerFooterOwnProps,
+  type DateRangePickerFooterProps,
+  type DateRangePickerLabels,
+  type DateRangePickerProps,
+  DateRangePickerTrigger,
+  type DateRangePickerTriggerOwnProps,
+  type DateRangePickerTriggerProps,
+} from "./components/ui/date-range-picker.js";
 export {
   DateStrip,
   type DateStripLabels,
@@ -2729,6 +2766,18 @@ export {
   type PaymentMarksOwnProps,
   type PaymentMarksProps,
 } from "./components/ui/payment-mark.js";
+export {
+  type PeriodCompareOption,
+  PeriodPicker,
+  PeriodPickerContent,
+  type PeriodPickerContentProps,
+  type PeriodPickerLabels,
+  type PeriodPickerProps,
+  PeriodPickerTrigger,
+  type PeriodPickerTriggerOwnProps,
+  type PeriodPickerTriggerProps,
+  type PeriodPickerValue,
+} from "./components/ui/period-picker.js";
 export {
   type PermissionAnswer,
   type PermissionBrowser,

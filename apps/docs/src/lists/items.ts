@@ -179,9 +179,13 @@ import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
 import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
+import datePickerItem from "../content/items/date-picker.ts";
+import datePickerPartsItem from "../content/items/date-picker-parts.ts";
 import datePresetsItem from "../content/items/date-presets.ts";
 import datePresetsLinkItem from "../content/items/date-presets-link.ts";
 import dateRangeFieldItem from "../content/items/date-range-field.ts";
+import dateRangePickerItem from "../content/items/date-range-picker.ts";
+import dateRangePickerPartsItem from "../content/items/date-range-picker-parts.ts";
 import dateRangeTextItem from "../content/items/date-range-text.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateStripItem from "../content/items/date-strip.ts";
@@ -555,6 +559,7 @@ import payButtonItem from "../content/items/pay-button.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
+import periodPickerItem from "../content/items/period-picker.ts";
 import permissionPromptItem from "../content/items/permission-prompt.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
@@ -1005,12 +1010,15 @@ export const items: readonly Item[] = [
   calendarItem,
   calendarPartsItem,
   dateFieldItem,
+  datePickerItem,
   datePresetsItem,
   dateRangeFieldItem,
+  dateRangePickerItem,
   dateStripItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
+  periodPickerItem,
   rangeCalendarItem,
   relativeTimeItem,
   timeFieldItem,
@@ -1649,7 +1657,9 @@ export const items: readonly Item[] = [
   dateFieldPartsItem,
   dateFormatItem,
   datePeriodsItem,
+  datePickerPartsItem,
   datePresetsLinkItem,
+  dateRangePickerPartsItem,
   dateRangeTextItem,
   dateSegmentsItem,
   dateUtilsItem,

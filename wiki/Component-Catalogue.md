@@ -84,12 +84,15 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Calendar](https://chrisholloway5.github.io/glowyx-ui/docs/components/calendar/) | A month to pick a day from, or several days, with keys, limits and marks. |
 | [Calendar Parts](https://chrisholloway5.github.io/glowyx-ui/docs/components/calendar-parts/) | The month, its header, its keys and its days: what all calendars here are made of. |
 | [Date Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-field/) | A date typed part by part, in the order the reader's language writes it. |
+| [Date Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-picker/) | A date to type or to pick from a calendar that opens below the field. |
 | [Date Presets](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-presets/) | Ready periods such as the last 7 days, as a list or chips beside a calendar. |
 | [Date Range Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-range-field/) | A start and an end typed into one frame, checked as one range. |
+| [Date Range Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-range-picker/) | A first and a last day in one field, with two months and ready periods. |
 | [Date Strip](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-strip/) | One row of days to pick from, a week at a time, for phones and narrow places. |
 | [Local Time](https://chrisholloway5.github.io/glowyx-ui/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |
 | [Month Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |
 | [Opening Hours](https://chrisholloway5.github.io/glowyx-ui/docs/components/opening-hours/) | Whether a place is open now, when that changes, and its hours of the week. |
+| [Period Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/period-picker/) | A report's period with its comparison: last 30 days against the 30 days before. |
 | [Range Calendar](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
 | [Relative Time](https://chrisholloway5.github.io/glowyx-ui/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
 | [Time Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |

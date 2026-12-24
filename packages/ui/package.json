@@ -529,6 +529,10 @@
       "types": "./dist/lib/date-periods.d.ts",
       "default": "./dist/lib/date-periods.js"
     },
+    "./date-picker": {
+      "types": "./dist/components/ui/date-picker.d.ts",
+      "default": "./dist/components/ui/date-picker.js"
+    },
     "./date-presets": {
       "types": "./dist/components/ui/date-presets.d.ts",
       "default": "./dist/components/ui/date-presets.js"
@@ -536,6 +540,10 @@
     "./date-range-field": {
       "types": "./dist/components/ui/date-range-field.d.ts",
       "default": "./dist/components/ui/date-range-field.js"
+    },
+    "./date-range-picker": {
+      "types": "./dist/components/ui/date-range-picker.d.ts",
+      "default": "./dist/components/ui/date-range-picker.js"
     },
     "./date-strip": {
       "types": "./dist/components/ui/date-strip.d.ts",
@@ -1208,6 +1216,10 @@
     "./pdf-source": {
       "types": "./dist/lib/pdf-source.d.ts",
       "default": "./dist/lib/pdf-source.js"
+    },
+    "./period-picker": {
+      "types": "./dist/components/ui/period-picker.d.ts",
+      "default": "./dist/components/ui/period-picker.js"
     },
     "./permission-prompt": {
       "types": "./dist/components/ui/permission-prompt.d.ts",
