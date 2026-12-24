@@ -126,6 +126,16 @@ describe("chart pages", () => {
     });
   });
 
+  it("describes only parts that the page's chart has", () => {
+    const text = (slug: string) => {
+      const doc = charts.find((chart) => chart.slug === slug);
+      return `${doc?.notes?.[0]?.text} ${doc?.motion}`;
+    };
+    expect(text("donut-chart")).not.toMatch(/\b(lines|axes|arrow keys|tooltip|bars|columns)\b/i);
+    expect(text("line-chart")).not.toMatch(/\b(bars|columns|segments)\b/i);
+    expect(text("bar-chart")).not.toMatch(/\b(lines|segments)\b/i);
+  });
+
   it("says how to size a sparkline with and without Tailwind", () => {
     const sparkline = charts.find((doc) => doc.slug === "sparkline");
     // styles.css has no w-16, so without Tailwind that class would leave a sparkline no width.

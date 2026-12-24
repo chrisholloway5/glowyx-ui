@@ -1739,9 +1739,9 @@ export const chartColoursNote = {
   text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
 };
 
-/** The motion note Bar Chart and Donut Chart share. */
-const chartMotionNote =
-  "Bars or segments change over 150 ms when the data changes, and at once with reduced motion.";
+/** The motion note Bar Chart and Donut Chart share, about the parts each draws. */
+const chartMotionNote = (parts: "Bars" | "Segments") =>
+  `${parts} change over 150 ms when the data changes, and at once with reduced motion.`;
 
 /** For Toggle and Toggle Group. */
 const pressedColourNote = {
@@ -1750,11 +1750,11 @@ const pressedColourNote = {
   text: "A pressed toggle takes its border and its fill from `--primary`. A light brand colour, such as yellow, hardly shows on a light page: use a darker `--primary` there, or add `data-pressed:border-foreground` to the toggles. A pressed fill of your own needs the same colour under the pointer and while it is held down: `data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700`.",
 };
 
-/** A chart page's "Size and layout" note: what is its own, then what charts share. */
-const layoutNote = (size: string) => ({
+/** A chart page's "Size and layout" note: its own size, what charts share, and its own right-to-left. */
+const layoutNote = (size: string, rightToLeft: string) => ({
   id: "layout",
   title: "Size and layout",
-  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content, and shrinks to nothing where only the content would give it one: in a flex row, in a flex column with \`items-center\`, and in a grid with \`place-items-center\`. There, give it \`w-full\` or a width, or \`flex-1\` in a row. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
+  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content, and shrinks to nothing where only the content would give it one: in a flex row, in a flex column with \`items-center\`, and in a grid with \`place-items-center\`. There, give it \`w-full\` or a width, or \`flex-1\` in a row. ${rightToLeft}`,
 });
 
 /** The rows charts share. A table that lists its rows in its props' own order names each one, rather than spreading them. */
@@ -3386,6 +3386,7 @@ export const componentDocs: ComponentDoc[] = [
     notes: [
       layoutNote(
         'A Line Chart is 16rem tall. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead.',
+        "The plot doesn't mirror in a right-to-left page, so the lines, axes and arrow keys follow the screen, while the legend, tooltip and table follow the page.",
       ),
       chartColoursNote,
     ],
@@ -3423,6 +3424,7 @@ export const componentDocs: ComponentDoc[] = [
     notes: [
       layoutNote(
         'A vertical Bar Chart is 16rem tall. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead. A horizontal one grows with its rows.',
+        "Columns don't mirror in a right-to-left page, so they, the axes and the arrow keys follow the screen, while the legend, tooltip, table and horizontal bars follow the page.",
       ),
       chartColoursNote,
     ],
@@ -3436,7 +3438,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from bar to bar, and screen readers read each bar's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, fill and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language. Horizontal bars show every label and value as text, so nothing waits behind hover, and they add no tab stop.",
-    motion: chartMotionNote,
+    motion: chartMotionNote("Bars"),
   },
   {
     slug: "donut-chart",
@@ -3455,12 +3457,13 @@ export const componentDocs: ComponentDoc[] = [
     notes: [
       layoutNote(
         `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass \`className\` to limit it, such as \`max-w-md\`. Without Tailwind, write \`style={{ maxWidth: "28rem" }}\` instead. To centre a donut, give it a width under 24rem, such as \`w-72\`: its ring then stands in the middle, above the legend.`,
+        "In a right-to-left page the legend follows the page, and the ring still runs clockwise.",
       ),
       chartColoursNote,
     ],
     accessibility:
       "The legend is a table of each segment's label, value and share, so the ring is never the only way in. Segments follow the legend's order, clockwise from the top. Hovering shows a segment in the centre, but nothing depends on it.",
-    motion: chartMotionNote,
+    motion: chartMotionNote("Segments"),
   },
   {
     slug: "sparkline",
