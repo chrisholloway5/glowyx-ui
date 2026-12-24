@@ -40,7 +40,7 @@ test("a word of 40 letters stays inside 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await open(page);
   // What sticks out of a hero is clipped, so the page alone wouldn't show it.
-  for (const slot of ["hero-title", "hero-text"]) {
+  for (const slot of ["hero-eyebrow", "hero-title", "hero-text"]) {
     const words = part(page, "long", slot);
     expect((await box(words)).right).toBeLessThanOrEqual(304.5);
     expect(await words.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
@@ -79,6 +79,32 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("a picture that bleeds to the lower edge leaves the words their space", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await open(page);
+  for (const hero of ["higher-auto", "higher-screen"]) {
+    const frame = await box(page.getByTestId(hero));
+    expect((await box(part(page, hero, "hero-media"))).bottom, hero).toBeCloseTo(frame.bottom, 0);
+    const copy = await box(part(page, hero, "hero-copy"));
+    expect(frame.bottom - copy.bottom, hero).toBeGreaterThanOrEqual(63.5);
+  }
+});
+
+test("a word of 13 letters isn't broken beside a picture", async ({ page }) => {
+  await open(page);
+  for (const width of [1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const hero of ["beside-md", "beside-lg"]) {
+      const lines = await part(page, hero, "hero-title").evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return range.getClientRects().length;
+      });
+      expect(lines, `${hero} at ${width}`).toBe(1);
+    }
+  }
+});
+
 test("each button has a line to itself in a narrow column, on a wide page too", async ({
   page,
 }) => {
@@ -113,11 +139,12 @@ test("light words keep 4.5:1 over a white picture", async ({ page }) => {
   await open(page);
   for (const width of [320, 1024, 1100, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const align of ["start", "center"]) {
-      const copy = part(page, `white-${align}`, "hero-copy");
-      const words = copy.locator(
-        "[data-slot=hero-eyebrow],[data-slot=hero-title],[data-slot=hero-text],[data-slot=hero-note]",
-      );
+    for (const hero of ["white-start", "white-center", "media-over-media"]) {
+      const words = page
+        .getByTestId(hero)
+        .locator(
+          "[data-slot=hero-eyebrow],[data-slot=hero-title],[data-slot=hero-text],[data-slot=hero-note]",
+        );
       for (const word of await words.all()) {
         const color = await word.evaluate((element) => getComputedStyle(element).color);
         await word.evaluate((element) => {
@@ -158,7 +185,7 @@ test("light words keep 4.5:1 over a white picture", async ({ page }) => {
           },
           [picture, color],
         );
-        expect(ratio, `${align} at ${width}`).toBeGreaterThan(4.5);
+        expect(ratio, `${hero} at ${width}`).toBeGreaterThan(4.5);
       }
     }
   }

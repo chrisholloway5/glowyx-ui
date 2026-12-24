@@ -126,6 +126,7 @@ export function LongWords() {
   return (
     <Hero size="lg" aria-labelledby="long" data-testid="long">
       <HeroCopy>
+        <HeroEyebrow>Kraftfahrzeughaftpflichtversicherungsgesellschaft</HeroEyebrow>
         <HeroTitle id="long">Donaudampfschifffahrtsgesellschaftskapitän</HeroTitle>
         <HeroText>Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz</HeroText>
         <HeroActions>
@@ -141,6 +142,19 @@ const White = () => (
   <div className="absolute inset-0 -z-10" data-slot="white" style={{ background: "#fff" }} />
 );
 
+/** More words than the picture beside them is high. */
+const Higher = ({ height }: { height: "auto" | "screen" }) => (
+  <Hero align="start" height={height} data-testid={`higher-${height}`}>
+    <HeroCopy>
+      <HeroTitle headingLevel={2}>Long words</HeroTitle>
+      <HeroText>{"Tasks, notes and dates on one page for everybody. ".repeat(8)}</HeroText>
+    </HeroCopy>
+    <HeroMedia bleed="bottom">
+      <div style={{ height: 120, background: "var(--primary)" }} />
+    </HeroMedia>
+  </Hero>
+);
+
 const root = globalThis.document?.getElementById("root");
 if (root) {
   createRoot(root).render(
@@ -153,6 +167,23 @@ if (root) {
       <SecondOnAPage />
       <BleedEnd />
       <LongWords />
+      <Higher height="auto" />
+      <Higher height="screen" />
+      {(["md", "lg"] as const).map((size) => (
+        <Hero key={size} align="start" size={size} data-testid={`beside-${size}`}>
+          <HeroCopy>
+            <HeroTitle headingLevel={2}>Communication</HeroTitle>
+          </HeroCopy>
+          <HeroMedia>A picture</HeroMedia>
+        </Hero>
+      ))}
+      <Hero tone="over-media" align="start" data-testid="media-over-media">
+        <White />
+        <Words id="media-over-media" title="Words on both sides" />
+        <HeroMedia>
+          <HeroText>Words beside them</HeroText>
+        </HeroMedia>
+      </Hero>
       {(["start", "center"] as const).map((align) => (
         <Hero key={align} tone="over-media" align={align} size="lg" data-testid={`white-${align}`}>
           <White />

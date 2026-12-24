@@ -70,7 +70,9 @@ describe("Hero", () => {
         <img src="data:," alt="" />
       </Hero>,
     );
+    // The ground shows until the picture is there, and when it never comes.
     expect(slot(container, "hero")?.classList).toContain("dark");
+    expect(slot(container, "hero")?.classList).toContain("bg-background");
     const veil = slot(container, "hero-veil");
     expect(veil?.getAttribute("aria-hidden")).toBe("true");
     // Both have the same z-index: what comes later in the page is drawn on top.

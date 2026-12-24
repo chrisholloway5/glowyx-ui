@@ -28,14 +28,18 @@ const tones: Readonly<Record<NonNullable<HeroOwnProps["tone"]>, string>> = {
   default: "",
   muted: "bg-muted/50",
   inverse: "dark bg-card text-foreground",
-  "over-media": "dark text-foreground",
+  // Its ground shows until the picture is there, and when it never comes.
+  "over-media": "dark bg-background text-foreground",
 };
 
-/** Less below than above: the section that follows brings space of its own. */
+/**
+ * Less below than above: the section that follows brings space of its own. The space below is a variable,
+ * so that a picture can run over it.
+ */
 const spaces: Readonly<Record<NonNullable<HeroOwnProps["size"]>, string>> = {
-  sm: "pt-10 pb-8 @2xl:pt-16 @2xl:pb-12",
-  md: "pt-14 pb-10 @2xl:pt-24 @2xl:pb-16",
-  lg: "pt-16 pb-12 @2xl:pt-28 @2xl:pb-20 @5xl:pt-36 @5xl:pb-24",
+  sm: "pt-10 [--glowyx-hero-below:2rem] @2xl:pt-16 @2xl:[--glowyx-hero-below:3rem]",
+  md: "pt-14 [--glowyx-hero-below:2.5rem] @2xl:pt-24 @2xl:[--glowyx-hero-below:4rem]",
+  lg: "pt-16 [--glowyx-hero-below:3rem] @2xl:pt-28 @2xl:[--glowyx-hero-below:5rem] @5xl:pt-36 @5xl:[--glowyx-hero-below:6rem]",
 };
 
 /**
@@ -57,12 +61,13 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
 ) {
   const inner = [
     "mx-auto grid w-full max-w-6xl grow grid-cols-[minmax(0,1fr)] content-center items-center gap-x-12 gap-y-10",
-    "[--glowyx-hero-gutter:1rem] px-(--glowyx-hero-gutter) @2xl:[--glowyx-hero-gutter:2rem]",
+    "[--glowyx-hero-gutter:1rem] px-(--glowyx-hero-gutter) pb-(--glowyx-hero-below) @2xl:[--glowyx-hero-gutter:2rem]",
     spaces[size],
-    // A picture that runs to the lower edge leaves no space below it.
-    "has-[>[data-slot=hero-media][data-bleed=bottom]]:pb-0",
+    // In a hero as high as the window the rows share the height, so that the picture reaches the edge.
+    "has-[>[data-slot=hero-media][data-bleed=bottom]]:content-stretch",
+    // Sizes for the whole width would break words of ten letters in half of it. Up to this one 13 fit.
     align === "start" &&
-      "@5xl:has-[>[data-slot=hero-media]]:grid-cols-[var(--glowyx-hero-columns,minmax(0,1fr)_minmax(0,1fr))]",
+      "@5xl:has-[>[data-slot=hero-media]]:[--glowyx-hero-title-max:min(3.75rem,5.4cqi)] @5xl:has-[>[data-slot=hero-media]]:grid-cols-[var(--glowyx-hero-columns,minmax(0,1fr)_minmax(0,1fr))]",
   ];
   return usePart(
     "section",
@@ -91,10 +96,15 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
 /**
  * It comes after the picture in the page, so it is drawn over it, and both stay behind the words.
  * 65% of the dark ground keeps the light text at 5:1 even on white. Beside words at the start the
- * picture may show: they end before 70% of the width.
+ * picture may show: they end before 70% of the width. With a HeroMedia there can be words on both sides.
  */
-const veil =
-  "pointer-events-none absolute inset-0 -z-10 bg-background/65 forced-colors:hidden group-data-[align=start]/hero:@5xl:bg-transparent group-data-[align=start]/hero:@5xl:bg-linear-to-r group-data-[align=start]/hero:@5xl:from-background/70 group-data-[align=start]/hero:@5xl:from-70% group-data-[align=start]/hero:@5xl:to-background/10 rtl:group-data-[align=start]/hero:@5xl:bg-linear-to-l";
+const veil = [
+  "pointer-events-none absolute inset-0 -z-10 bg-background/65 forced-colors:hidden",
+  "group-not-has-[[data-slot=hero-media]]/hero:group-data-[align=start]/hero:@5xl:bg-transparent",
+  "group-not-has-[[data-slot=hero-media]]/hero:group-data-[align=start]/hero:@5xl:bg-linear-to-r",
+  "rtl:group-not-has-[[data-slot=hero-media]]/hero:group-data-[align=start]/hero:@5xl:bg-linear-to-l",
+  "from-background/70 from-70% to-background/10",
+].join(" ");
 
 export type HeroCopyProps = PartProps<"div">;
 
@@ -127,7 +137,7 @@ export const HeroEyebrow = forwardRef<HTMLElement, HeroEyebrowProps>(
     return usePart(
       "p",
       "hero-eyebrow",
-      `wrap-break-word inline-flex min-h-6 max-w-full items-center gap-2 rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&:is(a)]:hover:underline ${textClasses(
+      `wrap-anywhere inline-flex min-h-6 max-w-full items-center gap-2 rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&:is(a)]:hover:underline ${textClasses(
         { size: "label", weight: "semibold", tone: "primary" },
       )} ${onMedia}`,
       props,
@@ -164,9 +174,9 @@ export const HeroTitle = forwardRef<HTMLElement, HeroTitleProps>(function HeroTi
       "wrap-break-word max-w-full text-balance font-[number:var(--glowyx-heading-weight,800)] tracking-[-0.02em] not-first:mt-3",
       // Only long words are cut, and only by browsers that can be told so: the others would cut any.
       "[hyphenate-limit-chars:14_6_6] supports-[hyphenate-limit-chars:14]:hyphens-auto",
-      "text-[length:calc(clamp(2.25rem,1.57rem_+_3.4cqi,3.75rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[1.08]",
+      "text-[length:calc(clamp(2.25rem,1.57rem_+_3.4cqi,var(--glowyx-hero-title-max,3.75rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] leading-[1.08]",
       "group-data-[size=sm]/hero:text-[length:calc(clamp(1.875rem,1.59rem_+_1.42cqi,2.5rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=sm]/hero:leading-[1.15]",
-      "group-data-[size=lg]/hero:text-[length:calc(clamp(2.5rem,1.44rem_+_5.3cqi,5.25rem)*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=lg]/hero:leading-[1.03]",
+      "group-data-[size=lg]/hero:text-[length:calc(clamp(2.5rem,1.44rem_+_5.3cqi,var(--glowyx-hero-title-max,5.25rem))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size=lg]/hero:leading-[1.03]",
     ].join(" "),
     props,
     ref,
@@ -225,7 +235,7 @@ const bleeds: Readonly<Record<NonNullable<HeroMediaOwnProps["bleed"]>, string>> 
   none: "",
   // The space at the side, and what a wide Hero has beyond its content's 72rem.
   end: "me-[calc(max(0px,(100cqi-72rem)/2)*-1-var(--glowyx-hero-gutter,0px))]",
-  bottom: "self-end",
+  bottom: "-mb-(--glowyx-hero-below,0px) self-end",
 };
 
 /** The picture, screen or card that goes with the words. Direct child of Hero. */
