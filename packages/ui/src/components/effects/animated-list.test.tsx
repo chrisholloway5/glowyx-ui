@@ -12,6 +12,29 @@ import {
 } from "../../../test/observers.js";
 import { AnimatedList, type AnimatedListProps } from "./animated-list.js";
 
+// The contract's server runs in jsdom, where the component finds a document and takes useLayoutEffect,
+// about which React 18 warns. So it gets what a real server gets. "says nothing on a server" below
+// looks at a server without a document, with none of this.
+const server = vi.hoisted(() => ({ rendering: false }));
+vi.mock("react", async (original) => {
+  const react = await original<typeof import("react")>();
+  const useLayoutEffect: typeof react.useLayoutEffect = (effect, deps) =>
+    (server.rendering ? react.useEffect : react.useLayoutEffect)(effect, deps);
+  return { ...react, useLayoutEffect };
+});
+vi.mock("react-dom/server", async (original) => {
+  const real = await original<typeof import("react-dom/server")>();
+  const renderToString: typeof real.renderToString = (...args) => {
+    server.rendering = true;
+    try {
+      return real.renderToString(...args);
+    } finally {
+      server.rendering = false;
+    }
+  };
+  return { ...real, renderToString };
+});
+
 testEffectContract({
   slug: "animated-list",
   // The contract draws it as a <section> too and wants every attribute kept. Our own role is for
@@ -71,6 +94,27 @@ function Dropping({ name }: { name: string }) {
 describe("AnimatedList", () => {
   beforeEach(() => setAnimations([{ animationName: enter }]));
   afterEach(() => vi.restoreAllMocks());
+
+  it("says nothing on a server", async () => {
+    const said = vi.spyOn(console, "error");
+    const { renderToString } =
+      await vi.importActual<typeof import("react-dom/server")>("react-dom/server");
+    vi.resetModules();
+    vi.stubGlobal("document", undefined);
+    try {
+      const { AnimatedList: OnServer } = await import("./animated-list.js");
+      const html = renderToString(
+        <OnServer>
+          <li>a</li>
+        </OnServer>,
+      );
+      expect(html).toContain("data-animated-list-item");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.resetModules();
+    }
+    expect(said.mock.calls).toEqual([]);
+  });
 
   it("numbers its items in gaps that shrink", () => {
     render(list("abcd"));
