@@ -67,7 +67,7 @@ const lollipopChartProps = {
   groupKey: {
     type: "LabelKey<T>",
     description:
-      "A field that puts rows together under a heading, in the order in which each group first comes.",
+      "A field that puts rows together under a heading, in the order in which each group first comes. Where two groups have a row of the same name, set idKey too.",
   },
   groupLabel: {
     type: "string",

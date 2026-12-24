@@ -103,6 +103,13 @@ describe("LollipopChart", () => {
     expect(said()).toBe("Porto: Score No data");
   });
 
+  it("leads no dotted line through the words for a missing value", () => {
+    const data = [rows[0] as Row, { ...(rows[1] as Row), score: null }];
+    render(chart({ stem: false, data }));
+    expect(slots("missing")).toHaveLength(1);
+    expect(slots("hairline")).toHaveLength(1);
+  });
+
   it("puts groups under headings on one axis, and never stops at a heading", () => {
     render(chart({ groupKey: "country", groupLabel: "Country" }));
     expect(slots("heading").map((heading) => heading.textContent)).toEqual(["Portugal", "Spain"]);

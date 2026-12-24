@@ -348,7 +348,7 @@ function Lollipops(look: Look) {
         const start = drawn[0]?.[i] ?? 0;
         const end = start + ((drawn[1]?.[i] ?? start) - start) * reveal;
         // It ends at the dot, and so never runs through its number.
-        const reaches = value === null ? (level ? 100 : 0) : Math.min(100, Math.max(0, end));
+        const reaches = Math.min(100, Math.max(0, end));
         const line = look.stem ? null : (
           <span
             data-slot={`${slot}-hairline`}
@@ -366,12 +366,12 @@ function Lollipops(look: Look) {
         if (value === null) {
           return (
             <span key={row} data-slot={`${slot}-row`} className="contents">
-              {line}
               {level ? (
                 <span
                   data-slot={`${slot}-missing`}
-                  className="absolute -translate-y-1/2 whitespace-nowrap ps-2 text-muted-foreground"
-                  style={{ top: at, left: percent(y(own ?? frame.base())) }}
+                  className="absolute whitespace-nowrap text-muted-foreground"
+                  // Off the axis at the left, on every page.
+                  style={{ top: at, left: percent(y(own ?? frame.base())), translate: "8px -50%" }}
                 >
                   {noValueLabel}
                 </span>
