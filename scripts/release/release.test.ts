@@ -198,6 +198,8 @@ describe("stagedSummary", () => {
 describe("release.yml", () => {
   const root = join(import.meta.dirname, "..", "..");
   const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+  const jobs = workflow.split(/^ {2}(?=[\w-]+:$)/m);
+  const job = (name: string) => jobs.find((text) => text.startsWith(`${name}:`)) ?? "";
 
   it("is the workflow and the environment that npm trusts", () => {
     expect(TRUSTED_PUBLISHER["Workflow filename"]).toBe("release.yml");
@@ -214,9 +216,14 @@ describe("release.yml", () => {
     expect(workflow).toMatch(/INTEGRITY: \$\{\{ needs\.pack\.outputs\.integrity \}\}/);
   });
 
+  // A piece can be on main while the lists that export it aren't written.
+  it("packs only a commit whose lists are up to date", () => {
+    const [before, after] = job("pack").split("      - run: npm run sync -- --check\n");
+    expect(before).toContain("npm ci");
+    expect(after).toContain("npm run build");
+  });
+
   it("stages only for a published release, once the check, all of CI and the packing have passed", () => {
-    const job = (name: string) =>
-      workflow.split(/^ {2}(?=[\w-]+:$)/m).find((text) => text.startsWith(`${name}:`));
     expect(job("gate")).toContain("\n    uses: ./.github/workflows/ci.yml\n");
     expect(job("stage")).toContain("\n    needs: [check, gate, pack]\n");
     expect(job("stage")).toContain(

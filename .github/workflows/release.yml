@@ -65,6 +65,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts
+      # CI writes the lists for itself before it tests, so it can't see that this commit has old ones.
+      - run: npm run sync -- --check
       - run: npm run build
       - run: npm run package:check -- --out "$RUNNER_TEMP/package"
       - id: package
