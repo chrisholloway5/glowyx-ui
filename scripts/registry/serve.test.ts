@@ -28,6 +28,18 @@ afterAll(async () => {
   rmSync(outside, { recursive: true, force: true });
 });
 
+/** The same folder, with a page for what isn't there. */
+async function withMissing(ask: (get: (path: string) => Promise<Response>) => Promise<void>) {
+  writeFileSync(join(root, "404.html"), "<h1>Page not found</h1>");
+  const site = await serveDir(root, 0, "404.html");
+  try {
+    await ask((path) => fetch(`http://127.0.0.1:${site.port}${path}`));
+  } finally {
+    await site.close();
+    rmSync(join(root, "404.html"), { force: true });
+  }
+}
+
 const get = (path: string) => fetch(`http://127.0.0.1:${port}${path}`);
 
 describe("serveDir", () => {
@@ -56,6 +68,36 @@ describe("serveDir", () => {
     const target = `${basename(outside)}/secret.json`;
     expect((await get(`/..%2f${target}`)).status).toBe(404);
     expect((await get(`/%2e%2e/${target}`)).status).toBe(404);
+  });
+
+  it.each(["/r/missing.json", "/%E0%A4%A", "/..%2fsecret.json"])(
+    "answers %s with the site's own page, and still says 404",
+    async (path) => {
+      await withMissing(async (ask) => {
+        const res = await ask(path);
+        expect(res.status).toBe(404);
+        expect(res.headers.get("content-type")).toBe("text/html; charset=utf-8");
+        expect(await res.text()).toBe("<h1>Page not found</h1>");
+      });
+    },
+  );
+
+  it("says plain Not found when that page isn't there either", async () => {
+    await withMissing(async (ask) => {
+      rmSync(join(root, "404.html"));
+      const res = await ask("/nowhere/");
+      expect(res.status).toBe(404);
+      expect(await res.text()).toBe("Not found");
+    });
+  });
+
+  it.each([
+    ["a.md", "text/markdown; charset=utf-8"],
+    ["a.xml", "application/xml"],
+    ["a.webp", "image/webp"],
+  ])("serves %s as %s", async (name, type) => {
+    writeFileSync(join(root, name), "x");
+    expect((await get(`/${name}`)).headers.get("content-type")).toBe(type);
   });
 
   it("listens on the loopback address only", () => {
