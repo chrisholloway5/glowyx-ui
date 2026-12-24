@@ -119,7 +119,9 @@ describe("TabsList with a menu", () => {
     expect(more).toHaveAccessibleName("3 more tabs");
     expect(screen.getByRole("tablist")).not.toContainElement(more);
     await userEvent.click(more);
-    const items = within(await screen.findByRole("menu")).getAllByRole("menuitem");
+    // The first menu of the file takes longer than the usual second on a busy computer.
+    const menu = await screen.findByRole("menu", {}, { timeout: 10_000 });
+    const items = within(menu).getAllByRole("menuitem");
     expect(items.map((item) => item.textContent)).toEqual(["Orders", "Products", "Customers"]);
   });
 

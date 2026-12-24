@@ -14,8 +14,6 @@ With them come a theme in CSS variables, for light and dark mode, and [docs](htt
 
 The copy registry also has the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/), a whole page built from the components.
 
-<!-- sync:release -->
-
 ## 0.2.0: from 46 components to 416
 
 | In 0.2.0 | In all | New | What they are |
@@ -53,8 +51,6 @@ The 416 by group:
 
 The [Component Catalogue](Component-Catalogue) names them all.
 
-<!-- /sync:release -->
-
 ### New docs
 
 The [docs](https://glowyx-ui.com/) are built anew:
@@ -64,6 +60,9 @@ The [docs](https://glowyx-ui.com/) are built anew:
 - **Search:** over components, hooks, icons, fonts, themes, templates and guides.
 - **Guides:** to [Next.js](https://glowyx-ui.com/docs/nextjs/), [Vite](https://glowyx-ui.com/docs/vite/), [theming](https://glowyx-ui.com/docs/theming/), [dark mode](https://glowyx-ui.com/docs/dark-mode/), [motion](https://glowyx-ui.com/docs/motion/), [accessibility](https://glowyx-ui.com/docs/accessibility/), [right to left](https://glowyx-ui.com/docs/right-to-left/) and more.
 - **Galleries:** all [icons](https://glowyx-ui.com/docs/icons/) and all [fonts](https://glowyx-ui.com/docs/fonts/), to search, try and copy.
+
+<!-- sync:next -->
+<!-- /sync:next -->
 
 ## What is planned
 

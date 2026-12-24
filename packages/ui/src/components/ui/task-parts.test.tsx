@@ -192,9 +192,22 @@ describe("AssigneePicker", () => {
     expect(button).toHaveTextContent("Ada Berg");
   });
 
-  it("can't be opened while it is read-only or disabled", async () => {
-    const { user } = show({ readOnly: true });
-    await user.click(screen.getByRole("combobox"));
+  it("shows the people while it is read-only, and none of them can be chosen", async () => {
+    const { user, onValueChange } = show({ readOnly: true, defaultValue: [ada.id] });
+    const button = screen.getByRole("combobox");
+    await user.click(button);
+    await user.click(await screen.findByRole("option", { name: /Wilhelmina/ }));
+    expect(screen.getByRole("option", { selected: true })).toHaveTextContent("Ada Berg");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("can't be opened while it is disabled", async () => {
+    const { user } = show({ disabled: true });
+    const button = screen.getByRole("combobox");
+    expect(button).toBeDisabled();
+    await user.click(button);
+    // The list comes a frame after the click, so a look right away would prove nothing.
+    await act(() => new Promise((done) => setTimeout(done, 100)));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

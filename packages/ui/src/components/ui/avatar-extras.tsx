@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { type ForwardedRef, forwardRef, type ReactNode } from "react";
+import { type ForwardedRef, forwardRef, isValidElement, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { Avatar, AvatarFallback, AvatarImage, type AvatarProps } from "./avatar.js";
@@ -25,9 +25,11 @@ function warnWithoutLabel(): void {
   );
 }
 
+/** Whether React draws anything for it. */
+const isDrawn = (node: ReactNode) => node != null && typeof node !== "boolean" && node !== "";
+
 /** Whether there is something to draw. A count of 0 isn't: nobody needs a mark for nothing new. */
-const isMark = (mark: ReactNode) =>
-  typeof mark === "number" ? mark > 0 : mark != null && typeof mark !== "boolean" && mark !== "";
+const isMark = (mark: ReactNode) => (typeof mark === "number" ? mark > 0 : isDrawn(mark));
 
 type MarkLabel = string | ((count: number) => string);
 
@@ -68,11 +70,16 @@ const geometry = cn(
 
 /**
  * A picture or an icon takes a good third of the avatar, a plain dot a quarter: whole pixels at every
- * size, or a browser draws the circle a pixel wider than high. An img is always empty, and an Avatar
- * is until its picture is there.
+ * size, or a browser draws the circle a pixel wider than high.
  */
-const pictureSize =
-  "[--glowyx-avatar-mark-size:calc(var(--glowyx-avatar-mark-across)*0.375)] has-[>[data-slot=avatar-mark-badge]>:empty:not(img,[data-slot=avatar])]:[--glowyx-avatar-mark-size:clamp(0.5rem,var(--glowyx-avatar-mark-across)*0.25,1.25rem)]";
+const pictureSize = "[--glowyx-avatar-mark-size:calc(var(--glowyx-avatar-mark-across)*0.375)]";
+
+/**
+ * A dot, unless a picture, an icon or an element with others in it stands there. Asked this way round,
+ * because with `:empty` in a `:has()` Chrome looks at the whole page again whenever a text on it changes.
+ */
+const dotSize =
+  "[--glowyx-avatar-mark-size:clamp(0.5rem,var(--glowyx-avatar-mark-across)*0.25,1.25rem)] has-[>[data-slot=avatar-mark-badge]>:is(img,svg,[data-slot=avatar]),>[data-slot=avatar-mark-badge]>*>*]:[--glowyx-avatar-mark-size:calc(var(--glowyx-avatar-mark-across)*0.375)]";
 
 /** Text has to be read at every size, so it shrinks and grows less than the avatar does. */
 const textSize =
@@ -146,6 +153,8 @@ export const AvatarMark = forwardRef<HTMLSpanElement, AvatarMarkProps>(function 
 ) {
   const shown = isMark(mark);
   const element = typeof mark === "object";
+  // No selector but `:empty` tells an element with a text in it from one without.
+  const filled = isValidElement<{ children?: ReactNode }>(mark) && isDrawn(mark.props.children);
   const text = typeof mark === "number" && mark > 99 ? "99+" : mark;
   const form = !element && String(text).length > 1 ? "long" : "round";
   const { box, badge } = positionClasses[position];
@@ -156,7 +165,12 @@ export const AvatarMark = forwardRef<HTMLSpanElement, AvatarMarkProps>(function 
       // As large as the avatar in every parent, a stretching one too: the corners are its own.
       "relative flex size-fit shrink-0 rounded-full has-[>[data-slot=avatar-mark-content]_[data-shape=square]]:rounded-[25%]",
       "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
-      shown && [geometry, element ? pictureSize : textSize, middles[form], box],
+      shown && [
+        geometry,
+        element ? (filled ? pictureSize : dotSize) : textSize,
+        middles[form],
+        box,
+      ],
     ),
     {
       ...props,

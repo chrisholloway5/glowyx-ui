@@ -47,6 +47,19 @@ export function WithCancel() {
   );
 }
 
+/** Nothing has come yet that it could cover. */
+export function Empty() {
+  const [loading, setLoading] = useState(true);
+  return (
+    <>
+      <LoadingOverlay loading={loading} delay={0} minimum={0} />
+      <button type="button" onClick={() => setLoading(false)}>
+        Finish
+      </button>
+    </>
+  );
+}
+
 /** Three windows high. */
 export function Long() {
   return (

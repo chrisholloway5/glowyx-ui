@@ -54,342 +54,345 @@
     --glowyx-dark-night-label: 100%;
   }
 
-  :host(.dark[class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black)),
-  [class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black):where(
-    .dark,
-    .dark *,
-    :host(.dark) *
-  ):where(:not(.light)),
-  :host([class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black))
-    :where(
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.dark[class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black)),
+    [class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black):where(
       .dark,
-      [class^="theme-"],
-      [class*=" theme-"],
-      [class^="grays-"],
-      [class*=" grays-"],
-      [class^="signals-"],
-      [class*=" signals-"],
-      [class^="contrast-"],
-      [class*=" contrast-"]
-    ):where(.dark, .dark *, :host(.dark) *):where(:not(.light)),
-  [class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black)
-    :where(
-      .dark,
-      [class^="theme-"],
-      [class*=" theme-"],
-      [class^="grays-"],
-      [class*=" grays-"],
-      [class^="signals-"],
-      [class*=" signals-"],
-      [class^="contrast-"],
-      [class*=" contrast-"]
-    ):where(.dark, .dark *, :host(.dark) *):where(:not(.light)) {
-    --background: var(--glowyx-if-light, var(--glowyx-light-background, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-background, oklch(0.15 0.01 265)) var(--glowyx-dark-night-page),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --card: var(--glowyx-if-light, var(--glowyx-light-card, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-card, oklch(0.19 0.012 265)) var(--glowyx-dark-night-card),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --popover: var(--glowyx-if-light, var(--glowyx-light-popover, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-popover, oklch(0.21 0.012 265)) var(--glowyx-dark-night-popup),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --muted: var(--glowyx-if-light, var(--glowyx-light-muted, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-muted, oklch(0.27 0.01 265)) var(--glowyx-dark-night-fill),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --secondary: var(--glowyx-if-light, var(--glowyx-light-secondary, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-secondary, oklch(0.28 0.012 265)) var(--glowyx-dark-night-fill),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --accent: var(--glowyx-if-light, var(--glowyx-light-accent, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-accent, oklch(0.3 0.06 30)) var(--glowyx-dark-night-accent),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --border: var(--glowyx-if-light, var(--glowyx-light-border, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-border, oklch(0.32 0.012 265)) var(--glowyx-dark-night-line),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --input: var(--glowyx-if-light, var(--glowyx-light-input, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-input, oklch(0.52 0.015 265)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-1: var(--glowyx-if-light, var(--glowyx-light-chart-1, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-1, oklch(0.7 0.16 265)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-2: var(--glowyx-if-light, var(--glowyx-light-chart-2, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-2, oklch(0.72 0.15 38)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-3: var(--glowyx-if-light, var(--glowyx-light-chart-3, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-3, oklch(0.87 0.14 90)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-4: var(--glowyx-if-light, var(--glowyx-light-chart-4, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-4, oklch(0.8 0.1 190)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-5: var(--glowyx-if-light, var(--glowyx-light-chart-5, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-5, oklch(0.6 0.15 330)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-6: var(--glowyx-if-light, var(--glowyx-light-chart-6, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-6, oklch(0.58 0.15 20)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-7: var(--glowyx-if-light, var(--glowyx-light-chart-7, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-7, oklch(0.58 0.136 60)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-8: var(--glowyx-if-light, var(--glowyx-light-chart-8, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-8, oklch(0.68 0.097 0)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-9: var(--glowyx-if-light, var(--glowyx-light-chart-9, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-9, oklch(0.855 0.081 40)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-10: var(--glowyx-if-light, var(--glowyx-light-chart-10, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-10, oklch(0.73 0.15 100)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-11: var(--glowyx-if-light, var(--glowyx-light-chart-11, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-11, oklch(0.58 0.15 0)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --chart-12: var(--glowyx-if-light, var(--glowyx-light-chart-12, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-12, oklch(0.83 0.124 220)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-destructive, oklch(0.67 0.2 27))
-            max(var(--glowyx-dark-night-danger), var(--glowyx-dark-night-danger-least, 0%)),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --muted-foreground: var(--glowyx-if-light, var(--glowyx-light-muted-foreground, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-muted-foreground, oklch(0.73 0.015 265)) var(--glowyx-dark-night-words),
-          var(--glowyx-dark-foreground, oklch(0.97 0.004 265))
-        )
-      );
-    --chart-on-1: var(--glowyx-if-light, var(--glowyx-light-chart-on-1, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-1, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-2: var(--glowyx-if-light, var(--glowyx-light-chart-on-2, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-2, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-3: var(--glowyx-if-light, var(--glowyx-light-chart-on-3, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-3, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-4: var(--glowyx-if-light, var(--glowyx-light-chart-on-4, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-4, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-5: var(--glowyx-if-light, var(--glowyx-light-chart-on-5, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-5, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-6: var(--glowyx-if-light, var(--glowyx-light-chart-on-6, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-6, oklch(1 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-7: var(--glowyx-if-light, var(--glowyx-light-chart-on-7, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-7, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-8: var(--glowyx-if-light, var(--glowyx-light-chart-on-8, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-8, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-9: var(--glowyx-if-light, var(--glowyx-light-chart-on-9, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-9, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-10: var(--glowyx-if-light, var(--glowyx-light-chart-on-10, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-10, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-11: var(--glowyx-if-light, var(--glowyx-light-chart-on-11, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-11, oklch(1 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
-    --chart-on-12: var(--glowyx-if-light, var(--glowyx-light-chart-on-12, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-chart-on-12, oklch(0 0 0)) var(--glowyx-dark-night-label),
-          black
-        )
-      );
+      .dark *,
+      :host(.dark) *
+    ):where(:not(.light)),
+    :host([class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black))
+      :where(
+        .dark,
+        [class^="theme-"],
+        [class*=" theme-"],
+        [class^="grays-"],
+        [class*=" grays-"],
+        [class^="signals-"],
+        [class*=" signals-"],
+        [class^="contrast-"],
+        [class*=" contrast-"]
+      ):where(.dark, .dark *, :host(.dark) *):where(:not(.light)),
+    [class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black)
+      :where(
+        .dark,
+        [class^="theme-"],
+        [class*=" theme-"],
+        [class^="grays-"],
+        [class*=" grays-"],
+        [class^="signals-"],
+        [class*=" signals-"],
+        [class^="contrast-"],
+        [class*=" contrast-"]
+      ):where(.dark, .dark *, :host(.dark) *):where(:not(.light)) {
+      --background: var(--glowyx-if-light, var(--glowyx-light-background, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-background, oklch(0.15 0.01 265)) var(--glowyx-dark-night-page),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --card: var(--glowyx-if-light, var(--glowyx-light-card, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-card, oklch(0.19 0.012 265)) var(--glowyx-dark-night-card),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --popover: var(--glowyx-if-light, var(--glowyx-light-popover, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-popover, oklch(0.21 0.012 265)) var(--glowyx-dark-night-popup),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --muted: var(--glowyx-if-light, var(--glowyx-light-muted, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-muted, oklch(0.27 0.01 265)) var(--glowyx-dark-night-fill),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --secondary: var(--glowyx-if-light, var(--glowyx-light-secondary, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-secondary, oklch(0.28 0.012 265)) var(--glowyx-dark-night-fill),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --accent: var(--glowyx-if-light, var(--glowyx-light-accent, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-accent, oklch(0.3 0.06 30)) var(--glowyx-dark-night-accent),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --border: var(--glowyx-if-light, var(--glowyx-light-border, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-border, oklch(0.32 0.012 265)) var(--glowyx-dark-night-line),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --input: var(--glowyx-if-light, var(--glowyx-light-input, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-input, oklch(0.52 0.015 265)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-1: var(--glowyx-if-light, var(--glowyx-light-chart-1, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-1, oklch(0.7 0.16 265)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-2: var(--glowyx-if-light, var(--glowyx-light-chart-2, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-2, oklch(0.72 0.15 38)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-3: var(--glowyx-if-light, var(--glowyx-light-chart-3, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-3, oklch(0.87 0.14 90)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-4: var(--glowyx-if-light, var(--glowyx-light-chart-4, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-4, oklch(0.8 0.1 190)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-5: var(--glowyx-if-light, var(--glowyx-light-chart-5, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-5, oklch(0.6 0.15 330)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-6: var(--glowyx-if-light, var(--glowyx-light-chart-6, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-6, oklch(0.58 0.15 20)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-7: var(--glowyx-if-light, var(--glowyx-light-chart-7, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-7, oklch(0.58 0.136 60)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-8: var(--glowyx-if-light, var(--glowyx-light-chart-8, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-8, oklch(0.68 0.097 0)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-9: var(--glowyx-if-light, var(--glowyx-light-chart-9, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-9, oklch(0.855 0.081 40)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-10: var(--glowyx-if-light, var(--glowyx-light-chart-10, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-10, oklch(0.73 0.15 100)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-11: var(--glowyx-if-light, var(--glowyx-light-chart-11, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-11, oklch(0.58 0.15 0)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --chart-12: var(--glowyx-if-light, var(--glowyx-light-chart-12, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-12, oklch(0.83 0.124 220)) var(--glowyx-dark-night-mark),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-destructive, oklch(0.67 0.2 27))
+              max(var(--glowyx-dark-night-danger), var(--glowyx-dark-night-danger-least, 0%)),
+            var(--glowyx-dark-night-with)
+          )
+        );
+      --muted-foreground: var(--glowyx-if-light, var(--glowyx-light-muted-foreground, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-muted-foreground, oklch(0.73 0.015 265))
+              var(--glowyx-dark-night-words),
+            var(--glowyx-dark-foreground, oklch(0.97 0.004 265))
+          )
+        );
+      --chart-on-1: var(--glowyx-if-light, var(--glowyx-light-chart-on-1, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-1, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-2: var(--glowyx-if-light, var(--glowyx-light-chart-on-2, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-2, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-3: var(--glowyx-if-light, var(--glowyx-light-chart-on-3, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-3, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-4: var(--glowyx-if-light, var(--glowyx-light-chart-on-4, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-4, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-5: var(--glowyx-if-light, var(--glowyx-light-chart-on-5, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-5, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-6: var(--glowyx-if-light, var(--glowyx-light-chart-on-6, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-6, oklch(1 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-7: var(--glowyx-if-light, var(--glowyx-light-chart-on-7, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-7, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-8: var(--glowyx-if-light, var(--glowyx-light-chart-on-8, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-8, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-9: var(--glowyx-if-light, var(--glowyx-light-chart-on-9, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-9, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-10: var(--glowyx-if-light, var(--glowyx-light-chart-on-10, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-10, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-11: var(--glowyx-if-light, var(--glowyx-light-chart-on-11, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-11, oklch(1 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+      --chart-on-12: var(--glowyx-if-light, var(--glowyx-light-chart-on-12, inherit))
+        var(
+          --glowyx-if-dark,
+          color-mix(
+            in oklab,
+            var(--glowyx-dark-chart-on-12, oklch(0 0 0)) var(--glowyx-dark-night-label),
+            black
+          )
+        );
+    }
   }
 }

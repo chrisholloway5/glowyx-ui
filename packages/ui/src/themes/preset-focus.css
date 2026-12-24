@@ -65,144 +65,152 @@
   }
 }
 
-@media (forced-colors: none) {
-  :is(
-    [class*="focus-visible:ring-(length:--glowyx-ring-width"]:focus-visible,
-    [class*="focus:ring-(length:--glowyx-ring-width"]:focus,
-    [class*="focus-within:ring-(length:--glowyx-ring-width"]:focus-within,
-    [class*="data-focused:ring-(length:--glowyx-ring-width"][data-focused],
-    [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
-    [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
-    [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
-    [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
-      button:focus-visible
-    ),
-    [class*="has-[input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(input:focus-visible),
-    [class*="has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
-      textarea:focus-visible
-    ),
-    [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
-  ):where(
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
-    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
-  ) {
-    box-shadow:
-      var(--tw-inset-shadow),
-      var(--tw-inset-ring-shadow),
-      var(--glowyx-focus-lines, var(--tw-ring-offset-shadow), var(--tw-ring-shadow)),
-      var(--tw-shadow),
-      0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
-    outline: var(--glowyx-focus-line, none);
-    outline-offset: -2px;
-  }
-
-  /* What draws its ring inside, because its box would cut it, does so in every style. */
-  :is(
-    [class*="focus-visible:ring-(length:--glowyx-ring-width"]:focus-visible,
-    [class*="focus:ring-(length:--glowyx-ring-width"]:focus,
-    [class*="focus-within:ring-(length:--glowyx-ring-width"]:focus-within,
-    [class*="data-focused:ring-(length:--glowyx-ring-width"][data-focused],
-    [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
-    [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
-    [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
-    [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
-      button:focus-visible
-    ),
-    [class*="has-[input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(input:focus-visible),
-    [class*="has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
-      textarea:focus-visible
-    ),
-    [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
-  )[class*="ring-inset"]:where(
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
-    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
-  ) {
-    box-shadow:
-      var(--tw-inset-shadow),
-      var(--tw-inset-ring-shadow),
-      var(--glowyx-focus-lines-inside, var(--tw-ring-offset-shadow), var(--tw-ring-shadow)),
-      var(--tw-shadow),
-      0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
-  }
-
-  /* Two lines inside a box of 16px would hide its tick. */
-  :is(
-    [class*="focus-visible:ring-(length:--glowyx-ring-width"]:focus-visible,
-    [class*="focus:ring-(length:--glowyx-ring-width"]:focus,
-    [class*="focus-within:ring-(length:--glowyx-ring-width"]:focus-within,
-    [class*="data-focused:ring-(length:--glowyx-ring-width"][data-focused],
-    [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
-    [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
-    [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
-    [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
-      button:focus-visible
-    ),
-    [class*="has-[input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(input:focus-visible),
-    [class*="has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
-      textarea:focus-visible
-    ),
-    [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
-  ):is([role="checkbox"], [role="radio"], [role="switch"]):not([class*="ring-inset"]):where(
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
-    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
-  ) {
-    box-shadow:
-      var(--tw-inset-shadow),
-      var(--tw-inset-ring-shadow),
-      var(
-        --glowyx-focus-lines-small,
-        var(--glowyx-focus-lines, var(--tw-ring-offset-shadow), var(--tw-ring-shadow))
-      ),
-      var(--tw-shadow),
-      0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
-    outline: none;
-  }
-
-  /* Links and other words. */
-  [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible:where(
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
-    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
-  ) {
-    box-shadow:
-      var(--tw-inset-shadow),
-      var(--tw-inset-ring-shadow),
-      var(--glowyx-focus-lines-text, 0 0 #0000),
-      var(--tw-shadow),
-      0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
-    outline-color: var(--glowyx-focus-text-ring, var(--ring));
-  }
-
-  [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible[class*="-outline-offset-["]:where(
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
-    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
-    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
-  ) {
-    box-shadow:
-      var(--tw-inset-shadow),
-      var(--tw-inset-ring-shadow),
-      var(--glowyx-focus-lines-inside, 0 0 #0000),
-      var(--tw-shadow),
-      0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
-  }
-
-  /* The fill is for what says nothing by its own: a button and a link. */
-  .focus-style-block
+@supports (color: color-mix(in lab, red, red)) {
+  @media (forced-colors: none) {
     :is(
-      [data-slot="button"],
-      a[class*="ring-(length:--glowyx-ring-width"],
-      :is(a, button)[class*="outline-(length:--glowyx-ring-width"]
-    ):focus-visible:not(
-      .focus-style-block
-        :is(.focus-style-ring, .focus-style-double, .focus-style-inset, .focus-style-glow)
-        *
+      [class*="focus-visible:ring-(length:--glowyx-ring-width"]:focus-visible,
+      [class*="focus:ring-(length:--glowyx-ring-width"]:focus,
+      [class*="focus-within:ring-(length:--glowyx-ring-width"]:focus-within,
+      [class*="data-focused:ring-(length:--glowyx-ring-width"][data-focused],
+      [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
+      [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
+      [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
+      [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        button:focus-visible
+      ),
+      [class*="has-[input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        input:focus-visible
+      ),
+      [class*="has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        textarea:focus-visible
+      ),
+      [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
+    ):where(
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+      :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
     ) {
-    --foreground: #0b0c0c;
-    --muted-foreground: #0b0c0c;
-    background: #fd0;
-    color: #0b0c0c;
+      box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow),
+        var(--glowyx-focus-lines, var(--tw-ring-offset-shadow), var(--tw-ring-shadow)),
+        var(--tw-shadow),
+        0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
+      outline: var(--glowyx-focus-line, none);
+      outline-offset: -2px;
+    }
+
+    /* What draws its ring inside, because its box would cut it, does so in every style. */
+    :is(
+      [class*="focus-visible:ring-(length:--glowyx-ring-width"]:focus-visible,
+      [class*="focus:ring-(length:--glowyx-ring-width"]:focus,
+      [class*="focus-within:ring-(length:--glowyx-ring-width"]:focus-within,
+      [class*="data-focused:ring-(length:--glowyx-ring-width"][data-focused],
+      [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
+      [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
+      [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
+      [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        button:focus-visible
+      ),
+      [class*="has-[input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        input:focus-visible
+      ),
+      [class*="has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        textarea:focus-visible
+      ),
+      [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
+    )[class*="ring-inset"]:where(
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+      :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+    ) {
+      box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow),
+        var(--glowyx-focus-lines-inside, var(--tw-ring-offset-shadow), var(--tw-ring-shadow)),
+        var(--tw-shadow),
+        0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
+    }
+
+    /* Two lines inside a box of 16px would hide its tick. */
+    :is(
+      [class*="focus-visible:ring-(length:--glowyx-ring-width"]:focus-visible,
+      [class*="focus:ring-(length:--glowyx-ring-width"]:focus,
+      [class*="focus-within:ring-(length:--glowyx-ring-width"]:focus-within,
+      [class*="data-focused:ring-(length:--glowyx-ring-width"][data-focused],
+      [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
+      [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
+      [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
+      [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        button:focus-visible
+      ),
+      [class*="has-[input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        input:focus-visible
+      ),
+      [class*="has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        textarea:focus-visible
+      ),
+      [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
+    ):is([role="checkbox"], [role="radio"], [role="switch"]):not([class*="ring-inset"]):where(
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+      :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+    ) {
+      box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow),
+        var(
+          --glowyx-focus-lines-small,
+          var(--glowyx-focus-lines, var(--tw-ring-offset-shadow), var(--tw-ring-shadow))
+        ),
+        var(--tw-shadow),
+        0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
+      outline: none;
+    }
+
+    /* Links and other words. */
+    [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible:where(
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+      :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+    ) {
+      box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow),
+        var(--glowyx-focus-lines-text, 0 0 #0000),
+        var(--tw-shadow),
+        0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
+      outline-color: var(--glowyx-focus-text-ring, var(--ring));
+    }
+
+    [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible[class*="-outline-offset-["]:where(
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+      :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+      :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+    ) {
+      box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow),
+        var(--glowyx-focus-lines-inside, 0 0 #0000),
+        var(--tw-shadow),
+        0 0 14px 5px color-mix(in oklab, var(--ring) var(--glowyx-focus-glow, 0%), transparent);
+    }
+
+    /* The fill is for what says nothing by its own: a button and a link. */
+    .focus-style-block
+      :is(
+        [data-slot="button"],
+        a[class*="ring-(length:--glowyx-ring-width"],
+        :is(a, button)[class*="outline-(length:--glowyx-ring-width"]
+      ):focus-visible:not(
+        .focus-style-block
+          :is(.focus-style-ring, .focus-style-double, .focus-style-inset, .focus-style-glow)
+          *
+      ) {
+      --foreground: #0b0c0c;
+      --muted-foreground: #0b0c0c;
+      background: #fd0;
+      color: #0b0c0c;
+    }
   }
 }
