@@ -1,6 +1,7 @@
 /**
  * Installs registry items into fresh apps through the shadcn CLI, and checks what it wrote by one set
  * of rules for every item (installed.ts). `node scripts/registry/check.ts` runs
+ * - the tokens of every item by itself, without an app;
  * - every item in one Vite app, with the examples of all of them, linted, type-checked and built;
  * - one item of each kind alone, so that nothing another item brings can hide what it lacks;
  * - some items in an app that already has shadcn's own components, which must keep them;
@@ -44,6 +45,8 @@ import {
   servedFiles,
   themeProblems,
   tokenProblems,
+  tokensNotBrought,
+  withNeeds,
 } from "./installed.ts";
 import {
   buildItem,
@@ -95,14 +98,6 @@ const readFrom = (app: string) => (path: string) =>
   existsSync(join(app, path)) ? readFileSync(join(app, path), "utf8") : undefined;
 const stylesOf = (app: string) => readFrom(app)("src/index.css") ?? "";
 
-/** Every item that installing these brings, themselves first. */
-function withNeeds(names: readonly string[]): string[] {
-  const all = new Set(names);
-  for (const name of all)
-    for (const url of served(name).registryDependencies) all.add(basename(url, ".json"));
-  return [...all];
-}
-
 /** The rules for the files and tokens of these items, all of which the app has. */
 function expectInstalled(app: string, names: readonly string[]): void {
   const files = servedFiles(names, served, folders);
@@ -111,7 +106,7 @@ function expectInstalled(app: string, names: readonly string[]): void {
   );
   expectNone([
     ...installedProblems(files, readFrom(app), folders),
-    ...tokenProblems(stylesOf(app), withNeeds(names).map(served), sources, ours),
+    ...tokenProblems(stylesOf(app), withNeeds(names, served).map(served), sources, ours),
   ]);
 }
 
@@ -210,7 +205,7 @@ function smallApp(packages: string, name: string, ...fixtures: string[]) {
 function expectAsked(names: readonly string[], asked: readonly string[]): void {
   const packages = new Set(asked);
   expectNone(
-    withNeeds(names).flatMap((name) =>
+    withNeeds(names, served).flatMap((name) =>
       served(name)
         .dependencies.filter((dependency) => !packages.has(dependency))
         .map((dependency) => `${name}: didn't bring ${dependency}`),
@@ -481,6 +476,9 @@ async function checkAll(): Promise<void> {
     ({ type }) => type !== "registry:theme" && type !== "registry:font",
   );
   const names = items.map(({ name }) => name);
+  // Before they share an app, where one item's tokens would hide what another lacks.
+  const plain = readFileSync(join(fixture, "src/index.css"), "utf8");
+  expectNone(tokensNotBrought(names, served, plain, ours));
   const invented = madeUp();
   // One item that needs all the others: hundreds of addresses are too many for a command on Windows.
   const everything = "check-everything";

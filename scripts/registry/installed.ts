@@ -1,6 +1,6 @@
 /** What has to hold for whatever the shadcn CLI wrote into an app, by one set of rules for all items. */
 import { basename } from "node:path";
-import { type CssRule, type RegistryItem, startsWithUseClient } from "./lib.ts";
+import { type CssRule, type RegistryItem, startsWithUseClient, usesToken } from "./lib.ts";
 
 /** Where an app keeps what the registry calls ui, hooks, lib and components. */
 export type Folders = Readonly<Record<"ui" | "hooks" | "lib" | "components", string>>;
@@ -102,17 +102,6 @@ function declared(css: string, selector: string): Map<string, string> {
   );
 }
 
-/** The Tailwind utilities that take a colour. */
-const COLOURED =
-  "(?:bg|text|border(?:-[a-z])?|ring|inset-ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
-
-/** Whether a source reads the token, as a variable or in the name of a class. */
-function uses(source: string, token: string): boolean {
-  return new RegExp(`var\\(--${token}(?![\\w-])|(?<![\\w-])${COLOURED}-${token}(?![\\w-])`).test(
-    source,
-  );
-}
-
 /**
  * One line for each token that an item brings and the app's stylesheet lacks, and for each of `ours`
  * that a file uses and the stylesheet doesn't set.
@@ -142,11 +131,50 @@ export function tokenProblems(
   }
   for (const [path, source] of sources) {
     for (const token of ours) {
-      if (!light.has(`--${token}`) && uses(source, token))
+      if (!light.has(`--${token}`) && usesToken(source, token))
         problems.add(`${path}: uses --${token}, which ${STYLES} doesn't set`);
     }
   }
   return [...problems];
+}
+
+/** Every item that installing these brings, themselves first. */
+export function withNeeds(
+  names: readonly string[],
+  serve: (name: string) => RegistryItem,
+): string[] {
+  const all = new Set(names);
+  for (const name of all)
+    for (const url of serve(name).registryDependencies) all.add(basename(url, ".json"));
+  return [...all];
+}
+
+/**
+ * One line for each of `ours` that an item's files use and that neither `css`, the stylesheet of an
+ * app without anything of ours, nor the item with all it needs sets. Each item is looked at by itself.
+ */
+export function tokensNotBrought(
+  names: readonly string[],
+  serve: (name: string) => RegistryItem,
+  css: string,
+  ours: readonly string[],
+): string[] {
+  const there = declared(css, ":root");
+  const beyond = ours.filter((token) => !there.has(`--${token}`));
+  return names.flatMap((name) => {
+    const brought = new Set(
+      withNeeds([name], serve).flatMap((each) => Object.keys(serve(each).cssVars?.light ?? {})),
+    );
+    const lacking = beyond.filter((token) => !brought.has(token));
+    return serve(name).files.flatMap(({ path, content }) =>
+      lacking
+        .filter((token) => usesToken(content, token))
+        .map(
+          (token) =>
+            `${path.replace("registry/glowyx/", "src/")}: uses --${token}, which ${name} doesn't bring`,
+        ),
+    );
+  });
 }
 
 /** One line for each value of a theme that the app's stylesheet doesn't have. */

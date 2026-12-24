@@ -5,6 +5,7 @@ import {
   servedFiles,
   themeProblems,
   tokenProblems,
+  tokensNotBrought,
 } from "./installed.ts";
 import type { RegistryItem } from "./lib.ts";
 
@@ -164,6 +165,34 @@ describe("tokenProblems", () => {
       "src/ui/tag.tsx: uses --warning, which src/index.css doesn't set",
       "src/ui/tag.tsx: uses --warning-foreground, which src/index.css doesn't set",
       "src/ui/veil.tsx: uses --overlay, which src/index.css doesn't set",
+    ]);
+  });
+});
+
+// Together in one app, an item that brings a token hides another that forgot it.
+describe("tokensNotBrought", () => {
+  const css = ":root { --card: white; }\n.dark { --card: black; }";
+  const ours = ["card", "success", "glow-1"];
+  const tag = item("tag", { "ui/tag.tsx": '"bg-card border-l-success"' }, ["glow"]);
+  const all: Record<string, RegistryItem> = {
+    tag: { ...tag, cssVars: { light: { success: "green" }, dark: { success: "lime" } } },
+    glow: {
+      ...item("glow", { "lib/glow.ts": '"var(--glow-1)"' }),
+      cssVars: { light: { "glow-1": "red" }, dark: { "glow-1": "red" } },
+    },
+    halo: item("halo", { "ui/halo.tsx": '"bg-glow-1"' }, ["glow"]),
+    // Uses what tag brings, and doesn't need tag.
+    chip: item("chip", { "ui/chip.tsx": '"bg-card border-l-success"' }, ["glow"]),
+  };
+  const get = (name: string) => all[name] as RegistryItem;
+
+  it("passes items whose tokens the app has, or they and what they need bring", () => {
+    expect(tokensNotBrought(["tag", "glow", "halo"], get, css, ours)).toEqual([]);
+  });
+
+  it("names the one item that uses a token which only another brings", () => {
+    expect(tokensNotBrought(Object.keys(all), get, css, ours)).toEqual([
+      "src/ui/chip.tsx: uses --success, which chip doesn't bring",
     ]);
   });
 });
