@@ -1,6 +1,5 @@
 // The four lists that share popupClasses (Menu, Context Menu, Select and Combobox), each closed,
 // with short items and with one long word. menus.spec.ts opens the one it needs.
-import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -21,6 +20,7 @@ import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuTrigger,
+  DirectionProvider,
   Input,
   Kbd,
   Label,
