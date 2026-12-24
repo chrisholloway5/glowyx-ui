@@ -1,14 +1,16 @@
 import { Toaster } from "glowyx-ui";
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SITE_URL } from "../content/site.ts";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+/** The Latin letters of Archivo, which Google Fonts would serve too. Here, no build waits for it. */
+const archivo = localFont({
+  src: "../fonts/archivo.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   variable: "--font-archivo",
   display: "swap",
 });
