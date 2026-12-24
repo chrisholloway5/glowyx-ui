@@ -36,7 +36,11 @@ const stops = [
   "bar-chart-plot",
 ];
 
-/** Each element that draws an outline, by data-slot or tag, and whether focus is on it or inside it. */
+/**
+ * Each element that draws an outline, by data-slot or tag, whether focus is on it or inside it, and
+ * whether its colour can be seen: Tailwind's outline-hidden is transparent, and only the browser's
+ * own colours, which forced-color-adjust turns off, make it show.
+ */
 function outlines(page: Page) {
   return page.evaluate(() =>
     Array.from(document.querySelectorAll<HTMLElement>("body *"))
@@ -49,6 +53,7 @@ function outlines(page: Page) {
       .map((el) => ({
         part: el.dataset.slot ?? el.localName,
         focused: el.contains(document.activeElement),
+        seen: !/^rgba\(.*, 0\)$/.test(getComputedStyle(el).outlineColor),
       })),
   );
 }
@@ -61,6 +66,6 @@ test("only the focused control is outlined, as Tab moves along", async ({ page }
   expect(await outlines(page), "before any focus").toEqual([]);
   for (const [i, part] of stops.entries()) {
     await page.keyboard.press("Tab");
-    expect(await outlines(page), `Tab ${i + 1}`).toEqual([{ part, focused: true }]);
+    expect(await outlines(page), `Tab ${i + 1}`).toEqual([{ part, focused: true, seen: true }]);
   }
 });

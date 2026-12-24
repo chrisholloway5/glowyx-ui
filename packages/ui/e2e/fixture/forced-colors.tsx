@@ -1,5 +1,6 @@
 // One of each control that takes focus, in the order Tab reaches them: forced-colors.spec.ts lists
-// the same order.
+// the same order. What can be chosen is chosen: its fill replaces the browser's own colours, and the
+// colour of its outline with them.
 import {
   Accordion,
   AccordionItem,
@@ -75,7 +76,9 @@ function App() {
       <Pagination>
         <PaginationList>
           <PaginationItem>
-            <PaginationLink href="#1">1</PaginationLink>
+            <PaginationLink href="#1" current>
+              1
+            </PaginationLink>
           </PaginationItem>
         </PaginationList>
       </Pagination>
@@ -84,12 +87,12 @@ function App() {
       </PreviewCard>
       <Input aria-label="Name" />
       <Textarea aria-label="Message" />
-      <Checkbox aria-label="Subscribe" />
+      <Checkbox aria-label="Subscribe" defaultChecked />
       <RadioGroup aria-label="Plan" defaultValue="pro">
         <RadioGroupItem aria-label="Pro" value="pro" />
         <RadioGroupItem aria-label="Team" value="team" />
       </RadioGroup>
-      <Switch aria-label="Wi-Fi" />
+      <Switch aria-label="Wi-Fi" defaultChecked />
       <Slider defaultValue={50} thumbLabels={["Volume"]} />
       <Select>
         <SelectTrigger aria-label="Fruit">
@@ -100,8 +103,8 @@ function App() {
         <ComboboxInput aria-label="City" showClear />
       </Combobox>
       <NumberField aria-label="Guests" defaultValue={2} />
-      <Toggle>Bold</Toggle>
-      <ToggleGroup aria-label="Align">
+      <Toggle defaultPressed>Bold</Toggle>
+      <ToggleGroup aria-label="Align" defaultValue={["start"]}>
         <Toggle value="start">Start</Toggle>
         <Toggle value="end">End</Toggle>
       </ToggleGroup>
