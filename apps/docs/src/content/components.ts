@@ -2221,6 +2221,13 @@ export const componentDocs: ComponentDoc[] = [
     usage:
       'export function EmailOptIn() {\n  return (\n    <Label>\n      <Checkbox name="updates" /> Email me about new components\n    </Label>\n  );\n}',
     examples: ["checkbox-basic", "checkbox-group", "checkbox-description", "checkbox-terms"],
+    notes: [
+      {
+        id: "group-in-a-form",
+        title: "A group in a form",
+        text: "To send a group with a form, put a `name` on its Field: every checked value is sent under it.",
+      },
+    ],
     props: [
       {
         component: "Checkbox",
