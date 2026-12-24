@@ -41,7 +41,7 @@ describe("nearControl", () => {
 
   it("answers the control around it, or itself, and nothing disabled", () => {
     // The state is what jsdom can't show: here every element is in it.
-    const css = nearControlHover("[data-swap]", "").replaceAll(":hover)", ")");
+    const css = nearControlHover("[data-swap]", "");
     const [selector = ""] = css.slice(css.indexOf("{") + 1).split("{");
     const answers = (html: string) => {
       document.body.innerHTML = html;
