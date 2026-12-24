@@ -667,7 +667,7 @@
       "name": "use-reveal",
       "type": "registry:hook",
       "title": "useReveal",
-      "description": "Plays a CSS reveal once, when its element is first seen, and shows it whole without script.",
+      "description": "Says when a CSS reveal should wait, play and rest: it plays once, when its element is first seen. Without script it plays at load.",
       "files": [
         {
           "path": "packages/ui/src/hooks/use-reveal.ts",
