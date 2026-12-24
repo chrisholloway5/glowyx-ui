@@ -90,6 +90,18 @@ describe("the tree", () => {
     expect(document.querySelectorAll('[data-id][tabindex="0"]')).toHaveLength(1);
   });
 
+  it("leaves the rows alone while the line beside the names is moved by keys", () => {
+    const onValueChange = vi.fn();
+    render(<Chart onValueChange={onValueChange} />);
+    const line = screen.getByRole("separator", { name: "Width of the names" });
+    line.focus();
+    for (const key of ["ArrowLeft", "ArrowDown", "Enter", " "]) fireEvent.keyDown(line, { key });
+    expect(line).toHaveAttribute("aria-valuenow", "230");
+    expect(line).toHaveFocus();
+    expect(ids()).toHaveLength(5);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("opens and closes with a press, without choosing", async () => {
     const user = userEvent.setup();
     const onExpandedChange = vi.fn();
@@ -109,6 +121,14 @@ describe("the tree", () => {
     await userEvent.click(screen.getByRole("button", { name: "Open List orders" }));
     expect(onExpandedChange).toHaveBeenLastCalledWith(["get", "list"]);
     expect(ids()).toHaveLength(3);
+  });
+
+  it("reads a list of open steps once, however many steps there are", () => {
+    const open = ["get", "list"];
+    const includes = vi.spyOn(open, "includes");
+    render(<Chart expanded={open} />);
+    expect(ids()).toHaveLength(5);
+    expect(includes).not.toHaveBeenCalled();
   });
 
   it("shows the errors of a closed step on it", () => {
@@ -213,6 +233,25 @@ describe("the bars", () => {
     render(<Chart spans={night} foldGaps />);
     expect(Number.parseFloat(part("a", "bar")?.style.width ?? "")).toBeCloseTo(61.7, 1);
     expect(screen.getByText("8h without work")).toBeInTheDocument();
+  });
+
+  it("stand below times that differ, however short the part that shows", () => {
+    render(
+      <Chart
+        spans={[{ id: "a", name: "Think", start: 0, end: 600_000 }]}
+        defaultRange={[299_800, 300_400]}
+      >
+        <TraceChartToolbar />
+      </Chart>,
+    );
+    const ticks = [...document.querySelectorAll('[data-slot="trace-chart-tick"]')];
+    expect(ticks.map(({ textContent }) => textContent)).toEqual([
+      "4m 59.8s",
+      "5m",
+      "5m 0.2s",
+      "5m 0.4s",
+    ]);
+    expect(screen.getByRole("group", { name: "Steps" })).toHaveTextContent("4m 59.8s to 5m 0.4s");
   });
 
   it("show only the part of the time in the range", () => {
@@ -339,6 +378,11 @@ it("keeps fewer than a hundred of 5,000 rows in the page, and the one with the f
   fireEvent.keyDown(row("0"), { key: "End" });
   expect(focused()).toBe("4999");
   expect(ids().length).toBeLessThan(100);
+});
+
+it("points at no description when it has none", () => {
+  render(<Chart summary={false} />);
+  expect(screen.getByRole("treegrid")).not.toHaveAttribute("aria-describedby");
 });
 
 it("has nothing, one step or one without a length", () => {

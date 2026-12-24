@@ -61,6 +61,8 @@ describe("traceTicks", () => {
 describe("traceTime", () => {
   it.each([
     [0, "0ms"],
+    [0.008, "0.008ms"],
+    [0.042, "0.04ms"],
     [0.42, "0.4ms"],
     [240.4, "240ms"],
     [999.6, "1s"],
@@ -71,6 +73,21 @@ describe("traceTime", () => {
     [2 * HOUR + 300_000, "2h 5m"],
   ])("writes %s ms as %s", (ms, text) => {
     expect(traceTime(ms, { locale: "en-US" })).toBe(text);
+  });
+
+  it.each([
+    [240, 50, "240ms"],
+    [12_250, 50, "12.25s"],
+    [59_960, 20, "59.96s"],
+    [59_960, 200, "1m"],
+    [299_999.999, 200, "5m"],
+    [300_200, 200, "5m 0.2s"],
+    [300_000, 5000, "5m"],
+    [HOUR + 15_000, 15_000, "1h 15s"],
+    [HOUR + 90_000, 60_000, "1h 1m"],
+    [26 * HOUR + 900_000, 900_000, "1d 2h 15m"],
+  ])("writes %s ms so that it differs from one %s ms away", (ms, apart, text) => {
+    expect(traceTime(ms, { apart, locale: "en-US" })).toBe(text);
   });
 
   it("keeps to one unit, and writes words", () => {

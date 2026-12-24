@@ -1,3 +1,4 @@
+import { formatDuration } from "./duration-format.js";
 import { formatElapsed } from "./format-usage.js";
 import type { TraceGap, TraceNode } from "./trace-tree.js";
 
@@ -97,22 +98,42 @@ export interface TraceTimeOptions {
   locale?: Intl.LocalesArgument | undefined;
   /** Writes the unit as a word, for a screen reader. Default false. */
   long?: boolean | undefined;
+  /** How far it is from the time beside it, in milliseconds. It then has the parts and digits that tell the two apart. */
+  apart?: number | undefined;
 }
 
 const formats = new Map<string, Intl.NumberFormat>();
 
+/** How many digits after the point tell numbers apart that lie `apart` from each other. */
+const digitsOf = (apart: number) => Math.max(0, Math.ceil(-Math.log10(apart) - 1e-9));
+
 /** A length of time from milliseconds, as exact as three digits are: "240ms", "1.24s", "1m 12s". */
 export function traceTime(
   ms: number,
-  { unit = "auto", locale, long = false }: TraceTimeOptions = {},
+  { unit = "auto", locale, long = false, apart }: TraceTimeOptions = {},
 ): string {
   // What rounds to 60 seconds is a minute.
   if (unit === "auto" && ms >= MINUTE - 50) {
-    return formatElapsed(Math.max(ms, MINUTE), { locale, long });
+    // The least that is written of so long a time.
+    const least = ms < HOUR ? 1000 : ms < DAY ? MINUTE : HOUR;
+    if (!apart || apart >= least) return formatElapsed(Math.max(ms, MINUTE), { locale, long });
+    const size = 10 ** digitsOf(apart / 1000);
+    const all = Math.round((ms / 1000) * size) / size;
+    const rest = Math.round((all % 60) * size) / size;
+    if (all >= 60) {
+      const style = long ? "long" : "narrow";
+      const whole = formatDuration(Math.round(all - rest), { locale, style });
+      if (rest === 0) return whole;
+      const parts = [whole, traceTime(rest * 1000, { unit: "s", locale, long, apart })];
+      return new Intl.ListFormat(locale as string, { type: "unit", style: "narrow" }).format(parts);
+    }
   }
   const seconds = unit === "s" || (unit === "auto" && ms >= 999.5);
   const value = seconds ? ms / 1000 : ms;
-  const digits = value >= (seconds ? 100 : 10) ? 0 : value >= 10 || !seconds ? 1 : 2;
+  let digits = value >= (seconds ? 100 : 10) ? 0 : value >= 10 || !seconds ? 1 : 2;
+  // Nothing that took a while is written as zero, down to a thousandth.
+  if (value > 0 && value < 0.1) digits = Math.min(3, Math.max(digits, digitsOf(value)));
+  if (apart) digits = Math.min(9, Math.max(digits, digitsOf(seconds ? apart / 1000 : apart)));
   const key = `${String(locale)} ${seconds} ${digits} ${long}`;
   let format = formats.get(key);
   if (!format) {

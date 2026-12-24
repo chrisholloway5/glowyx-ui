@@ -313,7 +313,7 @@ interface TraceView {
   statusOf: (node: TraceNode) => RunStatus;
   labels: TraceChartLabels;
   locale: string | undefined;
-  write: (ms: number, long?: boolean) => string;
+  write: (ms: number) => string;
   cost: (node: TraceNode) => string;
   selected: TraceNode | undefined;
   search: string;
@@ -326,8 +326,8 @@ interface TraceView {
   /** Null when there is nothing to open. */
   allOpen: boolean | null;
   openAll: (open: boolean) => void;
-  /** The part of the time that shows, in milliseconds from the start. */
-  range: ChartRange;
+  /** What shows of the time, in words. Null for all of it. */
+  shown: string | null;
 }
 
 const TraceContext = createContext<TraceView | null>(null);
@@ -520,7 +520,8 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
   const labels: TraceChartLabels = { ...english, ...ownLabels };
   const tree = useMemo(() => buildTrace(spans, { now }), [spans, now]);
   const total = tree.end - tree.start;
-  const write = (ms: number, long = false) => traceTime(ms, { unit, locale, long });
+  const write = (ms: number, long = false, apart?: number) =>
+    traceTime(ms, { unit, locale, long, apart });
 
   // ---- The kinds of work: those given, then the others as they come. A new one never changes the colour of another.
   const kinds = useMemo(() => {
@@ -547,8 +548,11 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
   // ---- What stands open: a rule, and the steps that are the other way round. So steps that come later follow the rule.
   const [rule, setRule] = useState(defaultExpanded);
   const [turned, setTurned] = useState<ReadonlySet<string>>(new Set());
-  const asRule = (node: TraceNode, now = expanded ?? rule) =>
-    now === "all" || (typeof now === "number" ? node.depth < now : now.includes(node.id));
+  const open = expanded ?? rule;
+  // A trace has thousands of steps, and each is looked up at every key.
+  const opened = useMemo(() => new Set(typeof open === "object" ? open : []), [open]);
+  const asRule = (node: TraceNode) =>
+    open === "all" || (typeof open === "number" ? node.depth < open : opened.has(node.id));
   const isOpen = (node: TraceNode) =>
     asRule(node) !== (expanded === undefined && turned.has(node.id));
   const parents = () => [...tree.byId.values()].filter((node) => node.children.length > 0);
@@ -600,6 +604,11 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
   const unfold = (range: ChartRange): ChartRange =>
     range && [axis.invert(range[0]), axis.invert(range[1])];
   const least = axis.length * 1e-5;
+  /** With digits for a hundredth of what shows, or a short part of a long trace would go from 5m to 5m. */
+  const rangeText = (from: number, to: number, long = false) =>
+    labels.range(
+      ...([from, to].map((time) => write(time, long, (to - from) / 100)) as [string, string]),
+    );
   const range = useChartRange({
     full: [0, axis.length],
     range: fold(heldRange),
@@ -607,7 +616,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
     minSpan: least,
     textOf: (next) => {
       const [from, to] = unfold(next) ?? [0, total];
-      return labels.range(write(from, true), write(to, true));
+      return rangeText(from, to, true);
     },
   });
   const [from, to] = range.range ?? [0, axis.length];
@@ -619,7 +628,16 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
     const left = Math.max(0, start);
     return { left, width: Math.min(100, end) - left };
   };
-  const ticks = traceTicks(axis, from, to).map((time) => ({ time, left: at(axis.at(time)) }));
+  const times = traceTicks(axis, from, to);
+  const apart = Math.min(
+    ...times.slice(1).map((time, i) => time - (times[i] as number)),
+    to - from,
+  );
+  const ticks = times.map((time) => ({
+    time,
+    left: at(axis.at(time)),
+    text: time > 0 ? write(time, false, apart) : (0).toLocaleString(locale),
+  }));
 
   // ---- Rows, of which only those near the view are in the page when they are many.
   const scroller = useRef<HTMLDivElement>(null);
@@ -725,7 +743,8 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
     const row = rows[index];
     // Ctrl with plus is the browser's own zoom.
     if (!row || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (!(event.target as Element).closest('[role="row"]')) return;
+    // The line beside the names has the arrow keys for itself.
+    if (!(event.target as Element).closest("[data-id]")) return;
     const { key } = event;
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
     if (zooms && (key === "+" || key === "=")) range.zoom(2);
@@ -821,8 +840,10 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
     ...Object.values(added),
   ].join(" ");
   const descriptionId = `${id}-description`;
+  const hasWords = props.description !== undefined || props.summary !== false;
 
   const openable = tree.roots.length > 0 && tree.byId.size > tree.roots.length;
+  const inSight = unfold(range.range);
   const view: TraceView = {
     tree,
     kindOf,
@@ -840,7 +861,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
     found: matches ? matches.size : null,
     allOpen: openable ? parents().every(isOpen) : null,
     openAll,
-    range: unfold(range.range),
+    shown: inSight && rangeText(...inSight),
   };
   // What stands above the rows comes before them for the keyboard too.
   const parts = Children.toArray(children);
@@ -902,7 +923,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                   ref={plotRef as RefObject<HTMLDivElement>}
                   role="treegrid"
                   aria-label={label}
-                  aria-describedby={descriptionId}
+                  aria-describedby={hasWords ? descriptionId : undefined}
                   aria-rowcount={rows.length + 1}
                   data-slot={`${slot}-grid`}
                   className="flex min-h-0 flex-1 flex-col"
@@ -951,7 +972,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                           aria-hidden="true"
                           className={cn(lane, "relative h-4")}
                         >
-                          {ticks.map(({ time, left }, i) => (
+                          {ticks.map(({ time, left, text }, i) => (
                             <bdi
                               key={time}
                               data-slot={`${slot}-tick`}
@@ -966,7 +987,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                 transform: `translateX(-${round(left)}%)`,
                               }}
                             >
-                              {time > 0 ? write(time) : (0).toLocaleString(locale)}
+                              {text}
                             </bdi>
                           ))}
                         </div>
@@ -1305,7 +1326,7 @@ export type TraceChartToolbarProps = TraceChartToolbarOwnProps & Omit<PartProps<
 export const TraceChartToolbar = forwardRef<HTMLElement, TraceChartToolbarProps>(
   function TraceChartToolbar({ children, ...props }, ref) {
     const trace = useTrace("TraceChartToolbar");
-    const { labels, write, range, found, allOpen, errors, tree } = trace;
+    const { labels, write, shown, found, allOpen, errors, tree } = trace;
     const counted = found === null ? undefined : labels.found(found, tree.byId.size);
     return usePart(
       "div",
@@ -1353,10 +1374,7 @@ export const TraceChartToolbar = forwardRef<HTMLElement, TraceChartToolbarProps>
               data-slot="trace-chart-range"
               className="ms-auto text-muted-foreground tabular-nums"
             >
-              {counted ??
-                (range
-                  ? labels.range(write(range[0]), write(range[1]))
-                  : write(tree.end - tree.start))}
+              {counted ?? shown ?? write(tree.end - tree.start)}
             </span>
           </>
         ),
