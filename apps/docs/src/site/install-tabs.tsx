@@ -9,7 +9,7 @@ import { InlineCode, P, TextLink } from "./prose";
 import { readItem } from "./registry-item";
 import { Tabs } from "./tabs";
 
-export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
+export const REGISTRY_URL = "https://glowyx-ui.com/r";
 
 /** Where shadcn's default aliases put a registry file, e.g. registry/glowyx/ui/x.tsx → components/ui/x.tsx. */
 function targetPath(path: string): string {

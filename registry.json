@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "glowyx",
-  "homepage": "https://chrisholloway5.github.io/glowyx-ui",
+  "homepage": "https://glowyx-ui.com",
   "items": [
     {
       "name": "theme",

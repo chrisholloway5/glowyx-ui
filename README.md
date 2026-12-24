@@ -15,7 +15,7 @@
 
 [Get started](#get-started) ·
 [Components](#whats-in-it) ·
-[Docs](https://chrisholloway5.github.io/glowyx-ui/) ·
+[Docs](https://glowyx-ui.com/) ·
 [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
 [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)
 
@@ -38,26 +38,26 @@ npm install glowyx-ui
 
 | Group | Components |
 |:---|:---|
-| Forms and inputs&nbsp;(15) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/), [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/), [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/), [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/), [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) |
-| Data display&nbsp;(9) | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/), [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/), [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/), [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/), [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/), [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/), [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/), [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/), [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) |
-| Overlays and feedback&nbsp;(10) | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/), [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/), [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/), [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/), [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/), [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/), [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/), [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/), [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/), [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) |
-| Navigation and layout&nbsp;(6) | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/), [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/), [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/), [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/), [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/), [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) |
-| Charts&nbsp;(4) | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/), [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/), [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/), [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) |
-| Effects&nbsp;(2) | [Gradient Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/gradient-text/), [Aurora](https://chrisholloway5.github.io/glowyx-ui/docs/components/aurora/) |
+| Forms and inputs&nbsp;(15) | [Button](https://glowyx-ui.com/docs/components/button/), [Input](https://glowyx-ui.com/docs/components/input/), [Textarea](https://glowyx-ui.com/docs/components/textarea/), [Label](https://glowyx-ui.com/docs/components/label/), [Field](https://glowyx-ui.com/docs/components/field/), [Form](https://glowyx-ui.com/docs/components/form/), [Checkbox](https://glowyx-ui.com/docs/components/checkbox/), [Radio Group](https://glowyx-ui.com/docs/components/radio-group/), [Switch](https://glowyx-ui.com/docs/components/switch/), [Slider](https://glowyx-ui.com/docs/components/slider/), [Select](https://glowyx-ui.com/docs/components/select/), [Combobox](https://glowyx-ui.com/docs/components/combobox/), [Toggle](https://glowyx-ui.com/docs/components/toggle/), [Toggle Group](https://glowyx-ui.com/docs/components/toggle-group/), [Number Field](https://glowyx-ui.com/docs/components/number-field/) |
+| Data display&nbsp;(9) | [Avatar](https://glowyx-ui.com/docs/components/avatar/), [Badge](https://glowyx-ui.com/docs/components/badge/), [Card](https://glowyx-ui.com/docs/components/card/), [Table](https://glowyx-ui.com/docs/components/table/), [Kbd](https://glowyx-ui.com/docs/components/kbd/), [Separator](https://glowyx-ui.com/docs/components/separator/), [Skeleton](https://glowyx-ui.com/docs/components/skeleton/), [Progress](https://glowyx-ui.com/docs/components/progress/), [Spinner](https://glowyx-ui.com/docs/components/spinner/) |
+| Overlays and feedback&nbsp;(10) | [Alert](https://glowyx-ui.com/docs/components/alert/), [Toast](https://glowyx-ui.com/docs/components/toast/), [Dialog](https://glowyx-ui.com/docs/components/dialog/), [Alert Dialog](https://glowyx-ui.com/docs/components/alert-dialog/), [Drawer](https://glowyx-ui.com/docs/components/drawer/), [Popover](https://glowyx-ui.com/docs/components/popover/), [Tooltip](https://glowyx-ui.com/docs/components/tooltip/), [Preview Card](https://glowyx-ui.com/docs/components/preview-card/), [Menu](https://glowyx-ui.com/docs/components/menu/), [Context Menu](https://glowyx-ui.com/docs/components/context-menu/) |
+| Navigation and layout&nbsp;(6) | [Tabs](https://glowyx-ui.com/docs/components/tabs/), [Accordion](https://glowyx-ui.com/docs/components/accordion/), [Collapsible](https://glowyx-ui.com/docs/components/collapsible/), [Breadcrumbs](https://glowyx-ui.com/docs/components/breadcrumbs/), [Pagination](https://glowyx-ui.com/docs/components/pagination/), [Scroll Area](https://glowyx-ui.com/docs/components/scroll-area/) |
+| Charts&nbsp;(4) | [Line Chart](https://glowyx-ui.com/docs/components/line-chart/), [Bar Chart](https://glowyx-ui.com/docs/components/bar-chart/), [Donut Chart](https://glowyx-ui.com/docs/components/donut-chart/), [Sparkline](https://glowyx-ui.com/docs/components/sparkline/) |
+| Effects&nbsp;(2) | [Gradient Text](https://glowyx-ui.com/docs/components/gradient-text/), [Aurora](https://glowyx-ui.com/docs/components/aurora/) |
 
 Each name links to its page in the docs, with a live preview, the code, the props and accessibility notes.
 
-The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/) is a whole page built from these components. It isn't in the package: copy it with `npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json`.
+The [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) is a whole page built from these components. It isn't in the package: copy it with `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`.
 
 ## What makes it different
 
 - **Accessibility is tested.** WCAG 2.2 AA is what we test for. [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode.
 - **One source, two routes.** The package and the copied files are the same components. CI copies every one into a new app with the shadcn CLI, then type-checks and builds it.
-- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in. [Set your own](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme) in your stylesheet.
+- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in. [Set your own](https://glowyx-ui.com/docs/getting-started/#change-the-theme) in your stylesheet.
 - **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
 - **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
 - **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
-- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack) for that.)
+- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](https://glowyx-ui.com/docs/getting-started/#nextjs-with-webpack) for that.)
 
 ## Get started
 
@@ -134,7 +134,7 @@ export default function App() {
 }
 ```
 
-With shadcn/ui, a Tailwind prefix, Tailwind CSS v3 or Next.js with webpack, some steps differ: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package).
+With shadcn/ui, a Tailwind prefix, Tailwind CSS v3 or Next.js with webpack, some steps differ: see [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package).
 
 ### Or copy the source
 
@@ -147,8 +147,8 @@ npx shadcn@latest init
 Then copy the components:
 
 ```bash
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json
+npx shadcn@latest add https://glowyx-ui.com/r/dialog.json
+npx shadcn@latest add https://glowyx-ui.com/r/button.json
 ```
 
 The CLI copies Dialog, Button and their helper files into your project, and installs the packages they need. From then on the files are yours. If your project already has a `button.tsx` (`init` writes shadcn/ui's), the CLI asks before it replaces it. Dialog works with either.
@@ -167,11 +167,11 @@ import {
 } from "@/components/ui/dialog";
 ```
 
-Copied components take the colours your project already has. For the Glowyx colours, add `https://chrisholloway5.github.io/glowyx-ui/r/theme.json` the same way. The CLI warns that it overwrites variables and components. Answer `y`: only your stylesheet changes.
+Copied components take the colours your project already has. For the Glowyx colours, add `https://glowyx-ui.com/r/theme.json` the same way. The CLI warns that it overwrites variables and components. Answer `y`: only your stylesheet changes.
 
 ### Dark mode
 
-Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. With the Glowyx theme, the scrollbars, date icons and other parts that the browser draws turn dark too. The docs show [how to follow the system setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#dark-mode).
+Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. With the Glowyx theme, the scrollbars, date icons and other parts that the browser draws turn dark too. The docs show [how to follow the system setting](https://glowyx-ui.com/docs/getting-started/#dark-mode).
 
 ## What comes next
 
