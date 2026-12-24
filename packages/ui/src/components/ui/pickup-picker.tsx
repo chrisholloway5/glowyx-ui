@@ -7,6 +7,7 @@ import {
   createContext,
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
   type ReactNode,
   useContext,
   useEffect,
@@ -439,31 +440,39 @@ export const PickupPickerSearch = forwardRef<HTMLDivElement, PickupPickerSearchP
     const [problem, setProblem] = useState<"refused" | "unlocated" | null>(null);
     // The field starts again without its text, which isn't what the list is about any more.
     const [clears, setClears] = useState(0);
-    const isHere = useRef(false);
-    useEffect(() => {
-      isHere.current = true;
-      return () => {
-        isHere.current = false;
-      };
-    }, []);
+    /** The position that is awaited. It may take seconds, and somebody who types meanwhile has gone on. */
+    const awaited = useRef<object | null>(null);
+    useEffect(
+      () => () => {
+        awaited.current = null;
+      },
+      [],
+    );
+    const goOn = () => {
+      awaited.current = null;
+      setLocating(false);
+      setProblem(null);
+    };
 
     const locate = () => {
+      const mine = {};
       setProblem(null);
       // Browsers leave it out on a page without https.
       if (!navigator.geolocation) {
         setProblem("unlocated");
         return;
       }
+      awaited.current = mine;
       setLocating(true);
       navigator.geolocation.getCurrentPosition(
         ({ coords: { latitude, longitude } }) => {
-          if (!isHere.current) return;
+          if (awaited.current !== mine) return;
           setLocating(false);
           setClears((count) => count + 1);
           ask?.({ position: { latitude, longitude } });
         },
         ({ code }) => {
-          if (!isHere.current) return;
+          if (awaited.current !== mine) return;
           setLocating(false);
           setProblem(code === 1 ? "refused" : "unlocated");
         },
@@ -497,8 +506,12 @@ export const PickupPickerSearch = forwardRef<HTMLDivElement, PickupPickerSearchP
                     delay={delay}
                     loading={phase === "loading"}
                     loadingLabel={words.loading}
+                    onValueChange={(...change) => {
+                      fieldProps?.onValueChange?.(...change);
+                      goOn();
+                    }}
                     onSearch={(text) => {
-                      setProblem(null);
+                      goOn();
                       ask?.({ text });
                     }}
                     onKeyDown={(event) => {
@@ -596,7 +609,8 @@ function PlaceAddress({ place, id }: { place: PickupPlace; id?: string }) {
       )}
     >
       {typeof address === "string" ? (
-        address
+        // Of another script than the page perhaps, where its number would change sides.
+        <bdi>{address}</bdi>
       ) : (
         <AddressDisplay
           address={address}
@@ -610,6 +624,13 @@ function PlaceAddress({ place, id }: { place: PickupPlace; id?: string }) {
     </span>
   );
 }
+
+/**
+ * What can be pressed lies over the surface that chooses the place, whoever wrote it. Without weight, so
+ * that a class such as `absolute` on it wins.
+ */
+const lifted =
+  "[:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=link]):not([data-slot=radio-group-item]))]:relative [:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=link]):not([data-slot=radio-group-item]))]:z-2";
 
 export interface PickupPickerItemOwnProps {
   /** The place that is drawn, as it is in `places`. */
@@ -641,8 +662,7 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
             id={`${id}-trigger`}
             aria-labelledby={`${id}-trigger ${id}-name`}
             className={cn(
-              // Over the surface that chooses the place.
-              "group/hours relative z-1 -mx-1 inline-flex min-h-6 items-center gap-1 rounded-sm px-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline",
+              "group/hours -mx-1 inline-flex min-h-6 items-center gap-1 rounded-sm px-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline",
               isSmall ? "text-xs/4" : "text-sm/5",
             )}
           >
@@ -661,8 +681,9 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
       "div",
       "pickup-picker-item",
       cn(
-        "relative flex min-w-0 scroll-my-2 items-start border-border not-first:border-t transition-colors duration-150 motion-reduce:transition-none",
+        "relative isolate flex min-w-0 scroll-my-2 items-start border-border not-first:border-t transition-colors duration-150 motion-reduce:transition-none",
         isSmall ? "gap-2.5 p-3 text-sm/5" : "gap-3 p-4 text-[0.9375rem]/6",
+        lifted,
         // A band at the start, so that the choice is found without its colour.
         "before:absolute before:inset-y-0 before:start-0 before:w-0.75 has-[>[data-checked]]:before:bg-primary forced-colors:has-[>[data-checked]]:before:bg-[Highlight]",
         "has-[>[data-checked]]:bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]",
@@ -677,7 +698,7 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
               disabled={!isFree || undefined}
               aria-labelledby={`${id}-name ${id}-distance ${id}-hours ${id}-stock`}
               aria-describedby={`${id}-address ${id}-note`}
-              className={cn("after:absolute after:inset-0", isSmall ? "mt-0.5" : "mt-1")}
+              className={cn("after:absolute after:inset-0 after:z-1", isSmall ? "mt-0.5" : "mt-1")}
             />
             <OpeningHoursScope hours={hours} words={words} {...{ locale, hourCycle, now, size }}>
               {isKept && (
@@ -694,12 +715,12 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
                     !isFree && "text-muted-foreground",
                   )}
                 >
-                  {name}
+                  <bdi>{name}</bdi>
                   <span data-slot="pickup-picker-pause" className="sr-only">
                     ,
                   </span>
                 </span>
-                {distance !== undefined && (
+                {distance != null && (
                   <span
                     id={`${id}-distance`}
                     data-slot="pickup-picker-distance"
@@ -708,9 +729,7 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
                       isSmall ? "text-xs/4" : "text-sm/5",
                     )}
                   >
-                    <span aria-hidden="true">
-                      {writeDistance(distance, units, locale, "short")}
-                    </span>
+                    <bdi aria-hidden="true">{writeDistance(distance, units, locale, "short")}</bdi>
                     <span data-slot="pickup-picker-distance-words" className="sr-only">
                       {writeDistance(distance, units, locale, "long")},
                     </span>
@@ -729,7 +748,7 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
                 </span>
               )}
               {hours && (
-                <CollapsibleContent className="relative z-1">
+                <CollapsibleContent className="relative z-2">
                   <div data-slot="pickup-picker-hours" className="pt-1">
                     <OpeningHoursTable />
                   </div>
@@ -741,7 +760,14 @@ export const PickupPickerItem = forwardRef<HTMLDivElement, PickupPickerItemProps
         ),
       },
       ref as ForwardedRef<HTMLElement>,
-      { "data-place": place.id },
+      {
+        "data-place": place.id,
+        // The arrows of the radio group would choose another place from a button or a field in here.
+        onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+          const isRadio = (event.target as Element).matches("[data-slot=radio-group-item]");
+          if (event.key.startsWith("Arrow") && !isRadio) event.stopPropagation();
+        },
+      },
     );
   },
 );
@@ -771,14 +797,7 @@ function OpeningHoursScope({
         ...words.openingHours,
       }}
       {...settings}
-      render={
-        <Collapsible
-          // The arrows of the radio group would choose another place from the button in here.
-          onKeyDown={(event) => {
-            if (event.key.startsWith("Arrow")) event.stopPropagation();
-          }}
-        />
-      }
+      render={<Collapsible />}
       className={column}
     >
       {children}
@@ -963,7 +982,7 @@ export interface PickupPickerMapState {
   places: readonly PickupPlace[];
   /** The `id` of the chosen one. */
   value: string | null;
-  /** Chooses one, such as when its pin is pressed. */
+  /** Chooses one, such as when its pin is pressed. One that can't be chosen in the list can't be here. */
   onValueChange: (value: string | null) => void;
 }
 
@@ -991,17 +1010,19 @@ export const PickupPickerMap = forwardRef<HTMLElement, PickupPickerMapProps>(
 
     return (
       <>
-        <SegmentedControl
-          aria-label={`${words.showList}, ${words.map}`}
-          size={size}
-          fullWidth
-          value={view}
-          onValueChange={(next) => setView(String(next))}
-          className="-order-1 @2xl:hidden"
-        >
-          <SegmentedControlItem value="list">{words.showList}</SegmentedControlItem>
-          <SegmentedControlItem value="map">{words.map}</SegmentedControlItem>
-        </SegmentedControl>
+        {/* A Field of its own, or one around the picker would send "list" as the chosen place. */}
+        <Field className="-order-1 min-w-0 @2xl:hidden">
+          <SegmentedControl
+            aria-label={`${words.showList}, ${words.map}`}
+            size={size}
+            fullWidth
+            value={view}
+            onValueChange={(next) => setView(String(next))}
+          >
+            <SegmentedControlItem value="list">{words.showList}</SegmentedControlItem>
+            <SegmentedControlItem value="map">{words.map}</SegmentedControlItem>
+          </SegmentedControl>
+        </Field>
         <section
           ref={ref}
           aria-label={words.map}
@@ -1029,7 +1050,10 @@ export const PickupPickerMap = forwardRef<HTMLElement, PickupPickerMapProps>(
               places: phase === "ready" ? places : [],
               value,
               onValueChange: (next) => {
-                if (!group.disabled && !group.readOnly) choose(next);
+                const place = places.find(({ id }) => id === next);
+                // As in the list: the pin of a place without stock is there, and chooses nothing.
+                if (group.disabled || group.readOnly || (place && !canCollect(place))) return;
+                choose(next);
               },
             })}
           </div>
@@ -1044,7 +1068,7 @@ export const PickupPickerMap = forwardRef<HTMLElement, PickupPickerMapProps>(
               )}
             >
               <span data-slot="pickup-picker-chosen-name" className="wrap-anywhere font-medium">
-                {chosen.name}
+                <bdi>{chosen.name}</bdi>
               </span>
               <PlaceAddress place={chosen} />
               <Stock place={chosen} />

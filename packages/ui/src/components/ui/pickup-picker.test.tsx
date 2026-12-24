@@ -4,6 +4,8 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { HoursSpan, WeeklyHours } from "../../lib/availability-utils.js";
+import { Field, FieldError } from "./field.js";
+import { Form } from "./form.js";
 import {
   PickupPicker,
   PickupPickerItem,
@@ -168,6 +170,12 @@ describe("PickupPicker", () => {
     expect(row("a")).toHaveTextContent("110 yd");
   });
 
+  it("says nothing of a distance that a server doesn't know", () => {
+    const place = JSON.parse('{ "id": "a", "name": "A", "distance": null }') as PickupPlace;
+    render(<Picker places={[place]} />);
+    expect(document.querySelector("[data-slot=pickup-picker-distance]")).toBeNull();
+  });
+
   it("says when it can be collected, by the calendar of the place", () => {
     const ready = (readyAt: string, timeZone = "Europe/Vienna") => {
       const { unmount } = render(
@@ -284,6 +292,25 @@ describe("the search", () => {
   });
 });
 
+describe("a position that comes late", () => {
+  it("is dropped once somebody types a town, or leaves", async () => {
+    const answers: (() => void)[] = [];
+    stubPosition("here").mockImplementation((done) => {
+      answers.push(() => done({ coords: { latitude: 47, longitude: 15 } }));
+    });
+    const onLocate = vi.fn();
+    render(<Picker onSearch={() => {}} onLocate={onLocate} />);
+    const button = screen.getByRole("button", { name: "Near me" });
+    await userEvent.click(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+    await userEvent.type(screen.getByRole("searchbox"), "Graz");
+    expect(button).not.toHaveAttribute("aria-busy");
+    act(() => answers[0]?.());
+    expect(onLocate).not.toHaveBeenCalled();
+    expect(screen.getByRole("searchbox")).toHaveValue("Graz");
+  });
+});
+
 describe("PickupPickerList", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({ id: `p${i}`, name: `Place ${i}` }));
 
@@ -310,6 +337,25 @@ describe("PickupPickerList", () => {
       </Picker>,
     );
     expect(row("harbour")).toHaveTextContent("Lift to Harbour");
+  });
+
+  it("leaves the arrows to what the page puts in a row", async () => {
+    render(
+      <Picker>
+        <PickupPickerList>
+          {(place) => (
+            <PickupPickerItem place={place}>
+              <button type="button">Way to {place.name}</button>
+            </PickupPickerItem>
+          )}
+        </PickupPickerList>
+      </Picker>,
+    );
+    const way = screen.getByRole("button", { name: "Way to Harbour" });
+    act(() => way.focus());
+    await userEvent.keyboard("{ArrowDown}");
+    expect(way).toHaveFocus();
+    expect(screen.queryByRole("radio", { checked: true })).toBeNull();
   });
 });
 
@@ -345,5 +391,52 @@ describe("PickupPickerMap", () => {
     await userEvent.click(screen.getByRole("radio", { name: "Map" }));
     expect(document.querySelector("[data-slot=pickup-picker-list]")).toHaveClass("@max-2xl:hidden");
     await expectNoA11yViolations(container);
+  });
+
+  const Pins = (
+    <PickupPickerMap>
+      {({ places, onValueChange }) =>
+        places.map(({ id }) => (
+          <button key={id} type="button" onClick={() => onValueChange(id)}>
+            Pin {id}
+          </button>
+        ))
+      }
+    </PickupPickerMap>
+  );
+
+  it("doesn't choose a place that can't be chosen in the list", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Picker onValueChange={onValueChange}>
+        <PickupPickerList />
+        {Pins}
+      </Picker>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Pin station" }));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("gives the Field around it the place, and not whether the list or the map shows", async () => {
+    const onFormSubmit = vi.fn();
+    render(
+      <Form onFormSubmit={onFormSubmit}>
+        <Field name="place">
+          <Picker required>
+            <PickupPickerList />
+            {Pins}
+          </Picker>
+          <FieldError match="valueMissing">Choose a place.</FieldError>
+        </Field>
+        <button type="submit">Send</button>
+      </Form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("Choose a place.")).toBeVisible();
+    expect(onFormSubmit).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Pin harbour" }));
+    await userEvent.click(screen.getByRole("radio", { name: "Map" }));
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(onFormSubmit.mock.lastCall?.[0]).toEqual({ place: "harbour" });
   });
 });

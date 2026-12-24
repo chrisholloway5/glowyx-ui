@@ -21,6 +21,28 @@ test("a press anywhere on a row chooses it, but not one on its hours", { tag: "@
   await expect(radio(page, /^Place 0 ?,/)).toBeChecked();
 });
 
+test("a press on the words of a row chooses it too, and a link in it is followed", async ({
+  page,
+}) => {
+  await openPage(page);
+  const press = async (name: string, place: number) => {
+    // By its place: the surface of the radio lies over what is seen there.
+    const box = await part(page, name).nth(place).boundingBox();
+    if (!box) throw new Error("It isn't drawn.");
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  for (const [i, name] of ["name", "distance", "address"].entries()) {
+    const place = [0, 2, 3][i] ?? 0;
+    await press(name, place);
+    await expect(radio(page, new RegExp(`^Place ${place} ?,`))).toBeChecked();
+  }
+  // With hours in the row, and without.
+  for (const place of [2, 3]) {
+    await page.getByRole("link", { name: `Way to Place ${place}` }).click();
+    expect(await page.evaluate(() => location.hash)).toBe(`#way-p${place}`);
+  }
+});
+
 test("the arrows pass by a place without stock", async ({ page }) => {
   await openPage(page);
   await radio(page, /^Place 0 ?,/).focus();

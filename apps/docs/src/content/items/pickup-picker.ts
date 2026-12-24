@@ -127,7 +127,11 @@ const list: PropDocs<PickupPickerListOwnProps> = {
 
 const item: PropDocs<PickupPickerItemOwnProps> = {
   place: { type: "PickupPlace", description: "The place that is drawn, as it is in places." },
-  children: { type: "ReactNode", description: "More about it, at the end of the row." },
+  children: {
+    type: "ReactNode",
+    description:
+      "More about it, at the end of the row. A link or a button in it can be pressed by itself.",
+  },
 };
 
 const map: PropDocs<PickupPickerMapOwnProps> = {
@@ -188,7 +192,7 @@ export default {
     {
       id: "map",
       title: "Bring your own map",
-      text: "`PickupPickerMap` gives any map library its room, the places and the choice. While the list is seen on a narrow page the map is hidden and has no size, so a library that measures itself only once has to be told when that changes. Set the height with `--glowyx-pickup-picker-height`.",
+      text: "`PickupPickerMap` gives any map library its room, the places and the choice. The pin of a place that can't be chosen in the list chooses nothing. While the list is seen on a narrow page the map is hidden and has no size, so a library that measures itself only once has to be told when that changes. Set the height with `--glowyx-pickup-picker-height`.",
     },
   ],
   props: [

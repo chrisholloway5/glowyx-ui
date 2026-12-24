@@ -1,5 +1,6 @@
 import {
   PickupPicker,
+  PickupPickerItem,
   PickupPickerList,
   PickupPickerMap,
   PickupPickerSearch,
@@ -15,7 +16,7 @@ const places: PickupPlace[] = Array.from({ length: 12 }, (_, i) => ({
   name: `Place ${i}`,
   address: `${i} Mill Lane`,
   distance: 300 * (i + 1),
-  hours: { timeZone: "Europe/Vienna", week },
+  ...(i !== 3 && { hours: { timeZone: "Europe/Vienna", week } }),
   ...(i === 1 && { stock: "out-of-stock" as const }),
 }));
 
@@ -31,7 +32,15 @@ if (root)
         onSearch={() => {}}
       >
         <PickupPickerSearch />
-        <PickupPickerList />
+        <PickupPickerList>
+          {(place) => (
+            <PickupPickerItem place={place}>
+              {(place.id === "p2" || place.id === "p3") && (
+                <a href={`#way-${place.id}`}>Way to {place.name}</a>
+              )}
+            </PickupPickerItem>
+          )}
+        </PickupPickerList>
         <PickupPickerMap>
           {({ places, onValueChange }) =>
             places.map(({ id, name }) => (
