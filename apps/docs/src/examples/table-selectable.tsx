@@ -54,7 +54,9 @@ export default function TableSelectable() {
                 onCheckedChange={(checked) => select(order.id, checked)}
               />
             </TableCell>
-            <TableCell>{order.id}</TableCell>
+            <TableHead scope="row" className="font-normal text-foreground">
+              {order.id}
+            </TableHead>
             <TableCell>{order.customer}</TableCell>
             <TableCell className="text-end">{order.amount}</TableCell>
           </TableRow>

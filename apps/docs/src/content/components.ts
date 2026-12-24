@@ -2622,7 +2622,7 @@ export const componentDocs: ComponentDoc[] = [
       "TableRow",
     ],
     usage:
-      "export function Orders() {\n  return (\n    <Table>\n      <TableCaption>Recent orders</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Order</TableHead>\n          <TableHead>Customer</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>#1042</TableCell>\n          <TableCell>Ana Silva</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}",
+      'export function Orders() {\n  return (\n    <Table>\n      <TableCaption>Recent orders</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Order</TableHead>\n          <TableHead>Customer</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableHead scope="row">#1042</TableHead>\n          <TableCell>Ana Silva</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}',
     examples: ["table-basic", "table-sortable", "table-selectable"],
     props: [
       { component: "Table", rows: tableProps, inherits: partsNote },
@@ -2638,7 +2638,7 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     accessibility:
-      "Name the table with TableCaption, and use TableHead for header cells. In a sortable column, sort on TableHead sets aria-sort, and TableSortButton is the button that changes it; its arrow is hidden from screen readers. In a table with rows to select, name each checkbox after its row: the checkbox tells a screen reader what is selected. aria-selected colours a row too, but is for a grid and says little in a plain table. A table wider than its container scrolls sideways, and joins the Tab order so keyboard users can scroll it.",
+      'Name the table with TableCaption, and use TableHead for header cells. The cell that names a row, such as an order number, is a TableHead with scope="row": a screen reader then says whose value each cell holds. In a sortable column, sort on TableHead sets aria-sort, and TableSortButton is the button that changes it; its arrow is hidden from screen readers. In a table with rows to select, name each checkbox after its row: the checkbox tells a screen reader what is selected. aria-selected colours a row too, but is for a grid and says little in a plain table. A table wider than its container scrolls sideways, and joins the Tab order so keyboard users can scroll it.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {

@@ -32,7 +32,9 @@ export default function TableBasic() {
       <TableBody>
         {orders.map((order) => (
           <TableRow key={order.id}>
-            <TableCell>{order.id}</TableCell>
+            <TableHead scope="row" className="font-normal text-foreground">
+              {order.id}
+            </TableHead>
             <TableCell>{order.customer}</TableCell>
             <TableCell>
               <Badge variant={order.variant}>{order.status}</Badge>

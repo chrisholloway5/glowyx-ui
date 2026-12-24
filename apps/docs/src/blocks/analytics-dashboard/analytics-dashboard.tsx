@@ -424,7 +424,9 @@ function OrdersCard() {
           <TableBody>
             {recentOrders.map((order) => (
               <TableRow key={order.id}>
-                <TableCell>{order.id}</TableCell>
+                <TableHead scope="row" className="font-normal text-foreground">
+                  {order.id}
+                </TableHead>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Avatar size="sm" aria-hidden="true" className="@max-lg:hidden">

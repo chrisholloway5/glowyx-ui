@@ -5,7 +5,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../../../packages/ui/test/a11y";
 import { AnalyticsDashboard } from "./analytics-dashboard";
-import { type PeriodKey, periods } from "./analytics-dashboard-data";
+import { type PeriodKey, periods, recentOrders } from "./analytics-dashboard-data";
 
 const { "7d": week, "30d": month, "12m": year } = periods;
 
@@ -246,6 +246,10 @@ describe("AnalyticsDashboard", () => {
       const badges = within(table).getAllByText(status, { selector: "[data-slot=badge]" });
       for (const badge of badges) expect(badge.dataset.variant).toBe(tone);
     }
+    // Someone who moves down a column hears whose order each cell is in.
+    expect(texts(within(table).getAllByRole("rowheader"))).toEqual(
+      recentOrders.map(({ id }) => id),
+    );
     // The initials are decoration beside the name.
     for (const avatar of table.querySelectorAll("[data-slot=avatar]"))
       expect(avatar.getAttribute("aria-hidden")).toBe("true");
