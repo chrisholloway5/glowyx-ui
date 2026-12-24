@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->46 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->78 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -131,22 +131,25 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- sync:groups -->
 
-- **Forms and inputs** (15): Button, Checkbox, Combobox, Field, Form, Input, Label, Number Field, Radio Group, Select, Slider, Switch [and 3 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)
-- **Data display** (5): Avatar, Badge, Card, Kbd, Table
-- **Navigation** (5): Accordion, Breadcrumbs, Collapsible, Pagination, Tabs
-- **Layout** (2): Scroll Area, Separator
-- **Overlays** (8): Alert Dialog, Context Menu, Dialog, Drawer, Menu, Popover, Preview Card, Tooltip
-- **Feedback** (5): Alert, Progress, Skeleton, Spinner, Toast
+- **Forms and inputs** (23): Button, Button Group, Checkbox, Combobox, Error Summary, Field, Form, Form Layout, Input, Label, Number Field, OTP Field [and 11 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)
+- **Data display** (6): Avatar, Badge, Card, Illustration, Kbd, Table
+- **Media** (1): Avatar Extras
+- **Navigation** (7): Accordion, Breadcrumbs, Collapsible, Nav List, Pagination, Skip Link, Tabs
+- **Layout** (5): Labelled Separator, Layout Item, Scroll Area, Separator, Stack
+- **Overlays** (11): Alert Dialog, Context Menu, Dialog, Dialog Host, Drawer, Hover Card, Menu, Popover, Preview Card, Tooltip, Tooltip: arrow, shortcut and reasons
+- **Feedback** (8): Alert, Alert Actions, Callout, Inline Message, Progress, Skeleton, Spinner, Toast
 - **Charts** (4): Bar Chart, Donut Chart, Line Chart, Sparkline
 - **Text effects** (1): Gradient Text
 - **Background effects** (1): Aurora
+- **Animated icons** (9): Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Menu Close Icon, Plus Toggle Icon, Send Stop Icon, Slash Toggle Icons, Task Status Icon
 - **App templates** (1): Analytics dashboard
 - **Themes** (1): Glowyx theme
-- **Hooks** (3): useInView, usePageVisible, useReducedMotion
+- **Typography** (2): Link, Number Text
+- **Hooks** (32): useAddressState, useAudioLevel, useDateSettings, useDeadline, useDismissed, useDraft, useEdgeInset, useFieldGroup, useHydrated, useInView, useIsCut, useIsomorphicLayoutEffect [and 20 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->390 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->2,589 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

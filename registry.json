@@ -16,6 +16,18 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins buttons, inputs and selects that act together into one shape.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -40,6 +52,18 @@
       ]
     },
     {
+      "name": "error-summary",
+      "type": "registry:ui",
+      "title": "Error Summary",
+      "description": "Lists what is wrong with a form after a submit, with a link to each field.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/error-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -59,6 +83,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-layout",
+      "type": "registry:ui",
+      "title": "Form Layout",
+      "description": "Sections, columns and action rows that keep long forms easy to read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/form-layout.tsx",
           "type": "registry:ui"
         }
       ]
@@ -100,6 +136,18 @@
       ]
     },
     {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "Boxes for a one-time code that fills from a text message, a paste or typing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
@@ -107,6 +155,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Gives or shows a rating with stars, or with any icon of your own.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "One choice out of a few, all visible, that takes effect at once.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/segmented-control.tsx",
           "type": "registry:ui"
         }
       ]
@@ -124,6 +196,18 @@
       ]
     },
     {
+      "name": "settings-list",
+      "type": "registry:ui",
+      "title": "Settings List",
+      "description": "Rows of settings, each with its label at one side and its control at the other, for preferences and account pages.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/settings-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -131,6 +215,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spam-trap",
+      "type": "registry:ui",
+      "title": "Spam Trap",
+      "description": "Keeps simple robots out of a form without a puzzle for people.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/spam-trap.tsx",
           "type": "registry:ui"
         }
       ]
@@ -220,6 +316,18 @@
       ]
     },
     {
+      "name": "illustration",
+      "type": "registry:ui",
+      "title": "Illustration",
+      "description": "The frame for a picture beside a message: its size, colours and movement.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/illustration.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -239,6 +347,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar-extras",
+      "type": "registry:ui",
+      "title": "Avatar Extras",
+      "description": "Avatars in more sizes and shapes, with a corner mark or a name beside them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/avatar-extras.tsx",
           "type": "registry:ui"
         }
       ]
@@ -280,6 +400,18 @@
       ]
     },
     {
+      "name": "nav-list",
+      "type": "registry:ui",
+      "title": "Nav List",
+      "description": "A vertical list of links with groups, icons, counts and nested levels.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/nav-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -293,6 +425,18 @@
       "registryDependencies": ["pagination-range"]
     },
     {
+      "name": "skip-link",
+      "type": "registry:ui",
+      "title": "Skip Link",
+      "description": "Lets keyboard users jump past the navigation, straight to the page's content.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/skip-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -300,6 +444,31 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "labelled-separator",
+      "type": "registry:ui",
+      "title": "Labelled Separator",
+      "description": "A line with a word in it: \"or\" between two ways to sign in, or a date in a chat.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/labelled-separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["separator"]
+    },
+    {
+      "name": "layout-item",
+      "type": "registry:ui",
+      "title": "Layout Item",
+      "description": "A child of Stack or Grid that hugs its content, fills the space or keeps a size.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/layout-item.tsx",
           "type": "registry:ui"
         }
       ]
@@ -324,6 +493,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "type": "registry:ui",
+      "title": "Stack",
+      "description": "Lines things up in a row or a column, with a gap, padding, alignment and wrapping.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stack.tsx",
           "type": "registry:ui"
         }
       ]
@@ -366,6 +547,18 @@
       ]
     },
     {
+      "name": "dialog-host",
+      "type": "registry:ui",
+      "title": "Dialog Host",
+      "description": "Opens any dialog from code and waits for its answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dialog-host.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -373,6 +566,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Details of a person or thing, on hover, by keyboard and by touch.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -426,6 +631,18 @@
       ]
     },
     {
+      "name": "tooltip-extras",
+      "type": "registry:ui",
+      "title": "Tooltip: arrow, shortcut and reasons",
+      "description": "An arrow, a shortcut, a second line, and the reason why a button is disabled.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tooltip-extras.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -433,6 +650,42 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-actions",
+      "type": "registry:ui",
+      "title": "Alert Actions",
+      "description": "Buttons, a close button and three looks for Alert.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "Callout",
+      "description": "A note, tip or warning set apart from the text around it, part of the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/callout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-message",
+      "type": "registry:ui",
+      "title": "Inline Message",
+      "description": "One short line with a status icon, next to the thing it is about.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inline-message.tsx",
           "type": "registry:ui"
         }
       ]
@@ -558,6 +811,114 @@
       ]
     },
     {
+      "name": "chevron-toggle-icon",
+      "type": "registry:ui",
+      "title": "Chevron Toggle Icon",
+      "description": "A chevron that shows whether something is open or closed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/chevron-toggle-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-check-icon",
+      "type": "registry:ui",
+      "title": "Copy Check Icon",
+      "description": "A copy symbol that turns into a tick once something is copied.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/copy-check-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "favorite-icons",
+      "type": "registry:ui",
+      "title": "Favourite Icons",
+      "description": "Heart, star, bookmark, thumb and pin that fill when they are chosen.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/favorite-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-swap",
+      "type": "registry:ui",
+      "title": "Icon Swap",
+      "description": "Changes one icon for another with a short movement, whatever the icons are.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/icon-swap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu-close-icon",
+      "type": "registry:ui",
+      "title": "Menu Close Icon",
+      "description": "Menu lines that turn into a cross when the menu opens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/menu-close-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plus-toggle-icon",
+      "type": "registry:ui",
+      "title": "Plus Toggle Icon",
+      "description": "A plus that turns into a minus, a cross or a tick.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/plus-toggle-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "send-stop-icon",
+      "type": "registry:ui",
+      "title": "Send Stop Icon",
+      "description": "A send arrow that turns into a stop square while an answer is written.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/send-stop-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slash-toggle-icons",
+      "type": "registry:ui",
+      "title": "Slash Toggle Icons",
+      "description": "Eye, microphone, camera, bell and others that are struck through when off.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/slash-toggle-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "task-status-icon",
+      "type": "registry:ui",
+      "title": "Task Status Icon",
+      "description": "One icon from waiting to working to done or failed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/task-status-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
@@ -581,6 +942,138 @@
       "files": []
     },
     {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A text link with clear looks for reading, menus and pages outside.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-text",
+      "type": "registry:ui",
+      "title": "Number Text",
+      "description": "Writes numbers, percentages, units and file sizes as the reader's language does.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-address-state",
+      "type": "registry:hook",
+      "title": "useAddressState",
+      "description": "Keeps filters, sorting, tab and page in the address, so Back and links work.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-address-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-level",
+      "type": "registry:hook",
+      "title": "useAudioLevel",
+      "description": "Measures how loud a microphone or a player is, from 0 to 1, for drawing a voice.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-audio-level.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-date-settings",
+      "type": "registry:hook",
+      "title": "useDateSettings",
+      "description": "One place to set language, time zone, first weekday and clock for all date pieces.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-date-settings.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-deadline",
+      "type": "registry:hook",
+      "title": "useDeadline",
+      "description": "Counts down to a moment in time, right even after the computer has slept.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-deadline.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-dismissed",
+      "type": "registry:hook",
+      "title": "useDismissed",
+      "description": "Remembers that somebody closed a thing, and when it may come back.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-dismissed.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-draft",
+      "type": "registry:hook",
+      "title": "useDraft",
+      "description": "Keeps a half-filled form on the device and offers it back after a reload.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-draft.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-edge-inset",
+      "type": "registry:hook",
+      "title": "useEdgeInset",
+      "description": "Lets bars fixed to an edge make room for each other and for what has focus.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-edge-inset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-field-group",
+      "type": "registry:hook",
+      "title": "useFieldGroup",
+      "description": "Lets a control made of several inputs act as one inside Field and Form.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-field-group.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hydrated",
+      "type": "registry:hook",
+      "title": "useHydrated",
+      "description": "Tells whether React has taken over the page, for what only a browser knows.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hydrated.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-in-view",
       "type": "registry:hook",
       "title": "useInView",
@@ -588,6 +1081,102 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-in-view.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-is-cut",
+      "type": "registry:hook",
+      "title": "useIsCut",
+      "description": "Tells whether a text is cut off by its box, and keeps telling as either changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-is-cut.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-isomorphic-layout-effect",
+      "type": "registry:hook",
+      "title": "useIsomorphicLayoutEffect",
+      "description": "A layout effect that doesn't warn when a server renders it on React 18.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-isomorphic-layout-effect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-money",
+      "type": "registry:hook",
+      "title": "useMoney",
+      "description": "Sets currency, locale and tax wording once for every price below it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-money.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-motion-scope",
+      "type": "registry:hook",
+      "title": "useMotionScope",
+      "description": "Whether the page, or a part of it, has been asked to stand still.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-motion-scope.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-now",
+      "type": "registry:hook",
+      "title": "useNow",
+      "description": "The current time and the current day, ticking only as often as needed, safe on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-now.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-object-url",
+      "type": "registry:hook",
+      "title": "useObjectUrl",
+      "description": "Gives a chosen file an address to show it by, and frees it when it is done with.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-object-url.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-optimistic-value",
+      "type": "registry:hook",
+      "title": "useOptimisticValue",
+      "description": "Shows a change at once, sends the last one, and goes back when saving fails.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-optimistic-value.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-overflow-items",
+      "type": "registry:hook",
+      "title": "useOverflowItems",
+      "description": "Finds out how many items of a row fit, so that the rest can go into a menu.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-overflow-items.ts",
           "type": "registry:hook"
         }
       ]
@@ -605,6 +1194,18 @@
       ]
     },
     {
+      "name": "use-records",
+      "type": "registry:hook",
+      "title": "useRecords",
+      "description": "Changes a list at once, sends each change, and puts it back when that fails.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-records.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-reduced-motion",
       "type": "registry:hook",
       "title": "useReducedMotion",
@@ -613,6 +1214,186 @@
         {
           "path": "packages/ui/src/hooks/use-reduced-motion.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-remembered",
+      "type": "registry:hook",
+      "title": "useRemembered",
+      "description": "Remembers a small choice, such as a panel's width, over visits and tabs.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-remembered.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-resize-handle",
+      "type": "registry:hook",
+      "title": "useResizeHandle",
+      "description": "Makes a separator that people drag, or move with the keys, to change a size.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-resize-handle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-scroll-progress",
+      "type": "registry:hook",
+      "title": "useScrollProgress",
+      "description": "Calls you with a number from 0 to 1 as an element travels through the view.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-progress.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-scroll-restore",
+      "type": "registry:hook",
+      "title": "useScrollRestore",
+      "description": "Brings a scrolling area back to where it was when people return to a page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-restore.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-scroll-spy",
+      "type": "registry:hook",
+      "title": "useScrollSpy",
+      "description": "Tells which section of a page the reader is in.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-spy.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-scroll-state",
+      "type": "registry:hook",
+      "title": "useScrollState",
+      "description": "Tells whether the page or an area is at its start, at its end, and which way it moves.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-stable-callback",
+      "type": "registry:hook",
+      "title": "useStableCallback",
+      "description": "A function that keeps its identity and still sees the newest props and state.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-stable-callback.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-steady-pending",
+      "type": "registry:hook",
+      "title": "useSteadyPending",
+      "description": "Turns a loading flag into one that never flickers: it waits, then stays a moment.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-steady-pending.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-steps",
+      "type": "registry:hook",
+      "title": "useSteps",
+      "description": "Keeps the place in a list of steps: where you are, what is done, where you may go.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-steps.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-target-rect",
+      "type": "registry:hook",
+      "title": "useTargetRect",
+      "description": "Follows where an element is on screen, also when it mounts late or moves.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-target-rect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-virtual-rows",
+      "type": "registry:hook",
+      "title": "useVirtualRows",
+      "description": "Works out which rows of a long list are on screen, with rows of any height.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-virtual-rows.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "address-formats",
+      "type": "registry:lib",
+      "title": "Address Formats",
+      "description": "How addresses are written in each country: order, needed parts and their names.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/address-formats.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "article-data",
+      "type": "registry:lib",
+      "title": "Article Data",
+      "description": "The shape of an article and the small sums blogs need: order, time to read, related.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/article-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "avatar-initials",
+      "type": "registry:lib",
+      "title": "Avatar Initials",
+      "description": "The initials of a name in any script, for an avatar without a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/avatar-initials.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "background-frame",
+      "type": "registry:lib",
+      "title": "Background Frame",
+      "description": "The classes, quiet zone and tones that every background shares.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/background-frame.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -665,6 +1446,30 @@
       ]
     },
     {
+      "name": "chip-styles",
+      "type": "registry:lib",
+      "title": "Chip Styles",
+      "description": "The small removable box for a chosen value, as fields show it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chip-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "choice-styles",
+      "type": "registry:lib",
+      "title": "Choice Styles",
+      "description": "Classes shared by cards, chips and rows a person picks from.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/choice-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "clip-while-moving",
       "type": "registry:lib",
       "title": "clipWhileMoving",
@@ -672,6 +1477,66 @@
       "files": [
         {
           "path": "packages/ui/src/lib/clip-while-moving.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "color-math",
+      "type": "registry:lib",
+      "title": "Color Math",
+      "description": "Reads, writes, converts, compares and names colours in hex, RGB, HSL, HSV and OKLCH.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/color-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "column-match",
+      "type": "registry:lib",
+      "title": "Column Match",
+      "description": "Guesses which column of a pasted or uploaded table fills which field, and checks it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/column-match.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "complete-markdown",
+      "type": "registry:lib",
+      "title": "Complete Markdown",
+      "description": "Closes what half-arrived Markdown has left open, and cuts it into blocks.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/complete-markdown.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "copy-text",
+      "type": "registry:lib",
+      "title": "Copy Text",
+      "description": "Puts text or rich text on the clipboard, also where the clipboard API is missing.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/copy-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "count-text",
+      "type": "registry:lib",
+      "title": "Count Text",
+      "description": "Counts characters or words as people see them, the same in the browser and on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/count-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -689,6 +1554,66 @@
       ]
     },
     {
+      "name": "date-format",
+      "type": "registry:lib",
+      "title": "Date Format",
+      "description": "Writes and reads dates and times the way each language does, through Intl alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-periods",
+      "type": "registry:lib",
+      "title": "Date Periods",
+      "description": "Last 7 days, this quarter, the month before: periods as dates, worked out anywhere.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-periods.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-utils",
+      "type": "registry:lib",
+      "title": "Date Utils",
+      "description": "Arithmetic on plain dates and times as strings, without a time zone in sight.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rate-limit",
+      "type": "registry:lib",
+      "title": "Debounce and Throttle",
+      "description": "Calls a function less often: after a pause, or at most once in a while.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/rate-limit.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "decimal-text",
+      "type": "registry:lib",
+      "title": "Decimal Text",
+      "description": "Reads and writes exact decimal numbers in any locale, without rounding errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/decimal-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog-frame",
       "type": "registry:lib",
       "title": "Dialog frame",
@@ -696,6 +1621,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/dialog-frame.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "duration-format",
+      "type": "registry:lib",
+      "title": "Duration Format",
+      "description": "Reads and writes lengths of time, as words, short units, a clock or ISO text.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/duration-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "edge-inset",
+      "type": "registry:lib",
+      "title": "Edge inset",
+      "description": "The style that keeps a thing clear of the bars at an edge of the screen.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/edge-inset.ts",
           "type": "registry:lib"
         }
       ]
@@ -725,6 +1674,102 @@
       ]
     },
     {
+      "name": "field-variant-provider",
+      "type": "registry:hook",
+      "title": "Field Variant Provider",
+      "description": "Sets the look of every field inside it, for a form, a toolbar or a table.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/field-variant-provider.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "field-variants",
+      "type": "registry:lib",
+      "title": "Field Variants",
+      "description": "Three looks for every typing control: outlined, soft fill and plain.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/field-variants.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-kind",
+      "type": "registry:lib",
+      "title": "File Kind",
+      "description": "Tells from a file's type and name what kind of file it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/file-kind.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-rules",
+      "type": "registry:lib",
+      "title": "File Rules",
+      "description": "Checks chosen files against type, size and number, and says what is wrong with each.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/file-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-size",
+      "type": "registry:lib",
+      "title": "File Size",
+      "description": "Writes a number of bytes the way people read it: 248 kB, 1.2 MB.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/file-size.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "find-text",
+      "type": "registry:lib",
+      "title": "Find Text",
+      "description": "Finds words in a text the way people expect: any case, accents or no accents.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/find-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form-data",
+      "type": "registry:lib",
+      "title": "Form Data",
+      "description": "Turns a sent form into nested values, and a schema's complaints into field errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/form-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form-value",
+      "type": "registry:component",
+      "title": "Form Value",
+      "description": "Connects a control you draw yourself to its Field, its form and its validation.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/form-value.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "glow",
       "type": "registry:lib",
       "title": "Glow",
@@ -737,6 +1782,18 @@
       ]
     },
     {
+      "name": "highlight-code",
+      "type": "registry:lib",
+      "title": "Highlight Code",
+      "description": "Splits code into coloured pieces for ten common languages, on a server or in a browser.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/highlight-code.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hold-hidden-inputs",
       "type": "registry:lib",
       "title": "Hold hidden inputs",
@@ -744,6 +1801,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/hold-hidden-inputs.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "hotkey",
+      "type": "registry:lib",
+      "title": "Hotkey",
+      "description": "Reads, matches and writes keyboard shortcuts such as mod+k, on every layout.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/hotkey.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "icon-parts",
+      "type": "registry:lib",
+      "title": "Icon Parts",
+      "description": "The drawing and movement of an animated icon as plain data.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/icon-parts.ts",
           "type": "registry:lib"
         }
       ]
@@ -773,6 +1854,54 @@
       ]
     },
     {
+      "name": "layout-props",
+      "type": "registry:lib",
+      "title": "Layout Props",
+      "description": "The values and classes the layout parts share, for each screen width.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/layout-props.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "match-score",
+      "type": "registry:lib",
+      "title": "Match Score",
+      "description": "Ranks commands and pages against what somebody typed, and says which letters matched.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/match-score.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "media-store",
+      "type": "registry:lib",
+      "title": "Media Store",
+      "description": "One listener for each media query, however many components ask.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/media-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "media-time",
+      "type": "registry:lib",
+      "title": "Media Time",
+      "description": "Writes a length of time as a clock, as spoken words and as an ISO duration.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/media-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "merge-class-name",
       "type": "registry:lib",
       "title": "Merge className",
@@ -780,6 +1909,78 @@
       "files": [
         {
           "path": "packages/ui/src/lib/merge-class-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "money",
+      "type": "registry:lib",
+      "title": "Money",
+      "description": "Exact sums, splits, percentages and formats for money, in any currency.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/money.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "nav-collapsed",
+      "type": "registry:lib",
+      "title": "Nav Collapsed",
+      "description": "How a sidebar tells the lists of links inside it that it is folded to icons.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/nav-collapsed.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "nav-item-classes",
+      "type": "registry:lib",
+      "title": "Nav Item Classes",
+      "description": "How a row of a navigation looks: resting, hovered, current, disabled, icon only.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/nav-item-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "near-control",
+      "type": "registry:lib",
+      "title": "Near Control",
+      "description": "The CSS condition for hovering or focusing the link or button around a text.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/near-control.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "observe-size",
+      "type": "registry:lib",
+      "title": "Observe Size",
+      "description": "Watches the size of any number of elements with a single observer.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/observe-size.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "overlay-frame",
+      "type": "registry:lib",
+      "title": "Overlay Frame",
+      "description": "The fixed head, scrolling body and fixed foot that all windows share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/overlay-frame.ts",
           "type": "registry:lib"
         }
       ]
@@ -797,6 +1998,18 @@
       ]
     },
     {
+      "name": "path-pulse",
+      "type": "registry:lib",
+      "title": "Path Pulse",
+      "description": "Light that travels along drawn lines using transform alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/path-pulse.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "popup-styles",
       "type": "registry:lib",
       "title": "Popup styles",
@@ -804,6 +2017,162 @@
       "files": [
         {
           "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "qr-encode",
+      "type": "registry:lib",
+      "title": "QR Encode",
+      "description": "Turns text into the squares of a QR code, with no package behind it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/qr-encode.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "query-conditions",
+      "type": "registry:lib",
+      "title": "Query Conditions",
+      "description": "The shape of filters and rules, and functions that test, name and share them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/query-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "read-spam-trap",
+      "type": "registry:lib",
+      "title": "Read Spam Trap",
+      "description": "Judges on the server whether a form with a Spam Trap was sent by a person.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/read-spam-trap.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "region-data",
+      "type": "registry:lib",
+      "title": "Region Data",
+      "description": "Codes of countries and currencies, with names from the browser in any language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/region-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "remembered",
+      "type": "registry:lib",
+      "title": "Remembered",
+      "description": "How useRemembered stores a value, and how a server or an inline script reads it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/remembered.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-status",
+      "type": "registry:lib",
+      "title": "Run Status",
+      "description": "The states of an answer, a tool or a run, each with its icon and its word.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/run-status.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "safe-url",
+      "type": "registry:lib",
+      "title": "Safe URL",
+      "description": "Says whether an address a model or a stranger wrote may become a link or a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/safe-url.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sample-articles",
+      "type": "registry:lib",
+      "title": "Sample Articles",
+      "description": "Twelve invented articles with their authors and topics, for the blog templates.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sample-articles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sample-scenes",
+      "type": "registry:component",
+      "title": "Sample Scenes",
+      "description": "Small product pictures drawn in code, so sections look finished before you have shots.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-scenes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-range",
+      "type": "registry:lib",
+      "title": "Scroll Range",
+      "description": "Turns the place of an element on the screen into a number from 0 to 1.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scroll-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "seeded-random",
+      "type": "registry:lib",
+      "title": "Seeded Random",
+      "description": "Random-looking numbers that are the same on the server and in the browser.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/seeded-random.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "skip-link-target",
+      "type": "registry:lib",
+      "title": "Skip Link Target",
+      "description": "Moves the focus to a part of the page that takes none by itself, such as main.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/skip-link-target.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "state-icon",
+      "type": "registry:lib",
+      "title": "State Icon",
+      "description": "The shared root and classes of icons that turn from one state into another.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/state-icon.ts",
           "type": "registry:lib"
         }
       ]
@@ -821,6 +2190,78 @@
       ]
     },
     {
+      "name": "submit-key",
+      "type": "registry:lib",
+      "title": "Submit Key",
+      "description": "Tells an Enter that sends from one that confirms a word or makes a new line.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/submit-key.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tabbable",
+      "type": "registry:lib",
+      "title": "Tabbable",
+      "description": "Finds the elements inside another that Tab can reach, in the order it reaches them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tabbable.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-file",
+      "type": "registry:lib",
+      "title": "Table File",
+      "description": "Writes and reads CSV and tab-separated text, and saves text as a file.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/table-file.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text-copies",
+      "type": "registry:lib",
+      "title": "Text Copies",
+      "description": "Keeps one copy of a text to be read aloud and another to move.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/text-copies.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text-hue",
+      "type": "registry:lib",
+      "title": "Text Hue",
+      "description": "Picks one of eight checked colours for a word or a person, always the same one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/text-hue.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text-mask",
+      "type": "registry:lib",
+      "title": "Text Mask",
+      "description": "Fits typed text into a pattern and says where the caret belongs.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/text-mask.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "text-pieces",
       "type": "registry:lib",
       "title": "Text pieces",
@@ -833,6 +2274,30 @@
       ]
     },
     {
+      "name": "text-rects",
+      "type": "registry:lib",
+      "title": "Text Rects",
+      "description": "Measures where each line, word or letter of real text stands.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/text-rects.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "time-zone",
+      "type": "registry:lib",
+      "title": "Time Zone",
+      "description": "Turns a wall-clock time in a zone into a moment and back, right on days clocks change.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/time-zone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "toggle-style",
       "type": "registry:lib",
       "title": "Toggle style",
@@ -840,6 +2305,54 @@
       "files": [
         {
           "path": "packages/ui/src/lib/toggle-style.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tone-styles",
+      "type": "registry:lib",
+      "title": "Tone Styles",
+      "description": "The soft, outline, solid and plain surfaces of each tone, written once.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tone-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-data",
+      "type": "registry:lib",
+      "title": "Tree Data",
+      "description": "Builds, flattens and changes nested data, on a server or in the browser.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "type-classes",
+      "type": "registry:lib",
+      "title": "Type Classes",
+      "description": "The class tables for size, weight, tone, wrap and figures that the text parts share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/type-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "type-scale",
+      "type": "registry:lib",
+      "title": "Type Scale",
+      "description": "Sizes, line heights and spacing for all text, as variables, in five ready scales.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/type-scale.ts",
           "type": "registry:lib"
         }
       ]
@@ -888,6 +2401,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-loader",
+      "type": "registry:hook",
+      "title": "useLoader",
+      "description": "The status region, delay and hidden text every loader shares.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-loader.ts",
           "type": "registry:hook"
         }
       ]
@@ -949,6 +2474,30 @@
         {
           "path": "packages/ui/src/hooks/use-running.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-section-pointer",
+      "type": "registry:hook",
+      "title": "useSectionPointer",
+      "description": "Tells a background where the pointer is in the section it lies behind.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-section-pointer.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "variant-options",
+      "type": "registry:lib",
+      "title": "Variant Options",
+      "description": "Works out which options of a product exist, are in stock and go together.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/variant-options.ts",
+          "type": "registry:lib"
         }
       ]
     }
