@@ -192,7 +192,7 @@ export const specimens: Readonly<Record<string, Specimen>> = {
   Maths: {
     lang: "en",
     line: "∀ε > 0 ∃δ > 0",
-    text: "∀ε > 0 ∃δ > 0 ∀x : |x − a| < δ ⇒ |ƒ(x) − ƒ(a)| < ε. ∑ a² ≤ ∫ ƒ, ∇·B = 0, ℝ ⊂ ℂ, π ≈ 3.14159.",
+    text: "∀ε > 0 ∃δ > 0 ∀x : |x − a| < δ ⇒ |𝑓(x) − 𝑓(a)| < ε. ∑ a² ≤ ∫ 𝑓, ∇·B = 0, ℝ ⊂ ℂ, π ≈ 3.14159.",
   },
   Braille: {
     lang: "en-Brai",

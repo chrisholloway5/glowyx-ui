@@ -44,6 +44,35 @@ function Marked({ text, missing }: { text: string; missing: readonly string[] })
   );
 }
 
+let pen: CanvasRenderingContext2D | null | undefined;
+
+/** How much smaller a text has to be so that its signs stay in their row: Nastaliq hangs far below its line. */
+export function shrinkOf(
+  { baseline, up, down, height }: Record<"baseline" | "up" | "down" | "height", number>,
+  room = 8,
+) {
+  const above = up - baseline;
+  return Math.max(1, (baseline + down) / (height + room), above > 0 ? above / room : 1);
+}
+
+/** The same for a line on the page, which has its font. */
+function tooHigh(element: HTMLElement, words: string) {
+  pen ??= document.createElement("canvas").getContext("2d");
+  if (!pen) return 1;
+  const { fontFamily, fontSize, fontWeight, direction } = getComputedStyle(element);
+  pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+  pen.direction = direction === "rtl" ? "rtl" : "ltr";
+  const size = pen.measureText(words);
+  const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = size;
+  const height = element.clientHeight;
+  return shrinkOf({
+    baseline: (height - ascent - descent) / 2 + ascent,
+    up: size.actualBoundingBoxAscent,
+    down: size.actualBoundingBoxDescent,
+    height,
+  });
+}
+
 const SHOWN = 6;
 const listOf = (signs: readonly string[]) =>
   signs.length > SHOWN ? `${signs.slice(0, SHOWN).join(" ")} …` : signs.join(" ");
@@ -62,15 +91,16 @@ export function FontLine({ row, href, stack, facts, own, partial }: FontLineProp
   // biome-ignore lint/correctness/useExhaustiveDependencies: a row stays what it is
   useEffect(() => tell(row), [tell]);
 
-  // A wide font gets smaller until its words fit, so that every line can be read to its end.
+  // A wide or a high font gets smaller until its words fit, so that every line can be read whole.
   // biome-ignore lint/correctness/useExhaustiveDependencies: measured again when one of these changes
   useLayoutEffect(() => {
     const element = sample.current;
     if (!element) return;
     element.style.fontSize = "";
     if (state !== "ready" || rows > 1) return;
-    const over = element.scrollWidth / element.clientWidth;
-    if (over > 1) element.style.fontSize = `calc(var(--line) / ${(over * 1.01).toFixed(3)})`;
+    const wide = element.scrollWidth / element.clientWidth;
+    const over = Math.max(wide > 1 ? wide * 1.01 : 1, tooHigh(element, words));
+    if (over > 1) element.style.fontSize = `calc(var(--line) / ${over.toFixed(3)})`;
   }, [state, words, fit, rows]);
 
   return (

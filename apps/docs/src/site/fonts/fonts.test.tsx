@@ -7,6 +7,7 @@ import { items } from "../../lists/items.ts";
 import { FontsPage } from "../pages/fonts-page";
 import { charactersOf, countSigns } from "./characters";
 import { FontLicence } from "./font-licence";
+import { shrinkOf } from "./font-line";
 import { fitOf } from "./fonts-gallery";
 import { cssSnippet, fontUses, nextSnippet, npmSnippet, rulesSnippet } from "./install";
 import { isFamily, isLatin, mixed } from "./order";
@@ -43,6 +44,20 @@ describe("the size of the visitor's words", () => {
   });
   it("follows the browser's text size", () => {
     expect(fitOf(780, 10, 48, 32)).toEqual({ line: 96, rows: 1 });
+  });
+});
+
+describe("a font that reaches beyond its line", () => {
+  it("stays as large as it is while its signs fit", () => {
+    expect(shrinkOf({ baseline: 48, up: 36, down: 12, height: 65 })).toBe(1);
+  });
+
+  it("gets smaller by as much as it hangs out", () => {
+    const line = { baseline: 48, up: 60, down: 60, height: 64 };
+    const by = shrinkOf(line);
+    expect(by).toBeGreaterThan(1);
+    expect((line.baseline + line.down) / by).toBeLessThanOrEqual(line.height + 8);
+    expect((line.up - line.baseline) / by).toBeLessThanOrEqual(8);
   });
 });
 
