@@ -1,4 +1,5 @@
-import { GuideLink, List, Snippet } from "../site/guide-parts";
+import { CodeBlock } from "../site/code-block";
+import { GuideLink, List, Names, Snippet } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
 import { DirectionPanel } from "./direction-panel";
 import type { Guide } from "./types";
@@ -81,6 +82,27 @@ export const guide: Guide = {
               says how.
             </li>
           </List>
+        </>
+      ),
+    },
+    {
+      id: "room-for-the-script",
+      title: "Room for the script",
+      content: (
+        <>
+          <P>
+            Arabic letters need more room between lines than Latin ones, and no extra space between
+            the letters. Import <InlineCode>glowyx-ui/language-styles.css</InlineCode> after the
+            theme: it goes by <InlineCode>lang</InlineCode> and sets variables for each script.{" "}
+            <Names ids={["pull-quote"]} /> and our other text components read them, and your own CSS
+            can too:
+          </P>
+          <CodeBlock
+            lang="css"
+            code={`p {
+  line-height: calc(1.5 + var(--glowyx-text-leading-extra, 0));
+}`}
+          />
         </>
       ),
     },
