@@ -26,6 +26,33 @@ export function siteSettings(env: Record<string, string | undefined>): SiteSetti
   return { basePath, registryBaseUrl };
 }
 
+/** Tags whole, so that code which shows `href="/team"` as text is passed by. */
+const TAG = /<(\/?)([a-z][\w-]*)((?:[^>"]|"[^"]*")*)>/gi;
+
+/** The addresses of the page's links and files. Those in a running example are of an app that isn't there. */
+function targetsIn(html: string): string[] {
+  const targets: string[] = [];
+  /** How many elements of the example's own kind are open, itself among them. */
+  let depth = 0;
+  let kind = "";
+  for (const [, end, name = "", attributes = ""] of html.matchAll(TAG)) {
+    if (depth > 0) {
+      if (name === kind) depth += end ? -1 : 1;
+      continue;
+    }
+    if (/\sdata-example=/.test(attributes)) {
+      kind = name;
+      depth = 1;
+      continue;
+    }
+    // "/…" but not "//…", which is another site.
+    for (const [, target = ""] of attributes.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
+      targets.push(target);
+    }
+  }
+  return targets;
+}
+
 /** One line per link or file outside the base path, and per registry item that points to localhost. */
 export async function siteProblems(out: string, basePath: string): Promise<string[]> {
   if (!basePath) return [];
@@ -35,8 +62,7 @@ export async function siteProblems(out: string, basePath: string): Promise<strin
     // What reads like a link in the code of a file is its own.
     if (path.endsWith(".html") && !path.startsWith("code/")) {
       const html = await readFile(join(out, path), "utf8");
-      // "/…" but not "//…", which is another site.
-      for (const [, target = ""] of html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
+      for (const target of targetsIn(html)) {
         if (!`${target.replace(/[?#].*/, "")}/`.startsWith(`${basePath}/`)) {
           problems.add(`${path} points to ${target}, outside ${basePath}`);
         }

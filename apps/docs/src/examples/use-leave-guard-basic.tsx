@@ -24,7 +24,8 @@ export default function UseLeaveGuardBasic() {
           Undo changes
         </Button>
         <p className="text-sm">
-          Change the note, then go to <Link href="/docs/hooks/">all hooks</Link>.
+          Change the note, then go to{" "}
+          <Link href="https://chrisholloway5.github.io/glowyx-ui/docs/hooks/">all hooks</Link>.
         </p>
       </div>
       <ConfirmDialog

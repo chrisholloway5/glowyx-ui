@@ -45,7 +45,9 @@ export default function UseLeaveGuardSaveFirst() {
         <Button onClick={saveIt} loading={saving}>
           Save
         </Button>
-        <Link href="/docs/components/">Back to the overview</Link>
+        <Link href="https://chrisholloway5.github.io/glowyx-ui/docs/components/">
+          Back to the overview
+        </Link>
       </div>
       <AlertDialog open={blocked !== null} onOpenChange={(open) => !open && !saving && stay()}>
         <AlertDialogContent>

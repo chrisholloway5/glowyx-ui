@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CodeFile } from "./code-file";
 import { exampleCode } from "./code-files";
+import { ExampleFrame } from "./example-frame";
 import { Tabs } from "./tabs";
 
 /** An example running live, with a Code tab that shows its file exactly as it is. */
@@ -20,11 +21,7 @@ export function Preview({
       items={[
         {
           title: "Preview",
-          content: (
-            <div className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10">
-              {children}
-            </div>
-          ),
+          content: <ExampleFrame>{children}</ExampleFrame>,
         },
         {
           title: "Code",

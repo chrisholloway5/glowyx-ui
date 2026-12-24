@@ -81,6 +81,18 @@ describe("siteProblems", () => {
     ]);
   });
 
+  it("passes by code that shows a link, and the links of a running example", async () => {
+    await put(
+      "docs/b/index.html",
+      '<pre>&lt;a <i>href="/team"</i>&gt; src="/sea.mp3"</pre>' +
+        '<div data-example="" class="a"><div><a href="/team">Team</a></div><a href="/team">T</a></div>' +
+        '<a href="/after/">After</a>',
+    );
+    expect(await siteProblems(out, "/glowyx-ui")).toEqual([
+      "docs/b/index.html points to /after/, outside /glowyx-ui",
+    ]);
+  });
+
   it("finds a registry item that points to this machine", async () => {
     await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
     expect(await siteProblems(out, "/glowyx-ui")).toEqual(["r/card.json points to localhost"]);
