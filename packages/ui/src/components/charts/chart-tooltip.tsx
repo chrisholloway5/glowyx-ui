@@ -1,0 +1,431 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from "react";
+import {
+  type ChartActiveView,
+  type ChartDetail,
+  type ChartFrameView,
+  type ChartSwatchKind,
+  useChartActive,
+  useChartFrame,
+} from "../../hooks/chart-context.js";
+import { centredInside } from "../../lib/chart-axis-math.js";
+import { toneStyle } from "../../lib/chart-marks.js";
+import { fillTemplate } from "../../lib/chart-summary.js";
+import { round } from "../../lib/chart-utils.js";
+import { popupClasses } from "../../lib/popup-styles.js";
+import { ChartSwatch } from "./chart-legend.js";
+
+// Physical sides: left-(--chart-near) right-(--chart-near). It stands beside its mark, and a plot is never mirrored.
+
+/** `useLayoutEffect`, but on a server, where React 18 warns about it. */
+const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
+
+export type ChartTooltipPlacement = "beside" | "top" | "mark";
+
+/** What a chart's `tooltip` prop takes. */
+export interface ChartTooltipOptions {
+  /**
+   * Beside the row; along the plot's upper edge, for marks that fill the plot; or above the one mark that is meant.
+   * Default "beside", and "mark" in a horizontal chart. In a plot under 20rem it is a strip along the bottom, or along
+   * the top for a mark in the lower half.
+   */
+  placement?: ChartTooltipPlacement | undefined;
+  /** The series' order, the largest value first, or from the top layer of a stack down. Default "series". */
+  sort?: "series" | "value" | "stack" | undefined;
+  /** Adds the sum of a row, here and to what the slider says. Default false. */
+  total?: boolean | undefined;
+  /** The key of the series that the others are set against, in percent. */
+  compare?: string | undefined;
+  /** Most rows. Of more, the largest stay and a last line counts the others. Default 8. */
+  max?: number | undefined;
+  /** Lets a click, a tap or Enter hold the tooltip, whose text can then be selected and whose links work. Default false. */
+  pinnable?: boolean | undefined;
+  /** Your own content, below the title in place of the rows. A component in it reads them by `useChartTooltip`. */
+  content?: ReactNode;
+}
+
+/** One line of a tooltip that stands outside of a ChartFrame. */
+export interface ChartTooltipItem {
+  key?: string | undefined;
+  label: string;
+  value: ReactNode;
+  color?: string | undefined;
+  /** Its sample. Without one the line has none. */
+  swatch?: ChartSwatchKind | undefined;
+  /** The place of its series, for the sample's dash or fill. Default 0. */
+  index?: number | undefined;
+  note?: ReactNode;
+}
+
+export interface ChartTooltipProps extends Omit<ChartTooltipOptions, "total" | "content"> {
+  /** The last line of a long list. Default "{count} more". */
+  moreLabel?: string | undefined;
+  /** Outside of a ChartFrame: the place it belongs to, in percent of the plot around it. */
+  x?: number | undefined;
+  y?: number | undefined;
+  /** Pixels to keep from that place. Default 12. */
+  clear?: number | undefined;
+  title?: ReactNode;
+  rows?: readonly ChartTooltipItem[] | undefined;
+  /** A line in grey below the rows. */
+  note?: ReactNode;
+  /** Your own content, in place of the rows. */
+  children?: ReactNode;
+}
+
+/** The change from `base` to `value` in percent with an arrow. Nothing when there is no such number: from 0, or from none. */
+export function ChartTooltipDelta({
+  value,
+  base,
+  locale,
+}: {
+  value: number | null;
+  base: number | null;
+  locale?: Intl.LocalesArgument | undefined;
+}) {
+  if (value === null || !base) return null;
+  const change = (value - base) / Math.abs(base);
+  if (!Number.isFinite(change)) return null;
+  const whole = Math.round(change * 100);
+  const tone = whole > 0 ? "up" : whole < 0 ? "down" : "neutral";
+  return (
+    <span
+      data-slot="chart-tooltip-delta"
+      data-tone={tone}
+      className="inline-flex items-center gap-0.5 whitespace-nowrap text-muted-foreground tabular-nums"
+    >
+      <svg
+        aria-hidden="true"
+        data-slot="chart-tooltip-delta-icon"
+        viewBox="0 0 8 8"
+        className="size-2 shrink-0 fill-(--chart-color) forced-colors:fill-[CanvasText]"
+        style={{ "--chart-color": toneStyle(tone).color } as CSSProperties}
+      >
+        <path d={{ up: "M4 1L7.5 7H.5Z", down: "M4 7L.5 1H7.5Z", neutral: "M1 3H7V5H1Z" }[tone]} />
+      </svg>
+      <bdi>
+        {new Intl.NumberFormat(locale, { style: "percent", signDisplay: "exceptZero" }).format(
+          whole / 100,
+        )}
+      </bdi>
+    </span>
+  );
+}
+
+/** One line: the sample, the name, and the value at the end. */
+export function ChartTooltipRow({
+  item: { label, value, color, swatch, index = 0, note },
+  total = false,
+}: {
+  item: ChartTooltipItem;
+  /** Whether it is the sum of the lines above. Default false. */
+  total?: boolean | undefined;
+}) {
+  return (
+    <div
+      data-slot="chart-tooltip-row"
+      data-total={total ? "" : undefined}
+      className={cn(
+        "flex min-w-0 items-center justify-between gap-x-4",
+        total && "border-border border-t pt-1 font-medium",
+      )}
+    >
+      <span data-slot="chart-tooltip-name" className="flex min-w-0 items-center gap-1.5">
+        {swatch ? <ChartSwatch swatch={swatch} index={index} color={color} /> : null}
+        <span data-slot="chart-tooltip-label" className="wrap-anywhere min-w-0">
+          {label}
+        </span>
+      </span>
+      <span
+        data-slot="chart-tooltip-value"
+        className="flex shrink-0 items-center gap-1.5 text-end tabular-nums"
+      >
+        <bdi>{value}</bdi>
+        {note ? (
+          <span data-slot="chart-tooltip-row-note" className="font-normal text-muted-foreground">
+            {note}
+          </span>
+        ) : null}
+      </span>
+    </div>
+  );
+}
+
+export interface ChartTooltipContent {
+  title: string;
+  rows: { key: string; label: string; color: string; value: number | null; text: string }[];
+}
+
+/** For content of one's own: the name of the row that shows, and its values. Null while none does. */
+export function useChartTooltip(): ChartTooltipContent | null {
+  const frame = useChartFrame("useChartTooltip");
+  const { row } = useChartActive("useChartTooltip");
+  if (row === null) return null;
+  return {
+    title: frame.rows[row] ?? "",
+    rows: frame.details(row).map(({ key, label, value, text, series }) => ({
+      key,
+      label,
+      value,
+      text,
+      color: series?.color ?? "currentColor",
+    })),
+  };
+}
+
+interface Anchor {
+  /** Where the mark begins and ends sideways, and its upper and lower edge, in percent of what shows of the plot. */
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** The card itself, placed by CSS alone: it needs no measuring, and can't lag behind the pointer. */
+function Card({
+  anchor: { left, right, top, bottom },
+  clear,
+  placement,
+  pinned = false,
+  title,
+  children,
+}: {
+  anchor: Anchor;
+  clear: string;
+  placement: ChartTooltipPlacement;
+  pinned?: boolean | undefined;
+  title: ReactNode;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const middle = (left + right) / 2;
+  const side = placement === "beside" ? (middle < 50 ? "right" : "left") : "above";
+  // Above its mark where there is more room, and else below it.
+  const below = placement === "mark" && top < 50;
+
+  // It only grows while it shows, or it would tremble as the digits change.
+  useBrowserLayoutEffect(() => {
+    const card = ref.current;
+    if (card) card.style.minWidth = `min(${card.offsetWidth}px, 100%)`;
+  });
+
+  const edge = side === "right" ? right : 100 - left;
+  const style = {
+    "--chart-near": `calc(${round(edge)}cqi + ${clear})`,
+    // Its own width is 100%: where it has no room beside the mark, it comes back over it, up to the plot's edge.
+    "--chart-clear": "min(0px, 100cqi - var(--chart-near) - 100%)",
+    "--chart-x": centredInside(middle),
+    "--chart-y": below
+      ? `calc(${round(bottom)}% + ${clear})`
+      : `calc(${round(100 - top)}% + ${clear})`,
+  } as CSSProperties;
+
+  return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the click only has to stay in here
+    // biome-ignore lint/a11y/noStaticElementInteractions: the same
+    <div
+      ref={ref}
+      data-slot="chart-tooltip"
+      data-side={side}
+      data-placement={placement}
+      data-pinned={pinned ? "" : undefined}
+      {...(pinned
+        ? { role: "group", "aria-labelledby": titleId }
+        : // The slider says the same.
+          { "aria-hidden": true })}
+      className={cn(
+        "wrap-break-word absolute z-10 max-w-full rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground text-xs print:hidden",
+        popupClasses.shadow,
+        pinned ? "pointer-events-auto select-text" : "pointer-events-none",
+        // The strip of a narrow plot lies on the names below it first: its title says the one that counts.
+        // Where the marks are anywhere up and down, it keeps off the lower ones.
+        placement === "mark" && !below
+          ? "inset-x-0 top-0 @xs:top-auto"
+          : "inset-x-0 bottom-[calc(-1*var(--chart-foot,0px))] @xs:bottom-auto",
+        "@xs:inset-x-auto @xs:w-max @xs:max-w-[min(18rem,100%)]",
+        placement === "beside" &&
+          "@xs:top-0 @xs:data-[side=left]:right-(--chart-near) @xs:data-[side=right]:left-(--chart-near) @xs:data-[side=left]:translate-x-[calc(-1*var(--chart-clear))] @xs:data-[side=right]:translate-x-(--chart-clear)",
+        placement !== "beside" && "@xs:left-(--chart-left) @xs:translate-x-(--chart-x)",
+        placement === "top" && "@xs:top-0",
+        placement === "mark" && (below ? "@xs:top-(--chart-y)" : "@xs:bottom-(--chart-y)"),
+      )}
+      style={{ ...style, "--chart-left": `${round(middle)}%` } as CSSProperties}
+      // A press on it is none on the plot behind it.
+      onClick={pinned ? (event) => event.stopPropagation() : undefined}
+    >
+      {title === undefined || title === "" ? null : (
+        <div
+          id={titleId}
+          data-slot="chart-tooltip-title"
+          dir="auto"
+          className="text-start font-medium"
+        >
+          {title}
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+const list = "mt-1.5 flex flex-col gap-1";
+
+function StandingTooltip({
+  x = 50,
+  y = 50,
+  clear = 12,
+  placement = "mark",
+  title,
+  rows = [],
+  note,
+  max = 8,
+  moreLabel = "{count} more",
+  children,
+}: ChartTooltipProps) {
+  return (
+    <Card
+      anchor={{ left: x, right: x, top: y, bottom: y }}
+      clear={`${clear}px`}
+      placement={placement}
+      title={title}
+    >
+      {children ??
+        (rows.length > 0 ? (
+          <div data-slot="chart-tooltip-list" className={list}>
+            {rows.slice(0, max).map((item) => (
+              <ChartTooltipRow key={item.key ?? item.label} item={item} />
+            ))}
+            {rows.length > max ? <More label={moreLabel} count={rows.length - max} /> : null}
+          </div>
+        ) : null)}
+      {note ? <Note>{note}</Note> : null}
+    </Card>
+  );
+}
+
+const More = ({ label, count }: { label: string; count: number }) => (
+  <div data-slot="chart-tooltip-more" className="text-muted-foreground">
+    {fillTemplate(label, { count })}
+  </div>
+);
+
+const Note = ({ children }: { children: ReactNode }) => (
+  <div data-slot="chart-tooltip-note" dir="auto" className="mt-1 text-start text-muted-foreground">
+    {children}
+  </div>
+);
+
+/** The place of a row's marks, as far as it can be seen. */
+function anchorOf(frame: ChartFrameView, active: ChartActiveView, row: number): Anchor {
+  const at = frame.x(row);
+  const upright = frame.orientation === "vertical";
+  // As wide as a group of bars, which is 80% of its band.
+  const half = frame.band * 0.4;
+  const ends = frame.series.flatMap(({ hidden, muted, index, axis }) => {
+    const span = hidden || muted ? null : frame.spanAt(index, row);
+    return span ? [frame.y(span.to, axis)] : [];
+  });
+  const values = ends.length > 0 ? ends : [50];
+  return upright
+    ? {
+        left: active.inView(at - half),
+        right: active.inView(at + half),
+        top: Math.max(0, Math.min(...values)),
+        bottom: Math.min(100, Math.max(...values)),
+      }
+    : {
+        left: Math.min(100, Math.max(...values)),
+        right: Math.min(100, Math.max(...values)),
+        top: at - half,
+        bottom: at + half,
+      };
+}
+
+function FrameTooltip({
+  placement,
+  sort = "series",
+  compare,
+  max = 8,
+  moreLabel = "{count} more",
+  children,
+}: ChartTooltipProps) {
+  const frame = useChartFrame("ChartTooltip");
+  const active = useChartActive("ChartTooltip");
+  const { row } = active;
+  if (row === null || Number.isNaN(frame.x(row))) return null;
+
+  const details = frame.details(row);
+  const totals = details.filter(({ total }) => total);
+  let rows = details.filter(({ total }) => !total);
+  const bySize = (a: ChartDetail, b: ChartDetail) =>
+    (b.value ?? Number.NEGATIVE_INFINITY) - (a.value ?? Number.NEGATIVE_INFINITY);
+  const rest = rows.length - max;
+  if (rest > 0) {
+    const kept = new Set([...rows].sort(bySize).slice(0, max));
+    rows = rows.filter((detail) => kept.has(detail));
+  }
+  if (sort === "value") rows = [...rows].sort(bySize);
+  else if (sort === "stack") rows = [...rows].reverse();
+  const base = compare === undefined ? null : details.find(({ key }) => key === compare)?.value;
+
+  const itemOf = ({ key, label, value, text, note, series }: ChartDetail): ChartTooltipItem => ({
+    label,
+    value: text,
+    color: series?.color,
+    index: series?.index,
+    swatch: series?.swatch,
+    note:
+      note ??
+      (base === null || base === undefined || key === compare ? undefined : (
+        <ChartTooltipDelta value={value} base={base} locale={frame.locale} />
+      )),
+  });
+  const remarks = frame.remarks(row);
+
+  return (
+    <Card
+      anchor={anchorOf(frame, active, row)}
+      clear="0.75rem"
+      placement={placement ?? (frame.orientation === "horizontal" ? "mark" : "beside")}
+      pinned={active.pinned}
+      title={frame.rows[row]}
+    >
+      {children ?? (
+        <>
+          {rows.length + totals.length > 0 ? (
+            <div data-slot="chart-tooltip-list" className={list}>
+              {rows.map((detail) => (
+                <ChartTooltipRow key={detail.key} item={itemOf(detail)} />
+              ))}
+              {rest > 0 ? <More label={moreLabel} count={rest} /> : null}
+              {totals.map((detail) => (
+                <ChartTooltipRow key={`total ${detail.key}`} item={itemOf(detail)} total />
+              ))}
+            </div>
+          ) : null}
+          {remarks.map((remark) => (
+            <Note key={remark}>{remark}</Note>
+          ))}
+        </>
+      )}
+    </Card>
+  );
+}
+
+/**
+ * The values of the row one is on, in a card that stays inside the plot. A chart draws it, and takes its choices as
+ * `tooltip`. With an `x` and a `y` it stands anywhere: in the nearest box around it that is `relative` and `@container`.
+ */
+export function ChartTooltip(props: ChartTooltipProps) {
+  return props.x === undefined ? <FrameTooltip {...props} /> : <StandingTooltip {...props} />;
+}
