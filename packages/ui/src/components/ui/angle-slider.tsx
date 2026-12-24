@@ -10,6 +10,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type RefObject,
   useContext,
   useEffect,
@@ -182,7 +183,7 @@ function Face({
   context: Context;
   variant: Variant;
   marks: readonly number[];
-  thumb: RefObject<HTMLSpanElement>;
+  thumb: Ref<HTMLSpanElement>;
   valueText: string | undefined;
   /** The angles of the track, and the most a screen reader hears. */
   ends: { start: number; end: number; most: number };
