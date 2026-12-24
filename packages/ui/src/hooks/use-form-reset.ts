@@ -168,18 +168,20 @@ export function useFormReset<E extends Element>(
 /**
  * The value of a control that holds other parts of the page, such as a group. It goes back to its
  * default when `key` of useFormReset changes, so the control needs no `key` of its own, which would
- * throw away the state of everything in it. A `value` from the owner wins.
+ * throw away the state of everything in it. A `value` from the owner wins. A value that is the
+ * `same` as the default stays: a Field takes any other for an answer, and drops a server's error.
  */
 export function useResetValue<Value>(
   key: number,
   value: Value | undefined,
   defaultValue: Value,
+  same: (a: Value, b: Value) => boolean = Object.is,
 ): [Value, (next: Value) => void] {
   const [own, setOwn] = useState(() => defaultValue);
   const [seen, setSeen] = useState(key);
   if (seen !== key) {
     setSeen(key);
-    setOwn(() => defaultValue);
+    if (!same(own, defaultValue)) setOwn(() => defaultValue);
   }
   return [value === undefined ? own : value, (next) => setOwn(() => next)];
 }

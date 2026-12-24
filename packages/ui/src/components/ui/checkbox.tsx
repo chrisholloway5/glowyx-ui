@@ -67,6 +67,9 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
   );
 });
 
+const sameItems = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((item) => b.includes(item));
+
 export type CheckboxGroupProps = BaseCheckboxGroup.Props;
 
 export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
@@ -74,7 +77,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
-  const [current, setCurrent] = useResetValue(key, value, defaultValue);
+  const [current, setCurrent] = useResetValue(key, value, defaultValue, sameItems);
   return (
     <BaseCheckboxGroup
       ref={ref}

@@ -166,6 +166,23 @@ test("a save that resets the form and says so above it leaves the focus where it
   }
 });
 
+test("a server's errors stay on controls that nobody touched when the action's reset follows them", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.getByTestId("rejected");
+  await form.getByRole("button", { name: "Send" }).click();
+  await expect(form.getByText("Email is taken")).toBeVisible();
+  // Long enough for a control that starts again to have done so.
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
+  expect(await form.locator("[data-slot=field-error]").allTextContents()).toEqual([
+    "Plan is sold out",
+    "Topics are closed",
+    "Weekly is over",
+    "Email is taken",
+  ]);
+});
+
 /** The control in one of the fixture's states, such as "checkbox-on-disabled". */
 const control = (page: Page, state: string) =>
   page.getByTestId(state).locator("[role=checkbox], [role=radio], [role=switch]");

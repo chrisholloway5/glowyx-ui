@@ -1,3 +1,4 @@
+import { Form } from "@base-ui/react/form";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
@@ -9,6 +10,7 @@ import { Checkbox, CheckboxGroup } from "./checkbox.js";
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldItem,
   FieldLabel,
   Fieldset,
@@ -251,6 +253,33 @@ describe("Checkbox", () => {
     expect(new FormData(form).getAll("topic")).toEqual(["jobs"]);
     // Nobody changed anything, so nobody is told.
     expect(onValueChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps a server's error on a CheckboxGroup that its form's reset doesn't change", async () => {
+    const errors = { topics: "Choose a topic.", toppings: "Out of kale." };
+    const form = () => (
+      <Form errors={errors}>
+        <Field name="topics">
+          <CheckboxGroup aria-label="Topics">
+            <Checkbox aria-label="News" value="news" />
+          </CheckboxGroup>
+          <FieldError />
+        </Field>
+        <Field name="toppings">
+          {/* A new list each time it renders, as most people write it. */}
+          <CheckboxGroup aria-label="Toppings" defaultValue={["ham", "kale"]}>
+            <Checkbox aria-label="Ham" value="ham" />
+            <Checkbox aria-label="Kale" value="kale" />
+          </CheckboxGroup>
+          <FieldError />
+        </Field>
+      </Form>
+    );
+    const { container, rerender } = render(form());
+    rerender(form());
+    await act(async () => container.querySelector("form")?.reset());
+    expect(screen.getByText("Choose a topic.")).toBeInTheDocument();
+    expect(screen.getByText("Out of kale.")).toBeInTheDocument();
   });
 
   it("leaves a CheckboxGroup as it is when onValueChange cancels the change", async () => {

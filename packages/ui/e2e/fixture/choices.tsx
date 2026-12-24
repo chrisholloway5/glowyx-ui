@@ -1,16 +1,18 @@
 // Checkbox, Radio Group and Switch in forms that reset, and in every state: choices.spec.ts.
+import { Form } from "@base-ui/react/form";
 import {
   Button,
   Checkbox,
   CheckboxGroup,
   Field,
+  FieldError,
   FieldLabel,
   Input,
   RadioGroup,
   RadioGroupItem,
   Switch,
 } from "glowyx-ui";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useActionState, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 declare global {
@@ -139,6 +141,44 @@ function Saved() {
   );
 }
 
+/** A form whose server finds something wrong with every answer. */
+function Rejected() {
+  const [errors, action] = useActionState(
+    async (): Promise<Record<string, string>> => ({
+      plan: "Plan is sold out",
+      topics: "Topics are closed",
+      weekly: "Weekly is over",
+      email: "Email is taken",
+    }),
+    {},
+  );
+  return (
+    <Form data-testid="rejected" errors={errors} action={action}>
+      <Field name="plan">
+        <RadioGroup aria-label="Plan">
+          <RadioGroupItem aria-label="Pro" value="pro" />
+        </RadioGroup>
+        <FieldError />
+      </Field>
+      <Field name="topics">
+        <CheckboxGroup aria-label="Topics">
+          <Checkbox aria-label="News" value="news" />
+        </CheckboxGroup>
+        <FieldError />
+      </Field>
+      <Field name="weekly">
+        <Switch aria-label="Weekly" />
+        <FieldError />
+      </Field>
+      <Field name="email">
+        <Input aria-label="Email" />
+        <FieldError />
+      </Field>
+      <Button type="submit">Send</Button>
+    </Form>
+  );
+}
+
 const modes = {
   plain: {},
   disabled: { disabled: true },
@@ -213,6 +253,7 @@ function App() {
 
       <Settings />
       <Saved />
+      <Rejected />
 
       <div onReset={(event) => event.stopPropagation()}>
         <form {...formProps} id="stopped" data-testid="stopped">
