@@ -151,6 +151,6 @@ export default {
     why: "It holds eight drawings, and a page that a server draws sends none of its code.",
   },
   accessibility:
-    "Decoration by default: a screen reader passes over it, because the title or the name stands beside it. Where it stands alone, give it a `label`, and it becomes an image with that name. The initials are part of the picture and aren't read out, so write the name beside it or in `label`. They keep far more than 4.5:1 on their disc in light and dark mode, whatever is behind it. In forced colours the shapes become outlines.",
+    "Decoration by default: a screen reader passes over it, because the title or the name stands beside it. Where it stands alone, give it a `label`, and it becomes an image with that name. The initials are part of the picture and aren't read out, so write the name beside it or in `label`. They keep far more than 4.5:1 on their disc in light and dark mode, whatever is behind it. In forced colours it is drawn with thin lines in the colour of the text.",
   motion: "Nothing moves. It is plain markup from the server and needs no script.",
 } as const satisfies Item;

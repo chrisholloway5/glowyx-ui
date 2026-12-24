@@ -22,7 +22,13 @@ export default function SeededArtLongList() {
     >
       {({ id, name, songs }) => (
         <div className="flex h-16 items-center gap-3 border-border border-b px-3 text-sm">
-          <SeededArt seed={id} variant="rings" ratio="square" className="size-10 rounded-md" />
+          <SeededArt
+            seed={id}
+            variant="rings"
+            ratio="square"
+            detail="low"
+            className="size-10 rounded-md"
+          />
           <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
           <span className="text-muted-foreground tabular-nums">{songs} songs</span>
         </div>
