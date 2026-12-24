@@ -1,0 +1,752 @@
+/**
+ * What a rich text may hold, and the way from HTML to Lexical's nodes and back. HTML is read into
+ * nodes one by one and never copied: what isn't named here doesn't exist in the text, whatever a
+ * clipboard brings. Kept free of "use client", since a server asks it for the plain text.
+ */
+import { $createCodeNode, $isCodeNode, CodeNode } from "@lexical/code-core";
+import { $createLinkNode, $isLinkNode, LinkNode } from "@lexical/link";
+import {
+  $createListItemNode,
+  $createListNode,
+  $isListItemNode,
+  $isListNode,
+  ListItemNode,
+  ListNode,
+} from "@lexical/list";
+import {
+  $createHeadingNode,
+  $createQuoteNode,
+  $isHeadingNode,
+  $isQuoteNode,
+  HeadingNode,
+  QuoteNode,
+} from "@lexical/rich-text";
+import {
+  $create,
+  $createLineBreakNode,
+  $createParagraphNode,
+  $createTextNode,
+  $generateNodesFromRawText,
+  $getRoot,
+  $isDecoratorNode,
+  $isElementNode,
+  $isLineBreakNode,
+  $isTextNode,
+  $parseSerializedNode,
+  DecoratorNode,
+  type ElementNode,
+  IS_BOLD,
+  IS_CODE,
+  IS_ITALIC,
+  IS_STRIKETHROUGH,
+  IS_UNDERLINE,
+  type LexicalEditor,
+  type LexicalNode,
+  mergeRegister,
+  ParagraphNode,
+  type SerializedLexicalNode,
+  type TextFormatType,
+  TextNode,
+} from "lexical";
+import { safeUrl } from "./safe-url.js";
+
+export type RichTextMark = "bold" | "italic" | "underline" | "strike" | "code";
+export type RichTextBlock = "h2" | "h3" | "bullets" | "numbers" | "quote" | "codeblock";
+export type RichTextFeature = RichTextMark | RichTextBlock | "link" | "divider" | "image";
+
+/** What each mark is called in Lexical, its bit there and its tag, from the outside in. */
+export const textMarks: readonly {
+  mark: RichTextMark;
+  format: TextFormatType;
+  bit: number;
+  tag: string;
+}[] = [
+  { mark: "bold", format: "bold", bit: IS_BOLD, tag: "strong" },
+  { mark: "italic", format: "italic", bit: IS_ITALIC, tag: "em" },
+  { mark: "underline", format: "underline", bit: IS_UNDERLINE, tag: "u" },
+  { mark: "strike", format: "strikethrough", bit: IS_STRIKETHROUGH, tag: "s" },
+  { mark: "code", format: "code", bit: IS_CODE, tag: "code" },
+];
+
+type Allowed = ReadonlySet<RichTextFeature>;
+
+const bitsOf = (allowed: Allowed) =>
+  textMarks.reduce((bits, { mark, bit }) => (allowed.has(mark) ? bits | bit : bits), 0);
+
+/** The address as a link may have it, or `null` for one that must stay text. */
+export function linkAddress(text: string): string | null {
+  const href = safeUrl(text, { schemes: ["http", "https", "mailto", "tel"] })?.href;
+  // As it was written, where the only difference is the slash that a browser adds.
+  return href === undefined ? null : href === `${text}/` ? text : href;
+}
+
+/** What somebody means who types "example.com" or "ines@example.com" where an address belongs. */
+export function typedAddress(text: string): string | null {
+  const typed = text.trim();
+  if (/^[^\s@/:]+@[^\s@/]+\.[^\s@/]+$/.test(typed)) return linkAddress(`mailto:${typed}`);
+  // Not "localhost:3000" and "example.com:80", whose first word only looks like a scheme.
+  const bare = /^[^\s/:?#]+\.[^\s/:?#]+(?::\d+)?(?:[/?#]|$)|^localhost(?::\d+)?(?:[/?#]|$)/i;
+  return linkAddress(bare.test(typed) ? `https://${typed}` : typed);
+}
+
+/** The address, when a text is nothing but one. */
+export function pastedAddress(text: string): string | null {
+  const only = text.trim();
+  return /^(?:https?:\/\/|mailto:|www\.)\S+$/i.test(only) ? typedAddress(only) : null;
+}
+
+/** The address of a picture. `blob:` and `data:` show one from this very page, and can't run in an `img`. */
+const pictureAddress = (text: string) =>
+  safeUrl(text, { schemes: ["http", "https", "blob", "data"] })?.href ?? null;
+
+/** A line between two parts of a text. */
+export class DividerNode extends DecoratorNode<null> {
+  $config() {
+    return this.config("divider", { extends: DecoratorNode });
+  }
+  createDOM(): HTMLElement {
+    const box = document.createElement("div");
+    box.dataset.slot = "rich-text-divider";
+    box.append(document.createElement("hr"));
+    return box;
+  }
+  updateDOM(): false {
+    return false;
+  }
+  isInline(): false {
+    return false;
+  }
+  getTextContent(): string {
+    return "\n";
+  }
+}
+
+type SerializedPicture = SerializedLexicalNode & { src: string; alt: string };
+
+/** A picture on a line of its own. While it is on its way, `src` shows the file from this computer. */
+export class PictureNode extends DecoratorNode<null> {
+  __src = "";
+  __alt = "";
+  __upload: string | null = null;
+
+  $config() {
+    return this.config("picture", { extends: DecoratorNode });
+  }
+  afterCloneFrom(from: this): void {
+    super.afterCloneFrom(from);
+    this.__src = from.__src;
+    this.__alt = from.__alt;
+    this.__upload = from.__upload;
+  }
+  // biome-ignore lint/suspicious/noExplicitAny: Lexical types it by the class's own form, which is this one
+  updateFromJSON(from: any): this {
+    const { src, alt } = from as Partial<SerializedPicture>;
+    return super.updateFromJSON(from).setPicture(String(src ?? ""), String(alt ?? ""));
+  }
+  // biome-ignore lint/suspicious/noExplicitAny: as above
+  exportJSON(): any {
+    return { ...super.exportJSON(), src: this.getSrc(), alt: this.getAlt() };
+  }
+  getSrc(): string {
+    return this.getLatest().__src;
+  }
+  getAlt(): string {
+    return this.getLatest().__alt;
+  }
+  /** The name of the upload it waits for. */
+  getUpload(): string | null {
+    return this.getLatest().__upload;
+  }
+  setPicture(src: string, alt: string, upload: string | null = null): this {
+    const self = this.getWritable();
+    self.__src = src;
+    self.__alt = alt;
+    self.__upload = upload;
+    return self;
+  }
+  createDOM(): HTMLElement {
+    const box = document.createElement("div");
+    box.dataset.slot = "rich-text-picture";
+    const image = document.createElement("img");
+    image.draggable = false;
+    box.append(image);
+    this.draw(box);
+    return box;
+  }
+  updateDOM(_: unknown, box: HTMLElement): false {
+    this.draw(box);
+    return false;
+  }
+  private draw(box: HTMLElement): void {
+    const image = box.firstElementChild as HTMLImageElement;
+    if (image.getAttribute("src") !== this.__src) image.src = this.__src;
+    image.alt = this.__alt;
+    box.toggleAttribute("data-pending", this.__upload !== null);
+  }
+  isInline(): false {
+    return false;
+  }
+  getTextContent(): string {
+    return "\n";
+  }
+}
+
+export const $createPicture = (src: string, alt: string, upload: string | null = null) =>
+  $create(PictureNode).setPicture(src, alt, upload);
+
+export const richTextNodes = [
+  HeadingNode,
+  QuoteNode,
+  ListNode,
+  ListItemNode,
+  LinkNode,
+  CodeNode,
+  DividerNode,
+  PictureNode,
+];
+
+/* Reading */
+
+/** What has no place in a text, with everything in it. */
+const unread = new Set(
+  "script style title meta link base head template noscript iframe object embed svg math button select textarea input audio video canvas".split(
+    " ",
+  ),
+);
+const blocks = new Set(
+  "address article aside blockquote body dd details dialog div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr legend li main nav ol p pre section summary table tbody tfoot thead tr ul".split(
+    " ",
+  ),
+);
+const blockInside =
+  "p,div,ul,ol,table,h1,h2,h3,h4,h5,h6,blockquote,pre,section,article,figure,figcaption";
+
+/** The marks and the link that a piece of text stands in. */
+interface Run {
+  bits: number;
+  link: { url: string; blank: boolean } | null;
+  /** Whether each space and line break is meant. */
+  pre: boolean;
+}
+
+function runOf(element: HTMLElement, run: Run, allowed: Allowed): Run {
+  const { localName: tag, style } = element;
+  let { bits, link, pre } = run;
+  const set = (bit: number, on: boolean) => {
+    bits = on ? bits | bit : bits & ~bit;
+  };
+  if (/^(b|strong)$/.test(tag)) set(IS_BOLD, true);
+  if (/^(i|em)$/.test(tag)) set(IS_ITALIC, true);
+  if (/^(u|ins)$/.test(tag)) set(IS_UNDERLINE, true);
+  if (/^(s|strike|del)$/.test(tag)) set(IS_STRIKETHROUGH, true);
+  if (/^(code|kbd|samp|tt)$/.test(tag)) set(IS_CODE, true);
+  if (tag === "a") {
+    const url = linkAddress(element.getAttribute("href") ?? "");
+    link =
+      url && allowed.has("link")
+        ? { url, blank: element.getAttribute("target") === "_blank" }
+        : null;
+  }
+  // Word processors and Google Docs say it in styles, and that a <b> isn't bold too. A heading is
+  // bold and a link underlined by itself: there it is only how that page looked.
+  const weight = style.fontWeight;
+  if (weight && !element.closest("h1,h2,h3,h4,h5,h6")) {
+    set(IS_BOLD, /^bold/.test(weight) || Number(weight) >= 600);
+  }
+  if (style.fontStyle) set(IS_ITALIC, /^(italic|oblique)/.test(style.fontStyle));
+  const line = `${style.textDecoration} ${style.textDecorationLine}`;
+  if (line.includes("underline") && !element.closest("a")) set(IS_UNDERLINE, true);
+  if (line.includes("line-through")) set(IS_STRIKETHROUGH, true);
+  if (tag === "pre" || /^(pre|break-spaces)/.test(style.whiteSpace)) pre = true;
+  else if (/^(normal|nowrap)/.test(style.whiteSpace)) pre = false;
+  return { bits: bits & bitsOf(allowed), link, pre };
+}
+
+/** Word writes a list as paragraphs, each with its bullet or number as text in front. */
+function wordItem(element: HTMLElement): "bullet" | "number" | null {
+  if (!/mso-list:\s*l\d/i.test(element.getAttribute("style") ?? "")) return null;
+  const marker = [...element.querySelectorAll("span")].find(isWordMarker);
+  return /^\s*\(?[\p{L}\d]+[.)]/u.test(marker?.textContent ?? "") ? "number" : "bullet";
+}
+const isWordMarker = (element: Element) =>
+  /mso-list:\s*ignore/i.test(element.getAttribute("style") ?? "");
+
+/** Which heading stands for one of `level`: the text's own begin at the second. */
+function headingFor(level: number, allowed: Allowed): "h2" | "h3" | null {
+  const [first, second] = level < 3 ? (["h2", "h3"] as const) : (["h3", "h2"] as const);
+  return allowed.has(first) ? first : allowed.has(second) ? second : null;
+}
+
+const $breakBetween = (into: ElementNode, from: ElementNode) =>
+  into.append($createLineBreakNode(), ...from.getChildren());
+
+/**
+ * The blocks in `parent`. Loose text goes into blocks from `$new`: paragraphs, or what stands around
+ * them, such as an item of a list.
+ */
+function $blocksIn(
+  parent: Node,
+  run: Run,
+  $new: () => ElementNode,
+  allowed: Allowed,
+  pictures: boolean,
+): LexicalNode[] {
+  const out: LexicalNode[] = [];
+  /** The block that takes text now. */
+  let open: ElementNode | null = null;
+  /** The last letter in it. */
+  let tail = "";
+  let wordList: ListNode | null = null;
+  const inside = (element: Node, run: Run, $make: () => ElementNode) =>
+    $blocksIn(element, run, $make, allowed, pictures);
+
+  const close = () => {
+    if (!open) return;
+    const last = open.getLastDescendant();
+    if ($isTextNode(last) && last.getTextContent().endsWith(" ")) {
+      const text = last.getTextContent().replace(/ +$/, "");
+      if (text) last.setTextContent(text);
+      else last.remove();
+    } else if ($isLineBreakNode(last)) {
+      // A browser doesn't show a last line break either.
+      last.remove();
+    }
+    out.push(open);
+    open = null;
+    tail = "";
+  };
+  const line = () => {
+    open ??= $new();
+    return open;
+  };
+  const write = (data: string, { bits, link, pre }: Run) => {
+    let text = pre ? data.replace(/\r\n?/g, "\n") : data.replace(/[ \t\r\n\f]+/g, " ");
+    if (!pre && (tail === "" || tail === " " || tail === "\n")) text = text.replace(/^ /, "");
+    if (!text) return;
+    let into: ElementNode = line();
+    if (link) {
+      const last = into.getLastChild();
+      if ($isLinkNode(last) && last.getURL() === link.url) into = last;
+      else {
+        const made = $createLinkNode(link.url, linkExtras(link.blank));
+        into.append(made);
+        into = made;
+      }
+    }
+    for (const [i, part] of text.split("\n").entries()) {
+      if (i > 0) into.append($createLineBreakNode());
+      if (part) into.append($createTextNode(part.replaceAll("\t", " ")).setFormat(bits));
+    }
+    tail = text.slice(-1);
+  };
+  const add = (made: readonly LexicalNode[]) => {
+    close();
+    out.push(...made);
+  };
+
+  const readElement = (element: HTMLElement, outer: Run) => {
+    const tag = element.localName;
+    if (unread.has(tag) || element.hidden || element.style.display === "none") return;
+    if (isWordMarker(element) || element.className === "Apple-interchange-newline") return;
+    const run = runOf(element, outer, allowed);
+    if (tag === "br") {
+      line().append($createLineBreakNode());
+      tail = "\n";
+      return;
+    }
+    if (tag === "img") {
+      const src = pictures ? pictureAddress(element.getAttribute("src") ?? "") : null;
+      if (src) add([$createPicture(src, element.getAttribute("alt") ?? "")]);
+      return;
+    }
+    if (tag === "hr") {
+      close();
+      if (allowed.has("divider")) out.push($create(DividerNode));
+      return;
+    }
+    const heading = /^h[1-6]$/.test(tag) ? headingFor(Number(tag[1]), allowed) : null;
+    if (heading) {
+      add(inside(element, run, () => $createHeadingNode(heading)));
+      return;
+    }
+    if (tag === "blockquote" && allowed.has("quote")) {
+      const quoted: LexicalNode[] = [];
+      for (const made of inside(element, run, $createQuoteNode)) {
+        const last = quoted.at(-1);
+        if ($isQuoteNode(made) && $isQuoteNode(last)) $breakBetween(last, made);
+        else quoted.push(made);
+      }
+      add(quoted);
+      return;
+    }
+    if (tag === "pre" && allowed.has("codeblock")) {
+      for (const br of element.querySelectorAll("br")) br.replaceWith("\n");
+      const named = element.querySelector("code[class*=language-]") ?? element;
+      const code = $createCodeNode(/(?:^|\s)language-([\w+#.-]+)/.exec(named.className)?.[1]);
+      const text = (element.textContent ?? "").replace(/\r\n?/g, "\n").replace(/\n$/, "");
+      add([code.append(...$generateNodesFromRawText(text))]);
+      return;
+    }
+    if (tag === "ul" || tag === "ol") {
+      const type = tag === "ul" ? "bullet" : "number";
+      if (allowed.has(type === "bullet" ? "bullets" : "numbers")) {
+        const start = Number.parseInt(element.getAttribute("start") ?? "", 10);
+        const list = $createListNode(type, Number.isFinite(start) ? start : 1);
+        $fillList(list, element, (item) => inside(item, run, $createListItemNode));
+        if (!list.isEmpty()) add([list]);
+        return;
+      }
+    }
+    const word = tag === "p" ? wordItem(element) : null;
+    if (word && allowed.has(word === "bullet" ? "bullets" : "numbers")) {
+      close();
+      const item = $createListItemNode();
+      for (const made of inside(element, run, $createListItemNode)) {
+        if ($isElementNode(made)) item.append(...made.getChildren());
+      }
+      if (!wordList || out.at(-1) !== wordList || wordList.getListType() !== word) {
+        wordList = $createListNode(word);
+        out.push(wordList);
+      }
+      wordList.append(item);
+      return;
+    }
+    const cell = tag === "td" || tag === "th";
+    const block = cell ? element.querySelector(blockInside) !== null : blocks.has(tag);
+    if (block) close();
+    read(element, run);
+    if (block) close();
+    else if (cell) write(" ", { ...run, link: null, pre: false });
+  };
+  const read = (from: Node, run: Run) => {
+    for (const node of from.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) write(node.nodeValue ?? "", run);
+      else if (node.nodeType === Node.ELEMENT_NODE) readElement(node as HTMLElement, run);
+    }
+  };
+
+  read(parent, run);
+  close();
+  return out;
+}
+
+/** Lexical keeps a list in a list as the only child of an item after the one it belongs to. */
+function $fillList(
+  list: ListNode,
+  element: Element,
+  $read: (item: Element) => LexicalNode[],
+): void {
+  for (const child of element.children) {
+    const nested = /^[uo]l$/.test(child.localName);
+    if (child.localName !== "li" && !nested) continue;
+    let made: LexicalNode[];
+    if (nested) {
+      // An old page may have a list right in a list, without an item around it.
+      const around = child.ownerDocument.createElement("li");
+      around.append(child.cloneNode(true));
+      made = $read(around);
+    } else {
+      made = $read(child);
+    }
+    let item: ListItemNode | null = null;
+    for (const each of made) {
+      if ($isListNode(each)) {
+        list.append($createListItemNode().append(each));
+        item = null;
+      } else if ($isElementNode(each)) {
+        if (item) {
+          $breakBetween(item, each);
+          continue;
+        }
+        item = $isListItemNode(each) ? each : $createListItemNode().append(...each.getChildren());
+        list.append(item);
+      }
+    }
+    if (made.length === 0) list.append($createListItemNode());
+  }
+}
+
+const linkExtras = (blank: boolean) =>
+  blank ? { target: "_blank", rel: "noopener" } : { target: null, rel: null };
+
+export interface ReadOptions {
+  allowed: Allowed;
+  /** Whether pictures come along. Those of a page that somebody copied don't: they aren't theirs. */
+  pictures: boolean;
+}
+
+/** The nodes for a text in HTML. Runs in an update of the editor. Nothing in `html` is run or loaded. */
+export function $readHtml(html: string, { allowed, pictures }: ReadOptions): LexicalNode[] {
+  const { body } = new DOMParser().parseFromString(html, "text/html");
+  const run: Run = { bits: 0, link: null, pre: false };
+  return $blocksIn(body, run, $createParagraphNode, allowed, pictures && allowed.has("image"));
+}
+
+/** Whether what was copied is a part of one line, which goes in between the words. */
+export const isInlineHtml = (html: string): boolean => {
+  const { body } = new DOMParser().parseFromString(html, "text/html");
+  return !body.querySelector([...blocks, "br"].filter((tag) => tag !== "body").join(","));
+};
+
+/**
+ * The nodes for a text in Lexical's JSON. It throws for anything else: an empty editor in its place
+ * would soon be saved over the text that somebody wrote.
+ */
+export function $readJson(json: string): LexicalNode[] {
+  let children: SerializedLexicalNode[] | undefined;
+  try {
+    children = (JSON.parse(json) as { root?: { children?: SerializedLexicalNode[] } }).root
+      ?.children;
+  } catch {
+    // Said below.
+  }
+  if (!Array.isArray(children)) {
+    throw new Error(
+      'Glowyx UI: the value of a RichTextEditor with format="json" isn\'t a text of Lexical.',
+    );
+  }
+  return children.map((node) => $parseSerializedNode(node));
+}
+
+/* Writing */
+
+const escaped = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const quoted = (text: string) => escaped(text).replaceAll('"', "&quot;");
+
+function linkTag(link: LinkNode): string {
+  const blank = link.getTarget() === "_blank" ? ' target="_blank" rel="noopener"' : "";
+  return `<a href="${quoted(link.getURL())}"${blank}>`;
+}
+
+/** The text in a block. Neighbours share the tags that both stand in. */
+function $inline(parent: ElementNode): string {
+  let html = "";
+  let open: string[] = [];
+  let tail = "";
+  /** Line breaks stand between two texts, in the tags that both have. */
+  let breaks = "";
+  const stand = (tags: string[]) => {
+    let same = 0;
+    while (same < open.length && open[same] === tags[same]) same += 1;
+    for (const tag of open.slice(same).reverse()) html += `</${/\w+/.exec(tag)?.[0]}>`;
+    html += breaks + tags.slice(same).join("");
+    breaks = "";
+    open = tags;
+  };
+  const visit = (nodes: LexicalNode[], around: string[]) => {
+    for (const node of nodes) {
+      if ($isLineBreakNode(node)) {
+        breaks += "<br>";
+        tail = "\n";
+      } else if ($isTextNode(node)) {
+        const bits = node.getFormat();
+        const marks = textMarks.filter(({ bit }) => bits & bit).map(({ tag }) => `<${tag}>`);
+        stand([...around, ...marks]);
+        // HTML shows one space of several, and none where a line begins.
+        const text = node.getTextContent().replaceAll("\t", " ");
+        const spaced = (/^$|\s/.test(tail) ? text.replace(/^ /, "\u00a0") : text).replace(
+          / {2,}/g,
+          (spaces) => ` ${"\u00a0".repeat(spaces.length - 1)}`,
+        );
+        html += escaped(spaced).replaceAll("\u00a0", "&nbsp;");
+        tail = text.slice(-1) || tail;
+      } else if ($isLinkNode(node)) {
+        visit(node.getChildren(), [linkTag(node)]);
+      } else if ($isElementNode(node)) {
+        visit(node.getChildren(), around);
+      }
+    }
+  };
+  visit(parent.getChildren(), []);
+  stand([]);
+  if (tail === "\n" || html === "") return `${html}<br>`;
+  return html.replace(/ +(?=(?:<\/\w+>)*$)/, "");
+}
+
+function $list(list: ListNode): string {
+  const tag = list.getListType() === "number" ? "ol" : "ul";
+  const start = tag === "ol" && list.getStart() !== 1 ? ` start="${list.getStart()}"` : "";
+  const items: string[] = [];
+  for (const item of list.getChildren()) {
+    if (!$isElementNode(item)) continue;
+    const inner = item.getFirstChild();
+    if (!$isListNode(inner)) items.push($isBare(item) ? "" : $inline(item));
+    // It belongs to the item before it.
+    else items.push(`${items.pop() ?? ""}${$list(inner)}`);
+  }
+  return `<${tag}${start}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
+}
+
+const $isBare = (node: ElementNode) => node.getChildrenSize() === 0;
+
+function $block(node: LexicalNode): string {
+  if (node instanceof DividerNode) return "<hr>";
+  if (node instanceof PictureNode) {
+    if ($isOnItsWay(node)) return "";
+    return `<img src="${quoted(node.getSrc())}" alt="${quoted(node.getAlt())}">`;
+  }
+  if ($isListNode(node)) return $list(node);
+  if ($isCodeNode(node)) {
+    const language = node.getLanguage();
+    const named = language ? ` class="language-${quoted(language)}"` : "";
+    // Of a line break right after the tag, HTML makes nothing.
+    const text = node.getTextContent().replace(/^\n/, "\n\n");
+    return `<pre><code${named}>${escaped(text)}</code></pre>`;
+  }
+  if (!$isElementNode(node)) return "";
+  const tag = $isHeadingNode(node) ? node.getTag() : $isQuoteNode(node) ? "blockquote" : "p";
+  return `<${tag}>${$inline(node)}</${tag}>`;
+}
+
+/** Whether there is nothing in it that anybody would miss. */
+const $isEmptyText = () =>
+  $getRoot().getTextContent().trim() === "" &&
+  !$getRoot()
+    .getChildren()
+    .some((node) => $isDecoratorNode(node) && !$isOnItsWay(node));
+
+/** A picture whose address only this page knows. */
+const $isOnItsWay = (node: LexicalNode) => node instanceof PictureNode && node.getUpload() !== null;
+
+/** The text as HTML, the same for the same text. `""` for none. */
+export function $writeHtml(): string {
+  return $isEmptyText() ? "" : $getRoot().getChildren().map($block).join("");
+}
+
+/** The text as Lexical's JSON. `""` for none. Runs in a read of the editor. */
+export function $writeJson(): string {
+  if ($isEmptyText()) return "";
+  const children = $getRoot()
+    .getChildren()
+    .filter((node) => !$isOnItsWay(node))
+    .map($json);
+  return JSON.stringify({ root: { ...$getRoot().exportJSON(), children } });
+}
+const $json = (node: LexicalNode): object => ({
+  ...node.exportJSON(),
+  ...($isElementNode(node) && { children: node.getChildren().map($json) }),
+});
+
+/** The letters alone, a line for each block. */
+export const $writeText = (): string =>
+  $getRoot()
+    .getTextContent()
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+
+/* Keeping to what is allowed */
+
+const $unwrap = (node: ElementNode) => {
+  for (const child of node.getChildren()) node.insertBefore(child);
+  node.remove();
+};
+
+/** No alignment, indent or style of a block: nothing here writes them. */
+const $plain = (node: ElementNode) => {
+  if (node.getFormatType()) node.setFormat("");
+  if (node.getStyle()) node.setStyle("");
+  if (!$isListItemNode(node) && !$isListNode(node) && node.getIndent() > 0) node.setIndent(0);
+};
+
+/**
+ * Changes whatever isn't allowed as soon as it is in the text, by whichever way it came: a value in
+ * JSON, another editor, a shortcut. Runs over the whole text when it begins.
+ */
+export function keepAllowed(editor: LexicalEditor, allowed: Allowed): () => void {
+  const bits = bitsOf(allowed);
+  return mergeRegister(
+    editor.registerNodeTransform(TextNode, (node) => {
+      const kept = $isCodeNode(node.getParent()) ? 0 : node.getFormat() & bits;
+      if (node.getFormat() !== kept) node.setFormat(kept);
+      if (node.getStyle()) node.setStyle("");
+    }),
+    editor.registerNodeTransform(ParagraphNode, $plain),
+    editor.registerNodeTransform(ListItemNode, $plain),
+    editor.registerNodeTransform(HeadingNode, (node) => {
+      const tag = headingFor(Number(node.getTag()[1]), allowed);
+      if (!tag) node.replace($createParagraphNode(), true);
+      else if (tag !== node.getTag()) node.setTag(tag);
+      else $plain(node);
+    }),
+    editor.registerNodeTransform(QuoteNode, (node) => {
+      if (!allowed.has("quote")) node.replace($createParagraphNode(), true);
+      else $plain(node);
+    }),
+    editor.registerNodeTransform(CodeNode, (node) => {
+      if (!allowed.has("codeblock")) node.replace($createParagraphNode(), true);
+    }),
+    editor.registerNodeTransform(ListNode, (node) => {
+      const type = node.getListType() === "number" ? "number" : "bullet";
+      if (allowed.has(type === "bullet" ? "bullets" : "numbers")) {
+        if (node.getListType() !== type) node.setListType(type);
+        return;
+      }
+      // Its items become paragraphs. One in an item goes with the outer one, a pass later.
+      if ($isListItemNode(node.getParent())) return;
+      for (const item of node.getChildren()) {
+        if (!$isElementNode(item)) continue;
+        const inner = item.getFirstChild();
+        if ($isListNode(inner)) node.insertBefore(inner);
+        else node.insertBefore($createParagraphNode().append(...item.getChildren()));
+      }
+      node.remove();
+    }),
+    editor.registerNodeTransform(LinkNode, (node) => {
+      const url = allowed.has("link") ? linkAddress(node.getURL()) : null;
+      if (!url) {
+        $unwrap(node);
+        return;
+      }
+      if (url !== node.getURL()) node.setURL(url);
+      const { target, rel } = linkExtras(node.getTarget() === "_blank");
+      if (node.getTarget() !== target) node.setTarget(target);
+      if (node.getRel() !== rel) node.setRel(rel);
+      if (node.getTitle()) node.setTitle(null);
+    }),
+    editor.registerNodeTransform(DividerNode, (node) => {
+      if (!allowed.has("divider")) node.remove();
+    }),
+    editor.registerNodeTransform(PictureNode, (node) => {
+      const src = allowed.has("image") ? pictureAddress(node.getSrc()) : null;
+      if (!src) node.remove();
+      else if (src !== node.getSrc()) node.setPicture(src, node.getAlt(), node.getUpload());
+    }),
+  );
+}
+
+/* On a server */
+
+const entities: Record<string, string> = { lt: "<", gt: ">", quot: '"', nbsp: "\u00a0", amp: "&" };
+
+/**
+ * The letters of a text, without a browser: for the page before its scripts have run. It isn't made
+ * safe by this, only shorter. Whoever shows it has to show it as text, as React does.
+ */
+export function plainText(value: string, format: "html" | "json"): string {
+  if (format === "json") {
+    const lines: string[] = [];
+    const visit = (node: { text?: unknown; type?: unknown; children?: unknown }): string => {
+      if (typeof node.text === "string") return node.text;
+      if (node.type === "linebreak") return "\n";
+      const children = Array.isArray(node.children) ? node.children : [];
+      return children.map(visit).join(/^(root|list)$/.test(String(node.type)) ? "\n" : "");
+    };
+    try {
+      if (value) lines.push(visit((JSON.parse(value) as { root: object }).root));
+    } catch {
+      // The editor says so once it reads it.
+    }
+    return lines.join("").trim();
+  }
+  return value
+    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi, "")
+    .replace(/<(?:\/(?:p|h\d|li|blockquote|pre|div)|br)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (all, ten, sixteen, name) => {
+      const code = ten ? Number(ten) : sixteen ? Number.parseInt(sixteen, 16) : 0;
+      if (code) return code <= 0x10ffff ? String.fromCodePoint(code) : "";
+      return entities[name] ?? all;
+    })
+    .trim();
+}
