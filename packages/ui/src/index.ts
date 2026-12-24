@@ -1155,6 +1155,12 @@ export {
   type CommandStatusProps,
 } from "./components/ui/command.js";
 export {
+  CommandSnippet,
+  type CommandSnippetLabels,
+  type CommandSnippetOwnProps,
+  type CommandSnippetProps,
+} from "./components/ui/command-snippet.js";
+export {
   Comment,
   CommentActions,
   type CommentActionsProps,
@@ -1289,6 +1295,33 @@ export {
   type CouponFieldProps,
 } from "./components/ui/coupon-field.js";
 export {
+  DataTableBulkBar,
+  type DataTableBulkBarLabels,
+  type DataTableBulkBarOwnProps,
+  type DataTableBulkBarProps,
+  type DataTableBulkResult,
+  type DataTableBulkSelection,
+} from "./components/ui/data-table-bulk-bar.js";
+export {
+  ActiveFilters,
+  type ActiveFiltersLabels,
+  type ActiveFiltersOwnProps,
+  type ActiveFiltersProps,
+  ColumnFilterButton,
+  type ColumnFilterButtonOwnProps,
+  type ColumnFilterButtonProps,
+  DataTableFilters,
+  type DataTableFiltersLabels,
+  type DataTableFiltersOwnProps,
+  type DataTableFiltersProps,
+} from "./components/ui/data-table-filters.js";
+export {
+  DataTablePagination,
+  type DataTablePaginationLabels,
+  type DataTablePaginationOwnProps,
+  type DataTablePaginationProps,
+} from "./components/ui/data-table-pagination.js";
+export {
   DataTableActions,
   type DataTableActionsOwnProps,
   type DataTableActionsProps,
@@ -1344,6 +1377,21 @@ export {
   DeliveryTrackerSteps,
   type DeliveryTrackerStepsProps,
 } from "./components/ui/delivery-tracker.js";
+export {
+  DescriptionItem,
+  type DescriptionItemOwnProps,
+  type DescriptionItemProps,
+  DescriptionList,
+  type DescriptionListItem,
+  type DescriptionListOwnProps,
+  type DescriptionListProps,
+  DescriptionTerm,
+  type DescriptionTermOwnProps,
+  type DescriptionTermProps,
+  DescriptionValue,
+  type DescriptionValueOwnProps,
+  type DescriptionValueProps,
+} from "./components/ui/description-list.js";
 export {
   DeviceFrame,
   type DeviceFrameOwnProps,

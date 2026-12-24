@@ -905,6 +905,18 @@
       ]
     },
     {
+      "name": "command-snippet",
+      "type": "registry:ui",
+      "title": "Command Snippet",
+      "description": "One command to copy, with tabs for the ways to run it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/command-snippet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "comment",
       "type": "registry:ui",
       "title": "Comment",
@@ -917,6 +929,42 @@
       ]
     },
     {
+      "name": "data-table-bulk-bar",
+      "type": "registry:ui",
+      "title": "Data Table Bulk Bar",
+      "description": "Appears when table rows are ticked, says how many, and offers what to do with them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-bulk-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-filters",
+      "type": "registry:ui",
+      "title": "Data Table Filters",
+      "description": "Filters for a table's columns: buttons with tick lists, ranges and what is active.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-filters.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-pagination",
+      "type": "registry:ui",
+      "title": "Data Table Pagination",
+      "description": "The line below a table: rows selected, rows shown, rows per page and the page buttons.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table-toolbar",
       "type": "registry:ui",
       "title": "Data Table Toolbar",
@@ -924,6 +972,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/data-table-toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description List",
+      "description": "Names and values of one thing, such as an order's number, date and address.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/description-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8054,6 +8114,30 @@
         {
           "path": "packages/ui/src/components/ui/dashboard-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-filter-values",
+      "type": "registry:lib",
+      "title": "Data Table Filter Values",
+      "description": "Turns ticks and the two ends of a range into a table's conditions, and back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-table-filter-values.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-table-parts",
+      "type": "registry:lib",
+      "title": "Data Table Parts",
+      "description": "What the parts around a data table share: where its selected rows are, and its box.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-table-parts.ts",
+          "type": "registry:lib"
         }
       ]
     },

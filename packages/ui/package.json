@@ -369,6 +369,10 @@
       "types": "./dist/components/ui/command.d.ts",
       "default": "./dist/components/ui/command.js"
     },
+    "./command-snippet": {
+      "types": "./dist/components/ui/command-snippet.d.ts",
+      "default": "./dist/components/ui/command-snippet.js"
+    },
     "./comment": {
       "types": "./dist/components/ui/comment.d.ts",
       "default": "./dist/components/ui/comment.js"
@@ -445,6 +449,18 @@
       "types": "./dist/components/ui/coupon-field.d.ts",
       "default": "./dist/components/ui/coupon-field.js"
     },
+    "./data-table-bulk-bar": {
+      "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
+      "default": "./dist/components/ui/data-table-bulk-bar.js"
+    },
+    "./data-table-filters": {
+      "types": "./dist/components/ui/data-table-filters.d.ts",
+      "default": "./dist/components/ui/data-table-filters.js"
+    },
+    "./data-table-pagination": {
+      "types": "./dist/components/ui/data-table-pagination.d.ts",
+      "default": "./dist/components/ui/data-table-pagination.js"
+    },
     "./data-table-toolbar": {
       "types": "./dist/components/ui/data-table-toolbar.d.ts",
       "default": "./dist/components/ui/data-table-toolbar.js"
@@ -480,6 +496,10 @@
     "./delivery-tracker": {
       "types": "./dist/components/ui/delivery-tracker.d.ts",
       "default": "./dist/components/ui/delivery-tracker.js"
+    },
+    "./description-list": {
+      "types": "./dist/components/ui/description-list.d.ts",
+      "default": "./dist/components/ui/description-list.js"
     },
     "./device-frame": {
       "types": "./dist/components/ui/device-frame.d.ts",

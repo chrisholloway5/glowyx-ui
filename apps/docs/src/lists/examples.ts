@@ -323,6 +323,11 @@ export const examples = {
   "command-pages": () => import("../examples/command-pages.tsx"),
   "command-popover": () => import("../examples/command-popover.tsx"),
   "command-server": () => import("../examples/command-server.tsx"),
+  "command-snippet-basic": () => import("../examples/command-snippet-basic.tsx"),
+  "command-snippet-package-managers": () =>
+    import("../examples/command-snippet-package-managers.tsx"),
+  "command-snippet-several-lines": () => import("../examples/command-snippet-several-lines.tsx"),
+  "command-snippet-systems": () => import("../examples/command-snippet-systems.tsx"),
   "comment-edit": () => import("../examples/comment-edit.tsx"),
   "comment-margin-note": () => import("../examples/comment-margin-note.tsx"),
   "comment-one": () => import("../examples/comment-one.tsx"),
@@ -382,6 +387,21 @@ export const examples = {
   "coupon-field-from-a-link": () => import("../examples/coupon-field-from-a-link.tsx"),
   "coupon-field-no-longer-valid": () => import("../examples/coupon-field-no-longer-valid.tsx"),
   "coupon-field-several": () => import("../examples/coupon-field-several.tsx"),
+  "data-table-bulk-bar-all-matching": () =>
+    import("../examples/data-table-bulk-bar-all-matching.tsx"),
+  "data-table-bulk-bar-floating": () => import("../examples/data-table-bulk-bar-floating.tsx"),
+  "data-table-bulk-bar-some-failed": () =>
+    import("../examples/data-table-bulk-bar-some-failed.tsx"),
+  "data-table-bulk-bar-toolbar": () => import("../examples/data-table-bulk-bar-toolbar.tsx"),
+  "data-table-filters-buttons": () => import("../examples/data-table-filters-buttons.tsx"),
+  "data-table-filters-in-the-header": () =>
+    import("../examples/data-table-filters-in-the-header.tsx"),
+  "data-table-filters-server": () => import("../examples/data-table-filters-server.tsx"),
+  "data-table-filters-side-panel": () => import("../examples/data-table-filters-side-panel.tsx"),
+  "data-table-pagination-basic": () => import("../examples/data-table-pagination-basic.tsx"),
+  "data-table-pagination-sticky": () => import("../examples/data-table-pagination-sticky.tsx"),
+  "data-table-pagination-unknown-total": () =>
+    import("../examples/data-table-pagination-unknown-total.tsx"),
   "data-table-toolbar-full": () => import("../examples/data-table-toolbar-full.tsx"),
   "data-table-toolbar-many-actions": () =>
     import("../examples/data-table-toolbar-many-actions.tsx"),
@@ -408,6 +428,11 @@ export const examples = {
   "delivery-tracker-failed-attempt": () =>
     import("../examples/delivery-tracker-failed-attempt.tsx"),
   "delivery-tracker-two-parcels": () => import("../examples/delivery-tracker-two-parcels.tsx"),
+  "description-list-order": () => import("../examples/description-list-order.tsx"),
+  "description-list-receipt": () => import("../examples/description-list-receipt.tsx"),
+  "description-list-table": () => import("../examples/description-list-table.tsx"),
+  "description-list-two-columns": () => import("../examples/description-list-two-columns.tsx"),
+  "description-list-with-actions": () => import("../examples/description-list-with-actions.tsx"),
   "device-frame-interactive": () => import("../examples/device-frame-interactive.tsx"),
   "device-frame-live-page": () => import("../examples/device-frame-live-page.tsx"),
   "device-frame-outline": () => import("../examples/device-frame-outline.tsx"),

@@ -128,6 +128,7 @@ import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
+import commandSnippetItem from "../content/items/command-snippet.ts";
 import commentItem from "../content/items/comment.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
@@ -151,6 +152,11 @@ import createIconItem from "../content/items/create-icon.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
+import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
+import dataTableFilterValuesItem from "../content/items/data-table-filter-values.ts";
+import dataTableFiltersItem from "../content/items/data-table-filters.ts";
+import dataTablePaginationItem from "../content/items/data-table-pagination.ts";
+import dataTablePartsItem from "../content/items/data-table-parts.ts";
 import dataTableToolbarItem from "../content/items/data-table-toolbar.ts";
 import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
@@ -164,6 +170,7 @@ import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
+import descriptionListItem from "../content/items/description-list.ts";
 import deviceFrameItem from "../content/items/device-frame.ts";
 import diagramLinksItem from "../content/items/diagram-links.ts";
 import dialogItem from "../content/items/dialog.ts";
@@ -889,8 +896,13 @@ export const items: readonly Item[] = [
   badgeItem,
   cardItem,
   codeBlockItem,
+  commandSnippetItem,
   commentItem,
+  dataTableBulkBarItem,
+  dataTableFiltersItem,
+  dataTablePaginationItem,
   dataTableToolbarItem,
+  descriptionListItem,
   fileItemItem,
   fileTypeIconItem,
   iconTileItem,
@@ -1433,6 +1445,8 @@ export const items: readonly Item[] = [
   cropGeometryItem,
   dashboardMathItem,
   dashboardPartsItem,
+  dataTableFilterValuesItem,
+  dataTablePartsItem,
   dateFieldPartsItem,
   dateFormatItem,
   datePeriodsItem,
