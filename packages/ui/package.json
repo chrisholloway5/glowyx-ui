@@ -373,6 +373,10 @@
       "types": "./dist/components/ui/illustration.d.ts",
       "default": "./dist/components/ui/illustration.js"
     },
+    "./image": {
+      "types": "./dist/components/ui/image.d.ts",
+      "default": "./dist/components/ui/image.js"
+    },
     "./image-export": {
       "types": "./dist/lib/image-export.d.ts",
       "default": "./dist/lib/image-export.js"
@@ -444,6 +448,10 @@
     "./match-score": {
       "types": "./dist/lib/match-score.d.ts",
       "default": "./dist/lib/match-score.js"
+    },
+    "./media-player": {
+      "types": "./dist/components/ui/media-player.d.ts",
+      "default": "./dist/components/ui/media-player.js"
     },
     "./media-time": {
       "types": "./dist/lib/media-time.d.ts",
@@ -1112,6 +1120,10 @@
     "./variant-options": {
       "types": "./dist/lib/variant-options.d.ts",
       "default": "./dist/lib/variant-options.js"
+    },
+    "./waveform": {
+      "types": "./dist/components/ui/waveform.d.ts",
+      "default": "./dist/components/ui/waveform.js"
     },
     "./waves": {
       "types": "./dist/components/effects/waves.d.ts",

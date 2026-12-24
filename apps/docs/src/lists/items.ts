@@ -263,6 +263,7 @@ import iconPartsItem from "../content/items/icon-parts.ts";
 import iconSwapItem from "../content/items/icon-swap.ts";
 import iconTileItem from "../content/items/icon-tile.ts";
 import illustrationItem from "../content/items/illustration.ts";
+import imageItem from "../content/items/image.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
@@ -284,6 +285,7 @@ import listItem from "../content/items/list.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import matchScoreItem from "../content/items/match-score.ts";
+import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
 import menuItem from "../content/items/menu.ts";
@@ -477,6 +479,7 @@ import useScrollRestoreItem from "../content/items/use-scroll-restore.ts";
 import useScrollSpyItem from "../content/items/use-scroll-spy.ts";
 import useScrollStateItem from "../content/items/use-scroll-state.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
+import useSeekSliderItem from "../content/items/use-seek-slider.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
@@ -490,6 +493,7 @@ import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
+import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
 
@@ -547,7 +551,10 @@ export const items: readonly Item[] = [
   tableItem,
   tagItem,
   avatarExtrasItem,
+  imageItem,
   imagePlaceholderItem,
+  mediaPlayerItem,
+  waveformItem,
   accordionItem,
   backToTopItem,
   bottomNavItem,
@@ -947,6 +954,7 @@ export const items: readonly Item[] = [
   scrollRangeItem,
   scrollToStartItem,
   seededRandomItem,
+  useSeekSliderItem,
   sitePageItem,
   skipLinkTargetItem,
   statFigureItem,

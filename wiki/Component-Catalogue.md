@@ -77,7 +77,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Avatar Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-extras/) | Avatars in more sizes and shapes, with a corner mark or a name beside them. |
+| [Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
 | [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
+| [Media Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
+| [Waveform](https://chrisholloway5.github.io/glowyx-ui/docs/components/waveform/) | Draws a recording's loudness to seek in, or a voice while somebody speaks. |
 
 ## Navigation
 

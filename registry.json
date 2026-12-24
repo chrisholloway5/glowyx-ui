@@ -629,6 +629,18 @@
       ]
     },
     {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "A picture that keeps its place while it loads and fails without a broken icon.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image-placeholder",
       "type": "registry:ui",
       "title": "Image Placeholder",
@@ -636,6 +648,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image-placeholder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "media-player",
+      "type": "registry:ui",
+      "title": "Media Player",
+      "description": "The parts of a video or audio player, to put together in your own order.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/media-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waveform",
+      "type": "registry:ui",
+      "title": "Waveform",
+      "description": "Draws a recording's loudness to seek in, or a voice while somebody speaks.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/waveform.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5922,6 +5958,18 @@
         {
           "path": "packages/ui/src/lib/seeded-random.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-seek-slider",
+      "type": "registry:hook",
+      "title": "Seek Slider",
+      "description": "Makes a slider go through a recording, with the steps and the words that needs.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-seek-slider.ts",
+          "type": "registry:hook"
         }
       ]
     },

@@ -7,6 +7,7 @@ import {
   type ForwardedRef,
   forwardRef,
   type PointerEvent,
+  type Ref,
   type RefObject,
   useCallback,
   useEffect,
@@ -106,7 +107,7 @@ function useSteps(ref: RefObject<HTMLElement | null>, barWidth: number, gap: num
 interface DrawingProps {
   slot: string;
   path?: string | undefined;
-  pathRef?: RefObject<SVGPathElement | null> | undefined;
+  pathRef?: Ref<SVGPathElement> | undefined;
   count: number;
   variant: Variant;
   barWidth: number;

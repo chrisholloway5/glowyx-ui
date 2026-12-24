@@ -674,6 +674,7 @@ export {
   type IllustrationOwnProps,
   type IllustrationProps,
 } from "./components/ui/illustration.js";
+export { Image, type ImageOwnProps, type ImageProps } from "./components/ui/image.js";
 export {
   ImagePlaceholder,
   type ImagePlaceholderOwnProps,
@@ -723,6 +724,49 @@ export {
   type ListOwnProps,
   type ListProps,
 } from "./components/ui/list.js";
+export {
+  MediaButton,
+  type MediaButtonOwnProps,
+  type MediaButtonProps,
+  type MediaChapter,
+  MediaControls,
+  type MediaControlsOwnProps,
+  type MediaControlsProps,
+  MediaElement,
+  type MediaElementOwnProps,
+  type MediaElementProps,
+  MediaError,
+  type MediaErrorKind,
+  type MediaErrorProps,
+  MediaFullscreen,
+  type MediaFullscreenProps,
+  MediaPlay,
+  MediaPlayer,
+  type MediaPlayerContextValue,
+  type MediaPlayerLabels,
+  type MediaPlayerOwnProps,
+  type MediaPlayerProps,
+  type MediaPlayProps,
+  MediaSeek,
+  MediaSeekBy,
+  type MediaSeekByOwnProps,
+  type MediaSeekByProps,
+  type MediaSeekOwnProps,
+  type MediaSeekProps,
+  type MediaSource,
+  MediaSpinner,
+  type MediaSpinnerProps,
+  MediaTime,
+  type MediaTimeOwnProps,
+  type MediaTimeProps,
+  MediaTitle,
+  type MediaTitleProps,
+  type MediaTrack,
+  MediaVolume,
+  type MediaVolumeOwnProps,
+  type MediaVolumeProps,
+  useMediaPlayer,
+} from "./components/ui/media-player.js";
 export {
   Menu,
   MenuCheckboxItem,
@@ -1206,6 +1250,15 @@ export {
   type TooltipTitleProps,
 } from "./components/ui/tooltip-extras.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
+export {
+  LiveWaveform,
+  type LiveWaveformOwnProps,
+  type LiveWaveformProps,
+  Waveform,
+  type WaveformOwnProps,
+  type WaveformProps,
+  type WaveformRegion,
+} from "./components/ui/waveform.js";
 export {
   FieldVariantContext,
   FieldVariantProvider,
