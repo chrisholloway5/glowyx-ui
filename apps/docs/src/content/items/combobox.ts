@@ -1,5 +1,6 @@
 import type { ComboboxContentProps, ComboboxInputProps, ComboboxProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { fieldVariantRow } from "../shared/field-variants.ts";
 import { baseUi, everyPropOf } from "../shared/parts.ts";
 import { collisionPaddingRow, containerRow, sideOffsetRow, sideRow } from "../shared/popups.ts";
 import type { PropDocs } from "../types.ts";
@@ -87,7 +88,7 @@ const comboboxContentProps = {
 } satisfies Partial<PropDocs<ComboboxContentProps>>;
 
 const comboboxInputProps: PropDocs<
-  Pick<ComboboxInputProps, "size" | "showClear" | "clearLabel" | "triggerLabel">
+  Pick<ComboboxInputProps, "size" | "variant" | "showClear" | "clearLabel" | "triggerLabel">
 > = {
   size: {
     type: '"sm" | "md" | "lg"',
@@ -95,6 +96,7 @@ const comboboxInputProps: PropDocs<
     description:
       "The height, the same as Button's: 32, 40 or 44 pixels. The options in the list stay the same size.",
   },
+  variant: fieldVariantRow,
   showClear: {
     type: "boolean",
     default: "false",

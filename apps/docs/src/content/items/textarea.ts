@@ -1,5 +1,6 @@
 import type { TextareaOwnProps, TextareaProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { fieldVariantRow } from "../shared/field-variants.ts";
 import { everyPropOf } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -10,6 +11,7 @@ const textareaOwnProps: PropDocs<TextareaOwnProps> = {
     description:
       "Grows with its content instead of scrolling, where the browser supports CSS field-sizing.",
   },
+  variant: fieldVariantRow,
 };
 
 const textareaProps = {

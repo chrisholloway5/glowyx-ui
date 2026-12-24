@@ -5,6 +5,7 @@ import type {
   SelectValueProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { fieldVariantRow } from "../shared/field-variants.ts";
 import { everyPropOf } from "../shared/parts.ts";
 import {
   alignRow,
@@ -67,13 +68,14 @@ const selectProps = {
   },
 } satisfies Partial<PropDocs<SelectProps>>;
 
-const selectTriggerProps: PropDocs<Pick<SelectTriggerProps, "size">> = {
+const selectTriggerProps: PropDocs<Pick<SelectTriggerProps, "size" | "variant">> = {
   size: {
     type: '"sm" | "md" | "default" | "lg"',
     default: '"md"',
     description:
       'The height, the same as Button\'s: 32, 40 or 44 pixels. "default" is another name for "md", for code written for shadcn/ui. The options in the list stay the same size.',
   },
+  variant: fieldVariantRow,
 };
 
 const selectContentProps = {

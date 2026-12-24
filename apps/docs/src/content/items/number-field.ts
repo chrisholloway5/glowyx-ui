@@ -1,5 +1,6 @@
 import type { NumberFieldOwnProps, NumberFieldProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { fieldVariantRow } from "../shared/field-variants.ts";
 import { baseUi } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -9,6 +10,7 @@ const numberFieldOwnProps: PropDocs<NumberFieldOwnProps> = {
     default: '"md"',
     description: "The height: 32, 40 or 44px, as Button's. The step buttons grow with it.",
   },
+  variant: fieldVariantRow,
   decrementLabel: {
     type: "string",
     default: '"Decrease"',

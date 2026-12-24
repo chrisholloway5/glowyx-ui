@@ -1,5 +1,6 @@
 import type { InputOwnProps, InputProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { fieldVariantRow } from "../shared/field-variants.ts";
 import { classNameRow, everyPropOf, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -10,6 +11,7 @@ const inputOwnProps: PropDocs<InputOwnProps> = {
     description:
       "The height: 32, 40 or 44px, as Button's. It replaces HTML's size, which counts characters. Set a width with a class.",
   },
+  variant: fieldVariantRow,
 };
 
 const inputProps = {
