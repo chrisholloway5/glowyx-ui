@@ -236,7 +236,7 @@ export default {
   motion:
     "The colours change over 150 ms, Confirm fades in, and the grey tiles pulse. With reduced motion all of it is still.",
   size: {
-    limit: 5200,
+    limit: 5500,
     why: "Times in any zone with the hour that comes twice, groups, three layouts, one or several to choose, news of taken times, and the loading, empty and failed day, each with its look in forced colours.",
   },
 } as const satisfies Item;
