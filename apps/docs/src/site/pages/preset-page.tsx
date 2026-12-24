@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ThemeItem } from "../../content/item.ts";
-import { REGISTRY_URL, sourceUrl } from "../../content/site.ts";
+import { sourceUrl } from "../../content/site.ts";
 import { inMode } from "../../theme/theme-file.ts";
 import { codeFile } from "../code/code-file";
 import { LateCode } from "../code/late-code";
@@ -15,6 +15,7 @@ import { classesOf, type ThemeClass, variablesIn } from "../themes/class-file.ts
 import { ClassGrid } from "../themes/class-grid";
 import { CopyName } from "../themes/copy-name";
 import { PresetScene } from "../themes/preset-scene";
+import { NpmNote, ThemeCommand } from "../themes/theme-install";
 import { shownOn } from "../themes/theme-list.ts";
 import type { ValueRow } from "../themes/theme-show";
 import { ValueTable } from "../themes/value-table";
@@ -48,6 +49,7 @@ function Installation({
           title: "Package",
           content: (
             <div className="flex flex-col gap-3">
+              <NpmNote item={item} />
               <P>
                 Import it in your stylesheet after <InlineCode>theme.css</InlineCode>, and after a
                 theme if you have one:
@@ -63,10 +65,7 @@ function Installation({
                 title: "CLI",
                 content: (
                   <div className="flex flex-col gap-3">
-                    <CodeBlock
-                      lang="bash"
-                      code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
-                    />
+                    <ThemeCommand item={item} />
                     {used}
                   </div>
                 ),

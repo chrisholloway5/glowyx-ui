@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readRepo } from "../content/repo.ts";
 import { readThemeCss } from "../content/theme-css.ts";
 
 export interface ThemeTokens {
@@ -20,5 +19,5 @@ export function tokensOf(css: string): ThemeTokens {
 /** A theme's file, as it is. The default theme is what the package starts from. */
 export function readTheme(id: string): string {
   const file = id === "theme" ? "styles/tokens.css" : `themes/${id}.css`;
-  return readFileSync(join(process.cwd(), "..", "..", "packages", "ui", "src", file), "utf8");
+  return readRepo(`packages/ui/src/${file}`);
 }

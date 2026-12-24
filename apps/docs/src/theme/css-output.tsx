@@ -4,8 +4,8 @@ import { Button } from "glowyx-ui";
 import { Copy } from "lucide-react";
 import { memo, type ReactNode, useEffect, useRef, useState } from "react";
 import type { ThemeValues } from "../content/theme-css.ts";
-import { Command } from "../site/command";
 import { CopyButton } from "../site/copy-button";
+import { InstallCommand } from "../site/install-command";
 import { InlineCode, P, Section, TextLink } from "../site/prose";
 import { Tabs } from "../site/tabs";
 import { valuesOf } from "./make-theme.ts";
@@ -101,7 +101,7 @@ function Install({ font }: { font: MakerFont }) {
         {font.title} comes from npm, so your own site serves it. Install it, then import it once, in
         your root layout or entry file:
       </P>
-      <Command command={`npm install ${packages.join(" ")}`} what="the npm command" />
+      <InstallCommand command={`npm install ${packages.join(" ")}`} what="the npm command" choice />
       <LiveCode
         label="Import the font"
         code={sheets.map((sheet) => `import "${sheet}";`).join("\n")}

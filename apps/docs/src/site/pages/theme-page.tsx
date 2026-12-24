@@ -1,6 +1,5 @@
 import type { ThemeItem } from "../../content/item.ts";
 import { ownPages } from "../../content/pages.ts";
-import { REGISTRY_URL } from "../../content/site.ts";
 import { items } from "../../lists/items.ts";
 import { pairsOf } from "../../theme/pairs.ts";
 import { inMode } from "../../theme/theme-file.ts";
@@ -14,6 +13,7 @@ import { ContrastList } from "../themes/contrast-list";
 import { cut, type MeasuredMode, markRows } from "../themes/contrast-rows.ts";
 import { hardest } from "../themes/facts.ts";
 import { PlainTheme } from "../themes/plain-code";
+import { NpmNote, ThemeCommand } from "../themes/theme-install";
 import { near, wheelOf } from "../themes/theme-list.ts";
 import { ThemePlate } from "../themes/theme-plate";
 import { ThemeShow, type ValueRow } from "../themes/theme-show";
@@ -50,6 +50,7 @@ function Installation({ item, css, rows }: { item: ThemeItem; css: string; rows:
           title: "Package",
           content: (
             <div className="flex flex-col gap-3">
+              <NpmNote item={item} />
               {own ? (
                 <P>
                   In a project with Tailwind, import it in your stylesheet after{" "}
@@ -93,10 +94,7 @@ function Installation({ item, css, rows }: { item: ThemeItem; css: string; rows:
           title: "CLI",
           content: (
             <div className="flex flex-col gap-3">
-              <CodeBlock
-                lang="bash"
-                code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
-              />
+              <ThemeCommand item={item} />
               <P>The CLI writes the variables into your project&apos;s stylesheet.</P>
             </div>
           ),
