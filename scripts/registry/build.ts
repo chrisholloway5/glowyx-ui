@@ -11,6 +11,7 @@ import {
   outputPathFor,
   parseBarrel,
   parseTokens,
+  parseWireframe,
   SRC_ROOT,
 } from "./lib.ts";
 
@@ -32,12 +33,21 @@ const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] } 
 const pkg = JSON.parse(read("packages/ui/package.json")) as {
   dependencies: Record<string, string>;
 };
-const tokens = parseTokens(read(`${SRC_ROOT}/styles/tokens.css`));
+const tokensCss = read(`${SRC_ROOT}/styles/tokens.css`);
+const tokens = parseTokens(tokensCss);
+const wireframe = parseWireframe(tokensCss);
 const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
 
 mkdirSync(outDir, { recursive: true });
 for (const item of manifest.items) {
-  const built = buildItem(item, { baseUrl, tokens, pkgDeps: pkg.dependencies, barrel, read });
+  const built = buildItem(item, {
+    baseUrl,
+    tokens,
+    wireframe,
+    pkgDeps: pkg.dependencies,
+    barrel,
+    read,
+  });
   writeFileSync(join(outDir, `${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`);
 }
 

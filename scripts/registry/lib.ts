@@ -4,6 +4,8 @@
  * registry.
  */
 import { posix } from "node:path";
+import { sourceOf } from "../items/load.ts";
+import type { CliFont } from "./font.ts";
 
 export const SRC_ROOT = "packages/ui/src";
 export const BLOCKS_ROOT = "apps/docs/src/blocks";
@@ -23,10 +25,12 @@ export interface ManifestItem {
   files: { path: string; type: string }[];
   /** The items somebody needs beside it that its files don't import, by name. */
   registryDependencies?: string[];
+  /** For a `registry:font`. */
+  font?: CliFont;
 }
 
 /** A rule's declarations, or the rules inside an at-rule. */
-type CssRule = { [name: string]: string | CssRule };
+export type CssRule = { [name: string]: string | CssRule };
 
 export interface RegistryItem {
   $schema: "https://ui.shadcn.com/schema/registry-item.json";
@@ -40,6 +44,7 @@ export interface RegistryItem {
   cssVars?: { theme?: TokenMap; light: TokenMap; dark: TokenMap };
   /** Rules the CLI merges into the project's stylesheet, by selector. */
   css?: Record<string, CssRule>;
+  font?: CliFont;
 }
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
@@ -309,27 +314,36 @@ function declarations(block: string): TokenMap {
   return out;
 }
 
-/** The tokens in the block whose selector ends in `selector`. A theme without them is a mistake. */
-function tokensIn(css: string, selector: ":root" | ".dark"): TokenMap {
-  const block = new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
+/** The tokens in the block whose last selector is `selector`. A theme without them is a mistake. */
+function tokensIn(css: string, selector: string, file: string): TokenMap {
+  const escaped = selector.replace(/[.()]/g, "\\$&");
+  const block = new RegExp(`${escaped}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
   const tokens = declarations(block ?? "");
   if (Object.keys(tokens).length === 0)
-    throw new Error(`tokens.css has no \`${selector} {\` block with tokens`);
+    throw new Error(`${file} has no \`${selector} {\` block with tokens`);
   return tokens;
 }
 
 /**
- * Splits tokens.css into light (`:root`) and dark (`.dark`). Light-only tokens such as radius
- * stay in light: the shadcn CLI writes light into :root, where they take effect.
+ * Splits tokens.css, or a theme of the same shape, into light (`:root`) and dark (`.dark`). Light-only
+ * tokens such as radius stay in light: the shadcn CLI writes light into :root, where they take effect.
  */
-export function parseTokens(css: string): Tokens {
-  return { light: tokensIn(css, ":root"), dark: tokensIn(css, ".dark") };
+export function parseTokens(css: string, file = "tokens.css"): Tokens {
+  return { light: tokensIn(css, ":root", file), dark: tokensIn(css, ".dark", file) };
 }
 
-/** The corner steps in theme.css, `radius-sm` to `radius-xl`, each written from `--radius`. */
+/** The values of the wireframe mode in tokens.css, light and dark. */
+export function parseWireframe(css: string, file = "tokens.css"): Tokens {
+  return {
+    light: tokensIn(css, ".wireframe.wireframe", file),
+    dark: tokensIn(css, ":host(.dark) .wireframe", file),
+  };
+}
+
+/** The corner steps in theme-only.css, `radius-sm` to `radius-xl`, each written from `--radius`. */
 export function parseCorners(css: string): TokenMap {
   const steps = Object.entries(declarations(css)).filter(([name]) => name.startsWith("radius-"));
-  if (steps.length === 0) throw new Error("theme.css has no --radius-<step> variables");
+  if (steps.length === 0) throw new Error("theme-only.css has no --radius-<step> variables");
   return Object.fromEntries(steps);
 }
 
@@ -394,7 +408,9 @@ export function cssVarsFor(
 
 interface BuildContext {
   baseUrl: string;
+  /** The default theme's. */
   tokens: Tokens;
+  wireframe?: Tokens;
   pkgDeps: Record<string, string>;
   barrel: ReadonlyMap<string, BarrelEntry>;
   read: (path: string) => string;
@@ -446,6 +462,37 @@ function serveBlockFile(
   return { content, dependencies, registryNames };
 }
 
+/** A mode's tokens as the declarations of a rule. */
+function asRule(tokens: TokenMap): CssRule {
+  return Object.fromEntries(Object.entries(tokens).map(([name, value]) => [`--${name}`, value]));
+}
+
+/** What a theme puts into a project: its tokens, light and dark, and what isn't a variable. */
+function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVars" | "css"> {
+  const file = sourceOf({ kind: "theme", id: name }) ?? "";
+  // What a theme leaves out stays as the default has it, as in an app that installed the package.
+  const own = name === "theme" ? ctx.tokens : parseTokens(ctx.read(file), file);
+  const { wireframe } = ctx;
+  return {
+    cssVars: {
+      // shadcn's own steps give other corners from the same --radius.
+      theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme-only.css`)),
+      light: withSidebar({ ...ctx.tokens.light, ...own.light }),
+      dark: withSidebar({ ...ctx.tokens.dark, ...own.dark }),
+    },
+    // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
+    // doesn't write it over a color-scheme in the project's own :root.
+    css: {
+      "@layer theme": { ":root": { "color-scheme": "light" } },
+      ".dark": { "color-scheme": "dark" },
+      ...(wireframe && {
+        ".wireframe.wireframe": asRule(withSidebar(wireframe.light)),
+        ".wireframe.dark, .wireframe .dark, .dark .wireframe": asRule(withSidebar(wireframe.dark)),
+      }),
+    },
+  };
+}
+
 export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>(item.registryDependencies);
@@ -485,18 +532,16 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
     files,
   };
   if (item.type === "registry:theme") {
-    built.cssVars = {
-      // shadcn's own steps give other corners from the same --radius.
-      theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme.css`)),
-      light: withSidebar(ctx.tokens.light),
-      dark: withSidebar(ctx.tokens.dark),
-    };
-    // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
-    // doesn't write it over a color-scheme in the project's own :root.
-    built.css = {
-      "@layer theme": { ":root": { "color-scheme": "light" } },
-      ".dark": { "color-scheme": "dark" },
-    };
+    Object.assign(built, themeRules(item.name, ctx));
+  } else if (item.font) {
+    built.font = item.font;
+    const { dependency, weight = [] } = item.font;
+    const more = dependency.startsWith("@fontsource/") ? weight.filter((w) => w !== "400") : [];
+    if (more.length > 0) {
+      // The CLI installs the package in a project without next/font only, and imports one weight.
+      built.dependencies.push(dependency);
+      built.css = Object.fromEntries(more.map((w) => [`@import "${dependency}/${w}.css"`, {}]));
+    }
   } else if (usedVars) {
     built.cssVars = usedVars;
   }
