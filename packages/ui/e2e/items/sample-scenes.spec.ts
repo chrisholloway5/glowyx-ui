@@ -86,6 +86,16 @@ test("words are bars in a small picture and words in a large one", { tag: "@engi
   ]);
 });
 
+test("words stay words for somebody with large text, since the letters don't grow with it", async ({
+  page,
+}) => {
+  await open(page, {
+    host: "html { font-size: 200%; } [data-testid=box] { width: 400px !important; }",
+  });
+  const words = page.getByTestId("cropped").locator(".truncate").first();
+  await expect(words).toHaveCSS("background-size", "100% 0%");
+});
+
 test("a phone keeps the top 6% free for its camera", async ({ page }) => {
   await open(page);
   const tops = await page.getByTestId("phone").evaluateAll((scenes) =>

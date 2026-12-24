@@ -139,15 +139,16 @@ const ratios = { standard: "aspect-4/3", wide: "aspect-video", phone: "aspect-[9
 /**
  * One em is 16px on a screen of 960px, or of 480px when compact, and of 376px or 320px on a phone.
  * Below 256px, or below 160px where things are larger, a letter is a speck: words turn into bars.
+ * These widths are in px, since the letters don't grow with the reader's text size either.
  */
 const sizes = {
   screen: {
-    full: "text-[length:calc(100cqw/60)] @max-3xs:[--glowyx-sample-scenes-bars:1]",
-    compact: "text-[length:calc(100cqw/30)] @max-[10rem]:[--glowyx-sample-scenes-bars:1]",
+    full: "text-[length:calc(100cqw/60)] @max-[256px]:[--glowyx-sample-scenes-bars:1]",
+    compact: "text-[length:calc(100cqw/30)] @max-[160px]:[--glowyx-sample-scenes-bars:1]",
   },
   phone: {
-    full: "text-[length:calc(100cqw/23.5)] @max-[10rem]:[--glowyx-sample-scenes-bars:1]",
-    compact: "text-[length:calc(100cqw/20)] @max-[10rem]:[--glowyx-sample-scenes-bars:1]",
+    full: "text-[length:calc(100cqw/23.5)] @max-[160px]:[--glowyx-sample-scenes-bars:1]",
+    compact: "text-[length:calc(100cqw/20)] @max-[160px]:[--glowyx-sample-scenes-bars:1]",
   },
 } as const;
 
