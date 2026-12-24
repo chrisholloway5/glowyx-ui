@@ -1,5 +1,4 @@
 /** What the front pages say about the whole library. The rest of them is written by people. */
-import { posix } from "node:path";
 import type { Item, PageItem } from "../../apps/docs/src/content/item.ts";
 import {
   categories,
@@ -9,11 +8,10 @@ import {
   kinds,
 } from "../../apps/docs/src/content/kinds.ts";
 import type { Library } from "../items/library.ts";
-import { countsOf } from "./docs-lists.ts";
+import { countsOf, drawingFiles } from "./docs-lists.ts";
 import { picks } from "./front-picks.ts";
 
 const site = "https://glowyx-ui.com";
-const ICONS = "packages/ui/icons";
 
 /** How many pieces of a group a README names. The group's own link leads to all of them. */
 const NAMED = 8;
@@ -82,12 +80,7 @@ export function pageParts({
   items,
   files,
 }: Pick<Library, "items" | "files">): Record<string, Record<string, Part>> {
-  const { components, looks, kinds: ofKind } = countsOf({ items });
-  const pairings = items.filter((item) => item.kind === "font" && item.pairing).length;
-  // The folder parts/ holds shapes that several drawings share.
-  const drawings = files(ICONS).filter(
-    (path) => posix.dirname(path) === ICONS && path.endsWith(".json"),
-  );
+  const { components, looks, kinds: ofKind, pairings } = countsOf({ items });
   const count = (value: number, what: string) => ({
     words: `${value.toLocaleString("en-US")} ${what}`,
   });
@@ -97,7 +90,7 @@ export function pageParts({
     charts: count(ofKind.chart, "charts"),
     effects: count(ofKind.effect, "effects"),
     "animated-icons": count(ofKind.icon, "animated icons"),
-    icons: count(drawings.length, "icons"),
+    icons: count(drawingFiles({ files }).length, "icons"),
     fonts: count(ofKind.font - pairings, "fonts"),
     pairings: count(pairings, "pairings"),
     hooks: count(ofKind.hook, "hooks"),
