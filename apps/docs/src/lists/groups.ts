@@ -56,7 +56,7 @@ export const variableGroups: Readonly<Record<string, Group>> = {
   glow: { title: "Glow", count: 3 },
   shape: { title: "Corners and shadows", count: 2 },
   effects: { title: "Effects", count: 55 },
-  layout: { title: "Space, size, corner and line", count: 52 },
+  layout: { title: "Space, size, corner and line", count: 62 },
   text: { title: "Text styles", count: 60 },
   type: { title: "Type", count: 48 },
   motion: { title: "Motion", count: 30 },

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { converter, parse } from "culori";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
+import { readThemeCss } from "../../apps/docs/src/content/theme-css.ts";
 import { icons } from "./icons.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
@@ -36,7 +37,7 @@ describe("the site's icon as a picture", () => {
 
   it("has the theme's own colour", async () => {
     const css = readFileSync(join(repo, "packages/ui/src/styles/tokens.css"), "utf8");
-    const primary = converter("rgb")(parse(/--primary: ([^;]+);/.exec(css)?.[1] ?? ""));
+    const primary = converter("rgb")(parse(readThemeCss(css).light.primary ?? ""));
     const { data } = await pixels(kept("apple-icon.png"));
     const channels = [primary?.r, primary?.g, primary?.b].map((value = 0) => value * 255);
     channels.forEach((value, at) => {

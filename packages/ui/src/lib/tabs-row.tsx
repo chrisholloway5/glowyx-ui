@@ -22,7 +22,7 @@ import {
   useState,
 } from "react";
 import { flushSync } from "react-dom";
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "../components/ui/menu.js";
+import type * as MenuModule from "../components/ui/menu.js";
 import { useIsomorphicLayoutEffect } from "../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../hooks/use-overflow-items.js";
@@ -69,12 +69,16 @@ const IndicatorContext = createContext<((element: HTMLElement | null) => void) |
   undefined,
 );
 
+type MenuParts = typeof MenuModule;
+
 /** Where a tab is drawn: in the row, or as a line of the menu that holds those without room. */
 interface TabPlace {
   as: "row" | "menu";
   /** For the tab in the row, which is measured. */
   ref?: RefCallback<HTMLElement> | undefined;
   className?: string | undefined;
+  /** What draws a line of the menu. */
+  Item?: MenuParts["MenuItem"] | undefined;
   /** Selects the tab that a line of the menu stands for. */
   choose?: (() => void) | undefined;
 }
@@ -309,7 +313,8 @@ export const TabsRow = forwardRef<HTMLDivElement, TabsRowProps>(function TabsRow
   forwardedRef,
 ) {
   const isVertical = useContext(TabsVerticalContext);
-  const crowd = isVertical ? "clip" : overflow;
+  const [isMenuLost, setMenuLost] = useState(false);
+  const crowd = isVertical || (overflow === "menu" && isMenuLost) ? "clip" : overflow;
   const list = useRef<HTMLElement | null>(null);
   const ref = useMergedRefs<HTMLElement>(list, forwardedRef as ForwardedRef<HTMLElement>);
   const isStill = useReducedMotion();
@@ -401,7 +406,14 @@ export const TabsRow = forwardRef<HTMLDivElement, TabsRowProps>(function TabsRow
         </ArrowsBox>
       )}
       {crowd === "menu" && (
-        <MenuBox row={row} variant={variant} fullWidth={fullWidth} stay={stay} labels={labels}>
+        <MenuBox
+          row={row}
+          variant={variant}
+          fullWidth={fullWidth}
+          stay={stay}
+          labels={labels}
+          onLost={() => setMenuLost(true)}
+        >
           {children}
         </MenuBox>
       )}
@@ -516,7 +528,89 @@ function flatten(children: ReactNode, around = ""): { key: string; child: ReactN
   });
 }
 
-const inMenu: TabPlace = { as: "menu" };
+/** Menu, once a row has needed it. It weighs more than the rest of Tabs, so no other row loads it. */
+let menuParts: MenuParts | undefined;
+
+interface MoreTabsProps {
+  /** For screen readers. */
+  name: string;
+  text: string;
+  className: string;
+  finalFocus: () => HTMLElement | boolean;
+  /** Called when Menu can't be loaded, as without a network. */
+  onLost: () => void;
+  /** The lines of the menu. */
+  children: (Item: MenuParts["MenuItem"]) => ReactNode;
+}
+
+/** The button for the tabs without room, and the menu that it opens. */
+function MoreTabs({ name, text, className, finalFocus, onLost, children }: MoreTabsProps) {
+  const [parts, setParts] = useState(menuParts);
+  const button = useRef<HTMLButtonElement>(null);
+  const isPressed = useRef(false);
+  const lost = useStableCallback(onLost);
+  useEffect(() => {
+    if (parts) return;
+    let isHere = true;
+    import("../components/ui/menu.js").then(
+      (loaded) => {
+        menuParts = loaded;
+        if (!isHere) return;
+        const { current } = button;
+        const hadFocus = current !== null && current === current.ownerDocument.activeElement;
+        // Menu's own button takes the place of ours, and gets what was done to it before.
+        flushSync(() => setParts(loaded));
+        if (hadFocus) button.current?.focus({ preventScroll: true });
+        if (isPressed.current) button.current?.click();
+      },
+      () => {
+        if (isHere) lost();
+      },
+    );
+    return () => {
+      isHere = false;
+    };
+  }, [parts, lost]);
+
+  const own = {
+    ref: button,
+    "data-slot": "tabs-more",
+    "aria-label": name,
+    className,
+    children: (
+      <>
+        {text}
+        <ChevronDownIcon
+          aria-hidden="true"
+          data-slot="tabs-more-icon"
+          className="-me-0.5 size-4 shrink-0"
+        />
+      </>
+    ),
+  };
+  if (!parts) {
+    return (
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        onClick={() => {
+          isPressed.current = true;
+        }}
+        {...own}
+      />
+    );
+  }
+  const { Menu, MenuContent, MenuItem, MenuTrigger } = parts;
+  return (
+    <Menu>
+      <MenuTrigger {...own} />
+      <MenuContent align="end" finalFocus={finalFocus}>
+        {children(MenuItem)}
+      </MenuContent>
+    </Menu>
+  );
+}
 
 function MenuBox({
   row,
@@ -524,11 +618,13 @@ function MenuBox({
   fullWidth,
   stay,
   labels,
+  onLost,
   children,
 }: BoxProps & {
   fullWidth: boolean;
   stay: Stay;
   labels: TabsRowProps["labels"];
+  onLost: () => void;
 }) {
   const all = flatten(children);
   const [elements] = useState(() => new Map<string, HTMLElement>());
@@ -593,40 +689,32 @@ function MenuBox({
       )}
       {isShort && (
         <span ref={moreRef} data-slot="tabs-more-box" className="flex flex-none ps-1 print:hidden">
-          <Menu>
-            <MenuTrigger
-              data-slot="tabs-more"
-              aria-label={labels?.moreName?.(count) ?? `${text} ${count === 1 ? "tab" : "tabs"}`}
-              className={cn(
-                "relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-1 whitespace-nowrap font-medium text-muted-foreground",
-                "transition-[color,background-color] duration-150 hover:text-foreground motion-reduce:transition-none data-popup-open:text-foreground",
-                "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
-                classes,
-                "min-w-0 flex-none px-2.5",
-              )}
-            >
-              {text}
-              <ChevronDownIcon
-                aria-hidden="true"
-                data-slot="tabs-more-icon"
-                className="-me-0.5 size-4 shrink-0"
-              />
-            </MenuTrigger>
-            <MenuContent
-              align="end"
-              // To the tab, which says that it is selected now. Its panel is the next stop.
-              finalFocus={() => {
-                const tab = chosen.current;
-                chosen.current = null;
-                // An owner may have refused it.
-                return tab?.getAttribute("aria-selected") === "true" ? tab : true;
-              }}
-            >
-              {[...hidden].map((index) => (
+          <MoreTabs
+            name={labels?.moreName?.(count) ?? `${text} ${count === 1 ? "tab" : "tabs"}`}
+            text={text}
+            className={cn(
+              "relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-1 whitespace-nowrap font-medium text-muted-foreground",
+              "transition-[color,background-color] duration-150 hover:text-foreground motion-reduce:transition-none data-popup-open:text-foreground",
+              "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+              classes,
+              "min-w-0 flex-none px-2.5",
+            )}
+            // To the tab, which says that it is selected now. Its panel is the next stop.
+            finalFocus={() => {
+              const tab = chosen.current;
+              chosen.current = null;
+              // An owner may have refused it.
+              return tab?.getAttribute("aria-selected") === "true" ? tab : true;
+            }}
+            onLost={onLost}
+          >
+            {(Item) =>
+              [...hidden].map((index) => (
                 <PlaceContext.Provider
                   key={index}
                   value={{
-                    ...inMenu,
+                    as: "menu",
+                    Item,
                     choose() {
                       chosen.current = elements.get(all[index]?.key ?? "") ?? null;
                       // The tab itself does the rest, with its own onClick.
@@ -636,9 +724,9 @@ function MenuBox({
                 >
                   {all[index]?.child}
                 </PlaceContext.Provider>
-              ))}
-            </MenuContent>
-          </Menu>
+              ))
+            }
+          </MoreTabs>
         </span>
       )}
     </div>
@@ -681,11 +769,12 @@ function RowPlace({
 
 /** A tab without room, as a line of the menu. */
 export function TabMenuItem({ disabled, children }: { disabled: boolean; children: ReactNode }) {
-  const { choose } = useTabPlace();
+  const { choose, Item } = useTabPlace();
+  if (!Item) return null;
   return (
-    <MenuItem data-slot="tabs-menu-item" disabled={disabled} onClick={choose}>
+    <Item data-slot="tabs-menu-item" disabled={disabled} onClick={choose}>
       {children}
-    </MenuItem>
+    </Item>
   );
 }
 

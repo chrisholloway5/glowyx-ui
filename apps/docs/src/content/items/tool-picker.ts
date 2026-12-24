@@ -187,6 +187,8 @@ export default {
     { component: "ToolPickerItem", rows: itemProps },
     { component: "tools", rows: partRows },
   ],
+  // Open, it would take the focus from the panel.
+  panel: { controls: { ToolPicker: { defaultOpen: false } } },
   variants: {
     axes: {
       variant: ["icon", "chips"],

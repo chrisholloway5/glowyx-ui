@@ -1,0 +1,210 @@
+/*
+ * Heights and gaps in four densities, on the page or on a part of it: `density-compact`, `density-cozy`,
+ * `density-normal`, which is the default and takes a part back to it, and `density-touch`. The text keeps
+ * its size in all four.
+ *
+ * Under a finger compact is as cozy, unless the class `density-force` stands beside it.
+ *
+ * In the package it is glowyx-ui/themes/preset-density.css, for after theme.css or styles.css.
+ * Written by scripts/theme/presets/shape-write.ts from shape-density.ts. Don't edit it.
+ */
+
+@layer theme {
+  :host(.density-compact.density-compact),
+  .density-compact.density-compact {
+    --glowyx-control-md: 2rem;
+    --glowyx-pad-cell: 0.375rem;
+    --glowyx-pad-card: 1rem;
+    --glowyx-gap-group: 1rem;
+    --glowyx-control-sm: 1.75rem;
+    --glowyx-control-lg: 2.25rem;
+    --glowyx-control-pad-sm: 0.625rem;
+    --glowyx-control-pad-md: 0.875rem;
+    --glowyx-control-pad-lg: 1.125rem;
+    --glowyx-control-gap-sm: 0.25rem;
+    --glowyx-control-gap-md: 0.375rem;
+    --glowyx-control-gap-lg: 0.375rem;
+    --glowyx-pad-field-sm: 0.5rem;
+    --glowyx-pad-field-md: 0.625rem;
+    --glowyx-pad-field-lg: 0.75rem;
+    --glowyx-toggle-pad-sm: 0.5rem;
+    --glowyx-toggle-pad-md: 0.75rem;
+    --glowyx-toggle-pad-lg: 1rem;
+    --glowyx-pad-cell-y: 0.375rem;
+    --glowyx-pad-item: 0.25rem;
+    --glowyx-pad-dialog: 1rem;
+    --glowyx-card-gap: 0.75rem;
+    --glowyx-dialog-gap: 0.75rem;
+    --glowyx-gap-stack: 0.5rem;
+    --glowyx-field-gap: 0.25rem;
+    --glowyx-accordion-pad: 0.625rem;
+    --glowyx-popover-pad: 0.75rem;
+    --glowyx-alert-pad: 0.75rem;
+    --glowyx-control-xs: initial;
+    --glowyx-icon-sm: initial;
+    --glowyx-icon-md: initial;
+    --glowyx-checkbox-size: initial;
+    --glowyx-checkbox-mark: initial;
+    --glowyx-radio-group-size: initial;
+    --glowyx-radio-group-mark: initial;
+    --glowyx-switch-width: initial;
+    --glowyx-switch-height: initial;
+    --glowyx-switch-thumb: initial;
+  }
+
+  :host(.density-cozy.density-cozy),
+  .density-cozy.density-cozy {
+    --glowyx-control-md: 2.25rem;
+    --glowyx-pad-cell: 0.5rem;
+    --glowyx-pad-card: 1.25rem;
+    --glowyx-gap-group: 1.25rem;
+    --glowyx-control-sm: 1.75rem;
+    --glowyx-control-lg: 2.5rem;
+    --glowyx-control-pad-sm: 0.75rem;
+    --glowyx-control-pad-md: 1rem;
+    --glowyx-control-pad-lg: 1.25rem;
+    --glowyx-control-gap-sm: 0.375rem;
+    --glowyx-control-gap-md: 0.5rem;
+    --glowyx-control-gap-lg: 0.5rem;
+    --glowyx-pad-field-sm: 0.5rem;
+    --glowyx-pad-field-md: 0.625rem;
+    --glowyx-pad-field-lg: 0.75rem;
+    --glowyx-toggle-pad-sm: 0.625rem;
+    --glowyx-toggle-pad-md: 0.875rem;
+    --glowyx-toggle-pad-lg: 1.125rem;
+    --glowyx-pad-cell-y: 0.5rem;
+    --glowyx-pad-item: 0.3125rem;
+    --glowyx-pad-dialog: 1.25rem;
+    --glowyx-card-gap: 1rem;
+    --glowyx-dialog-gap: 1rem;
+    --glowyx-gap-stack: 0.625rem;
+    --glowyx-field-gap: 0.375rem;
+    --glowyx-accordion-pad: 0.75rem;
+    --glowyx-popover-pad: 0.875rem;
+    --glowyx-alert-pad: initial;
+    --glowyx-control-xs: initial;
+    --glowyx-icon-sm: initial;
+    --glowyx-icon-md: initial;
+    --glowyx-checkbox-size: initial;
+    --glowyx-checkbox-mark: initial;
+    --glowyx-radio-group-size: initial;
+    --glowyx-radio-group-mark: initial;
+    --glowyx-switch-width: initial;
+    --glowyx-switch-height: initial;
+    --glowyx-switch-thumb: initial;
+  }
+
+  :host(.density-normal.density-normal),
+  .density-normal.density-normal {
+    --glowyx-control-md: initial;
+    --glowyx-pad-cell: initial;
+    --glowyx-pad-card: initial;
+    --glowyx-gap-group: initial;
+    --glowyx-control-sm: initial;
+    --glowyx-control-lg: initial;
+    --glowyx-control-pad-sm: initial;
+    --glowyx-control-pad-md: initial;
+    --glowyx-control-pad-lg: initial;
+    --glowyx-control-gap-sm: initial;
+    --glowyx-control-gap-md: initial;
+    --glowyx-control-gap-lg: initial;
+    --glowyx-pad-field-sm: initial;
+    --glowyx-pad-field-md: initial;
+    --glowyx-pad-field-lg: initial;
+    --glowyx-toggle-pad-sm: initial;
+    --glowyx-toggle-pad-md: initial;
+    --glowyx-toggle-pad-lg: initial;
+    --glowyx-pad-cell-y: initial;
+    --glowyx-pad-item: initial;
+    --glowyx-pad-dialog: initial;
+    --glowyx-card-gap: initial;
+    --glowyx-dialog-gap: initial;
+    --glowyx-gap-stack: initial;
+    --glowyx-field-gap: initial;
+    --glowyx-accordion-pad: initial;
+    --glowyx-popover-pad: initial;
+    --glowyx-alert-pad: initial;
+    --glowyx-control-xs: initial;
+    --glowyx-icon-sm: initial;
+    --glowyx-icon-md: initial;
+    --glowyx-checkbox-size: initial;
+    --glowyx-checkbox-mark: initial;
+    --glowyx-radio-group-size: initial;
+    --glowyx-radio-group-mark: initial;
+    --glowyx-switch-width: initial;
+    --glowyx-switch-height: initial;
+    --glowyx-switch-thumb: initial;
+  }
+
+  :host(.density-touch.density-touch),
+  .density-touch.density-touch {
+    --glowyx-control-md: 3rem;
+    --glowyx-pad-cell: 1rem;
+    --glowyx-pad-card: 1.5rem;
+    --glowyx-gap-group: 2rem;
+    --glowyx-control-sm: 2.5rem;
+    --glowyx-control-lg: 3.5rem;
+    --glowyx-control-pad-sm: 1rem;
+    --glowyx-control-pad-md: 1.5rem;
+    --glowyx-control-pad-lg: 1.75rem;
+    --glowyx-control-gap-sm: 0.375rem;
+    --glowyx-control-gap-md: 0.5rem;
+    --glowyx-control-gap-lg: 0.625rem;
+    --glowyx-pad-field-sm: 0.75rem;
+    --glowyx-pad-field-md: 1rem;
+    --glowyx-pad-field-lg: 1.25rem;
+    --glowyx-toggle-pad-sm: 0.875rem;
+    --glowyx-toggle-pad-md: 1.25rem;
+    --glowyx-toggle-pad-lg: 1.5rem;
+    --glowyx-pad-cell-y: 0.875rem;
+    --glowyx-pad-item: 0.75rem;
+    --glowyx-pad-dialog: 1.5rem;
+    --glowyx-card-gap: 1.5rem;
+    --glowyx-dialog-gap: 1.5rem;
+    --glowyx-gap-stack: 1rem;
+    --glowyx-field-gap: 0.5rem;
+    --glowyx-accordion-pad: 1.125rem;
+    --glowyx-popover-pad: 1.25rem;
+    --glowyx-alert-pad: initial;
+    --glowyx-control-xs: 2rem;
+    --glowyx-icon-sm: 1rem;
+    --glowyx-icon-md: 1.25rem;
+    --glowyx-checkbox-size: 1.25rem;
+    --glowyx-checkbox-mark: 1.125rem;
+    --glowyx-radio-group-size: 1.25rem;
+    --glowyx-radio-group-mark: 0.625rem;
+    --glowyx-switch-width: 3.25rem;
+    --glowyx-switch-height: 2rem;
+    --glowyx-switch-thumb: 1.75rem;
+  }
+
+  @media (pointer: coarse) {
+    :host(.density-compact.density-compact:not(:where(.density-force))),
+    .density-compact.density-compact:not(:where(.density-force)) {
+      --glowyx-control-md: 2.25rem;
+      --glowyx-pad-cell: 0.5rem;
+      --glowyx-pad-card: 1.25rem;
+      --glowyx-gap-group: 1.25rem;
+      --glowyx-control-lg: 2.5rem;
+      --glowyx-control-pad-sm: 0.75rem;
+      --glowyx-control-pad-md: 1rem;
+      --glowyx-control-pad-lg: 1.25rem;
+      --glowyx-control-gap-sm: 0.375rem;
+      --glowyx-control-gap-md: 0.5rem;
+      --glowyx-control-gap-lg: 0.5rem;
+      --glowyx-toggle-pad-sm: 0.625rem;
+      --glowyx-toggle-pad-md: 0.875rem;
+      --glowyx-toggle-pad-lg: 1.125rem;
+      --glowyx-pad-cell-y: 0.5rem;
+      --glowyx-pad-item: 0.3125rem;
+      --glowyx-pad-dialog: 1.25rem;
+      --glowyx-card-gap: 1rem;
+      --glowyx-dialog-gap: 1rem;
+      --glowyx-gap-stack: 0.625rem;
+      --glowyx-field-gap: 0.375rem;
+      --glowyx-accordion-pad: 0.75rem;
+      --glowyx-popover-pad: 0.875rem;
+      --glowyx-alert-pad: initial;
+    }
+  }
+}

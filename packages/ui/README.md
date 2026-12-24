@@ -1,10 +1,12 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->.
 
-Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
+Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
 
-[Docs](https://glowyx-ui.com/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
+Use it in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
+
+[Docs](https://glowyx-ui.com/) · [All components](https://glowyx-ui.com/docs/components/) · [Icons](https://glowyx-ui.com/docs/icons/) · [Theme maker](https://glowyx-ui.com/theme/) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
 
 <img src="https://raw.githubusercontent.com/chrisholloway5/glowyx-ui/main/.github/assets/components-light.png" width="960" alt="A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.">
 
@@ -83,11 +85,52 @@ export default function App() {
 
 `glowyx-ui/styles.css` reaches the components only. The other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
 
+Both stylesheets hold the classes of every component, those you never use too. With Tailwind CSS you can [leave them out](https://glowyx-ui.com/docs/getting-started/#only-what-you-use).
+
 With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package).
 
-**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://glowyx-ui.com/docs/theming/).
+**For dark mode**, add the class `dark` to `<html>`.
+
+**For your own colours**, set the theme's CSS variables. The [Theme maker](https://glowyx-ui.com/theme/) works out a whole theme from one colour and gives you the CSS, or you can [do it by hand](https://glowyx-ui.com/docs/theming/).
 
 **If you test with Jest**, it needs [one setting](https://glowyx-ui.com/docs/common-tasks/#tests-with-jest). Vitest needs none.
+
+## Icons
+
+Each drawing has a path of its own, with a component for each of its five styles:
+
+```tsx
+import { Button } from "glowyx-ui";
+import { CalendarIcon } from "glowyx-ui/icons/calendar";
+
+export function ChooseDay() {
+  return (
+    <Button>
+      <CalendarIcon /> Choose a day
+    </Button>
+  );
+}
+```
+
+The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, unless you give it a `size` or a class. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for, or read more in [Using icons](https://glowyx-ui.com/docs/using-icons/).
+
+## What each path has
+
+| Import | What it has |
+|:---|:---|
+| `glowyx-ui` | Every component, chart, effect, animated icon and hook |
+| `glowyx-ui/button` | The same, each from a path of its own |
+| `glowyx-ui/icons/calendar` | One drawing in five styles. `glowyx-ui/icons` has all of them |
+| `glowyx-ui/theme.css` | For Tailwind CSS v4: the theme, and the classes of every component |
+| `glowyx-ui/theme-only.css` | For Tailwind CSS v4: the theme alone, to [add the classes you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) |
+| `glowyx-ui/styles.css` | Without Tailwind CSS: the theme and the classes, ready-made |
+| `glowyx-ui/themes/preset-brand.css` | One trait over any theme, by a class such as `brand-teal`. There are [files](https://glowyx-ui.com/docs/themes/#presets) for greys, corners, density, depth, motion, text size, more contrast and others too |
+| `glowyx-ui/themes/effect-gradients.css` | Gradients for your own elements. [Shadows, frosted surfaces and edges](https://glowyx-ui.com/docs/themes/) have files too. Without Tailwind CSS, take them from `themes/plain` |
+| `glowyx-ui/colors.css` | For Tailwind CSS v4: colour scales for light and dark, such as `bg-teal-3` |
+| `glowyx-ui/type-scale.css` | Five sets of text sizes, by a class such as `type-reading` |
+| `glowyx-ui/system-fonts.css` | Fonts that devices have already, by a class such as `font-stack-humanist` |
+| `glowyx-ui/language-styles.css` | What scripts other than Latin need, such as more room between lines, by `lang` alone |
+| `glowyx-ui/tokens.json` | The theme's variables, for design tools |
 
 ## Next.js with webpack
 
@@ -123,39 +166,40 @@ npx shadcn@latest add https://glowyx-ui.com/r/dialog.json
 
 The files are then yours to edit, and they take the colours of the shadcn/ui theme your project already has. Every component's page in the docs has its command.
 
-## Components
+## What's in it
 
 <!-- sync:groups -->
 
-- **Forms and inputs** (66): Autocomplete, Button, Button Group, Character Count, Checkbox, Checkbox List, Choice Card, Choice Chips, Code Field, Color Picker, Color Swatch Picker, Combobox [and 54 more](https://glowyx-ui.com/docs/components/#forms)
-- **Dates and times** (21): Calendar, Calendar Parts, Date Field, Date Picker, Date Presets, Date Range Field, Date Range Picker, Date Strip, Local Time, Month Picker, Opening Hours, Period Picker [and 9 more](https://glowyx-ui.com/docs/components/#dates)
-- **Data display** (33): Avatar, Badge, Card, Code Block, Command Snippet, Comment, Data Table Bulk Bar, Data Table Filters, Data Table Pagination, Data Table Toolbar, Data Table Views, Description List [and 21 more](https://glowyx-ui.com/docs/components/#data-display)
-- **Media** (24): Audio Player, Avatar Extras, Avatar Upload, Browser Frame, Call Grid, Camera Capture, Device Frame, Document Viewer, Figure, Image, Image Compare, Image Cropper [and 12 more](https://glowyx-ui.com/docs/components/#media)
-- **Navigation** (28): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 16 more](https://glowyx-ui.com/docs/components/#navigation)
-- **Layout** (17): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Scroll Row, Separator [and 5 more](https://glowyx-ui.com/docs/components/#layout)
-- **Overlays** (19): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 7 more](https://glowyx-ui.com/docs/components/#overlays)
-- **Feedback** (29): Alert, Alert Actions, Banner, Callout, Circular Progress, Connection Notice, Cookie Consent, Empty State, Error Boundary, Feedback Prompt, Floating Card, Inline Message [and 17 more](https://glowyx-ui.com/docs/components/#feedback)
-- **Charts** (56): Area Chart, Bar Chart, Bar List, Bar Race Chart, Box Plot, Bump Chart, Calendar Heatmap, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame [and 44 more](https://glowyx-ui.com/docs/components/#charts)
-- **Text effects** (9): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Text Highlight, Typewriter
-- **Background effects** (6): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
-- **Interactive effects** (23): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Expanding Card, Expanding Panels, Flip Card, Glow Border, Hover Fill, Hover Highlight [and 11 more](https://glowyx-ui.com/docs/components/#interactive-effects)
-- **Animated icons** (20): Animated Health Icons, Animated Icon, Animated Weather Icons, Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Layout Toggle Icons, Menu Close Icon, Open Close Icons, Play Pause Icon, Plus Toggle Icon [and 8 more](https://glowyx-ui.com/docs/components/#icons)
-- **Chat and AI** (22): Agent Plan, Conversation List, Conversation Marker, Generated Image, Link Guard, Mask Painter, Message, Message Editor, Microphone Picker, Model Mark, Model Settings, Prompt Commands [and 10 more](https://glowyx-ui.com/docs/components/#ai)
-- **Commerce** (32): Add to Cart Button, Add-on Picker, Address Display, App Store Button, Cart Button, Cart Line, Checkout Section, Coupon Field, Delivery Tracker, Free Shipping Meter, Gift Options, Order Card [and 20 more](https://glowyx-ui.com/docs/components/#commerce)
-- **App templates** (1): Analytics dashboard
-- **Themes** (5): Frosted surfaces, Glowyx theme, Gradients, Lines and edges, Shadows
-- **Typography** (161): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://glowyx-ui.com/docs/fonts/#typography), 11 under [Components](https://glowyx-ui.com/docs/components/#typography)
-- **Hooks** (102): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useAutoAdvance, useBreakpoint, useClickOutside, useConfirmPress, useConnection, useControllableState, useCopy [and 90 more](https://glowyx-ui.com/docs/hooks/#hooks)
+- [**Forms and inputs** (66)](https://glowyx-ui.com/docs/categories/forms/): Button, Input, Select, Combobox, Multi Select, Slider, File Upload, Color Picker
+- [**Dates and times** (21)](https://glowyx-ui.com/docs/categories/dates/): Calendar, Date Picker, Date Range Picker, Date Field, Time Picker, Year Calendar, Timer, Opening Hours
+- [**Data display** (33)](https://glowyx-ui.com/docs/categories/data-display/): Table, Virtual List, Sortable List, Card, Badge, Avatar, Timeline, Code Block
+- [**Media** (24)](https://glowyx-ui.com/docs/categories/media/): Image, Lightbox, Image Cropper, Image Compare, Video Player, Audio Player, Waveform, Document Viewer
+- [**Navigation** (28)](https://glowyx-ui.com/docs/categories/navigation/): Tabs, Accordion, Navbar, Sidebar, Breadcrumbs, Pagination, Stepper, Command
+- [**Layout** (17)](https://glowyx-ui.com/docs/categories/layout/): Stack, Grid, Container, Resizable Panels, Scroll Area, List and Detail, Overflow List, Theme Provider
+- [**Overlays** (19)](https://glowyx-ui.com/docs/categories/overlays/): Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Context Menu, Hover Card
+- [**Feedback** (29)](https://glowyx-ui.com/docs/categories/feedback/): Toast, Alert, Banner, Progress, Spinner, Skeleton, Empty State, Cookie Consent
+- [**Charts** (56)](https://glowyx-ui.com/docs/categories/charts/): Line Chart, Bar Chart, Area Chart, Donut Chart, Sparkline, Heatmap, Candlestick Chart, Funnel Chart
+- [**Text effects** (9)](https://glowyx-ui.com/docs/categories/text-effects/): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Text Highlight, Typewriter
+- [**Background effects** (6)](https://glowyx-ui.com/docs/categories/background-effects/): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
+- [**Interactive effects** (23)](https://glowyx-ui.com/docs/categories/interactive-effects/): Spotlight Card, Tilt Card, Border Beam, Marquee, Dock, Magnetic, Flip Card, Scroll Scene
+- [**Animated icons** (20)](https://glowyx-ui.com/docs/categories/icons/): Menu Close Icon, Copy Check Icon, Theme Icon, Play Pause Icon, Favourite Icons, Chevron Toggle Icon, Task Status Icon, Animated Weather Icons
+- [**Chat and AI** (22)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
+- [**Commerce** (32)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
+- [**App templates** (1)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard
+- [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
+- [**Typography** (11)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
+- [**Fonts and pairings** (150)](https://glowyx-ui.com/docs/fonts/): Inter, Geist, Playfair Display, JetBrains Mono, Atkinson Hyperlegible Next, Noto Sans Arabic, Noto Sans JP, Editorial Pairing
+- [**Hooks** (102)](https://glowyx-ui.com/docs/hooks/): useCopy, useHotkey, useMediaQuery, useInView, useUndo, useScrollLock, useDataTable, useVirtualRows
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
 
-Everything has a page in the [docs](https://glowyx-ui.com/). A component's page has a live preview, its props and accessibility notes.
+To find a piece, press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility.
 
 ## Versions
 
-Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything.
+Until 1.0, names and props may change in a minor version, such as 0.3.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.2.1, never break anything, and `npm update` takes only those. To move to a new minor version, run `npm install glowyx-ui@latest`.
 
 ## Help
 

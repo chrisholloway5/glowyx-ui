@@ -35,7 +35,7 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
 ) => ReactElement;
 
 const popoverClasses = [
-  "flex w-(--glowyx-popover-width,--spacing(72)) flex-col gap-(--glowyx-gap-stack,--spacing(3)) p-(--glowyx-popover-pad,--spacing(4)) rounded-(--glowyx-popover-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) shadow-[shadow:var(--glowyx-popover-shadow,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
+  "flex w-(--glowyx-popover-width,--spacing(72)) flex-col gap-(--glowyx-gap-stack,--spacing(3)) p-(--glowyx-popover-pad,--spacing(4)) rounded-(--glowyx-popover-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) shadow-[shadow:var(--glowyx-popover-shadow,var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))))]",
   // Never taller than the space beside the trigger: what doesn't fit scrolls. The scroll padding
   // keeps the focus ring of a control that Tab scrolls to clear of the edge. At the end of the popover
   // the page stays still, or a half-filled form would leave the screen.

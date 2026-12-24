@@ -55,6 +55,19 @@ function OwnedRange() {
   );
 }
 
+/** Its owner keeps undefined for no number. */
+function OwnedVolume() {
+  const [volume, setVolume] = useState<number | undefined>(40);
+  return (
+    <>
+      <Slider aria-label="Volume" min={10} value={volume} onValueChange={setVolume} />
+      <button type="button" onClick={() => setVolume(undefined)}>
+        Clear
+      </button>
+    </>
+  );
+}
+
 describe("Slider", () => {
   // thumbAlignment "edge" positions each thumb from measured sizes and keeps it hidden until it
   // has them. jsdom has no layout, so give every element a size.
@@ -166,6 +179,16 @@ describe("Slider", () => {
     await userEvent.keyboard("{ArrowRight}");
     expect(onValueChange).toHaveBeenCalledWith(51, expect.anything());
     expect(thumb).toHaveProperty("value", "50");
+  });
+
+  it("goes back to its start when its owner takes the number back, also after a change", async () => {
+    render(<OwnedVolume />);
+    const thumb = await screen.findByRole("slider", { name: "Volume" });
+    thumb.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(thumb).toHaveValue("41");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(thumb).toHaveValue("10");
   });
 
   it("lays out vertically when orientation is vertical", async () => {

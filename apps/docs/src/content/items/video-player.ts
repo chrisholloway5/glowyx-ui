@@ -159,7 +159,7 @@ export default {
       inherits: {
         text: "It also takes size, chapters, group, storageKey, store, shortcuts, locale and onError as",
         label: "Media Player",
-        href: "/components/media-player",
+        href: "/docs/components/media-player/",
       },
     },
   ],

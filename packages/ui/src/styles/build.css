@@ -14,6 +14,26 @@
 @import "tailwindcss/utilities.css" source(none);
 @import "./theme-only.css";
 
+/* Tailwind's text sizes, times the reader's factor and the theme's. Nothing goes under 12px. */
+@theme inline reference {
+  --text-xs: max(0.75rem, calc(0.75rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1)));
+  --text-sm: max(
+    0.75rem,
+    calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+  --text-base: max(0.75rem, calc(1rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1)));
+  --text-lg: calc(1.125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-xl: calc(1.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-2xl: calc(1.5rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-3xl: calc(1.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-4xl: calc(2.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-5xl: calc(3rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-6xl: calc(3.75rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-7xl: calc(4.5rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-8xl: calc(6rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-9xl: calc(8rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+}
+
 /* A keyframe name belongs to the whole page, so Tailwind's own get names of ours. */
 @theme inline reference {
   --animate-spin: glowyx-spin 1s linear infinite;
@@ -45,8 +65,17 @@
 @source "../lib";
 @source not "../**/*.test.{ts,tsx}";
 
-/* Read in `--theme()`, which writes the value into the class: on the root they would be the page's own. */
+/*
+ * Read in `--theme()`, which writes the value into the class: on the root they would be the page's own.
+ * --color-foreground and --color-secondary have been there since 0.1.0, and stay for a page that reads them.
+ */
 @source not inline("--radius-sm --radius-md --radius-lg --radius-xl");
+@source not inline("--color-background --color-card --color-card-foreground --color-popover");
+@source not inline("--color-primary --color-primary-foreground --color-muted --color-muted-foreground");
+@source not inline("--color-border --color-input --color-destructive --color-destructive-foreground");
+@source not inline("--color-success --color-success-foreground --color-warning --color-warning-foreground");
+@source not inline("--color-info --color-chart-1 --color-chart-2 --color-chart-3 --color-chart-4");
+@source not inline("--color-chart-5 --color-chart-6 --color-chart-7 --color-chart-8");
 
 /*
  * Words from comments, props and slot names that no component has as a class. Take a word off when

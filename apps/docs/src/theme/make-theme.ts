@@ -35,8 +35,10 @@ export type Mode = "light" | "dark";
 /** Text needs 4.5:1 and edges and marks 3:1. The hair above covers rounding in other tools. */
 const TEXT = 4.55;
 const EDGE = 3.03;
-/** The least two chart colours may differ, in OKLab. */
+/** The least two chart colours may differ, in OKLab, unless the theme we start from has them closer. */
 const APART = 0.12;
+const WHITE: Oklch = [1, 0, 0];
+const BLACK: Oklch = [0, 0, 0];
 
 /** The colours that a rule below names. A theme may have more. */
 type CoreName =
@@ -80,6 +82,10 @@ export interface Theme {
 const STATUS = /^(?:destructive|success|warning|info)(?:-|$)/;
 /** Shades of the main colour, such as a pressed button's: as far from it as in the theme it starts from. */
 const SHADE = /^primary-(?!foreground$)/;
+/** The colour of a chart's series. */
+const SERIES = /^chart-(\d+)$/;
+/** The text on a colour of a chart: on `chart-3` stands `chart-on-3`, on `chart-scale-3` `chart-scale-on-3`. */
+const CHART_TEXT = /^(chart(?:-scale|-diverging)?)-on-(\d+)$/;
 
 /** The colours of one mode, as numbers. What isn't a plain colour, such as a shadow, is left out. */
 export function paletteOf({ light, dark }: ThemeValues, mode: Mode): Palette {
@@ -328,19 +334,36 @@ function palette(
           : "apart";
 
   // Charts: every mark at 3:1, and no two series alike.
-  const series: Oklch[] = [primary];
   const apart = light || primary[0] > 0.8 ? -0.005 : 0.005;
   const grounds = [...surfaces, ...surfaces.map((s) => over(text, shares.chartBand, s))];
-  for (const name of ["chart-2", "chart-3", "chart-4", "chart-5"] as const) {
+  const numberOf = (name: string) => Number(SERIES.exec(name)?.[1] ?? 0);
+  const series = Object.entries(before)
+    .filter(([name]) => SERIES.test(name))
+    .sort(([a], [b]) => numberOf(a) - numberOf(b));
+  for (const [i, [name, was]] of series.entries()) {
+    const from = out[name];
+    if (name === "chart-1" || !from) continue;
+    const others = series.slice(0, i).map(([other, had]) => ({
+      color: out[other] ?? had,
+      least: Math.min(APART, difference(was, had)),
+    }));
     const drawn: Rule = (candidate) => meets(EDGE, oklchToRgb(candidate), grounds);
     const free: Rule = (candidate) =>
-      drawn(candidate) && series.every((other) => difference(candidate, other) >= APART);
+      drawn(candidate) && others.every(({ color, least }) => difference(candidate, color) >= least);
     // The other way, if this one ends before a place is free. A mark that can't be seen helps nobody.
-    const mark =
-      [apart, -apart].map((step) => settle(out[name], step, free)).find(free) ??
-      settle(out[name], light ? -0.005 : 0.005, drawn);
-    series.push(mark);
-    out[name] = mark;
+    out[name] =
+      [apart, -apart].map((step) => settle(from, step, free)).find(free) ??
+      settle(from, light ? -0.005 : 0.005, drawn);
+  }
+  for (const name of Object.keys(out)) {
+    const [, kind, step] = CHART_TEXT.exec(name) ?? [];
+    const ground = out[`${kind}-${step}`];
+    if (!ground) continue;
+    // Pure ones: on any colour at all, one of the two has 4.58:1 or more.
+    const [white, black] = [WHITE, BLACK].map((ink) =>
+      contrast(oklchToRgb(ink), oklchToRgb(ground)),
+    ) as [number, number];
+    out[name] = white >= black ? WHITE : BLACK;
   }
   return { colors: out, use: { button, glow } };
 }

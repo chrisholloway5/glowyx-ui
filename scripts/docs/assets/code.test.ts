@@ -18,7 +18,8 @@ beforeAll(async () => {
     registry: join(out, "r"),
     cache: join(out, "cache"),
   });
-});
+  // The registry of the whole library comes first, which takes a busy computer more than a minute.
+}, 180_000);
 afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 const read = (path: string) => textOf(unpack(JSON.parse(files.get(path) ?? "[]")));

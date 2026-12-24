@@ -36,9 +36,9 @@ export const fieldTriggerClasses = {
   ].join(" "),
   /** SelectTrigger's, and the pixel of the border below it. */
   padding: {
-    sm: "px-[calc(var(--glowyx-pad-field-sm,--spacing(2.5))+var(--glowyx-line,1px))]",
-    md: "px-[calc(var(--glowyx-pad-field-md,--spacing(3))+var(--glowyx-line,1px))]",
-    lg: "px-[calc(var(--glowyx-pad-field-lg,--spacing(4))+var(--glowyx-line,1px))]",
+    sm: "px-[calc(var(--glowyx-fields-pad,var(--glowyx-pad-field-sm,--spacing(2.5)))+var(--glowyx-line,1px))]",
+    md: "px-[calc(var(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3)))+var(--glowyx-line,1px))]",
+    lg: "px-[calc(var(--glowyx-fields-pad,var(--glowyx-pad-field-lg,--spacing(4)))+var(--glowyx-line,1px))]",
   } satisfies Record<FieldSize, string>,
   /** An icon before the value, and the arrow after it. */
   icon: "flex shrink-0 text-muted-foreground forced-colors:text-inherit",

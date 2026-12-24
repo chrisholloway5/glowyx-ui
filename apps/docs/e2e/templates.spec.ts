@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { expect, type FrameLocator, test } from "@playwright/test";
 import type { AxeResults } from "axe-core";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 
 test("the block page has its sections in order, with names from the code set as code", async ({
   page,
@@ -163,18 +164,18 @@ test("the frame of a low template is no higher than it needs", async ({ page }) 
   expect(await height()).toBeGreaterThan(370);
 });
 
-test("the command to install a template is one press away from its preview", async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/docs/blocks/analytics-dashboard/");
-  await page.getByRole("button", { name: "Copy command" }).click();
-  await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json",
-  );
-});
+withClipboard(
+  "the command to install a template is one press away from its preview",
+  async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/docs/blocks/analytics-dashboard/");
+    await page.getByRole("button", { name: "Copy command" }).click();
+    await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json",
+    );
+  },
+);
 
 for (const path of ["/docs/blocks/", "/docs/blocks/analytics-dashboard/"])
   test(`${path} fits a phone with text at 200%`, async ({ page }) => {

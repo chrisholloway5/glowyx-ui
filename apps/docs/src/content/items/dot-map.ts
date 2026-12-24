@@ -149,7 +149,16 @@ export default {
   title: "Dot Map",
   description: "A light world of dots with places marked on it, and no map service behind it.",
   category: "charts",
-  keywords: ["world map", "dotted map", "locations", "offices", "arcs", "globe", "background"],
+  keywords: [
+    "world map",
+    "map with markers",
+    "dotted map",
+    "locations",
+    "offices",
+    "arcs",
+    "globe",
+    "background",
+  ],
   imports: ["DotMap"],
   usage:
     'export function Offices() {\n  const offices = [\n    { id: "ber", name: "Berlin", longitude: 13.4, latitude: 52.5 },\n    { id: "nbo", name: "Nairobi", longitude: 36.8, latitude: -1.3 },\n  ];\n\n  return <DotMap points={offices} label="Our offices" />;\n}',

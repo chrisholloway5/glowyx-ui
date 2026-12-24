@@ -545,6 +545,8 @@ import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
+import modeContrastItem from "../content/items/mode-contrast.ts";
+import modeSignalsItem from "../content/items/mode-signals.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
 import modelSettingsItem from "../content/items/model-settings.ts";
 import moneyItem from "../content/items/money.ts";
@@ -620,6 +622,16 @@ import popoverLayoutContextItem from "../content/items/popover-layout-context.ts
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import presenceItem from "../content/items/presence.ts";
+import presetBrandItem from "../content/items/preset-brand.ts";
+import presetDensityItem from "../content/items/preset-density.ts";
+import presetFieldItem from "../content/items/preset-field.ts";
+import presetFocusItem from "../content/items/preset-focus.ts";
+import presetGrayItem from "../content/items/preset-gray.ts";
+import presetMotionItem from "../content/items/preset-motion.ts";
+import presetNightItem from "../content/items/preset-night.ts";
+import presetRadiusItem from "../content/items/preset-radius.ts";
+import presetShadowItem from "../content/items/preset-shadow.ts";
+import presetTextItem from "../content/items/preset-text.ts";
 import pressRippleItem from "../content/items/press-ripple.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import previousNextItem from "../content/items/previous-next.ts";
@@ -1408,11 +1420,23 @@ export const items = listOf(
   variantPickerItem,
   wishlistButtonItem,
   analyticsDashboardItem,
+  presetBrandItem,
+  modeSignalsItem,
+  presetRadiusItem,
+  presetDensityItem,
+  presetShadowItem,
+  presetFieldItem,
+  presetFocusItem,
   effectGlassItem,
   themeItem,
   effectGradientsItem,
+  presetGrayItem,
   effectLinesItem,
+  modeContrastItem,
+  presetMotionItem,
+  presetNightItem,
   effectShadowsItem,
+  presetTextItem,
   fontAbrilFatfaceItem,
   fontPairingAcademicItem,
   fontAlfaSlabOneItem,

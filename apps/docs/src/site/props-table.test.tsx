@@ -88,3 +88,20 @@ describe("PropsTable", () => {
     ]);
   });
 });
+
+it("shows what an entry has between backticks as code, wherever it says it", () => {
+  const html = [
+    <PropsTable
+      key="props"
+      table={{
+        component: "Pan",
+        rows: { at: { type: "string", description: "A place, such as `50%`." } },
+        inherits: { text: "Also takes `render` of", label: "div", href: "https://example.com/" },
+      }}
+    />,
+    <KeyboardTable key="keys" keys={[{ keys: "Tab", action: "With `loop`, begins again." }]} />,
+  ].map((element) => renderToStaticMarkup(element).replaceAll(/<code [^>]*>/g, "<code>"));
+  expect(html[0]).toContain("A place, such as <code>50%</code>.");
+  expect(html[0]).toContain("Also takes <code>render</code> of");
+  expect(html[1]).toContain("With <code>loop</code>, begins again.");
+});

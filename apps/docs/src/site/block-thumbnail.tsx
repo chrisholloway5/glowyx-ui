@@ -14,6 +14,8 @@ export function LiveFrames({ most, children }: { most: number; children: ReactNo
   return <LiveContext value={cards}>{children}</LiveContext>;
 }
 
+// Physical sides: left-0. The template shrinks towards its top left corner, whichever way the page reads.
+
 /** The template itself, drawn as small as its box. */
 function LiveFrame({ id, screen, onLoad }: { id: string; screen: Screen; onLoad: () => void }) {
   const [box, room] = useWidth<HTMLDivElement>();

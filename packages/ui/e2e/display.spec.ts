@@ -267,6 +267,19 @@ test("a field or a text beside a button in a card's footer keeps to one line", a
   }
 });
 
+test("buttons in a card's footer keep their lines while one holds a popover open", async ({
+  page,
+}) => {
+  await open(page);
+  const footer = page.getByTestId("buttons");
+  const height = await footer.evaluate((el) => el.clientHeight);
+  expect(height).toBeGreaterThan(80);
+  await footer.getByRole("button", { name: "Choose a date" }).click();
+  await expect(page.getByRole("dialog", { name: "Date" })).toBeVisible();
+  await expect(footer.locator("[data-base-ui-focus-guard]")).not.toHaveCount(0);
+  expect(await footer.evaluate((el) => el.clientHeight)).toBe(height);
+});
+
 test("cards and alerts in a grid stay as wide as the grid", async ({ page }) => {
   await open(page);
   const grid = page.getByTestId("grid");

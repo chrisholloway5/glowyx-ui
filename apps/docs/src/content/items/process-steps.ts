@@ -130,7 +130,7 @@ export default {
       text: "These steps run by themselves, so nothing about them looks as if it could be pressed, but the title of a step that has more to show. For steps that a person walks through, use the pieces for navigation, and for things that have happened, `Timeline`.",
     },
     {
-      id: "content",
+      id: "more-to-show",
       title: "Steps with more to show",
       text: "With a `ProcessStepContent` in it, a step's title is a button. The step that runs is open and closes when it is done. A step that somebody has opened or closed stays as it is, unless it fails: then it opens, so the reason and the button to try again are there.",
     },

@@ -51,6 +51,9 @@ function codeOf(item: DrawnItem, key: string): string | undefined {
   return code && withoutNotes(code);
 }
 
+/** A file that nobody but the reader has, such as "/ana.jpg". An example draws a stand-in for it. */
+const asksForFile = /"\/[^"]*\.(?:avif|gif|jpe?g|m4a|mp3|mp4|png|svg|vtt|webm|webp)"/;
+
 /** The parts of a piece: what its own file exports. */
 function partsOf(item: DrawnItem): ReadonlySet<string> {
   const path = sourceOf(item);
@@ -109,8 +112,9 @@ function movesOf(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): Mov
     return { ...(!own && { part }), how: "always", ...(rows.loop && !own && { loop: part }) };
   }
   if (item.kind !== "effect") return undefined;
+  // One with a `duration` alone, such as Flip Card, waits for the pointer or a press: nothing would play.
   const plays = item.props.some(
-    ({ component, rows }) => scene.tags.has(component) && ("duration" in rows || "replay" in rows),
+    ({ component, rows }) => scene.tags.has(component) && "replay" in rows,
   );
   return plays ? { how: "once" } : undefined;
 }
@@ -138,7 +142,9 @@ function find(item: DrawnItem): FoundPanel | undefined {
   const found: { read: Scene; controls: Control[] }[] = [];
   for (const key of keys) {
     const code = codeOf(item, key);
-    const scene = code === undefined ? undefined : readScene(key, code);
+    // The usage is drawn as it is written: its picture would be missing.
+    if (!code || (key === "usage" && asksForFile.test(code))) continue;
+    const scene = readScene(key, code);
     if (!scene) continue;
     const controls = controlsIn(item, scene, parts);
     if (controls.length > 0) found.push({ read: scene, controls });

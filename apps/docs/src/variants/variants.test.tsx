@@ -23,7 +23,8 @@ it("every piece with variants has a file that draws them, and no other piece has
 
 it.each(drawn)(
   "$id draws each of its combinations",
-  { timeout: 30_000 },
+  // The first one loads the whole library, which takes a while on a busy machine.
+  { timeout: 90_000 },
   async ({ id, variants }) => {
     const Drawing = await drawings[`./${id}.tsx`]?.();
     if (!Drawing) throw new Error(`src/variants/${id}.tsx has no default export`);

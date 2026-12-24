@@ -1,8 +1,37 @@
 # Component catalogue
 
-Everything in Glowyx UI, by what it is for. The names link to the docs, where each component has a live preview, its code, its props and accessibility notes. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->416 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
-Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
+The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
+
+If a name isn't here, it may be under another. The search in the [docs](https://glowyx-ui.com/), Ctrl+K or ⌘K, knows what others call a thing: "modal" finds Dialog.
+
+The npm package has all of this but the fonts and the templates. Copy a template with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
+
+<!-- sync:contents -->
+
+[Forms and inputs](#forms-and-inputs) (66) ·
+[Dates and times](#dates-and-times) (21) ·
+[Data display](#data-display) (33) ·
+[Media](#media) (24) ·
+[Navigation](#navigation) (28) ·
+[Layout](#layout) (17) ·
+[Overlays](#overlays) (19) ·
+[Feedback](#feedback) (29) ·
+[Charts](#charts) (56) ·
+[Text effects](#text-effects) (9) ·
+[Background effects](#background-effects) (6) ·
+[Interactive effects](#interactive-effects) (23) ·
+[Animated icons](#animated-icons) (20) ·
+[Chat and AI](#chat-and-ai) (22) ·
+[Commerce](#commerce) (32) ·
+[App templates](#app-templates) (1) ·
+[Themes and styles](#themes-and-styles) (17) ·
+[Typography](#typography) (11) ·
+[Fonts and pairings](#fonts-and-pairings) (150) ·
+[Hooks](#hooks) (102)
+
+<!-- /sync:contents -->
 
 <!-- sync:catalogue -->
 
@@ -492,17 +521,45 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 |---|---|
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 
-## Themes
+## Themes and styles
 
 | Name | What it is |
 |---|---|
+| [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/) | Eighteen colours for buttons, links and focus, over any theme and any grey. |
+| [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/) | Status colours over any theme that people who confuse red and green can tell apart. |
+| [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/) | Seven corner styles, from square to full, for a page or a part of it. |
+| [Density presets](https://glowyx-ui.com/docs/themes/preset-density/) | Four densities that change heights and gaps, never the reading size. |
+| [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/) | Six kinds of depth: flat, line, quiet, soft, deep and hard. |
+| [Field presets](https://glowyx-ui.com/docs/themes/preset-field/) | Four looks for everything people type and pick in: outline, filled, underline, plain. |
+| [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/) | Five focus styles that are all strong enough to find at a glance. |
 | [Frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/) | Twelve see-through surfaces as classes, on which words stay readable whatever is behind. |
 | [Glowyx theme](https://glowyx-ui.com/docs/themes/theme/) | The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens. |
 | [Gradients](https://glowyx-ui.com/docs/themes/effect-gradients/) | Seventy-two gradients as classes, each with the text colour that reads on it. |
+| [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/) | Six casts for the greys of a page: neutral, cool, violet, green, sand or clay. |
 | [Lines and edges](https://glowyx-ui.com/docs/themes/effect-lines/) | Fourteen edges for boxes and six dividers as classes. |
+| [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) | Lifts any theme to 7:1 text and clear edges when somebody asks for it. |
+| [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/) | Five temperaments, from no movement at all to springy. |
+| [Night presets](https://glowyx-ui.com/docs/themes/preset-night/) | Two other darks for any theme: dimmed for long hours, true black for OLED screens. |
 | [Shadows](https://glowyx-ui.com/docs/themes/effect-shadows/) | Forty-eight shadows as classes, in eight characters and six heights. |
+| [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) | Four text sizes for a page or a part of it, on top of what the browser is set to. |
 
 ## Typography
+
+| Name | What it is |
+|---|---|
+| [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
+| [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
+| [Inline List](https://glowyx-ui.com/docs/components/inline-list/) | Names or facts in one line, joined as the language does: Ana, Ben and 3 more. |
+| [Link](https://glowyx-ui.com/docs/components/link/) | A text link with clear looks for reading, menus and pages outside. |
+| [Link Overlay](https://glowyx-ui.com/docs/components/link-overlay/) | Makes a whole card or row open one link, with other links in it still working. |
+| [List](https://glowyx-ui.com/docs/components/list/) | Bulleted, numbered and icon lists for text, with marks that line up at any length. |
+| [Number Text](https://glowyx-ui.com/docs/components/number-text/) | Writes numbers, percentages, units and file sizes as the reader's language does. |
+| [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/) | Lifts a sentence out of an article and shows it large beside the text. |
+| [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |
+| [Sidenote](https://glowyx-ui.com/docs/components/sidenote/) | Notes, pictures and asides in the margin beside the line they belong to. |
+| [Truncate](https://glowyx-ui.com/docs/components/truncate/) | Shortens a name, path or code to one line and shows all of it on demand. |
+
+## Fonts and pairings
 
 | Name | What it is |
 |---|---|
@@ -533,7 +590,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [DM Sans](https://glowyx-ui.com/docs/fonts/font-dm-sans/) | A low-contrast geometric sans, drawn for small text as well as headings. |
 | [DM Serif Display](https://glowyx-ui.com/docs/fonts/font-dm-serif-display/) | A confident, high-contrast serif in one weight, for headlines and menus. |
 | [Doto](https://glowyx-ui.com/docs/fonts/font-doto/) | Letters made of dots, like a departure board, for clocks and big figures. |
-| [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
 | [EB Garamond](https://glowyx-ui.com/docs/fonts/font-eb-garamond/) | A revival of Garamond's 16th-century book face, with rich small details. |
 | [Editorial Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-editorial/) | Elegant Playfair titles with warm Lato text, for magazines and travel. |
 | [Elegant Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-elegant/) | Fine Cormorant titles over light Raleway, for hotels and weddings. |
@@ -541,7 +597,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Essay Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-essay/) | Newsreader from title to footnote, for essays and newsletters. |
 | [Figtree](https://glowyx-ui.com/docs/fonts/font-figtree/) | A simple, cheerful sans in a small file, for apps and start pages. |
 | [Fira Code](https://glowyx-ui.com/docs/fonts/font-fira-code/) | A code font that joins arrows and comparisons into single signs. |
-| [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
 | [Frank Ruhl Libre](https://glowyx-ui.com/docs/fonts/font-frank-ruhl-libre/) | The classic face of Hebrew books and newspapers, now in many weights. |
 | [Fraunces](https://glowyx-ui.com/docs/fonts/font-fraunces/) | A soft old-style serif whose quirks you can turn up or down. |
 | [Fredoka](https://glowyx-ui.com/docs/fonts/font-fredoka/) | Big, round, cheerful letters for children's sites, with Hebrew too. |
@@ -556,7 +611,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [IBM Plex Mono](https://glowyx-ui.com/docs/fonts/font-ibm-plex-mono/) | A code font with typewriter details and an italic of its own. |
 | [IBM Plex Sans](https://glowyx-ui.com/docs/fonts/font-ibm-plex-sans/) | An engineered sans with squared details, for enterprise tools and technical writing. |
 | [IBM Plex Sans Arabic](https://glowyx-ui.com/docs/fonts/font-ibm-plex-sans-arabic/) | The Arabic companion to IBM Plex Sans, for tools in two languages. |
-| [Inline List](https://glowyx-ui.com/docs/components/inline-list/) | Names or facts in one line, joined as the language does: Ana, Ben and 3 more. |
 | [Instrument Sans](https://glowyx-ui.com/docs/fonts/font-instrument-sans/) | A sharp, slightly playful sans that can also be set narrow. |
 | [Instrument Serif](https://glowyx-ui.com/docs/fonts/font-instrument-serif/) | A narrow display serif in one weight, for large headlines on launch pages. |
 | [Inter](https://glowyx-ui.com/docs/fonts/font-inter/) | A neutral sans drawn for screens, clear in dense tables and small labels. |
@@ -569,9 +623,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Lexend](https://glowyx-ui.com/docs/fonts/font-lexend/) | A widely spaced sans designed to make short texts easier to read. |
 | [Libre Baskerville](https://glowyx-ui.com/docs/fonts/font-libre-baskerville/) | A wide Baskerville made for body text, for law, universities and letters. |
 | [Limelight](https://glowyx-ui.com/docs/fonts/font-limelight/) | Theatre-poster letters in the style of the 1920s, for cinemas and bars. |
-| [Link](https://glowyx-ui.com/docs/components/link/) | A text link with clear looks for reading, menus and pages outside. |
-| [Link Overlay](https://glowyx-ui.com/docs/components/link-overlay/) | Makes a whole card or row open one link, with other links in it still working. |
-| [List](https://glowyx-ui.com/docs/components/list/) | Bulleted, numbered and icon lists for text, with marks that line up at any length. |
 | [Literata](https://glowyx-ui.com/docs/fonts/font-literata/) | A book serif drawn for e-readers, with Greek and Cyrillic as well as Latin. |
 | [Lora](https://glowyx-ui.com/docs/fonts/font-lora/) | A serif with brushed curves and moderate contrast, for stories and blogs. |
 | [LXGW WenKai TC](https://glowyx-ui.com/docs/fonts/font-lxgw-wenkai-tc/) | A gentle, brush-like kai face for poems and learning in traditional Chinese. |
@@ -616,7 +667,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Noto Serif KR](https://glowyx-ui.com/docs/fonts/font-noto-serif-kr/) | A Korean myeongjo for books, articles and quiet titles. |
 | [Noto Serif SC](https://glowyx-ui.com/docs/fonts/font-noto-serif-sc/) | A Songti serif for long reading in simplified Chinese. |
 | [Noto Serif TC](https://glowyx-ui.com/docs/fonts/font-noto-serif-tc/) | A Mingti serif for books and articles in traditional Chinese. |
-| [Number Text](https://glowyx-ui.com/docs/components/number-text/) | Writes numbers, percentages, units and file sizes as the reader's language does. |
 | [Nunito](https://glowyx-ui.com/docs/fonts/font-nunito/) | A soft sans with rounded ends, for learning, health and families. |
 | [Onest](https://glowyx-ui.com/docs/fonts/font-onest/) | A sans that treats Latin and Cyrillic as equals, for interfaces and texts. |
 | [Open Sans](https://glowyx-ui.com/docs/fonts/font-open-sans/) | An open, friendly sans for body text, services and emails. |
@@ -633,7 +683,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Poster Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-poster/) | Tall capitals over plain Open Sans, for events, sport and film. |
 | [Public Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-public/) | Slab titles over a neutral sans, for public services and reports. |
 | [Public Sans](https://glowyx-ui.com/docs/fonts/font-public-sans/) | A strong, neutral sans made by the US government for its own websites. |
-| [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/) | Lifts a sentence out of an article and shows it large beside the text. |
 | [Quicksand](https://glowyx-ui.com/docs/fonts/font-quicksand/) | A light sans of circles and rounded ends, for short words from 16 px. |
 | [Quiet Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-quiet/) | Inter for titles and text with JetBrains Mono: a neutral voice for any tool. |
 | [Raleway](https://glowyx-ui.com/docs/fonts/font-raleway/) | A slender sans with a crossed w, at home in light headings and portfolios. |
@@ -644,9 +693,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Roboto Slab](https://glowyx-ui.com/docs/fonts/font-roboto-slab/) | A geometric slab serif with an open rhythm, for headings and technical blogs. |
 | [Rubik](https://glowyx-ui.com/docs/fonts/font-rubik/) | A sans with slightly rounded corners, for games and sites in Hebrew. |
 | [Sarabun](https://glowyx-ui.com/docs/fonts/font-sarabun/) | A Thai face in the manner of official documents, for forms and letters. |
-| [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |
 | [Shantell Sans](https://glowyx-ui.com/docs/fonts/font-shantell-sans/) | A marker hand whose bounce and looseness you can set. |
-| [Sidenote](https://glowyx-ui.com/docs/components/sidenote/) | Notes, pictures and asides in the margin beside the line they belong to. |
 | [Source Code Pro](https://glowyx-ui.com/docs/fonts/font-source-code-pro/) | A quiet code font that keeps signs such as 0 and O, or 1 and l, well apart. |
 | [Source Sans 3](https://glowyx-ui.com/docs/fonts/font-source-sans-3/) | A plain working sans for forms, reports and long documentation. |
 | [Source Serif 4](https://glowyx-ui.com/docs/fonts/font-source-serif-4/) | A sober reading serif with shapes for captions, text and headlines. |
@@ -658,7 +705,6 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [STIX Two Text](https://glowyx-ui.com/docs/fonts/font-stix-two-text/) | A serif for science, with the signs and letters that papers need. |
 | [Syne](https://glowyx-ui.com/docs/fonts/font-syne/) | An art-centre sans that turns very wide in its boldest weight. |
 | [Technical Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-technical/) | Geist with its own code font, for developer tools and documentation. |
-| [Truncate](https://glowyx-ui.com/docs/components/truncate/) | Shortens a name, path or code to one line and shows all of it on demand. |
 | [Two Alphabets Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-two-alphabets/) | Unbounded and Onest, both at home in Latin and Cyrillic. |
 | [Unbounded](https://glowyx-ui.com/docs/fonts/font-unbounded/) | Very wide, rounded letters for short titles in Latin and Cyrillic. |
 | [Vazirmatn](https://glowyx-ui.com/docs/fonts/font-vazirmatn/) | A Persian and Arabic sans for screens, with Latin letters included. |

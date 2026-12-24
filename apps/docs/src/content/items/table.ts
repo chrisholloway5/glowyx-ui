@@ -114,10 +114,10 @@ export default {
   category: "data-display",
   keywords: [
     "data table",
+    "data grid",
     "sorting",
     "rows and columns",
     "row selection",
-    "grid",
     "sticky header",
     "pinned column",
     "dense table",
@@ -219,7 +219,7 @@ export default {
     },
     {
       name: "--glowyx-table-cell-y",
-      default: "0.625rem",
+      default: "var(--glowyx-pad-cell-y, 0.625rem)",
       description: "The space above and below in a cell, at every size.",
     },
     {

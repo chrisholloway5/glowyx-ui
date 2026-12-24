@@ -44,6 +44,16 @@ describe("ci.yml", () => {
     );
   });
 
+  // Without one a job that hangs stops the merge, and a release, for six hours.
+  it("gives every job a time by which it has to be done", () => {
+    for (const [id, job] of jobs) expect(job, id).toMatch(/^ {4}timeout-minutes: \d\d$/m);
+  });
+
+  it.each(["ci.yml", "docs.yml"])("%s gets its browsers with a second try", (name) => {
+    expect(workflow(name)).toContain("- run: bash scripts/repo/browsers.sh chromium");
+    expect(workflow(name)).not.toContain("playwright install");
+  });
+
   // A pull request with a piece's own files and no lists has to be green.
   it("writes the lists in every job, before it does anything else", () => {
     const installing = [...jobs].filter(([, job]) => job.includes("- run: npm ci\n"));

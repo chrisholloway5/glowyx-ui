@@ -34,6 +34,29 @@ describe("what is in view", () => {
   });
 });
 
+describe("what a control offers", () => {
+  const find = (id: string, prop: string) => controlsOf(id).find((each) => each.prop === prop);
+
+  it("is a few currencies and time zones by name, with the one the scene has", () => {
+    expect(find("price", "currency")).toMatchObject({ kind: "select", start: "EUR" });
+    const zones = find("order-card", "timeZone");
+    expect(zones).toMatchObject({ kind: "select", start: "Europe/Dublin" });
+    expect(zones?.options?.slice(0, 2)).toEqual(["Europe/Dublin", "UTC"]);
+  });
+
+  it("is no field for a date, a time or a key, of which half is none", () => {
+    expect(find("time-picker", "size")).toBeDefined();
+    expect(find("time-picker", "defaultValue")).toBeUndefined();
+    expect(find("year-calendar", "min")).toBeUndefined();
+    expect(find("sidebar", "hotkey")).toBeUndefined();
+  });
+
+  it("has the value it starts with, also when that is no look of its own", () => {
+    expect(find("meter", "tone")?.options?.[0]).toBe("auto");
+    expect(find("button", "variant")?.options?.[0]).toBe("default");
+  });
+});
+
 describe("what opens over the page", () => {
   it("can be held open when the pointer alone opens it", () => {
     for (const id of ["tooltip", "preview-card", "tooltip-extras"]) {
@@ -48,7 +71,8 @@ describe("what opens over the page", () => {
   });
 
   it("is opened on the stage when it would take the focus", () => {
-    for (const id of ["dialog", "menu", "popover", "select", "drawer", "hover-card"]) {
+    const ids = ["dialog", "menu", "popover", "select", "drawer", "hover-card", "date-picker"];
+    for (const id of [...ids, "tool-picker", "voice-picker", "lightbox", "expanding-card"]) {
       const props = controlsOf(id).map(({ prop }) => prop);
       expect(props, id).not.toContain("open");
       expect(props, id).not.toContain("defaultOpen");

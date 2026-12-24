@@ -183,7 +183,7 @@ export default {
       inherits: {
         text: "It also takes the props of",
         label: "Input Group",
-        href: "/components/input-group",
+        href: "/docs/components/input-group/",
       },
     },
     { component: "TranscriptCue", rows: cue },

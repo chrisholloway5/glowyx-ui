@@ -29,6 +29,18 @@ export function pagesOf(item: PageItem): Expected[] {
   return item.kind === "block" ? [own, { path: `/blocks/${item.id}/` }] : [own];
 }
 
+/** Presses the button of the variants until they open: before the page's script is there, a press is lost. */
+async function openVariants(page: Page): Promise<void> {
+  const button = page.getByRole("button", { name: /^Show all \d+ variants$/ });
+  const opened = page.getByRole("button", { name: "Hide the variants" });
+  await button.waitFor();
+  for (let presses = 0; presses < 20; presses += 1) {
+    const answer = button.click({ timeout: 1000 }).then(() => opened.waitFor({ timeout: 1000 }));
+    if (await answer.then(() => true).catch(() => opened.isVisible())) return;
+  }
+  throw new Error("the button does nothing");
+}
+
 /** Opens a page as wide as a narrow phone and says what is wrong with it. */
 export async function pageProblems(page: Page, expected: Expected): Promise<string[]> {
   const { path, drawn, panel, variants } = expected;
@@ -56,16 +68,15 @@ export async function pageProblems(page: Page, expected: Expected): Promise<stri
     await missing("way to install it", page.getByRole("tab", { name: "CLI" }).waitFor());
     await missing("table of props", page.getByRole("table", { name: /props/i }).first().waitFor());
   }
-  if (variants) {
-    const opened = page.getByRole("button", { name: "Hide the variants" });
-    await missing(
-      "table of variants",
-      page
-        .getByRole("button", { name: /^Show all \d+ variants$/ })
-        .click()
-        .then(() => opened.waitFor()),
+  if (variants) await missing("table of variants", openVariants(page));
+  // Of two with one address, links and names find the first alone.
+  const twice = await page.evaluate(() => {
+    const ids = Array.from(document.querySelectorAll("#content, h2[id], h3[id]"), ({ id }) => id);
+    return [...new Set(ids)].filter(
+      (id) => document.querySelectorAll(`#${CSS.escape(id)}`).length > 1,
     );
-  }
+  });
+  for (const id of twice) problems.push(`has two parts with the address #${id}`);
   const width = await page.evaluate(async () => {
     await document.fonts.ready;
     return document.documentElement.scrollWidth;

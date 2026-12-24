@@ -99,6 +99,22 @@ describe("rank", () => {
     expect(rank(small, "delete").map(({ folder }) => folder)).toEqual(["icons"]);
   });
 
+  it("puts a category before what fits as well, and a part of a list last until it is named in full", () => {
+    const named: Library = {
+      rows: {
+        components: [row("text-highlight", "Text Highlight")],
+        pages: [
+          row("/docs/icons/text/", "Text icons"),
+          row("/docs/categories/text-effects/", "Text effects"),
+        ],
+      },
+    };
+    const titles = (query: string) =>
+      rank(named, query).flatMap(({ hits }) => hits.map((hit) => hit.row[1]));
+    expect(titles("text")).toEqual(["Text effects", "Text icons", "Text Highlight"]);
+    expect(titles("text icons")).toEqual(["Text icons"]);
+  });
+
   it("understands which kind a word means, and gives the gallery the words that are left", () => {
     expect(top(small, "dialog icon")?.folder).toBe("icons");
     expect(rank(small, "delete icon")[0]).toMatchObject({ all: { count: 2, query: "delete" } });

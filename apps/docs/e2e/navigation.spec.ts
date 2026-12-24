@@ -45,7 +45,7 @@ async function withoutScript(browser: Browser, path: string, look: (page: Page) 
 test("the sidebar has a group for each category, which begins with the page of all its pieces", async ({
   page,
 }) => {
-  await page.goto("/docs/getting-started/");
+  await page.goto("/docs/getting-started/", { waitUntil: "networkidle" });
   for (const { id, title, pieces } of groups) {
     const button = group(page, title);
     await expect(button).toHaveAttribute("aria-expanded", "false");
@@ -310,7 +310,12 @@ test("a small window has the categories in a select", async ({ page }) => {
   await page.getByRole("combobox", { name: "Category" }).click();
   await page.getByRole("option", { name: "Charts" }).click();
   await expect(page).toHaveURL(/\?category=charts$/);
-  await expect(tiles(page)).toHaveCount(counts.categories.charts);
+  const all = counts.categories.charts;
+  await expect(tiles(page)).toHaveCount(Math.min(48, all));
+  while ((await tiles(page).count()) < all) {
+    await page.getByRole("button", { name: /^Show \d+ more of/ }).click();
+  }
+  await expect(tiles(page)).toHaveCount(all);
 });
 
 test("a list whose names can't be fetched says so, and tries again", async ({ page }) => {
@@ -448,6 +453,8 @@ test("without script every page is a link away, and nothing is there that would 
     await page.setViewportSize({ width: 390, height: 844 });
     const main = page.getByRole("navigation", { name: "Main" });
     await expect(main).toBeVisible();
+    // No button opens the list of pages there, so it stands on the page, below its content.
+    await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toBeVisible();
     // One line of links, and the site's name clear of the window's edge.
     expect((await main.boundingBox())?.height).toBeLessThan(48);
     const name = page.locator("body > header a").first();
@@ -485,6 +492,19 @@ test("on paper a page has its content, without the ways to others", async ({ pag
 });
 
 test("the header stays one line high, also in a theme of the visitor's", async ({ page }) => {
+  const oneLine = async (path: string, worn: boolean) => {
+    for (const width of [320, 640, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      if (worn && width >= 640) await expect(page.locator("body > header a[title]")).toBeVisible();
+      if (worn && path !== "/")
+        await expect(page.locator("main")).toContainText("The pictures show our own theme");
+      const height = await page.locator("body > header").evaluate((el) => el.clientHeight);
+      expect(height, `${path}, ${width} px wide`).toBeLessThanOrEqual(64);
+    }
+  };
+  // The header of the home page has a control more.
+  for (const path of ["/", "/docs/components/"]) await oneLine(path, false);
   // Of this version, or the site makes it anew and finds that nobody can.
   await page.addInitScript((v) => {
     const worn = (id: string, title: string) =>
@@ -492,12 +512,5 @@ test("the header stays one line high, also in a theme of the visitor's", async (
     localStorage.setItem("glowyx-custom-theme", worn("custom:c=a", "A theme with a long name"));
     localStorage.setItem("glowyx-custom-fonts", worn("font-onest", "Onest and Lora"));
   }, themeVersion);
-  for (const width of [320, 640, 768, 1024, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("/docs/components/");
-    if (width >= 640) await expect(page.locator("body > header a[title]")).toBeVisible();
-    await expect(page.locator("main")).toContainText("The pictures show our own theme");
-    const height = await page.locator("body > header").evaluate((el) => el.clientHeight);
-    expect(height, `${width} px wide`).toBeLessThanOrEqual(64);
-  }
+  for (const path of ["/", "/docs/components/"]) await oneLine(path, true);
 });

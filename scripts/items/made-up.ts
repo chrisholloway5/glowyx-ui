@@ -82,4 +82,6 @@ export const shell: Readonly<Record<string, string>> = {
   "packages/ui/README.md": "<!-- sync:groups -->\n<!-- /sync:groups -->\n",
   "wiki/Home.md": "All <!-- sync:looks --><!-- /sync:looks -->, free.\n",
   "wiki/Component-Catalogue.md": "<!-- sync:catalogue -->\n<!-- /sync:catalogue -->\n",
+  "wiki/Roadmap.md": "<!-- sync:next -->\n<!-- /sync:next -->\n",
+  "scripts/release/released.json": '{ "version": "0.1.0", "pieces": {}, "counts": {} }',
 };

@@ -48,6 +48,8 @@ let css: string | undefined;
 function holdAt(moment: number): void {
   document.addEventListener("animationstart", () => {
     for (const animation of document.getAnimations()) {
+      // Whoever counts frames waits for an animation of their own to end (probes/calm.ts).
+      if (!(animation instanceof CSSAnimation)) continue;
       if (animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY) continue;
       animation.pause();
       animation.currentTime = moment;

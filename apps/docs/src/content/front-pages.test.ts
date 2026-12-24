@@ -1,11 +1,16 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { componentName } from "../../../../scripts/icons/build.ts";
+import { drawingIds } from "../../../../scripts/icons/drawing.ts";
+import { styles } from "../../../../scripts/icons/styles.ts";
+import { type ManifestItem, parseBarrel } from "../../../../scripts/registry/lib.ts";
 import { counts } from "../lists/counts.ts";
 import { items } from "../lists/items.ts";
 import { guideHref, guideList } from "./guides.ts";
 import { categories, itemHref } from "./kinds.ts";
 import { movedSections } from "./moved.ts";
+import { allPages } from "./pages.ts";
 import { readSnippet } from "./recipes.ts";
 
 /** What people read before they reach the docs: the two READMEs, the guides for contributors and the wiki. */
@@ -27,13 +32,36 @@ const pages = [
 const site = "https://glowyx-ui.com";
 const github = "https://github.com/chrisholloway5/glowyx-ui";
 
-const registry = (JSON.parse(read("registry.json")) as { items: { name: string }[] }).items;
+const registry = (JSON.parse(read("registry.json")) as { items: ManifestItem[] }).items;
 const registryItems = new Set(registry.map(({ name }) => name));
+const exported = parseBarrel(read("packages/ui/src/index.ts"), registry);
 
 const pieces = items.flatMap((item) => (item.kind === "lib" ? [] : [item]));
 
 /** The names in "One, Two and Three." */
 const names = (list = "") => list.replace(/\.$/, "").split(/, | and /);
+
+/** The numbers in a text: "1,245 drawings, each in 5 styles" has two. */
+const numbers = (text = "") =>
+  (text.match(/\d[\d,]*/g) ?? []).map((digits) => Number(digits.replaceAll(",", "")));
+
+const sum = (list: readonly number[]) => list.reduce((total, one) => total + one, 0);
+
+/** The roadmap's sections on the versions, each from its number on. */
+const [, firstVersion = "", ...laterVersions] = read("wiki/Roadmap.md").split(/^## (?=\d+\.\d)/m);
+
+/** The rows of the tables in one: what, how many there are, how many of them are new, and words. */
+const rowsOf = (section: string) =>
+  [
+    ...section
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .matchAll(/^\| ([^|]+) \| ([\d,]+) \| ([\d,]*) \| ([^|]+) \|$/gm),
+  ].map(([, what = "", all, added, words = ""]) => ({
+    what,
+    all: numbers(all)[0] ?? 0,
+    added: numbers(added)[0] ?? 0,
+    words,
+  }));
 
 /** Where a page's Markdown links and its src and href attributes point. */
 const targets = (text: string) =>
@@ -56,6 +84,22 @@ function ownTarget(page: string, target: string): { file: string; section?: stri
   return { file: `${dirname(page)}/${path}${page.startsWith("wiki/") ? ".md" : ""}`, section };
 }
 
+/** The names of a drawing's icons, one for each style. */
+const iconNames = (id: string) => styles.map((style) => componentName(id, style));
+const icons = new Map(drawingIds().map((id) => [id, iconNames(id)]));
+const everyIcon = new Set([...icons.values()].flat());
+
+/** What a page's code imports from the package: each name, with the path that it comes from. */
+const imports = (text: string) =>
+  [...text.matchAll(/^import (?:type )?\{([^}]*)\} from "(glowyx-ui[^"]*)";/gm)].flatMap(
+    ([, list = "", from = ""]) =>
+      list
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean)
+        .map((name) => ({ name, from })),
+  );
+
 /** The sections a link can name: Markdown headings, the way GitHub turns them into anchors, and the ids of a docs page. */
 const sections = (text: string) => [
   ...[...text.matchAll(/^#+ (.+)$/gm)].map(([, title = ""]) =>
@@ -70,11 +114,12 @@ const sections = (text: string) => [
 describe("the front pages", () => {
   // `npm run sync` writes the lists and the counts, and scripts/sync tests what it writes. These rules
   // are for what people write around them.
-  it.each(pages)("%s links to pieces that have a page", (page) => {
-    const known = new Set(pieces.map((item) => `${site}${itemHref(item)}`));
-    const linked = targets(read(page)).filter((to) =>
-      /\/docs\/(?:components|hooks|blocks|themes|fonts)\/[^#]/.test(to),
-    );
+  it.each(pages)("%s links to pages that the site has", (page) => {
+    const there = allPages(items).filter(({ soon }) => !soon);
+    const known = new Set(there.map(({ path }) => `${site}${path}`));
+    const linked = targets(read(page))
+      .filter((to) => to.startsWith(site))
+      .map((to) => to.replace(/#.*$/, ""));
     expect(linked.filter((to) => !known.has(to))).toEqual([]);
   });
 
@@ -86,31 +131,81 @@ describe("the front pages", () => {
 
   it.each(["README.md", "packages/ui/README.md"])("%s counts every group", (page) => {
     const text = read(page).replaceAll("&nbsp;", " ").replaceAll("**", "");
-    for (const [category, count] of Object.entries(counts.categories)) {
-      const group = `${categories[category as keyof typeof categories]} (${count})`;
+    const { typography, themes, ...others } = counts.categories;
+    const groups = [
+      ...Object.entries(others).map(
+        ([category, count]) => [categories[category as keyof typeof others], count] as const,
+      ),
+      ["Themes and styles", themes],
+      // Among so many fonts nobody would find the rest of Typography.
+      [categories.typography, typography - counts.kinds.font],
+      ["Fonts and pairings", counts.kinds.font],
+    ] as const;
+    for (const [title, count] of groups) {
+      const group = `${title} (${count})`;
       expect(text.includes(group), group).toBe(count > 0);
     }
   });
 
   // The roadmap says what each release held, which stays true when the library grows. So its numbers
   // are checked against its own lists, not against today's components.
-  it("the roadmap's numbers fit what it lists", () => {
-    const [, first = "", second = ""] = read("wiki/Roadmap.md").split(/^## (?=0\.)/m);
-    const parts = [...first.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
-    const total = parts.reduce((sum, [, count]) => sum + Number(count), 0);
-    expect(total).toBe(Number(first.match(/(\d+) components\b/)?.[1]));
+  it("the roadmap's numbers for the first version fit what it lists", () => {
+    const parts = [...firstVersion.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
+    const total = sum(parts.map(([, count]) => Number(count)));
+    expect(total).toBe(Number(firstVersion.match(/(\d+) components\b/)?.[1]));
     const released = pieces.map(({ title }) => title);
     for (const kind of ["charts", "animated effects"]) {
       const [, count, , list] = parts.find((part) => part[2] === kind) ?? [];
       expect(names(list).length, kind).toBe(Number(count));
       expect(names(list).filter((name) => !released.includes(name))).toEqual([]);
     }
+  });
 
-    const next = second.split(/^## /m)[0] ?? "";
-    const effectNames = [...next.matchAll(/^- \*\*[\w ]+:\*\* (.+)$/gm)].flatMap(([, list]) =>
-      names(list),
-    );
-    expect(effectNames.length).toBe(Number(next.match(/(\d+) more effects/)?.[1]));
+  it("the roadmap's numbers for each later version fit each other, and the version before it", () => {
+    expect(laterVersions.length).toBeGreaterThan(0);
+    let before = Number(firstVersion.match(/(\d+) components\b/)?.[1]);
+    for (const section of laterVersions) {
+      const [heading = ""] = section.split("\n");
+      const [things = [], groups = []] = section.split("\n| Group |").map(rowsOf);
+      expect(things.length, heading).toBeGreaterThan(0);
+      expect([...things, ...groups].filter(({ all, added }) => added > all)).toEqual([]);
+
+      const row = (what: string) => things.find((row) => row.what === what);
+      const drawings = row("Icons");
+      if (drawings) {
+        const [count = 0, each = 0] = numbers(drawings.words);
+        expect(drawings.all, heading).toBe(count * each);
+        expect(names(drawings.words.split(": ")[1]), heading).toHaveLength(each);
+      }
+      for (const what of ["Fonts", "Ready-made styles"]) {
+        expect(sum(numbers(row(what)?.words)), `${heading}: ${what}`).toBe(row(what)?.all ?? 0);
+      }
+
+      const [, from, to] = heading.match(/: from ([\d,]+) components to ([\d,]+)$/) ?? [];
+      if (!from) continue;
+      const drawn = row("Components, charts, effects and animated icons");
+      expect([...numbers(from), ...numbers(to)], heading).toEqual([before, drawn?.all]);
+      before = drawn?.all ?? 0;
+      expect(sum(groups.map(({ added }) => added)), heading).toBe(drawn?.added);
+      if (section.includes(" by group:")) {
+        expect(sum(groups.map(({ all }) => all)), heading).toBe(drawn?.all);
+      }
+      for (const { what, added, words } of groups) {
+        expect(new Set(words.split(", ")).size, `${heading}: ${what}`).toBe(Math.min(added, 6));
+      }
+    }
+  });
+
+  it("the roadmap has one place for the version that is being built", () => {
+    expect(read("wiki/Roadmap.md").match(/<!-- sync:(?:release|next) -->/g)).toHaveLength(1);
+  });
+
+  it("the roadmap plans nothing that is there already", () => {
+    const list = read("wiki/Roadmap.md").match(/^- \*\*More components.+ among them (.+)\.$/m)?.[1];
+    const planned = names(list).map((name) => name.replace(/^an? /, ""));
+    expect(planned.length).toBeGreaterThan(1);
+    const there = pieces.map(({ title }) => title.toLowerCase());
+    expect(planned.filter((name) => there.includes(name))).toEqual([]);
   });
 
   it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(
@@ -171,6 +266,32 @@ describe("the front pages", () => {
       ([, item, block]) => item ?? block ?? "",
     );
     expect(named.filter((name) => name !== "registry" && !registryItems.has(name))).toEqual([]);
+  });
+
+  it.each(pages)("%s imports only what the package exports", (page) => {
+    const known = ({ name, from }: { name: string; from: string }) => {
+      if (from === "glowyx-ui/icons") return everyIcon.has(name);
+      const drawing = from.match(/^glowyx-ui\/icons\/(.+)$/)?.[1];
+      return drawing ? icons.get(drawing)?.includes(name) : exported.has(name);
+    };
+    expect(imports(read(page)).filter((each) => !known(each))).toEqual([]);
+  });
+
+  it.each(["README.md", "packages/ui/README.md"])("%s names icons that exist", (page) => {
+    const text = read(page);
+    expect(imports(text).some(({ from }) => from.startsWith("glowyx-ui/icons"))).toBe(true);
+    const named = [...text.matchAll(/`([A-Z]\w*Icon)`/g)].map(([, name = ""]) => name);
+    expect(named.filter((name) => !everyIcon.has(name))).toEqual([]);
+  });
+
+  it.each(pages)("%s names paths that the package has", (page) => {
+    const { exports } = JSON.parse(read("packages/ui/package.json")) as { exports: object };
+    const known = (path: string) =>
+      `./${path}` in exports || (path.startsWith("icons/") && icons.has(path.slice(6)));
+    const paths = [
+      ...read(page).matchAll(/(?<![\w.-]\/)\bglowyx-ui\/([a-z][\w./-]*)(?=["`])/g),
+    ].map(([, path = ""]) => path);
+    expect(paths.filter((path) => !known(path))).toEqual([]);
   });
 
   it("README.md copies every component that the example on the copied files imports", () => {
@@ -240,6 +361,14 @@ describe("the front pages", () => {
       );
     },
   );
+
+  it("the FAQ says that shadcn/ui has only what the library still lacks", () => {
+    const [, list] =
+      read("wiki/FAQ.md").match(/shadcn\/ui has (.+), which Glowyx UI doesn't/) ?? [];
+    expect(list).toBeDefined();
+    const there = new Set(pieces.map(({ title }) => title.toLowerCase()));
+    expect(names(list).filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
+  });
 
   // A new Next.js app has Tailwind CSS set up for Turbopack only.
   it.each(["packages/ui/README.md", "apps/docs/src/guides/nextjs.tsx", "wiki/FAQ.md"])(

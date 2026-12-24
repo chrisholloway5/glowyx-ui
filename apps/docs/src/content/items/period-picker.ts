@@ -109,12 +109,12 @@ export default {
   description: "A report's period with its comparison: last 30 days against the 30 days before.",
   category: "dates",
   keywords: [
-    "date range",
     "compare",
     "comparison",
     "previous period",
     "year over year",
     "dashboard filter",
+    "date range",
     "analytics",
     "reporting period",
   ],

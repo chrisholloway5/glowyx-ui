@@ -161,7 +161,7 @@ export function Gallery() {
       text: "Each leads to the large file. So a press with Ctrl or Command opens it in a new tab, and without JavaScript the pictures can still be seen. A gallery of twenty that shows only six has six triggers: the others are reached inside.",
     },
     {
-      id: "content",
+      id: "what-it-has",
       title: "Choosing what it has",
       text: "Lightbox draws a LightboxContent by itself. Put one in to set its buttons, its thumbnails and its texts. Its children stand in the caption's place, for example to add a button under a LightboxCaption. A LightboxThumbnails can stand there too, if you want the row beside a text.",
       code: '<LightboxContent thumbnails="below" actions={["share"]}>\n  {(item) => (\n    <>\n      <LightboxCaption />\n      <Button size="sm" variant="secondary" onClick={() => order(item)}>\n        Order a print\n      </Button>\n    </>\n  )}\n</LightboxContent>',
@@ -197,6 +197,8 @@ export function Gallery() {
       },
     },
   ],
+  // Open, it would take the focus from the panel.
+  panel: { controls: { Lightbox: { defaultOpen: false } } },
   variants: {
     axes: {
       backdrop: ["dark", "theme"],

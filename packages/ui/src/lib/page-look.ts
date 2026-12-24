@@ -106,6 +106,9 @@ export interface PageLook {
   monoFont?: string | undefined;
 }
 
+// TypeScript has it by itself since 5.4. The type check of an app with an older one reads this file too.
+type NoInfer<T> = [T][T extends unknown ? 0 : never];
+
 /** What `definePageLook` takes: a look whose `dark` has every colour that its `light` has. */
 export type PageLookInput<Token extends LookToken> = Omit<PageLook, "light" | "dark"> & {
   light: { readonly [Light in Token]: LookColor };

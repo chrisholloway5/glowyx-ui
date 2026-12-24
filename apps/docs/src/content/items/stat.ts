@@ -139,7 +139,16 @@ export default {
   title: "Stat",
   description: "One figure with its name, its change and room for a small chart.",
   category: "data-display",
-  keywords: ["kpi", "metric", "number", "statistic", "figure", "trend", "dashboard tile"],
+  keywords: [
+    "stat card",
+    "kpi",
+    "metric",
+    "number",
+    "statistic",
+    "figure",
+    "trend",
+    "dashboard tile",
+  ],
   imports: ["Stat", "StatChange", "StatLabel", "StatValue"],
   usage:
     'export function Orders() {\n  return (\n    <Stat surface="card">\n      <StatLabel>Orders</StatLabel>\n      <StatValue value={1284} />\n      <StatChange value={0.12} from="from last month" />\n    </Stat>\n  );\n}',
@@ -181,6 +190,8 @@ export default {
     { component: "StatChange", rows: changeProps, inherits: renderNote("div") },
     { component: "StatGroup", rows: groupProps, inherits: partsNote },
   ],
+  // The scene has no question mark. And Stat finds its label by its type, which a control would hide.
+  panel: { controls: { StatLabel: { helpLabel: false } } },
   variants: {
     axes: {
       surface: ["plain", "card", "tinted"],

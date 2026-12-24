@@ -2,15 +2,18 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
-import type { Item } from "./item";
-import { hasPage, isDrawn } from "./kinds";
+import { propsTableId } from "../site/props-table";
+import { hasPage, isDrawn, itemHref } from "./kinds";
+import { allPages } from "./pages";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";
 import { partsNote, renderNote } from "./shared/parts";
+import { SITE_URL } from "./site";
 import { usageSnippet } from "./snippets";
 import { plainThemeCss, readThemeCss } from "./theme-css";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
 const drawn = items.filter(isDrawn);
+const paths: string[] = allPages(items).map(({ path }) => path);
 const withUsage = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
 /** Every name that people import, with the piece whose file it comes from. */
 const homes = new Map(
@@ -23,16 +26,15 @@ const homes = new Map(
   ).flat(),
 );
 const blocks = items.flatMap((item) => (item.kind === "block" ? [item] : []));
+/** Addresses on a piece's page that stand outside its sections: the frame's, the panel's, the foot's. */
+const taken = ["content", "on-this-page", "playground", "built-with", "used-in", "more"];
 
-/** Every text of an entry in which backticks mark code. */
-function markedTexts(item: Item): string[] {
-  if (item.kind === "lib") return [];
-  return [
-    ...(item.notes ?? []).map(({ text }) => text),
-    ...("makeItYours" in item ? item.makeItYours.map(({ text }) => text) : []),
-    ...("accessibility" in item && item.accessibility ? [item.accessibility] : []),
-    ...("motion" in item && item.motion ? [item.motion] : []),
-  ];
+/** What an entry says in sentences, wherever it stands in it. Between backticks is code. */
+function textsIn(value: unknown, key = ""): string[] {
+  if (typeof value === "string")
+    return /^(?:text|description|action|accessibility|motion)$/.test(key) ? [value] : [];
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([name, inner]) => textsIn(inner, name));
 }
 
 describe("every entry", () => {
@@ -48,9 +50,22 @@ describe("every entry", () => {
     expect(keywords.filter((word) => word !== word.trim() || word === title)).toEqual([]);
   });
 
-  it.each(items)("$id: closes every backtick that marks code", (item) => {
-    for (const text of markedTexts(item)) expect(text.split("`").length % 2, text).toBe(1);
-  });
+  it.each(items)(
+    "$id: closes every backtick that marks code, and writes no other Markdown",
+    (item) => {
+      for (const text of textsIn(item)) {
+        expect(text.split("`").length % 2, text).toBe(1);
+        expect(text).not.toMatch(/\]\((?:\/|#|https?:)|\*\*\w/);
+      }
+    },
+  );
+
+  it.each(withUsage)(
+    "$id: gives no note an address that its page has already",
+    ({ notes = [] }) => {
+      expect(notes.map(({ id }) => id).filter((id) => taken.includes(id))).toEqual([]);
+    },
+  );
 
   it("uses every example file on exactly one page, and names it after that page's piece", () => {
     const files = readdirSync(join(docsRoot, "src", "examples"))
@@ -80,6 +95,20 @@ describe("every entry", () => {
   it.each(drawn)("$id: has rows in each of its props tables", ({ props }) => {
     for (const { component, rows } of props)
       expect(Object.keys(rows).length, component).toBeGreaterThan(0);
+  });
+
+  it.each(drawn)("$id: leads from its props tables to what is there", (item) => {
+    const { props, notes = [] } = item;
+    const tables = props.map(({ component }) => propsTableId(component));
+    const parts = ["props", ...tables, ...notes.map(({ id }) => id)];
+    // Two with one address, and a link would lead to the wrong one.
+    expect(new Set(parts).size).toBe(parts.length);
+    for (const href of props.flatMap(({ inherits }) => inherits?.href ?? [])) {
+      const { origin, pathname, hash } = new URL(href, `${SITE_URL}${itemHref(item)}`);
+      if (origin !== SITE_URL) continue;
+      expect(paths).toContain(pathname);
+      if (hash && pathname === itemHref(item)) expect(parts).toContain(hash.slice(1));
+    }
   });
 });
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 import { counts } from "../src/lists/counts";
 import { variableGroups } from "../src/lists/groups";
 import { axeProblems } from "./axe-problems";
@@ -34,7 +35,7 @@ test("a word finds variables of every group, and stays in the address", async ({
   await expect(rows).toHaveCount(variableGroups.charts?.count ?? 0);
 });
 
-test("a click on a name copies it", async ({ page, context }) => {
+withClipboard("a click on a name copies it", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/variables/colors/");
   await page.getByRole("button", { name: "Copy --muted", exact: true }).click();
