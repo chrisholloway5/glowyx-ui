@@ -215,6 +215,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
 | [Bar List](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
+| [Bump Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bump-chart/) | Follows how places in a ranking change over time, with lines or with ribbons. |
 | [Candlestick Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/candlestick-chart/) | Shows the open, high, low and close of each period, with volume and averages. |
 | [Chart Annotations](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
 | [Chart Axis](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-axis/) | The axes, gridlines and cursor lines of every chart, with labels that never collide. |
@@ -226,6 +227,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Zoom](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
 | [Difference Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/difference-chart/) | Two lines with the space between them coloured by which one is ahead. |
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
+| [Editable Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. |
 | [Mirror Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/mirror-bar-chart/) | Two sides growing out from a shared middle, such as age groups or money in and out. |

@@ -1989,6 +1989,18 @@
       ]
     },
     {
+      "name": "bump-chart",
+      "type": "registry:ui",
+      "title": "Bump Chart",
+      "description": "Follows how places in a ranking change over time, with lines or with ribbons.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bump-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "candlestick-chart",
       "type": "registry:ui",
       "title": "Candlestick Chart",
@@ -2116,6 +2128,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editable-chart",
+      "type": "registry:ui",
+      "title": "Editable Chart",
+      "description": "A line or bars whose values people set by dragging, with the keys or by typing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/editable-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6666,6 +6690,30 @@
       ]
     },
     {
+      "name": "bump-chart-paths",
+      "type": "registry:lib",
+      "title": "Bump Chart Paths",
+      "description": "The ways of a ranking's lines and ribbons, how they fade in and out, and which one is nearest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bump-chart-paths.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bump-chart-ranks",
+      "type": "registry:lib",
+      "title": "Bump Chart Ranks",
+      "description": "Places in a ranking, the lines they are drawn on, and ribbons as thick as their values.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bump-chart-ranks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "button-variants",
       "type": "registry:lib",
       "title": "Button variants",
@@ -7357,6 +7405,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/edge-inset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "editable-chart-values",
+      "type": "registry:lib",
+      "title": "Editable Chart Values",
+      "description": "Changes one value of a list in whole steps and, if wanted, shares the difference among the others.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/editable-chart-values.ts",
           "type": "registry:lib"
         }
       ]

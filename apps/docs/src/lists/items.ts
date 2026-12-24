@@ -42,6 +42,9 @@ import bottomSheetItem from "../content/items/bottom-sheet.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
+import bumpChartItem from "../content/items/bump-chart.ts";
+import bumpChartPathsItem from "../content/items/bump-chart-paths.ts";
+import bumpChartRanksItem from "../content/items/bump-chart-ranks.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
@@ -150,6 +153,8 @@ import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import dropCapItem from "../content/items/drop-cap.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
+import editableChartItem from "../content/items/editable-chart.ts";
+import editableChartValuesItem from "../content/items/editable-chart-values.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
@@ -886,6 +891,7 @@ export const items: readonly Item[] = [
   areaChartItem,
   barChartItem,
   barListItem,
+  bumpChartItem,
   candlestickChartItem,
   chartAnnotationsItem,
   chartAxisItem,
@@ -897,6 +903,7 @@ export const items: readonly Item[] = [
   chartZoomItem,
   differenceChartItem,
   donutChartItem,
+  editableChartItem,
   funnelChartItem,
   lineChartItem,
   mirrorBarChartItem,
@@ -1224,6 +1231,8 @@ export const items: readonly Item[] = [
   barChartAdditionsItem,
   beamConnectorPathItem,
   boxGeometryItem,
+  bumpChartPathsItem,
+  bumpChartRanksItem,
   buttonVariantsItem,
   calendarControlItem,
   callGridSeatsItem,
@@ -1283,6 +1292,7 @@ export const items: readonly Item[] = [
   downloadFileItem,
   durationFormatItem,
   edgeInsetItem,
+  editableChartValuesItem,
   effectNumbersItem,
   emailFieldSuggestItem,
   emptyStateAnnouncerItem,

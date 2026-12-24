@@ -19,6 +19,12 @@ export {
   type BarListProps,
 } from "./components/charts/bar-list.js";
 export {
+  BumpChart,
+  type BumpChartOwnProps,
+  type BumpChartProps,
+  type BumpChartSeries,
+} from "./components/charts/bump-chart.js";
+export {
   CandlestickChart,
   type CandlestickChartOwnProps,
   type CandlestickChartProps,
@@ -139,6 +145,12 @@ export {
   type DonutChartOwnProps,
   type DonutChartProps,
 } from "./components/charts/donut-chart.js";
+export {
+  EditableChart,
+  type EditableChartDetails,
+  type EditableChartOwnProps,
+  type EditableChartProps,
+} from "./components/charts/editable-chart.js";
 export {
   FunnelChart,
   type FunnelChartOwnProps,

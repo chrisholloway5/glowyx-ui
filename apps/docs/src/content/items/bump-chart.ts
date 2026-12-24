@@ -108,7 +108,7 @@ export default {
   description: "Follows how places in a ranking change over time, with lines or with ribbons.",
   category: "charts",
   size: {
-    limit: 5_000,
+    limit: 5_200,
     why: "Lines, ribbons and columns, dots that lose their numbers, fading ends, pointing between two periods, picking and what the slider says of a place are all its own.",
   },
   keywords: ["ranking", "rank over time", "league table", "standings", "ribbon chart", "top ten"],

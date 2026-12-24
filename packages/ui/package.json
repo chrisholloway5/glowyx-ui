@@ -153,6 +153,10 @@
       "types": "./dist/components/ui/breadcrumbs-menu.d.ts",
       "default": "./dist/components/ui/breadcrumbs-menu.js"
     },
+    "./bump-chart": {
+      "types": "./dist/components/charts/bump-chart.d.ts",
+      "default": "./dist/components/charts/bump-chart.js"
+    },
     "./button": {
       "types": "./dist/components/ui/button.d.ts",
       "default": "./dist/components/ui/button.js"
@@ -448,6 +452,10 @@
     "./edge-inset": {
       "types": "./dist/lib/edge-inset.d.ts",
       "default": "./dist/lib/edge-inset.js"
+    },
+    "./editable-chart": {
+      "types": "./dist/components/charts/editable-chart.d.ts",
+      "default": "./dist/components/charts/editable-chart.js"
     },
     "./email-field": {
       "types": "./dist/components/ui/email-field.d.ts",

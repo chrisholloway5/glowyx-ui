@@ -400,10 +400,10 @@ function ActiveRow({ ribbon }: { ribbon: boolean }) {
 
 /** Finds the line under a pointer, also between two periods, and brings it forward. */
 function Pointing({
-  pointed,
+  pointedRef,
   bend,
 }: {
-  pointed: { current: string | null };
+  pointedRef: { current: string | null };
   bend: "level" | "linear";
 }) {
   const frame = useChartFrame("BumpChart");
@@ -435,18 +435,18 @@ function Pointing({
       );
       const nearest = found === null ? null : (shown[found]?.key ?? null);
       const lit = emphasised(latest.current)?.key ?? null;
-      if (nearest === null ? pointed.current !== null : nearest !== lit) setEmphasis(nearest);
-      pointed.current = nearest;
+      if (nearest === null ? pointedRef.current !== null : nearest !== lit) setEmphasis(nearest);
+      pointedRef.current = nearest;
     };
     return addPlotHandlers({ pointerdown: follow, pointermove: follow });
-  }, [addPlotHandlers, pointed, bend]);
+  }, [addPlotHandlers, pointedRef, bend]);
 
   const { byPointer } = cursor;
   useEffect(() => {
-    if (byPointer || pointed.current === null) return;
-    pointed.current = null;
+    if (byPointer || pointedRef.current === null) return;
+    pointedRef.current = null;
     latest.current.setEmphasis(null);
-  }, [byPointer, pointed]);
+  }, [byPointer, pointedRef]);
   return null;
 }
 
@@ -535,7 +535,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BumpChart(
   const [picked, setPicked] = useOwnState(value, defaultValue ?? null, onValueChange);
   const picks = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
   const pick = (key: string) => setPicked(key === picked ? null : key);
-  const pointed = useRef<string | null>(null);
+  const pointedRef = useRef<string | null>(null);
   const ribbon = variant === "ribbon";
   const ranked = kind === "rank";
   const bend = curve === "smooth" ? "level" : "linear";
@@ -682,7 +682,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BumpChart(
         textAt: speak,
         onPick: picks
           ? (_, s) => {
-              const key = pointed.current ?? (s === null ? undefined : given[s]?.key);
+              const key = pointedRef.current ?? (s === null ? undefined : given[s]?.key);
               if (key !== undefined) pick(key);
             }
           : undefined,
@@ -721,7 +721,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BumpChart(
           highlighted={highlighted}
           count={count}
         />
-        <Pointing pointed={pointed} bend={bend} />
+        <Pointing pointedRef={pointedRef} bend={bend} />
       </ChartPlot>
       {labels === "both" ? <Names side="start" lines={lines} /> : null}
       {labels === "none" ? null : <Names side="end" lines={lines} />}
