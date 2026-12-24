@@ -349,7 +349,8 @@ function converter(field: ImportField, options: ConvertOptions): (cell: string) 
       }
       if (isDate(field)) return { value };
       const significant = value.replace(/\D/g, "").replace(/^0+/, "");
-      return significant.length > 15
+      // Programs write 0.30000000000000004, which a number holds as it is.
+      return significant.length > 15 && String(Number(value)) !== value
         ? wrong("digits", labels.digits(shown))
         : { value: Number(value) };
     }
@@ -523,10 +524,13 @@ function* settle(rows: Rows, column: number, field: ImportField, options: CheckO
   let left = all;
   let mixed = false;
   let count = 0;
-  for (const row of rows) {
+  /** Where the first cell is that isn't clear by itself. */
+  let first = rows.length;
+  for (const [index, row] of rows.entries()) {
     if (++count % SLICE === 0) yield SLICE;
     const readings = read(row[column]?.trim() ?? "");
     if (!readings || typeof readings === "string") continue;
+    first = Math.min(first, index);
     const fitting = left.filter((format) => readings[format] !== undefined);
     if (fitting.length > 0) left = fitting;
     else mixed = true;
@@ -542,8 +546,10 @@ function* settle(rows: Rows, column: number, field: ImportField, options: CheckO
   if (left.length === 1) return as(left[0]);
   if (!mixed && given && left.includes(given)) return as(given);
   // Is there a cell in which the formats that are left differ? Most often it is one of the first.
-  for (const row of rows) {
-    const text = row[column]?.trim() ?? "";
+  for (let index = first; index < rows.length; index++) {
+    // It can be the whole column again. That isn't progress, but the page needs its turn.
+    if (++count % SLICE === 0) yield 0;
+    const text = rows[index]?.[column]?.trim() ?? "";
     const readings = read(text);
     if (!readings || typeof readings === "string") continue;
     const choices = left.flatMap((format) => {

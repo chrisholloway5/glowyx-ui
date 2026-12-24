@@ -234,6 +234,15 @@ describe("numbers", () => {
   });
 });
 
+describe("numbers from programs", () => {
+  it("takes a long fraction that a number can hold", () => {
+    for (const cell of ["0.30000000000000004", "-13.404953999999975"]) {
+      expect(convertValue(cell, fee, { decimal: "." }), cell).toEqual({ value: Number(cell) });
+    }
+    expect(convertValue("0.1234567890123456789", fee, { decimal: "." }).reason).toBe("digits");
+  });
+});
+
 describe("convertValue", () => {
   it("keeps the zeros of a text", () => {
     expect(convertValue(" 00420 ", text("zip", "Postcode"))).toEqual({ value: "00420" });
@@ -379,6 +388,17 @@ describe("checkInSlices", () => {
     expect(shares.length).toBeGreaterThan(20);
     expect(shares).toEqual([...shares].sort((a, b) => a - b));
     expect(shares.at(-1)).toBe(1);
+  });
+
+  it("gives turns too while it looks for a cell that shows the question", async () => {
+    let now = 0;
+    const clock = vi.spyOn(performance, "now").mockImplementation(() => (now += 20));
+    const onProgress = vi.fn();
+    const same = Array.from({ length: 1000 }, () => ["", "03/03/2026"]);
+    await checkInSlices(same, matching, [born], { onProgress });
+    clock.mockRestore();
+    // Ten for each of the three times that it goes through the rows, and the last.
+    expect(onProgress).toHaveBeenCalledTimes(31);
   });
 
   it("stops when it is told to", async () => {
