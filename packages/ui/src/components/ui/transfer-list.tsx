@@ -180,8 +180,11 @@ interface SideState {
   titleId: string;
 }
 
-interface TransferListState
-  extends Required<Pick<TransferListOwnProps, "actions" | "sortable" | "height" | "size">> {
+interface TransferListState {
+  actions: "buttons" | "instant";
+  sortable: boolean;
+  height: number | string;
+  size: "sm" | "md" | "lg";
   start: SideState;
   end: SideState;
   startList: RefObject<HTMLDivElement | null>;
@@ -561,7 +564,7 @@ export const TransferListPanel = forwardRef<HTMLDivElement, TransferListPanelPro
     );
     const nothing = query.trim() ? words.noResults : words.empty(side);
     const shared = {
-      ref: isStart ? state.startList : state.endList,
+      ref: (isStart ? state.startList : state.endList) as RefObject<HTMLDivElement>,
       "aria-labelledby": titleId,
       "aria-invalid": isInvalid || undefined,
       variant: "plain" as const,
