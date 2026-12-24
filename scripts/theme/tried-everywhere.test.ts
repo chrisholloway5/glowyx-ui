@@ -15,14 +15,16 @@ async function built(css: string): Promise<string> {
 
 /** Whether the element itself has to have a class, an id or a tag, or be the root or a host. */
 function isNamed(selector: Selector): boolean {
-  const last = selector.slice(selector.findLastIndex(({ type }) => type === "combinator") + 1);
-  return last.some(
-    (part) =>
-      part.type === "class" ||
-      part.type === "id" ||
-      part.type === "type" ||
-      (part.type === "pseudo-class" && (part.kind === "host" || part.kind === "root")),
-  );
+  const last = selector.map(({ type }) => type).lastIndexOf("combinator") + 1;
+  return selector
+    .slice(last)
+    .some(
+      (part) =>
+        part.type === "class" ||
+        part.type === "id" ||
+        part.type === "type" ||
+        (part.type === "pseudo-class" && (part.kind === "host" || part.kind === "root")),
+    );
 }
 
 /** How many selectors there are, and how many of them a browser tries on every element of a page. */
