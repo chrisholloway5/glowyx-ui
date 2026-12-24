@@ -16,11 +16,11 @@ export function FontWeights({
 }) {
   const typed = useWords();
   return (
-    <ul className="border-border border-t">
+    <ul className="@container border-border border-t">
       {weights.map((weight) => (
         <li
           key={weight}
-          className="grid grid-cols-[minmax(0,1fr)] items-baseline gap-x-6 border-border border-b py-2 sm:grid-cols-[9rem_minmax(0,1fr)]"
+          className="grid grid-cols-[minmax(0,1fr)] items-baseline gap-x-6 border-border border-b py-2 @md:grid-cols-[9rem_minmax(0,1fr)]"
         >
           <span className="text-muted-foreground text-sm tabular-nums">
             {weight} {weightName(weight)}
