@@ -75,6 +75,7 @@ const barSizes = {
     signs: "gap-2.5 [&_svg]:size-3",
     pill: "h-5 px-2",
     tab: "h-6 px-2",
+    besideTabs: "pt-2",
   },
   md: {
     row: "min-h-10 gap-3 px-3.5 text-xs",
@@ -82,6 +83,7 @@ const barSizes = {
     signs: "gap-3 [&_svg]:size-3.5",
     pill: "h-6 px-3",
     tab: "h-8 px-3",
+    besideTabs: "pt-2",
   },
   lg: {
     row: "min-h-12 gap-4 px-4 text-sm",
@@ -89,6 +91,7 @@ const barSizes = {
     signs: "gap-4 [&_svg]:size-4",
     pill: "h-8 px-4",
     tab: "h-9 px-4",
+    besideTabs: "pt-3",
   },
 } as const;
 
@@ -187,6 +190,8 @@ export const BrowserFrame = forwardRef<HTMLElement, BrowserFrameProps>(function 
         data-slot="browser-frame-controls"
         className={cn(
           "flex shrink-0 items-center text-muted-foreground",
+          // Tabs stand on the lower edge of the bar, so their middle is lower than its own.
+          bar === "tabs" && sizes.besideTabs,
           controls === "dots"
             ? [
                 sizes.dots,

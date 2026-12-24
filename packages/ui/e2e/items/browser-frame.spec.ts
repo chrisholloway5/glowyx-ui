@@ -67,6 +67,19 @@ test("tabs without room are left out whole", async ({ page }) => {
   for (const tab of seen) expect(tab.right).toBeLessThanOrEqual(row.x + row.width + 1);
 });
 
+test("the dots stand at the height of the tabs", async ({ page }) => {
+  await open(page);
+  const middle = async (slot: string) => {
+    const box = await page
+      .getByTestId("narrow-tabs")
+      .locator(`[data-slot=browser-frame-${slot}]`)
+      .first()
+      .boundingBox();
+    return (box?.y ?? 0) + (box?.height ?? 0) / 2;
+  };
+  expect(Math.abs((await middle("dot")) - (await middle("tab-title")))).toBeLessThan(1.5);
+});
+
 test("Tab finds what scrolls and what is live, and the bar stays", { tag: "@engines" }, async ({
   page,
 }) => {
