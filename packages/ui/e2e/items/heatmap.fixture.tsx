@@ -30,6 +30,19 @@ if (root) {
         label="Names"
         locale="en-US"
       />
+      <Heatmap
+        data={[{ day: "Monday", a: -0.16, b: 0.18 }]}
+        index="day"
+        series={[
+          { key: "a", label: "A" },
+          { key: "b", label: "B" },
+        ]}
+        showValues="always"
+        totals="rows"
+        format={{ style: "percent", signDisplay: "exceptZero" }}
+        label="Change"
+        locale="en-US"
+      />
     </div>,
   );
 }

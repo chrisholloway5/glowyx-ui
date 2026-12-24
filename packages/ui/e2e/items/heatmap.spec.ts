@@ -64,3 +64,25 @@ test("a few columns keep all their names on a phone", async ({ page }) => {
     expect(box?.width).toBeGreaterThan(box?.height ?? 0);
   }
 });
+
+test("a sign stays before its number in a right-to-left page", async ({ page }) => {
+  await open(page, { dir: "rtl" });
+  // Where each letter is drawn, from left to right.
+  const drawn = (slot: string) =>
+    chart(page, "Change")
+      .locator(`[data-slot="heatmap-${slot}"]`)
+      .first()
+      .evaluate((el) => {
+        const text = el.firstChild as Text;
+        const letters = Array.from(text.data, (letter, i) => {
+          const range = document.createRange();
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+          return { letter, left: range.getBoundingClientRect().left };
+        });
+        letters.sort((a, b) => a.left - b.left);
+        return letters.map(({ letter }) => letter).join("");
+      });
+  expect(await drawn("value")).toBe("-16%");
+  expect(await drawn("total")).toBe("+2%");
+});

@@ -58,7 +58,7 @@ describe("readHeatmap", () => {
     expect(sums.rows).toEqual([
       { text: "10", share: 0.25 },
       { text: "40", share: 1 },
-      { text: "–", share: 0 },
+      { text: null, share: 0 },
     ]);
     expect(sums.columns.map(({ text }) => text)).toEqual(["20", "30"]);
     expect(sums.all).toBe("50");
@@ -91,6 +91,9 @@ describe("readHeatmap", () => {
     const { rows } = read([{ day: "Mon" }, { day: "Mon" }]);
     expect(new Set(rows.map(({ id }) => id)).size).toBe(2);
     expect(rows.map(({ label }) => label)).toEqual(["Mon", "Mon"]);
+    // A name that looks like one of those that are made up.
+    const mixed = read([{ day: "Mon" }, { day: "Mon" }, { day: "Mon (2)" }]).rows;
+    expect(new Set(mixed.map(({ id }) => id)).size).toBe(3);
   });
 
   it("knows when there is nothing", () => {

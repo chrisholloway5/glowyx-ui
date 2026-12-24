@@ -48,6 +48,7 @@ const heatmapProps = {
       "Sums at the end of the rows, below the columns, or both, as small bars with their number. Missing values are left out.",
   },
   legend: heatmapRows.legend,
+  rangeLabel: heatmapRows.rangeLabel,
   valueLabel: heatmapRows.valueLabel,
   value: {
     type: "string | null",

@@ -163,6 +163,30 @@ describe("Heatmap", () => {
     expect(slots("cell")).toHaveLength(6);
   });
 
+  it("keeps the picked cell and the reader's place while the data is away", async () => {
+    const { rerender } = render(chart({ defaultValue: null }));
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}{ArrowRight}{Enter}{ArrowLeft}");
+    rerender(chart({ defaultValue: null, data: [], loading: true }));
+    rerender(chart({ defaultValue: null }));
+    expect(slots("picked")).toHaveLength(1);
+    expect(slots("picked")[0]?.style.gridArea).toBe("3 / 3");
+    expect(said()).toBe("Tuesday, 9:00: 3 orders");
+  });
+
+  it("says that a row without values has no sum, and not a dash", () => {
+    render(
+      chart({ data: [...rows, { day: "Sunday", h9: null, h14: null, h20: null }], totals: "rows" }),
+    );
+    expect(slots("row-total")[2]).toHaveTextContent("–");
+    expect(table().at(-1)).toEqual(["Sunday", "No data", "No data", "No data", "No data"]);
+  });
+
+  it("takes the words for the steps of its key", () => {
+    render(chart({ rangeLabel: (from, to) => `${from} bis ${to}` }));
+    expect(slots("legend-range")[0]).toHaveTextContent("0 bis 10");
+  });
+
   it("draws a single cell, and rows of the same name", () => {
     const { unmount } = render(chart({ data: rows.slice(0, 1), series: hours.slice(1, 2) }));
     expect(said()).toBe("Monday, 14:00: 12 orders");

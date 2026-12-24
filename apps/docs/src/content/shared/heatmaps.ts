@@ -19,6 +19,12 @@ export const heatmapRows = {
     default: "true",
     description: "Whether the steps, or the categories, are explained below.",
   },
+  rangeLabel: {
+    type: "(from, to) => string",
+    default: '"0 to 40"',
+    description:
+      "What a screen reader says of a step in the legend. from or to is null for one without an end.",
+  },
 } satisfies Record<string, PropRow>;
 
 /** The note on the colours of both, before the one on all charts. */

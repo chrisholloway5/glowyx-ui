@@ -52,7 +52,8 @@ export interface HeatmapKind {
 }
 
 export interface HeatmapSum {
-  text: string;
+  /** Null where every value is missing. */
+  text: string | null;
   /** Of the largest sum, 0 to 1. */
   share: number;
 }
@@ -80,7 +81,7 @@ export interface HeatmapView {
   /** What a cell is called in tooltip, slider and table, or null for a missing one. */
   textAt: (row: number, column: number) => string | null;
   /** The sums of the rows and of the columns without missing values, and of all. */
-  sums: { rows: HeatmapSum[]; columns: HeatmapSum[]; all: string };
+  sums: { rows: HeatmapSum[]; columns: HeatmapSum[]; all: string | null };
 }
 
 const add = (list: readonly (number | null)[]) =>
@@ -110,13 +111,21 @@ export function readHeatmap(
     valueLabel?: ValueLabel | undefined;
   },
 ): HeatmapView {
+  const names = data.map((row) => labelOf(row, idKey));
+  const taken = new Set(names);
   const seen = new Map<string, number>();
-  const rows = data.map((row) => {
-    const id = labelOf(row, idKey);
-    const before = seen.get(id) ?? 0;
-    seen.set(id, before + 1);
-    // Two rows of one name are two rows all the same.
-    return { id: before ? `${id} (${before + 1})` : id, label: labelOf(row, index) };
+  const rows = data.map((row, at) => {
+    const name = names[at] as string;
+    let count = (seen.get(name) ?? 0) + 1;
+    let id = name;
+    // Two rows of one name are two rows all the same, and a made-up id is never the name of a third.
+    while (count > 1 && taken.has(id)) {
+      id = `${name} (${count})`;
+      if (taken.has(id)) count++;
+    }
+    seen.set(name, count);
+    taken.add(id);
+    return { id, label: labelOf(row, index) };
   });
   const values = data.map((row) => keys.map((key) => (known ? null : readValue(row, key))));
   const kinds = known
@@ -169,7 +178,7 @@ export function readHeatmap(
   const sumUp = (sums: (number | null)[]) => {
     const most = Math.max(...sums.map((sum) => Math.abs(sum ?? 0)));
     return sums.map((sum) => ({
-      text: sum === null ? "–" : plain(sum),
+      text: sum === null ? null : plain(sum),
       share: most > 0 ? Math.abs(sum ?? 0) / most : 0,
     }));
   };
@@ -192,7 +201,7 @@ export function readHeatmap(
     sums: {
       rows: sumUp(values.map(add)),
       columns: sumUp(keys.map((_, column) => add(values.map((list) => list[column] ?? null)))),
-      all: total === null ? "–" : plain(total),
+      all: total === null ? null : plain(total),
     },
   };
 }

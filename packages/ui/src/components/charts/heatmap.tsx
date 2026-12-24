@@ -19,7 +19,12 @@ import { type ColorScaleOptions, noValueFill } from "../../lib/chart-color-scale
 import { seriesStyle, shadeOf } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { exactFormat, type LabelKey, type NumericKey, round } from "../../lib/chart-utils.js";
-import { type HeatmapView, readHeatmap, type ValueLabel } from "../../lib/heatmap-values.js";
+import {
+  type HeatmapSum,
+  type HeatmapView,
+  readHeatmap,
+  type ValueLabel,
+} from "../../lib/heatmap-values.js";
 import { matrixStep } from "../../lib/mark-steps.js";
 import {
   ChartFigure,
@@ -27,7 +32,7 @@ import {
   type ChartFigureProps,
   chartHeights,
 } from "./chart-figure.js";
-import { ChartScaleLegend } from "./chart-scale-legend.js";
+import { ChartScaleLegend, type ChartScaleLegendProps } from "./chart-scale-legend.js";
 import { ChartTooltip } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
 import { cellUnder, MatrixCells } from "./matrix-cells.js";
@@ -77,6 +82,8 @@ export interface HeatmapOwnProps<T extends object = object>
   cellRatio?: number | "fill" | undefined;
   /** Whether the steps, or the categories, are explained below. Default true. */
   legend?: boolean | undefined;
+  /** What a screen reader says of a step in the legend. Default "0 to 40", and "80 and over" for one without an end. */
+  rangeLabel?: ChartScaleLegendProps["rangeLabel"] | undefined;
   /** Names over neighbouring columns. Their spans add up to the number of columns. */
   columnGroups?: readonly { label: string; span: number }[] | undefined;
   /** Sums at the end of the rows, below the columns, or both. Default "none". */
@@ -119,13 +126,21 @@ const slot = "heatmap";
 const cellSizes = { sm: 1.75, md: 2.5, lg: 3.5 } as const;
 /** The room for a text of so many letters, in rem. */
 const roomFor = (letters: number) => letters * 0.47 + 0.5;
+/** Each text goes its own way: in a right-to-left page "-16%" would otherwise be written "16%-". */
+const ownWay =
+  "[&_[data-slot=heatmap-total]]:[unicode-bidi:plaintext] [&_[data-slot=heatmap-value]]:[unicode-bidi:plaintext]";
+/** The sums as they are drawn. */
+const drawn = (sums: readonly HeatmapSum[]) =>
+  sums.map(({ text, share }) => ({ text: text ?? "–", share }));
 
-interface PlotProps
-  extends Pick<
-    ErasedProps,
-    "cellRatio" | "columnGroups" | "value" | "defaultValue" | "onValueChange"
-  > {
+interface PlotProps extends Pick<ErasedProps, "cellRatio" | "columnGroups"> {
   label: string;
+  /** The picked cell. */
+  picked: string | null;
+  /** Left out where cells can't be picked. */
+  onPick: ((value: string | null, cell: HeatmapCell | null) => void) | undefined;
+  /** Where the cursor keeps its cell while the data is away. */
+  keep: { current: string | null };
   mark: "cell" | "circle";
   actionText: (name: string, picked: boolean) => string;
   hintLabel: string;
@@ -150,9 +165,9 @@ function HeatmapPlot({
   cellRatio,
   columnGroups,
   sums,
-  value,
-  defaultValue,
-  onValueChange,
+  picked,
+  onPick,
+  keep,
   actionText,
   hintLabel,
   noValueLabel,
@@ -175,17 +190,11 @@ function HeatmapPlot({
     return view.textAt(row, column) ?? noValueLabel;
   };
 
-  const [picked, setPicked] = useOwnState(value, defaultValue ?? null, undefined);
-  const canPick = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
   const pickedAt = picked === null ? -1 : ids.indexOf(picked);
   const pick = (at: number) => {
     const { row, column } = placeOf(at);
-    const next = at === pickedAt ? null : (ids[at] as string);
-    setPicked(next);
-    onValueChange?.(
-      next,
-      next === null ? null : { row, column: (columns[column] as HeatmapColumn).key },
-    );
+    if (at === pickedAt) onPick?.(null, null);
+    else onPick?.(ids[at] as string, { row, column: (columns[column] as HeatmapColumn).key });
   };
 
   const plotRef = useRef<HTMLDivElement>(null);
@@ -205,7 +214,8 @@ function HeatmapPlot({
         rtl: plotRef.current !== null && getComputedStyle(plotRef.current).direction === "rtl",
       })(from, key),
     textAt: (at) => `${nameOf(at)}: ${textOf(at)}`,
-    onPick: canPick ? pick : undefined,
+    onPick: onPick && pick,
+    place: keep,
   });
   const { active, index, show, hide } = cursor;
   useEffect(() => {
@@ -239,6 +249,7 @@ function HeatmapPlot({
       active={at}
       picked={pickedAt < 0 ? null : placeOf(pickedAt)}
       follow={cursor.inUse && !cursor.byPointer}
+      className={ownWay}
     />
   );
   return (
@@ -274,7 +285,7 @@ function HeatmapPlot({
           />
         ) : null}
       </ChartFigurePlot>
-      {canPick ? (
+      {onPick ? (
         <MarkAction
           slot={`${slot}-action`}
           text={index === null ? hintLabel : nameOf(index)}
@@ -353,6 +364,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
     showValues = "auto",
     cellRatio,
     legend = true,
+    rangeLabel,
     columnGroups,
     totals = "none",
     totalLabel = "Total",
@@ -389,6 +401,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
   );
   const { rows, values, kinds, sums, missing } = view;
   const pointer = useRef<Pick<ChartCursor, "show" | "hide"> | null>(null);
+  // Both here and not in the plot, which goes while the data is away.
+  const keep = useRef<string | null>(null);
+  const [picked, setPicked] = useOwnState(value, defaultValue ?? null, undefined);
+  const canPick = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
   const connect = useCallback((cursor: Pick<ChartCursor, "show" | "hide">) => {
     pointer.current = cursor;
   }, []);
@@ -443,13 +459,16 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
           header: label,
           cells: [
             ...series.map((_, column) => view.textAt(row, column) ?? noValueLabel),
-            ...(ends ? [sums.rows[row]?.text ?? ""] : []),
+            ...(ends ? [sums.rows[row]?.text ?? noValueLabel] : []),
           ],
         })),
         foot: foot
           ? {
               header: totalLabel,
-              cells: [...sums.columns.map(({ text }) => text), ...(ends ? [sums.all] : [])],
+              cells: [
+                ...sums.columns.map(({ text }) => text ?? noValueLabel),
+                ...(ends ? [sums.all ?? noValueLabel] : []),
+              ],
             }
           : undefined,
       }}
@@ -479,7 +498,15 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
     >
       <HeatmapPlot
         {...{ view, mark, size, cellRatio, columnGroups, noValueLabel, actionText, hintLabel }}
-        {...{ value, defaultValue, onValueChange }}
+        {...{ picked, keep }}
+        onPick={
+          canPick
+            ? (next, cell) => {
+                setPicked(next);
+                onValueChange?.(next, cell);
+              }
+            : undefined
+        }
         label={props.label}
         columns={series}
         showValues={categories ? "always" : showValues}
@@ -487,8 +514,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
           ends || foot
             ? {
                 label: totalLabel,
-                rows: ends ? sums.rows : undefined,
-                columns: foot ? sums.columns : undefined,
+                rows: ends ? drawn(sums.rows) : undefined,
+                columns: foot ? drawn(sums.columns) : undefined,
               }
             : undefined
         }
@@ -504,6 +531,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
             format={(value) => edge.format(value + 0)}
             noValue={missing}
             noValueLabel={noValueLabel}
+            rangeLabel={rangeLabel}
           />
         )
       ) : null}
