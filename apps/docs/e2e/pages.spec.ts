@@ -27,7 +27,7 @@ test("the check of a page finds what is wrong with it", async ({ page }) => {
   await page.route("**/broken/", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<main><p style="width: 400px">No heading</p></main>
+      body: `<main id="content"><p style="width: 400px" id="content">No heading</p></main>
         <script>console.error("a warning"); throw new Error("a fault")</script>`,
     }),
   );
@@ -41,6 +41,7 @@ test("the check of a page finds what is wrong with it", async ({ page }) => {
     "has no way to install it",
     "has no table of props",
     "has no table of variants",
+    "has two parts with the address #content",
     expect.stringMatching(/^is 4\d\dpx wide in a window of 320px$/),
   ]);
   expect(await pageProblems(page, { path: "/broken/", drawn: true, panel: true })).toContain(
