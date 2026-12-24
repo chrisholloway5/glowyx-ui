@@ -36,7 +36,7 @@ export default {
     {
       id: "what-stays",
       title: "What stays",
-      text: "The corners, the sizes and the hues of the theme. The colours of a chart stay as well: they have 3:1 already, and closer to the text they would look more like each other. A number that stands on one has 4.5:1.",
+      text: "The corners, the sizes and the hues of the theme. The colours of a chart stay as well: they have 3:1 already, and closer to the text they would look more like each other. A number that stands on one has 4.5:1. The yellow behind words that a search has found stays too: by night they have 5.5:1 on it.",
     },
     {
       id: "own-colours",
