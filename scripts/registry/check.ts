@@ -110,6 +110,18 @@ function expectInstalled(app: string, names: readonly string[]): void {
   ]);
 }
 
+/** Puts the installed stylesheets after the others that the app's own one imports, as their pages say. */
+function importSheets(app: string, sheets: readonly string[]): void {
+  if (sheets.length === 0) return;
+  const css = stylesOf(app);
+  const at = css.indexOf("\n", css.lastIndexOf("@import ")) + 1;
+  const lines = sheets.map((path) => {
+    const from = relative(join(app, "src"), join(app, path)).replaceAll("\\", "/");
+    return `@import "${from.startsWith(".") ? from : `./${from}`}";\n`;
+  });
+  writeFileSync(join(app, "src/index.css"), css.slice(0, at) + lines.join("") + css.slice(at));
+}
+
 /**
  * Writes the app's own code: it uses every installed file, so that the build compiles all of them, and
  * draws every example of ours that the installed files are enough for. An example is written for
@@ -117,7 +129,12 @@ function expectInstalled(app: string, names: readonly string[]): void {
  * examples it draws, and which not.
  */
 function writeMain(app: string, names: readonly string[]): { drawn: number; left: string[] } {
-  const files = [...servedFiles(names, served, folders).keys()];
+  const installed = [...servedFiles(names, served, folders).keys()];
+  const files = installed.filter((path) => /\.tsx?$/.test(path));
+  importSheets(
+    app,
+    installed.filter((path) => path.endsWith(".css")),
+  );
   const aliasOf = (path: string) => path.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
   const there = new Set(files.map(aliasOf));
   const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);

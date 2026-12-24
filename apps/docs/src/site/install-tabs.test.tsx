@@ -74,13 +74,15 @@ function importsOf(sources: string[]) {
   return { items: [...items], packages: [...packages], files: [...files] };
 }
 
-/** An item with everything the CLI adds along with it. */
-function withDependencies(name: string): RegistryItem[] {
+/** An item with everything the CLI adds along with it, each once: two may need each other. */
+function withDependencies(name: string, seen = new Set<string>()): RegistryItem[] {
+  if (seen.has(name)) return [];
+  seen.add(name);
   const item = readItem(name);
   const others = (item.registryDependencies ?? []).map(
     (url) => /([\w-]+)\.json$/.exec(url)?.[1] ?? url,
   );
-  return [item, ...others.flatMap(withDependencies)];
+  return [item, ...others.flatMap((other) => withDependencies(other, seen))];
 }
 
 /** Every file of the registry as the CLI writes it, by its path. */
@@ -157,7 +159,7 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
       return url.slice(REGISTRY_URL.length + 1).replace(/\.json$/, "");
     });
     expect(slugs[0]).toBe(item.id);
-    const items = slugs.flatMap(withDependencies);
+    const items = slugs.flatMap((name) => withDependencies(name));
     expect(items.map((item) => item.name)).toEqual(expect.arrayContaining(needed().items));
     const packages = items.flatMap((item) => item.dependencies ?? []).map(packageOf);
     expect([...packages, ...installed]).toEqual(expect.arrayContaining(needed().packages));
@@ -177,7 +179,7 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
     expect(installed).not.toContain("");
     expect(installed).toEqual(expect.arrayContaining([...imported.packages, ...needed().packages]));
     const copied = files.map(({ title }) => title.replace(/^.*\/|\.tsx?$/g, ""));
-    const elsewhere = linked.flatMap(withDependencies).map((item) => item.name);
+    const elsewhere = linked.flatMap((name) => withDependencies(name)).map((item) => item.name);
     expect([...copied, ...elsewhere]).toEqual(expect.arrayContaining(needed().items));
   });
 });

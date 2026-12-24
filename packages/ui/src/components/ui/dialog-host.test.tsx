@@ -168,6 +168,8 @@ describe("openDialog", () => {
     const { answer: first } = await askNow("First");
     const { answer: second } = await askNow("Second");
     expect(document.querySelectorAll("[data-slot=dialog-backdrop]")).toHaveLength(2);
+    const above = screen.getByRole("dialog", { name: "Second" });
+    await waitFor(() => expect(above.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     expect(await second).toBeUndefined();
     await waitFor(() => expect(screen.queryByText("Second")).toBeNull());

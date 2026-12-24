@@ -3037,6 +3037,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-merged-refs",
     "hooks/use-part",
     "hooks/use-reduced-motion",
+    "hooks/use-theme-scope",
     "lib/button-variants",
     "lib/card-classes",
     "lib/dialog-frame",
@@ -3046,6 +3047,8 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/keep-open-on-toast-press",
     "lib/merge-class-name",
     "lib/popup-styles",
+    "lib/theme-scope-context",
+    "lib/theme-settings",
   ],
   "expanding-panels": [
     "components/effects/expanding-panels",

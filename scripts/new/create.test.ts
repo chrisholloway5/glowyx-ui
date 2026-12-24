@@ -118,7 +118,7 @@ describe("newPiece", () => {
     // Under another name no test would measure its contrast.
     expect(make("theme", "ocean")).toThrow('the id of a theme starts with "theme-": "theme-ocean"');
     expect(make("font", "button")).toThrow('"button" is taken: it is a component, "Button"');
-    expect(make("component", "date-picker")).toThrow(
+    expect(make("component", "made-up-picker")).toThrow(
       /^a component needs --category, one of forms, dates, /,
     );
     expect(make("effect", "rain", { category: "forms" })).toThrow(/one of text-effects/);

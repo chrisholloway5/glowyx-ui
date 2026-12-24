@@ -278,7 +278,9 @@ describe("RankingList", () => {
     // Enter in the number moves, and doesn't send.
     await userEvent.keyboard("2{Enter}");
     expect(onSubmit).not.toHaveBeenCalled();
-    expect(screen.queryByText("Put them in order, or keep this one.")).toBeNull();
+    await waitFor(() =>
+      expect(screen.queryByText("Put them in order, or keep this one.")).toBeNull(),
+    );
     await userEvent.click(button("Send"));
     expect(onSubmit).toHaveBeenLastCalledWith(["range", "price", "space", "looks"]);
 

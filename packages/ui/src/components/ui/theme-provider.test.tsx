@@ -326,6 +326,7 @@ it("stays on html when the app writes a class of its own there anew", () => {
   expect(root.style.colorScheme).toBe("dark");
   act(() => page?.unmount());
   // React 18 takes these away as well.
+  if (!document.documentElement) document.append(root);
   if (!document.body) root.append(document.createElement("head"), document.createElement("body"));
 });
 

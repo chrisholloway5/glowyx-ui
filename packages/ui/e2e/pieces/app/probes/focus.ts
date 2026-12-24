@@ -133,6 +133,18 @@ export async function focusStops(): Promise<{ kinds: number[]; nameless: string[
   return { kinds: [...kinds.values()], nameless };
 }
 
+/** Whether its middle is beside what a box that scrolls sideways shows. */
+function isAside(el: Element): boolean {
+  const { left, width } = el.getBoundingClientRect();
+  const middle = left + width / 2;
+  for (let up = el.parentElement; up; up = up.parentElement) {
+    if (!/auto|scroll/.test(getComputedStyle(up).overflowX)) continue;
+    const box = up.getBoundingClientRect();
+    if (middle < box.left || middle > box.right) return true;
+  }
+  return false;
+}
+
 /** Leaves whatever has the focus, and brings a stop into view. Says where it is, if it is still there. */
 export async function leave(at: number): Promise<Box | undefined> {
   blur();
@@ -144,6 +156,11 @@ export async function leave(at: number): Promise<Box | undefined> {
   await frames(2);
   for (let i = 0; i < 5 && document.activeElement !== document.body; i++) {
     blur();
+    await frames(2);
+  }
+  // A row that snaps from page to page may have gone on to the next one.
+  if (isAside(el)) {
+    el.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
     await frames(2);
   }
   const { x, y, width, height } = el.getBoundingClientRect();
