@@ -287,15 +287,17 @@ async function photoOf(
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
-  const write = (type: string) =>
-    new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
   try {
     if (!context) throw new Error("Glowyx UI: this browser has no 2D canvas left for the photo.");
-    if (type === "image/jpeg") {
-      // It has no transparency, and a chosen drawing would get a black ground.
-      context.fillStyle = "#fff";
-      context.fillRect(0, 0, width, height);
-    }
+    const write = (type: string) => {
+      if (type === "image/jpeg") {
+        // It has no transparency, and a chosen drawing would get a black ground.
+        context.globalCompositeOperation = "destination-over";
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, width, height);
+      }
+      return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+    };
     context.imageSmoothingQuality = "high";
     context.drawImage(source, crop.x, crop.y, crop.width, crop.height, 0, 0, width, height);
     let blob = await write(type);
@@ -479,7 +481,7 @@ export interface CameraCaptureOwnProps {
   countdown?: 0 | 3 | 10 | undefined;
   /**
    * A camera from your own `useCamera`, to read its picture or to steer it from outside. Give that one
-   * the `facing`.
+   * the `facing`, and change it in `onFacingChange`: without that nobody is offered another camera.
    */
   camera?: UseCameraReturn | undefined;
   /**
@@ -639,6 +641,8 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
   });
   const camera = cameraProp ?? own;
   const { status, stream, devices, start, stop, takePhoto } = camera;
+  // The chosen one may have been pulled out, and the next try would ask for it again and again.
+  if (device && status === "error") setDevice(null);
 
   /** Taken or chosen, but not used yet. */
   const [draft, setDraft] = useState<{ file: File; isTaken: boolean } | null>(null);
@@ -836,6 +840,9 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
 
   const photo = useObjectUrl(draft?.file ?? value);
   const looks = trackOf(stream)?.getSettings?.().facingMode;
+  // Somebody else's camera is switched by them, and they hear only of the side it should look to.
+  const isSwitchable =
+    devices.length > 1 && (!cameraProp || (!!onFacingChange && (!!looks || isSwitching)));
   const isMirrored = mirror ?? (looks ? looks === "user" : facing === "user");
   const advice = view === "live" && guide !== "none" ? labels[guideLabels[guide]] : undefined;
 
@@ -1059,7 +1066,7 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
                     <FlashlightIcon />
                   </IconToggle>
                 )}
-                {devices.length > 1 ? (
+                {isSwitchable ? (
                   <IconButton
                     size="lg"
                     label={labels.switchCamera}

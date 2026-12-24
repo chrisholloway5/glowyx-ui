@@ -4,7 +4,12 @@ import { StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MockIntersectionObserver } from "../../../test/observers.js";
-import { CameraCapture, type CameraCaptureProps, useCamera } from "./camera-capture.js";
+import {
+  CameraCapture,
+  type CameraCaptureProps,
+  type UseCameraReturn,
+  useCamera,
+} from "./camera-capture.js";
 import { Field, FieldLabel } from "./field.js";
 
 let settings: MediaTrackSettings = {};
@@ -34,6 +39,7 @@ let streams: FakeStream[] = [];
 let cameras = 1;
 const getUserMedia = vi.fn<(constraints: MediaStreamConstraints) => Promise<FakeStream>>();
 const drawImage = vi.fn();
+const fillRect = vi.fn();
 const states = () => streams.map(({ tracks }) => tracks[0]?.readyState);
 const refuse = (name: string) =>
   getUserMedia.mockImplementationOnce(async () => {
@@ -49,6 +55,7 @@ beforeEach(() => {
   hasTorch = false;
   cameras = 1;
   drawImage.mockReset();
+  fillRect.mockReset();
   getUserMedia.mockReset().mockImplementation(async () => {
     const stream = new FakeStream();
     streams.push(stream);
@@ -67,7 +74,7 @@ beforeEach(() => {
   vi.spyOn(HTMLVideoElement.prototype, "videoHeight", "get").mockReturnValue(1200);
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
     drawImage,
-    fillRect: vi.fn(),
+    fillRect,
   } as never);
   vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((done, type) =>
     done(new Blob(["photo"], { type: type ?? "image/png" })),
@@ -309,6 +316,68 @@ describe("CameraCapture", () => {
     expect(getUserMedia.mock.lastCall?.[0]).toMatchObject({
       video: { deviceId: { exact: "cam-1" } },
     });
+  });
+
+  it("takes any camera again once the chosen one has been pulled out", async () => {
+    cameras = 2;
+    settings = { deviceId: "cam-0" };
+    const { user } = await start();
+    await user.click(button("Switch camera"));
+    await settle();
+    act(() => streams[1]?.tracks[0]?.vanish());
+    await user.click(button("Try again"));
+    await settle();
+    expect(getUserMedia).toHaveBeenCalledTimes(3);
+    expect(getUserMedia.mock.lastCall?.[0]).toMatchObject({
+      video: { facingMode: { ideal: "user" } },
+    });
+    expect(states()).toEqual(["ended", "ended", "live"]);
+  });
+
+  it("offers to switch a camera of the app's own only where the app hears of it", () => {
+    const camera: UseCameraReturn = {
+      status: "live",
+      error: null,
+      stream: new FakeStream() as unknown as MediaStream,
+      devices: [{}, {}] as MediaDeviceInfo[],
+      torch: null,
+      start: vi.fn(),
+      stop: vi.fn(),
+      setTorch: vi.fn(),
+      takePhoto: vi.fn(),
+      videoRef: vi.fn(),
+    };
+    const onFacingChange = vi.fn();
+    settings = { facingMode: "user" };
+    const { rerender } = render(<CameraCapture camera={camera} />);
+    expect(none("Switch camera")).toBeNull();
+    rerender(<CameraCapture camera={camera} onFacingChange={onFacingChange} />);
+    fireEvent.click(button("Switch camera"));
+    expect(onFacingChange).toHaveBeenCalledWith("environment");
+    // It keeps the button, and with it the focus, until the other one is there.
+    rerender(
+      <CameraCapture
+        camera={{ ...camera, status: "asking", stream: null }}
+        onFacingChange={onFacingChange}
+      />,
+    );
+    expect(button("Switch camera")).toBeInTheDocument();
+    // A computer's cameras don't say which way they look, so nobody could be told.
+    settings = {};
+    rerender(<CameraCapture camera={{ ...camera }} onFacingChange={onFacingChange} />);
+    expect(none("Switch camera")).toBeNull();
+  });
+
+  it("puts white behind a drawing that becomes a JPEG because the browser writes no WebP", async () => {
+    vi.mocked(HTMLCanvasElement.prototype.toBlob).mockImplementation((done, type) =>
+      done(new Blob(["x"], { type: type === "image/webp" ? "image/png" : (type as string) })),
+    );
+    const { container } = render(<CameraCapture output={{ type: "image/webp" }} />);
+    fireEvent.change(container.querySelector("input[type=file]") as Element, {
+      target: { files: [new File(["x"], "logo.png", { type: "image/png" })] },
+    });
+    await screen.findByRole("button", { name: "Use photo" });
+    expect(fillRect).toHaveBeenCalledTimes(1);
   });
 
   it("has a switch for the light where the camera has one", async () => {
