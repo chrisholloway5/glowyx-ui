@@ -14,14 +14,14 @@ import {
 
 type Values = Readonly<Record<string, string>>;
 
-/** Splits at the commas that stand in no brackets. */
-function parts(text: string): string[] {
+/** Splits at the commas, or at another sign, that stand in no brackets. */
+function parts(text: string, at = ","): string[] {
   const found = [""];
   let depth = 0;
   for (const letter of text) {
     if (letter === "(") depth += 1;
     if (letter === ")") depth -= 1;
-    if (letter === "," && depth === 0) found.push("");
+    if (letter === at && depth === 0) found.push("");
     else found[found.length - 1] += letter;
   }
   return found.map((part) => part.trim());
@@ -31,18 +31,56 @@ function parts(text: string): string[] {
 const inside = (text: string, name: string) =>
   text.startsWith(`${name}(`) && text.endsWith(")") ? text.slice(name.length + 1, -1) : undefined;
 
+/** A variable's value, or what stands behind its comma. */
+function readFrom(variable: string, values: Values): [name: string, value: string] {
+  const [name = "", ...fallback] = parts(variable);
+  const value = values[name.slice(2)] ?? (fallback.length > 0 ? fallback.join(", ") : undefined);
+  if (value === undefined) throw new Error(`${name} has no value and no default`);
+  return [name, value];
+}
+
+/** What `calc(6% * var(--strength, 1))` comes to, 6. As in CSS, signs stand between spaces. */
+function amount(expression: string, values: Values): number {
+  const text = expression.trim();
+  const variable = inside(text, "var");
+  if (variable !== undefined) return amount(readFrom(variable, values)[1], values);
+  const [left = "", sign, ...more] = parts(text, " ").filter((word) => word !== "");
+  if (sign === undefined) {
+    const sum = inside(text, "calc") ?? inside(text, "");
+    const number = sum === undefined ? Number(text.replace(/%$/, "")) : amount(sum, values);
+    if (text === "" || Number.isNaN(number)) throw new Error(`"${text}" is no number`);
+    return number;
+  }
+  // From the left, products first.
+  const sums = [amount(left, values)];
+  const words = [sign, ...more];
+  for (let at = 0; at < words.length; at += 2) {
+    const next = amount(words[at + 1] ?? "", values);
+    const last = sums.length - 1;
+    if (words[at] === "*") sums[last] = (sums[last] ?? 0) * next;
+    else if (words[at] === "/") sums[last] = (sums[last] ?? 0) / next;
+    else if (words[at] === "+") sums.push(next);
+    else if (words[at] === "-") sums.push(-next);
+    else throw new Error(`"${words[at]}" is no sign that the checks know`);
+  }
+  return sums.reduce((sum, each) => sum + each, 0);
+}
+
 /** "var(--primary) 12%" as the colour and its share. */
-function share(part = ""): [string, number | undefined] {
-  const [, before = part, percent] = /^(.*\S)\s+([\d.]+)%$/s.exec(part) ?? [];
-  return [before, percent === undefined ? undefined : Number(percent) / 100];
+function share(part: string | undefined, values: Values): [string, number | undefined] {
+  const words = parts(part ?? "", " ");
+  const last = words.at(-1) ?? "";
+  if (words.length < 2 || !/^calc\(|^[\d.]+%$/.test(last)) return [part ?? "", undefined];
+  const percent = Math.min(100, Math.max(0, amount(last, values)));
+  return [words.slice(0, -1).join(" "), percent / 100];
 }
 
 function mix(text: string, values: Values, path: readonly string[]): Color {
   const [way = "", first, second] = parts(text);
   const space = /^in (oklab|oklch|srgb)$/.exec(way)?.[1];
   if (!space) throw new Error(`"${way}" is no way to mix that the checks know`);
-  const [a, givenA] = share(first);
-  const [b, givenB] = share(second);
+  const [a, givenA] = share(first, values);
+  const [b, givenB] = share(second, values);
   const partA = givenA ?? (givenB === undefined ? 0.5 : 1 - givenB);
   const partB = givenB ?? 1 - partA;
   const whole = partA + partB;
@@ -56,10 +94,8 @@ function colour(expression: string, values: Values, path: readonly string[]): Co
   const text = expression.trim();
   const variable = inside(text, "var");
   if (variable !== undefined) {
-    const [name = "", ...fallback] = parts(variable);
+    const [name, value] = readFrom(variable, values);
     if (path.includes(name)) throw new Error(`${name} reads itself: ${path.join(", ")}`);
-    const value = values[name.slice(2)] ?? (fallback.length > 0 ? fallback.join(", ") : undefined);
-    if (value === undefined) throw new Error(`${name} has no value and no default`);
     return colour(value, values, [...path, name]);
   }
   const mixed = inside(text, "color-mix");

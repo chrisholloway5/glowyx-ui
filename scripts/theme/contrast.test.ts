@@ -58,6 +58,15 @@ describe("resolveColor", () => {
     expect(() => resolveColor("var(--a)", { a: "var(--a)" })).toThrow("--a reads itself");
   });
 
+  it("works out a share that is a sum", () => {
+    const alpha = (share: string) =>
+      parse(resolveColor(`color-mix(in oklab, blue ${share}, transparent)`, { night: "1" }))?.alpha;
+    expect(alpha("calc(6% * var(--strength, 1.5) * (1 + var(--night)))")).toBeCloseTo(0.18);
+    expect(alpha("calc(70% + var(--glass, 85%) - 80%)")).toBeCloseTo(0.75);
+    expect(alpha("calc(60% * 3)") ?? 1).toBe(1);
+    expect(() => alpha("calc(6px * 2)")).toThrow('"6px" is no number');
+  });
+
   it("mixes as a browser does", () => {
     const seen = (expression: string) => checkPair(resolveColor(expression, values), "white").ratio;
     expect(seen("var(--soft)")).toBeCloseTo(checkPair("#ccccff", "white").ratio, 2);
