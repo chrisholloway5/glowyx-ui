@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/social-preview.png" alt="Glowyx UI: accessible React components and animated effects" width="640">
+<img src=".github/assets/social-preview.png" alt="Glowyx UI: accessible React components, charts and animated effects, with a text field, a switch and two buttons from the library over a soft glow" width="640">
 
 # Glowyx UI
 
