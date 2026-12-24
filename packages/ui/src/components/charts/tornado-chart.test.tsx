@@ -150,6 +150,14 @@ describe("TornadoChart", () => {
     expect(renderToString(chart())).toContain("Base 1,500");
   });
 
+  it("takes two assumptions of one name", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(chart({ data: [...rows, { what: "Price", low: 1450, high: 1520 }] }));
+    expect(error).not.toHaveBeenCalled();
+    expect(labels()).toHaveLength(8);
+    error.mockRestore();
+  });
+
   it("lets a row be picked by its name", () => {
     const onValueChange = vi.fn();
     render(chart({ onValueChange }));

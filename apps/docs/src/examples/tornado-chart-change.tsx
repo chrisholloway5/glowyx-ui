@@ -17,8 +17,8 @@ export default function TornadoChartChange() {
       highKey="high"
       base={62}
       measure="change"
-      min={-12}
-      max={12}
+      min={-15}
+      max={15}
       format={{ style: "unit", unit: "kilometer" }}
       label="Range of the electric bike"
       locale="en-US"

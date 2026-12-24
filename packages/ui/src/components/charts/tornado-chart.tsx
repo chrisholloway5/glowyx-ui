@@ -163,7 +163,7 @@ function Halves({
               const inFront = near === index;
               return (
                 <ChartBarLabel
-                  key={`${ids[row]} ${key}`}
+                  key={`${row} ${key}`}
                   at={`${round((from + to) / 2)}%`}
                   // Beside a half in front goes on the other one, whose label needs its own room.
                   from={inFront ? (placeOf(1 - s) ?? middle) : middle}
@@ -308,7 +308,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function TornadoChart(
           ...item.pair.map((value, s) => {
             const input = inputOf(item.row, s);
             return {
-              key: names[s] ?? "",
+              key: s === 0 ? "low" : "high",
               label: input ? `${names[s]} (${input})` : (names[s] ?? ""),
               value,
               text: textOf(value),
