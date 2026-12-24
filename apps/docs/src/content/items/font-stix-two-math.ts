@@ -7,6 +7,15 @@ export default {
   description: "The signs of mathematics, for formulas written in MathML.",
   category: "typography",
   keywords: ["mathml", "formula", "equation", "maths"],
+  notes: [
+    {
+      id: "all-signs",
+      title: "All signs, outside Next.js",
+      text: "The package's usual stylesheet gives the font for letters and digits only, so signs such as ∑ and ∫ stay in another font. Import `latin.css` in its place, which has no such limit. In Next.js there is nothing to change.",
+      code: '@import "@fontsource/stix-two-math/latin.css";',
+      lang: "css",
+    },
+  ],
   font: {
     family: "STIX Two Math",
     import: "STIX_Two_Math",
