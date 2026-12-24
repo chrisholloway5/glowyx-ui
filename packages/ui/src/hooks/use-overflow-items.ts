@@ -142,7 +142,10 @@ function createRow(measureSoon: () => void) {
     isHidden: (element: HTMLElement) => before.has(element),
     box: undefined as HTMLElement | undefined,
     more: undefined as HTMLElement | undefined,
-    /** Set when something came, went or changed its size since the last measure. */
+    /**
+     * Set when something came, went or changed its size since the last measure, and when that gave a
+     * new answer.
+     */
     stale: true,
     frame: 0,
     changed() {
@@ -202,6 +205,10 @@ export function useOverflowItems({
   const moreWidth = useRef(0);
   /** The sizes of the last measure, and how often they were met in a row. */
   const met = useRef({ sizes: "", times: 0 });
+  /** The sizes when it came to rest. `undefined` while each answer is still a new one. */
+  const rest = useRef<string | undefined>("");
+  /** How many new answers there were since something else changed the sizes. */
+  const turns = useRef(0);
   const focusMore = useRef(false);
 
   const ranks = Array.from({ length: count }, (_, index) => priority?.(index) ?? 0);
@@ -231,11 +238,11 @@ export function useOverflowItems({
       }
       const sizes = [asked, room, gap, ...widths].join();
       met.current = { sizes, times: sizes === met.current.sizes ? met.current.times + 1 : 0 };
+      if (rest.current !== undefined && rest.current !== sizes) turns.current = 0;
       const now = (more && widthOf(more)) || moreWidth.current;
       // "+11" may be narrower than "+10", and each then asks for the other. When only the button goes
       // on changing, its widest holds.
       moreWidth.current = met.current.times > 2 ? Math.max(moreWidth.current, now) : now;
-      row.stale = false;
       answered.current = asked;
 
       // Each has its gap, but nothing follows the last. 0.1 for how browsers round.
@@ -252,7 +259,16 @@ export function useOverflowItems({
           leaving.add(index);
         }
       }
+      // Some items are wider in the row than out of it: as wide as the row itself in a list that isn't
+      // laid out in a line. They would come and go for ever, so after a few turns none comes back.
+      if (turns.current > 9) {
+        for (const index of hidden) if (ranks[index] !== Infinity) leaving.add(index);
+      }
       const next = new Set([...leaving].sort((a, b) => a - b));
+      // Hiding changes the sizes, so a new answer is looked at once more, before anybody sees it.
+      row.stale = !isSame(hidden, next);
+      if (row.stale) turns.current++;
+      rest.current = row.stale ? undefined : sizes;
 
       const hadFocus = [...next].some((index) => holdsFocus(items.get(index)));
       const first = [...items].find(([index, item]) => row.isHidden(item) && !next.has(index))?.[1];

@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { type CSSProperties, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { MockResizeObserver, triggerResize } from "../../test/observers.js";
 import { type UseOverflowItemsOptions, useOverflowItems } from "./use-overflow-items.js";
 
@@ -129,6 +129,31 @@ describe("useOverflowItems", () => {
     }
     expect(new Set(seen.slice(4))).toEqual(new Set(["Archive,Move,Delete"]));
   });
+
+  it.each([
+    // Each as wide as the row while it shows, as in a list that isn't laid out in a line.
+    [290, 50, "Reply,Forward,Archive,Move,Delete"],
+    // Each with a `flex-basis`, which only holds in the row. Two of them and the button fit.
+    [100, 20, "Archive,Move,Delete"],
+  ])(
+    "comes to rest when an item %dpx wide is %dpx wide once it is hidden",
+    (seen, away, expected) => {
+      const style = document.head.appendChild(document.createElement("style"));
+      style.textContent = `button { width: ${seen}px } button[inert] { width: ${away}px }`;
+      onTestFinished(() => style.remove());
+      render(<Row itemStyle={{ width: "" }} />);
+      const button = more();
+      expect(button).toBeVisible();
+      for (let i = 0; i < 4; i++) {
+        expect(hidden()).toBe(expected);
+        // Nobody could press a button that is a new one in each frame.
+        expect(more()).toBe(button);
+        act(() => triggerResize(item("Delete")));
+        act(() => vi.advanceTimersByTime(16));
+      }
+      expect(vi.getTimerCount()).toBe(0);
+    },
+  );
 
   it("measures an item whose size changes, once a frame", () => {
     render(<Row />);
