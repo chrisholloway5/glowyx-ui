@@ -30,6 +30,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { fieldClasses } from "../../lib/field-styles.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -534,13 +535,6 @@ interface Place {
   isHidden: boolean;
 }
 
-/** Whether the focus has gone on from a menu that closes, such as into a dialog that an entry opened. */
-function hasGoneOn(): boolean {
-  let element = document.activeElement;
-  while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
-  return element !== null && element !== document.body && !element.closest("[role=menu]");
-}
-
 function MoreMenu({
   label,
   keepSelection,
@@ -574,7 +568,7 @@ function MoreMenu({
       <MenuContent
         align="end"
         finalFocus={() => {
-          if (hasGoneOn()) return false;
+          if (hasFocusGoneOn()) return false;
           const last = before.current;
           return keepSelection && last?.isConnected && last !== document.body ? last : true;
         }}

@@ -10329,6 +10329,18 @@
       ]
     },
     {
+      "name": "focus-after-menu",
+      "type": "registry:lib",
+      "title": "Focus After Menu",
+      "description": "Whether the focus has gone on from a menu that closes, such as into a dialog.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/focus-after-menu.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "font-fallbacks",
       "type": "registry:lib",
       "title": "Font Fallbacks",
