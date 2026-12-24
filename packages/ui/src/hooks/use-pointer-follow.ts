@@ -184,8 +184,9 @@ export function usePointerFollow(
           p.x = tp;
           x.v = y.v = p.v = 0;
         }
-        latest.current.apply({ x: x.x, y: y.x, presence: p.x, box: current });
+        // Asked for first, so that an `apply` that unmounts the component cancels it.
         frame = still ? 0 : requestAnimationFrame(tick);
+        latest.current.apply({ x: x.x, y: y.x, presence: p.x, box: current });
       };
       const wake = () => {
         if (frame) return;

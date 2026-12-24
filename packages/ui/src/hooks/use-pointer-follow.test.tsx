@@ -510,6 +510,17 @@ describe("usePointerFollow", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
+  it("asks for no more frames when apply takes the component away", () => {
+    const apply: Apply = vi.fn();
+    const { unmount } = render(<Probe apply={apply} />);
+    apply.mockImplementationOnce(() => unmount());
+    move(probe(), 150, 125);
+    frame();
+    expect(vi.getTimerCount()).toBe(0);
+    // The frame, and the one that puts everything at rest.
+    expect(apply).toHaveBeenCalledTimes(2);
+  });
+
   it("uses a changed apply on the next frame, without attaching again", () => {
     const resize = watchListeners(window, "resize");
     const first: Apply = vi.fn();
