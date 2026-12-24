@@ -122,6 +122,8 @@ describe("Every guide", () => {
     expect(
       wrong(({ page }) => {
         const body = page.body.cloneNode(true) as HTMLElement;
+        // Slider's own, which places its thumb.
+        for (const script of body.querySelectorAll("script")) script.remove();
         // The options of commands look the same.
         for (const element of body.querySelectorAll("pre, code")) {
           if (/^(npx|npm) /m.test(element.textContent)) element.remove();

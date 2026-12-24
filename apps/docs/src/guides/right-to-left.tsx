@@ -1,5 +1,6 @@
 import { GuideLink, List, Snippet } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
+import { DirectionPanel } from "./direction-panel";
 import type { Guide } from "./types";
 
 export const guide: Guide = {
@@ -15,6 +16,9 @@ export const guide: Guide = {
       title: "Set the direction",
       content: (
         <>
+          <P>Here is a small page in Arabic with both. Switch one off to see what it does:</P>
+          <DirectionPanel />
+          <P>In your app they stand in the layout, round everything:</P>
           <Snippet file="rtl-layout.tsx" title="app/layout.tsx" />
           <P>
             The provider is Base UI's, and the package passes it on. If you copied the source,

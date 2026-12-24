@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import { copied } from "../content/copied";
 import { readSnippet } from "../content/recipes";
 import { items } from "../lists/items";
 import { drawnGuide } from "../site/drawn-guide.test-util";
+import { DirectionPanel } from "./direction-panel";
 
 const defaultOf = (id: string, prop: string) => {
   const item = items.find((each) => each.id === id);
@@ -11,6 +13,38 @@ const defaultOf = (id: string, prop: string) => {
   const rows = item.props.flatMap(({ rows }) => Object.entries(rows));
   return rows.find(([name]) => name === prop)?.[1];
 };
+
+describe("The panel", () => {
+  afterEach(cleanup);
+  const press = (name: string, key: string) =>
+    act(async () => {
+      const tab = screen.getByRole("tab", { name });
+      tab.focus();
+      fireEvent.keyDown(tab, { key });
+    });
+
+  // What the guide says of the provider, and what its sentences ask the visitor to try.
+  it("sends the left arrow the way it says", async () => {
+    render(<DirectionPanel />);
+    const said = () => screen.getByRole("status").textContent;
+    expect(said()).toContain("goes left");
+    await press("الأسبوع", "ArrowLeft");
+    expect(document.activeElement?.textContent).toBe("الشهر");
+
+    fireEvent.click(screen.getByRole("switch", { name: "DirectionProvider" }));
+    expect(said()).toContain("goes right");
+    await press("الأسبوع", "ArrowLeft");
+    expect(document.activeElement?.textContent).toBe("اليوم");
+  });
+
+  it("lays the page out by dir alone", () => {
+    render(<DirectionPanel />);
+    const page = screen.getByRole("tablist").closest("[lang=ar]");
+    expect(page?.getAttribute("dir")).toBe("rtl");
+    fireEvent.click(screen.getByRole("switch", { name: 'dir="rtl"' }));
+    expect(page?.getAttribute("dir")).toBe("ltr");
+  });
+});
 
 describe("Right to left", () => {
   it("says where the provider comes from for those who copied", async () => {

@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { guideIcons } from "../generated/guide-icons";
+import { arabicFont } from "./arabic-font";
 
 type IconStyle = "outline" | "thin" | "bold" | "solid" | "duotone";
 interface Paths {
@@ -93,7 +94,13 @@ export function MirroredIcon() {
           ["rtl", "ar", "الصفحة التالية"],
         ] as const
       ).map(([dir, lang, words]) => (
-        <p key={dir} dir={dir} lang={lang} className="flex items-center gap-3 font-medium text-lg">
+        <p
+          key={dir}
+          dir={dir}
+          lang={lang}
+          style={dir === "rtl" ? arabicFont : undefined}
+          className="flex items-center gap-3 font-medium text-lg"
+        >
           {words}
           <IconArt id="arrow-right" look="outline" className="size-7 rtl:-scale-x-100" />
         </p>
