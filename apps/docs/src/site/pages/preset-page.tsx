@@ -354,6 +354,8 @@ export function ModePage({ item, examples }: FilePage) {
         },
         ...usageOf(item),
         ...noteSections(item.notes),
+        ...endOf({ item, examples }),
+        // Last, as it is long: on a phone it is ten screens to look something up in.
         ...(tables.length > 0
           ? [
               {
@@ -382,7 +384,6 @@ export function ModePage({ item, examples }: FilePage) {
               },
             ]
           : []),
-        ...endOf({ item, examples }),
       ]}
       foot={<PageFoot item={item} />}
     />
