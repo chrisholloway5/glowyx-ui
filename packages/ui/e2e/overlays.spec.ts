@@ -120,3 +120,31 @@ for (const name of [
     await expect(overlay(page, names[0] as string)).toHaveCount(names.length - 1);
   });
 }
+
+for (const pointer of ["mouse", "touch"] as const) {
+  test.describe(`with a ${pointer}`, () => {
+    test.use({ hasTouch: pointer === "touch" });
+
+    for (const name of ["Dialog", "Drawer", "Popover", "Dialog > Popover", "Popover > Dialog"]) {
+      test(`${name}: a press on a toast keeps it open, with what was typed`, async ({ page }) => {
+        await open(page);
+        const names = await openAll(page, name);
+        const field = note(page, name);
+        await field.fill("typed");
+        await page.evaluate(() => window.show("Not sent"));
+        for (const part of ["toast-title", "toast-close"]) {
+          const at = await middle(page.locator(`[data-slot=${part}]`));
+          await (pointer === "touch" ? page.touchscreen.tap(...at) : page.mouse.click(...at));
+          // Long enough for an overlay that closes to be gone.
+          await page.waitForTimeout(300);
+          for (const each of names) await expect(overlay(page, each)).toBeVisible();
+          await expect(field).toHaveValue("typed");
+        }
+        await expect(toasts(page)).toHaveCount(0);
+        // A press anywhere else still closes it.
+        await (pointer === "touch" ? page.touchscreen.tap(3, 700) : page.mouse.click(3, 700));
+        await expect(overlay(page, name)).toHaveCount(0);
+      });
+    }
+  });
+}

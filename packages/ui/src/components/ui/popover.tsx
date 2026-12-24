@@ -3,12 +3,16 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { cn } from "cn";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
+import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
-/** Holds the open state. Pass `openOnHover` to PopoverTrigger to open it on hover too. */
-export const Popover = BasePopover.Root;
 export type PopoverProps<Payload = unknown> = BasePopover.Root.Props<Payload>;
+
+/** Holds the open state. Pass `openOnHover` to PopoverTrigger to open it on hover too. */
+export function Popover<Payload = unknown>({ onOpenChange, ...props }: PopoverProps<Payload>) {
+  return <BasePopover.Root onOpenChange={keepOpenOnToastPress(onOpenChange)} {...props} />;
+}
 
 export type PopoverTriggerProps<Payload = unknown> = BasePopover.Trigger.Props<Payload>;
 

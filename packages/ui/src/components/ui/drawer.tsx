@@ -5,7 +5,8 @@ import { cn } from "cn";
 import { XIcon } from "lucide-react";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { dialogClasses, keepOpenOnToastPress } from "../../lib/dialog-frame.js";
+import { dialogClasses } from "../../lib/dialog-frame.js";
+import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 

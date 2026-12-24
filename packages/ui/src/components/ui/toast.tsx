@@ -295,8 +295,9 @@ export const toast: ToastFunction = Object.assign(
 );
 
 /**
- * A pointer press on a toast's button must not move focus. Focus leaving an open non-modal Dialog or
- * Drawer would close it, and a closing toast would drop focus to the page. Keyboard focus is unchanged.
+ * A pointer press on a toast's button must not move focus. An open Popover or non-modal Dialog that
+ * focus has left no longer returns it when it closes, and a closing toast would drop focus to the page.
+ * Keyboard focus is unchanged.
  */
 function keepFocus(event: { preventDefault(): void }) {
   event.preventDefault();
@@ -579,7 +580,8 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
             onKeyDown?.(event);
             if (event.key === "Escape") event.stopPropagation();
           }}
-          // After the props: an open Dialog knows a press on a toast by it, and stays open.
+          // After the props: an open Dialog, Drawer or Popover knows a press on a toast by it, and
+          // stays open.
           data-slot="toast-viewport"
           className={mergeClassName(
             cn(toastClasses.viewport, positionClasses[position]),

@@ -629,8 +629,8 @@ describe("Toaster", () => {
 
   // Base UI already leaves a modal open when the press isn't on its backdrop, so the modal=true cases pin
   // that. A non-modal popup is closed twice over by a toast press: as an outside press, and, once the
-  // toast's button takes focus, as focus leaving it. The guard cancels only the outside press; the
-  // toast buttons' mousedown preventDefault keeps focus where it was, so focus never leaves.
+  // toast's button takes focus, as focus leaving it. The guard cancels both, and the toast buttons'
+  // mousedown preventDefault keeps focus where it was, so that the popup can return it later.
   async function pressUndoOver(name: string, onOpenChange: ReturnType<typeof vi.fn>) {
     const onClick = vi.fn();
     await userEvent.click(screen.getByRole("button", { name: "Open" }));

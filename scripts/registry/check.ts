@@ -235,9 +235,12 @@ try {
   expectFile(app, "src/ui/drawer.tsx", (text) =>
     text.includes('from "@/lib/dialog-frame"') ? undefined : 'does not import "@/lib/dialog-frame"',
   );
-  expectFile(app, "src/ui/popover.tsx", (text) =>
-    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
-  );
+  expectFile(app, "src/ui/popover.tsx", (text) => {
+    if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
+    if (!text.includes('from "@/lib/keep-open-on-toast-press"'))
+      return 'does not import "@/lib/keep-open-on-toast-press"';
+    return undefined;
+  });
   expectFile(app, "src/ui/tooltip.tsx", (text) =>
     text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
   );

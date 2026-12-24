@@ -36,27 +36,3 @@ export const dialogClasses = {
     "absolute end-4 top-5 text-muted-foreground hover:text-foreground",
   ),
 };
-
-/**
- * Wraps `onOpenChange` so a popup stays open when the press that would close it landed on a toast.
- * Base UI counts a toast, which sits outside the popup, as an outside press.
- */
-export function keepOpenOnToastPress<
-  Details extends { reason: string; event: Event; cancel(): void },
->(
-  onOpenChange?: (open: boolean, details: Details) => void,
-): (open: boolean, details: Details) => void {
-  return (open, details) => {
-    const target = details.event.target;
-    if (
-      !open &&
-      details.reason === "outside-press" &&
-      target instanceof Element &&
-      target.closest('[data-slot="toast-viewport"]')
-    ) {
-      details.cancel();
-      return;
-    }
-    onOpenChange?.(open, details);
-  };
-}

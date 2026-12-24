@@ -760,6 +760,18 @@
       ]
     },
     {
+      "name": "keep-open-on-toast-press",
+      "type": "registry:lib",
+      "title": "Keep open on toast press",
+      "description": "Keeps a Dialog, Drawer or Popover open when a toast is pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/keep-open-on-toast-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "toggle-style",
       "type": "registry:lib",
       "title": "Toggle style",

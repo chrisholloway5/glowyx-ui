@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { keepOpenOnToastPress } from "./dialog-frame.js";
+import { keepOpenOnToastPress } from "./keep-open-on-toast-press.js";
 
 describe("keepOpenOnToastPress", () => {
   function press(target: Element, reason = "outside-press") {
@@ -15,6 +15,27 @@ describe("keepOpenOnToastPress", () => {
     keepOpenOnToastPress(onOpenChange)(false, details);
     expect(details.cancel).toHaveBeenCalledTimes(1);
     expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("cancels a close because focus went to a toast, and not one because it went elsewhere", () => {
+    const viewport = document.createElement("div");
+    viewport.dataset.slot = "toast-viewport";
+    const toast = viewport.appendChild(document.createElement("div"));
+    const inside = document.createElement("input");
+    const leave = (relatedTarget: Element) => ({
+      reason: "focus-out",
+      event: { target: inside, relatedTarget } as unknown as Event,
+      cancel: vi.fn(),
+    });
+    const onOpenChange = vi.fn();
+    const toToast = leave(toast);
+    keepOpenOnToastPress(onOpenChange)(false, toToast);
+    expect(toToast.cancel).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    const elsewhere = leave(document.createElement("button"));
+    keepOpenOnToastPress(onOpenChange)(false, elsewhere);
+    expect(elsewhere.cancel).not.toHaveBeenCalled();
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
   });
 
   it("passes every other change through", () => {
