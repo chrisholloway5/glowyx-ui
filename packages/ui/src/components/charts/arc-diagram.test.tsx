@@ -110,6 +110,29 @@ describe("ArcDiagram", () => {
     expect(legend()).toBeNull();
   });
 
+  it("shows the colour in the legend that all names of a group have themselves", () => {
+    const own = nodes.map((node) => ({
+      ...node,
+      color: node.group === "North" ? "teal" : undefined,
+    }));
+    render(chart({ nodes: own }));
+    const swatches = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-slot="chart-swatch"]'),
+      (swatch) => swatch.style.getPropertyValue("--chart-color"),
+    );
+    expect(swatches[0]).toBe("teal");
+    expect(swatches[1]).toBe(slots("dot")[1]?.style.getPropertyValue("--chart-color"));
+  });
+
+  it.each([
+    ["horizontal", "border-b-0"],
+    ["vertical", "border-l-0"],
+  ] as const)("leaves a lit arc open towards a %s row", (orientation, open) => {
+    render(chart({ orientation, defaultValue: "a" }));
+    // With an edge there it would draw a second line between the names, along the row.
+    for (const arc of slots("arc")) expect(arc).toHaveClass("border-2", open);
+  });
+
   it("sizes the dots by the nodes' own values, and says them", () => {
     render(chart({ sizeBy: "value", text: { value: "Letters" } }));
     const size = (dot: number) => slots("dot")[dot]?.style.getPropertyValue("--arc-dot");
@@ -166,6 +189,9 @@ describe("ArcDiagram", () => {
     expect(screen.getByRole("figure")).toHaveAccessibleDescription(/Ada/);
     rerender(chart({ text: { summary: "{names} Namen, {links} Verbindungen" } }));
     expect(screen.getByRole("figure")).toHaveAccessibleDescription("4 Namen, 2 Verbindungen");
+    // Nobody has the most of none.
+    rerender(chart({ links: [] }));
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription("Names: 4. No links.");
   });
 
   it("cuts a long list of names, and says how many more there are", () => {

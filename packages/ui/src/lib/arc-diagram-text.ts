@@ -18,6 +18,8 @@ export interface ArcDiagramText {
   more: string;
   /** For the summary. Default "{names} names, {links} links. {name} has the most: {most}." */
   summary: string;
+  /** The same where nothing is linked. Default "Names: {names}. No links." */
+  unlinked: string;
   /** The button below a diagram whose names can be picked. Default "Select {name}" and "Deselect {name}". */
   select: string;
   deselect: string;
@@ -34,6 +36,7 @@ export const arcWords: ArcDiagramText = {
   value: "Value",
   more: "{names} and {count} more",
   summary: "{names} names, {links} links. {name} has the most: {most}.",
+  unlinked: "Names: {names}. No links.",
   select: "Select {name}",
   deselect: "Deselect {name}",
   choose: "Point at a name to select it",

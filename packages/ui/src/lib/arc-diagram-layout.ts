@@ -94,6 +94,12 @@ export const groupsOf = ({ nodes }: Graph): string[] => [
   ...new Set(nodes.flatMap(({ group }) => (group ? [group] : []))),
 ];
 
+/** The colour that all nodes of a group have been given, or none where they differ or have the group's own. */
+export function groupColor({ nodes }: Graph, name: string): string | undefined {
+  const colors = new Set(nodes.flatMap(({ group, color }) => (group === name ? [color] : [])));
+  return colors.size === 1 ? [...colors][0] : undefined;
+}
+
 export interface Arc {
   /** Its place in the graph's links. */
   link: number;

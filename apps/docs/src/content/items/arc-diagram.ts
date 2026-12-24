@@ -42,7 +42,8 @@ const arcDiagramProps = {
   colorBy: {
     type: '"group" | "none"',
     default: '"group"',
-    description: "Whether each group has a colour. A node's own color always counts.",
+    description:
+      "Whether each group has a colour. A node's own color always counts, and the legend has it where a whole group shares it.",
   },
   legend: {
     type: "boolean",
@@ -139,6 +140,11 @@ const arcDiagramText = {
     type: "string",
     default: '"{names} names, {links} links. {name} has the most: {most}."',
     description: "The summary for screen readers.",
+  },
+  unlinked: {
+    type: "string",
+    default: '"Names: {names}. No links."',
+    description: "The same, where nothing is linked.",
   },
   select: {
     type: "string",

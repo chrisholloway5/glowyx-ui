@@ -32,7 +32,7 @@ export default function ArcDiagramTwoSides() {
       sides="two"
       showLabel
       label="References between chapters"
-      description="Above, a chapter points forward to a later one. Below, it points back."
+      description="Above the row, or to its right, a chapter points forward to a later one. On the other side it points back."
       indexLabel="Chapter"
       text={{ group: "Part", to: "Points to", from: "Named in" }}
       className="w-full"

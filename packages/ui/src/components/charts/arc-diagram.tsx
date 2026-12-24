@@ -20,6 +20,7 @@ import {
   arcOrder,
   arcsOf,
   dotSizes,
+  groupColor,
   groupsOf,
   nameRoom,
   nameSize,
@@ -212,11 +213,12 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
         data-slot={`${slot}-arc`}
         data-lit={own ? "" : undefined}
         className={cn(
-          "pointer-events-none absolute border border-muted-foreground/40 [print-color-adjust:exact] forced-colors:border-[GrayText]",
+          "pointer-events-none absolute border-muted-foreground/40 [print-color-adjust:exact] forced-colors:border-[GrayText]",
+          // Before the arc's own classes, which take the edge along the row away again.
+          own ? "z-1 border-2 border-(--chart-color) forced-colors:border-[CanvasText]" : "border",
           loop
             ? cn("size-4 rounded-full", look.loop)
             : cn(look.arc, two && back ? look.back : look.ahead),
-          own && "z-1 border-2 border-(--chart-color) forced-colors:border-[CanvasText]",
           front >= 0 && !own && "opacity-50",
         )}
         style={
@@ -300,7 +302,7 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
       ref={ref}
       slot={slot}
       empty={count === 0}
-      summaryText={fillTemplate(words.summary, {
+      summaryText={fillTemplate(net.links.length > 0 ? words.summary : words.unlinked, {
         names: count,
         links: net.links.length,
         name: all[most]?.name ?? "",
@@ -328,7 +330,11 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
         <ChartLegend
           aria-hidden="true"
           swatch="dot"
-          series={groups.map((group) => ({ key: group, label: group }))}
+          series={groups.map((group) => ({
+            key: group,
+            label: group,
+            color: groupColor(net, group),
+          }))}
         />
       ) : null}
       <ChartFigurePlot slot={slot} label={props.label} cursor={cursor} plotRef={plotRef}>
@@ -365,7 +371,7 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
                     look.name,
                     // One without room comes back over the others while it is meant.
                     node === front
-                      ? "z-1 bg-card font-medium"
+                      ? "z-1 bg-card font-medium shadow-[0_0_0_0.25rem_var(--card)]"
                       : unnamed(orientation, room[node] ?? null),
                   )}
                   style={
