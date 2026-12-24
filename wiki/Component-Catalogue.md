@@ -26,11 +26,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Copy Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
 | [Country Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
+| [Currency Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/currency-input/) | An amount of money, typed as people write it and kept exact. |
 | [Email Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/email-field/) | An e-mail input that notices a mistyped provider and offers the right one. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Expanding Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/expanding-button/) | An icon button that opens to show its words when it matters. |
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Field Trigger](https://chrisholloway5.github.io/glowyx-ui/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
+| [File Upload](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-upload/) | Chooses files by button, drop or paste, checks them and shows how each upload goes. |
 | [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
 | [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |

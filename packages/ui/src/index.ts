@@ -1479,6 +1479,14 @@ export {
   type CouponFieldProps,
 } from "./components/ui/coupon-field.js";
 export {
+  CurrencyInput,
+  type CurrencyInputDetails,
+  type CurrencyInputLabels,
+  type CurrencyInputOwnProps,
+  type CurrencyInputProblem,
+  type CurrencyInputProps,
+} from "./components/ui/currency-input.js";
+export {
   DataTableBulkBar,
   type DataTableBulkBarLabels,
   type DataTableBulkBarOwnProps,
@@ -1786,6 +1794,39 @@ export {
   type FileTypeIconOwnProps,
   type FileTypeIconProps,
 } from "./components/ui/file-type-icon.js";
+export {
+  FileUpload,
+  FileUploadClear,
+  type FileUploadClearProps,
+  type FileUploadDetails,
+  FileUploadDropzone,
+  type FileUploadDropzoneOwnProps,
+  type FileUploadDropzoneProps,
+  FileUploadItem,
+  FileUploadItemActions,
+  type FileUploadItemActionsOwnProps,
+  type FileUploadItemActionsProps,
+  type FileUploadItemOwnProps,
+  FileUploadItemPreview,
+  type FileUploadItemPreviewProps,
+  FileUploadItemProgress,
+  type FileUploadItemProgressProps,
+  type FileUploadItemProps,
+  type FileUploadLabels,
+  FileUploadList,
+  type FileUploadListOwnProps,
+  type FileUploadListProps,
+  type FileUploadOwnProps,
+  type FileUploadProblem,
+  type FileUploadProps,
+  type FileUploadRefusal,
+  type FileUploadRules,
+  type FileUploadTask,
+  FileUploadTrigger,
+  type FileUploadTriggerOwnProps,
+  type FileUploadTriggerProps,
+  type UploadFile,
+} from "./components/ui/file-upload.js";
 export { FitText, type FitTextOwnProps, type FitTextProps } from "./components/ui/fit-text.js";
 export {
   FloatingCard,

@@ -196,6 +196,18 @@
       ]
     },
     {
+      "name": "currency-input",
+      "type": "registry:ui",
+      "title": "Currency Input",
+      "description": "An amount of money, typed as people write it and kept exact.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/currency-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "email-field",
       "type": "registry:ui",
       "title": "Email Field",
@@ -251,6 +263,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/field-trigger.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Chooses files by button, drop or paste, checks them and shows how each upload goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/file-upload.tsx",
           "type": "registry:ui"
         }
       ]

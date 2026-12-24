@@ -489,6 +489,10 @@
       "types": "./dist/lib/cron.d.ts",
       "default": "./dist/lib/cron.js"
     },
+    "./currency-input": {
+      "types": "./dist/components/ui/currency-input.d.ts",
+      "default": "./dist/components/ui/currency-input.js"
+    },
     "./data-table-bulk-bar": {
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
       "default": "./dist/components/ui/data-table-bulk-bar.js"
@@ -696,6 +700,10 @@
     "./file-type-icon": {
       "types": "./dist/components/ui/file-type-icon.d.ts",
       "default": "./dist/components/ui/file-type-icon.js"
+    },
+    "./file-upload": {
+      "types": "./dist/components/ui/file-upload.d.ts",
+      "default": "./dist/components/ui/file-upload.js"
     },
     "./find-text": {
       "types": "./dist/lib/find-text.d.ts",

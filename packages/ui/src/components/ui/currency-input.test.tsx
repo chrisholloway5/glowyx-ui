@@ -209,6 +209,20 @@ describe("CurrencyInput", () => {
     expect(input()).toHaveValue("123");
   });
 
+  it("writes the amount out when it is disabled in the middle of it, as while a form is sent", async () => {
+    const { rerender } = setup();
+    await userEvent.type(input(), "1234.567");
+    // A browser takes the focus from a disabled input without a blur.
+    const draw = (disabled: boolean) =>
+      rerender(
+        <CurrencyInput aria-label="Amount" locale="en-US" currency="EUR" disabled={disabled} />,
+      );
+    draw(true);
+    expect(input()).toHaveValue("1,234.57");
+    draw(false);
+    expect(input()).toHaveValue("1,234.57");
+  });
+
   it("leaves a read-only amount as it is", () => {
     setup({ defaultValue: "1234", readOnly: true });
     act(() => input().focus());

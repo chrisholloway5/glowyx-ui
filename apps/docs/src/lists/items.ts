@@ -162,6 +162,7 @@ import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
+import currencyInputItem from "../content/items/currency-input.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
@@ -235,6 +236,7 @@ import fileKindItem from "../content/items/file-kind.ts";
 import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
+import fileUploadItem from "../content/items/file-upload.ts";
 import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
@@ -940,11 +942,13 @@ export const items: readonly Item[] = [
   copyButtonItem,
   copyFieldItem,
   countrySelectItem,
+  currencyInputItem,
   emailFieldItem,
   errorSummaryItem,
   expandingButtonItem,
   fieldItem,
   fieldTriggerItem,
+  fileUploadItem,
   formItem,
   formLayoutItem,
   iconButtonItem,

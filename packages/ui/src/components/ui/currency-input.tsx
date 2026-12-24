@@ -314,6 +314,19 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
       }
     };
 
+    const isUnreadable = value === null && !!entry.text?.trim();
+    const leave = () => {
+      setIsFocused(false);
+      // What can't be read stays, for people to mend.
+      if (entry.text === null || isUnreadable) return;
+      setOwn({ exact: value, text: null });
+      sayRounded(entry.exact, value);
+    };
+    useEffect(() => {
+      // A browser takes the focus from an input that is disabled, and says nothing.
+      if (isFocused && input.current?.matches(":disabled")) leave();
+    });
+
     const choose = (code: CurrencyCode) => {
       const next = cut(entry.exact, digitsOf(code));
       setChosen(code);
@@ -323,7 +336,6 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
       sayRounded(value, next, code);
     };
 
-    const isUnreadable = value === null && !!entry.text?.trim();
     const problem = ((): CurrencyInputProblem | null => {
       if (isUnreadable) return "unreadable";
       if (value === null) return null;
@@ -401,13 +413,7 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
                     ungroup(event.currentTarget);
                     setIsFocused(true);
                   },
-                  onBlur: () => {
-                    setIsFocused(false);
-                    // What can't be read stays, for people to mend.
-                    if (entry.text === null || isUnreadable) return;
-                    setOwn({ exact: value, text: null });
-                    sayRounded(entry.exact, value);
-                  },
+                  onBlur: leave,
                 },
                 props as object,
               ) as InputGroupInputProps)}
