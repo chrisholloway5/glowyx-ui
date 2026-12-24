@@ -127,6 +127,19 @@ describe("PreviousNext", () => {
     expect(followed).not.toHaveBeenCalled();
   });
 
+  it("leaves them to a page that scrolls sideways, but not to one that only cuts off", () => {
+    const { followed } = both({ shortcuts: true });
+    const page = document.documentElement;
+    Object.defineProperty(page, "scrollWidth", { value: 2000, configurable: true });
+    press("ArrowRight");
+    expect(followed).not.toHaveBeenCalled();
+    document.body.style.overflowX = "hidden";
+    press("ArrowRight");
+    expect(followed).toHaveBeenCalledTimes(1);
+    document.body.style.overflowX = "";
+    Reflect.deleteProperty(page, "scrollWidth");
+  });
+
   it("turns the keys round in right-to-left text", () => {
     const followed = vi.fn((event: MouseEvent) => event.preventDefault());
     render(

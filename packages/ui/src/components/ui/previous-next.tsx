@@ -58,8 +58,13 @@ function isNeeded(event: KeyboardEvent): boolean {
     if (!(at instanceof Element)) return false;
     if (at.matches(USES_ARROWS)) return true;
     if (at.scrollWidth <= at.clientWidth + 1) return false;
-    const isPage = at === at.ownerDocument.documentElement;
-    return isPage || /^(auto|scroll)$/.test(getComputedStyle(at).overflowX);
+    const { body, documentElement } = at.ownerDocument;
+    const overflow = getComputedStyle(at).overflowX;
+    if (at !== documentElement) return /^(auto|scroll)$/.test(overflow);
+    // The page scrolls unless it is told not to, by itself or by its body.
+    return ![overflow, getComputedStyle(body).overflowX].some((each) =>
+      /^(hidden|clip)$/.test(each),
+    );
   });
 }
 
@@ -79,7 +84,7 @@ export const PreviousNext = forwardRef<HTMLElement, PreviousNextProps>(function 
     if (shortcuts && nav.current) setRtl(getComputedStyle(nav.current).direction === "rtl");
   });
 
-  const turn = (which: "previous" | "next") => (event: KeyboardEvent) => {
+  const turn = (which: "previous" | "next", event: KeyboardEvent) => {
     if (isNeeded(event)) return;
     const link = nav.current?.querySelector<HTMLElement>(`[data-slot=${which}-link]`);
     if (!link) return;
@@ -88,8 +93,8 @@ export const PreviousNext = forwardRef<HTMLElement, PreviousNextProps>(function 
     link.click();
   };
   const options = { enabled: shortcuts, inFields: false, preventDefault: false };
-  useHotkey(rtl ? "right" : "left", turn("previous"), options);
-  useHotkey(rtl ? "left" : "right", turn("next"), options);
+  useHotkey(rtl ? "right" : "left", (event) => turn("previous", event), options);
+  useHotkey(rtl ? "left" : "right", (event) => turn("next", event), options);
 
   const look = useMemo<Look>(
     () => ({ variant, size, keys: shortcuts ? (rtl ? rightToLeft : leftToRight) : undefined }),
