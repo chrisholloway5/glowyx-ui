@@ -22,7 +22,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       data-slot="checkbox"
       className={mergeClassName(
         [
-          "peer inline-flex align-middle size-(--glowyx-checkbox-size,--spacing(4)) shrink-0 items-center justify-center rounded-(--glowyx-checkbox-radius,var(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem))) border-(length:--glowyx-checkbox-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
+          "peer inline-flex size-(--glowyx-checkbox-size,--spacing(4)) shrink-0 items-center justify-center rounded-(--glowyx-checkbox-radius,var(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem))) border-(length:--glowyx-checkbox-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
           "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",

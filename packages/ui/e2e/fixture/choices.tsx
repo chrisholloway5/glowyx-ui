@@ -326,23 +326,6 @@ function States() {
   ));
 }
 
-/** Without a Field or a flex box round them: in lines of text, each with a word beside it. */
-function Lines() {
-  return (
-    <div data-testid="lines">
-      <p>
-        <Checkbox aria-label="Box in a line" /> <b>News</b>
-      </p>
-      <RadioGroup aria-label="In a line" style={{ display: "block" }}>
-        <RadioGroupItem aria-label="Radio in a line" value="a" /> <b>Weekly</b>
-      </RadioGroup>
-      <p>
-        <Switch aria-label="Switch in a line" /> <b>Offers</b>
-      </p>
-    </div>
-  );
-}
-
 function App() {
   const formProps: ComponentProps<"form"> = { style: { display: "grid", gap: 8, width: 320 } };
   return (
@@ -350,7 +333,6 @@ function App() {
       <div>
         <States />
       </div>
-      <Lines />
 
       <form {...formProps} id="inside" data-testid="inside">
         <Controls />
