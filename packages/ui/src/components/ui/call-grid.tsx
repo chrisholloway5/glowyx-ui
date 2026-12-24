@@ -260,12 +260,17 @@ function Sound({ stream, device, onRefused }: SoundProps) {
     });
   }, [tracks, refused]);
 
+  const asked = useRef("");
   useEffect(() => {
+    // The empty name is the computer's own choice, to go back to when `device` is taken away.
+    const next = device ?? "";
+    if (asked.current === next) return;
+    asked.current = next;
     const element = audio.current as
       | (HTMLAudioElement & { setSinkId?: (id: string) => Promise<void> })
       | null;
     // One that was pulled out in the meantime: the browser goes on with the one it has.
-    if (device !== undefined) element?.setSinkId?.(device).catch(() => {});
+    element?.setSinkId?.(next).catch(() => {});
   }, [device]);
 
   return (
@@ -400,7 +405,10 @@ export interface CallTileOwnProps {
   pinned?: boolean | undefined;
   /** Called when the button is pressed. Without it there is none. */
   onPinnedChange?: ((pinned: boolean) => void) | undefined;
-  /** Leaves the sound to somebody else: to CallGrid, or to your calling library. Default `false`. */
+  /**
+   * Leaves the sound to somebody else: to CallGrid, or to your calling library. Without it a tile plays
+   * the sound of what it draws. Default `false`.
+   */
   silent?: boolean | undefined;
   /** Your words in place of the English ones. */
   labels?: Partial<CallGridLabels> | undefined;
@@ -527,29 +535,37 @@ export const CallTile = forwardRef<HTMLDivElement, CallTileProps>(function CallT
                 {shownName}
               </span>
             </span>
+            {(onPinnedChange || children) && (
+              <div
+                data-slot="call-tile-actions"
+                className={cn(
+                  "absolute end-2 top-2 flex items-center gap-1 rounded-full bg-background/75 transition-opacity duration-150 motion-reduce:transition-none forced-colors:bg-[Canvas]",
+                  // On a phone they always show, and at full size would hide the face on a small tile.
+                  "@max-[7rem]/call-tile:end-1 @max-[7rem]/call-tile:top-1 @max-[7rem]/call-tile:gap-0.5 @max-[7rem]/call-tile:[&_button]:size-6 @max-[7rem]/call-tile:[&_svg]:size-3.5",
+                  !pinned &&
+                    "opacity-0 focus-within:opacity-100 has-data-popup-open:opacity-100 group-hover/call-tile:opacity-100 [@media(hover:none)]:opacity-100",
+                )}
+              >
+                {onPinnedChange && (
+                  <IconButton
+                    size="sm"
+                    label={pinned ? labels.unpin(shownName) : labels.pin(shownName)}
+                    onClick={() => onPinnedChange(!pinned)}
+                  >
+                    {pinned ? <PinOffIcon /> : <PinIcon />}
+                  </IconButton>
+                )}
+                {children}
+              </div>
+            )}
           </div>
-          {(onPinnedChange || children) && (
-            <div
-              data-slot="call-tile-actions"
-              className={cn(
-                "absolute end-2 top-2 flex items-center gap-1 rounded-full bg-background/75 transition-opacity duration-150 motion-reduce:transition-none forced-colors:bg-[Canvas]",
-                !pinned &&
-                  "opacity-0 focus-within:opacity-100 has-data-popup-open:opacity-100 group-hover/call-tile:opacity-100 [@media(hover:none)]:opacity-100",
-              )}
-            >
-              {onPinnedChange && (
-                <IconButton
-                  size="sm"
-                  label={pinned ? labels.unpin(shownName) : labels.pin(shownName)}
-                  onClick={() => onPinnedChange(!pinned)}
-                >
-                  {pinned ? <PinOffIcon /> : <PinIcon />}
-                </IconButton>
-              )}
-              {children}
-            </div>
+          {/* Only what it draws: a second tile with their screen would play the same sound twice. */}
+          {!silent && (
+            <Sounds
+              people={[{ ...person, [screen ? "stream" : "screen"]: null }]}
+              hear={labels.hear}
+            />
           )}
-          {!silent && <Sounds people={[person]} hear={labels.hear} />}
         </>
       ),
     },

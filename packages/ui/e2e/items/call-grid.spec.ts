@@ -91,6 +91,22 @@ test("the buttons of a tile come with the pointer or the focus", async ({ page }
   await expect(actions).toHaveCSS("opacity", "1");
 });
 
+test("the buttons are smaller on a small tile, or on a phone they would hide the face", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByTestId("tall").evaluate((box) => {
+    box.style.width = "200px";
+  });
+  const tall = list(page, "Tall");
+  await tall.getByRole("button", { name: "Pin Person 2" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(tall.locator("[data-large]")).toHaveCount(1);
+  await expect(tall.getByRole("button", { name: "Pin Person 1" })).toHaveCSS("width", "24px");
+  await expect(tall.getByRole("button", { name: "Pin Person 1" })).toHaveCSS("height", "24px");
+  await expect(tall.getByRole("button", { name: "Unpin Person 2" })).toHaveCSS("width", "32px");
+});
+
 test("a strip that is too long is scrolled with the keyboard", async ({ page }) => {
   await open(page);
   const strip = list(page, "Strip");

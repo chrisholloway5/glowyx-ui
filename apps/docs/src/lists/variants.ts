@@ -26,6 +26,7 @@ export const drawings = {
   button: () => import("../variants/button.tsx"),
   "button-group": () => import("../variants/button-group.tsx"),
   "calendar-parts": () => import("../variants/calendar-parts.tsx"),
+  "call-grid": () => import("../variants/call-grid.tsx"),
   callout: () => import("../variants/callout.tsx"),
   "cart-button": () => import("../variants/cart-button.tsx"),
   "cart-line": () => import("../variants/cart-line.tsx"),

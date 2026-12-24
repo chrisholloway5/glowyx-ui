@@ -132,7 +132,8 @@ const tileProps: PropDocs<CallTileOwnProps> = {
   silent: {
     type: "boolean",
     default: "false",
-    description: "Plays no sound. CallGrid passes true, since it plays everybody's itself.",
+    description:
+      "Plays no sound. Without it a tile plays the sound of what it draws. CallGrid passes true, since it plays everybody's itself.",
   },
   labels,
   children: {

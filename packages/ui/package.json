@@ -153,6 +153,10 @@
       "types": "./dist/components/ui/calendar-parts.d.ts",
       "default": "./dist/components/ui/calendar-parts.js"
     },
+    "./call-grid": {
+      "types": "./dist/components/ui/call-grid.d.ts",
+      "default": "./dist/components/ui/call-grid.js"
+    },
     "./callout": {
       "types": "./dist/components/ui/callout.d.ts",
       "default": "./dist/components/ui/callout.js"

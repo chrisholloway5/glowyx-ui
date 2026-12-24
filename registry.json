@@ -821,6 +821,18 @@
       ]
     },
     {
+      "name": "call-grid",
+      "type": "registry:ui",
+      "title": "Call Grid",
+      "description": "Tiles for the people in a video call: who speaks, who is muted, whose camera is off.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/call-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
@@ -5929,6 +5941,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/button-variants.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "call-grid-seats",
+      "type": "registry:lib",
+      "title": "Call Grid Seats",
+      "description": "Decides who has which place in a call, and how many columns the tiles make.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/call-grid-seats.ts",
           "type": "registry:lib"
         }
       ]

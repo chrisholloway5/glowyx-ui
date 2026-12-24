@@ -40,6 +40,8 @@ import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
 import calendarPartsItem from "../content/items/calendar-parts.ts";
+import callGridItem from "../content/items/call-grid.ts";
+import callGridSeatsItem from "../content/items/call-grid-seats.ts";
 import calloutItem from "../content/items/callout.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
@@ -707,6 +709,7 @@ export const items: readonly Item[] = [
   timelineItem,
   virtualListItem,
   avatarExtrasItem,
+  callGridItem,
   deviceFrameItem,
   imageItem,
   imageCropperItem,
@@ -1081,6 +1084,7 @@ export const items: readonly Item[] = [
   backgroundFrameItem,
   boxGeometryItem,
   buttonVariantsItem,
+  callGridSeatsItem,
   cardClassesItem,
   chartAxisMathItem,
   chartBarsItem,

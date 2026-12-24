@@ -557,6 +557,21 @@ export {
   useCalendarMonths,
 } from "./components/ui/calendar-parts.js";
 export {
+  CallControls,
+  type CallControlsLabels,
+  type CallControlsOwnProps,
+  type CallControlsProps,
+  CallGrid,
+  type CallGridLabels,
+  type CallGridOwnProps,
+  type CallGridProps,
+  type CallPerson,
+  type CallPicture,
+  CallTile,
+  type CallTileOwnProps,
+  type CallTileProps,
+} from "./components/ui/call-grid.js";
+export {
   Callout,
   CalloutActions,
   type CalloutActionsProps,

@@ -297,6 +297,21 @@ describe("CallGrid", () => {
     expect(screen.queryByRole("button", { name: "Press to hear" })).toBeNull();
   });
 
+  it("plays on the loudspeaker it is told, and goes back to the computer's own", () => {
+    const setSinkId = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(HTMLMediaElement.prototype, "setSinkId", {
+      configurable: true,
+      value: setSinkId,
+    });
+    const people = crowd("ab", { b: { stream: both() } });
+    const { rerender } = render(<Grid people={people} />);
+    expect(setSinkId).not.toHaveBeenCalled();
+    rerender(<Grid people={people} outputDevice="headset" />);
+    rerender(<Grid people={people} />);
+    Reflect.deleteProperty(HTMLMediaElement.prototype, "setSinkId");
+    expect(setSinkId.mock.calls).toEqual([["headset"], [""]]);
+  });
+
   it("hands each tile's props to renderTile", () => {
     render(
       <Grid
@@ -351,6 +366,18 @@ describe("CallTile", () => {
     rerender(<CallTile person={ben} silent />);
     expect(container.querySelector("audio")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("plays the sound of what it draws, so that a camera and a screen aren't heard twice", () => {
+    const [ben] = crowd("b", { b: { stream: both(), screen: both() } }) as [CallPerson];
+    const { container } = render(
+      <>
+        <CallTile person={ben} />
+        <CallTile person={ben} screen />
+      </>,
+    );
+    const sounds = [...container.querySelectorAll("audio")].map((audio) => audio.srcObject);
+    expect(sounds).toEqual([ben.stream, ben.screen]);
   });
 
   it("can leave one's own picture as it is, for the camera on a phone's back", () => {
