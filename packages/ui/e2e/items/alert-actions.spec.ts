@@ -103,3 +103,31 @@ for (const dir of ["ltr", "rtl"] as const) {
     }
   });
 }
+
+test("a word longer than the line breaks, above the buttons' line too", async ({ page }) => {
+  await open(page);
+  const alert = page.getByTestId("long-word");
+  const close = await alert.getByRole("button", { name: "Dismiss the long word" }).boundingBox();
+  for (const part of ["alert-title", "alert-description"]) {
+    const text = await alert.locator(`[data-slot=${part}]`).boundingBox();
+    expect((text?.x ?? 0) + (text?.width ?? 0), part).toBeLessThanOrEqual(close?.x ?? 0);
+  }
+});
+
+test("the text keeps clear of a close button that has a tooltip", async ({ page }) => {
+  await open(page);
+  const alert = page.getByTestId("hinted");
+  const title = await alert.locator("[data-slot=alert-title]").boundingBox();
+  const close = await alert.getByRole("button", { name: "Dismiss the report" }).boundingBox();
+  expect((title?.x ?? 0) + (title?.width ?? 0)).toBeLessThanOrEqual(close?.x ?? 0);
+});
+
+test("buttons at the end stand there beside bare text too", async ({ page }) => {
+  await open(page);
+  const alert = page.getByTestId("untitled");
+  const box = await alert.boundingBox();
+  const button = await alert.getByRole("button", { name: "Undo" }).boundingBox();
+  if (!box || !button) throw new Error("no alert");
+  // The padding and the line of the box.
+  expect(box.x + box.width - (button.x + button.width)).toBeCloseTo(17, 0);
+});

@@ -1,10 +1,14 @@
 import {
+  Alert,
   AlertActions,
   AlertClose,
   AlertDescription,
   AlertTitle,
   Button,
   DismissibleAlert,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -54,12 +58,43 @@ export function AtTheEnd() {
   );
 }
 
+const word = "Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen";
+
+export function Awkward() {
+  return (
+    <div style={{ width: 300 }}>
+      <DismissibleAlert data-testid="long-word">
+        <AlertTitle>{word}</AlertTitle>
+        <AlertDescription>{word}</AlertDescription>
+        <AlertActions side="end">
+          <Button size="sm">Later</Button>
+        </AlertActions>
+        <AlertClose label="Dismiss the long word" />
+      </DismissibleAlert>
+      <DismissibleAlert data-testid="hinted">
+        <AlertTitle>Your report is ready, and everyone in the project has it</AlertTitle>
+        <Tooltip>
+          <TooltipTrigger render={<AlertClose label="Dismiss the report" />} />
+          <TooltipContent>Dismiss</TooltipContent>
+        </Tooltip>
+      </DismissibleAlert>
+      <Alert data-testid="untitled">
+        Saved
+        <AlertActions side="end">
+          <Button size="sm">Undo</Button>
+        </AlertActions>
+      </Alert>
+    </div>
+  );
+}
+
 const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
     <main>
       <InAColumn />
       <AtTheEnd />
+      <Awkward />
     </main>,
   );
 }

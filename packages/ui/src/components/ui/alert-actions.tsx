@@ -200,9 +200,10 @@ export const DismissibleAlert = forwardRef<HTMLDivElement, DismissibleAlertProps
           className={cn(
             "relative",
             // Room for the close button, on the text and not on the box, whose padding may be yours.
+            // Not found by its data-slot: a TooltipTrigger that renders it gives it one of its own.
             small
-              ? "[&>[data-slot=alert-content]:has(>[data-slot=alert-close])]:pe-7"
-              : "[&>[data-slot=alert-content]:has(>[data-slot=alert-close])]:pe-8",
+              ? "[&>[data-slot=alert-content]:has([data-alert-close])]:pe-7"
+              : "[&>[data-slot=alert-content]:has([data-alert-close])]:pe-8",
             className,
           )}
           {...props}
@@ -237,6 +238,7 @@ export const AlertClose = forwardRef<HTMLElement, AlertCloseProps>(function Aler
     <Button
       ref={ref}
       data-slot="alert-close"
+      data-alert-close=""
       variant="ghost"
       size={alert.small ? "icon-xs" : "icon-sm"}
       aria-label={label}

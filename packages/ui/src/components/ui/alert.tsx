@@ -42,11 +42,13 @@ const smallClasses =
  */
 const actionsAtEnd = [
   "[&:has(>[data-side=end])]:flex-row [&:has(>[data-side=end])]:flex-wrap [&:has(>[data-side=end])]:items-center [&:has(>[data-side=end])]:gap-x-4 [&:has(>[data-side=end])]:gap-y-3",
-  "[&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:basis-full [&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:-mb-2",
+  "[&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:min-w-0 [&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:basis-full [&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:-mb-2",
   "[&>:has(+[data-side=end])]:min-w-0 [&>:has(+[data-side=end])]:grow [&>:has(+[data-side=end])]:basis-32",
   // The buttons reach over the line they stand in, so that it is as high as without them and stays level
   // with the icon. The gap between the rows is what they need where they wrap: the title takes it back.
   "[&>[data-side=end]]:-my-1",
+  // Beside bare text, which no class can make grow.
+  "[&>[data-side=end]:first-child]:ms-auto",
 ].join(" ");
 
 export type AlertProps = AlertOwnProps & PartProps<"div">;
