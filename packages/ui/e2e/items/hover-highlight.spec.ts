@@ -95,6 +95,23 @@ test("lies in the same place before a script has run", async ({ page }) => {
   );
 });
 
+test("takes over from the current item without a flicker", async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    const look = () => {
+      const drawn = document.querySelector("[data-hover-highlight-pane]");
+      if (drawn) seen.push(getComputedStyle(drawn).opacity);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await open(page, "Current");
+  await expectOn(page, "Projects");
+  const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+  expect([...new Set(seen)]).toEqual(["1"]);
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
   test("is at the new item at once", async ({ page }) => {

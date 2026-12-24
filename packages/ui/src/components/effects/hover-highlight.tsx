@@ -112,8 +112,11 @@ export const HoverHighlight = forwardRef<HTMLElement, HoverHighlightProps>(funct
   const paneRef = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const [items] = useState(() => new Map<HTMLElement, string>());
-  /** Whether there is a pane. It is drawn once an item asks for it, and stays from then on. */
-  const [ready, setReady] = useState(false);
+  /**
+   * Whether there is a pane. It is drawn once an item asks for it, and stays from then on. One that
+   * takes over from the current item is there at once, or that would flicker; others fade in.
+   */
+  const [ready, setReady] = useState<false | "shown" | "faded">(false);
   const asked = useRef<{
     hover: HTMLElement | null;
     focus: HTMLElement | null;
@@ -174,7 +177,7 @@ export const HoverHighlight = forwardRef<HTMLElement, HoverHighlightProps>(funct
       unwatch.current = item ? observeSize(item, () => place(false)) : undefined;
       lit.current = item;
     }
-    if (item && !ready) setReady(true);
+    if (item && !ready) setReady(items.get(item) === value ? "shown" : "faded");
     place(true);
     const now = (item && items.get(item)) ?? null;
     if (now === told.current) return;
@@ -294,6 +297,8 @@ export const HoverHighlight = forwardRef<HTMLElement, HoverHighlightProps>(funct
             ref={paneRef}
             data-hover-highlight-pane=""
             data-variant={variant}
+            // Never another value, so React leaves it to `place` from then on.
+            data-shown={ready === "shown" ? "" : undefined}
             aria-hidden="true"
           />
         )}
