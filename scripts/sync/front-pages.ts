@@ -9,7 +9,7 @@ import {
 import type { Library } from "../items/library.ts";
 import { countsOf } from "./docs-lists.ts";
 
-const site = "https://chrisholloway5.github.io/glowyx-ui";
+const site = "https://glowyx-ui.com";
 
 /** How many pieces of a category a README names before it says how many more there are. */
 const NAMED = 12;

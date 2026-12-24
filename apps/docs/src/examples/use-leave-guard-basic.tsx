@@ -25,7 +25,7 @@ export default function UseLeaveGuardBasic() {
         </Button>
         <p className="text-sm">
           Change the note, then go to{" "}
-          <Link href="https://chrisholloway5.github.io/glowyx-ui/docs/hooks/">all hooks</Link>.
+          <Link href="https://glowyx-ui.com/docs/hooks/">all hooks</Link>.
         </p>
       </div>
       <ConfirmDialog
