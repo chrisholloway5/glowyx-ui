@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { effectPage, picture, testEffectPage } from "./page.js";
 
 const { open } = effectPage("count-up");
 testEffectPage("count-up", open, { scene: "Big" });
@@ -266,6 +266,48 @@ for (const { locale, scene, first, second } of [
     }
   });
 }
+
+test("a digit doesn't move sideways when its reel gives way to the text", async ({ page }) => {
+  const root = await open(page, "Spaced", { hydrate: "never" });
+  const box = await root.boundingBox();
+  if (!box) throw new Error("The number has no box");
+  const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
+  /** The middle of the ink, at this moment of the count. */
+  const middle = async (ms: number) => {
+    await root.evaluate(async (el, ms) => {
+      (el as HTMLElement).style.display = "none";
+      el.getBoundingClientRect();
+      (el as HTMLElement).style.display = "";
+      const all = el.getAnimations({ subtree: true });
+      for (const animation of all) {
+        animation.pause();
+        animation.currentTime = ms;
+      }
+      await Promise.all(all.map((animation) => animation.ready));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, ms);
+    const { width, height, at } = await picture(page, clip);
+    let [ink, sum] = [0, 0];
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const dark = 255 - (at(x, y)[1] ?? 255);
+        if (dark < 8) continue;
+        ink += dark;
+        sum += dark * x;
+      }
+    }
+    expect(ink).toBeGreaterThan(0);
+    return sum / ink;
+  };
+  const settle = Number(
+    await root
+      .locator("[data-count-up-cell]")
+      .evaluate((cell) => (cell as HTMLElement).style.getPropertyValue("--glowyx-count-up-settle")),
+  );
+  // The reel has reached the final glyph, and the text is hidden for .06 ms more. Then the text alone.
+  const [reel, text] = [await middle(settle * 33 + 0.03), await middle(5000)];
+  expect(Math.abs(text - reel)).toBeLessThan(0.75);
+});
 
 test("a new value goes on from the number on screen, up and down", async ({ page }) => {
   const root = await open(page, "Changing");

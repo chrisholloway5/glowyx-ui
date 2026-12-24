@@ -32,8 +32,9 @@ const styles = [
   "@keyframes glowyx-count-up-reel{from{transform:translateY(0)}to{transform:translateY(-100%)}}",
   "[data-glowyx-count-up] [data-count-up-cell]{position:relative}",
   // As wide as its place, and a wider glyph stands out on both sides: a wider window would make a
-  // page scroll sideways where large type ends at a phone's margin.
-  "[data-glowyx-count-up] [data-count-up-reel],[data-glowyx-count-up] [data-count-up-cell]::after{position:absolute;left:0;right:0;display:flex;justify-content:center;top:50%;height:1.2em;margin-top:-.6em;overflow-x:visible;overflow-y:clip;line-height:1.2;white-space:pre;letter-spacing:0;text-align:center;text-indent:0;color:var(--glowyx-count-up-color);visibility:hidden}",
+  // page scroll sideways where large type ends at a phone's margin. Letter spacing is inherited,
+  // because the place includes it: without it, the reel's glyph would stand beside the text's.
+  "[data-glowyx-count-up] [data-count-up-reel],[data-glowyx-count-up] [data-count-up-cell]::after{position:absolute;left:0;right:0;display:flex;justify-content:center;top:50%;height:1.2em;margin-top:-.6em;overflow-x:visible;overflow-y:clip;line-height:1.2;white-space:pre;text-align:center;text-indent:0;color:var(--glowyx-count-up-color);visibility:hidden}",
   "[data-glowyx-count-up] [data-count-up-reel]::before{content:attr(data-reel);display:block;height:calc(var(--glowyx-count-up-rows) * 1.2em)}",
   "[data-glowyx-count-up] [data-count-up-cell]::after{content:attr(data-unlit)}",
   "@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none){",

@@ -37,6 +37,15 @@ export function Compact() {
   );
 }
 
+/** In black throughout: only its place can tell the reel from the text. */
+export function Spaced() {
+  return (
+    <p style={{ margin: 16, fontSize: 48, letterSpacing: "0.1em", color: "black" }}>
+      <CountUp value={7} color="black" />
+    </p>
+  );
+}
+
 const values = [9000, 9500, 4200, 8000, 1234, 7000];
 
 export function Changing() {
