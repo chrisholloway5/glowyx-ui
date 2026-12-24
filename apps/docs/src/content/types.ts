@@ -75,7 +75,7 @@ export interface BlockDoc {
   files: string[];
   /** Each region of the block, with the slugs of the components it uses. */
   builtWith: { region: string; components: string[] }[];
-  /** What to change, and where. */
+  /** What to change, and where. A name between backticks is shown as code. */
   makeItYours: { text: string; code?: string }[];
   keyboard: { keys: string; action: string }[];
   accessibility: string;

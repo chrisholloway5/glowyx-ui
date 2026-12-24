@@ -25,23 +25,23 @@ export const blockDocs: BlockDoc[] = [
     ],
     makeItYours: [
       {
-        text: "The numbers live in analytics-dashboard-data.ts, one set of rows per period. Replace them with your own, from an API or a database, in the same shape.",
+        text: "The numbers live in `analytics-dashboard-data.ts`, one set of rows per period. Replace them with your own, from an API or a database, in the same shape.",
       },
       {
-        text: "Every total, change, sparkline and chart description is computed from those rows, so the page can't disagree with itself.",
+        text: "Every total, change, sparkline and chart description is computed from those rows. Keep each period's channel sales adding up to its revenue, so that the two totals agree.",
       },
       { text: "The locale and currency are set once, at the top of the data file." },
       {
         text: "While data loads, show Skeletons in the shape of the cards:",
         code: '<Skeleton className="h-56 w-full rounded-xl" />',
       },
-      { text: 'A period with no data shows each chart\'s emptyLabel, "No data" by default.' },
+      { text: 'A period with no data shows each chart\'s `emptyLabel`, "No data" by default.' },
     ],
     keyboard: [
       {
         keys: "Tab",
         action:
-          "Moves through the period switch, the revenue view switch, the two charts and, while it scrolls, the orders table.",
+          "Moves through the period switch, the revenue view switch, the revenue chart or table, the customers chart and the orders table. A table is a stop only while it scrolls, and the arrow keys scroll it.",
       },
       {
         keys: "Arrow Left or Arrow Right",

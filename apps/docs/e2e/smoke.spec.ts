@@ -557,6 +557,26 @@ test("the block page offers only the preview widths that fit", async ({ page }) 
   await expect(page.getByRole("link", { name: "Open full page" })).toBeVisible();
 });
 
+test("the block page has its sections in order, with names from the code set as code", async ({
+  page,
+}) => {
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  const sections = page.locator("main section[aria-labelledby]");
+  await expect(sections.locator("> h2")).toHaveText([
+    "Installation",
+    "Built with",
+    "Make it yours",
+    "Keyboard and accessibility",
+    "Motion and performance",
+  ]);
+  const makeItYours = page.getByRole("region", { name: "Make it yours" });
+  await expect(makeItYours.locator("p code")).toHaveText([
+    "analytics-dashboard-data.ts",
+    "emptyLabel",
+  ]);
+  await expect(makeItYours).not.toContainText("`");
+});
+
 test("nothing on the block page takes focus under the site header", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/docs/blocks/analytics-dashboard/");
