@@ -52,7 +52,7 @@ export interface ChartTooltipOptions {
   /** Lets a click, a tap or Enter hold the tooltip, whose text can then be selected and whose links work. Default false. */
   pinnable?: boolean | undefined;
   /** Your own content, below the title in place of the rows. A component in it reads them by `useChartTooltip`. */
-  content?: ReactNode;
+  content?: ReactNode | undefined;
 }
 
 /** One line of a tooltip that stands outside of a ChartFrame. */
@@ -65,7 +65,7 @@ export interface ChartTooltipItem {
   swatch?: ChartSwatchKind | undefined;
   /** The place of its series, for the sample's dash or fill. Default 0. */
   index?: number | undefined;
-  note?: ReactNode;
+  note?: ReactNode | undefined;
 }
 
 export interface ChartTooltipProps extends Omit<ChartTooltipOptions, "total" | "content"> {
@@ -76,12 +76,12 @@ export interface ChartTooltipProps extends Omit<ChartTooltipOptions, "total" | "
   y?: number | undefined;
   /** Pixels to keep from that place. Default 12. */
   clear?: number | undefined;
-  title?: ReactNode;
+  title?: ReactNode | undefined;
   rows?: readonly ChartTooltipItem[] | undefined;
   /** A line in grey below the rows. */
-  note?: ReactNode;
+  note?: ReactNode | undefined;
   /** Your own content, in place of the rows. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 /** The change from `base` to `value` in percent with an arrow. Nothing when there is no such number: from 0, or from none. */

@@ -30,10 +30,10 @@ export interface LandDotsOptions {
 export interface LandDotsPath {
   d: string;
   fill: "none" | "currentColor";
-  stroke?: "currentColor";
-  strokeWidth?: number;
-  strokeLinecap?: "round" | "square";
-  strokeDasharray?: string;
+  stroke?: "currentColor" | undefined;
+  strokeWidth?: number | undefined;
+  strokeLinecap?: "round" | "square" | undefined;
+  strokeDasharray?: string | undefined;
 }
 
 export interface LandDots {

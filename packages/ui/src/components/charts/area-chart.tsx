@@ -73,7 +73,7 @@ type ErasedProps = Omit<AreaChartOwnProps<object>, "index" | "series" | "idKey">
   Omit<PartProps<"figure">, "children" | "defaultValue"> & {
     index: never;
     series: readonly AreaChartSeries[];
-    idKey?: never;
+    idKey?: never | undefined;
   };
 
 const sumOf = (values: readonly (number | null)[]) =>

@@ -91,13 +91,13 @@ export interface ChartFigurePartProps
   /** The id for the description, where the chart's slider names it too. */
   descriptionId?: string | undefined;
   /** What a screen reader reads after the table, such as a list of targets. */
-  after?: ReactNode;
+  after?: ReactNode | undefined;
   /**
    * What a Chart Panel around the chart gets of it, for a file of its numbers or its sound. A ChartFrame hands itself over
    * already.
    */
   handle?: Omit<ChartHandle, "element"> | undefined;
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 function HiddenTable({
@@ -313,7 +313,7 @@ export interface ChartFigurePlotProps {
   /** At most 12, 16 or 22rem wide and in the middle, for a round chart. Default as wide as its place. */
   size?: "sm" | "md" | "lg" | undefined;
   /** The marks, with places in percent of the plot, and a ChartTooltip with an `x` and a `y`. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 /**

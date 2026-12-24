@@ -14,7 +14,7 @@ export interface TimeTicks {
 export interface TimeTickText {
   text: string;
   /** The day or the year the tick is in, only at the first tick and where it changes. */
-  major?: string;
+  major?: string | undefined;
 }
 
 const SECOND = 1000;

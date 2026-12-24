@@ -32,7 +32,7 @@ interface AxisLabel {
   place: number;
   text: string;
   major?: string | undefined;
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
 }
 
 const sameList = (a: readonly number[], b: readonly number[]) =>
@@ -114,9 +114,9 @@ function LowerLabels({
   slot: string;
   name: string;
   labels: readonly AxisLabel[];
-  choice?: "auto" | "ends" | "all";
-  angle?: 0 | 45;
-  icons?: boolean;
+  choice?: "auto" | "ends" | "all" | undefined;
+  angle?: 0 | 45 | undefined;
+  icons?: boolean | undefined;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const last = labels.length - 1;

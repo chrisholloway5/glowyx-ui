@@ -184,7 +184,7 @@ export interface ChartBaseProps<T extends object = object> extends ChartFigurePr
   /** Default lines at the values. */
   grid?: ChartGridProps | undefined;
   /** The lines from the row one is on: at the row, at its value, both or none. Default "index". */
-  guide?: ChartGuideProps["show"];
+  guide?: ChartGuideProps["show"] | undefined;
   /** At least this wide for each row, such as "3rem". A plot that needs more scrolls sideways, under axes that stay. */
   rowWidth?: string | undefined;
   /** Whether it takes part in a Chart Group around it. Default true. */
@@ -212,7 +212,7 @@ export interface ChartBaseProps<T extends object = object> extends ChartFigurePr
   /** The chart's own words, in another language. */
   text?: Partial<ChartFrameText> | undefined;
   /** What is added to the chart, such as a brush. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export interface ChartFrameSeries<K extends string = string> {
