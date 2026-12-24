@@ -21,6 +21,11 @@ export default {
       text: "The text of every component, and line heights with it. With Tailwind your own `text-sm`, `text-lg` and so on follow as well, also where your theme has given them other sizes. The height of a button and of a field stays: it has room for the largest text. Take `density-touch` with it where they should grow too.",
     },
     {
+      id: "copied",
+      title: "With copied files",
+      text: "Tailwind's sizes follow by a rule in the package's `theme.css`, which the CLI doesn't copy. Without it buttons, fields and headings follow and most other text doesn't. Copy the rule that sets `--text-xs` to `--text-9xl` from that file into your stylesheet.",
+    },
+    {
       id: "own",
       title: "Your own text",
       text: "A size that you write yourself follows if it reads the same factor.",
