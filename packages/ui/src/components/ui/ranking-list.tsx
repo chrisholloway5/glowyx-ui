@@ -72,7 +72,7 @@ export interface RankingListLabels {
   notRanked: string;
   /** In the empty place for the next one. Default "Choose from the list below". */
   empty: string;
-  /** When `max` is reached. Default "Take one out to choose another." */
+  /** When `max` is reached. It is read after the others then. Default "Take one out to choose another." */
   full: string;
   /** What a press on one of the others does. Read after its label. Default "Add to your ranking". */
   add: string;
@@ -174,6 +174,8 @@ const GLIDE = { duration: 200, easing: "cubic-bezier(0.2, 0, 0, 1)" };
 /** How long after a press its click may still be on the way, in milliseconds. */
 const CLICK = 50;
 
+const unsorted: readonly string[] = [];
+
 const sameOrder = (a: readonly string[] | null, b: readonly string[] | null) =>
   a === b || (a?.length === b?.length && a?.every((value, index) => value === b?.[index]) === true);
 
@@ -259,6 +261,7 @@ export const RankingList = forwardRef<HTMLDivElement, RankingListProps>(function
             }}
             max={max}
             choosing={startEmpty || max !== undefined}
+            resetKey={key}
             controls={controls}
             numbered={numbered}
             size={size}
@@ -286,6 +289,8 @@ interface ListsProps extends Look {
   name: HTMLAttributes<HTMLDivElement>;
   /** Whether people choose what they rank. */
   choosing: boolean;
+  /** Another one after each reset of the form. */
+  resetKey: number;
   readOnly: boolean;
 }
 
@@ -299,6 +304,7 @@ function Lists({
   name,
   max,
   choosing,
+  resetKey,
   controls,
   numbered,
   size,
@@ -329,7 +335,7 @@ function Lists({
   const full = ranked.length >= most;
 
   /** The order of those that aren't ranked, once somebody has dragged one of them. */
-  const [stock, setStock] = useState<readonly string[]>([]);
+  const [stock, setStock] = useResetValue<readonly string[]>(resetKey, undefined, unsorted);
   const rest = choosing
     ? [
         ...stock.filter((value) => byValue.has(value)),
@@ -360,19 +366,31 @@ function Lists({
         (row) => [row.dataset.value, row.getBoundingClientRect()] as const,
       ),
     );
-  /** Changes the order and lets the rows glide there. What has the focus keeps it. */
-  const move = (next: string[], moved: string) => {
+  /** A move that the owner hasn't taken over yet, to be told once it has. */
+  const untold = useRef<{ order: string[]; words: string } | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    if (!untold.current || !sameOrder(ranked, untold.current.order)) return;
+    announce(untold.current.words);
+    untold.current = null;
+  });
+  /**
+   * Changes the order and lets the rows glide there. What has the focus keeps it. Says whether the
+   * owner has taken it over.
+   */
+  const move = (next: string[], moved: string, words: string): boolean => {
     const group = root.current;
-    if (!group) return;
+    if (!group) return false;
+    untold.current = { order: next, words };
     const active = (group.getRootNode() as Document | ShadowRoot)
       .activeElement as HTMLElement | null;
     const before = places();
     flushSync(() => onAnswer(next));
+    const taken = untold.current === null;
     land();
     // A row that goes to another place in the page loses the focus on its way.
     if (active && group.contains(active)) active.focus({ preventScroll: true });
     rowOf(moved)?.scrollIntoView?.({ block: "nearest" });
-    if (reduced) return;
+    if (reduced) return taken;
     for (const [value, now] of places()) {
       const was = before.get(value);
       const row = value === undefined ? undefined : rowOf(value);
@@ -381,14 +399,15 @@ function Lists({
       const animation = row.animate?.(way, GLIDE);
       if (animation) gliding.current.push(animation);
     }
+    return taken;
   };
 
   const moveTo = useStableCallback((value: string, index: number) => {
     const from = ranked.indexOf(value);
     const to = Math.min(Math.max(index, 0), ranked.length - 1);
     if (from < 0 || from === to) return;
-    move(moveItem(ranked, from, to), value);
-    announce(labels.moved(labelOf(value), to + 1, ranked.length));
+    const words = labels.moved(labelOf(value), to + 1, ranked.length);
+    move(moveItem(ranked, from, to), value, words);
   });
 
   const press = (selector: string, value: string | undefined) => {
@@ -406,19 +425,15 @@ function Lists({
     }
     const next = rest[rest.indexOf(value) + 1] ?? rest[rest.indexOf(value) - 1];
     const place = ranked.length + 1;
-    move([...ranked, value], value);
-    announce(labels.moved(labelOf(value), place, place));
+    if (!move([...ranked, value], value, labels.moved(labelOf(value), place, place))) return;
     // On to the next choice, or to what was chosen when that was the last one.
     if (place === most || !press(addButton, next)) press("input,button", value);
   };
   const remove = (value: string) => {
     const at = ranked.indexOf(value);
     const next = ranked[at + 1] ?? ranked[at - 1];
-    move(
-      ranked.filter((other) => other !== value),
-      value,
-    );
-    announce(labels.removed(labelOf(value)));
+    const others = ranked.filter((other) => other !== value);
+    if (!move(others, value, labels.removed(labelOf(value)))) return;
     if (!press(removeButton, next)) press(addButton, value);
   };
 
@@ -727,6 +742,10 @@ function Lists({
   const drawRest = (value: string) => {
     const item = byValue.get(value) as RankingListItem;
     const { onPointerDown, onMouseDown, ref } = handleProps(value);
+    const rowClasses = cn(
+      "flex w-full items-center rounded-[inherit] border border-input bg-transparent text-foreground",
+      rowSizes[size],
+    );
     return (
       <li
         key={value}
@@ -735,45 +754,52 @@ function Lists({
         data-value={value}
         className="rounded-md bg-background data-dragging:shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]"
       >
-        <button
-          ref={ref as (element: HTMLButtonElement | null) => void}
-          type="button"
-          disabled={field.disabled}
-          aria-disabled={fixed || full || undefined}
-          aria-describedby={`${id}-add`}
-          data-slot="ranking-list-add"
-          // A mouse may drag it up from here. A finger scrolls the page, and a tap does the same.
-          onPointerDown={(event) => {
-            if (event.pointerType === "mouse") onPointerDown?.(event);
-          }}
-          onMouseDown={onMouseDown}
-          onClick={() => {
-            if (!fixed) add(value);
-          }}
-          className={cn(
-            "flex w-full items-center rounded-[inherit] border border-input bg-transparent text-foreground transition-colors duration-150 motion-reduce:transition-none",
-            rowSizes[size],
-            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-            "not-aria-disabled:cursor-pointer not-aria-disabled:hover:bg-muted aria-disabled:cursor-default",
-          )}
-        >
-          <span
-            aria-hidden="true"
-            data-slot="ranking-list-plus"
+        {readOnly ? (
+          // Nothing to press, so no stop for the Tab key either.
+          <div data-slot="ranking-list-other" className={rowClasses}>
+            <span
+              aria-hidden="true"
+              data-slot="ranking-list-plus"
+              className={cn(numberBox, "border-transparent")}
+            />
+            {words(item)}
+          </div>
+        ) : (
+          <button
+            ref={ref as (element: HTMLButtonElement | null) => void}
+            type="button"
+            disabled={field.disabled}
+            aria-disabled={fixed || full || undefined}
+            aria-describedby={full && !fixed ? `${id}-full` : `${id}-add`}
+            data-slot="ranking-list-add"
+            // A mouse may drag it up from here. A finger scrolls the page, and a tap does the same.
+            onPointerDown={(event) => {
+              if (event.pointerType === "mouse") onPointerDown?.(event);
+            }}
+            onMouseDown={onMouseDown}
+            onClick={() => add(value)}
             className={cn(
-              numberBox,
-              "border-transparent text-muted-foreground",
-              // What is out of use is faded as a whole.
-              full && !field.disabled && "opacity-40",
+              rowClasses,
+              "transition-colors duration-150 motion-reduce:transition-none",
+              "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+              "not-aria-disabled:cursor-pointer not-aria-disabled:hover:bg-muted aria-disabled:cursor-default",
             )}
           >
-            {/* Nobody adds to what can only be read. */}
-            {(!fixed || field.disabled) && (
+            <span
+              aria-hidden="true"
+              data-slot="ranking-list-plus"
+              className={cn(
+                numberBox,
+                "border-transparent text-muted-foreground",
+                // What is out of use is faded as a whole.
+                full && !field.disabled && "opacity-40",
+              )}
+            >
               <PlusIcon data-slot="ranking-list-plus-icon" className="size-4" />
-            )}
-          </span>
-          {words(item)}
-        </button>
+            </span>
+            {words(item)}
+          </button>
+        )}
       </li>
     );
   };
@@ -804,7 +830,7 @@ function Lists({
     >
       {choosing && (
         <div data-slot="ranking-list-heading" className={heading}>
-          <span id={`${id}-ranked`}>{labels.ranking(max)}</span>
+          <span id={`${id}-ranked`}>{labels.ranking(max === undefined ? undefined : most)}</span>
           <span
             id={`${id}-count`}
             data-slot="ranking-list-count"
@@ -865,7 +891,7 @@ function Lists({
           >
             <span id={`${id}-rest`}>{labels.notRanked}</span>
             {full && !fixed && (
-              <span data-slot="ranking-list-full" className={aside}>
+              <span id={`${id}-full`} data-slot="ranking-list-full" className={aside}>
                 {labels.full}
               </span>
             )}

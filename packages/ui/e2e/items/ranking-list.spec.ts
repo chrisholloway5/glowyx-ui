@@ -93,6 +93,10 @@ test("chooses from the other list with a press and with a drag", everywhere, asy
   await page.mouse.up();
   await expect(labels(rest)).toHaveText(["Price", "Range", "Sound", "Looks"]);
   await expect(labels(few)).toHaveText(["Space"]);
+  // A reset forgets that place too.
+  await page.getByRole("button", { name: "Start again" }).click();
+  await expect(labels(few)).toHaveCount(0);
+  await expect(labels(rest)).toHaveText(["Price", "Range", "Space", "Looks", "Sound"]);
 });
 
 test.describe("with a finger", () => {

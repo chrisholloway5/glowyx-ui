@@ -13,7 +13,10 @@ createRoot(document.getElementById("root") as HTMLElement).render(
   <main style={{ width: 300, padding: 20 }}>
     <RankingList aria-label="All" controls="both" items={items} />
     <hr />
-    <RankingList aria-label="Few" max={2} items={items} />
+    <form aria-label="Survey">
+      <RankingList aria-label="Few" max={2} items={items} />
+      <button type="reset">Start again</button>
+    </form>
     {/* Something to scroll to. */}
     <div style={{ height: 900 }} />
   </main>,

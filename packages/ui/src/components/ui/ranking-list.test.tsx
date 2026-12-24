@@ -202,6 +202,51 @@ describe("RankingList", () => {
     expect(order()).toEqual(["Looks", "Price", "Range", "Space"]);
   });
 
+  it("says nothing of a move that its owner refuses", async () => {
+    vi.useFakeTimers();
+    try {
+      const { container, rerender } = render(<Ranking max={2} value={["price"]} />);
+      const said = () =>
+        [...container.querySelectorAll("[role=status]")]
+          .map((region) => region.textContent)
+          .join("");
+      fireEvent.click(button(/^Range/));
+      act(() => void vi.advanceTimersByTime(700));
+      expect(said()).toBe("");
+      // It is told once the owner has it, though that takes a while.
+      rerender(<Ranking max={2} value={["price", "range"]} />);
+      act(() => void vi.advanceTimersByTime(700));
+      expect(said()).toBe("Range, place 2 of 2");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the focus where it is when an owner refuses a choice", async () => {
+    render(<Ranking max={3} value={["price", "looks"]} />);
+    await userEvent.click(button(/^Range/));
+    expect(button(/^Range/)).toHaveFocus();
+    await userEvent.click(button("Take Price out"));
+    expect(button("Take Price out")).toHaveFocus();
+  });
+
+  it("says why nothing more can be chosen, and asks for no more than there are", () => {
+    const { rerender } = render(<Ranking max={1} defaultValue={["price"]} />);
+    expect(button(/^Range/)).toHaveAccessibleDescription("Take one out to choose another.");
+    rerender(<Ranking max={9} />);
+    expect(screen.getByText("Your top 4")).toBeVisible();
+  });
+
+  it("has nothing to press among the others when it is read-only", () => {
+    render(<Ranking max={2} readOnly defaultValue={["price"]} />);
+    expect(labelsIn(screen.getAllByRole("list")[1] as HTMLElement)).toEqual([
+      "Range",
+      "Space",
+      "Looks",
+    ]);
+    expect(screen.queryAllByRole("button")).toEqual([]);
+  });
+
   it("holds the form back until there is an answer, and sends the order", async () => {
     const onSubmit = vi.fn();
     render(
