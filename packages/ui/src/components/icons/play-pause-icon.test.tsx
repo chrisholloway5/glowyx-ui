@@ -92,7 +92,9 @@ describe("PlayPauseIcon", () => {
       const all = outline({ look }, 0);
       const line = look === "line" ? all.slice(0, all.length / 2) : all;
       // Without the bridges between the halves, which nobody sees.
-      const points = line.filter(([x], i) => x !== 12 && String(line.at(i - 1)) !== String(line[i]));
+      const points = line.filter(
+        ([x], i) => x !== 12 && String(line.at(i - 1)) !== String(line[i]),
+      );
       const turns = points.map(([x, y], i) => {
         const [before, after] = [points.at(i - 1), points[(i + 1) % points.length]] as Point[];
         const [from, to] = [before, after].map((other) =>
