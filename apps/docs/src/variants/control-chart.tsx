@@ -4,7 +4,8 @@ import type controlChart from "../content/items/control-chart.ts";
 
 const calm = [21, 24, 20, 23, 25, 21, 22, 24, 20, 23, 21, 24, 22, 25, 21, 23];
 const counts = [90, 120, 100, 70, 110, 130, 95, 60, 105, 120, 100, 80, 115, 90, 125, 100];
-const upset = calm.map((value, i) => (i === 4 ? 33 : i > 7 ? 25 + (i % 3) : value));
+/** One value far out, and then eight on one side of the centre. */
+const upset = [...calm.slice(0, 10), 40, 25, 26, 24, 26, 25, 27, 25, 26];
 
 export default function ControlChartVariant({
   kind,
@@ -16,7 +17,7 @@ export default function ControlChartVariant({
   const rows = values.map((value, i) => ({
     lot: `Lot ${i + 1}`,
     value: kind === "share" ? value / 100 : value,
-    count: counts[i] ?? 100,
+    count: counts[i % counts.length] ?? 100,
   }));
   return (
     <ControlChart
@@ -25,13 +26,8 @@ export default function ControlChartVariant({
       valueKey="value"
       kind={kind}
       countKey="count"
-      limits={
-        state === "with signals"
-          ? kind === "share"
-            ? { center: 0.225, low: 0.15, high: 0.3 }
-            : { center: 22.5, low: 15, high: 30 }
-          : "auto"
-      }
+      // The calm rows alone say what is usual.
+      baselineRows={10}
       zones={zones === "with"}
       size={size}
       label="Checks by lot"
