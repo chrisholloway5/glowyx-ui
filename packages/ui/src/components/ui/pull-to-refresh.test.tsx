@@ -288,7 +288,19 @@ describe("PullToRefresh", () => {
 
   it("passes on ref, className and attributes, and has no accessibility problems", async () => {
     const ref = createRef<HTMLElement>();
-    const { container } = render(<Feed ref={ref} className="mt-4" id="feed" />);
+    const { container } = render(
+      <PullToRefresh
+        ref={ref}
+        onRefresh={async () => {}}
+        className="mt-4"
+        id="feed"
+        data-testid="feed"
+      >
+        <ul>
+          <li>First post</li>
+        </ul>
+      </PullToRefresh>,
+    );
     expect(ref.current).toBe(feed());
     expect(feed()).toHaveClass("mt-4");
     expect(feed()).toHaveAttribute("id", "feed");

@@ -205,7 +205,13 @@ export default {
     },
     {
       component: "CommandPaletteBack",
-      rows: {},
+      rows: {
+        children: {
+          type: "ReactNode",
+          default: "an arrow, named Back",
+          description: "What stands in the button. An icon needs a name in aria-label.",
+        },
+      },
       inherits: {
         text: "Takes every prop of",
         label: "Button",

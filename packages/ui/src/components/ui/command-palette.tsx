@@ -355,7 +355,12 @@ export interface CommandPaletteContentOwnProps<Item> extends CommandPaletteListO
   /** The name of the button that closes it. It shows only when it has the focus. Default `"Close"`. */
   closeLabel?: string | undefined;
   /** The element it is rendered into. Default `document.body`. */
-  container?: DialogContentProps["container"];
+  container?:
+    | HTMLElement
+    | ShadowRoot
+    | null
+    | RefObject<HTMLElement | ShadowRoot | null>
+    | undefined;
   /** Classes for the panel. The other props go to the Command in it. */
   className?: string | undefined;
 }
@@ -397,7 +402,7 @@ function ContentRoot(
   ref: ForwardedRef<HTMLDivElement>,
 ) {
   const { popup, page } = usePalette();
-  const merged = useMergedRefs<HTMLDivElement>(ref, popup);
+  const merged = useMergedRefs<HTMLDivElement>(ref, popup as RefObject<HTMLDivElement>);
   return (
     <DialogContent
       ref={merged}

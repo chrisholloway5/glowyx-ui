@@ -141,6 +141,10 @@ export default {
       },
     },
   ],
+  size: {
+    limit: 4_000,
+    why: "The pull itself, holding one's place while entries come in above it, the button and the ring.",
+  },
   variants: {
     axes: {
       variant: ["disc", "text"],

@@ -348,10 +348,11 @@ function matchesKeys({ keys }: ShortcutsHelpItem, query: string): boolean {
   if (!typed) return query.trim() === "+" && listOf(keys).some((each) => /\+$|plus$/i.test(each));
   return listOf(keys).some((shortcut) =>
     [true, false].some((apple) =>
-      [hotkeyParts, (step: string) => wordsOf(step, apple)].some((read) => {
-        const parts = stepsOf(shortcut)
-          .flatMap((step) => read(step, apple ? "apple" : "other"))
-          .map(compact);
+      [
+        (step: string) => hotkeyParts(step, apple ? "apple" : "other"),
+        (step: string) => wordsOf(step, apple),
+      ].some((read) => {
+        const parts = stepsOf(shortcut).flatMap(read).map(compact);
         return parts.some(
           (part, i) => typed.length >= part.length && parts.slice(i).join("").startsWith(typed),
         );
@@ -411,7 +412,7 @@ export const ShortcutsHelpContent = forwardRef<HTMLDivElement, ShortcutsHelpCont
     ref,
   ) {
     const { popup } = useHelp();
-    const merged = useMergedRefs<HTMLDivElement>(ref, popup);
+    const merged = useMergedRefs<HTMLDivElement>(ref, popup as RefObject<HTMLDivElement>);
     const count = groups.reduce((sum, { items }) => sum + items.length, 0);
     const searches = search === "auto" ? count >= MANY : search;
     useEffect(() => {
@@ -448,8 +449,8 @@ function List({ groups, title, columns, size, footer, labels, searches }: ListPr
   const found = useMemo(() => find(groups, typed), [groups, typed]);
   const {
     search = "Search shortcuts",
-    results = (count) => (count === 1 ? "1 shortcut" : `${count} shortcuts`),
-    empty = (query) => `No shortcut matches “${query}”.`,
+    results = (count: number) => (count === 1 ? "1 shortcut" : `${count} shortcuts`),
+    empty = (query: string) => `No shortcut matches “${query}”.`,
   } = labels ?? {};
   const none = found.length === 0;
   const classes = sizeClasses[size];
@@ -512,13 +513,13 @@ function List({ groups, title, columns, size, footer, labels, searches }: ListPr
                   >
                     {group.title}
                   </h3>
-                  <dl data-slot="shortcuts-help-items" className="divide-y divide-border">
+                  <dl data-slot="shortcuts-help-items">
                     {group.found.map(({ item, ranges }) => (
                       <div
                         key={`${item.label} ${item.keys}`}
                         data-slot="shortcuts-help-item"
                         className={cn(
-                          "flex flex-wrap items-center justify-between gap-x-4 gap-y-1",
+                          "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-border not-first:border-t",
                           classes.row,
                         )}
                       >
