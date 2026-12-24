@@ -133,7 +133,8 @@ interface MultiSelectContextValue {
   /** How the row that chooses all is drawn. Set while there is one. */
   allRow: MultiSelectSelectAllProps | null;
   setAllRow: (props: MultiSelectSelectAllProps | null) => void;
-  creating: boolean;
+  /** What `onCreate` is at work on. */
+  creating: string | undefined;
   createFailed: string | undefined;
   /** Hears of the row that is highlighted, for a list that draws only those in view. */
   onHighlight: MutableRefObject<((index: number, byPointer: boolean) => void) | null>;
@@ -332,19 +333,21 @@ function MultiSelectRoot({
   const [attempt, setAttempt] = useState<string>();
   const create = useAsyncAction((_, name: string) => onCreate(name), {
     onSuccess: (item, name) => {
-      setCreated((others) => [...others, item]);
-      change([...latest.current, item], changeDetails("none", new Event("create")));
+      setCreated((others) => (has(others, item) ? others : [...others, item]));
+      const now = latest.current;
+      // While it was made, others may have been chosen. And it may be one that was there under another name.
+      if (max !== undefined && now.length >= max) announce(labels.full(max));
+      else if (!has(now, item)) {
+        change([...now, item], changeDetails("none", new Event("create")));
+      }
       if (input.current?.value.trim() === name) input.current.select();
     },
-    onError: (_, name) => {
-      setAttempt(name);
-      announce(labels.createFailed(name));
-    },
+    onError: (_, name) => announce(labels.createFailed(name)),
   });
 
   const chooseExtra = (extra: ExtraItem, event: Event) => {
     if (extra.kind === "create") {
-      setAttempt(undefined);
+      setAttempt(extra.text);
       create.run(extra.text);
       return;
     }
@@ -397,7 +400,7 @@ function MultiSelectRoot({
         all: missing.length === 0 || (missing.length < choosable.length && "some"),
         allRow,
         setAllRow,
-        creating: create.pending,
+        creating: create.pending ? attempt : undefined,
         createFailed: create.error && attempt === text ? attempt : undefined,
         onHighlight,
         isTyping: text !== "",
@@ -943,12 +946,13 @@ export type MultiSelectListProps = Omit<BaseCombobox.List.Props, "children"> &
 export const MultiSelectList = forwardRef<HTMLDivElement, MultiSelectListProps>(
   function MultiSelectList({ children, className, ...props }, forwardedRef) {
     const { entries, virtualized, keyOf } = useMultiSelect("MultiSelectList");
-    const drawEntry = (entry: unknown): ReactNode => {
+    const drawEntry = (entry: unknown, index: number): ReactNode => {
       if (!isGroup(entry)) return <MultiSelectItem key={keyOf(entry)} value={entry} />;
-      const name = itemLabel(entry);
+      // One without a label holds what was added here.
+      const { label } = entry as { label?: unknown };
       return (
-        <MultiSelectGroup key={name}>
-          <MultiSelectGroupLabel>{name}</MultiSelectGroupLabel>
+        <MultiSelectGroup key={`group:${label ?? index}`}>
+          {label != null && <MultiSelectGroupLabel>{String(label)}</MultiSelectGroupLabel>}
           {entry.items.map(drawEntry)}
         </MultiSelectGroup>
       );
@@ -958,7 +962,7 @@ export const MultiSelectList = forwardRef<HTMLDivElement, MultiSelectListProps>(
     const draw = (entry: unknown, index: number) => {
       const extra = extraOf(entry);
       if (extra) return <ExtraRow key={extra.kind} extra={extra} />;
-      return children ? children(entry, index) : drawEntry(entry);
+      return children ? children(entry, index) : drawEntry(entry, index);
     };
     return (
       <ComboboxList
@@ -991,15 +995,20 @@ function VirtualRows({
 }): ReactElement {
   const { onHighlight } = useMultiSelect("MultiSelectList");
   const [active, setActive] = useState(-1);
+  /** The row that the keys have just led to. */
+  const byKey = useRef(-1);
+  // The row that chooses all stays in view, so it has to be there.
+  const kept = [active, entries.lastIndexOf(allItem)];
   const { items, before, after, scrollToIndex } = useVirtualRows({
     count: entries.length,
     getKey: (index) => keyOf(entries[index]),
     estimate: 32,
     scroller,
-    keep: active >= 0 && active < entries.length ? [active] : [],
+    keep: kept.filter((index) => index >= 0 && index < entries.length),
   });
   useIsomorphicLayoutEffect(() => {
     onHighlight.current = (index, byPointer) => {
+      byKey.current = byPointer ? -1 : index;
       setActive(index);
       if (index >= 0 && !byPointer) scrollToIndex(index, { align: "nearest" });
     };
@@ -1007,6 +1016,14 @@ function VirtualRows({
       onHighlight.current = null;
     };
   }, [onHighlight, scrollToIndex]);
+  useIsomorphicLayoutEffect(() => {
+    if (byKey.current !== active) return;
+    byKey.current = -1;
+    // Out from under that row: this heeds the list's scroll padding, which the hook knows nothing of.
+    scroller.current
+      ?.querySelector(`[aria-posinset="${active + 1}"]`)
+      ?.scrollIntoView?.({ block: "nearest" });
+  }, [active, scroller]);
   return (
     <div data-slot="multi-select-rows" style={{ paddingTop: before, paddingBottom: after }}>
       {items.map(({ index, key, gap, measure }) => (
@@ -1063,24 +1080,26 @@ function ExtraRow({ extra }: { extra: ExtraItem }): ReactElement | null {
   const { labels, creating, all, allRow } = useMultiSelect("MultiSelectList");
   const row = useContext(RowContext);
   if (extra.kind === "create") {
+    const isMaking = creating === extra.text;
     return (
       <BaseCombobox.Item
         ref={row?.measure}
         index={row?.index}
         data-slot="multi-select-create"
         value={extra}
-        disabled={creating}
+        disabled={creating !== undefined}
+        style={row?.gap ? { marginTop: row.gap } : undefined}
         className={cn(popupClasses.item, "pe-2")}
       >
-        {creating ? <Spinner label="" className="size-4" /> : <PlusIcon aria-hidden="true" />}
+        {isMaking ? <Spinner label="" className="size-4" /> : <PlusIcon aria-hidden="true" />}
         <span className="min-w-0 flex-1" data-slot="multi-select-item-label">
-          {creating ? labels.creating(extra.text) : labels.create(extra.text)}
+          {isMaking ? labels.creating(extra.text) : labels.create(extra.text)}
         </span>
       </BaseCombobox.Item>
     );
   }
   const { label = "Select all", className, ...props } = allRow ?? {};
-  return (
+  const drawn = (
     <BaseCombobox.Item
       ref={row?.measure}
       index={row?.index}
@@ -1109,6 +1128,14 @@ function ExtraRow({ extra }: { extra: ExtraItem }): ReactElement | null {
       </span>
     </BaseCombobox.Item>
   );
+  if (!row?.gap) return drawn;
+  return (
+    <>
+      {/* The room is no margin here: what sticks can't leave the place of its margin. */}
+      <div role="presentation" style={{ height: row.gap }} />
+      {drawn}
+    </>
+  );
 }
 
 export interface MultiSelectSelectAllOwnProps {
@@ -1126,16 +1153,10 @@ export type MultiSelectSelectAllProps = MultiSelectSelectAllOwnProps &
  */
 export function MultiSelectSelectAll(props: MultiSelectSelectAllProps): null {
   const { setAllRow } = useMultiSelect("MultiSelectSelectAll");
-  const latest = useRef(props);
-  const words = props.label;
-  useIsomorphicLayoutEffect(() => {
-    latest.current = props;
-  });
-  // It is drawn in the list, as only an option there can be reached with the arrow keys.
-  useIsomorphicLayoutEffect(() => {
-    setAllRow(latest.current);
-    return () => setAllRow(null);
-  }, [setAllRow, words]);
+  // It is drawn in the list, as only an option there can be reached with the arrow keys. `props` is
+  // another object only when the page draws this again, and not when the list does.
+  useIsomorphicLayoutEffect(() => setAllRow(props), [setAllRow, props]);
+  useIsomorphicLayoutEffect(() => () => setAllRow(null), [setAllRow]);
   return null;
 }
 

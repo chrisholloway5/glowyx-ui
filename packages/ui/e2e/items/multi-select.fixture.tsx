@@ -1,4 +1,11 @@
-import { DirectionProvider, MultiSelect, MultiSelectContent, MultiSelectField } from "glowyx-ui";
+import {
+  DirectionProvider,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectField,
+  MultiSelectList,
+  MultiSelectSelectAll,
+} from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const cities = ["Berlin", "Paris", "Rome", "Oslo", "Madrid", "Lisbon", "Vienna", "Warsaw"];
@@ -30,6 +37,15 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       <MultiSelect items={rows} virtualized>
         <MultiSelectField aria-label="Many" />
         <MultiSelectContent />
+      </MultiSelect>
+    </div>
+    <div data-testid="all" style={{ width: 260 }}>
+      <MultiSelect items={rows} virtualized>
+        <MultiSelectField aria-label="All of many" display="count" />
+        <MultiSelectContent>
+          <MultiSelectSelectAll />
+          <MultiSelectList />
+        </MultiSelectContent>
       </MultiSelect>
     </div>
   </div>,

@@ -284,6 +284,24 @@ describe("select all", () => {
     expect(screen.getByText("No matches")).toBeInTheDocument();
   });
 
+  it("follows its props", async () => {
+    const onClick = vi.fn();
+    const draw = (step: number) => (
+      <MultiSelect items={cities}>
+        <MultiSelectField aria-label="Cities" />
+        <MultiSelectContent>
+          <MultiSelectSelectAll onClick={() => onClick(step)} />
+          <MultiSelectList />
+        </MultiSelectContent>
+      </MultiSelect>
+    );
+    const { rerender } = render(draw(1));
+    await userEvent.click(field());
+    rerender(draw(2));
+    await userEvent.click(option("Select all"));
+    expect(onClick.mock.calls).toEqual([[2]]);
+  });
+
   it("isn't offered when max leaves too little room", async () => {
     render(<People max={2} />);
     await userEvent.click(field());
@@ -332,6 +350,43 @@ describe("creating", () => {
   });
 });
 
+describe("creating, while other things happen", () => {
+  /** Adds Ulm, and hands back what ends it. */
+  async function addUlm(props: Partial<MultiSelectProps<string>> = {}) {
+    let done: (city: string) => void = () => {};
+    const onCreate = () => new Promise<string>((resolve) => (done = resolve));
+    render(<Cities creatable onCreate={onCreate} {...props} />);
+    await userEvent.type(field(), "Ulm{Enter}");
+    return (city: string) => act(async () => done(city));
+  }
+
+  it("names only what is being added", async () => {
+    const finish = await addUlm();
+    await userEvent.clear(field());
+    await userEvent.type(field(), "Bonn");
+    expect(options()).toEqual(["Add “Bonn”"]);
+    expect(option("Add “Bonn”")).toHaveAttribute("aria-disabled", "true");
+    await finish("Ulm");
+    expect(field()).toHaveValue("Bonn");
+    expect(option("Add “Bonn”")).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("doesn't go past max, and offers the new one all the same", async () => {
+    const finish = await addUlm({ max: 1 });
+    await userEvent.clear(field());
+    await userEvent.click(option("Rome"));
+    await finish("Ulm");
+    expect(chips()).toEqual(["Rome"]);
+    expect(options()).toContain("Ulm");
+  });
+
+  it("chooses nothing twice when it was there under another name", async () => {
+    const finish = await addUlm({ defaultValue: ["Rome"] });
+    await finish("Rome");
+    expect(chips()).toEqual(["Rome"]);
+  });
+});
+
 describe("a list from a server", () => {
   it("is shown as it comes, with a line about what it waits for", async () => {
     const onInputValueChange = vi.fn();
@@ -368,6 +423,14 @@ describe("groups", () => {
     await userEvent.type(field(), "rom");
     expect(screen.queryByRole("group", { name: "North" })).not.toBeInTheDocument();
     expect(options()).toEqual(["Rome", "All cities"]);
+  });
+
+  it("have none with a made-up name for what was added", async () => {
+    render(<Cities items={[{ label: "North", items: ["Oslo"] }]} creatable />);
+    await userEvent.type(field(), "Ulm{Enter}");
+    await waitFor(() => expect(chips()).toEqual(["Ulm"]));
+    await userEvent.clear(field());
+    expect(screen.getByRole("listbox")).toHaveTextContent(/^NorthOsloUlm$/);
   });
 });
 

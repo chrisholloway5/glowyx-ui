@@ -109,3 +109,28 @@ test("every option has a box, and choosing one moves nothing", async ({ page }) 
   await expect(option).toHaveAttribute("aria-selected", "true");
   expect({ row: (await boxOf(option)).height, text: (await boxOf(label)).x }).toEqual(before);
 });
+
+test("the row that chooses all stays in view in a list of thousands, and covers no option", async ({
+  page,
+}) => {
+  await openPage(page);
+  await page.getByTestId("all").getByRole("combobox").click();
+  const all = page.getByRole("option", { name: "Select all" });
+  const list = page.locator("[data-slot=multi-select-list]");
+  const marked = page.locator("[data-slot=multi-select-item][data-highlighted]");
+  await expect(all).toBeInViewport({ ratio: 1 });
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowDown");
+  await expect(marked).toHaveText("Row 20");
+  await expect(async () => {
+    expect((await boxOf(marked)).bottom).toBeLessThanOrEqual((await boxOf(all)).y);
+  }).toPass();
+  for (const place of [0.5, 1]) {
+    await list.evaluate((element, share) => {
+      element.scrollTop = element.scrollHeight * share;
+    }, place);
+    await expect(all).toBeInViewport({ ratio: 1 });
+  }
+  await expect(page.getByRole("option", { name: "Row 5000", exact: true })).toBeInViewport();
+  await all.click();
+  await expect(page.getByTestId("all")).toContainText("5000 chosen");
+});
