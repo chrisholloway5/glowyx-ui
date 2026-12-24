@@ -29,7 +29,7 @@ glowyx-ui/
 | Charts | SVG and HTML, with no chart library |
 | Animation | CSS |
 | Icons | `lucide-react` |
-| Tests | Vitest + Testing Library + axe; Playwright for the docs site and the prebuilt stylesheet |
+| Tests | Vitest + Testing Library + axe; Playwright for the docs site and the prebuilt stylesheet, and for the effects in Chromium, Firefox and WebKit |
 
 ## Route 1: the npm package
 
