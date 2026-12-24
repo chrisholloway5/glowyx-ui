@@ -124,7 +124,9 @@ function replaceText(
   try {
     // Out of date by name, and still the only way for a page to change a text so that undo knows it.
     done = element.ownerDocument.execCommand(insert ? "insertText" : "delete", false, insert);
-  } catch {}
+  } catch {
+    // It is gone from this browser, and the way below works without undo.
+  }
   if (!done) {
     element.setRangeText(insert, from, to, "end");
     element.dispatchEvent(new Event("input", { bubbles: true }));
@@ -668,10 +670,12 @@ const jsonMessages = {
 type JsonFault = keyof typeof jsonMessages;
 
 const jsonSpace = /[ \t\r\n]*/y;
-/** Text, number, word, sign: whichever stands at this place, with the space before it left out. */
+/**
+ * Text, number, word, sign: whichever stands at this place, with the space before it left out. In
+ * a text, all from the space on stands for itself but the quote and the backslash, says JSON.
+ */
 const jsonToken =
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: these are the ones that JSON wants escaped
-  /("[^"\\\x00-\x1f]*(?:\\(?:["\\/bfnrt]|u[\da-fA-F]{4})[^"\\\x00-\x1f]*)*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\w.+-])|(?:true|false|null)(?!\w))|[{}[\],:]/uy;
+  /("[ !#-[\]-\u{10ffff}]*(?:\\(?:["\\/bfnrt]|u[\da-fA-F]{4})[ !#-[\]-\u{10ffff}]*)*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\w.+-])|(?:true|false|null)(?!\w))|[{}[\],:]/uy;
 
 const opens = (piece: string) => piece === "{" || piece === "[";
 

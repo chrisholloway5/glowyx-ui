@@ -18,6 +18,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Checkbox List](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox-list/) | Checkboxes with select all, none of these, a limit and more on demand. |
 | [Choice Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
 | [Choice Chips](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-chips/) | Short options as chips to pick one or several, with counts and icons. |
+| [Code Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/code-field/) | A field for JSON, CSS or a formula with line numbers, checks and tidy indents. |
 | [Color Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-picker/) | Chooses any colour by area, sliders, number, swatch or from the screen. |
 | [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
@@ -38,15 +39,18 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Like Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
 | [Listbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/listbox/) | A list that is always open, to choose one or many with mouse or keys. |
+| [Masked Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/masked-input/) | Shapes a number with a fixed pattern while it is typed: IBAN, tax or licence number. |
 | [Mention Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
 | [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [Number Pad](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-pad/) | Large number keys for an amount or a code, at a till, on a tablet or a phone. |
+| [Number Scrub](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-scrub/) | Changes a number by dragging its label sideways, as design tools do. |
 | [Opinion Scale](https://chrisholloway5.github.io/glowyx-ui/docs/components/opinion-scale/) | Asks for an opinion from 0 to 10, or in words from never to always. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
 | [Password Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
 | [Phone Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
+| [Question Flow](https://chrisholloway5.github.io/glowyx-ui/docs/components/question-flow/) | Asks one question at a time and chooses the next by the answer. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Ranking List](https://chrisholloway5.github.io/glowyx-ui/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |

@@ -16,7 +16,6 @@ import {
   useContext,
   useEffect,
   useId,
-  useMemo,
   useReducer,
   useRef,
   useState,
@@ -654,14 +653,10 @@ export const FlowQuestion = forwardRef<HTMLFieldSetElement, FlowQuestionProps>(
     }
     const initial = control?.props.defaultValue;
 
-    const question = useMemo<Question>(
-      () => ({ element: null, when, next, required, validate, initial }),
-      [when, next, required, validate, initial],
+    useIsomorphicLayoutEffect(
+      () => register(name, { element: element.current, when, next, required, validate, initial }),
+      [name, when, next, required, validate, initial, register],
     );
-    useIsomorphicLayoutEffect(() => {
-      question.element = element.current;
-      return register(name, question);
-    }, [name, question, register]);
 
     const isCurrent = status !== "done" && (step ? step === name : flow.claim(name, when));
     /** Whether a press or a letter chose, and not the arrow keys, which go through all the choices. */

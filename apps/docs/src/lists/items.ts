@@ -114,6 +114,7 @@ import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
+import codeFieldItem from "../content/items/code-field.ts";
 import codeFrameItem from "../content/items/code-frame.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
@@ -423,6 +424,7 @@ import magneticItem from "../content/items/magnetic.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
 import marqueeItem from "../content/items/marquee.ts";
+import maskedInputItem from "../content/items/masked-input.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import matrixCellsItem from "../content/items/matrix-cells.ts";
 import measureScaleItem from "../content/items/measure-scale.ts";
@@ -451,6 +453,8 @@ import navListItem from "../content/items/nav-list.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
+import numberScrubItem from "../content/items/number-scrub.ts";
+import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import offsetBoxItem from "../content/items/offset-box.ts";
@@ -511,6 +515,7 @@ import pullQuoteItem from "../content/items/pull-quote.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
+import questionFlowItem from "../content/items/question-flow.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rangeAreaChartItem from "../content/items/range-area-chart.ts";
 import rangeBarChartItem from "../content/items/range-bar-chart.ts";
@@ -794,6 +799,7 @@ export const items: readonly Item[] = [
   checkboxListItem,
   choiceCardItem,
   choiceChipsItem,
+  codeFieldItem,
   colorPickerItem,
   colorSwatchPickerItem,
   comboboxItem,
@@ -814,15 +820,18 @@ export const items: readonly Item[] = [
   labelItem,
   likeButtonItem,
   listboxItem,
+  maskedInputItem,
   mentionTextItem,
   nativeSelectItem,
   numberFieldItem,
   numberPadItem,
+  numberScrubItem,
   opinionScaleItem,
   otpFieldItem,
   passwordFieldItem,
   phoneInputItem,
   preferenceMatrixItem,
+  questionFlowItem,
   radioGroupItem,
   rankingListItem,
   ratingItem,
@@ -1457,6 +1466,7 @@ export const items: readonly Item[] = [
   navCollapsedItem,
   navItemClassesItem,
   nearControlItem,
+  numberScrubTargetItem,
   observeSizeItem,
   offsetBoxItem,
   optionTreeItem,

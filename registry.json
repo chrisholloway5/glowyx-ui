@@ -100,6 +100,18 @@
       ]
     },
     {
+      "name": "code-field",
+      "type": "registry:ui",
+      "title": "Code Field",
+      "description": "A field for JSON, CSS or a formula with line numbers, checks and tidy indents.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/code-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color Picker",
@@ -340,6 +352,18 @@
       ]
     },
     {
+      "name": "masked-input",
+      "type": "registry:ui",
+      "title": "Masked Input",
+      "description": "Shapes a number with a fixed pattern while it is typed: IBAN, tax or licence number.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/masked-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mention-text",
       "type": "registry:ui",
       "title": "Mention Text",
@@ -383,6 +407,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/number-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-scrub",
+      "type": "registry:ui",
+      "title": "Number Scrub",
+      "description": "Changes a number by dragging its label sideways, as design tools do.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-scrub.tsx",
           "type": "registry:ui"
         }
       ]
@@ -443,6 +479,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/preference-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question-flow",
+      "type": "registry:ui",
+      "title": "Question Flow",
+      "description": "Asks one question at a time and chooses the next by the answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/question-flow.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8665,6 +8713,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/near-control.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "number-scrub-target",
+      "type": "registry:lib",
+      "title": "Number Scrub Target",
+      "description": "How a label that is dragged finds the number field it belongs to.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/number-scrub-target.ts",
           "type": "registry:lib"
         }
       ]
