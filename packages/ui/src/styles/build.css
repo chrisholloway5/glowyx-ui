@@ -12,7 +12,7 @@
  */
 @import "tailwindcss/theme.css" theme(inline reference);
 @import "tailwindcss/utilities.css" source(none);
-@import "./theme.css";
+@import "./theme-only.css";
 
 /* A keyframe name belongs to the whole page, so Tailwind's spin and pulse get names of our own. */
 @theme inline reference {

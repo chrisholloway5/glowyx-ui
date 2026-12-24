@@ -138,6 +138,7 @@ describe("a new piece of every kind", () => {
     "scripts/items",
     "scripts/new",
     "scripts/package",
+    "scripts/registry/font.ts",
     "scripts/registry/lib.ts",
     "scripts/sync",
     "apps/docs/src",

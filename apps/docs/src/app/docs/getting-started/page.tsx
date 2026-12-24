@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { chartColoursCode } from "../../../content/shared/charts.ts";
+import { itemHref } from "../../../content/kinds";
+import { sourceLine } from "../../../content/source-line";
+import { files } from "../../../lists/files";
+import { items } from "../../../lists/items";
 import { CodeBlock } from "../../../site/code-block";
 import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
 import {
@@ -11,6 +15,7 @@ import {
   SubHeading,
   TextLink,
 } from "../../../site/prose";
+import { prebuiltSize } from "./prebuilt-size";
 import { ShadcnNames } from "./shadcn-names";
 
 export const metadata: Metadata = { title: "Getting started" };
@@ -71,6 +76,15 @@ const tailwindStyles = `@import "tailwindcss";
     @slot;
   }
 }`;
+
+const lightStyles = `@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@source not "../node_modules/glowyx-ui";
+
+/* Button */
+${sourceLine(files.button ?? [])}`;
+
+const wireframe = `<html class="wireframe">`;
 
 const prefixStyles = `@layer theme, base, glowyx,
   components, utilities;
@@ -135,6 +149,7 @@ const contents: [id: string, title: string][] = [
   ["copy-with-the-shadcn-cli", "Copy with the shadcn CLI"],
   ["dark-mode", "Dark mode"],
   ["change-the-theme", "Change the theme"],
+  ["wireframe-mode", "Wireframe mode"],
   ["coming-from-shadcn-ui", "Coming from shadcn/ui"],
   ["two-rules", "Two rules worth knowing"],
   ["style-a-part", "Style a part of a component"],
@@ -147,7 +162,14 @@ const contents: [id: string, title: string][] = [
   ["versions", "Versions"],
 ];
 
+/** A theme that an app adds to the one that it starts with. */
+const theme = items.filter(({ id }) => id !== "theme").find((item) => item.kind === "theme");
+
 export default function GettingStarted() {
+  const size = prebuiltSize();
+  const weight = size
+    ? `Every component is in it, so it weighs ${size} gzipped, and more with each release. `
+    : "";
   return (
     <div className="flex flex-col gap-14">
       <PageHeader title="Getting started">
@@ -193,6 +215,19 @@ export default function GettingStarted() {
           <InlineCode>@theme</InlineCode> into the variables.
         </P>
 
+        <SubHeading>With Tailwind, only what you use</SubHeading>
+        <P>
+          <InlineCode>theme.css</InlineCode> brings the classes of every component, those you never
+          use too. To keep them out, take <InlineCode>theme-only.css</InlineCode>, which has the
+          same theme, and add one line for each component:
+        </P>
+        <CodeBlock lang="css" code={lightStyles} />
+        <P>
+          The last line names the files that Button needs, itself first. Leave the others as they
+          are. The paths suit a stylesheet in a folder beside <InlineCode>node_modules</InlineCode>,
+          such as <InlineCode>src</InlineCode> or <InlineCode>app</InlineCode>.
+        </P>
+
         <SubHeading>Without Tailwind</SubHeading>
         <P>
           Import the prebuilt stylesheet once, in <InlineCode>src/main.tsx</InlineCode> in Vite or{" "}
@@ -201,7 +236,7 @@ export default function GettingStarted() {
         <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
         <P>
           It holds the theme and every class the components use, on the components only, and it
-          leaves your own base styles alone. The layout classes in our examples, such as{" "}
+          leaves your own base styles alone. {weight}The layout classes in our examples, such as{" "}
           <InlineCode>flex</InlineCode>, <InlineCode>gap-4</InlineCode> and{" "}
           <InlineCode>max-w-sm</InlineCode>, are yours to write in your own CSS.
         </P>
@@ -368,6 +403,35 @@ export default function GettingStarted() {
           <InlineCode>--glow-3</InlineCode> for the effects; <InlineCode>--overlay</InlineCode> for
           what covers the page behind a dialog; and <InlineCode>--popup-shadow</InlineCode> for the
           shadow of dialogs, menus and other popups.
+        </P>
+        {theme ? (
+          <>
+            <P>
+              Or take one of the package&apos;s other themes, such as{" "}
+              <TextLink href={itemHref(theme)}>{theme.title}</TextLink>. Import it after ours, and
+              it takes its place:
+            </P>
+            <CodeBlock lang="css" code={`@import "glowyx-ui/themes/${theme.id}.css";`} />
+          </>
+        ) : null}
+      </Section>
+
+      <Section id="wireframe-mode" title="Wireframe mode">
+        <P>
+          Add the <InlineCode>wireframe</InlineCode> class to the <InlineCode>html</InlineCode>{" "}
+          element and every component turns grey, with square corners and no shadow under popups. It
+          helps to settle what goes where before anyone talks about colours. It works in light and
+          dark mode, over any theme, your own too:
+        </P>
+        <CodeBlock lang="html" code={wireframe} />
+        <P>
+          On any other element, it changes what is inside. Dialogs, menus and other popups open at
+          the end of the page, outside that element, so they keep their colours.
+        </P>
+        <P>
+          It comes with <InlineCode>theme.css</InlineCode>, <InlineCode>theme-only.css</InlineCode>{" "}
+          and <InlineCode>styles.css</InlineCode>. If you copied the components, it comes with{" "}
+          <PartLink to="copy-with-the-shadcn-cli">the theme</PartLink>.
         </P>
       </Section>
 

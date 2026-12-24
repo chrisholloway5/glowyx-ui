@@ -1,48 +1,189 @@
-import { startsWithUseClient } from "./lib.ts";
+/** What has to hold for whatever the shadcn CLI wrote into an app, by one set of rules for all items. */
+import { basename } from "node:path";
+import { type CssRule, type RegistryItem, startsWithUseClient } from "./lib.ts";
 
-/** `"dist/components/ui/alert.js"` → `"@/ui/alert"`, `"dist/hooks/use-part.js"` → `"@/hooks/use-part"`. */
-function aliasOfBuilt(path: string): string {
-  return path
-    .replace(/^dist\/components\/[^/]+\//, "@/ui/")
-    .replace(/^dist\//, "@/")
-    .replace(/\.js$/, "");
+/** Where an app keeps what the registry calls ui, hooks, lib and components. */
+export type Folders = Readonly<Record<"ui" | "hooks" | "lib" | "components", string>>;
+
+export interface ServedFile {
+  /** The text as the registry serves it. */
+  content: string;
+  /** The item that brings it, and why it is there. */
+  from: string;
+}
+
+const REGISTRY = "@/registry/glowyx/";
+const STYLES = "src/index.css";
+
+/** The files the CLI writes for these items and all they need, by their path in the app. */
+export function servedFiles(
+  names: readonly string[],
+  serve: (name: string) => RegistryItem,
+  folders: Folders,
+): Map<string, ServedFile> {
+  const files = new Map<string, ServedFile>();
+  const seen = new Set(names);
+  const queue = names.map((name) => ({ name, from: name }));
+  for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
+    const { name, from } = next;
+    const item = serve(name);
+    for (const { path, content } of item.files) {
+      const [, folder = "", rest = ""] = /^registry\/glowyx\/([^/]+)\/(.+)$/.exec(path) ?? [];
+      if (!(folder in folders)) throw new Error(`${name}: no folder for ${path}`);
+      files.set(`${folders[folder as keyof Folders]}/${rest}`, { content, from });
+    }
+    for (const url of item.registryDependencies) {
+      const needed = basename(url, ".json");
+      if (seen.has(needed)) continue;
+      seen.add(needed);
+      queue.push({ name: needed, from: `${needed}, which ${name} needs` });
+    }
+  }
+  return files;
 }
 
 /** `"src/ui/alert.tsx"` → `"@/ui/alert"`. */
-function aliasOfInstalled(path: string): string {
-  return path.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
+const aliasOf = (path: string) => path.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
+
+/** What a file imports by an alias. */
+const aliasesIn = (text: string) =>
+  Array.from(text.matchAll(/\b(?:from|import)\s*["'](@\/[^"']+)["']/g), ([, name = ""]) => name);
+
+/**
+ * One line for each thing that is wrong with the files: one that isn't there, an import that leads
+ * nowhere, still leads to the registry or the package, or got lost, and a "use client" too many or
+ * too few. `read` gives a file of the app, or `undefined` where there is none.
+ */
+export function installedProblems(
+  files: ReadonlyMap<string, ServedFile>,
+  read: (path: string) => string | undefined,
+  folders: Folders,
+): string[] {
+  const problems: string[] = [];
+  const installed = new Map(Array.from(files.keys(), (path) => [path, read(path)]));
+  const there = new Set(
+    Array.from(installed, ([path, text]) => (text === undefined ? "" : aliasOf(path))),
+  );
+  for (const [path, { content }] of files) {
+    const say = (what: string) => problems.push(`${path}: ${what}`);
+    const text = installed.get(path);
+    if (text === undefined) {
+      say("was not installed");
+      continue;
+    }
+    if (text.includes("@/registry/")) say("still imports from @/registry/");
+    if (/\b(?:from|import)\s*["']glowyx-ui\b/.test(text)) say("still imports glowyx-ui");
+    const imported = aliasesIn(text).filter((name) => !name.startsWith("@/registry/"));
+    for (const name of new Set(imported)) {
+      if (!there.has(name)) say(`imports ${name}, which was not installed`);
+    }
+    for (const name of new Set(aliasesIn(content))) {
+      const [folder = "", ...rest] = name.slice(REGISTRY.length).split("/");
+      const wanted = aliasOf([folders[folder as keyof Folders], ...rest].join("/"));
+      if (!imported.includes(wanted)) say(`does not import ${wanted}`);
+    }
+    if (startsWithUseClient(content) !== startsWithUseClient(text)) {
+      say(`must ${startsWithUseClient(content) ? "" : "not "}start with "use client"`);
+    }
+  }
+  return problems;
+}
+
+/** The declarations of every block with this selector, a later one over an earlier one. */
+function declared(css: string, selector: string): Map<string, string> {
+  const escaped = selector.replace(/[.()]/g, "\\$&").replaceAll(" ", "\\s+");
+  const blocks = css.matchAll(new RegExp(`(?:^|[\\s}{;])${escaped}\\s*\\{([^{}]*)\\}`, "g"));
+  return new Map(
+    Array.from(blocks, ([, block = ""]) =>
+      Array.from(block.matchAll(/([\w-]+)\s*:\s*([^;]+);/g), ([, name = "", value = ""]) => {
+        return [name, value.replace(/\s+/g, " ").trim()] as const;
+      }),
+    ).flat(),
+  );
+}
+
+/** The Tailwind utilities that take a colour. */
+const COLOURED =
+  "(?:bg|text|border(?:-[a-z])?|ring|inset-ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
+
+/** Whether a source reads the token, as a variable or in the name of a class. */
+function uses(source: string, token: string): boolean {
+  return new RegExp(`var\\(--${token}(?![\\w-])|(?<![\\w-])${COLOURED}-${token}(?![\\w-])`).test(
+    source,
+  );
 }
 
 /**
- * Checks what the CLI wrote into an app, by one rule for every file: it is there, everything it
- * imports is there, and only what needs the browser starts with "use client". `files` holds the text
- * of each file the CLI should have written, by its path in the app, or `undefined` where there is
- * none. `serverSafe` lists the components and hooks without the directive, by their path in dist.
+ * One line for each token that an item brings and the app's stylesheet lacks, and for each of `ours`
+ * that a file uses and the stylesheet doesn't set.
  */
-export function installedProblems(
-  files: ReadonlyMap<string, string | undefined>,
-  serverSafe: readonly string[],
+export function tokenProblems(
+  css: string,
+  items: readonly RegistryItem[],
+  sources: ReadonlyMap<string, string>,
+  ours: readonly string[] = [],
 ): string[] {
-  const problems: string[] = [];
-  const there = new Set<string>();
-  for (const [path, text] of files) if (text !== undefined) there.add(aliasOfInstalled(path));
-  const directiveFree = new Set(serverSafe.map(aliasOfBuilt));
-
-  for (const [path, text] of files) {
-    if (text === undefined) {
-      problems.push(`${path} was not installed`);
-      continue;
+  const problems = new Set<string>();
+  const light = declared(css, ":root");
+  const dark = declared(css, ".dark");
+  const theme = declared(css, "@theme inline");
+  for (const { name, cssVars } of items) {
+    const lacks = (what: string, where: string) =>
+      problems.add(`${STYLES}: lacks ${what} in ${where}, which ${name} brings`);
+    for (const token of Object.keys(cssVars?.light ?? {}))
+      if (!light.has(`--${token}`)) lacks(`--${token}`, ":root");
+    for (const token of Object.keys(cssVars?.dark ?? {}))
+      if (!dark.has(`--${token}`)) lacks(`--${token}`, ".dark");
+    // Without this line, a class such as bg-success draws nothing.
+    for (const [token, value] of Object.entries(cssVars?.light ?? {})) {
+      if (value.startsWith("oklch(") && theme.get(`--color-${token}`) !== `var(--${token})`)
+        lacks(`--color-${token}`, "@theme inline");
     }
-    if (text.includes("@/registry/")) problems.push(`${path} still imports from @/registry/`);
-    for (const [, name = ""] of text.matchAll(/\b(?:from|import)\s*["'](@\/[^"']+)["']/g)) {
-      if (!name.startsWith("@/registry/") && !there.has(name)) {
-        problems.push(`${path} imports ${name}, which was not installed`);
+  }
+  for (const [path, source] of sources) {
+    for (const token of ours) {
+      if (!light.has(`--${token}`) && uses(source, token))
+        problems.add(`${path}: uses --${token}, which ${STYLES} doesn't set`);
+    }
+  }
+  return [...problems];
+}
+
+/** One line for each value of a theme that the app's stylesheet doesn't have. */
+export function themeProblems(css: string, { name, cssVars, css: rules = {} }: RegistryItem) {
+  const problems: string[] = [];
+  const compare = (selector: string, wanted: CssRule) => {
+    const found = declared(css, selector);
+    for (const [property, value] of Object.entries(wanted)) {
+      if (typeof value !== "string") compare(property, value);
+      else if (found.get(property) !== value) {
+        const is = found.get(property) ?? "missing";
+        problems.push(`${STYLES}: ${property} is ${is} in ${selector}, and ${name} sets ${value}`);
       }
     }
-    const client = startsWithUseClient(text);
-    if (path.startsWith("src/lib/") || directiveFree.has(aliasOfInstalled(path))) {
-      if (client) problems.push(`${path} must not start with "use client"`);
-    } else if (!client) problems.push(`${path} must start with "use client"`);
+  };
+  const variables = (tokens: Record<string, string> = {}) =>
+    Object.fromEntries(Object.entries(tokens).map(([token, value]) => [`--${token}`, value]));
+  compare(":root", variables(cssVars?.light));
+  compare(".dark", variables(cssVars?.dark));
+  compare("@theme inline", variables(cssVars?.theme));
+  for (const [selector, rule] of Object.entries(rules)) {
+    if (typeof rule !== "string") compare(selector, rule);
   }
+  return problems;
+}
+
+/** One line for each part of a font that the CLI didn't write into the app's stylesheet. */
+export function fontInstallProblems(css: string, { name, font, css: rules }: RegistryItem) {
+  if (!font) return [`${name}: has no font`];
+  const imports = [`@import "${font.dependency}"`, ...Object.keys(rules ?? {})];
+  const problems = imports
+    .filter((line) => !css.includes(line))
+    .map((line) => `${STYLES}: lacks ${line}, which ${name} brings`);
+  const family = declared(css, "@theme inline").get(font.variable);
+  if (family !== font.family)
+    problems.push(
+      `${STYLES}: ${font.variable} is ${family ?? "missing"}, and ${name} sets ${font.family}`,
+    );
   return problems;
 }

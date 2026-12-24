@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  type BarrelEntry,
   buildItem,
   collectDependencies,
   cssVarsFor,
@@ -8,6 +9,7 @@ import {
   parseBarrel,
   parseCorners,
   parseTokens,
+  parseWireframe,
   registryPathFor,
   rewriteImports,
   splitBarrelImports,
@@ -56,6 +58,21 @@ const barrel = new Map([
   ["ChartSeries", chartUtils],
   ["NumericKey", chartUtils],
 ]);
+
+const theme: ManifestItem = {
+  name: "theme",
+  type: "registry:theme",
+  title: "Theme",
+  description: "Tokens.",
+  files: [],
+};
+const context = {
+  baseUrl: "https://x.test",
+  tokens,
+  pkgDeps: {},
+  barrel: new Map(),
+  read: () => "--radius-lg: var(--radius);",
+};
 
 const BLOCK = "apps/docs/src/blocks/sales";
 const split = (source: string) => splitBarrelImports(source, `${BLOCK}/sales.tsx`, barrel);
@@ -211,23 +228,63 @@ describe("registry lib", () => {
   });
 
   it("maps every name the barrel exports to its file and item", () => {
-    expect(parseBarrel(barrelSource, barrelItems)).toEqual(barrel);
+    const missing = () => {
+      throw new Error("no such file");
+    };
+    expect(parseBarrel(barrelSource, barrelItems, missing)).toEqual(barrel);
     // The item is the one that lists the file, whatever the file is called.
     const button = packageItem("button", "components/ui/button.tsx", "lib/button-variants.ts");
     expect(
-      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button]),
+      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button], missing),
     ).toEqual(new Map([["buttonVariants", { path: "lib/button-variants.ts", item: "button" }]]));
     const kbd = 'export { Kbd } from "./components/ui/kbd.js";';
-    expect(() => parseBarrel(kbd, barrelItems)).toThrow(
+    expect(() => parseBarrel(kbd, barrelItems, missing)).toThrow(
       new Error("components/ui/kbd is exported from glowyx-ui, but no registry item ships it"),
     );
-    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems)).toEqual(barrel);
+    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems, missing)).toEqual(barrel);
   });
 
   // Whoever copies the source has @base-ui/react, and imports the provider from there.
-  it("leaves out what only the package needs", () => {
-    const provider = 'export { DirectionProvider } from "./lib/direction-provider.js";';
-    expect(parseBarrel(`${provider}\n${barrelSource}`, barrelItems)).toEqual(barrel);
+  it("takes what our file only passes on from the package that it is in", () => {
+    const index = `export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";\n${barrelSource}`;
+    const file = (text: string) => (path: string) => {
+      expect(path).toBe("packages/ui/src/lib/direction-provider.ts");
+      return text;
+    };
+    const names = parseBarrel(
+      index,
+      barrelItems,
+      file(
+        '/** Ours. */\nexport {\n  DirectionProvider,\n  type DirectionProviderProps,\n} from "@base-ui/react/direction-provider";\n',
+      ),
+    );
+    const from = "@base-ui/react/direction-provider";
+    expect(names).toEqual(
+      new Map<string, BarrelEntry>([
+        ...barrel,
+        ["DirectionProvider", { from }],
+        ["DirectionProviderProps", { from }],
+      ]),
+    );
+    expect(
+      splitBarrelImports(
+        'import { Card, DirectionProvider } from "glowyx-ui";',
+        "examples/a.tsx",
+        names,
+      ),
+    ).toEqual({
+      content: `import { Card } from "@/registry/glowyx/ui/card";\nimport { DirectionProvider } from "${from}";`,
+      registryNames: ["card"],
+    });
+
+    // A file with code of its own has to be in an item, and so has what passes on another of ours.
+    for (const text of [
+      `export { DirectionProvider } from "${from}";\nexport const own = 1;`,
+      'export { DirectionProvider } from "./own.js";',
+    ])
+      expect(() => parseBarrel(index, barrelItems, file(text))).toThrow(
+        "lib/direction-provider is exported from glowyx-ui, but no registry item ships it",
+      );
   });
 
   it("splits a glowyx-ui import into one import per source file", () => {
@@ -659,7 +716,7 @@ export const title = cn("text-lg");
         pkgDeps: {},
         barrel: new Map(),
         read: (path) =>
-          path === "packages/ui/src/styles/theme.css"
+          path === "packages/ui/src/styles/theme-only.css"
             ? "@theme inline { --color-card: var(--card); --radius-sm: calc(var(--radius) * 0.75); --radius-lg: var(--radius); }"
             : "",
       },
@@ -686,7 +743,7 @@ export const title = cn("text-lg");
       );
     const build = (type: string) =>
       buildItem(
-        { name: "x", type, title: "X", description: "X.", files: [] },
+        { name: "theme", type, title: "X", description: "X.", files: [] },
         {
           baseUrl: "https://x.test",
           tokens: { light: mode("light"), dark: mode("dark") },
@@ -713,9 +770,84 @@ export const title = cn("text-lg");
     expect(build("registry:ui").cssVars).toBeUndefined();
   });
 
+  it("builds another theme from its own file, over what it leaves to the default", () => {
+    const files: Record<string, string> = {
+      "packages/ui/src/styles/theme-only.css": "--radius-lg: var(--radius);",
+      "packages/ui/src/themes/moss.css":
+        "/* Moss. */ @layer theme { :host, :root { --background: ivory; --success: green; } :host(.dark), .dark { --background: black; } }",
+    };
+    const read = (path: string) => files[path] ?? "";
+    const moss = { ...theme, name: "moss" };
+    const { cssVars } = buildItem(moss, { ...context, read });
+    expect(cssVars?.light).toMatchObject({
+      ...tokens.light,
+      background: "ivory",
+      success: "green",
+    });
+    expect(cssVars?.dark).toMatchObject({ ...tokens.dark, background: "black" });
+    expect(() => buildItem({ ...theme, name: "fern" }, { ...context, read })).toThrow(
+      new Error("packages/ui/src/themes/fern.css has no `:root {` block with tokens"),
+    );
+  });
+
+  it("brings the wireframe mode with every theme, shadcn's Sidebar included", () => {
+    const wireframe = parseWireframe(
+      ".dark { --card: black; } :host(.wireframe), .wireframe.wireframe { --card: white; --radius: 0rem; } " +
+        ".wireframe.dark, :host(.dark) .wireframe { --card: gray; }",
+    );
+    expect(wireframe).toEqual({
+      light: { card: "white", radius: "0rem" },
+      dark: { card: "gray" },
+    });
+    const { css } = buildItem(theme, { ...context, wireframe });
+    expect(css).toMatchObject({
+      ".wireframe.wireframe": { "--card": "white", "--radius": "0rem", "--sidebar": "white" },
+      ".wireframe.dark, .wireframe .dark, .dark .wireframe": {
+        "--card": "gray",
+        "--sidebar": "gray",
+      },
+    });
+    const button = packageItem("button", "components/ui/button.tsx");
+    expect(buildItem(button, { ...context, wireframe }).css).toBeUndefined();
+    expect(() => parseWireframe(".wireframe.wireframe { --card: white; }")).toThrow(
+      new Error("tokens.css has no `:host(.dark) .wireframe {` block with tokens"),
+    );
+  });
+
+  it("passes a font on as the CLI takes it", () => {
+    const font = {
+      family: "'Inter Variable', sans-serif",
+      provider: "google",
+      import: "Inter",
+      variable: "--font-sans",
+      subsets: ["latin"],
+      dependency: "@fontsource-variable/inter",
+    } as const;
+    const item = { name: "inter", type: "registry:font", title: "Inter", description: "Text." };
+    const built = buildItem({ ...item, files: [], font }, context);
+    expect(built).toMatchObject({ type: "registry:font", files: [], font });
+    expect([built.dependencies, built.css]).toEqual([[], undefined]);
+  });
+
+  // From the package alone the CLI imports a font's regular weight and nothing else.
+  it("brings every weight of a font that isn't variable", () => {
+    const font = {
+      family: "'Lora', serif",
+      provider: "google",
+      import: "Lora",
+      variable: "--font-serif",
+      weight: ["400", "700"],
+      dependency: "@fontsource/lora",
+    } as const;
+    const item = { name: "lora", type: "registry:font", title: "Lora", description: "Text." };
+    const built = buildItem({ ...item, files: [], font }, context);
+    expect(built.dependencies).toEqual(["@fontsource/lora"]);
+    expect(built.css).toEqual({ '@import "@fontsource/lora/700.css"': {} });
+  });
+
   it("refuses a theme without corner steps", () => {
     expect(() => parseCorners("@theme inline { --color-card: var(--card); }")).toThrow(
-      new Error("theme.css has no --radius-<step> variables"),
+      new Error("theme-only.css has no --radius-<step> variables"),
     );
   });
 
@@ -724,7 +856,7 @@ export const title = cn("text-lg");
   it("sets color-scheme with the theme, and with no other item", () => {
     const build = (type: string) =>
       buildItem(
-        { name: "x", type, title: "X", description: "X.", files: [] },
+        { name: "theme", type, title: "X", description: "X.", files: [] },
         {
           baseUrl: "https://x.test",
           tokens,

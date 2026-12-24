@@ -49,20 +49,26 @@ const heavy = Array.from({ length: 400 }, (_, i) =>
   createHash("sha512").update(`${i}`).digest("base64"),
 ).join("");
 
+const pieces = [
+  ["BarChart", "components/charts/bar-chart.js"],
+  ["LineChart", "components/charts/line-chart.js"],
+  ["Aurora", "components/effects/aurora.js"],
+  ["GradientText", "components/effects/gradient-text.js"],
+] as const;
+
+/** As the compiler leaves it: a comma stays where a type was. */
+const index = [...pieces, ["Button", "components/ui/button.js"]]
+  .map(([name, path]) => `export { ${name}, } from "./${path}";\n`)
+  .join("");
+
 /** Puts a small glowyx-ui in the app's node_modules, laid out as the real one, with `changed` files. */
 function install(changed: Record<string, string> = {}): void {
   const files = {
     "package.json": manifest(["*.css"]),
-    "dist/index.js": `export { BarChart } from "./components/charts/bar-chart.js";
-export { DonutChart } from "./components/charts/donut-chart.js";
-export { LineChart } from "./components/charts/line-chart.js";
-export { Sparkline } from "./components/charts/sparkline.js";
-export { Button } from "./components/ui/button.js";
-`,
-    "dist/components/charts/bar-chart.js": component("BarChart", "bar-chart"),
-    "dist/components/charts/donut-chart.js": component("DonutChart", "donut-chart"),
-    "dist/components/charts/line-chart.js": component("LineChart", "line-chart"),
-    "dist/components/charts/sparkline.js": component("Sparkline", "sparkline"),
+    "dist/index.js": index,
+    ...Object.fromEntries(
+      pieces.map(([name, path]) => [`dist/${path}`, component(name, name.toLowerCase())]),
+    ),
     "dist/components/ui/button.js": component("Button", "button"),
     ...changed,
   };
@@ -84,37 +90,41 @@ function check() {
   return { code: run.status, printed: run.stdout, problems: run.stderr };
 }
 
-// Each check starts Node and loads Vite.
-describe("check-size", { timeout: 30_000 }, () => {
-  it("passes a Button with no chart code and charts within the budget, and writes nothing", () => {
-    install();
+const ok = (pieces: number) => ({
+  code: 0,
+  printed: `size ok (${pieces} charts and effects)\n`,
+  problems: "",
+});
+const failed = (...problems: string[]) => ({
+  code: 1,
+  printed: "",
+  problems: problems.map((problem) => `${problem}\n`).join(""),
+});
 
-    expect(check()).toEqual({
-      code: 0,
-      printed: expect.stringMatching(/^size ok \(charts \d+ B gzipped of 15000\)\n$/),
-      problems: "",
+// Each check starts Node and loads Vite.
+describe("check-size", { timeout: 120_000 }, () => {
+  it("passes a Button of its own and pieces that come alone, and writes nothing", () => {
+    install({
+      "dist/index.js": index.replace("LineChart,", "Line as LineChart,"),
+      "dist/components/charts/line-chart.js": component("Line", "line-chart"),
     });
+
+    expect(check()).toEqual(ok(4));
     expect(readdirSync(app)).toEqual(["node_modules"]);
   });
 
   it.each([
-    ["BarChart", "bar-chart"],
-    ["DonutChart", "donut-chart"],
-    ["LineChart", "line-chart"],
-    ["Sparkline", "sparkline"],
-  ])("fails a Button that brings %s along", (name, file) => {
-    const extra = `import { ${name} } from "../charts/${file}.js";\nglobalThis.probe = ${name};`;
+    ["chart", "LineChart", "charts/line-chart"],
+    ["effect", "Aurora", "effects/aurora"],
+  ])("fails a Button that brings a %s along", (kind, name, file) => {
+    const extra = `import { ${name} } from "../${file}.js";\nglobalThis.probe = ${name};`;
     install({ "dist/components/ui/button.js": component("Button", "button", extra) });
 
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: "the Button build contains chart code\n",
-    });
+    expect(check()).toEqual(failed(`the Button build contains ${kind} code`));
   });
 
   it.each(["components/charts/chart-parts.js", "lib/chart-utils.js"])(
-    "fails a Button that brings the charts' shared %s along",
+    "fails a Button that brings the charts' shared %s along, which a chart may",
     (path) => {
       const extra = `import { part } from "../../${path}";\nglobalThis.probe = part;`;
       install({
@@ -123,123 +133,59 @@ describe("check-size", { timeout: 30_000 }, () => {
         "dist/components/ui/button.js": component("Button", "button", extra),
       });
 
-      expect(check()).toEqual({
-        code: 1,
-        printed: "",
-        problems: "the Button build contains chart code\n",
-      });
+      expect(check()).toEqual(failed("the Button build contains chart code"));
     },
   );
 
-  it("fails a chart that brings another one along", () => {
-    const extra = 'import { LineChart } from "./line-chart.js";\nglobalThis.probe = LineChart;';
-    install({ "dist/components/charts/sparkline.js": component("Sparkline", "sparkline", extra) });
-
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: "the Sparkline build contains line-chart.js\n",
+  it("fails a chart or an effect that brings another one along, a new one too", () => {
+    const extra = (name: string, path: string) =>
+      `import { ${name} } from "../${path}.js";\nglobalThis.probe = ${name};`;
+    install({
+      "dist/index.js": `${index}export { AreaChart } from "./components/charts/area-chart.js";\n`,
+      "dist/components/charts/area-chart.js": component(
+        "AreaChart",
+        "area-chart",
+        extra("LineChart", "charts/line-chart"),
+      ),
+      "dist/components/effects/aurora.js": component(
+        "Aurora",
+        "aurora",
+        extra("GradientText", "effects/gradient-text"),
+      ),
     });
+
+    expect(check()).toEqual(
+      failed("the aurora build contains gradient-text", "the area-chart build contains line-chart"),
+    );
   });
 
   it("fails an app without a built glowyx-ui, and measures no other one", () => {
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: `no built glowyx-ui in ${join(app, "node_modules")}: install and build it first\n`,
-    });
+    expect(check()).toEqual(
+      failed(`no built glowyx-ui in ${join(app, "node_modules")}: install and build it first`),
+    );
   });
 
   it("fails a package that no longer says its files have no side effects", () => {
     install({ "package.json": manifest() });
 
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: `the Button build contains chart code
-the BarChart build contains donut-chart.js, line-chart.js, sparkline.js
-the DonutChart build contains bar-chart.js, line-chart.js, sparkline.js
-the LineChart build contains bar-chart.js, donut-chart.js, sparkline.js
-the Sparkline build contains bar-chart.js, donut-chart.js, line-chart.js
-`,
-    });
-  });
-
-  it("fails charts over the budget", () => {
-    const extra = `globalThis.probe = "${heavy}";`;
-    install({
-      "dist/components/charts/line-chart.js": component("LineChart", "line-chart", extra),
-    });
-
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: expect.stringMatching(/^the charts are \d+ B gzipped, over the 15000 B budget\n$/),
-    });
-  });
-
-  it("gives a build that fails a line of its own, and no stack", () => {
-    install({
-      "dist/index.js": `export { Sparkline as TrendLine } from "./components/charts/sparkline.js";
-export { BarChart } from "./components/charts/bar-chart.js";
-export { DonutChart } from "./components/charts/donut-chart.js";
-export { LineChart } from "./components/charts/line-chart.js";
-export { Button } from "./components/ui/button.js";
-`,
-    });
-
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: expect.stringMatching(
-        /^the Sparkline build failed: .*"Sparkline" is not exported by ".*dist\/index\.js"\.\n$/,
+    expect(check()).toEqual(
+      failed(
+        "the Button build contains chart code",
+        "the Button build contains effect code",
+        "the bar-chart build contains line-chart, aurora, gradient-text",
+        "the line-chart build contains bar-chart, aurora, gradient-text",
+        "the aurora build contains bar-chart, line-chart, gradient-text",
+        "the gradient-text build contains bar-chart, line-chart, aurora",
       ),
-    });
+    );
   });
 
-  it("measures minified code, so a comment costs nothing", () => {
+  it("fails an effect over its budget, counting what it brings and what loads later", () => {
     install({
-      "dist/components/charts/line-chart.js": component(
-        "LineChart",
-        "line-chart",
-        `/*! ${heavy} */`,
-      ),
-    });
-
-    expect(check()).toMatchObject({ code: 0, problems: "" });
-  });
-
-  it("fails a chart that the check doesn't build, so it can't go unmeasured", () => {
-    install({ "dist/components/charts/area-chart.js": component("AreaChart", "area-chart") });
-
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems: "the chart build lacks area-chart.js\n",
-    });
-  });
-
-  it("measures gzipped code", () => {
-    const extra = `globalThis.probe = "${"x".repeat(40_000)}";`;
-    install({
-      "dist/components/charts/line-chart.js": component("LineChart", "line-chart", extra),
-    });
-
-    expect(check()).toMatchObject({ code: 0, problems: "" });
-  });
-
-  it("counts code that loads later, and gives each problem a line of its own", () => {
-    const loads = (path: string) => `globalThis.probe = () => import("${path}");`;
-    install({
-      "dist/components/ui/button.js": component(
-        "Button",
-        "button",
-        loads("../charts/line-chart.js"),
-      ),
-      "dist/components/charts/line-chart.js": component(
-        "LineChart",
-        "line-chart",
-        loads("../../lib/later.js"),
+      "dist/components/effects/aurora.js": component(
+        "Aurora",
+        "aurora",
+        'globalThis.probe = () => import("../../lib/later.js");',
       ),
       "dist/lib/later.js": `export const text = "${heavy}";`,
     });
@@ -248,7 +194,32 @@ export { Button } from "./components/ui/button.js";
       code: 1,
       printed: "",
       problems: expect.stringMatching(
-        /^the Button build contains chart code\nthe charts are \d+ B gzipped, over the 15000 B budget\n$/,
+        /^the aurora build is \d+ B gzipped, over its budget of 1800 B\n$/,
+      ),
+    });
+  });
+
+  it("measures code that is minified and gzipped, so a comment costs nothing", () => {
+    const extra = `/*! ${heavy} */\nglobalThis.probe = "${"x".repeat(40_000)}";`;
+    install({ "dist/components/effects/aurora.js": component("Aurora", "aurora", extra) });
+
+    expect(check()).toEqual(ok(4));
+  });
+
+  it("fails a budget for an effect that isn't there, so none is held to a wrong name", () => {
+    install({ "dist/index.js": index.replace(/.*aurora.*\n/, "") });
+
+    expect(check()).toEqual(failed("size-budgets.ts has a budget for aurora, which is no effect"));
+  });
+
+  it("gives one line for a package that nothing can be built from, and no stack", () => {
+    install({ "dist/components/charts/line-chart.js": component("TrendLine", "line-chart") });
+
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems: expect.stringMatching(
+        /^the Button build failed: .*"LineChart" is not exported by .*\n$/,
       ),
     });
   });
@@ -257,6 +228,6 @@ export { Button } from "./components/ui/button.js";
     install();
     writeFileSync(join(app, "vite.config.js"), 'throw new Error("read");');
 
-    expect(check()).toMatchObject({ code: 0, problems: "" });
+    expect(check()).toEqual(ok(4));
   });
 });

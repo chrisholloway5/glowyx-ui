@@ -108,3 +108,94 @@
 .dark {
   color-scheme: dark;
 }
+
+/*
+ * Wireframe mode: the class `wireframe` on any element turns everything inside it grey, with square
+ * corners and no shadows, light or dark as the class `dark` says, which may stand on the same element,
+ * outside it or inside it. It is for looking at a layout, whatever theme the page has. So it is in no
+ * layer and its selectors count double: it wins over our themes and over an app's own values too.
+ */
+:host(.wireframe),
+.wireframe.wireframe {
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.42 0 0);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.92 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --accent: oklch(0.93 0 0);
+  --accent-foreground: oklch(0.3 0 0);
+  --destructive: oklch(0.48 0 0);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.86 0 0);
+  --input: oklch(0.62 0 0);
+  --ring: oklch(0.45 0 0);
+  --success: oklch(0.45 0 0);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.82 0 0);
+  --warning-foreground: oklch(0.25 0 0);
+  --info: oklch(0.5 0 0);
+  --info-foreground: oklch(0.98 0 0);
+  --glow-1: oklch(0.5 0 0);
+  --glow-2: oklch(0.63 0 0);
+  --glow-3: oklch(0.85 0 0);
+  --glow-dark: 0;
+  --chart-1: oklch(0.36 0 0);
+  --chart-2: oklch(0.64 0 0);
+  --chart-3: oklch(0.45 0 0);
+  --chart-4: oklch(0.25 0 0);
+  --chart-5: oklch(0.55 0 0);
+  --overlay: oklch(0.2 0 0 / 0.3);
+  --popup-shadow: 0 0 #0000;
+  --radius: 0rem;
+}
+
+.wireframe.dark,
+.wireframe .dark,
+.dark .wireframe,
+:host(.wireframe.dark),
+:host(.wireframe) .dark,
+:host(.dark) .wireframe {
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.22 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.74 0 0);
+  --primary-foreground: oklch(0.18 0 0);
+  --secondary: oklch(0.31 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.28 0 0);
+  --muted-foreground: oklch(0.74 0 0);
+  --accent: oklch(0.33 0 0);
+  --accent-foreground: oklch(0.93 0 0);
+  --destructive: oklch(0.68 0 0);
+  --destructive-foreground: oklch(0.16 0 0);
+  --border: oklch(0.38 0 0);
+  --input: oklch(0.56 0 0);
+  --ring: oklch(0.75 0 0);
+  --success: oklch(0.76 0 0);
+  --success-foreground: oklch(0.18 0 0);
+  --warning: oklch(0.87 0 0);
+  --warning-foreground: oklch(0.22 0 0);
+  --info: oklch(0.7 0 0);
+  --info-foreground: oklch(0.16 0 0);
+  --glow-1: oklch(0.7 0 0);
+  --glow-2: oklch(0.78 0 0);
+  --glow-3: oklch(0.88 0 0);
+  --glow-dark: 1;
+  --chart-1: oklch(0.82 0 0);
+  --chart-2: oklch(0.62 0 0);
+  --chart-3: oklch(0.92 0 0);
+  --chart-4: oklch(0.53 0 0);
+  --chart-5: oklch(0.72 0 0);
+  --overlay: oklch(0 0 0 / 0.6);
+  --popup-shadow: 0 0 #0000;
+}

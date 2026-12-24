@@ -1,35 +1,9 @@
 /** The items of registry.json, from which scripts/registry builds what the shadcn CLI copies. */
-import type { FontItem, Item } from "../../apps/docs/src/content/item.ts";
+import type { Item } from "../../apps/docs/src/content/item.ts";
 import { blockFiles, type Library, SOURCES, sourcesOf } from "../items/library.ts";
 import { sourceOf } from "../items/load.ts";
+import { fontForCli } from "../registry/font.ts";
 import type { ManifestItem } from "../registry/lib.ts";
-
-/** A font as the CLI reads it. `family` becomes the value of the variable. */
-export interface RegistryFont {
-  family: string;
-  provider: "google";
-  import: string;
-  variable: string;
-  weight?: readonly string[];
-  subsets: readonly string[];
-  dependency: string;
-}
-
-function fontOf({ font }: FontItem): RegistryFont {
-  // Fontsource calls a variable font "Inter Variable".
-  const family = font.dependency.startsWith("@fontsource-variable/")
-    ? `${font.family} Variable`
-    : font.family;
-  return {
-    family: `'${family}', ${font.fallback}`,
-    provider: "google",
-    import: font.import,
-    variable: font.variable,
-    ...(font.weights && { weight: font.weights }),
-    subsets: font.subsets,
-    dependency: font.dependency,
-  };
-}
 
 /** What an item is to the CLI, and its files, each with what decides where the CLI puts it. */
 function typeAndFiles(library: Library, item: Item): Pick<ManifestItem, "type" | "files"> {
@@ -74,7 +48,7 @@ export function registryItems(library: Library): ManifestItem[] {
         description: item.description,
         files,
         ...(item.needs && { registryDependencies: [...item.needs] }),
-        ...(item.kind === "font" && { font: fontOf(item) }),
+        ...(item.kind === "font" && { font: fontForCli(item.font) }),
       };
     });
 }

@@ -115,4 +115,16 @@ describe("unscopedSelectors", () => {
     const css = `*,::before{margin:0}@media print{.flex{display:flex}}h1 ${ours}{color:red}.dark a{color:red}`;
     expect(unscopedSelectors(css)).toEqual(["*", ":before", ".flex", ".dark a"]);
   });
+
+  it("lets the wireframe mode's tokens through, on the page and in a shadow root", () => {
+    const css =
+      ":host(.wireframe),.wireframe.wireframe{--a:b}.wireframe.dark,.wireframe .dark,.dark .wireframe," +
+      ":host(.wireframe.dark),:host(.wireframe) .dark,:host(.dark) .wireframe{--a:c}";
+    expect(scoped(css)).toBe(css);
+    expect(unscopedSelectors(css)).toEqual([]);
+    expect(unscopedSelectors(".wireframe a,.wireframe .flex{color:red}")).toEqual([
+      ".wireframe a",
+      ".wireframe .flex",
+    ]);
+  });
 });

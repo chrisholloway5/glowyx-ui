@@ -21,6 +21,10 @@
       "types": "./dist/theme.css.d.ts",
       "default": "./dist/theme.css"
     },
+    "./theme-only.css": {
+      "types": "./dist/theme-only.css.d.ts",
+      "default": "./dist/theme-only.css"
+    },
     "./accordion": {
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
