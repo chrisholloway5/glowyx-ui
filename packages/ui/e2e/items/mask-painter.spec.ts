@@ -173,6 +173,27 @@ test("a step back during a stroke leaves all of the stroke to be seen", async ({
   expect((await read(page, [[300, 200]])).at).toEqual([WHITE]);
 });
 
+test("the menu enlarges the picture, and another one is seen whole", async ({ page }) => {
+  await open(page);
+  await expect(area(page)).toBeVisible();
+  const wide = () =>
+    page
+      .locator("[data-slot=mask-painter-image]")
+      .evaluate((image) => Math.round(image.getBoundingClientRect().width));
+  const whole = await wide();
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("menuitem", { name: "Zoom in" }).click();
+  await expect.poll(wide).toBe(Math.round(whole * 1.5));
+  await page.getByRole("menuitem", { name: "Show the whole picture" }).click();
+  await expect.poll(wide).toBe(whole);
+  await area(page).press("+");
+  await expect.poll(wide).toBeGreaterThan(whole);
+  const other =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><path fill="#fed" d="M0 0h1200v800H0z"/></svg>';
+  await set(page, { src: `data:image/svg+xml,${encodeURIComponent(other)}` });
+  await expect.poll(wide).toBe(whole);
+});
+
 test("a picture of a site that allows nothing still gives a mask", {
   tag: "@engines",
 }, async ({ page }) => {

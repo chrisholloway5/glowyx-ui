@@ -167,6 +167,19 @@ it("keeps the box in the picture", () => {
   expect(onMaskChange).toHaveBeenLastCalledWith({ empty: false, coverage: 1 });
 });
 
+it("puts the box away with its tool, and begins in the middle again", () => {
+  const onMaskChange = vi.fn();
+  render(<Painter defaultTool="box" onMaskChange={onMaskChange} />);
+  press("ArrowLeft", "ArrowLeft", "ArrowUp");
+  fireEvent.click(tool("Brush"));
+  expect(box()).toBeNull();
+  fireEvent.click(tool("Box"));
+  expect(box()).toBeNull();
+  press("Enter");
+  expect(box()?.getAttribute("style")).toContain("100cqw");
+  expect(box()?.getAttribute("style")).toContain("-0.15");
+});
+
 it("puts the box away with Escape, and leaves the next Escape to a dialog around it", () => {
   const onKeyDown = vi.fn();
   render(

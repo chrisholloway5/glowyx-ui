@@ -550,18 +550,15 @@ export const MaskPainterCanvas = forwardRef<HTMLElement, MaskPainterCanvasProps>
       disabled: isOff,
     });
     const { view, zoomBy, panBy, fit } = pan;
-    useIsomorphicLayoutEffect(() => {
-      painter.zoomer.current = {
-        zoomIn: () => zoomBy(1.5),
-        zoomOut: () => zoomBy(1 / 1.5),
-        fit,
-      };
-      return () => {
-        painter.zoomer.current = null;
-      };
-    });
+    // The buttons for it stand beside this part, not in it.
+    useImperativeHandle(painter.zoomer, () => ({
+      zoomIn: () => zoomBy(1.5),
+      zoomOut: () => zoomBy(1 / 1.5),
+      fit,
+    }));
+    const showWhole = useStableCallback(fit);
     // biome-ignore lint/correctness/useExhaustiveDependencies: another picture is seen whole at first
-    useEffect(fit, [painter.url]);
+    useEffect(() => showWhole(), [painter.url, showWhole]);
 
     const frame = useRef<HTMLElement>(null);
     const screen = useRef<HTMLCanvasElement>(null);
@@ -653,11 +650,17 @@ export const MaskPainterCanvas = forwardRef<HTMLElement, MaskPainterCanvasProps>
     const [box, setBox] = useState<MaskBox | null>(null);
     /** Where the keys go on from, also after a box has been added. */
     const lastBox = useRef<MaskBox | null>(null);
-    // biome-ignore lint/correctness/useExhaustiveDependencies: it belongs to one picture and one tool
-    useEffect(() => {
+    // Both belong to one picture and one tool.
+    const paints = tool !== "box";
+    const [boxOf, setBoxOf] = useState({ url: painter.url, paints });
+    if (boxOf.url !== painter.url || boxOf.paints !== paints) {
+      setBoxOf({ url: painter.url, paints });
       setBox(null);
+    }
+    // biome-ignore lint/correctness/useExhaustiveDependencies: another picture or tool begins anew
+    useEffect(() => {
       lastBox.current = null;
-    }, [painter.url, tool === "box"]);
+    }, [painter.url, paints]);
 
     const deed = useRef<Deed | null>(null);
     const fingers = useRef(new Map<number, Finger>());
@@ -921,7 +924,6 @@ export const MaskPainterCanvas = forwardRef<HTMLElement, MaskPainterCanvasProps>
       left: "50%",
       top: "50%",
     };
-    const paints = tool !== "box";
     const canMove = holdsSpace && view.zoom > 1;
 
     return usePart(
