@@ -361,6 +361,10 @@
       "types": "./dist/components/ui/color-picker.d.ts",
       "default": "./dist/components/ui/color-picker.js"
     },
+    "./color-scales": {
+      "types": "./dist/lib/color-scales.d.ts",
+      "default": "./dist/lib/color-scales.js"
+    },
     "./color-swatch-picker": {
       "types": "./dist/components/ui/color-swatch-picker.d.ts",
       "default": "./dist/components/ui/color-swatch-picker.js"
@@ -2188,6 +2192,114 @@
     "./icons/*": {
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"
+    },
+    "./colors.css": {
+      "types": "./dist/colors.css.d.ts",
+      "default": "./dist/colors.css"
+    },
+    "./colors/amber.css": {
+      "types": "./dist/colors/amber.css.d.ts",
+      "default": "./dist/colors/amber.css"
+    },
+    "./colors/black.css": {
+      "types": "./dist/colors/black.css.d.ts",
+      "default": "./dist/colors/black.css"
+    },
+    "./colors/blue.css": {
+      "types": "./dist/colors/blue.css.d.ts",
+      "default": "./dist/colors/blue.css"
+    },
+    "./colors/clay.css": {
+      "types": "./dist/colors/clay.css.d.ts",
+      "default": "./dist/colors/clay.css"
+    },
+    "./colors/cobalt.css": {
+      "types": "./dist/colors/cobalt.css.d.ts",
+      "default": "./dist/colors/cobalt.css"
+    },
+    "./colors/cyan.css": {
+      "types": "./dist/colors/cyan.css.d.ts",
+      "default": "./dist/colors/cyan.css"
+    },
+    "./colors/emerald.css": {
+      "types": "./dist/colors/emerald.css.d.ts",
+      "default": "./dist/colors/emerald.css"
+    },
+    "./colors/gray.css": {
+      "types": "./dist/colors/gray.css.d.ts",
+      "default": "./dist/colors/gray.css"
+    },
+    "./colors/green.css": {
+      "types": "./dist/colors/green.css.d.ts",
+      "default": "./dist/colors/green.css"
+    },
+    "./colors/heather.css": {
+      "types": "./dist/colors/heather.css.d.ts",
+      "default": "./dist/colors/heather.css"
+    },
+    "./colors/indigo.css": {
+      "types": "./dist/colors/indigo.css.d.ts",
+      "default": "./dist/colors/indigo.css"
+    },
+    "./colors/lime.css": {
+      "types": "./dist/colors/lime.css.d.ts",
+      "default": "./dist/colors/lime.css"
+    },
+    "./colors/magenta.css": {
+      "types": "./dist/colors/magenta.css.d.ts",
+      "default": "./dist/colors/magenta.css"
+    },
+    "./colors/orange.css": {
+      "types": "./dist/colors/orange.css.d.ts",
+      "default": "./dist/colors/orange.css"
+    },
+    "./colors/purple.css": {
+      "types": "./dist/colors/purple.css.d.ts",
+      "default": "./dist/colors/purple.css"
+    },
+    "./colors/red.css": {
+      "types": "./dist/colors/red.css.d.ts",
+      "default": "./dist/colors/red.css"
+    },
+    "./colors/rose.css": {
+      "types": "./dist/colors/rose.css.d.ts",
+      "default": "./dist/colors/rose.css"
+    },
+    "./colors/sage.css": {
+      "types": "./dist/colors/sage.css.d.ts",
+      "default": "./dist/colors/sage.css"
+    },
+    "./colors/sand.css": {
+      "types": "./dist/colors/sand.css.d.ts",
+      "default": "./dist/colors/sand.css"
+    },
+    "./colors/sky.css": {
+      "types": "./dist/colors/sky.css.d.ts",
+      "default": "./dist/colors/sky.css"
+    },
+    "./colors/slate.css": {
+      "types": "./dist/colors/slate.css.d.ts",
+      "default": "./dist/colors/slate.css"
+    },
+    "./colors/teal.css": {
+      "types": "./dist/colors/teal.css.d.ts",
+      "default": "./dist/colors/teal.css"
+    },
+    "./colors/vermilion.css": {
+      "types": "./dist/colors/vermilion.css.d.ts",
+      "default": "./dist/colors/vermilion.css"
+    },
+    "./colors/violet.css": {
+      "types": "./dist/colors/violet.css.d.ts",
+      "default": "./dist/colors/violet.css"
+    },
+    "./colors/white.css": {
+      "types": "./dist/colors/white.css.d.ts",
+      "default": "./dist/colors/white.css"
+    },
+    "./colors/yellow.css": {
+      "types": "./dist/colors/yellow.css.d.ts",
+      "default": "./dist/colors/yellow.css"
     },
     "./tokens.json": "./dist/tokens.json",
     "./tokens.resolver.json": "./dist/tokens.resolver.json",

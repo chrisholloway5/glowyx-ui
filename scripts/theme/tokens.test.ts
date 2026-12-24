@@ -234,6 +234,21 @@ describe("the variables in the sources", () => {
     const known = new Set([...tokenNames, "--glow-dark", ...scales]);
     expect(library.sources.flatMap((path) => unknownIn(path, known))).toEqual([]);
   });
+
+  it("have no name that a component gives a value for itself, which would hide the theme's", () => {
+    // The core's are set on purpose: a tone gives the buttons in it another --ring.
+    const roles = groups.filter(({ id }) => id !== "core").flatMap(({ tokens }) => tokens);
+    const known = new Set(roles.map(({ name }) => name));
+    const taken = library.sources.flatMap((path) =>
+      Array.from(
+        codeOf(path).matchAll(/(?<![\w-])--([\w-]+)["'`]?\]?\s*:/g),
+        ([, name = ""]) => name,
+      )
+        .filter((name) => known.has(name))
+        .map((name) => `${path}: --${name}`),
+    );
+    expect(taken).toEqual([]);
+  });
 });
 
 describe("the CSS", () => {

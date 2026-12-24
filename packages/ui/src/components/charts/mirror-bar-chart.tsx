@@ -239,12 +239,12 @@ function MiddlePlot({
                     joined
                       ? "top-(--chart-at) max-w-(--chart-middle) -translate-y-1/2 truncate"
                       : // Its ground keeps the line of zero off the text.
-                        "wrap-anywhere w-fit bg-card/85 px-1 top-[calc(var(--chart-from)+var(--chart-band)*0.08)] line-clamp-1 @sm:top-(--chart-at) @sm:line-clamp-2 @sm:max-w-(--chart-middle) @sm:-translate-y-1/2",
+                        "wrap-anywhere w-fit bg-card/85 px-1 top-[calc(var(--chart-from)+var(--chart-span)*0.08)] line-clamp-1 @sm:top-(--chart-at) @sm:line-clamp-2 @sm:max-w-(--chart-middle) @sm:-translate-y-1/2",
                   )}
                   style={
                     {
                       "--chart-from": `${round(from)}%`,
-                      "--chart-band": `${round(to - from)}%`,
+                      "--chart-span": `${round(to - from)}%`,
                       "--chart-at": `${round((from + to) / 2)}%`,
                     } as CSSProperties
                   }

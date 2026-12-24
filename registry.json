@@ -8286,6 +8286,18 @@
       ]
     },
     {
+      "name": "color-scales",
+      "type": "registry:lib",
+      "title": "Colour Scales",
+      "description": "Twenty-four families of colour in twelve steps with a job each, by day and night.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/color-scales.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "column-match",
       "type": "registry:lib",
       "title": "Column Match",

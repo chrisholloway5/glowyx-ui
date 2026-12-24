@@ -74,6 +74,53 @@
     --chart-5: var(--glowyx-light-chart-5, oklch(0.42 0.14 330));
     --overlay: var(--glowyx-light-overlay, oklch(0.18 0.02 265 / 0.22));
     --popup-shadow: var(--glowyx-light-popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2));
+    --chart-6: var(--glowyx-light-chart-6, oklch(0.41 0.15 20));
+    --chart-7: var(--glowyx-light-chart-7, oklch(0.585 0.132 160));
+    --chart-8: var(--glowyx-light-chart-8, oklch(0.66 0.15 280));
+    --chart-9: var(--glowyx-light-chart-9, oklch(0.41 0.128 40));
+    --chart-10: var(--glowyx-light-chart-10, oklch(0.36 0.145 0));
+    --chart-11: var(--glowyx-light-chart-11, oklch(0.61 0.15 20));
+    --chart-12: var(--glowyx-light-chart-12, oklch(0.56 0.101 220));
+    --chart-scale-1: var(--glowyx-light-chart-scale-1, oklch(0.94 0.028 265));
+    --chart-scale-2: var(--glowyx-light-chart-scale-2, oklch(0.838 0.079 265));
+    --chart-scale-3: var(--glowyx-light-chart-scale-3, oklch(0.737 0.135 265));
+    --chart-scale-4: var(--glowyx-light-chart-scale-4, oklch(0.635 0.178 265));
+    --chart-scale-5: var(--glowyx-light-chart-scale-5, oklch(0.533 0.175 265));
+    --chart-scale-6: var(--glowyx-light-chart-scale-6, oklch(0.432 0.149 265));
+    --chart-scale-7: var(--glowyx-light-chart-scale-7, oklch(0.33 0.106 265));
+    --chart-diverging-1: var(--glowyx-light-chart-diverging-1, oklch(0.42 0.137 38));
+    --chart-diverging-2: var(--glowyx-light-chart-diverging-2, oklch(0.593 0.105 38));
+    --chart-diverging-3: var(--glowyx-light-chart-diverging-3, oklch(0.767 0.052 38));
+    --chart-diverging-4: var(--glowyx-light-chart-diverging-4, oklch(0.94 0.004 265));
+    --chart-diverging-5: var(--glowyx-light-chart-diverging-5, oklch(0.767 0.052 265));
+    --chart-diverging-6: var(--glowyx-light-chart-diverging-6, oklch(0.593 0.105 265));
+    --chart-diverging-7: var(--glowyx-light-chart-diverging-7, oklch(0.42 0.15 265));
+    --chart-on-1: var(--glowyx-light-chart-on-1, oklch(1 0 0));
+    --chart-on-2: var(--glowyx-light-chart-on-2, oklch(0 0 0));
+    --chart-on-3: var(--glowyx-light-chart-on-3, oklch(0 0 0));
+    --chart-on-4: var(--glowyx-light-chart-on-4, oklch(0 0 0));
+    --chart-on-5: var(--glowyx-light-chart-on-5, oklch(1 0 0));
+    --chart-on-6: var(--glowyx-light-chart-on-6, oklch(1 0 0));
+    --chart-on-7: var(--glowyx-light-chart-on-7, oklch(0 0 0));
+    --chart-on-8: var(--glowyx-light-chart-on-8, oklch(0 0 0));
+    --chart-on-9: var(--glowyx-light-chart-on-9, oklch(1 0 0));
+    --chart-on-10: var(--glowyx-light-chart-on-10, oklch(1 0 0));
+    --chart-on-11: var(--glowyx-light-chart-on-11, oklch(0 0 0));
+    --chart-on-12: var(--glowyx-light-chart-on-12, oklch(0 0 0));
+    --chart-scale-on-1: var(--glowyx-light-chart-scale-on-1, oklch(0 0 0));
+    --chart-scale-on-2: var(--glowyx-light-chart-scale-on-2, oklch(0 0 0));
+    --chart-scale-on-3: var(--glowyx-light-chart-scale-on-3, oklch(0 0 0));
+    --chart-scale-on-4: var(--glowyx-light-chart-scale-on-4, oklch(0 0 0));
+    --chart-scale-on-5: var(--glowyx-light-chart-scale-on-5, oklch(1 0 0));
+    --chart-scale-on-6: var(--glowyx-light-chart-scale-on-6, oklch(1 0 0));
+    --chart-scale-on-7: var(--glowyx-light-chart-scale-on-7, oklch(1 0 0));
+    --chart-diverging-on-1: var(--glowyx-light-chart-diverging-on-1, oklch(1 0 0));
+    --chart-diverging-on-2: var(--glowyx-light-chart-diverging-on-2, oklch(0 0 0));
+    --chart-diverging-on-3: var(--glowyx-light-chart-diverging-on-3, oklch(0 0 0));
+    --chart-diverging-on-4: var(--glowyx-light-chart-diverging-on-4, oklch(0 0 0));
+    --chart-diverging-on-5: var(--glowyx-light-chart-diverging-on-5, oklch(0 0 0));
+    --chart-diverging-on-6: var(--glowyx-light-chart-diverging-on-6, oklch(0 0 0));
+    --chart-diverging-on-7: var(--glowyx-light-chart-diverging-on-7, oklch(1 0 0));
     --glowyx-base-primary: var(--primary);
     --glowyx-base-primary-foreground: var(--primary-foreground);
   }
@@ -118,6 +165,53 @@
     --chart-5: var(--glowyx-dark-chart-5, oklch(0.6 0.15 330));
     --overlay: var(--glowyx-dark-overlay, oklch(0 0 0 / 0.6));
     --popup-shadow: var(--glowyx-dark-popup-shadow, 0 12px 32px oklch(0 0 0 / 0.5));
+    --chart-6: var(--glowyx-dark-chart-6, oklch(0.58 0.15 20));
+    --chart-7: var(--glowyx-dark-chart-7, oklch(0.58 0.136 60));
+    --chart-8: var(--glowyx-dark-chart-8, oklch(0.68 0.097 0));
+    --chart-9: var(--glowyx-dark-chart-9, oklch(0.855 0.081 40));
+    --chart-10: var(--glowyx-dark-chart-10, oklch(0.73 0.15 100));
+    --chart-11: var(--glowyx-dark-chart-11, oklch(0.58 0.15 0));
+    --chart-12: var(--glowyx-dark-chart-12, oklch(0.83 0.124 220));
+    --chart-scale-1: var(--glowyx-dark-chart-scale-1, oklch(0.302 0.082 265));
+    --chart-scale-2: var(--glowyx-dark-chart-scale-2, oklch(0.402 0.116 265));
+    --chart-scale-3: var(--glowyx-dark-chart-scale-3, oklch(0.501 0.14 265));
+    --chart-scale-4: var(--glowyx-dark-chart-scale-4, oklch(0.601 0.15 265));
+    --chart-scale-5: var(--glowyx-dark-chart-scale-5, oklch(0.701 0.14 265));
+    --chart-scale-6: var(--glowyx-dark-chart-scale-6, oklch(0.8 0.099 265));
+    --chart-scale-7: var(--glowyx-dark-chart-scale-7, oklch(0.9 0.048 265));
+    --chart-diverging-1: var(--glowyx-dark-chart-diverging-1, oklch(0.82 0.103 38));
+    --chart-diverging-2: var(--glowyx-dark-chart-diverging-2, oklch(0.651 0.105 38));
+    --chart-diverging-3: var(--glowyx-dark-chart-diverging-3, oklch(0.481 0.052 38));
+    --chart-diverging-4: var(--glowyx-dark-chart-diverging-4, oklch(0.312 0.004 265));
+    --chart-diverging-5: var(--glowyx-dark-chart-diverging-5, oklch(0.481 0.052 265));
+    --chart-diverging-6: var(--glowyx-dark-chart-diverging-6, oklch(0.651 0.105 265));
+    --chart-diverging-7: var(--glowyx-dark-chart-diverging-7, oklch(0.82 0.089 265));
+    --chart-on-1: var(--glowyx-dark-chart-on-1, oklch(0 0 0));
+    --chart-on-2: var(--glowyx-dark-chart-on-2, oklch(0 0 0));
+    --chart-on-3: var(--glowyx-dark-chart-on-3, oklch(0 0 0));
+    --chart-on-4: var(--glowyx-dark-chart-on-4, oklch(0 0 0));
+    --chart-on-5: var(--glowyx-dark-chart-on-5, oklch(0 0 0));
+    --chart-on-6: var(--glowyx-dark-chart-on-6, oklch(1 0 0));
+    --chart-on-7: var(--glowyx-dark-chart-on-7, oklch(0 0 0));
+    --chart-on-8: var(--glowyx-dark-chart-on-8, oklch(0 0 0));
+    --chart-on-9: var(--glowyx-dark-chart-on-9, oklch(0 0 0));
+    --chart-on-10: var(--glowyx-dark-chart-on-10, oklch(0 0 0));
+    --chart-on-11: var(--glowyx-dark-chart-on-11, oklch(1 0 0));
+    --chart-on-12: var(--glowyx-dark-chart-on-12, oklch(0 0 0));
+    --chart-scale-on-1: var(--glowyx-dark-chart-scale-on-1, oklch(1 0 0));
+    --chart-scale-on-2: var(--glowyx-dark-chart-scale-on-2, oklch(1 0 0));
+    --chart-scale-on-3: var(--glowyx-dark-chart-scale-on-3, oklch(1 0 0));
+    --chart-scale-on-4: var(--glowyx-dark-chart-scale-on-4, oklch(0 0 0));
+    --chart-scale-on-5: var(--glowyx-dark-chart-scale-on-5, oklch(0 0 0));
+    --chart-scale-on-6: var(--glowyx-dark-chart-scale-on-6, oklch(0 0 0));
+    --chart-scale-on-7: var(--glowyx-dark-chart-scale-on-7, oklch(0 0 0));
+    --chart-diverging-on-1: var(--glowyx-dark-chart-diverging-on-1, oklch(0 0 0));
+    --chart-diverging-on-2: var(--glowyx-dark-chart-diverging-on-2, oklch(0 0 0));
+    --chart-diverging-on-3: var(--glowyx-dark-chart-diverging-on-3, oklch(1 0 0));
+    --chart-diverging-on-4: var(--glowyx-dark-chart-diverging-on-4, oklch(1 0 0));
+    --chart-diverging-on-5: var(--glowyx-dark-chart-diverging-on-5, oklch(1 0 0));
+    --chart-diverging-on-6: var(--glowyx-dark-chart-diverging-on-6, oklch(0 0 0));
+    --chart-diverging-on-7: var(--glowyx-dark-chart-diverging-on-7, oklch(0 0 0));
     --glowyx-base-primary: var(--primary);
     --glowyx-base-primary-foreground: var(--primary-foreground);
   }
@@ -126,6 +220,26 @@
   :host,
   :root {
     --radius: 1rem;
+  }
+
+  /*
+ * What a theme paints by itself and the default theme works out from another colour. Without a theme there
+ * is no source, so these have no value, and whoever reads one takes what stands behind its own comma.
+ */
+  .dark .light,
+  :host(.dark) .light,
+  :host,
+  :root,
+  :host(.dark),
+  .dark {
+    --primary-hover: var(--glowyx-if-light, var(--glowyx-light-primary-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-hover));
+    --primary-active: var(--glowyx-if-light, var(--glowyx-light-primary-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-active));
+    --destructive-hover: var(--glowyx-if-light, var(--glowyx-light-destructive-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
+    --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
   }
 }
 
@@ -217,4 +331,62 @@
   --overlay: var(--glowyx-if-light, oklch(0.2 0 0 / 0.3)) var(--glowyx-if-dark, oklch(0 0 0 / 0.6));
   --popup-shadow: 0 0 #0000;
   --radius: 0rem;
+  --chart-6: var(--glowyx-if-light, oklch(0.5 0 0)) var(--glowyx-if-dark, oklch(0.77 0 0));
+  --chart-7: var(--glowyx-if-light, oklch(0.3 0 0)) var(--glowyx-if-dark, oklch(0.57 0 0));
+  --chart-8: var(--glowyx-if-light, oklch(0.595 0 0)) var(--glowyx-if-dark, oklch(0.87 0 0));
+  --chart-9: var(--glowyx-if-light, oklch(0.41 0 0)) var(--glowyx-if-dark, oklch(0.67 0 0));
+  --chart-10: var(--glowyx-if-light, oklch(0.2 0 0)) var(--glowyx-if-dark, oklch(0.97 0 0));
+  --chart-11: var(--glowyx-if-light, oklch(0.475 0 0)) var(--glowyx-if-dark, oklch(0.6 0 0));
+  --chart-12: var(--glowyx-if-light, oklch(0.33 0 0)) var(--glowyx-if-dark, oklch(0.745 0 0));
+  --chart-scale-1: var(--glowyx-if-light, oklch(0.94 0 0)) var(--glowyx-if-dark, oklch(0.302 0 0));
+  --chart-scale-2: var(--glowyx-if-light, oklch(0.838 0 0)) var(--glowyx-if-dark, oklch(0.402 0 0));
+  --chart-scale-3: var(--glowyx-if-light, oklch(0.737 0 0)) var(--glowyx-if-dark, oklch(0.501 0 0));
+  --chart-scale-4: var(--glowyx-if-light, oklch(0.635 0 0)) var(--glowyx-if-dark, oklch(0.601 0 0));
+  --chart-scale-5: var(--glowyx-if-light, oklch(0.533 0 0)) var(--glowyx-if-dark, oklch(0.701 0 0));
+  --chart-scale-6: var(--glowyx-if-light, oklch(0.432 0 0)) var(--glowyx-if-dark, oklch(0.8 0 0));
+  --chart-scale-7: var(--glowyx-if-light, oklch(0.33 0 0)) var(--glowyx-if-dark, oklch(0.9 0 0));
+  --chart-diverging-1: var(--glowyx-if-light, oklch(0.42 0 0))
+    var(--glowyx-if-dark, oklch(0.82 0 0));
+  --chart-diverging-2: var(--glowyx-if-light, oklch(0.593 0 0))
+    var(--glowyx-if-dark, oklch(0.651 0 0));
+  --chart-diverging-3: var(--glowyx-if-light, oklch(0.767 0 0))
+    var(--glowyx-if-dark, oklch(0.481 0 0));
+  --chart-diverging-4: var(--glowyx-if-light, oklch(0.94 0 0))
+    var(--glowyx-if-dark, oklch(0.312 0 0));
+  --chart-diverging-5: var(--glowyx-if-light, oklch(0.767 0 0))
+    var(--glowyx-if-dark, oklch(0.481 0 0));
+  --chart-diverging-6: var(--glowyx-if-light, oklch(0.593 0 0))
+    var(--glowyx-if-dark, oklch(0.651 0 0));
+  --chart-diverging-7: var(--glowyx-if-light, oklch(0.42 0 0))
+    var(--glowyx-if-dark, oklch(0.82 0 0));
+  --chart-on-1: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-2: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-3: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-4: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-on-5: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-6: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-7: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-8: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-9: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-10: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-11: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-on-12: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-scale-on-1: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-scale-on-2: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-scale-on-3: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-scale-on-4: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-scale-on-5: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-scale-on-6: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-scale-on-7: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-diverging-on-1: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-diverging-on-2: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-diverging-on-3: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-diverging-on-4: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-diverging-on-5: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(1 0 0));
+  --chart-diverging-on-6: var(--glowyx-if-light, oklch(0 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --chart-diverging-on-7: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0 0 0));
+  --primary-hover: initial;
+  --primary-active: initial;
+  --destructive-hover: initial;
+  --destructive-active: initial;
 }

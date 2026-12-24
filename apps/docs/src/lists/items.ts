@@ -125,6 +125,7 @@ import codeFrameItem from "../content/items/code-frame.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
 import colorPickerItem from "../content/items/color-picker.ts";
+import colorScalesItem from "../content/items/color-scales.ts";
 import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
@@ -1491,6 +1492,7 @@ export const items: readonly Item[] = [
   codeBlockPartsItem,
   codeFrameItem,
   colorMathItem,
+  colorScalesItem,
   columnMatchItem,
   completeMarkdownItem,
   consentRecordItem,

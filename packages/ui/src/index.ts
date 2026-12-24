@@ -4090,6 +4090,7 @@ export {
   parseColor,
   type RgbColor,
 } from "./lib/color-math.js";
+export { type ColorFamily, colorFamilies } from "./lib/color-scales.js";
 export { completeMarkdown, splitMarkdownBlocks } from "./lib/complete-markdown.js";
 export {
   type Consent,
