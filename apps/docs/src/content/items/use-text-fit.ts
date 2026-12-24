@@ -131,4 +131,8 @@ export default {
     "Sizes are in rem, so they grow with the text size that readers set in their browser, and `min` with them. Choose a `min` that can be read, and let the text wrap when `fits` is false. The copy that is measured is hidden from screen readers and gone before anything is drawn.",
   motion:
     "Nothing moves. A single line is measured two or three times, several lines up to ten times. It happens again when the box changes its size, when the text changes and when a font arrives, always before the page is painted.",
+  size: {
+    limit: 3000,
+    why: "It fits one line and several, into a width or a box, follows fonts, text and scrollbars without running in circles, and guesses a size for a server.",
+  },
 } as const satisfies Item;

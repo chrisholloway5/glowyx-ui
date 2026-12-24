@@ -106,4 +106,8 @@ export default {
     "The numbers are text that you write into the page, so they are read out, found and copied like any other. Give a link that is only a number a name that says what it is, such as `Note 3`.",
   motion:
     "However many things come or go at once, they are counted one time, before the page is painted, and only those whose number has changed are drawn again.",
+  size: {
+    limit: 2000,
+    why: "It counts by the order in the page and by the order of rendering for a server, hears of what is moved, and brings the lookup and the part around the text with it.",
+  },
 } as const satisfies Item;
