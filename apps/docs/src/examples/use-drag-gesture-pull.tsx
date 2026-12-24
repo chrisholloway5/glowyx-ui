@@ -3,27 +3,29 @@
 import { useDragGesture } from "glowyx-ui";
 import { useRef, useState } from "react";
 
-const closed = 0;
-const open = 132;
-
 export default function UseDragGesturePull() {
   const [isOpen, setOpen] = useState(false);
   const handle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const rest = isOpen ? open : closed;
+  const rows = isOpen ? "1fr" : "0fr";
+
+  /** How much of the hours is on view after a pull of so many pixels, from 0 to 1. */
+  const shown = (dy: number) => {
+    const height = panel.current?.firstElementChild?.scrollHeight || 1;
+    return Math.min(1, Math.max(0, (isOpen ? 1 : 0) + dy / height));
+  };
 
   useDragGesture(handle, {
     axis: "y",
     onStart: () => panel.current?.setAttribute("data-pulled", ""),
     onMove: ({ dy }) => {
-      const height = Math.min(open, Math.max(closed, rest + dy));
-      if (panel.current) panel.current.style.height = `${height}px`;
+      if (panel.current) panel.current.style.gridTemplateRows = `${shown(dy)}fr`;
     },
     onEnd: ({ dy, vy, canceled }) => {
       panel.current?.removeAttribute("data-pulled");
-      if (panel.current) panel.current.style.height = `${rest}px`;
+      if (panel.current) panel.current.style.gridTemplateRows = rows;
       // A flick decides by its direction, a slow pull by where it ends.
-      if (!canceled) setOpen(rest + dy + vy / 5 > open / 2);
+      if (!canceled) setOpen(shown(dy + vy / 5) > 0.5);
     },
   });
 
@@ -36,10 +38,10 @@ export default function UseDragGesturePull() {
       <div
         ref={panel}
         id="tuesday-hours"
-        style={{ height: rest }}
-        className="overflow-hidden transition-[height] duration-200 data-pulled:transition-none motion-reduce:transition-none"
+        style={{ gridTemplateRows: rows }}
+        className="grid overflow-hidden transition-[grid-template-rows] duration-200 data-pulled:transition-none motion-reduce:transition-none"
       >
-        <ul aria-hidden={!isOpen} className="grid gap-1 px-5 pt-4 text-sm tabular-nums">
+        <ul aria-hidden={!isOpen} className="min-h-0 px-5 text-sm tabular-nums *:pt-1 *:first:pt-4">
           <li className="flex justify-between">
             09:00 <span>13 °C, cloudy</span>
           </li>
