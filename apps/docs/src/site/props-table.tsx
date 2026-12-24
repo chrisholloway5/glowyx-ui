@@ -9,6 +9,10 @@ import { WithBreaks } from "./with-breaks";
 const inOrder = (rows: PropsTableDoc["rows"]): [string, PropRow][] =>
   Object.entries(rows).sort(([, a], [, b]) => Number(b.required ?? 0) - Number(a.required ?? 0));
 
+/** Where a component's table is on its page, for links to it: "reactionbutton-props". */
+export const propsTableId = (component: string) =>
+  `${component} props`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 // The looks are in app/styles/page.css: classes on each cell made up a third of a page's HTML.
 // biome-ignore-start lint/a11y/noRedundantRoles: Safari before 17 drops the roles of a table that CSS doesn't lay out as one
 /**
@@ -16,11 +20,14 @@ const inOrder = (rows: PropsTableDoc["rows"]): [string, PropRow][] =>
  * narrow box each prop is a block of its own, so nothing ever scrolls sideways.
  */
 export function PropsTable({
+  id,
   table,
   caption = `${table.component} props`,
   nameHeading = "Prop",
   tryIt = {},
 }: {
+  /** Its address on the page. */
+  id?: string;
   table: PropsTableDoc;
   caption?: string;
   /** The heading over the names. */
@@ -30,7 +37,7 @@ export function PropsTable({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="props-table">
+      <div id={id} className="props-table">
         <table role="table">
           <caption>{caption}</caption>
           <thead role="rowgroup">
