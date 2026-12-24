@@ -267,6 +267,31 @@ describe("AnalyticsDashboard", () => {
     expect(document.body.textContent).not.toMatch(/NaN|undefined|∞/);
   });
 
+  // A new shop has nothing to compare with, and a percentage of nothing is infinite.
+  it("says so when the period before had no sales, and gives no percentage", async () => {
+    const none = { previousRevenue: 0, previousOrders: 0, previousRefunds: 0 };
+    periods["7d"] = { ...week, revenue: week.revenue.map((row) => ({ ...row, ...none })) };
+    render(<AnalyticsDashboard />);
+    await press("7 days");
+    expect(texts(within(tile("Revenue")).getAllByRole("definition"))).toEqual([
+      "$10,023",
+      "No earlier sales",
+    ]);
+    expect(new Set(changes())).toEqual(new Set(["No earlier sales secondary"]));
+    expect(change("Revenue").arrow).toBeNull();
+    expect(descriptionOf("Revenue")).toBe(
+      "Revenue was $10,023 in the last 7 days, with no sales in the 7 days before",
+    );
+  });
+
+  it("still compares a refund rate with a period that had sales and no refunds", async () => {
+    const revenue = week.revenue.map((row) => ({ ...row, previousRefunds: 0 }));
+    periods["7d"] = { ...week, revenue };
+    render(<AnalyticsDashboard />);
+    await press("7 days");
+    expect(changes().at(-1)).toBe("+3.3 pts error");
+  });
+
   it("puts a class name and any other prop on its root", () => {
     const { container } = render(<AnalyticsDashboard id="sales" className="mx-auto" />);
     expect(container.firstElementChild?.id).toBe("sales");

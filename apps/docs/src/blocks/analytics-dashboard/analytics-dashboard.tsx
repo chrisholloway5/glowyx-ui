@@ -125,9 +125,13 @@ const metrics: readonly Metric[] = [
   },
 ];
 
-/** How far a metric moved from the period before. Under half a percent, or 0.05 points, is 0. */
-function changeOf({ read, inPoints }: Metric, rows: readonly RevenueRow[]): number {
+/**
+ * How far a metric moved from the period before. Under half a percent, or 0.05 points, is 0.
+ * Undefined when there are sales now and there were none before: nothing to compare with.
+ */
+function changeOf({ read, inPoints }: Metric, rows: readonly RevenueRow[]): number | undefined {
   const { now, before } = totals(rows);
+  if (inPoints ? now.orders && !before.orders : read(now) && !read(before)) return undefined;
   const difference = read(now) - read(before);
   const change = inPoints ? difference * 100 : ratio(difference, read(before));
   return Math.abs(change) < (inPoints ? 0.05 : 0.005) ? 0 : change;
@@ -139,10 +143,20 @@ function trendOf({ read }: Metric, rows: readonly RevenueRow[]): number[] {
   return rows.slice(span - 1).map((_, i) => read(totals(rows.slice(i, i + span)).now));
 }
 
-function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) {
-  const change = changeOf(metric, period.revenue);
+function ChangeBadge({ change, metric }: { change: number; metric: Metric }) {
+  if (change === 0) return <Badge variant="secondary">No change</Badge>;
   const better = metric.lowerIsBetter ? change < 0 : change > 0;
   const Arrow = change > 0 ? ArrowUpIcon : ArrowDownIcon;
+  return (
+    <Badge variant={better ? "success" : "error"}>
+      <Arrow aria-hidden="true" />
+      {metric.inPoints ? `${pointsChange.format(change)} pts` : percentChange.format(change)}
+    </Badge>
+  );
+}
+
+function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) {
+  const change = changeOf(metric, period.revenue);
 
   return (
     <Card>
@@ -158,15 +172,14 @@ function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) 
       </CardContent>
       {/* Positioned, so its hidden text can't stretch the page around a scrolling layout. */}
       <CardContent render={<dd />} className="relative flex">
-        {change === 0 ? (
-          <Badge variant="secondary">No change</Badge>
+        {change === undefined ? (
+          <Badge variant="secondary">No earlier sales</Badge>
         ) : (
-          <Badge variant={better ? "success" : "error"}>
-            <Arrow aria-hidden="true" />
-            {metric.inPoints ? `${pointsChange.format(change)} pts` : percentChange.format(change)}
-          </Badge>
+          <>
+            <ChangeBadge change={change} metric={metric} />
+            <span className="sr-only">{` vs the previous ${period.name}`}</span>
+          </>
         )}
-        <span className="sr-only">{` vs the previous ${period.name}`}</span>
       </CardContent>
     </Card>
   );
@@ -182,10 +195,12 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
   const [view, setView] = useState("chart");
   const total = money.format(totals(period.revenue).now.revenue);
   const change = changeOf(revenueMetric, period.revenue);
-  const trend =
-    change === 0
-      ? "no change"
-      : `${change > 0 ? "up" : "down"} ${percent.format(Math.abs(change))}`;
+  let trend = `no change on the ${period.name} before`;
+  if (change === undefined) trend = `with no sales in the ${period.name} before`;
+  else if (change !== 0) {
+    const amount = percent.format(Math.abs(change));
+    trend = `${change > 0 ? "up" : "down"} ${amount} on the ${period.name} before`;
+  }
   const best = largest(period.revenue, (row) => row.revenue);
 
   return (
@@ -216,7 +231,7 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
           <LineChart
             className="h-56 grow @4xl:h-72"
             label="Revenue"
-            description={`Revenue was ${total} in the last ${period.name}, ${trend} on the ${period.name} before`}
+            description={`Revenue was ${total} in the last ${period.name}, ${trend}`}
             data={period.revenue}
             index="label"
             indexLabel={monthly ? "Month" : "Date"}
