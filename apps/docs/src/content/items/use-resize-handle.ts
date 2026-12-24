@@ -120,4 +120,8 @@ export default {
   },
   accessibility:
     "It follows the window splitter pattern of WAI-ARIA: a separator that takes the focus and says the size of its pane. The arrow keys move the line the way they point, also from right to left; Shift makes it five steps, Home and End go to the smallest and the largest size, Enter folds and unfolds a pane that is `collapsible`, and Escape during a drag puts the old size back. Name it with an `aria-label`. Not everybody can drag: offer a button or `onPress` as well, for instance to fold the pane.",
+  size: {
+    limit: 1600,
+    why: "One line has to take a mouse, a finger and the keys, in both directions, fold, and let go cleanly whatever happens in the middle of a drag.",
+  },
 } as const satisfies Item;

@@ -69,6 +69,8 @@ interface Drag {
   at: number;
   now: number;
   moved: boolean;
+  /** The size to go back to: `size`, or the one that was given since. */
+  back: number;
   /** The pane, and the size in its style, when the hook writes that itself. */
   pane: HTMLElement | null;
   was: string;
@@ -113,15 +115,13 @@ export function useResizeHandle({
   useEffect(() => {
     latest.current = { onResize, onPress };
     if (!folded) open.current = size;
+    const held = drag.current;
+    // A new size from outside, which React has just written to the pane.
+    if (held && !onResize && size !== held.back) {
+      held.back = size;
+      held.was = held.pane?.style[dimension] ?? "";
+    }
   });
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(frame.current);
-      clearTimeout(click.current);
-      drag.current = null;
-    },
-    [],
-  );
 
   const clamp = (value: number) => Math.min(max, Math.max(min, value));
 
@@ -149,22 +149,36 @@ export function useResizeHandle({
     drag.current = null;
     cancelAnimationFrame(frame.current);
     frame.current = 0;
-    held.handle.releasePointerCapture?.(held.pointer);
+    // Asked first: releasing a finger that is no longer there throws.
+    if (held.handle.hasPointerCapture?.(held.pointer)) {
+      held.handle.releasePointerCapture(held.pointer);
+    }
     if (!held.moved) return;
-    const last = keep ? sizeAt(held) : held.size;
+    const last = keep ? sizeAt(held) : held.back;
     if (latest.current.onResize) show(held, last);
     else {
       // What was there before, so that React, which knows of nothing else, writes the new size itself.
       if (held.pane) held.pane.style[dimension] = held.was;
-      held.handle.setAttribute("aria-valuenow", String(Math.round(held.size)));
+      held.handle.setAttribute("aria-valuenow", String(Math.round(held.back)));
     }
     setDragging(false);
-    if (keep && last !== held.size) onResizeEnd?.(last);
+    if (keep && last !== held.back) onResizeEnd?.(last);
   };
 
+  const forgetClick = () => {
+    clearTimeout(click.current);
+    click.current = undefined;
+  };
+
+  const stop = useRef(() => {});
   useEffect(() => {
-    if (disabled) end(false);
+    stop.current = () => {
+      end(false);
+      forgetClick();
+    };
+    if (disabled) stop.current();
   });
+  useEffect(() => () => stop.current(), []);
 
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.button !== 0 || !event.isPrimary) return;
@@ -181,6 +195,7 @@ export function useResizeHandle({
       at,
       size,
       now: size,
+      back: size,
       sign: (side === "end") !== (vertical && isRtl(handle)) ? -1 : 1,
       moved: false,
       pane,
@@ -194,6 +209,8 @@ export function useResizeHandle({
     if (!held.moved) {
       if (Math.abs(held.at - held.from) < STILL) return;
       held.moved = true;
+      // The click before it was no press of its own, and must not fold the pane under the hand.
+      forgetClick();
       setDragging(true);
     }
     frame.current ||= requestAnimationFrame(() => {
@@ -209,8 +226,7 @@ export function useResizeHandle({
     if (held.moved) return;
 
     if (click.current !== undefined) {
-      clearTimeout(click.current);
-      click.current = undefined;
+      forgetClick();
       onReset?.();
     } else if (onReset) {
       // Without anybody waiting for the first click, the second may take as long as systems allow.

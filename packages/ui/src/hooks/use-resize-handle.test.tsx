@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
+import { Activity, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseResizeHandleOptions, useResizeHandle } from "./use-resize-handle.js";
 
@@ -30,6 +30,17 @@ function Split({
       <div id="list" data-testid="pane" style={{ [dimension]: size }} />
       <hr {...handleProps} aria-label="Width of the list" style={{ direction: dir }} />
       <output>{dragging ? "dragging" : "still"}</output>
+    </>
+  );
+}
+
+/** Gets its size from outside. */
+function Pane({ size }: { size: number }) {
+  const { handleProps } = useResizeHandle({ size, max: 400, controls: "list" });
+  return (
+    <>
+      <div id="list" data-testid="pane" style={{ width: size }} />
+      <hr {...handleProps} aria-label="Width of the list" />
     </>
   );
 }
@@ -301,6 +312,71 @@ describe("useResizeHandle", () => {
       render(<Split onPress={onPress} />);
       clickIt();
       expect(onPress).toHaveBeenCalledTimes(1);
+    });
+
+    it("forgets a click that a drag follows, or that it is disabled after", () => {
+      const onPress = vi.fn();
+      const onReset = vi.fn();
+      const { rerender } = render(<Split onPress={onPress} onReset={onReset} />);
+      clickIt();
+      pointer("down", 200);
+      pointer("move", 250);
+      act(() => vi.advanceTimersByTime(300));
+      pointer("up", 250);
+      expect(onPress).not.toHaveBeenCalled();
+      clickIt();
+      rerender(<Split onPress={onPress} onReset={onReset} disabled />);
+      act(() => vi.advanceTimersByTime(300));
+      expect(onPress).not.toHaveBeenCalled();
+      expect(onReset).not.toHaveBeenCalled();
+    });
+
+    it("goes back to the size it was given last when that changed in the middle of a drag", () => {
+      const { rerender } = render(<Pane size={200} />);
+      pointer("down", 200);
+      pointer("move", 250);
+      frame();
+      rerender(<Pane size={300} />);
+      pointer("move", 260);
+      frame();
+      press("Escape");
+      expect(pane().style.width).toBe("300px");
+      expect(now()).toBe(300);
+    });
+
+    it("drags again after React took its effects away for a while", () => {
+      const view = (mode: "visible" | "hidden") => (
+        <Activity mode={mode}>
+          <Split onReset={() => {}} />
+        </Activity>
+      );
+      const { rerender } = render(view("visible"));
+      pointer("down", 200);
+      pointer("move", 300);
+      rerender(view("hidden"));
+      expect(pane().style.width).toBe("200px");
+      rerender(view("visible"));
+      pointer("down", 200);
+      pointer("move", 250);
+      frame();
+      expect(pane().style.width).toBe("250px");
+    });
+
+    it("starts anew after a finger that was lifted while the line was gone", () => {
+      render(<Split />);
+      // What a browser does for a pointer that is no longer there.
+      Object.assign(handle(), {
+        hasPointerCapture: () => false,
+        releasePointerCapture: () => {
+          throw new DOMException("No such pointer", "NotFoundError");
+        },
+      });
+      pointer("down", 200);
+      pointer("move", 300);
+      pointer("down", 200);
+      pointer("move", 250);
+      pointer("up", 250);
+      expect(now()).toBe(250);
     });
 
     it("leaves nothing running when it goes away in the middle", () => {
