@@ -36,21 +36,46 @@ async function namesOf(els: readonly Element[]): Promise<Map<Element, string>> {
 /** Everything that may take focus, in the order of the page. */
 let stops: HTMLElement[] = [];
 
-/** The classes that decide how focus looks on something: not its size, its words or its place. */
-const telling = /focus|outline|ring|shadow|border|bg-|overflow|clip|forced/;
+/** The classes and rules that decide how focus looks on something: not its size, its words or its place. */
+const telling = /focus|outline|ring|shadow|border|bg|background|overflow|clip|forced/;
 
 const classes = (el: Element) => (el.getAttribute("class") ?? "").split(/\s+/);
 
+/** States that show without an attribute. */
+const states = [":checked", ":indeterminate", ":disabled", ":invalid"];
+
+/** The attributes that telling rules ask for, as their selectors write them: `[data-side="left"]`. */
+function askedFor(): string[] {
+  const asked = new Set<string>();
+  const read = (rules: CSSRuleList) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule && telling.test(rule.cssText)) {
+        // A bracket after a backslash belongs to the name of a class.
+        const found = rule.selectorText.match(/(?<!\\)\[[a-z-]+([~|^$*]?="[^"]*"( [is])?)?\]/g);
+        for (const attribute of found ?? []) asked.add(attribute);
+      }
+      if ("cssRules" in rule) read(rule.cssRules as CSSRuleList);
+    }
+  };
+  for (const sheet of document.styleSheets) read(sheet.cssRules);
+  return [...asked];
+}
+
 /**
  * Stops of the same kind show their focus alike: the same element with the same telling classes, on it
- * and in it, in boxes of the same classes. A table of variants has a hundred stops of a dozen kinds.
+ * and in it, in boxes of the same classes, and all of them in the same state, as far as the look
+ * of focus asks for it. A table of variants has a hundred stops of a few dozen kinds.
  */
-function kindOf(el: Element): string {
+function kindOf(el: Element, asked: readonly string[]): string {
   const own = [el, ...el.querySelectorAll("*")].slice(0, 40);
   const words = [el.localName, el.getAttribute("type"), el.getAttribute("style")];
-  words.push(...own.flatMap(classes).filter((name) => telling.test(name)));
+  const state = (el: Element) => asked.filter((selector) => el.matches(selector));
+  for (const part of own) {
+    const tell = [...classes(part).filter((name) => telling.test(name)), ...state(part)];
+    if (tell.length > 0) words.push("has", ...tell);
+  }
   for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
-    words.push("in", ...classes(up));
+    words.push("in", ...classes(up), ...state(up));
   }
   return words.join(" ");
 }
@@ -80,11 +105,14 @@ export async function focusStops(): Promise<{ kinds: number[]; nameless: string[
   // All at first: a tab that takes the focus may take a panel away.
   const names = await namesOf(stops);
   const nameless: string[] = [];
+  // The state of each before anything has the focus: a tab that takes it may become the active one.
+  const asked = [...states, ...askedFor()];
+  const kindsOf = stops.map((el) => kindOf(el, asked));
   const kinds = new Map<string, number>();
   for (const [at, el] of stops.entries()) {
     if (!focus(el)) continue;
     if (!names.get(el)) nameless.push(describe(el));
-    const kind = kindOf(el);
+    const kind = kindsOf[at] ?? "";
     if (!kinds.has(kind)) kinds.set(kind, at);
   }
   blur();
