@@ -17,3 +17,9 @@ export function repoRoot(): string {
 
 /** A file of the repository, by its path from the root. */
 export const readRepo = (path: string): string => readFileSync(join(repoRoot(), path), "utf8");
+
+/** A file of the package, by its path from packages/ui/src without an ending: .ts, or .tsx where it draws something. */
+export function readPackage(path: string): string {
+  const file = `packages/ui/src/${path}.ts`;
+  return readRepo(existsSync(join(repoRoot(), file)) ? file : `${file}x`);
+}

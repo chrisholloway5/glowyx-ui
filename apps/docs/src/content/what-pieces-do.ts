@@ -1,7 +1,7 @@
 import { files } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { isDrawn } from "./kinds.ts";
-import { readRepo } from "./repo.ts";
+import { readPackage } from "./repo.ts";
 
 const effects = items.filter((item) => item.kind === "effect");
 const takes = (effect: (typeof effects)[number], prop: string) =>
@@ -22,10 +22,7 @@ export const effectLists = {
 };
 
 const COMMENTS = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
-const codeOf = (path: string) => {
-  const extension = path.startsWith("components/") ? "tsx" : "ts";
-  return readRepo(`packages/ui/src/${path}.${extension}`).replace(COMMENTS, "");
-};
+const codeOf = (path: string) => readPackage(path).replace(COMMENTS, "");
 
 /** The pieces whose own file or shared code has this in it, without those that only build on such a piece. */
 function piecesWith(pattern: RegExp): string[] {

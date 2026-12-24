@@ -1,4 +1,4 @@
-import { readRepo } from "./repo.ts";
+import { readPackage, readRepo } from "./repo.ts";
 import { importStatement } from "./snippets.ts";
 
 const BARREL = "packages/ui/src/index.ts";
@@ -10,8 +10,7 @@ let homes: Map<string, string> | undefined;
 
 /** Where the CLI puts what stands at this path of the barrel, as a project imports it. */
 function copiedPath(path: string): string {
-  const source = readRepo(`packages/ui/src/${path}.ts${path.startsWith("components/") ? "x" : ""}`);
-  const elsewhere = PASSED_ON.exec(source)?.[1];
+  const elsewhere = PASSED_ON.exec(readPackage(path))?.[1];
   if (elsewhere) return elsewhere;
   return `@/${path.replace(/^components\/\w+\//, "components/ui/")}`;
 }
