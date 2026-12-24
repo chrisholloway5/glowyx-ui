@@ -93,7 +93,7 @@ describe("textClasses", () => {
   });
 
   it("has only classes that Tailwind finds in the source and knows", async () => {
-    const theme = readFileSync(join(styles, "theme.css"), "utf8").replace(
+    const theme = readFileSync(join(styles, "theme-only.css"), "utf8").replace(
       /@(import|source).*/g,
       "",
     );
