@@ -16,6 +16,7 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -270,7 +271,7 @@ export const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function Info
         {trigger}
         {region}
       </span>
-      <BasePopover.Portal container={container}>
+      <BasePopover.Portal container={container} className={useThemeScope()}>
         <BasePopover.Positioner
           data-slot="info-tip-positioner"
           className={cn(popupClasses.positioner, "print:hidden")}
