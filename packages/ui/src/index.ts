@@ -2622,7 +2622,14 @@ export {
   type UseFieldGroupReturn,
   useFieldGroup,
 } from "./hooks/use-field-group.js";
+export {
+  type FileDropDetails,
+  type UseFileDropOptions,
+  type UseFileDropReturn,
+  useFileDrop,
+} from "./hooks/use-file-drop.js";
 export { type UseFitScaleOptions, useFitScale } from "./hooks/use-fit-scale.js";
+export { type UseFocusWithinOptions, useFocusWithin } from "./hooks/use-focus-within.js";
 export {
   type FormResult,
   type SubmitAction,
@@ -2642,6 +2649,7 @@ export {
   type IconMotionOptions,
   useIconMotion,
 } from "./hooks/use-icon-motion.js";
+export { type UseIdleOptions, useIdle } from "./hooks/use-idle.js";
 export {
   type ImageColorsStatus,
   type UseImageColorsOptions,
@@ -2665,6 +2673,11 @@ export {
   useLeaveGuard,
 } from "./hooks/use-leave-guard.js";
 export { type LoaderOwnProps, loaderFill, useLoader } from "./hooks/use-loader.js";
+export {
+  type UseLongPressOptions,
+  type UseLongPressReturn,
+  useLongPress,
+} from "./hooks/use-long-press.js";
 export { type UseMediaQueryOptions, useMediaQuery } from "./hooks/use-media-query.js";
 export {
   createMediaStore,
@@ -2803,6 +2816,12 @@ export {
 } from "./hooks/use-throttled-callback.js";
 export { type UseTimeoutReturn, useTimeout } from "./hooks/use-timeout.js";
 export { useToggle } from "./hooks/use-toggle.js";
+export {
+  type UndoSetOptions,
+  type UseUndoOptions,
+  type UseUndoReturn,
+  useUndo,
+} from "./hooks/use-undo.js";
 export {
   useVirtualRows,
   type VirtualRow,

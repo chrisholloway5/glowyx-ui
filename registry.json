@@ -5586,6 +5586,18 @@
       ]
     },
     {
+      "name": "use-file-drop",
+      "type": "registry:hook",
+      "title": "useFileDrop",
+      "description": "Takes files that people drop on an element or paste, and nothing else.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-file-drop.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-fit-scale",
       "type": "registry:hook",
       "title": "useFitScale",
@@ -5593,6 +5605,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-fit-scale.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-focus-within",
+      "type": "registry:hook",
+      "title": "useFocusWithin",
+      "description": "Tells whether focus is anywhere inside an element, and when it has truly left.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-focus-within.ts",
           "type": "registry:hook"
         }
       ]
@@ -5641,6 +5665,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-hydrated.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-idle",
+      "type": "registry:hook",
+      "title": "useIdle",
+      "description": "Tells when nobody has touched the page for a while, in any of its tabs.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-idle.ts",
           "type": "registry:hook"
         }
       ]
@@ -5725,6 +5761,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-leave-guard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-long-press",
+      "type": "registry:hook",
+      "title": "useLongPress",
+      "description": "Notices when somebody holds an element down, without a stray click after it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-long-press.ts",
           "type": "registry:hook"
         }
       ]
@@ -6157,6 +6205,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-toggle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-undo",
+      "type": "registry:hook",
+      "title": "useUndo",
+      "description": "State with undo and redo, in steps that a person would call one step.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-undo.ts",
           "type": "registry:hook"
         }
       ]

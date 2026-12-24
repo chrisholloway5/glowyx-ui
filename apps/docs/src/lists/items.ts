@@ -597,8 +597,10 @@ import useElementSizeItem from "../content/items/use-element-size.ts";
 import useEnterExitItem from "../content/items/use-enter-exit.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
+import useFileDropItem from "../content/items/use-file-drop.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
 import useFocusHandoverItem from "../content/items/use-focus-handover.ts";
+import useFocusWithinItem from "../content/items/use-focus-within.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
 import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
@@ -607,6 +609,7 @@ import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
 import useIconMotionItem from "../content/items/use-icon-motion.ts";
+import useIdleItem from "../content/items/use-idle.ts";
 import useImageColorsItem from "../content/items/use-image-colors.ts";
 import useImageStatusItem from "../content/items/use-image-status.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
@@ -615,6 +618,7 @@ import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
+import useLongPressItem from "../content/items/use-long-press.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
 import useMediaStateItem from "../content/items/use-media-state.ts";
 import useMergedRefsItem from "../content/items/use-merged-refs.ts";
@@ -661,6 +665,7 @@ import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts
 import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
+import useUndoItem from "../content/items/use-undo.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
@@ -1091,11 +1096,14 @@ export const items: readonly Item[] = [
   useEnterExitItem,
   useEventListenerItem,
   useFieldGroupItem,
+  useFileDropItem,
   useFitScaleItem,
+  useFocusWithinItem,
   useFormSubmitItem,
   useFullscreenItem,
   useHotkeyItem,
   useHydratedItem,
+  useIdleItem,
   useImageColorsItem,
   useImageStatusItem,
   useIntervalItem,
@@ -1103,6 +1111,7 @@ export const items: readonly Item[] = [
   useIsCutItem,
   useIsomorphicLayoutEffectItem,
   useLeaveGuardItem,
+  useLongPressItem,
   useMediaQueryItem,
   useMediaStateItem,
   useMergedRefsItem,
@@ -1139,6 +1148,7 @@ export const items: readonly Item[] = [
   useThrottledCallbackItem,
   useTimeoutItem,
   useToggleItem,
+  useUndoItem,
   useVirtualRowsItem,
   useVoiceRecorderItem,
   useWakeLockItem,

@@ -25,7 +25,7 @@ export default function UseFileDropBasic() {
   return (
     <div
       ref={area}
-      className={`flex min-h-48 w-full max-w-md flex-col items-center justify-center gap-3 rounded-lg border-2 p-6 text-center text-sm ${
+      className={`relative flex min-h-48 w-full max-w-md flex-col items-center justify-center gap-3 rounded-lg border-2 p-6 text-center text-sm ${
         wrong
           ? "border-destructive bg-destructive/5"
           : over

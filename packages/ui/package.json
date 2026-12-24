@@ -1393,9 +1393,17 @@
       "types": "./dist/hooks/use-field-group.d.ts",
       "default": "./dist/hooks/use-field-group.js"
     },
+    "./use-file-drop": {
+      "types": "./dist/hooks/use-file-drop.d.ts",
+      "default": "./dist/hooks/use-file-drop.js"
+    },
     "./use-fit-scale": {
       "types": "./dist/hooks/use-fit-scale.d.ts",
       "default": "./dist/hooks/use-fit-scale.js"
+    },
+    "./use-focus-within": {
+      "types": "./dist/hooks/use-focus-within.d.ts",
+      "default": "./dist/hooks/use-focus-within.js"
     },
     "./use-form-submit": {
       "types": "./dist/hooks/use-form-submit.d.ts",
@@ -1416,6 +1424,10 @@
     "./use-icon-motion": {
       "types": "./dist/hooks/use-icon-motion.d.ts",
       "default": "./dist/hooks/use-icon-motion.js"
+    },
+    "./use-idle": {
+      "types": "./dist/hooks/use-idle.d.ts",
+      "default": "./dist/hooks/use-idle.js"
     },
     "./use-image-colors": {
       "types": "./dist/hooks/use-image-colors.d.ts",
@@ -1448,6 +1460,10 @@
     "./use-loader": {
       "types": "./dist/hooks/use-loader.d.ts",
       "default": "./dist/hooks/use-loader.js"
+    },
+    "./use-long-press": {
+      "types": "./dist/hooks/use-long-press.d.ts",
+      "default": "./dist/hooks/use-long-press.js"
     },
     "./use-media-query": {
       "types": "./dist/hooks/use-media-query.d.ts",
@@ -1596,6 +1612,10 @@
     "./use-toggle": {
       "types": "./dist/hooks/use-toggle.d.ts",
       "default": "./dist/hooks/use-toggle.js"
+    },
+    "./use-undo": {
+      "types": "./dist/hooks/use-undo.d.ts",
+      "default": "./dist/hooks/use-undo.js"
     },
     "./use-virtual-rows": {
       "types": "./dist/hooks/use-virtual-rows.d.ts",

@@ -1,6 +1,14 @@
 "use client";
 
-import { Button, Field, FieldLabel, Textarea, useFileDrop, useObjectUrl } from "glowyx-ui";
+import {
+  Button,
+  Field,
+  FieldLabel,
+  Textarea,
+  useAnnounce,
+  useFileDrop,
+  useObjectUrl,
+} from "glowyx-ui";
 import { ImagePlus } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -19,17 +27,25 @@ export default function UseFileDropPaste() {
   const [picture, setPicture] = useState<File | null>(null);
   const area = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const { announce, region } = useAnnounce();
+
+  function add(file: File | undefined) {
+    if (!file) return;
+    setPicture(file);
+    announce(`Picture added: ${file.name}`);
+  }
+
   const { over } = useFileDrop(area, {
     accept: "image/*",
     multiple: false,
     paste: true,
-    onFiles: ([file]) => file && setPicture(file),
+    onFiles: ([file]) => add(file),
   });
 
   return (
     <div
       ref={area}
-      className={`flex w-full max-w-md flex-col items-start gap-3 rounded-lg border p-4 ${
+      className={`relative flex w-full max-w-md flex-col items-start gap-3 rounded-lg border p-4 ${
         over ? "border-primary bg-primary/10" : "border-border"
       }`}
     >
@@ -55,10 +71,11 @@ export default function UseFileDropPaste() {
         accept="image/*"
         hidden
         onChange={(event) => {
-          setPicture(event.target.files?.[0] ?? picture);
+          add(event.target.files?.[0]);
           event.target.value = "";
         }}
       />
+      {region}
     </div>
   );
 }
