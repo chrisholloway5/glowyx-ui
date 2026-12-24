@@ -4,7 +4,7 @@ export type TableFileValue = string | number | boolean | Date | null | undefined
 export interface TableFileColumn<Row> {
   /** Its name in the first line. Without one: `header` if that is text, or else `id`. */
   label?: string | undefined;
-  header?: unknown;
+  header?: unknown | undefined;
   id?: string | undefined;
   /**
    * What stands in the file for a row. A column without it, such as one of buttons, is left out.

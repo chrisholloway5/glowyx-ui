@@ -255,8 +255,8 @@ function Words({
   className,
   children,
 }: {
-  name?: boolean;
-  className?: string;
+  name?: boolean | undefined;
+  className?: string | undefined;
   children: string;
 }) {
   return (
@@ -376,9 +376,9 @@ function Screen({
   children,
 }: {
   at: string;
-  title?: string;
+  title?: string | undefined;
   full: boolean;
-  className?: string;
+  className?: string | undefined;
   children: ReactNode;
 }) {
   return (
@@ -410,8 +410,8 @@ function PhoneScreen({
 }: {
   at: string;
   head: ReactNode;
-  foot?: ReactNode;
-  className?: string;
+  foot?: ReactNode | undefined;
+  className?: string | undefined;
   children: ReactNode;
 }) {
   return (

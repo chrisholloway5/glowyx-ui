@@ -43,7 +43,7 @@ interface Hold {
   /** Where the jump ends: a link ends at the scroll-padding, whatever the hook's own offset. */
   offset: Offset;
   /** How far down the section stood when the jump was over. `undefined` on the way. */
-  top?: number;
+  top?: number | undefined;
 }
 
 interface View {

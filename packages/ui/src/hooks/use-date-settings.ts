@@ -84,7 +84,7 @@ export interface DateSettings {
    * The language dates are written in. Without it the server and the first paint write American
    * English, and the reader's own follows. A page from a server should pass the language it is in.
    */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /**
    * What today is, and how moments are shown. Plain dates such as "2026-12-24" don't change with it.
    * Default: the reader's own, and "UTC" until the page is hydrated.
@@ -105,7 +105,7 @@ export interface DateSettings {
 }
 
 export interface DateSettingsProviderProps extends DateSettings {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export interface UseDateSettingsReturn {

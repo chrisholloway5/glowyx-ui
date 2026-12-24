@@ -74,9 +74,9 @@ export const SettingsList = forwardRef<HTMLElement, SettingsListProps>(function 
 
 export interface SettingsGroupOwnProps {
   /** The heading above the rows, which names the group. */
-  title?: ReactNode;
+  title?: ReactNode | undefined;
   /** A sentence under the heading. */
-  description?: ReactNode;
+  description?: ReactNode | undefined;
   /** The level of the heading. Default `2`. */
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
 }

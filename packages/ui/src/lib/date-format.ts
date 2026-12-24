@@ -34,7 +34,7 @@ export type DateParts = Omit<
 
 export interface FormatDateOptions {
   /** Default: the environment's own. */
-  locale?: Locale;
+  locale?: Locale | undefined;
   /** Default "medium": 24 Dec 2026. */
   dateStyle?: "full" | "long" | "medium" | "short" | undefined;
   /** Writes the time of a date-time too. "medium" has the seconds. */
@@ -49,7 +49,7 @@ export interface FormatDateOptions {
 
 export interface FormatTimeOptions {
   /** Default: the environment's own. */
-  locale?: Locale;
+  locale?: Locale | undefined;
   /** Default: the locale's. */
   hourCycle?: HourCycle | undefined;
   /** Writes the seconds too. Default `false`. */
@@ -336,8 +336,8 @@ export type TypedTime =
   | {
       value: PlainTime;
       /** Set when the clock counts to 12 and the text said neither AM nor PM: it was read as on a clock to 23. */
-      halfMissing?: true;
-      error?: undefined;
+      halfMissing?: true | undefined;
+      error?: undefined | undefined;
     }
   | { value?: undefined; error: TypedError };
 
@@ -359,8 +359,8 @@ const joined =
 const wordsOf = (text: string) => text.match(/[\p{L}\p{M}]+/gu) ?? [];
 
 interface Meaning {
-  month?: number;
-  weekday?: true;
+  month?: number | undefined;
+  weekday?: true | undefined;
 }
 
 interface Vocabulary {
@@ -510,7 +510,7 @@ function dayOf(year: string, month: number | string, day: number | string): Plai
 
 export interface ParseDateOptions {
   /** Default: the environment's own. */
-  locale?: Locale;
+  locale?: Locale | undefined;
   /** The reader's day. A year of two digits, and one left out, are counted from it. */
   today: PlainDate;
   /** Which year a date without one gets: the nearest to today, the next to come or the last gone by. Default "nearest". */
@@ -627,7 +627,7 @@ export function parseTypedDate(text: string, options: ParseDateOptions): TypedDa
 
 export interface ParseTimeOptions {
   /** Its words for AM and PM are read, beside the English ones. Default: the environment's own. */
-  locale?: Locale;
+  locale?: Locale | undefined;
   /** Default: the locale's. */
   hourCycle?: HourCycle | undefined;
 }

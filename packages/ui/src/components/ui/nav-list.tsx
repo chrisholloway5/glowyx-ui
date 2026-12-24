@@ -307,7 +307,7 @@ const GroupContext = createContext<Group | null>(null);
 
 export interface NavListGroupOwnProps {
   /** Its heading: a text, or a `NavListLabel` of your own when there is more to it, such as a button. */
-  label?: ReactNode;
+  label?: ReactNode | undefined;
   /** Whether the heading is a button that opens and closes the group. Default false. */
   collapsible?: boolean | undefined;
   /** Its name in `openGroups`, for a group that is `collapsible`. */
@@ -374,7 +374,7 @@ export const NavListGroup = forwardRef<HTMLElement, NavListGroupProps>(function 
 
 export interface NavListLabelOwnProps {
   /** A `NavListAction` at the end of the heading, such as one that adds an entry. */
-  action?: ReactNode;
+  action?: ReactNode | undefined;
 }
 export type NavListLabelProps = NavListLabelOwnProps & PartProps<"div">;
 
@@ -767,7 +767,7 @@ function Named({
   children,
 }: {
   name: string;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
   children: ReactElement;
 }) {
   return (
@@ -785,7 +785,7 @@ function MenuButton({
   children,
 }: {
   name: string;
-  current?: boolean;
+  current?: boolean | undefined;
   children: ReactNode;
 }) {
   const { menuOpen, holdsCurrent } = useBranch("NavListSubTrigger");

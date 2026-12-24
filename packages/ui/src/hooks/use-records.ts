@@ -22,7 +22,7 @@ export interface RecordsChange {
   /** `undone`: it was taken back. What reverses it at the server is a change of its own. */
   status: "pending" | "saved" | "failed" | "undone";
   /** What `onSave` threw. */
-  error?: unknown;
+  error?: unknown | undefined;
   /** The change that this one reverses. */
   undoes?: string | undefined;
 }
@@ -90,7 +90,7 @@ interface Change<Row> {
   /** It was undone while it was on its way. What came of it is known only when it ends. */
   undone: boolean;
   undoes?: string | undefined;
-  error?: unknown;
+  error?: unknown | undefined;
   signal?: AbortController | undefined;
   /** What each row had, in the fields that an update sets. */
   had: Map<string, Partial<Row>>;

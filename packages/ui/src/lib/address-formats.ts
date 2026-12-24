@@ -89,13 +89,13 @@ interface Row {
   /** Name, Organisation, Address lines, District, City, Region, Postcode. "|" ends a line. */
   lines: string;
   /** The parts required beside the first line and the city. */
-  needs?: string;
+  needs?: string | undefined;
   /** The order in Latin letters, where people write their own script the other way round. */
-  latin?: string;
-  postcode?: readonly [pattern: string, example: string];
-  labels?: Partial<Record<AddressField, string>>;
-  regions?: string;
-  regionAs?: "name";
+  latin?: string | undefined;
+  postcode?: readonly [pattern: string, example: string] | undefined;
+  labels?: Partial<Record<AddressField, string>> | undefined;
+  regions?: string | undefined;
+  regionAs?: "name" | undefined;
 }
 
 const postcode = { postalCode: "Postcode" };

@@ -94,12 +94,12 @@ export interface FieldGroupInputProps {
 /** For the frame around the parts. An attribute without a value isn't there, so yours stays. */
 export interface FieldGroupRootProps {
   role: "group";
-  "aria-labelledby"?: string;
-  "aria-describedby"?: string;
+  "aria-labelledby"?: string | undefined;
+  "aria-describedby"?: string | undefined;
   "data-field-group": "";
-  "data-invalid"?: "";
-  "data-disabled"?: "";
-  "data-readonly"?: "";
+  "data-invalid"?: "" | undefined;
+  "data-disabled"?: "" | undefined;
+  "data-readonly"?: "" | undefined;
   onFocus: (event: FocusEvent<HTMLElement>) => void;
   onBlur: (event: FocusEvent<HTMLElement>) => void;
   onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
@@ -107,11 +107,11 @@ export interface FieldGroupRootProps {
 
 /** For each part. Give it a name of its own too: "Day". */
 export interface FieldGroupPartProps {
-  "aria-invalid"?: true;
-  "aria-required"?: true;
+  "aria-invalid"?: true | undefined;
+  "aria-required"?: true | undefined;
   "data-field-group-part": "";
   /** The form of the group, so that Enter sends that one. */
-  form?: string;
+  form?: string | undefined;
   disabled: boolean;
   /** Does nothing on a `<select>`, which HTML can't make read-only. */
   readOnly: boolean;

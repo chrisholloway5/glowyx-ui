@@ -42,14 +42,14 @@ interface Drawing {
   /** What is filled. It has an outline too. */
   shape: string;
   /** Lines that stay lines. */
-  lines?: string;
+  lines?: string | undefined;
   /** Where the fill starts, and how it grows. */
   from: string;
   /** What this icon does besides the jump: on the way there, on the way back, and to stay. */
-  away?: string;
-  back?: string;
-  stays?: string;
-  flipped?: boolean;
+  away?: string | undefined;
+  back?: string | undefined;
+  stays?: string | undefined;
+  flipped?: boolean | undefined;
 }
 
 const FavoriteIcon = forwardRef<SVGSVGElement, FavoriteIconOwnProps & SvgProps & Drawing>(

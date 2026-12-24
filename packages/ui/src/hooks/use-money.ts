@@ -24,7 +24,7 @@ export interface MoneySettings {
 }
 
 export interface MoneyProviderProps extends MoneySettings {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export interface UseMoneyReturn {

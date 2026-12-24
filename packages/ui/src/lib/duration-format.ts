@@ -21,7 +21,7 @@ export interface FormatDurationOptions {
    */
   style?: "long" | "short" | "narrow" | "clock" | "iso" | undefined;
   /** Default: the environment's own. A clock has the digits 0 to 9 in every language. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** "down" for time that has passed. "up" for what is left, so that it isn't 0 before the end. Default "down". */
   round?: "down" | "up" | undefined;
   /** Your own words for some units: `{ minute: (count) => count + " mins" }`. */
@@ -37,7 +37,7 @@ export interface ParseDurationOptions {
    */
   units?: readonly DurationUnit[] | undefined;
   /** Default: the environment's own. English words and ISO texts are read in every language. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
 }
 
 export type ParsedDuration =

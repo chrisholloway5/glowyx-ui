@@ -263,7 +263,7 @@ export function formatMoneyRange(
   if (!ready) return "";
   const [start, end] = ready.exact as [number, number];
   const formatter = ready.formatter as Intl.NumberFormat & {
-    formatRange?: (start: number, end: number) => string;
+    formatRange?: ((start: number, end: number) => string) | undefined;
   };
   const [from, to] = [formatter.format(start), formatter.format(end)];
   // Intl alone would write "~€20.00" for two equal ends.

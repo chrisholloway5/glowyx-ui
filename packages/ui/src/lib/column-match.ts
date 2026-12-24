@@ -59,7 +59,7 @@ export interface ValueFormat {
 
 export interface ConvertOptions extends ValueFormat {
   /** The language of names of months and signs of currencies. English is always read. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Years of two digits are counted from it: from 80 years before to 19 after. Default: today. */
   today?: PlainDate | undefined;
   labels?: Partial<ImportLabels> | undefined;

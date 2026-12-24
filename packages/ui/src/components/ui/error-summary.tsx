@@ -205,7 +205,7 @@ export interface ErrorSummaryOwnProps {
   /** The room in it and the size of its title. Default `"md"`. */
   size?: "sm" | "md" | undefined;
   /** The title, or a function of how many errors there are. Default "Check this answer" or "Check these answers". */
-  title?: ReactNode | ((count: number) => ReactNode);
+  title?: (ReactNode | ((count: number) => ReactNode)) | undefined;
   /**
    * Messages of your own, beside those it finds in the form. One with the `name` of a control takes
    * the place of what stands there. Without `name`, or with one the form doesn't have, it comes first.

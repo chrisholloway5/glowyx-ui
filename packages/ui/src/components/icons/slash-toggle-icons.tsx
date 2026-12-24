@@ -44,7 +44,7 @@ const drawn =
 interface Drawing {
   slot: string;
   /** Draws no line, for an icon that shows by itself that it is off. */
-  plain?: boolean;
+  plain?: boolean | undefined;
   children: ReactNode;
 }
 

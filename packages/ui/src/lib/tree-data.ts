@@ -218,7 +218,7 @@ export function treeFromParents<Row>(
  */
 export function treeFromPaths(paths: readonly string[], separator = "/"): TreeNode<never>[] {
   interface Folder extends TreeNode<never> {
-    children?: Folder[];
+    children?: Folder[] | undefined;
   }
   const slashes = separator === "/" || separator === "\\";
   const top: Folder[] = [];

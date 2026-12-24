@@ -82,7 +82,7 @@ export interface CommandOwnProps<Item> {
   /** Whether results are on their way. What was found before stays until they are here. */
   loading?: boolean | undefined;
   /** What went wrong. It stands above the list, and is read out. */
-  error?: ReactNode;
+  error?: ReactNode | undefined;
   /** Whether the first item is highlighted by itself, so that Enter takes it. Default `"first"`. */
   highlight?: "first" | "none" | undefined;
   /** The height of the field and the rows. Default `"md"`. */
@@ -479,7 +479,7 @@ const loadingFrames =
 
 export interface CommandInputOwnProps {
   /** The picture before the text. `null` for none. Default a magnifying glass. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
 }
 export type CommandInputProps = CommandInputOwnProps &
   Omit<ComponentPropsWithoutRef<"input">, "value" | "defaultValue" | "size" | "type">;
@@ -879,7 +879,7 @@ export const CommandShortcut = forwardRef<HTMLElement, CommandShortcutProps>(
 
 export interface CommandEmptyOwnProps {
   /** What to say, or a function of the query. Default "No results". */
-  children?: ReactNode | ((query: string) => ReactNode);
+  children?: (ReactNode | ((query: string) => ReactNode)) | undefined;
 }
 export type CommandEmptyProps = CommandEmptyOwnProps & Omit<PartProps<"div">, "children">;
 

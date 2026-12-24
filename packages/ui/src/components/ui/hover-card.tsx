@@ -15,12 +15,12 @@ import {
   type RefObject,
   useContext,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -32,7 +32,7 @@ import { Skeleton } from "./skeleton.js";
 interface Loaded {
   state: "loading" | "ready" | "failed";
   /** What came, or the error. */
-  value?: unknown;
+  value?: unknown | undefined;
   at: number;
 }
 
@@ -130,7 +130,7 @@ interface Group {
 const HoverCardGroupContext = createContext<{ group: Group; warm: boolean } | null>(null);
 
 export interface HoverCardGroupProps {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 /**
@@ -190,7 +190,7 @@ export interface HoverCardProps
       BasePopover.Root.Props,
       "open" | "defaultOpen" | "onOpenChange" | "onOpenChangeComplete" | "actionsRef"
     > {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 /**
@@ -362,14 +362,14 @@ function CardName({ className, ...props }: { className?: string; children: React
 
 export interface HoverCardContentOwnProps<T = unknown> {
   /** The parts of the card, or a function that makes them from what `load` came back with. */
-  children?: ReactNode | ((value: T) => ReactNode);
+  children?: (ReactNode | ((value: T) => ReactNode)) | undefined;
   /** Shown while `load` runs. Default: grey shapes for a header, a line and a button. */
-  loading?: ReactNode;
+  loading?: ReactNode | undefined;
   /**
    * Shown when `load` failed: a node, or a function that gets the error and what tries again.
    * Default: `errorLabel` and a button.
    */
-  error?: ReactNode | ((failed: { error: unknown; retry: () => void }) => ReactNode);
+  error?: (ReactNode | ((failed: { error: unknown; retry: () => void }) => ReactNode)) | undefined;
   /** Names the card for screen readers while it loads. Default "Loading details". */
   loadingLabel?: string | undefined;
   /** Says that loading failed. Default "The details couldn’t be loaded". */
@@ -422,8 +422,8 @@ const HoverCardPopup = forwardRef<
   };
 
   // Before the first paint, so that an error of last time isn't seen for a moment.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: once for each card that opens, not for each new function.
-  useLayoutEffect(() => load && begin(source, load, VISIT), [source, !load]);
+  // Once for each card that opens, not for each new function.
+  useIsomorphicLayoutEffect(() => load && begin(source, load, VISIT), [source, !load]);
 
   // From here, so that the group also hears of a card the app opens, and not of one it keeps closed.
   useEffect(() => {
@@ -571,11 +571,11 @@ export const HoverCardMedia = forwardRef<HTMLElement, HoverCardMediaProps>(funct
 
 export interface HoverCardHeaderOwnProps {
   /** An Avatar, or another picture of about 48px. */
-  avatar?: ReactNode;
+  avatar?: ReactNode | undefined;
   /** Who or what it is, as text or as a link to its page. It names the card for screen readers. */
   name: ReactNode;
   /** A line below the name. */
-  description?: ReactNode;
+  description?: ReactNode | undefined;
 }
 
 export interface HoverCardHeaderProps extends HoverCardHeaderOwnProps, PartProps<"div"> {}

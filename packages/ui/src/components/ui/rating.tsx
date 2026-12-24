@@ -27,9 +27,9 @@ export interface RatingLook {
   /** The colour of the full ones. Default `"warning"`, a warm amber. */
   tone?: "warning" | "primary" | "foreground" | undefined;
   /** Another icon in place of the star, such as a heart. It is filled where it counts. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   /** What stands where the rating doesn't reach. Default: the outline of `icon`. */
-  emptyIcon?: ReactNode;
+  emptyIcon?: ReactNode | undefined;
 }
 
 export interface RatingOwnProps extends RatingLook {
@@ -76,9 +76,9 @@ function Star({
 }: {
   fill: number;
   size: "sm" | "md" | "lg";
-  faded?: boolean;
-  icon?: ReactNode;
-  emptyIcon?: ReactNode;
+  faded?: boolean | undefined;
+  icon?: ReactNode | undefined;
+  emptyIcon?: ReactNode | undefined;
 }) {
   const layer = "absolute inset-y-0 start-0 [&_svg]:block [&_svg]:size-full";
   return (

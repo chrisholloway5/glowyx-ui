@@ -41,7 +41,7 @@ interface SharedProps {
    */
   tooltip?: boolean | string | undefined;
   /** The side the tooltip shows on. Default `"top"`. */
-  tooltipSide?: TooltipContentProps["side"];
+  tooltipSide?: TooltipContentProps["side"] | undefined;
   /** Whether a press hides the tooltip. Default `true`. */
   tooltipCloseOnPress?: boolean | undefined;
   /**
