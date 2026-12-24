@@ -35,7 +35,7 @@ export interface UseAsyncActionReturn<T, Args extends unknown[] = []> {
   pending: boolean;
   /** What the last run threw, or `null`. The next run clears it. */
   error: unknown;
-  /** What the last successful run gave. It stays until there is newer. */
+  /** What the last successful run gave. It stays until another one succeeds. */
   data: T | undefined;
   /** Forgets `data` and `error`. It doesn't stop a run: that is `cancel`. */
   reset: () => void;

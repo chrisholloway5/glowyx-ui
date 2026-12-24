@@ -36,7 +36,7 @@ const rows: PropDocs<UseAsyncActionReturn<unknown>> = {
   },
   data: {
     type: "T | undefined",
-    description: "What the last successful run gave. It stays until there is newer.",
+    description: "What the last successful run gave. It stays until another one succeeds.",
   },
   reset: {
     type: "() => void",

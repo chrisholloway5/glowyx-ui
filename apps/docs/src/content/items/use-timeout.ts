@@ -47,7 +47,7 @@ export default {
     {
       id: "hold",
       title: "Holding the time",
-      text: "Pass `null` while it shall wait. When the number comes back, the whole time begins again.",
+      text: "Pass `null` while it has to wait. When the number comes back, the whole time begins again.",
       code: "useTimeout(hide, held ? null : 5000);",
     },
     {
