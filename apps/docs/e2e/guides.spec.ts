@@ -148,6 +148,35 @@ test("effects that end by themselves end within five seconds", async ({ page }) 
   }
 });
 
+test("charts run from left to right in a page that runs the other way", async ({ page }) => {
+  await page.goto("/docs/components/line-chart/");
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  // The days under the first chart, from the left.
+  const days = () =>
+    page
+      .locator("main [data-slot=line-chart]")
+      .first()
+      .evaluate((chart) =>
+        [...chart.querySelectorAll("*")]
+          .filter(
+            (el) =>
+              el.children.length === 0 && !el.closest("table") && /^\d+ Dec$/.test(el.textContent),
+          )
+          .map((el) => ({
+            day: Number.parseInt(el.textContent, 10),
+            box: el.getBoundingClientRect(),
+          }))
+          .filter(({ box }) => box.width > 1)
+          .sort((a, b) => a.box.left - b.box.left)
+          .map(({ day }) => day),
+      );
+  await expect.poll(async () => (await days()).length).toBeGreaterThan(1);
+  const found = await days();
+  expect(found).toEqual([...found].sort((a, b) => a - b));
+});
+
 test("the theme sets the colour scheme, whatever a meta element says", async ({ page }) => {
   await page.goto(guideHref("dark-mode"));
   const scheme = await page.evaluate(() => {
