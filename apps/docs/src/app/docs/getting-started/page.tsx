@@ -198,7 +198,9 @@ const contents: [id: string, title: string][] = [
 ];
 
 /** A theme that an app adds to the one that it starts with. */
-const theme = items.filter(({ id }) => id !== "theme").find((item) => item.kind === "theme");
+const theme = items
+  .filter(({ id }) => id.startsWith("theme-"))
+  .find((item) => item.kind === "theme");
 
 export default function GettingStarted() {
   const size = prebuiltSize();

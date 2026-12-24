@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { BlockItem, FontItem, Item } from "../../apps/docs/src/content/item.ts";
+import { kinds } from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
 import { generatedFiles, writePages } from "./write-pages.ts";
 
@@ -55,7 +56,7 @@ describe("generatedFiles", () => {
     const files = generatedFiles(all);
     for (const item of all) {
       if (!("examples" in item)) continue;
-      const folder = item.kind === "hook" ? "hooks" : "components";
+      const folder = kinds[item.kind].page;
       const text = files.get(page(`${folder}/${item.id}`)) ?? "";
       const imported = [...text.matchAll(/from "@\/examples\/([\w-]+)\.tsx"/g)].map(
         ([, name]) => name,

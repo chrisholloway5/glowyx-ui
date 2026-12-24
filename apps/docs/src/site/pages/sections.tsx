@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { DrawnItem, HookItem, Key, Note } from "../../content/item.ts";
+import type { DrawnItem, HookItem, Key, Note, StylesItem } from "../../content/item.ts";
 import { usageSnippet } from "../../content/snippets.ts";
 import { CodeBlock } from "../code-block";
 import { Preview } from "../preview";
@@ -11,7 +11,7 @@ import { P, Section, SubHeading, TextWithCode } from "../prose";
 /** A piece's examples by their keys, as its route imports them. */
 export type Examples = Readonly<Record<string, ComponentType>>;
 
-type WithExamples = DrawnItem | HookItem;
+type WithExamples = DrawnItem | HookItem | StylesItem;
 
 /** "button-loading" on the button page → "Loading". */
 function exampleTitle(key: string, { id, exampleTitles }: WithExamples): string {
@@ -55,7 +55,7 @@ export function MoreExamples({ item, examples }: { item: WithExamples; examples:
   );
 }
 
-export function Usage({ item }: { item: WithExamples }) {
+export function Usage({ item }: { item: DrawnItem | HookItem }) {
   return (
     <Section id="usage" title="Usage">
       <CodeBlock lang="tsx" code={usageSnippet(item)} />

@@ -80,7 +80,7 @@ function pagesOf(item: PageItem): [path: string, text: string][] {
       ],
     ];
   }
-  if (kind === "theme") {
+  if (kind === "theme" && !("examples" in item)) {
     return [
       [
         main,
@@ -118,7 +118,12 @@ function pagesOf(item: PageItem): [path: string, text: string][] {
     ];
   }
 
-  const [name, file] = kind === "hook" ? ["HookPage", "hook-page"] : ["DrawnPage", "drawn-page"];
+  const [name, file] =
+    kind === "hook"
+      ? ["HookPage", "hook-page"]
+      : kind === "theme"
+        ? ["StylesPage", "styles-page"]
+        : ["DrawnPage", "drawn-page"];
   const examples = item.examples.map(
     (example) => `import ${pascal(example)} from "@/examples/${example}.tsx";`,
   );
