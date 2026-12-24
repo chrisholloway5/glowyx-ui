@@ -343,9 +343,17 @@ const everyTool: readonly DocumentViewerTool[] = [
   "fullscreen",
 ];
 
-/** From the first to the last page. What an empty field gives, NaN, is the first. */
+/**
+ * From the first to the last page. What an empty field gives, NaN, is the first. With a count of 0 the
+ * document isn't there yet, and nobody knows how many pages it has.
+ */
 const hold = (page: number, count: number) =>
-  Math.min(Math.max(1, Math.trunc(page) || 1), Math.max(1, count));
+  Math.min(Math.max(1, Math.trunc(page) || 1), count || Number.POSITIVE_INFINITY);
+
+/** Pages of the same sizes lie the same, whatever is on them. */
+const lieAlike = (some: readonly DocumentPageInfo[], others: readonly DocumentPageInfo[]) =>
+  some.length === others.length &&
+  some.every(({ width, height }, i) => width === others[i]?.width && height === others[i]?.height);
 
 interface Opened {
   source: DocumentSource;
@@ -446,7 +454,11 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
 ) {
   const labels = useMemo(() => ({ ...english, ...ownLabels }), [ownLabels]);
   const { document, status, failure, tried, opening, open } = useSource(source);
-  const pages: readonly DocumentPageInfo[] = pictures ?? document?.pages ?? noPages;
+  const given: readonly DocumentPageInfo[] = pictures ?? document?.pages ?? noPages;
+  // A list that is written into the props is a new one each time its owner renders. Laid out anew, it
+  // would hold up whoever is scrolling.
+  const [pages, setPages] = useState(given);
+  if (pages !== given && !lieAlike(pages, given)) setPages(given);
   const count = pages.length;
 
   const [rawPage, setPage] = useControllableState({
@@ -467,8 +479,7 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
     onValueChange: onRotationChange,
     name: "rotation",
   });
-  // Until the document is there, nobody knows how many pages it has.
-  const page = count > 0 ? hold(rawPage, count) : Math.max(1, Math.trunc(rawPage) || 1);
+  const page = hold(rawPage, count);
 
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const [room, setRoom] = useState<{ width: number; height: number } | null>(null);
@@ -585,6 +596,8 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
           ? { ...topOf((rows[0]?.[0] ?? 0) + 1), x: placeAt(layout, room, { left, top }).x }
           : placeAt(layout, room, { left, top });
       pinned.current = false;
+      // What the wheel left there when it could zoom no further.
+      next.current = null;
     }
     look();
   });
@@ -700,15 +713,16 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
     if (count > 0) sayPage();
   }, [page, count, sayPage]);
 
-  // Another document begins at its first page, and with nothing marked.
+  // Another document begins with nothing marked, and at its first page unless its owner says another.
   const [highlights, setHighlights] = useState<readonly DocumentHighlight[]>([]);
-  const began = useRef(source);
+  const began = useRef({ source, pageProp });
   useEffect(() => {
-    if (began.current === source) return;
-    began.current = source;
+    const before = began.current;
+    began.current = { source, pageProp };
+    if (before.source === source) return;
     setHighlights([]);
-    goToPage(1);
-  }, [source, goToPage]);
+    if (before.pageProp === pageProp) goToPage(1);
+  }, [source, pageProp, goToPage]);
 
   const root = useRef<HTMLElement>(null);
   const fullscreen = useFullscreen(root);
@@ -963,7 +977,8 @@ export const DocumentViewerToolbar = forwardRef<HTMLElement, DocumentViewerToolb
     const file = has("download") && href;
     const paper = has("print") && href;
     const screen = has("fullscreen") && fullscreen.supported;
-    const hasMenu = has("zoom") || has("rotate") || file || paper || screen;
+    const hasOthers = has("rotate") || file || paper || screen;
+    const hasMenu = has("zoom") || hasOthers;
     const FullIcon = fullscreen.active ? MinimizeIcon : MaximizeIcon;
     const fullLabel = fullscreen.active ? labels.exitFullscreen : labels.enterFullscreen;
 
@@ -1124,7 +1139,7 @@ export const DocumentViewerToolbar = forwardRef<HTMLElement, DocumentViewerToolb
                           {labels.zoomOut}
                         </MenuItem>
                         {isOff ? null : sizes([1])}
-                        <MenuSeparator />
+                        {hasOthers ? <MenuSeparator /> : null}
                       </>
                     )}
                     {has("rotate") && (

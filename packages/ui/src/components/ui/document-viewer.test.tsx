@@ -397,3 +397,63 @@ it("loads a document again after StrictMode has let it go", async () => {
   await open();
   expect(viewer.pageCount).toBe(3);
 });
+
+it("goes to a page that was asked for while the document was on its way", async () => {
+  const { source, open } = stub({ pages: 9 });
+  show({ source, pages: undefined } as never);
+  act(() => viewer.goToPage(7));
+  await open();
+  expect(viewer.page).toBe(7);
+  measure();
+  expect(scroller().scrollTop).toBe(6 * 1016);
+});
+
+it("begins another document where its owner says", async () => {
+  const [one, two] = [stub({ pages: 5 }), stub({ pages: 9 })];
+  const onPageChange = vi.fn();
+  const at = (source: DocumentSource, page: number) => (
+    <DocumentViewer source={source} page={page} onPageChange={onPageChange}>
+      {parts}
+    </DocumentViewer>
+  );
+  const { rerender } = render(at(one.source, 2));
+  await one.open();
+  rerender(at(two.source, 6));
+  await two.open();
+  expect(viewer.page).toBe(6);
+  expect(onPageChange).not.toHaveBeenCalled();
+  // With the number from the last document it begins at its own first page.
+  rerender(at(one.source, 6));
+  expect(onPageChange).toHaveBeenLastCalledWith(1);
+});
+
+it("doesn't go back to where the wheel could zoom no further", () => {
+  show({ defaultZoom: 5 });
+  fireEvent.wheel(scroller(), { ctrlKey: true, deltaY: -100 });
+  expect(viewer.zoom).toBe(5);
+  scrollTo(16_000);
+  expect(viewer.page).toBe(4);
+  act(() => viewer.zoomOut());
+  expect(viewer.page).toBe(4);
+  // The middle of the view was 1236 of the 5000 px down page 4, which now begins at 12064.
+  expect(scroller().scrollTop).toBeCloseTo(12_064 + (1236 * 4) / 5 - 300);
+});
+
+it("scrolls on when its owner passes the same pages in a new list", () => {
+  const { rerender } = show();
+  scrollTo(2100);
+  // The browser is further already than it has told.
+  scroller().scrollTop = 2300;
+  rerender(<DocumentViewer pages={pictures(12)}>{parts}</DocumentViewer>);
+  expect(scroller().scrollTop).toBe(2300);
+  rerender(<DocumentViewer pages={pictures(5)}>{parts}</DocumentViewer>);
+  expect(viewer.pageCount).toBe(5);
+});
+
+it("has no line at the end of its menu", async () => {
+  const user = userEvent.setup();
+  show({ tools: ["page", "zoom"] });
+  await user.click(screen.getByRole("button", { name: "More tools" }));
+  expect(await screen.findByRole("menuitem", { name: "Zoom in" })).toBeInTheDocument();
+  expect(screen.queryByRole("separator")).not.toBeInTheDocument();
+});

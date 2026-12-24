@@ -22,7 +22,8 @@ const viewer: PropDocs<DocumentViewerOwnProps> = {
   defaultPage: { type: "number", default: "1", description: "The page it opens at." },
   onPageChange: {
     type: "(page: number) => void",
-    description: "Called when another page fills most of the view.",
+    description:
+      "Called when another page fills most of the view. Another source begins at page 1, unless you pass another page with it.",
   },
   zoom: {
     type: '"width" | "page" | number',
