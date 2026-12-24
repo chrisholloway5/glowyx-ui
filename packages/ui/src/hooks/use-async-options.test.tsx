@@ -129,6 +129,25 @@ describe("useAsyncOptions", () => {
     expect(queries()).toEqual(["", "Berlin"]);
   });
 
+  it("doesn't tell of the results of one text beside another", async () => {
+    const { calls, load } = server();
+    const { result } = open(load, { delay: 0 });
+    act(() => result.current.setQuery("b"));
+    act(() => result.current.onOpenChange(true));
+    await calls[0]?.answer(["Bern"]);
+    expect(result.current.statusText).toBe("1 result");
+    act(() => result.current.onOpenChange(false));
+    act(() => result.current.setQuery("", { reason: "clear-press" }));
+    expect(result.current).toMatchObject({ status: "idle", statusText: "" });
+    // Nor of the error that another text ended in, which retry would send for this one.
+    act(() => result.current.setQuery("x"));
+    await calls[1]?.fail(new Error("offline"));
+    act(() => result.current.setQuery("Bern", { reason: "item-press" }));
+    expect(result.current).toMatchObject({ status: "idle", error: undefined, statusText: "" });
+    act(() => result.current.retry());
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
   it("keeps the old items while new ones load, unless told not to", async () => {
     for (const [keepPrevious, items] of [
       [true, ["Berlin"]],

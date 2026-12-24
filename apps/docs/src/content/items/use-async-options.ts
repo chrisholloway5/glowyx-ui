@@ -44,7 +44,8 @@ const rows: PropDocs<AsyncOptions<unknown>> = {
   items: { type: "readonly Item[]", description: "The items to show, of all pages so far." },
   status: {
     type: '"idle" | "waiting" | "loading" | "loading-more" | "ready" | "error"',
-    description: "waiting is the pause after a key, before the request.",
+    description:
+      "idle says that nothing was asked for with this text, such as that of a choice. waiting is the pause after a key, before the request.",
   },
   error: { type: "unknown", description: 'What load threw, while status is "error".' },
   hasMore: { type: "boolean", description: "Whether there is another page." },

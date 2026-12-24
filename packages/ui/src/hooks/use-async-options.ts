@@ -20,7 +20,7 @@ export interface AsyncOptionsPage<Item> {
 }
 
 /**
- * `idle` before anything was asked for, `waiting` for a pause in the typing, `loading` a first page,
+ * `idle` while nothing was asked for with this text, `waiting` for a pause in the typing, `loading` a first page,
  * `loading-more` a further one, `ready` with an answer, and `error`.
  */
 export type AsyncOptionsStatus =
@@ -218,9 +218,11 @@ export function useAsyncOptions<Item>({
       now.key = key;
       // Text that a choice has written isn't a search. What it would find comes when the list opens.
       if (reason === "input-change" || (now.open && reason !== "item-press")) ask(delay);
-      else if (now.running) {
+      else {
         stop();
-        setState((last) => ({ ...last, status: "idle" }));
+        now.failed = null;
+        // The items stay while the list fades out. What was said of them isn't true of this text.
+        setState(({ items }) => ({ items, cursor: null, status: "idle", error: undefined }));
       }
     },
     [ask, stop, delay, now],
