@@ -83,7 +83,7 @@ export interface ChoiceChipsSingleProps {
   onValueChange?: ((value: string | null, details: ChoiceChipsChangeDetails) => void) | undefined;
   /** Lets a press on the chosen chip take it off again. Default `false`. */
   clearable?: boolean | undefined;
-  max?: undefined;
+  max?: never | undefined;
 }
 
 /** Several. */
@@ -96,7 +96,7 @@ export interface ChoiceChipsMultipleProps {
   defaultValue?: readonly string[] | undefined;
   /** Runs with the values of all chosen chips. */
   onValueChange?: ((value: string[], details: ChoiceChipsChangeDetails) => void) | undefined;
-  clearable?: undefined;
+  clearable?: never | undefined;
   /** The most that can be chosen. The other chips are disabled then, and a line below says why. */
   max?: number | undefined;
 }
