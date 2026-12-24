@@ -1,16 +1,17 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock } from "./code-block";
-import { MadeUpLinks } from "./made-up-links";
+import { readRepo } from "../content/repo.ts";
+import { sourceUrl } from "../content/site.ts";
+import { codeFile } from "./code/code-file";
+import { LateCode } from "./code/late-code";
+import { Held } from "./held";
 import { Tabs } from "./tabs";
 
-/** An example's file, as it is. */
-export function readExample(key: string): string {
-  return readFileSync(join(process.cwd(), "src", "examples", `${key}.tsx`), "utf8");
-}
+const pathOf = (key: string) => `apps/docs/src/examples/${key}.tsx`;
 
-/** An example running live, with a Code tab that shows its file exactly as it is. */
+/** An example's file, as it is. */
+export const readExample = (key: string): string => readRepo(pathOf(key));
+
+/** An example running live, with a Code tab that fetches its file, exactly as it is. */
 export function Preview({
   exampleKey,
   label,
@@ -21,6 +22,8 @@ export function Preview({
   /** The example itself. */
   children: ReactNode;
 }) {
+  const path = pathOf(exampleKey);
+  const code = readExample(exampleKey);
   return (
     <Tabs
       label={label}
@@ -28,12 +31,26 @@ export function Preview({
         {
           title: "Preview",
           content: (
-            <MadeUpLinks className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10">
+            <Held
+              // What moves without end takes `paused`, and its example has a button for it.
+              moves={/\bpaused\b/.test(code)}
+              className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10"
+            >
               {children}
-            </MadeUpLinks>
+            </Held>
           ),
         },
-        { title: "Code", content: <CodeBlock lang="tsx" code={readExample(exampleKey)} /> },
+        {
+          title: "Code",
+          content: (
+            <LateCode
+              file={codeFile(path, "ours")}
+              title={`${exampleKey}.tsx`}
+              source={sourceUrl(path)}
+              lines={code.trimEnd().split("\n").length}
+            />
+          ),
+        },
       ]}
     />
   );
