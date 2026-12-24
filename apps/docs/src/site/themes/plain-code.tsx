@@ -1,6 +1,5 @@
 "use client";
 
-import { codeColorVars } from "../code-colors";
 import { CopyButton } from "../copy-button";
 import type { ValueRow } from "./theme-show";
 
@@ -21,10 +20,7 @@ export const plainTheme = (rows: readonly ValueRow[]) =>
 export function PlainTheme({ rows }: { rows: readonly ValueRow[] }) {
   const code = plainTheme(rows);
   return (
-    <div
-      style={codeColorVars}
-      className="relative rounded-lg border border-border bg-(--shiki-background) pe-11 has-[pre:focus-visible]:ring-[3px] has-[pre:focus-visible]:ring-ring"
-    >
+    <div className="relative rounded-lg border border-border bg-muted pe-11 has-[pre:focus-visible]:ring-[3px] has-[pre:focus-visible]:ring-ring">
       <pre
         // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll long code
         tabIndex={0}
