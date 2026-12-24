@@ -4,6 +4,7 @@ import { cn } from "cn";
 import type {
   ChangeEvent,
   CSSProperties,
+  FocusEvent,
   KeyboardEvent,
   PointerEvent,
   ReactNode,
@@ -170,6 +171,8 @@ function useChartCursor(
   const [touch, setTouch] = useState(false);
   const mouseOver = useRef(false);
   const focused = useRef(false);
+  /** Whether it was the window that lost the focus. The page may have been scrolled since, and must stay there. */
+  const windowLeft = useRef(false);
   /** Whether this visit to the chart has already kept an Escape. */
   const escaped = useRef(false);
 
@@ -271,16 +274,22 @@ function useChartCursor(
       },
     },
     input: {
-      onFocus: () => {
+      onFocus: ({ currentTarget }: FocusEvent<HTMLInputElement>) => {
         focused.current = true;
+        // Firefox leaves a chart that is partly in view as it is. The input's scroll margin holds the x axis and the
+        // ring. jsdom has no scrollIntoView.
+        if (!windowLeft.current)
+          currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" });
         escaped.current = false;
         // A tooltip that a pointer shows gives the slider its row. Otherwise it is where it was left, or on the latest.
         const row = shown ? index : selected;
         select(Math.min(row ?? count - 1, count - 1));
         if (!shown) setTouch(false);
       },
-      onBlur: () => {
+      onBlur: ({ currentTarget }: FocusEvent<HTMLInputElement>) => {
         focused.current = false;
+        const root = currentTarget.getRootNode() as Document | ShadowRoot;
+        windowLeft.current = root.activeElement === currentTarget;
         // A tap on the plot takes the focus from the slider, and must not take its own tooltip with it.
         if (!mouseOver.current && !touch) setShown(false);
       },
@@ -449,7 +458,7 @@ function DrawnChart({
           ))}
         </div>
         {children(view)}
-        {/* As large as the plot, so that focus scrolls all of it into view, and unseen: the plot draws the ring. */}
+        {/* As large as the plot, so that focus scrolls all of it into view, with the x axis below. Unseen: the plot draws the ring. */}
         <input
           type="range"
           dir="ltr"

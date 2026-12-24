@@ -137,7 +137,9 @@ test.describe("the keyboard", () => {
   });
 
   for (const top of [560, 620, 660]) {
-    test(`scrolls a chart that starts at ${top}px whole into a 720px window`, async ({ page }) => {
+    test(`scrolls a chart that starts at ${top}px into a 720px window, with its x axis`, async ({
+      page,
+    }) => {
       await open(page, {
         host: `body{margin:0} [data-testid=lead]{height:${top}px} [data-testid=tail]{height:900px}`,
       });
@@ -147,7 +149,8 @@ test.describe("the keyboard", () => {
       await expect
         .poll(async () => {
           const plot = await boxOf(plotOf(line));
-          return plot.y >= 0 && plot.bottom <= 720;
+          const axis = await boxOf(line.locator("[data-slot=line-chart-x-axis]"));
+          return plot.y >= 0 && axis.bottom <= 720;
         })
         .toBe(true);
     });

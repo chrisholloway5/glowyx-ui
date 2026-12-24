@@ -534,6 +534,29 @@ describe("CartesianChart", () => {
     expect(slider()).not.toHaveClass("sr-only");
   });
 
+  it("scrolls into view when it takes the focus, and not when the window does", () => {
+    // jsdom has no scrollIntoView.
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    onTestFinished(() => {
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    });
+    render(<Harness />);
+    act(() => slider().focus());
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" });
+    expect(scrollIntoView.mock.contexts[0]).toBe(slider());
+    // A window that loses the focus and gets it back blurs and focuses the input, which stays the active element.
+    fireEvent.blur(slider());
+    expect(slider()).toHaveFocus();
+    fireEvent.focus(slider());
+    expect(tooltip()).not.toBeNull();
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    act(() => slider().blur());
+    act(() => slider().focus());
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+  });
+
   it("keeps the cursor on a real point when the data shrinks", () => {
     const { rerender } = render(<Harness />);
     act(() => slider().focus());
