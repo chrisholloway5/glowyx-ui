@@ -40,7 +40,7 @@ export default {
     {
       id: "full-width",
       title: "Full width",
-      text: "Put `w-full` on both Magnetic and the Button. Without Tailwind, set the width in `style` on both.",
+      text: "Put `w-full` on Magnetic, and the Button inside fills it. A column or a grid stretches it without that, as it does a Button. Around something with a width of its own, such as an icon button, put `w-fit` on Magnetic there, or the light is as wide as the column. Without Tailwind, set the width in `style`.",
     },
     {
       id: "where-to-use-it",

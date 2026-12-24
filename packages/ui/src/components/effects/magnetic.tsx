@@ -77,7 +77,9 @@ export const Magnetic = forwardRef<HTMLElement, MagneticProps>(function Magnetic
 
   const own: Record<string, unknown> = {
     "data-glowyx-magnetic": "",
-    className: cn("glowyx relative isolate inline-flex", className),
+    // As high as what is in it, also in a row with something taller, so that the light fits it. Its
+    // width is free: a column stretches it, and the grid inside stretches the button with it.
+    className: cn("glowyx relative isolate inline-flex h-fit", className),
     style: { "--glowyx-magnetic-color": color, ...style } as CSSProperties,
     children: (
       <>
@@ -86,7 +88,7 @@ export const Magnetic = forwardRef<HTMLElement, MagneticProps>(function Magnetic
           aria-hidden="true"
           className="glowyx pointer-events-none absolute inset-1 -z-10 rounded-[calc(var(--radius,1rem)*4)]"
         />
-        <span data-magnetic-pull="" className="glowyx flex min-w-0 flex-auto">
+        <span data-magnetic-pull="" className="glowyx grid min-w-0 flex-auto">
           {children}
         </span>
         {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}

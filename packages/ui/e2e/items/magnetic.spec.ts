@@ -135,9 +135,30 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
-test("fills its parent when both are told to", async ({ page }) => {
+test("fills its parent when it is told to, and its button with it", async ({ page }) => {
   await open(page, "Wide");
   expect((await boxOf(page.getByRole("button"))).width).toBe(300);
+});
+
+test("takes the room in a column, a grid and a row that its button takes alone", async ({
+  page,
+}) => {
+  await open(page, "Stretched");
+  const all = await page.locator("main > div").evaluateAll((places) =>
+    places.map((place) => {
+      const [bare, root] = place.children;
+      return [bare, root, root?.querySelector("button")].map((el) => {
+        const { width, height } = el?.getBoundingClientRect() ?? new DOMRect();
+        return { width, height };
+      });
+    }),
+  );
+  expect(all).toHaveLength(3);
+  for (const [bare, root, button] of all) {
+    expect(root).toEqual(bare);
+    expect(button).toEqual(bare);
+  }
+  expect(all.map(([bare]) => bare?.width === 300)).toEqual([true, true, false]);
 });
 
 test("prints at rest and without its light", async ({ page }) => {

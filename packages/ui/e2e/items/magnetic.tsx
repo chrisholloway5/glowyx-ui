@@ -48,10 +48,27 @@ export function Wide() {
   return (
     <main style={{ width: 300, padding: 24 }}>
       <Magnetic style={{ width: "100%" }}>
-        <button type="button" style={{ ...square, width: "100%" }}>
-          Start
-        </button>
+        <Button>Start</Button>
       </Magnetic>
+    </main>
+  );
+}
+
+/** A flex column, a grid, and a row with something taller in it: each beside a Button without Magnetic. */
+export function Stretched() {
+  const pair = (
+    <>
+      <Button>Start</Button>
+      <Magnetic>
+        <Button>Start</Button>
+      </Magnetic>
+    </>
+  );
+  return (
+    <main style={{ width: 300, padding: 80 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>{pair}</div>
+      <div style={{ display: "grid", gap: 40, marginTop: 40 }}>{pair}</div>
+      <div style={{ display: "flex", gap: 40, height: 120, marginTop: 40 }}>{pair}</div>
     </main>
   );
 }
