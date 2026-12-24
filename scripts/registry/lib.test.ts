@@ -386,6 +386,14 @@ export const title = cn("text-lg");
     expect(cssVarsFor("/** The overlay and its popup shadow. */", own)).toBeUndefined();
   });
 
+  it("adds the token that says which mode it is to sources that read it", () => {
+    const own = parseTokens(":root { --glow-dark: 0; } .dark { --glow-dark: 1; }");
+    expect(cssVarsFor('"opacity-[calc(0.26_+_0.1_*_var(--glow-dark,0))]"', own)).toEqual({
+      light: { "glow-dark": "0" },
+      dark: { "glow-dark": "1" },
+    });
+  });
+
   it("adds glow tokens only for sources that use them", () => {
     const vars = cssVarsFor('const c = "var(--glow-2, oklch(0.7 0.19 30))";', tokens);
     expect(Object.keys(vars?.light ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);

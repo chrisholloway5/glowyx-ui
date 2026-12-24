@@ -334,6 +334,12 @@ describe("theme tokens", () => {
     expect(modes.dark["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.5)");
   });
 
+  // A `dark:` class can't say so: it may follow the system, while the tokens follow a class.
+  it("says which mode it is in a number", () => {
+    expect(modes.light["glow-dark"]).toBe("0");
+    expect(modes.dark["glow-dark"]).toBe("1");
+  });
+
   // shadcn's Sidebar isn't ours: only the registry's theme item colours it.
   it("leaves shadcn's sidebar tokens to the registry", () => {
     expect(css).not.toContain("--sidebar");

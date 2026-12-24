@@ -426,7 +426,13 @@ try {
     if (!/:root\s*\{[^}]*--radius:\s*1rem;/.test(text)) return "has no --radius: 1rem in :root";
     if (!/@theme inline\s*\{[^}]*--radius-xl:\s*calc\(var\(--radius\) \* 1\.25\);/.test(text))
       return "has no --radius-xl of 1.25 times --radius in @theme inline";
-    for (const name of ["--sidebar", "--overlay", "--popup-shadow", "color-scheme"]) {
+    for (const name of [
+      "--sidebar",
+      "--overlay",
+      "--popup-shadow",
+      "--glow-dark",
+      "color-scheme",
+    ]) {
       for (const block of [":root", "\\.dark"]) {
         if (!new RegExp(`${block}\\s*\\{[^}]*\\s${name}:`).test(text))
           return `lacks ${name} in ${block.replaceAll("\\", "")}`;
