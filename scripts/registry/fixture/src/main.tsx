@@ -10,6 +10,7 @@ import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useReveal } from "@/hooks/use-reveal";
 import { useRevealInvalid } from "@/hooks/use-reveal-invalid";
 import { pausedValue, useRunning, useSpeed } from "@/hooks/use-running";
 import { paginationRange } from "@/lib/pagination-range";
@@ -170,6 +171,16 @@ function Moving() {
   return (
     <Note ref={ref} data-paused={pausedValue(stopped, running)}>
       {rate}
+    </Note>
+  );
+}
+
+function Revealed() {
+  const ref = useRef<HTMLElement>(null);
+  const [state, settle] = useReveal(ref);
+  return (
+    <Note ref={ref} data-reveal={state === "auto" ? undefined : state} onAnimationEnd={settle}>
+      Light
     </Note>
   );
 }
@@ -427,6 +438,7 @@ function App() {
           <Note>{String(reduced && visible && inView)}</Note>
           <ChartLocale />
           <Moving />
+          <Revealed />
           <LineChart
             data={[
               { day: "Mon", visits: 12 },

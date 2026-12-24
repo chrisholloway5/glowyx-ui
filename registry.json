@@ -664,6 +664,18 @@
       ]
     },
     {
+      "name": "use-reveal",
+      "type": "registry:hook",
+      "title": "useReveal",
+      "description": "Plays a CSS reveal once, when its element is first seen, and shows it whole without script.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-reveal.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-part",
       "type": "registry:hook",
       "title": "usePart",
