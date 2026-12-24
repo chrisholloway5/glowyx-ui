@@ -112,6 +112,18 @@
       ]
     },
     {
+      "name": "country-select",
+      "type": "registry:ui",
+      "title": "Country Select",
+      "description": "Picks a country by name in any language, by code or by an older name.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/country-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error Summary",
@@ -280,6 +292,18 @@
       ]
     },
     {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "A phone number in any form people write it, stored as one international number.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "preference-matrix",
       "type": "registry:ui",
       "title": "Preference Matrix",
@@ -311,6 +335,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search Field",
+      "description": "A search input with a clear button, a loading state and a shortcut to reach it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/search-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6167,6 +6203,18 @@
       ]
     },
     {
+      "name": "phone-entry",
+      "type": "registry:lib",
+      "title": "Phone Entry",
+      "description": "What a Phone Input makes of its text and the country beside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/phone-entry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "phone-number",
       "type": "registry:lib",
       "title": "Phone Number",
@@ -6246,6 +6294,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/region-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "region-list",
+      "type": "registry:component",
+      "title": "Region List",
+      "description": "The list of countries that Country Select and Phone Input open.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/region-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "region-search",
+      "type": "registry:lib",
+      "title": "Region Search",
+      "description": "Finds a country or a currency by its name in any language, its code or an older name.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/region-search.ts",
           "type": "registry:lib"
         }
       ]

@@ -65,6 +65,7 @@ import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
+import countrySelectItem from "../content/items/country-select.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
@@ -334,6 +335,8 @@ import particlesItem from "../content/items/particles.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
+import phoneEntryItem from "../content/items/phone-entry.ts";
+import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
@@ -354,6 +357,8 @@ import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import regionDataItem from "../content/items/region-data.ts";
+import regionListItem from "../content/items/region-list.ts";
+import regionSearchItem from "../content/items/region-search.ts";
 import relativeFormatItem from "../content/items/relative-format.ts";
 import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
@@ -379,6 +384,7 @@ import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
+import searchFieldItem from "../content/items/search-field.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
@@ -552,6 +558,7 @@ export const items: readonly Item[] = [
   colorSwatchPickerItem,
   comboboxItem,
   copyButtonItem,
+  countrySelectItem,
   errorSummaryItem,
   fieldItem,
   fieldTriggerItem,
@@ -566,9 +573,11 @@ export const items: readonly Item[] = [
   numberFieldItem,
   otpFieldItem,
   passwordFieldItem,
+  phoneInputItem,
   preferenceMatrixItem,
   radioGroupItem,
   ratingItem,
+  searchFieldItem,
   searchableSelectItem,
   segmentedControlItem,
   selectItem,
@@ -1015,6 +1024,7 @@ export const items: readonly Item[] = [
   panelSizesItem,
   particleFieldItem,
   pathPulseItem,
+  phoneEntryItem,
   phoneNumberItem,
   popupStylesItem,
   pricingMathItem,
@@ -1022,6 +1032,8 @@ export const items: readonly Item[] = [
   queryConditionsItem,
   readSpamTrapItem,
   regionDataItem,
+  regionListItem,
+  regionSearchItem,
   relativeFormatItem,
   rememberedItem,
   retryItem,

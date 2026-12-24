@@ -19,6 +19,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
+| [Country Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Field Trigger](https://chrisholloway5.github.io/glowyx-ui/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
@@ -33,9 +34,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
 | [Password Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
+| [Phone Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Search Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-field/) | A search input with a clear button, a loading state and a shortcut to reach it. |
 | [Searchable Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/searchable-select/) | A select whose popup has a search field: looks like a button, finds like a combobox. |
 | [Segmented Control](https://chrisholloway5.github.io/glowyx-ui/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
 | [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |

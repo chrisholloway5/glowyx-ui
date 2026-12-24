@@ -58,21 +58,28 @@ export function readPhone(text: string, country: CountryCode | null): PhoneEntry
   return { text, country: phone.country, value };
 }
 
-/** A stored number as people should see it: with its code only where no country stands beside it. */
+/**
+ * A stored number as people should see it: with its code only where no country stands beside it. One
+ * that was stored as somebody wrote it, "+49 30 1234567", becomes a value like any other.
+ */
 export function showPhone(
   value: string,
   country: CountryCode | null,
   withCode: boolean,
 ): PhoneEntry {
   const phone = parsePhone(value, country ?? undefined);
-  if (!phone) return { text: value, country, value };
+  if (!phone) return { text: value, country, value: "" };
   const owner = phone.country ?? country;
   const national =
     withCode || !owner
       ? undefined
-      : formatPhoneNumber(value, { style: "national", country: owner });
-  const isSame = national !== undefined && readPhone(national, owner).value === value;
-  return { text: isSame ? national : formatPhoneNumber(value), country: owner, value };
+      : formatPhoneNumber(phone.value, { style: "national", country: owner });
+  const isSame = national !== undefined && readPhone(national, owner).value === phone.value;
+  return {
+    text: isSame ? national : formatPhoneNumber(phone.value),
+    country: owner,
+    value: phone.national ? phone.value : "",
+  };
 }
 
 /** Groups a whole number in the way it was written: with its code only if somebody wrote one. */
@@ -103,7 +110,12 @@ export function phoneProblem(
   validate: ((value: string) => boolean) | undefined,
 ): PhoneProblem | null {
   if (!text.trim()) return null;
-  if (!value) return country || isInternational(text, country) ? "short" : "country";
+  if (!value) {
+    if (!country && !isInternational(text, country)) return "country";
+    // "+" is a beginning, but "0+49 30 1234567" has all it needs and more.
+    const isBegun = parsePhone(text, country ?? undefined) || !/[\p{L}\p{Nd}]/u.test(text);
+    return isBegun ? "short" : "other";
+  }
   if (country && countries && !countries.includes(country)) return "unsupported";
   if (isPossiblePhone(value)) return validate && !validate(value) ? "other" : null;
   for (let count = 1; count < 12; count += 1) {

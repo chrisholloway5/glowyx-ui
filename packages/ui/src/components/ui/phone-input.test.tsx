@@ -230,6 +230,51 @@ describe("PhoneInput", () => {
     expect(input()).toHaveValue("+");
   });
 
+  it("reads a value that was stored as somebody wrote it, and sends it clean", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <form>
+        <PhoneInput
+          aria-label="Phone"
+          name="phone"
+          locale="en"
+          value="+49 (0)30 1234567"
+          onValueChange={onValueChange}
+        />
+      </form>,
+    );
+    expect(input()).toHaveValue("030 123 4567");
+    expect(data()).toEqual(["+49301234567"]);
+    // Its owner doesn't take the new one.
+    await userEvent.type(input(), "8");
+    expect(onValueChange).toHaveBeenCalledWith("+493012345678", expect.anything());
+    expect(input()).toHaveValue("030 123 4567");
+  });
+
+  it("takes a country that is known later, unless somebody was faster", async () => {
+    const onValueChange = vi.fn();
+    const phone = (defaultCountry?: CountryCode) => (
+      <PhoneInput
+        aria-label="Phone"
+        locale="en"
+        countries={some}
+        defaultCountry={defaultCountry}
+        onValueChange={onValueChange}
+      />
+    );
+    const { rerender } = render(phone());
+    rerender(phone("DE"));
+    expect(country()).toHaveAccessibleName("Country, Germany +49");
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(country());
+    await userEvent.type(await screen.findByPlaceholderText("Find a country"), "ital{Enter}");
+    expect(onValueChange.mock.calls).toEqual([
+      ["", { country: "IT", national: "", isPossible: false }],
+    ]);
+    rerender(phone("US"));
+    expect(country()).toHaveAccessibleName("Country, Italy +39");
+  });
+
   it("is a plain field without the country, which then shows the code", () => {
     setup({ countryDisplay: "none", defaultValue: "+49301234567" });
     expect(screen.queryByRole("combobox")).toBeNull();

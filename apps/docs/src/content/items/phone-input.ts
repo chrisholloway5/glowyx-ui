@@ -16,12 +16,12 @@ const phoneInputProps: PropDocs<PhoneInputOwnProps> = {
   onValueChange: {
     type: "(value: string, details: { country, national, isPossible }) => void",
     description:
-      "Runs when the number or its country changes, also while it isn't whole yet: isPossible says when it has as many digits as numbers there have.",
+      "Runs when the number or its country changes, also while it is empty or isn't whole yet: isPossible says when it has as many digits as numbers there have.",
   },
   defaultCountry: {
     type: "CountryCode",
     description:
-      "Whose numbers people can write without a code. Without it they choose a country, or begin with a plus. Default: the one in countries, if it is one.",
+      "Whose numbers people can write without a code. Without it they choose a country, or begin with a plus. It may come later, once you know where people are: it counts while the field is untouched. Default: the one in countries, if it is one.",
   },
   countries: {
     type: "CountryCode[]",

@@ -1,5 +1,6 @@
 "use client";
 
+import type { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Field as BaseField } from "@base-ui/react/field";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { ChevronDownIcon, GlobeIcon } from "lucide-react";
@@ -30,7 +31,7 @@ import {
 } from "../../lib/phone-entry.js";
 import { parsePhone } from "../../lib/phone-number.js";
 import { type CountryCode, callingCodes, countryCodes } from "../../lib/region-data.js";
-import { Combobox, ComboboxContent, type ComboboxContentProps } from "./combobox.js";
+import { Combobox, ComboboxContent } from "./combobox.js";
 import { FormValue } from "./form-value.js";
 import {
   InputGroup,
@@ -74,14 +75,17 @@ export interface PhoneInputLabels {
   problem: (problem: PhoneInputProblem) => string;
 }
 
-export interface PhoneInputOwnProps {
+export interface PhoneInputOwnProps extends Pick<BaseCombobox.Portal.Props, "container"> {
   /** The number as `"+49301234567"`, or `""`, when you keep it yourself. */
   value?: string | undefined;
   /** The number at the start, and after a reset of the form. Default `""`. */
   defaultValue?: string | undefined;
-  /** Runs when the number or its country changes, also while it isn't whole yet. */
+  /** Runs when the number or its country changes, also while it is empty or isn't whole yet. */
   onValueChange?: ((value: string, details: PhoneInputDetails) => void) | undefined;
-  /** Whose numbers people can write without a code. Without it they choose one, or begin with a plus. */
+  /**
+   * Whose numbers people can write without a code. Without it they choose one, or begin with a plus.
+   * It may come later, once you know where people are: it counts while the field is untouched.
+   */
   defaultCountry?: CountryCode | undefined;
   /** The countries whose numbers are taken. Default: all. With one, its code stands there without a list. */
   countries?: readonly CountryCode[] | undefined;
@@ -92,7 +96,7 @@ export interface PhoneInputOwnProps {
   /** Your own check of a number that has the right length, such as the one of a library. */
   validate?: ((value: string) => boolean) | undefined;
   /** The language of the countries' names. Default: the visitor's. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Names of countries in place of the browser's, by code. */
   names?: Readonly<Partial<Record<CountryCode, string>>> | undefined;
   /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
@@ -101,8 +105,6 @@ export interface PhoneInputOwnProps {
   variant?: FieldVariant | undefined;
   /** The words, for another language. */
   labels?: Partial<PhoneInputLabels> | undefined;
-  /** Where the list of countries goes in the page. Default: the end of the body. */
-  container?: ComboboxContentProps["container"];
   /** Styles the frame around the button and the input. */
   className?: string | undefined;
 }
@@ -188,18 +190,26 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     showPhone(value, country, countryDisplay === "none");
   const [entry, setEntry] = useState(() => show(valueProp ?? defaultValue, defaultCountry));
   const [resets, setResets] = useState(key);
+  /** The value as its owner knows it: what came last, or what we said since. */
+  const [known, setKnown] = useState(valueProp);
+  const [home, setHome] = useState(defaultCountry);
   if (resets !== key) {
     setResets(key);
     setEntry(show(valueProp ?? defaultValue, defaultCountry));
-  } else if (valueProp !== undefined && valueProp !== entry.value) {
+  } else if (valueProp !== undefined && valueProp !== known) {
     // Not what we said last, so its owner has another one, or none.
+    setKnown(valueProp);
     setEntry(show(valueProp, entry.country));
+  } else if (home !== defaultCountry) {
+    setHome(defaultCountry);
+    // Not under the hands of somebody who writes or has chosen.
+    if (!entry.text && entry.country === (home ?? null)) setEntry(show("", defaultCountry));
   }
 
   const update = (next: PhoneEntry) => {
     setEntry(next);
-    const isOther = next.country !== entry.country;
-    if (next.value === entry.value && !(isOther && next.value)) return;
+    if (next.value === entry.value && next.country === entry.country) return;
+    setKnown(next.value);
     const phone = parsePhone(next.value);
     onValueChange?.(next.value, {
       country: next.country,

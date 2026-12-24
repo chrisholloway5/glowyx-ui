@@ -68,6 +68,10 @@ describe("phone entry", () => {
       value: "+49301234567",
     });
     expect(showPhone("+49301234567", "FR", true).text).toBe("+49 30 123 4567");
+    // As somebody wrote it once.
+    expect(showPhone("+49 (0)30 1234567", null, false).value).toBe("+49301234567");
+    expect(showPhone("030 1234567", "DE", false).value).toBe("+49301234567");
+    expect(showPhone("unknown", "DE", false)).toMatchObject({ text: "unknown", value: "" });
     expect(showPhone("", "FR", false)).toEqual({ text: "", country: "FR", value: "" });
   });
 
@@ -96,6 +100,7 @@ describe("phone entry", () => {
     expect(wrong("07700 900123", "GB")).toBeNull();
     expect(wrong("0", "GB")).toBe("short");
     expect(wrong("+", null)).toBe("short");
+    expect(wrong("0+44 7700 900123", "GB")).toBe("other");
     expect(wrong("07700 900", "GB")).toBe("short");
     expect(wrong("07700 900123 45", "GB")).toBe("long");
     expect(wrong("07700 900123", null)).toBe("country");
