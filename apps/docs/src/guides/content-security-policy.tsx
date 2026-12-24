@@ -113,9 +113,8 @@ export const guide: Guide = {
           />
           <P>If you copied the source, the CLI has installed it.</P>
           <P>
-            A nonce needs a page made for each request, so these pages can't be static. In
-            development Next.js also needs <InlineCode>'unsafe-eval'</InlineCode> in{" "}
-            <InlineCode>script-src</InlineCode>. The{" "}
+            Keep what your own layout has, such as fonts and metadata. A nonce needs a page made for
+            each request, so these pages can't be static. The{" "}
             <GuideLink to="nextjs" hash="dark-mode">
               dark mode script
             </GuideLink>{" "}
