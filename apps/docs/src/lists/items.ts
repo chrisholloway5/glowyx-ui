@@ -304,6 +304,7 @@ import popoverItem from "../content/items/popover.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
+import pricingMathItem from "../content/items/pricing-math.ts";
 import progressItem from "../content/items/progress.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
@@ -881,6 +882,7 @@ export const items: readonly Item[] = [
   particleFieldItem,
   pathPulseItem,
   popupStylesItem,
+  pricingMathItem,
   qrEncodeItem,
   queryConditionsItem,
   readSpamTrapItem,
