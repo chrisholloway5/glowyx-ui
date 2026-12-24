@@ -30,25 +30,30 @@ type Orientation = "horizontal" | "vertical";
  * `before` and `after` are 1 on a part with a neighbour on that side. It has square corners there,
  * and lies 1px over the neighbour before it, so that two borders are one line. They are variables
  * because those reach through a wrapper.
+ *
+ * A group that holds other groups joins nothing: each of them is a shape of its own.
  */
 const joinedClasses = [
-  "[&>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
-  "[&>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
-  "[&>:is(.contents,[style*=contents])>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
-  "[&>:is(.contents,[style*=contents])>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
+  "[&:not(:has([data-slot=button-group]))>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
+  "[&:not(:has([data-slot=button-group]))>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
+  "[&:not(:has([data-slot=button-group]))>:is(.contents,[style*=contents])>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
+  "[&:not(:has([data-slot=button-group]))>:is(.contents,[style*=contents])>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
 ];
+
+/** The gap around other groups. In :where(), so that the caller's gap wins. */
+const aroundGroups = "[:where(&:has([data-slot=button-group]))]:gap-1.5";
 
 /** What a part does with `before` and `after`. */
 const partClasses: Record<Orientation, readonly string[]> = {
   horizontal: [
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:ms-[calc(var(--glowyx-button-group-before,0)*-1px)]",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-s-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-e-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:ms-[calc(var(--glowyx-button-group-before,0)*-1px)]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-s-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-e-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
   ],
   vertical: [
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:mt-[calc(var(--glowyx-button-group-before,0)*-1px)]",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-t-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-b-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:mt-[calc(var(--glowyx-button-group-before,0)*-1px)]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-t-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-b-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
   ],
 };
 
@@ -73,9 +78,10 @@ const orientationClasses: Record<Orientation, readonly string[]> = {
   horizontal: [
     // A Button's pill.
     "[--glowyx-button-group-corner:calc(var(--radius)*4)]",
-    // What people type in takes the room that is left, and a select only what it needs.
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea))]:flex-1",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea))]:min-w-32",
+    // What people type in takes the room that is left, unless the caller says `flex-none`, and a
+    // select only what it needs.
+    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)):not(.flex-none)]:flex-1",
+    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)):not(.flex-none)]:min-w-32",
     "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is([data-slot=select-trigger],select,:has(>select))]:w-auto",
   ],
   // Half a pill would be a quarter of a circle on each side.
@@ -108,10 +114,12 @@ function isTooNarrow(group: HTMLElement): boolean {
   // A dialog that opens is drawn smaller for a moment, and all that is measured in it.
   const scale = width / group.offsetWidth;
   const needed = partsOf(group).reduce((sum, part) => {
-    const { flexGrow, minWidth } = getComputedStyle(part);
+    const { flexGrow, minWidth, marginInlineEnd } = getComputedStyle(part);
     const least = Number(flexGrow) > 0 ? Number.parseFloat(minWidth) || 0 : 0;
-    // Each lies 1px over the one before it.
-    return sum + (least > 0 ? least * scale : part.getBoundingClientRect().width) - scale;
+    // Each lies 1px over the one before it. A margin at its end can only be the caller's: left out,
+    // a group as wide as its parts would come apart and join again without an end.
+    const beside = (Number.parseFloat(marginInlineEnd) || 0) - 1;
+    return sum + (least > 0 ? least * scale : part.getBoundingClientRect().width) + beside * scale;
   }, scale);
   // A hair for what rounding leaves over.
   return needed > width + 0.1;
@@ -190,7 +198,7 @@ export const ButtonGroup = forwardRef<HTMLElement, ButtonGroupProps>(function Bu
           groupClasses,
           orientationClasses[orientation],
           horizontal && collapseClasses[collapse],
-          joined ? [joinedClasses, partClasses[orientation]] : "gap-1.5",
+          joined ? [joinedClasses, partClasses[orientation], aroundGroups] : "gap-1.5",
         ),
         props,
         ref as ForwardedRef<HTMLElement>,

@@ -164,6 +164,35 @@ test("a field takes the room that is left, and buttons keep their width", async 
   await expect.poll(() => corners(page, "Field")).toEqual([whole, whole, whole]);
 });
 
+test("a field with a width of its own keeps it", async ({ page }) => {
+  await openPage(page);
+  const [input, button] = (await parts(page, "Short field")) as [Part, Part];
+  expect(input.right - input.left).toBeCloseTo(64, 1);
+  expect(button.left).toBeCloseTo(input.right - 1, 1);
+});
+
+test("groups in a joined group stand apart, each with its own shape", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openPage(page);
+  expect(await corners(page, "Nested first")).toEqual([first, last]);
+  expect(await corners(page, "Nested down")).toEqual([
+    "round round square square",
+    "square square round round",
+  ]);
+  const all = (await parts(page, "Nested")) as [Part, Part, Part, Part, Part];
+  expect(all[1].left).toBeCloseTo(all[0].right - 1, 1);
+  expect(all[2].left).toBeCloseTo(all[1].right + 6, 1);
+  expect(all[3].left).toBe(all[2].left);
+  expect(all[4].left).toBeCloseTo(all[2].right + 6, 1);
+  expect(all[4].corners).toBe(whole);
+});
+
+test("a margin of the caller's own doesn't set the group moving to and fro", async ({ page }) => {
+  await openPage(page);
+  expect(await corners(page, "Pulled")).toEqual([first, last]);
+});
+
 test("a scrolling group stays one line, and the page doesn't scroll", async ({ page }) => {
   await openPage(page);
   await setWidth(page, 180);

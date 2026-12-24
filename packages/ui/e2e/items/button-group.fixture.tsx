@@ -96,6 +96,29 @@ function App() {
         </ButtonGroup>
         <Button variant="outline">Three</Button>
       </ButtonGroup>
+      <ButtonGroup aria-label="Nested">
+        <ButtonGroup aria-label="Nested first">
+          <Button variant="outline">One</Button>
+          <Button variant="outline">Two</Button>
+        </ButtonGroup>
+        <ButtonGroup aria-label="Nested down" orientation="vertical">
+          <Button variant="outline">Three</Button>
+          <Button variant="outline">Four</Button>
+        </ButtonGroup>
+        <Button variant="outline">Five</Button>
+      </ButtonGroup>
+      <div style={{ display: "flex" }}>
+        <ButtonGroup aria-label="Pulled">
+          <Button variant="outline" style={{ marginInlineEnd: -4 }}>
+            One
+          </Button>
+          <Button variant="outline">Two</Button>
+        </ButtonGroup>
+      </div>
+      <ButtonGroup aria-label="Short field">
+        <Input aria-label="Pieces" className="flex-none" style={{ width: 64 }} />
+        <Button variant="outline">Add</Button>
+      </ButtonGroup>
     </div>
   );
 }
