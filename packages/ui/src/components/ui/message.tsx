@@ -334,7 +334,8 @@ export const MessageContent = forwardRef<HTMLElement, MessageContentProps>(funct
     cn(
       "wrap-break-word min-w-0",
       size === "sm" ? "text-sm/[1.6]" : "text-[0.9375rem]/[1.6]",
-      hasText(props.children) && "whitespace-pre-wrap",
+      // Each line goes the way of its own language: Arabic on an English page, and the other way round.
+      hasText(props.children) && "whitespace-pre-wrap [unicode-bidi:plaintext]",
       variant === "plain"
         ? [
             atEnd ? "w-fit max-w-[80%]" : "w-full",

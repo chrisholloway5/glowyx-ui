@@ -150,7 +150,7 @@ export default {
     {
       id: "text",
       title: "Text and other content",
-      text: "Text keeps its line breaks. Elements don't: turn Markdown into elements, with a component of yours, and pass those. A code block or a table that is wider than the column has to scroll by itself, as `Table` does.",
+      text: 'Text keeps its line breaks, and each line begins at the side its language begins at. Elements do neither: turn Markdown into elements, with a component of yours, and pass those, with `dir="auto"` where the language can be any. A code block or a table that is wider than the column has to scroll by itself, as `Table` does.',
     },
     {
       id: "actions",

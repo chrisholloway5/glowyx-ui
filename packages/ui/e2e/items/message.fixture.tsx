@@ -20,6 +20,9 @@ if (root) {
       <Message from="assistant" data-testid="plain-long">
         <MessageContent>{word}</MessageContent>
       </Message>
+      <Message from="assistant" data-testid="arabic">
+        <MessageContent>{"نعم.\nYes."}</MessageContent>
+      </Message>
       {(["plain", "bubble"] as const).map((variant) => (
         <section key={variant}>
           <Message from="assistant" status="running" data-testid={`${variant}-empty`}>

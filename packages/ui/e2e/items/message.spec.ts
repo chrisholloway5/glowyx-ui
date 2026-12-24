@@ -20,6 +20,25 @@ test("a word of 200 letters breaks and doesn't widen the page at 320 px", async 
   expect((await boxOf(page, "long")).width).toBeCloseTo((column?.width ?? 0) * 0.8, 0);
 });
 
+test("each line of a text begins at the side its language begins at", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const [arabic, english] = await contentOf(page, "arabic").evaluate((el) => {
+    const text = el.firstChild as Text;
+    const box = el.getBoundingClientRect();
+    return [0, text.data.indexOf("Yes")].map((from) => {
+      const range = document.createRange();
+      range.setStart(text, from);
+      range.setEnd(text, from + 3);
+      const line = range.getBoundingClientRect();
+      return { left: line.left - box.left, right: box.right - line.right };
+    });
+  });
+  expect(arabic?.right).toBeLessThan(1);
+  expect(english?.left).toBeLessThan(1);
+});
+
 for (const variant of ["plain", "bubble"]) {
   test(`an empty ${variant} answer is as high as one with its first word`, async ({ page }) => {
     await open(page);

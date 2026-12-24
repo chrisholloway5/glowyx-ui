@@ -74,8 +74,11 @@ describe("Message", () => {
     expect(setup({}, { variant: "soft" }).content).toHaveAttribute("data-variant", "soft");
   });
 
-  it("keeps the line breaks of text, and leaves elements alone", () => {
-    expect(setup({}, { children: "One\nTwo" }).content).toHaveClass("whitespace-pre-wrap");
+  it("keeps the line breaks and the direction of text, and leaves elements alone", () => {
+    expect(setup({}, { children: "One\nTwo" }).content).toHaveClass(
+      "whitespace-pre-wrap",
+      "[unicode-bidi:plaintext]",
+    );
     document.body.innerHTML = "";
     const { content } = setup({}, { children: ["\n", <p key="p">One</p>, "\n"] });
     expect(content).not.toHaveClass("whitespace-pre-wrap");
