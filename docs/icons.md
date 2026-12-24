@@ -46,7 +46,7 @@ Most drawings have a body. One made of lines alone (an arrow, a tick) gets a hea
 ## Parts and families
 The same thing is always the same shape, so take it from `packages/ui/icons/parts/`: `{ "part": "file" }`.
 
-- **Things:** arrow, battery, bell, book, calendar, card, cart, clipboard, cloud, database, dial (a clock), disc and square (frames for a mark), face, file, folder, globe, hand, heart, home, image, lens, lock, mail, map-pin, message, monitor, package, phone, play, shield, smartphone, star, user, user-beside, window.
+- **Things:** arrow, battery, bead, bell, book, bookmark, calendar, card, cart, clipboard, cloud, database, dial (a clock), disc and square (frames for a mark), face, file, folder, globe, hand, heart, home, image, lens, lock, mail, map-pin, message, monitor, package, phone, play, shield, smartphone, star, tag, user, user-beside, window.
 - **Inside a frame,** around 12,12, moved to where there is room: mark-alert, mark-check, mark-cross, mark-info, mark-minus, mark-plus, mark-question, arrow-mini, user-mini.
 - **Badges,** bottom right with their own gap, always the last shape and never moved: badge-alert, -arrow-down, -arrow-up, -bolt, -check, -clock, -cross, -gear, -heart, -lock, -minus, -pencil, -plus, -search, -shield, -star, -user; badge-dot is at the top right. A badge is 7.5 wide, from 15 to 22.5.
 - **slash,** the last shape, for "off".
