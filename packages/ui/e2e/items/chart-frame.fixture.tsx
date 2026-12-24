@@ -1,7 +1,7 @@
 // Charts as wide as the window, for what chart-frame.spec.ts measures.
 import { createRoot } from "react-dom/client";
 import { ChartFrame, ChartPlot } from "../../src/components/charts/chart-frame.js";
-import { ChartLines } from "../../src/components/charts/chart-lines.js";
+import { ChartEndLabels, ChartLines } from "../../src/components/charts/chart-lines.js";
 
 const days = (count: number) =>
   Array.from({ length: count }, (_, i) => ({
@@ -18,6 +18,16 @@ const branches = [
   "Zoo",
   "Botanical Garden",
 ].map((branch, i) => ({ branch, visits: 1_234_567 * (i + 1), returns: 900_000 }));
+
+const shops = branches.map(({ branch }, i) => ({ key: `s${i}`, label: branch }));
+const weeks = ["W1", "W2", "W3"].map((week, w) => ({
+  week,
+  ...Object.fromEntries(shops.map(({ key }, i) => [key, 40 + ((i * 7 + w * 5) % 30)])),
+}));
+const hours = Array.from({ length: 48 }, (_, i) => ({
+  at: new Date(Date.UTC(2026, 0, 1, 12 + i)).toISOString(),
+  load: 40 + ((i * 7) % 30),
+}));
 
 function App() {
   return (
@@ -61,6 +71,46 @@ function App() {
         rowWidth="2rem"
         label="Wide"
         locale="en-US"
+      >
+        <ChartPlot>
+          <ChartLines />
+        </ChartPlot>
+      </ChartFrame>
+      <ChartFrame
+        data={weeks}
+        index={"week" as never}
+        series={shops as never}
+        label="Shops"
+        locale="en-US"
+      >
+        <ChartPlot>
+          <ChartLines />
+        </ChartPlot>
+      </ChartFrame>
+      <ChartFrame
+        data={weeks}
+        index={"week" as never}
+        series={shops as never}
+        legend={false}
+        gutters={{ start: shops.map(({ label }) => label), end: shops.map(({ label }) => label) }}
+        label="Named"
+        locale="en-US"
+      >
+        <ChartPlot>
+          <ChartLines />
+        </ChartPlot>
+        <ChartEndLabels side="start" />
+        <ChartEndLabels />
+      </ChartFrame>
+      <ChartFrame
+        data={hours}
+        index="at"
+        indexScale="time"
+        series={[{ key: "load", label: "Load" }]}
+        size="lg"
+        label="Low"
+        locale="en-US"
+        style={{ height: 80 }}
       >
         <ChartPlot>
           <ChartLines />

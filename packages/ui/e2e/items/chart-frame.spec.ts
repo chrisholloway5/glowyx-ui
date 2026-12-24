@@ -115,3 +115,95 @@ test("a mouse meets the row under it", async ({ page }) => {
   await page.mouse.move(2, 2);
   await expect(title).toHaveCount(0);
 });
+
+test("many names leave a phone its plot, and the tooltip a part of the marks", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await open(page);
+  const [plot] = await boxes(page, "Shops", "chart-frame-plot");
+  const figure = await chart(page, "Shops").boundingBox();
+  if (!plot || !figure) throw new Error("There is no plot.");
+  expect(plot.bottom - plot.top).toBeGreaterThan(80);
+  // The figure has grown with it: the axis below still lies in it.
+  const [axis] = await boxes(page, "Shops", "chart-frame-index-axis");
+  expect(axis?.bottom).toBeLessThanOrEqual(figure.y + figure.height + 0.5);
+  await page.getByRole("slider", { name: "Shops" }).focus();
+  await page.keyboard.press("Home");
+  const [card] = await boxes(page, "Shops", "chart-tooltip");
+  if (!card) throw new Error("There is no tooltip.");
+  expect(card.right - card.left).toBeLessThanOrEqual(0.76 * (plot.right - plot.left));
+  await expect(chart(page, "Shops").getByText("3 more", { exact: true })).toBeVisible();
+  await expect(chart(page, "Shops").locator('[data-slot="chart-tooltip-row"]:visible')).toHaveCount(
+    4,
+  );
+});
+
+for (const dir of ["ltr", "rtl"] as const) {
+  for (const width of [320, 900]) {
+    test(`names at the ends of lines keep apart and in the chart, ${dir}, at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page);
+      await page.evaluate((way) => {
+        document.documentElement.dir = way;
+      }, dir);
+      const plot = (await boxes(page, "Named", "chart-frame-plot"))[0];
+      if (!plot) throw new Error("There is no plot.");
+      const names = await boxes(page, "Named", "chart-frame-end-label-text");
+      const [before, after] = [
+        names.filter(({ right }) => right <= plot.left),
+        names.filter(({ left }) => left >= plot.right),
+      ];
+      // A phone has no room for both sides.
+      expect(before).toHaveLength(width === 320 ? 0 : 7);
+      expect(after).toHaveLength(7);
+      for (const side of [before, after]) {
+        side.sort((a, b) => a.top - b.top);
+        side.forEach((name, i) => {
+          expect(name.left).toBeGreaterThanOrEqual(0);
+          expect(name.right).toBeLessThanOrEqual(width);
+          const above = side[i - 1];
+          if (above) expect(name.top - above.top, name.text).toBeGreaterThan(15);
+        });
+      }
+    });
+  }
+}
+
+test("a low plot writes every other number, and days stand below their hours right to left", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  const figure = await chart(page, "Low").boundingBox();
+  expect(figure?.height).toBe(80);
+  const numbers = (
+    await chart(page, "Low")
+      .locator('[data-slot="chart-frame-tick"]')
+      .evaluateAll((all) =>
+        all.flatMap((el) => {
+          const { top, height } = el.getBoundingClientRect();
+          return height > 0 ? [top] : [];
+        }),
+      )
+  ).sort((a, b) => a - b);
+  expect(numbers.length).toBeGreaterThan(1);
+  numbers.forEach((top, i) => {
+    if (i > 0) expect(top - (numbers[i - 1] as number)).toBeGreaterThan(12);
+  });
+  // The first day begins with the first label, and midnight has the second one.
+  const [days, labels] = [
+    (await boxes(page, "Low", "chart-frame-index-major")).filter(({ text }) => text),
+    await boxes(page, "Low", "chart-frame-index-label"),
+  ];
+  const midnight = labels.find(({ text }) => /^12.*AM$/.test(text));
+  const second = await chart(page, "Low")
+    .locator('[data-slot="chart-frame-index-major"] bdi', { hasText: "Jan 2" })
+    .boundingBox();
+  if (!midnight || !second || days.length < 2) throw new Error("There are no days.");
+  const middle = (midnight.left + midnight.right) / 2;
+  expect(Math.abs(second.x + second.width / 2 - middle)).toBeLessThan(40);
+});
