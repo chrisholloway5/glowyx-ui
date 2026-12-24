@@ -351,6 +351,14 @@ export const examples = {
   "container-nested": () => import("../examples/container-nested.tsx"),
   "container-prose": () => import("../examples/container-prose.tsx"),
   "context-menu-basic": () => import("../examples/context-menu-basic.tsx"),
+  "conversation-list-basic": () => import("../examples/conversation-list-basic.tsx"),
+  "conversation-list-older": () => import("../examples/conversation-list-older.tsx"),
+  "conversation-list-rename-and-delete": () =>
+    import("../examples/conversation-list-rename-and-delete.tsx"),
+  "conversation-list-search": () => import("../examples/conversation-list-search.tsx"),
+  "conversation-list-with-router-links": () =>
+    import("../examples/conversation-list-with-router-links.tsx"),
+  "conversation-list-working": () => import("../examples/conversation-list-working.tsx"),
   "conversation-marker-checkpoint": () => import("../examples/conversation-marker-checkpoint.tsx"),
   "conversation-marker-days": () => import("../examples/conversation-marker-days.tsx"),
   "conversation-marker-handoff": () => import("../examples/conversation-marker-handoff.tsx"),
@@ -981,6 +989,11 @@ export const examples = {
   "progress-ring-table": () => import("../examples/progress-ring-table.tsx"),
   "progress-ring-three": () => import("../examples/progress-ring-three.tsx"),
   "progress-ring-value": () => import("../examples/progress-ring-value.tsx"),
+  "prompt-commands-command-that-acts": () =>
+    import("../examples/prompt-commands-command-that-acts.tsx"),
+  "prompt-commands-mention": () => import("../examples/prompt-commands-mention.tsx"),
+  "prompt-commands-server-search": () => import("../examples/prompt-commands-server-search.tsx"),
+  "prompt-commands-slash": () => import("../examples/prompt-commands-slash.tsx"),
   "prompt-input-basic": () => import("../examples/prompt-input-basic.tsx"),
   "prompt-input-files": () => import("../examples/prompt-input-files.tsx"),
   "prompt-input-in-a-dialog": () => import("../examples/prompt-input-in-a-dialog.tsx"),

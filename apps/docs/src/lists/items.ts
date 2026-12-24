@@ -139,6 +139,8 @@ import consentRecordItem from "../content/items/consent-record.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
+import conversationListItem from "../content/items/conversation-list.ts";
+import conversationListGroupsItem from "../content/items/conversation-list-groups.ts";
 import conversationMarkerItem from "../content/items/conversation-marker.ts";
 import cookieConsentItem from "../content/items/cookie-consent.ts";
 import copyButtonItem from "../content/items/copy-button.ts";
@@ -543,6 +545,7 @@ import processStepsItem from "../content/items/process-steps.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
+import promptCommandsItem from "../content/items/prompt-commands.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pulseRingItem from "../content/items/pulse-ring.ts";
@@ -1146,11 +1149,13 @@ export const items: readonly Item[] = [
   themeIconItem,
   transferProgressIconItem,
   volumeIconItem,
+  conversationListItem,
   conversationMarkerItem,
   generatedImageItem,
   messageItem,
   microphonePickerItem,
   modelMarkItem,
+  promptCommandsItem,
   promptInputItem,
   voiceOrbItem,
   voicePickerItem,
@@ -1490,6 +1495,7 @@ export const items: readonly Item[] = [
   completeMarkdownItem,
   consentRecordItem,
   contrastCheckItem,
+  conversationListGroupsItem,
   copyTextItem,
   countTextItem,
   createIconItem,

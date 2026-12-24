@@ -70,6 +70,7 @@ export const drawings = {
   "conditional-fields": () => import("../variants/conditional-fields.tsx"),
   "confirm-popover": () => import("../variants/confirm-popover.tsx"),
   container: () => import("../variants/container.tsx"),
+  "conversation-list": () => import("../variants/conversation-list.tsx"),
   "conversation-marker": () => import("../variants/conversation-marker.tsx"),
   "cookie-consent": () => import("../variants/cookie-consent.tsx"),
   "copy-button": () => import("../variants/copy-button.tsx"),

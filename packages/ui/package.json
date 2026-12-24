@@ -413,6 +413,14 @@
       "types": "./dist/lib/contrast-check.d.ts",
       "default": "./dist/lib/contrast-check.js"
     },
+    "./conversation-list": {
+      "types": "./dist/components/ui/conversation-list.d.ts",
+      "default": "./dist/components/ui/conversation-list.js"
+    },
+    "./conversation-list-groups": {
+      "types": "./dist/lib/conversation-list-groups.d.ts",
+      "default": "./dist/lib/conversation-list-groups.js"
+    },
     "./conversation-marker": {
       "types": "./dist/components/ui/conversation-marker.d.ts",
       "default": "./dist/components/ui/conversation-marker.js"
@@ -1184,6 +1192,10 @@
     "./progress-ring": {
       "types": "./dist/components/charts/progress-ring.d.ts",
       "default": "./dist/components/charts/progress-ring.js"
+    },
+    "./prompt-commands": {
+      "types": "./dist/components/ui/prompt-commands.d.ts",
+      "default": "./dist/components/ui/prompt-commands.js"
     },
     "./prompt-input": {
       "types": "./dist/components/ui/prompt-input.d.ts",

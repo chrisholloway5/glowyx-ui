@@ -144,7 +144,7 @@ export type ConversationListProps = ConversationListOwnProps &
 /** The row that has the focus, or whose menu or dialog has it. */
 interface Focused {
   row: HTMLElement;
-  /** Whether it is on the chat itself, and not on its menu. */
+  /** Whether it is on the chat itself or the field for its title, and not on its menu. */
   onLink: boolean;
 }
 
@@ -590,7 +590,8 @@ export const ConversationListItem = forwardRef<HTMLElement, ConversationListItem
     }, [renaming]);
 
     const save = (next: string) => {
-      const result = onRename?.(next);
+      if (!onRename) return;
+      const result = onRename(next);
       const waits = typeof (result as PromiseLike<unknown> | undefined)?.then === "function";
       setRenamed({ title: next, saving: waits });
       if (!waits) {
@@ -731,7 +732,11 @@ export const ConversationListItem = forwardRef<HTMLElement, ConversationListItem
         // Also from the row's menu and from a dialog in it, which React counts as inside.
         onFocus={(event) => {
           if (row.current) {
-            list.enter({ row: row.current, onLink: event.target === link.current });
+            list.enter({
+              row: row.current,
+              // The field stands in the link's place, and the focus goes back to that.
+              onLink: renaming || event.target === link.current,
+            });
           }
         }}
         className="group/conversation relative min-w-0"

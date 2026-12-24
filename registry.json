@@ -3561,6 +3561,18 @@
       ]
     },
     {
+      "name": "conversation-list",
+      "type": "registry:ui",
+      "title": "Conversation List",
+      "description": "The list of past chats: by day, with search, rename, pin and delete.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/conversation-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation-marker",
       "type": "registry:ui",
       "title": "Conversation Marker",
@@ -3616,6 +3628,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/model-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-commands",
+      "type": "registry:ui",
+      "title": "Prompt Commands",
+      "description": "A list that opens as you type / or @ in a prompt, for commands, people and files.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt-commands.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8305,6 +8329,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/contrast-check.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "conversation-list-groups",
+      "type": "registry:lib",
+      "title": "Conversation List groups",
+      "description": "Puts items under Today, Yesterday, the last week, the last month and months.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/conversation-list-groups.ts",
           "type": "registry:lib"
         }
       ]

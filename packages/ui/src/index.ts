@@ -1254,6 +1254,30 @@ export {
   type ContextMenuTriggerProps,
 } from "./components/ui/context-menu.js";
 export {
+  ConversationList,
+  ConversationListActions,
+  type ConversationListActionsOwnProps,
+  type ConversationListActionsProps,
+  type ConversationListChangeDetails,
+  ConversationListGroup,
+  type ConversationListGroupOwnProps,
+  type ConversationListGroupProps,
+  ConversationListItem,
+  type ConversationListItemOwnProps,
+  type ConversationListItemProps,
+  type ConversationListLabels,
+  type ConversationListOwnProps,
+  type ConversationListProps,
+  ConversationListRename,
+  type ConversationListRenameProps,
+  type ConversationListRenamingDetails,
+  ConversationListSearch,
+  type ConversationListSearchOwnProps,
+  type ConversationListSearchProps,
+  type UseConversationGroupsOptions,
+  useConversationGroups,
+} from "./components/ui/conversation-list.js";
+export {
   ConversationMarker,
   ConversationMarkerAction,
   type ConversationMarkerActionProps,
@@ -2574,6 +2598,24 @@ export {
   ProgressValue,
   type ProgressValueProps,
 } from "./components/ui/progress.js";
+export {
+  type PromptCommand,
+  PromptCommands,
+  PromptCommandsEmpty,
+  type PromptCommandsEmptyOwnProps,
+  type PromptCommandsEmptyProps,
+  PromptCommandsGroup,
+  type PromptCommandsGroupProps,
+  PromptCommandsItem,
+  type PromptCommandsItemGroup,
+  type PromptCommandsItemOwnProps,
+  type PromptCommandsItemProps,
+  type PromptCommandsLabels,
+  type PromptCommandsOwnProps,
+  type PromptCommandsProps,
+  type UsePromptCommandsReturn,
+  usePromptCommands,
+} from "./components/ui/prompt-commands.js";
 export {
   PromptInput,
   PromptInputAttach,
@@ -4063,6 +4105,12 @@ export {
   type PairResult,
   type ThemePairResult,
 } from "./lib/contrast-check.js";
+export {
+  type DateGroup,
+  type DateGroupLabels,
+  type GroupByDateOptions,
+  groupByDate,
+} from "./lib/conversation-list-groups.js";
 export { type CopySource, copyText } from "./lib/copy-text.js";
 export { countText, type TextUnit } from "./lib/count-text.js";
 export {

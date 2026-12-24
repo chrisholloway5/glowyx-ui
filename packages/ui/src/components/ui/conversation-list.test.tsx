@@ -31,11 +31,13 @@ const three: Chat[] = [
 function Chats({
   chats = three,
   onRename,
+  renamedGoesUp = false,
   row,
   ...props
 }: Partial<ConversationListProps> & {
   chats?: Chat[];
   onRename?: (value: string, title: string) => unknown;
+  renamedGoesUp?: boolean;
   row?: Partial<ConversationListItemProps>;
 }) {
   const [all, setAll] = useState(chats);
@@ -55,7 +57,7 @@ function Chats({
               href={`#${chat.value}`}
               onRename={(title) => {
                 const result = onRename?.(chat.value, title);
-                if (!result) change(chat.value, { title });
+                if (!result) change(chat.value, { title, ...(renamedGoesUp && { pinned: true }) });
                 return result;
               }}
               {...row}
@@ -251,6 +253,16 @@ describe("renaming", () => {
     expect(onRename).not.toHaveBeenCalled();
   });
 
+  it("says nothing of a new title when nobody takes it", () => {
+    vi.useFakeTimers();
+    render(<Chats row={{ onRename: undefined, renaming: true }} />);
+    const field = screen.getByRole("textbox", { name: "New title for Trip to Porto" });
+    fireEvent.change(field, { target: { value: "Porto" } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    act(() => vi.advanceTimersByTime(1000));
+    expect(document.body.textContent).not.toContain("Renamed");
+  });
+
   it("doesn't take the Enter that ends a Japanese word", async () => {
     render(<Chats />);
     const field = await rename();
@@ -312,6 +324,15 @@ describe("a row that goes away", () => {
     await waitFor(() =>
       expect(document.activeElement).toBe(pinned.getByRole("button", { name: /Bread recipe/ })),
     );
+  });
+
+  it("keeps the focus on the chat when a new title moves it", async () => {
+    render(<Chats renamedGoesUp />);
+    const field = await rename("Bread recipe");
+    fireEvent.change(field, { target: { value: "Rolls" } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(within(screen.getByRole("list", { name: "Pinned" })).getByText("Rolls")).toBeTruthy();
+    await waitFor(() => expect(document.activeElement).toBe(link(/^Rolls/)));
   });
 
   it("leaves the focus in the search that has hidden it", async () => {
