@@ -12,7 +12,8 @@ const scrambleTextProps: PropDocs<ScrambleTextOwnProps> = {
   characters: {
     type: "string",
     default: "+ × −, and · : for narrow letters",
-    description: 'Characters to draw the noise from, such as "01".',
+    description:
+      'Characters to draw the noise from, such as "01". A run that can\'t be cut into letters and may wrap, such as a line of Thai, shows rows of + and − instead, and resolves as one piece.',
   },
   colors: {
     type: "readonly string[]",
@@ -65,6 +66,11 @@ export default {
       text: "Use it for a headline or a short status, not for paragraphs: it is the most expensive of the text effects.",
     },
     {
+      id: "ground",
+      title: "On a coloured ground",
+      text: "The default colours vanish on a primary button. Give it colours that show there: `<ScrambleText colors={[\"var(--primary-foreground)\"]}>`. Don't use `currentColor`: each mark would take the colour of its letter, which is hidden. And don't put Scramble Text inside Gradient Text or other text that is filled by its background: the letters would show before they resolve.",
+    },
+    {
       id: "status",
       title: "A status that changes",
       text: 'New text isn\'t announced by itself. When people need to hear it, put `role="status"` on the element around it. Give that element a fixed width if something stands beside it, because another word is wider or narrower.',
@@ -74,6 +80,10 @@ export default {
   props: [{ component: "ScrambleText", rows: scrambleTextProps, inherits: renderNote("span") }],
   // Its props take any characters, colours and pace, and once it has resolved it is plain text.
   variants: null,
+  size: {
+    limit: 2900,
+    why: "Firefox has to be told where a line of Japanese, Chinese or Korean may break between letters that carry marks, and a line of Thai, whose words only the browser knows, needs marks that follow it from line to line.",
+  },
   accessibility:
     "Screen readers get the real text and never the noise, and people can select and copy it. No letter flashes more than twice.",
   motion:
