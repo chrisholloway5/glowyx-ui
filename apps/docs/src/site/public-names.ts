@@ -9,16 +9,6 @@ const places = (["component", "chart", "effect", "icon", "hook", "lib"] as const
   items.filter((item) => item.kind === kind),
 );
 
-/** The names that a file exports. */
-export function exportedNames(code: string): string[] {
-  return [...code.matchAll(EXPORT)].flatMap(([, declared, listed = ""]) =>
-    (declared ?? listed)
-      .split(",")
-      .map((name) => name.trim().replace(/^type /, ""))
-      .filter(Boolean),
-  );
-}
-
 let exportedBy: Map<string, Item> | undefined;
 
 /** The piece that exports `name`, as the registry's own files say. */
@@ -28,8 +18,11 @@ export function pieceWith(name: string): Item {
     // DirectionProvider only comes with the package, so it has no item.
     for (const item of places.filter(({ id }) => hasItem(id)))
       for (const { content } of readItem(item.id).files)
-        for (const name of exportedNames(content))
-          if (!exportedBy.has(name)) exportedBy.set(name, item);
+        for (const [, declared, listed = ""] of content.matchAll(EXPORT))
+          for (const each of (declared ?? listed).split(",")) {
+            const exported = each.trim().replace(/^type /, "");
+            if (!exportedBy.has(exported)) exportedBy.set(exported, item);
+          }
   }
   const piece = exportedBy.get(name);
   if (!piece) throw new Error(`No piece in the registry exports "${name}"`);

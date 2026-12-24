@@ -200,5 +200,5 @@ test("the gallery of templates shows each as a picture that nothing gets stuck i
   await page.keyboard.press("Tab");
   await expect(entry.getByRole("link")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/docs\/blocks\/[a-z-]+\/$/);
+  await expect(page).toHaveURL(/\/docs\/blocks\/[a-z\d-]+\/$/);
 });

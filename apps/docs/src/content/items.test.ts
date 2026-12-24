@@ -1,9 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { sourceOf } from "../../../../scripts/items/load";
 import { items } from "../lists/items";
-import { exportedNames, importedNames } from "../site/public-names";
 import type { Item } from "./item";
 import { hasPage, isDrawn } from "./kinds";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";
@@ -98,12 +96,10 @@ describe("blocks", () => {
     const names = readdirSync(folder)
       .filter((file) => !file.includes(".test."))
       .map((file) => readFileSync(join(folder, file), "utf8"))
-      .flatMap((code) => importedNames(code, "glowyx-ui"));
-    // By what each file exports: an entry's `imports` are what its usage shows, others' parts too.
-    const used = withUsage.filter((item) => {
-      const code = readFileSync(join(docsRoot, "..", "..", sourceOf(item) ?? ""), "utf8");
-      return exportedNames(code).some((name) => names.includes(name));
-    });
+      .flatMap((code) => [...code.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)])
+      .flatMap(([, list = ""]) => list.split(",").map((name) => name.trim()));
+    const known = new Set(withUsage.map((item) => item.id));
+    const used = new Set(names.map((name) => homes.get(name) ?? "").filter((id) => known.has(id)));
     expect([...new Set(builtWith.flatMap(({ components }) => components))].sort()).toEqual(
       [...used].sort(),
     );
