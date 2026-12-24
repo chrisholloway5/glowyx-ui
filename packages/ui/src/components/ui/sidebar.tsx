@@ -345,17 +345,30 @@ function onOtherPage(callback: () => void): () => void {
 const EDGE = 10;
 
 /** Lets a finger push an open drawer out. The panel follows it through a variable, without a render. */
-function useSwipeAway(side: Side, enabled: boolean, onAway: () => void) {
+function useSwipeAway(
+  side: Side,
+  enabled: boolean,
+  target: RefObject<HTMLElement | null>,
+  onAway: () => void,
+) {
   const swipe = useRef<{ id: number; x: number; time: number; sign: number; out: number } | null>(
     null,
   );
+  const letGo = (panel: HTMLElement) => {
+    swipe.current = null;
+    panel.removeAttribute("data-swiping");
+    panel.style.removeProperty("--glowyx-sidebar-swipe");
+  };
+  // Escape or another page may close it under the finger, which nobody hears of any more then.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: letGo reads nothing that changes.
+  useEffect(() => {
+    if (!enabled && target.current) letGo(target.current);
+  }, [enabled, target]);
   const end = (event: PointerEvent<HTMLElement>, keep: boolean) => {
     const held = swipe.current;
     if (held?.id !== event.pointerId) return;
-    swipe.current = null;
     const panel = event.currentTarget;
-    panel.removeAttribute("data-swiping");
-    panel.style.removeProperty("--glowyx-sidebar-swipe");
+    letGo(panel);
     const speed = held.out / Math.max(1, event.timeStamp - held.time);
     if (keep && held.out > EDGE && (held.out > panel.offsetWidth / 3 || speed > 0.5)) onAway();
   };
@@ -407,6 +420,8 @@ function usePeek(enabled: boolean, panel: RefObject<HTMLElement | null>) {
       () => {
         const inUse = "[data-popup-open],:focus:is(input,textarea,select)";
         if (next || !panel.current?.querySelector(inUse)) setPeeking(next);
+        // The pointer has left already and won't say so again, so look until it isn't in use.
+        else later(false);
       },
       next ? PEEK_AFTER : PEEK_UNTIL,
     );
@@ -628,7 +643,8 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   useEffect(() => {
     const last = before.current;
     before.current = { shown, drawer };
-    if (shown && !drawer) opener.current = null;
+    // What folded the column hasn't opened the drawer that is there after the window changed.
+    if ((shown && !drawer) || last.drawer !== drawer) opener.current = null;
     if (shown || !last.shown || last.drawer !== drawer) return;
     const root = panel.current?.getRootNode() as Document | ShadowRoot;
     const active = root.activeElement;
@@ -642,7 +658,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     if (lost || panel.current?.contains(active)) to?.focus({ preventScroll: true });
   }, [shown, drawer, opener, panelId]);
 
-  const swipe = useSwipeAway(side, drawerOpen, close);
+  const swipe = useSwipeAway(side, drawerOpen, panel, close);
 
   // The width
   const rem = useRootSize(resizable);
@@ -794,8 +810,10 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     },
     ref,
     {
-      // The drawer says itself what it is.
-      ...(drawerOpen ? { role: "presentation" } : { "aria-label": label }),
+      // The drawer says itself what it is, and a landmark with nothing to be found in it leads nowhere.
+      ...(!drawer && shownAsColumn(open, folds, peeking)
+        ? { "aria-label": label }
+        : { role: "presentation" }),
       ...over,
       "data-name": name,
       "data-side": side,

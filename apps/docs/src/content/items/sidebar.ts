@@ -244,7 +244,7 @@ export default {
     { keys: "Enter", action: "On that edge: folds and opens it." },
   ],
   accessibility:
-    "The column is a complementary landmark with the name `label`, and the Nav List in it the navigation. As a drawer it is a modal dialog with the same name: it takes the focus, the page behind it can't be reached, and Escape, the button beside it, a press on the page or a swipe closes it. The focus then goes back to what opened it. The trigger keeps its name and says by `aria-expanded` whether the sidebar is open. The rail is a pointer's shortcut and no stop for Tab, unless the sidebar is `resizable`: then it is a separator with keys. `peek` is for a pointer alone, so keep a trigger on the page.",
+    "The column is a complementary landmark with the name `label`, and the Nav List in it the navigation. Folded away it is neither, and nothing in it can be reached. As a drawer it is a modal dialog with the same name: it takes the focus, the page behind it can't be reached, and Escape, the button beside it, a press on the page or a swipe closes it. The focus then goes back to what opened it. The trigger keeps its name and says by `aria-expanded` whether the sidebar is open. The rail is a pointer's shortcut and no stop for Tab, unless the sidebar is `resizable`: then it is a separator with keys. `peek` is for a pointer alone, so keep a trigger on the page.",
   motion:
     "Folding takes 200ms, and what is in the sidebar keeps its lines while it slides. With reduced motion, on the first paint and when a remembered state takes its place, there is none.",
 } as const satisfies Item;

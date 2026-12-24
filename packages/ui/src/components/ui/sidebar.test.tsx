@@ -377,6 +377,51 @@ describe("the drawer", () => {
   });
 });
 
+describe("what comes in between", () => {
+  it("opens in its place after a swipe that something else ended", async () => {
+    resize(30);
+    render(<App />);
+    await userEvent.click(trigger());
+    const finger = { pointerId: 1, pointerType: "touch", isPrimary: true };
+    fireEvent.pointerDown(panel(), { ...finger, clientX: 200 });
+    fireEvent.pointerMove(panel(), { ...finger, clientX: 150 });
+    expect(panel()).toHaveAttribute("data-swiping");
+    await userEvent.keyboard("{Escape}");
+    expect(panel()).not.toHaveAttribute("data-swiping");
+    expect(panel().style.getPropertyValue("--glowyx-sidebar-swipe")).toBe("");
+  });
+
+  it("gives the focus to what opened the drawer, not to what folded the column before", async () => {
+    render(
+      <SidebarProvider>
+        <Sidebar folds="icons">Menu</Sidebar>
+        <main>
+          <SidebarTrigger />
+          <Own />
+        </main>
+      </SidebarProvider>,
+    );
+    await userEvent.click(trigger());
+    resize(30);
+    const own = screen.getByRole("button", { name: "Show" });
+    await userEvent.click(own);
+    expect(screen.getByRole("dialog")).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(own).toHaveFocus();
+  });
+
+  it("is no landmark while there is nothing in it to find", async () => {
+    render(<App />);
+    expect(screen.getByRole("complementary", { name: "App" })).toBe(aside());
+    await userEvent.click(trigger());
+    expect(screen.queryByRole("complementary")).toBeNull();
+    await userEvent.click(trigger());
+    expect(screen.getByRole("complementary")).toBeInTheDocument();
+    resize(30);
+    expect(screen.queryByRole("complementary")).toBeNull();
+  });
+});
+
 describe("what is remembered", () => {
   it("is nothing without saveAs", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
@@ -468,6 +513,29 @@ describe("peek", () => {
     // The state is as it was: it is still folded.
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
     fireEvent.keyDown(document.body, { key: "Escape", code: "Escape" });
+    expect(aside()).not.toHaveAttribute("data-peek");
+  });
+
+  it("stays while somebody types in it, and goes when they have finished", () => {
+    vi.useFakeTimers();
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <Sidebar peek>
+          <Input aria-label="Search" />
+        </Sidebar>
+        <SidebarTrigger />
+      </SidebarProvider>,
+    );
+    const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+    fireEvent.pointerEnter(aside(), { pointerType: "mouse" });
+    wait(200);
+    const search = screen.getByRole("textbox", { hidden: true });
+    act(() => search.focus());
+    fireEvent.pointerLeave(aside(), { pointerType: "mouse" });
+    wait(2000);
+    expect(aside()).toHaveAttribute("data-peek");
+    act(() => search.blur());
+    wait(400);
     expect(aside()).not.toHaveAttribute("data-peek");
   });
 });
