@@ -52,11 +52,11 @@
       @apply ms-3 mt-0.5 mb-3 border-border border-s ps-1.5;
     }
     & [data-slot="collapsible-body"] a {
-      @apply text-muted-foreground hover:text-foreground;
+      @apply text-muted-foreground hover:text-foreground aria-[current]:font-medium;
     }
 
-    & a[aria-current="page"] {
-      @apply bg-muted font-medium text-foreground forced-colors:underline;
+    & a[aria-current] {
+      @apply bg-muted text-foreground forced-colors:underline;
     }
   }
 }

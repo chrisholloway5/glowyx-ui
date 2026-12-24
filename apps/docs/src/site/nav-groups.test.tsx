@@ -50,6 +50,16 @@ describe("NavGroups", () => {
     expect(current()).toHaveLength(1);
   });
 
+  it("marks the link that leads to all of a kind on the page of one", () => {
+    render(at("/docs/fonts/font-lora/"));
+    const marked = [...document.querySelectorAll("[aria-current]")];
+    expect(marked.map((link) => link.getAttribute("href"))).toEqual(["/docs/fonts/"]);
+    expect(marked[0]?.getAttribute("aria-current")).toBe("true");
+    cleanup();
+    render(at("/docs/components/button/"));
+    expect(document.querySelectorAll("[aria-current]")).toHaveLength(1);
+  });
+
   it("says how many there are of each kind", () => {
     render(at("/docs/"));
     for (const [path, title, count] of doors) {

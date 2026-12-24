@@ -55,7 +55,7 @@ export function MenuDrawer({ open, onOpenChange, pathname }: MenuDrawerProps) {
         closeLabel="Close menu"
         // The page you are on, which this also brings into view.
         initialFocus={() => {
-          const current = popup.current?.querySelector<HTMLElement>("[aria-current=page]");
+          const current = popup.current?.querySelector<HTMLElement>("[aria-current]");
           current?.scrollIntoView({ block: "center" });
           return current ?? true;
         }}

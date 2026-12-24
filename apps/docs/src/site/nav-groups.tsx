@@ -7,6 +7,7 @@ import {
   categoryAt,
   docsHref,
   isCurrent,
+  isInside,
   type NavCategory,
   type NavDoor,
   type NavPage,
@@ -24,8 +25,9 @@ const GUIDES = "guides";
 /** Its classes are in app/styles/nav.css, once for the list: a page may have a hundred of these links. */
 function NavLink({ page, pathname }: { page: NavPage | NavDoor; pathname: string }) {
   const [path, title, count] = page;
+  const current = isCurrent(page, pathname) ? "page" : isInside(page, pathname) || undefined;
   return (
-    <SiteLink href={docsHref(path)} aria-current={isCurrent(page, pathname) ? "page" : undefined}>
+    <SiteLink href={docsHref(path)} aria-current={current}>
       {count === undefined ? (
         title
       ) : (

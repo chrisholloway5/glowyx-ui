@@ -55,6 +55,10 @@ const isAt = (pathname: string) => {
 export const isCurrent = (page: NavPage | NavDoor, pathname: string): boolean =>
   isAt(pathname)(page);
 
+/** Whether the page at `pathname` is one of those behind this door, such as a font's behind Fonts. Components have links of their own. */
+export const isInside = ([path, , count]: NavPage | NavDoor, pathname: string): boolean =>
+  count !== undefined && path !== "components/" && ended(pathname).startsWith(docsHref(path));
+
 /** The category that has the page at `pathname`: a piece's, or the one with all its pieces. */
 export function categoryAt(nav: readonly NavCategory[], pathname: string): string | undefined {
   const here = isAt(pathname);

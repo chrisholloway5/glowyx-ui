@@ -13,7 +13,7 @@ export function Sidebar(lists: NavLists) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: the current link changes with the path
   useEffect(() => {
     const nav = navRef.current;
-    const link = nav?.querySelector("[aria-current=page]");
+    const link = nav?.querySelector("[aria-current]");
     if (!nav || !link) return;
     const box = nav.getBoundingClientRect();
     const { top, bottom } = link.getBoundingClientRect();
