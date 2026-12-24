@@ -53,9 +53,17 @@ The last command works out the next version from the notes in `.changeset/`. You
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
-Read the new section as someone who uses the library, and edit it until it reads well. For 0.1.0, delete the heading "Minor Changes": it means nothing on a first release.
+Read the new section as someone who uses the library, and edit it until it reads well. For 0.1.0, delete the heading "Minor Changes": it means nothing on a first release. Leave the heading `## 0.1.0` as it is, without a date, because the release looks for the bare version.
 
-Commit, push, open the pull request and merge it when CI is green. If something else with a changeset is merged before it, start this step again from the new `main`: run the whole block, edit the new section again and commit. The branch starts afresh, so push it with `git push --force-with-lease`. The pull request stays the same.
+Commit, push and open the pull request, here or on GitHub:
+
+```bash
+git commit -am "Release 0.1.0"
+git push -u origin release-0.1.0
+gh pr create --base main --title "Release 0.1.0" --body "Sets the version and puts the release notes in the changelog."
+```
+
+Merge it when CI is green. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.1.0-2`.
 
 **Now merge nothing else until the GitHub Release is out,** except a fix that this release needs. Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
 
@@ -70,7 +78,7 @@ Open **Releases → Draft a new release**.
 - **Tag:** type `v0.1.0`, the version with a `v` in front, and choose to create it on publish.
 - **Target:** `main`. If something that 0.1.0 can do without was merged after the release pull request, choose that pull request's merge commit instead, under **Recent commits**. Not after a fix for 0.1.0: that commit doesn't have it.
 - **Title:** `v0.1.0`.
-- **Description:** the new section of the changelog.
+- **Description:** the new section of the changelog, without its heading `## 0.1.0`: the title says that already. Leave **Generate release notes** alone.
 - Leave **pre-release** off.
 
 Click **Publish release**. Under **Actions → Release** you should see four parts go green: Check the version, Gate (all of CI), Build and pack, Stage on npm. The run's page ends with "glowyx-ui 0.1.0 is waiting for your approval", its file count, sizes and checksum.
