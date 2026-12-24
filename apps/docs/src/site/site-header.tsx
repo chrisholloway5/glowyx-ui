@@ -20,7 +20,8 @@ export function SiteHeader() {
           </Link>
           <a
             href="https://github.com/chrisholloway5/glowyx-ui"
-            className="rounded-md p-2 text-muted-foreground focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring sm:px-3"
+            // The narrowest phones have no room for it beside the two switches.
+            className="rounded-md p-2 text-muted-foreground focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring max-[22rem]:hidden sm:px-3"
           >
             GitHub
           </a>
