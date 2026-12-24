@@ -182,7 +182,7 @@ function Face({
   context: Context;
   variant: Variant;
   marks: readonly number[];
-  thumb: RefObject<HTMLSpanElement | null>;
+  thumb: RefObject<HTMLSpanElement>;
   valueText: string | undefined;
   /** The angles of the track, and the most a screen reader hears. */
   ends: { start: number; end: number; most: number };
