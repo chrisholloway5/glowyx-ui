@@ -38,7 +38,7 @@ export interface AdjacencyMatrixOwnProps extends Omit<ChartFigureProps, "animate
   onOrderChange?: ((order: AdjacencyMatrixOrder) => void) | undefined;
   /** Whether readers can choose the order above the matrix. Default false. */
   orderSelect?: boolean | undefined;
-  /** Shades by the value, or colours by the group. Default "value" where links differ in value, else "group" where nodes have one. */
+  /** Shades by the value, or colours by the group. Default "value" where links differ in value, else "group". Without groups always "value". */
   colorBy?: "value" | "group" | undefined;
   /** How values turn into steps of colour. Default five equal steps from little to much. */
   scale?: ColorScaleOptions | undefined;
@@ -46,7 +46,7 @@ export interface AdjacencyMatrixOwnProps extends Omit<ChartFigureProps, "animate
   showCycles?: boolean | undefined;
   /** Whether the colours are explained below. Default true. */
   legend?: boolean | undefined;
-  /** The picked link as "from>to", by the ids. With it or `onValueChange` links can be picked. */
+  /** The picked link as "from>to", by the ids, in either order without a direction. With it or `onValueChange` links can be picked. */
   value?: string | null | undefined;
   defaultValue?: string | null | undefined;
   /** Called with the picked link, and with null when it is pressed again. */
@@ -156,7 +156,7 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
     const count = nodes.length;
     const large = isLarge(count);
     const colorBy =
-      givenColorBy ?? (weighted || groups.length === 0 ? ("value" as const) : ("group" as const));
+      groups.length === 0 ? "value" : (givenColorBy ?? (weighted ? "value" : "group"));
 
     const values = useMemo(() => links.map((link) => link.value), [links]);
     const scale = useMemo(() => colorSteps(values, scaleOptions), [values, scaleOptions]);
@@ -247,6 +247,13 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
     const idAt = (index: number) => {
       const link = linkOf(index);
       return link ? `${link.source}>${link.target}` : null;
+    };
+
+    const isPicked = (index: number) => {
+      const link = linkOf(index);
+      if (!link || picked === null) return false;
+      const { source, target } = link;
+      return picked === `${source}>${target}` || (!directed && picked === `${target}>${source}`);
     };
 
     const { cell, height } = sizes[size];
@@ -368,11 +375,11 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
               }),
             };
           }}
-          isPicked={picked === null ? undefined : (index) => idAt(index) === picked}
+          isPicked={picked === null ? undefined : isPicked}
           onPick={
             canPick
               ? (index) => {
-                  const next = idAt(index) === picked ? null : idAt(index);
+                  const next = isPicked(index) ? null : idAt(index);
                   setPicked(next);
                   onValueChange?.(next, next === null ? null : (linkOf(index) ?? null));
                 }

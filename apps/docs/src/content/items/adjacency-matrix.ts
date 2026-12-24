@@ -41,9 +41,9 @@ const adjacencyMatrixProps = {
   },
   colorBy: {
     type: '"value" | "group"',
-    default: '"value" where links differ in value, else "group"',
+    default: '"value" where links differ in value or nodes have no group, else "group"',
     description:
-      "Shades by the value; or the colour of the group for links inside of it, and a grey for those between two groups.",
+      "Shades by the value; or the colour of the group for links inside of it, and a grey for those between two groups. Without groups it is always value.",
   },
   scale: {
     type: "ColorScaleOptions",
@@ -60,7 +60,7 @@ const adjacencyMatrixProps = {
   value: {
     type: "string | null",
     description:
-      'The picked link as "from>to", by the ids, when you hold it. With it, with defaultValue or with onValueChange, links can be picked.',
+      'The picked link as "from>to", by the ids, when you hold it. Without a direction either order will do. With it, with defaultValue or with onValueChange, links can be picked.',
   },
   defaultValue: { type: "string | null", description: "The link that is picked to begin with." },
   onValueChange: {

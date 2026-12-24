@@ -121,6 +121,28 @@ describe("AdjacencyMatrix", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("takes the two ids in either order where links have no direction", async () => {
+    const onValueChange = vi.fn();
+    render(chart({ order: "data", directed: false, value: "mail>bill", onValueChange }));
+    expect(slots("picked")).toHaveLength(1);
+    slider().focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onValueChange).toHaveBeenLastCalledWith(null, null);
+  });
+
+  it("shades by the value where there is no group to colour by", () => {
+    render(chart({ nodes: undefined, colorBy: "group" }));
+    // The legend explains the colours that are there.
+    const steps = slots("legend-swatch").map((step) =>
+      step.style.getPropertyValue("--chart-color"),
+    );
+    const fills = slots("cell").flatMap((cell) =>
+      cell.textContent ? [cell.style.background] : [],
+    );
+    expect(steps.length).toBeGreaterThan(0);
+    for (const fill of fills) expect(steps).toContain(fill);
+  });
+
   it("says linked where links have no value", () => {
     render(chart({ links: links.map(({ source, target }) => ({ source, target })) }));
     expect(said()).toBe("Mail to Text: Linked. Text to Mail: Linked");
