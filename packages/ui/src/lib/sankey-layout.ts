@@ -202,8 +202,10 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
 
   const most = columns.reduce((count, column) => Math.max(count, column.length), 1);
   const gap = Math.min(size(options.nodeGap, 12), across / 3 / Math.max(1, most - 1));
-  // What the ways back may take beside a column, so that they don't run into the next one.
-  const side = along / 4 / Math.max(2, columns.length);
+  const bar = Math.min(size(options.nodeWidth, 12), along / 2 / columns.length);
+  // What the ways back may take beside a column. With their turns that is less than half of what the bars leave free, so
+  // they never meet those of the next column.
+  const side = (along / columns.length - bar) / 4;
   const turn = loops.length > 0 ? Math.min(8, side / 2, across / 10) : 0;
   const laneGap = Math.min(3, across / 10 / Math.max(1, loops.length));
   const apart = turn + laneGap * Math.max(0, loops.length - 1);
@@ -376,7 +378,6 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
   const extent = (list: number[], column: number) =>
     (list[column] as number) > turn ? (list[column] as number) : 0;
   const start = extent(arriving, 0);
-  const bar = Math.min(size(options.nodeWidth, 12), along / 2 / columns.length);
   const pitch = last > 0 ? (along - start - extent(leaving, last) - bar) / last : 0;
   const starts = columns.map((_, i) => start + i * pitch);
 

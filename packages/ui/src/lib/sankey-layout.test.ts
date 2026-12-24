@@ -239,6 +239,22 @@ describe("a cycle", () => {
     });
   });
 
+  it("keeps the ways back beside two neighbouring columns apart, however thick the bars", () => {
+    for (const nodeWidth of [0, 12, 40, 1000]) {
+      const { layout } = lay(flow("a>a 90, a>b 1, b>b 90, b>c 1, c>c 90"), {
+        width: 240,
+        height: 600,
+        nodeWidth,
+      });
+      const ways = layout.ribbons.flatMap(({ loop, width }) => (loop ? [{ loop, width }] : []));
+      expect(ways).toHaveLength(3);
+      ways.slice(1).forEach(({ loop, width }, i) => {
+        const before = ways[i] as (typeof ways)[number];
+        expect(before.loop[0].x + before.width / 2).toBeLessThan(loop[3].x - width / 2);
+      });
+    }
+  });
+
   it("follows a chain of 20,000 steps without overflowing the stack", () => {
     const chain = Array.from({ length: 20_000 }, (_, i) => ({
       source: `${i}`,
