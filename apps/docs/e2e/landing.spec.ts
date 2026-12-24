@@ -59,6 +59,8 @@ const cutOff = (page: Page) =>
       const parent = node.parentElement;
       if (!node.nodeValue?.trim() || !parent?.closest("header, main")) continue;
       if (parent.closest(".sr-only, code, noscript, [data-slot=line-chart], .home-plate")) continue;
+      // Hidden from the eye in this window alone: "max-md:sr-only".
+      if (parent.clientWidth <= 1) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       const right = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
@@ -104,6 +106,14 @@ test.describe("first view", () => {
     await page.goto("/");
     await page.getByRole("link", { name: "Browse components" }).click();
     await expect(page).toHaveURL(/\/docs\/components\/$/);
+  });
+
+  test("opens the search for whoever knows the name", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "or find it by name" }).click();
+    await expect(page.getByRole("dialog").getByRole("combobox")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "or find it by name" })).toBeFocused();
   });
 
   test("puts the npm command on the clipboard and says so", async ({ page, context }) => {
@@ -164,15 +174,20 @@ test.describe("the lamp", () => {
     await expect(lamp(page)).toHaveAttribute("aria-valuetext", /^251 degrees/);
     await expect.poll(() => token(page, "--primary")).not.toBe(before);
     // What is on the page wears it, and not only the variable.
-    const [button, primary] = await page.evaluate(() => {
-      const probe = document.body.appendChild(document.createElement("i"));
-      probe.style.background = "var(--primary)";
-      const order = [...document.querySelectorAll("[data-live=form] button")].find(
-        ({ textContent }) => textContent === "Place order",
-      );
-      return [order, probe].map((el) => el && getComputedStyle(el).backgroundColor);
-    });
-    expect(button).toBe(primary);
+    const wears = () =>
+      page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.background = "var(--primary)";
+        const order = [...document.querySelectorAll("[data-live=form] button")].find(
+          ({ textContent }) => textContent === "Place order",
+        );
+        const [button, primary] = [order, probe].map(
+          (el) => el && getComputedStyle(el).backgroundColor,
+        );
+        probe.remove();
+        return button === primary;
+      });
+    await expect.poll(wears).toBe(true);
   });
 
   test("moves the light at once, and dresses the page when the hand rests", async ({ page }) => {
@@ -248,6 +263,25 @@ test.describe("the lamp", () => {
     const themes = await reach(page, "themes");
     await themes.getByRole("button", { name: "Back to your theme" }).click();
     await expect.poll(() => token(page, "--ring")).toBe("teal");
+  });
+
+  test("lights the templates too, which are pages of their own", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    await light(page, 100);
+    const yellow = await token(page, "--primary");
+    await page.locator("#whole-page").scrollIntoViewIfNeeded();
+    const frame = page.locator(".home-screens iframe").first();
+    await expect
+      .poll(() =>
+        frame.evaluate((el: HTMLIFrameElement) => {
+          const root = el.contentDocument?.documentElement;
+          return root && getComputedStyle(root).getPropertyValue("--primary");
+        }),
+      )
+      .toBe(yellow);
+    // Two at a time, however many there are.
+    expect(await page.locator(".home-screens iframe").count()).toBeLessThanOrEqual(2);
   });
 
   test("goes when the page is scrolled past its first view", async ({ page }) => {
