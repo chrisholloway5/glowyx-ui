@@ -440,8 +440,8 @@ describe("colours and styles", () => {
     expect(lineDashes).toEqual(["", "6 4", "2 3", "12 4", "8 3 2 3"]);
     expect(barFills).toEqual([
       "bg-(--chart-color) forced-colors:bg-[CanvasText]",
-      "border-[1.5px] border-(--chart-color) bg-[color-mix(in_oklch,var(--chart-color)_30%,transparent)]",
-      "border-[1.5px] border-(--chart-color) bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)] forced-colors:forced-color-adjust-none forced-colors:bg-[repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_6px)]",
+      "border-[1.5px] border-(--chart-color) bg-card bg-[linear-gradient(color-mix(in_oklch,var(--chart-color)_30%,transparent)_0_0)]",
+      "border-[1.5px] border-(--chart-color) bg-card bg-[repeating-linear-gradient(135deg,var(--chart-color)_0_2px,transparent_2px_6px)] forced-colors:forced-color-adjust-none forced-colors:bg-[Canvas] forced-colors:bg-[repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_6px)]",
     ]);
   });
 });
