@@ -1,6 +1,6 @@
 "use client";
 
-// Physical sides: left and right. A plan shows a room, which isn't turned round for another language.
+// Left and right are meant as such here: a plan shows a room, which isn't turned round for another language.
 
 import { cn } from "cn";
 import {
@@ -889,8 +889,11 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
 
   const pitch = PITCH[size];
   const near = room ?? pitch * 16;
-  const pan = usePanZoom({ content: box, maxZoom: Math.max(2, CLOSEST / near) });
-  const { view, zoomTo, zoomBy, fit } = pan;
+  const { view, zoomTo, zoomBy, fit, frameRef, frameProps, contentRef, contentProps } = usePanZoom({
+    content: box,
+    maxZoom: Math.max(2, CLOSEST / near),
+  });
+  const takeFrame = useMergedRefs(frame, frameRef);
   const apart = near * view.zoom;
   const isSmall = apart < PRESSABLE;
 
@@ -906,6 +909,7 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
   }, [box]);
 
   useEffect(() => {
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     zoom.current = { zoomBy, fit };
     return () => {
       zoom.current = null;
@@ -975,7 +979,7 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
       event.isPrimary &&
       event.timeStamp - last.time < QUICK &&
       Math.hypot(event.clientX - last.x, event.clientY - last.y) < 24;
-    if (!isSecond) pan.frameProps.onPointerDown(event);
+    if (!isSecond) frameProps.onPointerDown(event);
   };
 
   const told = plan.byId.get(hovered ?? focused ?? "");
@@ -999,25 +1003,22 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
       {/* The seats inside it have the keys, and a screen reader's press comes to them. */}
       {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: see above */}
       <div
-        ref={(element) => {
-          frame.current = element;
-          pan.frameRef(element);
-        }}
-        {...pan.frameProps}
+        ref={takeFrame}
+        {...frameProps}
         tabIndex={undefined}
         onPointerDown={onPointerDown}
         onClick={onClick}
         data-slot="seat-picker-frame"
         className="w-full rounded-lg border border-border bg-card has-[[data-seat]:focus-visible]:border-ring forced-colors:has-[[data-seat]:focus-visible]:border-[Highlight]"
         style={{
-          ...pan.frameProps.style,
+          ...frameProps.style,
           height: `max(${high(15)}, min(${high(32)}, ${(100 * box.height) / box.width}cqw))`,
         }}
       >
         {/* biome-ignore lint/a11y/useSemanticElements: a table can't be drawn like this */}
         <svg
-          ref={pan.contentRef}
-          {...pan.contentProps}
+          ref={contentRef}
+          {...contentProps}
           // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: its cells take the focus and the keys
           role="grid"
           {...naming}
@@ -1351,7 +1352,7 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
         ) : (
           <ul
             data-slot="seat-picker-choice"
-            className="m-0 flex list-none flex-col divide-y divide-border border-border border-y p-0"
+            className="m-0 flex list-none flex-col border-border border-t p-0"
           >
             {value.map((id, i) => {
               const seat = plan.byId.get(id);
@@ -1362,7 +1363,7 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
                 <li
                   key={id}
                   data-slot="seat-picker-item"
-                  className="flex min-w-0 items-center gap-2 py-2"
+                  className="flex min-w-0 items-center gap-2 border-border border-b py-2"
                 >
                   <span data-slot="seat-picker-item-text" className="wrap-anywhere min-w-0 flex-1">
                     <span data-slot="seat-picker-item-place" className="block font-medium">
