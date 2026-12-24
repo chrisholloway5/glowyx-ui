@@ -378,7 +378,7 @@ const onlyChanged = (
 export function themeOf(settings: ThemeSettings, start?: LoadedStart): VisitTheme {
   const query = toQuery({ ...settings, font: defaultSettings.font });
   const from = startOf(settings.from);
-  if (query === "") return { id: "theme", title: "Glowyx UI", css: "" };
+  if (query === "") return { id: "theme", title: "Glowyx theme", css: "" };
   if (!start) {
     const css = wornValues(valuesOf({ ...settings, from: defaultSettings.from }));
     return { id: `custom:${query.slice(1)}`, title: "Your theme", css };

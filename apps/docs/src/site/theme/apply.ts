@@ -18,7 +18,7 @@ type Slot = "theme" | "fonts";
 const keys: Readonly<Record<Slot, string>> = { theme: THEME_KEY, fonts: FONTS_KEY };
 
 /** Our own, which the site's stylesheet has already. */
-export const ownTheme: VisitTheme = { id: "theme", title: "Glowyx UI", css: "" };
+export const ownTheme: VisitTheme = { id: "theme", title: "Glowyx theme", css: "" };
 
 /** In a frame the page around it decides. */
 const framed = () => typeof window !== "undefined" && window.self !== window.top;

@@ -307,7 +307,7 @@ describe("a theme on the surfaces of another", () => {
 
 describe("a theme to wear", () => {
   it("is ours when nothing was changed, whatever the font", () => {
-    expect(themeOf(defaultSettings)).toEqual({ id: "theme", title: "Glowyx UI", css: "" });
+    expect(themeOf(defaultSettings)).toEqual({ id: "theme", title: "Glowyx theme", css: "" });
     expect(themeOf({ ...defaultSettings, font: "font-onest" }).id).toBe("theme");
   });
 
