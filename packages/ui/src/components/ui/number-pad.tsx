@@ -273,7 +273,7 @@ export const NumberPad = forwardRef<HTMLDivElement, NumberPadProps>(function Num
   const [pointAt, setPointAt] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; at: string } | null>(null);
   /** What the last press did, for a finger that turns out to scroll. */
-  const last = useRef<{ before: string; after: string } | null>(null);
+  const last = useRef<{ before: string; after: string; point: boolean } | null>(null);
   // Focusing a wrong pad goes to its first key, whichever that is.
   const firstKey = useMemo(
     () => ({
@@ -338,9 +338,9 @@ export const NumberPad = forwardRef<HTMLDivElement, NumberPadProps>(function Num
   };
 
   const change = (next: string, reason: NumberPadChangeDetails["reason"], event: Event) => {
+    last.current = { before: value, after: next, point };
     setPointAt(null);
     setNotice(null);
-    last.current = { before: value, after: next };
     if (next === value) return;
     setValue(next);
     onValueChange?.(next, { reason, event });
@@ -379,6 +379,7 @@ export const NumberPad = forwardRef<HTMLDivElement, NumberPadProps>(function Num
   const removeOne = (event: Event) => {
     // A point that waits for its digit goes first. It is no part of the value.
     if (point) {
+      last.current = { before: value, after: value, point };
       setPointAt(null);
       return;
     }
@@ -389,6 +390,7 @@ export const NumberPad = forwardRef<HTMLDivElement, NumberPadProps>(function Num
   };
 
   const press = (key: Press, event: Event, element?: Element | null) => {
+    last.current = null;
     if (key === "delete") {
       removeOne(event);
     } else if (key === "decimal") {
@@ -398,7 +400,7 @@ export const NumberPad = forwardRef<HTMLDivElement, NumberPadProps>(function Num
         return;
       }
       const from = value || "0";
-      if (from !== value) change(from, "decimal", event);
+      change(from, "decimal", event);
       setPointAt(from);
     } else {
       take(add({ value, point }, key), "digit", event, element);
@@ -412,7 +414,10 @@ export const NumberPad = forwardRef<HTMLDivElement, NumberPadProps>(function Num
 
   const takeBack = (event: Event) => {
     const step = last.current;
-    if (step && step.after === value) change(step.before, "cancel", event);
+    if (step && step.after === value) {
+      change(step.before, "cancel", event);
+      setPointAt(step.point ? step.before : null);
+    }
     last.current = null;
   };
 
@@ -614,11 +619,12 @@ export const NumberPadKey = forwardRef<HTMLButtonElement, NumberPadKeyProps>(fun
   /** The press has done its work already, so the click at its end does nothing. */
   const pressed = useRef(false);
   const stop = () => clearTimeout(timer.current);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
   const isDelete = value === "delete";
   const isDecimal = value === "decimal";
   const disabled = pad.disabled || ownDisabled;
+  // Also when it is taken out of use under the finger, which would clear it all the same.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: disabled says when
+  useEffect(() => () => clearTimeout(timer.current), [disabled]);
   const digits = value?.replace(/\d/g, (digit) => pad.digitLabels[Number(digit)] ?? digit);
   const shown = isDelete ? <DeleteIcon aria-hidden="true" /> : isDecimal ? pad.decimalSign : digits;
 

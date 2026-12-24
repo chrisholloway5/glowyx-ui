@@ -221,6 +221,41 @@ describe("pressing", () => {
     });
   });
 
+  it("takes back only what that press did when the finger went on to scroll", () => {
+    const { values } = draw();
+    tap("1");
+    fireEvent.pointerDown(key("Decimal point"));
+    fireEvent.pointerCancel(key("Decimal point"));
+    expect(key("Decimal point")).not.toHaveAttribute("data-pending");
+    expect(values()).toEqual(["1"]);
+    tap("Decimal point");
+    fireEvent.pointerDown(key("Delete"));
+    fireEvent.pointerCancel(key("Delete"));
+    expect(key("Decimal point")).toHaveAttribute("data-pending");
+    fireEvent.pointerDown(key("5"));
+    fireEvent.pointerCancel(key("5"));
+    expect(key("Decimal point")).toHaveAttribute("data-pending");
+    expect(values()).toEqual(["1", "1.5", "1"]);
+  });
+
+  it("no longer clears once it is disabled while Delete is held", () => {
+    vi.useFakeTimers();
+    const onValueChange = vi.fn();
+    const pad = (disabled: boolean) => (
+      <NumberPad
+        mode="number"
+        defaultValue="123"
+        disabled={disabled}
+        onValueChange={onValueChange}
+      />
+    );
+    const { rerender } = render(pad(false));
+    fireEvent.pointerDown(key("Delete"));
+    rerender(pad(true));
+    act(() => vi.advanceTimersByTime(600));
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(["12"]);
+  });
+
   it("clears all when Delete is held", () => {
     vi.useFakeTimers();
     const { values } = draw({ defaultValue: "1234" });
