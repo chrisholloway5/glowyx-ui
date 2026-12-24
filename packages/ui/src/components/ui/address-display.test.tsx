@@ -159,6 +159,11 @@ describe("AddressCard", () => {
     await waitFor(() => expect(home()).not.toBeChecked());
   });
 
+  it("offers no copy of an address with nothing in it", () => {
+    render(<AddressCard title="Home" address={{ country: "" }} copyable />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("names its buttons by the person when it has no title", () => {
     render(<AddressCard address={berlin} onEdit={() => {}} onRemove={() => {}} />);
     expect(screen.getByRole("button", { name: "Edit Hedwig Lindner" })).toBeVisible();

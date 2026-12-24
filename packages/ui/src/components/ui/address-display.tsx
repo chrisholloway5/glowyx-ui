@@ -186,6 +186,7 @@ export const AddressDisplay = forwardRef<HTMLSpanElement, AddressDisplayProps>(
 /** The button alone, for the row of buttons on a card. */
 function CopyLines({ copyLabel = "Copy address", ...written }: Written) {
   const { lines } = useWritten(written);
+  if (lines.length === 0) return null;
   return <CopyButton value={lines.join("\n")} label={copyLabel} size="sm" />;
 }
 
