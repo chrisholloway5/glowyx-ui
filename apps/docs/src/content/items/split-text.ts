@@ -71,7 +71,7 @@ export default {
     {
       id: "links",
       title: "Links and other elements",
-      text: "It takes text alone, because an element can't be cut into letters. Put a link or a Gradient Text beside it, and use `delay` to bring the next part in after it. To reveal the words of a link, put Split Text directly inside the link: its underline is kept.",
+      text: "It takes text alone, because an element can't be cut into letters. Put a link or a Gradient Text beside it, and use `delay` to bring the next part in after it. To reveal the words of a link, put Split Text directly inside the link, or make it the link itself with `render`: the underline is kept either way. Give the underline a solid colour, because a see-through one comes out stronger under the spaces than under the words.",
     },
   ],
   examples: ["split-text-headline", "split-text-on-scroll"],
