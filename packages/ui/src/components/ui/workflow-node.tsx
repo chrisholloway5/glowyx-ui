@@ -332,7 +332,8 @@ export const WorkflowNodeHeader = forwardRef<HTMLElement, WorkflowNodeHeaderProp
                   data-slot="workflow-node-meta"
                   className="flex h-4 min-w-0 items-center gap-1 text-muted-foreground text-xs"
                 >
-                  <span data-slot="workflow-node-kind" className="min-w-0 shrink-[99] truncate">
+                  {/* It gives way first: a hair's breadth off the state would cut a letter of it. */}
+                  <span data-slot="workflow-node-kind" className="min-w-0 shrink-[99999] truncate">
                     {kind}
                   </span>
                   {state && (

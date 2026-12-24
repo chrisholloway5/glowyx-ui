@@ -18,6 +18,20 @@ test("no state changes the size of a step", async ({ page }) => {
   expect(new Set(sizes).size).toBe(1);
 });
 
+test("the kind gives way before the state is cut off", async ({ page }) => {
+  await open(page, "Small");
+  const cut = (slot: string) =>
+    page.locator(`[data-slot=workflow-node-${slot}]`).evaluate((el) => {
+      const { width } = el.getBoundingClientRect();
+      (el as HTMLElement).style.flexShrink = "0";
+      const whole = el.getBoundingClientRect().width;
+      (el as HTMLElement).style.flexShrink = "";
+      return whole - width;
+    });
+  expect(await cut("kind")).toBeGreaterThan(1);
+  expect(await cut("status")).toBeLessThan(0.02);
+});
+
 test("a long error stays in one line and opens whole", async ({ page }) => {
   await open(page, "States");
   const line = page.getByRole("button", { name: /^The shop didn't answer/ });

@@ -205,7 +205,7 @@ export default {
     {
       id: "button",
       title: "As a button",
-      text: 'With `render={<button type="button" />}` the whole step can be pressed. It is then named by what stands in it, so give it neither `actions` nor fields.',
+      text: 'With `render={<button type="button" />}` the whole step can be pressed. It is then named by what stands in it, so give it no `actions`, no `error` and no fields.',
     },
   ],
   props: [

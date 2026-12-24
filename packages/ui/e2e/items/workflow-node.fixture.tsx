@@ -41,6 +41,14 @@ export function States() {
   );
 }
 
+export function Small() {
+  return (
+    <main>
+      <WorkflowNode size="sm" title="Look over the drafts" kind="Person or team" status="waiting" />
+    </main>
+  );
+}
+
 export function Ways() {
   return (
     <main style={{ padding: 40 }}>
