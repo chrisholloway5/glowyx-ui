@@ -79,7 +79,8 @@ describe("the files of a piece", () => {
       `${docs}/variants/chip.tsx: isn't there, and the entry has variants`,
       ".changeset/chip.md: isn't there: a new piece says so",
     ]);
-    expect(problems(made, "wall")).toEqual([
+    // Not the changelog's line: a template isn't in the package.
+    expect(problems(made, "wall", true)).toEqual([
       `${docs}/blocks/wall/wall.test.tsx: isn't there: every template has a test`,
     ]);
   });

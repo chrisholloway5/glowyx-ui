@@ -70,7 +70,10 @@ export function fileProblems(library: Library, item: Item, isNew: boolean): stri
   const drawing = `${DOCS}/variants/${id}.tsx`;
   if ("variants" in item && item.variants) need(drawing, "isn't there, and the entry has variants");
   else if (has(drawing)) problems.push(`${drawing}: is there, and the entry has no variants`);
-  if (isNew && kind !== "lib") need(`.changeset/${id}.md`, "isn't there: a new piece says so");
+  // The changelog is the package's: it holds no template and no font, and shared code is nobody's news.
+  if (isNew && kind !== "lib" && kind !== "block" && kind !== "font") {
+    need(`.changeset/${id}.md`, "isn't there: a new piece says so");
+  }
 
   for (const path of files) {
     for (const [at, line] of library.read(path).split("\n").entries()) {

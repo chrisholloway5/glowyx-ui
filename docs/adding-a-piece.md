@@ -31,7 +31,7 @@ In `apps/docs/src`:
 | `variants/<id>.tsx` | Draws one combination of its variants, if it has some |
 | `blocks/<id>/` | A template: its component `<id>.tsx`, and what belongs to it |
 
-And `.changeset/<id>.md`: a line or two for the changelog.
+And `.changeset/<id>.md`: a line or two for the changelog. A template and a font have none, because the package doesn't hold them.
 
 - **Everything a component's file exports is public**, and no two files export the same name.
 - **Code that several pieces share** is a piece too: `npm run new -- lib <id>` makes a file in `lib/` or `hooks/` with a short entry and no page. Its `exports` names what people may import from `glowyx-ui`. Without it, all of the file is our own business.
