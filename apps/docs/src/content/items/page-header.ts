@@ -148,7 +148,7 @@ export default {
     {
       id: "actions",
       title: "Actions",
-      text: 'Mark the one that matters with `main`. With `overflow="menu"` a narrow header shows it and one more; when there are over two in all, it shows the main one alone and puts the others behind a button. Only a `PageHeaderAction` can go into that menu. Anything else, such as a Split Button, always keeps its place.',
+      text: 'Mark the one that matters with `main`. With `overflow="menu"` a narrow header shows it and one more; when there are over two in all, it shows the main one alone and puts the others behind a button. Only a `PageHeaderAction` can go into that menu. Anything else, such as a Split Button, always keeps its place. An entry of the menu presses the button it stands for, so one that submits a form or opens a dialog does so from there too.',
     },
     {
       id: "condense",

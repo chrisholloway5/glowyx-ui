@@ -91,3 +91,26 @@ test("a long title wraps beside the actions, and nothing left out leaves a gap",
   const loading = await box(page.getByTestId("loading").getByRole("heading"));
   expect(Math.abs(loading.height - height)).toBeLessThan(0.1);
 });
+
+test("an entry of the menu opens the dialog that stands around its button", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "Wide");
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Archive" }).click();
+  await expect(page.getByRole("dialog", { name: "Archive all of them?" })).toBeVisible();
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "More actions" })).toBeFocused();
+});
+
+test("with text at 200% the words of a button wrap on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "Wide");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const main = page.getByRole("button", { name: "Download all invoices" });
+  const { x, right } = await box(main);
+  expect(x).toBeGreaterThanOrEqual(0);
+  expect(right).toBeLessThanOrEqual(320);
+  expect(await main.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+});

@@ -1,4 +1,8 @@
 import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
   PageHeader,
   PageHeaderAction,
   PageHeaderActions,
@@ -103,6 +107,27 @@ export function Long() {
           </PageHeaderTitle>
         </PageHeader>
       </section>
+    </main>
+  );
+}
+
+/** Names wider than a phone, and an action that opens a dialog. */
+export function Wide() {
+  return (
+    <main>
+      <PageHeader>
+        <PageHeaderTitle>Invoices</PageHeaderTitle>
+        <PageHeaderActions overflow="menu">
+          <Dialog>
+            <DialogTrigger render={<PageHeaderAction>Archive</PageHeaderAction>} />
+            <DialogContent>
+              <DialogTitle>Archive all of them?</DialogTitle>
+            </DialogContent>
+          </Dialog>
+          <PageHeaderAction>Share</PageHeaderAction>
+          <PageHeaderAction main>Download all invoices</PageHeaderAction>
+        </PageHeaderActions>
+      </PageHeader>
     </main>
   );
 }

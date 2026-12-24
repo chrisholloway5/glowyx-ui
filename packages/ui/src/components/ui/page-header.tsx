@@ -9,7 +9,6 @@ import {
   Fragment,
   forwardRef,
   isValidElement,
-  type MouseEventHandler,
   type ReactNode,
   useCallback,
   useContext,
@@ -382,16 +381,19 @@ export const PageHeaderMeta = forwardRef<HTMLElement, PageHeaderMetaProps>(
 interface Place {
   as: "button" | "entry";
   position: number;
+  /** For an entry: presses the button that it stands for. */
+  press: (entry: HTMLElement) => void;
 }
 const PlaceContext = createContext<Place | null>(null);
 
-/** The children, out of their fragments. */
-function flatten(children: ReactNode): ReactNode[] {
-  return Children.toArray(children).flatMap<ReactNode>((child) =>
-    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
-      ? flatten(child.props.children)
-      : [child],
-  );
+/** The children, out of their fragments. In each of those the keys begin anew, so theirs goes before. */
+function flatten(children: ReactNode, around = ""): { key: string; child: ReactNode }[] {
+  return Children.toArray(children).flatMap((child, at) => {
+    const key = `${around}${isValidElement(child) ? child.key : at}`;
+    return isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? flatten(child.props.children, key)
+      : [{ key, child }];
+  });
 }
 
 /*
@@ -443,16 +445,23 @@ export const PageHeaderActions = forwardRef<HTMLElement, PageHeaderActionsProps>
     const isBar = bar !== null;
     const mayFold = isBar || overflow === "menu";
     const all = flatten(children);
+    const press = (entry: HTMLElement) => {
+      // A component of the caller's may draw several actions, and all of them have its position.
+      const same = (box: ParentNode | null) => [
+        ...(box?.querySelectorAll<HTMLElement>(`[data-position="${entry.dataset.position}"]`) ??
+          []),
+      ];
+      same(row.current)[same(entry.closest("[role=menu]")).indexOf(entry)]?.click();
+    };
     const draw = (as: Place["as"], positions: readonly number[]) =>
       positions.map((position) => {
-        const child = all[position];
+        const part = all[position];
         return (
-          <PlaceContext.Provider
-            key={isValidElement(child) ? child.key : position}
-            value={{ as, position }}
-          >
-            {child}
-          </PlaceContext.Provider>
+          part && (
+            <PlaceContext.Provider key={part.key} value={{ as, position, press }}>
+              {part.child}
+            </PlaceContext.Provider>
+          )
         );
       });
     const findHidden = (open: boolean) => {
@@ -486,6 +495,8 @@ export const PageHeaderActions = forwardRef<HTMLElement, PageHeaderActionsProps>
                     "@max-[40rem]/page-header:[&>[data-action=main]]:flex-auto",
                     "group-data-[align=center]/page-header:justify-center group-data-[align=start]/page-header:@min-[40rem]/page-header:justify-end",
                     overflow === "wrap" && "flex-wrap",
+                    // With text at 200% a button's words are wider than a phone.
+                    "@max-[12rem]/page-header:[&>[data-action]]:h-auto @max-[12rem]/page-header:[&>[data-action]]:min-h-8 @max-[12rem]/page-header:[&>[data-action]]:max-w-full @max-[12rem]/page-header:[&>[data-action]]:whitespace-normal @max-[12rem]/page-header:[&>[data-action]]:py-1.5",
                   ],
               mayFold && folds,
               isBar && barFolds,
@@ -561,12 +572,12 @@ export const PageHeaderAction = forwardRef<HTMLElement, PageHeaderActionProps>(
     const isLink = href !== undefined && !disabled;
 
     if (place?.as === "entry") {
-      const onClick = props.onClick as MouseEventHandler<HTMLElement> | undefined;
       // The button is still in the page, out of sight, and the id is its.
       const { id: _id, type: _type, form: _form, ...rest } = props;
       return isLink ? (
         <MenuLinkItem
           {...(rest as object)}
+          data-position={place.position}
           href={href}
           {...(render ? { render: render as MenuLinkRender } : {})}
         >
@@ -575,7 +586,10 @@ export const PageHeaderAction = forwardRef<HTMLElement, PageHeaderActionProps>(
         </MenuLinkItem>
       ) : (
         <MenuItem
-          onClick={onClick}
+          aria-label={props["aria-label"]}
+          data-position={place.position}
+          // The button itself is pressed: it may submit a form, or open a dialog that stands around it.
+          onClick={(event) => place.press(event.currentTarget)}
           disabled={disabled || loading}
           variant={variant === "destructive" ? "destructive" : "default"}
         >

@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import type { ComponentProps } from "react";
+import { type ComponentProps, type FormEvent, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -17,6 +17,20 @@ import {
 } from "./page-header.js";
 
 const Router = (props: ComponentProps<"a">) => <a data-router="" {...props} />;
+
+/** One child that draws two actions and holds a state. */
+const Two = () => {
+  const [asks, setAsks] = useState(false);
+  return (
+    <>
+      <PageHeaderAction>Copy</PageHeaderAction>
+      <PageHeaderAction onClick={() => setAsks(true)} aria-label="Delete this page">
+        Delete
+      </PageHeaderAction>
+      {asks && <p>Really?</p>}
+    </>
+  );
+};
 
 describe("PageHeader", () => {
   it("is a header with one heading, read in the order of the code", async () => {
@@ -153,5 +167,52 @@ describe("PageHeaderAction", () => {
     expect(document.querySelectorAll("#share")).toHaveLength(1);
     await userEvent.click(entries[1] as HTMLElement);
     expect(onArchive).toHaveBeenCalledOnce();
+  });
+
+  it("does from the menu what the button does: submits a form, opens what stands around it", async () => {
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(
+      <form id="settings" onSubmit={onSubmit}>
+        <style>{"[data-action=other]{display:none}"}</style>
+        <PageHeaderActions overflow="menu">
+          <PageHeaderAction type="submit" form="settings">
+            Save
+          </PageHeaderAction>
+          <Two />
+        </PageHeaderActions>
+      </form>,
+    );
+    await userEvent.click(screen.getByLabelText("More actions"));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Save" }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await userEvent.click(screen.getByLabelText("More actions"));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Delete this page" }));
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    expect(screen.getByText("Really?")).toBeInTheDocument();
+  });
+
+  it("takes actions out of several fragments", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <PageHeaderActions>
+        <>
+          <PageHeaderAction>Share</PageHeaderAction>
+          <PageHeaderAction>Copy</PageHeaderAction>
+        </>
+        <PageHeaderAction>Archive</PageHeaderAction>
+        <>
+          <PageHeaderAction>Edit</PageHeaderAction>
+        </>
+      </PageHeaderActions>,
+    );
+    expect(screen.getAllByRole("button").map((each) => each.textContent)).toEqual([
+      "Share",
+      "Copy",
+      "Archive",
+      "Edit",
+    ]);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 });
