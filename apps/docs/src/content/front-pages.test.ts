@@ -41,6 +41,28 @@ const pieces = items.flatMap((item) => (item.kind === "lib" ? [] : [item]));
 /** The names in "One, Two and Three." */
 const names = (list = "") => list.replace(/\.$/, "").split(/, | and /);
 
+/** The numbers in a text: "1,245 drawings, each in 5 styles" has two. */
+const numbers = (text = "") =>
+  (text.match(/\d[\d,]*/g) ?? []).map((digits) => Number(digits.replaceAll(",", "")));
+
+const sum = (list: readonly number[]) => list.reduce((total, one) => total + one, 0);
+
+/** The roadmap's sections on the versions, each from its number on. */
+const [, firstVersion = "", ...laterVersions] = read("wiki/Roadmap.md").split(/^## (?=\d+\.\d)/m);
+
+/** The rows of the tables in one: what, how many there are, how many of them are new, and words. */
+const rowsOf = (section: string) =>
+  [
+    ...section
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .matchAll(/^\| ([^|]+) \| ([\d,]+) \| ([\d,]*) \| ([^|]+) \|$/gm),
+  ].map(([, what = "", all, added, words = ""]) => ({
+    what,
+    all: numbers(all)[0] ?? 0,
+    added: numbers(added)[0] ?? 0,
+    words,
+  }));
+
 /** Where a page's Markdown links and its src and href attributes point. */
 const targets = (text: string) =>
   [...text.matchAll(/\]\(([^)\s]+)\)|(?:src|href)="([^"]+)"/g)].map(
@@ -127,23 +149,63 @@ describe("the front pages", () => {
 
   // The roadmap says what each release held, which stays true when the library grows. So its numbers
   // are checked against its own lists, not against today's components.
-  it("the roadmap's numbers fit what it lists", () => {
-    const [, first = "", second = ""] = read("wiki/Roadmap.md").split(/^## (?=0\.)/m);
-    const parts = [...first.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
-    const total = parts.reduce((sum, [, count]) => sum + Number(count), 0);
-    expect(total).toBe(Number(first.match(/(\d+) components\b/)?.[1]));
+  it("the roadmap's numbers for the first version fit what it lists", () => {
+    const parts = [...firstVersion.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
+    const total = sum(parts.map(([, count]) => Number(count)));
+    expect(total).toBe(Number(firstVersion.match(/(\d+) components\b/)?.[1]));
     const released = pieces.map(({ title }) => title);
     for (const kind of ["charts", "animated effects"]) {
       const [, count, , list] = parts.find((part) => part[2] === kind) ?? [];
       expect(names(list).length, kind).toBe(Number(count));
       expect(names(list).filter((name) => !released.includes(name))).toEqual([]);
     }
+  });
 
-    const next = second.split(/^## /m)[0] ?? "";
-    const effectNames = [...next.matchAll(/^- \*\*[\w ]+:\*\* (.+)$/gm)].flatMap(([, list]) =>
-      names(list),
-    );
-    expect(effectNames.length).toBe(Number(next.match(/(\d+) more effects/)?.[1]));
+  it("the roadmap's numbers for each later version fit each other, and the version before it", () => {
+    expect(laterVersions.length).toBeGreaterThan(0);
+    let before = Number(firstVersion.match(/(\d+) components\b/)?.[1]);
+    for (const section of laterVersions) {
+      const [heading = ""] = section.split("\n");
+      const [things = [], groups = []] = section.split("\n| Group |").map(rowsOf);
+      expect(things.length, heading).toBeGreaterThan(0);
+      expect([...things, ...groups].filter(({ all, added }) => added > all)).toEqual([]);
+
+      const row = (what: string) => things.find((row) => row.what === what);
+      const drawings = row("Icons");
+      if (drawings) {
+        const [count = 0, each = 0] = numbers(drawings.words);
+        expect(drawings.all, heading).toBe(count * each);
+        expect(names(drawings.words.split(": ")[1]), heading).toHaveLength(each);
+      }
+      for (const what of ["Fonts", "Ready-made styles"]) {
+        expect(sum(numbers(row(what)?.words)), `${heading}: ${what}`).toBe(row(what)?.all ?? 0);
+      }
+
+      const [, from, to] = heading.match(/: from ([\d,]+) components to ([\d,]+)$/) ?? [];
+      if (!from) continue;
+      const drawn = row("Components, charts, effects and animated icons");
+      expect([...numbers(from), ...numbers(to)], heading).toEqual([before, drawn?.all]);
+      before = drawn?.all ?? 0;
+      expect(sum(groups.map(({ added }) => added)), heading).toBe(drawn?.added);
+      if (section.includes(" by group:")) {
+        expect(sum(groups.map(({ all }) => all)), heading).toBe(drawn?.all);
+      }
+      for (const { what, added, words } of groups) {
+        expect(new Set(words.split(", ")).size, `${heading}: ${what}`).toBe(Math.min(added, 6));
+      }
+    }
+  });
+
+  it("the roadmap has one place for the version that is being built", () => {
+    expect(read("wiki/Roadmap.md").match(/<!-- sync:(?:release|next) -->/g)).toHaveLength(1);
+  });
+
+  it("the roadmap plans nothing that is there already", () => {
+    const list = read("wiki/Roadmap.md").match(/^- \*\*More components.+ among them (.+)\.$/m)?.[1];
+    const planned = names(list).map((name) => name.replace(/^an? /, ""));
+    expect(planned.length).toBeGreaterThan(1);
+    const there = pieces.map(({ title }) => title.toLowerCase());
+    expect(planned.filter((name) => there.includes(name))).toEqual([]);
   });
 
   it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(

@@ -135,6 +135,10 @@
   height: 0;
   --x: calc(22px + var(--t) * (100% - 44px));
 }
+/* It goes under the header like the rest of the page, and not over the buttons in it. */
+.home-lamp[data-leaving] {
+  z-index: 19;
+}
 .home-strip {
   /* All of its colours at the top of the page, where it is to be found, and a light round the thumb after. */
   --home-reach: 400vw;
@@ -406,25 +410,28 @@ html:not(.dark) .home-plate img:last-of-type {
   gap: 0.5rem;
 }
 .home-styles {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   margin-top: 1.5rem;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
+/* Five in a row, or fewer where the text is large. The outer lines lie under the frame. */
 .home-styles > div {
   display: flex;
+  flex: 1 0 3.3rem;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+  margin-block-start: -1px;
+  margin-inline-start: -1px;
+  border-block-start: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
   padding: 1.75rem 0.25rem 0.875rem;
   color: var(--muted-foreground);
   font-size: 0.8125rem;
   line-height: 1.25rem;
-}
-.home-styles > * + * {
-  border-inline-start: 1px solid var(--border);
 }
 .home-styles svg {
   width: min(4.5rem, 70%);

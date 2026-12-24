@@ -134,6 +134,21 @@ test("Escape closes, clears and returns the focus", async ({ page }) => {
   await expect(dialog(page)).toBeHidden();
 });
 
+test("asked for again while it still closes, it starts anew and takes the words", async ({
+  page,
+}) => {
+  await openSearch(page);
+  await page.keyboard.type("modal");
+  await expect(chosen(page)).toHaveAttribute("href", "/docs/components/dialog/");
+  // In one go, so that the second press comes in the middle of the closing.
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Control+k");
+  await page.keyboard.type("tabs");
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveValue("tabs");
+  await expect(chosen(page)).toHaveAttribute("href", "/docs/components/tabs/");
+});
+
 test("before typing it offers the ways in and words to try", async ({ page }) => {
   await openSearch(page);
   const ways = page.getByRole("group", { name: "Browse" }).getByRole("option");

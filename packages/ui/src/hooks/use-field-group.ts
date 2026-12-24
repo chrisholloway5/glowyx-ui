@@ -285,7 +285,7 @@ export function useFieldGroup({
 }
 
 // Not `display: none` and not `hidden`: the browser checks and focuses only what is on the page.
-// Inline, because an app may load no CSS of ours, and because holdHiddenInputs looks for it.
+// Inline, because an app may load no CSS of ours. holdHiddenInputs looks for data-unseen.
 const unseen: CSSProperties = {
   position: "absolute",
   width: 1,
@@ -382,6 +382,7 @@ function StandIn({ control, ...group }: StandInProps): ReactElement {
       tabIndex: -1,
       "aria-hidden": true,
       autoComplete: "off",
+      "data-unseen": "",
       style: unseen,
       required: required !== false,
       readOnly,

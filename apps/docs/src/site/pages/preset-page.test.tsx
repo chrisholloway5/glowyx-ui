@@ -4,8 +4,10 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { StylesItem } from "../../content/item";
+import { themeSort } from "../../content/kinds";
 import { items } from "../../lists/items";
-import { StylePage } from "./preset-page";
+import { classesOf } from "../themes/class-file";
+import { PresetPage, StylePage } from "./preset-page";
 
 vi.mock("../code-block", () => ({
   CodeBlock: ({ code }: { code: string }) => <pre>{code}</pre>,
@@ -13,11 +15,16 @@ vi.mock("../code-block", () => ({
 vi.mock("../code/late-code", () => ({ LateCode: () => null }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs/themes/" }));
 
-const styles = items.filter(
-  (item): item is StylesItem => item.kind === "theme" && "examples" in item,
-);
+const ofSort = (sort: "style" | "preset") =>
+  items.filter(
+    (item): item is StylesItem =>
+      item.kind === "theme" && "examples" in item && themeSort(item.id) === sort,
+  );
+const styles = ofSort("style");
 const ui = join(import.meta.dirname, "../../../../../packages/ui");
 const { exports } = JSON.parse(readFileSync(join(ui, "package.json"), "utf8"));
+const sectionOf = (page: Element, id: string) =>
+  page.querySelector(`section[aria-labelledby=${id}]`);
 
 describe.each(styles.map((item) => [item.id, item] as const))("the page of %s", (id, item) => {
   const examples = Object.fromEntries(
@@ -48,12 +55,45 @@ describe.each(styles.map((item) => [item.id, item] as const))("the page of %s", 
   });
 
   it("says how it reads, and what screen readers get", () => {
-    const section = (id: string) => page.querySelector(`section[aria-labelledby=${id}]`);
-    expect(section("usage")?.textContent).toContain(item.usage);
-    expect(section("accessibility")?.querySelector("li, p")).not.toBeNull();
+    expect(sectionOf(page, "usage")?.textContent).toContain(item.usage);
+    expect(sectionOf(page, "accessibility")?.querySelector("li, p")).not.toBeNull();
   });
 });
 
-it("there are four of them", () => {
+describe.each(ofSort("preset").map((item) => [item.id, item] as const))(
+  "the page of %s",
+  (id, item) => {
+    const examples = Object.fromEntries(
+      item.examples.map((name) => [name, () => <i data-example={name} />]),
+    );
+    const page = document.createElement("div");
+    page.innerHTML = renderToStaticMarkup(<PresetPage item={item} examples={examples} />);
+
+    it("shows every example, and imports one file, with Tailwind and without", () => {
+      const shown = Array.from(page.querySelectorAll<HTMLElement>("i[data-example]"));
+      expect(shown.map(({ dataset }) => dataset.example)).toEqual([...item.examples]);
+      const imported = page.textContent?.match(/glowyx-ui\/themes\/[\w/-]+\.css/g) ?? [];
+      expect([...new Set(imported)]).toEqual([`glowyx-ui/themes/${id}.css`]);
+      expect(Object.keys(exports)).toContain(`./themes/${id}.css`);
+    });
+
+    it("has a button for each class of the file, which copies its name", () => {
+      const css = readFileSync(join(ui, "src/themes", `${id}.css`), "utf8");
+      const names = classesOf(css).map(({ name }) => `Copy ${name}`);
+      expect(names.length).toBeGreaterThan(1);
+      const buttons = Array.from(page.querySelectorAll("button[aria-label^='Copy ']"));
+      expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual(
+        expect.arrayContaining(names),
+      );
+    });
+
+    it("says how it reads, and what screen readers get", () => {
+      expect(sectionOf(page, "usage")?.textContent).toContain(item.usage);
+      expect(sectionOf(page, "accessibility")?.querySelector("li, p")).not.toBeNull();
+    });
+  },
+);
+
+it("there are four files of ready styles", () => {
   expect(styles).toHaveLength(4);
 });

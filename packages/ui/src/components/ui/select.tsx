@@ -17,7 +17,7 @@ const triggerClasses = [
   "flex items-center justify-between gap-2 py-1",
   "cursor-(--glowyx-cursor-choice,default) select-none whitespace-nowrap",
   fieldClasses.box,
-  "rounded-(--glowyx-select-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
+  "rounded-(--glowyx-select-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
   fieldClasses.states,
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
@@ -95,8 +95,14 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
         {...props}
       />
       {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
-          and a second text field stops Enter from submitting a form that has no submit button. */}
-      <input ref={ref} type="hidden" form={props.form} />
+          and a second text field stops Enter from submitting a form that has no submit button.
+          With several values that input has no name, so this one says that it is there to hold. */}
+      <input
+        ref={ref}
+        type="hidden"
+        form={props.form}
+        data-unseen={props.multiple ? "" : undefined}
+      />
     </RestartedContext.Provider>
   );
 }

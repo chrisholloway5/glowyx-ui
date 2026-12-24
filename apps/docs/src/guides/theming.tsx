@@ -77,6 +77,33 @@ export const guide: Guide = {
       ),
     },
     {
+      id: "ready-made-settings",
+      title: "Ready-made settings",
+      content: (
+        <>
+          <P>
+            To change one trait and leave the rest, take a preset: a stylesheet with a few classes
+            that go over any theme, on the page or on a part of it.
+          </P>
+          <CodeBlock
+            lang="css"
+            code={`@import "glowyx-ui/theme.css";
+@import "glowyx-ui/themes/preset-brand.css";
+@import "glowyx-ui/themes/preset-density.css";`}
+          />
+          <CodeBlock lang="html" code={`<html class="brand-teal density-compact">`} />
+          <P>
+            There are presets for the main colour, the greys, corners, density, depth, fields, the
+            focus ring, motion, the size of text and darker nights, and modes for more contrast and
+            for clearer status colours. <A href="/docs/themes/#presets">Themes</A> shows them all.
+            To let people choose for themselves, use the{" "}
+            <A href="/docs/components/theme-provider/#settings">Theme Provider</A>, which remembers
+            what they chose.
+          </P>
+        </>
+      ),
+    },
+    {
       id: "contrast",
       title: "Keep it readable",
       content: (

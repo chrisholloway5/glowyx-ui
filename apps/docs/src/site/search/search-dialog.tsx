@@ -58,8 +58,11 @@ export interface Door {
 export interface SearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** What was typed before the dialog was there. It may still change until `onReady`. */
-  begin: { query: string; enter: boolean };
+  /**
+   * What was typed before the dialog was there. It may still change until `onReady`. Each opening has
+   * its own `id`.
+   */
+  begin: { id: number; query: string; enter: boolean };
   /** The field has the focus, and takes the keys itself. */
   onReady: () => void;
 }
@@ -403,6 +406,8 @@ export function SearchDialog({ open, onOpenChange, begin, onReady }: SearchDialo
       >
         <DialogTitle className="sr-only">Search the docs</DialogTitle>
         <Search
+          // Asked for again while it still closes, it starts anew, as it does once it is closed.
+          key={begin.id}
           begin={begin}
           onReady={onReady}
           onChosen={(href) => {

@@ -34,9 +34,9 @@ const singleClasses = [
 
 /** The arrow stands where Select's does, and the text ends 8px before it. */
 const paddings: Record<FieldSize, string> = {
-  sm: "ps-2.5 pe-8",
-  md: "ps-3 pe-9",
-  lg: "ps-4 pe-10",
+  sm: "ps-(--glowyx-fields-pad,var(--glowyx-pad-field-sm,--spacing(2.5))) pe-8",
+  md: "ps-(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3))) pe-9",
+  lg: "ps-(--glowyx-fields-pad,var(--glowyx-pad-field-lg,--spacing(4))) pe-10",
 };
 const arrows: Record<FieldSize, string> = {
   sm: "end-2.5 size-3.5",

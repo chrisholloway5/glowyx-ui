@@ -159,8 +159,8 @@ export default {
   description: "A list of actions that opens from a button.",
   category: "overlays",
   keywords: [
-    "dropdown menu",
     "dropdown",
+    "dropdown menu",
     "actions menu",
     "submenu",
     "overflow menu",

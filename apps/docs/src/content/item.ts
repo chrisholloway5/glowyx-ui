@@ -245,8 +245,9 @@ export interface ThemeItem extends WithPage {
 }
 
 /**
- * Ready styles as classes, such as shadows or gradients, in a file that an app imports if it wants them:
- * themes/<id>.css, written by scripts/theme/effects/write.ts. It is no theme, so it has examples.
+ * Classes in a file that an app imports if it wants them, themes/<id>.css: ready styles such as shadows
+ * (effect-…, written by scripts/theme/effects/write.ts), the values of one trait such as the density
+ * (preset-…), and a mode (mode-…). It is no theme, so it has examples, and the CLI copies its file.
  */
 export interface StylesItem extends WithPage {
   kind: "theme";

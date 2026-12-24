@@ -50,6 +50,8 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the new version in `packages/ui/package.json` and `package-lock.json`
 - a new section at the top of `packages/ui/CHANGELOG.md`
 - the notes gone from `.changeset/`
+- the version's numbers in `wiki/Roadmap.md` as plain text, so that they stay as they are when the library grows
+- its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
@@ -68,6 +70,8 @@ gh pr create --base main --title "Release 0.2.0" --body "Sets the version and pu
 ```
 
 Merge it when CI is green, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
+
+**One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. If something with a changeset has to follow after all, undo that commit with `git revert`, add the rest, and run the commands again.
 
 **Now merge nothing else until the GitHub Release is out,** except a fix that this release needs. Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
 
@@ -110,6 +114,7 @@ npm view glowyx-ui version   # 0.2.0
 
 - Look at [the npm page](https://www.npmjs.com/package/glowyx-ui): the version, the README and a **Provenance** section that names this repository.
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
+- [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
 
 ## The site is broken

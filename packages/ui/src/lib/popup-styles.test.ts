@@ -13,7 +13,7 @@ describe("the classes that read --popup-shadow and --overlay", () => {
       new RegExp(`--${token}: ([^;]+);`).exec(defaultThemeCss)?.[1]?.replaceAll(" ", "_");
     expect(dialogClasses.backdrop).toContain(`bg-[var(--overlay,${light("overlay")})]`);
     expect(shadows(popupClasses.surface)).toEqual([
-      `shadow-[shadow:var(--popup-shadow,${light("popup-shadow")})]`,
+      `shadow-[shadow:var(--glowyx-shadow-popup,var(--popup-shadow,${light("popup-shadow")}))]`,
     ]);
   });
 

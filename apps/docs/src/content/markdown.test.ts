@@ -132,6 +132,16 @@ describe("a piece's page as Markdown", () => {
     expect(there.filter((title) => order.includes(title))).toEqual(order);
   });
 
+  it("brings a preset with one file, with Tailwind and without it", () => {
+    expect(
+      wrong(
+        (text, { id }) =>
+          id.startsWith("preset-") &&
+          (!text.includes(`"glowyx-ui/themes/${id}.css"`) || text.includes("themes/plain/")),
+      ),
+    ).toEqual([]);
+  });
+
   it("names the class of each theme that has one", () => {
     expect(
       wrong((text, { kind }) => {

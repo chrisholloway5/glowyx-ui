@@ -10,11 +10,12 @@ import { cn } from "cn";
  * shadow, so a user's own `shadow-none` replaces it. Tailwind can't see the colour inside a
  * variable, so `shadow-red-500` does nothing here: another colour goes in `--popup-shadow`.
  */
-const shadow = "shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]";
+const shadow =
+  "shadow-[shadow:var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]";
 
 const motion = [
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
-  "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+  "data-ending-style:scale-(--glowyx-pop-scale,0.95) data-ending-style:opacity-0 data-starting-style:scale-(--glowyx-pop-scale,0.95) data-starting-style:opacity-0",
 ].join(" ");
 
 export const popupClasses = {
@@ -28,7 +29,7 @@ export const popupClasses = {
     motion,
   ].join(" "),
   item: [
-    "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,max(0px,var(--glowyx-radius-popup,--theme(--radius-sm)_+_var(--glowyx-pad-popup,--spacing(1)))_-_var(--glowyx-pad-popup,--spacing(1)))) py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none",
+    "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,max(0px,var(--glowyx-radius-popup,--theme(--radius-sm)_+_var(--glowyx-pad-popup,--spacing(1)))_-_var(--glowyx-pad-popup,--spacing(1)))) py-(--glowyx-pad-item,--spacing(1.5)) ps-2 pe-8 text-sm wrap-anywhere outline-none",
     // No specificity, so that a size of the icon's own wins.
     "[:where(&>svg)]:size-4",
     // What has no text to wrap keeps its size: an icon, a colour dot, a picture, a key.

@@ -120,9 +120,15 @@ export default {
   usage:
     'export function App() {\n  return (\n    <ThemeProvider>\n      <ModeSwitch />\n    </ThemeProvider>\n  );\n}\n\nfunction ModeSwitch() {\n  const { resolvedMode, setMode } = useTheme();\n\n  return (\n    <Button\n      variant="outline"\n      aria-pressed={resolvedMode && resolvedMode === "dark"}\n      onClick={() => setMode(resolvedMode === "dark" ? "light" : "dark")}\n    >\n      Dark mode\n    </Button>\n  );\n}',
   clientUsage: true,
-  examples: ["theme-provider-basic", "theme-provider-settings", "theme-provider-forced"],
+  examples: [
+    "theme-provider-basic",
+    "theme-provider-presets",
+    "theme-provider-settings",
+    "theme-provider-forced",
+  ],
   exampleTitles: {
     "theme-provider-basic": "Light, dark or as the device",
+    "theme-provider-presets": "A main colour, a grey and how dark the night is",
     "theme-provider-settings": "More to choose, and a way back",
     "theme-provider-forced": "A page that is always dark",
   },
@@ -147,8 +153,15 @@ export default {
     {
       id: "settings",
       title: "Themes and other settings",
-      text: "Besides the mode it remembers a theme, a main colour, corners, density and all else in `themeSettings`. This version has no stylesheet for them: style their classes in your own CSS. Your themes have to be named in `allowed`; a stored name that isn't in the lists is ignored, so nobody can put a class into your page through the storage. Only what a person chose is stored, so a new default of yours reaches everybody else.",
+      text: "Besides the mode it remembers a theme, a main colour, corners, density and all else in `themeSettings`. Each choice is a class on `html`. Your themes have to be named in `allowed`; a stored name that isn't in the lists is ignored, so nobody can put a class into your page through the storage. Only what a person chose is stored, so a new default of yours reaches everybody else.",
       code: '<ThemeProvider\n  allowed={{ theme: ["ink", "forest"], density: ["compact", "normal"] }}\n  defaultSettings={{ theme: "forest" }}\n>\n  {children}\n</ThemeProvider>',
+    },
+    {
+      id: "stylesheets",
+      title: "The stylesheets of the settings",
+      text: "What a class looks like stands in a file of `glowyx-ui/themes/`. Import one for each setting that you offer, after `theme.css`, or without Tailwind after `styles.css`. These are the ones for colours. Until its file is there, a setting gives its class and changes nothing; `wireframe` alone needs none.",
+      code: '@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/preset-brand.css";\n@import "glowyx-ui/themes/preset-gray.css";\n@import "glowyx-ui/themes/preset-night.css";\n@import "glowyx-ui/themes/mode-contrast.css";\n@import "glowyx-ui/themes/mode-signals.css";',
+      lang: "css",
     },
     {
       id: "cookie",

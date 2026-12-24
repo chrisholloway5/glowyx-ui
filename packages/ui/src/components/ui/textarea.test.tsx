@@ -64,7 +64,7 @@ describe("Textarea", () => {
     const box = screen.getByLabelText("Bio");
     expect(ref.current).toBe(box);
     expect(box.className).toContain("border-red-500");
-    expect(box.className).not.toMatch(/(^|\s)border-input(\s|$)/);
+    expect(box.className).not.toContain("--field-line)");
   });
 
   it("puts data-slot on every part", () => {

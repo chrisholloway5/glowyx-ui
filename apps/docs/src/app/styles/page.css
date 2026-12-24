@@ -35,9 +35,13 @@
   }
 }
 
-/* Room for as many lines as the code will have, so that nothing below it moves when it arrives. */
+/*
+ * Room for as many lines as the code will have, so that nothing below it moves when it arrives. Where
+ * the code scrolls in a box that is no higher than --most, the room is no higher either.
+ */
 .late-room {
-  min-height: calc(var(--lines, 4) * 1lh + 1.5rem + 2px);
+  box-sizing: content-box;
+  min-height: min(var(--lines, 4) * 1lh, var(--most, 999rem) - 1.5rem);
 }
 
 /* An example that moves stands still from the first paint, until site/held.tsx puts its button there. */

@@ -44,6 +44,36 @@ test("a page fetches a file's code when somebody opens it, and once", async ({ p
   expect(asked).toHaveLength(2);
 });
 
+test("nothing moves when code arrives, whether its box scrolls or shows all of it", async ({
+  page,
+}) => {
+  let answer = () => {};
+  const asked = new Promise<void>((done) => {
+    answer = done;
+  });
+  await page.route("**/code/**", async (route) => {
+    await asked;
+    await route.continue();
+  });
+  await page.goto("/docs/components/select/", { waitUntil: "networkidle" });
+  await page.getByRole("tab", { name: "Code", exact: true }).first().click();
+  const manual = await openManual(page);
+  // Files of a few lines, and some with more than a box shows at once.
+  const files = manual.getByRole("listitem");
+  await expect(files.nth(5)).toBeVisible();
+  for (const file of await files.all()) {
+    if ((await file.locator("details[open]").count()) === 0) await file.locator("summary").click();
+  }
+  const boxes = [page.getByRole("tabpanel", { name: "Code" }).first(), ...(await files.all())];
+  const heights = () =>
+    Promise.all(boxes.map(async (box) => Math.round((await box.boundingBox())?.height ?? 0)));
+  const before = await heights();
+  expect(Math.min(...before)).toBeGreaterThan(100);
+  answer();
+  for (const box of boxes) await expect(box.locator("pre")).toContainText("export");
+  expect(await heights()).toEqual(before);
+});
+
 withClipboard("a file is copied without being opened", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/select/");
@@ -140,5 +170,20 @@ test.describe("without script", () => {
     await page.goto("/docs/components/select/");
     const link = page.locator("a", { hasText: "select.tsx on GitHub" });
     await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\/.+\/select\.tsx$/);
+  });
+
+  test("every tab's panel shows, under its name", async ({ page }) => {
+    await page.goto("/docs/blocks/analytics-dashboard/");
+    const panels = page.locator("main [role=tabpanel]");
+    await expect(panels).toHaveCount(3);
+    for (const panel of await panels.all()) await expect(panel).toBeVisible();
+    await expect(page.getByRole("tab")).toHaveCount(0);
+    const names = await panels.evaluateAll((all) =>
+      all.map((panel) => getComputedStyle(panel, "::before").content),
+    );
+    expect(names).toEqual(['"CLI"', '"Package"', '"Manual"']);
+    // What a panel holds can be read or followed. A button would do nothing.
+    await expect(panels.getByRole("link").first()).toBeVisible();
+    await expect(panels.getByRole("button")).toHaveCount(0);
   });
 });

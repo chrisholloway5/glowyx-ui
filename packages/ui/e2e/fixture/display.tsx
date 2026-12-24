@@ -184,8 +184,6 @@ function LongText() {
         <CardFooter>
           <Button style={{ minWidth: 140 }}>Save</Button>
           <Button style={{ minWidth: 140 }}>Discard</Button>
-          {/* What Base UI puts beside a trigger while its popup is open. */}
-          <span aria-hidden="true" style={{ position: "fixed" }} />
         </CardFooter>
       </Card>
       <Alert variant="info">{long}</Alert>
@@ -216,6 +214,21 @@ function Footers() {
       <CardFooter>
         <p>You can change this at any time in the settings of your team.</p>
         <Button>Save</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+/** Two buttons that need a line each. While the popover is open, Base UI puts hidden elements beside its button. */
+function Buttons() {
+  return (
+    <Card style={{ width: 240 }}>
+      <CardFooter data-testid="buttons">
+        <Button variant="outline">Save as a draft</Button>
+        <Popover>
+          <PopoverTrigger render={<Button />}>Choose a date</PopoverTrigger>
+          <PopoverContent aria-label="Date">Monday, 4 May</PopoverContent>
+        </Popover>
       </CardFooter>
     </Card>
   );
@@ -286,6 +299,7 @@ function App() {
       <Orders />
       <LongText />
       <Footers />
+      <Buttons />
       <Grid />
       <Fills />
     </main>

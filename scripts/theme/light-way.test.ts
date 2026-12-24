@@ -193,4 +193,16 @@ describe("an app that takes the classes of every piece", { timeout: 180_000 }, (
       Array.from(theme.matchAll(/^@source "\.\/(.+)\/\*\.js";$/gm), ([, name]) => name),
     ).toEqual([...folders, "hooks", "lib"]);
   });
+
+  // They came with 4.1. An earlier Tailwind takes them for a path without quotes, and stops the build.
+  it("has no line that stops Tailwind 4.0: `@source not` or `@source inline()`", () => {
+    const read = (name: string): string => {
+      const css = readFileSync(join(src, "styles", name), "utf8");
+      const imported = Array.from(css.matchAll(/^@import "\.\/(.+)";$/gm), ([, file = ""]) => file);
+      return [css, ...imported.map(read)].join("\n");
+    };
+    const theme = read("theme.css");
+    expect(theme).toContain("--primary: ");
+    expect(theme.match(/@source (?!").*/g) ?? []).toEqual([]);
+  });
 });

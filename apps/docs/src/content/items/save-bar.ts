@@ -194,7 +194,7 @@ export default {
     {
       id: "leaving",
       title: "Leaving the page",
-      text: "Links in the page wait for an answer. For the back button, and for links that a menu has already closed, pass `router`: [useLeaveGuard](/docs/hooks/use-leave-guard/) says how. When the tab is closed only the browser can ask, in its own words.",
+      text: "Links in the page wait for an answer. For the back button, and for links that a menu has already closed, pass `router`: the page of `useLeaveGuard` says how. When the tab is closed only the browser can ask, in its own words.",
     },
     {
       id: "when",

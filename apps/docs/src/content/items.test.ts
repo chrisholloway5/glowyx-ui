@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
 import { propsTableId } from "../site/props-table";
-import type { Item } from "./item";
 import { hasPage, isDrawn, itemHref } from "./kinds";
 import { allPages } from "./pages";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";
@@ -27,16 +26,15 @@ const homes = new Map(
   ).flat(),
 );
 const blocks = items.flatMap((item) => (item.kind === "block" ? [item] : []));
+/** Addresses on a piece's page that stand outside its sections: the frame's, the panel's, the foot's. */
+const taken = ["content", "on-this-page", "playground", "built-with", "used-in", "more"];
 
-/** Every text of an entry in which backticks mark code. */
-function markedTexts(item: Item): string[] {
-  if (item.kind === "lib") return [];
-  return [
-    ...(item.notes ?? []).map(({ text }) => text),
-    ...("makeItYours" in item ? item.makeItYours.map(({ text }) => text) : []),
-    ...("accessibility" in item && item.accessibility ? [item.accessibility] : []),
-    ...("motion" in item && item.motion ? [item.motion] : []),
-  ];
+/** What an entry says in sentences, wherever it stands in it. Between backticks is code. */
+function textsIn(value: unknown, key = ""): string[] {
+  if (typeof value === "string")
+    return /^(?:text|description|action|accessibility|motion)$/.test(key) ? [value] : [];
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([name, inner]) => textsIn(inner, name));
 }
 
 describe("every entry", () => {
@@ -52,9 +50,22 @@ describe("every entry", () => {
     expect(keywords.filter((word) => word !== word.trim() || word === title)).toEqual([]);
   });
 
-  it.each(items)("$id: closes every backtick that marks code", (item) => {
-    for (const text of markedTexts(item)) expect(text.split("`").length % 2, text).toBe(1);
-  });
+  it.each(items)(
+    "$id: closes every backtick that marks code, and writes no other Markdown",
+    (item) => {
+      for (const text of textsIn(item)) {
+        expect(text.split("`").length % 2, text).toBe(1);
+        expect(text).not.toMatch(/\]\((?:\/|#|https?:)|\*\*\w/);
+      }
+    },
+  );
+
+  it.each(withUsage)(
+    "$id: gives no note an address that its page has already",
+    ({ notes = [] }) => {
+      expect(notes.map(({ id }) => id).filter((id) => taken.includes(id))).toEqual([]);
+    },
+  );
 
   it("uses every example file on exactly one page, and names it after that page's piece", () => {
     const files = readdirSync(join(docsRoot, "src", "examples"))

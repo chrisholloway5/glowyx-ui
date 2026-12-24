@@ -156,7 +156,7 @@ export default {
     {
       id: "which",
       title: "This, a dialog, or an undo",
-      text: "This is for small steps that people take often and can take back with a little work, such as removing one member. For what can't be undone, or touches more than one thing, use [Confirm](/docs/components/confirm/): a dialog is harder to answer by habit. Best of all is not to ask: do it at once and offer Undo in a Toast.",
+      text: "This is for small steps that people take often and can take back with a little work, such as removing one member. For what can't be undone, or touches more than one thing, use Confirm: a dialog is harder to answer by habit. Best of all is not to ask: do it at once and offer Undo in a Toast.",
     },
     {
       id: "focus",

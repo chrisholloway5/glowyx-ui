@@ -587,7 +587,7 @@ export const TabNavCount = forwardRef<HTMLElement, TabNavCountProps>(function Ta
       data-slot="tab-nav-count"
       variant="secondary"
       className={cn(
-        "min-w-5 justify-center bg-foreground/8 px-1.5 py-0 text-inherit [[aria-current]_&]:bg-primary/12 [[aria-current]_&]:text-primary",
+        "min-w-5 justify-center bg-foreground/8 px-1.5 py-0 text-inherit [[aria-current]_&]:bg-primary/12 [[aria-current]_&]:text-[color-mix(in_oklab,--theme(--color-primary)_75%,--theme(--color-foreground))]",
         inMenu && "ms-auto",
         className,
       )}
