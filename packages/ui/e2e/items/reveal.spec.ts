@@ -1,8 +1,8 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage } from "./page.js";
+import { itemPage } from "./page.js";
 
 // What useReveal promises to every effect that plays when it is seen, shown with Split Text.
-const { open } = effectPage("reveal");
+const { open } = itemPage("reveal");
 
 /** How many pieces can't be seen. */
 const hidden = (root: Locator) =>
