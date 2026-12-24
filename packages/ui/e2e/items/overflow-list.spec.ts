@@ -91,3 +91,16 @@ test("on paper every item is there", async ({ page }) => {
   expect(now.lines).toBeGreaterThan(1);
   expect(now.out).toBe(false);
 });
+
+test("items narrower than the more button stay away until they have room", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  for (const width of [260, 220, 180, 140, 200]) {
+    await setWidth(page, width);
+    const now = await look(page, "short");
+    expect(now, `at ${width}`).toMatchObject({ cells: 2, out: false, more: "2 more" });
+  }
+  await setWidth(page, 900);
+  expect((await look(page, "short")).cells).toBe(3);
+});
