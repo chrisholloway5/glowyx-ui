@@ -65,7 +65,7 @@ export interface CorrelationMatrixOwnProps extends Omit<ChartFigureProps, "anima
     | undefined;
   /** With places for {first} and {second}. Default "{first} and {second}". */
   pairLabel?: string | undefined;
-  /** What the slider says. Default "Price and Rating: 0.62, medium, 140 rows, may be chance". */
+  /** What the slider says. Default "Price and Rating: 0.62, medium, 140 rows, May be chance". */
   pairText?: ((pair: CorrelationPair) => string) | undefined;
   /** With a place for {count}. Default "{count} rows". */
   countLabel?: string | undefined;
@@ -110,14 +110,14 @@ const defaultStrengths = ["none", "weak", "medium", "strong"] as const;
 const sayPair = (
   { value, text, strength, count, chance }: CorrelationPair,
   name: string,
-  countLabel: string,
+  countText: (count: number) => string,
   chanceLabel: string,
 ) =>
   `${name}: ${[
     text,
     ...(value === null ? [] : [strength]),
-    ...(count === undefined ? [] : [fillTemplate(countLabel, { count })]),
-    ...(chance ? [chanceLabel.toLocaleLowerCase()] : []),
+    ...(count === undefined ? [] : [countText(count)]),
+    ...(chance ? [chanceLabel] : []),
   ].join(", ")}`;
 
 /** How strongly each pair of measures moves together, from -1 to 1. */
@@ -167,6 +167,7 @@ export const CorrelationMatrix = forwardRef<HTMLElement, CorrelationMatrixProps>
       const valueAt = (i: number, j: number) => {
         // One half of a matrix says all there is to say.
         const value = matrix[i]?.[j] ?? matrix[j]?.[i] ?? null;
+        if (i === j && matrix[i]?.[i] === undefined) return 1;
         // Past an end by more than float noise it is no correlation.
         if (value === null || !(Math.abs(value) <= 1 + 1e-9)) return null;
         return Math.min(1, Math.max(-1, value));
@@ -215,12 +216,17 @@ export const CorrelationMatrix = forwardRef<HTMLElement, CorrelationMatrixProps>
     const { valueAt, chanceAt, write, cellAt, places, rows, pairs } = view;
     // The other half says the same again, but the cursor has to know the two apart.
     const items = useMemo(
-      () => pairs.map(([i, j, second]) => `${i} ${j}${part === "full" && second ? " again" : ""}`),
-      [pairs, part],
+      () =>
+        pairs.map(
+          ([i, j, second]) => `${names[i]}:${names[j]}${part === "full" && second ? " again" : ""}`,
+        ),
+      [pairs, part, names],
     );
 
     const nameOf = (i: number, j: number) =>
       fillTemplate(pairLabel, { first: names[i] as string, second: names[j] as string });
+    const countText = (count: number) =>
+      fillTemplate(countLabel, { count: new Intl.NumberFormat(locale).format(count) });
     const textOf = (i: number, j: number) => {
       const value = valueAt(i, j);
       return value === null ? noValueLabel : write(value);
@@ -324,6 +330,8 @@ export const CorrelationMatrix = forwardRef<HTMLElement, CorrelationMatrixProps>
           {...{ slot, rows, cellAt, part, mark, items, places, nameAt, actionText, hintLabel }}
           label={props.label}
           columns={rows}
+          // In a right-to-left page "-0.58" would turn into "0.58-", and "0.26?" into "?0.26".
+          className="[&_[data-slot=correlation-matrix-value]]:[unicode-bidi:plaintext]"
           showValues={
             n >= MANY && showValues === "auto" && mark !== "number" ? "never" : showValues
           }
@@ -336,13 +344,13 @@ export const CorrelationMatrix = forwardRef<HTMLElement, CorrelationMatrixProps>
           }
           textAt={(index) => {
             const pair = pairAt(index);
-            return pairText?.(pair) ?? sayPair(pair, nameAt(index), countLabel, chanceLabel);
+            return pairText?.(pair) ?? sayPair(pair, nameAt(index), countText, chanceLabel);
           }}
           tooltipAt={(index) => {
             const { value, text, strength, count, chance } = pairAt(index);
             const step = scale.stepOf(value);
             const notes = [
-              ...(count === undefined ? [] : [fillTemplate(countLabel, { count })]),
+              ...(count === undefined ? [] : [countText(count)]),
               ...(chance ? [chanceLabel] : []),
             ];
             return {

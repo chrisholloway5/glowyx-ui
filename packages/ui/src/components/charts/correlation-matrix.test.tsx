@@ -71,13 +71,13 @@ describe("CorrelationMatrix", () => {
     expect(said()).toBe("Price and Rating: 0.62, medium, 140 rows");
     await userEvent.tab();
     await userEvent.keyboard("{ArrowDown}");
-    expect(said()).toBe("Price and Returns: -0.20, weak, 140 rows, may be chance");
+    expect(said()).toBe("Price and Returns: -0.20, weak, 140 rows, May be chance");
     const tooltip = document.querySelector('[data-slot="chart-tooltip"]');
     expect(tooltip).toHaveTextContent("Price and Returnsweak-0.20140 rows · May be chance");
     await userEvent.keyboard("{ArrowRight}");
     expect(said()).toBe("Rating and Returns: No data, 140 rows");
     await userEvent.keyboard("{ArrowDown}");
-    expect(said()).toBe("Rating and Orders: 0.05, none, 140 rows, may be chance");
+    expect(said()).toBe("Rating and Orders: 0.05, none, 140 rows, May be chance");
   });
 
   it("marks what may be chance by more than its colour", () => {
@@ -100,6 +100,28 @@ describe("CorrelationMatrix", () => {
       "Returns",
     ]);
     expect(said()).toContain("Returns and Orders");
+  });
+
+  it("keeps the reader's pair when the measures come in another order", () => {
+    const { rerender } = render(chart());
+    fireEvent.change(slider(), { target: { value: "5" } });
+    expect(said()).toContain("Returns and Orders");
+    const turned = matrix.map((row) => [...row].reverse()).reverse();
+    rerender(chart({ names: [...names].reverse(), matrix: turned }));
+    expect(said()).toBe("Orders and Returns: 0.45, medium");
+  });
+
+  it("writes how many rows as the language does, and leaves the words as they are", () => {
+    render(
+      chart({
+        locale: "de-DE",
+        counts: names.map(() => names.map(() => 12000)),
+        significant: [[], [false]],
+        countLabel: "{count} Zeilen",
+        chanceLabel: "Vielleicht Zufall",
+      }),
+    );
+    expect(said()).toBe("Price and Rating: 0,62, medium, 12.000 Zeilen, Vielleicht Zufall");
   });
 
   it("picks the same pair in either half", async () => {
@@ -144,6 +166,19 @@ describe("CorrelationMatrix", () => {
   it("takes one half of a matrix, and nothing that is no correlation", () => {
     render(chart({ matrix: [[1], [0.5, 1], [3, Number.NaN, 1], [-0.001, 1.0000000001]] }));
     expect(cells()).toEqual(["0.50", "", "", "0.00", "1.00", ""]);
+  });
+
+  it("keeps the sign before the number in a right-to-left page", () => {
+    render(chart());
+    expect(slots("matrix")[0]?.className).toContain(
+      "[&_[data-slot=correlation-matrix-value]]:[unicode-bidi:plaintext]",
+    );
+  });
+
+  it("knows the diagonal of a half that leaves it out", () => {
+    render(chart({ names: ["A", "B"], matrix: [[], [0.5]], diagonal: true }));
+    expect(cells()).toEqual(["1.00", "0.50", "1.00"]);
+    expect(within(screen.getByRole("table")).getAllByRole("row")[1]).toHaveTextContent("A1.000.50");
   });
 
   it("writes no numbers in the cells from twelve measures on", () => {

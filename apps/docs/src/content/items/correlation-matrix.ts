@@ -76,7 +76,7 @@ const correlationMatrixProps = {
   pairText: {
     type: "(pair) => string",
     description:
-      'What the slider says, in place of "Price and Rating: 0.62, medium, 140 rows, may be chance".',
+      'What the slider says, in place of "Price and Rating: 0.62, medium, 140 rows, May be chance".',
   },
   countLabel: {
     type: "string",
