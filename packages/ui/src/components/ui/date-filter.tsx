@@ -412,7 +412,8 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
             isRefused && !isWhole && "text-destructive",
           )}
         >
-          {sentence()}
+          {/* A range that begins with a digit would be torn apart on a page of the other direction. */}
+          <bdi>{sentence()}</bdi>
         </p>
         <div data-slot="date-filter-actions" className="flex flex-wrap justify-end gap-2">
           <Button size="sm" variant="ghost" onClick={() => settle(null, draftOf(null, first))}>

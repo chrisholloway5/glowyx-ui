@@ -466,10 +466,12 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
           className={cn(
             "mt-1.5 wrap-break-word text-muted-foreground",
             size === "sm" ? "min-h-4 text-xs" : "min-h-5 text-sm",
+            // The Field's own sentence stands in its place then.
+            "empty:in-[[data-slot=field][data-invalid]]:hidden",
             isMarked && "text-destructive",
           )}
         >
-          {line}
+          {line && <bdi>{line}</bdi>}
         </p>
         {region}
         <FieldGroupInput {...group.inputProps} />
