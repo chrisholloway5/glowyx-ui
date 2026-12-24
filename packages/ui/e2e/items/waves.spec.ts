@@ -69,16 +69,18 @@ test("shows its first frame when it stands still, and without script", async ({ 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Bare");
   const still = await page.screenshot();
+  // Chromium now and then draws the same frame with a blur that differs by up to 9 of 255. A swell that
+  // has moved by a five-hundredth of its period differs by 20.
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "Bare", { hydrate: "never" });
   await page.waitForTimeout(2000);
-  expect(await difference(page, still, await page.screenshot())).toBeLessThanOrEqual(8);
+  expect(await difference(page, still, await page.screenshot())).toBeLessThanOrEqual(12);
   await open(page, "Bare");
   await hold(page, 0);
-  expect(await difference(page, still, await page.screenshot())).toBeLessThanOrEqual(8);
+  expect(await difference(page, still, await page.screenshot())).toBeLessThanOrEqual(12);
   // And there is something to compare: a third of the way on, the light is elsewhere.
   await hold(page, 0.33);
-  expect(await difference(page, still, await page.screenshot())).toBeGreaterThan(8);
+  expect(await difference(page, still, await page.screenshot())).toBeGreaterThan(20);
 });
 
 test("pausing holds the frame it is on, and playing goes on from there", async ({ page }) => {
