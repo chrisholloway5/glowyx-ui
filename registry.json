@@ -2073,6 +2073,18 @@
       ]
     },
     {
+      "name": "conversation-marker",
+      "type": "registry:ui",
+      "title": "Conversation Marker",
+      "description": "A line between messages: a new day, unread, a change of model, or a point to return to.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/conversation-marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -2080,6 +2092,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "model-mark",
+      "type": "registry:ui",
+      "title": "Model Mark",
+      "description": "A neutral mark for a model or its maker, drawn from its name: no logos needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/model-mark.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5231,6 +5255,18 @@
       ]
     },
     {
+      "name": "use-smooth-text",
+      "type": "registry:hook",
+      "title": "useSmoothText",
+      "description": "Lets text that arrives in lumps appear at an even pace, without falling behind.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-smooth-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-stable-callback",
       "type": "registry:hook",
       "title": "useStableCallback",
@@ -5274,6 +5310,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-step-up.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-stick-to-bottom",
+      "type": "registry:hook",
+      "title": "useStickToBottom",
+      "description": "Keeps a scrolling area at its end while it grows, until the reader scrolls away.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-stick-to-bottom.ts",
           "type": "registry:hook"
         }
       ]
@@ -5346,6 +5394,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-virtual-rows.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-voice-recorder",
+      "type": "registry:hook",
+      "title": "useVoiceRecorder",
+      "description": "Records the microphone and hands you the sound, with its permission and its errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-voice-recorder.ts",
           "type": "registry:hook"
         }
       ]

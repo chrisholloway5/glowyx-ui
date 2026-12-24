@@ -87,6 +87,7 @@ import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import confirmItem from "../content/items/confirm.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
+import conversationMarkerItem from "../content/items/conversation-marker.ts";
 import copyButtonItem from "../content/items/copy-button.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyTextItem from "../content/items/copy-text.ts";
@@ -351,6 +352,7 @@ import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
+import modelMarkItem from "../content/items/model-mark.ts";
 import moneyItem from "../content/items/money.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
@@ -578,10 +580,12 @@ import useScrollSpyItem from "../content/items/use-scroll-spy.ts";
 import useScrollStateItem from "../content/items/use-scroll-state.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
+import useSmoothTextItem from "../content/items/use-smooth-text.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
+import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
@@ -589,6 +593,7 @@ import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
+import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
@@ -770,7 +775,9 @@ export const items: readonly Item[] = [
   slashToggleIconsItem,
   taskStatusIconItem,
   themeIconItem,
+  conversationMarkerItem,
   messageItem,
+  modelMarkItem,
   promptInputItem,
   cartButtonItem,
   payButtonItem,
@@ -991,16 +998,19 @@ export const items: readonly Item[] = [
   useScrollRestoreItem,
   useScrollSpyItem,
   useScrollStateItem,
+  useSmoothTextItem,
   useStableCallbackItem,
   useSteadyPendingItem,
   useStepsItem,
   useStepUpItem,
+  useStickToBottomItem,
   useTargetRectItem,
   useTextFormatItem,
   useThrottledCallbackItem,
   useTimeoutItem,
   useToggleItem,
   useVirtualRowsItem,
+  useVoiceRecorderItem,
   useWindowSizeItem,
   addressFormatsItem,
   arcPathItem,

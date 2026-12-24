@@ -676,6 +676,13 @@ export {
   type ContextMenuTriggerProps,
 } from "./components/ui/context-menu.js";
 export {
+  ConversationMarker,
+  ConversationMarkerAction,
+  type ConversationMarkerActionProps,
+  type ConversationMarkerOwnProps,
+  type ConversationMarkerProps,
+} from "./components/ui/conversation-marker.js";
+export {
   CopyButton,
   type CopyButtonOwnProps,
   type CopyButtonProps,
@@ -1116,6 +1123,12 @@ export {
   type MessageTimeOwnProps,
   type MessageTimeProps,
 } from "./components/ui/message.js";
+export {
+  ModelMark,
+  type ModelMarkOwnProps,
+  type ModelMarkProps,
+  modelInitials,
+} from "./components/ui/model-mark.js";
 export {
   NativeSelect,
   NativeSelectGroup,
@@ -2108,6 +2121,11 @@ export {
   useScrollState,
 } from "./hooks/use-scroll-state.js";
 export { type SectionPointerHandlers, useSectionPointer } from "./hooks/use-section-pointer.js";
+export {
+  type UseSmoothTextOptions,
+  type UseSmoothTextReturn,
+  useSmoothText,
+} from "./hooks/use-smooth-text.js";
 export { useStableCallback } from "./hooks/use-stable-callback.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
 export {
@@ -2125,6 +2143,12 @@ export {
   type UseStepsReturn,
   useSteps,
 } from "./hooks/use-steps.js";
+export {
+  type ScrollToEndOptions,
+  type UseStickToBottomOptions,
+  type UseStickToBottomReturn,
+  useStickToBottom,
+} from "./hooks/use-stick-to-bottom.js";
 export {
   type RectTarget,
   type TargetRect,
@@ -2148,6 +2172,14 @@ export {
   type VirtualRows,
   type VirtualRowsOptions,
 } from "./hooks/use-virtual-rows.js";
+export {
+  type UseVoiceRecorderOptions,
+  type UseVoiceRecorderReturn,
+  useVoiceRecorder,
+  type VoiceRecorderError,
+  type VoiceRecorderState,
+  type VoiceRecording,
+} from "./hooks/use-voice-recorder.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
 export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
 export {

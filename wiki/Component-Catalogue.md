@@ -247,7 +247,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Conversation Marker](https://chrisholloway5.github.io/glowyx-ui/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
 | [Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |
+| [Model Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
 | [Prompt Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
 
 ## Commerce
@@ -493,16 +495,19 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useScrollRestore](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-restore/) | Brings a scrolling area back to where it was when people return to a page. |
 | [useScrollSpy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-spy/) | Tells which section of a page the reader is in. |
 | [useScrollState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-state/) | Tells whether the page or an area is at its start, at its end, and which way it moves. |
+| [useSmoothText](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-smooth-text/) | Lets text that arrives in lumps appear at an even pace, without falling behind. |
 | [useStableCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-stable-callback/) | A function that keeps its identity and still sees the newest props and state. |
 | [useSteadyPending](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steady-pending/) | Turns a loading flag into one that never flickers: it waits, then stays a moment. |
 | [useSteps](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steps/) | Keeps the place in a list of steps: where you are, what is done, where you may go. |
 | [useStepUp](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-step-up/) | Runs a sensitive action, asks who you are if the server wants it, then runs it again. |
+| [useStickToBottom](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-stick-to-bottom/) | Keeps a scrolling area at its end while it grows, until the reader scrolls away. |
 | [useTargetRect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
 | [useTextFormat](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
 | [useThrottledCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
 | [useTimeout](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
 | [useToggle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |
 | [useVirtualRows](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
+| [useVoiceRecorder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |
 | [useWindowSize](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-window-size/) | The width and height of the window, at most once a frame. |
 
 <!-- /sync:catalogue -->

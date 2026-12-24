@@ -565,6 +565,21 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/popup-styles",
   ],
+  "conversation-marker": [
+    "components/ui/conversation-marker",
+    "components/ui/button",
+    "hooks/use-date-settings",
+    "hooks/use-format-locale",
+    "hooks/use-hydrated",
+    "hooks/use-now",
+    "hooks/use-part",
+    "lib/button-variants",
+    "lib/date-format",
+    "lib/date-utils",
+    "lib/merge-class-name",
+    "lib/relative-format",
+    "lib/time-zone",
+  ],
   "copy-button": [
     "components/ui/copy-button",
     "components/icons/copy-check-icon",
@@ -1032,6 +1047,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/run-status",
     "lib/time-zone",
+  ],
+  "model-mark": [
+    "components/ui/model-mark",
+    "hooks/use-part",
+    "lib/avatar-initials",
+    "lib/seeded-random",
   ],
   "native-select": [
     "components/ui/native-select",
@@ -1890,10 +1911,20 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-scroll-restore": ["hooks/use-scroll-restore"],
   "use-scroll-spy": ["hooks/use-scroll-spy", "hooks/use-reduced-motion"],
   "use-scroll-state": ["hooks/use-scroll-state"],
+  "use-smooth-text": [
+    "hooks/use-smooth-text",
+    "hooks/use-page-visible",
+    "hooks/use-reduced-motion",
+  ],
   "use-stable-callback": ["hooks/use-stable-callback"],
   "use-steady-pending": ["hooks/use-steady-pending"],
   "use-step-up": ["hooks/use-step-up", "hooks/use-form-submit"],
   "use-steps": ["hooks/use-steps"],
+  "use-stick-to-bottom": [
+    "hooks/use-stick-to-bottom",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-reduced-motion",
+  ],
   "use-target-rect": ["hooks/use-target-rect"],
   "use-text-format": [
     "hooks/use-text-format",
@@ -1910,6 +1941,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-timeout": ["hooks/use-timeout", "hooks/use-stable-callback"],
   "use-toggle": ["hooks/use-toggle"],
   "use-virtual-rows": ["hooks/use-virtual-rows"],
+  "use-voice-recorder": ["hooks/use-voice-recorder", "hooks/use-stable-callback"],
   "use-window-size": ["hooks/use-window-size"],
   "virtual-list": [
     "components/ui/virtual-list",

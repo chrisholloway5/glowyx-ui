@@ -30,6 +30,16 @@ export function Long() {
   );
 }
 
+export function Handoff() {
+  return (
+    <div data-glowyx-conversation-marker="" style={{ width: 412 }}>
+      <ConversationMarker>
+        Passed on to the billing agent, who can see payments and send money back
+      </ConversationMarker>
+    </div>
+  );
+}
+
 export function LateYesterday() {
   return (
     <ConversationMarker data-glowyx-conversation-marker="" kind="day" date="2026-12-23T23:30:00Z" />

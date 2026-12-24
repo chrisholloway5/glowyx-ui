@@ -273,6 +273,10 @@
       "types": "./dist/components/ui/context-menu.d.ts",
       "default": "./dist/components/ui/context-menu.js"
     },
+    "./conversation-marker": {
+      "types": "./dist/components/ui/conversation-marker.d.ts",
+      "default": "./dist/components/ui/conversation-marker.js"
+    },
     "./copy-button": {
       "types": "./dist/components/ui/copy-button.d.ts",
       "default": "./dist/components/ui/copy-button.js"
@@ -616,6 +620,10 @@
     "./message": {
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
+    },
+    "./model-mark": {
+      "types": "./dist/components/ui/model-mark.d.ts",
+      "default": "./dist/components/ui/model-mark.js"
     },
     "./money": {
       "types": "./dist/lib/money.d.ts",
@@ -1309,6 +1317,10 @@
       "types": "./dist/hooks/use-section-pointer.d.ts",
       "default": "./dist/hooks/use-section-pointer.js"
     },
+    "./use-smooth-text": {
+      "types": "./dist/hooks/use-smooth-text.d.ts",
+      "default": "./dist/hooks/use-smooth-text.js"
+    },
     "./use-stable-callback": {
       "types": "./dist/hooks/use-stable-callback.d.ts",
       "default": "./dist/hooks/use-stable-callback.js"
@@ -1324,6 +1336,10 @@
     "./use-steps": {
       "types": "./dist/hooks/use-steps.d.ts",
       "default": "./dist/hooks/use-steps.js"
+    },
+    "./use-stick-to-bottom": {
+      "types": "./dist/hooks/use-stick-to-bottom.d.ts",
+      "default": "./dist/hooks/use-stick-to-bottom.js"
     },
     "./use-target-rect": {
       "types": "./dist/hooks/use-target-rect.d.ts",
@@ -1348,6 +1364,10 @@
     "./use-virtual-rows": {
       "types": "./dist/hooks/use-virtual-rows.d.ts",
       "default": "./dist/hooks/use-virtual-rows.js"
+    },
+    "./use-voice-recorder": {
+      "types": "./dist/hooks/use-voice-recorder.d.ts",
+      "default": "./dist/hooks/use-voice-recorder.js"
     },
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",

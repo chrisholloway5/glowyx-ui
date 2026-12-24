@@ -156,7 +156,7 @@ export const ConversationMarker = forwardRef<HTMLElement, ConversationMarkerProp
               className={cn(
                 "wrap-anywhere min-w-0",
                 // In the middle the icon is in the row of words, or it would stand far from them once they wrap.
-                variant === "note" ? "flex items-start gap-1.5" : "text-balance text-center",
+                variant === "note" ? "flex items-start gap-1.5" : "text-pretty text-center",
                 isPill && [
                   // Round with one row, and with more no rounder than that.
                   "rounded-[min(calc(var(--radius)*4),0.875rem)] border border-transparent px-3 py-1",

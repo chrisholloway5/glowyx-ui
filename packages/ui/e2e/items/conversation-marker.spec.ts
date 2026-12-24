@@ -50,6 +50,29 @@ test("long words wrap, with the lines beside their first row", async ({ page }) 
   expect(box.action.height).toBe(24);
 });
 
+test("words that wrap fill the room, so that the lines don't stand far away from them", async ({
+  page,
+}) => {
+  const root = await open(page, "Handoff");
+  const free = await root.evaluate((el) => {
+    const [before, after] = [...el.querySelectorAll("[data-slot=conversation-marker-line]")].map(
+      (line) => line.getBoundingClientRect(),
+    );
+    const words = document.createRange();
+    words.selectNodeContents(
+      el.querySelector("[data-slot=conversation-marker-text]") as HTMLElement,
+    );
+    const rows = [...words.getClientRects()].map(({ width }) => width);
+    return {
+      rows: rows.length,
+      room: (after?.left ?? 0) - (before?.right ?? 0) - Math.max(...rows),
+    };
+  });
+  expect(free.rows).toBeGreaterThan(1);
+  // 12 on each side, and what a word leaves over.
+  expect(free.room).toBeLessThan(90);
+});
+
 test.describe("in Tokyo", () => {
   test.use({ timezoneId: "Asia/Tokyo", locale: "de-DE" });
 
