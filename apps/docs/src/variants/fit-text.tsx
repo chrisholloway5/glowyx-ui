@@ -9,7 +9,7 @@ export default function FitTextVariant({ by, grow, lines }: CombinationOf<typeof
         by={by}
         grow={grow === "true"}
         eachLine={lines === "each"}
-        max={by === "box" ? 80 : undefined}
+        max={by === "box" && grow === "true" ? 80 : undefined}
       >
         {grow === "true" ? "Open\nuntil dusk" : "Open each evening\nuntil dusk"}
       </FitText>
