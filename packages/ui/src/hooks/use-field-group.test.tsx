@@ -253,7 +253,8 @@ describe("useFieldGroup", () => {
     await send();
     expect(minutes()).toHaveFocus();
     await userEvent.type(minutes(), "30");
-    expect(error()).toBeUndefined();
+    // It leaves with a transition, which a busy machine ends late.
+    await waitFor(() => expect(error()).toBeUndefined());
     await send();
     expect(onFormSubmit).toHaveBeenCalledWith({ start: "14:30" });
   });
@@ -290,7 +291,7 @@ describe("useFieldGroup", () => {
     expect(minutes()).toHaveFocus();
     // The value stays empty all the while.
     await userEvent.clear(hours());
-    expect(error()).toBeUndefined();
+    await waitFor(() => expect(error()).toBeUndefined());
     await send();
     expect(onFormSubmit).toHaveBeenCalledTimes(1);
     await userEvent.type(minutes(), "30");

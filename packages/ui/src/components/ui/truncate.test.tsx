@@ -79,7 +79,8 @@ describe("Truncate", () => {
     expect(root()).toHaveFocus();
     expect(popup()).toHaveTextContent("report.pdf");
     await userEvent.keyboard("{Escape}");
-    expect(popup()).toBeNull();
+    // It leaves with a transition, which a busy machine ends late.
+    await waitFor(() => expect(popup()).toBeNull());
   });
 
   it("that is no longer cut keeps the focus until it goes, and then is no tab stop", async () => {

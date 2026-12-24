@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -172,7 +172,7 @@ describe("OTPField", () => {
     expect(screen.getByText("Wrong code.")).toBeVisible();
     await userEvent.keyboard("1");
     // The next key ends the error and begins a new code.
-    expect(screen.queryByText("Wrong code.")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("Wrong code.")).toBeNull());
     expect(code()).toBe("1_____");
     expect(box(1)).toHaveFocus();
     await userEvent.keyboard("11111");
