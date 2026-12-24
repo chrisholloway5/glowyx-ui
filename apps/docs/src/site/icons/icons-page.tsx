@@ -60,7 +60,7 @@ function More() {
   const guide = pageAt("/docs/using-icons/");
   const moving = items.filter(isDrawn).filter(({ kind }) => kind === "icon").length;
   return (
-    <p className="max-w-3xl border-border border-t pt-6 text-muted-foreground">
+    <p className="max-w-3xl text-muted-foreground">
       {moving > 0 ? (
         <>
           Icons that move, such as a menu that turns into a cross, are components of their own:{" "}
@@ -83,11 +83,15 @@ function More() {
   );
 }
 
-const Others = ({ category }: { category: string }) => (
-  <nav aria-label="Other categories" className="border-border border-t pt-6">
+/** Every category's page. They are the way on without script too, where the page of all draws only the first. */
+const Categories = ({ but }: { but?: string }) => (
+  <nav aria-labelledby="categories" className="flex flex-col gap-3 border-border border-t pt-6">
+    <h2 id="categories" className="font-semibold text-lg">
+      {but ? "Other categories" : "Categories"}
+    </h2>
     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
       {Object.entries(iconGroups)
-        .filter(([id]) => id !== category)
+        .filter(([id]) => id !== but)
         .map(([id, { title, count }]) => (
           <li key={id}>
             <TextLink href={`/docs/icons/${id}/`}>{title}</TextLink>{" "}
@@ -122,7 +126,16 @@ export function IconsPage({ category }: { category?: string }) {
           />
         }
         sections={[]}
-        foot={category ? <Others category={category} /> : <More />}
+        foot={
+          category ? (
+            <Categories but={category} />
+          ) : (
+            <div className="flex flex-col gap-10">
+              <Categories />
+              <More />
+            </div>
+          )
+        }
       />
     </>
   );
