@@ -346,6 +346,17 @@ deleted file mode 100644
     expect(print(file?.hunks ?? [])).toEqual([[" a"]]);
   });
 
+  it("keeps a folder called a, where version control writes no marks", () => {
+    const plain = "diff --git a/x.ts a/x.ts\n--- a/x.ts\n+++ a/x.ts\n@@ -1 +1 @@\n-a\n+b\n";
+    expect(parsePatch(plain)).toMatchObject([{ file: "a/x.ts", oldFile: "a/x.ts" }]);
+  });
+
+  it("says of a file with another name and other rights that it was renamed", () => {
+    const both =
+      "diff --git a/x.sh b/y.sh\nold mode 100644\nnew mode 100755\nsimilarity index 100%\nrename from x.sh\nrename to y.sh\n";
+    expect(parsePatch(both)).toMatchObject([{ file: "y.sh", oldFile: "x.sh", reason: "renamed" }]);
+  });
+
   it("isn't misled by the message of the next commit", () => {
     const series = "--- a/x\n+++ b/x\n@@ -1 +1 @@\n-a\n+b\n-- \n2.39\n\nnew file mode 2\n";
     expect(parsePatch(series)).toMatchObject([{ file: "x", change: "modified" }]);

@@ -535,11 +535,15 @@ function namesOfHead(text: string): [string, string] {
   return [unquote(one ?? text), unquote(other ?? text)];
 }
 
-/** Takes "a/" and "b/" away, which version control puts before the names. Another folder stays. */
+/**
+ * Takes "a/" and "b/" away, which version control puts before the names. Another folder stays, and so
+ * does one called "a" on both sides: the two marks are never the same.
+ */
 function plainNames(one: string, other: string): [string, string] {
   const marks = /^[abciwo]\//;
   const isNone = (name: string) => name === "/dev/null";
-  const isMarked = [one, other].every((name) => isNone(name) || marks.test(name));
+  const isMarked =
+    one[0] !== other[0] && [one, other].every((name) => isNone(name) || marks.test(name));
   const plain = (name: string) => (isMarked && !isNone(name) ? name.slice(2) : name);
   return [plain(one), plain(other)];
 }
@@ -621,6 +625,8 @@ export function parsePatch(text: string): DiffPatchFile[] {
     else if (/binary/i.test(what)) draft.reason = "binary";
     else if (/ from$/.test(what)) {
       draft.change = what === "rename from" ? "renamed" : "copied";
+      // Another name says more than other rights.
+      if (draft.reason === "mode") draft.reason = undefined;
       draft.names[0] = `a/${unquote(name)}`;
     } else if (/ to$/.test(what)) draft.names[1] = `b/${unquote(name)}`;
 
