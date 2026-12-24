@@ -13,6 +13,29 @@ import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js"
 const maxSpread = 0.5;
 const defaultStagger = 0.08;
 
+// The keyframes have a start and no end, so that a sharp word is plain text again: a filter that
+// stayed would cost, and could blur the word on some screens. "hold" is a moment more for a text that
+// is scrolled to, and .003 rather than 0 because Chromium doesn't count a text it can't see as painted.
+const styles = [
+  "@keyframes glowyx-blur-text-focus{from{opacity:.003;",
+  "filter:blur(calc(var(--glowyx-blur-text-softness) * 1em));",
+  "color:color-mix(in oklab,currentColor 4%,transparent);",
+  "text-shadow:calc(var(--glowyx-blur-text-softness) * -3em) 0 var(--glowyx-blur-text-left),",
+  "calc(var(--glowyx-blur-text-softness) * 3em) 0 var(--glowyx-blur-text-right)}35%{opacity:1}}",
+  "@keyframes glowyx-blur-text-gap{from{opacity:.003}}",
+  "@media screen and (prefers-reduced-motion: no-preference){",
+  "[data-glowyx-blur-text] [data-blur-text-word]{animation:glowyx-blur-text-focus ",
+  "var(--glowyx-blur-text-duration) cubic-bezier(.3,.4,.2,1) calc(var(--glowyx-blur-text-delay) + ",
+  "var(--glowyx-blur-text-hold, 0s) + var(--glowyx-blur-text-index) * var(--glowyx-blur-text-stagger)) backwards}",
+  "[data-glowyx-blur-text] [data-blur-text-gap]{animation:glowyx-blur-text-gap ",
+  "calc(var(--glowyx-blur-text-duration) * .35) linear calc(var(--glowyx-blur-text-delay) + ",
+  "var(--glowyx-blur-text-hold, 0s) + var(--glowyx-blur-text-index) * var(--glowyx-blur-text-stagger)) backwards}",
+  "[data-glowyx-blur-text][data-reveal=playing]{--glowyx-blur-text-hold:.15s}",
+  "[data-glowyx-blur-text][data-reveal=armed] [data-blur-text-copy]{visibility:hidden}",
+  "[data-glowyx-blur-text][data-reveal=armed] :is([data-blur-text-word],[data-blur-text-gap]){animation:none}",
+  "[data-glowyx-blur-text][data-reveal=done] :is([data-blur-text-word],[data-blur-text-gap]){animation:none}}",
+].join("");
+
 export interface BlurTextOwnProps {
   /** The text to reveal: a string, a number, or a mix such as `Hello {name}`. No elements. */
   children?: TextChildren | undefined;
@@ -129,6 +152,8 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
             );
           })}
         </span>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-blur-text", precedence: "default" }}>{styles}</style>
       </>
     ),
   };
