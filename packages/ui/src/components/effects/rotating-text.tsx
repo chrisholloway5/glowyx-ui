@@ -172,8 +172,9 @@ export const RotatingText = forwardRef<HTMLElement, RotatingTextProps>(function 
               data-rotating-text-pair=""
               data-ended={!goesOn && !changing ? "" : undefined}
               // The padding inside is room for the glow, slanted letters and tails, which the windows
-              // would cut off. The margins here take it back.
-              className="glowyx relative -mx-[0.1em] -my-[0.2em] inline-grid max-w-[calc(100%_+_0.2em)] overflow-hidden align-top [text-decoration:inherit]"
+              // would cut off. The margins here take it back. The pixel is for Firefox: rounded, the pair
+              // came out a hair narrower than the widest phrase, which then broke in two.
+              className="glowyx relative -mx-[0.1em] -my-[0.2em] inline-grid max-w-[calc(100%_+_0.2em_+_1px)] overflow-hidden align-top [text-decoration:inherit]"
               onAnimationEnd={(event: AnimationEvent) => {
                 // The clock's end, not that of a word inside.
                 if (event.target !== event.currentTarget) return;

@@ -48,3 +48,21 @@ export function Centred() {
     </div>
   );
 }
+
+const sizes = Array.from({ length: 50 }, (_, i) => 11 + i);
+
+/** Phrases that are the widest in their list, in many sizes, on lines with room for them. */
+export function Phrases() {
+  return ["people remember", "in ten minutes", "ready to ship"].flatMap((phrase) =>
+    ["Georgia, serif", "system-ui"].flatMap((fontFamily) =>
+      sizes.map((fontSize) => (
+        <p
+          key={`${phrase} ${fontFamily} ${fontSize}`}
+          style={{ fontFamily, fontSize, fontWeight: 700, margin: 0 }}
+        >
+          Built <RotatingText words={[phrase, "fast"]} interval={60} />
+        </p>
+      )),
+    ),
+  );
+}

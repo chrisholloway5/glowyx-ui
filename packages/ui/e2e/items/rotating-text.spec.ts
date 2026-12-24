@@ -255,3 +255,22 @@ test("the word follows the sentence, in centred and indented text too", async ({
   const ours = await gap("p:not([data-plain])", "[data-rotating-text-ink]");
   expect(Math.abs(ours - plain)).toBeLessThanOrEqual(1);
 });
+
+test("the widest phrase stays on one line at any size", async ({ page }) => {
+  await open(page, "Phrases");
+  const { lines, broken } = await page.evaluate(() => {
+    const inks = [...document.querySelectorAll<HTMLElement>("[data-rotating-text-ink]")];
+    const range = document.createRange();
+    const broken = inks.filter((ink) => {
+      range.selectNodeContents(ink);
+      const tops = [...range.getClientRects()].map((box) => Math.round(box.top));
+      return new Set(tops).size !== 1;
+    });
+    return {
+      lines: inks.length,
+      broken: broken.map((ink) => `${ink.textContent} at ${getComputedStyle(ink).fontSize}`),
+    };
+  });
+  expect(lines).toBe(300);
+  expect(broken).toEqual([]);
+});
