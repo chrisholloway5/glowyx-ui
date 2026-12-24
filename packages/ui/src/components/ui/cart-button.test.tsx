@@ -5,6 +5,7 @@ import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { MoneyProvider } from "../../hooks/use-money.js";
 import { CartButton } from "./cart-button.js";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "./drawer.js";
 
@@ -83,6 +84,24 @@ it("shows the total beside the icon and says it, but none for an empty cart", ()
   rerender(<CartButton count={0} total={0} {...euros} />);
   expect(button()).toHaveTextContent("");
   expect(button()).toHaveAccessibleName("Cart, empty");
+});
+
+it("says the word that is seen", () => {
+  const { rerender } = render(<CartButton count={2} shape="label" labels={{ cart: "Basket" }} />);
+  expect(button()).toHaveAccessibleName("Basket, 2 items");
+  rerender(<CartButton count={0} labels={{ cart: "Basket" }} />);
+  expect(button()).toHaveAccessibleName("Basket, empty");
+  rerender(<CartButton labels={{ cart: "Basket" }} />);
+  expect(button()).toHaveAccessibleName("Basket");
+});
+
+it("writes the count in the shop's language", () => {
+  render(
+    <MoneyProvider locale="ar-EG">
+      <CartButton count={3} />
+    </MoneyProvider>,
+  );
+  expect(shown()).toBe("٣");
 });
 
 it("shows a word, in any language", () => {

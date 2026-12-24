@@ -26,8 +26,7 @@ const ownProps: PropDocs<CartButtonOwnProps> = {
   },
   locale: {
     type: "Intl.LocalesArgument",
-    description:
-      "The language of the numbers. Default: the MoneyProvider's for total, else the visitor's.",
+    description: "The language of the numbers. Default: the MoneyProvider's, else the visitor's.",
   },
   icon: {
     type: '"bag" | "basket" | "trolley" | ReactElement',
@@ -74,7 +73,7 @@ const ownProps: PropDocs<CartButtonOwnProps> = {
   labels: {
     type: "Partial<CartButtonLabels>",
     description:
-      'cart is the word beside the icon. name(count, total) is the button\'s name, by default "Cart, €147.00, 3 items".',
+      'cart is the word beside the icon, and the first one of the name. name(count, total) is the whole name, by default "Cart, €147.00, 3 items".',
   },
 };
 

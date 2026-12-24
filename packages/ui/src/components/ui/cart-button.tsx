@@ -16,7 +16,6 @@ import {
   useEffect,
   useRef,
 } from "react";
-import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type MoneySettings, useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
@@ -27,7 +26,7 @@ import type { MoneyAmount } from "../../lib/money.js";
 import { Button, type ButtonProps } from "./button.js";
 
 export interface CartButtonLabels {
-  /** The word beside the icon with `shape="label"`. Default "Cart". */
+  /** The word beside the icon with `shape="label"`, and the first one of the name. Default "Cart". */
   cart: string;
   /**
    * The button's name, which has to say all that is seen. `count` is undefined while it isn't known,
@@ -36,15 +35,12 @@ export interface CartButtonLabels {
   name: (count: number | undefined, total: string | undefined) => string;
 }
 
-const defaultLabels: CartButtonLabels = {
-  cart: "Cart",
-  name: (count, total) => {
-    if (count === undefined) return "Cart";
-    if (count === 0) return "Cart, empty";
-    // The sum right after the word, as they stand on the button: a voice command says what is seen.
-    return `Cart, ${total ? `${total}, ` : ""}${count} ${count === 1 ? "item" : "items"}`;
-  },
-};
+function defaultName(cart: string, count: number | undefined, total: string | undefined): string {
+  if (count === undefined) return cart;
+  if (count === 0) return `${cart}, empty`;
+  // The sum right after the word, as they stand on the button: a voice command says what is seen.
+  return `${cart}, ${total ? `${total}, ` : ""}${count} ${count === 1 ? "item" : "items"}`;
+}
 
 export interface CartButtonOwnProps extends Pick<MoneySettings, "currency" | "locale"> {
   /** How many items are in the cart. Leave it undefined until you know: 0 says that it is empty. */
@@ -124,7 +120,7 @@ export const CartButton = forwardRef<HTMLElement, CartButtonProps>(function Cart
     max = 99,
     total,
     currency,
-    locale: ownLocale,
+    locale: givenLocale,
     icon = "bag",
     floating = false,
     variant = floating ? "default" : "ghost",
@@ -145,9 +141,8 @@ export const CartButton = forwardRef<HTMLElement, CartButtonProps>(function Cart
     givenCount === undefined || Number.isNaN(givenCount)
       ? undefined
       : Math.max(0, Math.ceil(givenCount));
-  const { format } = useMoney({ currency, locale: ownLocale }, "CartButton");
-  const locale = useFormatLocale(ownLocale);
-  const words = { ...defaultLabels, ...labels };
+  const { format, locale } = useMoney({ currency, locale: givenLocale }, "CartButton");
+  const word = labels?.cart ?? "Cart";
   const amount = (count && total != null && format(total)) || undefined;
   const works = useSteadyPending(busy);
   const reducedMotion = useReducedMotion();
@@ -218,9 +213,9 @@ export const CartButton = forwardRef<HTMLElement, CartButtonProps>(function Cart
           />
         )}
       </span>
-      {shape === "label" && <span data-slot="cart-button-label">{words.cart}</span>}
+      {shape === "label" && <span data-slot="cart-button-label">{word}</span>}
       {amount && (
-        <span data-slot="cart-button-total" className="tabular-nums @max-xs:hidden">
+        <span data-slot="cart-button-total" dir="auto" className="tabular-nums @max-xs:hidden">
           {amount}
         </span>
       )}
@@ -241,7 +236,7 @@ export const CartButton = forwardRef<HTMLElement, CartButtonProps>(function Cart
     "data-slot": "cart-button",
     "data-variant": variant,
     "data-size": size,
-    "aria-label": words.name(count, amount),
+    "aria-label": labels?.name ? labels.name(count, amount) : defaultName(word, count, amount),
     "aria-busy": busy || undefined,
   };
 
