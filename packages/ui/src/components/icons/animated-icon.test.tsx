@@ -114,6 +114,12 @@ describe("AnimatedIcon", () => {
     await expectNoA11yViolations(container);
   });
 
+  it("is an image with an aria-label too", () => {
+    render(<AnimatedIcon parts={bell} aria-label="Muted" />);
+    expect(screen.getByRole("img", { name: "Muted" })).toBe(icon());
+    expect(icon()).not.toHaveAttribute("aria-hidden");
+  });
+
   it("puts the origin of a movement round a part that has a transform of its own", () => {
     const attrs = { x: 5, y: 5, width: 14, height: 14, transform: "rotate(45 12 12)" };
     render(

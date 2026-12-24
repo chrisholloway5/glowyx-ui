@@ -45,7 +45,7 @@ export const SearchCloseIcon = forwardRef<SVGSVGElement, SearchCloseIconProps>(
       // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
       <svg
         ref={ref}
-        {...stateIconProps("search-close-icon", { on, size, weight, label }, className)}
+        {...stateIconProps("search-close-icon", { on, size, weight, label }, className, props)}
         {...props}
       >
         {/* It begins and ends where the handle does, so it runs into the handle and out of it again.

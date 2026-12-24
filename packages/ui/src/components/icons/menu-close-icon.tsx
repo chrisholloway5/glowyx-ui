@@ -98,6 +98,7 @@ export const MenuCloseIcon = forwardRef<SVGSVGElement, MenuCloseIconProps>(funct
           flips && "rtl:-scale-x-100",
           className,
         ),
+        props,
       )}
       {...props}
     >

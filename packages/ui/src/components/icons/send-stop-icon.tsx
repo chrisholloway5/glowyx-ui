@@ -55,7 +55,7 @@ export const SendStopIcon = forwardRef<SVGSVGElement, SendStopIconProps>(functio
     // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
     <svg
       ref={ref}
-      {...stateIconProps("send-stop-icon", { on: false, size, weight, label }, className)}
+      {...stateIconProps("send-stop-icon", { on: false, size, weight, label }, className, props)}
       data-off={undefined}
       data-state={state}
       {...props}
