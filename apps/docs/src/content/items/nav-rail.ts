@@ -97,7 +97,6 @@ const railProps: PropDocs<NavRailOwnProps> = {
 const itemProps: PropDocs<NavRailItemOwnProps> = {
   label: {
     type: "string",
-    required: true,
     description:
       "Its name, short enough for two lines. A longer one is cut, and whole in a tooltip.",
   },
@@ -136,12 +135,10 @@ const itemProps: PropDocs<NavRailItemOwnProps> = {
 const panelProps: PropDocs<NavRailPanelOwnProps> = {
   value: {
     type: "string",
-    required: true,
     description: "The area it belongs to: the value of its NavRailItem.",
   },
   label: {
     type: "string",
-    required: true,
     description: "Its name for screen readers, and its title.",
   },
   title: {
@@ -180,6 +177,7 @@ export default {
     "NavRailPanel",
     "SidebarProvider",
   ],
+  usageImports: [{ from: "lucide-react", names: ["House", "Mail"] }],
   usage:
     'export function Layout({ path, children }: { path: string; children: React.ReactNode }) {\n  return (\n    <SidebarProvider>\n      <NavRail path={path}>\n        <NavRailContent>\n          <NavRailItem href="/home" label="Home" icon={<House />} />\n          <NavRailItem value="/mail" label="Mail" icon={<Mail />} />\n        </NavRailContent>\n        <NavRailPanel value="/mail" label="Mail">\n          <NavList label="Mail" path={path}>\n            <NavListItem>\n              <NavListLink href="/mail/inbox">Inbox</NavListLink>\n            </NavListItem>\n          </NavList>\n        </NavRailPanel>\n      </NavRail>\n      <main className="min-w-0 flex-1">{children}</main>\n    </SidebarProvider>\n  );\n}',
   examples: [
