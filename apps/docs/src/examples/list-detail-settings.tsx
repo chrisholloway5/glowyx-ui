@@ -30,6 +30,7 @@ export default function ListDetailSettings() {
       onOpenChange={setOpen}
       variant="cards"
       listWidth="13rem"
+      narrowBelow="sm"
       className="h-80 max-w-3xl"
     >
       <ListDetailList label="Settings">

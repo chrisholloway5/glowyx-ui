@@ -42,6 +42,7 @@ export default function ListDetailMessages() {
           if (!open) setId(null);
         }}
         listWidth="16rem"
+        narrowBelow="sm"
       >
         <ListDetailList label="Messages">
           <ul className="p-1.5 text-sm">

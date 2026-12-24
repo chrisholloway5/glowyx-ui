@@ -36,7 +36,7 @@ export default function ListDetailThreeColumns() {
   const note = folder?.notes.find((each) => each.title === title);
   return (
     <div className="h-72 w-full max-w-4xl overflow-hidden rounded-lg border border-border text-sm">
-      <ListDetail open={folderOpen} onOpenChange={setFolderOpen} listWidth="10rem">
+      <ListDetail open={folderOpen} onOpenChange={setFolderOpen} listWidth="10rem" narrowBelow="sm">
         <ListDetailList label="Folders">
           <ul className="p-1.5">
             {folders.map((each) => (

@@ -22,7 +22,7 @@ export default function SplitLayoutSticky() {
   return (
     // Stands for the page. In an app, leave this frame out.
     <div className="h-96 w-full overflow-y-auto rounded-xl border border-border bg-background p-4 sm:p-5">
-      <SplitLayout asideWidth="16rem">
+      <SplitLayout asideWidth="16rem" stackBelow="sm">
         <SplitLayoutMain>
           <h3 className="font-semibold text-2xl">Your basket</h3>
           <ul className="mt-4 divide-y divide-border">

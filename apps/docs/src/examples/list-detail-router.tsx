@@ -48,7 +48,7 @@ export default function ListDetailRouter() {
 
   return (
     <div className="h-72 w-full max-w-3xl overflow-hidden rounded-lg border border-border">
-      <ListDetail open={person !== undefined} listWidth="14rem">
+      <ListDetail open={person !== undefined} listWidth="14rem" narrowBelow="sm">
         <ListDetailList label="Crew">
           <ul className="p-1.5 text-sm">
             {people.map(({ href, name }) => (

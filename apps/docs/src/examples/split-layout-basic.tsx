@@ -2,7 +2,7 @@ import { SplitLayout, SplitLayoutAside, SplitLayoutMain } from "glowyx-ui";
 
 export default function SplitLayoutBasic() {
   return (
-    <SplitLayout asideWidth="14rem" divided className="max-w-3xl">
+    <SplitLayout asideWidth="14rem" stackBelow="sm" divided className="max-w-3xl">
       <SplitLayoutMain render={<article />} className="space-y-4 leading-7">
         <h3 className="font-semibold text-2xl">How to read a tide table</h3>
         <p>
