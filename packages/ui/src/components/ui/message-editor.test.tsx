@@ -173,6 +173,24 @@ describe("MessageEditor", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("No connection.");
   });
 
+  it("sends again after a failure that only the app knows of, and asks before it is lost", async () => {
+    const onSave = vi.fn();
+    const onCancel = vi.fn();
+    const props = { defaultValue: "A day", hint: "Replaces the answer.", onSave, onCancel };
+    const { rerender } = render(<MessageEditor {...props} />);
+    const user = userEvent.setup();
+    await user.type(box(), "!{Enter}");
+    rerender(<MessageEditor {...props} loading />);
+    const hint = screen.getByText("Replaces the answer.");
+    rerender(<MessageEditor {...props} error="No connection." />);
+    // A new element: screen readers may miss a role that comes to an old one.
+    expect(screen.getByRole("alert")).not.toBe(hint);
+    await user.keyboard("{Escape}");
+    expect(onCancel).not.toHaveBeenCalled();
+    await user.click(send());
+    expect(onSave).toHaveBeenCalledTimes(2);
+  });
+
   it("can be held by the app", async () => {
     const onValueChange = vi.fn();
     const { user } = setup({ value: "Porto", onValueChange });

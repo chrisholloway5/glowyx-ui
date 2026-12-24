@@ -162,12 +162,14 @@ export const MessageEditor = forwardRef<HTMLFormElement, MessageEditorProps>(fun
     onError: onSaveError,
   });
   const pending = loading || save.pending;
-  const isChanged = changed || tidy(text) !== tidy(sent);
+  const hasOwnError = ownError != null && ownError !== false;
+  // What the app says went wrong was never sent, whatever `onSave` made of it.
+  const isChanged = changed || hasOwnError || tidy(text) !== tidy(sent);
   const canSave = !pending && isChanged && (allowEmpty || text.trim() !== "");
 
   useFocusReturn(form, textarea, autoFocus, finalFocus);
 
-  const failed = ownError != null && ownError !== false ? ownError : save.error !== null;
+  const failed = hasOwnError ? ownError : save.error !== null;
   const reason =
     failed === true
       ? typeof errorLabel === "function"
@@ -256,6 +258,8 @@ export const MessageEditor = forwardRef<HTMLFormElement, MessageEditorProps>(fun
       >
         {note && (
           <p
+            // Screen readers may miss a role that comes to an element they know.
+            key={isError ? "error" : "note"}
             id={noteId}
             data-slot="message-editor-note"
             role={isError ? "alert" : undefined}
