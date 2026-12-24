@@ -6,9 +6,7 @@ const weeks = [
   { week: "W3", change: -42 },
   { week: "W4", change: 18 },
   { week: "W5", change: -97 },
-  { week: "W6", change: 55 },
-  { week: "W7", change: 140 },
-  { week: "W8", change: -12 },
+  { week: "W6", change: 140 },
 ];
 
 export default function BarChartSign() {

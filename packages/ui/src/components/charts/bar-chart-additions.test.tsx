@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -124,6 +124,25 @@ describe("BarChart with more than plain bars", () => {
     }
   });
 
+  it("doesn't draw itself in again when another bar is highlighted", () => {
+    const { rerender } = render(chart({ animate: "enter" }));
+    // Paper wants the finished chart, which ends the entrance.
+    act(() => {
+      window.dispatchEvent(new Event("beforeprint"));
+    });
+    expect(number(slots("bar")[0]?.style.height)).toBeGreaterThan(0);
+    rerender(chart({ animate: "enter", highlight: "South" }));
+    expect(slots("bar").every((bar) => number(bar.style.height) > 0)).toBe(true);
+  });
+
+  it("lets the other bars stand back without colours too", () => {
+    render(chart({ highlight: "South" }));
+    const faded = slots("bar").map(
+      (bar) => bar.closest('[class*="forced-colors:[&_[data-slot"]') !== null,
+    );
+    expect(faded.filter(Boolean)).toHaveLength(2);
+  });
+
   it("tells gains from losses by tone, the other way round where less is better", () => {
     const data = [5, -3].map((sales, i) => ({ region: `${i}`, sales, goal: 1, last: 1 }));
     const { rerender } = render(chart({ data, colorBy: "sign" }));
@@ -141,6 +160,23 @@ describe("BarChart with more than plain bars", () => {
     expect(goTo(1)).toBe("South: Sales 24, Target 30");
     expect(goTo(2)).toBe("East: Sales 32, Target No data");
     expect(screen.getByRole("columnheader", { name: "Target" })).toBeInTheDocument();
+  });
+
+  it("writes a value at its own bar and not at a goal or an earlier value beyond it", () => {
+    const ends = (props: Partial<BarChartProps<Region>>) => {
+      const { unmount } = render(chart({ orientation: "horizontal", labels: "outside", ...props }));
+      const [bar, label] = [slots("bar")[1], slots("bar-label")[1]];
+      const found = [number(bar?.style.width), number(label?.style.left)];
+      unmount();
+      return found;
+    };
+    for (const props of [{ goalKey: "goal" }, { compareKey: "last" }] as const) {
+      const [bar, label] = ends(props);
+      expect(label).toBeCloseTo(bar as number);
+    }
+    // A change belongs to both, and stands beyond the two.
+    const [bar, label] = ends({ compareKey: "last", changeLabels: true, labels: "none" });
+    expect(label).toBeGreaterThan(bar as number);
   });
 
   it("counts a goal as reached from below where less is better", () => {
@@ -206,6 +242,15 @@ describe("BarChart with more than plain bars", () => {
     const month = (february as number) - (january as number);
     expect((april as number) - (february as number)).toBeGreaterThan(month * 1.8);
     expect(goTo(0)).toBe("January 2026: Sales 10");
+  });
+
+  it("lets the goals of the other bars stand back with them", () => {
+    render(chart({ goalKey: "goal", defaultValue: "South" }));
+    expect(slots("goal").map((goal) => goal.classList.contains("opacity-30"))).toEqual([
+      true,
+      false,
+      true,
+    ]);
   });
 
   it("picks a bar by Enter, clears it by Enter, and dims the others", () => {

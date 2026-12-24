@@ -1,7 +1,15 @@
 "use client";
 
 import { cn } from "cn";
-import { type ForwardedRef, forwardRef, type ReactNode, useContext } from "react";
+import {
+  type ForwardedRef,
+  forwardRef,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ChartContext,
   type ChartFrameView,
@@ -13,6 +21,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { longestText } from "../../lib/chart-axis-math.js";
 import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
+import { tooltipLines } from "../../lib/chart-tooltip-lines.js";
 import {
   type ChartSeries,
   colorOf,
@@ -71,20 +80,28 @@ const changeOf = (value: number | null | undefined, before: number | null | unde
   return Number.isFinite(change) ? change / 100 : null;
 };
 
+const changeFormat = (locale: Intl.LocalesArgument) =>
+  new Intl.NumberFormat(locale, { style: "percent", signDisplay: "exceptZero" });
+
 /** Some of a chart's rows, or its series in other colours: the marks inside see that chart. */
 function Within({
   frame,
   color,
+  late = false,
   children,
   ...changes
 }: Partial<Pick<ChartFrameView, "visible" | "slot" | "extent">> & {
   frame: ChartFrameView;
   color?: string | undefined;
+  /** Whether it comes to a chart that is there already, and so has no entrance. Only what it is at first counts. */
+  late?: boolean | undefined;
   children: ReactNode;
 }) {
+  const [added] = useState(late);
+  const animate = added && frame.animate === "enter" ? "change" : frame.animate;
   const series = color ? frame.series.map((item) => ({ ...item, color })) : frame.series;
   return (
-    <ChartContext.Provider value={{ ...frame, series, ...changes }}>
+    <ChartContext.Provider value={{ ...frame, animate, series, ...changes }}>
       {children}
     </ChartContext.Provider>
   );
@@ -124,6 +141,11 @@ function Marks({
   // So many columns have no room for gaps.
   const size = given === "auto" && visible.length > 60 ? "full" : given;
   const against = single !== undefined && (goal ?? earlier) !== undefined;
+  // Other highlighted rows make a new group, whose bars mustn't grow from zero again.
+  const drawn = useRef(false);
+  useEffect(() => {
+    drawn.current = true;
+  }, []);
 
   // The bars of each colour are drawn together, and all of them in one go when nothing stands out.
   const groups = new Map<string, { rows: number[]; color: string | undefined; grey: boolean }>();
@@ -173,19 +195,29 @@ function Marks({
           frame={frame}
           visible={rows}
           color={color}
+          late={drawn.current}
           {...(earlier === undefined ? {} : { extent })}
         >
-          <ChartBars
-            keys={keys}
-            barSize={size}
-            labels={against ? "none" : labels}
-            toneAt={
-              signs && !grey
-                ? (s, row) => ((frame.values[s]?.[row] ?? 0) < 0 ? down : up)
-                : undefined
-            }
-            dim={selected === null ? undefined : (row) => row !== selected}
-          />
+          <div
+            data-slot={`${slot}-bar-set`}
+            className={cn(
+              "absolute inset-0",
+              // Without colours the grey is no other than the rest.
+              grey && "forced-colors:[&_[data-slot=bar-chart-bar]]:opacity-50",
+            )}
+          >
+            <ChartBars
+              keys={keys}
+              barSize={size}
+              labels={against ? "none" : labels}
+              toneAt={
+                signs && !grey
+                  ? (s, row) => ((frame.values[s]?.[row] ?? 0) < 0 ? down : up)
+                  : undefined
+              }
+              dim={selected === null ? undefined : (row) => row !== selected}
+            />
+          </div>
         </Within>
       ))}
       {goal === undefined ? null : <Goals name={goal} size={size} />}
@@ -233,6 +265,10 @@ const thickness = (band: number, size: BarSize, share: number, upright: boolean)
     ? percent(band)
     : `min(${percent(band * share)}, ${size === "thin" ? "1rem" : upright ? "4rem" : "2rem"})`;
 
+/** What stands back with its bar when another one is picked. */
+const fades =
+  "transition-opacity duration-150 [print-color-adjust:exact] motion-reduce:transition-none";
+
 /** The value of the time before, pale and wide behind each bar. */
 function Earlier({ name, size }: { name: string; size: BarSize }) {
   const frame = useChartFrame("BarChart");
@@ -250,7 +286,8 @@ function Earlier({ name, size }: { name: string; size: BarSize }) {
         key={row}
         data-slot={`${slot}-earlier`}
         className={cn(
-          "absolute border bg-(--chart-color) transition-opacity duration-150 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:border-[CanvasText]",
+          fades,
+          "absolute border bg-(--chart-color) forced-colors:border-[CanvasText]",
           selected !== null && row !== selected && "opacity-30",
         )}
         style={{
@@ -271,7 +308,7 @@ function Earlier({ name, size }: { name: string; size: BarSize }) {
 function Goals({ name, size }: { name: string; size: BarSize }) {
   const frame = useChartFrame("BarChart");
   const { ends } = useEnds(frame, name);
-  const { slot, visible, orientation } = frame;
+  const { slot, visible, orientation, selected } = frame;
   const upright = orientation === "vertical";
   return visible.map((row, i) => {
     const end = ends[i] ?? null;
@@ -283,8 +320,10 @@ function Goals({ name, size }: { name: string; size: BarSize }) {
         key={row}
         data-slot={`${slot}-goal`}
         className={cn(
-          "absolute border-foreground border-dashed bg-card shadow-[0_0_0_1px_var(--card)] [print-color-adjust:exact]",
+          fades,
+          "absolute border-foreground border-dashed bg-card shadow-[0_0_0_1px_var(--card)]",
           upright ? "border-t-2" : "border-s-2",
+          selected !== null && row !== selected && "opacity-30",
         )}
         style={{
           ...(upright
@@ -297,7 +336,10 @@ function Goals({ name, size }: { name: string; size: BarSize }) {
   });
 }
 
-/** The value, the change or both at the end of what stands at a row, whichever reaches furthest. */
+/**
+ * The value at its bar, with the change if there is one. Beyond a goal or an earlier value it would be read as theirs, so
+ * there it goes into the bar. A change by itself belongs to both, and stands beyond the furthest.
+ */
 function Labels({
   placement,
   words,
@@ -316,7 +358,7 @@ function Labels({
   const before = extraOf(frame, earlierName);
   const goal = extraOf(frame, goalName);
   const rest = frame.y(frame.base());
-  const format = new Intl.NumberFormat(locale, { style: "percent", signDisplay: "exceptZero" });
+  const format = changeFormat(locale);
   return visible.map((row) => {
     const value = values[bar.index]?.[row] ?? null;
     if (value === null) return null;
@@ -329,15 +371,20 @@ function Labels({
     if (!text) return null;
 
     let end = frame.y(value);
+    let where = placement;
     if (placement === "outside") {
       const away = Math.sign(end - rest) || (frame.orientation === "vertical" ? -1 : 1);
       const past = (place: number | null) => place !== null && (place - end) * away > 0;
       const placeOf = (other: number | null | undefined) => (other == null ? null : frame.y(other));
       const back = placeOf(earlier);
-      if (past(back)) end = back as number;
       const mark = placeOf(goal === undefined ? null : values[goal]?.[row]);
-      // One that is far off leaves room for the text below it.
-      if (past(mark) && Math.abs((mark as number) - end) < 14) end = mark as number;
+      if (words) {
+        if (past(back) || past(mark)) where = "auto";
+      } else {
+        if (past(back)) end = back as number;
+        // One that is far off leaves room for the text below it.
+        if (past(mark) && Math.abs((mark as number) - end) < 14) end = mark as number;
+      }
     }
     const { from, to } = frame.extent(row);
     const good =
@@ -350,14 +397,12 @@ function Labels({
         className={cn(
           "[print-color-adjust:exact]",
           // The arrow has the colour, for the text has to be read on the card.
-          change
-            ? "[&_bdi]:before:me-1 [&_bdi]:before:inline-block [&_bdi]:before:size-2 [&_bdi]:before:bg-(--chart-color) [&_bdi]:before:content-[''] forced-colors:[&_bdi]:before:bg-[CanvasText]"
-            : "",
-          change
-            ? change > 0
+          change &&
+            "[&_bdi]:before:me-1 [&_bdi]:before:inline-block [&_bdi]:before:size-2 [&_bdi]:before:bg-(--chart-color) [&_bdi]:before:content-[''] forced-colors:[&_bdi]:before:bg-[CanvasText]",
+          change &&
+            (change > 0
               ? "[&_bdi]:before:[clip-path:polygon(50%_5%,100%_95%,0_95%)]"
-              : "[&_bdi]:before:[clip-path:polygon(0_5%,100%_5%,50%_95%)]"
-            : "",
+              : "[&_bdi]:before:[clip-path:polygon(0_5%,100%_5%,50%_95%)]"),
         )}
         style={colorOf(toneStyle(good).color)}
       >
@@ -366,7 +411,7 @@ function Labels({
           from={rest}
           to={end}
           text={text}
-          placement={placement}
+          placement={where}
           room={`${round(to - from)}cqi`}
         />
       </span>
@@ -449,7 +494,7 @@ export const FramedBars = forwardRef<HTMLElement, FramedBarsProps>(function BarC
       : [{ key: earlier, label: compareLabel, color: PALE, swatch: "cell" as const }]),
   ];
 
-  const change = new Intl.NumberFormat(locale, { style: "percent", signDisplay: "exceptZero" });
+  const change = changeFormat(locale);
   const noteAt = (s: number, row: number) => {
     if (s === 0 && before) {
       const by = changeOf(mine[row], before[row]);
@@ -496,6 +541,7 @@ export const FramedBars = forwardRef<HTMLElement, FramedBarsProps>(function BarC
       slot="bar-chart"
       // The room beside the bars is counted in digits, and a short name of wide letters, such as "Mon", would break in it.
       className={cn(
+        tooltipLines,
         level &&
           longestText(data.map((row) => labelOf(row, index))) <= 8 &&
           "[&_[data-slot=bar-chart-index-text]]:min-w-max",

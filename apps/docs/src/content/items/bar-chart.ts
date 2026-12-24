@@ -38,9 +38,9 @@ const barChartProps = {
   },
   labels: {
     type: '"none" | "outside" | "inside" | "auto"',
-    default: "none",
+    default: '"none"',
     description:
-      "The values at the ends of the bars: beyond them, in them where they fit, or in them where they fit and else beyond. Those that would touch their neighbours are left out. A horizontal chart without an axis writes them outside unless you say otherwise.",
+      "The values at the ends of the bars: beyond them, in them where they fit, or in them where they fit and else beyond. Those too wide for their place in the row are left out. A horizontal chart without an axis writes them outside unless you say otherwise.",
   },
   highlight: {
     type: "string | string[] | null",
@@ -171,7 +171,7 @@ export default {
     {
       id: "one-series",
       title: "Goals and earlier values",
-      text: "`goalKey`, `compareKey`, `changeLabels` and `colorBy` need a single series, and do nothing with more: beside three bars nobody could tell whose goal a line is. A goal or an earlier value beyond the bars widens the axis.",
+      text: "`goalKey`, `compareKey`, `changeLabels` and `colorBy` need a single series, and do nothing with more: beside three bars nobody could tell whose goal a line is. A goal or an earlier value beyond the bars widens the axis. Where one reaches beyond its bar, the value stands in the bar if it fits, for beside the goal it would be read as the goal.",
     },
     {
       id: "many-bars",
