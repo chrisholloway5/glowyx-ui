@@ -71,6 +71,7 @@ import usePartItem from "../content/items/use-part.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
 
+/** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items: readonly Item[] = [
   buttonItem,
   checkboxItem,

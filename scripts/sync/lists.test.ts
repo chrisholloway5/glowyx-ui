@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { repo } from "../items/load.ts";
 import { entry, example, folderOf, shell } from "../items/made-up.ts";
-import { lists, write, written } from "./lists.ts";
+import { writeFiles } from "./files.ts";
+import { lists, written } from "./lists.ts";
 
 const src = "packages/ui/src";
 const madeUp = {
@@ -59,7 +60,7 @@ const madeUp = {
 const root = folderOf(madeUp);
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const first = await lists(root);
-write(first.outOfDate, root);
+writeFiles(first.outOfDate, root);
 const module = (path: string) => ({ types: `./dist/${path}.d.ts`, default: `./dist/${path}.js` });
 const style = (path: string) => ({ types: `./dist/${path}.d.ts`, default: `./dist/${path}` });
 
@@ -77,7 +78,7 @@ describe("the lists", () => {
     const { outOfDate } = await lists(root);
     expect([...outOfDate.keys()]).toEqual([`${src}/index.ts`, "wiki/Home.md"]);
     writeFileSync(join(root, source), madeUp[source] ?? "");
-    write((await lists(root)).outOfDate, root);
+    writeFiles((await lists(root)).outOfDate, root);
   });
 
   it("start with a line that says who writes them", () => {
@@ -244,4 +245,9 @@ export type { Side } from "./lib/types.js";
     });
     expect(stdout.trim().split("\n")).toEqual(written);
   });
+});
+
+// The same as `npm run sync -- --check`. To make it pass, run `npm run sync`.
+it("the lists of this repository are up to date", async () => {
+  expect([...(await lists()).outOfDate.keys()]).toEqual([]);
 });

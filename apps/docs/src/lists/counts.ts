@@ -1,7 +1,10 @@
 // Written by `npm run sync` from the pieces' own files. Don't edit it.
 
+/** What the library holds. */
 export const counts = {
+  /** Components, charts, effects and animated icons. */
   components: 46,
+  /** Each of them in each combination of its variants. */
   looks: 182,
   kinds: {
     component: 40,
