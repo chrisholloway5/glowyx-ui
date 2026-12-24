@@ -1,19 +1,18 @@
 import { expect, type Page, test } from "@playwright/test";
 import {
   contrastNextToText,
-  effectPage,
   expectGoesOnFromPause,
+  itemPage,
   testEffectPage,
   worstContrast,
 } from "./page.js";
 
-const { open } = effectPage("grid-pattern");
+const { open } = itemPage("grid-pattern");
 testEffectPage("grid-pattern", open, { scene: "Hero", continuous: true });
 
-test("fills its section, lets clicks through, and is gone on paper and in forced colours", async ({
-  page,
-  browserName,
-}) => {
+test("fills its section, lets clicks through, and is gone on paper and in forced colours", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Hero");
   const section = page.locator("section");
   expect(await root.boundingBox()).toEqual(await section.boundingBox());
@@ -70,7 +69,9 @@ async function hold(page: Page, share: number): Promise<void> {
   }, share);
 }
 
-test("shows its first frame when it stands still, and without script", async ({ page }) => {
+test("shows its first frame when it stands still, and without script", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 960, height: 480 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Bare");
@@ -92,7 +93,9 @@ test("shows its first frame when it stands still, and without script", async ({ 
   expect(await difference(page, still, await page.screenshot())).toBeGreaterThan(8);
 });
 
-test("pausing holds the frame it is on, and playing goes on from there", async ({ page }) => {
+test("pausing holds the frame it is on, and playing goes on from there", {
+  tag: "@engines",
+}, async ({ page }) => {
   await expectGoesOnFromPause(page, await open(page, "Hero"));
 });
 
@@ -103,7 +106,9 @@ for (const dark of [false, true]) {
   const mode = dark ? "dark" : "light";
 
   for (const width of [960, 320]) {
-    test(`text over the dots stays readable, ${mode}, ${width} px`, async ({ page }) => {
+    test(`text over the dots stays readable, ${mode}, ${width} px`, { tag: "@engines" }, async ({
+      page,
+    }) => {
       test.setTimeout(90_000);
       await page.setViewportSize({ width, height: 480 });
       await open(page, "Hero", { dark });
@@ -112,7 +117,7 @@ for (const dark of [false, true]) {
     });
   }
 
-  test(`the marks keep to their limits, ${mode}`, async ({ page }) => {
+  test(`the marks keep to their limits, ${mode}`, { tag: "@engines" }, async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 960, height: 480 });
     for (const [scene, colour, limit] of [
@@ -127,7 +132,7 @@ for (const dark of [false, true]) {
   });
 }
 
-test("the resting sheet is there without script", async ({ page }) => {
+test("the resting sheet is there without script", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Hero", { hydrate: "never" });
   const [opacity, colour] = await root.locator("[data-grid-pattern-rest]").evaluate((sheet) => {
     const style = getComputedStyle(sheet);
@@ -137,7 +142,9 @@ test("the resting sheet is there without script", async ({ page }) => {
   expect(colour).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-test("a new gap or variant doesn't start the light again", async ({ page }) => {
+test("a new gap or variant doesn't start the light again", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Changing");
   const starts = () =>
     root.evaluate(async (el) => {
