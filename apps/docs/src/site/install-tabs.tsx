@@ -167,6 +167,17 @@ export function BlockInstallTabs({ block }: { block: BlockDoc }) {
                 <InlineCode>components/{block.slug}/</InlineCode> and the components they use in
                 your <InlineCode>ui</InlineCode> folder, and installs their packages.
               </P>
+              <P>
+                If your project already has a file of the same name as one of those, such as
+                shadcn/ui&apos;s <InlineCode>card.tsx</InlineCode> or{" "}
+                <InlineCode>table.tsx</InlineCode>, the CLI asks before replacing it. The block
+                needs ours, and doesn&apos;t compile with yours. To keep yours, use the Package tab
+                instead.{" "}
+                <TextLink href="/docs/getting-started/#coming-from-shadcn-ui">
+                  Coming from shadcn/ui
+                </TextLink>{" "}
+                says what differs.
+              </P>
             </div>
           ),
         },

@@ -756,6 +756,15 @@ test("the block page shows the code and three ways to install it", async ({ page
   await expect(page.getByRole("tabpanel", { name: "CLI" })).toContainText(
     "npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json",
   );
+  // With shadcn/ui's own Card, Table and the rest it doesn't compile, so say so before the CLI asks.
+  await expect(page.getByRole("tabpanel", { name: "CLI" })).toContainText(
+    "the CLI asks before replacing it. The block needs ours",
+  );
+  await expect(
+    page
+      .getByRole("tabpanel", { name: "CLI" })
+      .getByRole("link", { name: "Coming from shadcn/ui" }),
+  ).toHaveAttribute("href", /\/docs\/getting-started\/#coming-from-shadcn-ui$/);
   await page.getByRole("tab", { name: "Manual" }).click();
   const manual = page.getByRole("tabpanel", { name: "Manual" });
   await expect(manual.getByRole("link", { name: "Donut Chart" })).toHaveAttribute(
