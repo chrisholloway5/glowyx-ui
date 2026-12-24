@@ -497,6 +497,14 @@
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
     },
+    "./font-fallbacks": {
+      "types": "./dist/lib/font-fallbacks.d.ts",
+      "default": "./dist/lib/font-fallbacks.js"
+    },
+    "./font-list": {
+      "types": "./dist/lib/font-list.d.ts",
+      "default": "./dist/lib/font-list.js"
+    },
     "./force-layout": {
       "types": "./dist/lib/force-layout.d.ts",
       "default": "./dist/lib/force-layout.js"
@@ -881,6 +889,10 @@
       "types": "./dist/components/ui/prompt-input.d.ts",
       "default": "./dist/components/ui/prompt-input.js"
     },
+    "./pull-quote": {
+      "types": "./dist/components/ui/pull-quote.d.ts",
+      "default": "./dist/components/ui/pull-quote.js"
+    },
     "./qr-encode": {
       "types": "./dist/lib/qr-encode.d.ts",
       "default": "./dist/lib/qr-encode.js"
@@ -1145,6 +1157,10 @@
       "types": "./dist/components/ui/switch.d.ts",
       "default": "./dist/components/ui/switch.js"
     },
+    "./system-fonts": {
+      "types": "./dist/lib/system-fonts.d.ts",
+      "default": "./dist/lib/system-fonts.js"
+    },
     "./tab-nav": {
       "types": "./dist/components/ui/tab-nav.d.ts",
       "default": "./dist/components/ui/tab-nav.js"
@@ -1212,6 +1228,10 @@
     "./theme-settings": {
       "types": "./dist/lib/theme-settings.d.ts",
       "default": "./dist/lib/theme-settings.js"
+    },
+    "./tidy-text": {
+      "types": "./dist/lib/tidy-text.d.ts",
+      "default": "./dist/lib/tidy-text.js"
     },
     "./tilt-card": {
       "types": "./dist/components/effects/tilt-card.d.ts",

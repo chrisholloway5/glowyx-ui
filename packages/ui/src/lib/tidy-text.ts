@@ -41,7 +41,7 @@ interface Rules {
   cut?: string | undefined;
 }
 
-const german: Rules = { marks: "„“‚‘", dash: " – " };
+const german: Rules = { marks: "„“‚‘", dash: " – ", cut: "(?:s|n|ne[mnrs]?)(?!')" };
 const nordic: Rules = { marks: "””’’", dash: " – " };
 const cyrillic: Rules = { marks: "«»„“", dash: " — " };
 const english: Rules = {
@@ -55,7 +55,7 @@ const rules: Readonly<Record<string, Rules>> = {
   en: english,
   "en-gb": { ...english, dash: " – " },
   de: german,
-  "de-ch": { marks: "«»‹›", dash: " – " },
+  "de-ch": { ...german, marks: "«»‹›" },
   fr: french,
   "fr-ca": { ...french, space: { of: NO_BREAK, before: ":" } },
   es: { marks: "«»“”", dash: "es" },
@@ -63,7 +63,7 @@ const rules: Readonly<Record<string, Rules>> = {
   it: { marks: "«»“”", dash: " – " },
   nl: { marks: "“”‘’", dash: " – ", cut: "[smtnkr]|ns" },
   pl: { marks: "„”«»", dash: " – ", tied: "aiouwz" },
-  cs: { ...german, tied: "aikosuvz" },
+  cs: { marks: "„“‚‘", dash: " – ", tied: "aikosuvz" },
   pt: { marks: "“”‘’", dash: " — " },
   "pt-pt": { marks: "«»“”", dash: " – " },
   sv: nordic,
@@ -85,8 +85,15 @@ function rulesOf(locale: string | undefined): Rules | undefined {
   return Object.hasOwn(rules, language) ? rules[language] : undefined;
 }
 
-/** Stands for a piece that isn't prose while the rest is worked on. It counts as a letter. */
+/**
+ * Stand for pieces that aren't prose while the rest is worked on: one that counts as a letter, a tag that
+ * begins something and one that ends it. Tags aren't seen, so what follows the first is like the start of a line.
+ */
 const HELD = "\ue000";
+const TAG = "\ue001";
+const TAG_END = "\ue002";
+const anyHeld = /[\ue000-\ue002]/g;
+const isTag = /^<.*>$/s;
 /** What a file, a mail address and a folder are made of, but for dots and slashes. */
 const inName = "\\p{L}\\p{N}_~@+-";
 /** An address goes on to the next space, without the signs of the sentence at its end. */
@@ -99,29 +106,29 @@ const notProse = new RegExp(
     `(?<![${inName}])(?:[a-z][a-z\\d+.-]{0,20}://|www\\.)${address}`,
     `(?<![${inName}.…/\\\\)<])(?:~|\\.{1,2}|[a-z]:)?[/\\\\]${address}`,
     `(?<![${inName}./\\\\])[${inName}]+(?:[./\\\\][${inName}]+)*\\.[a-z][a-z\\d]*(?![${inName}])`,
-    HELD,
+    `[${HELD}${TAG}${TAG_END}]`,
   ].join("|"),
   "giu",
 );
 
 /** Works on the prose of a text and puts code, addresses and names of files back as they were. */
-function inProse(text: string, change: (prose: string) => string): string {
+function inProse(text: string, change: (prose: string, held: readonly string[]) => string): string {
   const held: string[] = [];
   const prose = text.replace(notProse, (piece) => {
     held.push(piece);
-    return HELD;
+    return isTag.test(piece) ? (piece[1] === "/" ? TAG_END : TAG) : HELD;
   });
   let next = 0;
-  return change(prose).replaceAll(HELD, () => held[next++] ?? "");
+  return change(prose, held).replace(anyHeld, () => held[next++] ?? "");
 }
 
-const letter = /[\p{L}\p{M}\ue000]/u;
+const letter = /[\p{L}\p{M}\ue000\ue001]/u;
 const digit = /\d/;
-/** A quote after one of these begins. After a dash or an ellipsis it depends on what comes next. */
-const before = /[\s([{“‘„‚«‹]/;
-const unclear = /[—–\-…/]/;
+/** A quote after one of these begins. After a dash, an ellipsis or a star it depends on what comes next. */
+const before = /[\s([{“‘„‚«‹¿¡\ue001]/;
+const unclear = /[—–\-…/*_]/;
 /** A quote before one of these ends. */
-const after = /[\s.,;:!?…)\]}”’»›—–-]/;
+const after = /[\s.,;:!?…)\]}”’»›—–\-\ue002]/;
 
 /** Gives the quotes of one paragraph their direction. Speech that goes on in the next has no end in this one. */
 function curl(text: string, { marks, space, cut }: Rules): string {
@@ -138,7 +145,10 @@ function curl(text: string, { marks, space, cut }: Rules): string {
     return next >= text.length || after.test(text[next] ?? "");
   };
   const couldClose = (at: number) =>
-    at > 0 && !before.test(text[at - 1] ?? "") && !unclear.test(text[at - 1] ?? "") && isEnd(at);
+    at > 0 &&
+    !before.test(text[at - 1] ?? "") &&
+    !/[—–\-…/]/.test(text[at - 1] ?? "") &&
+    (isEnd(at) || /[*_\ue001]/.test(text[at + 1] ?? ""));
   let lastSingle = text.lastIndexOf("'");
   while (lastSingle > 0 && !couldClose(lastSingle)) {
     lastSingle = text.lastIndexOf("'", lastSingle - 1);
@@ -162,10 +172,13 @@ function curl(text: string, { marks, space, cut }: Rules): string {
     if (opened !== at - 1 && begins && /\s/.test(next)) return sign;
 
     const isOpen = open.some((each) => each.sign === sign);
+    // L'"arte": what stands before the word is an apostrophe, or a quote in a quote that ends.
+    const isUnclear = unclear.test(previous) || (!single && /['’]/.test(previous));
     if (single) {
       if (begins && ((cutWord && starts(cutWord, at)) || starts(shortYear, at))) return "’";
       if (digit.test(previous) && digit.test(next)) return "′";
-      if (!begins && !unclear.test(previous) && (letter.test(next) || digit.test(next))) return "’";
+      const goesOn = digit.test(next) || (letter.test(next) && !(isOpen && next === TAG));
+      if (!begins && !isUnclear && goesOn) return "’";
     }
     if (digit.test(previous)) {
       const inches = !single && /\d'\d{1,2}$/.test(text.slice(Math.max(0, at - 4), at));
@@ -173,9 +186,7 @@ function curl(text: string, { marks, space, cut }: Rules): string {
       const following = text.indexOf(sign, at + 1);
       if (inches || !isOpen || (following > 0 && couldClose(following))) return single ? "′" : "″";
     }
-    if (
-      begins ? !(opened === at - 1 && isEnd(at) && isOpen) : unclear.test(previous) && !isEnd(at)
-    ) {
+    if (begins ? !(opened === at - 1 && isEnd(at) && isOpen) : isUnclear && !isEnd(at)) {
       if (single && at > lastSingle) return "’";
       const usual = single ? 1 : 0;
       const level = open.at(-1)?.level === usual ? ((1 - usual) as 0 | 1) : usual;
@@ -223,15 +234,30 @@ const ranges = new RegExp(
   "gu",
 );
 
+const word = /[\p{L}\p{M}\p{N}\ue000\ue001]/u;
+
+/** Whether two hyphens that cling to the word before them follow soon on the same line. */
+const isPaired = (text: string, from: number) =>
+  /^[^\n]*?[^\s-]--(?![\p{L}\p{N}-])/u.test(text.slice(from, from + 300));
+
 /** Puts the dash of the language where two hyphens stood, and one between the numbers of a range. */
 function dashed(prose: string, { dash }: Rules, hold: boolean): string {
   let inside = false;
   let last = 0;
-  return prose
+  // What somebody says begins with a dash in Spanish.
+  const said =
+    dash === "es"
+      ? prose.replace(
+          /(?<=^[ \t]*|\ue001)--(?!-)([ \t]*)(?=\S)/gm,
+          (all, space: string, at: number) =>
+            space || !word.test(prose[at + 2] ?? "") || isPaired(prose, at + 2) ? "—" : all,
+        )
+      : prose;
+  return said
     .replace(/(?<=\d)--(?=\d)/g, "–")
     .replace(ranges, (all, from: string, to: string) => (isRange(from, to) ? `${from}–${to}` : all))
     .replace(
-      /(?<=[^\s-])([ \t\u00a0]*)--(?!-)([ \t\u00a0]*)/g,
+      /(?<=[^\s\ue001-])([ \t\u00a0]*)--(?!-)([ \t\u00a0]*)/g,
       (all, left: string, right: string, at: number, whole: string) => {
         const next = whole[at + all.length] ?? " ";
         const previous = whole[at - 1] ?? " ";
@@ -239,8 +265,11 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
           left !== "" ||
           before.test(previous) ||
           (/["']/.test(previous) && before.test(whole[at - 2] ?? " "));
-        // An option of a command: --watch.
-        if (begins && !right && (letter.test(next) || digit.test(next))) return all;
+        if (begins && !right && word.test(next)) {
+          // An option of a command, --watch, or in Spanish the first dash of a pair: --dice--.
+          if (dash !== "es" || !isPaired(whole, at + all.length)) return all;
+          inside = false;
+        }
         const quoted = /["']/.test(next) && !after.test(whole[at + all.length + 1] ?? " ");
         const ends = !quoted && (after.test(next) || /["']/.test(next));
         if (dash === "—") return dash;
@@ -261,13 +290,13 @@ function spaced(prose: string, { space, tied }: Rules): string {
       .replace(/«[ \u00a0\u202f]*(?=\S)/g, `«${space.of}`)
       .replace(/(?<=[^\s«])[ \u00a0\u202f]*»/g, `${space.of}»`)
       .replace(
-        /(?<=[^\s([{«“;:!?])[ \u00a0\u202f]*(?:[!?](?=[\s"'»”’)\]…!?]|$)|[;:](?=[\s"'«“]|$))/g,
+        /(?<=[^\s([{«“;:!?\ue001])[ \u00a0\u202f]*(?:[!?](?=[\s"'»”’)\]…!?*_\ue001\ue002]|$)|[;:](?=[\s"'«“*_\ue001\ue002]|$))/g,
         (all) => (space.before.includes(all.slice(-1)) ? space.of + all.slice(-1) : all),
       );
   }
   if (tied) {
     result = result.replace(
-      new RegExp(`(?<![\\p{L}\\p{N}\ue000'’.-])([${tied}]) (?=\\S)`, "giu"),
+      new RegExp(`(?<![\\p{L}\\p{N}\ue000\ue002'’.-])([${tied}]) (?=\\S)`, "giu"),
       `$1${NO_BREAK}`,
     );
   }
@@ -277,15 +306,33 @@ function spaced(prose: string, { space, tied }: Rules): string {
 /** Two words are tied only as long as they fit a narrow column together. */
 const LONGEST = 24;
 
-function tieLast(line: string): string {
-  const words = line.trimEnd();
+/** Ties the last two words of a line. `held` is what its placeholders stand for. */
+function tieLast(line: string, held: readonly string[]): string {
+  const words = line.replace(/[\s\ue001\ue002]+$/, "");
   const at = Math.max(words.lastIndexOf(" "), words.lastIndexOf("\t"));
   const head = words.slice(0, Math.max(at, 0)).trimEnd();
   const last = words.slice(at + 1);
   const from = Math.max(...[" ", "\t", NO_BREAK, NARROW].map((each) => head.lastIndexOf(each)));
   if (from < 0 || /[\u00a0\u202f]/.test(last)) return line;
-  if (head.length - from + last.length > LONGEST) return line;
+  let next = head.slice(0, from).match(anyHeld)?.length ?? 0;
+  const shown = (head.slice(from + 1) + last).replace(anyHeld, (sign) => {
+    const piece = held[next++] ?? "";
+    return sign === HELD ? piece : "";
+  });
+  if (shown.length >= LONGEST) return line;
   return head + NO_BREAK + last + line.slice(words.length);
+}
+
+function tieLines(prose: string, held: readonly string[]): string {
+  let next = 0;
+  return prose
+    .split("\n")
+    .map((line) => {
+      const first = next;
+      next += line.match(anyHeld)?.length ?? 0;
+      return tieLast(line, held.slice(first, next));
+    })
+    .join("\n");
 }
 
 /**
@@ -294,7 +341,7 @@ function tieLast(line: string): string {
  * two words with more than 24 characters, which might not fit a phone.
  */
 export function noOrphan(text: string): string {
-  return text.split("\n").map(tieLast).join("\n");
+  return inProse(text, tieLines);
 }
 
 /** Only the quotes, apostrophes and primes of tidyText. */
@@ -323,7 +370,7 @@ export function tidyText(
   }: TidyTextOptions = {},
 ): string {
   const own = rulesOf(locale);
-  return inProse(text, (prose) => {
+  return inProse(text, (prose, held) => {
     let result = ellipsis
       ? prose.replace(/(?<!\.)\.{3}(\.?)(?!\.)/g, (_, full: string) => `…${full}`)
       : prose;
@@ -332,6 +379,6 @@ export function tidyText(
       if (quotes) result = curlAll(result, own);
       if (spaces) result = spaced(result, own);
     }
-    return keepLast ? noOrphan(result) : result;
+    return keepLast ? tieLines(result, held) : result;
   });
 }

@@ -2128,6 +2128,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/submit-key",
     "lib/toggle-style",
   ],
+  "pull-quote": [
+    "components/ui/pull-quote",
+    "hooks/use-part",
+    "lib/type-classes",
+    "lib/type-scale",
+  ],
   "quantity-stepper": [
     "components/ui/quantity-stepper",
     "components/ui/form-value",

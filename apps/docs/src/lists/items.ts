@@ -189,6 +189,7 @@ import fontDmSansItem from "../content/items/font-dm-sans.ts";
 import fontDmSerifDisplayItem from "../content/items/font-dm-serif-display.ts";
 import fontDotoItem from "../content/items/font-doto.ts";
 import fontEbGaramondItem from "../content/items/font-eb-garamond.ts";
+import fontFallbacksItem from "../content/items/font-fallbacks.ts";
 import fontFigtreeItem from "../content/items/font-figtree.ts";
 import fontFiraCodeItem from "../content/items/font-fira-code.ts";
 import fontFrankRuhlLibreItem from "../content/items/font-frank-ruhl-libre.ts";
@@ -214,6 +215,7 @@ import fontLatoItem from "../content/items/font-lato.ts";
 import fontLexendItem from "../content/items/font-lexend.ts";
 import fontLibreBaskervilleItem from "../content/items/font-libre-baskerville.ts";
 import fontLimelightItem from "../content/items/font-limelight.ts";
+import fontListItem from "../content/items/font-list.ts";
 import fontLiterataItem from "../content/items/font-literata.ts";
 import fontLoraItem from "../content/items/font-lora.ts";
 import fontLxgwWenkaiTcItem from "../content/items/font-lxgw-wenkai-tc.ts";
@@ -439,6 +441,7 @@ import priceItem from "../content/items/price.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import progressItem from "../content/items/progress.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
+import pullQuoteItem from "../content/items/pull-quote.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
@@ -525,6 +528,7 @@ import stockStatusItem from "../content/items/stock-status.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import switchItem from "../content/items/switch.ts";
+import systemFontsItem from "../content/items/system-fonts.ts";
 import tabNavItem from "../content/items/tab-nav.ts";
 import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
@@ -545,6 +549,7 @@ import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
+import tidyTextItem from "../content/items/tidy-text.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
 import timeFieldItem from "../content/items/time-field.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
@@ -1045,6 +1050,7 @@ export const items: readonly Item[] = [
   fontPairingPosterItem,
   fontPairingPublicItem,
   fontPublicSansItem,
+  pullQuoteItem,
   fontQuicksandItem,
   fontPairingQuietItem,
   fontRalewayItem,
@@ -1241,6 +1247,8 @@ export const items: readonly Item[] = [
   fileRulesItem,
   fileSizeItem,
   findTextItem,
+  fontFallbacksItem,
+  fontListItem,
   forceLayoutItem,
   formDataItem,
   formValueItem,
@@ -1327,6 +1335,7 @@ export const items: readonly Item[] = [
   statusStylesItem,
   structuredDataItem,
   submitKeyItem,
+  systemFontsItem,
   tabbableItem,
   tableFileItem,
   tableModelItem,
@@ -1337,6 +1346,7 @@ export const items: readonly Item[] = [
   textPiecesItem,
   textRectsItem,
   themeSettingsItem,
+  tidyTextItem,
   timeZoneItem,
   timeZoneSelectDataItem,
   toggleStyleItem,

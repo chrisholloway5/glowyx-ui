@@ -4792,6 +4792,18 @@
       }
     },
     {
+      "name": "pull-quote",
+      "type": "registry:ui",
+      "title": "Pull Quote",
+      "description": "Lifts a sentence out of an article and shows it large beside the text.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pull-quote.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-quicksand",
       "type": "registry:font",
       "title": "Quicksand",
@@ -7254,6 +7266,30 @@
       ]
     },
     {
+      "name": "font-fallbacks",
+      "type": "registry:lib",
+      "title": "Font Fallbacks",
+      "description": "Stand-in fonts of the same size as each web font, so the text doesn't jump when it loads.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/font-fallbacks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "font-list",
+      "type": "registry:lib",
+      "title": "Font List",
+      "description": "The openly licensed fonts of this library as data: names, scripts, weights and uses.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/font-list.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "force-layout",
       "type": "registry:lib",
       "title": "Force layout",
@@ -8286,6 +8322,18 @@
       ]
     },
     {
+      "name": "system-fonts",
+      "type": "registry:lib",
+      "title": "System Fonts",
+      "description": "Thirteen font stacks from what devices already have, so nothing has to be downloaded.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/system-fonts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tabbable",
       "type": "registry:lib",
       "title": "Tabbable",
@@ -8401,6 +8449,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/theme-settings.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tidy-text",
+      "type": "registry:lib",
+      "title": "Tidy Text",
+      "description": "Puts right quotes, dashes and no-break spaces into plain text, by language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tidy-text.ts",
           "type": "registry:lib"
         }
       ]

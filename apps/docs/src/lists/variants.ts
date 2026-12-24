@@ -138,6 +138,7 @@ export const drawings = {
   price: () => import("../variants/price.tsx"),
   progress: () => import("../variants/progress.tsx"),
   "prompt-input": () => import("../variants/prompt-input.tsx"),
+  "pull-quote": () => import("../variants/pull-quote.tsx"),
   "quantity-stepper": () => import("../variants/quantity-stepper.tsx"),
   "radio-group": () => import("../variants/radio-group.tsx"),
   "range-area-chart": () => import("../variants/range-area-chart.tsx"),

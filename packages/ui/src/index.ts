@@ -1847,6 +1847,11 @@ export {
   usePromptInput,
 } from "./components/ui/prompt-input.js";
 export {
+  PullQuote,
+  type PullQuoteOwnProps,
+  type PullQuoteProps,
+} from "./components/ui/pull-quote.js";
+export {
   QuantityStepper,
   type QuantityStepperChangeDetails,
   type QuantityStepperLabels,
@@ -3078,6 +3083,21 @@ export {
 export { type FormatBytesOptions, formatBytes } from "./lib/file-size.js";
 export { type FindTextOptions, findText, type TextRange } from "./lib/find-text.js";
 export {
+  type FontFallback,
+  type FontFallbackOptions,
+  type FontMetrics,
+  fontFallbackCss,
+  fontFallbacks,
+  type LocalFont,
+} from "./lib/font-fallbacks.js";
+export {
+  type FontAxis,
+  type FontEntry,
+  type FontPairing,
+  fontList,
+  fontPairings,
+} from "./lib/font-list.js";
+export {
   type ForceLayoutOptions,
   type ForceLink,
   type ForceNode,
@@ -3290,6 +3310,12 @@ export {
   stateIconProps,
 } from "./lib/state-icon.js";
 export { isSubmitKey, type SubmitOn } from "./lib/submit-key.js";
+export {
+  type SystemFont,
+  type SystemFontName,
+  systemFontStack,
+  systemFonts,
+} from "./lib/system-fonts.js";
 export { isFocusable, tabbableIn } from "./lib/tabbable.js";
 export {
   downloadText,
@@ -3334,6 +3360,7 @@ export {
 } from "./lib/text-mask.js";
 export { type TextRect, textRects } from "./lib/text-rects.js";
 export { type ThemeSettings, themeClasses, themeSettings } from "./lib/theme-settings.js";
+export { noOrphan, type TidyTextOptions, tidyQuotes, tidyText } from "./lib/tidy-text.js";
 export {
   type ClockChange,
   dayBounds,

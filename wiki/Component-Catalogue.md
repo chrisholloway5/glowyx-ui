@@ -452,6 +452,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Poster Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-poster/) | Tall capitals over plain Open Sans, for events, sport and film. |
 | [Public Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-public/) | Slab titles over a neutral sans, for public services and reports. |
 | [Public Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-public-sans/) | A strong, neutral sans made by the US government for its own websites. |
+| [Pull Quote](https://chrisholloway5.github.io/glowyx-ui/docs/components/pull-quote/) | Lifts a sentence out of an article and shows it large beside the text. |
 | [Quicksand](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-quicksand/) | A light sans of circles and rounded ends, for short words from 16 px. |
 | [Quiet Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-quiet/) | Inter for titles and text with JetBrains Mono: a neutral voice for any tool. |
 | [Raleway](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-raleway/) | A slender sans with a crossed w, at home in light headings and portfolios. |

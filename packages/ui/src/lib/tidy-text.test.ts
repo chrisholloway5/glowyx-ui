@@ -43,6 +43,30 @@ describe("quotes", () => {
     expect(tidy(text, "en")).toBe(expected);
   });
 
+  it.each([
+    ["fr", `L'"été" d'"Anna"`, "L’«_été_» d’«_Anna_»"],
+    ["it", `dell'"arte" e un po' di "pane"`, "dell’«arte» e un po’ di «pane»"],
+    ["es", `¿"Qué"? ¡"Sí"!`, "¿«Qué»? ¡«Sí»!"],
+    ["en", `**"bold"** and _"it"_ and *'x'*`, "**“bold”** and _“it”_ and *‘x’*"],
+    ["en", `"**bold**" and '*x*'`, "“**bold**” and ‘*x*’"],
+  ])(
+    "open after an apostrophe, a Spanish sign and the stars of Markdown: %s %s",
+    (locale, text, expected) => {
+      expect(tidy(text, locale)).toBe(expected);
+    },
+  );
+
+  it.each([
+    [
+      `<p>"Tea"</p><p>"Milk" and <b>'sugar'</b></p>`,
+      "<p>„Tea“</p><p>„Milk“ and <b>‚sugar‘</b></p>",
+    ],
+    [`"<b>Tea</b>",<br>"milk"<br>`, "„<b>Tea</b>“,<br>„milk“<br>"],
+    [`<b>Klaus</b>'s and it'<i>s</i>`, "<b>Klaus</b>’s and it’<i>s</i>"],
+  ])("see through the tags of a mail: %s", (text, expected) => {
+    expect(tidy(text, "de")).toBe(expected);
+  });
+
   it("start anew after an empty line, where speech over several paragraphs has no end", () => {
     expect(tidy(`"First.\n\n"Second."`, "en")).toBe("“First.\n\n“Second.”");
   });
@@ -72,6 +96,13 @@ describe("apostrophes and primes", () => {
 
   it("know the short words of Dutch", () => {
     expect(tidy("'s Morgens in 't bos", "nl")).toBe("’s Morgens in ’t bos");
+  });
+
+  it("know the short words of German", () => {
+    expect(tidy("ein 'n' und ein 'm'", "de")).toBe("ein ‚n‘ und ein ‚m‘");
+    expect(tidy("'nen Kaffee und 'ne Tasse, wenn's geht", "de")).toBe(
+      "’nen Kaffee und ’ne Tasse, wenn’s geht",
+    );
   });
 
   it.each([
@@ -104,6 +135,18 @@ describe("dashes", () => {
     );
   });
 
+  it.each([
+    ["Uno --dos-- tres --cuatro--.", "Uno —dos— tres —cuatro—."],
+    ["-- Hola -- dijo ella.\n--¿Quién?-- dijo.", "—Hola —dijo ella.\n—¿Quién? —dijo."],
+    ["--Hola --dijo ella--. Ven.", "—Hola —dijo ella—. Ven."],
+    [
+      "npm run build --watch --force\n--force\n-- \nAna",
+      "npm run build --watch --force\n--force\n-- \nAna",
+    ],
+  ])("begin what somebody says in Spanish, and leave options: %s", (text, expected) => {
+    expect(tidy(text, "es")).toBe(expected);
+  });
+
   it("are for ranges of numbers", () => {
     expect(tidy("pages 10-12, 1998-2004, 2019-20, 8:30-10:00, 22:00-6:00, 1.5-2.5", "en")).toBe(
       "pages 10–12, 1998–2004, 2019–20, 8:30–10:00, 22:00–6:00, 1.5–2.5",
@@ -131,6 +174,14 @@ describe("spaces that don't break", () => {
     );
     expect(tidy("Quoi ?! À 12:30, « déjà »", "fr")).toBe("Quoi_?! À 12:30, «_déjà_»");
     expect(tidy('Il dit : "Venez !"', "fr")).toBe("Il dit_: «_Venez_!_»");
+  });
+
+  it("stand before signs at the end of a tag or of bold words", () => {
+    expect(tidy("<p>Vraiment ?</p><p>Oui !<br>**Note :** non</p>", "fr")).toBe(
+      "<p>Vraiment_?</p><p>Oui_!<br>**Note_:** non</p>",
+    );
+    expect(tidy("<p>W domu</p>", "pl")).toBe("<p>W~domu</p>");
+    expect(tidy("<p>-- Ja -- nein --</p>", "de")).toBe("<p>-- Ja~– nein~–</p>");
   });
 
   it("stand only before a colon in Canada", () => {
@@ -173,6 +224,7 @@ describe("tidyText", () => {
     `Kot i pies w "domu" -- a 'w ogrodzie' o 8:30-10:00...`,
     `See https://example.com/a--b, "report.pdf" and \`it's\`; "'nested' here"....`,
     `"" ' " '' -- ... "`,
+    `<p>L'"été" -- **"Note" :** ¿"Qué"? <br>--Hola --dijo-- 'nen</p>`,
   ];
 
   it("changes nothing more the second time, in any language", () => {
@@ -222,6 +274,16 @@ describe("noOrphan", () => {
     expect(seen(noOrphan("One two three \nfour five six\n"))).toBe(
       "One two~three \nfour five~six\n",
     );
+  });
+
+  it("never writes into a tag or into code, and measures only what people see", () => {
+    const link = 'Read our <a class="link" href="/guide">guide</a>';
+    expect(seen(noOrphan(link))).toBe('Read our~<a class="link" href="/guide">guide</a>');
+    expect(seen(noOrphan("One two three<br>"))).toBe("One two~three<br>");
+    expect(seen(noOrphan("Then run `npm run build`"))).toBe("Then run~`npm run build`");
+    const far = "Then go to https://example.com/a/very/long/address";
+    expect(noOrphan(far)).toBe(far);
+    expect(tidyText(far, { locale: "en", keepLast: true })).toBe(far);
   });
 
   it("leaves two words alone, and long ones that would no longer fit a phone", () => {
