@@ -1349,6 +1349,14 @@
       "types": "./dist/hooks/use-elapsed.d.ts",
       "default": "./dist/hooks/use-elapsed.js"
     },
+    "./use-element-size": {
+      "types": "./dist/hooks/use-element-size.d.ts",
+      "default": "./dist/hooks/use-element-size.js"
+    },
+    "./use-enter-exit": {
+      "types": "./dist/hooks/use-enter-exit.d.ts",
+      "default": "./dist/hooks/use-enter-exit.js"
+    },
     "./use-event-listener": {
       "types": "./dist/hooks/use-event-listener.d.ts",
       "default": "./dist/hooks/use-event-listener.js"
@@ -1485,6 +1493,14 @@
       "types": "./dist/hooks/use-resize-handle.d.ts",
       "default": "./dist/hooks/use-resize-handle.js"
     },
+    "./use-resize-observer": {
+      "types": "./dist/hooks/use-resize-observer.d.ts",
+      "default": "./dist/hooks/use-resize-observer.js"
+    },
+    "./use-scroll-lock": {
+      "types": "./dist/hooks/use-scroll-lock.d.ts",
+      "default": "./dist/hooks/use-scroll-lock.js"
+    },
     "./use-scroll-progress": {
       "types": "./dist/hooks/use-scroll-progress.d.ts",
       "default": "./dist/hooks/use-scroll-progress.js"
@@ -1508,6 +1524,10 @@
     "./use-smooth-text": {
       "types": "./dist/hooks/use-smooth-text.d.ts",
       "default": "./dist/hooks/use-smooth-text.js"
+    },
+    "./use-sound": {
+      "types": "./dist/hooks/use-sound.d.ts",
+      "default": "./dist/hooks/use-sound.js"
     },
     "./use-stable-callback": {
       "types": "./dist/hooks/use-stable-callback.d.ts",

@@ -11,7 +11,7 @@ export const counts = {
     chart: 13,
     effect: 22,
     icon: 17,
-    hook: 73,
+    hook: 78,
     block: 1,
     theme: 1,
     font: 150,
@@ -38,7 +38,7 @@ export const counts = {
     "shop-templates": 0,
     themes: 1,
     typography: 156,
-    hooks: 73,
+    hooks: 78,
   },
   /** CSS variables that an app may set. */
   variables: 36,

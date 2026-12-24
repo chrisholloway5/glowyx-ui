@@ -584,6 +584,8 @@ import useDraftItem from "../content/items/use-draft.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
+import useElementSizeItem from "../content/items/use-element-size.ts";
+import useEnterExitItem from "../content/items/use-enter-exit.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
@@ -626,9 +628,11 @@ import useRecordsItem from "../content/items/use-records.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRememberedItem from "../content/items/use-remembered.ts";
 import useResizeHandleItem from "../content/items/use-resize-handle.ts";
+import useResizeObserverItem from "../content/items/use-resize-observer.ts";
 import useRevealItem from "../content/items/use-reveal.ts";
 import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
 import useRunningItem from "../content/items/use-running.ts";
+import useScrollLockItem from "../content/items/use-scroll-lock.ts";
 import useScrollProgressItem from "../content/items/use-scroll-progress.ts";
 import useScrollRestoreItem from "../content/items/use-scroll-restore.ts";
 import useScrollSpyItem from "../content/items/use-scroll-spy.ts";
@@ -636,6 +640,7 @@ import useScrollStateItem from "../content/items/use-scroll-state.ts";
 import useSectionPointerItem from "../content/items/use-section-pointer.ts";
 import useSeekSliderItem from "../content/items/use-seek-slider.ts";
 import useSmoothTextItem from "../content/items/use-smooth-text.ts";
+import useSoundItem from "../content/items/use-sound.ts";
 import useStableCallbackItem from "../content/items/use-stable-callback.ts";
 import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
@@ -1066,6 +1071,8 @@ export const items: readonly Item[] = [
   useDragOrderItem,
   useEdgeInsetItem,
   useElapsedItem,
+  useElementSizeItem,
+  useEnterExitItem,
   useEventListenerItem,
   useFieldGroupItem,
   useFitScaleItem,
@@ -1098,11 +1105,14 @@ export const items: readonly Item[] = [
   useReducedMotionItem,
   useRememberedItem,
   useResizeHandleItem,
+  useResizeObserverItem,
+  useScrollLockItem,
   useScrollProgressItem,
   useScrollRestoreItem,
   useScrollSpyItem,
   useScrollStateItem,
   useSmoothTextItem,
+  useSoundItem,
   useStableCallbackItem,
   useSteadyPendingItem,
   useStepsItem,

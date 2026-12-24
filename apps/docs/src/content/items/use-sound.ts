@@ -53,7 +53,7 @@ export default {
     {
       id: "many",
       title: "Many at once",
-      text: "Twenty messages in a moment make one sound: the same file starts at most once in `gap`, also when each message is a component with a hook of its own. A second one after that cuts the first off, unless `overlap` is on.",
+      text: "Twenty messages in a moment make one sound: the same file starts at most once in `gap`, also when each message is a component with a hook of its own. After that, a second one from the same component cuts its first off, unless `overlap` is on.",
     },
     {
       id: "files",

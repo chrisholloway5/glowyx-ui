@@ -5454,6 +5454,30 @@
       ]
     },
     {
+      "name": "use-element-size",
+      "type": "registry:hook",
+      "title": "useElementSize",
+      "description": "The width and height of an element, as they change.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-element-size.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-enter-exit",
+      "type": "registry:hook",
+      "title": "useEnterExit",
+      "description": "Keeps an element on the page until its way out has been drawn, then removes it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-enter-exit.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-event-listener",
       "type": "registry:hook",
       "title": "useEventListener",
@@ -5838,6 +5862,30 @@
       ]
     },
     {
+      "name": "use-resize-observer",
+      "type": "registry:hook",
+      "title": "useResizeObserver",
+      "description": "Runs a function when an element changes its size, without rendering.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-resize-observer.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-scroll-lock",
+      "type": "registry:hook",
+      "title": "useScrollLock",
+      "description": "Keeps the page behind from scrolling, without a jump, until the last one lets go.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-lock.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-scroll-progress",
       "type": "registry:hook",
       "title": "useScrollProgress",
@@ -5893,6 +5941,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-smooth-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sound",
+      "type": "registry:hook",
+      "title": "useSound",
+      "description": "Plays a short sound for an event, once people have allowed it with a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-sound.ts",
           "type": "registry:hook"
         }
       ]

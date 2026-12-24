@@ -502,6 +502,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useDragOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-drag-order/) | Lets people put things in another order by pointer, by touch and from the keyboard. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
 | [useElapsed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-elapsed/) | Counts the time since a moment, once a second, and stops when the work does. |
+| [useElementSize](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-element-size/) | The width and height of an element, as they change. |
+| [useEnterExit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-enter-exit/) | Keeps an element on the page until its way out has been drawn, then removes it. |
 | [useEventListener](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-event-listener/) | Adds an event listener to the window, the document or an element, and removes it. |
 | [useFieldGroup](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-field-group/) | Lets a control made of several inputs act as one inside Field and Form. |
 | [useFitScale](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fit-scale/) | Gives the factor that fits a screen of a fixed width into the room it has. |
@@ -534,11 +536,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useReducedMotion](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-reduced-motion/) | Whether the user has asked their system for reduced motion. |
 | [useRemembered](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-remembered/) | Remembers a small choice, such as a panel's width, over visits and tabs. |
 | [useResizeHandle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resize-handle/) | Makes a separator that people drag, or move with the keys, to change a size. |
+| [useResizeObserver](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
+| [useScrollLock](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-lock/) | Keeps the page behind from scrolling, without a jump, until the last one lets go. |
 | [useScrollProgress](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-progress/) | Calls you with a number from 0 to 1 as an element travels through the view. |
 | [useScrollRestore](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-restore/) | Brings a scrolling area back to where it was when people return to a page. |
 | [useScrollSpy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-spy/) | Tells which section of a page the reader is in. |
 | [useScrollState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-state/) | Tells whether the page or an area is at its start, at its end, and which way it moves. |
 | [useSmoothText](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-smooth-text/) | Lets text that arrives in lumps appear at an even pace, without falling behind. |
+| [useSound](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-sound/) | Plays a short sound for an event, once people have allowed it with a press. |
 | [useStableCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-stable-callback/) | A function that keeps its identity and still sees the newest props and state. |
 | [useSteadyPending](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steady-pending/) | Turns a loading flag into one that never flickers: it waits, then stays a moment. |
 | [useSteps](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steps/) | Keeps the place in a list of steps: where you are, what is done, where you may go. |

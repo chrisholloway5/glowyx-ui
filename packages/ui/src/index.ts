@@ -2546,6 +2546,16 @@ export {
 } from "./hooks/use-drag-order.js";
 export { type UseEdgeInsetOptions, useEdgeInset } from "./hooks/use-edge-inset.js";
 export { type UseElapsedOptions, useElapsed } from "./hooks/use-elapsed.js";
+export {
+  type ElementSize,
+  type UseElementSizeOptions,
+  useElementSize,
+} from "./hooks/use-element-size.js";
+export {
+  type UseEnterExitOptions,
+  type UseEnterExitReturn,
+  useEnterExit,
+} from "./hooks/use-enter-exit.js";
 export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";
 export {
   FieldGroupInput,
@@ -2678,6 +2688,8 @@ export {
   type UseResizeHandleReturn,
   useResizeHandle,
 } from "./hooks/use-resize-handle.js";
+export { type UseResizeObserverOptions, useResizeObserver } from "./hooks/use-resize-observer.js";
+export { type UseScrollLockOptions, useScrollLock } from "./hooks/use-scroll-lock.js";
 export { type ScrollProgressOptions, useScrollProgress } from "./hooks/use-scroll-progress.js";
 export { type UseScrollRestoreOptions, useScrollRestore } from "./hooks/use-scroll-restore.js";
 export {
@@ -2696,6 +2708,7 @@ export {
   type UseSmoothTextReturn,
   useSmoothText,
 } from "./hooks/use-smooth-text.js";
+export { type UseSoundOptions, type UseSoundReturn, useSound } from "./hooks/use-sound.js";
 export { useStableCallback } from "./hooks/use-stable-callback.js";
 export { type UseSteadyPendingOptions, useSteadyPending } from "./hooks/use-steady-pending.js";
 export {
