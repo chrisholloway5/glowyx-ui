@@ -31,8 +31,9 @@ import { Button, type ButtonProps } from "../ui/button.js";
 const rest = 120;
 /** For how long after such a turn a press still means the side it was aimed at, in ms. */
 const aimed = 600;
+/** What answers a press itself. A slider is a group. A side has a tabindex once it had the focus. */
 const controls =
-  "a,button,input,select,textarea,label,summary,audio,video,[role=button],[contenteditable]";
+  "a,button,input,select,textarea,label,summary,audio,video,[role=button],[role=group],[contenteditable],[tabindex]:not([data-flip-card-side])";
 /** React 18 takes no boolean for it, and React 19 no text. */
 const isInert = Number.parseInt(version, 10) < 19 ? "" : true;
 
@@ -223,6 +224,8 @@ export const FlipCard = forwardRef<HTMLElement, FlipCardProps>(function FlipCard
       sideOf(element, "down")?.contains(activeElement) ||
       (pressed.current && activeElement === element.ownerDocument.body);
     pressed.current = false;
+    // Where it was left the last time is no place to begin reading.
+    if (up) up.scrollTop = 0;
     if (up && lost) focusSide(up, activeElement?.matches(":focus-visible") ?? false);
   }, [isBackUp]);
 
@@ -266,11 +269,20 @@ export const FlipCard = forwardRef<HTMLElement, FlipCardProps>(function FlipCard
     [isBackUp, turning, axis, height, setFlipped],
   );
 
+  /** Where the press began. The click of one that ends elsewhere belongs to what holds both places. */
+  const began = useRef<EventTarget | null>(null);
   const onClick = (event: MouseEvent) => {
     const { target: on, currentTarget: card } = event;
-    if (!pressAnywhere || event.defaultPrevented || !(on instanceof Element)) return;
-    // Also true for a menu that is drawn elsewhere, and is a child for React only.
-    if (!card.contains(on) || card.contains(on.closest(controls))) return;
+    const places = [on, began.current];
+    began.current = null;
+    if (!pressAnywhere || event.defaultPrevented) return;
+    // Not in it is also a menu that is drawn elsewhere, and is a child for React only.
+    if (!card.contains(on as Node)) return;
+    const taken = (place: EventTarget | null) => {
+      const control = place instanceof Element ? place.closest(controls) : null;
+      return control !== card && card.contains(control);
+    };
+    if (places.some(taken)) return;
     const selection = card.ownerDocument.getSelection();
     if (selection && !selection.isCollapsed && card.contains(selection.anchorNode)) return;
     context.press(null, event);
@@ -300,6 +312,9 @@ export const FlipCard = forwardRef<HTMLElement, FlipCardProps>(function FlipCard
     // On the root, which doesn't turn: a side's edge would slip out from under the pointer.
     onPointerEnter: (event: PointerEvent) => onHover(event, true),
     onPointerLeave: (event: PointerEvent) => onHover(event, false),
+    onPointerDown: (event: PointerEvent) => {
+      began.current = event.target;
+    },
     onClick,
     children: (
       <FlipCardContext.Provider value={context}>

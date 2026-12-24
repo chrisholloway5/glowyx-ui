@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import { setReducedMotion } from "../../../test/observers.js";
+import { Slider } from "../ui/slider.js";
 import {
   FlipCard,
   FlipCardBack,
@@ -147,6 +148,15 @@ describe("FlipCard", () => {
     expect(side("back")).toHaveFocus();
   });
 
+  it("begins a side that scrolls at its top each time", () => {
+    show({ duration: 0, height: "front" });
+    click(button("Show details"));
+    side("back").scrollTop = 80;
+    click(button("Back to the front"));
+    click(button("Show details"));
+    expect(side("back").scrollTop).toBe(0);
+  });
+
   it("leaves the focus alone where it is elsewhere", () => {
     const turn = (flipped: boolean) => (
       <>
@@ -250,6 +260,34 @@ describe("FlipCard", () => {
       expect(up()).toBe("back");
       click(button("Back to the front"));
       expect(onFlippedChange).toHaveBeenCalledTimes(2);
+      expect(up()).toBe("front");
+    });
+
+    it("leaves a slider alone, and a drag that began in a field", () => {
+      render(
+        <FlipCard pressAnywhere duration={0} onFlippedChange={onFlippedChange}>
+          <FlipCardFront>
+            <p>Lisbon</p>
+            <Slider aria-label="Level" defaultValue={50} />
+            <input aria-label="Name" />
+            <FlipCardTrigger>Turn</FlipCardTrigger>
+          </FlipCardFront>
+          <FlipCardBack>
+            <FlipCardTrigger>Back</FlipCardTrigger>
+          </FlipCardBack>
+        </FlipCard>,
+      );
+      click(document.querySelector("[data-slot=slider-track]") as Element);
+      // Let go outside the field, the click belongs to what holds both places.
+      fireEvent.pointerDown(screen.getByRole("textbox"));
+      click(side("front"));
+      expect(onFlippedChange).not.toHaveBeenCalled();
+      fireEvent.pointerDown(screen.getByText("Lisbon"));
+      click(screen.getByText("Lisbon"));
+      expect(up()).toBe("back");
+      // It has had the focus, and is as free to press as before.
+      side("back").tabIndex = -1;
+      click(side("back"));
       expect(up()).toBe("front");
     });
 
