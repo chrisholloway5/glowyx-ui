@@ -53,7 +53,7 @@ const frameProps: PropDocs<PaymentFieldFrameOwnProps> = {
   notice: {
     type: "ReactNode",
     description:
-      "Stands in the place of the field, for one that didn't load: a sentence and a button to try again.",
+      "Stands in the place of the field, for one that didn't load: a sentence and a button to try again. It is read out when it appears.",
   },
   onLabelPress: {
     type: "() => void",
@@ -187,7 +187,7 @@ export default {
     ],
   },
   accessibility:
-    "Each frame is a group with the label as its name, and an error describes it. The label isn't a label element, which can't reach into another site's frame, so the provider's input has to be named there. An error is read out once, politely, when it appears. The focus ring is as strong as every field's, and an outline in forced colours. While loading, the group is marked as busy and the field can't be reached.",
+    "Each frame is a group with the label as its name, and an error describes it. The label isn't a label element, which can't reach into another site's frame, so the provider's input has to be named there. An error and a notice are read out once, politely, when they appear. The focus ring is as strong as every field's, and an outline in forced colours. While loading, the group is marked as busy and the field can't be reached.",
   motion:
     "The check fades in within 150 ms. The grey line pulses while the field loads. With reduced motion both stand still.",
 } as const satisfies Item;

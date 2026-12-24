@@ -1,6 +1,7 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -82,6 +83,36 @@ describe("PaymentFieldFrame", () => {
     expect(onLabelPress).toHaveBeenCalledTimes(2);
   });
 
+  it("leaves a press alone in what a help button has opened elsewhere on the page", async () => {
+    const onLabelPress = vi.fn();
+    render(
+      <Frame
+        onLabelPress={onLabelPress}
+        end={createPortal(
+          <div>
+            <p>The three digits on the back.</p>
+            <button type="button">Close</button>
+          </div>,
+          document.body,
+        )}
+      />,
+    );
+    await userEvent.click(screen.getByText("The three digits on the back."));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onLabelPress).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+  });
+
+  it("puts a notice into a live region that is there before", () => {
+    const { rerender } = render(<Frame loading />);
+    const region = slot("notice");
+    expect(region).toHaveAttribute("aria-live", "polite");
+    expect(region).toBeEmptyDOMElement();
+    rerender(<Frame notice="The card field didn't load." />);
+    expect(slot("notice")).toBe(region);
+    expect(region).toHaveTextContent("The card field didn't load.");
+  });
+
   it("keeps the provider's element while it loads and when that failed", () => {
     const { rerender } = render(<Frame loading />);
     const mount = screen.getByTestId("mount");
@@ -105,7 +136,8 @@ describe("PaymentFieldFrame", () => {
     rerender(<Frame error="This card number is too short." />);
     expect(slot("messages")).toBe(region);
     expect(region).toHaveTextContent("This card number is too short.");
-    expect(document.querySelectorAll("[aria-live], [role=alert], [role=status]")).toHaveLength(1);
+    expect(screen.getAllByText("This card number is too short.")).toHaveLength(1);
+    expect(document.querySelector("[role=alert], [role=status]")).toBeNull();
   });
 
   it("keeps room for the check from the start, and names it when it shows", () => {
@@ -164,8 +196,9 @@ describe("PaymentFieldRow", () => {
     await userEvent.click(screen.getByText("Card details"));
     expect(onLabelPress).toHaveBeenCalledTimes(1);
 
-    const regions = document.querySelectorAll("[aria-live]");
+    const regions = document.querySelectorAll("[data-slot=payment-field-messages]");
     expect(regions).toHaveLength(1);
+    expect(regions[0]).toHaveAttribute("aria-live", "polite");
     rerender(
       <PaymentFieldRow label="Card details">
         <Frame />
@@ -177,6 +210,16 @@ describe("PaymentFieldRow", () => {
       "The code has three digits.",
     );
     await expectNoA11yViolations(container);
+    // In the order of the fields, whichever was wrong first.
+    rerender(
+      <PaymentFieldRow label="Card details">
+        <Frame error="The number is too short." />
+        <Frame label="Security code" error="The code has three digits." />
+      </PaymentFieldRow>,
+    );
+    expect(regions[0]).toHaveTextContent(
+      /^The number is too short\. ?The code has three digits\.$/,
+    );
   });
 });
 

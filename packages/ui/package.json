@@ -769,6 +769,14 @@
       "types": "./dist/components/ui/pay-button.d.ts",
       "default": "./dist/components/ui/pay-button.js"
     },
+    "./payment-field-frame": {
+      "types": "./dist/components/ui/payment-field-frame.d.ts",
+      "default": "./dist/components/ui/payment-field-frame.js"
+    },
+    "./payment-mark": {
+      "types": "./dist/components/ui/payment-mark.d.ts",
+      "default": "./dist/components/ui/payment-mark.js"
+    },
     "./phone-input": {
       "types": "./dist/components/ui/phone-input.d.ts",
       "default": "./dist/components/ui/phone-input.js"
@@ -836,6 +844,10 @@
     "./rating": {
       "types": "./dist/components/ui/rating.d.ts",
       "default": "./dist/components/ui/rating.js"
+    },
+    "./rating-summary": {
+      "types": "./dist/components/ui/rating-summary.d.ts",
+      "default": "./dist/components/ui/rating-summary.js"
     },
     "./reactions": {
       "types": "./dist/components/ui/reactions.d.ts",
@@ -1028,6 +1040,10 @@
     "./stepper": {
       "types": "./dist/components/ui/stepper.d.ts",
       "default": "./dist/components/ui/stepper.js"
+    },
+    "./stock-status": {
+      "types": "./dist/components/ui/stock-status.d.ts",
+      "default": "./dist/components/ui/stock-status.js"
     },
     "./submit-key": {
       "types": "./dist/lib/submit-key.d.ts",

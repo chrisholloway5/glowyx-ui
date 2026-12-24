@@ -74,7 +74,7 @@ export interface PaymentFieldFrameOwnProps {
   loading?: boolean | undefined;
   /** What is wrong, in words. It is shown below, and read out once when it appears. */
   error?: ReactNode | undefined;
-  /** Stands in the place of the field, for one that didn't load: a sentence and a button to try again. */
+  /** Stands in the place of the field, for one that didn't load: a sentence and a button to try again. It is read out when it appears. */
   notice?: ReactNode | undefined;
   /** Runs when the label or the room around the field is pressed. Move the focus into the field here. */
   onLabelPress?: (() => void) | undefined;
@@ -135,9 +135,11 @@ export const PaymentFieldFrame = forwardRef<HTMLDivElement, PaymentFieldFramePro
     const focusField = () => {
       if (!disabled && !covered) onLabelPress?.();
     };
-    const isOurs = (event: MouseEvent<HTMLElement>) => {
-      const taken = (event.target as Element).closest(interactive);
-      return !taken || !event.currentTarget.contains(taken);
+    const isOurs = ({ target, currentTarget }: MouseEvent<HTMLElement>) => {
+      // React sends presses here from a popup that a help button opened elsewhere on the page.
+      if (!currentTarget.contains(target as Element)) return false;
+      const taken = (target as Element).closest(interactive);
+      return !taken || !currentTarget.contains(taken);
     };
 
     const message = hasError && (
@@ -230,14 +232,14 @@ export const PaymentFieldFrame = forwardRef<HTMLDivElement, PaymentFieldFramePro
                     className="h-[1em] w-3/5 max-w-40 bg-foreground/10"
                   />
                 )}
-                {hasNotice && (
-                  <div
-                    data-slot="payment-field-notice"
-                    className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-muted-foreground"
-                  >
-                    {notice}
-                  </div>
-                )}
+                {/* Here from the start, as the messages below are. Empty, it lets presses through. */}
+                <div
+                  data-slot="payment-field-notice"
+                  aria-live="polite"
+                  className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-muted-foreground empty:pointer-events-none"
+                >
+                  {hasNotice && notice}
+                </div>
               </div>
               {complete !== undefined && (
                 <CheckIcon
@@ -263,7 +265,8 @@ export const PaymentFieldFrame = forwardRef<HTMLDivElement, PaymentFieldFramePro
                 {message}
               </div>
             )}
-            {row?.errors && createPortal(message, row.errors)}
+            {/* In an element that is always there, so that the messages keep the order of the fields. */}
+            {row?.errors && createPortal(<div>{message}</div>, row.errors)}
           </>
         ),
       },

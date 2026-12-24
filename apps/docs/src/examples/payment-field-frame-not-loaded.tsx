@@ -21,7 +21,7 @@ export default function PaymentFieldFrameNotLoaded() {
       notice={
         state === "failed" && (
           <>
-            <span role="status">The card field didn't load.</span>
+            <span>The card field didn't load.</span>
             <Button size="sm" variant="ghost" onClick={() => setState("loading")}>
               Try again
             </Button>

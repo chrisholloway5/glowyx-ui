@@ -399,6 +399,8 @@ import partitionLayoutItem from "../content/items/partition-layout.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
+import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
+import paymentMarkItem from "../content/items/payment-mark.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
@@ -421,6 +423,7 @@ import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
+import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import regionDataItem from "../content/items/region-data.ts";
@@ -488,6 +491,7 @@ import stateIconItem from "../content/items/state-icon.ts";
 import statusItem from "../content/items/status.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
+import stockStatusItem from "../content/items/stock-status.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import switchItem from "../content/items/switch.ts";
@@ -840,8 +844,12 @@ export const items: readonly Item[] = [
   deliveryTrackerItem,
   orderSummaryItem,
   payButtonItem,
+  paymentFieldFrameItem,
+  paymentMarkItem,
   priceItem,
   quantityStepperItem,
+  ratingSummaryItem,
+  stockStatusItem,
   wishlistButtonItem,
   analyticsDashboardItem,
   themeItem,

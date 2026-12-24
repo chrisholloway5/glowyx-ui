@@ -279,8 +279,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Delivery Tracker](https://chrisholloway5.github.io/glowyx-ui/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
 | [Order Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
 | [Pay Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
+| [Payment Field Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-field-frame/) | Makes a payment provider's own card fields look and behave like your other fields. |
+| [Payment Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-mark/) | A small neutral mark for a way to pay: card, bank, wallet, invoice or cash. |
 | [Price](https://chrisholloway5.github.io/glowyx-ui/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
+| [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
+| [Stock Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Wishlist Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
 ## App templates

@@ -2397,6 +2397,30 @@
       ]
     },
     {
+      "name": "payment-field-frame",
+      "type": "registry:ui",
+      "title": "Payment Field Frame",
+      "description": "Makes a payment provider's own card fields look and behave like your other fields.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-field-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "payment-mark",
+      "type": "registry:ui",
+      "title": "Payment Mark",
+      "description": "A small neutral mark for a way to pay: card, bank, wallet, invoice or cash.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "price",
       "type": "registry:ui",
       "title": "Price",
@@ -2416,6 +2440,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/quantity-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating-summary",
+      "type": "registry:ui",
+      "title": "Rating Summary",
+      "description": "The average score, how the stars are spread, and a filter by stars.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/rating-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stock-status",
+      "type": "registry:ui",
+      "title": "Stock Status",
+      "description": "Says whether something can be bought: in stock, a few left, to order or gone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stock-status.tsx",
           "type": "registry:ui"
         }
       ]
