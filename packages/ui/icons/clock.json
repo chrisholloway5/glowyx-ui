@@ -1,0 +1,7 @@
+{
+  "id": "clock",
+  "title": "Clock",
+  "category": "time",
+  "tags": ["time", "hour", "watch", "recent", "schedule"],
+  "shapes": [{ "part": "dial" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-plus",
+  "title": "File with plus",
+  "category": "files",
+  "tags": ["new document", "add file", "create", "attach"],
+  "shapes": [{ "part": "file" }, { "part": "badge-plus" }]
+}

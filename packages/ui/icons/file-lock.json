@@ -1,0 +1,7 @@
+{
+  "id": "file-lock",
+  "title": "File with padlock",
+  "category": "files",
+  "tags": ["protected document", "private", "secure", "confidential"],
+  "shapes": [{ "part": "file" }, { "part": "badge-lock" }]
+}

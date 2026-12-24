@@ -1,0 +1,7 @@
+{
+  "id": "arrow-up",
+  "title": "Arrow up",
+  "category": "arrows",
+  "tags": ["top", "increase", "scroll to top", "north"],
+  "shapes": [{ "part": "arrow", "turn": 270 }]
+}

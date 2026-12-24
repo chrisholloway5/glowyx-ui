@@ -1,0 +1,8 @@
+{
+  "id": "arrow-right",
+  "title": "Arrow right",
+  "category": "arrows",
+  "tags": ["next", "forward", "continue", "go", "east"],
+  "mirror": true,
+  "shapes": [{ "part": "arrow" }]
+}

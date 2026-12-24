@@ -1,0 +1,7 @@
+{
+  "id": "image",
+  "title": "Picture",
+  "category": "media",
+  "tags": ["photo", "gallery", "landscape", "upload"],
+  "shapes": [{ "part": "image" }]
+}

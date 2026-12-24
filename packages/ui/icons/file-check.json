@@ -1,0 +1,7 @@
+{
+  "id": "file-check",
+  "title": "File with tick",
+  "category": "files",
+  "tags": ["approved document", "done", "signed", "verified"],
+  "shapes": [{ "part": "file" }, { "part": "badge-check" }]
+}

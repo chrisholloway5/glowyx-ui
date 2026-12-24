@@ -1,0 +1,7 @@
+{
+  "id": "file",
+  "title": "File",
+  "category": "files",
+  "tags": ["document", "page", "sheet", "paper"],
+  "shapes": [{ "part": "file" }]
+}

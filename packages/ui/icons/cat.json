@@ -1,0 +1,15 @@
+{
+  "id": "cat",
+  "title": "Cat",
+  "category": "nature",
+  "tags": ["pet", "animal", "kitten", "feline", "face"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M3.75 4.25a1.5 1.5 0 0 1 2.5-1L9.25 6.75h5.5l3-3.5a1.5 1.5 0 0 1 2.5 1v8.5a8.25 8.25 0 0 1-16.5 0z"
+    },
+    { "role": "dot", "circle": [8.75, 11.25, 1.25] },
+    { "role": "dot", "circle": [15.25, 11.25, 1.25] },
+    { "role": "cut", "points": [[9.75, 15.75], [12, 17.25], [14.25, 15.75]] }
+  ]
+}

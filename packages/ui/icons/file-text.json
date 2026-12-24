@@ -1,0 +1,11 @@
+{
+  "id": "file-text",
+  "title": "File with text",
+  "category": "files",
+  "tags": ["document", "article", "notes", "contract", "page"],
+  "shapes": [
+    { "part": "file" },
+    { "role": "cut", "line": [8.25, 12.75, 15.75, 12.75] },
+    { "role": "cut", "line": [8.25, 17.25, 12.75, 17.25] }
+  ]
+}

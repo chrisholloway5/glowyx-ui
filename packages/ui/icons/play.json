@@ -1,0 +1,7 @@
+{
+  "id": "play",
+  "title": "Play",
+  "category": "media",
+  "tags": ["start", "video", "music", "run", "watch"],
+  "shapes": [{ "part": "play" }]
+}

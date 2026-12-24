@@ -1,0 +1,7 @@
+{
+  "id": "calendar",
+  "title": "Calendar",
+  "category": "time",
+  "tags": ["date", "month", "schedule", "event", "planner"],
+  "shapes": [{ "part": "calendar" }]
+}

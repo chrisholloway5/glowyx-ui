@@ -1,0 +1,7 @@
+{
+  "id": "star",
+  "title": "Star",
+  "category": "interface",
+  "tags": ["favourite", "favorite", "rating", "review", "featured"],
+  "shapes": [{ "part": "star" }]
+}

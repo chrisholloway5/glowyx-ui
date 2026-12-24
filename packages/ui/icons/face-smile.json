@@ -1,0 +1,10 @@
+{
+  "id": "face-smile",
+  "title": "Smiling face",
+  "category": "people",
+  "tags": ["smiley", "happy", "emoji", "mood", "satisfied"],
+  "shapes": [
+    { "part": "face" },
+    { "role": "cut", "points": [[8.25, 15], [12, 17], [15.75, 15]], "r": 4 }
+  ]
+}
