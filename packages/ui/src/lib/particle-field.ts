@@ -301,6 +301,11 @@ export function createField(
     }
   };
 
+  const disc = ({ u, v }: Grain, radius: number) => {
+    context.beginPath();
+    context.arc(u * width, v * height, radius, 0, 2 * Math.PI);
+  };
+
   const draw = () => {
     if (!width || !height) return;
     const x = ((lightU - START[0]) * width).toFixed(2);
@@ -310,23 +315,43 @@ export function createField(
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     const shades = grains.map(({ heat }) => shade(heat));
-    // Grey first, so that what glows lies on top.
-    paints.forEach(({ fill, strength }, ink) => {
-      const halo = halos[ink - 1];
-      context.fillStyle = fill;
-      grains.forEach((grain, i) => {
-        const weight = shades[i]?.[ink === 0 ? 3 : ink - 1] ?? 0;
+
+    // Grey first, then the halos, so that what glows lies on top.
+    const [grey, ...lights] = paints;
+    context.fillStyle = grey?.fill ?? PLAIN[0];
+    grains.forEach((grain, i) => {
+      const weight = shades[i]?.[3] ?? 0;
+      if (weight < FAINT) return;
+      context.globalAlpha = weight * (grey?.strength ?? 0) * grain.seen;
+      disc(grain, grain.r);
+      context.fill();
+    });
+    grains.forEach(({ u, v, r, seen }, i) => {
+      const wide = r * 5;
+      halos.forEach((halo, light) => {
+        const weight = shades[i]?.[light] ?? 0;
         if (weight < FAINT) return;
-        const [atX, atY] = [grain.u * width, grain.v * height];
-        const opacity = weight * strength * grain.seen;
-        if (halo) {
-          const wide = grain.r * 5;
-          context.globalAlpha = opacity * HALO;
-          context.drawImage(halo, atX - wide, atY - wide, 2 * wide, 2 * wide);
+        context.globalAlpha = weight * (lights[light]?.strength ?? 0) * seen * HALO;
+        context.drawImage(halo, u * width - wide, v * height - wide, 2 * wide, 2 * wide);
+      });
+    });
+    grains.forEach((grain, i) => {
+      let alone = false;
+      lights.forEach(({ fill, strength }, light) => {
+        const weight = shades[i]?.[light] ?? 0;
+        if (weight < FAINT) return;
+        disc(grain, grain.r * 1.2);
+        if (!alone) {
+          // It hides what lies under it. Two specks that meet would otherwise add up, and then the
+          // words over them can fall below 4.5:1.
+          alone = true;
+          context.globalCompositeOperation = "destination-out";
+          context.globalAlpha = (1 - (shades[i]?.[3] ?? 0)) * grain.seen;
+          context.fill();
+          context.globalCompositeOperation = "source-over";
         }
-        context.globalAlpha = opacity;
-        context.beginPath();
-        context.arc(atX, atY, halo ? grain.r * 1.2 : grain.r, 0, 2 * Math.PI);
+        context.globalAlpha = weight * strength * grain.seen;
+        context.fillStyle = fill;
         context.fill();
       });
     });

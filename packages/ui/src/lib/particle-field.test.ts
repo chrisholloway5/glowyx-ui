@@ -104,6 +104,8 @@ const colours = ["rgb(12, 15, 22)", "rgb(58, 107, 245)", "rgb(255, 111, 87)", "r
 let calls: Map<string, number>;
 /** The last picture. */
 let circles: Circle[] = [];
+/** What it cleared before it drew there, and how many circles it had drawn by then. */
+let cleared: (Omit<Circle, "colour"> & { before: number })[] = [];
 let pictures = 0;
 let field: Field | null = null;
 
@@ -160,15 +162,23 @@ describe("the field", () => {
     );
     calls = countCanvasCalls();
     circles = [];
+    cleared = [];
     pictures = 0;
     // Every canvas shares this one context, and it keeps what is set on it.
     const context = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
     context.clearRect = () => {
       circles = [];
+      cleared = [];
       pictures++;
     };
+    let path: Pick<Circle, "x" | "y" | "r"> = { x: 0, y: 0, r: 0 };
     context.arc = (x, y, r) => {
-      circles.push({ x, y, r, alpha: context.globalAlpha, colour: String(context.fillStyle) });
+      path = { x, y, r };
+    };
+    context.fill = () => {
+      const { globalAlpha: alpha, globalCompositeOperation: how } = context;
+      if (how === "destination-out") cleared.push({ ...path, alpha, before: circles.length });
+      else circles.push({ ...path, alpha, colour: String(context.fillStyle) });
     };
   });
 
@@ -205,6 +215,21 @@ describe("the field", () => {
     const lit = circles.filter(({ colour }) => colour !== colours[0]);
     expect(lit.length).toBeGreaterThan(20);
     expect(calls.get("drawImage")).toBe(lit.length);
+  });
+
+  // Two that meet would add up, and the words over them would fall below 4.5:1.
+  it("clears the place of a lit speck before it draws it", () => {
+    build();
+    const lit = circles.filter(({ colour }) => colour !== colours[0]);
+    expect(cleared.length).toBe(new Set(lit.map(placeOf)).size);
+    for (const { before, alpha, ...place } of cleared) {
+      expect(circles[before]).toMatchObject(place);
+      const grey = circles.find(
+        (circle) => circle.colour === colours[0] && placeOf(circle) === placeOf(place),
+      );
+      // As much of what lies there goes as the speck has of light.
+      expect(alpha).toBeCloseTo(1 - (grey ? grey.alpha / 0.5 : 0), 1);
+    }
   });
 
   it("takes its strengths from the inks", () => {

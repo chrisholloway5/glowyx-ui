@@ -34,8 +34,8 @@ import {
 
 /**
  * How strong each ink is: grey, then the three colours. The server's specks have these classes, and
- * the canvas reads them from the inks. The strengths are as high as they can be while the theme's
- * text colour keeps 3:1 on the brightest pixel, in both modes: enough for large type.
+ * the canvas reads them from the inks. Behind `quiet` the theme's muted text keeps 4.5:1 next to
+ * every letter, and without it the text colour keeps 3:1 on every pixel, in both modes.
  */
 const strengths = [
   "glowyx opacity-26",
