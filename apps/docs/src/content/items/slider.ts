@@ -14,6 +14,32 @@ const sliderOwnProps: PropDocs<SliderOwnProps> = {
     description:
       "A ref to the first thumb's input, for moving the focus to the slider from code. ref is the root element, which can't take the focus.",
   },
+  tone: {
+    type: '"primary" | "gradient" | "neutral"',
+    default: '"primary"',
+    description: "The colour of the filled part. gradient runs through two of the theme's lights.",
+  },
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "The thickness of the track and the size of the thumb: 16, 20 or 24px.",
+  },
+  startPoint: {
+    type: "number",
+    default: "min",
+    description:
+      "With one thumb, the value the fill begins at, such as 0 for a balance from -50 to 50.",
+  },
+  scale: {
+    type: "readonly number[] | { toValue, toPosition }",
+    description:
+      "Uneven steps, for values that grow faster and faster. Slider Scale's page has the details.",
+  },
+  getAriaValueText: {
+    type: "(formattedValue: string, value: number, index: number) => string",
+    description:
+      "What a screen reader says for a value. By default the label of a mark there, or the formatted number.",
+  },
 };
 
 const sliderProps = {
@@ -72,6 +98,13 @@ export default {
   usage:
     "export function Volume() {\n  return (\n    <Slider defaultValue={40}>\n      <SliderLabel>Volume</SliderLabel>\n      <SliderValue />\n    </Slider>\n  );\n}",
   examples: ["slider-basic", "slider-range"],
+  notes: [
+    {
+      id: "scale",
+      title: "Marks, a bubble or a number field",
+      text: "Slider Scale adds them as parts of this slider: `SliderMarks`, `SliderBubble` and `SliderInput`.",
+    },
+  ],
   props: [
     {
       component: "Slider",
@@ -81,6 +114,8 @@ export default {
   ],
   variants: {
     axes: {
+      tone: ["primary", "gradient", "neutral"],
+      size: ["sm", "md", "lg"],
       orientation: ["horizontal", "vertical"],
       thumbs: [1, 2],
       state: ["default", "disabled"],
@@ -97,4 +132,8 @@ export default {
   accessibility:
     "Name it with SliderLabel. Without a visible label, aria-label or aria-labelledby on Slider names its one thumb, and aria-describedby describes it. A range needs a name for each thumb: pass thumbLabels, and SliderLabel, aria-label or aria-labelledby names the group. A right-to-left page needs DirectionProvider around it as well as dir: without it the pointer and the arrow keys run the wrong way. Getting started shows how.",
   motion: "The thumb's focus ring changes over 150 ms; at once with reduced motion.",
+  size: {
+    limit: 3_500,
+    why: "It also holds what Slider Scale's parts take from it: uneven steps, snapping and the value of each thumb.",
+  },
 } as const satisfies Item;
