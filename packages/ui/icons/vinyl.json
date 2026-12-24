@@ -1,0 +1,28 @@
+{
+  "id": "vinyl",
+  "title": "Vinyl record",
+  "category": "audio",
+  "tags": ["record", "album", "lp", "turntable"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "cut",
+      "circle": [12, 12, 3.75]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 1]
+    },
+    {
+      "role": "cut",
+      "arc": [12, 12, 6.75, 195, 255]
+    },
+    {
+      "role": "cut",
+      "arc": [12, 12, 6.75, 15, 75]
+    }
+  ]
+}

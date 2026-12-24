@@ -1,0 +1,15 @@
+{
+  "id": "eject",
+  "title": "Eject",
+  "category": "audio",
+  "tags": ["remove disc", "unmount", "take out", "safely remove"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.75], [21.75, 15.75], [2.25, 15.75]],
+      "close": true,
+      "r": 2
+    },
+    { "role": "line", "line": [3.75, 20.25, 20.25, 20.25] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "metronome",
+  "title": "Metronome",
+  "category": "audio",
+  "tags": ["tempo", "bpm", "rhythm", "practice"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[7.5, 2.25, 2.25], [16.5, 2.25, 2.25], [20.25, 21.75, 2.25], [3.75, 21.75, 2.25]],
+      "close": true
+    },
+    { "role": "cut", "line": [4.75, 17.25, 19.25, 17.25] },
+    { "role": "cut", "line": [10.5, 17.25, 14.25, 6.75] },
+    { "role": "dot", "circle": [13, 10.25, 1.75], "only": "lines" },
+    { "role": "cut", "circle": [13, 10.25, 1], "only": "solid" }
+  ]
+}

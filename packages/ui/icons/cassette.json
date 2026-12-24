@@ -1,0 +1,28 @@
+{
+  "id": "cassette",
+  "title": "Cassette",
+  "category": "audio",
+  "tags": ["tape", "retro", "mixtape", "recording"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3]
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 8.25, 17.25, 8.25]
+    },
+    {
+      "role": "cut",
+      "circle": [7.5, 13.5, 2.25]
+    },
+    {
+      "role": "cut",
+      "circle": [16.5, 13.5, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 15.75, 16.5, 15.75]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stage-mic",
+  "title": "Stage microphone",
+  "category": "audio",
+  "tags": ["karaoke", "sing", "concert", "live"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11.25 7.5 3 17.75c-.5.5-.5 1.25 0 1.75l1.5 1.5c.5.5 1.25.5 1.75 0L16.5 12.75a5.25 5.25 0 0 1-5.25-5.25z"
+    },
+    { "role": "body", "circle": [16.5, 7.5, 5.25] },
+    { "role": "cut", "line": [12.75, 3.75, 20.25, 11.25] }
+  ]
+}

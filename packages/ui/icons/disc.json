@@ -1,0 +1,11 @@
+{
+  "id": "disc",
+  "title": "Disc",
+  "category": "audio",
+  "tags": ["cd", "dvd", "album", "optical", "compact disc"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "hole", "circle": [12, 12, 2.75] },
+    { "role": "cut", "arc": [12, 12, 6.25, 280, 350] }
+  ]
+}
