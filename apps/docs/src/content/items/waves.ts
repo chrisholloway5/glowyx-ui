@@ -15,7 +15,7 @@ const wavesProps: PropDocs<WavesOwnProps> = {
     type: "number",
     default: "1",
     description:
-      "Speed multiplier: 2 is twice as fast, and 0 or less holds the swells where they are. At 1 the near swell repeats every 20 seconds. Another speed while they move puts them in another place.",
+      "Speed multiplier: 2 is twice as fast, and 0 or less holds the swells where they are. At 1 the near swell repeats every 20 seconds. Another speed above 0 puts them in another place.",
   },
   paused: {
     type: "boolean",
@@ -51,6 +51,6 @@ export default {
   // Its props take any colours and any pace, so there are no looks to list.
   variants: null,
   accessibility:
-    "Decorative: hidden from assistive tech, and clicks pass through it. With the default colours, text keeps 4.5:1 contrast on the page background in light and dark mode, muted text included. Check your own colours. Give people a button that sets `paused`.",
+    "Decorative: hidden from assistive tech, and clicks pass through it. With the default colours, text in `foreground` and `muted-foreground` keeps 4.5:1 contrast on the page background in light and dark mode. Links in the primary colour fall to 4.2:1 on the swells: keep them off the light. Check your own colours. Give people a button that sets `paused`.",
   motion: `Three layers slide sideways using transform only, and their blur is painted once. ${pausesNote}`,
 } as const satisfies Item;
