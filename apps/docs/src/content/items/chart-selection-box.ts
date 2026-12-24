@@ -108,7 +108,7 @@ export default {
     {
       id: "in-a-chart",
       title: "In a chart",
-      text: "Put it inside a chart that takes children, such as `AreaChart`, or in a `ChartFrame` after its `ChartPlot`. A row is in the box when the end of one of its bars, a point of its lines or its mark is. A click without a drag still picks one point.",
+      text: "Put it inside a chart that takes children, such as `AreaChart`, or in a `ChartFrame` after its `ChartPlot`. A row is in the box when the end of one of its bars, a point of its lines or its mark is. A click without a drag still picks one point. The rows are counted as the chart has them: in one that sorts or gathers its data, such as `ParetoChart`, they are the numbers of its bars.",
     },
     {
       id: "saved",

@@ -96,6 +96,9 @@ interface Gesture {
 /** How far a pointer goes before it draws. Up to there it is a click. */
 const SLIP = 4;
 
+/** What was selected in a chart whose plot is away, because it has no rows for a while, by the ref of that plot. */
+const waiting = new WeakMap<object, ChartSelectionBoxValue | null>();
+
 /** Hands on where the reader is, so that a moving pointer renders this and not the box. */
 function Reader({ into }: { into: { current: ChartActiveView | null } }): ReactNode {
   const active = useChartActive("ChartSelectionBox");
@@ -124,7 +127,10 @@ export function ChartSelectionBox({
   const id = useId();
   const active = useRef<ChartActiveView | null>(null);
   const selectRef = useRef<HTMLButtonElement>(null);
-  const [own, setOwn] = useState(defaultBoxed);
+  const [own, setOwn] = useState(() => {
+    const before = waiting.get(plotRef);
+    return before === undefined ? defaultBoxed : before;
+  });
   const [selecting, setSelecting] = useState(false);
   const [adding, setAdding] = useState(false);
   /** The box while it is drawn, which may hold nothing yet. */
@@ -158,7 +164,8 @@ export function ChartSelectionBox({
 
   const tell = (next: ChartSelectionBoxValue | null, found: number[]) => {
     const key = keyOf(next, found);
-    if (key === keyOf(value, rowsOf(areasOf(value)))) return;
+    // Both, since two moves can come between two paints, and an owner can hold on to another box.
+    if (key === lastTold.current && key === keyOf(value, rowsOf(areasOf(value)))) return;
     told.current.add(key);
     lastTold.current = key;
     if (boxed === undefined) setOwn(next);
@@ -194,6 +201,15 @@ export function ChartSelectionBox({
     if (key !== null) say();
   }, [key, sentence, rowText]);
   useEffect(() => () => contribute(id, null), [contribute, id]);
+
+  // Without rows the chart takes its plot out of the page, and this with it.
+  const rest = useStableCallback(() => {
+    if (!plotRef.current) waiting.set(plotRef, own);
+  });
+  useEffect(() => {
+    waiting.delete(plotRef);
+    return rest;
+  }, [plotRef, rest]);
 
   useEffect(() => {
     const plot = plotRef.current;

@@ -198,6 +198,61 @@ describe("ChartSelectionBox", () => {
     expect(slot("selection-box")).toHaveLength(1);
   });
 
+  it("keeps the box while the chart has no rows, such as between two answers of a server", () => {
+    const onBoxedChange = vi.fn();
+    const props = { axis: "index", onBoxedChange } as const;
+    const { rerender } = render(<StrictMode>{chart(props)}</StrictMode>);
+    drag([30, 50], [70, 50]);
+    rerender(<StrictMode>{chart(props, { data: [], loading: true })}</StrictMode>);
+    expect(slot("selection-box")).toHaveLength(0);
+    rerender(<StrictMode>{chart(props, { data: rows.slice(3) })}</StrictMode>);
+    expect(slot("selection-box")).toHaveLength(1);
+    expect(last(onBoxedChange)).toEqual([{ from: 30, to: 70 }, [0]]);
+  });
+
+  it("begins anew when it is taken out of the chart and put back", () => {
+    const { rerender } = render(chart({ axis: "index" }));
+    drag([30, 50], [70, 50]);
+    rerender(
+      <ChartFrame
+        data={rows}
+        index="at"
+        indexScale="number"
+        series={[{ key: "value", label: "Value" }]}
+        label="Points"
+        locale="en-US"
+        animate="none"
+      >
+        <ChartPlot />
+      </ChartFrame>,
+    );
+    rerender(chart({ axis: "index" }));
+    expect(slot("selection-box")).toHaveLength(0);
+  });
+
+  it("ends where the pointer is, also when it moves twice between two paints", () => {
+    const onBoxedChange = vi.fn();
+    render(chart({ axis: "index", onBoxedChange }));
+    fireEvent.pointerDown(plot(), at(30, 50));
+    fireEvent.pointerMove(plot(), at(70, 50));
+    act(() => {
+      fireEvent.pointerMove(plot(), at(90, 50));
+      fireEvent.pointerMove(plot(), at(70, 50));
+      fireEvent.pointerUp(plot(), at(70, 50));
+    });
+    expect(last(onBoxedChange)).toEqual([{ from: 30, to: 70 }, [2, 3]]);
+    expect(slot("selection-pill-count")[0]).toHaveTextContent("2");
+  });
+
+  it("draws in a chart with one row", () => {
+    const onBoxedChange = vi.fn();
+    render(chart({ onBoxedChange }, { data: rows.slice(2, 3) }));
+    drag([5, 95], [95, 0]);
+    const [box, found] = last(onBoxedChange) ?? [];
+    expect(found).toEqual([0]);
+    expect(Object.values(box as object).every(Number.isFinite)).toBe(true);
+  });
+
   it("tells a saved box once, also when effects run twice", () => {
     const onBoxedChange = vi.fn();
     render(<StrictMode>{chart({ defaultBoxed: { from: 0, to: 20 }, onBoxedChange })}</StrictMode>);

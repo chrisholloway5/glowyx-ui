@@ -70,7 +70,8 @@ export default function ChartSelectionBoxBasic() {
       </ChartFrame>
       <Table size="sm">
         <TableCaption>
-          {rows.length > 0 ? "Flats in the box" : "All flats"}, the first 5 of {shown.length}
+          {rows.length > 0 ? "Flats in the box" : "All flats"}: {shown.length}
+          {shown.length > 5 ? ", the first 5 here" : null}
         </TableCaption>
         <TableHeader>
           <TableRow>
