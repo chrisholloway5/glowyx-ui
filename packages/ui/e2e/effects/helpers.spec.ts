@@ -13,6 +13,12 @@ import {
 // The helpers judge every effect, so what they let through goes unseen. These are effects that they must refuse.
 const { open } = effectPage("helpers");
 
+test("the browser has a mouse, whatever the machine has", async ({ page }) => {
+  await open(page, "Texts");
+  const mouse = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
+  expect(await page.evaluate(mouse)).toBe(true);
+});
+
 test("contrast is that of the colour an element has itself", async ({ page }) => {
   await open(page, "Texts");
   const text = page.getByTestId("own");
