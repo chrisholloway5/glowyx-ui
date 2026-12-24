@@ -174,7 +174,7 @@ function LineMarks({
                 data-slot="line-chart-point"
                 data-series={item.key}
                 aria-hidden="true"
-                className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                className="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
                 style={{ ...colorOf(item.color), left: `${point.x}%`, top: `${point.y}%` }}
               />
             );

@@ -563,10 +563,12 @@ describe("BarChart", () => {
     );
   });
 
-  it("lets the pointer through its band, which can go while the mouse is on it", () => {
+  it("lets the pointer through its band and bars, which can go while the mouse is on them", () => {
     render(<Customers />);
     act(() => slider().focus());
     expect(all("bar-chart-band")[0]).toHaveClass("pointer-events-none");
+    // Its bars inherit it.
+    for (const group of all("bar-chart-group")) expect(group).toHaveClass("pointer-events-none");
   });
 
   it("formats values, and the y axis' ticks, in the given format and locale", () => {

@@ -177,8 +177,9 @@ function BarMarks({
           data-slot="bar-chart-group"
           // Plots don't mirror, and a grid would.
           dir="ltr"
-          // Equal columns, whatever their bars' borders take: a wider bar would look like more.
-          className="absolute inset-y-0 grid auto-cols-[minmax(0.125rem,3rem)] grid-flow-col grid-rows-1 items-end justify-center gap-0.5"
+          // Equal columns, whatever their bars' borders take: a wider bar would look like more. The plot takes the
+          // pointer: WebKit tells nobody that the mouse left a bar which new rows removed.
+          className="pointer-events-none absolute inset-y-0 grid auto-cols-[minmax(0.125rem,3rem)] grid-flow-col grid-rows-1 items-end justify-center gap-0.5"
           style={{ left: percent(((row + 0.1) / count) * 100), width: percent(80 / count) }}
         >
           {series.map((item, s) => {

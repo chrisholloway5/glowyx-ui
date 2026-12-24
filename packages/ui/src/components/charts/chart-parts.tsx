@@ -454,7 +454,7 @@ function DrawnChart({
           type="range"
           dir="ltr"
           data-slot={`${chart}-cursor`}
-          className="pointer-events-none absolute inset-0 m-0 size-full opacity-0 outline-none"
+          className="pointer-events-none absolute inset-0 m-0 size-full scroll-mt-1 scroll-mb-8 opacity-0 outline-none"
           aria-label={label}
           aria-describedby={description ? descriptionId : undefined}
           aria-valuetext={`${rows[current]}: ${textAt(current)}`}
