@@ -339,8 +339,14 @@ export function createMask() {
     }
     took = performance.now() - began;
   };
+  /** A stroke that goes on stays on top of whatever is done meanwhile, by a key or from outside. */
+  const drawOngoing = () => {
+    const ongoing = stroke;
+    if (ongoing) forEach(({ context }, picture) => drawStep(context, ongoing, picture));
+  };
   const redraw = () => {
     forEach((layer, picture) => drawAll(layer, picture, base, steps.slice(0, done)));
+    drawOngoing();
     look();
   };
   const add = (step: MaskStep) => {
@@ -348,7 +354,10 @@ export function createMask() {
     steps = [...steps.slice(0, done), step];
     done = steps.length;
     // The stroke is there already, from while it was made.
-    if (step !== stroke) forEach(({ context }, picture) => drawStep(context, step, picture));
+    if (step !== stroke) {
+      forEach(({ context }, picture) => drawStep(context, step, picture));
+      drawOngoing();
+    }
     look();
   };
   const go = (to: number) => {

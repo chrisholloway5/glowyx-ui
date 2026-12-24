@@ -415,7 +415,8 @@ export const MaskPainter = forwardRef<HTMLElement, MaskPainterProps>(function Ma
     },
     brushSize,
     setBrushSize: (next) => {
-      const allowed = clamp(next, 1, Math.max(1, maxBrushSize));
+      // Before the picture is there, nobody knows what is too much.
+      const allowed = clamp(next, 1, maxBrushSize || Number.POSITIVE_INFINITY);
       if (allowed !== brushSize) setBrushSize(allowed);
       setPreview(true);
       previewed.start(700);
@@ -843,7 +844,7 @@ export const MaskPainterCanvas = forwardRef<HTMLElement, MaskPainterCanvasProps>
 
     const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
       if (isOff || event.target !== event.currentTarget) return;
-      if (event.key === "Escape" && (deed.current?.kind === "stroke" || box)) {
+      if (event.key === "Escape" && ((deed.current && deed.current.kind !== "view") || box)) {
         // Only this is broken off, and not the dialog around it closed.
         event.stopPropagation();
         event.preventDefault();
@@ -1190,7 +1191,6 @@ export const MaskPainterTools = forwardRef<HTMLElement, MaskPainterToolsProps>(
         ),
       },
       ref,
-      { role: "group", "aria-label": labels.tools },
     );
   },
 );

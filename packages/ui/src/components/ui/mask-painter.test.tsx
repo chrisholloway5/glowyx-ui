@@ -99,7 +99,8 @@ const Painter = (props: Partial<MaskPainterProps>) => (
   <MaskPainter src="/room.jpg" alt="A room" {...props} />
 );
 function Tools() {
-  const { tool, setTool, coverage, canUndo, fill, undo } = useMaskPainter();
+  const { tool, setTool, setBrushSize, brushSize, coverage, canUndo, fill, undo } =
+    useMaskPainter();
   const [asked, setAsked] = useState<MaskPainterTool>();
   return (
     <>
@@ -114,6 +115,9 @@ function Tools() {
       </button>
       <button type="button" onClick={canUndo ? undo : fill}>
         {canUndo ? "Back" : "All"}
+      </button>
+      <button type="button" onClick={() => setBrushSize(60)}>
+        {`Brush of ${brushSize}`}
       </button>
       <output>{`${tool} ${asked} ${coverage}`}</output>
     </>
@@ -227,6 +231,7 @@ it("leaves the undo of a field beside the picture alone", () => {
 it("changes the tool by itself, or asks whoever holds it", () => {
   const onToolChange = vi.fn();
   const { rerender } = render(<Painter onToolChange={onToolChange} />);
+  expect(screen.getAllByRole("group", { name: "Tools" })).toHaveLength(1);
   expect(tool("Brush")).toHaveAttribute("aria-pressed", "true");
   fireEvent.click(tool("Eraser"));
   expect(tool("Eraser")).toHaveAttribute("aria-pressed", "true");
@@ -254,6 +259,17 @@ it("has a brush that goes by the picture, and says its size in pixels", () => {
   expect(slider()).toHaveAttribute("aria-valuetext", "600 pixels");
   fireEvent.click(tool("Box"));
   expect(slider()).toBeDisabled();
+});
+
+it("takes a brush size before the picture is there", () => {
+  stub({ complete: false, naturalWidth: 0, naturalHeight: 0 });
+  render(
+    <Painter>
+      <Tools />
+    </Painter>,
+  );
+  fireEvent.click(tool("Brush of 0"));
+  expect(tool("Brush of 60")).toBeInTheDocument();
 });
 
 it("begins anew with another picture", () => {

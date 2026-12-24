@@ -146,6 +146,33 @@ test("Escape drops the stroke that goes on", async ({ page }) => {
   await expect(changes(page)).toHaveText("");
 });
 
+test("a step back during a stroke leaves all of the stroke to be seen", async ({ page }) => {
+  await open(page);
+  await drag(page, [
+    [200, 600],
+    [600, 600],
+  ]);
+  const at = await placeOf(page);
+  await page.mouse.move(...at(200, 200));
+  await page.mouse.down();
+  await page.mouse.move(...at(600, 200));
+  await page.keyboard.press("Control+z");
+  await page.mouse.move(...at(1000, 200));
+  await page.mouse.up();
+  const shown = (x: number, y: number) =>
+    page.locator("[data-slot=mask-painter-mask]").evaluate(
+      (canvas: HTMLCanvasElement, [x, y]) => {
+        const context = canvas.getContext("2d") as CanvasRenderingContext2D;
+        const [left, top] = [(x / 1200) * canvas.width, (y / 800) * canvas.height];
+        return (context.getImageData(left, top, 1, 1).data[3] as number) > 0;
+      },
+      [x, y] as const,
+    );
+  await expect.poll(() => shown(900, 200)).toBe(true);
+  expect([await shown(300, 200), await shown(300, 600)]).toEqual([true, false]);
+  expect((await read(page, [[300, 200]])).at).toEqual([WHITE]);
+});
+
 test("a picture of a site that allows nothing still gives a mask", {
   tag: "@engines",
 }, async ({ page }) => {
