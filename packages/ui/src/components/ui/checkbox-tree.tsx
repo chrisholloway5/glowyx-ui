@@ -710,7 +710,7 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
       >
         <div
           data-slot="checkbox-tree-head"
-          className="sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-20 flex rounded-t-[calc(var(--radius-lg)-1px)] border-border border-b bg-muted text-xs"
+          className="sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-20 flex rounded-t-[calc(var(--radius)-1px)] border-border border-b bg-muted text-xs"
         >
           <span
             data-slot="checkbox-tree-corner"
