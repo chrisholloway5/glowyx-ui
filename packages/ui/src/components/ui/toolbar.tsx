@@ -532,6 +532,13 @@ interface Place {
   isHidden: boolean;
 }
 
+/** Whether the focus has gone on from a menu that closes, such as into a dialog that an entry opened. */
+function hasGoneOn(): boolean {
+  let element = document.activeElement;
+  while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
+  return element !== null && element !== document.body && !element.closest("[role=menu]");
+}
+
 function MoreMenu({
   label,
   keepSelection,
@@ -565,6 +572,7 @@ function MoreMenu({
       <MenuContent
         align="end"
         finalFocus={() => {
+          if (hasGoneOn()) return false;
           const last = before.current;
           return keepSelection && last?.isConnected && last !== document.body ? last : true;
         }}
