@@ -94,12 +94,12 @@ const labels: PropDocs<DragOrderLabels> = {
   toEnd: { type: "string", default: '"Move to the end"', description: "In the menu." },
   toGroup: {
     type: "(group: string) => string",
-    default: '"Move to In the bag"',
+    default: '"Move to Backpack"',
     description: "In the menu, for each other group.",
   },
   moved: {
     type: "(move: { item; position; count; group }) => string",
-    default: '"Tent, moved to position 2 of 5 in In the bag"',
+    default: '"Tent, moved to position 2 of 5 in Backpack"',
     description:
       "What screen readers say after a move. group is undefined when there is only one group.",
   },

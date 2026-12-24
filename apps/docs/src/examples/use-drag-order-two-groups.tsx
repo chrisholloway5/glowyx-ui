@@ -37,8 +37,8 @@ function apply(lists: List[], { item, to }: DragOrderMove) {
 
 export default function UseDragOrderTwoGroups() {
   const [lists, setLists] = useState<List[]>([
-    { id: "home", label: "At home", items: ["stove", "map", "torch", "mugs"] },
-    { id: "bag", label: "In the bag", items: ["tent", "rope"] },
+    { id: "shelf", label: "Shelf", items: ["stove", "map", "torch", "mugs"] },
+    { id: "backpack", label: "Backpack", items: ["tent", "rope"] },
   ]);
   const { groupProps, itemProps, handleProps, moves, region } = useDragOrder({
     groups: lists,
