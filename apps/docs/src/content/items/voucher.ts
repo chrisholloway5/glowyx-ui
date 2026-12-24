@@ -95,7 +95,8 @@ const code: PropDocs<VoucherCodeOwnProps> = {
   },
   children: {
     type: "ReactNode",
-    description: "The code drawn for a till. While the code is hidden, this is too.",
+    description:
+      "The code drawn for a till, such as a QrCode. While the code is hidden, this is too.",
   },
 };
 
