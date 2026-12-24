@@ -296,7 +296,7 @@ const Inner = forwardRef<HTMLElement, ErasedProps>(function ChartTable(
                           <span
                             data-slot="chart-table-bar"
                             aria-hidden="true"
-                            className="absolute inset-y-1 rounded-xs bg-[color-mix(in_oklch,var(--chart-color)_15%,transparent)] [print-color-adjust:exact] dark:bg-[color-mix(in_oklch,var(--chart-color)_28%,transparent)] forced-colors:border forced-colors:border-[GrayText]"
+                            className="absolute inset-y-1 rounded-xs bg-[color-mix(in_oklch,var(--chart-color)_calc(15%_+_13%_*_var(--glow-dark,0)),transparent)] [print-color-adjust:exact] forced-colors:border forced-colors:border-[GrayText]"
                             style={{
                               ...colorOf(style.color),
                               insetInlineStart: `${round(((Math.min(0, value) - low) / span) * 100)}%`,

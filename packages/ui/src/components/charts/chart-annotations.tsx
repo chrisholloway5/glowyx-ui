@@ -567,7 +567,7 @@ function Drawn({
               data-tone={tone}
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute border-(--chart-tone) bg-[color-mix(in_oklch,var(--chart-tone)_8%,transparent)] [print-color-adjust:exact] dark:bg-[color-mix(in_oklch,var(--chart-tone)_14%,transparent)] forced-colors:border forced-colors:border-[CanvasText] forced-colors:border-dashed",
+                "pointer-events-none absolute border-(--chart-tone) bg-[color-mix(in_oklch,var(--chart-tone)_calc(8%_+_6%_*_var(--glow-dark,0)),transparent)] [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText] forced-colors:border-dashed",
                 "border-t-[1.5px]",
                 shape.across ? "inset-x-0" : "inset-y-0",
               )}
