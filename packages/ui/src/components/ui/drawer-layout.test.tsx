@@ -133,7 +133,9 @@ describe("a drawer beside a page in use", () => {
   it("stays open when another row is pressed, keeps the focus there and says the new title", async () => {
     render(<Records />);
     await userEvent.click(screen.getByRole("button", { name: "Mara Lindqvist" }));
-    await screen.findByRole("dialog", { name: "Mara Lindqvist" });
+    const drawer = await screen.findByRole("dialog", { name: "Mara Lindqvist" });
+    // It takes the focus one frame after it opens. On a slow machine the next click came before that.
+    await waitFor(() => expect(drawer).toHaveFocus());
     const row = screen.getByRole("button", { name: "Tomás Rey" });
     await userEvent.click(row);
     expect(screen.getByRole("dialog", { name: "Tomás Rey" })).toBeInTheDocument();
