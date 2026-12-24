@@ -2,7 +2,7 @@ import { Card, CardDescription, CardHeader, CardTitle, CountUp } from "glowyx-ui
 
 export default function CountUpStatCards() {
   return (
-    <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-3">
+    <div className="grid w-full max-w-2xl grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-4">
       <Card>
         <CardHeader>
           <CardDescription>Revenue</CardDescription>

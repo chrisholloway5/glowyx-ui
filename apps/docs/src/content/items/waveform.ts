@@ -169,6 +169,13 @@ export default {
     "With onSeek it is a slider that says its place in words, with the region it is in, and stays silent while it plays. A right-to-left page needs DirectionProvider around it. Without onSeek it is a picture with your label, or decoration without one. LiveWaveform is always decoration: say in words that the microphone is on. In forced colours the played part has the highlight colour.",
   motion:
     "Only LiveWaveform moves, once per frame while it is on the screen, and it never renders for that. With reduced motion it is a level that changes four times a second.",
+  exceptions: [
+    {
+      check: "reduced-motion",
+      example: "variants",
+      why: "The live ones hear a voice made up for the table, and a level has to follow what it hears: here four times a second and without sliding.",
+    },
+  ],
   size: {
     limit: 3800,
     why: "It is two components, one for a recording and one for a voice, that share their drawing.",

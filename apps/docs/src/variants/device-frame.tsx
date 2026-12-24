@@ -17,8 +17,8 @@ export default function DeviceFrameVariant({
       statusBar={device === "phone" || device === "tablet"}
     >
       <DeviceFrameScreen>
-        <div className="flex size-full items-center justify-center bg-muted">
-          <span className="size-1/4 max-h-1/4 rounded-lg bg-primary" />
+        <div className="flex size-full items-center justify-center">
+          <span className="size-1/4 max-h-1/4 rounded-lg bg-primary forced-colors:bg-[CanvasText]" />
         </div>
       </DeviceFrameScreen>
     </DeviceFrame>

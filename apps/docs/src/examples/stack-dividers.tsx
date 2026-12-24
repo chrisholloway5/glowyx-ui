@@ -8,7 +8,7 @@ const figures = [
 
 export default function StackDividers() {
   return (
-    <Stack direction={{ base: "column", sm: "row" }} gap={{ base: 4, sm: 8 }} divider>
+    <Stack direction={{ base: "column", sm: "row" }} gap={{ base: 4, sm: 5 }} divider>
       {figures.map(({ label, value }) => (
         <Stack key={label} gap={1}>
           <span className="text-muted-foreground text-sm">{label}</span>

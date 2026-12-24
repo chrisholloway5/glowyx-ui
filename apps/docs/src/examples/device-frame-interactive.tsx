@@ -14,7 +14,7 @@ export default function DeviceFrameInteractive() {
   return (
     <DeviceFrame size="lg" statusBar interactive label="Try the settings">
       {/* No screenWidth here: at full size a switch is easy to press. */}
-      <DeviceFrameScreen>
+      <DeviceFrameScreen scroll>
         <div className="flex flex-col gap-6 px-5 py-4">
           <p className="font-semibold text-xl">Notifications</p>
           {settings.map(({ id, name, on }) => (

@@ -30,8 +30,12 @@ export default function TableOfContentsVariant({
         wideFrom={phone === "disclosure" ? "never" : "always"}
         target={text}
       />
-      {/* What it follows, so that one entry is the current one. */}
-      <div ref={text} className="relative h-6 overflow-hidden text-muted-foreground text-xs">
+      {/* What it follows, so that one entry is the current one. The entries say all of it already. */}
+      <div
+        ref={text}
+        aria-hidden="true"
+        className="relative h-6 overflow-hidden text-muted-foreground text-xs"
+      >
         {items.map((item) => (
           <p key={item.id} id={item.id} className="h-10">
             {item.label}
