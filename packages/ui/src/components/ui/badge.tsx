@@ -37,6 +37,8 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     "span",
     "badge",
     cn(
+      // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
+      "[:where(&:has(.sr-only))]:relative",
       "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums [print-color-adjust:exact] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
       variantClasses[variant],
     ),

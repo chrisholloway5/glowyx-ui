@@ -54,7 +54,8 @@ export const BreadcrumbsLink = forwardRef<HTMLElement, BreadcrumbsLinkProps>(
     return usePart(
       "a",
       "breadcrumbs-link",
-      "min-w-0 cursor-pointer rounded-sm focus-visible:outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
+      // The first class holds hidden text, which would otherwise escape a scrolling container.
+      "[:where(&:has(.sr-only))]:relative min-w-0 cursor-pointer rounded-sm focus-visible:outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
       props,
       ref,
     );

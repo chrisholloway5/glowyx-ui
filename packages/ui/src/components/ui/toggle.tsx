@@ -15,6 +15,8 @@ const middleSize = "h-10 min-w-10 gap-2 px-4 text-sm";
 export const toggleVariants = cva(
   [
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
+    "[:where(&:has(.sr-only))]:relative",
     "rounded-[calc(var(--radius)*4)] border font-medium text-foreground",
     "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     "hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
