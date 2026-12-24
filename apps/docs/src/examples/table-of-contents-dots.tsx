@@ -41,7 +41,7 @@ export default function TableOfContentsDots() {
         aria-label="A walk along the river"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reached by keyboard
         tabIndex={0}
-        className="relative h-72 min-w-0 flex-1 scroll-pt-4 overflow-y-auto rounded-xl border border-border bg-card p-5 text-card-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="relative h-72 min-w-0 flex-1 scroll-pt-5 overflow-y-auto rounded-xl border border-border bg-card p-5 text-card-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <div className="flex flex-col gap-8">
           {stops.map(({ id, title, text }) => (

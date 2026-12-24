@@ -48,7 +48,7 @@ export default function TableOfContentsWithProgress() {
         aria-label="The eleventh door"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reached by keyboard
         tabIndex={0}
-        className="relative h-72 w-full min-w-0 flex-1 scroll-pt-4 overflow-y-auto rounded-xl border border-border bg-card p-5 text-card-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="relative h-72 w-full min-w-0 flex-1 scroll-pt-5 overflow-y-auto rounded-xl border border-border bg-card p-5 text-card-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <div className="flex flex-col gap-6">
           {parts.map(({ id, title, text }) => (

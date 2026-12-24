@@ -36,7 +36,7 @@ export default function TableOfContentsFromHeadings() {
         aria-label="By train to the north"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reached by keyboard
         tabIndex={0}
-        className="relative h-80 min-w-0 flex-1 scroll-pt-4 overflow-y-auto rounded-xl border border-border bg-card p-5 text-card-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&_h2]:font-semibold [&_h2]:text-xl [&_h3]:font-semibold [&_p]:mt-2 [&_p]:mb-6 [&_p]:text-muted-foreground [&_p]:leading-7"
+        className="relative h-80 min-w-0 flex-1 scroll-pt-5 overflow-y-auto rounded-xl border border-border bg-card p-5 text-card-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&_h2]:font-semibold [&_h2]:text-xl [&_h3]:font-semibold [&_p]:mt-2 [&_p]:mb-6 [&_p]:text-muted-foreground [&_p]:leading-7"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: our own text. Clean what others wrote first.
         dangerouslySetInnerHTML={{ __html: html }}
       />
