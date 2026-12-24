@@ -31,7 +31,7 @@ const cropper: PropDocs<ImageCropperOwnProps> = {
   },
   defaultRatio: {
     type: "number | null",
-    default: "1, or null for a selection",
+    default: "1, or null for a selection that isn't a circle",
     description: "The first ratio, when you do not control it.",
   },
   onRatioChange: {

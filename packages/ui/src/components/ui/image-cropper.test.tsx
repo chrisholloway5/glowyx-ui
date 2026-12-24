@@ -76,6 +76,11 @@ const Form = ({ src }: { src: string }) => (
     <button type="reset">Start again</button>
   </form>
 );
+const Fields = ({ off }: { off: boolean }) => (
+  <fieldset disabled={off}>
+    <Cropper />
+  </fieldset>
+);
 // By its label: Slider hides its thumb until it has measured it, which it never does here.
 const range = (name: string) => screen.getByLabelText(name, { selector: "input" });
 const part = (name: string) =>
@@ -244,6 +249,34 @@ it("follows a rotation from outside with the part it had", () => {
   expect(cropper.crop).toEqual({ x: 600, y: 0, width: 200, height: 200 });
   rerender(<Cropper rotation={0} />);
   expect(cropper.crop).toEqual({ x: 0, y: 0, width: 200, height: 200 });
+});
+
+it("takes what an empty field gives for no change of shape and no turn", () => {
+  const onRatioChange = vi.fn();
+  render(<Cropper onRatioChange={onRatioChange} defaultRatio={null} minWidth={Number.NaN} />);
+  act(() => cropper.rotateTo(Number.NaN));
+  act(() => cropper.shapeTo(Number.NaN));
+  act(() => cropper.reset());
+  expect(cropper).toMatchObject({ rotation: 0, ratio: 1 });
+  expect(cropper.crop).toEqual({ x: 200, y: 0, width: 800, height: 800 });
+  expect(onRatioChange).not.toHaveBeenCalled();
+});
+
+it("begins with a real circle, also as a selection", () => {
+  render(<Cropper mode="selection" shape="circle" />);
+  expect(cropper).toMatchObject({ ratio: 1, crop: { width: 800, height: 800 } });
+});
+
+it("doesn't zoom by the wheel in a fieldset that is disabled", () => {
+  const { rerender } = render(<Fields off />);
+  vi.spyOn(part("stage"), "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 100));
+  const turn = () =>
+    fireEvent.wheel(part("area"), { deltaY: -20, ctrlKey: true, clientX: 50, clientY: 50 });
+  turn();
+  expect(cropper.zoom).toBe(1);
+  rerender(<Fields off={false} />);
+  turn();
+  expect(cropper.zoom).toBeGreaterThan(1.1);
 });
 
 it("begins anew with another picture, and when the form around it resets", async () => {

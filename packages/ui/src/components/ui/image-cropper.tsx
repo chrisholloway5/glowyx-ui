@@ -183,7 +183,7 @@ export interface ImageCropperOwnProps {
   shape?: "rectangle" | "circle" | undefined;
   /** Width divided by height. `null` leaves it free, which only a selection can be. */
   ratio?: number | null | undefined;
-  /** The first ratio. Default `1` for a frame and `null` for a selection. */
+  /** The first ratio. Default `1`, or `null` for a selection that isn't a circle. */
   defaultRatio?: number | null | undefined;
   onRatioChange?: ((ratio: number | null) => void) | undefined;
   /** The chosen part, in pixels of the picture as it is seen once it is flipped and turned. */
@@ -297,7 +297,7 @@ export const ImageCropper = forwardRef<HTMLElement, ImageCropperProps>(function 
     mode = "frame",
     shape = "rectangle",
     ratio: ratioProp,
-    defaultRatio = mode === "frame" ? 1 : null,
+    defaultRatio = mode === "frame" || shape === "circle" ? 1 : null,
     onRatioChange,
     crop: cropProp,
     defaultCrop,
@@ -361,15 +361,15 @@ export const ImageCropper = forwardRef<HTMLElement, ImageCropperProps>(function 
     rotation: rotationProp === undefined ? choice.pose.rotation : normalTurn(rotationProp),
     flip: flipProp ?? choice.pose.flip,
   };
-  const wanted = ratioProp === undefined ? choice.ratio : ratioProp;
-  const isRatio = wanted !== null && wanted > 0 && Number.isFinite(wanted);
-  // A frame has to have some shape.
-  const ratio = isRatio ? wanted : mode === "frame" ? 1 : null;
+  /** A frame has to have some shape, and a field that is still empty gives no number. */
+  const ratioFor = (wanted: number | null) =>
+    wanted !== null && wanted > 0 && Number.isFinite(wanted) ? wanted : mode === "frame" ? 1 : null;
+  const ratio = ratioFor(ratioProp === undefined ? choice.ratio : ratioProp);
   const limits: CropLimits = {
     ratio,
-    minWidth: Math.max(1, minWidth),
-    minHeight: Math.max(1, minHeight),
-    maxZoom: Math.max(1, maxZoom),
+    minWidth: Math.max(1, minWidth || 1),
+    minHeight: Math.max(1, minHeight || 1),
+    maxZoom: Math.max(1, maxZoom || 1),
   };
 
   /** The choice as it is now, with the picture turned and the ratio changed by whoever holds them. */
@@ -494,7 +494,7 @@ export const ImageCropper = forwardRef<HTMLElement, ImageCropperProps>(function 
     shapeTo(ratio) {
       const last = now.current;
       if (!last) return;
-      const next = ratio === null && mode === "frame" ? 1 : ratio;
+      const next = ratioFor(ratio);
       const shaped = { ...last.limits, ratio: next };
       change({ ratio: next, crop: shapeCrop(last.crop, last.size, last.pose.rotation, shaped) });
       commit();
@@ -504,11 +504,12 @@ export const ImageCropper = forwardRef<HTMLElement, ImageCropperProps>(function 
       if (!last) return;
       const first = start(began.isFirst);
       const { rotation } = first.pose;
-      const shaped = { ...last.limits, ratio: first.ratio };
+      const ratio = ratioFor(first.ratio);
+      const shaped = { ...last.limits, ratio };
       const crop = first.crop
         ? fitCrop(first.crop, last.size, rotation, shaped)
         : firstCrop(last.size, rotation, shaped);
-      change({ ...first, crop });
+      change({ pose: first.pose, ratio, crop });
       commit();
     },
   };
@@ -649,6 +650,9 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
     /** The part of the turned picture that the stage shows: the crop itself, or all of it. */
     const view: Box | null = seen && exact ? (isFrame ? exact : { x: 0, y: 0, ...seen }) : null;
 
+    /** Also by a fieldset around it, which only the browser knows. */
+    const isOff = () => disabled || !!position.current?.matches(":disabled");
+
     /** How a place in the window lies on the stage, in parts of it, and how many px a pixel takes. */
     const onStage = (x: number, y: number) => {
       const box = (stage.current as HTMLElement).getBoundingClientRect();
@@ -684,14 +688,13 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       disabled: disabled || !size,
       touch: "claim",
       onStart({ event }) {
-        // Also disabled by a fieldset around it, which only the browser knows.
-        if (position.current?.matches(":disabled")) return;
+        if (isOff()) return;
         take(event);
         position.current?.focus({ preventScroll: true });
       },
       onMove({ event }) {
         const last = cropper.read();
-        if (pinch.current || !last || !view || position.current?.matches(":disabled")) return;
+        if (pinch.current || !last || !view || isOff()) return;
         // The finger that is left of two goes on from where it is.
         if (!grip.current) take(event, true);
         const from = grip.current;
@@ -732,8 +735,11 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       const [a, b] = [...fingers.current.values()] as [Place, Place];
       return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, apart: Math.hypot(a.x - b.x, a.y - b.y) };
     };
+    /** Where a press began: a handle that is dragged too far is let go outside of the box. */
+    const startedOutside = useRef(false);
     const onFinger = (event: ReactPointerEvent) => {
-      if (event.pointerType !== "touch" || disabled || !isFrame) return;
+      startedOutside.current = !(event.target as Element).closest("[data-slot=image-cropper-box]");
+      if (event.pointerType !== "touch" || !isFrame || isOff()) return;
       if (event.isPrimary) fingers.current.clear();
       if (fingers.current.size > 1) return;
       fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -753,7 +759,7 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       const from = pinch.current;
       const last = cropper.read();
-      if (!from || !last) return;
+      if (!from || !last || isOff()) return;
       const { size, pose, limits } = last;
       const { x, y, apart } = hand();
       const at = onStage(x, y);
@@ -769,6 +775,8 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       cropper.commit();
     };
 
+    /** By then the page may have passed another handler. */
+    const commitZoom = useStableCallback(cropper.commit);
     const zoomed = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const zoomAt = (from: Box, zoom: number, x: number, y: number) => {
       const last = cropper.read();
@@ -778,7 +786,7 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
     };
     const onWheel = useStableCallback((event: WheelEvent) => {
       const last = cropper.read();
-      if (disabled || !isFrame || !last || !(event.ctrlKey || event.metaKey)) return;
+      if (!isFrame || !last || !(event.ctrlKey || event.metaKey) || isOff()) return;
       // At the limits too, or the browser would zoom the page from there on.
       event.preventDefault();
       const lines = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1;
@@ -786,12 +794,12 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       const zoom = zoomOf(last.crop, last.size, last.pose.rotation) * factor;
       zoomAt(last.crop, zoom, event.clientX, event.clientY);
       clearTimeout(zoomed.current);
-      zoomed.current = setTimeout(cropper.commit, 200);
+      zoomed.current = setTimeout(commitZoom, 200);
     });
     const gesture = useRef<Box | null>(null);
     const onGesture = useStableCallback((event: Event) => {
       const last = cropper.read();
-      if (disabled || !isFrame || !last) return;
+      if (!isFrame || !last || isOff()) return;
       event.preventDefault();
       // On a phone the same pinch comes as two fingers.
       if (fingers.current.size > 0) return;
@@ -983,9 +991,7 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
         onPointerUp: onFingerEnd,
         onPointerCancel: onFingerEnd,
         onClick: (event: MouseEvent) => {
-          const target = event.target as Element;
-          if (isFrame || disabled || target.closest("[data-slot=image-cropper-box]")) return;
-          if (!position.current || position.current.matches(":disabled")) return;
+          if (isFrame || !startedOutside.current || !position.current || isOff()) return;
           centreOn(event.clientX, event.clientY);
           position.current.focus({ preventScroll: true });
         },

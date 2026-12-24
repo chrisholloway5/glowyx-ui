@@ -124,6 +124,15 @@ test("the handles of a selection change its size, and a click outside moves it",
   expect(box.x - image.x).toBeCloseTo(300 * scale, 0);
   expect(box.width).toBeCloseTo(width * scale, 0);
 
+  // Pulled far past the picture and let go there, it stays where the drag left it.
+  const far = await corner.boundingBox();
+  if (!far) throw new Error("The corner has no box");
+  await drag(page, [far.x + 12, far.y + 12], [0, 400]);
+  await page.mouse.up();
+  await expect
+    .poll(async () => (await state(page)).crop)
+    .toMatchObject({ x: 300, y: 200, height: 600 });
+
   await page.mouse.click(image.x + image.width - 2, image.y + 2);
   await expect.poll(async () => (await state(page)).crop).toMatchObject({ x: 1200 - width, y: 0 });
 });

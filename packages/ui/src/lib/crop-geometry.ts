@@ -38,8 +38,9 @@ function turnOf(rotation: number): { cos: number; sin: number } {
   return { cos: round(Math.cos(angle)), sin: round(Math.sin(angle)) };
 }
 
-/** From -180 to 180, without the first. */
+/** From -180 to 180, without the first. What is no number, such as an empty field's, is no turn. */
 export function normalTurn(degrees: number): number {
+  if (!Number.isFinite(degrees)) return 0;
   const turn = ((degrees % 360) + 360) % 360;
   return round(turn > 180 ? turn - 360 : turn);
 }
