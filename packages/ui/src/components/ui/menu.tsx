@@ -6,7 +6,7 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { popupClasses } from "../../lib/popup-styles.js";
+import { menuContentClasses, popupClasses } from "../../lib/popup-styles.js";
 
 /** Holds the open state of a menu and the button that opens it. */
 export const Menu = BaseMenu.Root;
@@ -19,12 +19,6 @@ export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
   function MenuTrigger(props, ref) {
     return <BaseMenu.Trigger ref={ref} data-slot="menu-trigger" {...props} />;
   },
-);
-
-/** The popup's classes, which the context menu's popup shares. */
-export const menuContentClasses = cn(
-  popupClasses.surface,
-  "min-w-32 max-h-(--available-height) overflow-y-auto",
 );
 
 export interface MenuContentProps

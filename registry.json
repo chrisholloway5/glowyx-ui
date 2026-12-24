@@ -411,6 +411,7 @@
       "type": "registry:ui",
       "title": "Context Menu",
       "description": "A menu of actions that opens at the pointer on right-click or long press.",
+      "registryDependencies": ["menu"],
       "files": [
         {
           "path": "packages/ui/src/components/ui/context-menu.tsx",

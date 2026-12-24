@@ -21,6 +21,8 @@ export interface ManifestItem {
   title: string;
   description: string;
   files: { path: string; type: string }[];
+  /** The items somebody needs beside it that its files don't import, by name. */
+  registryDependencies?: string[];
 }
 
 /** A rule's declarations, or the rules inside an at-rule. */
@@ -446,7 +448,7 @@ function serveBlockFile(
 
 export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
-  const registryNames = new Set<string>();
+  const registryNames = new Set<string>(item.registryDependencies);
   let usedVars: { light: TokenMap; dark: TokenMap } | undefined;
 
   const files = item.files.map((file) => {

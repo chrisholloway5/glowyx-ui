@@ -41,11 +41,16 @@ for (const item of manifest.items) {
   writeFileSync(join(outDir, `${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`);
 }
 
+/** shadcn takes a bare name for an item of its own, so the index gives addresses, as the items do. */
+const addresses = (names: string[]) => names.map((name) => `${baseUrl}/r/${name}.json`);
 const index = {
   ...manifest,
   items: manifest.items.map((item) => ({
     ...item,
     files: item.files.map((file) => ({ ...file, path: outputPathFor(file.path) })),
+    ...(item.registryDependencies && {
+      registryDependencies: addresses(item.registryDependencies),
+    }),
   })),
 };
 writeFileSync(join(outDir, "registry.json"), `${JSON.stringify(index, null, 2)}\n`);

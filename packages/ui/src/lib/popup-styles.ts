@@ -2,6 +2,7 @@
  * Classes the popups and dialogs share, by part.
  * Kept free of "use client" so any module can import it.
  */
+import { cn } from "cn";
 
 /**
  * The shadow popups and dialogs share, written once. The fallback is the light value: a copied
@@ -59,3 +60,9 @@ export const popupClasses = {
   groupLabel: "px-2 py-1.5 font-medium text-muted-foreground text-xs",
   separator: "my-1 h-px bg-border forced-colors:bg-[CanvasText]",
 };
+
+/** The popup of a menu and of a context menu. */
+export const menuContentClasses = cn(
+  popupClasses.surface,
+  "min-w-32 max-h-(--available-height) overflow-y-auto",
+);

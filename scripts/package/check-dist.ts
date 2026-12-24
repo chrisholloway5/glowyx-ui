@@ -529,7 +529,7 @@ for (const name of declared) {
   if (name && !listed.has(name)) problems.push(`api lacks ${name}`);
 }
 
-const manifest: { version: string; exports: Exports } = JSON.parse(
+const manifest: { exports: Exports } = JSON.parse(
   readFileSync(join(dist, "..", "package.json"), "utf8"),
 );
 const written = new Set(["./package.json", ...files.map((file) => `./${rel(file)}`)]);
@@ -543,19 +543,11 @@ const pathTypes = new Map(
     return [[path, readFileSync(join(dist, "..", types), "utf8")] as const];
   }),
 );
-const extras = new Set(extraNames(pathTypes, indexTypes));
-// One is still to be settled, one way or the other. It is excused only until the version is a real one.
-const unsettled = new Set(manifest.version === "0.0.0" ? ["./menu menuContentClasses"] : []);
-for (const extra of extras) {
-  if (!unsettled.has(extra)) {
-    const [path, name] = extra.split(" ");
-    problems.push(
-      `package.json's "${path}" makes ${name} public: export it from the index, or move it to src/lib`,
-    );
-  }
-}
-for (const extra of unsettled) {
-  if (!extras.has(extra)) problems.push(`check-dist.ts no longer needs to excuse "${extra}"`);
+for (const extra of extraNames(pathTypes, indexTypes)) {
+  const [path, name] = extra.split(" ");
+  problems.push(
+    `package.json's "${path}" makes ${name} public: export it from the index, or move it to src/lib`,
+  );
 }
 
 if (problems.length > 0) {
