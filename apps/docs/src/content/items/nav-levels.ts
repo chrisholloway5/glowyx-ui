@@ -181,5 +181,5 @@ export default {
   accessibility:
     'One nav with a name and a list for each level, named after its title. The rows that open a level are buttons with aria-expanded, not entries of a menu. When a level opens, the focus goes to its back button, which says where it leads and is described by the name of the new level; on the way back it returns to the row one came from. Levels out of sight are inert, so neither Tab nor a screen reader finds them. The current page has aria-current="page".',
   motion:
-    "A level slides in over 200ms from the end side, and back from the start side; right to left it is the other way round. A quick second press turns it round where it is. With reduced motion the levels change at once.",
+    "A level slides in over 200 ms from the end side, and back from the start side; right to left it is the other way round. A quick second press turns it round where it is. With reduced motion the levels change at once.",
 } as const satisfies Item;

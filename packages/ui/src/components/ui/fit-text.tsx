@@ -13,6 +13,7 @@ import {
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type UseTextFitOptions, useTextFit } from "../../hooks/use-text-fit.js";
 import { type TextLook, textClasses } from "../../lib/type-classes.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface FitTextOwnProps {
   /**
@@ -53,7 +54,8 @@ const onServer = () => false;
 const canFitText = () => typeof CSS !== "undefined" && !!CSS.supports?.("text-fit", "grow");
 
 /** The words of a node, as far as they can be read from here. */
-function wordsOf(node: ReactNode): string {
+function wordsOf(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(wordsOf).join("");
   return isValidElement<{ children?: ReactNode }>(node) ? wordsOf(node.props.children) : "";

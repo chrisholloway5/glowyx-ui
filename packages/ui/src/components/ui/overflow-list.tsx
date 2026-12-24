@@ -21,6 +21,7 @@ import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useTightRow } from "../../hooks/use-tight-row.js";
 import { layoutStyle, type Responsive, type Space } from "../../lib/layout-props.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Badge } from "./badge.js";
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
@@ -189,7 +190,8 @@ function useLines(root: { current: HTMLElement | null }, lines: Lines | null) {
 
 /** What may stand in the element that `render` names. */
 function itemTag(render: OverflowListProps["render"]): "li" | "div" {
-  const type = isValidElement(render) ? render.type : undefined;
+  const element = unwrapElement(render);
+  const type = isValidElement(element) ? element.type : undefined;
   return type === "ul" || type === "ol" || type === "menu" ? "li" : "div";
 }
 

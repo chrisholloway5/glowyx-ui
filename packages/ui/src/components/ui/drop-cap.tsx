@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface DropCapOwnProps {
   /** How many lines tall the letter is. Default 3. */
@@ -36,7 +37,8 @@ const joining = /[\u0600-\u109f\u1780-\u18af\ufb50-\ufdff\ufe70-\ufeff]/;
 const square = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff]/;
 
 /** The text of a node, and whether that is all of it: what a component draws can't be known here. */
-function textIn(node: ReactNode): { text: string; whole: boolean } {
+function textIn(given: ReactNode): { text: string; whole: boolean } {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return { text: `${node}`, whole: true };
   if (Array.isArray(node)) {
     const parts = node.map(textIn);
@@ -55,7 +57,8 @@ function textIn(node: ReactNode): { text: string; whole: boolean } {
 }
 
 /** Puts the first words into an element with small capitals. A word is never split. */
-function withSmallCaps(node: ReactNode, words: number): ReactNode {
+function withSmallCaps(given: ReactNode, words: number): ReactNode {
+  const node = unwrapElement(given);
   if (typeof node === "string") {
     const [, first, rest] =
       new RegExp(`^(\\s*(?:\\S+\\s+){0,${words - 1}}\\S+)([\\s\\S]*)$`).exec(node) ?? [];
@@ -197,10 +200,9 @@ export const DropCap = forwardRef<HTMLElement, DropCapProps>(function DropCap(
   ref,
 ) {
   // A paragraph inside is the one that begins with the letter: a second one round it is no HTML.
+  const child = unwrapElement(children);
   const paragraph =
-    isValidElement<{ children?: ReactNode }>(children) && children.type === "p"
-      ? children
-      : undefined;
+    isValidElement<{ children?: ReactNode }>(child) && child.type === "p" ? child : undefined;
   const { children: inside, ...own } = paragraph?.props ?? {};
   const inner = paragraph ? inside : children;
   const { text, whole } = textIn(paragraph ?? children);

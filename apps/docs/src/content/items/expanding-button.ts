@@ -142,5 +142,5 @@ export default {
   accessibility:
     "One button or link whose name is label at all times, so nothing depends on seeing it open, and the words people see are the ones they can say to press it. No tooltip is needed beside it. A label that is wider than 20rem ends in an ellipsis, and screen readers still read all of it.",
   motion:
-    "It opens after 80ms and closes after 150, so a pointer that passes over a row opens none. The words are uncovered and never squeezed. With reduced motion it opens at once.",
+    "It opens after 80 ms and closes after 150, so a pointer that passes over a row opens none. The words are uncovered and never squeezed. With reduced motion it opens at once.",
 } as const satisfies Item;

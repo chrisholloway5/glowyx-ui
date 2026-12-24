@@ -34,7 +34,7 @@ export default function PresetMotionSwitch() {
         <SegmentedControlItem value="springy">Springy</SegmentedControlItem>
       </SegmentedControl>
 
-      <ThemeScope motion={motion} className="flex gap-3">
+      <ThemeScope motion={motion} className="flex flex-wrap gap-3">
         <Dialog>
           <DialogTrigger render={<Button />}>Empty the bin</DialogTrigger>
           <DialogContent>

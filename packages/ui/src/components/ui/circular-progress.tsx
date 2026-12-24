@@ -6,6 +6,7 @@ import {
   Children,
   createContext,
   forwardRef,
+  isValidElement,
   type ReactNode,
   useContext,
   useEffect,
@@ -17,6 +18,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type Tone, toneRing } from "../../lib/tone-styles.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 type Thickness = "thin" | "normal" | "thick";
@@ -377,7 +379,7 @@ export const CircularProgress = forwardRef<HTMLElement, CircularProgressProps>(
 );
 
 const isLabel = (child: unknown) =>
-  (child as { type?: unknown } | null)?.type === CircularProgressLabel;
+  isValidElement(child) && typeOf(child) === CircularProgressLabel;
 
 export type CircularProgressValueProps = BaseProgress.Value.Props;
 

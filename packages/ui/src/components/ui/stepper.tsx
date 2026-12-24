@@ -5,9 +5,7 @@ import { CheckIcon, LoaderCircleIcon, TriangleAlertIcon } from "lucide-react";
 import {
   createContext,
   forwardRef,
-  isValidElement,
   type MouseEvent,
-  type ReactElement,
   type ReactNode,
   useContext,
   useEffect,
@@ -16,6 +14,7 @@ import {
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useSteps } from "../../hooks/use-steps.js";
+import { isLink } from "../../lib/unwrap-element.js";
 
 /** The words that a Stepper writes itself. */
 export interface StepperLabels {
@@ -390,11 +389,6 @@ const triggerLayout: Record<Layout, { circle: string; bar: string }> = {
     bar: "grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-3 py-1 text-start @min-[5em]/stepper:flex @min-[5em]/stepper:flex-col @min-[5em]/stepper:gap-2 @min-[5em]/stepper:py-0",
   },
 };
-
-/** Whether what `render` draws is a link: an `a`, or a router's link with a place to go to. */
-const isLink = (render: unknown): render is ReactElement<object> =>
-  isValidElement<object>(render) &&
-  (render.type === "a" || "href" in render.props || "to" in render.props);
 
 export type StepperTriggerProps = PartProps<"button">;
 

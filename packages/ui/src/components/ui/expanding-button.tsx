@@ -1,16 +1,11 @@
 "use client";
 
 import { cn } from "cn";
-import {
-  type ForwardedRef,
-  forwardRef,
-  isValidElement,
-  type ReactElement,
-  type ReactNode,
-} from "react";
+import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { isLink } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 
 type Size = "sm" | "md" | "lg";
@@ -87,12 +82,6 @@ const words = "max-w-[min(20rem,calc(100vw-6rem))] truncate";
 const ends = { start: "ps-4", end: "pe-4" };
 /** The square leaves more room beside the icon than a Button does between its icon and its words. */
 const near = { start: "-me-1", end: "-ms-1" };
-
-/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
-function isLink(render: ExpandingButtonProps["render"]): render is ReactElement {
-  if (!isValidElement<Record<string, unknown>>(render)) return false;
-  return render.type === "a" || "href" in render.props || "to" in render.props;
-}
 
 /** A link that looks like the button. It stays a link: a Button would give it the role of a button. */
 const ExpandingLink = forwardRef<HTMLElement, PartProps<"a">>(function ExpandingLink(props, ref) {

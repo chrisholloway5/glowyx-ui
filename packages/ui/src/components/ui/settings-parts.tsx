@@ -45,6 +45,7 @@ import {
   textsIn,
   withTexts,
 } from "../../lib/settings-forms.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -138,7 +139,7 @@ function hasLock(children: ReactNode): boolean {
   return Children.toArray(children).some((child) => {
     if (!isValidElement<{ reason?: ReactNode; children?: ReactNode }>(child)) return false;
     if (child.type === Fragment) return hasLock(child.props.children);
-    return child.type === SettingsPanelLock && isSaid(child.props.reason);
+    return typeOf(child) === SettingsPanelLock && isSaid(child.props.reason);
   });
 }
 

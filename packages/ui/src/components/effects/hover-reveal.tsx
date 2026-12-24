@@ -9,7 +9,6 @@ import {
   createContext,
   type FocusEvent,
   forwardRef,
-  isValidElement,
   type PointerEvent,
   type ReactNode,
   type RefObject,
@@ -27,6 +26,7 @@ import { useOverlayBody } from "../../hooks/use-overlay-body.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { within } from "../../lib/effect-numbers.js";
 import { observeSize } from "../../lib/observe-size.js";
+import { isLink } from "../../lib/unwrap-element.js";
 
 const content = "[data-hover-reveal-content]";
 const v = (name: string) => `--glowyx-hover-reveal-${name}`;
@@ -199,9 +199,7 @@ export const HoverReveal = forwardRef<HTMLElement, HoverRevealProps>(function Ho
   });
 
   // A link can't hold a button, and a first tap that only opens would be a broken link.
-  const link =
-    isValidElement<Record<string, unknown>>(render) &&
-    (render.type === "a" || "href" in render.props || "to" in render.props);
+  const link = isLink(render);
   const tap = touch === "tap" && !link;
   const misplaced = touch === "tap" && link;
   useEffect(() => {

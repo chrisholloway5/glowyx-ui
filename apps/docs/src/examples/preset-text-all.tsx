@@ -17,7 +17,7 @@ export default function PresetTextAll() {
             <FieldLabel>Note for the driver</FieldLabel>
             <Input placeholder="Ring twice" autoComplete="off" />
           </Field>
-          <Button>Save the note</Button>
+          <Button>Save</Button>
         </div>
       ))}
     </div>

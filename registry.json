@@ -2436,7 +2436,7 @@
     {
       "name": "popover-layout",
       "type": "registry:ui",
-      "title": "Popover: arrow, sizes and scrolling",
+      "title": "Popover Layout",
       "description": "An arrow, five widths, and a body that scrolls between a fixed head and foot.",
       "files": [
         {
@@ -2496,7 +2496,7 @@
     {
       "name": "tooltip-extras",
       "type": "registry:ui",
-      "title": "Tooltip: arrow, shortcut and reasons",
+      "title": "Tooltip Extras",
       "description": "An arrow, a shortcut, a second line, and the reason why a button is disabled.",
       "files": [
         {
@@ -12280,6 +12280,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/type-scale.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "unwrap-element",
+      "type": "registry:lib",
+      "title": "Unwrap Element",
+      "description": "Reads an element from a server component: without its wrapper, and with the component that draws it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/unwrap-element.ts",
           "type": "registry:lib"
         }
       ]

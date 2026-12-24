@@ -153,5 +153,5 @@ export default {
   accessibility:
     'Always a real button, also with `auto`, so nobody depends on scrolling. While it loads it keeps the focus, says "Loading" and takes no press. After a key the focus moves to the first new entry, after a click it stays. With the last page the button goes, and the focus moves on to the first new entry instead of getting lost. Screen readers hear "20 more loaded, 60 of 312" when `loaded` and `total` are given, and an error at once.',
   motion:
-    "The spinner turns, and the line of progress grows over 300ms. With reduced motion both stand still.",
+    "The spinner turns, and the line of progress grows over 300 ms. With reduced motion both stand still.",
 } as const satisfies Item;

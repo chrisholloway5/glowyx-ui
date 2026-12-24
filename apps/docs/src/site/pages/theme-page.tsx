@@ -19,6 +19,7 @@ import { ThemePlate } from "../themes/theme-plate";
 import { ThemeShow, type ValueRow } from "../themes/theme-show";
 import { UseTheme } from "../themes/use-theme";
 import { ValueTable } from "../themes/value-table";
+import { Trail } from "../trail";
 import { noteSections } from "./sections";
 
 /** Whether the maker has its page yet. */
@@ -130,7 +131,7 @@ export function ThemePage({ item }: { item: ThemeItem }) {
     <DocsPage
       title={item.title}
       lead={item.description}
-      path={<TextLink href="/docs/themes/">Themes</TextLink>}
+      path={<Trail steps={[["Themes", "/docs/themes/"]]} />}
       facts={
         <>
           {rows.length} variables{radius ? `, corners of ${radius}` : ""}

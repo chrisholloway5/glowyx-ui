@@ -42,7 +42,7 @@ const partRows = { render: renderRow, className: classNameRow };
 export default {
   kind: "component",
   id: "popover-layout",
-  title: "Popover: arrow, sizes and scrolling",
+  title: "Popover Layout",
   description: "An arrow, five widths, and a body that scrolls between a fixed head and foot.",
   category: "overlays",
   keywords: [

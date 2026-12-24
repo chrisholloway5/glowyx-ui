@@ -238,6 +238,7 @@ export default {
       code: 'const ask = (options: ConfirmOptions) =>\n  confirm({ cancel: "Abbrechen", action: "Weiter", ...options });',
     },
   ],
+  picture: { press: "Archive project" },
   props: [
     { component: "ConfirmDialog and confirm", rows: shared },
     {

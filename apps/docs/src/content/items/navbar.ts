@@ -191,5 +191,5 @@ export default {
   accessibility:
     'A header, which is the page\'s banner when it stands directly in the page. NavbarContent with a label is a nav with a list of links, the current one with aria-current="page" and a line below it. The brand says its name and "Home". A bar that has left comes back when the focus gets to it, and never lies on what has the focus in the page. Where people ask for less transparency it is solid, and in forced colours too.',
   motion:
-    "It leaves and comes back in 200ms, and the line below the current link glides to the new one. With reduced motion both happen at once.",
+    "It leaves and comes back in 200 ms, and the line below the current link glides to the new one. With reduced motion both happen at once.",
 } as const satisfies Item;

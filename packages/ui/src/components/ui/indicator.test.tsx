@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { Avatar, AvatarFallback } from "./avatar.js";
 import { Button } from "./button.js";
 import { Indicator } from "./indicator.js";
@@ -11,6 +12,18 @@ const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot=i
 
 describe("Indicator", () => {
   afterEach(() => vi.useRealTimers());
+
+  it.runIf(hasServerComponents)("describes a control from a server component too", async () => {
+    const control = await fromServer(<Button>Inbox</Button>);
+    render(
+      <Indicator count={3} label="3 unread messages">
+        {control}
+      </Indicator>,
+    );
+    expect(screen.getByRole("button", { name: "Inbox" })).toHaveAccessibleDescription(
+      "3 unread messages",
+    );
+  });
 
   it("puts the label in the control's description, once, and hides the number", async () => {
     const { container } = render(

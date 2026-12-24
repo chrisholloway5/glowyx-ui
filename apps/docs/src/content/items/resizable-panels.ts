@@ -200,5 +200,5 @@ export default {
   ],
   accessibility:
     "A handle is a separator that takes the focus, with a name, the size of the panel before it in px as its value, and how far that can go. Nobody has to drag: a click or a tap on a handle opens a menu that makes the panel smaller or larger, closes and resets it, and a double click resets it at once. For a finger the handle is 25px wide, for a mouse 9px, so that a scrollbar beside it stays within reach.",
-  motion: "The line of a handle lights up over 150ms, and at once with reduced motion.",
+  motion: "The line of a handle lights up over 150 ms, and at once with reduced motion.",
 } as const satisfies Item;
