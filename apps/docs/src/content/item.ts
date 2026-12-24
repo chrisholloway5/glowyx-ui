@@ -138,6 +138,8 @@ export interface PanelNotes {
   stage?: "center" | "wide" | "fill";
   /** By part, then by prop: `false` for no control, or what the control offers. */
   controls?: Readonly<Record<string, Readonly<Record<string, false | PanelControl>>>>;
+  /** `false` where `paused` stops something else than motion, such as a queue. The stage has no Pause for it. */
+  pausesMotion?: false;
   /** No panel, and why. For us, the page doesn't show it. */
   none?: string;
 }

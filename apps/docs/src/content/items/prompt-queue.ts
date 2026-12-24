@@ -118,6 +118,7 @@ export default {
     "prompt-queue-paused": "After an error or a stop",
     "prompt-queue-side-panel": "Folded, in a narrow panel",
   },
+  panel: { example: "prompt-queue-basic", pausesMotion: false },
   notes: [
     {
       id: "sending",
