@@ -98,13 +98,13 @@ export function useResend(options: UseResendOptions): UseResendReturn {
   const waiting = value ? !expired : first > 0;
 
   const begin = useStableCallback(() => {
-    if (startWaiting) setValue((last) => last ?? { until: Date.now() + first * 1000, mails: 1 });
+    setValue((last) => last ?? { until: Date.now() + first * 1000, mails: 1 });
   });
   const none = known && value === null;
   // biome-ignore lint/correctness/useExhaustiveDependencies: another id has a wait of its own
   useEffect(() => {
-    if (none) begin();
-  }, [none, id, begin]);
+    if (none && startWaiting) begin();
+  }, [none, id, startWaiting, begin]);
 
   const [sent, setSent] = useState(0);
   const { submit, pending, message, reset } = useFormSubmit<null>(

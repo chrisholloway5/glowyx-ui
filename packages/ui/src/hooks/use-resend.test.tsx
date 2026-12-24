@@ -58,6 +58,14 @@ describe("useResend", () => {
     expect(result.current).toMatchObject({ waiting: true, seconds: 30, sent: 1, pending: false });
   });
 
+  it("counts down too when the first mail goes out later", async () => {
+    const { result, rerender } = use({ startWaiting: false });
+    rerender({ startWaiting: true });
+    expect(result.current).toMatchObject({ waiting: true, seconds: 30 });
+    await pass(30);
+    expect(result.current).toMatchObject({ waiting: false, seconds: 0 });
+  });
+
   it("sends once when it is pressed twice before the reply", async () => {
     let reply = () => {};
     const send = vi.fn(() => new Promise<void>((resolve) => (reply = resolve)));
