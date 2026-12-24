@@ -6,6 +6,8 @@ Use them in one of two ways: install this package, with or without Tailwind CSS,
 
 [Docs](https://chrisholloway5.github.io/glowyx-ui/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
 
+<img src="https://raw.githubusercontent.com/chrisholloway5/glowyx-ui/main/.github/assets/components-light.png" width="960" alt="A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.">
+
 ## Install the package
 
 You need React 18.2 or later. TypeScript types are included.

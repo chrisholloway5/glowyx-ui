@@ -29,7 +29,10 @@ npm install glowyx-ui
 
 [Get started](#get-started) has the styles and a first example. To own the code instead, [copy the source](#or-copy-the-source) with the shadcn CLI.
 
-<!-- A picture of the components goes here. -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/components-dark.png">
+  <img src=".github/assets/components-light.png" width="960" alt="A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.">
+</picture>
 
 ## What's in it
 
