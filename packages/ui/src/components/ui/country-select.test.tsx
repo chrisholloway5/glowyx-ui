@@ -37,6 +37,15 @@ function Two() {
 }
 
 describe("CountrySelect", () => {
+  it("takes the country that has just come first when Enter follows without a pause", async () => {
+    render(<CountrySelect aria-label="Country" locale="en" countries={["DM", "DO"]} />);
+    // "DO" is the code of the Dominican Republic, and "dom" begins only the name of Dominica in full.
+    await userEvent.type(input(), "do");
+    expect(options()[0]).toContain("Dominican Republic");
+    await userEvent.setup({ delay: null }).keyboard("m{Enter}");
+    expect(input()).toHaveValue("Dominica");
+  });
+
   it("finds a country and gives its code", async () => {
     const onValueChange = vi.fn();
     render(
