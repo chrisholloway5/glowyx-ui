@@ -8,7 +8,7 @@ const open = fixture(
 );
 
 const box = (page: Page, name: string) =>
-  page.getByTestId(name, { exact: true }).evaluate((el) => {
+  page.getByTestId(name).evaluate((el) => {
     const { left, right, width } = el.getBoundingClientRect();
     return { left, right, width };
   });
