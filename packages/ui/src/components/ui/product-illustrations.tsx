@@ -45,8 +45,9 @@ export const SecurityIllustration = /* @__PURE__ */ forwardRef<
     <>
       <rect x="62" y="24" width="96" height="102" rx="10" fill={soft} />
       <rect x="42" y="38" width="96" height="88" rx="10" fill={surface} />
-      <circle data-detail="" cx="60" cy="58" r="7" fill={soft} />
-      <path data-detail="" d="M76 58h34M54 78h38M54 92h30M54 106h36" />
+      <circle cx="60" cy="58" r="7" fill={soft} />
+      <path d="M76 58h34" />
+      <path data-detail="" d="M54 78h38M54 92h30M54 106h36" />
       <g data-pop="">
         <path
           d="M140 54c8 6 16 9 26 9v22c0 17-10 27-26 34-16-7-26-17-26-34V63c10 0 18-3 26-9z"
@@ -155,7 +156,8 @@ export const AutomationIllustration = /* @__PURE__ */ forwardRef<
       <path data-draw="" pathLength={1} d="M52 86V58a10 10 0 0 1 10-10h16" />
       <path data-draw="" pathLength={1} d="M122 48h16a10 10 0 0 1 10 10v28" stroke={accent} />
       <rect x="32" y="86" width="40" height="40" rx="9" fill={surface} />
-      <path data-detail="" d="M43 99h18M43 106h18M43 113h10" />
+      <path d="M43 101h18" />
+      <path data-detail="" d="M43 111h10" />
       <rect x="128" y="86" width="40" height="40" rx="9" fill={surface} />
       <path d="m140 106.5 5.5 5.5 11-11" />
       <rect x="78" y="26" width="44" height="44" rx="10" fill={accent} stroke="none" />
@@ -173,33 +175,23 @@ export const AutomationIllustration = /* @__PURE__ */ forwardRef<
   );
 });
 
-/** Sockets around a middle piece: connections to other tools. */
+/** A box with a plug on either side, one of them lit: connections to other tools. */
 export const IntegrationsIllustration = /* @__PURE__ */ forwardRef<
   SVGSVGElement,
   ProductIllustrationProps
 >(function IntegrationsIllustration(props, ref) {
   return draw(
     <>
-      <path d="M94 92v18M106 92v18M94 48V36M106 48V36M78 64H64M78 76H64" />
-      <path data-draw="" pathLength={1} d="M122 64h14" stroke={accent} />
-      <path data-draw="" pathLength={1} d="M122 76h14" stroke={accent} />
-      <path d="M82 126v-8a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v8z" fill={surface} />
-      <path
-        d="M88 12h24a6 6 0 0 1 6 6v4a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14v-4a6 6 0 0 1 6-6z"
-        fill={surface}
-      />
-      <path
-        d="M46 52h4a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14h-4a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6z"
-        fill={surface}
-      />
-      <path
-        d="M154 52h-4a14 14 0 0 0-14 14v8a14 14 0 0 0 14 14h4a6 6 0 0 0 6-6V58a6 6 0 0 0-6-6z"
-        fill={soft}
-        stroke={accent}
-      />
-      <rect x="76" y="46" width="48" height="48" rx="11" fill={surface} />
-      <rect x="88" y="58" width="24" height="24" rx="6" fill={accent} stroke="none" />
-      {light(148, 70)}
+      <path d="M41 73h-1a8 8 0 0 0-8 8v45M72 66H60M72 80H60" />
+      <path d="M60 57v32h-3a16 16 0 0 1 0-32z" fill={surface} />
+      <path d="M159 73h1a8 8 0 0 1 8 8v45" stroke={accent} />
+      <path data-draw="" pathLength={1} d="M128 66h12" stroke={accent} />
+      <path data-draw="" pathLength={1} d="M128 80h12" stroke={accent} />
+      <path d="M140 57v32h3a16 16 0 0 0 0-32z" fill={soft} stroke={accent} />
+      <rect x="72" y="28" width="56" height="98" rx="10" fill={surface} />
+      <rect x="86" y="59" width="28" height="28" rx="7" fill={accent} stroke="none" />
+      <path data-detail="" d="M86 42h.01M94 42h.01M86 104h28M86 114h16" />
+      {light(148, 73)}
     </>,
     props,
     ref,
@@ -242,8 +234,18 @@ export const StorageIllustration = /* @__PURE__ */ forwardRef<
       <path d="M62 52h76l10 22H52z" fill={soft} />
       <g data-pop="">
         <rect x="72" y="46" width="34" height="36" rx="4" fill={surface} />
-        <rect x="90" y="54" width="38" height="28" rx="4" fill={surface} />
-        <path data-detail="" d="M80 55h10M98 63h14" />
+        <path data-detail="" d="M79 54h8" />
+        <rect
+          x="90"
+          y="54"
+          width="38"
+          height="28"
+          rx="4"
+          fill={accent}
+          stroke={surface}
+          strokeWidth={3}
+        />
+        <path data-detail="" d="M99 63h14" stroke={surface} />
       </g>
       <rect x="44" y="72" width="112" height="30" rx="7" fill={surface} />
       <path d="M90 87h20" stroke={accent} strokeWidth={5} />

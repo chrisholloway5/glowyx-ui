@@ -60,11 +60,15 @@ describe.each(Object.entries(pictures))("%s", (name, Picture) => {
     expect(ground).not.toHaveAttribute("data-detail");
   });
 
+  it("has a surface in the accent, so that it weighs as much as those beside it", () => {
+    render(<Picture />);
+    expect(svg().querySelector('[fill="var(--glowyx-art-accent)"]')).toBeInTheDocument();
+  });
+
   it("leaves out fine lines when small, and keeps the thing itself", () => {
     render(<Picture size="sm" />);
     const fine = svg().querySelectorAll("[data-detail]");
-    // The sockets of Integrations have no fine lines.
-    expect(fine.length > 0).toBe(name !== "IntegrationsIllustration");
+    expect(fine.length).toBeGreaterThan(0);
     for (const line of fine) line.remove();
     expect(svg().querySelectorAll("rect, circle, path").length).toBeGreaterThan(4);
   });
@@ -89,6 +93,14 @@ describe.each(Object.entries(pictures))("%s", (name, Picture) => {
     expect(svg()).toHaveClass("w-32");
     expect(svg()).not.toHaveClass("w-60");
   });
+});
+
+it.each([
+  ["the front card of Security", SecurityIllustration, "M76 58h34"],
+  ["the first box of Automation", AutomationIllustration, "M43 101h18"],
+])("leaves no blank sheet when small: %s", (_, Picture, lines) => {
+  render(<Picture size="sm" />);
+  expect(svg().querySelector(`path[d="${lines}"]`)).not.toHaveAttribute("data-detail");
 });
 
 it("has no axe violations", async () => {
