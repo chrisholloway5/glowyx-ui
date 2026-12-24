@@ -2,7 +2,7 @@
 "glowyx-ui": minor
 ---
 
-The first release: 45 free, MIT-licensed React components. (0.0.0 was a placeholder.)
+The first release: 46 free, MIT-licensed React components. (0.0.0 was a placeholder.)
 
 - **Two ways to use them.** Install the package, or copy a component's source into your project with the shadcn CLI. Both come from the same code.
 - **With or without Tailwind CSS.** Import `glowyx-ui/theme.css` into a Tailwind CSS v4 app, or the ready-made `glowyx-ui/styles.css` into any other.
@@ -16,16 +16,17 @@ Until 1.0, a minor version such as 0.2.0 may change how a component is used. Thi
 
 ### Forms and inputs
 
-- **Button**: six variants, four sizes and a loading state that keeps focus. `buttonVariants` gives a link the same look.
+- **Button**: six variants, three heights, icon sizes and a loading state that keeps focus. `buttonVariants` gives a link the same look.
 - **Input**: a text field with clear focus and invalid states.
 - **Textarea**: a multi-line text field that can grow with its content.
 - **Label**: a form label that dims when its control is disabled.
 - **Field**: ties a control to its label, description and error message, and groups controls in a fieldset.
+- **Form**: checks its fields on submit, moves the focus to the first wrong one and shows errors from a server.
 - **Checkbox**: with an indeterminate state, and a group that one checkbox can check all at once.
 - **Radio Group**: options where only one can be chosen.
 - **Switch**: an on/off control for settings that take effect at once.
 - **Slider**: picks a value or a range, by dragging or with the arrow keys.
-- **Select**: picks one option from a list that opens from a button.
+- **Select**: picks one option, or several, from a list that opens from a button.
 - **Combobox**: a select you can type in to filter the options.
 - **Toggle**: a button that stays pressed until it is pressed again.
 - **Toggle Group**: a row of toggles where one or several can be pressed.
