@@ -3,7 +3,7 @@ export default function SoundSqueezed() {
   return (
     <div style={{ width: 200 }}>
       {[80, 4].map((share) => (
-        <div key={share} style={{ position: "relative", height: 24 }}>
+        <div key={share} style={{ position: "relative", height: "1.5rem" }}>
           <div style={{ width: `${share}%`, height: "100%", background: "var(--muted)" }} />
           <span
             aria-hidden="true"

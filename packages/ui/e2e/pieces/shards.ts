@@ -20,8 +20,8 @@ export const shardsFor = (pages: number): number =>
 export const browserShardsFor = (files: number): number =>
   Math.min(20, Math.max(2, Math.ceil(files / 90)));
 
-/** The unit tests of 400 pieces take seven minutes. */
-export const testShardsFor = (pieces: number): number => Math.max(1, Math.ceil(pieces / 500));
+/** The unit tests of 400 pieces take seven minutes, and those of a long job run into their time limits. */
+export const testShardsFor = (pieces: number): number => Math.max(1, Math.ceil(pieces / 300));
 
 const parts = (shards: number) => JSON.stringify(Array.from({ length: shards }, (_, at) => at + 1));
 

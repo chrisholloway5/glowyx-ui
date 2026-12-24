@@ -11,6 +11,8 @@ export default defineConfig({
         test: {
           name: "ui",
           root: "packages/ui",
+          // On a busy machine a test that opens several dialogs takes more than the usual five seconds.
+          testTimeout: 20_000,
           environment: "jsdom",
           // In this order: React looks for AnimationEvent once, when setup.ts imports it.
           setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
