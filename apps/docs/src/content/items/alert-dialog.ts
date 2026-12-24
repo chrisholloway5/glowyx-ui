@@ -22,7 +22,12 @@ const alertDialogProps: PropDocs<Pick<AlertDialogProps, "open" | "defaultOpen" |
     },
   };
 
-const alertDialogContentProps: PropDocs<Pick<AlertDialogContentProps, "container">> = {
+const alertDialogContentProps: PropDocs<Pick<AlertDialogContentProps, "size" | "container">> = {
+  size: {
+    type: '"sm" | "md"',
+    default: '"md"',
+    description: "How wide it may get: 22 or 28rem.",
+  },
   container: containerRow("the alert dialog"),
 };
 

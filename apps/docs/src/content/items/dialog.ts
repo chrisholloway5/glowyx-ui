@@ -53,6 +53,12 @@ export default {
       text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you set `open` yourself, the dialog still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
     },
     descriptionNote("DialogDescription"),
+    {
+      id: "layout",
+      title: "Sizes and long content",
+      text: 'DialogContent has five sizes, and with `scroll="body"` the title and the buttons stay in view while a DialogBody scrolls between them. Both are on the page of Dialog Layout.',
+      code: '<DialogContent size="lg" scroll="body">\n  <DialogHeader>…</DialogHeader>\n  <DialogBody>…</DialogBody>\n  <DialogFooter>…</DialogFooter>\n</DialogContent>',
+    },
   ],
   props: [
     {
