@@ -2145,6 +2145,18 @@
       ]
     },
     {
+      "name": "add-to-cart-button",
+      "type": "registry:ui",
+      "title": "Add to Cart Button",
+      "description": "Puts something in the cart and shows that it is on its way, in, or sold out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/add-to-cart-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart-button",
       "type": "registry:ui",
       "title": "Cart Button",
@@ -2152,6 +2164,42 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/cart-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cart-line",
+      "type": "registry:ui",
+      "title": "Cart Line",
+      "description": "One thing in a cart or an order: picture, choices, quantity, price and remove.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cart-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coupon-field",
+      "type": "registry:ui",
+      "title": "Coupon Field",
+      "description": "Takes a discount code, checks it, and lists the codes that count.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/coupon-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:ui",
+      "title": "Order Summary",
+      "description": "What an order costs, row by row: goods, discount, delivery, tax and the total.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/order-summary.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7542,6 +7590,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-current-link.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-focus-handover",
+      "type": "registry:hook",
+      "title": "useFocusHandover",
+      "description": "Moves the focus on when the part that has it is replaced by another.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-focus-handover.ts",
           "type": "registry:hook"
         }
       ]

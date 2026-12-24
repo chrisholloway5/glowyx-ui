@@ -24,6 +24,15 @@ test("on a phone it is a bar, and what is open survives a turn of the phone", as
   await expect(page.getByText("Delivery")).toBeVisible();
 });
 
+test("from right to left the bar's total stands at the end too", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openPage(page, { dir: "rtl" });
+  const whole = await bar(page).boundingBox();
+  const amount = await page.locator("[data-slot=order-summary-bar-total]").boundingBox();
+  // 8px is the room inside the bar.
+  expect(Math.round((amount?.x ?? 0) - (whole?.x ?? 0))).toBe(8);
+});
+
 test("the total is called estimated until every amount is known", async ({ page }) => {
   await openPage(page);
   await expect(total(page).getByText("Estimated total", { exact: true })).toBeVisible();

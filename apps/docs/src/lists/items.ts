@@ -2,6 +2,7 @@
 
 import type { Item } from "../content/item.ts";
 import accordionItem from "../content/items/accordion.ts";
+import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
@@ -40,6 +41,7 @@ import calloutItem from "../content/items/callout.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
+import cartLineItem from "../content/items/cart-line.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
 import chartAxisItem from "../content/items/chart-axis.ts";
@@ -94,6 +96,7 @@ import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
 import countrySelectItem from "../content/items/country-select.ts";
+import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
@@ -363,6 +366,7 @@ import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
+import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
@@ -536,6 +540,7 @@ import useElapsedItem from "../content/items/use-elapsed.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
+import useFocusHandoverItem from "../content/items/use-focus-handover.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
 import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
@@ -784,7 +789,11 @@ export const items: readonly Item[] = [
   messageItem,
   modelMarkItem,
   promptInputItem,
+  addToCartButtonItem,
   cartButtonItem,
+  cartLineItem,
+  couponFieldItem,
+  orderSummaryItem,
   payButtonItem,
   priceItem,
   quantityStepperItem,
@@ -1193,6 +1202,7 @@ export const items: readonly Item[] = [
   useChartMotionItem,
   useChartRangeItem,
   useCurrentLinkItem,
+  useFocusHandoverItem,
   useFormatLocaleItem,
   useFormResetItem,
   useFrameItem,

@@ -429,13 +429,14 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                           estimated={words.barEstimatedTotal(amount)}
                         />
                       </span>
-                      <bdi
+                      {/* The bdi has a direction of its own, and its start would be on the other side. */}
+                      <span
                         aria-hidden="true"
                         data-slot="order-summary-bar-total"
                         className={cn("ms-auto whitespace-nowrap", figureClasses)}
                       >
-                        {amount}
-                      </bdi>
+                        <bdi data-slot="order-summary-bar-amount">{amount}</bdi>
+                      </span>
                     </>
                   )}
                 </button>

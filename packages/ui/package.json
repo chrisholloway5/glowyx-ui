@@ -29,6 +29,10 @@
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
     },
+    "./add-to-cart-button": {
+      "types": "./dist/components/ui/add-to-cart-button.d.ts",
+      "default": "./dist/components/ui/add-to-cart-button.js"
+    },
     "./alert": {
       "types": "./dist/components/ui/alert.d.ts",
       "default": "./dist/components/ui/alert.js"
@@ -152,6 +156,10 @@
     "./cart-button": {
       "types": "./dist/components/ui/cart-button.d.ts",
       "default": "./dist/components/ui/cart-button.js"
+    },
+    "./cart-line": {
+      "types": "./dist/components/ui/cart-line.d.ts",
+      "default": "./dist/components/ui/cart-line.js"
     },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
@@ -300,6 +308,10 @@
     "./country-select": {
       "types": "./dist/components/ui/country-select.d.ts",
       "default": "./dist/components/ui/country-select.js"
+    },
+    "./coupon-field": {
+      "types": "./dist/components/ui/coupon-field.d.ts",
+      "default": "./dist/components/ui/coupon-field.js"
     },
     "./date-field": {
       "types": "./dist/components/ui/date-field.d.ts",
@@ -660,6 +672,10 @@
     "./observe-size": {
       "types": "./dist/lib/observe-size.d.ts",
       "default": "./dist/lib/observe-size.js"
+    },
+    "./order-summary": {
+      "types": "./dist/components/ui/order-summary.d.ts",
+      "default": "./dist/components/ui/order-summary.js"
     },
     "./otp-field": {
       "types": "./dist/components/ui/otp-field.d.ts",

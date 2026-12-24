@@ -258,7 +258,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Add to Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/add-to-cart-button/) | Puts something in the cart and shows that it is on its way, in, or sold out. |
 | [Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
+| [Cart Line](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
+| [Coupon Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/coupon-field/) | Takes a discount code, checks it, and lists the codes that count. |
+| [Order Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
 | [Pay Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
 | [Price](https://chrisholloway5.github.io/glowyx-ui/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
