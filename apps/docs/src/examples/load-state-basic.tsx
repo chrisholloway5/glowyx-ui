@@ -44,7 +44,6 @@ export default function LoadStateBasic() {
       <LoadState
         key={round}
         label="Orders"
-        status="success"
         {...states[state]}
         rows={3}
         // Or the last orders would stay when a load fails.
