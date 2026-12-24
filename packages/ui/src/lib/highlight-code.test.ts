@@ -128,6 +128,7 @@ describe("the time it takes", () => {
     "dashes of a list": "- ",
     colons: "a:",
     hashes: "#",
+    "hashes in words": "a#",
     stars: "*a",
     underscores: "_a ",
     links: "[a](",
@@ -144,6 +145,25 @@ describe("the time it takes", () => {
     "pipes in yaml": "|\n",
     semicolons: ";a",
   };
+
+  it("reads what begins inside a list as fast", () => {
+    const text = `[${"a#".repeat(many / 2)}`;
+    let took = Number.POSITIVE_INFINITY;
+    for (let turn = 0; turn < 3 && took > 700; turn += 1) {
+      const start = performance.now();
+      highlightCode(text, "yaml");
+      took = performance.now() - start;
+    }
+    expect(took).toBeLessThan(700);
+  }, 60_000);
+
+  it("takes a word or a fence of any length", () => {
+    // Both go into a pattern, and browsers refuse one that is too long.
+    const text = `cat <<${"A".repeat(150_000)}\nb`;
+    expect(joined(text, "bash")).toBe(text);
+    const ticks = `${"`".repeat(150_000)}\nb`;
+    expect(joined(ticks, "markdown")).toBe(ticks);
+  });
 
   it("grows with the text and not faster, whatever stands in it", () => {
     highlightCode("[".repeat(1000), "tsx");
@@ -254,6 +274,41 @@ describe("JavaScript, TypeScript and JSX", () => {
     expect(words("(a + b) / 2 / `c`", "tsx")).toEqual(["number:2", "string:`c`"]);
   });
 
+  it("divides after a value that ends in a sign", () => {
+    expect(words("a! / 2; b++ / 3; c[0]! / 4 / d", "tsx")).toEqual([
+      "number:2",
+      "number:3",
+      "number:0",
+      "number:4",
+    ]);
+    expect(words("a = !/b/.test(c)", "tsx")).toEqual(["string:/b/", "function:test"]);
+  });
+
+  it("knows a type with types of its own from a call", () => {
+    expect(words("let a: Promise<Array<string>> = b<Row>()", "tsx")).toEqual([
+      "keyword:let",
+      "type:Promise",
+      "type:Array",
+      "type:string",
+      "function:b",
+      "type:Row",
+    ]);
+  });
+
+  it("reads an element that is given a type", () => {
+    const code = "return <Select<Map<string, () => number>> a={b}>if</Select>;\nlet c";
+    expect(words(code, "tsx")).toEqual([
+      "keyword:return",
+      "tag:Select",
+      "type:Map",
+      "type:string",
+      "type:number",
+      "property:a",
+      "tag:Select",
+      "keyword:let",
+    ]);
+  });
+
   it("reads elements, their text and the code in them", () => {
     expect(
       pieces(
@@ -296,6 +351,7 @@ describe("JavaScript, TypeScript and JSX", () => {
       "const f = <T,>(a: T) => a; let b",
       "const f = <T extends A>(a: T) => a; let b",
       "const f = <T>(a: T) => a; let b",
+      "const f = async <T,>(a: T) => a; let b",
       "if (a < b && c > d) e(); let b",
     ]) {
       const found = words(code, "tsx");
@@ -348,6 +404,35 @@ describe("the other languages", () => {
       "keyword:!important",
       "property:b",
       "number:#fff",
+    ]);
+  });
+
+  it("CSS: a brace in a string or a comment opens nothing", () => {
+    expect(words('a { content: "{"; top: 0 /* { */; left: 0 } b { top: 0 }', "css")).toEqual([
+      "tag:a",
+      "property:content",
+      'string:"{"',
+      "property:top",
+      "number:0",
+      "comment:/* { */",
+      "property:left",
+      "number:0",
+      "tag:b",
+      "property:top",
+      "number:0",
+    ]);
+  });
+
+  it("CSS: an address without quotes, and a step in per cent", () => {
+    expect(
+      words("a { background: url(data:image/png;base64,ab//c) top } 50% { top: 0 }", "css"),
+    ).toEqual([
+      "tag:a",
+      "property:background",
+      "string:url(data:image/png;base64,ab//c)",
+      "number:50%",
+      "property:top",
+      "number:0",
     ]);
   });
 
@@ -412,6 +497,19 @@ describe("the other languages", () => {
     ]);
   });
 
+  it("Bash: a command after the variables it is given", () => {
+    expect(words("PORT=3000 MODE=dev node a.js\nA=1\nexport B=c d", "bash")).toEqual([
+      "property:PORT",
+      "number:3000",
+      "property:MODE",
+      "function:node",
+      "property:A",
+      "number:1",
+      "keyword:export",
+      "property:B",
+    ]);
+  });
+
   it("Python: strings with code in them, and those over several lines", () => {
     expect(
       words(
@@ -453,6 +551,7 @@ describe("the other languages", () => {
       "property:$1",
       "comment:-- c",
     ]);
+    expect(words("a::text, :b", "sql")).toEqual(["type:text", "property::b"]);
     expect(words("'it''s' id UUID", "sql")).toEqual(["string:'it''s'", "type:UUID"]);
   });
 
@@ -494,6 +593,17 @@ describe("the other languages", () => {
       "function:a link",
       "string:/b",
       "keyword:let",
+    ]);
+  });
+
+  it("Markdown: a longer fence holds a shorter one", () => {
+    expect(words("````md\n```ts\nlet a\n```\n````\n~~~js\nlet b\n```\n~~~\n# c", "md")).toEqual([
+      "string:```ts",
+      "string:let a",
+      "string:```",
+      "keyword:let",
+      "string:```",
+      "keyword:# c",
     ]);
   });
 

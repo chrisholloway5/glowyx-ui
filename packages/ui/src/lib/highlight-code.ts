@@ -122,8 +122,8 @@ const isTypeName = (text: string) => /^\p{Lu}(?:$|.*\p{Ll})/u.test(text);
 
 function jsWord(text: string, { last, states, peek }: Reader): CodeTokenKind {
   const after = peek(/\s*(?:\(|\??:)/uy).trimStart();
-  // useState<string>(…)
-  const called = after === "(" || peek(/<[\p{L}{[]/uy) !== "";
+  // useState<string>(…), but not Promise<string>
+  const called = after === "(" || (!isTypeName(text) && peek(/<[\p{L}{[]/uy) !== "");
   if (/(?:^|[^.])\.$/.test(last)) return called ? "function" : "property";
   // Between parentheses it is the name of a parameter.
   if (after.endsWith(":") && (text === "default" ? /,$/ : /^$|[{},;]$/).test(last)) {
@@ -132,7 +132,7 @@ function jsWord(text: string, { last, states, peek }: Reader): CodeTokenKind {
   if (constants.has(text)) return "number";
   if (jsKeywords.has(text)) return "keyword";
   if (jsMaybe.has(text) && peek(/\s+[\p{L}_$"'{*]/uy)) return "keyword";
-  if (text === "async" && called) return "keyword";
+  if (text === "async" && (called || peek(/ </uy))) return "keyword";
   if (called) return last === "new" ? "type" : "function";
   return jsTypes.has(text) || isTypeName(text) ? "type" : "plain";
 }
@@ -174,6 +174,8 @@ const pythonWord: Rule = [
 const bashWords = setOf(
   "if then else elif fi for while until do done case esac in function select return exit break continue local export readonly declare unset shift source set trap",
 );
+const startsCommand = ({ last }: Reader) =>
+  /^$|[|&;({`!]$|^(?:then|do|else|if|while|until|elif|sudo|exec|time|xargs)$/.test(last);
 const bashVariable: Rule = [/\$(?:[\p{L}_][\p{L}\p{N}_]*|\{[^}\n]*\}?|[\d#?@*!$-])/u, "property"];
 
 const sqlWords = setOf(
@@ -195,18 +197,19 @@ function yamlValue(text: string): CodeTokenKind {
 const yamlKey =
   /(?:[^\s:#,[\]{}&*!|>'"%@`-]|-(?!\s))(?:[^\n:#,[\]{}]|:(?!\s)|(?<=\S)#)*(?=:(?:\s|(?![\s\S])))/u;
 
-/** What stands between the lines of three backticks, or of three dashes at the start of a file. */
-function fenced(text: string, { emit }: Reader): undefined {
-  const [, open = "", name = "", body = "", close = ""] =
-    /^([ \t]*(?:`{3,}|~{3,}|---)[ \t]*([\w-]*).*)([\s\S]*?)(\n[ \t]*(?:`{3,}|~{3,}|---)[ \t]*)?$/.exec(
-      text,
-    ) ?? [];
-  const inside = open.startsWith("---") ? "yaml" : stateOf(name);
+/** Three dashes at the start of a file, or three backticks or more, and all up to as many again. */
+function fence(open: string, reader: Reader): undefined {
+  const { emit, peek, take } = reader;
+  const [, marks = "", char = "", name = ""] = /((.)\2+)[ \t]*([\w-]*)/.exec(open.trim()) ?? [];
+  const inside = char === "-" ? "yaml" : stateOf(name);
+  const close = `\\n[ \\t]*${char}{${marks.length},}[ \\t]*$`;
+  const body = peek(new RegExp(`[\\s\\S]*?(?=${close}|(?![\\s\\S]))`, "muy"));
   emit(open, "punctuation");
+  reader.at += body.length;
   // Not Markdown in Markdown: a thousand of them could stand in each other.
   if (inside && inside !== "markdown") read(body, inside, emit);
   else emit(body, "string");
-  emit(close, "punctuation");
+  take(new RegExp(close, "muy"), "punctuation");
 }
 
 /** `<script>` and `<style>` hold another language up to their end. */
@@ -215,6 +218,13 @@ function openingTag(_: string, reader: Reader): undefined {
   const name = reader.take(htmlName, "tag").toLowerCase();
   reader.states.push(name === "script" || name === "style" ? `${name} tag` : "html tag");
 }
+
+/** Up to what ends a statement. A brace in a string or a comment doesn't. */
+const cssStatement = new RegExp(
+  `(?:[^;{}"'/]+|${quoted[0].source}|${slashComment[0].source}|/)*\\{?`,
+  "uy",
+);
+const cssUrl: Rule = [/url\((?!\s*["'])[^)\n]*\)?/u, "string"];
 
 const cssWord = (after: string): CodeTokenKind =>
   after === "(" ? "function" : after ? "property" : "plain";
@@ -272,14 +282,24 @@ const grammars: Record<string, Rule[]> = {
       /</u,
       (text, reader) => {
         // `<T,>`, `<T extends …>` and `<T>(` begin a function with a type of its own, not an element.
-        const opens = /(?:>|[\p{L}_$][\p{L}\p{N}_$:.-]*(?=[\s/>])(?!\s*(?:extends\b|[,=])|>\())/uy;
+        const opens = /(?:>|[\p{L}_$][\p{L}\p{N}_$:.-]*(?=[\s/<>])(?!\s*(?:extends\b|[,=])|>\())/uy;
         if (afterValue(reader) || !reader.peek(opens)) return "punctuation";
         return openElement(text, reader);
       },
     ],
     [/\?\.(?!\d)/u, "punctuation"],
     [/\.\.\./u, "punctuation"],
-    [/[=!&|+*%^~?:>[\]-]+/u, "punctuation"],
+    [
+      /[=!&|+*%^~?:>[\]-]+/u,
+      (text, reader) => {
+        // After `a!`, `a[0]!` and `a++` the value is still the last thing, so `/` divides.
+        const end = /^(\]*)(?:!|\+\+|--)$/.exec(text);
+        if (!end || !(end[1] || afterValue(reader))) return "punctuation";
+        reader.emit(text, "punctuation");
+        reader.last = end[1] || reader.last;
+        return undefined;
+      },
+    ],
     mark,
     rest,
   ],
@@ -296,6 +316,19 @@ const grammars: Record<string, Rule[]> = {
     [/[\p{L}_$][\p{L}\p{N}_$:.-]*/u, "property"],
     [/"[^"]*"?|'[^']*'?/u, "string"],
     [/\{/u, "punctuation", "js"],
+    [/</u, "punctuation", "type arguments"],
+    mark,
+    rest,
+  ],
+  /** `<Select<string> …>` */
+  "type arguments": [
+    space,
+    [/=>/u, "punctuation"],
+    [/>/u, "punctuation", "<"],
+    [/</u, "punctuation", "type arguments"],
+    quoted,
+    number,
+    [word, jsWord],
     mark,
     rest,
   ],
@@ -326,7 +359,7 @@ const grammars: Record<string, Rule[]> = {
     [
       /(?=[\s\S])/u,
       (_, { peek, states }) => {
-        states.push(peek(/[^;{}]*\{?/uy).endsWith("{") ? "selector" : "declaration");
+        states.push(peek(cssStatement).endsWith("{") ? "selector" : "declaration");
         return undefined;
       },
     ],
@@ -340,7 +373,7 @@ const grammars: Record<string, Rule[]> = {
     [/::?[\w-]+/u, "function"],
     [/\[[\w-]*/u, "property"],
     [/[\p{L}_][\p{L}\p{N}_-]*|&/u, "tag"],
-    number,
+    [/[\d.]+%?/u, "number"],
     mark,
     rest,
   ],
@@ -350,6 +383,7 @@ const grammars: Record<string, Rule[]> = {
     [/[;{]/u, "punctuation", "<"],
     [/(?=\})/u, nothing, "<"],
     quoted,
+    cssUrl,
     [/[\p{L}_-][\p{L}\p{N}_-]*/u, (_, { peek }) => cssWord(peek(/\s*:|\(/uy))],
     [/[+-]?(?:\d+\.?\d*|\.\d+)(?:%|[a-zA-Z]+)?/u, "number"],
     mark,
@@ -363,6 +397,7 @@ const grammars: Record<string, Rule[]> = {
     quoted,
     [/--[\p{L}\p{N}_-]+/u, "property"],
     [/#[\da-fA-F]{3,8}\b|[+-]?(?:\d+\.?\d*|\.\d+)(?:%|[a-zA-Z]+)?/u, "number"],
+    cssUrl,
     [/[\p{L}_-][\p{L}\p{N}_-]*/u, (_, { peek }) => cssWord(peek(/\s*:|\(/uy))],
     [/![a-z]+/u, "keyword"],
     mark,
@@ -412,7 +447,7 @@ const grammars: Record<string, Rule[]> = {
     ],
     [/(?<![^\s;(])#.*/u, "comment"],
     [
-      /<<-?[ \t]*(?:\w+|'\w+'|"\w+")/u,
+      /<<-?[ \t]*(?:\w{1,99}|'\w{1,99}'|"\w{1,99}")/u,
       (text, reader) => {
         reader.heredoc = /\w+/.exec(text)?.[0];
         return "string";
@@ -425,13 +460,23 @@ const grammars: Record<string, Rule[]> = {
     [/\)/u, "punctuation", "<"],
     [/--?[\p{L}\d][\p{L}\p{N}_-]*/u, "property"],
     [/\d+(?![^\s;)|&<>])/u, "number"],
-    [/[\p{L}_]\w*(?=\+?=)/u, "property"],
+    [
+      /[\p{L}_]\w*(?=\+?=)/u,
+      (text, reader) => {
+        reader.emit(text, "property");
+        // `PORT=3000 node a.js`: the command is still to come.
+        if (startsCommand(reader)) {
+          reader.take(/\+?=/uy, "punctuation");
+          reader.take(/\d+(?=\s)/uy, "number");
+          reader.take(/[^\s"'`$()|&;<>\\]+(?=\s)/uy, "plain");
+        } else reader.last = text;
+        return undefined;
+      },
+    ],
     [
       /[^\s"'$()|&;<>=\\`#]+(?:#+[^\s"'$()|&;<>=\\`#]*)*/u,
-      (text, { last }) => {
-        if (
-          /^$|[|&;({`!]$|^(?:then|do|else|if|while|until|elif|sudo|exec|time|xargs)$/.test(last)
-        ) {
+      (text, reader) => {
+        if (startsCommand(reader)) {
           return bashWords.has(text) ? "keyword" : /[\p{L}]/u.test(text) ? "function" : "plain";
         }
         return /^(?:in|do|then)$/.test(text) ? "keyword" : "plain";
@@ -490,6 +535,7 @@ const grammars: Record<string, Rule[]> = {
     [/'[^']*'?/u, "string"],
     [/"[^"\n]*"?|`[^`\n]*`?/u, "property"],
     number,
+    [/::/u, "punctuation"],
     [/[$:@]\w+/u, "property"],
     [
       word,
@@ -543,14 +589,12 @@ const grammars: Record<string, Rule[]> = {
     [/[[{]/u, "punctuation", "yaml flow"],
     [/[\]}]/u, "punctuation", "<"],
     [/[,:]/u, "punctuation"],
-    [/[^\n,[\]{}#]+/u, yamlValue],
+    [/(?:[^\n,[\]{}#]|(?<=\S)#)+/u, yamlValue],
     rest,
   ],
 
   markdown: [
-    [/(?<![\s\S])---[ \t]*\n[\s\S]*?(?:\n---[ \t]*$|(?![\s\S]))/u, fenced],
-    [/^[ \t]*```[^`\n]*$[\s\S]*?(?:\n[ \t]*```+[ \t]*$|(?![\s\S]))/u, fenced],
-    [/^[ \t]*~~~[^\n]*$[\s\S]*?(?:\n[ \t]*~~~+[ \t]*$|(?![\s\S]))/u, fenced],
+    [/(?<![\s\S])---[ \t]*$|^[ \t]*(?:`{3,}[^`\n]*$|~{3}.*)/u, fence],
     [/^#{1,6}[ \t].*/u, "keyword"],
     [/^[ \t]*(?:[-+*]|\d{1,9}[.)])(?=[ \t])/u, "punctuation"],
     [/^[ \t]*>.*/u, "comment"],
