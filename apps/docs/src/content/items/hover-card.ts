@@ -30,7 +30,7 @@ const ownProps: PropDocs<HoverCardOwnProps> = {
   cacheKey: {
     type: "string",
     description:
-      'Cards with the same key load once between them, such as "person:42". Without it each card loads for itself.',
+      'Cards with the same key load once between them, such as "person:42". Without it each card loads for itself, and keeps that even when load changes: give a key to a card that can come to be about somebody else.',
   },
 };
 
@@ -102,7 +102,7 @@ const headerProps: PropDocs<HoverCardHeaderOwnProps> = {
 const factsProps: PropDocs<HoverCardFactsOwnProps> = {
   items: {
     type: "{ label: ReactNode; value: ReactNode }[]",
-    description: "The facts in order. One whose value is null or undefined is left out.",
+    description: "The facts in order. One whose value is null, undefined or false is left out.",
   },
 };
 
@@ -145,7 +145,7 @@ export default {
     {
       id: "loading",
       title: "Loading what it shows",
-      text: "`load` runs shortly before the card opens, and its result is kept for 5 minutes. With the same `cacheKey`, all mentions of one person share one request. The key holds for the whole app, so put the kind of thing in it, and the account too if people can switch accounts without a reload. An error is tried again on the next visit.",
+      text: "`load` runs shortly before the card opens, and its result is kept for 5 minutes. With the same `cacheKey`, all mentions of one person share one request. The key holds for the whole app, so put the kind of thing in it, and the account too if people can switch accounts without a reload. A new key loads anew: put a version in it when people can change what the card shows. An error is tried again on the next visit.",
       code: '<HoverCard load={() => getPerson(id)} cacheKey={"person:" + id}>\n  <HoverCardTrigger>{name}</HoverCardTrigger>\n  <HoverCardContent>\n    {(person: Person) => <HoverCardHeader name={person.name} description={person.role} />}\n  </HoverCardContent>\n</HoverCard>',
     },
     {
