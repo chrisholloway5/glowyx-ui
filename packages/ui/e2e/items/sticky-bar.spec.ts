@@ -72,3 +72,20 @@ test("it can leave on the way down, and comes back for the focus", async ({ page
   await page.getByRole("button", { name: "In the bar" }).focus();
   await expect.poll(async () => (await box(page, "first")).top).toBe(0);
 });
+
+test("a bar that comes back stands before the next one, which follows with nobody scrolling", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("button", { name: "both" }).click();
+  // The second stands at 360px: 40 below the edge of the first, and free once that has left.
+  await scroll(page, 330);
+  await expect(page.getByTestId("first")).toHaveAttribute("data-away");
+  await expect.poll(async () => (await box(page, "second")).top).toBe(30);
+  await expect(page.getByTestId("second")).not.toHaveAttribute("data-stuck");
+  await scroll(page, 900);
+  await expect.poll(async () => (await box(page, "second")).top).toBe(0);
+  await scroll(page, 860);
+  await expect.poll(async () => (await box(page, "first")).top).toBe(0);
+  await expect.poll(async () => (await box(page, "second")).top).toBe(60);
+});

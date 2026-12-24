@@ -33,7 +33,7 @@ export interface StickyBarOwnProps {
   offset?: "auto" | Space | undefined;
   /**
    * Its place among the bars at one edge: a lower number is nearer to it, and those with the same one
-   * stand as they came. Default 0, and 1 with `stuckOnly`.
+   * stand as they do in the document. Default 0, and 1 with `stuckOnly`.
    */
   order?: number | undefined;
   /**
@@ -102,6 +102,30 @@ function placeOf(bar: HTMLElement): Place {
     return { scroller: at, cause: clips ? at : null };
   }
   return { scroller: null, cause: null };
+}
+
+/** The bars at each edge, and how each stands to the others. */
+const ranks = {
+  top: new Map<RefObject<HTMLElement | null>, number>(),
+  bottom: new Map<RefObject<HTMLElement | null>, number>(),
+};
+
+/**
+ * A fraction that puts a bar where it stands in the document: useEdgeInset goes by who comes first, and
+ * a bar that has left and comes back comes last. It is above 0, so that a header with the same order,
+ * or a Bottom Nav, stays nearer to the edge. The numbers of the others stay as they are.
+ */
+function rankOf(bar: RefObject<HTMLElement | null>, edge: "top" | "bottom"): number {
+  let nearer = 0;
+  let further = Number.POSITIVE_INFINITY;
+  for (const [{ current: other }, rank] of ranks[edge]) {
+    if (!other || !bar.current) continue;
+    const follows =
+      (other.compareDocumentPosition(bar.current) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    if (follows === (edge === "top")) nearer = Math.max(nearer, rank);
+    else further = Math.min(further, rank);
+  }
+  return Number.isFinite(further) ? (nearer + further) / 2 : nearer + 2 ** -20;
 }
 
 const pageScroller = (element: HTMLElement) => {
@@ -181,6 +205,7 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
   const bar = useRef<HTMLElement>(null);
   const line = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<Place | null>(null);
+  const [rank, setRank] = useState(0);
   const [tall, setTall] = useState(false);
   const [stuck, setStuck] = useState(false);
   const isAuto = offset === "auto";
@@ -192,6 +217,14 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
     if (found.cause) warnOfClipping(found.cause);
     setPlace(found);
   }, []);
+  useIsomorphicLayoutEffect(() => {
+    const own = rankOf(bar, edge);
+    ranks[edge].set(bar, own);
+    setRank(own);
+    return () => {
+      ranks[edge].delete(bar);
+    };
+  }, [edge]);
   const scroller = place?.scroller;
   const target = useMemo<RefObject<HTMLElement | null> | undefined>(
     () => (scroller === undefined ? nowhere : scroller ? { current: scroller } : undefined),
@@ -224,6 +257,13 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
     const element = bar.current;
     const held = line.current ?? element;
     if (!element || !held || !place) return;
+    // At another width another element may scroll, and a panel cuts off only while it opens.
+    const found = placeOf(element);
+    if (found.scroller !== place.scroller || found.cause !== place.cause) {
+      if (found.cause && found.cause !== place.cause) warnOfClipping(found.cause);
+      setPlace(found);
+      return;
+    }
     const box = scroller ?? pageScroller(element);
     // Nothing is painted in between, and it takes the same room either way.
     const { position } = held.style;
@@ -250,6 +290,11 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
         ends.push(observeSize(at, measure));
         if (at === scroller) break;
       }
+      // A bar before it that leaves, or comes back, moves this one with nobody scrolling: useEdgeInset
+      // writes that into the style.
+      const moved = new MutationObserver(look);
+      moved.observe(element, { attributeFilter: ["style"] });
+      ends.push(() => moved.disconnect());
       const view = element.ownerDocument.defaultView;
       view?.addEventListener("resize", measure);
       return () => {
@@ -270,7 +315,7 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
 
   const inset = useEdgeInset(edge, {
     active: isAuto && holds && place !== null && !away,
-    order,
+    order: order + rank,
     container: target,
   });
   const ref = useMergedRefs<HTMLElement>(bar, inset, forwardedRef);
@@ -286,7 +331,7 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
     "div",
     "sticky-bar",
     cn(
-      "group/sticky-bar box-border w-full min-w-0",
+      "group/sticky-bar box-border w-full min-w-0 wrap-break-word",
       at.gap,
       at.bar,
       stuckOnly

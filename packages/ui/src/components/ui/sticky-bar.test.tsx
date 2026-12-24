@@ -152,4 +152,50 @@ describe("StickyBar", () => {
     expect(panel.style.getPropertyValue("--glowyx-inset-top")).toBe("40px");
     expect(root.style.getPropertyValue("--glowyx-inset-top")).toBe("");
   });
+
+  it("stands before the next bar again when it comes back", async () => {
+    layOut();
+    render(
+      <>
+        <Bar hideOnScroll />
+        <StickyBar data-testid="second" />
+      </>,
+    );
+    const before = (id: string) =>
+      screen.getByTestId(id).style.getPropertyValue("--glowyx-inset-before");
+    expect([before("bar"), before("second")]).toEqual(["0px", "40px"]);
+    await scrollTo(400);
+    expect(before("second")).toBe("0px");
+    await scrollTo(300);
+    expect([before("bar"), before("second")]).toEqual(["0px", "40px"]);
+  });
+
+  it("at the bottom the last bar of the page is nearest to the edge, whichever came first", () => {
+    layOut();
+    const bars = (names: string[]) =>
+      names.map((name) => <StickyBar key={name} edge="bottom" data-testid={name} />);
+    const { rerender } = render(bars(["b", "d"]));
+    rerender(bars(["a", "b", "c", "d"]));
+    expect(
+      ["a", "b", "c", "d"].map((name) =>
+        screen.getByTestId(name).style.getPropertyValue("--glowyx-inset-before"),
+      ),
+    ).toEqual(["120px", "80px", "40px", "0px"]);
+  });
+
+  it("follows when another element scrolls at another width", () => {
+    layOut();
+    render(
+      <div data-testid="panel">
+        <Bar />
+      </div>,
+    );
+    const panel = screen.getByTestId("panel");
+    expect(root.style.getPropertyValue("--glowyx-inset-top")).toBe("40px");
+    panel.style.overflowX = "auto";
+    panel.style.overflowY = "auto";
+    fireEvent(window, new Event("resize"));
+    expect(panel.style.getPropertyValue("--glowyx-inset-top")).toBe("40px");
+    expect(root.style.getPropertyValue("--glowyx-inset-top")).toBe("");
+  });
 });

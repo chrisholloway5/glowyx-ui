@@ -19,7 +19,7 @@ const props: PropDocs<StickyBarOwnProps> = {
     type: "number",
     default: "0, or 1 with stuckOnly",
     description:
-      "Its place among the bars at one edge. A lower number is nearer to the edge, and bars with the same one stand as they came into the page.",
+      "Its place among the bars at one edge. A lower number is nearer to the edge, and bars with the same one stand as they do in the document.",
   },
   variant: {
     type: '"plain" | "surface" | "floating"',
