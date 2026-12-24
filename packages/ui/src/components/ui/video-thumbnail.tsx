@@ -88,7 +88,7 @@ export interface VideoThumbnailOwnProps {
   /** Replaces the words it writes. */
   labels?: Partial<VideoThumbnailLabels> | undefined;
   /** For the length in words. Default the visitor's own language. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Classes for the box, such as its width. */
   className?: string | undefined;
   /** Styles for the box. */
