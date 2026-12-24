@@ -98,3 +98,17 @@ test("a props table is a Tab stop, with its name, only while it scrolls", async 
     "tabindex",
   );
 });
+
+test("a keyboard table too wide for a phone with large text scrolls, as a Tab stop with its name", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/docs/components/combobox/");
+  const box = page.getByRole("group", { name: "Keys" });
+  await expect(page.getByRole("table", { name: "Keys" })).toBeVisible();
+  await expect(box).toHaveCount(0);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await expect(box).toHaveAttribute("tabindex", "0");
+  await box.press("ArrowRight");
+  await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});

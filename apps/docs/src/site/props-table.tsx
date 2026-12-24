@@ -114,9 +114,9 @@ function Keys({ keys }: { keys: string }) {
 /** What each key does, for components that take keyboard input. */
 export function KeyboardTable({ keys }: { keys: NonNullable<ComponentDoc["keyboard"]> }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-border">
-      <table className="w-full border-collapse text-sm">
-        <caption className="sr-only">Keys</caption>
+    <div className="*:data-[slot=table-container]:rounded-lg *:data-[slot=table-container]:border *:data-[slot=table-container]:border-border">
+      <Table>
+        <TableCaption className="sr-only">Keys</TableCaption>
         <thead>
           <tr>
             <th scope="col" className={`${headCell} w-2/5`}>
@@ -137,7 +137,7 @@ export function KeyboardTable({ keys }: { keys: NonNullable<ComponentDoc["keyboa
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
     </div>
   );
 }
