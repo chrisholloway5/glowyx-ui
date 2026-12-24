@@ -338,9 +338,24 @@ async function lowest(page: Page, readings: Reading[]): Promise<number[]> {
   );
 }
 
-/** No transition: one of these colours would start, and `freeze` would hold it with the words still there. */
-const hidden =
-  "*{transition:none!important;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important}";
+/**
+ * Runs `act` while no word in the page can be seen. Without transitions: a colour's own would start,
+ * and `freeze` would hold it with the words still there.
+ */
+async function withWordsHidden<T>(page: Page, act: () => Promise<T>): Promise<T> {
+  const still = "*{transition:none!important}";
+  const style = await page.addStyleTag({
+    content: `${still}*{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important}`,
+  });
+  const found = await act();
+  await style.evaluate((el, still) => {
+    // The colours come back at once too, or the next call would read them on their way.
+    el.textContent = still;
+    document.body.getBoundingClientRect();
+    (el as unknown as Element).remove();
+  }, still);
+  return found;
+}
 
 /**
  * The worst contrast of each text over the pixels next to its letters, its own words hidden, at each of
@@ -370,16 +385,16 @@ export async function contrastNextToText(
       };
     }),
   );
-  const style = await page.addStyleTag({ content: hidden });
-  const worst = read.map(() => Number.POSITIVE_INFINITY);
-  for (const moment of moments) {
-    await freeze(page, moment);
-    for (const [i, found] of (await lowest(page, read)).entries()) {
-      worst[i] = Math.min(worst[i] ?? 0, found);
+  return withWordsHidden(page, async () => {
+    const worst = read.map(() => Number.POSITIVE_INFINITY);
+    for (const moment of moments) {
+      await freeze(page, moment);
+      for (const [i, found] of (await lowest(page, read)).entries()) {
+        worst[i] = Math.min(worst[i] ?? 0, found);
+      }
     }
-  }
-  await style.evaluate((el) => (el as unknown as Element).remove());
-  return worst;
+    return worst;
+  });
 }
 
 /**
@@ -411,15 +426,15 @@ export async function worstContrast(
     probe.remove();
     return color;
   }, colour);
-  const style = await page.addStyleTag({ content: hidden });
-  let worst = Number.POSITIVE_INFINITY;
-  for (const moment of moments) {
-    await freeze(page, moment);
-    const [found = 0] = await lowest(page, [{ colour: resolved, areas: [area] }]);
-    worst = Math.min(worst, found);
-  }
-  await style.evaluate((el) => (el as unknown as Element).remove());
-  return worst;
+  return withWordsHidden(page, async () => {
+    let worst = Number.POSITIVE_INFINITY;
+    for (const moment of moments) {
+      await freeze(page, moment);
+      const [found = 0] = await lowest(page, [{ colour: resolved, areas: [area] }]);
+      worst = Math.min(worst, found);
+    }
+    return worst;
+  });
 }
 
 /** What a computed style says about an element's size or place, which its content may change. */
