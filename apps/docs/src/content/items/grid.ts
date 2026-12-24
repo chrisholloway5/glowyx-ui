@@ -115,7 +115,7 @@ export default {
     {
       id: "spans",
       title: "Over several columns",
-      text: 'Children need nothing. One that takes more than a column is a `LayoutItem` with `columnSpan`. When the grid has fewer columns than that on a small screen, the span is cut to what is there, where plain CSS would add columns and push the page sideways. That works when `columns` are numbers. With `minItemWidth`, or a list of widths, only `columnSpan="full"` is safe at every width.',
+      text: 'Children need nothing. One that takes more than a column is a `LayoutItem` with `columnSpan`. When the grid has fewer columns than that on a small screen, the span is cut to what is there, where plain CSS would add columns and push the page sideways. That works when `columns` are numbers. With `minItemWidth`, or a list of widths, only `columnSpan="full"` is safe at every width. A Grid that spans columns, directly in another that does the same, needs a `LayoutItem` around it to carry the span.',
       code: '<Grid columns={{ base: 1, sm: 2, lg: 4 }}>\n  <LayoutItem columnSpan={2}>…</LayoutItem>\n  <LayoutItem columnSpan="full">…</LayoutItem>\n</Grid>',
     },
     valuesNote,
