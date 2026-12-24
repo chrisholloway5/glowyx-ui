@@ -64,6 +64,8 @@ const radii = { sm: 96, md: 128, lg: 176 } as const;
 const fills = { thin: 0.4, md: 0.65, thick: 0.86 } as const;
 /** The least a positive value is long. */
 const LEAST = 4;
+/** The least height of something to press. */
+const TARGET = 24;
 /** The space between two parts of a ring. */
 const GAP = 2;
 
@@ -74,17 +76,20 @@ export interface RingBoxOptions {
   thickness: keyof typeof fills;
   /** Whether a text stands in the middle, which takes a larger hole. */
   center: boolean;
+  /** Whether names are pressed, which stand further apart where there is room for it. */
+  pressed: boolean;
 }
 
 /**
  * The drawing and its rings from the outside in. `left` and `width` are where it begins and how wide it is, from the
  * middle of the rings: half a turn has nothing on that side but the text in the hole.
  */
-export function ringBox({ count, size, sweep, thickness, center }: RingBoxOptions) {
+export function ringBox({ count, size, sweep, thickness, center, pressed }: RingBoxOptions) {
   const radius = radii[size];
-  const least = radius * (center ? 0.46 : 0.28);
+  const least = radius * (center ? 0.46 : 0.25);
   // Few rings would be as thick as a donut's. They stand further out instead.
-  const pitch = Math.min(radius * 0.2, (radius - least) / Math.max(1, count));
+  const most = Math.max(radius * 0.2, pressed ? TARGET : 0);
+  const pitch = Math.min(most, (radius - least) / Math.max(1, count));
   const depth = pitch * fills[thickness];
   const hole = radius - pitch * count;
   const left = sweep === 180 ? (center ? hole : 0) : radius;
@@ -161,8 +166,6 @@ function chevronAt({ inner, outer, middle }: RingBox, end: number): string {
 export const NAME_SPACE = 8;
 /** The height of a line of text, less what two lines above each other may share. */
 const LINE = 14;
-/** The least height of something to press. */
-const TARGET = 24;
 
 /** About how wide a text of 12px is: rather too much than too little. Chinese, Japanese and Korean signs are square. */
 const widthOf = (text: string) =>

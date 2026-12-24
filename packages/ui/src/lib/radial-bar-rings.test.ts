@@ -6,7 +6,15 @@ const read = (data: readonly object[], keys = ["done"]) =>
 const rows = (...values: (number | null)[]) =>
   values.map((done, i) => ({ name: `Row ${i + 1}`, done }));
 const box = (count: number, more: Partial<Parameters<typeof ringBox>[0]> = {}) =>
-  ringBox({ count, size: "md", sweep: 270, thickness: "md", center: false, ...more });
+  ringBox({
+    count,
+    size: "md",
+    sweep: 270,
+    thickness: "md",
+    center: false,
+    pressed: false,
+    ...more,
+  });
 const arcs = (value: number, more: Partial<Parameters<typeof ringArcs>[0]> = {}) =>
   ringArcs({
     ring: { inner: 80, outer: 100, middle: 90 },
@@ -58,6 +66,11 @@ describe("ringBox", () => {
     const [first, second] = box(2).rings;
     expect(first?.outer).toBe(128);
     expect(second?.outer).toBeLessThan(first?.inner ?? 0);
+  });
+
+  it("has rings far enough apart to press three names, in the smallest size too", () => {
+    expect(box(3, { size: "sm" }).pitch).toBeLessThan(24);
+    expect(box(3, { size: "sm", pressed: true }).pitch).toBeGreaterThanOrEqual(24);
   });
 
   it("is half as wide for half a turn", () => {

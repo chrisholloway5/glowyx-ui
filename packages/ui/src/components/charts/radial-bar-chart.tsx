@@ -193,6 +193,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
     sweep,
     thickness,
     center: center !== undefined,
+    pressed: canPick,
   });
   const { radius, hole, left, width } = box;
   const from =
