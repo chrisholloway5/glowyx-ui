@@ -156,4 +156,8 @@ export default {
     'An ordered list with a name, and its count on the button that folds it. Each button is named with the first words of its prompt, as in "Edit: Add a test". In a narrow place they are in one menu. Moves, removals and a pause are said aloud. Dragging a line is an extra: Move up and Move down do the same. After Remove the focus is on Undo in the same place, after Send now on the next prompt, and after Edit or the last prompt in the box.',
   motion:
     "When the first prompt is sent, the others slide up in 150 ms, where the page moves them at all. A move glides, and the list folds in 150 ms. With reduced motion all of it happens at once.",
+  size: {
+    limit: 4600,
+    why: "Five actions as buttons and as a menu, undo in place, dragging, and the focus that goes on when a prompt leaves.",
+  },
 } as const satisfies Item;

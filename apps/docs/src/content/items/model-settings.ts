@@ -184,4 +184,8 @@ export default {
   accessibility:
     'A group with a name. Each setting has a label, and its description stands on the page and belongs to the control. An untouched slider says "Default, 1". The cross is named with its setting, and gives the focus to the control when it goes. That a setting was cleared by another, or a value held within new limits, is written below it and said once. The mark of the default on the slider is a line and not only a colour.',
   motion: "Only what its controls do: a switch slides in 150 ms, at once with reduced motion.",
+  size: {
+    limit: 5400,
+    why: "Five kinds of control that each tell a set value from a default, and the rules for limits, for other models and for settings that exclude each other.",
+  },
 } as const satisfies Item;

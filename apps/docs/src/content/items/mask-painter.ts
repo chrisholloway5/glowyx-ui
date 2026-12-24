@@ -188,4 +188,8 @@ function SendButton() {
     "Whoever can't paint uses the box with the keys, or Select all and Invert. The place and the size of the box are said while it moves, and how much of the picture is marked after every change: “About 12% of the picture is marked”. The marked part has a black and white outline beside its colour, and the brush is a black and white ring, so both show on any picture. The tools are toggle buttons, and the slider says its value in pixels. What the picture shows is only as clear as your `alt`.",
   motion:
     "The outline of the marked part moves for five seconds after a change, then rests. With reduced motion it doesn't move, and zooming doesn't glide.",
+  size: {
+    limit: 7300,
+    why: "A brush, an eraser and a box, each by mouse, pen, fingers and keys, with the row of tools, the menu and a hook for tools of your own.",
+  },
 } as const satisfies Item;
