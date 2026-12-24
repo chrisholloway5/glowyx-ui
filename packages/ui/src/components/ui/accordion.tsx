@@ -93,7 +93,7 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
               // The ring is the outline of a box inside the trigger. It stands off the question and
               // off what is below, takes up no room and makes nothing scroll. The box starts 12px
               // from the trigger's top and bottom, or less where the trigger has little padding.
-              "forced-colors:focus-visible:outline-none [:where(&:focus-visible)]:relative",
+              "forced-colors:focus-visible:outline-none [:where(&:is(:focus-visible,:has(.sr-only)))]:relative",
               "focus-visible:before:absolute focus-visible:before:inset-x-2 focus-visible:before:inset-y-[min(12px,50%-6px)]",
               "focus-visible:before:rounded-[calc(var(--radius)-10px)] focus-visible:before:outline-[3px] focus-visible:before:outline-ring focus-visible:before:outline-offset-[5px]",
               // While the caller sets no `px-*`, which takes the place of our `px-0`.

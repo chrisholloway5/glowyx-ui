@@ -1,6 +1,9 @@
 // Every part whose text is the caller's own, with a hidden word in it, at the end of a long list
 // that scrolls inside its box: hidden-text.spec.ts looks at how tall the page gets.
 import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
   Badge,
   BreadcrumbsLink,
   Button,
@@ -17,6 +20,13 @@ import { createRoot } from "react-dom/client";
 const word = <span className="sr-only">hidden</span>;
 
 const parts: Record<string, ReactNode> = {
+  "accordion-trigger": (
+    <Accordion>
+      <AccordionItem>
+        <AccordionTrigger>Shipping{word}</AccordionTrigger>
+      </AccordionItem>
+    </Accordion>
+  ),
   badge: <Badge>3{word}</Badge>,
   "breadcrumbs-link": <BreadcrumbsLink href="#shop">Shop{word}</BreadcrumbsLink>,
   button: <Button>Save{word}</Button>,

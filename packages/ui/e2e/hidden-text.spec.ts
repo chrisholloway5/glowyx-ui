@@ -7,6 +7,7 @@ const open = fixture("hidden-text", srOnly);
 test.use({ viewport: { width: 400, height: 700 } });
 
 for (const name of [
+  "accordion-trigger",
   "badge",
   "breadcrumbs-link",
   "button",
