@@ -17,7 +17,7 @@ export interface QueryCondition {
    * What the operator needs: a text, a number, `true` or `false`, a day as "2026-12-24", or an
    * option's value. A list means any of them, and `between` takes two. Nothing yet: not finished.
    */
-  value?: unknown;
+  value?: unknown | undefined;
 }
 
 /** Conditions, and groups of them, of which all or any have to be met. Plain JSON too. */
@@ -94,7 +94,7 @@ export interface QueryWords {
 
 export interface QueryTextOptions {
   /** For numbers, days, and the "and" and "or" of a list. Default `"en-US"`. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   words?: QueryWords | undefined;
 }
 
