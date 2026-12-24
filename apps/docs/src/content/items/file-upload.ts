@@ -295,15 +295,7 @@ export default {
   description:
     "Chooses files by button, drop or paste, checks them and shows how each upload goes.",
   category: "forms",
-  keywords: [
-    "dropzone",
-    "drag and drop",
-    "file input",
-    "attachments",
-    "uploader",
-    "photos",
-    "paste",
-  ],
+  keywords: ["upload", "dropzone", "drag and drop", "file input", "attachments", "photos", "paste"],
   imports: ["Field", "FieldLabel", "FileUpload"],
   usage:
     'export function Receipts() {\n  return (\n    <Field name="receipts">\n      <FieldLabel>Receipts</FieldLabel>\n      <FileUpload accept=".pdf,image/*" maxSize={10_000_000} maxFiles={5} />\n    </Field>\n  );\n}',

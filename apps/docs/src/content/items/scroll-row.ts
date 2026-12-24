@@ -90,13 +90,13 @@ export default {
   description: "A row that scrolls sideways, with arrows and snapping: cards, filters, pictures.",
   category: "layout",
   keywords: [
+    "carousel",
     "horizontal scroll",
     "card row",
     "scroll snap",
     "shelf",
     "slider",
     "chips",
-    "carousel",
   ],
   imports: ["ScrollRow", "ScrollRowItem", "ScrollRowViewport"],
   usage:
