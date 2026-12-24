@@ -154,8 +154,8 @@ interface Group {
   register: (element: Element, info: PanelInfo | HandleInfo) => () => void;
   /** Takes up the border of a handle. */
   hold: (handle: string) => Held | null;
-  /** Moves it by so many px from where it was taken up. */
-  move: (held: Held, by: number) => void;
+  /** Moves it by so many px from where it was taken up. With `fold` it closes a panel on its way. */
+  move: (held: Held, by: number, fold: boolean) => void;
   commit: () => void;
   /** Gives the two panels beside a handle their first sizes. */
   resetBeside: (handle: string) => void;
@@ -270,7 +270,9 @@ export const ResizablePanels = forwardRef<HTMLElement, ResizablePanelsProps>(
             const before = panels[line] as (typeof panels)[number];
             const after = panels[line + 1] as (typeof panels)[number];
             const { min, max } = lineLimits(boxes, line);
-            const folds = [before, after].find(({ box }) => box.collapsible);
+            const closing = [before, after].filter(({ box }) => box.collapsible);
+            // Where both can close, the one that is closed: or Enter would close the other as well.
+            const folds = closing.find(({ box }) => !box.open) ?? closing[0];
             return [
               id,
               {
@@ -360,11 +362,12 @@ export const ResizablePanels = forwardRef<HTMLElement, ResizablePanelsProps>(
           ? null
           : { line, total, panels, sizes, saved: saved.sizes };
       },
-      move(held, by) {
+      move(held, by, fold) {
         const moves = movePanels(
           held.panels.map(({ box }) => box),
           held.line,
           by,
+          { fold },
         );
         const changed = changedSizes(held.panels, moves, held.total);
         // From where it was taken up each time, so a border that comes back leaves nothing behind.
@@ -535,9 +538,24 @@ export const ResizablePanel = forwardRef<HTMLElement, ResizablePanelProps>(funct
       setScrolls(
         panel.scrollHeight > panel.clientHeight + 1 || panel.scrollWidth > panel.clientWidth + 1,
       );
-    const stops = [panel, panel.firstElementChild].map((part) => part && observeSize(part, look));
+    let stops: (() => void)[] = [];
+    const stop = () => {
+      for (const end of stops) end();
+    };
+    const watch = () => {
+      stop();
+      stops = [panel, ...panel.children].map((part) => observeSize(part, look));
+    };
+    watch();
+    // What comes later, such as after a spinner, may be larger than the panel.
+    const changes = new MutationObserver(() => {
+      watch();
+      look();
+    });
+    changes.observe(panel, { childList: true });
     return () => {
-      for (const stop of stops) stop?.();
+      changes.disconnect();
+      stop();
     };
   }, []);
 
@@ -670,7 +688,7 @@ export const ResizableHandle = forwardRef<HTMLElement, ResizableHandleProps>(
       // A closed one opens at once, and not after half a dozen presses that show nothing.
       const opens = [by > 0 && before, by < 0 && after].find((box) => box && !box.open);
       const least = opens ? opens.min - opens.collapsedSize : 0;
-      group.move(start, Math.sign(by) * Math.max(Math.abs(by), least));
+      group.move(start, Math.sign(by) * Math.max(Math.abs(by), least), false);
       group.commit();
     };
 
@@ -682,7 +700,7 @@ export const ResizableHandle = forwardRef<HTMLElement, ResizableHandleProps>(
       max: Number.POSITIVE_INFINITY,
       disabled,
       onResize: (size) => {
-        if (held.current) group.move(held.current, size - from.current);
+        if (held.current) group.move(held.current, size - from.current, true);
       },
       onResizeEnd: () => group.commit(),
       onReset: () => group.resetBeside(id),

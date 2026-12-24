@@ -68,7 +68,7 @@ function Editor({ files, children, ...props }: Props) {
   return (
     <ResizablePanels {...props}>
       <ResizablePanel id="files" defaultSize={200} minSize={100} {...files}>
-        <button type="button">Open a file</button>
+        {files?.children ?? <button type="button">Open a file</button>}
       </ResizablePanel>
       <ResizableHandle label="Resize the files" />
       <ResizablePanel id="text" minSize={100}>
@@ -268,6 +268,34 @@ describe("ResizablePanels", () => {
     expect(value()).toBe(560);
   });
 
+  it("closes nothing with the arrows, however far they go", async () => {
+    const user = userEvent.setup();
+    render(<Editor files={{ collapsible: true, defaultSize: 60, minSize: 48 }} />);
+    act(() => handle().focus());
+    await user.keyboard("{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}");
+    expect(files()).toHaveAttribute("data-open");
+    expect(value()).toBe(48);
+  });
+
+  it("opens the panel that is closed first, when both beside the handle can close", async () => {
+    const user = userEvent.setup();
+    render(
+      <ResizablePanels>
+        <ResizablePanel collapsible>Text</ResizablePanel>
+        <ResizableHandle label="Resize the files" />
+        <ResizablePanel defaultSize={200} collapsible defaultOpen={false}>
+          Chat
+        </ResizablePanel>
+      </ResizablePanels>,
+    );
+    act(() => handle().focus());
+    await user.keyboard("{Enter}");
+    expect(panel("Chat")).toHaveAttribute("data-open");
+    expect(panel("Text")).toHaveAttribute("data-open");
+    await user.keyboard("{Enter}");
+    expect(panel("Text")).toHaveAttribute("data-closed");
+  });
+
   it("gives the focus to the handle when the panel it is in closes", () => {
     const { rerender } = render(<Editor files={{ collapsible: true, open: true }} />);
     screen.getByRole("button", { name: "Open a file" }).focus();
@@ -431,6 +459,16 @@ describe("ResizablePanels", () => {
     expect(panel("Top").style.minHeight).toBe("48px");
     expect(handle("Resize the top")).toHaveAttribute("aria-orientation", "horizontal");
     expect(value()).toBe(200);
+  });
+
+  it("joins the Tab order when what comes later doesn't fit", async () => {
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockImplementation(function (this: Element) {
+      return this.querySelector("article") ? 500 : 0;
+    });
+    const { rerender } = render(<Editor files={{ children: <p>Loading</p> }} />);
+    expect(screen.queryByRole("group", { name: "files" })).toBeNull();
+    rerender(<Editor files={{ children: <article>All of it</article> }} />);
+    expect(await screen.findByRole("group", { name: "files" })).toHaveAttribute("tabindex", "0");
   });
 
   it("passes className, style, refs and props on", () => {

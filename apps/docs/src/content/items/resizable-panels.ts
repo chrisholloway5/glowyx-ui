@@ -188,10 +188,14 @@ export default {
     { keys: "Tab", action: "Goes to each handle, in the order of the panels." },
     {
       keys: "Arrow keys",
-      action: "Move the border by 10px, with Shift by 50px. A closed panel opens.",
+      action: "Move the border by 10px, with Shift by 50px. A closed panel opens, and none closes.",
     },
     { keys: "Home and End", action: "Make the panel before it as small or as large as it gets." },
-    { keys: "Enter", action: "Closes or opens the collapsible panel beside the handle." },
+    {
+      keys: "Enter",
+      action:
+        "Closes or opens the collapsible panel beside the handle. Where both can close, it opens the closed one first, and else closes the one before the handle.",
+    },
     { keys: "Escape", action: "During a drag: puts everything back." },
   ],
   accessibility:
