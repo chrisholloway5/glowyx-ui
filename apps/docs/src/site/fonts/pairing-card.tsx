@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { TextLink } from "../prose";
 import { showFonts, useVisitFonts } from "../theme/apply";
+import { WAY_BACK } from "../your-theme";
 import { Faced } from "./faced";
 import { type Row, useGallery } from "./gallery-context";
 import { useTyped, useWords, WordsField, withWords } from "./words";
@@ -60,9 +61,7 @@ export function UseFonts({ id, title }: { id: string; title: string }) {
     try {
       await showFonts(on ? null : id);
       setSaid(
-        on
-          ? "The site has its own fonts again."
-          : `The site is now set in ${title}. Back to ours is at the top of the page.`,
+        on ? "The site has its own fonts again." : `The site is now set in ${title}. ${WAY_BACK}`,
       );
     } catch {
       setSaid("These fonts couldn't be loaded. Try again in a moment.");

@@ -48,6 +48,14 @@ describe("Next.js", () => {
     });
   });
 
+  // Somebody who puts one of them in place of the app's own would lose every style without it.
+  it.each(["next-layout.tsx", "rtl-layout.tsx", "csp-layout.tsx"])(
+    "keeps the app's stylesheet in %s",
+    (file) => {
+      expect(readSnippet(file)).toContain('\nimport "./globals.css";\n');
+    },
+  );
+
   it("calls buttonVariants on the server, where it works", () => {
     expect(readRepo("packages/ui/src/lib/button-variants.ts")).not.toMatch(/^"use client"/m);
     expect(nextjs.snippetWith("next/link")).toContain('buttonVariants({ variant: "outline" })');

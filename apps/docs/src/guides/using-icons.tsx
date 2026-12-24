@@ -91,6 +91,27 @@ export const guide: Guide = {
       ),
     },
     {
+      id: "in-a-sentence",
+      title: "In a sentence",
+      content: (
+        <>
+          <P>
+            Tailwind's base styles put every SVG on a line of its own. In the middle of a sentence,
+            give the icon the class <InlineCode>inline</InlineCode>:
+          </P>
+          <CodeBlock
+            lang="tsx"
+            code={'<p>\n  Press <CalendarIcon className="inline" /> to choose a day.\n</p>'}
+          />
+          <P>
+            In a flex row, as in the first example and in every Button, it needs nothing. Without
+            Tailwind it stays in the line but sits a little high, until you give it{" "}
+            <InlineCode>vertical-align: middle</InlineCode>.
+          </P>
+        </>
+      ),
+    },
+    {
       id: "tone",
       title: "The second tone",
       content: (

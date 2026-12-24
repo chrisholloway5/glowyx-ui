@@ -317,6 +317,27 @@ describe("motion", () => {
     expect(names).toEqual(["Play again Aurora", "Pause Aurora"]);
   });
 
+  it("can be paused while something in sight turns without end, such as a spinner", () => {
+    const turning = (checkVisibility: () => boolean) =>
+      Object.assign(new EventTarget(), {
+        effect: {
+          target: { checkVisibility },
+          getTiming: () => ({ iterations: Number.POSITIVE_INFINITY }),
+        },
+      });
+    // The ring of a Send button that waits, and the spinner of a picture on its way.
+    const [clear, spinner] = [turning(() => false), turning(() => true)];
+    let all = [clear, spinner];
+    Object.assign(HTMLElement.prototype, { getAnimations: () => all });
+    show();
+    expect(screen.getByRole("button", { name: /^Pause/ })).toBeTruthy();
+    // The picture has come. An element that is gone says nothing any more, but its animation does.
+    all = [clear];
+    act(() => void spinner.dispatchEvent(new Event("cancel")));
+    expect(screen.queryByRole("button", { name: /^Pause/ })).toBeNull();
+    Reflect.deleteProperty(HTMLElement.prototype, "getAnimations");
+  });
+
   it("plays again by itself, 300 ms after the last change", () => {
     vi.useFakeTimers();
     const started = vi.fn();

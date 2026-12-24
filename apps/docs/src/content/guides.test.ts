@@ -113,9 +113,8 @@ describe("Every guide", () => {
   });
 
   it("names only variables that somebody sets", () => {
-    const css = ["tokens", "theme-only"].map((file) =>
-      readRepo(`packages/ui/src/styles/${file}.css`),
-    );
+    const sheets = ["tokens", "theme-only", "type-scale", "language-styles", "colors/teal"];
+    const css = sheets.map((file) => readRepo(`packages/ui/src/styles/${file}.css`));
     const icon = readRepo("packages/ui/src/lib/create-icon.tsx");
     // Next.js gives its fonts the first two, and Tailwind the others.
     const others = ["--font-geist-sans", "--font-geist-mono", "--font-sans", "--font-mono"];

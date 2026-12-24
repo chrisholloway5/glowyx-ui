@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { randomBytes } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { compile } from "tailwindcss";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { movedSections } from "../content/moved";
+import { shadcnFiles } from "../content/shadcn-files";
 import { sourceLine } from "../content/source-line";
 import { files } from "../lists/files";
 import { type DrawnGuide, drawnGuide, throughPostcss } from "../site/drawn-guide.test-util";
@@ -151,6 +152,20 @@ describe("Getting started", () => {
       vi.doUnmock("../lists/items");
       vi.resetModules();
     }
+  });
+
+  it("names every component that would land on a file of shadcn/ui's", () => {
+    const ours = readdirSync(join(styles, "../components/ui"))
+      .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+      .map((file) => file.replace(/\.tsx$/, ""));
+    const same = ours.filter((name) => shadcnFiles.includes(name));
+    expect(same.length).toBeGreaterThan(24);
+    const text = guide.page.getElementById("beside-shadcn-ui")?.nextElementSibling;
+    expect(text?.querySelector("summary")?.textContent).toBe(`all ${same.length} by name`);
+    const named = [...(text?.querySelectorAll("a") ?? [])].map(
+      (a) => a.getAttribute("href")?.split("/").filter(Boolean).at(-1) ?? "",
+    );
+    expect(named.sort()).toEqual(same.sort());
   });
 
   it("shows the three aliases that components.json needs", () => {

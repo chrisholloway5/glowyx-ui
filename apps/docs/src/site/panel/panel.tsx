@@ -112,19 +112,31 @@ function show(row: Element, field: HTMLElement) {
 const isEndless = (animation: Animation) =>
   animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY;
 
-/** Whether an animation of the stylesheet runs on the stage without end, such as a spinner's. */
+/** Whether it moves what people see. The ring round a Send button always turns, but is clear until it is needed. */
+function isInSight({ effect }: Animation) {
+  const moved = (effect as KeyframeEffect | null)?.target;
+  return moved?.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false;
+}
+
+/** Whether an animation of the stylesheet runs on the stage without end and in sight, such as a spinner's. */
 function useEndless(stage: { readonly current: HTMLElement | null }, asks: boolean) {
   const [endless, setEndless] = useState(false);
   useEffect(() => {
     const element = stage.current;
     if (!element || !asks || !element.getAnimations) return;
-    const look = () => setEndless(element.getAnimations({ subtree: true }).some(isEndless));
-    look();
-    const events = ["animationstart", "animationend", "animationcancel"] as const;
-    for (const name of events) element.addEventListener(name, look);
-    return () => {
-      for (const name of events) element.removeEventListener(name, look);
+    const listening = new AbortController();
+    const { signal } = listening;
+    const look = () => {
+      const found = element.getAnimations({ subtree: true }).filter(isEndless);
+      // What is taken off the page, such as the spinner of a picture that has come, tells only its animation.
+      for (const animation of found) animation.addEventListener("cancel", look, { signal });
+      setEndless(found.some(isInSight));
     };
+    look();
+    // A transition may have brought something into sight, or taken it out.
+    for (const name of ["animationstart", "animationend", "animationcancel", "transitionend"])
+      element.addEventListener(name, look, { signal });
+    return () => listening.abort();
   }, [stage, asks]);
   return endless;
 }

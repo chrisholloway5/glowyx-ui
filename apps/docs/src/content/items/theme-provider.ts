@@ -159,8 +159,8 @@ export default {
     {
       id: "stylesheets",
       title: "The stylesheets of the settings",
-      text: "What a class looks like stands in a file of `glowyx-ui/themes/`. Import one for each setting that you offer, after `theme.css`, or without Tailwind after `styles.css`. These are the ones for colours. Until its file is there, a setting gives its class and changes nothing; `wireframe` alone needs none.",
-      code: '@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/preset-brand.css";\n@import "glowyx-ui/themes/preset-gray.css";\n@import "glowyx-ui/themes/preset-night.css";\n@import "glowyx-ui/themes/mode-contrast.css";\n@import "glowyx-ui/themes/mode-signals.css";',
+      text: "What a class looks like stands in a file of `glowyx-ui/themes/`. Import the ones for the settings that you offer, after `theme.css`, or without Tailwind after `styles.css`. Without its file a setting gives its class and changes nothing; `wireframe` alone needs none.",
+      code: '@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/preset-brand.css";\n@import "glowyx-ui/themes/preset-gray.css";\n@import "glowyx-ui/themes/preset-radius.css"; /* corners */\n@import "glowyx-ui/themes/preset-density.css";\n@import "glowyx-ui/themes/preset-shadow.css"; /* depth */\n@import "glowyx-ui/themes/preset-field.css";\n@import "glowyx-ui/themes/preset-focus.css";\n@import "glowyx-ui/themes/preset-motion.css";\n@import "glowyx-ui/themes/preset-text.css";\n@import "glowyx-ui/themes/preset-night.css";\n@import "glowyx-ui/themes/mode-contrast.css";\n@import "glowyx-ui/themes/mode-signals.css";',
       lang: "css",
     },
     {

@@ -64,7 +64,8 @@ export const limits = {
   guide: { title: "Guide", script: 280 * kB, html: 335 * kB, gz: 37 * kB },
   // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
   tool: { title: "Theme maker", script: 445 * kB, html: 280 * kB, gz: 31 * kB },
-  landing: { title: "Landing page", script: 250 * kB, html: 250 * kB, gz: 38 * kB },
+  // As it goes live, with all its pictures and with what npm has, it is heavier than in a pull request.
+  landing: { title: "Landing page", script: 250 * kB, html: 270 * kB, gz: 38 * kB },
 } as const satisfies Readonly<Record<string, Limit>>;
 
 export type PageKind = keyof typeof limits;

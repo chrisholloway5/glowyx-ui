@@ -82,6 +82,10 @@
       textarea:focus-visible
     ),
     [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
+  ):where(
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
   ) {
     box-shadow:
       var(--tw-inset-shadow),
@@ -110,7 +114,11 @@
       textarea:focus-visible
     ),
     [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
-  )[class*="ring-inset"] {
+  )[class*="ring-inset"]:where(
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+  ) {
     box-shadow:
       var(--tw-inset-shadow),
       var(--tw-inset-ring-shadow),
@@ -136,7 +144,11 @@
       textarea:focus-visible
     ),
     [class*="peer-focus-visible:ring-(length:--glowyx-ring-width"]:is(.peer:focus-visible ~ *)
-  ):is([role="checkbox"], [role="radio"], [role="switch"]):not([class*="ring-inset"]) {
+  ):is([role="checkbox"], [role="radio"], [role="switch"]):not([class*="ring-inset"]):where(
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+  ) {
     box-shadow:
       var(--tw-inset-shadow),
       var(--tw-inset-ring-shadow),
@@ -150,7 +162,11 @@
   }
 
   /* Links and other words. */
-  [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible {
+  [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible:where(
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+  ) {
     box-shadow:
       var(--tw-inset-shadow),
       var(--tw-inset-ring-shadow),
@@ -160,7 +176,11 @@
     outline-color: var(--glowyx-focus-text-ring, var(--ring));
   }
 
-  [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible[class*="-outline-offset-["] {
+  [class*="focus-visible:outline-(length:--glowyx-ring-width"]:focus-visible[class*="-outline-offset-["]:where(
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow),
+    :is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow) *,
+    :host(:is(.focus-style-double, .focus-style-block, .focus-style-inset, .focus-style-glow)) *
+  ) {
     box-shadow:
       var(--tw-inset-shadow),
       var(--tw-inset-ring-shadow),
