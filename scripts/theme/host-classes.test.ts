@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { JSDOM } from "jsdom";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseCorners } from "../registry/lib.ts";
 
@@ -50,6 +51,30 @@ describe("an app's own dark: classes", () => {
     expect(darkRule(tailwind, theme, line)).toBe(alone);
     expect(darkRule(theme, tailwind, line)).toBe(alone);
   }, 30_000);
+});
+
+// Tailwind lets an app give its sizes in plain CSS, as `:root { --text-sm: 0.8rem }`, and classes such as
+// `theme-container` are common. A rule of ours for such a class would take the app's sizes back.
+describe("an app's own text sizes", () => {
+  it.each(["theme.css", "theme-only.css"])(
+    "hold with %s, whatever its classes are called",
+    (name) => {
+      const css = readFileSync(join(src, "styles", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      const [selectors = "", ...more] = Array.from(
+        css.matchAll(/([^{}]+)\{\s*--text-/g),
+        ([, before = ""]) => before.trim(),
+      );
+      expect(more).toEqual([]);
+
+      const app = new JSDOM(
+        `<body class="theme-default newsletters-list"><i class="theme-container"></i>
+        <main class="p-4 letters-large"><b class="theme-forest"></b><u class="my-text"></u></main></body>`,
+      ).window.document;
+      const page = selectors.split(",\n").filter((selector) => !selector.includes(":host"));
+      const changed = page.flatMap((selector) => Array.from(app.querySelectorAll(selector)));
+      expect(changed.map(({ localName }) => localName).sort()).toEqual(["b", "main"]);
+    },
+  );
 });
 
 describe("the corner steps", () => {

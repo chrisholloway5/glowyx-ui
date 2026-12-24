@@ -250,6 +250,17 @@ const textLines = TEXT_STEPS.map((step, at) => {
   return `--text-${step}: ${at < 3 ? `max(0.75rem, ${size})` : size};`;
 });
 
+/**
+ * Where they are worked out anew: a class such as `letters-large`, and a theme inside one, which may have a
+ * factor too. Not every `theme-…`: apps have such classes, and sizes of their own in plain CSS, as
+ * `:root { --text-sm: 0.8rem }`, which would be lost there.
+ */
+const letters = ':is([class^="letters-"], [class*=" letters-"])';
+const scaledParts = [`:host(${letters})`, letters].flatMap((part) => [
+  part,
+  `${part} [class*="theme-"]`,
+]);
+
 /** The linter's word for the two sheets below, in their first line. */
 const LINT =
   "/* biome-ignore-all lint/correctness/noMissingVarFunction: --theme() takes the name alone. */";
@@ -268,10 +279,11 @@ ${utilityLines(groups).join("\n")}
 
 /*
  * Tailwind works its text sizes out once, on the root. A part with a factor of its own, such as
- * \`letters-large\` or a theme, gets them anew: your sizes, times the reader's factor and the theme's.
+ * \`letters-large\`, gets them anew, and so does a theme inside it: the sizes of your \`@theme\`, times the
+ * reader's factor and the theme's.
  */
 ${LAYER} {
-${rule([':host([class*="letters-"])', '[class*="letters-"]', '[class*="theme-"]'], textLines)}
+${rule(scaledParts, textLines)}
 }`;
 }
 
