@@ -20,6 +20,7 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { Badge } from "./badge.js";
@@ -527,17 +528,23 @@ function useConnect(
   const [waiting, setWaiting] = useState(false);
   const [failed, setFailed] = useState(false);
   const last = useRef(status);
+  const connected = useStableCallback(onConnected);
+
+  const [shown, setShown] = useState(status);
+  if (status !== shown) {
+    setShown(status);
+    if (status === "ready" || status === "connecting") setFailed(false);
+  }
 
   useEffect(() => {
     const before = last.current;
     last.current = status;
     if (before === status) return;
-    if (status === "ready" || status === "connecting") setFailed(false);
-    if (status === "ready" && asked.current) onConnected();
+    if (status === "ready" && asked.current) connected();
     // Given up, as when somebody closes the window of the app.
     if (status !== "connecting" && before === "connecting") asked.current = false;
     if (status === "ready") asked.current = false;
-  });
+  }, [status, connected]);
 
   const fail = () => {
     asked.current = false;

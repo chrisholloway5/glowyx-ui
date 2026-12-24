@@ -255,13 +255,13 @@ export function VoiceInput({
   const rest = useStableCallback(() => (state === "paused" ? onResume : onPause)?.());
 
   const last = useRef(state);
-  const announceState = useStableCallback(() => {
+  const announceState = useStableCallback((now: VoiceInputState) => {
     const before = last.current;
-    last.current = state;
-    if (before === state) return;
-    if (state !== "idle") cancelled.current = false;
+    last.current = now;
+    if (before === now) return;
+    if (now !== "idle") cancelled.current = false;
     if (problem) announce(problem);
-    else if (state === "idle") {
+    else if (now === "idle") {
       // An error that is put away needs no word.
       if (before === "error") announce("");
       else announce(cancelled.current ? labels.cancelled : labels.stopped);
@@ -273,11 +273,10 @@ export function VoiceInput({
         transcribing: labels.transcribing,
         error: "",
       };
-      announce(words[state]);
+      announce(words[now]);
     }
   });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: it speaks when the state changes.
-  useEffect(announceState, [state]);
+  useEffect(() => announceState(state), [state, announceState]);
   const { release, silent: cannotHear } = labels;
   useEffect(() => {
     if (armed) announce(release);
@@ -371,7 +370,7 @@ export const VoiceInputButton = forwardRef<HTMLElement, VoiceInputButtonProps>(
     forwardedRef,
   ) {
     const voice = useVoice("VoiceInputButton");
-    const ref = useMergedRefs<HTMLElement>(voice.button, forwardedRef);
+    const ref = useMergedRefs<HTMLElement>(voice.button as RefObject<HTMLElement>, forwardedRef);
     const { state, labels, problem, armed, arm, start, stop, cancel } = voice;
     const live = isLive(state);
     const busy = live || state === "asking";

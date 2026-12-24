@@ -3801,6 +3801,18 @@
       ]
     },
     {
+      "name": "prompt-template",
+      "type": "registry:ui",
+      "title": "Prompt Template",
+      "description": "A ready-made prompt with gaps to fill in, so people needn't start from an empty box.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt-template.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tool-approval",
       "type": "registry:ui",
       "title": "Tool Approval",
@@ -3808,6 +3820,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tool-approval.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-picker",
+      "type": "registry:ui",
+      "title": "Tool Picker",
+      "description": "Switches on what the assistant may use in this chat: search, files, connected apps.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tool-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:ui",
+      "title": "Voice Input",
+      "description": "A microphone button for a prompt: speak, see that you are heard, and get text or sound.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/voice-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9942,6 +9978,18 @@
       ]
     },
     {
+      "name": "prompt-template-parts",
+      "type": "registry:lib",
+      "title": "Prompt Template Parts",
+      "description": "Reads a prompt with gaps in braces and puts the values in, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/prompt-template-parts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "qr-encode",
       "type": "registry:lib",
       "title": "QR Encode",
@@ -10813,6 +10861,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-attach.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-browser-dictation",
+      "type": "registry:hook",
+      "title": "useBrowserDictation",
+      "description": "Turns speech into text with what the browser has for it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-browser-dictation.ts",
           "type": "registry:hook"
         }
       ]

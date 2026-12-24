@@ -1261,6 +1261,14 @@
       "types": "./dist/components/ui/prompt-input.d.ts",
       "default": "./dist/components/ui/prompt-input.js"
     },
+    "./prompt-template": {
+      "types": "./dist/components/ui/prompt-template.d.ts",
+      "default": "./dist/components/ui/prompt-template.js"
+    },
+    "./prompt-template-parts": {
+      "types": "./dist/lib/prompt-template-parts.d.ts",
+      "default": "./dist/lib/prompt-template-parts.js"
+    },
     "./pull-quote": {
       "types": "./dist/components/ui/pull-quote.d.ts",
       "default": "./dist/components/ui/pull-quote.js"
@@ -1749,6 +1757,10 @@
       "types": "./dist/components/ui/tool-approval.d.ts",
       "default": "./dist/components/ui/tool-approval.js"
     },
+    "./tool-picker": {
+      "types": "./dist/components/ui/tool-picker.d.ts",
+      "default": "./dist/components/ui/tool-picker.js"
+    },
     "./tooltip": {
       "types": "./dist/components/ui/tooltip.d.ts",
       "default": "./dist/components/ui/tooltip.js"
@@ -1820,6 +1832,10 @@
     "./use-breakpoint": {
       "types": "./dist/hooks/use-breakpoint.d.ts",
       "default": "./dist/hooks/use-breakpoint.js"
+    },
+    "./use-browser-dictation": {
+      "types": "./dist/hooks/use-browser-dictation.d.ts",
+      "default": "./dist/hooks/use-browser-dictation.js"
     },
     "./use-click-outside": {
       "types": "./dist/hooks/use-click-outside.d.ts",
@@ -2220,6 +2236,10 @@
     "./virtual-list": {
       "types": "./dist/components/ui/virtual-list.d.ts",
       "default": "./dist/components/ui/virtual-list.js"
+    },
+    "./voice-input": {
+      "types": "./dist/components/ui/voice-input.d.ts",
+      "default": "./dist/components/ui/voice-input.js"
     },
     "./voice-orb": {
       "types": "./dist/components/ui/voice-orb.d.ts",

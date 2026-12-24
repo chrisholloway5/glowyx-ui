@@ -564,6 +564,8 @@ import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
 import promptCommandsItem from "../content/items/prompt-commands.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
+import promptTemplateItem from "../content/items/prompt-template.ts";
+import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pulseRingItem from "../content/items/pulse-ring.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
@@ -721,6 +723,7 @@ import tokenSourceItem from "../content/items/token-source.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import toolApprovalItem from "../content/items/tool-approval.ts";
 import toolApprovalTextItem from "../content/items/tool-approval-text.ts";
+import toolPickerItem from "../content/items/tool-picker.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
@@ -742,6 +745,7 @@ import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
+import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
@@ -862,6 +866,7 @@ import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
+import voiceInputItem from "../content/items/voice-input.ts";
 import voiceOrbItem from "../content/items/voice-orb.ts";
 import voicePickerItem from "../content/items/voice-picker.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
@@ -1198,7 +1203,10 @@ export const items: readonly Item[] = [
   modelMarkItem,
   promptCommandsItem,
   promptInputItem,
+  promptTemplateItem,
   toolApprovalItem,
+  toolPickerItem,
+  voiceInputItem,
   voiceOrbItem,
   voicePickerItem,
   addToCartButtonItem,
@@ -1659,6 +1667,7 @@ export const items: readonly Item[] = [
   popoverLayoutContextItem,
   popupStylesItem,
   pricingMathItem,
+  promptTemplatePartsItem,
   qrEncodeItem,
   queryConditionsItem,
   rangeBarMathItem,
@@ -1732,6 +1741,7 @@ export const items: readonly Item[] = [
   typeClassesItem,
   typeScaleItem,
   useAttachItem,
+  useBrowserDictationItem,
   useChartCursorItem,
   useChartMotionItem,
   useChartRangeItem,

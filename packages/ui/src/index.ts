@@ -2793,6 +2793,17 @@ export {
   usePromptInput,
 } from "./components/ui/prompt-input.js";
 export {
+  PromptTemplate,
+  PromptTemplateActions,
+  type PromptTemplateActionsOwnProps,
+  type PromptTemplateActionsProps,
+  type PromptTemplateLabels,
+  type PromptTemplateOwnProps,
+  type PromptTemplateProps,
+  PromptTemplateText,
+  type PromptTemplateTextProps,
+} from "./components/ui/prompt-template.js";
+export {
   PullQuote,
   type PullQuoteOwnProps,
   type PullQuoteProps,
@@ -3586,6 +3597,25 @@ export {
   type ToolApprovalTitleProps,
 } from "./components/ui/tool-approval.js";
 export {
+  ToolPicker,
+  type ToolPickerChangeDetails,
+  ToolPickerContent,
+  type ToolPickerContentProps,
+  ToolPickerGroup,
+  type ToolPickerGroupOwnProps,
+  type ToolPickerGroupProps,
+  ToolPickerItem,
+  type ToolPickerItemOwnProps,
+  type ToolPickerItemProps,
+  type ToolPickerLabels,
+  type ToolPickerOwnProps,
+  type ToolPickerPart,
+  type ToolPickerProps,
+  ToolPickerTrigger,
+  type ToolPickerTriggerOwnProps,
+  type ToolPickerTriggerProps,
+} from "./components/ui/tool-picker.js";
+export {
   Tooltip,
   TooltipContent,
   type TooltipContentProps,
@@ -3648,6 +3678,18 @@ export {
   type VirtualListRange,
   type VirtualListScrollOptions,
 } from "./components/ui/virtual-list.js";
+export {
+  VoiceInput,
+  VoiceInputBar,
+  type VoiceInputBarOwnProps,
+  type VoiceInputBarProps,
+  VoiceInputButton,
+  type VoiceInputButtonOwnProps,
+  type VoiceInputButtonProps,
+  type VoiceInputLabels,
+  type VoiceInputProps,
+  type VoiceInputState,
+} from "./components/ui/voice-input.js";
 export {
   VoiceOrb,
   type VoiceOrbOwnProps,
@@ -3809,6 +3851,12 @@ export {
   useBreakpoint,
   useBreakpointValue,
 } from "./hooks/use-breakpoint.js";
+export {
+  type BrowserDictationState,
+  type UseBrowserDictationOptions,
+  type UseBrowserDictationReturn,
+  useBrowserDictation,
+} from "./hooks/use-browser-dictation.js";
 export type { ChartAnimate } from "./hooks/use-chart-motion.js";
 export type { ChartRange } from "./hooks/use-chart-range.js";
 export { type UseClickOutsideOptions, useClickOutside } from "./hooks/use-click-outside.js";
@@ -4663,6 +4711,15 @@ export {
   type PhoneNumber,
   parsePhone,
 } from "./lib/phone-number.js";
+export {
+  type FilledPrompt,
+  fillPromptTemplate,
+  type PromptTemplateField,
+  type PromptTemplateFields,
+  type PromptTemplateOption,
+  type PromptTemplatePart,
+  parsePromptTemplate,
+} from "./lib/prompt-template-parts.js";
 export { type EncodeQrOptions, encodeQr, type QrLevel, type QrMatrix } from "./lib/qr-encode.js";
 export {
   conditionsToSearch,
