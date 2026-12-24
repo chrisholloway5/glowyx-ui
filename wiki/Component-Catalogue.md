@@ -638,6 +638,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/) | Whether an element is on screen. |
 | [useIsCut](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-is-cut/) | Tells whether a text is cut off by its box, and keeps telling as either changes. |
 | [useIsomorphicLayoutEffect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-isomorphic-layout-effect/) | A layout effect that doesn't warn when a server renders it on React 18. |
+| [useKeyboardInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-keyboard-inset/) | How much of the page the phone's keyboard covers, so a bar can stay above it. |
 | [useLayoutMotion](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-layout-motion/) | Lets elements glide from where they were to where a render puts them. |
 | [useLeaveGuard](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-leave-guard/) | Asks before unsaved work is lost by a link, the back button or a closed tab. |
 | [useLongPress](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-long-press/) | Notices when somebody holds an element down, without a stray click after it. |

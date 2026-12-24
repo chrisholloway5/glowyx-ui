@@ -1515,6 +1515,8 @@ export const examples = {
   "use-is-cut-lines": () => import("../examples/use-is-cut-lines.tsx"),
   "use-isomorphic-layout-effect-basic": () =>
     import("../examples/use-isomorphic-layout-effect-basic.tsx"),
+  "use-keyboard-inset-composer": () => import("../examples/use-keyboard-inset-composer.tsx"),
+  "use-keyboard-inset-tabs": () => import("../examples/use-keyboard-inset-tabs.tsx"),
   "use-layout-motion-columns": () => import("../examples/use-layout-motion-columns.tsx"),
   "use-layout-motion-size": () => import("../examples/use-layout-motion-size.tsx"),
   "use-layout-motion-sort": () => import("../examples/use-layout-motion-sort.tsx"),

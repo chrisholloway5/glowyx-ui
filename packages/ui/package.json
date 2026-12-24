@@ -1929,6 +1929,10 @@
       "types": "./dist/hooks/use-isomorphic-layout-effect.d.ts",
       "default": "./dist/hooks/use-isomorphic-layout-effect.js"
     },
+    "./use-keyboard-inset": {
+      "types": "./dist/hooks/use-keyboard-inset.d.ts",
+      "default": "./dist/hooks/use-keyboard-inset.js"
+    },
     "./use-layout-motion": {
       "types": "./dist/hooks/use-layout-motion.d.ts",
       "default": "./dist/hooks/use-layout-motion.js"

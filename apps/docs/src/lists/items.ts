@@ -775,6 +775,7 @@ import useInputKindItem from "../content/items/use-input-kind.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
+import useKeyboardInsetItem from "../content/items/use-keyboard-inset.ts";
 import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
@@ -1396,6 +1397,7 @@ export const items: readonly Item[] = [
   useInViewItem,
   useIsCutItem,
   useIsomorphicLayoutEffectItem,
+  useKeyboardInsetItem,
   useLayoutMotionItem,
   useLeaveGuardItem,
   useLongPressItem,

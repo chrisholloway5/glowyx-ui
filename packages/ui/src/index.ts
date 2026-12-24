@@ -3839,6 +3839,11 @@ export { getInputKind, type InputKind, useInputKind } from "./hooks/use-input-ki
 export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
+export {
+  type KeyboardInset,
+  type UseKeyboardInsetOptions,
+  useKeyboardInset,
+} from "./hooks/use-keyboard-inset.js";
 export { type UseLayoutMotionOptions, useLayoutMotion } from "./hooks/use-layout-motion.js";
 export {
   type LeaveRouter,

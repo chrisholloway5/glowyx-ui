@@ -5230,6 +5230,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-interval": ["hooks/use-interval", "hooks/use-stable-callback"],
   "use-is-cut": ["hooks/use-is-cut"],
   "use-isomorphic-layout-effect": ["hooks/use-isomorphic-layout-effect"],
+  "use-keyboard-inset": ["hooks/use-keyboard-inset", "lib/hotkey"],
   "use-layout-motion": [
     "hooks/use-layout-motion",
     "hooks/use-isomorphic-layout-effect",

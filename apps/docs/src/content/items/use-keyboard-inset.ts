@@ -56,7 +56,7 @@ export default {
     {
       id: "bottom-of-window",
       title: "For what stands at the bottom of the window",
-      text: "The number is counted from the window's lower edge. In a box that ends higher up it is too much. A Dialog of this library already keeps above the keyboard and doesn't need the hook.",
+      text: "The number is counted from the window's lower edge. In a box that ends higher up it is too much. A Dialog with `scroll=\"body\"` keeps above the keyboard by itself and doesn't need the hook.",
     },
     {
       id: "column",

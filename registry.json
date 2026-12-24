@@ -7086,6 +7086,18 @@
       ]
     },
     {
+      "name": "use-keyboard-inset",
+      "type": "registry:hook",
+      "title": "useKeyboardInset",
+      "description": "How much of the page the phone's keyboard covers, so a bar can stay above it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-keyboard-inset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-layout-motion",
       "type": "registry:hook",
       "title": "useLayoutMotion",
