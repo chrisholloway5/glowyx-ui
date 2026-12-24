@@ -16,7 +16,9 @@ it("says which theme npm doesn't have yet, by the file that the package would ha
   vi.stubEnv("NPM_EXPORTS", ". ./theme.css ./themes/theme-forest.css");
   expect(note("theme", "Glowyx theme")).toBe("");
   expect(note("theme-forest", "Forest")).toBe("");
-  expect(note("preset-radius", "Radius")).toMatch(/isn(?:'|&#x27;)t in the version on npm yet/);
+  expect(note("preset-radius", "Radius")).toMatch(
+    /The version on npm doesn(?:'|&#x27;)t have Radius yet/,
+  );
 });
 
 it("offers a theme in the words of every package manager, and says before the first release what npm lacks", async () => {

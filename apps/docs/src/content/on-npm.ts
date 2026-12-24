@@ -22,7 +22,7 @@ export const isNew = (id: string) => isReleased() && !onNpm(id);
 /** The sentence on the page of a piece that npm doesn't have. */
 export const notOnNpm = (title: string) =>
   isReleased()
-    ? `${title} isn't in the version on npm yet. It comes with the next one. Until then, copy the source.`
+    ? `The version on npm doesn't have ${title} yet. The next one will. Until then, copy the source.`
     : "The package isn't on npm yet. It will be with its first release. Until then, copy the source.";
 
 /** The version of the package that people get from npm today. Before the first release, that release's. */
