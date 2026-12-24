@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { contrastNextToText, effectPage, testEffectPage } from "./page.js";
+import { contrastNextToText, effectPage, picture, testEffectPage } from "./page.js";
 
 // Firefox reads from the machine whether there is a mouse, and a test machine may have none.
 test.use({
@@ -43,7 +43,24 @@ const light = (root: Locator) =>
     Number((el as HTMLElement).style.getPropertyValue("--glowyx-tilt-card-light")),
   );
 
-test("holds on at every edge, and turns once", async ({ page, browserName }) => {
+/**
+ * Whether the browser draws perspective. Playwright's WebKit for Windows doesn't: it makes all of a
+ * turned element equally smaller or larger, and its hit test does the same. There the edge that
+ * should come nearer can lie a few pixels further in.
+ */
+const drawsDepth = (page: Page) =>
+  page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.cssText =
+      "position:fixed;z-index:99;left:0;top:0;width:600px;height:20px;transform:perspective(900px) rotateY(-6deg)";
+    document.body.append(probe);
+    // Its right edge comes nearer, and grows from 600 to about 608.
+    const found = document.elementFromPoint(604, 10) === probe;
+    probe.remove();
+    return found;
+  });
+
+test("holds on at every edge, and turns once", async ({ page }) => {
   const root = await open(page, "Placed");
   const { x, y, width, height } = await boxOf(root);
   await root.evaluate((el) => {
@@ -53,6 +70,7 @@ test("holds on at every edge, and turns once", async ({ page, browserName }) => 
       for (const { oldValue } of records) if (oldValue === null) seen.times++;
     }).observe(el, { attributeFilter: ["data-tilting"], attributeOldValue: true });
   });
+  const depth = await drawsDepth(page);
   const middle = { x: x + width / 2, y: y + height / 2 };
   const edges = [
     [x + 1, middle.y],
@@ -69,8 +87,7 @@ test("holds on at every edge, and turns once", async ({ page, browserName }) => 
       await expect.poll(() => light(root)).toBeGreaterThan(0.9);
     }
     // The side nearest the pointer has come forward: the card is still what the pointer is on.
-    // WebKit's hit test puts the right and the bottom edge up to 4 px further in than it draws them.
-    if (browserName !== "webkit") {
+    if (depth) {
       const on = await page.evaluate(
         ([left, top]) =>
           document.elementFromPoint(left, top)?.closest("[data-glowyx-tilt-card]") != null,
@@ -96,6 +113,59 @@ test("a click near its corner lands on the button there", async ({ page }) => {
   await page.mouse.down();
   await page.mouse.up();
   await expect(page.locator("output")).toHaveText("1");
+});
+
+for (const width of [384, 560]) {
+  test(`a click near the end of a small button lands on it, on a card of ${width} px`, async ({
+    page,
+  }) => {
+    const root = await open(page, "Icons");
+    await root.evaluate((el, width) => {
+      (el as HTMLElement).style.width = `${width}px`;
+    }, width);
+    // How far inside the end. Without perspective all of the card gets smaller, its ends the most.
+    const inside = (await drawsDepth(page)) ? 3 : 8;
+    const output = page.locator("output");
+    for (const name of ["Edit", "Delete"]) {
+      const other = page.getByRole("button", { name: name === "Edit" ? "Delete" : "Edit" });
+      await page.mouse.move(5, 5);
+      await expect(root).not.toHaveAttribute("data-tilting");
+      const button = await boxOf(page.getByRole("button", { name }));
+      const [right, bottom] = [button.x + button.width, button.y + button.height];
+      for (const [end, x, y] of [
+        ["right", right - inside, bottom - 14],
+        ["bottom", right - 14, bottom - inside],
+        ["left", button.x + 4, bottom - 14],
+      ] as const) {
+        await other.evaluate((el) => (el as HTMLElement).click());
+        await expect(output).not.toHaveText(name);
+        await page.mouse.move(x, y);
+        await expect.poll(() => light(root)).toBeGreaterThan(0.9);
+        await page.waitForTimeout(600);
+        await page.mouse.down();
+        await page.mouse.up();
+        await expect(output, `${name}, ${end} end`).toHaveText(name);
+      }
+    }
+  });
+}
+
+test("lies flat again under a dialog that was opened from it", async ({ page }) => {
+  const root = await open(page, "Under");
+  await page.getByRole("button", { name: "Compare" }).click();
+  await expect(root).toHaveAttribute("data-tilting");
+  const dialog = await boxOf(page.getByRole("dialog"));
+  const { x, y, width, height } = await boxOf(root);
+  // Over the dialog and over the card, and then on the dimmed page beside the dialog.
+  for (const [left, top] of [
+    [dialog.x + 20, dialog.y + dialog.height / 2],
+    [x + width - 40, y + height / 2],
+  ] as const) {
+    await page.mouse.move(left - 5, top);
+    await page.mouse.move(left, top);
+    await page.waitForTimeout(700);
+    await expect(root).not.toHaveAttribute("data-tilting");
+  }
 });
 
 test("lies flat again when it is scrolled away from a still pointer", async ({ page }) => {
@@ -130,19 +200,47 @@ for (const [how, hydrate, reducedMotion] of [
   });
 }
 
-for (const dark of [false, true]) {
-  test(`its muted text stays readable wherever the light is, ${dark ? "dark" : "light"}`, async ({
-    page,
-  }) => {
-    const root = await open(page, "Placed", { dark });
-    const text = root.locator("[data-slot=card-description]");
-    for (const across of [0.05, 0.35, 0.65, 0.95]) {
-      await restAt(page, root, across, 0.5);
-      expect(await opacity(root, "glare")).toBeGreaterThan(0.99);
-      const [worst] = await contrastNextToText(page, text, [0]);
-      expect(worst).toBeGreaterThanOrEqual(4.5);
-    }
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`its bright edge rests at 78%, off the words, with ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    const root = await open(page, "Placed");
+    const box = await boxOf(root);
+    await restAt(page, root, 0.5, 0.5);
+    await expect.poll(() => opacity(root, "glare")).toBeGreaterThan(0.99);
+    // The light alone: at the end of its bright edge there is far more red in it than blue.
+    await page.addStyleTag({
+      content: "[data-tilt-card-paper]{display:none}*{color:transparent!important}",
+    });
+    const row = await picture(page, { ...box, y: Math.round(box.y + box.height / 2), height: 1 });
+    const warmth = Array.from({ length: Math.floor(row.width) }, (_, x) => {
+      const [red = 0, , blue = 0] = row.at(x, 0);
+      return red - blue;
+    });
+    // A gradient at 108 degrees, whose line is as long as the box is in that direction.
+    const [sin, cos] = [Math.sin((72 * Math.PI) / 180), Math.cos((72 * Math.PI) / 180)];
+    const line = box.width * sin + box.height * cos;
+    const expected = box.width / 2 + (0.28 * line) / sin;
+    expect(Math.abs(warmth.indexOf(Math.max(...warmth)) - expected)).toBeLessThan(5);
   });
+}
+
+for (const dark of [false, true]) {
+  for (const [scene, what, texts] of [
+    ["Inks", "muted, link and error text", "[data-ink]"],
+    ["Muted", "muted text on a muted background", "[data-slot=card-description]"],
+  ] as const) {
+    test(`${what} stays readable wherever the light is, ${dark ? "dark" : "light"}`, async ({
+      page,
+    }) => {
+      const root = await open(page, scene, { dark });
+      for (const across of [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95]) {
+        await restAt(page, root, across, 0.5);
+        await expect.poll(() => opacity(root, "glare")).toBeGreaterThan(0.99);
+        for (const found of await contrastNextToText(page, root.locator(texts), [0]))
+          expect(found, `pointer at ${across}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
 }
 
 test("its paper takes the card's own background", async ({ page }) => {

@@ -1,4 +1,15 @@
-import { Button, CardContent, CardDescription, CardHeader, CardTitle, TiltCard } from "glowyx-ui";
+import {
+  Button,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  TiltCard,
+} from "glowyx-ui";
 import { useState } from "react";
 
 const place = { width: 340, margin: 60 } as const;
@@ -47,6 +58,52 @@ export function Corner() {
   );
 }
 
+/** Two small buttons close together, in the bottom right corner of a card that the test makes wider. */
+export function Icons() {
+  const [pressed, setPressed] = useState("");
+  return (
+    <main style={{ paddingTop: 1 }}>
+      <TiltCard style={place}>
+        <CardContent
+          style={{ display: "flex", justifyContent: "flex-end", gap: 4, paddingTop: 170 }}
+        >
+          {["Edit", "Delete"].map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-label={name}
+              style={{ width: 28, height: 28, padding: 0, border: 0 }}
+              onClick={() => setPressed(name)}
+            >
+              {name[0]}
+            </button>
+          ))}
+        </CardContent>
+      </TiltCard>
+      <output>{pressed}</output>
+    </main>
+  );
+}
+
+/** A card so big that the dialog it opens lies over it. */
+export function Under() {
+  return (
+    <main style={{ padding: 40 }}>
+      <TiltCard style={{ minHeight: 600 }}>
+        <CardContent>
+          <Dialog>
+            <DialogTrigger>Compare</DialogTrigger>
+            <DialogContent>
+              <DialogTitle>Plans</DialogTitle>
+              Two plans side by side.
+            </DialogContent>
+          </Dialog>
+        </CardContent>
+      </TiltCard>
+    </main>
+  );
+}
+
 export function Link() {
   return (
     <main style={{ padding: 60 }}>
@@ -62,8 +119,25 @@ export function Link() {
 
 export function Muted() {
   return (
-    <main style={{ padding: 24 }}>
-      <TiltCard style={{ background: "var(--muted)" }}>{words}</TiltCard>
+    <main style={{ paddingTop: 1 }}>
+      <TiltCard style={{ ...place, background: "var(--muted)" }}>{words}</TiltCard>
+    </main>
+  );
+}
+
+/** Muted, link and error text, on every line of the card. */
+export function Inks() {
+  return (
+    <main style={{ paddingTop: 1 }}>
+      <TiltCard style={place}>
+        <CardContent>
+          {["muted-foreground", "primary", "destructive"].map((ink) => (
+            <p key={ink} data-ink="" style={{ color: `var(--${ink})`, margin: "0 0 8px" }}>
+              Words long enough to fill all of the first line and to go on in the second one.
+            </p>
+          ))}
+        </CardContent>
+      </TiltCard>
     </main>
   );
 }
