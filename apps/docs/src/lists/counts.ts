@@ -3,11 +3,11 @@
 /** What the library holds. */
 export const counts = {
   /** Components, charts, effects and animated icons. */
-  components: 125,
+  components: 128,
   /** Each of them in each combination of its variants. */
-  looks: 5189,
+  looks: 5594,
   kinds: {
-    component: 92,
+    component: 95,
     chart: 4,
     effect: 17,
     icon: 12,
@@ -15,12 +15,12 @@ export const counts = {
     block: 1,
     theme: 1,
     font: 150,
-    lib: 128,
+    lib: 131,
   },
   categories: {
     forms: 29,
     dates: 4,
-    "data-display": 8,
+    "data-display": 11,
     media: 2,
     navigation: 11,
     layout: 8,

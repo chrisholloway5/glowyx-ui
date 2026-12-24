@@ -22,7 +22,7 @@ export default function StatusLive() {
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Button variant="outline" disabled={step === 1} onClick={() => setStep(1)}>
+      <Button variant="outline" loading={step === 1} onClick={() => setStep(1)}>
         Build the site
       </Button>
       {/* live: a screen reader says "Building", and later "Done". */}

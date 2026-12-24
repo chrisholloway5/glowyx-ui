@@ -485,6 +485,30 @@
       ]
     },
     {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One figure with its name, its change and room for a small chart.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status",
+      "description": "A dot or icon with a word: online, delayed, failed, or any state of your own.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
@@ -492,6 +516,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "A small label for a topic or a person that can be a link or be removed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tag.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5650,6 +5686,18 @@
       ]
     },
     {
+      "name": "scroll-box",
+      "type": "registry:component",
+      "title": "Scroll Box",
+      "description": "A box that scrolls, and a stop for the Tab key only while there is something to scroll.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-range",
       "type": "registry:lib",
       "title": "Scroll Range",
@@ -5694,6 +5742,18 @@
         {
           "path": "packages/ui/src/lib/skip-link-target.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stat-figure",
+      "type": "registry:component",
+      "title": "Stat Figure",
+      "description": "The number of a Stat, which gets smaller and then shorter where it doesn't fit.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stat-figure.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -5753,6 +5813,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/table-file.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-model",
+      "type": "registry:lib",
+      "title": "Table Model",
+      "description": "Types and pure functions that sort, filter, search and page rows of data.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/table-model.ts",
           "type": "registry:lib"
         }
       ]

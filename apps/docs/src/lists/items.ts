@@ -332,6 +332,7 @@ import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
+import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
@@ -355,7 +356,10 @@ import spinnerItem from "../content/items/spinner.ts";
 import splitTextItem from "../content/items/split-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
 import stackItem from "../content/items/stack.ts";
+import statItem from "../content/items/stat.ts";
+import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
+import statusItem from "../content/items/status.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import switchItem from "../content/items/switch.ts";
@@ -363,7 +367,9 @@ import tabNavItem from "../content/items/tab-nav.ts";
 import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableFileItem from "../content/items/table-file.ts";
+import tableModelItem from "../content/items/table-model.ts";
 import tabsItem from "../content/items/tabs.ts";
+import tagItem from "../content/items/tag.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
@@ -511,7 +517,10 @@ export const items: readonly Item[] = [
   iconTileItem,
   illustrationItem,
   kbdItem,
+  statItem,
+  statusItem,
   tableItem,
+  tagItem,
   avatarExtrasItem,
   imagePlaceholderItem,
   accordionItem,
@@ -900,15 +909,18 @@ export const items: readonly Item[] = [
   sampleScenesItem,
   sampleSeriesItem,
   sampleTasksItem,
+  scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,
   seededRandomItem,
   skipLinkTargetItem,
+  statFigureItem,
   stateIconItem,
   statusStylesItem,
   submitKeyItem,
   tabbableItem,
   tableFileItem,
+  tableModelItem,
   taskPartsItem,
   textCopiesItem,
   textHueItem,

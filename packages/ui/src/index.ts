@@ -857,6 +857,7 @@ export {
   type ResultMarkProps,
 } from "./components/ui/result-mark.js";
 export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
+export { ScrollBox, type ScrollBoxProps } from "./components/ui/scroll-box.js";
 export {
   Mark,
   type MarkOwnProps,
@@ -968,6 +969,35 @@ export {
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
 export { Spinner, type SpinnerOwnProps, type SpinnerProps } from "./components/ui/spinner.js";
 export { Stack, type StackOwnProps, type StackProps } from "./components/ui/stack.js";
+export {
+  Stat,
+  StatChange,
+  type StatChangeOwnProps,
+  type StatChangeProps,
+  StatChart,
+  type StatChartProps,
+  StatDetail,
+  type StatDetailProps,
+  StatGroup,
+  type StatGroupOwnProps,
+  type StatGroupProps,
+  StatLabel,
+  type StatLabelOwnProps,
+  type StatLabelProps,
+  type StatOwnProps,
+  type StatProps,
+  StatValue,
+  type StatValueOwnProps,
+  type StatValueProps,
+} from "./components/ui/stat.js";
+export {
+  Status,
+  StatusDot,
+  type StatusDotOwnProps,
+  type StatusDotProps,
+  type StatusOwnProps,
+  type StatusProps,
+} from "./components/ui/status.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   TabNav,
@@ -1012,6 +1042,19 @@ export {
   TabsTrigger,
   type TabsTriggerProps,
 } from "./components/ui/tabs.js";
+export {
+  Tag,
+  TagGroup,
+  type TagGroupItem,
+  type TagGroupLabels,
+  type TagGroupOwnProps,
+  type TagGroupProps,
+  type TagOwnProps,
+  type TagProps,
+  TagRemove,
+  type TagRemoveOwnProps,
+  type TagRemoveProps,
+} from "./components/ui/tag.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
   TimeField,
@@ -1675,6 +1718,23 @@ export {
   toCsv,
   toTsv,
 } from "./lib/table-file.js";
+export {
+  columnLabel,
+  compareValues,
+  type DataColumn,
+  type DataTableState,
+  type DataValue,
+  facetCounts,
+  filterRows,
+  pageRows,
+  searchRows,
+  sortRows,
+  type TableCellContext,
+  type TableEntry,
+  type TableFeature,
+  type TableSnapshot,
+  type TableTextOptions,
+} from "./lib/table-model.js";
 export { textCopies } from "./lib/text-copies.js";
 export { type Hue, hueClasses, hueFor } from "./lib/text-hue.js";
 export {

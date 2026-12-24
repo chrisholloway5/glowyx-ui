@@ -60,7 +60,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
 | [Illustration](https://chrisholloway5.github.io/glowyx-ui/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
+| [Stat](https://chrisholloway5.github.io/glowyx-ui/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
+| [Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | A semantic table with a caption, header, body, footer and sortable columns. |
+| [Tag](https://chrisholloway5.github.io/glowyx-ui/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
 
 ## Media
 

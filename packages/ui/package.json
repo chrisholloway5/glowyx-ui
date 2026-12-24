@@ -585,6 +585,10 @@
       "types": "./dist/components/ui/scroll-area.d.ts",
       "default": "./dist/components/ui/scroll-area.js"
     },
+    "./scroll-box": {
+      "types": "./dist/components/ui/scroll-box.d.ts",
+      "default": "./dist/components/ui/scroll-box.js"
+    },
     "./scroll-range": {
       "types": "./dist/lib/scroll-range.d.ts",
       "default": "./dist/lib/scroll-range.js"
@@ -665,9 +669,17 @@
       "types": "./dist/components/ui/stack.d.ts",
       "default": "./dist/components/ui/stack.js"
     },
+    "./stat": {
+      "types": "./dist/components/ui/stat.d.ts",
+      "default": "./dist/components/ui/stat.js"
+    },
     "./state-icon": {
       "types": "./dist/lib/state-icon.d.ts",
       "default": "./dist/lib/state-icon.js"
+    },
+    "./status": {
+      "types": "./dist/components/ui/status.d.ts",
+      "default": "./dist/components/ui/status.js"
     },
     "./submit-key": {
       "types": "./dist/lib/submit-key.d.ts",
@@ -693,9 +705,17 @@
       "types": "./dist/lib/table-file.d.ts",
       "default": "./dist/lib/table-file.js"
     },
+    "./table-model": {
+      "types": "./dist/lib/table-model.d.ts",
+      "default": "./dist/lib/table-model.js"
+    },
     "./tabs": {
       "types": "./dist/components/ui/tabs.d.ts",
       "default": "./dist/components/ui/tabs.js"
+    },
+    "./tag": {
+      "types": "./dist/components/ui/tag.d.ts",
+      "default": "./dist/components/ui/tag.js"
     },
     "./task-status-icon": {
       "types": "./dist/components/icons/task-status-icon.d.ts",

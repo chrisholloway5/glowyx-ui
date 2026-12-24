@@ -45,6 +45,8 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/skeleton.js",
   "dist/components/ui/spinner.js",
   "dist/components/ui/stack.js",
+  "dist/components/ui/stat.js",
+  "dist/components/ui/status.js",
   "dist/hooks/use-loader.js",
   "dist/hooks/use-part.js",
 ];

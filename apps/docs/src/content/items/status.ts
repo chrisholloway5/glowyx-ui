@@ -81,7 +81,7 @@ export default {
       id: "own-states",
       title: "Your own states",
       text: "Keep one list that gives each state its tone and its word, and use it everywhere. A state that the list doesn't have yet is drawn in grey.",
-      code: 'const states = {\n  shipped: { tone: "progress", word: "On its way" },\n  delivered: { tone: "success", word: "Delivered" },\n} as const;\n\n<Status tone={states[order.state].tone}>{states[order.state].word}</Status>',
+      code: 'const states = {\n  shipped: { tone: "progress", word: "On its way" },\n  delivered: { tone: "success", word: "Delivered" },\n} as const;\n\nconst state = states[order.state];\n\n<Status tone={state?.tone}>{state?.word ?? order.state}</Status>',
     },
   ],
   props: [
