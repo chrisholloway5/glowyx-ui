@@ -23,7 +23,7 @@ import {
 } from "../../lib/chart-shapes.js";
 import { colorOf, type Point, round } from "../../lib/chart-utils.js";
 
-// Physical sides: left-full right-full pl-3 pr-3 text-left text-right ml-(--chart-gutter-end) mr-(--chart-gutter). A plot runs from left to right on every page, and the names stand at the ends of its lines.
+// Physical sides: left-full right-full left-0.5 right-0.5 pl-3 pr-3 text-left text-right ml-(--chart-gutter-end) mr-(--chart-gutter). A plot runs from left to right on every page, and the names stand at the ends of its lines.
 
 /** Most points of one line: more can't be seen in a plot, and take a phone long to draw. */
 const MOST = 500;

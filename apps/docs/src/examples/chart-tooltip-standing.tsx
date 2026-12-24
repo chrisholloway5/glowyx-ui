@@ -3,7 +3,10 @@ import { ChartTooltip } from "glowyx-ui";
 export default function ChartTooltipStanding() {
   return (
     <div className="@container relative h-48 w-full max-w-md rounded-lg border border-border">
-      <span className="absolute top-3/4 left-1/2 size-3 -translate-1/2 rounded-full bg-chart-1" />
+      <span
+        className="absolute size-3 -translate-1/2 rounded-full bg-chart-1"
+        style={{ left: "50%", top: "75%" }}
+      />
       <ChartTooltip
         x={50}
         y={75}

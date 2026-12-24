@@ -13,7 +13,10 @@ export default function ChartTooltipVariant({
 }: CombinationOf<typeof chartTooltip>) {
   return (
     <div className="@container relative h-40 w-88 max-w-[calc(100vw-3rem)] rounded-md border border-border">
-      <span className="absolute top-4/5 left-1/4 size-2.5 -translate-1/2 rounded-full bg-chart-1" />
+      <span
+        className="absolute size-2.5 -translate-1/2 rounded-full bg-chart-1"
+        style={{ left: "25%", top: "80%" }}
+      />
       <ChartTooltip x={25} y={80} placement={placement} title="March">
         {plans.map(({ label, now, before }, index) => (
           <ChartTooltipRow

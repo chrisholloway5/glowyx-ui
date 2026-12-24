@@ -24,7 +24,7 @@ import { round } from "../../lib/chart-utils.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { ChartSwatch } from "./chart-legend.js";
 
-// Physical sides: left-(--chart-near) right-(--chart-near). It stands beside its mark, and a plot is never mirrored.
+// Physical sides: left-(--chart-near) right-(--chart-near) left-(--chart-left). It stands beside its mark, and a plot is never mirrored.
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
 const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;

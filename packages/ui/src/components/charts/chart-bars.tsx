@@ -9,8 +9,6 @@ import { type ChartTone, type FillStyle, toneStyle } from "../../lib/chart-marks
 import type { StackSpan } from "../../lib/chart-shapes.js";
 import { colorOf, round } from "../../lib/chart-utils.js";
 
-// Physical sides: left-0 rounded-l rounded-r. Bars grow from their baseline, and a plot is never mirrored.
-
 export type ChartBarLabels = "none" | "outside" | "inside" | "auto";
 
 export interface ChartBarsProps {

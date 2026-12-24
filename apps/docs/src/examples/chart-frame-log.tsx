@@ -20,7 +20,7 @@ function Pins() {
         className="absolute bottom-0 w-px -translate-x-1/2 bg-foreground/30"
         style={{ left: `${x}%`, top: `${y}%` }}
       >
-        <span className="absolute -top-1.5 -left-1.5 size-3 rounded-full bg-chart-4 forced-colors:bg-[CanvasText]" />
+        <span className="absolute -start-1.5 -top-1.5 size-3 rounded-full bg-chart-4 forced-colors:bg-[CanvasText]" />
       </span>
     );
   });
