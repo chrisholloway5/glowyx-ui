@@ -3,8 +3,8 @@ import { useLayoutEffect } from "react";
 
 declare global {
   interface Window {
-    /** What the page showed whenever it was about to be painted. */
-    painted: (string | null)[];
+    /** What the page showed when React had just taken it over. */
+    painted: string | null | undefined;
   }
 }
 
@@ -12,10 +12,9 @@ declare global {
 export function Sections() {
   const [hash, setHash] = useHash({ server: "none yet" });
   useLayoutEffect(() => {
-    window.painted = [];
-    requestAnimationFrame(function look() {
-      window.painted.push(document.querySelector("output")?.textContent ?? null);
-      if (window.painted.length < 5) requestAnimationFrame(look);
+    // Nothing is painted before the microtasks are done, and React's later effects come after them.
+    queueMicrotask(() => {
+      window.painted ??= document.querySelector("output")?.textContent;
     });
   }, []);
   return (

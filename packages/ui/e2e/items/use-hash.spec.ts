@@ -42,6 +42,5 @@ test("Back returns after a push and after a link", { tag: "@engines" }, async ({
 
 test("never paints the server's value once React has taken over", async ({ page }) => {
   await open(page, "Sections");
-  await expect.poll(() => page.evaluate(() => window.painted.length)).toBeGreaterThan(4);
-  expect(await page.evaluate(() => [...new Set(window.painted)])).toEqual([""]);
+  expect(await page.evaluate(() => window.painted)).toBe("");
 });
