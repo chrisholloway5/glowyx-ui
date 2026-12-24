@@ -53,13 +53,16 @@ export function jointPath(from: FunnelSpan, to: FunnelSpan, smooth: boolean): st
     : `M${a} 0H${b}L${d} 100H${c}Z`;
 }
 
-/** Small shares keep two figures, and one just beside the whole isn't rounded up to it. */
+/** Small shares keep two figures, and one just beside the whole has as many as it takes not to read as all of it. */
 export function writeRate(rate: number, locale: Intl.LocalesArgument): string {
+  const off = Math.abs(1 - rate) * 100;
   return new Intl.NumberFormat(locale, {
     style: "percent",
     ...(rate < 0.1
       ? { maximumSignificantDigits: 2 }
-      : { maximumFractionDigits: rate !== 1 && Math.abs(1 - rate) < 0.01 ? 1 : 0 }),
+      : {
+          maximumFractionDigits: off > 0 && off < 1 ? Math.min(20, Math.ceil(-Math.log10(off))) : 0,
+        }),
   }).format(rate);
 }
 
