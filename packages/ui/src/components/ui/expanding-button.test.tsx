@@ -40,6 +40,25 @@ describe("ExpandingButton", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("keeps a link's icon and passes it nothing that only a button knows", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <ExpandingButton
+        icon={icon}
+        label="Contact"
+        loading
+        disabled
+        nativeButton={false}
+        focusableWhenDisabled
+        render={<a href="/contact" />}
+      />,
+    );
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+    expect(screen.getByRole("link")).not.toHaveAttribute("disabled");
+    expect(screen.getByTestId("icon").parentElement).not.toHaveClass("invisible");
+  });
+
   it("stays closed when it is out of use, but doesn't lose its name", () => {
     const onClick = vi.fn();
     render(<ExpandingButton icon={icon} label="Write" disabled onClick={onClick} />);

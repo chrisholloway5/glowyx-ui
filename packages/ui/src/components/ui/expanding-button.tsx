@@ -115,6 +115,9 @@ export const ExpandingButton = forwardRef<HTMLElement, ExpandingButtonProps>(
       variant = "default",
       size = "md",
       loading = false,
+      disabled,
+      focusableWhenDisabled,
+      nativeButton,
       render,
       className,
       ...props
@@ -122,6 +125,9 @@ export const ExpandingButton = forwardRef<HTMLElement, ExpandingButtonProps>(
     ref,
   ) {
     const hovers = expandOn === "hover";
+    const link = isLink(render);
+    // Only a button can be at work, or out of use.
+    const busy = loading && !link;
     const classes = cn(
       "group/expanding-button justify-start gap-0",
       variant === "outline" ? "px-0" : "px-px",
@@ -129,7 +135,7 @@ export const ExpandingButton = forwardRef<HTMLElement, ExpandingButtonProps>(
       heights[size],
       "transition-[color,background-color,border-color,box-shadow]",
       variant === "default" && [light.held, hovers && light.hover],
-      loading && ["[&>[data-slot=button-spinner]]:absolute", spinners[side][size]],
+      busy && ["[&>[data-slot=button-spinner]]:absolute", spinners[side][size]],
     );
     const own = {
       "data-slot": "expanding-button",
@@ -146,7 +152,7 @@ export const ExpandingButton = forwardRef<HTMLElement, ExpandingButtonProps>(
           className={cn(
             "flex shrink-0 items-center justify-center",
             iconSizes[size],
-            loading && "invisible",
+            busy && "invisible",
           )}
         >
           {icon}
@@ -168,7 +174,7 @@ export const ExpandingButton = forwardRef<HTMLElement, ExpandingButtonProps>(
       </>
     );
 
-    const button = isLink(render) ? (
+    const button = link ? (
       <ExpandingLink
         {...own}
         {...(props as PartProps<"a">)}
@@ -189,6 +195,9 @@ export const ExpandingButton = forwardRef<HTMLElement, ExpandingButtonProps>(
         variant={variant}
         size={size}
         loading={loading}
+        disabled={disabled}
+        focusableWhenDisabled={focusableWhenDisabled}
+        nativeButton={nativeButton}
         render={render}
         className={mergeClassName(classes, className)}
         {...props}
