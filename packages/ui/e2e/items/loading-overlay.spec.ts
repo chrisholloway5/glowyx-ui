@@ -81,3 +81,15 @@ test("the indicator stays in the middle of what can be seen", async ({ page }) =
     await expect.poll(async () => Math.abs((await middle()) - 300)).toBeLessThan(20);
   }
 });
+
+test("an empty part has room for the indicator, for as long as it works", async ({ page }) => {
+  await open(page, "Empty");
+  const height = () =>
+    page
+      .locator("[data-slot=loading-overlay]")
+      .evaluate((overlay) => overlay.getBoundingClientRect().height);
+  await expect(veil(page)).toBeVisible();
+  expect(await height()).toBe(128);
+  await button(page, "Finish").click();
+  await expect.poll(height).toBe(0);
+});
