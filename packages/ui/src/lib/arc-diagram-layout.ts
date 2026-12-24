@@ -94,11 +94,14 @@ export const groupsOf = ({ nodes }: Graph): string[] => [
   ...new Set(nodes.flatMap(({ group }) => (group ? [group] : []))),
 ];
 
-/** The colour that all nodes of a group have been given, or none where they differ or have the group's own. */
-export function groupColor({ nodes }: Graph, name: string): string | undefined {
-  const colors = new Set(nodes.flatMap(({ group, color }) => (group === name ? [color] : [])));
-  return colors.size === 1 ? [...colors][0] : undefined;
-}
+/** The groups for a legend. One whose nodes were all given the same colour has that, and the others the chart's. */
+export const groupLegend = (graph: Graph) =>
+  groupsOf(graph).map((name) => {
+    const colors = new Set(
+      graph.nodes.flatMap(({ group, color }) => (group === name ? [color] : [])),
+    );
+    return { key: name, label: name, color: colors.size === 1 ? [...colors][0] : undefined };
+  });
 
 export interface Arc {
   /** Its place in the graph's links. */

@@ -49,6 +49,18 @@ const LISTED = 12;
 export const linkCount = ({ outgoing, incoming }: LinkedNode): number =>
   new Set([...outgoing, ...incoming]).size;
 
+/** The whole diagram in a sentence. Of several with the most links it names the first. */
+export function arcSummary({ nodes, links }: Graph, words: ArcDiagramText): string {
+  const counts = nodes.map(linkCount);
+  const most = Math.max(0, ...counts);
+  return fillTemplate(links.length > 0 ? words.summary : words.unlinked, {
+    names: nodes.length,
+    links: links.length,
+    name: nodes[counts.indexOf(most)]?.name ?? "",
+    most,
+  });
+}
+
 export interface ArcFactsOptions {
   net: Graph;
   /** The nodes that each is linked with. */

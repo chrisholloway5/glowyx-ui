@@ -20,7 +20,7 @@ import {
   arcOrder,
   arcsOf,
   dotSizes,
-  groupColor,
+  groupLegend,
   groupsOf,
   nameRoom,
   nameSize,
@@ -31,6 +31,7 @@ import {
   type ArcDiagramText,
   arcFacts,
   arcSeries,
+  arcSummary,
   arcWords,
   linkCount,
 } from "../../lib/arc-diagram-text.js";
@@ -201,7 +202,6 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
   const look = arcLooks[orientation];
   const least = arcHeights[size];
   const lines = Math.max(1, ...names.map((name) => name.lines));
-  const most = counts.indexOf(Math.max(...counts));
 
   const at = (node: number) => ({ "--arc-at": percent(drawn[node] ?? 0) });
   const arcOf = ({ link, source, target, from, span, most: high, back }: Arc) => {
@@ -302,12 +302,7 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
       ref={ref}
       slot={slot}
       empty={count === 0}
-      summaryText={fillTemplate(net.links.length > 0 ? words.summary : words.unlinked, {
-        names: count,
-        links: net.links.length,
-        name: all[most]?.name ?? "",
-        most: counts[most] ?? 0,
-      })}
+      summaryText={arcSummary(net, words)}
       table={{
         head: [indexLabel, ...factsOf(0).map(({ label }) => label)],
         rows: row.map((node) => ({
@@ -327,15 +322,7 @@ export const ArcDiagram = forwardRef<HTMLElement, ArcDiagramProps>(function ArcD
     >
       {legend && colored && groups.length > 1 ? (
         // The table for screen readers has each name's group.
-        <ChartLegend
-          aria-hidden="true"
-          swatch="dot"
-          series={groups.map((group) => ({
-            key: group,
-            label: group,
-            color: groupColor(net, group),
-          }))}
-        />
+        <ChartLegend aria-hidden="true" swatch="dot" series={groupLegend(net)} />
       ) : null}
       <ChartFigurePlot slot={slot} label={props.label} cursor={cursor} plotRef={plotRef}>
         <div
