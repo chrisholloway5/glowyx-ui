@@ -70,7 +70,7 @@ export interface PermissionAnswer<Name extends PermissionName = PermissionName> 
   /** What came with a yes. A stream is missing when the component was gone by then: it is stopped. */
   result?: PermissionResults[Name] | undefined;
   /** What went wrong without a no, such as a camera that another app uses. */
-  error?: unknown;
+  error?: unknown | undefined;
 }
 
 interface Found {
