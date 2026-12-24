@@ -74,7 +74,7 @@ export default {
     {
       id: "own-requests",
       title: "When you send it yourself",
-      text: "Send the FormData of the form, not values from your state: the trap's two fields are only in the form.",
+      text: "Send the FormData of the form, not values from your state or from the Form's `onFormSubmit`: neither has the trap's two fields, and the server would take every robot for a person.",
       code: 'onSubmit={(event) => {\n  event.preventDefault();\n  fetch("/api/message", { method: "POST", body: new FormData(event.currentTarget) });\n}}',
     },
   ],

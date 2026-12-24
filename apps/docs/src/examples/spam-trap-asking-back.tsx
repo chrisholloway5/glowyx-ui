@@ -54,7 +54,7 @@ export default function SpamTrapAskingBack() {
         Subscribe
       </Button>
       <p role="status" className="text-sm empty:-mt-6">
-        {answer.ask ? "That was quick. Tick the box and send it again." : answer.message}
+        {answer.ask ? "Are you a person? Tick the box and send it again." : answer.message}
       </p>
     </Form>
   );
