@@ -78,13 +78,13 @@ export function PieceFacts({ item }: { item: DrawnItem | HookItem }) {
   ].filter((fact) => fact !== null);
   if (facts.length === 0) return null;
   return (
-    <ul className="flex flex-wrap gap-x-2 [&_a]:decoration-border [&_a]:hover:text-foreground [&_a]:hover:decoration-current">
+    <ul className="flex gap-x-2 max-sm:flex-col sm:flex-wrap [&_a]:decoration-border [&_a]:hover:text-foreground [&_a]:hover:decoration-current">
       {facts.map((fact, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list, never reordered
         <li key={index}>
           {fact}
           {index < facts.length - 1 ? (
-            <span aria-hidden="true" className="ps-2">
+            <span aria-hidden="true" className="ps-2 max-sm:hidden">
               ·
             </span>
           ) : null}

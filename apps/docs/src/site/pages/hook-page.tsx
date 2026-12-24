@@ -20,7 +20,7 @@ import {
 function Reference({ title, signature, parameters, returns }: HookItem) {
   return (
     <>
-      <CodeBlock lang="ts" code={signature} />
+      <CodeBlock lang="ts" code={signature} wrap />
       {Object.keys(parameters).length > 0 ? (
         <PropsTable
           table={{ component: title, rows: parameters }}
