@@ -14,15 +14,24 @@
 @import "tailwindcss/utilities.css" source(none);
 @import "./theme-only.css";
 
-/* A keyframe name belongs to the whole page, so Tailwind's spin and pulse get names of our own. */
+/* A keyframe name belongs to the whole page, so Tailwind's own get names of ours. */
 @theme inline reference {
   --animate-spin: glowyx-spin 1s linear infinite;
   --animate-pulse: glowyx-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-ping: glowyx-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @keyframes glowyx-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes glowyx-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
   }
 }
 
