@@ -223,7 +223,7 @@ export default {
   ],
   imports: ["TaskTray", "TaskTrayProvider"],
   usage:
-    "// In the root layout, above all that changes with the page.\n<TaskTrayProvider>\n  {children}\n  <TaskTray />\n</TaskTrayProvider>",
+    "// In the root layout, above all that changes with the page.\n<TaskTrayProvider>\n  <main>Your pages</main>\n  <TaskTray />\n</TaskTrayProvider>",
   examples: ["task-tray-uploads", "task-tray-failing", "task-tray-export", "task-tray-navigation"],
   exampleTitles: {
     "task-tray-uploads": "Files, three at a time",
@@ -251,11 +251,22 @@ export default {
   ],
   props: [
     { component: "TaskTrayProvider", rows: provider },
-    { component: "TaskTray", rows: tray, inherits: renderNote("section") },
+    {
+      component: "TaskTray",
+      rows: tray,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any section attribute. More on render in",
+      },
+    },
     { component: "useTaskTray", rows: hook },
     { component: "The options of run", rows: options },
     { component: "TaskTrayTask", rows: task },
-    { component: "TaskTrayItem", rows: item, inherits: renderNote("li") },
+    {
+      component: "TaskTrayItem",
+      rows: item,
+      inherits: { ...renderNote("div"), text: "Also takes any li attribute. More on render in" },
+    },
     {
       component: "TaskTrayHeader",
       rows: {

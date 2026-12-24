@@ -52,7 +52,13 @@ function job() {
   };
 }
 
-function Page({ work, onDone }: { work: () => Promise<string>; onDone: () => void }) {
+function Page({
+  work,
+  onDone,
+}: {
+  work: (context: TaskTrayRunContext) => Promise<string>;
+  onDone: () => void;
+}) {
   const { run } = useTaskTray();
   return (
     <button type="button" onClick={() => run({ title: "a.pdf" }, work, { onDone })}>
@@ -117,7 +123,7 @@ describe("TaskTray", () => {
     const onDone = vi.fn();
     const app = (page: boolean) => (
       <TaskTrayProvider>
-        {page && <Page work={report.work as () => Promise<string>} onDone={onDone} />}
+        {page && <Page work={report.work} onDone={onDone} />}
         <TaskTray />
       </TaskTrayProvider>
     );

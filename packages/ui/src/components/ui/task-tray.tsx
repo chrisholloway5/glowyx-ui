@@ -1015,13 +1015,17 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(function TaskTray
     if (!isLast) setOpen(false);
   };
   const isThere = tasks.length > 0;
+  const [wasThere, setWasThere] = useState(isThere);
+  if (wasThere !== isThere) {
+    setWasThere(isThere);
+    // The next task finds it as the first one did.
+    if (!isThere) setWanted(defaultOpen ?? null);
+  }
   useEffect(() => {
     if (isThere) return;
-    // The next task finds it as the first one did.
-    setWanted(defaultOpen ?? null);
     const { activeElement, body } = document;
     if (!activeElement || activeElement === body) before.current?.focus();
-  }, [isThere, defaultOpen]);
+  }, [isThere]);
 
   const value: TrayValue = {
     open,

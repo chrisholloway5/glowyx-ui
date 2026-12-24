@@ -240,7 +240,7 @@ export default {
     axes: {
       side: ["end", "start"],
       size: ["sm", "md"],
-      state: ["ready", "loading", "error"],
+      state: ["ready", "loading"],
     },
   },
   keyboard: [

@@ -642,6 +642,8 @@ export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
   },
 );
 
+type DrawerContainer = Pick<DrawerContentProps, "container">;
+
 export interface HelpPanelOwnProps {
   /**
    * `beside` takes room next to the page, `over` is a drawer that leaves the page in use, and on a phone
@@ -653,7 +655,7 @@ export interface HelpPanelOwnProps {
   /** The side it stands on, in the reading direction. Default `"end"`. */
   side?: "start" | "end" | undefined;
   /** The element a drawer or a sheet is rendered into. Default: the body. */
-  container?: DrawerContentProps["container"] | undefined;
+  container?: DrawerContainer["container"] | undefined;
   /** Default: a HelpPanelContent. */
   children?: ReactNode | undefined;
 }
