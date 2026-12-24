@@ -1,0 +1,20 @@
+{
+  "id": "thought-bubble",
+  "title": "Thought bubble",
+  "category": "ai",
+  "tags": ["thinking", "reasoning", "idea", "imagine", "consider"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6.75 15.25A4.25 4.25 0 0 1 5 7.25A4.5 4.5 0 0 1 13 4.5A4 4 0 0 1 19.25 7.25A4.25 4.25 0 0 1 17.25 15.25A8 8 0 0 1 6.75 15.25Z"
+    },
+    {
+      "role": "dot",
+      "circle": [6.5, 20, 1.75]
+    },
+    {
+      "role": "dot",
+      "circle": [2.75, 21.25, 1]
+    }
+  ]
+}

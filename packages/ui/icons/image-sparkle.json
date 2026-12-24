@@ -1,0 +1,18 @@
+{
+  "id": "image-sparkle",
+  "title": "AI image",
+  "category": "ai",
+  "tags": ["generate image", "text to image", "ai art", "enhance photo"],
+  "shapes": [
+    {
+      "part": "image"
+    },
+    {
+      "role": "dot",
+      "path": "M18.25 2A0.5 0.5 0 0 1 19.25 2C19.5 4 20 4.5 22 4.75A0.5 0.5 0 0 1 22 5.75C20 6 19.5 6.5 19.25 8.5A0.5 0.5 0 0 1 18.25 8.5C18 6.5 17.5 6 15.5 5.75A0.5 0.5 0 0 1 15.5 4.75C17.5 4.5 18 4 18.25 2Z",
+      "clear": {
+        "rect": [13.5, -1.5, 12, 12, 5.25]
+      }
+    }
+  ]
+}

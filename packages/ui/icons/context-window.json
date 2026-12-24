@@ -1,0 +1,15 @@
+{
+  "id": "context-window",
+  "title": "Context window",
+  "category": "ai",
+  "tags": ["tokens", "memory limit", "context length", "capacity"],
+  "shapes": [
+    {
+      "part": "window"
+    },
+    {
+      "role": "dot",
+      "rect": [5.25, 13.5, 13.5, 3.75, 1]
+    }
+  ]
+}

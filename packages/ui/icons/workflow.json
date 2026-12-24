@@ -1,0 +1,31 @@
+{
+  "id": "workflow",
+  "title": "Workflow",
+  "category": "ai",
+  "tags": ["automation", "process", "steps", "flowchart", "logic"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 6, 6, 1.5]
+    },
+    {
+      "role": "body",
+      "points": [[17.25, 2.25], [21.75, 6.75], [17.25, 11.25], [12.75, 6.75]],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 3]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 6.75, 13, 6.75]
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 11], [17.25, 18.75, 3], [8.25, 18.75]]
+    }
+  ]
+}
