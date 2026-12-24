@@ -160,7 +160,10 @@ function isSame(a: unknown, b: unknown): boolean {
   if (a instanceof Intl.Locale && b instanceof Intl.Locale) return String(a) === String(b);
   if (!isPlain(a) || !isPlain(b)) return false;
   const keys = Object.keys(a);
-  return keys.length === Object.keys(b).length && keys.every((key) => isSame(a[key], b[key]));
+  // `key in b`: with an undefined value in one of them, equal numbers of keys can be other keys.
+  return (
+    keys.length === Object.keys(b).length && keys.every((key) => key in b && isSame(a[key], b[key]))
+  );
 }
 
 /** The object of an earlier render while it says the same, so that what depends on it rests. */

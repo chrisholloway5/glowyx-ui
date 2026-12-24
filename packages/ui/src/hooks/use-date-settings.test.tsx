@@ -118,6 +118,14 @@ it("gives the same object while a component's own props say the same", () => {
   expect(result.current.labels.today).toBe("Jetzt");
 });
 
+it("sees a setting that takes the place of an undefined one", () => {
+  const { result, rerender } = renderHook((own: DateSettings) => useDateSettings(own), {
+    initialProps: { timeZone: undefined, hourCycle: 24 } as DateSettings,
+  });
+  rerender({ hourCycle: 24, locale: "de-DE" });
+  expect(result.current.locale).toBe("de-DE");
+});
+
 it("takes a function written in the render without going round in circles", () => {
   const { result, rerender } = renderHook(
     ({ word }) => useDateSettings({ labels: { week: (week) => `${word} ${week}` } }),
