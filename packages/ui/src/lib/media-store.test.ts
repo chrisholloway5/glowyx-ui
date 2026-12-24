@@ -5,20 +5,16 @@ const WIDE = "(min-width: 48rem)";
 
 /** A window whose answers a test sets, with a list for each time it is asked. */
 function stubMedia(answers: Record<string, boolean> = {}) {
-  const lists: { query: string; target: EventTarget; add: ReturnType<typeof vi.fn> }[] = [];
   const listeners = new Set<() => void>();
   const matchMedia = vi.fn((query: string) => {
-    const add = vi.fn((_: string, listener: () => void) => listeners.add(listener));
-    const list = {
+    return {
       get matches() {
         return answers[query] ?? false;
       },
       media: query in answers ? query : "not all",
-      addEventListener: add,
+      addEventListener: (_: string, listener: () => void) => listeners.add(listener),
       removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
     };
-    lists.push({ query, target: new EventTarget(), add });
-    return list;
   });
   vi.stubGlobal("matchMedia", matchMedia);
   return {
