@@ -216,7 +216,8 @@ function drawMark(
         aria-label={visible ? undefined : word}
         aria-hidden={visible || undefined}
         className={cn(
-          "shrink-0 [print-color-adjust:exact]",
+          // An svg keeps its colour in forced colours, and could be black on black.
+          "shrink-0 [print-color-adjust:exact] forced-colors:text-inherit",
           size === "sm" ? "size-3.5" : "size-4",
           kind.color,
         )}
@@ -887,6 +888,7 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
 ) {
   const words = { ...quickAddLabels, ...labels };
   const id = useId();
+  const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const setInput = useMergedRefs(input, ref);
   const [text, setText] = useState("");
@@ -901,8 +903,11 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
     if (!ok) return;
     setText("");
     setLines(null);
-    // The button that was pressed goes with the question, and the next task is typed here.
-    input.current?.focus();
+    // The button that was pressed goes with the question, and the next task is typed here. Whoever has
+    // gone elsewhere meanwhile stays there. Safari gives a pressed button no focus: then nothing has it.
+    const { activeElement } = document;
+    if (!activeElement || activeElement === document.body || root.current?.contains(activeElement))
+      input.current?.focus();
     announce(words.added(titles));
   };
   const addText = () => {
@@ -929,7 +934,9 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
   };
   const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
-    if (event.defaultPrevented || event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    // The Enter that ends a Japanese or Chinese word adds nothing. Safari tells only by 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    if (event.defaultPrevented || event.key !== "Enter") return;
     // A form around it isn't what Enter sends here.
     event.preventDefault();
     addText();
@@ -938,6 +945,7 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
   const failed = error !== null && !pending;
   return (
     <div
+      ref={root}
       data-slot="task-quick-add"
       className={cn("relative flex w-full min-w-0 flex-col gap-2", className)}
     >
@@ -963,8 +971,8 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
           autoComplete="off"
           aria-label={words.field}
           placeholder={words.field}
-          aria-describedby={failed ? `${id}-failed` : undefined}
           {...props}
+          aria-describedby={cn(props["aria-describedby"], failed && `${id}-failed`) || undefined}
           value={text}
           disabled={disabled}
           // It keeps the focus while the task is on its way, and what is typed then isn't lost.
@@ -1026,13 +1034,19 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
             {lines.length > PREVIEW && <li>{words.more(lines.length - PREVIEW)}</li>}
           </ul>
           <div data-slot="task-quick-add-actions" className="flex flex-wrap gap-2">
-            <Button size="sm" autoFocus loading={pending} onClick={() => void add(lines)}>
+            <Button
+              size="sm"
+              autoFocus
+              loading={pending}
+              disabled={disabled}
+              onClick={() => void add(lines)}
+            >
               {words.addAll(lines.length)}
             </Button>
             <Button
               size="sm"
               variant="outline"
-              disabled={pending}
+              disabled={disabled || pending}
               onClick={() => void add([lines.join(" ")])}
             >
               {words.addAsOne}

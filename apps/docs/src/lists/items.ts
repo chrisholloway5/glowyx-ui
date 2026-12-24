@@ -313,9 +313,11 @@ import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
 import sampleArticlesItem from "../content/items/sample-articles.ts";
+import samplePeopleItem from "../content/items/sample-people.ts";
 import samplePicturesItem from "../content/items/sample-pictures.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
+import sampleTasksItem from "../content/items/sample-tasks.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
@@ -348,6 +350,7 @@ import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableFileItem from "../content/items/table-file.ts";
 import tabsItem from "../content/items/tabs.ts";
+import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
 import textHueItem from "../content/items/text-hue.ts";
@@ -855,9 +858,11 @@ export const items: readonly Item[] = [
   safeReturnPathItem,
   safeUrlItem,
   sampleArticlesItem,
+  samplePeopleItem,
   samplePicturesItem,
   sampleScenesItem,
   sampleSeriesItem,
+  sampleTasksItem,
   scrollRangeItem,
   scrollToStartItem,
   seededRandomItem,
@@ -867,6 +872,7 @@ export const items: readonly Item[] = [
   submitKeyItem,
   tabbableItem,
   tableFileItem,
+  taskPartsItem,
   textCopiesItem,
   textHueItem,
   textMaskItem,

@@ -5373,6 +5373,18 @@
       ]
     },
     {
+      "name": "sample-people",
+      "type": "registry:component",
+      "title": "Sample People",
+      "description": "Twenty-four invented people with roles, teams and avatars for app templates.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-people.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sample-pictures",
       "type": "registry:component",
       "title": "Sample Pictures",
@@ -5404,6 +5416,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sample-series.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sample-tasks",
+      "type": "registry:lib",
+      "title": "Sample Tasks",
+      "description": "Forty-eight invented tasks of three projects, for lists, boards and plans.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sample-tasks.ts",
           "type": "registry:lib"
         }
       ]
@@ -5513,6 +5537,18 @@
         {
           "path": "packages/ui/src/lib/table-file.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "task-parts",
+      "type": "registry:component",
+      "title": "Task Parts",
+      "description": "The marks, pickers and fields for tasks that lists, boards and projects share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/task-parts.tsx",
+          "type": "registry:ui"
         }
       ]
     },

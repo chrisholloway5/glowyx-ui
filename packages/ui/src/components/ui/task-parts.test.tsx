@@ -11,6 +11,7 @@ import { userEvent } from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Field, FieldLabel } from "./field.js";
 import { samplePeople } from "./sample-people.js";
 import {
   AssigneePicker,
@@ -180,6 +181,17 @@ describe("AssigneePicker", () => {
     await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
   });
 
+  it("is found by the label of its Field, and still says who has the task", async () => {
+    render(
+      <Field>
+        <FieldLabel>Owner</FieldLabel>
+        <AssigneePicker variant="field" people={people} defaultValue={[ada.id]} />
+      </Field>,
+    );
+    const button = screen.getByRole("combobox", { name: /Owner/ });
+    expect(button).toHaveTextContent("Ada Berg");
+  });
+
   it("can't be opened while it is read-only or disabled", async () => {
     const { user } = show({ readOnly: true });
     await user.click(screen.getByRole("combobox"));
@@ -310,6 +322,58 @@ describe("TaskQuickAdd", () => {
   it("leaves one pasted line to the browser", () => {
     render(<TaskQuickAdd onAdd={() => {}} />);
     expect(paste(screen.getByRole("textbox"), "Buy the paint\n")).toBe(false);
+  });
+
+  it("leaves the focus where the reader has gone while the task was on its way", async () => {
+    const user = userEvent.setup();
+    let keep = () => {};
+    const onAdd = () => new Promise<void>((resolve) => (keep = resolve));
+    render(
+      <>
+        <TaskQuickAdd onAdd={onAdd} />
+        <button type="button">Elsewhere</button>
+      </>,
+    );
+    const field = screen.getByRole("textbox");
+    await user.type(field, "Buy the paint{Enter}");
+    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    await user.click(elsewhere);
+    await act(async () => keep());
+    await waitFor(() => expect(field).toHaveValue(""));
+    expect(elsewhere).toHaveFocus();
+  });
+
+  it("doesn't take the Enter that ends a Japanese word in Safari for its own", async () => {
+    const onAdd = vi.fn();
+    render(<TaskQuickAdd onAdd={onAdd} />);
+    const field = screen.getByRole("textbox");
+    fireEvent.change(field, { target: { value: "塗料" } });
+    fireEvent.keyDown(field, { key: "Enter", keyCode: 229 });
+    expect(onAdd).not.toHaveBeenCalled();
+  });
+
+  it("adds no pasted lines once it is disabled", () => {
+    const { rerender } = render(<TaskQuickAdd onAdd={() => {}} />);
+    paste(screen.getByRole("textbox"), "Ada\nBo");
+    rerender(<TaskQuickAdd onAdd={() => {}} disabled />);
+    expect(screen.getByRole("button", { name: "Add 2 tasks" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Add as one" })).toBeDisabled();
+  });
+
+  it("is described by a hint of the page's and by what went wrong", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <TaskQuickAdd aria-describedby="hint" onAdd={() => Promise.reject(new Error("offline"))} />
+        <p id="hint">One line for each task.</p>
+      </>,
+    );
+    const field = screen.getByRole("textbox");
+    expect(field).toHaveAccessibleDescription("One line for each task.");
+    await user.type(field, "Buy the paint{Enter}");
+    await waitFor(() =>
+      expect(field).toHaveAccessibleDescription(/One line for each task\..*couldn't be added/),
+    );
   });
 
   it("keeps the text when it is refused, and says so", async () => {

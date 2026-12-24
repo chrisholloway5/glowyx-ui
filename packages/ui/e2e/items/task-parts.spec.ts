@@ -55,3 +55,21 @@ test("asks about pasted lines and has the focus back in the field", async ({ pag
   await expect(page.getByTestId("added").getByRole("listitem")).toHaveCount(3);
   await expect(field).toBeFocused();
 });
+
+test.describe("forced colours", () => {
+  test.use({ contextOptions: { forcedColors: "active" }, colorScheme: "dark" });
+
+  test("draws the marks in the text's colour", async ({ page }) => {
+    await open(page);
+    const colours = await page
+      .locator("[data-slot=priority-mark], [data-slot=task-state-mark]")
+      .evaluateAll((marks) =>
+        marks.map((mark) => {
+          const shape = mark.querySelector("svg") as SVGElement;
+          return [getComputedStyle(shape).color, getComputedStyle(mark).color];
+        }),
+      );
+    expect(colours.length).toBeGreaterThan(9);
+    for (const [shape, text] of colours) expect(shape).toBe(text);
+  });
+});
