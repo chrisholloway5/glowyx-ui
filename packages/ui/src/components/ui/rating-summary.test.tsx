@@ -84,6 +84,29 @@ describe("RatingSummary", () => {
     }
   });
 
+  it("draws no bars beside the words for none", () => {
+    render(<Summary count={0} distribution={spread} />);
+    expect(root()).toHaveTextContent(/^No reviews yet ?$/);
+    expect(screen.queryByRole("list")).toBeNull();
+  });
+
+  it("takes null for a number that isn't known", () => {
+    const { rerender } = render(<Summary average={null} count={null} distribution={{ 4: 2 }} />);
+    expect(seen()).toBe("4.0");
+    expect(slot("count")).toHaveTextContent("2 reviews");
+    rerender(<Summary average={null} count={null} distribution={null} />);
+    expect(root()).toHaveTextContent(/^No reviews yet ?$/);
+  });
+
+  it("keeps the score and the count apart in the name of a link around them", () => {
+    render(
+      <a href="/jacket">
+        <Summary layout="inline" average={4.6} count={312} />
+      </a>,
+    );
+    expect(screen.getByRole("link")).toHaveAccessibleName("4.6 out of 5 312 reviews");
+  });
+
   it("shortens a large count, and reads the whole one", () => {
     render(<Summary average={4.6} count={12345} />);
     expect(slot("seen")?.closest("[data-slot=rating-summary-count]")).toBeNull();
@@ -96,6 +119,8 @@ describe("RatingSummary", () => {
     const { rerender } = render(<Summary average={8.7} count={40} max={10} layout="inline" />);
     expect(seen()).toBe("8.7/10");
     expect(slot("stars")).toBeNull();
+    // Without a star nothing says what the number counts.
+    expect(slot("count")).toHaveTextContent(/^40 reviews$/);
     rerender(<Summary average={4.6} count={312} layout="inline" />);
     expect(seen()).toBe("4.6");
     expect(root().tagName).toBe("SPAN");
@@ -224,6 +249,8 @@ describe("RatingSummaryBars", () => {
     render(<Filter readOnly value={4} />);
     expect(screen.queryByRole("button")).toBeNull();
     expect(document.querySelectorAll("[data-selected]")).toHaveLength(1);
+    const current = screen.getAllByRole("listitem", { current: true });
+    expect(current.map((row) => row.dataset.score)).toEqual(["4"]);
   });
 });
 
@@ -240,7 +267,8 @@ describe("RatingSummaryAspects", () => {
             { ...fit, value: -0.4 },
             { ...fit, label: "Length", value: 0.1 },
             { ...fit, label: "Sleeves", value: 0.9 },
-            { ...fit, label: "Unknown", value: Number.NaN },
+            { ...fit, label: "Unknown", value: null },
+            { ...fit, label: "Broken", value: Number.NaN },
           ]}
         />
       </Summary>,

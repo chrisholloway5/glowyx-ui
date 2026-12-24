@@ -68,11 +68,11 @@ type Layout = "inline" | "stacked" | "split";
 
 export interface RatingSummaryOwnProps {
   /** The average. Without it, it is worked out from `distribution`. It is rounded down: 4.95 is shown as 4.9. */
-  average?: number | undefined;
+  average?: number | null | undefined;
   /** How many reviews there are. Default: the sum of `distribution`. Always give one of the two: an average alone misleads. */
-  count?: number | undefined;
+  count?: number | null | undefined;
   /** How many gave each number of stars: `{ 5: 218, 4: 62, 3: 19, 2: 6, 1: 7 }`. */
-  distribution?: Readonly<Record<number, number>> | undefined;
+  distribution?: Readonly<Record<number, number>> | null | undefined;
   /** The best score. Above 5 it is written, "8.7/10", in place of stars. Default `5`. */
   max?: number | undefined;
   /**
@@ -182,7 +182,7 @@ export const RatingSummary = forwardRef<HTMLDivElement, RatingSummaryProps>(func
   const max = Math.max(1, Math.floor(best) || 1);
   const rows = distribution ? rowsOf(distribution, max) : [];
   const total = rows.reduce((sum, row) => sum + row.count, 0);
-  const known = count !== undefined && Number.isFinite(count) ? Math.max(0, count) : undefined;
+  const known = count != null && Number.isFinite(count) ? Math.max(0, count) : undefined;
   const reckoned =
     total > 0 ? rows.reduce((sum, row) => sum + row.score * row.count, 0) / total : undefined;
   const mean = average ?? reckoned;
@@ -190,7 +190,8 @@ export const RatingSummary = forwardRef<HTMLDivElement, RatingSummaryProps>(func
   const summary: Summary = {
     average: hasScore ? tenths(Math.min(Math.max(mean, 0), max)) : null,
     count: known ?? (distribution ? total : null),
-    rows: total > 0 ? rows : [],
+    // Bars beside "No reviews yet" would contradict it.
+    rows: total > 0 && known !== 0 ? rows : [],
     max,
     layout,
     size,
@@ -236,10 +237,11 @@ function Words({ seen, read }: { seen: ReactNode; read: string }) {
 }
 
 const pressable =
-  "inline-flex min-h-6 cursor-pointer items-center rounded-sm underline decoration-current/40 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none";
+  "inline-flex min-h-6 min-w-6 cursor-pointer items-center rounded-sm underline decoration-current/40 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none";
 
 function Count() {
-  const { count, layout, language, words, countHref, onCountClick } = useContext(SummaryContext);
+  const { count, max, layout, language, words, countHref, onCountClick } =
+    useContext(SummaryContext);
   if (count === null) return null;
   const full = new Intl.NumberFormat(language).format(count);
   const short =
@@ -251,7 +253,8 @@ function Count() {
         }).format(count);
   const text = (
     <Words
-      seen={layout === "inline" ? short : words.count(count, short)}
+      // "4.6 ★ 312" is understood. Without the star, "8.7/10 312" is not.
+      seen={layout === "inline" && max === 5 ? short : words.count(count, short)}
       read={words.count(count, full)}
     />
   );
@@ -324,7 +327,7 @@ export const RatingSummaryScore = forwardRef<HTMLDivElement, RatingSummaryScoreP
               </>
             }
           />
-        </span>
+        </span>{" "}
         {hasStars && (
           <span data-slot="rating-summary-stars" aria-hidden="true" className="inline-flex">
             {inline ? (
@@ -366,7 +369,7 @@ export const RatingSummaryScore = forwardRef<HTMLDivElement, RatingSummaryScoreP
           <>
             <span data-slot="rating-summary-none" className="text-muted-foreground">
               {words.none}
-            </span>
+            </span>{" "}
             {empty}
           </>
         ),
@@ -617,6 +620,7 @@ export const RatingSummaryBar = forwardRef<HTMLElement, RatingSummaryBarProps>(
         <li
           {...shared}
           ref={ref as Ref<HTMLLIElement>}
+          aria-current={isChosen || undefined}
           className={cn(
             rowClasses,
             isChosen && ["border px-2 py-0.5", chosenClasses],
@@ -647,7 +651,7 @@ export interface RatingSummaryAspect {
   /** What was asked: "Fit", "Quality". */
   label: string;
   /** For `"bar"` from 0 to the best score, for `"scale"` from -1 to 1, where 0 is just right. */
-  value: number;
+  value: number | null | undefined;
   /** The end at -1: "Small". */
   low?: string | undefined;
   /** What 0 means: "True to size". Default `"Just right"`. */
@@ -670,7 +674,9 @@ export type RatingSummaryAspectsProps = RatingSummaryAspectsOwnProps &
 export const RatingSummaryAspects = forwardRef<HTMLUListElement, RatingSummaryAspectsProps>(
   function RatingSummaryAspects({ items, variant = "bar", ...props }, ref) {
     const { max, size, language, words } = useContext(SummaryContext);
-    const known = items.filter(({ value }) => Number.isFinite(value));
+    const known = items.flatMap(({ value, ...item }) =>
+      value != null && Number.isFinite(value) ? [{ ...item, value }] : [],
+    );
     const list = usePart(
       "ul",
       "rating-summary-aspects",

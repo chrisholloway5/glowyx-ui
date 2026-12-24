@@ -10,17 +10,17 @@ import type { PropDocs } from "../types.ts";
 
 const rootProps: PropDocs<RatingSummaryOwnProps> = {
   average: {
-    type: "number",
+    type: "number | null",
     description:
       "The average. Without it, it is worked out from distribution. It is rounded down: 4.95 is shown as 4.9.",
   },
   count: {
-    type: "number",
+    type: "number | null",
     description:
       "How many reviews there are. Default: the sum of distribution. Always give one of the two: an average alone misleads.",
   },
   distribution: {
-    type: "Record<number, number>",
+    type: "Record<number, number> | null",
     description: "How many gave each number of stars: { 5: 218, 4: 62, 3: 19, 2: 6, 1: 7 }.",
   },
   max: {
@@ -194,7 +194,7 @@ export default {
     { keys: "Space or Enter", action: "Filters by the row, or clears the filter." },
   ],
   accessibility:
-    "The score is read once, as 4.6 out of 5 and 312 reviews, and its stars are hidden. Rows that filter are toggle buttons in a group named Filter by stars, each read as 5 stars, 70%, 218 reviews. Rows to read are a list. The bars are drawings beside the same numbers, and a scale is read as words, such as Slightly small.",
+    "The score is read once, as 4.6 out of 5 and 312 reviews, and its stars are hidden. Rows that filter are toggle buttons in a group named Filter by stars, each read as 5 stars, 70%, 218 reviews. Rows to read are a list, and a chosen one is its current item. The bars are drawings beside the same numbers, and a scale is read as words, such as Slightly small.",
   motion:
     "The bars grow once, for 700 ms, when they are first seen. With reduced motion they are there at once.",
 } as const satisfies Item;

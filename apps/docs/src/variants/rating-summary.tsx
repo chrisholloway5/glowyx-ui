@@ -22,7 +22,7 @@ export default function RatingSummaryVariant({
       }
     >
       <RatingSummaryScore />
-      {layout !== "inline" && !empty && (
+      {layout !== "inline" && (
         <RatingSummaryBars
           onValueChange={state === "read only" ? undefined : nothing}
           defaultValue={state === "filtered" ? 4 : null}
