@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { StylesItem } from "../../content/item";
+import { themeSort } from "../../content/kinds";
 import { items } from "../../lists/items";
 import { StylePage } from "./preset-page";
 
@@ -14,7 +15,8 @@ vi.mock("../code/late-code", () => ({ LateCode: () => null }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs/themes/" }));
 
 const styles = items.filter(
-  (item): item is StylesItem => item.kind === "theme" && "examples" in item,
+  (item): item is StylesItem =>
+    item.kind === "theme" && "examples" in item && themeSort(item.id) === "style",
 );
 const ui = join(import.meta.dirname, "../../../../../packages/ui");
 const { exports } = JSON.parse(readFileSync(join(ui, "package.json"), "utf8"));

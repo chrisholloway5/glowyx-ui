@@ -3,7 +3,9 @@
 import { CopyName } from "./copy-name";
 import type { ValueRow } from "./theme-show";
 
-const isColour = (value: string) => /^(?:oklch|oklab|#|rgb|hsl|color)/.test(value);
+/** One that says all by itself: what another variable has a part in looks different by day and by night. */
+const isColour = (value: string) =>
+  /^(?:oklch|oklab|#|rgb|hsl|color)/.test(value) && !value.includes("var(");
 
 /** A value with a sample of it, where it is a colour. */
 export function Value({ value }: { value: string }) {

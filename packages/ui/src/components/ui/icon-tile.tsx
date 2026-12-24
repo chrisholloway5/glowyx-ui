@@ -29,21 +29,22 @@ export type IconTileProps = PartProps<"span"> & IconTileOwnProps;
 
 /**
  * The colour of each tone as a light, and as an icon on its own tint. Yellow has 1.6:1 on white, so
- * in light mode its icon is a dark amber and its tint is stronger. `--glow-dark` is 0 in light mode
- * and 1 in dark.
+ * in light mode its icon is a dark amber and its tint is stronger. The others take a little of the text's
+ * colour, so that letters keep 4.5:1 on the tint with every brand preset. `--glow-dark` is 0 in light
+ * mode and 1 in dark.
  */
 const toneClasses: Record<Tone, string> = {
   default:
     "[--glowyx-icon-tile-tone:--theme(--color-foreground)] [--glowyx-icon-tile-ink:--theme(--color-foreground)]",
   brand:
-    "[--glowyx-icon-tile-tone:--theme(--color-primary)] [--glowyx-icon-tile-ink:--theme(--color-primary)]",
-  info: "[--glowyx-icon-tile-tone:--theme(--color-info)] [--glowyx-icon-tile-ink:--theme(--color-info)]",
+    "[--glowyx-icon-tile-tone:--theme(--color-primary)] [--glowyx-icon-tile-ink:color-mix(in_oklab,--theme(--color-primary)_85%,--theme(--color-foreground))]",
+  info: "[--glowyx-icon-tile-tone:--theme(--color-info)] [--glowyx-icon-tile-ink:color-mix(in_oklab,--theme(--color-info)_85%,--theme(--color-foreground))]",
   success:
-    "[--glowyx-icon-tile-tone:--theme(--color-success)] [--glowyx-icon-tile-ink:--theme(--color-success)]",
+    "[--glowyx-icon-tile-tone:--theme(--color-success)] [--glowyx-icon-tile-ink:color-mix(in_oklab,--theme(--color-success)_85%,--theme(--color-foreground))]",
   warning:
     "[--glowyx-icon-tile-tone:--theme(--color-warning)] [--glowyx-icon-tile-ink:color-mix(in_oklab,--theme(--color-warning)_calc(50%_+_50%_*_var(--glow-dark,0)),--theme(--color-warning-foreground))] [--glowyx-icon-tile-tint:calc(24%_-_8%_*_var(--glow-dark,0))]",
   error:
-    "[--glowyx-icon-tile-tone:--theme(--color-destructive)] [--glowyx-icon-tile-ink:--theme(--color-destructive)]",
+    "[--glowyx-icon-tile-tone:--theme(--color-destructive)] [--glowyx-icon-tile-ink:color-mix(in_oklab,--theme(--color-destructive)_85%,--theme(--color-foreground))]",
 };
 
 /** Every one has a line, if only a clear one: it is what forced colours leave of the shape. */

@@ -20,7 +20,7 @@ import type {
   StylesItem,
   ThemeItem,
 } from "./item.ts";
-import { categories, hasPage, isDrawn, itemHref } from "./kinds.ts";
+import { categories, hasPage, isDrawn, itemHref, themeSort } from "./kinds.ts";
 import { isNew, isReleased, notOnNpm, onNpm } from "./on-npm.ts";
 import type { SitePage } from "./pages.ts";
 import { readRepo, repoRoot } from "./repo.ts";
@@ -289,17 +289,26 @@ const themeFile = (item: ThemeItem | StylesItem) =>
 /** Classes to use one by one: the CLI copies their file, where a theme's variables go into the app's stylesheet. */
 const styles = (item: StylesItem): Parts => {
   const needed = neededFor(item.id, [item.usage, ...item.examples.map(example)]);
+  // A preset and a mode are plain CSS already, so an app without Tailwind takes the same file.
+  const ready = themeSort(item.id) === "style";
   return [
     "## Installation",
     "### Install the package",
     fence("bash", ["npm install glowyx-ui", ...needed.packages].join(" ")),
-    "With Tailwind CSS v4, in the main stylesheet. Tailwind then writes only the classes that the project uses:",
+    ready
+      ? "With Tailwind CSS v4, in the main stylesheet. Tailwind then writes only the classes that the project uses:"
+      : "With Tailwind CSS v4, in the main stylesheet:",
     fence(
       "css",
       `@import "tailwindcss";\n@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/${item.id}.css";`,
     ),
-    "Without Tailwind, in the root layout or entry file. This file has every class, and none with `hover:` or `dark:` before it:",
-    fence("tsx", `import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/plain/${item.id}.css";`),
+    ready
+      ? "Without Tailwind, in the root layout or entry file. This file has every class, and none with `hover:` or `dark:` before it:"
+      : "Without Tailwind, in the root layout or entry file:",
+    fence(
+      "tsx",
+      `import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/${ready ? "plain/" : ""}${item.id}.css";`,
+    ),
     "### Copy the source",
     fence("bash", add([item.id])),
     "The CLI puts the file into the folder `styles` beside `package.json`. Import it in the main stylesheet, after Tailwind:",

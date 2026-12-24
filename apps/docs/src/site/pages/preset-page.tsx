@@ -5,7 +5,7 @@ import { inMode } from "../../theme/theme-file.ts";
 import { codeFile } from "../code/code-file";
 import { LateCode } from "../code/late-code";
 import { CodeBlock, type CodeLang } from "../code-block";
-import { DocsPage } from "../docs-page";
+import { DocsPage, type DocsSection } from "../docs-page";
 import { PageFoot } from "../page-foot";
 import { InlineCode, P, TextLink } from "../prose";
 import { hasItem } from "../registry-item";
@@ -32,12 +32,26 @@ function FileCode({ id }: { id: string }) {
   return <LateCode file={file} title={`${id}.css`} source={sourceUrl(path)} />;
 }
 
+/** Where the CLI puts a file, and the line that brings it from there. */
+function CopiedFile({ id }: { id: string }) {
+  return (
+    <>
+      <P>
+        The CLI puts the file into the folder <InlineCode>styles</InlineCode> beside your{" "}
+        <InlineCode>package.json</InlineCode>. Import it from your stylesheet, after Tailwind. From{" "}
+        <InlineCode>src/index.css</InlineCode> or <InlineCode>app/globals.css</InlineCode> that is:
+      </P>
+      <CodeBlock lang="css" code={`@import "../styles/${id}.css";`} />
+    </>
+  );
+}
+
 /** The lines that bring a file, and how its class is used. */
 function Installation({
   item,
   use,
 }: {
-  item: ThemeItem;
+  item: ThemeItem | StylesItem;
   /** An example with one of its classes. */
   use?: { text: ReactNode; code: string; lang: CodeLang };
 }) {
@@ -61,6 +75,9 @@ function Installation({
                 theme if you have one:
               </P>
               <CodeBlock lang="css" code={`@import "glowyx-ui/themes/${item.id}.css";`} />
+              <P>
+                Without Tailwind, import the same file after <InlineCode>styles.css</InlineCode>.
+              </P>
               {used}
             </div>
           ),
@@ -72,6 +89,7 @@ function Installation({
                 content: (
                   <div className="flex flex-col gap-3">
                     <ThemeCommand item={item} />
+                    {"examples" in item ? <CopiedFile id={item.id} /> : null}
                     {used}
                   </div>
                 ),
@@ -130,13 +148,7 @@ function StylesInstallation({ item }: { item: StylesItem }) {
           content: (
             <div className="flex flex-col gap-3">
               <ThemeCommand item={item} />
-              <P>
-                The CLI puts the file into the folder <InlineCode>styles</InlineCode> beside your{" "}
-                <InlineCode>package.json</InlineCode>. Import it from your stylesheet, after
-                Tailwind. From <InlineCode>src/index.css</InlineCode> or{" "}
-                <InlineCode>app/globals.css</InlineCode> that is:
-              </P>
-              <CodeBlock lang="css" code={`@import "../styles/${item.id}.css";`} />
+              <CopiedFile id={item.id} />
             </div>
           ),
         },
@@ -175,8 +187,25 @@ function Sets({ sets }: Pick<ThemeClass, "sets">) {
   );
 }
 
+interface FilePage {
+  item: ThemeItem | StylesItem;
+  examples?: Examples | undefined;
+}
+
+/** The code of an entry that has some. */
+const usageOf = (item: FilePage["item"]): DocsSection[] =>
+  "usage" in item
+    ? [{ id: "usage", title: "Usage", content: <CodeBlock lang="tsx" code={item.usage} /> }]
+    : [];
+
+/** What the page of a file ends with, if its entry has examples: they, and what it means for people. */
+const endOf = ({ item, examples = {} }: FilePage): DocsSection[] =>
+  "examples" in item
+    ? [...moreExamples(item, examples, null), ...accessibilitySection(item.accessibility)]
+    : [];
+
 /** The page of a preset: the same form in each of its classes. */
-export function PresetPage({ item }: { item: ThemeItem }) {
+export function PresetPage({ item, examples }: FilePage) {
   const css = readTheme(item.id);
   const all = classesOf(css);
   const example = shownOn("preset", css).shown[0]?.name ?? "";
@@ -216,7 +245,9 @@ export function PresetPage({ item }: { item: ThemeItem }) {
             />
           ),
         },
+        ...usageOf(item),
         ...noteSections(item.notes),
+        ...endOf({ item, examples }),
       ]}
       foot={<PageFoot item={item} />}
     />
@@ -235,17 +266,10 @@ function grouped(all: readonly ThemeClass[]) {
 }
 
 /** The page of a style: each of its classes on what shows it, and what is built with them if its entry has examples. */
-export function StylePage({
-  item,
-  examples = {},
-}: {
-  item: ThemeItem | StylesItem;
-  examples?: Examples;
-}) {
+export function StylePage({ item, examples }: FilePage) {
   const all = classesOf(readTheme(item.id));
   const example = all[0]?.name ?? "";
   const moves = all.some(({ sample }) => sample === "motion");
-  const shown = "examples" in item ? item : undefined;
   return (
     <DocsPage
       title={item.title}
@@ -257,31 +281,23 @@ export function StylePage({
         {
           id: "installation",
           title: "Installation",
-          content: shown ? (
-            <StylesInstallation item={shown} />
-          ) : (
-            <Installation
-              item={item}
-              use={{
-                text: "Then use its classes like any other:",
-                code: `<div className="${example}">…</div>`,
-                lang: "tsx",
-              }}
-            />
-          ),
+          content:
+            "examples" in item ? (
+              <StylesInstallation item={item} />
+            ) : (
+              <Installation
+                item={item}
+                use={{
+                  text: "Then use its classes like any other:",
+                  code: `<div className="${example}">…</div>`,
+                  lang: "tsx",
+                }}
+              />
+            ),
         },
-        ...(shown
-          ? [
-              {
-                id: "usage",
-                title: "Usage",
-                content: <CodeBlock lang="tsx" code={shown.usage} />,
-              },
-            ]
-          : []),
+        ...usageOf(item),
         ...noteSections(item.notes),
-        ...(shown ? moreExamples(shown, examples, null) : []),
-        ...accessibilitySection(shown?.accessibility),
+        ...endOf({ item, examples }),
       ]}
       foot={<PageFoot item={item} />}
     />
@@ -289,7 +305,7 @@ export function StylePage({
 }
 
 /** The page of a mode: what it does to our own theme's variables, by day and by night. */
-export function ModePage({ item }: { item: ThemeItem }) {
+export function ModePage({ item, examples }: FilePage) {
   const css = readTheme(item.id);
   const [name] = classesOf(css);
   const ours = tokensOf(readTheme("theme"));
@@ -327,6 +343,7 @@ export function ModePage({ item }: { item: ThemeItem }) {
             />
           ),
         },
+        ...usageOf(item),
         ...noteSections(item.notes),
         ...(tables.length > 0
           ? [
@@ -356,6 +373,7 @@ export function ModePage({ item }: { item: ThemeItem }) {
               },
             ]
           : []),
+        ...endOf({ item, examples }),
       ]}
       foot={<PageFoot item={item} />}
     />
