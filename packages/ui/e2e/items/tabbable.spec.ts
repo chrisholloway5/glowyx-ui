@@ -31,8 +31,9 @@ test("lists what Tab reaches, in its order", { tag }, async ({ page, browserName
   const list = await listed(page, "#controls");
   expect(list).toContain("last");
   // Safari's Tab passes links by, unless its user has asked for them, and a group whose chosen button
-  // is disabled.
-  const passed = browserName === "webkit" ? ["link", "left"] : [];
+  // is disabled. WebKit on Linux goes to links.
+  const links = process.platform === "linux" ? [] : ["link"];
+  const passed = browserName === "webkit" ? [...links, "left"] : [];
   const reached = list.filter((id) => !passed.includes(id));
   expect(await walked(page, 45)).toEqual(reached);
 });

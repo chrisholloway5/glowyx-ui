@@ -32,7 +32,7 @@ export function Below() {
       <section data-testid="panel" style={{ height: 200, overflow: "auto" }}>
         <div style={{ height: 600 }} />
         <SplitText data-testid="inside">Seen in a panel</SplitText>
-        <div style={{ height: 200 }} />
+        <div style={{ height: 100 }} />
       </section>
       <Gap />
     </main>

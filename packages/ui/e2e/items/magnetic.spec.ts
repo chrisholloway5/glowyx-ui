@@ -174,7 +174,7 @@ test("takes the room in a column, a grid and a row that its button takes alone",
       const [bare, root] = place.children;
       return [bare, root, root?.querySelector("button")].map((el) => {
         const { width, height } = el?.getBoundingClientRect() ?? new DOMRect();
-        return { width, height };
+        return { width: Math.round(width * 100) / 100, height: Math.round(height * 100) / 100 };
       });
     }),
   );

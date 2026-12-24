@@ -154,8 +154,9 @@ for (const dir of ["ltr", "rtl"] as const) {
         const plain = lines.find((each) => each.text === text && each.as === "plain")?.found ?? [];
         expect(found.length, text).toBe(plain.length);
         found.forEach(({ x, y }, i) => {
+          // Some fonts bring a letter nearer to a space as well, by up to two pixels.
           expect(Math.abs(x - (plain[i]?.x ?? 1e4)), `${text}, word ${i}, across`).toBeLessThan(
-            1.5,
+            2.5,
           );
           expect(Math.abs(y - (plain[i]?.y ?? 1e4)), `${text}, word ${i}, down`).toBeLessThan(1.5);
         });

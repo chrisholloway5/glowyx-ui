@@ -312,7 +312,8 @@ for (const scene of ["Unspaced", "Hyphens", "RightToLeft", "Thai"]) {
     const root = await open(page, scene, { hydrate: "never" });
     for (const when of ["at the start", "at the end"]) {
       for (const [ours, plain] of await lines(page)) {
-        expect(plain, when).toContain("|");
+        // In some fonts the Arabic text fits on one line.
+        if (scene !== "RightToLeft") expect(plain, when).toContain("|");
         expect(ours, when).toBe(plain);
       }
       const { page: all, plain } = await widths(page);

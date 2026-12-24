@@ -74,7 +74,8 @@ test("prints from inside a dialog", { tag }, async ({ page }) => {
   await print(page, "ticket");
   await page.emulateMedia({ media: "print" });
   expect(await words(page)).toEqual(["Seat 12"]);
-  expect(await page.getByTestId("ticket").boundingBox()).toMatchObject({ x: 0, y: 0 });
+  // The dialog may still be on its way up.
+  await expect.poll(() => page.getByTestId("ticket").boundingBox()).toMatchObject({ x: 0, y: 0 });
 });
 
 /** The width and height of each sheet, in points. */

@@ -65,7 +65,9 @@ test("the picture follows the hand, and Escape puts it back", {
   // Far past its edge it stops, and lets go there.
   await drag(page, [midX, midY], [-300, 90]);
   await page.mouse.up();
-  expect((await state(page)).crop).toEqual({ x: 400, y: 0, width: 800, height: 800 });
+  await expect
+    .poll(async () => (await state(page)).crop)
+    .toEqual({ x: 400, y: 0, width: 800, height: 800 });
 });
 
 test("a click brings a place to the middle, and the arrow keys go on from there", {

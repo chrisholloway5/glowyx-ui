@@ -28,7 +28,7 @@ test("grows with text, also over a picture", { tag: "@engines" }, async ({ page 
   for (const name of ["text", "caption", "least with text"]) {
     const [, text = 0] = await size(page, name, "p");
     expect(text, name).toBeGreaterThan(130);
-    expect((await size(page, name))[1], name).toBeGreaterThanOrEqual(text);
+    await expect.poll(async () => (await size(page, name))[1], name).toBeGreaterThanOrEqual(text);
   }
   expect(await size(page, "caption", "img")).toEqual(await size(page, "caption"));
 });
@@ -37,7 +37,7 @@ test("keeps a least height, and follows a height that is given", { tag: "@engine
   page,
 }) => {
   await open(page);
-  expect(await size(page, "least")).toEqual([300, 180]);
+  await expect.poll(() => size(page, "least")).toEqual([300, 180]);
   expect(await size(page, "by height")).toEqual([150, 100]);
 });
 

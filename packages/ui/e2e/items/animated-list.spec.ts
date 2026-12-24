@@ -121,9 +121,10 @@ test("the others move over for an item put on top", { tag: "@engines" }, async (
   const root = await open(page, "Feed");
   await atRest(page);
   const old = root.locator("li", { hasText: "Row 1" });
-  const { before, tops } = await follow(old, "Add", 1);
-  expect(tops[0]).toBeGreaterThanOrEqual(before);
-  expect(tops[0]).toBeLessThan(before + 72);
+  // An engine may show the new place once before the slide takes hold.
+  const { before, tops } = await follow(old, "Add", 3);
+  expect(Math.min(...tops)).toBeGreaterThanOrEqual(before);
+  expect(Math.min(...tops)).toBeLessThan(before + 72);
   await atRest(page);
   const [top, translate] = await old.evaluate((el) => [
     el.getBoundingClientRect().top,

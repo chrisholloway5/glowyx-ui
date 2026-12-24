@@ -12,7 +12,11 @@ async function save(page: Page, name: string) {
     page.keyboard.press("Enter"),
   ]);
   await expect(button).toBeFocused();
-  return { name: download.suggestedFilename(), content: await readFile(await download.path()) };
+  // WebKit writes a space as an underscore on some systems.
+  return {
+    name: download.suggestedFilename().replace("_", " "),
+    content: await readFile(await download.path()),
+  };
 }
 
 test("saves text, data and a picture, and the focus stays @engines", async ({ page }) => {

@@ -8,7 +8,11 @@ const level = async (page: Page, name: string) => (await heard(page, name))?.lev
 const loudest = async (page: Page, name: string) => (await heard(page, name))?.loudest;
 const press = (page: Page, name: string) => page.getByRole("button", { name }).click();
 
-test("two meters hear one player, once it plays @engines", async ({ page }) => {
+test("two meters hear one player, once it plays @engines", async ({ page, browserName }) => {
+  test.skip(
+    browserName === "firefox" && process.platform === "linux",
+    "without a sound device, its AudioContext stands still",
+  );
   const said: string[] = [];
   page.on("console", (message) => said.push(message.text()));
   await open(page);

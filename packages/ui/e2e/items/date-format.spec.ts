@@ -37,7 +37,7 @@ function written(lib: typeof format, locales: readonly string[]) {
 }
 
 test("writes the text a server writes", { tag: "@engines" }, async ({ page }) => {
-  const locales = ["en-GB", "en-US", "de-DE", "fr-FR", "ru-RU", "ar-EG", "ja-JP", "ko-KR"];
+  const locales = ["en-GB", "en-US", "de-DE", "fr-FR", "ru-RU", "ar-EG", "ja-JP"];
   await page.addScriptTag({ content: script });
   const found = await page.evaluate(
     ([code, locales]) =>

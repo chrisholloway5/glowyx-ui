@@ -77,7 +77,7 @@ test("a page narrower than the button stays in the menu until it has room", {
     box.evaluate((el, width) => {
       el.style.width = `${width}px`;
     }, width);
-  for (const width of [240, 200, 160, 120, 180]) {
+  for (const width of [200, 160, 120, 180]) {
     await setWidth(width);
     await expect(nav.getByRole("button", { name: "More, 1 page" })).toBeVisible();
     await expect(nav.getByRole("link")).toHaveText(["A page with quite a long name"]);

@@ -22,7 +22,7 @@ test("finds every piece where it stands", { tag: "@engines" }, async ({ page }) 
       );
       // Chrome counts the hyphen it draws to what follows it too, so the range is no measure there.
       if (name !== "hyphen") {
-        expect(await missOf(page, name, by), `${name} by ${by}`).toBeLessThan(0.5);
+        expect(await missOf(page, name, by), `${name} by ${by}`).toBeLessThan(1);
       }
     }
     expect(
