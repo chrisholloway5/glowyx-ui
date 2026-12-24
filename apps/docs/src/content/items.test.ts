@@ -155,12 +155,17 @@ describe("effect pages", () => {
 
 describe("chart pages", () => {
   const charts = drawn.filter((item) => item.kind === "chart");
+  const layoutOf = (id: string) =>
+    charts.find((doc) => doc.id === id)?.notes?.find((note) => note.id === "layout")?.text;
 
-  it("gives every chart page its layout and chart colours notes", () => {
-    expect(charts.length).toBeGreaterThan(0);
-    for (const doc of charts) {
+  // Notes of its own stand before them. A part of a chart, such as the legend, says in a note called
+  // "In a chart" how a chart takes it, and has neither.
+  it("ends every chart page with its layout and chart colours notes", () => {
+    const whole = charts.filter(({ notes }) => !notes?.some((note) => note.id === "in-a-chart"));
+    expect(whole.length).toBeGreaterThan(0);
+    for (const doc of whole) {
       expect(
-        doc.notes?.map((note) => note.id),
+        doc.notes?.slice(-2).map((note) => note.id),
         doc.id,
       ).toEqual(["layout", "chart-colours"]);
       expect(doc.notes?.at(-1), doc.id).toEqual(chartColoursNote);
@@ -192,10 +197,8 @@ describe("chart pages", () => {
   });
 
   it("describes only parts that the page's chart has", () => {
-    const text = (slug: string) => {
-      const doc = charts.find((chart) => chart.id === slug);
-      return `${doc?.notes?.[0]?.text} ${doc?.motion}`;
-    };
+    const text = (slug: string) =>
+      `${layoutOf(slug)} ${charts.find((chart) => chart.id === slug)?.motion}`;
     expect(text("donut-chart")).not.toMatch(/\b(lines|axes|arrow keys|tooltip|bars|columns)\b/i);
     expect(text("line-chart")).not.toMatch(/\b(bars|columns|segments)\b/i);
     expect(text("bar-chart")).not.toMatch(/\b(lines|segments)\b/i);
@@ -206,15 +209,14 @@ describe("chart pages", () => {
   });
 
   it("gives a centred donut a width, which auto margins take away in a grid or a flex column", () => {
-    const text = charts.find((doc) => doc.id === "donut-chart")?.notes?.[0]?.text;
+    const text = layoutOf("donut-chart");
     expect(text).toContain('`className="mx-auto w-full max-w-sm"`');
     expect(text).toContain('`style={{ width: "100%", maxWidth: "24rem", marginInline: "auto" }}`');
   });
 
   it("says how to size a sparkline with and without Tailwind", () => {
-    const sparkline = charts.find((doc) => doc.id === "sparkline");
     // styles.css has no w-16, so without Tailwind that class would leave a sparkline no width.
-    expect(sparkline?.notes?.[0]?.text).toContain(
+    expect(layoutOf("sparkline")).toContain(
       "Pass `className` to change that, such as `h-6 w-16`. Without Tailwind, set `width` and `height` in `style` instead.",
     );
   });

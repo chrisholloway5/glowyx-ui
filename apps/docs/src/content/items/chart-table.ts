@@ -93,6 +93,13 @@ export default {
   variants: {
     axes: { size: ["sm", "md"], bars: [false, true], total: ["none", "sum", "mean"] },
   },
+  notes: [
+    {
+      id: "in-a-chart",
+      title: "In a chart",
+      text: "The table that a chart brings by itself is for screen readers only. Put this one below the chart, or behind a button, for everybody who wants to read, sort or copy the numbers. It takes the chart's own `data`, `index` and `series`.",
+    },
+  ],
   keyboard: [
     { keys: "Tab", action: "Moves through the headers and the page buttons." },
     { keys: "Enter or Space", action: "Sorts by the column, turns the order round, restores it." },

@@ -105,6 +105,11 @@ export default {
   },
   notes: [
     {
+      id: "in-a-chart",
+      title: "In a chart",
+      text: "A chart on a Chart Frame, such as Area Chart, draws its own. Its `tooltip` prop takes the options in the table of that name, and `tooltip={false}` leaves it out. `ChartTooltip` by itself is for marks that you draw without a Chart Frame: `x` and `y` say where it stands.",
+    },
+    {
       id: "small-charts",
       title: "Small round charts",
       text: "Over a ring or a gauge of 12rem a card covers half of the marks. Name the mark in the hole in the middle instead, or below the chart, and keep the tooltip for charts with a plot around their marks.",

@@ -83,6 +83,11 @@ export default {
   },
   notes: [
     {
+      id: "in-a-chart",
+      title: "In a chart",
+      text: "A chart on a Chart Frame, such as Area Chart, takes them as `annotations`, a list of plain data, and draws them itself. `ChartAnnotations` is for a chart that you build: it stands inside `ChartPlot` and takes the same list as `items`.",
+    },
+    {
       id: "places",
       title: "Places on the index axis",
       text: "`at`, `from` and `to` are the row's text as the chart writes it, or a date or a number with `indexScale`. A text that the data doesn't have draws nothing and is in no list, so there is no line at a wrong place. Of two rows with the same text the first counts.",
