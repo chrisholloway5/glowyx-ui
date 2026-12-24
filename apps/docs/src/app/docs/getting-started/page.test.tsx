@@ -97,7 +97,7 @@ describe("Getting started", () => {
     const text = page.body.textContent.replace(/\s+/g, " ");
     expect(text).toContain("shadcn/ui's default chart colours are greys");
     expect(text).toContain("Charts need whole colours, such as hsl(12 76% 61%)");
-    expect(snippetWith("--chart-1:").match(/--chart-\d:/g)).toHaveLength(10);
+    expect(snippetWith("--chart-5:").match(/--chart-\d:/g)).toHaveLength(10);
   });
 
   it("gives the example theme a dark value for each colour it sets", () => {
