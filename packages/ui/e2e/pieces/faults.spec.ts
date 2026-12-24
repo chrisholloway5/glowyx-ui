@@ -48,6 +48,7 @@ const soundPages = [
   "sound-carousel",
   "sound-command",
   "sound-countdown",
+  "sound-loading",
   "sound-marquee",
   "sound-ticker",
 ];

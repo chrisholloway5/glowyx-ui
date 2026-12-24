@@ -207,7 +207,11 @@ export const checks: Readonly<
 
   async focus(page, shown) {
     await calm(page);
-    await openCalm(page, shown);
+    await page.clock.install();
+    await openPiece(page, shown);
+    // What a page loads first has come by then.
+    await pass(page, 5000);
+    await page.evaluate(() => window.probes.settle());
     // Tells the browser that this is somebody with a keyboard.
     await page.keyboard.press("Shift");
     const { unseen, nameless } = await focusFaults(page);
