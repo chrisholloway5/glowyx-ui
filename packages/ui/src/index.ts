@@ -67,6 +67,7 @@ export {
   type MagneticOwnProps,
   type MagneticProps,
 } from "./components/effects/magnetic.js";
+export { Marquee, type MarqueeOwnProps, type MarqueeProps } from "./components/effects/marquee.js";
 export {
   Particles,
   type ParticlesOwnProps,

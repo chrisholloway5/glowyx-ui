@@ -437,6 +437,10 @@
       "types": "./dist/components/effects/magnetic.d.ts",
       "default": "./dist/components/effects/magnetic.js"
     },
+    "./marquee": {
+      "types": "./dist/components/effects/marquee.d.ts",
+      "default": "./dist/components/effects/marquee.js"
+    },
     "./match-score": {
       "types": "./dist/lib/match-score.d.ts",
       "default": "./dist/lib/match-score.js"

@@ -524,6 +524,16 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
   ],
+  marquee: [
+    "components/effects/marquee",
+    "hooks/use-attach",
+    "hooks/use-frame",
+    "hooks/use-in-view",
+    "hooks/use-page-visible",
+    "hooks/use-reduced-motion",
+    "hooks/use-running",
+    "lib/effect-numbers",
+  ],
   menu: ["components/ui/menu", "hooks/use-part", "lib/merge-class-name", "lib/popup-styles"],
   "menu-close-icon": ["components/icons/menu-close-icon", "lib/state-icon"],
   "native-select": [

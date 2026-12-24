@@ -1412,6 +1412,18 @@
       ]
     },
     {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A row of logos, quotes or links that scrolls without end.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spotlight-card",
       "type": "registry:ui",
       "title": "Spotlight Card",

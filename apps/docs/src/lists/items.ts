@@ -281,6 +281,7 @@ import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
 import magneticItem from "../content/items/magnetic.ts";
+import marqueeItem from "../content/items/marquee.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
@@ -606,6 +607,7 @@ export const items: readonly Item[] = [
   clickBurstItem,
   dockItem,
   magneticItem,
+  marqueeItem,
   spotlightCardItem,
   tiltCardItem,
   animatedIconItem,

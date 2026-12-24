@@ -1,10 +1,10 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { itemPage, testEffectPage } from "./page.js";
 
 // Playwright hides Chromium's scrollbars. Here the row's own is part of what is tested.
 test.use({ launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] } });
 
-const { open } = effectPage("marquee");
+const { open } = itemPage("marquee");
 testEffectPage("marquee", open, { scene: "Links", continuous: true });
 
 /** How far the first group is past the place where it rests, in pixels, and the clock at that moment. */
@@ -68,7 +68,7 @@ const focused = (page: Page) =>
     return inside ? el.textContent : `cut off: ${el.textContent}`;
   });
 
-test("goes 40 pixels a second", async ({ page }) => {
+test("goes 40 pixels a second", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Links");
   await page.waitForTimeout(800);
   const from = await moved(root);
@@ -84,9 +84,9 @@ for (const [scene, dir] of [
   ["Bordered", "ltr"],
   ["Bordered", "rtl"],
 ] as const) {
-  test(`pauses into a row to scroll by hand, and goes on from there: ${scene}, ${dir}`, async ({
-    page,
-  }) => {
+  test(`pauses into a row to scroll by hand, and goes on from there: ${scene}, ${dir}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     const root = await open(page, scene, { dir });
     await expect.poll(async () => (await moved(root)).by).toBeGreaterThan(20);
@@ -114,7 +114,10 @@ for (const [scene, dir] of [
   });
 }
 
-test("has a scrollbar while it is paused, and only then", async ({ page, browserName }) => {
+test("has a scrollbar while it is paused, and only then", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const root = await open(page, "Links");
   const bar = () => root.evaluate((el) => (el as HTMLElement).offsetHeight - el.clientHeight);
@@ -127,7 +130,9 @@ test("has a scrollbar while it is paused, and only then", async ({ page, browser
   if (browserName !== "firefox") expect(await bar()).toBe(6);
 });
 
-test("can be scrolled by hand without script, and goes on from there with it", async ({ page }) => {
+test("can be scrolled by hand without script, and goes on from there with it", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const root = await open(page, "Links", { hydrate: "never" });
   expect(await unreachable(root)).toEqual([]);
@@ -139,7 +144,9 @@ test("can be scrolled by hand without script, and goes on from there with it", a
   expect(by).toBeLessThan(200);
 });
 
-test("stays still for somebody who tabbed into it before the script came", async ({ page }) => {
+test("stays still for somebody who tabbed into it before the script came", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const root = await open(page, "Buttons", { hydrate: "never" });
   // Not a fixed number of times: without script Firefox stops at the row itself too.
@@ -156,7 +163,9 @@ test("stays still for somebody who tabbed into it before the script came", async
   await expect.poll(() => running(root)).toBe(1);
 });
 
-test("glides to a stop under the pointer, without a jump, and picks up again", async ({ page }) => {
+test("glides to a stop under the pointer, without a jump, and picks up again", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Links");
   await page.waitForTimeout(800);
   const path = root.evaluate(async (el) => {
@@ -186,9 +195,9 @@ test("glides to a stop under the pointer, without a jump, and picks up again", a
 });
 
 for (const way of ["its button", "the page behind it"]) {
-  test(`runs again after a dialog from one of its items is closed with ${way}`, async ({
-    page,
-  }) => {
+  test(`runs again after a dialog from one of its items is closed with ${way}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Dialogs");
     const box = await root.boundingBox();
     if (!box) throw new Error("The row has no box");
@@ -210,9 +219,9 @@ for (const [scene, scale, dir] of [
   ["Larger", 1.5, "rtl"],
   ["Smaller", 0.5, "ltr"],
 ] as const) {
-  test(`fills the row and pauses on the spot in a parent at scale ${scale}, ${dir}`, async ({
-    page,
-  }) => {
+  test(`fills the row and pauses on the spot in a parent at scale ${scale}, ${dir}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, scene, { dir });
     await expect(root).not.toHaveAttribute("data-still");
     /** Goes to a part of the loop, and says how much of the row's far end is empty there. */
@@ -239,7 +248,9 @@ for (const [scene, scale, dir] of [
   });
 }
 
-test("brings each item that Tab reaches into view in a parent at scale 0.5", async ({ page }) => {
+test("brings each item that Tab reaches into view in a parent at scale 0.5", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "SmallerButtons");
   await page.getByRole("button", { name: "Pause motion" }).focus();
   for (const name of ["Halden", "Fernmoor", "Quillet", "Ostrava", "Pikework"]) {
@@ -248,7 +259,7 @@ test("brings each item that Tab reaches into view in a parent at scale 0.5", asy
   }
 });
 
-test("turns on the spot", async ({ page }) => {
+test("turns on the spot", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Words");
   await expect.poll(async () => (await moved(root)).by).toBeGreaterThan(30);
   expect((await press(page, "Turn")).shift).toBeLessThan(1.5);
@@ -259,7 +270,9 @@ test("turns on the spot", async ({ page }) => {
   expect(await back()).toBeLessThan(from.loop / 2);
 });
 
-test("stops and turns in one go without a jump, and back", async ({ page }) => {
+test("stops and turns in one go without a jump, and back", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const root = await open(page, "Both");
   await expect.poll(async () => (await moved(root)).by).toBeGreaterThan(30);
@@ -267,7 +280,7 @@ test("stops and turns in one go without a jump, and back", async ({ page }) => {
   expect((await press(page, "Go on")).shift).toBeLessThan(1.5);
 });
 
-test("keeps its pace after it was hidden", async ({ page }) => {
+test("keeps its pace after it was hidden", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Words");
   const rate = () =>
     root.evaluate((el) => el.getAnimations({ subtree: true })[0]?.playbackRate ?? 0);
@@ -296,9 +309,9 @@ for (const [dir, turned] of [
   ["rtl", false],
   ["ltr", true],
 ] as const) {
-  test(`brings each item that Tab reaches into view, and stands still for it: ${dir}${turned ? ", reversed" : ""}`, async ({
-    page,
-  }) => {
+  test(`brings each item that Tab reaches into view, and stands still for it: ${dir}${turned ? ", reversed" : ""}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     const root = await open(page, "Buttons", { dir });
     if (turned) await press(page, "Turn");
@@ -330,7 +343,9 @@ for (const [dir, turned] of [
   });
 }
 
-test("keeps the item in view that gets the focus as a loop ends", async ({ page }) => {
+test("keeps the item in view that gets the focus as a loop ends", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Buttons");
   await press(page, "Turn");
   await page.getByRole("button", { name: "Pause motion" }).focus();
@@ -343,7 +358,9 @@ test("keeps the item in view that gets the focus as a loop ends", async ({ page 
   expect(await focused(page)).toBe("Halden");
 });
 
-test("brings what has the focus into view in an item wider than the row", async ({ page }) => {
+test("brings what has the focus into view in an item wider than the row", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Wide");
   await page.getByRole("button", { name: "Pause motion" }).focus();
@@ -353,9 +370,9 @@ test("brings what has the focus into view in an item wider than the row", async 
   }
 });
 
-test("comes into view when Tab reaches it below the fold, and is no wider than its parent", async ({
-  page,
-}) => {
+test("comes into view when Tab reaches it below the fold, and is no wider than its parent", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const root = await open(page, "Below");
   await page.getByRole("button", { name: "Start" }).focus();
@@ -366,7 +383,9 @@ test("comes into view when Tab reaches it below the fold, and is no wider than i
   expect(await root.locator("[data-marquee-group]").count()).toBeLessThan(5);
 });
 
-test("follows a link in a repeat, and leaves the focus on the real one", async ({ page }) => {
+test("follows a link in a repeat, and leaves the focus on the real one", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Links");
   const box = await root.boundingBox();
   if (!box) throw new Error("The row has no box");
@@ -384,14 +403,16 @@ test("follows a link in a repeat, and leaves the focus on the real one", async (
   await expect.poll(() => running(root)).toBe(1);
 });
 
-test("gives each item once when everything is selected", async ({ page }) => {
+test("gives each item once when everything is selected", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Links");
   await page.keyboard.press("ControlOrMeta+A");
   const text = await page.evaluate(() => String(getSelection()));
   expect(text.match(/Halden|Tarnholt/g)).toEqual(["Halden", "Tarnholt"]);
 });
 
-test("shows every item once under reduced motion, at 320 px", async ({ page }) => {
+test("shows every item once under reduced motion, at 320 px", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const hydrate of ["never", "now"] as const) {
@@ -411,7 +432,10 @@ test("shows every item once under reduced motion, at 320 px", async ({ page }) =
   }
 });
 
-test("fades its ends only while nobody has to read them", async ({ page, browserName }) => {
+test("fades its ends only while nobody has to read them", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   const root = await open(page, "Buttons");
   const fades = () => root.evaluate((el) => getComputedStyle(el).maskImage !== "none");
   expect(await fades()).toBe(true);

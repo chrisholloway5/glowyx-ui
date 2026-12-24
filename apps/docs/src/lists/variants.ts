@@ -57,6 +57,7 @@ export const drawings = {
   link: () => import("../variants/link.tsx"),
   "link-overlay": () => import("../variants/link-overlay.tsx"),
   list: () => import("../variants/list.tsx"),
+  marquee: () => import("../variants/marquee.tsx"),
   "menu-close-icon": () => import("../variants/menu-close-icon.tsx"),
   "native-select": () => import("../variants/native-select.tsx"),
   "nav-list": () => import("../variants/nav-list.tsx"),
