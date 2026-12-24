@@ -13,13 +13,18 @@ import {
   codeTokenClasses,
   highlightCode,
 } from "../../lib/highlight-code.js";
-import { CodeBlockCopy, type CodeBlockCopyProps, CodeBlockFrame } from "./code-block-parts.js";
+import {
+  CodeBlockCopy,
+  type CodeBlockCopyOwnProps,
+  type CodeBlockCopyProps,
+  CodeBlockFrame,
+} from "./code-block-parts.js";
 import type { CodeFrameOwnProps } from "./code-frame.js";
 import { Tabs, TabsContent, TabsList, type TabsProps, TabsTrigger } from "./tabs.js";
 
 // Not a client module: a server component draws it, and the highlighter stays on the server.
 
-export { CodeBlockCopy, type CodeBlockCopyProps };
+export { CodeBlockCopy, type CodeBlockCopyOwnProps, type CodeBlockCopyProps };
 
 /** What a marked line says: that it matters, came, went, or is the one to look at. */
 export type CodeBlockMarkTone = "neutral" | "added" | "removed" | "focus";
