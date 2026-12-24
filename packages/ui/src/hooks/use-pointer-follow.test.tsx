@@ -1,8 +1,8 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { type ReactNode, StrictMode, useRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
-import { setReducedMotion } from "../../test/observers.js";
+import { MockResizeObserver, setReducedMotion, triggerResize } from "../../test/observers.js";
 import {
   type PointerFollowOptions,
   type PointerFrame,
@@ -472,6 +472,20 @@ describe("usePointerFollow", () => {
       expect(last(apply).presence).toBe(0);
     });
 
+    /** A field at (10, 20), 40 by 30 px, that has the focus and the light. */
+    const renderField = () => {
+      const apply: Apply = vi.fn();
+      render(<Probe apply={apply} focus />);
+      // Not React's, so that a test can take it away.
+      const field = document.createElement("input");
+      probe().append(field);
+      stubFocusable(field);
+      field.focus();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+      return { apply, field };
+    };
+
     /** A field at (10, 20) and a button at (10, 60), of 40 by 30 px, both inside. */
     const renderForm = (buttonShowsFocus: boolean) => {
       const apply: Apply = vi.fn();
@@ -528,6 +542,44 @@ describe("usePointerFollow", () => {
       window.dispatchEvent(new Event("scroll"));
       settle();
       expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+    });
+
+    // Firefox and Safari send no focusout when they take the focused element away.
+    it("goes out when what has the focus is taken away without a word", async () => {
+      const { apply, field } = renderField();
+      field.addEventListener("focusout", (event) => event.stopPropagation(), { capture: true });
+      field.remove();
+      await Promise.resolve();
+      settle();
+      expect(last(apply).presence).toBe(0);
+    });
+
+    it("follows what has the focus when something above it appears", async () => {
+      const { apply, field } = renderField();
+      Object.defineProperty(field, "offsetTop", { value: 60, configurable: true });
+      probe().prepend("Enter a full address");
+      await Promise.resolve();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 75, presence: 1 });
+      Object.defineProperty(field, "offsetTop", { value: 90, configurable: true });
+      triggerResize(probe());
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 105, presence: 1 });
+    });
+
+    it("watches nothing once the focus has gone, or the component", () => {
+      const { field } = renderField();
+      expect(MockResizeObserver.instances.size).toBe(1);
+      move(probe(), 150, 125);
+      expect(MockResizeObserver.instances.size).toBe(0);
+      move(document.body, 500, 500);
+      expect(MockResizeObserver.instances.size).toBe(1);
+      field.blur();
+      expect(MockResizeObserver.instances.size).toBe(0);
+      field.focus();
+      expect(MockResizeObserver.instances.size).toBe(1);
+      cleanup();
+      expect(MockResizeObserver.instances.size).toBe(0);
     });
 
     it("takes no notice of focus unless it is asked to", () => {

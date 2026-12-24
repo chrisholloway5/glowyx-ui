@@ -96,6 +96,7 @@ export function usePointerFollow(
       let dirty = true;
       let frame = 0;
       let last = 0;
+      let unwatch = () => {};
 
       /** Where layout has put the element. Turning the element itself changes none of it. */
       const place = () => {
@@ -168,7 +169,11 @@ export function usePointerFollow(
           return;
         }
         const target = focused();
-        if (!target) return;
+        if (!target) {
+          // Taken off the page: not every browser sends a focusout for that.
+          release();
+          return;
+        }
         // Offsets leave transforms out, so an effect that moves the target can't chase itself. They
         // leave scrolling out too.
         tx = target.offsetWidth / 2;
@@ -249,9 +254,30 @@ export function usePointerFollow(
         if (!focused()) return false;
         source = "focus";
         aim(measure(), true);
+        watch();
         return true;
       };
+      /** Unlike a pointer, the focus sends nothing when its element is moved or taken away. */
+      const watch = () => {
+        unwatch();
+        const changes = new MutationObserver(stale);
+        // Not `style`, which `apply` writes in every frame.
+        const attributeFilter = ["class", "hidden"];
+        changes.observe(el, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributeFilter,
+        });
+        const sizes = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(stale);
+        sizes?.observe(el);
+        unwatch = () => {
+          changes.disconnect();
+          sizes?.disconnect();
+        };
+      };
       const release = () => {
+        unwatch();
         if (!tp) return;
         tp = 0;
         wake();
@@ -281,6 +307,7 @@ export function usePointerFollow(
         cx = px;
         cy = py;
         source = "pointer";
+        unwatch();
         if (rivals) {
           rivals.delete(el);
           rivals.set(el, distance);
@@ -336,6 +363,7 @@ export function usePointerFollow(
         el.removeEventListener("focusout", focusOut);
         window.removeEventListener("scroll", stale, { capture: true });
         window.removeEventListener("resize", stale);
+        unwatch();
         rivals?.delete(el);
         cancelAnimationFrame(frame);
         if (box) latest.current.apply({ x: tx, y: ty, presence: 0, box });
