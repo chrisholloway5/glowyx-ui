@@ -210,7 +210,10 @@ export function controlFor({ item, tag, prop, row, main }: Asked): Control | und
     return { ...base, kind: "switch", start: start ?? false, default: said.value ?? false };
   }
   if (literals.length > 1) {
-    return chips({ ...base, options: optionsOf(item, tag, prop, literals, main) });
+    const options = optionsOf(item, tag, prop, literals, main);
+    // The way back to what it starts with, such as "auto", which is no look of its own.
+    const first = literals.find((value) => value === start && !options.includes(value));
+    return chips({ ...base, options: first === undefined ? options : [first, ...options] });
   }
   if (others.length === 1 && others[0] === "number") {
     if (start !== undefined && typeof start !== "number") return undefined;
