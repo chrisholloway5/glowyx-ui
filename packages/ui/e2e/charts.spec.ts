@@ -77,6 +77,26 @@ test.describe("a finger", () => {
     await expect(tooltipOf(line)).toHaveCount(0);
   });
 
+  test("moves the tooltip as it slides along the plot", async ({ page }) => {
+    await openPhone(page);
+    const line = page.getByTestId("line");
+    await expect(plotOf(line)).toHaveCSS("touch-action", "pan-y pinch-zoom");
+    const plot = await boxOf(plotOf(line));
+    const cdp = await page.context().newCDPSession(page);
+    const y = plot.y + plot.height / 2;
+    const finger = (type: "touchStart" | "touchMove" | "touchEnd", x: number) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    await finger("touchStart", plot.x + 2);
+    await expect(tooltipOf(line)).toContainText("Day 1");
+    for (let x = plot.x + 7; x < plot.right; x += 5) await finger("touchMove", x);
+    await expect(tooltipOf(line)).toContainText("Day 12");
+    await finger("touchEnd", 0);
+    await expect(tooltipOf(line)).toContainText("Day 12");
+  });
+
   test("can pinch to zoom with both fingers on the plot", async ({ page }) => {
     await openPhone(page);
     const plot = await boxOf(plotOf(page.getByTestId("line")));

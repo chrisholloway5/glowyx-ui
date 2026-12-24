@@ -519,11 +519,6 @@ describe("CartesianChart", () => {
     expect(tooltip()).toHaveTextContent("Fri");
   });
 
-  it("lets the page scroll and zoom with fingers on the plot", () => {
-    render(<Harness />);
-    expect(plot()).toHaveClass("touch-[pan-y_pinch-zoom]");
-  });
-
   it("takes no pointer on the y axis, which is outside the plot", () => {
     render(<Harness />);
     expect(part("y-axis")).toHaveClass("pointer-events-none");
