@@ -1,11 +1,11 @@
 /**
-/**
  * Verifies what an app bundles from the built package: Button brings no chart or effect code, each
- * chart and effect comes without the others, an icon brings only itself, and the effects of
- * size-budgets.ts fit their budgets with all that they bring. What a piece's own file weighs is
- * size.ts's work. Exits non-zero with one line per problem, or prints `size ok (<n> charts and
- * effects)`. Run: `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui
- * in its node_modules (default: this repo).
+ * chart and effect comes without the others (but a chart may bring the parts that charts are made
+ * of), an icon brings only itself, and the effects of size-budgets.ts fit their budgets with all
+ * that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with one line
+ * per problem, or prints `size ok (<n> charts and effects)`. Run:
+ * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
+ * node_modules (default: this repo).
  */
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -104,6 +104,10 @@ for (const [, names = "", path = ""] of readFileSync(join(dist, "index.js"), "ut
 const pieces = [...exported.keys()].filter((path) => /^components\/(charts|effects)\//.test(path));
 if (pieces.length === 0) problems.push("index.js exports no chart and no effect");
 
+/** A chart may bring what charts are made of, such as the frame: the files called chart-…. */
+const mayBring = (path: string, other: string) =>
+  path.startsWith("components/charts/") && other.startsWith("components/charts/chart-");
+
 const nameOf = (path: string) => path.replace(/^.*\/|\.js$/g, "");
 const isIn = ({ files }: Bundle, path: string) =>
   files.some((file) => file.replaceAll("\\", "/").endsWith(`/dist/${path}`));
@@ -123,7 +127,9 @@ async function checkPiece(path: string): Promise<string[]> {
   const id = nameOf(path);
   const alone = await bundle(id, exported.get(path) ?? []);
   if (!alone) return [];
-  const others = pieces.filter((other) => other !== path && isIn(alone, other)).map(nameOf);
+  const others = pieces
+    .filter((other) => other !== path && !mayBring(path, other) && isIn(alone, other))
+    .map(nameOf);
   const found = others.length > 0 ? [`the ${id} build contains ${others.join(", ")}`] : [];
   const budget = path.startsWith("components/effects/") ? effects[id] : undefined;
   const size = gzipSync(alone.code).length;

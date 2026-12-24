@@ -187,6 +187,59 @@ describe("check-size", { timeout: 120_000 }, () => {
     );
   });
 
+  describe("the parts that charts are made of", () => {
+    const using = (name: string, path: string) =>
+      `import { ${name} } from "../${path}.js";\nglobalThis.probe = ${name};`;
+    const withParts = {
+      "dist/index.js": `${index}export { ChartFrame } from "./components/charts/chart-frame.js";
+export { ChartLegend } from "./components/charts/chart-legend.js";
+`,
+      "dist/components/charts/chart-frame.js": component(
+        "ChartFrame",
+        "chart-frame",
+        using("ChartLegend", "charts/chart-legend"),
+      ),
+      "dist/components/charts/chart-legend.js": component("ChartLegend", "chart-legend"),
+    };
+
+    it("may stand in a chart, and in one another", () => {
+      install({
+        ...withParts,
+        "dist/components/charts/line-chart.js": component(
+          "LineChart",
+          "line-chart",
+          using("ChartFrame", "charts/chart-frame"),
+        ),
+      });
+
+      expect(check()).toEqual(ok(6));
+    });
+
+    it("may bring no whole chart, and stand in no effect", () => {
+      install({
+        ...withParts,
+        "dist/components/charts/chart-legend.js": component(
+          "ChartLegend",
+          "chart-legend",
+          using("BarChart", "charts/bar-chart"),
+        ),
+        "dist/components/effects/aurora.js": component(
+          "Aurora",
+          "aurora",
+          using("ChartFrame", "charts/chart-frame"),
+        ),
+      });
+
+      expect(check()).toEqual(
+        failed(
+          "the aurora build contains bar-chart, chart-frame, chart-legend",
+          "the chart-frame build contains bar-chart",
+          "the chart-legend build contains bar-chart",
+        ),
+      );
+    });
+  });
+
   it("fails an app without a built glowyx-ui, and measures no other one", () => {
     expect(check()).toEqual(
       failed(`no built glowyx-ui in ${join(app, "node_modules")}: install and build it first`),

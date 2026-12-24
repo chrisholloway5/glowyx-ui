@@ -53,6 +53,10 @@
       "types": "./dist/components/ui/app-shell.d.ts",
       "default": "./dist/components/ui/app-shell.js"
     },
+    "./area-chart": {
+      "types": "./dist/components/charts/area-chart.d.ts",
+      "default": "./dist/components/charts/area-chart.js"
+    },
     "./aspect-ratio": {
       "types": "./dist/components/ui/aspect-ratio.d.ts",
       "default": "./dist/components/ui/aspect-ratio.js"
@@ -152,6 +156,54 @@
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
       "default": "./dist/components/ui/character-count.js"
+    },
+    "./chart-annotations": {
+      "types": "./dist/components/charts/chart-annotations.d.ts",
+      "default": "./dist/components/charts/chart-annotations.js"
+    },
+    "./chart-axis": {
+      "types": "./dist/components/charts/chart-axis.d.ts",
+      "default": "./dist/components/charts/chart-axis.js"
+    },
+    "./chart-bars": {
+      "types": "./dist/components/charts/chart-bars.d.ts",
+      "default": "./dist/components/charts/chart-bars.js"
+    },
+    "./chart-frame": {
+      "types": "./dist/components/charts/chart-frame.d.ts",
+      "default": "./dist/components/charts/chart-frame.js"
+    },
+    "./chart-indicators": {
+      "types": "./dist/lib/chart-indicators.d.ts",
+      "default": "./dist/lib/chart-indicators.js"
+    },
+    "./chart-legend": {
+      "types": "./dist/components/charts/chart-legend.d.ts",
+      "default": "./dist/components/charts/chart-legend.js"
+    },
+    "./chart-lines": {
+      "types": "./dist/components/charts/chart-lines.d.ts",
+      "default": "./dist/components/charts/chart-lines.js"
+    },
+    "./chart-points": {
+      "types": "./dist/components/charts/chart-points.d.ts",
+      "default": "./dist/components/charts/chart-points.js"
+    },
+    "./chart-sampling": {
+      "types": "./dist/lib/chart-sampling.d.ts",
+      "default": "./dist/lib/chart-sampling.js"
+    },
+    "./chart-stats": {
+      "types": "./dist/lib/chart-stats.d.ts",
+      "default": "./dist/lib/chart-stats.js"
+    },
+    "./chart-table": {
+      "types": "./dist/components/charts/chart-table.d.ts",
+      "default": "./dist/components/charts/chart-table.js"
+    },
+    "./chart-tooltip": {
+      "types": "./dist/components/charts/chart-tooltip.d.ts",
+      "default": "./dist/components/charts/chart-tooltip.js"
     },
     "./checkbox": {
       "types": "./dist/components/ui/checkbox.d.ts",
@@ -361,6 +413,10 @@
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
     },
+    "./force-layout": {
+      "types": "./dist/lib/force-layout.d.ts",
+      "default": "./dist/lib/force-layout.js"
+    },
     "./form": {
       "types": "./dist/components/ui/form.d.ts",
       "default": "./dist/components/ui/form.js"
@@ -381,6 +437,10 @@
       "types": "./dist/lib/format-usage.d.ts",
       "default": "./dist/lib/format-usage.js"
     },
+    "./geo-projection": {
+      "types": "./dist/lib/geo-projection.d.ts",
+      "default": "./dist/lib/geo-projection.js"
+    },
     "./gradient-text": {
       "types": "./dist/components/effects/gradient-text.d.ts",
       "default": "./dist/components/effects/gradient-text.js"
@@ -392,6 +452,10 @@
     "./grid-pattern": {
       "types": "./dist/components/effects/grid-pattern.d.ts",
       "default": "./dist/components/effects/grid-pattern.js"
+    },
+    "./hierarchy-data": {
+      "types": "./dist/lib/hierarchy-data.d.ts",
+      "default": "./dist/lib/hierarchy-data.js"
     },
     "./highlight-code": {
       "types": "./dist/lib/highlight-code.d.ts",
@@ -472,6 +536,10 @@
     "./language-styles": {
       "types": "./dist/lib/language-styles.d.ts",
       "default": "./dist/lib/language-styles.js"
+    },
+    "./layered-layout": {
+      "types": "./dist/lib/layered-layout.d.ts",
+      "default": "./dist/lib/layered-layout.js"
     },
     "./layout-item": {
       "types": "./dist/components/ui/layout-item.d.ts",

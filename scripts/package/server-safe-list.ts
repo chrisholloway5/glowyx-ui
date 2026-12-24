@@ -6,6 +6,10 @@
  * they draw.
  */
 export const serverSafe: readonly string[] = [
+  "dist/components/charts/chart-patterns.js",
+  "dist/components/charts/chart-scale-legend.js",
+  "dist/components/charts/diagram-links.js",
+  "dist/components/charts/polar-grid.js",
   "dist/components/icons/chevron-toggle-icon.js",
   "dist/components/icons/copy-check-icon.js",
   "dist/components/icons/favorite-icons.js",

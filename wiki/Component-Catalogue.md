@@ -177,7 +177,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
+| [Chart Annotations](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
+| [Chart Axis](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-axis/) | The axes, gridlines and cursor lines of every chart, with labels that never collide. |
+| [Chart Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-frame/) | The base every x and y chart stands on, and the way to build one of your own. |
+| [Chart Legend](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-legend/) | Names the series of a chart, and lets people hide them or single one out. |
+| [Chart Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-table/) | The numbers behind a chart as a table that people can open, sort and copy. |
+| [Chart Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |

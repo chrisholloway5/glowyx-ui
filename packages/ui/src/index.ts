@@ -1,10 +1,105 @@
 // Written by `npm run sync` from the pieces' own files. Don't edit it.
 
 export {
+  AreaChart,
+  type AreaChartOwnProps,
+  type AreaChartProps,
+  type AreaChartSeries,
+} from "./components/charts/area-chart.js";
+export {
   BarChart,
   type BarChartOwnProps,
   type BarChartProps,
 } from "./components/charts/bar-chart.js";
+export {
+  AnnotationList,
+  annotationReach,
+  annotationTexts,
+  type ChartAnnotation,
+  ChartAnnotations,
+  type ChartAnnotationsProps,
+  type ChartAnnotationTone,
+  type ChartIndexPlace,
+  type PlacedAnnotation,
+  placeAnnotations,
+} from "./components/charts/chart-annotations.js";
+export {
+  ChartGrid,
+  type ChartGridProps,
+  ChartGuide,
+  type ChartGuideProps,
+  ChartIndexAxis,
+  type ChartIndexAxisProps,
+  ChartValueAxis,
+  type ChartValueAxisProps,
+} from "./components/charts/chart-axis.js";
+export {
+  ChartBarLabel,
+  type ChartBarLabelProps,
+  type ChartBarLabels,
+  ChartBars,
+  type ChartBarsProps,
+} from "./components/charts/chart-bars.js";
+export type { ChartFigureProps, ChartTableView } from "./components/charts/chart-figure.js";
+export {
+  type ChartBaseProps,
+  ChartFrame,
+  type ChartFrameOwnProps,
+  type ChartFrameProps,
+  type ChartFrameSeries,
+  type ChartFrameText,
+  ChartPlot,
+  useChartActive,
+  useChartFrame,
+} from "./components/charts/chart-frame.js";
+export {
+  ChartLegend,
+  ChartLegendItem,
+  type ChartLegendItemProps,
+  type ChartLegendOwnProps,
+  type ChartLegendProps,
+  type ChartLegendSeries,
+  ChartSizeLegend,
+  type ChartSizeLegendOwnProps,
+  type ChartSizeLegendProps,
+  ChartSwatch,
+  type ChartSwatchProps,
+} from "./components/charts/chart-legend.js";
+export {
+  ChartAreas,
+  type ChartAreasProps,
+  ChartEndLabels,
+  type ChartEndLabelsProps,
+  ChartLines,
+  type ChartLinesProps,
+  ChartPath,
+  type ChartPathProps,
+} from "./components/charts/chart-lines.js";
+export {
+  type ChartPoint,
+  ChartPointLabel,
+  type ChartPointLabelProps,
+  ChartPoints,
+  type ChartPointsProps,
+} from "./components/charts/chart-points.js";
+export {
+  ChartTable,
+  type ChartTableOwnProps,
+  type ChartTableProps,
+  type ChartTableSeries,
+  type ChartTableText,
+} from "./components/charts/chart-table.js";
+export {
+  ChartTooltip,
+  type ChartTooltipContent,
+  ChartTooltipDelta,
+  type ChartTooltipItem,
+  type ChartTooltipOptions,
+  type ChartTooltipPlacement,
+  type ChartTooltipProps,
+  ChartTooltipRow,
+  useChartTooltip,
+} from "./components/charts/chart-tooltip.js";
 export {
   DonutChart,
   type DonutChartOwnProps,
@@ -1689,6 +1784,22 @@ export {
   type WaveformProps,
   type WaveformRegion,
 } from "./components/ui/waveform.js";
+export type {
+  ChartActiveView,
+  ChartAxisSide,
+  ChartContribution,
+  ChartDetail,
+  ChartFrameMark,
+  ChartFrameView,
+  ChartGivenDetail,
+  ChartGroupValue,
+  ChartHandle,
+  ChartIndexTick,
+  ChartPanelValue,
+  ChartSeriesView,
+  ChartSwatchKind,
+  ChartTick,
+} from "./hooks/chart-context.js";
 export {
   FieldVariantContext,
   FieldVariantProvider,
@@ -1740,6 +1851,8 @@ export {
   useBreakpoint,
   useBreakpointValue,
 } from "./hooks/use-breakpoint.js";
+export type { ChartAnimate } from "./hooks/use-chart-motion.js";
+export type { ChartRange } from "./hooks/use-chart-range.js";
 export { type UseClickOutsideOptions, useClickOutside } from "./hooks/use-click-outside.js";
 export {
   type ConnectionStatus,
@@ -2020,6 +2133,51 @@ export {
 } from "./lib/availability-utils.js";
 export { initialsOf } from "./lib/avatar-initials.js";
 export { buttonVariants } from "./lib/button-variants.js";
+export type { ColorScaleOptions } from "./lib/chart-color-scale.js";
+export {
+  type AverageConvergence,
+  averageConvergence,
+  averagedCandles,
+  type Candle,
+  exponentialAverage,
+  type PriceBand,
+  priceBands,
+  relativeStrength,
+} from "./lib/chart-indicators.js";
+export type { ChartTone } from "./lib/chart-marks.js";
+export {
+  type GroupByTimeOptions,
+  type GroupMethod,
+  type GroupUnit,
+  groupByTime,
+  type SamplePoint,
+  sampleLine,
+  type TimeGroup,
+  type TimeKey,
+} from "./lib/chart-sampling.js";
+export type { ChartScale, IndexScale, IndexScaleKind, ValueScaleKind } from "./lib/chart-scales.js";
+export type { ChartCurve } from "./lib/chart-shapes.js";
+export {
+  type Bin,
+  type BinOptions,
+  bins,
+  cumulative,
+  cumulativeShare,
+  type DensityOptions,
+  density,
+  densityBandwidth,
+  type LinearTrend,
+  linearTrend,
+  type MovingAverageOptions,
+  movingAverage,
+  percentile,
+  type Quartiles,
+  type QuartilesOptions,
+  quartiles,
+  smoothTrend,
+} from "./lib/chart-stats.js";
+export type { ChartSummaryText } from "./lib/chart-summary.js";
+export type { TimeUnit, TimeValue } from "./lib/chart-time.js";
 export type { ChartSeries, LabelKey, NumericKey } from "./lib/chart-utils.js";
 export { type ChipTone, chipClasses } from "./lib/chip-styles.js";
 export { choiceClasses } from "./lib/choice-styles.js";
@@ -2173,6 +2331,13 @@ export {
 export { type FormatBytesOptions, formatBytes } from "./lib/file-size.js";
 export { type FindTextOptions, findText, type TextRange } from "./lib/find-text.js";
 export {
+  type ForceLayoutOptions,
+  type ForceLink,
+  type ForceNode,
+  type ForcePosition,
+  forceLayout,
+} from "./lib/force-layout.js";
+export {
   errorsFromIssues,
   type FormDataObject,
   type FormDataOptions,
@@ -2188,6 +2353,30 @@ export {
   formatElapsed,
   formatTokens,
 } from "./lib/format-usage.js";
+export {
+  type GeoArea,
+  type GeoCenter,
+  type GeoCoordinates,
+  type GeoFeature,
+  type GeoFeatures,
+  type GeoGeometry,
+  type GeoPlace,
+  type GeoProjection,
+  type GeoProjectionName,
+  type GeoProjectionOptions,
+  type GeoSize,
+  type GeoView,
+  geoCenter,
+  geoPath,
+  projection,
+} from "./lib/geo-projection.js";
+export type { GraphLink, GraphNode } from "./lib/graph-data.js";
+export {
+  fromRows,
+  type HierarchyKeys,
+  type HierarchyNode,
+  type HierarchyRowNode,
+} from "./lib/hierarchy-data.js";
 export {
   type CodeLanguage,
   type CodeToken,
@@ -2216,6 +2405,16 @@ export {
 } from "./lib/image-export.js";
 export { joinsLetters, needsLineRoom } from "./lib/language-styles.js";
 export {
+  type LayeredBox,
+  type LayeredLayout,
+  type LayeredLayoutOptions,
+  type LayeredLink,
+  type LayeredNode,
+  type LayeredPoint,
+  type LayeredSize,
+  layeredLayout,
+} from "./lib/layered-layout.js";
+export {
   type LayoutItemOwnProps,
   layoutItemStyle,
   layoutStyle,
@@ -2232,6 +2431,7 @@ export {
   type RankOptions,
   rankItems,
 } from "./lib/match-score.js";
+export type { MeasureBand } from "./lib/measure-scale.js";
 export {
   type ClockOptions,
   formatClock,

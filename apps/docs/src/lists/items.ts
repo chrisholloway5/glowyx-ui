@@ -10,6 +10,8 @@ import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
 import appShellItem from "../content/items/app-shell.ts";
+import arcPathItem from "../content/items/arc-path.ts";
+import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
@@ -39,13 +41,38 @@ import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
 import characterCountItem from "../content/items/character-count.ts";
+import chartAnnotationsItem from "../content/items/chart-annotations.ts";
+import chartAxisItem from "../content/items/chart-axis.ts";
+import chartAxisMathItem from "../content/items/chart-axis-math.ts";
+import chartBarsItem from "../content/items/chart-bars.ts";
+import chartColorScaleItem from "../content/items/chart-color-scale.ts";
+import chartContextItem from "../content/items/chart-context.ts";
+import chartFigureItem from "../content/items/chart-figure.ts";
+import chartFrameItem from "../content/items/chart-frame.ts";
+import chartIndicatorsItem from "../content/items/chart-indicators.ts";
+import chartLayoutItem from "../content/items/chart-layout.ts";
+import chartLegendItem from "../content/items/chart-legend.ts";
+import chartLinesItem from "../content/items/chart-lines.ts";
+import chartMarksItem from "../content/items/chart-marks.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
+import chartPatternsItem from "../content/items/chart-patterns.ts";
+import chartPointsItem from "../content/items/chart-points.ts";
+import chartSamplingItem from "../content/items/chart-sampling.ts";
+import chartScaleLegendItem from "../content/items/chart-scale-legend.ts";
+import chartScalesItem from "../content/items/chart-scales.ts";
+import chartShapesItem from "../content/items/chart-shapes.ts";
+import chartStatsItem from "../content/items/chart-stats.ts";
+import chartSummaryItem from "../content/items/chart-summary.ts";
+import chartTableItem from "../content/items/chart-table.ts";
+import chartTimeItem from "../content/items/chart-time.ts";
+import chartTooltipItem from "../content/items/chart-tooltip.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
 import choiceCardItem from "../content/items/choice-card.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
+import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
@@ -79,6 +106,7 @@ import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deviceFrameItem from "../content/items/device-frame.ts";
+import diagramLinksItem from "../content/items/diagram-links.ts";
 import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
@@ -258,16 +286,20 @@ import fontVictorMonoItem from "../content/items/font-victor-mono.ts";
 import fontWorkSansItem from "../content/items/font-work-sans.ts";
 import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
+import forceLayoutItem from "../content/items/force-layout.ts";
 import formItem from "../content/items/form.ts";
 import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
 import formatUsageItem from "../content/items/format-usage.ts";
+import geoProjectionItem from "../content/items/geo-projection.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
+import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
+import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
@@ -292,7 +324,9 @@ import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.
 import labelItem from "../content/items/label.ts";
 import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
+import landDotsItem from "../content/items/land-dots.ts";
 import languageStylesItem from "../content/items/language-styles.ts";
+import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
 import likeButtonItem from "../content/items/like-button.ts";
@@ -303,8 +337,10 @@ import listItem from "../content/items/list.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import magneticItem from "../content/items/magnetic.ts";
+import markActionItem from "../content/items/mark-action.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import matchScoreItem from "../content/items/match-score.ts";
+import measureScaleItem from "../content/items/measure-scale.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
@@ -325,6 +361,7 @@ import observeSizeItem from "../content/items/observe-size.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
+import packingLayoutItem from "../content/items/packing-layout.ts";
 import pageLookItem from "../content/items/page-look.ts";
 import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
@@ -332,6 +369,7 @@ import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
+import partitionLayoutItem from "../content/items/partition-layout.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
@@ -341,6 +379,7 @@ import phoneNumberItem from "../content/items/phone-number.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
+import polarGridItem from "../content/items/polar-grid.ts";
 import pollItem from "../content/items/poll.ts";
 import popoverItem from "../content/items/popover.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
@@ -379,6 +418,7 @@ import samplePicturesItem from "../content/items/sample-pictures.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
+import sankeyLayoutItem from "../content/items/sankey-layout.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
@@ -454,6 +494,8 @@ import toneStylesItem from "../content/items/tone-styles.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import treeDataItem from "../content/items/tree-data.ts";
+import treeLayoutItem from "../content/items/tree-layout.ts";
+import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
@@ -465,6 +507,9 @@ import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
+import useChartCursorItem from "../content/items/use-chart-cursor.ts";
+import useChartMotionItem from "../content/items/use-chart-motion.ts";
+import useChartRangeItem from "../content/items/use-chart-range.ts";
 import useClickOutsideItem from "../content/items/use-click-outside.ts";
 import useConnectionItem from "../content/items/use-connection.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
@@ -677,7 +722,14 @@ export const items: readonly Item[] = [
   skeletonLayoutsItem,
   spinnerItem,
   toastItem,
+  areaChartItem,
   barChartItem,
+  chartAnnotationsItem,
+  chartAxisItem,
+  chartFrameItem,
+  chartLegendItem,
+  chartTableItem,
+  chartTooltipItem,
   donutChartItem,
   lineChartItem,
   sparklineItem,
@@ -946,6 +998,7 @@ export const items: readonly Item[] = [
   useVirtualRowsItem,
   useWindowSizeItem,
   addressFormatsItem,
+  arcPathItem,
   articleDataItem,
   audioPeaksItem,
   availabilityUtilsItem,
@@ -954,10 +1007,29 @@ export const items: readonly Item[] = [
   boxGeometryItem,
   buttonVariantsItem,
   cardClassesItem,
+  chartAxisMathItem,
+  chartBarsItem,
+  chartColorScaleItem,
+  chartContextItem,
+  chartFigureItem,
+  chartIndicatorsItem,
+  chartLayoutItem,
+  chartLinesItem,
+  chartMarksItem,
   chartPartsItem,
+  chartPatternsItem,
+  chartPointsItem,
+  chartSamplingItem,
+  chartScaleLegendItem,
+  chartScalesItem,
+  chartShapesItem,
+  chartStatsItem,
+  chartSummaryItem,
+  chartTimeItem,
   chartUtilsItem,
   chipStylesItem,
   choiceStylesItem,
+  chordLayoutItem,
   clipWhileMovingItem,
   codeFrameItem,
   colorMathItem,
@@ -976,6 +1048,7 @@ export const items: readonly Item[] = [
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
+  diagramLinksItem,
   dialogFrameItem,
   directionProviderItem,
   dockLensItem,
@@ -993,11 +1066,15 @@ export const items: readonly Item[] = [
   fileRulesItem,
   fileSizeItem,
   findTextItem,
+  forceLayoutItem,
   formDataItem,
   formValueItem,
   formatUsageItem,
+  geoProjectionItem,
   glowItem,
+  graphDataItem,
   heroPartsItem,
+  hierarchyDataItem,
   highlightCodeItem,
   holdHiddenInputsItem,
   hotkeyItem,
@@ -1007,9 +1084,13 @@ export const items: readonly Item[] = [
   inputGroupContextItem,
   keepOpenOnToastPressItem,
   labelClassesItem,
+  landDotsItem,
   languageStylesItem,
+  layeredLayoutItem,
   layoutPropsItem,
+  markActionItem,
   matchScoreItem,
+  measureScaleItem,
   mediaStoreItem,
   mediaTimeItem,
   mergeClassNameItem,
@@ -1020,14 +1101,17 @@ export const items: readonly Item[] = [
   observeSizeItem,
   useOverlayBodyItem,
   overlayFrameItem,
+  packingLayoutItem,
   pageLookItem,
   paginationRangeItem,
   panelSizesItem,
   particleFieldItem,
+  partitionLayoutItem,
   pathPulseItem,
   phoneEntryItem,
   phoneNumberItem,
   placeFactsItem,
+  polarGridItem,
   popupStylesItem,
   pricingMathItem,
   qrEncodeItem,
@@ -1050,6 +1134,7 @@ export const items: readonly Item[] = [
   sampleScenesItem,
   sampleSeriesItem,
   sampleTasksItem,
+  sankeyLayoutItem,
   scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,
@@ -1077,9 +1162,14 @@ export const items: readonly Item[] = [
   toggleStyleItem,
   toneStylesItem,
   treeDataItem,
+  treeLayoutItem,
+  treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
   useAttachItem,
+  useChartCursorItem,
+  useChartMotionItem,
+  useChartRangeItem,
   useCurrentLinkItem,
   useFormatLocaleItem,
   useFormResetItem,
