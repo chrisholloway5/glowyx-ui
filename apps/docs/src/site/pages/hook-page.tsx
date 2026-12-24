@@ -5,6 +5,7 @@ import { InstallTabs } from "../install-tabs";
 import { PageFoot } from "../page-foot";
 import { PropsTable } from "../props-table";
 import { P, SubHeading } from "../prose";
+import { PieceFacts, PieceNeighbours, PiecePath } from "./piece-parts";
 import {
   accessibilitySection,
   type Examples,
@@ -46,19 +47,26 @@ function Reference({ title, signature, parameters, returns }: HookItem) {
 export function HookPage({ item, examples }: { item: HookItem; examples: Examples }) {
   return (
     <DocsPage
+      path={<PiecePath item={item} />}
       title={item.title}
       lead={item.description}
+      facts={<PieceFacts item={item} />}
       wide={<FirstExample item={item} examples={examples} />}
       sections={[
         { id: "installation", title: "Installation", content: <InstallTabs item={item} /> },
         usageSection(item),
-        ...noteSections(item.notes),
-        ...moreExamples(item, examples),
         { id: "reference", title: "Reference", content: <Reference {...item} /> },
+        ...moreExamples(item, examples),
+        ...noteSections(item.notes),
         ...accessibilitySection(item.accessibility),
         ...motionSection(item.motion),
       ]}
-      foot={<PageFoot item={item} />}
+      foot={
+        <>
+          <PieceNeighbours item={item} />
+          <PageFoot item={item} />
+        </>
+      }
     />
   );
 }

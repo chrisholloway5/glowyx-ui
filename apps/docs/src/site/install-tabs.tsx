@@ -1,67 +1,49 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { copied } from "../content/copied.ts";
+import {
+  itemName,
+  packageName,
+  targetPath,
+  withAllItNeeds,
+  withDefaultAliases,
+} from "../content/copied-file.ts";
+import { type GuideSlug, guideHref } from "../content/guides.ts";
 import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
 import { hasPage } from "../content/kinds.ts";
-import { REGISTRY_URL } from "../content/site.ts";
+import { notOnNpm, onNpm } from "../content/on-npm.ts";
+import { readRepo, repoRoot } from "../content/repo.ts";
+import { REGISTRY_URL, sourceUrl } from "../content/site.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { BlockFiles, readBlockFiles } from "./block-files";
+import { codeFile } from "./code/code-file";
+import { CodeFiles } from "./code/code-files";
 import { CodeBlock } from "./code-block";
+import { Command } from "./command";
 import { ComponentLinks } from "./component-links";
+import { isLive } from "./piece-links";
 import { readExample } from "./preview";
 import { InlineCode, P, TextLink } from "./prose";
 import { importedNames, pieceWith } from "./public-names";
 import { readItem } from "./registry-item";
 import { Tabs } from "./tabs";
 
-/** Where shadcn's default aliases put a registry file, e.g. registry/glowyx/ui/x.tsx → components/ui/x.tsx. */
-function targetPath(path: string): string {
-  return path
-    .replace(/^registry\/glowyx\/ui\//, "components/ui/")
-    .replace(/^registry\/glowyx\//, "");
-}
+const addressOf = (id: string) => `${REGISTRY_URL}/${id}.json`;
 
-/** The file as the CLI would write it with shadcn's default aliases. */
-function withDefaultAliases(content: string): string {
-  return content
-    .replaceAll("@/registry/glowyx/ui/", "@/components/ui/")
-    .replaceAll("@/registry/glowyx/", "@/");
-}
-
-/** "@base-ui/react@^1.10.0" → "@base-ui/react" */
-function packageName(dependency: string): string {
-  return dependency.replace(/(.)@[^@/]*$/, "$1");
-}
-
-/** "https://…/r/card.json" → "card" */
-function itemName(url: string): string {
-  return url.slice(url.lastIndexOf("/") + 1).replace(/\.json$/, "");
-}
-
-/** The files and npm packages of these items, each followed by those of every item it depends on. */
-function collect(...names: string[]) {
-  const files = new Map<string, string>();
-  const packages = new Set<string>();
-  const items = new Set<string>();
-  const visit = (visited: string) => {
-    const item = readItem(visited);
-    items.add(visited);
-    for (const file of item.files) {
-      const path = targetPath(file.path);
-      if (!files.has(path)) files.set(path, withDefaultAliases(file.content));
-    }
-    for (const dependency of item.dependencies ?? []) packages.add(packageName(dependency));
-    for (const url of item.registryDependencies ?? []) visit(itemName(url));
-  };
-  for (const name of names) visit(name);
-  return { files: [...files], packages: [...packages], items };
+/** The scene of a piece whose panel shows none of its examples. */
+function sceneOf(id: string): string[] {
+  const path = `apps/docs/src/playgrounds/${id}.tsx`;
+  return existsSync(join(repoRoot(), path)) ? [readRepo(path)] : [];
 }
 
 /** What a page's own code, its usage and its examples, imports: our pieces, and npm packages. */
 function importedOn(item: DrawnItem | HookItem) {
   const pieces = new Set<string>();
   const packages = new Set<string>();
-  for (const code of [usageSnippet(item), ...item.examples.map(readExample)]) {
+  for (const code of [usageSnippet(item), ...sceneOf(item.id), ...item.examples.map(readExample)]) {
     for (const name of importedNames(code, "glowyx-ui")) pieces.add(pieceWith(name).id);
     // "./api" is a file of the reader's own.
     for (const [, from = ""] of code.matchAll(/^import [^"]* from "([^"]+)";/gm))
@@ -70,11 +52,57 @@ function importedOn(item: DrawnItem | HookItem) {
   return { pieces: [...pieces], packages: [...packages] };
 }
 
+const sources = new Map(
+  Object.values(filesByPiece).flatMap((paths) =>
+    paths.map((path) => [path.slice(path.lastIndexOf("/") + 1), path] as const),
+  ),
+);
+
+/** Where in the repository a copied file comes from: "lib/x.ts" → "packages/ui/src/lib/x.ts". */
+function repoPath(target: string): string {
+  const [, stem = "", ending = ""] = /([^/]+)(\.tsx?)$/.exec(target) ?? [];
+  return `packages/ui/src/${sources.get(stem) ?? target.replace(/\.tsx?$/, "")}${ending}`;
+}
+
 function ThemeNote() {
   return (
     <P>
-      Add the theme first, as <TextLink href="/docs/getting-started/">Getting started</TextLink>{" "}
-      shows.
+      For the first piece in an app, add the theme too:{" "}
+      <TextLink href="/docs/getting-started/">Getting started</TextLink> shows how.
+    </P>
+  );
+}
+
+/** A guide by its name, for a sentence. */
+function GuideLink({ slug, to, children }: { slug: GuideSlug; to: string; children: string }) {
+  return <TextLink href={`${guideHref(slug)}#${to}`}>{children}</TextLink>;
+}
+
+/** What has to be there before the CLI can copy anything. */
+function CliNeeds() {
+  const app = (
+    <GuideLink slug="getting-started" to="copy-with-the-shadcn-cli">
+      the app you have
+    </GuideLink>
+  );
+  return (
+    <P>
+      Needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>. First time?{" "}
+      {isLive(guideHref("nextjs")) && isLive(guideHref("vite")) ? (
+        <>
+          Set up a{" "}
+          <GuideLink slug="nextjs" to="copy-the-source">
+            Next.js
+          </GuideLink>{" "}
+          or{" "}
+          <GuideLink slug="vite" to="copy-the-source">
+            Vite
+          </GuideLink>{" "}
+          app in four steps, or {app}.
+        </>
+      ) : (
+        <>Set up {app}.</>
+      )}
     </P>
   );
 }
@@ -82,35 +110,40 @@ function ThemeNote() {
 /** For apps that would rather name what they use than have a class for everything in the package. */
 function LightWay({ item }: { item: DrawnItem }) {
   return (
-    <>
-      <P>
-        With <InlineCode>glowyx-ui/theme-only.css</InlineCode> in place of{" "}
-        <InlineCode>theme.css</InlineCode>, your stylesheet holds only the classes of the components
-        it names. The line for {item.title}:
-      </P>
-      <CodeBlock lang="css" code={sourceLine(filesByPiece[item.id] ?? [])} />
-    </>
+    <details className="group/light text-sm">
+      <summary className="cursor-pointer self-start rounded-sm py-1 text-muted-foreground underline decoration-border underline-offset-4 focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring">
+        For a smaller stylesheet
+      </summary>
+      <div className="flex flex-col gap-3 pt-2">
+        <p className="leading-6">
+          With <InlineCode>glowyx-ui/theme-only.css</InlineCode> in place of{" "}
+          <InlineCode>theme.css</InlineCode>, your stylesheet holds only the classes of the
+          components it names. The line for {item.title}:
+        </p>
+        <CodeBlock lang="css" code={sourceLine(filesByPiece[item.id] ?? [])} />
+      </div>
+    </details>
   );
 }
 
 /** Package / CLI / Manual install instructions for one piece that is a file of its own. */
 export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
-  const { packages, items: copied } = collect(item.id);
+  const copying = withAllItNeeds([item.id], readItem);
   const used = importedOn(item);
   // What the page's own code needs beside the piece and what comes with it.
-  const others = used.pieces.filter((slug) => !copied.has(slug)).sort();
+  const others = used.pieces.filter((slug) => !copying.items.has(slug)).sort();
   // Shared code has no page to be copied from, so its files stand with the piece's own.
   const withPage = others.filter((slug) => items.some((each) => each.id === slug && hasPage(each)));
-  const { files } = collect(item.id, ...others.filter((slug) => !withPage.includes(slug)));
-  const brought = new Set([item.id, ...others].flatMap((name) => collect(name).packages));
-  const toInstall = [...new Set([...packages, ...used.packages])];
-  const folder = item.kind === "hook" ? "hooks" : "components/ui";
-  const otherPackages = used.packages.filter((name) => !brought.has(name));
-  const otherCommands = [
-    others.length > 0 &&
-      `npx shadcn@latest add ${others.map((slug) => `${REGISTRY_URL}/${slug}.json`).join(" ")}`,
-    otherPackages.length > 0 && `npm install ${otherPackages.join(" ")}`,
-  ].filter(Boolean);
+  const manual = withAllItNeeds(
+    [item.id, ...others.filter((slug) => !withPage.includes(slug))],
+    readItem,
+  );
+  const brought = withAllItNeeds([item.id, ...others], readItem).packages;
+  const toInstall = [...new Set([...copying.packages, ...used.packages])];
+  const otherPackages = used.packages.filter((name) => !brought.includes(name));
+  const statement = importStatement(item.imports, "glowyx-ui");
+  // The one file somebody came for is open.
+  const [own] = [...manual.files.keys()];
   return (
     <Tabs
       label="Installation"
@@ -119,9 +152,13 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           title: "Package",
           content: (
             <div className="flex flex-col gap-3">
+              {onNpm(item.id) ? null : <P>{notOnNpm(item.title)}</P>}
+              <Command
+                command={["npm install glowyx-ui", ...used.packages].join(" ")}
+                what="the npm command"
+              />
+              <CodeBlock lang="tsx" code={statement} />
               <ThemeNote />
-              <CodeBlock lang="bash" code={["npm install glowyx-ui", ...used.packages].join(" ")} />
-              <CodeBlock lang="tsx" code={importStatement(item.imports, "glowyx-ui")} />
               {item.kind === "hook" ? null : <LightWay item={item} />}
             </div>
           ),
@@ -130,27 +167,44 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           title: "CLI",
           content: (
             <div className="flex flex-col gap-3">
-              <CodeBlock
-                lang="bash"
-                code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
+              <Command
+                command={`npx shadcn@latest add ${addressOf(item.id)}`}
+                what="the CLI command"
               />
+              <CliNeeds />
               <P>
-                The CLI copies the source into your project, along with anything it builds on, and
-                installs its packages. Import it from where the CLI put it, such as{" "}
-                <InlineCode>
-                  @/{folder}/{item.id}
-                </InlineCode>
-                .
+                The CLI copies the source, and anything it builds on, into your project and installs
+                its packages. Then import it from where the CLI put it:
               </P>
-              {otherCommands.length > 0 ? (
+              <CodeBlock lang="tsx" code={copied(statement)} />
+              {others.length > 0 || otherPackages.length > 0 ? (
                 <>
                   <P>
-                    The usage and examples on this page also need{" "}
+                    The code on this page also needs{" "}
                     <ComponentLinks slugs={[...others, ...otherPackages]} />:
                   </P>
-                  <CodeBlock lang="bash" code={otherCommands.join("\n")} />
+                  {others.length > 0 ? (
+                    <Command
+                      command={`npx shadcn@latest add ${others.map(addressOf).join(" ")}`}
+                      what="the command for what the code on this page needs"
+                    />
+                  ) : null}
+                  {otherPackages.length > 0 ? (
+                    <Command
+                      command={`npm install ${otherPackages.join(" ")}`}
+                      what="the npm command for what the code on this page needs"
+                    />
+                  ) : null}
                 </>
               ) : null}
+              <P>
+                It takes your project&apos;s colours. For ours, add the theme as well, and answer{" "}
+                <InlineCode>y</InlineCode> when it asks:
+              </P>
+              <Command
+                command={`npx shadcn@latest add ${addressOf("theme")}`}
+                what="the command for the theme"
+              />
             </div>
           ),
         },
@@ -158,25 +212,32 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           title: "Manual",
           content: (
             <div className="flex flex-col gap-3">
-              <ThemeNote />
-              <P>
-                {toInstall.length > 0
-                  ? "Install the packages, then copy each file into your project."
-                  : "Copy each file into your project."}{" "}
-                The imports assume shadcn&apos;s default <InlineCode>@/</InlineCode> aliases.
-              </P>
               {toInstall.length > 0 ? (
-                <CodeBlock lang="bash" code={`npm install ${toInstall.join(" ")}`} />
+                <Command command={`npm install ${toInstall.join(" ")}`} what="the npm command" />
               ) : null}
+              <P>
+                {toInstall.length > 0 ? "Then copy" : "Copy"}{" "}
+                {manual.files.size === 1
+                  ? "this file into your project. Its"
+                  : `these ${manual.files.size} files into your project. Their`}{" "}
+                imports assume shadcn&apos;s default <InlineCode>@/</InlineCode> aliases.
+              </P>
+              <CodeFiles
+                open={own}
+                files={[...manual.files].map(([path, content]) => ({
+                  file: codeFile(path, "copied"),
+                  title: path,
+                  source: sourceUrl(repoPath(path)),
+                  lines: content.trimEnd().split("\n").length,
+                }))}
+              />
               {withPage.length > 0 ? (
                 <P>
-                  The usage and examples on this page also need <ComponentLinks slugs={withPage} />.
-                  Copy each from its own page.
+                  The code on this page also needs <ComponentLinks slugs={withPage} />. Copy{" "}
+                  {withPage.length === 1 ? "it from its" : "each from its"} own page.
                 </P>
               ) : null}
-              {files.map(([path, content]) => (
-                <CodeBlock key={path} title={path} lang="tsx" code={content} />
-              ))}
+              <ThemeNote />
             </div>
           ),
         },

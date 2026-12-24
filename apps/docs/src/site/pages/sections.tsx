@@ -33,19 +33,23 @@ function Example({ name, label, examples }: { name: string; label: string; examp
   );
 }
 
-/** The example that opens the page. */
+/** The example that opens the page of a piece without a live panel. */
 export function FirstExample({ item, examples }: { item: WithExamples; examples: Examples }) {
   return <Example name={item.examples[0]} label={`${item.title} example`} examples={examples} />;
 }
 
-/** The other examples, for a piece that has some. */
-export function moreExamples(item: WithExamples, examples: Examples): DocsSection[] {
-  const more = item.examples.slice(1);
+/** All examples but the one that opens the page, for a piece that has more. */
+export function moreExamples(
+  item: WithExamples,
+  examples: Examples,
+  opening: string = item.examples[0],
+): DocsSection[] {
+  const more = item.examples.filter((key) => key !== opening);
   if (more.length === 0) return [];
   const content = more.map((key) => {
     const title = exampleTitle(key, item);
     return (
-      <div key={key} className="flex flex-col gap-3">
+      <div key={key} className="flex min-w-0 flex-col gap-3">
         <SubHeading>{title}</SubHeading>
         <Example name={key} label={`${title} example`} examples={examples} />
       </div>
