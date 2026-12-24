@@ -235,6 +235,15 @@ describe("useListPlace", () => {
     expect(page().scrollTop).toBe(58 * ROW - HEIGHT);
   });
 
+  it("goes as far as it can when the list below has become shorter", () => {
+    leaveFrom(60);
+    goBack();
+    render(<List goods={goodsUpTo(62)} load={loadNow} />);
+    act(() => vi.advanceTimersByTime(3000));
+    expect(page().scrollTop).toBe(62 * ROW - HEIGHT);
+    expect(document.activeElement).toBe(coat(60));
+  });
+
   it("starts at the top when nothing of it is left", () => {
     leaveFrom(60);
     goBack();

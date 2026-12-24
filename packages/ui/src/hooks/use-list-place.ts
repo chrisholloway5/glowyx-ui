@@ -205,7 +205,9 @@ function bringBack(place: Place, answer: unknown, shown: () => Shown, done: () =
     const links = linksOf(list);
     const find = (id: string | undefined) => links.find((link) => idOf(link) === id);
     const link = find(place.ids[0]) ?? (complete ? find(place.ids.find(find)) : undefined);
-    if (!link || !scrollBack(list, link, place)) return;
+    if (!link) return;
+    // Too short a page is waited for, unless it stays that short.
+    if (!scrollBack(list, link, place) && !complete) return;
     focusBack(list, link, place.keyboard);
     finish();
   };
