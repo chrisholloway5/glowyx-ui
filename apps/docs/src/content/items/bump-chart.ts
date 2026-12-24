@@ -65,7 +65,8 @@ const bumpChartProps = {
   showRank: {
     type: "boolean",
     default: "true",
-    description: "Writes the place into each dot of a line. Ribbons have no dots.",
+    description:
+      "Writes the place into each dot of a line. Ribbons have no dots, and neither have lines over more than 60 periods.",
   },
   curve: {
     type: '"smooth" | "linear"',

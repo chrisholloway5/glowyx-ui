@@ -104,6 +104,8 @@ const slot = "bump-chart";
 /** More colours than this can't be told apart. */
 const COLOURED = 8;
 const SPOKEN = 5;
+/** Of more periods than this the dots would touch and hide the lines. */
+const DOTTED = 60;
 const grey = "color-mix(in oklab, var(--muted-foreground) 60%, var(--card, Canvas))";
 /** The height of a place, of the plot's surroundings and of the whole chart in rem. */
 const heights = {
@@ -277,6 +279,9 @@ function Marks({
         const at = xs[i] as number;
         const row = rows[i] as number;
         if (y === null || at < -1e-6 || at > 100 + 1e-6) return null;
+        // One that stands alone has no line, so it keeps its dot.
+        const joined = (upper[i - 1] ?? null) !== null || (upper[i + 1] ?? null) !== null;
+        if (rows.length > DOTTED && joined) return null;
         const color = shade(item);
         const hidden = reveal * 100 < at ? { visibility: "hidden" as const } : {};
         return (
@@ -449,7 +454,8 @@ function Pointing({
 function Names({ side, lines }: { side: "start" | "end"; lines: MarksProps["places"] }) {
   const { visible, series } = useChartFrame("BumpChart");
   const row = side === "end" ? visible[visible.length - 1] : visible[0];
-  if (row === undefined) return null;
+  // A single period has its names once.
+  if (row === undefined || (side === "start" && visible.length === 1)) return null;
   const label = (s: number) => series[s]?.label ?? "";
   return (
     <ChartEndLabels
@@ -562,7 +568,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BumpChart(
 
   // At a fifth of their colour, as while one is pointed at, the names couldn't be read for as long as one is picked.
   const chosen = picked ?? highlight;
-  const highlighted = typeof chosen === "string" ? [chosen] : chosen;
+  // A key that isn't there, or no longer, must not leave all lines grey.
+  const highlighted = (typeof chosen === "string" ? [chosen] : chosen).filter((key) =>
+    given.some((item) => item.key === key),
+  );
   const colors = given.map(({ color }, s) => seriesStyle(s, color).color);
   const series = given.map(({ key, label, color }, s) => {
     const plain = highlighted.length > 0 ? !highlighted.includes(key) : s >= COLOURED && !color;
@@ -593,7 +602,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BumpChart(
       const place = places[followed]?.[row] ?? null;
       const before = places[followed]?.[inOrder[inOrder.indexOf(row) - 1] ?? -1] ?? null;
       const change = place === null || before === null ? null : before - place;
-      return `${name}, ${placeText(given[followed]?.label ?? "", place, change)}`;
+      const said = placeText(given[followed]?.label ?? "", place, change);
+      const isPicked = picked !== null && given[followed]?.key === picked;
+      return `${name}, ${said}${isPicked ? `, ${text?.selected ?? "selected"}` : ""}`;
     }
     const list = standing(row, shown);
     const first = list
@@ -677,7 +688,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BumpChart(
           : undefined,
       }}
       gutters={{
-        start: labels === "both" ? named : undefined,
+        start: labels === "both" && data.length > 1 ? named : undefined,
         end: labels === "none" ? undefined : named,
       }}
       size={size}

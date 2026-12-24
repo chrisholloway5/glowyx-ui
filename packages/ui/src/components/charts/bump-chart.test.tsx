@@ -188,6 +188,7 @@ describe("BumpChart", () => {
     await user.tab();
     await user.keyboard("{ArrowDown}{Enter}");
     expect(onValueChange).toHaveBeenLastCalledWith("cedar");
+    expect(says()).toBe("Mar, Cedar: place 1, no change, selected");
     await user.click(screen.getByRole("button", { name: "Deselect Cedar" }));
     expect(onValueChange).toHaveBeenLastCalledWith(null);
   });
@@ -211,6 +212,30 @@ describe("BumpChart", () => {
     );
     expect(color("t7")).toContain("--chart-8");
     expect(color("t8")).toContain("--muted-foreground");
+  });
+
+  it("leaves the others their colours when the picked series isn't there", () => {
+    render(chart({ value: "gone", highlight: ["gone", "too"] }));
+    expect(slots("dot", "oak")[0]?.style.getPropertyValue("--chart-color")).toContain("--chart-1");
+  });
+
+  it("has lines without dots where those would touch, but for a place that stands alone", () => {
+    const days = Array.from({ length: 90 }, (_, day) => ({
+      month: `Day ${day}`,
+      oak: 2,
+      birch: 1,
+      cedar: day === 40 ? 3 : null,
+      elm: null,
+    }));
+    render(chart({ data: days as never }));
+    expect(slots("dot").map((dot) => dot.dataset.series)).toEqual(["cedar"]);
+    expect(slots("line", "oak")).toHaveLength(1);
+  });
+
+  it("names a single period once", () => {
+    render(chart({ data: rows.slice(0, 1) }));
+    expect(names("start")).toEqual([]);
+    expect(names("end")).toEqual(["Oak", "Birch", "Cedar", "Elm"]);
   });
 
   it("draws ribbons as thick as their values, and a single period as columns", () => {
