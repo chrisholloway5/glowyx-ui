@@ -80,6 +80,19 @@
           }
         }
       }
+    },
+    {
+      "includes": ["apps/docs/src/snippets/next-layout.tsx"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "rules": {
+          "style": {
+            "noHeadElement": "off"
+          }
+        }
+      }
     }
   ]
 }
