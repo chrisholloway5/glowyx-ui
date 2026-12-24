@@ -151,13 +151,34 @@ describe("a panel's controls", () => {
     expect(code()).toContain("<Button>Save</Button>");
   });
 
-  it("show eight at first, and the rest when asked", () => {
-    const controls = Array.from({ length: 11 }, (_, index) => ({ ...loading, prop: `p${index}` }));
+  it("keep those that show little behind a button", () => {
+    const controls = Array.from({ length: 11 }, (_, index) => ({
+      ...loading,
+      prop: `p${index}`,
+      ...(index % 4 === 1 && { folded: true as const }),
+    }));
     show({ controls });
     expect(screen.getAllByRole("switch")).toHaveLength(8);
+    expect(screen.queryByRole("switch", { name: "p5" })).toBeNull();
     press("3 more");
     expect(screen.getAllByRole("switch")).toHaveLength(11);
     expect(screen.getByRole("button", { name: "Show fewer" }).ariaExpanded).toBe("true");
+  });
+
+  it("take the focus when an address leads to one, folded away or not", async () => {
+    show({ controls: [variant, { ...loading, folded: true }] });
+    const go = (hash: string) =>
+      act(async () => {
+        location.hash = hash;
+        dispatchEvent(new HashChangeEvent("hashchange"));
+      });
+    await go("control-Button-loading");
+    const sought = await screen.findByRole("switch", { name: "loading" });
+    await waitFor(() => expect(document.activeElement).toBe(sought));
+    await go("control-Button-variant");
+    const chosen = screen.getByRole("button", { name: "default" });
+    await waitFor(() => expect(document.activeElement).toBe(chosen));
+    location.hash = "";
   });
 });
 
@@ -229,6 +250,23 @@ describe("the scene", () => {
     show({ children: <Breaks /> });
     expect(screen.getByText("This example couldn't load.")).toBeTruthy();
     expect(code()).toContain("<Button>Save</Button>");
+    vi.restoreAllMocks();
+  });
+});
+
+describe("a piece that throws for one value", () => {
+  it("is there again with the next change", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const Picky = controlled("Button", ({ variant: look }: { variant?: string }) => {
+      if (look === "ghost") throw new Error("no ghosts");
+      return <p>{look ?? "plain"}</p>;
+    });
+    show({ children: <Picky /> });
+    press("ghost");
+    expect(screen.getByText("This example couldn't load.")).toBeTruthy();
+    press("outline");
+    expect(screen.queryByText("This example couldn't load.")).toBeNull();
+    expect(onStage().getByText("outline")).toBeTruthy();
     vi.restoreAllMocks();
   });
 });

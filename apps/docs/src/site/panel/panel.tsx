@@ -15,6 +15,7 @@ import { LoadFailed } from "../load-failed";
 import { MadeUpLinks } from "../made-up-links";
 import { useMotionPaused } from "../motion";
 import { MotionNote } from "../motion-note";
+import { WithBreaks } from "../with-breaks";
 import { PanelCode } from "./code";
 import {
   type Control,
@@ -52,8 +53,6 @@ export interface PanelProps {
 
 /** The stage's first button, which gets the focus when motion plays again. */
 const FIRST_BUTTON = "playground-motion";
-/** The controls in view before "8 more". */
-const SHOWN = 8;
 /** Long enough that a slider's last step is the one that is seen. */
 const REPLAY_AFTER = 300;
 
@@ -68,9 +67,12 @@ const stages: Readonly<Record<Stage, string>> = {
   fill: "grid min-h-56 flex-1 *:min-h-full @md:min-h-80",
 };
 
-/** A piece that throws leaves the code and the controls standing. */
-class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** A piece that throws leaves the code and the controls standing. The next change tries it again. */
+class Safe extends Component<{ given: Given; children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
+  override componentDidUpdate({ given }: { given: Given }) {
+    if (this.state.failed && given !== this.props.given) this.setState({ failed: false });
+  }
   static getDerivedStateFromError() {
     return { failed: true };
   }
@@ -82,6 +84,27 @@ class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
       </div>
     );
   }
+}
+
+/** What takes the focus in a control: the chosen one of its chips, or else its first field. */
+const FIELD =
+  '[aria-pressed="true"], [role="switch"], [role="combobox"], [type="range"], [aria-pressed], input:not([type="color"], [aria-hidden="true"])';
+/** Frames to wait for a control whose file is still on its way. */
+const PATIENCE = 120;
+
+/** Brings a control into view, takes the focus to it, and lights it up for a moment. */
+function show(row: Element, field: HTMLElement) {
+  row.scrollIntoView({ block: "center" });
+  field.focus({ preventScroll: true });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const light = "color-mix(in oklab, var(--glow-3) 55%, transparent)";
+  row.animate?.(
+    {
+      backgroundColor: [light, "transparent"],
+      boxShadow: [`0 0 0 6px ${light}`, "0 0 0 6px transparent"],
+    },
+    { duration: 1400, easing: "ease-out" },
+  );
 }
 
 const isEndless = (animation: Animation) =>
@@ -190,23 +213,33 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
     start();
   }
 
-  // "Try it" in the props table leads to a control, which may be among those that aren't in view.
+  // "Try it" in the props table leads to a control, which may be folded away or still on its way here.
   useEffect(() => {
-    const folded = controls.slice(SHOWN).map(({ part, prop }) => `#${controlId(part, prop)}`);
+    let frame = 0;
     const look = () => {
-      if (!folded.includes(location.hash)) return;
-      setAll(true);
-      const { hash } = location;
-      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+      const id = location.hash.slice(1);
+      const sought = controls.find(({ part, prop }) => controlId(part, prop) === id);
+      if (!sought) return;
+      if (sought.folded) setAll(true);
+      cancelAnimationFrame(frame);
+      const lead = (tries: number) => {
+        const row = document.querySelector(`[data-control="${id}"]`);
+        const field = row?.querySelector<HTMLElement>(FIELD);
+        if (row && field) show(row, field);
+        else if (tries > 0) frame = requestAnimationFrame(() => lead(tries - 1));
+      };
+      frame = requestAnimationFrame(() => lead(PATIENCE));
     };
     look();
     addEventListener("hashchange", look);
-    return () => removeEventListener("hashchange", look);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("hashchange", look);
+    };
   }, [controls]);
 
-  // One more isn't worth a button.
-  const folds = controls.length > SHOWN + 1;
-  const shown = folds && !all ? controls.slice(0, SHOWN) : controls;
+  const folded = controls.filter((control) => control.folded).length;
+  const shown = all ? controls : controls.filter((control) => !control.folded);
   const parts = [...new Set(shown.map(({ part }) => part))];
   const canPause = moves ? moves.part !== undefined : endless;
   const held = moves?.part === undefined && paused;
@@ -232,6 +265,7 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
             <div
               ref={box}
               data-panel-stage={stage}
+              data-low={low ? "" : undefined}
               data-moves={moves?.how ?? "always"}
               data-told={stopped === undefined ? undefined : ""}
               data-stopped={held && !ends ? "" : undefined}
@@ -286,7 +320,7 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
                   stage !== "fill" && (canPause || ends) && "@max-md:pt-14",
                 )}
               >
-                <Safe key={run}>
+                <Safe key={run} given={onStage}>
                   <GivenContext value={onStage}>{children}</GivenContext>
                 </Safe>
               </MadeUpLinks>
@@ -314,20 +348,31 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
             >
               Reset
             </Button>
-            {parts.map((part) => (
+            {parts.map((part, index) => (
               <fieldset key={part} className="min-w-0">
-                <legend className="wrap-anywhere max-w-[calc(100%-4rem)] pb-3 font-semibold text-sm">
-                  {part}
+                <legend
+                  className={cn(
+                    "wrap-break-word pb-3 font-semibold text-sm",
+                    // Beside Reset.
+                    index === 0 ? "max-w-[calc(100%-3.5rem)]" : "max-w-full",
+                  )}
+                >
+                  <WithBreaks>{part}</WithBreaks>
                 </legend>
                 <div className="grid items-start gap-x-8 gap-y-3.5 @md:@max-3xl:grid-cols-2">
                   {shown.flatMap((control) =>
                     control.part === part ? (
-                      <ControlFor
+                      <div
                         key={`${control.prop} ${resets}`}
-                        control={control}
-                        value={keyOf(control) in values ? values[keyOf(control)] : control.start}
-                        onChange={(value) => change(control, value)}
-                      />
+                        data-control={controlId(control.part, control.prop)}
+                        className="min-w-0 rounded-md"
+                      >
+                        <ControlFor
+                          control={control}
+                          value={keyOf(control) in values ? values[keyOf(control)] : control.start}
+                          onChange={(value) => change(control, value)}
+                        />
+                      </div>
                     ) : (
                       []
                     ),
@@ -335,7 +380,7 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
                 </div>
               </fieldset>
             ))}
-            {folds ? (
+            {folded > 0 ? (
               <Button
                 variant="outline"
                 size="sm"
@@ -343,7 +388,7 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
                 aria-expanded={all}
                 onClick={() => setAll(!all)}
               >
-                {all ? "Show fewer" : `${controls.length - SHOWN} more`}
+                {all ? "Show fewer" : `${folded} more`}
               </Button>
             ) : null}
           </div>

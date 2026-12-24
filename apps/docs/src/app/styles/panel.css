@@ -30,12 +30,17 @@
   }
 }
 
+/* What a panel holds open goes with its trigger when the page scrolls, or it would stay on the header. */
+:is([data-slot="tooltip-positioner"], [data-slot="preview-card-positioner"])[data-anchor-hidden] {
+  visibility: hidden;
+}
+
 /* What is chosen is neutral here: colour belongs to the piece. */
 [data-panel-controls] {
   --primary: var(--foreground);
   --primary-foreground: var(--background);
 
-  :is(button, input, [role="switch"], [role="group"]) {
+  :is([data-control], [role="group"], [role="switch"], button, input) {
     scroll-margin-block: 1rem;
   }
 }
@@ -48,10 +53,13 @@
   animation-play-state: paused !important;
 }
 
-/* The stage stands over the controls there. */
-[data-panel-stage].sticky ~ *,
-.contents:has(> [data-panel-stage].sticky) ~ [data-panel-controls] :is(button, input) {
-  scroll-margin-block-start: 45vh;
+/* Under a low stage, which stays in sight over the controls, a control stops below it. */
+@container (max-width: 47.99rem) {
+  [data-panel]:has([data-low])
+    [data-panel-controls]
+    :is([data-control], [role="group"], [role="switch"], button, input) {
+    scroll-margin-block-start: 45vh;
+  }
 }
 
 [data-panel-code] {
