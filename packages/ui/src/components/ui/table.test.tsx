@@ -265,3 +265,214 @@ describe("Table", () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe("Table, its looks", () => {
+  const classes = (element: Element) => new Set(element.className.split(" "));
+
+  it("draws today's table without any of the new props", () => {
+    const { container } = render(<Example />);
+    const head = screen.getByRole("columnheader", { name: "Order" });
+    expect(classes(head)).toEqual(
+      new Set([
+        ..."h-10 whitespace-nowrap px-3 text-start align-middle font-medium".split(" "),
+        "text-muted-foreground",
+        "[&>[data-slot=checkbox]]:my-[calc((1lh-1rem)/2)]",
+        "[&>[data-slot=checkbox]]:align-top",
+      ]),
+    );
+    const cell = screen.getAllByRole("cell")[0] as HTMLElement;
+    expect(cell).toHaveClass("px-3", "py-2.5", "align-middle");
+    expect(cell).not.toHaveClass("tabular-nums");
+    const [row] = screen.getAllByRole("row");
+    expect(row).toHaveClass("border-b", "border-border");
+    expect(row).not.toHaveAttribute("data-tone");
+    expect(container.querySelector("thead")).toHaveAttribute("class", "");
+    expect(container.querySelector("tbody")).toHaveAttribute(
+      "class",
+      "[&>tr:last-child]:border-b-0",
+    );
+    const box = container.querySelector("[data-slot=table-container]");
+    expect(box).toHaveClass("overflow-x-auto", "rounded-md");
+    expect(box).not.toHaveAttribute("style");
+  });
+
+  it("passes its size and lines to every cell, but not into a table inside one", () => {
+    render(
+      <Table size="sm" lines="grid" stripes data-testid="outer">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Order</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>
+              <Table>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>Inner</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    expect(screen.getByTestId("outer")).toHaveAttribute("data-size", "sm");
+    const head = screen.getByRole("columnheader", { name: "Order" });
+    expect(head).toHaveClass("h-8", "px-2", "not-last:border-e");
+    const inner = screen.getByText("Inner");
+    expect(inner).toHaveClass("px-3", "py-2.5");
+    expect(inner).not.toHaveClass("not-last:border-e");
+    expect(inner.closest("tbody")?.className).not.toContain("nth-child(even)");
+  });
+
+  it("draws no lines with lines none", () => {
+    const { container } = render(
+      <Table lines="none">
+        <TableBody>
+          <TableRow />
+        </TableBody>
+        <TableFooter />
+      </Table>,
+    );
+    expect(screen.getByRole("row")).not.toHaveClass("border-b");
+    expect(container.querySelector("tfoot")).toHaveClass("border-t-0");
+  });
+
+  it("aligns the head of a numeric column with its cells", () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead numeric>Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell numeric>12</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    for (const cell of [screen.getByRole("columnheader"), screen.getByRole("cell")]) {
+      expect(cell).toHaveClass("text-end", "tabular-nums");
+      expect(cell).not.toHaveClass("text-start");
+    }
+  });
+
+  it("keeps the class of a row's own over that of its tone", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow tone="warning" data-selected className="bg-accent" />
+        </TableBody>
+      </Table>,
+    );
+    const row = screen.getByRole("row");
+    expect(row).toHaveAttribute("data-tone", "warning");
+    expect(row).toHaveClass("bg-accent", "data-selected:bg-primary/12");
+    expect(row).not.toHaveClass("bg-(--glowyx-table-fill)");
+  });
+
+  it("scrolls in a box as high as it is told, which the keyboard reaches", () => {
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(900);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(300);
+    render(
+      <>
+        <Table aria-label="In px" maxHeight={300} stickyHeader containerClassName="my-4" />
+        <Table aria-label="In rem" maxHeight="20rem" />
+      </>,
+    );
+    const box = screen.getByRole("group", { name: "In px" });
+    expect(box).toHaveStyle({ maxHeight: "300px" });
+    expect(box).toHaveClass("overflow-auto", "my-4");
+    expect(box).toHaveAttribute("tabindex", "0");
+    expect(screen.getByRole("group", { name: "In rem" }).style.maxHeight).toBe("20rem");
+  });
+
+  it("lets its box clip and not scroll while a header sticks to the page", () => {
+    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(300);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(300);
+    const { container, rerender } = render(<Table stickyHeader="page" />);
+    const box = container.firstElementChild;
+    expect(box).toHaveAttribute("data-sticks", "page");
+    expect(box).toHaveClass("overflow-clip");
+    // In a box with a height of its own the header sticks to that.
+    rerender(<Table stickyHeader="page" maxHeight={200} />);
+    expect(box).not.toHaveAttribute("data-sticks");
+    expect(box).toHaveClass("overflow-auto");
+    width.mockReturnValue(900);
+    rerender(<Table stickyHeader="page" />);
+    expect(box).not.toHaveAttribute("data-sticks");
+    expect(box).toHaveClass("overflow-x-auto");
+    expect(box).toHaveAttribute("tabindex", "0");
+  });
+
+  it("puts pinned columns one after the other, as many as there is room for", () => {
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
+    const clientWidth = vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(800);
+    const table = () => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead pin="start">Order</TableHead>
+            <TableHead pin="start">Customer</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead pin="end">Actions</TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>
+    );
+    const { container, rerender } = render(table());
+    const { style } = container.firstElementChild as HTMLElement;
+    const places = () =>
+      ["start-0", "start-1", "end-0"].map((at) => style.getPropertyValue(`--glowyx-table-${at}`));
+    expect(places()).toEqual(["0px", "99px", "0px"]);
+    clientWidth.mockReturnValue(300);
+    rerender(table());
+    expect(places()).toEqual(["0px", "auto", "auto"]);
+    expect(screen.getByRole("columnheader", { name: "Order" })).toHaveAttribute(
+      "data-pin",
+      "start",
+    );
+  });
+
+  it("holds a cut text in a box of its own", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell truncate>Friends of the Old Harbour Library</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    expect(screen.getByRole("cell")).toHaveClass("max-w-64");
+    expect(screen.getByText(/^Friends/)).toHaveAttribute("data-slot", "table-cell-text");
+  });
+
+  it("has no axe violations with all of them", async () => {
+    const { container } = render(
+      <Table size="lg" lines="grid" stripes stickyHeader maxHeight={200} surface="card">
+        <TableCaption>Invoices</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead pin="start">Invoice</TableHead>
+            <TableHead numeric>Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow tone="error">
+            <TableHead scope="row" pin="start" truncate>
+              2041
+            </TableHead>
+            <TableCell numeric>12 days late</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    await expectNoA11yViolations(container);
+  });
+});
