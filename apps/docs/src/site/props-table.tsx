@@ -6,7 +6,7 @@ import { TextLink } from "./prose";
 
 /** A long name breaks before a capital: "focusableWhen" over "Disabled". */
 function WithBreaks({ children }: { children: string }) {
-  return children.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => (
+  return children.split(/(?<=[a-z])(?=[A-Z])|(?<=[a-z]\.)(?=[a-z])/).map((part, i) => (
     // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
     <Fragment key={i}>
       {i > 0 ? <wbr /> : null}
@@ -68,7 +68,9 @@ export function PropsTable({
                   {row.required ? (
                     <span className="required">Required</span>
                   ) : row.default ? (
-                    <code dir="ltr">{row.default}</code>
+                    <code dir="ltr">
+                      <WithBreaks>{row.default}</WithBreaks>
+                    </code>
                   ) : null}
                 </td>
                 <td role="cell">
