@@ -32,7 +32,9 @@ npm run registry:build   # builds the copy registry, which the component pages r
 npm run docs:dev         # starts the docs site on http://localhost:4321
 ```
 
-After you change a component, run `npm run build` again and reload the page. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read.
+After you change a component, run `npm run build` again and reload the page. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read. Don't commit those lists: whoever merges writes them again ([how](docs/adding-a-piece.md#the-lists)).
+
+[Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) says what is where.
 
 ```bash
 npm run sync        # writes the lists, which the unit tests check
@@ -51,7 +53,7 @@ Requirements: Node.js 22.18 or newer and npm 10 or newer.
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
-3. Make your change with tests. For a new component, chart, effect, hook, template or theme, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand.
+3. Make your change with tests. For a new component, chart, effect, animated icon, hook, template, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md).
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green.
 
