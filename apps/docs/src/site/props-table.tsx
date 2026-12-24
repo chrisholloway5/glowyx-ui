@@ -1,30 +1,31 @@
 import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
-import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
+import type { Key } from "../content/item.ts";
+import type { PropsTable as PropsTableDoc } from "../content/types.ts";
 import { TextLink } from "./prose";
+import { cell, codeText as code, headCell, scroller } from "./table-classes";
 
-// relative holds the hidden "None" of a prop with no default, or it would widen a phone's page.
-const scroller =
-  "relative overflow-x-auto rounded-lg border border-border focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
-// text-start on the cells themselves: browsers centre a th whatever its table says.
-const headCell = "border-border border-b px-4 py-2.5 text-start font-medium text-muted-foreground";
-const cell = "border-border border-t px-4 py-3 text-start align-top";
-const code = "font-mono text-code";
-
-/** A component's props, with the type and default of each, captioned "<component> props". */
-export function PropsTable({ table }: { table: PropsTableDoc }) {
+/** A component's props, or what a hook takes or returns, with the type and default of each. */
+export function PropsTable({
+  table,
+  caption = `${table.component} props`,
+  nameHeading = "Prop",
+}: {
+  table: PropsTableDoc;
+  caption?: string;
+  /** The heading over the names. */
+  nameHeading?: string;
+}) {
   return (
     <div className="flex flex-col gap-2">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll a wide table */}
       <div tabIndex={0} className={scroller}>
         <table className="w-full min-w-[36rem] border-collapse text-sm">
-          <caption className="px-4 pt-3 pb-2 text-start font-semibold">
-            {table.component} props
-          </caption>
+          <caption className="px-4 pt-3 pb-2 text-start font-semibold">{caption}</caption>
           <thead>
             <tr>
               <th scope="col" className={headCell}>
-                Prop
+                {nameHeading}
               </th>
               <th scope="col" className={headCell}>
                 Type
@@ -88,7 +89,7 @@ function Keys({ keys }: { keys: string }) {
 }
 
 /** What each key does, for components that take keyboard input. */
-export function KeyboardTable({ keys }: { keys: NonNullable<ComponentDoc["keyboard"]> }) {
+export function KeyboardTable({ keys }: { keys: readonly Key[] }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border">
       <table className="w-full border-collapse text-sm">

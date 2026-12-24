@@ -32,9 +32,10 @@ npm run registry:build   # builds the copy registry, which the component pages r
 npm run docs:dev         # starts the docs site on http://localhost:4321
 ```
 
-After you change a component, run `npm run build` again and reload the page.
+After you change a component, run `npm run build` again and reload the page. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read.
 
 ```bash
+npm run sync        # writes the lists, which the unit tests check
 npm test            # runs the unit tests
 npm run lint        # lint + format check
 npm run typecheck
@@ -50,12 +51,7 @@ Requirements: Node.js 22.18 or newer and npm 10 or newer.
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
-3. Make your change with tests. New components need:
-   - the component in `packages/ui/src/components/`: `ui/` (core), `charts/` or `effects/`
-   - tests covering rendering, variants, keyboard use and an automated accessibility check
-   - a docs page with a live preview, examples and a props table, a link to it in the README and the [component catalogue](wiki/Component-Catalogue.md), and its name in the [package README](packages/ui/README.md)
-   - its exports in `packages/ui/src/index.ts`, and a path of its own in `packages/ui/package.json`: `npm run build` prints the line for a path that is missing
-   - a registry entry so the copy route works
+3. Make your change with tests. For a new component, chart, effect, hook, template or theme, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand.
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green.
 

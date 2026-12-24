@@ -7,7 +7,7 @@ import {
 import { codeColorVars } from "./code-colors";
 import { CopyButton } from "./copy-button";
 
-export type CodeLang = "tsx" | "bash" | "css" | "json" | "html";
+export type CodeLang = "tsx" | "ts" | "bash" | "css" | "json" | "html";
 
 const theme = createCssVariablesTheme({ name: "glowyx" });
 let highlighter: Promise<Highlighter> | undefined;
@@ -15,7 +15,7 @@ let highlighter: Promise<Highlighter> | undefined;
 function getHighlighter(): Promise<Highlighter> {
   highlighter ??= createHighlighter({
     themes: [theme],
-    langs: ["tsx", "bash", "css", "json", "html"],
+    langs: ["tsx", "ts", "bash", "css", "json", "html"],
     engine: createJavaScriptRegexEngine(),
   });
   return highlighter;
@@ -31,7 +31,12 @@ interface CodeBlockProps {
 /** Highlighted code, coloured from the theme, with a Copy button. Highlighting happens at build time. */
 export async function CodeBlock({ code, lang, title }: CodeBlockProps) {
   const source = code.trimEnd();
-  const html = (await getHighlighter()).codeToHtml(source, { lang, theme: "glowyx" });
+  const html = (await getHighlighter()).codeToHtml(source, {
+    lang,
+    theme: "glowyx",
+    // Without a limit: on a busy machine a line that took too long would lose its colours.
+    tokenizeTimeLimit: 0,
+  });
   return (
     <figure className="flex min-w-0 flex-col gap-2" style={codeColorVars}>
       {title ? (

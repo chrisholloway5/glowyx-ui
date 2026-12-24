@@ -1,0 +1,57 @@
+import type { SwitchProps } from "glowyx-ui";
+import type { Item } from "../item.ts";
+import { everyPropOf } from "../shared/parts.ts";
+import type { PropDocs } from "../types.ts";
+
+const switchProps = {
+  checked: {
+    type: "boolean",
+    description: "Whether the switch is on. Use with onCheckedChange to control it.",
+  },
+  defaultChecked: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Whether the switch starts on, when you do not control it. A form reset goes back to it.",
+  },
+  onCheckedChange: {
+    type: "(checked: boolean, details) => void",
+    description: "Called with the new state when the switch is turned on or off.",
+  },
+  name: {
+    type: "string",
+    description:
+      "The name the value is submitted under in a form. A checked switch submits the value on.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Stops the switch from being turned on or off. A disabled Fieldset around it does so only when the switch is in a Field, and a native disabled fieldset never does: pass disabled here or to its Field.",
+  },
+} satisfies Partial<PropDocs<SwitchProps>>;
+
+export default {
+  kind: "component",
+  id: "switch",
+  title: "Switch",
+  description: "An on/off control for settings that take effect at once.",
+  category: "forms",
+  keywords: ["toggle switch", "on off", "setting", "preference"],
+  imports: ["Label", "Switch"],
+  usage:
+    'export function AirplaneMode() {\n  return (\n    <Label>\n      <Switch name="airplane" /> Airplane mode\n    </Label>\n  );\n}',
+  examples: ["switch-basic", "switch-description"],
+  props: [
+    {
+      component: "Switch",
+      rows: switchProps,
+      inherits: everyPropOf("switch", "Base UI Switch"),
+    },
+  ],
+  variants: null,
+  keyboard: [{ keys: "Space", action: "Turns it on or off." }],
+  accessibility:
+    "A switch changes a setting at once. For a choice saved with a form's submit button, use a Checkbox.",
+  motion: "The thumb slides over 150 ms; with reduced motion it jumps.",
+} as const satisfies Item;

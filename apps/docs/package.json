@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 4321",
-    "build": "next build",
+    "dev": "node ../../scripts/docs/write-pages.ts && next dev --port 4321",
+    "build": "node ../../scripts/docs/write-pages.ts && next build",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
   },
   "dependencies": {

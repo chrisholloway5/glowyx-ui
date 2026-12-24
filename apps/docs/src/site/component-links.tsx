@@ -1,15 +1,20 @@
 import { Fragment } from "react";
-import { componentDocs } from "../content/components";
+import { itemHref } from "../content/kinds.ts";
+import { items } from "../lists/items.ts";
 import { TextLink } from "./prose";
 
-/** Components by name, with commas between them, each linked to its page if it has one. */
-export function ComponentLinks({ slugs }: { slugs: string[] }) {
+/** Pieces and packages by name, with commas between them, each piece linked to its page if it has one. */
+export function ComponentLinks({ slugs }: { slugs: readonly string[] }) {
   return slugs.map((slug, i) => {
-    const doc = componentDocs.find((entry) => entry.slug === slug);
+    const item = items.find(({ id }) => id === slug);
     return (
       <Fragment key={slug}>
         {i > 0 ? ", " : null}
-        {doc ? <TextLink href={`/docs/components/${slug}/`}>{doc.title}</TextLink> : slug}
+        {item && item.kind !== "lib" ? (
+          <TextLink href={itemHref(item)}>{item.title}</TextLink>
+        ) : (
+          slug
+        )}
       </Fragment>
     );
   });

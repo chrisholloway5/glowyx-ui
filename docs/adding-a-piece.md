@@ -1,0 +1,87 @@
+# Adding a piece
+
+A piece is a component, a chart, an effect, an animated icon, a hook, a template (a `block`), a theme or a font. It has a short name, its **id**, and **it adds files of its own only**: many people add pieces at the same time, and nobody edits a list. A script writes the lists.
+
+## In short
+
+```bash
+npm run new -- component date-picker --category dates   # writes the files, and names what is left to do
+npm run item -- date-picker                             # checks this piece alone, in about a minute
+npm run item -- date-picker --pictures                  # also takes pictures of it, to look at
+```
+
+`npm run new` alone shows how to call it. Replace every `TODO:` it wrote: `item` fails while one is left. Commit the piece's own files, and nothing that `npm run sync` wrote.
+
+## The files
+
+The id is small letters, numbers and dashes, such as `date-picker`. No other piece has it, and it is the name of every file. In `packages/ui`:
+
+| File | What it holds |
+|---|---|
+| `src/components/ui/<id>.tsx` | The component. A chart stands in `charts/`, an effect in `effects/`, an animated icon in `icons/`, a hook in `src/hooks/<id>.ts`, a theme in `src/themes/<id>.css` |
+| the same name with `.test.tsx` | Its unit tests |
+| `e2e/items/<id>.spec.ts` | Browser tests, if it does something that only a browser shows |
+
+In `apps/docs/src`:
+
+| File | What it holds |
+|---|---|
+| `content/items/<id>.ts` | **The entry**: title, description, category, props, keys, variants. The page, the registry item and every list are made from it |
+| `examples/<id>-<name>.tsx` | Its examples. The entry names them, and the first one opens the page |
+| `variants/<id>.tsx` | Draws one combination of its variants, if it has some |
+| `blocks/<id>/` | A template: its component `<id>.tsx`, and what belongs to it |
+
+And `.changeset/<id>.md`: a line or two for the changelog.
+
+- **Everything a component's file exports is public**, and no two files export the same name.
+- **Code that several pieces share** is a piece too: `npm run new -- lib <id>` makes a file in `lib/` or `hooks/` with a short entry and no page. Its `exports` names what people may import from `glowyx-ui`. Without it, all of the file is our own business.
+- **An entry is data.** It imports values only from `content/shared/`, and types with `import type`. If a field is missing or misspelled, `npm run typecheck` says so.
+- **Variants are what people can ask for with props**: list every value that makes a real difference, once. Leave out combinations that make no sense, and say why.
+
+Good ones to read first: [Button](../packages/ui/src/components/ui/button.tsx) with [its entry](../apps/docs/src/content/items/button.ts), [Line Chart](../apps/docs/src/content/items/line-chart.ts) and [Aurora](../apps/docs/src/content/items/aurora.ts).
+
+## The order that works
+
+1. Decide what it is for, and what people get wrong with others of its kind. Write those down as tests, and see them fail.
+2. Build it. Read two neighbours first: the props, the parts and the names should feel the same.
+3. Write three to six examples that somebody would paste. The first is the plainest.
+4. Fill in the entry. The description is one plain sentence of at most 90 characters.
+5. Run `npm run item -- <id> --pictures`, and look at the pictures it names. To try it by hand:
+
+   ```bash
+   npm run build && npm run registry:build && npm run docs:dev
+   ```
+
+   Then open `http://localhost:4321/docs/components/<id>/`. Use it with the keyboard alone, with a finger, with nothing in it and with far too much in it.
+6. Open a pull request with the piece's own files. CI writes the lists for itself.
+
+## What is checked by itself
+
+Every example, every template and every table of variants goes through the same checks, so you don't write tests for these:
+
+- nothing in the console, in React's strict mode
+- axe with the WCAG 2.2 AA rules, in light, dark and wireframe mode
+- no sideways scrolling on a screen of 320 px, with text twice as large, or from right to left. A template is also checked at 768 and 1280 px
+- everything that takes focus shows it and has a name
+- nothing keeps moving with reduced motion, and nothing vanishes in forced colours
+- it renders on a server and hydrates without a warning, with React 18 and 19
+- its item installs with the shadcn CLI, and its own code stays under the size limit of its kind
+
+**Your own tests prove the rest:** what it does in each state, every key, where the focus goes, what a screen reader hears, controlled and uncontrolled use, forms, and what happens with no value, one or very many. The shared checks look at an example as it opens. What is behind a button needs a test of yours, or an example that starts open.
+
+If a piece can't pass a check for a good reason, its entry says so under `exceptions`, or under `size` for its weight. Both need a `why` that a stranger accepts.
+
+## The lists
+
+`npm run sync` writes the barrel (`packages/ui/src/index.ts`), the package's `exports`, `registry.json`, the docs' lists in `apps/docs/src/lists`, and the counts and lists on the front pages, between `<!-- sync:… -->` marks. It stops with a line for each mistake in a piece. `npm run sync -- --check` writes nothing, and fails when a list is out of date. So does `npm test`: run sync before it.
+
+**Whoever merges pieces** runs it once more and commits what it wrote:
+
+```bash
+npm run sync
+git diff packages/ui/src/index.ts   # the names that came or went: is each one meant?
+git add $(npm run -s sync -- --list)
+git commit -m "Write the lists"
+```
+
+If a written file has a merge conflict, take either side and run `npm run sync`.

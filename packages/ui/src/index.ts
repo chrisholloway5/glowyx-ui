@@ -1,3 +1,5 @@
+// Written by `npm run sync` from the pieces' own files. Don't edit it.
+
 export {
   BarChart,
   type BarChartOwnProps,
@@ -330,11 +332,7 @@ export {
   SliderValue,
   type SliderValueProps,
 } from "./components/ui/slider.js";
-export {
-  Spinner,
-  type SpinnerOwnProps,
-  type SpinnerProps,
-} from "./components/ui/spinner.js";
+export { Spinner, type SpinnerOwnProps, type SpinnerProps } from "./components/ui/spinner.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   Table,
@@ -367,11 +365,7 @@ export {
   TabsTrigger,
   type TabsTriggerProps,
 } from "./components/ui/tabs.js";
-export {
-  Textarea,
-  type TextareaOwnProps,
-  type TextareaProps,
-} from "./components/ui/textarea.js";
+export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
   Toaster,
   type ToasterOwnProps,
