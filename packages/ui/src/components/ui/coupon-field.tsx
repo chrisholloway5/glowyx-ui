@@ -321,7 +321,7 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
   const sayApplied = useStableCallback((code: string) => {
     if (asked.current.applied !== code) return;
     asked.current = {};
-    const saving = codes.find((one) => one.code === code)?.saving;
+    const saving = codes.find((one) => one.code === code && !one.error)?.saving;
     announce(
       words.applied(
         code,
@@ -339,11 +339,13 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
       input.current?.focus();
       return;
     }
+    // Nobody checks it, so nothing is claimed about it.
+    if (!onApply) return;
     isBusy.current = true;
     setOwnError(null);
     setChecking(true);
     try {
-      const answer = await onApply?.(code);
+      const answer = await onApply(code);
       const refusal = answer?.error;
       if (refusal != null && refusal !== false) {
         setOwnError(refusal === "" ? words.unknown : refusal);
@@ -367,7 +369,10 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
   const listed = codes.map(({ code }) => code).join("\n");
   const followCodes = useStableCallback(() => {
     const { applied, removed } = asked.current;
-    if (applied !== undefined && codes.some(({ code }) => code === applied)) sayApplied(applied);
+    // One that is still listed with its error waits for the new list.
+    if (applied !== undefined && codes.some(({ code, error }) => code === applied && !error)) {
+      sayApplied(applied);
+    }
     if (removed !== undefined && !codes.some(({ code }) => code === removed)) {
       asked.current = {};
       announce(words.removed(removed));
@@ -388,8 +393,11 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
 
   // Not the handover's: Safari gives no focus to a button that is clicked.
   const wasOpened = useRef(false);
+  const wantsFocus = useRef(false);
   useIsomorphicLayoutEffect(() => {
-    if (view === "field" && wasOpened.current) input.current?.focus();
+    // Once for each press: the field also comes back when a code is taken out somewhere else.
+    if (view === "field" && wantsFocus.current) input.current?.focus();
+    wantsFocus.current = false;
   }, [view]);
 
   const cameByMouse = useRef(false);
@@ -418,6 +426,7 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
               className="-ms-2.5 h-auto min-h-8 max-w-full whitespace-normal px-2.5 text-start"
               onClick={() => {
                 wasOpened.current = true;
+                wantsFocus.current = true;
                 setOpen(true);
               }}
             >

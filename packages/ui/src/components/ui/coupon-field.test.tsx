@@ -170,6 +170,51 @@ describe("CouponField", () => {
     expect(field()).toHaveFocus();
   });
 
+  it("leaves the focus where it is when a code is taken out elsewhere", async () => {
+    const field = (codes: CouponCode[]) => (
+      <>
+        <CouponField maxCodes={1} currency="EUR" codes={codes} onApply={() => {}} />
+        <button type="button">Elsewhere</button>
+      </>
+    );
+    const { rerender } = render(field([]));
+    await userEvent.click(screen.getByRole("button", { name: "Add a discount code" }));
+    rerender(field([{ code: "SPRING" }]));
+    await userEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
+    rerender(field([]));
+    expect(screen.getByRole("textbox")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Elsewhere" })).toHaveFocus();
+  });
+
+  it("claims nothing without onApply", async () => {
+    render(<CouponField defaultCode="SPRING" currency="EUR" />);
+    await userEvent.click(applyButton());
+    expect(field()).toHaveValue("SPRING");
+  });
+
+  it("says the saving that a code has now, not that of when it didn't count", async () => {
+    vi.useFakeTimers();
+    const cart = (code: CouponCode) => (
+      <CouponField
+        defaultCode="SPRING"
+        currency="EUR"
+        locale="en-IE"
+        codes={[code]}
+        onApply={() => {}}
+      />
+    );
+    const { rerender } = render(
+      cart({ code: "SPRING", saving: "9.80", error: "Needs goods for €50." }),
+    );
+    await act(async () => fireEvent.click(applyButton()));
+    act(() => vi.advanceTimersByTime(500));
+    expect(screen.queryByText(/you save/)).toBeNull();
+    rerender(cart({ code: "SPRING", saving: "12.00" }));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByText("SPRING applied, you save €12.00")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
   it("can be controlled, and disabled", async () => {
     const onApply = vi.fn();
     const props = { onApply, codes: [{ code: "SPRING" }], onRemove: () => {} };
