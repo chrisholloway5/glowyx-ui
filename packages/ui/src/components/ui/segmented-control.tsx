@@ -202,7 +202,7 @@ export const SegmentedControlItem = forwardRef<HTMLElement, SegmentedControlItem
               vertical ? "justify-start" : "justify-center text-center",
               "focus-visible:outline-hidden transition-[color,box-shadow] duration-150 motion-reduce:transition-none",
               "hover:text-foreground data-checked:text-foreground",
-              "focus-visible:ring-[3px] focus-visible:ring-ring",
+              "focus-visible:ring-[3px] focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2",
               itemClasses.size[size],
               itemClasses.height[variant][size],
               variant === "track" && (vertical ? "rounded-lg" : "rounded-[calc(var(--radius)*4)]"),

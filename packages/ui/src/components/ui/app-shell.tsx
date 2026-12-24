@@ -374,7 +374,7 @@ export const AppShellMain = forwardRef<HTMLElement, AppShellMainProps>(function 
       "relative box-border min-w-0 flex-1",
       layout === "sidebar-first" && "col-start-3 row-start-2",
       scrolls
-        ? "min-h-0 scroll-py-2 overflow-y-auto overscroll-contain [--glowyx-sticky-top:0px] focus-visible:outline-hidden not-data-quiet:focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset print:overflow-visible"
+        ? "min-h-0 scroll-py-2 overflow-y-auto overscroll-contain [--glowyx-sticky-top:0px] focus-visible:outline-hidden not-data-quiet:focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2 print:overflow-visible"
         : "[--glowyx-sticky-top:max(var(--glowyx-app-shell-header),var(--glowyx-inset-top,0px))]",
       !padded && "p-4 md:p-6",
       classes,

@@ -21,7 +21,11 @@ export default function UseScrollStateDirection() {
   const away = direction === "forward" && !atEnd;
   return (
     <div className="relative h-64 w-full max-w-sm overflow-hidden rounded-lg border border-border">
-      <ScrollArea aria-label="Recipes" viewportRef={viewport} className="h-full">
+      <ScrollArea
+        aria-label="Recipes"
+        viewportRef={viewport}
+        className="h-full **:data-[slot=scroll-area-viewport]:ring-inset"
+      >
         <ul className="divide-y divide-border px-4 pb-16 text-sm">
           {recipes.map((recipe) => (
             <li key={recipe} className="py-3">

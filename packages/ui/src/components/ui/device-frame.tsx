@@ -486,7 +486,7 @@ export const DeviceFrameScreen = forwardRef<HTMLElement, DeviceFrameScreenProps>
           {...named}
           // Without a name, a stop of Tab would say nothing.
           tabIndex={label ? 0 : undefined}
-          className="size-full overflow-y-auto overscroll-contain focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring forced-colors:-outline-offset-2"
+          className="size-full overflow-y-auto overscroll-contain focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring forced-colors:focus-visible:-outline-offset-2"
         >
           {content}
         </div>
