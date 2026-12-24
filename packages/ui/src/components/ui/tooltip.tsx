@@ -33,7 +33,34 @@ export interface TooltipContentProps
       BaseTooltip.Positioner.Props,
       "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "anchor"
     >,
-    Pick<BaseTooltip.Portal.Props, "container"> {}
+    Pick<BaseTooltip.Portal.Props, "container"> {
+  /**
+   * `"inverted"` is a dark label on a light page and a light one on a dark page. `"surface"` looks
+   * like a Popover, for two lines or a small picture. Default `"inverted"`.
+   */
+  variant?: "inverted" | "surface" | undefined;
+  /** The size of the text and the room around it. `"md"` suits two lines. Default `"sm"`. */
+  size?: "sm" | "md" | undefined;
+}
+
+const contentClasses = {
+  base: [
+    popupClasses.motion,
+    "group/tooltip wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md",
+    // Too many words scroll. Browsers draw a scrollbar's track square, over the corners.
+    "max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]",
+    // A box that scrolls would cut off a TooltipArrow. It also takes 5px of the way to the trigger.
+    "has-[>[data-slot=tooltip-arrow]]:relative has-[>[data-slot=tooltip-arrow]]:max-h-none has-[>[data-slot=tooltip-arrow]]:overflow-visible",
+    "[&:is([data-side=top],[data-side=bottom]):has(>[data-slot=tooltip-arrow])]:my-[5px]",
+    "[&:not([data-side=top],[data-side=bottom]):has(>[data-slot=tooltip-arrow])]:mx-[5px]",
+    "[&:not([data-side=top],[data-side=bottom]):has(>[data-slot=tooltip-arrow])]:max-w-[min(20rem,calc(var(--available-width)-10px))]",
+  ].join(" "),
+  variant: {
+    inverted: "bg-foreground text-background forced-colors:border",
+    surface: `border border-border bg-popover text-popover-foreground ${popupClasses.shadow}`,
+  },
+  size: { sm: "px-2.5 py-1.5 text-xs", md: "px-3 py-2 text-sm" },
+};
 
 /** A visual label: screen readers don't read it, so give an icon-only trigger an `aria-label` too. */
 export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
@@ -48,6 +75,8 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
       collisionPadding,
       anchor,
       container,
+      variant = "inverted",
+      size = "sm",
       ...props
     },
     ref,
@@ -67,13 +96,10 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
           <BaseTooltip.Popup
             ref={ref}
             data-slot="tooltip-content"
+            data-variant={variant}
+            data-size={size}
             className={mergeClassName(
-              [
-                popupClasses.motion,
-                "wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1.5 text-background text-xs forced-colors:border",
-                // Too many words scroll. Browsers draw a scrollbar's track square, over the corners.
-                "max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]",
-              ],
+              [contentClasses.base, contentClasses.variant[variant], contentClasses.size[size]],
               className,
             )}
             {...props}
