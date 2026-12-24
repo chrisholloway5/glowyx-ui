@@ -538,6 +538,7 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
     );
   };
 
+  // eslint-disable-next-line -- it keeps for later which page it told of, and nothing drawn shows it
   useIsomorphicLayoutEffect(() => {
     const { shown, waiting } = told.current;
     if (page === shown) waiting.clear();
@@ -557,6 +558,7 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
     next.current = null;
     place.current = target;
     const { left, top } = scrollFor(layout, room, target);
+    // eslint-disable-next-line -- an element of the page, which is scrolled by writing to it
     scroller.scrollTop = top;
     setLeft(scroller, layout, room, left);
     // Read back: it goes no further than there are pages.
@@ -568,7 +570,6 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
       top: scroller.scrollTop,
     };
     look();
-    // eslint-disable-next-line -- look reads what is listed here
   }, [scroller, layout, room, zoom, page, asked]);
 
   const onScroll = useStableCallback(() => {
@@ -1330,15 +1331,15 @@ function PicturePage({
   labels: DocumentViewerLabels;
 }) {
   const { src, alt, text } = picture;
-  const image = useImageStatus(src);
+  const { status, ref, onLoad, onError } = useImageStatus(src);
   const hasText = typeof text === "string" ? text.trim() !== "" : (text?.length ?? 0) > 0;
-  if (image.status === "error") return <PageError text={labels.pageError} />;
+  if (status === "error") return <PageError text={labels.pageError} />;
   return (
     <>
       <img
-        ref={image.ref}
-        onLoad={image.onLoad}
-        onError={image.onError}
+        ref={ref}
+        onLoad={onLoad}
+        onError={onError}
         src={src}
         alt={alt ?? (hasText ? "" : labels.noText)}
         decoding="async"
@@ -1542,8 +1543,9 @@ export type DocumentViewerPagesProps = Omit<PartProps<"div">, "children">;
 export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesProps>(
   function DocumentViewerPages(props, ref) {
     const viewer = useViewer();
-    const { status, labels, rows, near, pages, rotation, source, pictures, href } = viewer;
-    const { renderOverlay, highlights } = viewer;
+    const { status, failure, open, opening, labels, href, region } = viewer;
+    const { source, pictures, pages, rows, near, layout, scaleCss, rotation, dimPages } = viewer;
+    const { renderOverlay, highlights, scroller, onScroll, onKeyDown } = viewer;
 
     /** What is on a page near the view. */
     const contentOf = (index: number) => {
@@ -1556,7 +1558,7 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
             <DrawnPage
               source={source}
               index={index}
-              scale={viewer.layout?.scale ?? null}
+              scale={layout?.scale ?? null}
               labels={labels}
             />
           ) : null}
@@ -1581,10 +1583,10 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
         <Message
           isAlert
           icon={<FileWarningIcon aria-hidden="true" />}
-          text={describe(labels, viewer.failure)}
+          text={describe(labels, failure)}
         >
-          {viewer.failure === "not-found" ? (
-            <Button variant="outline" size="sm" onClick={() => viewer.open()}>
+          {failure === "not-found" ? (
+            <Button variant="outline" size="sm" onClick={() => open()}>
               {labels.retry}
             </Button>
           ) : null}
@@ -1596,13 +1598,13 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
       body = (
         // biome-ignore lint/a11y/useSemanticElements: the pages are no fieldset
         <div
-          ref={viewer.scroller}
+          ref={scroller}
           role="group"
           aria-label={labels.pages}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls is scrolled by keys too
           tabIndex={0}
-          onScroll={viewer.onScroll}
-          onKeyDown={viewer.onKeyDown}
+          onScroll={onScroll}
+          onKeyDown={onKeyDown}
           data-slot="document-viewer-scroller"
           className={cn(
             // The place on the page is held by us: the browser's own way would count twice.
@@ -1616,7 +1618,7 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
             className="flex min-h-full w-max min-w-full flex-col items-center justify-center"
             style={
               {
-                "--glowyx-document-viewer-scale": viewer.scaleCss,
+                "--glowyx-document-viewer-scale": scaleCss,
                 gap: PAGE_ROOM,
                 padding: PAGE_ROOM,
               } as CSSProperties
@@ -1637,7 +1639,7 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
                     info={pages[index] as DocumentPageInfo}
                     rotation={rotation}
                     labels={labels}
-                    dim={viewer.dimPages}
+                    dim={dimPages}
                   >
                     {i >= near[0] && i <= near[1] ? contentOf(index) : null}
                   </Page>
@@ -1658,12 +1660,12 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
         children: (
           <>
             {body}
-            {viewer.region}
+            {region}
           </>
         ),
       },
       ref,
-      { "aria-busy": status === "loading" || viewer.opening || undefined },
+      { "aria-busy": status === "loading" || opening || undefined },
     );
   },
 );
