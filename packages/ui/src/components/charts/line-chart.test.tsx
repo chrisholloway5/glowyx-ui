@@ -137,6 +137,24 @@ describe("LineChart", () => {
     expect(colour(lines[5] as Element)).toBe(colour(lines[0] as Element));
     expect(lines[5]).not.toHaveAttribute("stroke-dasharray");
     for (const [i, key] of keys.entries()) expect(lines[i]).toHaveAttribute("data-series", key);
+    // The legend and the tooltip show each line as it is drawn: without colour, its dashes are all it has.
+    act(() => slider().focus());
+    const drawn = (mark: Element | null) =>
+      ["stroke-dasharray", "stroke-linecap"].map((name) => mark?.getAttribute(name) ?? "");
+    for (const place of ["legend", "tooltip"]) {
+      const swatches = document.querySelectorAll(
+        `[data-slot=line-chart-${place}] [data-slot=line-chart-swatch]`,
+      );
+      expect(swatches, place).toHaveLength(keys.length);
+      for (const [i, swatch] of swatches.entries()) {
+        const [dashes, cap] = drawn(swatch.querySelector("line"));
+        const [lineDashes, lineCap] = drawn(lines[i] as Element);
+        expect(dashes, `${place}, series ${i}`).toBe(lineDashes);
+        // SVG's own default.
+        expect(cap, `${place}, series ${i}`).toBe(lineCap || "butt");
+        expect(colour(swatch)).toBe(colour(lines[i] as Element));
+      }
+    }
     expect(all("line-chart-area")[0]).toHaveAttribute("data-series", "a");
 
     rerender(

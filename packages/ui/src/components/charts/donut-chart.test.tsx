@@ -67,6 +67,8 @@ describe("DonutChart", () => {
         .getAllByRole("columnheader")
         .map((header) => header.textContent),
     ).toEqual(["source", "Visits", "Share"]);
+    for (const header of within(table).getAllByRole("columnheader"))
+      expect(header, header.textContent ?? "").toHaveAttribute("scope", "col");
     for (const { source } of sources) {
       expect(within(table).getByRole("rowheader", { name: source })).toHaveAttribute(
         "scope",

@@ -192,6 +192,12 @@ describe("AnalyticsDashboard", () => {
     expect(texts(within(products).getAllByRole("listitem"))[0]).toBe(
       "Twelve-piece stoneware dinner set$8,640",
     );
+    const channels = screen.getByRole("figure", { name: "Sales by channel" });
+    expect(channels.querySelector("[data-slot=donut-chart-center-value]")?.textContent).toBe(
+      "$48,920",
+    );
+    const store = within(channels).getByRole("rowheader", { name: "Online store" }).closest("tr");
+    expect(texts(store?.children ?? [])).toEqual(["Online store", "$22,984", "47%"]);
     const reads = (name: string) =>
       screen.getByRole("slider", { name }).getAttribute("aria-valuetext");
     expect(reads("Revenue")).toBe("30 Dec: This period $1,498, Previous period $1,806");

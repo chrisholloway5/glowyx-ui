@@ -95,6 +95,8 @@ describe("CartesianChart", () => {
         .getAllByRole("columnheader")
         .map((h) => h.textContent),
     ).toEqual(["Day", "This week", "Last week"]);
+    for (const header of within(table).getAllByRole("columnheader"))
+      expect(header, header.textContent ?? "").toHaveAttribute("scope", "col");
     expect(
       within(table)
         .getAllByRole("rowheader")

@@ -14,6 +14,69 @@ const middles = (marks: Locator) =>
     }),
   );
 
+/** Where the line chart's nine rows and its values are on the screen, by its plot and the numbers on its y axis. */
+async function scaleOf(root: Locator) {
+  const plot = await root.locator("[data-slot=line-chart-plot]").boundingBox();
+  if (!plot) throw new Error("not in the page");
+  const ticks = await root.locator("[data-slot=line-chart-tick]").allTextContents();
+  const lo = Number(ticks.at(0));
+  const hi = Number(ticks.at(-1));
+  return {
+    x: (row: number) => plot.x + (row / 8) * plot.width,
+    y: (value: number) => plot.y + ((hi - value) / (hi - lo)) * plot.height,
+  };
+}
+
+test("a number on the y axis stands level with its gridline", async ({ page }) => {
+  await open(page);
+  for (const [id, chart, grid] of [
+    ["line", "line-chart", "line-chart-grid"],
+    ["bars", "bar-chart", "bar-chart-grid-line"],
+  ] as const) {
+    const root = page.getByTestId(id);
+    const labels = await middles(root.locator(`[data-slot=${chart}-tick]`));
+    const lines = await middles(root.locator(`[data-slot=${grid}]`));
+    expect(labels.length, id).toBeGreaterThan(2);
+    expect(lines, id).toHaveLength(labels.length);
+    for (const [i, line] of lines.entries())
+      expect(Math.abs((labels[i]?.y ?? 0) - line.y), `${id}, tick ${i}`).toBeLessThanOrEqual(1);
+  }
+});
+
+test("a lone value's point stands on its row and value", async ({ page }) => {
+  await open(page);
+  const root = page.getByTestId("line");
+  const { x, y } = await scaleOf(root);
+  const points = await middles(root.locator("[data-slot=line-chart-point]"));
+  const alone = [
+    [0, 40],
+    [2, -20],
+    [4, 60],
+  ] as const;
+  expect(points).toHaveLength(alone.length);
+  for (const [i, [row, value]] of alone.entries()) {
+    expect(Math.abs((points[i]?.x ?? 0) - x(row)), `row ${row}`).toBeLessThanOrEqual(0.5);
+    expect(Math.abs((points[i]?.y ?? 0) - y(value)), `row ${row}`).toBeLessThanOrEqual(0.5);
+  }
+});
+
+test("the active row's guide and dots stand on its row and values", async ({ page }) => {
+  await open(page);
+  const root = page.getByTestId("line");
+  const { x, y } = await scaleOf(root);
+  await root.getByRole("slider").focus();
+  // From day 9 to day 8.
+  await page.keyboard.press("ArrowLeft");
+  const [guide] = await middles(root.locator("[data-slot=line-chart-guide]"));
+  expect(Math.abs((guide?.x ?? 0) - x(7))).toBeLessThanOrEqual(0.5);
+  const dots = await middles(root.locator("[data-slot=line-chart-dot]"));
+  expect(dots).toHaveLength(2);
+  for (const [i, value] of [45, 17].entries()) {
+    expect(Math.abs((dots[i]?.x ?? 0) - x(7)), `value ${value}`).toBeLessThanOrEqual(0.5);
+    expect(Math.abs((dots[i]?.y ?? 0) - y(value)), `value ${value}`).toBeLessThanOrEqual(0.5);
+  }
+});
+
 /** Whether hiding the gridlines changes anything inside a series' bar. */
 async function gridShowsThrough(root: Locator, series: string) {
   const page = root.page();
