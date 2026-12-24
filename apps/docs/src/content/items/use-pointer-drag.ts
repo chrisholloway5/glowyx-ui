@@ -43,12 +43,19 @@ export default {
   category: "hooks",
   keywords: ["drag", "pointer events", "slider", "color area", "touch", "pointer capture"],
   imports: ["usePointerDrag"],
-  usageImports: [{ from: "react", names: ["useState"] }],
+  usageImports: [{ from: "react", names: ["useRef", "useState"] }],
   usage: `export function Volume() {
   const [volume, setVolume] = useState(50);
+  const before = useRef(volume);
   const dragProps = usePointerDrag({
     axis: "x",
+    onStart: () => {
+      before.current = volume;
+    },
     onMove: ({ x }) => setVolume(Math.round(x * 100)),
+    onEnd: ({ canceled }) => {
+      if (canceled) setVolume(before.current);
+    },
   });
 
   return (
