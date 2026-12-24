@@ -2,6 +2,9 @@
 
 import { type Dispatch, type SetStateAction, useCallback, useReducer } from "react";
 
+// TypeScript has it by itself since 5.4. The type check of an app with an older one reads this file too.
+type NoInfer<T> = [T][T extends unknown ? 0 : never];
+
 /**
  * On and off, or the next of a few values: `useToggle(false)`, or `useToggle(["list", "board"])`,
  * which begins with the first unless a second argument names another. Returns the value, a function

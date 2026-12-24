@@ -31,13 +31,11 @@ const code = (text: string) => (text.includes("`") ? `\`\` ${text} \`\`` : `\`${
 
 /** A link that works from anywhere: to the Markdown of a page of ours, unless it names a part of it. */
 function addressOf(href: string, { url, twins }: Place): string {
-  const root = new URL(SITE_URL);
-  // A build for the root of a host writes "/docs/…" without the path that the site is deployed under.
-  const own = href.startsWith("/") && !href.startsWith(`${root.pathname}/`);
-  const whole = new URL(own ? `${root.pathname}${href}` : href, url);
-  if (whole.origin !== root.origin || !whole.pathname.startsWith(`${root.pathname}/`)) return href;
-  const path = whole.pathname.slice(root.pathname.length);
-  return !whole.hash && twins.has(path) ? twinUrl(path) : whole.href;
+  // A build for a path of some host writes that path before every address of ours.
+  const base = process.env.DOCS_BASE_PATH ?? "";
+  const whole = new URL(href.startsWith(`${base}/`) ? href.slice(base.length) : href, url);
+  if (whole.origin !== new URL(url).origin) return href;
+  return !whole.hash && twins.has(whole.pathname) ? twinUrl(whole.pathname) : whole.href;
 }
 
 /** Whether something in here begins a line of its own. */

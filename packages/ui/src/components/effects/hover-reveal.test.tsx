@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { forwardRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import {
@@ -9,9 +10,9 @@ import {
   type HoverRevealProps,
 } from "./hover-reveal.js";
 
-function Card(props: HoverRevealProps) {
+const Card = forwardRef<HTMLElement, HoverRevealProps>(function Card(props, ref) {
   return (
-    <HoverReveal {...props}>
+    <HoverReveal ref={ref} {...props}>
       <HoverRevealMedia>
         <img src="data:," alt="A boathouse" />
       </HoverRevealMedia>
@@ -20,7 +21,7 @@ function Card(props: HoverRevealProps) {
       </HoverRevealContent>
     </HoverReveal>
   );
-}
+});
 
 testEffectContract({ slug: "hover-reveal", render: (props) => <Card {...props} /> });
 

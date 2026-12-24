@@ -188,7 +188,7 @@ export const PlayPauseIcon = forwardRef<SVGSVGElement, PlayPauseIconProps>(funct
     // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
     <svg
       ref={ref}
-      {...stateIconProps("play-pause-icon", { on, size, weight, label }, className)}
+      {...stateIconProps("play-pause-icon", { on, size, weight, label }, className, props)}
       {...props}
     >
       {framed && (

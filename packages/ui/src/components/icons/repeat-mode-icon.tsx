@@ -73,6 +73,7 @@ export const RepeatModeIcon = forwardRef<SVGSVGElement, RepeatModeIconProps>(
           "repeat-mode-icon",
           { on: mode !== "off", size, weight, label },
           className,
+          props,
         )}
         data-on={undefined}
         data-off={undefined}
@@ -112,7 +113,7 @@ export const ShuffleToggleIcon = forwardRef<SVGSVGElement, ShuffleToggleIconProp
       // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
       <svg
         ref={ref}
-        {...stateIconProps("shuffle-toggle-icon", { on, size, weight, label }, className)}
+        {...stateIconProps("shuffle-toggle-icon", { on, size, weight, label }, className, props)}
         {...props}
       >
         <Drawing slot="shuffle-toggle-icon" showDot={showDot}>

@@ -17,15 +17,31 @@ export const Phrase = () => (
   </Page>
 );
 
-/** Yours is the first paragraph, and the second has the same words without one. */
+const lines = (
+  <>
+    the boat to the island
+    <br />
+    leaves at half past nine
+    <br />
+    and doesn't wait for anybody
+  </>
+);
+
+/**
+ * Yours is the first paragraph, and the second has the same words without one. Their lines end where they
+ * are told to: a line that is full to the last pixel can break sooner around a box with padding. And no
+ * font draws "y," closer together here, which it can't across the edge of such a box.
+ */
 export const Place = () => (
   <Page>
-    <p>
-      Remember that <TextHighlight>{phrase}</TextHighlight>, <b>said the ferryman</b>.
-    </p>
-    <p>
-      Remember that <span>{phrase}</span>, <b>said the ferryman</b>.
-    </p>
+    <div style={{ whiteSpace: "nowrap", fontKerning: "none" }}>
+      <p>
+        Remember that <TextHighlight>{lines}</TextHighlight>, <b>said the ferryman</b>.
+      </p>
+      <p>
+        Remember that <span>{lines}</span>, <b>said the ferryman</b>.
+      </p>
+    </div>
   </Page>
 );
 

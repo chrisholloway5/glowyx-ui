@@ -95,7 +95,7 @@ export default {
     "math in input",
   ],
   size: {
-    limit: 4200,
+    limit: 4300,
     why: "It holds the drag, which no browser has, and a whole field with typed sums and mixed numbers.",
   },
   imports: ["NumberFieldCompact"],

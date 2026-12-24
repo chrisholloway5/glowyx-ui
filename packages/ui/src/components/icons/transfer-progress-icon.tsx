@@ -119,6 +119,7 @@ export const TransferProgressIcon = forwardRef<SVGSVGElement, TransferProgressIc
             colored && tones[state],
             className,
           ),
+          props,
         )}
         data-off={undefined}
         data-state={state}

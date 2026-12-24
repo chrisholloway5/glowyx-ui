@@ -42,7 +42,7 @@ describe("variablesByPart", () => {
     const button = all.find(({ id }) => id === "button");
     const [part] = variablesByPart(button ? [button] : []).at(-1)?.parts ?? [];
     expect(part).toMatchObject({ id: "button", href: "/docs/components/button/" });
-    expect(part?.rows.map(([name]) => name)).toContain("glowyx-button-height");
+    expect(part?.rows.map(([name]) => name)).toContain("glowyx-button-height-md");
   });
 });
 

@@ -24,6 +24,8 @@ import { SiteLink } from "./site-link";
 import { dressFrame } from "./theme/apply";
 import { useWidth } from "./use-width";
 
+// Physical sides: left-0. The page in it shrinks towards its top left corner, whichever way this one reads.
+
 /** It brings a whole Select along, so it comes once the page is there. Its place is kept. */
 const ThemeChoice = dynamic(() => import("./block-theme").then((file) => file.ThemeChoice), {
   ssr: false,

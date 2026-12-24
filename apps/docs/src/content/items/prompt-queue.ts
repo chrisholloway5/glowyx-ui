@@ -148,6 +148,13 @@ export default {
       open: ["open", "closed"],
     },
   },
+  exceptions: [
+    {
+      check: "reduced-motion",
+      example: "prompt-queue-basic",
+      why: "The answer ends after twelve seconds here, and the first prompt that waits leaves the queue: that is its job.",
+    },
+  ],
   keyboard: [
     { keys: "Tab", action: "Goes through the buttons of each prompt, which then show." },
     { keys: "Enter, Space", action: "Presses a button. Move up and Move down keep the focus." },

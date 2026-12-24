@@ -226,6 +226,11 @@ export default {
       },
     ],
   },
+  exceptions: (["narrow", "rtl"] as const).map((check) => ({
+    check,
+    example: "variants",
+    why: "Where a sentence has no room it fades out at its beginning, so that its end is there: what was just said.",
+  })),
   keyboard: [
     { keys: "Enter or Space", action: "Begins on the button, and ends." },
     {

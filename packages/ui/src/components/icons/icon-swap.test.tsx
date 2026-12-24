@@ -72,6 +72,12 @@ describe("IconSwap", () => {
     expect(root()).toHaveAccessibleName("Day");
   });
 
+  it("is an image with an aria-label too", () => {
+    render(<IconSwap icons={{ off: <svg aria-hidden /> }} value="off" aria-label="Night" />);
+    expect(root()).not.toHaveAttribute("aria-hidden");
+    expect(screen.getByRole("img", { name: "Night" })).toBe(root());
+  });
+
   it("takes a size, a duration in seconds, props, a ref, classes and styles", () => {
     const ref = createRef<HTMLSpanElement>();
     render(

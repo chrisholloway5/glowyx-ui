@@ -25,7 +25,11 @@ const Icon = forwardRef<
   StateIconOwnProps & ComponentPropsWithoutRef<"svg"> & { slot: string }
 >(function Icon({ slot, on, size, weight, label, className, ...props }, ref) {
   return (
-    <svg ref={ref} {...stateIconProps(slot, { on, size, weight, label }, className)} {...props} />
+    <svg
+      ref={ref}
+      {...stateIconProps(slot, { on, size, weight, label }, className, props)}
+      {...props}
+    />
   );
 });
 

@@ -13,7 +13,7 @@ export default function ScrollSceneVariant({ align }: CombinationOf<typeof scrol
       <ScrollScene align={align} length={1} aria-label="Lighthouse">
         <ScrollSceneStage className="p-4">
           <p className="font-semibold text-xl tracking-tight">The light turns</p>
-          <span className="mt-2 block h-1 w-full origin-left scale-x-(--scene) rounded-full bg-primary rtl:origin-right" />
+          <span className="mt-2 block h-1 w-full origin-left scale-x-(--scene) rounded-full bg-primary rtl:origin-right forced-colors:bg-[Highlight]" />
         </ScrollSceneStage>
       </ScrollScene>
     </ScrollBox>

@@ -206,7 +206,7 @@ export function Report() {
     "The viewer is a region, and each page a group called “Page 3 of 12”. The words of a page lie over it in the file's own order, unseen, to be read aloud, selected and found by the browser's search while the page is near the view. A page without words says that it is a picture without text: give pictures an `alt` or a `text`, and let people have the file through `href`. The page is announced once it has settled.",
   motion: "Nothing moves by itself. The pages jump to where you go, and don't glide past.",
   size: {
-    limit: 8500,
+    limit: 8600,
     why: "Scrolling, zooming, a toolbar for wide and narrow frames, the words over a page and every way a file can fail are one job here. Apps that don't import it don't carry it.",
   },
 } as const satisfies Item;

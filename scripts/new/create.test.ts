@@ -45,8 +45,8 @@ describe("newPiece", () => {
       "packages/ui/src/components/ui/sample-part.test.tsx",
       "packages/ui/src/components/ui/sample-part.tsx",
     ]);
+    // The package holds no template, so its changelog has nothing to say of one.
     expect(paths["sample-page"]).toEqual([
-      ".changeset/sample-page.md",
       "apps/docs/src/blocks/sample-page/sample-page.test.tsx",
       "apps/docs/src/blocks/sample-page/sample-page.tsx",
       "apps/docs/src/content/items/sample-page.ts",

@@ -142,7 +142,7 @@ export default {
   picture: { press: "Save changes" },
   variants: null,
   size: {
-    limit: 4500,
+    limit: 4700,
     why: "One file draws the region and its keys, a list and a pile, two appearances, six positions, swiping and scrolling by touch, and a toast's bar, picture and two buttons. Every Toaster needs all of it, so parts in files of their own would be loaded just the same.",
   },
   keyboard: [

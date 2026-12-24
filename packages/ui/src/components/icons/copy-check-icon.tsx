@@ -35,7 +35,7 @@ export const CopyCheckIcon = forwardRef<SVGSVGElement, CopyCheckIconProps>(funct
     // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
     <svg
       ref={ref}
-      {...stateIconProps("copy-check-icon", { on, size, weight, label }, className)}
+      {...stateIconProps("copy-check-icon", { on, size, weight, label }, className, props)}
       {...props}
     >
       {shape === "clipboard" && (

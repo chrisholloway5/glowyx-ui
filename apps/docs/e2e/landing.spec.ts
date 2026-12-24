@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import axe from "axe-core";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 import { themeVersion } from "../src/generated/theme-version";
 import { counts } from "../src/lists/counts";
 import { HOME_THEME_KEY } from "../src/site/home/home-script";
@@ -119,7 +120,7 @@ test.describe("first view", () => {
     await expect(page.getByRole("button", { name: "or find it by name" })).toBeFocused();
   });
 
-  test("puts the npm command on the clipboard and says so", async ({ page, context }) => {
+  withClipboard("puts the npm command on the clipboard and says so", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
     await page.getByRole("button", { name: "Copy the npm command" }).first().click();

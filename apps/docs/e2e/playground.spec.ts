@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 
 const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
@@ -108,7 +109,7 @@ for (const id of pieces) {
   });
 }
 
-test("copies the code as it stands, all of it", async ({ page, context }) => {
+withClipboard("copies the code as it stands, all of it", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "button");
   const panel = panelOf(page);

@@ -191,4 +191,8 @@ export default {
   accessibility:
     "It is a real table in a figure named by label: the stages are the headers of its columns, the lanes those of its rows, and several entries in a cell are a list. The line and the faces are hidden from screen readers, because the mood stands below them in words: Bad: the form was lost. In a narrow place each stage is a section with a heading. The names of stages that can be picked are native buttons that say whether they are pressed. A table that scrolls can be reached by Tab and has a name.",
   motion: "Nothing moves by itself.",
+  size: {
+    limit: 3_100,
+    why: "It is a table, sections of their own where there is no room for one, and a line over both that knows which stages have no mood.",
+  },
 } as const satisfies Item;

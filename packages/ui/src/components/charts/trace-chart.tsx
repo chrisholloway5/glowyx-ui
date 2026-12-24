@@ -956,7 +956,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                         <div
                           {...handle}
                           data-slot={`${slot}-handle`}
-                          className="absolute inset-y-0 end-0 flex w-6 touch-none cursor-col-resize justify-center rounded-sm before:my-1.5 before:w-px before:bg-border hover:before:bg-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset data-dragging:before:bg-primary @max-md:hidden print:hidden"
+                          className="absolute inset-y-0 end-0 flex w-6 touch-none cursor-col-resize justify-center rounded-sm before:my-1.5 before:w-px before:bg-border hover:before:bg-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset data-dragging:before:bg-primary forced-colors:before:bg-[CanvasText] forced-colors:hover:before:bg-[Highlight] forced-colors:data-dragging:before:bg-[Highlight] @max-md:hidden print:hidden"
                         />
                       </div>
                       <div

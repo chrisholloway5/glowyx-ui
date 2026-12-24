@@ -45,13 +45,15 @@ const runsOn = (el: Element) =>
         movement(animation).length > 0,
     );
 
-/** Whether a text can be read in full inside a box. */
+const picture = "img, svg, canvas, video";
+
+/** Whether a text or a picture can be seen in full inside a box. */
 function within(el: Element, clip: DOMRect): boolean {
   const range = document.createRange();
   range.selectNodeContents(el);
-  const box = range.getBoundingClientRect();
+  const box = (el.matches(picture) ? el : range).getBoundingClientRect();
   return (
-    Boolean(el.textContent?.trim()) &&
+    (Boolean(el.textContent?.trim()) || el.matches(`${picture}, :has(${picture})`)) &&
     box.width > 1 &&
     box.left >= clip.left - 1 &&
     box.right <= clip.right + 1 &&
@@ -95,13 +97,20 @@ function waits(text: Element, by: Element): boolean {
   let part = text;
   for (let el: Element | null = text; el && el !== by; el = el.parentElement) {
     if (runsOn(el)) return true;
-    const others = Array.from(el.children).filter((child) => child !== part);
+    // What stands beside it in what moves, or beside what moves: a row's other slides, or the picture
+    // that a pane of words comes in over.
+    const others = [...el.children, ...(el.parentElement?.children ?? [])].filter(
+      (other) => other !== part && other !== el,
+    );
     if (outside && el !== text && moved(el) && others.some((other) => within(other, clip)))
       return true;
     part = el;
   }
   return false;
 }
+
+/** Whether it cuts off what reaches past it by `contain`, and not by `overflow`. */
+const contained = ({ contain }: CSSStyleDeclaration) => /paint|strict|content/.test(contain);
 
 type Cut = { where: "side" | "box"; by: Element | null };
 
@@ -125,8 +134,8 @@ function cutOf(parent: Element, boxes: DOMRect[]): Cut | undefined {
     if (style.display === "inline") continue;
     if (/auto|scroll/.test(style.overflowX)) checkX = false;
     if (/auto|scroll/.test(style.overflowY)) checkY = false;
-    const hidesX = /hidden|clip/.test(style.overflowX);
-    const hidesY = /hidden|clip/.test(style.overflowY);
+    const hidesX = /hidden|clip/.test(style.overflowX) || contained(style);
+    const hidesY = /hidden|clip/.test(style.overflowY) || contained(style);
     if (checkX && hidesX && (left < box.left - 1 || right > box.right + 1)) {
       return { where: "box", by: el };
     }
@@ -140,11 +149,17 @@ function cutOf(parent: Element, boxes: DOMRect[]): Cut | undefined {
   return undefined;
 }
 
+/** Whether a box waits out of sight as a whole, such as a pane that isn't open: nobody sees what it cuts off there. */
+function away(box: Element): boolean {
+  const cut = box.parentElement && cutOf(box.parentElement, [box.getBoundingClientRect()]);
+  return Boolean(cut?.by && waits(box, cut.by));
+}
+
 function cuts(): Map<Node, string> {
   const found = new Map<Node, string>();
   for (const { node, parent, boxes } of texts()) {
     const cut = cutOf(parent, boxes);
-    if (!cut || (cut.by && waits(parent, cut.by))) continue;
+    if (!cut || (cut.by && (waits(parent, cut.by) || away(cut.by)))) continue;
     const by = cut.by ? `cut off by ${describe(cut.by)}` : "reaches past the side of the page";
     found.set(node, `${describe(parent)} is ${by}`.replace("is reaches", "reaches"));
   }
@@ -153,6 +168,15 @@ function cuts(): Map<Node, string> {
 
 /** Texts that can't be read in full. */
 export const cutOff = (): string[] => few([...cuts().values()]);
+
+/** Whether a box holds it that scrolls sideways, or cuts off what reaches past it. */
+function scrolled(el: Element): boolean {
+  for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+    const style = getComputedStyle(up);
+    if (style.overflowX !== "visible" || contained(style)) return true;
+  }
+  return false;
+}
 
 /** Whether the page scrolls sideways, and what sticks out the furthest. */
 export function sideways(): string[] {
@@ -166,8 +190,9 @@ export function sideways(): string[] {
   const all = Array.from(document.body.querySelectorAll("*")).filter(
     (el) => shows(el) && past(el) > 0,
   );
-  // Where toasts appear spans the page, so it is as wide as something else makes it.
-  const others = all.filter((el) => !el.closest("[data-slot=toast-viewport]"));
+  // Where toasts appear spans the page, so it is as wide as something else makes it, and what a box
+  // scrolls makes no page wider.
+  const others = all.filter((el) => !el.closest("[data-slot=toast-viewport]") && !scrolled(el));
   const out = (others.length > 0 ? others : all)
     // The one that starts it: what holds it and fits, or is only as wide as it, says less.
     .filter((el) => !Array.from(el.children).some((child) => past(child) >= past(el)))

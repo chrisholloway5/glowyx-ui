@@ -23,6 +23,8 @@ const pieces = {
   light: () => import("./live-light").then((file) => file.LiveLight),
 };
 
+// Physical sides: left-0. The piece is scaled from its top left corner, whichever way the page reads.
+
 /**
  * The picture of a piece, and the piece itself over it once it comes near the window: with its code
  * fetched only then. It is a picture still, for the link around it says what it is.

@@ -39,13 +39,32 @@ function isGraphic(el: Element): boolean {
 }
 
 /**
+ * Whether a box that scrolls has next to nothing of it in sight. The line that forced colours draw round
+ * a row of tabs can take the room of the last one, which is then an arrow away and not lost.
+ */
+function scrolledOut(el: Element): boolean {
+  const box = el.getBoundingClientRect();
+  let { left, right, top, bottom } = box;
+  for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(up);
+    const clip = up.getBoundingClientRect();
+    if (/auto|scroll/.test(overflowX))
+      [left, right] = [Math.max(left, clip.left), Math.min(right, clip.right)];
+    if (/auto|scroll/.test(overflowY))
+      [top, bottom] = [Math.max(top, clip.top), Math.min(bottom, clip.bottom)];
+  }
+  const little = (shown: number, whole: number) => shown < Math.min(whole / 2, 24);
+  return little(right - left, box.width) || little(bottom - top, box.height);
+}
+
+/**
  * Everything on the page that is drawn for its own sake, in groups in which none touches another: with
  * one group hidden, what changes in the place of each was drawn by it alone.
  */
 export function graphics(): Graphic[][] {
   const groups: Graphic[][] = [];
   for (const [at, el] of everything().entries()) {
-    if (!isGraphic(el)) continue;
+    if (!isGraphic(el) || scrolledOut(el)) continue;
     const { x, y, width, height } = el.getBoundingClientRect();
     const box = { x: x + scrollX - 1, y: y + scrollY - 1, width: width + 2, height: height + 2 };
     const graphic = { at, name: describe(el), box };

@@ -63,7 +63,7 @@ export const VolumeIcon = forwardRef<SVGSVGElement, VolumeIconProps>(function Vo
     // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
     <svg
       ref={ref}
-      {...stateIconProps("volume-icon", { on: false, size, weight, label }, className)}
+      {...stateIconProps("volume-icon", { on: false, size, weight, label }, className, props)}
       data-off={undefined}
       data-muted={muted ? "" : undefined}
       {...props}
