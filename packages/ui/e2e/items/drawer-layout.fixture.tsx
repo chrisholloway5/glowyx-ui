@@ -1,0 +1,107 @@
+import {
+  Button,
+  Drawer,
+  DrawerBar,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  type DrawerSide,
+  DrawerTitle,
+  DrawerTrigger,
+} from "glowyx-ui";
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+
+const lines = Array.from({ length: 200 }, (_, at) => `Line ${at + 1}`).map((text) => (
+  <p key={text}>{text}</p>
+));
+
+function Records() {
+  const [record, setRecord] = useState<string>();
+  const [open, setOpen] = useState(false);
+  const [presses, setPresses] = useState(0);
+  return (
+    <>
+      {["Ada", "Ben"].map((name) => (
+        <button
+          key={name}
+          type="button"
+          onClick={() => {
+            setRecord(name);
+            setOpen(true);
+          }}
+        >
+          Row {name}
+        </button>
+      ))}
+      <button type="button" onClick={() => setPresses(presses + 1)}>
+        Pressed {presses}
+      </button>
+      <Drawer open={open} onOpenChange={setOpen} modal={false} disablePointerDismissal>
+        <DrawerContent backdrop="none" scroll="body">
+          <DrawerBar>{`Record ${record}`}</DrawerBar>
+          <DrawerBody>
+            <input aria-label="Note" />
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+    </>
+  );
+}
+
+function Sized({ side }: { side: DrawerSide }) {
+  const [width, setWidth] = useState<number>();
+  return (
+    <Drawer side={side}>
+      <DrawerTrigger>Sized {side}</DrawerTrigger>
+      <DrawerContent
+        scroll="body"
+        resizable
+        defaultWidth={400}
+        minWidth={300}
+        maxWidth={600}
+        onWidthChange={setWidth}
+      >
+        <DrawerHeader>
+          <DrawerTitle>Sized</DrawerTitle>
+        </DrawerHeader>
+        <DrawerBody>
+          <output>{width}</output>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Records />
+      <Sized side="right" />
+      <Sized side="left" />
+      <Drawer>
+        <DrawerTrigger>Long</DrawerTrigger>
+        <DrawerContent scroll="body">
+          <DrawerHeader>
+            <DrawerTitle>Long</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>{lines}</DrawerBody>
+          <DrawerFooter>
+            <DrawerClose render={<Button />}>Done</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+      <Drawer>
+        <DrawerTrigger>Floating</DrawerTrigger>
+        <DrawerContent variant="floating">
+          <DrawerTitle>Floating</DrawerTitle>
+        </DrawerContent>
+      </Drawer>
+    </>
+  );
+}
+
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);
