@@ -452,6 +452,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useAsyncAction](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-async-action/) | Runs something that takes time: with its state, its error, and no double sending. |
 | [useAsyncOptions](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-async-options/) | Loads options while a person types: waits, cancels, caches and pages. |
 | [useAudioLevel](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-audio-level/) | Measures how loud a microphone or a player is, from 0 to 1, for drawing a voice. |
+| [useAutoAdvance](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-auto-advance/) | Moves through a few panels by itself, and stops the moment somebody takes over. |
 | [useBreakpoint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-breakpoint/) | Tells which of Tailwind's widths the window has reached, or picks a value by width. |
 | [useClickOutside](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |
 | [useConnection](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-connection/) | Tells whether requests really get through, not only what the browser believes. |

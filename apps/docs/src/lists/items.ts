@@ -523,6 +523,7 @@ import useAsyncActionItem from "../content/items/use-async-action.ts";
 import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
+import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
@@ -973,6 +974,7 @@ export const items: readonly Item[] = [
   useAsyncActionItem,
   useAsyncOptionsItem,
   useAudioLevelItem,
+  useAutoAdvanceItem,
   useBreakpointItem,
   useClickOutsideItem,
   useConnectionItem,

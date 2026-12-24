@@ -1141,6 +1141,10 @@
       "types": "./dist/hooks/use-audio-level.d.ts",
       "default": "./dist/hooks/use-audio-level.js"
     },
+    "./use-auto-advance": {
+      "types": "./dist/hooks/use-auto-advance.d.ts",
+      "default": "./dist/hooks/use-auto-advance.js"
+    },
     "./use-breakpoint": {
       "types": "./dist/hooks/use-breakpoint.d.ts",
       "default": "./dist/hooks/use-breakpoint.js"

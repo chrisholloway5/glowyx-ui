@@ -307,6 +307,34 @@ describe("useAutoAdvance", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ["pointer", true, 0],
+    // After a tap, :hover stays where the finger was.
+    ["finger", false, 1],
+  ])("knows a %s that was over it before the script came", async (_, canHover, panel) => {
+    const box = document.body.appendChild(document.createElement("div"));
+    box.innerHTML = renderToString(<Tour />);
+    const matches = Element.prototype.matches;
+    vi.spyOn(Element.prototype, "matches").mockImplementation(function (this: Element, selector) {
+      return selector === ":hover" ? this === region() : matches.call(this, selector);
+    });
+    const matchMedia = window.matchMedia;
+    vi.spyOn(window, "matchMedia").mockImplementation((query) =>
+      query === "(hover: hover)"
+        ? ({ matches: canHover } as MediaQueryList)
+        : matchMedia.call(window, query),
+    );
+    const root = await act(async () => hydrateRoot(box, <Tour />));
+    see();
+    wait(6000);
+    expectPanel(panel);
+    fireEvent.pointerLeave(region());
+    wait(6000);
+    expectPanel(panel + 1);
+    act(() => root.unmount());
+    box.remove();
+  });
+
   it("leaves the button out on a server, and draws it once it can be pressed", async () => {
     const box = document.body.appendChild(document.createElement("div"));
     box.innerHTML = renderToString(<Tour />);

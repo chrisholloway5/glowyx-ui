@@ -2040,6 +2040,11 @@ export {
   useAudioLevel,
 } from "./hooks/use-audio-level.js";
 export {
+  type UseAutoAdvanceOptions,
+  type UseAutoAdvanceReturn,
+  useAutoAdvance,
+} from "./hooks/use-auto-advance.js";
+export {
   type Breakpoint,
   breakpoints,
   type UseBreakpointOptions,

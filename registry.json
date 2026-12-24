@@ -4739,6 +4739,18 @@
       ]
     },
     {
+      "name": "use-auto-advance",
+      "type": "registry:hook",
+      "title": "useAutoAdvance",
+      "description": "Moves through a few panels by itself, and stops the moment somebody takes over.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-auto-advance.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-breakpoint",
       "type": "registry:hook",
       "title": "useBreakpoint",

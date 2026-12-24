@@ -171,7 +171,11 @@ export function useAutoAdvance({
     region.addEventListener("pointerleave", onPointerLeave);
     region.addEventListener("focusin", onFocusIn);
     region.addEventListener("focusout", onFocusOut);
-    // The focus may have come before this script did.
+    // The pointer and the focus may have come before this script did. After a tap, :hover stays where
+    // the finger was, so only a device that can hover is asked.
+    if (region.matches(":hover") && window.matchMedia("(hover: hover)").matches) {
+      setPointerInside(true);
+    }
     const active = activeElement(region);
     if (active && region.contains(active)) setFocusInside(holds(active));
     return () => {

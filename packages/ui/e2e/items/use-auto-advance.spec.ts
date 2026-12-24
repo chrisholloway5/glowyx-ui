@@ -31,6 +31,20 @@ test("waits while the pointer is over it", { tag }, async ({ page }) => {
   await expectMoves(page);
 });
 
+test("waits for a pointer that was there before the script", { tag }, async ({ page }) => {
+  const say = (name: string) =>
+    page.evaluate((name) => window.dispatchEvent(new Event(name)), name);
+  await say("server");
+  // Below the words, which move when the button comes: a new element under the pointer would tell.
+  await page.getByRole("region").hover({ position: { x: 100, y: 180 } });
+  await say("script");
+  await expect(page.getByRole("button", { name: "Stop changing" })).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(await panel(page)).toBe(0);
+  await page.mouse.move(5, 5);
+  await expectMoves(page);
+});
+
 test("waits while less than half of it is in view", { tag }, async ({ page }) => {
   await page.evaluate(() => {
     const box = document.querySelector("section") as HTMLElement;
