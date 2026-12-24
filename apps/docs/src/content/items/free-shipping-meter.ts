@@ -76,7 +76,7 @@ const goal: PropDocs<FreeShippingMeterGoal> = {
   icon: {
     type: "ReactNode",
     description:
-      "For steps and text. Default: a van for the first goal and a gift for the rest, or a tag for items.",
+      "For steps and text. Default: a van for the first goal and a gift for the rest, or a tag for items. null leaves it out.",
   },
 };
 

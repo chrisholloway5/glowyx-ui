@@ -21,7 +21,10 @@ export interface FreeShippingMeterGoal {
   at: MoneyAmount;
   /** What there is to get, as it stands in the middle of a sentence: "free delivery", "a gift". */
   label: string;
-  /** For `steps` and `text`. Default a van for the first goal and a gift for the rest, or a tag for items. */
+  /**
+   * For `steps` and `text`. Default a van for the first goal and a gift for the rest, or a tag for
+   * items. `null` leaves it out.
+   */
   icon?: ReactNode | undefined;
 }
 
@@ -77,18 +80,29 @@ const defaultLabels: FreeShippingMeterLabels = {
   goal: "free delivery",
   from: (goal, at) => `${capital(goal)} from ${at}`,
   missing: (missing, goal) => `${missing} to ${goal}`,
-  reached: (goals) => `You get ${goals.join(", ").replace(/, (?!.*, )/, " and ")}`,
+  reached: (goals) =>
+    `You get ${[goals.slice(0, -1).join(", "), ...goals.slice(-1)].filter(Boolean).join(" and ")}`,
   stepMissing: (goal, missing) => `${capital(goal)}, ${missing} to go`,
   stepReached: (goal) => `${capital(goal)}, reached`,
 };
 const itemLabels: Partial<FreeShippingMeterLabels> = {
-  from: (goal, at) => `${capital(goal)} from ${at} items`,
+  from: (goal, at) => `${capital(goal)} from ${at} ${at === "1" ? "item" : "items"}`,
   missing: (missing, goal) => `${missing} more for ${goal}`,
 };
 
 /** 0 for a cart that is empty, or not known. */
 const amountOf = (value: MoneyAmount | null | undefined): MoneyAmount =>
   value != null && Number(value) > 0 ? value : 0;
+
+/** Where the amount stands in the sentence. The 3 of "3 for 2" is part of the goal's name and isn't it. */
+function placeIn(sentence: string, amount: string, goal: string): number {
+  const name = sentence.toLowerCase().indexOf(goal.toLowerCase());
+  let at = sentence.indexOf(amount);
+  if (name >= 0 && at >= name && at < name + goal.length) {
+    at = sentence.indexOf(amount, name + goal.length);
+  }
+  return at;
+}
 
 const markColors = {
   brand: "border-transparent bg-primary text-primary-foreground",
@@ -144,15 +158,18 @@ export const FreeShippingMeter = forwardRef<HTMLDivElement, FreeShippingMeterPro
     const reducedMotion = useReducedMotion();
     const light = useRef<HTMLSpanElement>(null);
 
-    const value = amountOf(givenValue);
+    const isMoney = unit === "money" && money.currency !== undefined;
+    const given = amountOf(givenValue);
+    // In cents: 0.1 and 0.2 less 0.3 leaves 0.00000000000000006 in a cart that is empty.
+    const value = isMoney && given !== 0 ? sumMoney([given], money.currency as string) : given;
     const write = (amount: MoneyAmount) =>
       unit === "items"
         ? new Intl.NumberFormat(money.locale).format(Number(amount))
         : money.format(amount);
-    /** In cents, or 50 less 41.60 would be 8.399999999999999. */
+    /** In cents too, or 50 less 41.60 would be 8.399999999999999. */
     const missingTo = (at: MoneyAmount) =>
-      unit === "money" && money.currency
-        ? sumMoney([at, `-${value}`], money.currency)
+      isMoney
+        ? sumMoney([at, `-${value}`], money.currency as string)
         : Number((Number(at) - Number(value)).toPrecision(12));
 
     const goals = (givenGoals ?? (goal == null ? [] : [{ at: goal, label: words.goal }]))
@@ -208,10 +225,10 @@ export const FreeShippingMeter = forwardRef<HTMLDivElement, FreeShippingMeterPro
     const isSmall = size === "sm";
     const hasLine = !isEmpty && variant !== "text";
 
-    const at = amount ? sentence.indexOf(amount) : -1;
+    const at = next ? placeIn(sentence, amount, next.label) : -1;
     const iconOf = ({ index, icon }: { index: number; icon?: ReactNode | undefined }) => {
       const Own = unit === "items" ? TagIcon : index === 0 ? TruckIcon : GiftIcon;
-      return icon ?? <Own />;
+      return icon === undefined ? <Own /> : icon;
     };
     const sign = !next ? <CheckIcon /> : variant === "text" && iconOf(next);
     const message = (

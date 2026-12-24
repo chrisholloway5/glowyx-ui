@@ -102,6 +102,37 @@ describe("the sentence", () => {
     expect(sentence()).toBe("You get 3 for 2");
   });
 
+  it("marks the amount, and not the same figure in the goal's name", () => {
+    const amount = () =>
+      document.querySelector("[data-slot=free-shipping-meter-amount]")?.previousSibling
+        ?.textContent;
+    render(
+      <FreeShippingMeter
+        unit="items"
+        value={0}
+        goals={[{ at: 3, label: "3 for 2" }]}
+        locale="en"
+      />,
+    );
+    expect(sentence()).toBe("3 for 2 from 3 items");
+    expect(amount()).toBe("3 for 2 from ");
+  });
+
+  it("speaks of one item, and keeps a comma in a goal's name", () => {
+    const { rerender } = render(
+      <FreeShippingMeter unit="items" value={0} goals={[{ at: 1, label: "a card" }]} locale="en" />,
+    );
+    expect(sentence()).toBe("A card from 1 item");
+    rerender(<Meter value={9} goals={[{ at: 5, label: "free delivery, worldwide" }]} />);
+    expect(sentence()).toBe("You get free delivery, worldwide");
+  });
+
+  it("takes what is left of an empty cart's sum for nothing", () => {
+    render(<Meter value={0.1 + 0.2 - 0.3} />);
+    expect(sentence()).toBe("Free delivery from €50");
+    expect(bar()).toBeNull();
+  });
+
   it("is written in another language, with the amount still marked", () => {
     render(
       <MoneyProvider currency="EUR" locale="de-DE">
@@ -206,10 +237,12 @@ it("hides the bar from screen readers, since the sentence says it all", () => {
   expect(screen.queryByRole("list")).toBeNull();
 });
 
-it("text alone has an icon and no bar", () => {
-  render(<Meter variant="text" value={41.6} />);
+it("text alone has an icon and no bar, and with null not even that", () => {
+  const { rerender } = render(<Meter variant="text" value={41.6} />);
   expect(bar()).toBeNull();
   expect(document.querySelector("svg")).not.toBeNull();
+  rerender(<Meter variant="text" value={9} goals={[{ at: 50, label: "a gift", icon: null }]} />);
+  expect(document.querySelector("svg")).toBeNull();
 });
 
 it("takes ref, className and attributes, and is drawn whole by a server", async () => {
