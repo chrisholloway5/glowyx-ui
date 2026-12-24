@@ -253,8 +253,9 @@ export function usePointerFollow(
         // No related target: the pointer left the window.
         if (!event.relatedTarget && event.pointerType !== "touch") drop();
       };
-      const focusOut = (event: FocusEvent) => {
-        if (source === "focus" && !holds(event.relatedTarget)) release();
+      // Wherever it goes. Where it shows again inside, focusin follows before the next frame does.
+      const focusOut = () => {
+        if (source === "focus") release();
       };
       const stale = () => {
         dirty = true;

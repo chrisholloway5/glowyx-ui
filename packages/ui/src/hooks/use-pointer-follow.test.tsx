@@ -97,12 +97,13 @@ function watchListeners(target: Window | Document | Element, type: string) {
 function stubFocusable(
   el: HTMLElement,
   at = { offsetLeft: 10, offsetTop: 20, offsetWidth: 40, offsetHeight: 30 },
+  visible = true,
 ) {
   for (const [name, value] of Object.entries(at)) {
     Object.defineProperty(el, name, { value, configurable: true });
   }
   vi.spyOn(el, "matches").mockImplementation((selector) =>
-    selector === ":focus-visible" ? true : Element.prototype.matches.call(el, selector),
+    selector === ":focus-visible" ? visible : Element.prototype.matches.call(el, selector),
   );
 }
 
@@ -388,6 +389,44 @@ describe("usePointerFollow", () => {
       screen.getByRole("link").focus();
       settle();
       expect(last(apply).presence).toBe(0);
+    });
+
+    /** A field at (10, 20) and a button at (10, 60), of 40 by 30 px, both inside. */
+    const renderForm = (buttonShowsFocus: boolean) => {
+      const apply: Apply = vi.fn();
+      render(
+        <Probe apply={apply} focus>
+          <input aria-label="Email" />
+          <button type="button">Send</button>
+        </Probe>,
+      );
+      const field = screen.getByRole("textbox");
+      stubFocusable(field);
+      const at = { offsetLeft: 10, offsetTop: 60, offsetWidth: 40, offsetHeight: 30 };
+      stubFocusable(button(), at, buttonShowsFocus);
+      field.focus();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+      apply.mockClear();
+      button().focus();
+      return apply;
+    };
+
+    // A finger on a phone: no pointer that counts will say that the field is left.
+    it("goes out when a tap takes the focus to a button inside that doesn't show it", () => {
+      const apply = renderForm(false);
+      settle();
+      expect(last(apply).presence).toBe(0);
+    });
+
+    it("glides from one thing with visible focus to the next, without going out", () => {
+      const apply = renderForm(true);
+      frame();
+      expect(last(apply).y).toBeGreaterThan(35);
+      expect(last(apply).y).toBeLessThan(74);
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 75, presence: 1 });
+      for (const [{ presence }] of apply.mock.calls) expect(presence).toBe(1);
     });
 
     it("takes no notice of focus unless it is asked to", () => {
