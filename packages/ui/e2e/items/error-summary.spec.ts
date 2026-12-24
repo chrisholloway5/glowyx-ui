@@ -36,9 +36,8 @@ test("a link opens the section that hides its field, and goes there", async ({ p
   await open(page);
   await send(page).click();
   await expect(summary(page)).toBeFocused();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
+  // Not by Tab, which in Safari goes past links.
+  await summary(page).getByRole("link", { name: /Phone/ }).press("Enter");
   const phone = page.getByRole("textbox", { name: "Phone" });
   await expect(phone).toBeFocused();
   await expectInView(page, phone);
