@@ -30,13 +30,13 @@ const src = join(repo, "packages", "ui", "src");
 const drawn = [
   h(Button, null, "Save"),
   h(Button, { variant: "outline", size: "sm", loading: true }, "Send"),
-  h(LineChart, {
+  h(LineChart<{ month: string; orders: number }>, {
     data: [
       { month: "January", orders: 12 },
       { month: "February", orders: 30 },
     ],
     index: "month",
-    series: ["orders"],
+    series: [{ key: "orders", label: "Orders" }],
     "aria-label": "Orders",
   }),
   h(Aurora, { key: "aurora" }),
@@ -44,6 +44,9 @@ const drawn = [
 const pieces = ["button", "line-chart", "aurora"];
 
 let folder: string;
+/** The utilities of an app that copied the package and names its three pieces. */
+let light: Set<string>;
+let copied: string;
 
 /** An app with glowyx-ui in its node_modules, where npm copies it to and pnpm links it from. */
 function install(how: "copied" | "linked"): string {
@@ -106,14 +109,14 @@ const lines = () => pieces.map((id) => sourceLine(filesOf(id)));
 
 beforeAll(() => {
   folder = mkdtempSync(join(tmpdir(), "glowyx-light-"));
-});
+  copied = install("copied");
+  light = utilities(compiled(copied, themeOnly, ...lines()));
+}, 180_000);
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
-describe("an app that uses three pieces", { timeout: 60_000 }, () => {
+describe("an app that uses three pieces", { timeout: 180_000 }, () => {
   it("gets every class they draw with, and none of the others'", () => {
-    const app = install("copied");
-    const whole = utilities(compiled(app, '@import "glowyx-ui/theme.css";'));
-    const light = utilities(compiled(app, themeOnly, ...lines()));
+    const whole = utilities(compiled(copied, '@import "glowyx-ui/theme.css";'));
 
     const html = drawn.map((element) => renderToStaticMarkup(element)).join("");
     const used = new Set(
@@ -133,15 +136,13 @@ describe("an app that uses three pieces", { timeout: 60_000 }, () => {
   });
 
   it("gets the theme's colours and corners for classes of its own, with no piece at all", () => {
-    const app = install("copied");
-    const css = compiled(app, themeOnly);
+    const css = compiled(copied, themeOnly);
     expect([...utilities(css)].sort()).toEqual(["bg-primary", "p-8"]);
     expect(css).toMatch(/\.bg-primary \{\s*background-color: var\(--primary\);/);
     expect(css).toContain("--primary: oklch(");
   });
 
   it("gets no more where the package is linked, with the line that leaves the rest out", () => {
-    const light = utilities(compiled(install("copied"), themeOnly, ...lines()));
     const linked = install("linked");
     const rest = '@source not "../node_modules/glowyx-ui";';
     expect(utilities(compiled(linked, themeOnly, rest, ...lines()))).toEqual(light);

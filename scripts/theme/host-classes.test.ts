@@ -54,7 +54,7 @@ describe("an app's own dark: classes", () => {
 
 describe("the corner steps", () => {
   it("are multiples of --radius, so that 0 makes every corner square", () => {
-    const css = readFileSync(join(src, "styles", "theme.css"), "utf8");
+    const css = readFileSync(join(src, "styles", "theme-only.css"), "utf8");
     expect(parseCorners(css)).toEqual({
       "radius-sm": "calc(var(--radius) * 0.75)",
       "radius-md": "calc(var(--radius) * 0.875)",
