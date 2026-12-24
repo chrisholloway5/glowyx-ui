@@ -225,9 +225,14 @@ describe("SpamTrap", () => {
     expect(added).not.toHaveBeenCalled();
   });
 
-  it("says in development that it needs a form", () => {
+  it("says once in development that it needs a form", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    render(<SpamTrap />);
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("isn't in a form"));
+    render(
+      <>
+        <SpamTrap />
+        <SpamTrap />
+      </>,
+    );
+    expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("isn't in a form"));
   });
 });

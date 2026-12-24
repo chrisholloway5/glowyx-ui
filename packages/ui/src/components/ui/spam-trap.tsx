@@ -19,13 +19,16 @@ export type SpamTrapProps = SpamTrapOwnProps & Omit<ComponentPropsWithoutRef<"sp
 /** What a bundler puts in: a copied file must compile without Node's types. */
 declare const process: { env: { NODE_ENV?: string } };
 
-/** Outside a form nothing is sent, and the server would take every robot for a person. */
+let warned = false;
+
+/** Says once that nothing is sent outside a form: the server would take every robot for a person. */
 function warnOfNoForm() {
   try {
-    if (process.env.NODE_ENV === "production") return;
+    if (warned || process.env.NODE_ENV === "production") return;
   } catch {
     return;
   }
+  warned = true;
   console.warn(
     "SpamTrap: it isn't in a form, so it does nothing. Put it inside the form it guards.",
   );
