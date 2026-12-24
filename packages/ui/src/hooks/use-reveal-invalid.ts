@@ -112,7 +112,8 @@ export function useRevealInvalid<E extends HTMLElement>() {
         (marked) => formOf(marked) === sent,
       );
       const panel = field && closedPanelAround(field);
-      // Not under their hands: while they are in a section this would close, it waits.
+      // Not under their hands. While they are in a section this would close, it stays closed, also
+      // once they have left: it opens when the form marks a field in it again, or is sent again.
       if (!panel || (away && wouldClose(panel, root.activeElement))) return;
       const takeFocus = !away;
       stopWaiting();
