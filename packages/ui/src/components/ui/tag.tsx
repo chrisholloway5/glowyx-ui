@@ -200,7 +200,12 @@ export const Tag = forwardRef<HTMLElement, TagProps>(function Tag(
     cn(
       "min-w-0 truncate",
       onRemove &&
-        isLink && ["rounded-sm", focusClasses, !disabled && "[&:is(a,button)]:hover:underline"],
+        isLink && [
+          // Wide enough to press beside the cross, also with two letters in it.
+          "min-w-6 rounded-sm text-center",
+          focusClasses,
+          !disabled && "[&:is(a,button)]:hover:underline",
+        ],
     ),
     { children, render: onRemove && !disabled ? render : undefined } as PartProps<"a">,
     wordsRef,
@@ -297,6 +302,15 @@ export interface TagGroupOwnProps {
 
 export type TagGroupProps = TagGroupOwnProps & PartProps<"div">;
 
+interface Leaving {
+  tag: Element;
+  /** The crosses before its own, which tell where it stood. */
+  before: readonly Element[];
+  name: string;
+  /** Whether nobody has moved the focus on since. */
+  focus: boolean;
+}
+
 /** The tags that somebody can remove now, by their crosses. */
 const crossesIn = (group: HTMLElement) => [
   ...group.querySelectorAll<HTMLElement>("[data-slot=tag-remove]:not(:disabled)"),
@@ -333,10 +347,8 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
   const { announce, region } = useAnnounce();
   const labels = { ...englishLabels, ...ownLabels };
 
-  /** The tag that was asked to go. It may take a while, or stay. */
-  const leaving = useRef<{ tag: Element; index: number; name: string; focus: boolean } | null>(
-    null,
-  );
+  /** The tags that were asked to go. They may take a while, or stay. */
+  const leaving = useRef<Leaving[]>([]);
   const [showsAll, setShowsAll] = useState(false);
   const firstNew = useRef<number | null>(null);
 
@@ -353,13 +365,16 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
       (stop ?? item)?.focus();
     }
 
-    const gone = leaving.current;
-    if (!gone || gone.tag.isConnected) return;
-    leaving.current = null;
-    announce(labels.removed(gone.name));
-    if (!gone.focus || !isFocusLost(group)) return;
+    const gone = leaving.current.filter(({ tag }) => !tag.isConnected);
+    if (gone.length === 0) return;
+    leaving.current = leaving.current.filter(({ tag }) => tag.isConnected);
+    for (const { name } of gone) announce(labels.removed(name));
+    const had = gone.find(({ focus }) => focus);
+    if (!had || !isFocusLost(group)) return;
     const crosses = crossesIn(group);
-    (crosses[Math.min(gone.index, crosses.length - 1)] ?? group).focus();
+    // Others may have gone as well since then, so it is counted anew what stood before it.
+    const index = crosses.filter((cross) => had.before.includes(cross)).length;
+    (crosses[Math.min(index, crosses.length - 1)] ?? group).focus();
   });
 
   const { remove, removed, more } = labels;
@@ -370,8 +385,10 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
       labels: { remove, removed, more },
       onLeave(tag, name) {
         const crosses = root.current ? crossesIn(root.current) : [];
-        const index = crosses.findIndex((cross) => tag.contains(cross));
-        leaving.current = { tag, index, name, focus: true };
+        const at = crosses.findIndex((cross) => tag.contains(cross));
+        const others = leaving.current.filter((one) => one.tag !== tag);
+        const before = crosses.slice(0, Math.max(0, at));
+        leaving.current = [...others, { tag, before, name, focus: true }];
       },
     }),
     [variant, size, remove, removed, more],
@@ -455,7 +472,7 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
       tabIndex: -1,
       onBlur() {
         // Somebody has gone on: the focus is theirs, whenever the tag goes.
-        if (leaving.current?.tag.isConnected) leaving.current.focus = false;
+        for (const one of leaving.current) if (one.tag.isConnected) one.focus = false;
       },
       onKeyDown(event: KeyboardEvent) {
         if ((event.key !== "ArrowLeft" && event.key !== "ArrowRight") || !isPlainKey(event)) return;

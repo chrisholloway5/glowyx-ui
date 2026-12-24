@@ -194,6 +194,31 @@ describe("TagGroup", () => {
     expect(screen.getByRole("group", { name: "People" })).toHaveFocus();
   });
 
+  it("goes to the next one, and says so, when several go one after the other", () => {
+    vi.useFakeTimers();
+    const tags = (names: string[]) => (
+      <TagGroup
+        label="People"
+        items={names.map((name) => ({ value: name, label: name }))}
+        onRemove={() => {}}
+      />
+    );
+    const { rerender } = render(tags(people));
+    for (const name of ["Ada", "Ben"]) {
+      act(() => cross(name).focus());
+      fireEvent.click(cross(name));
+    }
+    rerender(tags(["Ben", "Cleo", "Dina"]));
+    act(() => vi.advanceTimersByTime(600));
+    expect(screen.getByRole("status")).toHaveTextContent("Ada removed");
+    expect(cross("Ben")).toHaveFocus();
+    rerender(tags(["Cleo", "Dina"]));
+    expect(cross("Cleo")).toHaveFocus();
+    act(() => vi.advanceTimersByTime(600));
+    expect(screen.getByRole("status")).toHaveTextContent("Ben removed");
+    vi.useRealTimers();
+  });
+
   it("goes from cross to cross with the arrow keys, in the direction of reading", async () => {
     const { unmount } = render(<People />);
     act(() => cross("Ada").focus());

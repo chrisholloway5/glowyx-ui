@@ -28,6 +28,9 @@ if (root) {
           <Tag onRemove={() => {}}>{long}</Tag>
           <Tag href="#long">{long}</Tag>
           <Tag>Short</Tag>
+          <Tag href="#io" onRemove={() => {}}>
+            Io
+          </Tag>
         </TagGroup>
       </div>
     </main>,

@@ -31,6 +31,12 @@ test("two crosses of small tags never share a place to press", async ({ page }) 
   }
 });
 
+test("a link of two letters is wide enough to press beside its cross", async ({ page }) => {
+  await open(page);
+  const link = await page.getByRole("link", { name: "Io", exact: true }).boundingBox();
+  expect(link?.width).toBeGreaterThanOrEqual(24);
+});
+
 test("a long word stays inside, with its cross and all of it in the title", async ({ page }) => {
   await open(page);
   const box = page.getByTestId("long");
@@ -40,7 +46,7 @@ test("a long word stays inside, with its cross and all of it in the title", asyn
   }
   const words = box.locator("[data-slot=tag-label]");
   await expect(words.first()).toHaveAttribute("title", /^Donau.*beamte$/);
-  await expect(words.last()).not.toHaveAttribute("title");
+  await expect(words.nth(2)).not.toHaveAttribute("title");
 });
 
 test("the focus stays in the group while tags go", { tag: "@engines" }, async ({ page }) => {
