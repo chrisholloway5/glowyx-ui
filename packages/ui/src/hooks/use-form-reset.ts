@@ -201,3 +201,13 @@ export function useResetValue<Value>(
   }
   return [value === undefined ? own : value, (next) => setOwn(() => next)];
 }
+
+/**
+ * What the owner of a control says. One who has given a value is in charge from then on: undefined is
+ * then `empty`. Without this, `useResetValue` would bring back what the user did last.
+ */
+export function useOwnerValue<Value>(value: Value | undefined, empty: Value): Value | undefined {
+  const [owned, setOwned] = useState(value !== undefined);
+  if (value !== undefined && !owned) setOwned(true);
+  return value === undefined && owned ? empty : value;
+}

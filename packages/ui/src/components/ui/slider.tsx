@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
+import { useFormReset, useOwnerValue, useResetValue } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
@@ -187,7 +187,13 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef, { busy: "[data-dragging]" });
-  const [current, setCurrent] = useResetValue(key, valueProp, defaultValue ?? min, isSame);
+  const initial = defaultValue ?? min;
+  const [current, setCurrent] = useResetValue(
+    key,
+    useOwnerValue(valueProp, initial),
+    initial,
+    isSame,
+  );
   const values = (Array.isArray(current) ? [...(current as number[])] : [current as number])
     .map((one) => Math.min(Math.max(one, min), max))
     .sort((a, b) => a - b);
