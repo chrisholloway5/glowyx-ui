@@ -234,7 +234,6 @@ describe("the front pages", () => {
   });
 
   it.each([
-    "README.md",
     "packages/ui/README.md",
     "apps/docs/src/app/docs/getting-started/page.tsx",
     "wiki/FAQ.md",

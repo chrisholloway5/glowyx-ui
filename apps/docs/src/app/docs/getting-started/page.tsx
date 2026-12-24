@@ -174,7 +174,10 @@ export default function GettingStarted() {
         </P>
 
         <SubHeading>Without Tailwind</SubHeading>
-        <P>Import the prebuilt stylesheet once, for example in your root layout:</P>
+        <P>
+          Import the prebuilt stylesheet once, in <InlineCode>src/main.tsx</InlineCode> in Vite or{" "}
+          <InlineCode>app/layout.tsx</InlineCode> in Next.js:
+        </P>
         <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
         <P>
           It holds the theme and every class the components use, on the components only, and it
@@ -183,8 +186,8 @@ export default function GettingStarted() {
           <InlineCode>max-w-sm</InlineCode>, are yours to write in your own CSS.
         </P>
         <P>
-          Put it above your own stylesheet. Then a class you pass with{" "}
-          <InlineCode>className</InlineCode> wins over ours.
+          Put it above your own stylesheet. Then your own theme values, and the classes you pass
+          with <InlineCode>className</InlineCode>, win over ours.
         </P>
         <P>
           If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it

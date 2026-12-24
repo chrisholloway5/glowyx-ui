@@ -57,7 +57,7 @@ The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks
 - **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
 - **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
 - **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
-- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](#install-the-package) for that.)
+- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack) for that.)
 
 ## Get started
 
@@ -92,6 +92,13 @@ body {
   (&:where(.dark, .dark *));
 ```
 
+**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then your theme values and the classes you pass with `className` win over ours.
+
+```tsx
+import "glowyx-ui/styles.css";
+import "./index.css"; // "./globals.css" in Next.js
+```
+
 Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
 
 ```tsx
@@ -104,8 +111,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "glowyx-ui";
-// Without Tailwind CSS only:
-import "glowyx-ui/styles.css";
 
 export default function App() {
   return (
@@ -126,11 +131,7 @@ export default function App() {
 }
 ```
 
-`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours.
-
-If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it as it is beside shadcn/ui: it takes shadcn/ui's own components for ours and restyles them. With a Tailwind prefix, or on Tailwind CSS v3, [import it as the docs show](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#prefix-or-v3).
-
-If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports`. Without it, a server component that imports an interactive component, such as Button, sends every component to the browser.
+With shadcn/ui, a Tailwind prefix, Tailwind CSS v3 or Next.js with webpack, some steps differ: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package).
 
 ### Or copy the source
 

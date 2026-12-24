@@ -4,31 +4,47 @@ import { expect, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
 
 /**
- * The first example of each README, bundled as printed, on a page with the stylesheet the README
- * gives a new app: it must run, be styled and do what its own text says. Needs the package built
+ * The first example of each README, bundled as printed, with the style imports and the stylesheet
+ * the README gives a new app: it must run, be styled and do what its own text says. Needs the package built
  * (npm run build).
  */
 
 const here = import.meta.dirname;
 const mainFile = join(here, "readme-main.tsx");
 const exampleFile = join(here, "readme-example.tsx");
-const main = `import { createRoot } from "react-dom/client";
-import App from "./readme-example.tsx";
-createRoot(document.getElementById("root")!).render(<App />);`;
+const ownStyles = join(here, "index.css");
 
-/** The first code block of a language in a README. */
-function firstBlock(readme: string, lang: "tsx" | "css"): string {
+/** What a README gives a new app without Tailwind CSS: its first stylesheet and its first two tsx blocks. */
+function given(readme: string) {
   const text = readFileSync(join(here, "..", "..", "..", readme), "utf8");
-  const code = text.split(`\`\`\`${lang}\n`)[1]?.split("```")[0];
-  if (!code) throw new Error(`${readme} has no ${lang} block`);
-  return code;
+  const blocks = (lang: string) =>
+    text
+      .split(`\`\`\`${lang}\n`)
+      .slice(1)
+      .map((part) => part.split("```")[0] ?? "");
+  const [css] = blocks("css");
+  const [imports, example] = blocks("tsx");
+  if (!css || !imports || !example) throw new Error(`${readme} has no css block or no two of tsx`);
+  return { css, imports, example };
 }
 
-/** Bundles the example the way an app would. Neither file exists on disk: the plugin serves both. */
-async function bundle(example: string): Promise<{ script: string; styles: string }> {
+/**
+ * Bundles the example the way an app would, with the README's imports in main.tsx where Vite's own
+ * starter has its stylesheet. No file exists on disk: the plugin serves them.
+ */
+async function bundle({
+  css,
+  imports,
+  example,
+}: ReturnType<typeof given>): Promise<{ script: string; styles: string }> {
+  const main = `import { createRoot } from "react-dom/client";
+${imports}
+import App from "./readme-example.tsx";
+createRoot(document.getElementById("root")!).render(<App />);`;
   const files = new Map([
     [mainFile, main],
     [exampleFile, example],
+    [ownStyles, css],
   ]);
   const result = await build({
     configFile: false,
@@ -42,6 +58,7 @@ async function bundle(example: string): Promise<{ script: string; styles: string
         enforce: "pre",
         resolveId: (id, importer) => {
           if (id === mainFile) return mainFile;
+          if (id === "./index.css") return ownStyles;
           return importer && id === "./readme-example.tsx" ? exampleFile : null;
         },
         load: (id) => files.get(join(id)) ?? null,
@@ -61,35 +78,38 @@ async function bundle(example: string): Promise<{ script: string; styles: string
   };
 }
 
-// "Import it once, above your own stylesheet [...] Then a class you pass with className wins over ours."
-test("a class of the reader's own wins when their stylesheet comes after styles.css", async ({
-  page,
-}) => {
-  const { script, styles } = await bundle(`import { Button } from "glowyx-ui";
-import "glowyx-ui/styles.css";
-export default () => <Button className="mine">Save</Button>;`);
-  const own = ".mine { background: rgb(255, 0, 0); border-radius: 3px; padding: 7px; }";
-  await page.setContent(
-    `<!doctype html><html lang="en"><head><title>Example</title><style>${styles}</style><style>${own}</style></head><body><div id="root"></div></body></html>`,
-  );
-  await page.addScriptTag({ content: script });
-  const button = page.getByRole("button", { name: "Save" });
-  await expect(button).toHaveCSS("background-color", "rgb(255, 0, 0)");
-  await expect(button).toHaveCSS("border-radius", "3px");
-  await expect(button).toHaveCSS("padding", "7px");
-});
+/** A page with nothing but the bundle's stylesheet. */
+const html = (styles: string) =>
+  `<!doctype html><html lang="en"><head><title>Example</title><style>${styles}</style></head><body><div id="root"></div></body></html>`;
 
 for (const readme of ["README.md", "packages/ui/README.md"]) {
+  // "Then your theme values and the classes you pass with className win over ours."
+  test(`the reader's own theme and classes win, set up as ${readme} says`, async ({ page }) => {
+    const { css, imports } = given(readme);
+    const { script, styles } = await bundle({
+      css: `${css}
+:root { --primary: rgb(0, 100, 0); }
+.mine { border-radius: 3px; padding: 7px; }`,
+      imports,
+      example: `import { Button } from "glowyx-ui";
+export default () => <Button className="mine">Save</Button>;`,
+    });
+    await page.setContent(html(styles));
+    await page.addScriptTag({ content: script });
+    const button = page.getByRole("button", { name: "Save" });
+    await expect(button).toHaveCSS("background-color", "rgb(0, 100, 0)");
+    await expect(button).toHaveCSS("border-radius", "3px");
+    await expect(button).toHaveCSS("padding", "7px");
+  });
+
   test(`the first example in ${readme} runs as printed, styled`, async ({ page }) => {
-    const { script, styles } = await bundle(firstBlock(readme, "tsx"));
+    const { script, styles } = await bundle(given(readme));
     const errors: string[] = [];
     page.on("console", (message) => {
       if (message.type() === "error") errors.push(message.text());
     });
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.setContent(
-      `<!doctype html><html lang="en"><head><title>Example</title><style>${firstBlock(readme, "css")}</style><style>${styles}</style></head><body><div id="root"></div></body></html>`,
-    );
+    await page.setContent(html(styles));
     await page.addScriptTag({ content: script });
 
     const trigger = page.getByRole("button", { name: "Open the dialog" });

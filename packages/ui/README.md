@@ -39,6 +39,13 @@ body {
   (&:where(.dark, .dark *));
 ```
 
+**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then your theme values and the classes you pass with `className` win over ours.
+
+```tsx
+import "glowyx-ui/styles.css";
+import "./index.css"; // "./globals.css" in Next.js
+```
+
 Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
 
 ```tsx
@@ -51,8 +58,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "glowyx-ui";
-// Without Tailwind CSS only:
-import "glowyx-ui/styles.css";
 
 export default function App() {
   return (
@@ -73,9 +78,9 @@ export default function App() {
 }
 ```
 
-`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours. Its classes reach the components only, so the other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
+`glowyx-ui/styles.css` reaches the components only. The other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
 
-If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it as it is beside shadcn/ui: it takes shadcn/ui's own components for ours and restyles them. With a Tailwind prefix, or on Tailwind CSS v3, [import it as the docs show](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#prefix-or-v3).
+With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package).
 
 **For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme).
 
