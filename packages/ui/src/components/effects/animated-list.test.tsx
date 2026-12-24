@@ -438,6 +438,19 @@ describe("AnimatedList", () => {
     expect(items()).toHaveLength(4);
   });
 
+  it("has let every item in under reduced motion, for when that is turned off", () => {
+    const { rerender } = render(list("ab"));
+    expect(named("entered")).toEqual([]);
+    act(() => setReducedMotion(true));
+    expect(named("entered")).toEqual(["a", "b"]);
+    rerender(list("zab"));
+    expect(named("entered")).toEqual(["z", "a", "b"]);
+    see(false);
+    rerender(list("yzab"));
+    expect(root()).toHaveAttribute("data-reveal", "armed");
+    expect(named("entered")).toEqual([]);
+  });
+
   it("slides nothing while it is held", () => {
     layOut(() => 100);
     const made = recordAnimate();

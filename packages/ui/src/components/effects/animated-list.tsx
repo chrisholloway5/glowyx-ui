@@ -251,6 +251,8 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
       if (!held) finish(items);
     }
     root.current = list;
+    // Their animation is off, so none of them will end. They must not play when it comes back on.
+    if (reducedMotion && !held) finish(items);
 
     const old = known.current;
     let added = 0;
