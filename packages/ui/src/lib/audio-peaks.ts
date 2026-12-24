@@ -6,6 +6,10 @@ const BLOCK = 2 ** 19;
 
 const whole = (count: number) => (count >= 1 && Number.isFinite(count) ? Math.floor(count) : 0);
 
+/** Not `Math.max(...values)`: that fails with a hundred thousand of them. */
+const largest = (values: readonly number[]) =>
+  values.reduce((most, value) => Math.max(most, value), 0);
+
 /** Lets the page breathe. Not by a timer: in a tab in the background those wait for a second each. */
 const pause = () =>
   new Promise<void>((resolve) => {
@@ -72,7 +76,7 @@ export async function audioPeaks(
     loudness.push(Math.sqrt(sum / Math.max(1, (to - from) * channels.length)));
   }
 
-  const loudest = loudness.reduce((most, value) => Math.max(most, value), 0);
+  const loudest = largest(loudness);
   // Three places are finer than a pixel, and keep a stored list short.
   return loudness.map((value) =>
     loudest < SILENCE ? 0 : Math.round((value / loudest) * 1000) / 1000,
@@ -89,6 +93,6 @@ export function resamplePeaks(peaks: readonly number[], count: number): number[]
   return Array.from({ length: steps }, (_, step) => {
     const from = Math.floor((step * peaks.length) / steps);
     const to = Math.max(from + 1, Math.floor(((step + 1) * peaks.length) / steps));
-    return Math.max(...peaks.slice(from, to));
+    return largest(peaks.slice(from, to));
   });
 }

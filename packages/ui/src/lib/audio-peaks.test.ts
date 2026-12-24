@@ -74,6 +74,10 @@ describe("resamplePeaks", () => {
     expect(resamplePeaks([0.1, 0.9, 0.2, 0.3, 0.8], 2)).toEqual([0.9, 0.8]);
   });
 
+  it("takes a list of any length", () => {
+    expect(resamplePeaks(Array(300_000).fill(0.5), 1)).toEqual([0.5]);
+  });
+
   it("repeats when it grows", () => {
     expect(resamplePeaks([0.2, 1], 4)).toEqual([0.2, 0.2, 1, 1]);
   });
