@@ -179,8 +179,9 @@ ${sourceLine(files.button ?? [])}`}
           <CodeBlock lang="tsx" code={`import "glowyx-ui/styles.css";`} />
           <P>
             Put it above your own stylesheet. Then the classes you pass with{" "}
-            <InlineCode>className</InlineCode> win over ours. Style the states too, such as{" "}
-            <InlineCode>.mine:hover</InlineCode>, or ours show there.
+            <InlineCode>className</InlineCode> win over ours. In a state, ours can still show: style
+            it too, with <InlineCode>.mine:hover</InlineCode> or{" "}
+            <InlineCode>.mine[data-checked]</InlineCode>.
           </P>
           <P>
             Never import it as it is beside shadcn/ui: it takes shadcn/ui's components for ours and

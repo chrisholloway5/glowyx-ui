@@ -109,6 +109,29 @@ it("gives every theme all the tokens of the default one, and the wireframe mode"
   }
 });
 
+it("tells a copied file of colours day from night, as tokens.css does for the package", () => {
+  // The rules of the two switches alone: which elements, and what they are there.
+  const switches = (css: string) =>
+    Array.from(
+      css.matchAll(/([^{}]*)\{[^{}]*--glowyx-if-light:([^;]*);\s*--glowyx-if-dark:([^;]*);/g),
+      ([, on = "", light = "", dark = ""]) =>
+        [on.replace(/\/\*[\s\S]*?\*\//g, ""), light, dark].map((part) =>
+          part.replace(/\s+/g, " ").trim(),
+        ),
+    );
+  const styles = join(import.meta.dirname, "../../packages/ui/src/styles");
+  const wanted = switches(readFileSync(join(styles, "tokens.css"), "utf8"));
+  expect(wanted.map(([, ...values]) => values)).toEqual([
+    ["initial", ""],
+    ["", "initial"],
+  ]);
+  const files = items().flatMap(({ files }) => files.filter(({ path }) => path.endsWith(".css")));
+  const readers = files.filter(({ content }) => content.includes("var(--glowyx-if-"));
+  expect(readers.map(({ path }) => basename(path))).toContain("preset-brand.css");
+  for (const { path, content } of readers)
+    expect([path, switches(content)]).toEqual([path, wanted]);
+});
+
 it("names fonts that Google Fonts has, in the form that the shadcn CLI writes", () => {
   const google = googleFonts();
   for (const { name, type, font } of items()) {

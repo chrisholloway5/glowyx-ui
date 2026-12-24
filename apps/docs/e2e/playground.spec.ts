@@ -134,6 +134,35 @@ test("shows a toast once, though the scene brings a Toaster beside the site's", 
   await expect(page.locator("[data-slot=toast]")).toHaveCount(1);
 });
 
+for (const [id, control] of [
+  ["banner", "top"],
+  ["banner", "bottom"],
+  ["navbar", "clear"],
+] as const) {
+  test(`${id}: stays on the stage with ${control}, where it is fixed to the window`, async ({
+    page,
+  }) => {
+    await open(page, id);
+    const piece = stageOf(page).locator(`[data-slot=${id}]`).first();
+    await panelOf(page).getByRole("button", { name: control, exact: true }).click();
+    await expect.poll(() => piece.evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
+    // On the site's header, or below the window's edge, nobody would see what the control did.
+    const { stage, box } = await piece.evaluate((el) => {
+      const sides = ({ top, bottom }: DOMRect) => ({
+        top: Math.round(top),
+        bottom: Math.round(bottom),
+      });
+      const around = el.closest("[data-panel-stage]") as Element;
+      return {
+        stage: sides(around.getBoundingClientRect()),
+        box: sides(el.getBoundingClientRect()),
+      };
+    });
+    expect(box.top).toBeGreaterThanOrEqual(stage.top);
+    expect(box.bottom).toBeLessThanOrEqual(stage.bottom);
+  });
+}
+
 test("folds long code, and brings a change in it into view", async ({ page }) => {
   await open(page, "dialog");
   const panel = panelOf(page);
