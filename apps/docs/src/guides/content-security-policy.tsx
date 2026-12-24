@@ -1,7 +1,7 @@
 import { dataPictures, styleElements } from "../content/what-pieces-do.ts";
 import { CodeBlock } from "../site/code-block";
-import { Command } from "../site/command";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
+import { InstallCommand } from "../site/install-command";
 import { InlineCode, P, SubHeading } from "../site/prose";
 import type { Guide } from "./types";
 
@@ -91,7 +91,11 @@ export const guide: Guide = {
           <P>Then hand it to the components, through Base UI's provider:</P>
           <Snippet file="csp-layout.tsx" title="app/layout.tsx" />
           <P>If you installed the package, add Base UI to your project for this import:</P>
-          <Command command="npm install @base-ui/react" what="the command for Base UI" />
+          <InstallCommand
+            command="npm install @base-ui/react"
+            what="the command for Base UI"
+            choice
+          />
           <P>If you copied the source, the CLI has installed it.</P>
           <P>
             A nonce needs a page made for each request, so these pages can't be static. In

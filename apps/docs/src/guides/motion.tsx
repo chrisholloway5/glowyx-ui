@@ -1,6 +1,6 @@
 import { effectLists } from "../content/what-pieces-do.ts";
-import { Command } from "../site/command";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
+import { InstallCommand } from "../site/install-command";
 import { InlineCode, P, SubHeading } from "../site/prose";
 import { MotionPanel } from "./motion-panel";
 import type { Guide } from "./types";
@@ -122,11 +122,12 @@ export const guide: Guide = {
           </P>
           <Snippet file="ticker.tsx" title="ticker.tsx" />
           <P>Copying the source? Add the hooks as you would a component:</P>
-          <Command
+          <InstallCommand
             command={
               "npx shadcn@latest add @glowyx/use-in-view @glowyx/use-page-visible @glowyx/use-reduced-motion"
             }
             what="the command for the hooks"
+            choice
           />
           <SubHeading>In CSS</SubHeading>
           <P>

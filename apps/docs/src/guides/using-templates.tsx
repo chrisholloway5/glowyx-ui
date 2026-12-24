@@ -2,8 +2,8 @@ import { itemHref } from "../content/kinds.ts";
 import { items } from "../lists/items.ts";
 import { BlockThumbnail } from "../site/block-thumbnail";
 import { CodeBlock } from "../site/code-block";
-import { Command } from "../site/command";
 import { A, GuideLink, List } from "../site/guide-parts";
+import { InstallCommand } from "../site/install-command";
 import { Picture } from "../site/picture";
 import { InlineCode, P, PartLink } from "../site/prose";
 import type { Guide } from "./types";
@@ -47,9 +47,10 @@ export const guide: Guide = {
             </GuideLink>{" "}
             show both.
           </P>
-          <Command
+          <InstallCommand
             command={`npx shadcn@latest add @glowyx/${ID}`}
             what="the command for a template"
+            choice
           />
           <P>
             The files go into a folder with the template's name. If you have components of the same

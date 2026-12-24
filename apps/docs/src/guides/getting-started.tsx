@@ -6,8 +6,8 @@ import { REGISTRY_URL } from "../content/site.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files } from "../lists/files.ts";
 import { CodeBlock } from "../site/code-block";
-import { Command } from "../site/command";
 import { A, GuideLink, List, Snippet } from "../site/guide-parts";
+import { InstallCommand } from "../site/install-command";
 import { MovedSection } from "../site/moved-section";
 import { InlineCode, P, PartLink, SubHeading } from "../site/prose";
 import { EditProfile } from "../snippets/first-dialog";
@@ -65,14 +65,18 @@ export const guide: Guide = {
             they are and get updates from npm. It works with Tailwind CSS v4 or without Tailwind.
             After this, <PartLink to="install-the-package">add the theme</PartLink>:
           </P>
-          <Command command="npm install glowyx-ui" what="the command for the package" />
+          <InstallCommand
+            command="npm install glowyx-ui"
+            what="the command for the package"
+            choice
+          />
           <P>
             <strong className="font-semibold">Copy the source</strong> to change how a component
             works. It needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>. The
             files are yours, and so are the updates: to get one, add the component again.{" "}
             <PartLink to="copy-with-the-shadcn-cli">Set it up</PartLink>, or start with one:
           </P>
-          <Command
+          <InstallCommand
             command={`npx shadcn@latest add ${REGISTRY_URL}/dialog.json`}
             what="the command for a copy of Dialog"
           />
@@ -94,7 +98,7 @@ export const guide: Guide = {
             Glowyx UI needs React 18.2 or later. The oldest browsers it supports are Chrome and Edge
             111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
           </P>
-          <Command command="npm install glowyx-ui" what="the npm command" />
+          <InstallCommand command="npm install glowyx-ui" what="the npm command" />
           <P>
             Then it needs one stylesheet, and which one depends on your app:{" "}
             <PartLink to="with-tailwind">with Tailwind CSS v4</PartLink>,{" "}
@@ -245,11 +249,15 @@ ${sourceLine(files.button ?? [])}`}
             <InlineCode>@/</InlineCode>. If it has no <InlineCode>components.json</InlineCode>, this
             creates it:
           </P>
-          <Command command="npx shadcn@latest init" what="the command for components.json" />
+          <InstallCommand
+            command="npx shadcn@latest init"
+            what="the command for components.json"
+            choice
+          />
           <P>Name our registry in that file. This does it:</P>
-          <Command command={nameRegistry} what="the command for our registry" />
+          <InstallCommand command={nameRegistry} what="the command for our registry" />
           <P>Then add the theme and the components you want:</P>
-          <Command
+          <InstallCommand
             command="npx shadcn@latest add @glowyx/theme @glowyx/button @glowyx/dialog"
             what="the command for the components"
           />

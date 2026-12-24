@@ -16,12 +16,12 @@ const defaultOf = (id: string, prop: string) => {
 
 describe("The panel", () => {
   afterEach(cleanup);
-  const press = (name: string, key: string) =>
-    act(async () => {
-      const tab = screen.getByRole("tab", { name });
-      tab.focus();
-      fireEvent.keyDown(tab, { key });
-    });
+  const press = async (name: string, key: string) => {
+    const tab = screen.getByRole("tab", { name });
+    // The list has to know where the focus is before the key comes.
+    await act(async () => tab.focus());
+    await act(async () => void fireEvent.keyDown(tab, { key }));
+  };
 
   // What the guide says of the provider, and what its sentences ask the visitor to try.
   it("sends the left arrow the way it says", async () => {

@@ -140,7 +140,10 @@ async function main() {
   const failed: string[] = [];
   try {
     const base = `http://localhost:${PORT}`;
-    await type(`npm pack --silent --ignore-scripts --pack-destination "${work}"`, join(repo, "packages", "ui"));
+    await type(
+      `npm pack --silent --ignore-scripts --pack-destination "${work}"`,
+      join(repo, "packages", "ui"),
+    );
     await type(`node scripts/registry/build.ts --base-url ${base} --out "${work}"`, repo);
     const tarball = readdirSync(work).find((file) => file.endsWith(".tgz"));
     if (!tarball) throw new Error("npm pack left no file");
