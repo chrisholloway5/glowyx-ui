@@ -168,6 +168,8 @@ describe("CopyField", () => {
   });
 
   it("says when a secret could not be fetched, and can try again", async () => {
+    // It says it once more to a screen reader a moment later, which a slow machine would find here.
+    vi.useFakeTimers();
     const onLoadError = vi.fn();
     const loadSecret = vi.fn<() => Promise<string>>().mockRejectedValue(new Error("offline"));
     render(
