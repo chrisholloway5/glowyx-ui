@@ -2,7 +2,8 @@
  * Installs registry items into fresh apps through the shadcn CLI, and checks what it wrote by one set
  * of rules for every item (installed.ts). `node scripts/registry/check.ts` runs
  * - the tokens of every item by itself, without an app;
- * - every item in one Vite app, with the examples of all of them, linted, type-checked and built;
+ * - every item in one Vite app, with the examples of all of them, linted, type-checked as in a new
+ *   Next.js app, and built;
  * - one item of each kind alone, so that nothing another item brings can hide what it lacks;
  * - some items in an app that already has shadcn's own components, which must keep them;
  * - a theme and fonts, in a Vite app and in a Next.js one.
