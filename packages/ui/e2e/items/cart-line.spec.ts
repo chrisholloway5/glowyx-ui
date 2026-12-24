@@ -56,3 +56,19 @@ test("at 320px quantity and price share a row, and a long word stays inside", as
   );
   expect(overflow).toBe(0);
 });
+
+test("in a narrow column a compact line keeps title, quantity and a high price apart", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 264, height: 800 });
+  await openPage(page);
+  const title = await boxOf(line(page, 2).locator("[data-slot=cart-line-title]"));
+  const amount = await boxOf(line(page, 2).locator("[data-slot=price-current]"));
+  expect(amount.x).toBeGreaterThanOrEqual(title.x + title.width);
+  const number = await boxOf(line(page, 2).locator("[data-slot=quantity-stepper-number]"));
+  const plus = await boxOf(line(page, 2).locator("[data-slot=quantity-stepper-increment]"));
+  expect(plus.x).toBeGreaterThanOrEqual(number.x + number.width);
+  const label = line(page, 2).locator("[data-slot=cart-line-option-label]");
+  const text = await boxOf(label);
+  expect(text.x + text.width).toBeLessThanOrEqual(title.x + title.width + 1);
+});

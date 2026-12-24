@@ -43,6 +43,16 @@ function App() {
       <ul style={{ padding: 0, margin: 0 }}>
         <Line name="Linen shirt" />
         <Line name="Donaudampfschifffahrtsgesellschaftskapitaen" />
+        <CartLine density="compact" name="Kapitaensmuetzenschachtel" quantity={3}>
+          <CartLineImage />
+          <CartLineTitle />
+          <CartLineOptions>
+            <CartLineOption label="Donaudampfschifffahrtsgesellschaftskapitaen" value="M" />
+          </CartLineOptions>
+          <CartLineQuantity />
+          <CartLinePrice value="1234567.89" each="411522.63" />
+          <CartLineRemove />
+        </CartLine>
       </ul>
     </MoneyProvider>
   );

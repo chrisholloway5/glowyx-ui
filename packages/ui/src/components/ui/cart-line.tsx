@@ -398,7 +398,7 @@ export const CartLineOption = forwardRef<HTMLElement, CartLineOptionProps>(funct
   return usePart(
     "div",
     "cart-line-option",
-    "min-w-0",
+    "min-w-0 wrap-anywhere",
     {
       ...props,
       children: (
@@ -410,10 +410,7 @@ export const CartLineOption = forwardRef<HTMLElement, CartLineOptionProps>(funct
             data-slot="cart-line-option-value"
             // Else a page from right to left draws "12 cm" as "cm 12".
             dir="auto"
-            className={cn(
-              "m-0 inline wrap-anywhere",
-              status !== "unavailable" && "text-foreground",
-            )}
+            className={cn("m-0 inline", status !== "unavailable" && "text-foreground")}
           >
             {value}
           </dd>
@@ -512,7 +509,8 @@ export const CartLineQuantity = forwardRef<HTMLDivElement, CartLineQuantityProps
         value={quantity}
         itemName={line.name}
         aria-describedby={[...line.notes, describedBy].filter(Boolean).join(" ") || undefined}
-        className={classes}
+        // A high price beside it would push its buttons over the number.
+        className={cn("min-w-max", classes)}
         {...props}
         data-slot="cart-line-quantity"
       />
@@ -551,7 +549,8 @@ export const CartLinePrice = forwardRef<HTMLDivElement, CartLinePriceProps>(func
       data-slot="cart-line-price"
       aria-busy={isPending || undefined}
       className={cn(
-        "flex min-w-0 flex-col items-end text-end",
+        // No min-w-0: an amount never breaks, so its column must not be narrower and draw it over the title.
+        "flex flex-col items-end text-end",
         // At the end of the first row, or beside the quantity where that is too narrow. Over several
         // rows, so that a second line in it pushes nothing down.
         density === "compact"
