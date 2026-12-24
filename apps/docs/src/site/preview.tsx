@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodeBlock } from "./code-block";
+import { MadeUpLinks } from "./made-up-links";
 import { Tabs } from "./tabs";
 
 /** An example's file, as it is. */
@@ -27,9 +28,9 @@ export function Preview({
         {
           title: "Preview",
           content: (
-            <div className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10">
+            <MadeUpLinks className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10">
               {children}
-            </div>
+            </MadeUpLinks>
           ),
         },
         { title: "Code", content: <CodeBlock lang="tsx" code={readExample(exampleKey)} /> },
