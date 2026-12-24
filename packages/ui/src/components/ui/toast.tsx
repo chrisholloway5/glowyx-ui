@@ -81,7 +81,7 @@ const toastClasses = {
   viewport: [
     // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
     // Presses go through it, so that the page beside the toasts stays in use.
-    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden outline-none sm:inset-y-6 sm:w-90",
+    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden outline-none sm:inset-y-6 sm:w-90 sm:max-w-[calc(100vw-3rem)]",
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",

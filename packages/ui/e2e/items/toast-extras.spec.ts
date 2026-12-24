@@ -86,6 +86,16 @@ test.describe("on a phone", () => {
   });
 });
 
+test("no toast is wider than the window when the page's text is large", async ({ page }) => {
+  await open(page, "List");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await page.getByRole("button", { name: "Show three" }).click();
+  await expect(toasts(page)).toHaveCount(3);
+  const { left = -1, width = 0 } = (await places(page))[0] ?? {};
+  expect(left).toBeGreaterThanOrEqual(0);
+  expect(left + width).toBeLessThanOrEqual(700);
+});
+
 test.describe("the time left", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
