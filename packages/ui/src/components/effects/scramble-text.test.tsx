@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import { setAnimations, triggerIntersection } from "../../../test/observers.js";
+import { cobalt, coral, deepen } from "../../lib/glow.js";
 import { ScrambleText } from "./scramble-text.js";
 
 testEffectContract({
@@ -152,6 +153,13 @@ describe("ScrambleText", () => {
     render(<ScrambleText>{"10\u00a0km\nup"}</ScrambleText>);
     expect(cells().map((cell) => cell.textContent)).toEqual(["1", "0", "k", "m", "u", "p"]);
     expect(visible().textContent).toBe("10\u00a0km\nup");
+  });
+
+  it("has the pace and the colours that the docs name", () => {
+    render(<ScrambleText>Hi</ScrambleText>);
+    expect(read(root(), "duration")).toBe("0.18s");
+    expect(read(root(), "front")).toBe(coral);
+    expect(read(root(), "light")).toBe(deepen(cobalt, 90));
   });
 
   it("takes any number of colours", () => {
