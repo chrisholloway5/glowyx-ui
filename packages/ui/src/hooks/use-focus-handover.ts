@@ -41,7 +41,11 @@ export function useFocusHandover(
     };
   }, [root]);
 
-  const handOver = useStableCallback(() => find()?.focus());
+  const handOver = useStableCallback(() => {
+    // It may have gone some time ago, and the focus be at work in another place by now.
+    const { activeElement, body } = root.current?.ownerDocument ?? {};
+    if (!activeElement || activeElement === body) find()?.focus();
+  });
   useIsomorphicLayoutEffect(() => {
     if (!focused.current || focused.current.isConnected) return;
     focused.current = null;
