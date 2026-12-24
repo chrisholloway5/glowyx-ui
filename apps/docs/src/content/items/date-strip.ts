@@ -133,7 +133,7 @@ export default {
   keywords: ["week strip", "horizontal calendar", "day picker", "booking", "appointment", "agenda"],
   imports: ["DateStrip"],
   usage:
-    'export function DayView() {\n  const [day, setDay] = useState<string | null>("2026-12-24");\n\n  return <DateStrip aria-label="Day" value={day} onValueChange={setDay} />;\n}',
+    'export function DayView() {\n  const [day, setDay] = useState("2026-12-24");\n\n  return <DateStrip aria-label="Day" value={day} onValueChange={setDay} />;\n}',
   usageImports: [{ from: "react", names: ["useState"] }],
   clientUsage: true,
   examples: [

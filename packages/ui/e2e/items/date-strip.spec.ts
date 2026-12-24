@@ -83,7 +83,9 @@ test("as many days as fit, and from right to left", async ({ page }) => {
   await turned.getByRole("button", { name: "Next days" }).click();
   await expect.poll(() => inView(turned)).toEqual(week("2026-12-28"));
   const [first, last] = await Promise.all(
-    [/28 December/, /\b3 January/].map((name) => turned.getByRole("button", { name }).boundingBox()),
+    [/28 December/, /\b3 January/].map((name) =>
+      turned.getByRole("button", { name }).boundingBox(),
+    ),
   );
   expect(first?.x).toBeGreaterThan(last?.x ?? Number.POSITIVE_INFINITY);
 });

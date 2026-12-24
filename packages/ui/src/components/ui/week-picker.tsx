@@ -145,9 +145,9 @@ export interface WeekIsoProps extends WeekBaseProps {
   /** The name the week is submitted under. */
   name?: string | undefined;
   /** With `numbering="locale"`: the names the first and the last day are submitted under. */
-  names?: undefined;
+  names?: never | undefined;
   /** With `numbering="locale"`: the first day of a week, 0 (Sunday) to 6. Default: the locale's. */
-  weekStartsOn?: undefined;
+  weekStartsOn?: never | undefined;
 }
 
 export interface WeekLocaleProps extends WeekBaseProps {
@@ -163,11 +163,11 @@ export interface WeekLocaleProps extends WeekBaseProps {
   /** Runs with the week that was pressed, and with `null` when it was taken out. */
   onValueChange?: ((value: WeekPickerDates | null) => void) | undefined;
   /** The name the week is submitted under. */
-  name?: undefined;
+  name?: never | undefined;
   /** With `numbering="locale"`: the names the first and the last day are submitted under. */
   names?: readonly [start: string, end: string] | undefined;
   /** With `numbering="locale"`: the first day of a week, 0 (Sunday) to 6. Default: the locale's. */
-  weekStartsOn?: UseCalendarMonthsOptions["weekStartsOn"];
+  weekStartsOn?: UseCalendarMonthsOptions["weekStartsOn"] | undefined;
 }
 
 export type WeekCalendarOwnProps = WeekIsoProps | WeekLocaleProps;

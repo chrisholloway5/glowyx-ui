@@ -1,5 +1,6 @@
 import type {
   WeekCalendarOwnProps,
+  WeekPickerContentProps,
   WeekPickerOwnProps,
   WeekPickerTriggerOwnProps,
 } from "glowyx-ui";
@@ -166,7 +167,7 @@ export default {
   keywords: ["iso week", "week number", "calendar week", "timesheet", "week calendar", "payroll"],
   imports: ["WeekPicker"],
   usage:
-    'export function TimesheetWeek() {\n  const [week, setWeek] = useState<string | null>("2026-W52");\n\n  return <WeekPicker value={week} onValueChange={setWeek} />;\n}',
+    'export function TimesheetWeek() {\n  const [week, setWeek] = useState("2026-W52");\n\n  return <WeekPicker value={week} onValueChange={(next) => next && setWeek(next)} />;\n}',
   usageImports: [{ from: "react", names: ["useState"] }],
   clientUsage: true,
   examples: ["week-picker-basic", "week-picker-hours", "week-picker-american", "week-picker-form"],
