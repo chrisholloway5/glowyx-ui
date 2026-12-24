@@ -3163,7 +3163,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [
       { keys: "Arrow Up and Arrow Down", action: "Move between items." },
-      { keys: "Enter", action: "Chooses the item." },
+      { keys: "Enter or Space", action: "Chooses the item." },
       { keys: "Escape", action: "Closes the menu." },
     ],
     accessibility:

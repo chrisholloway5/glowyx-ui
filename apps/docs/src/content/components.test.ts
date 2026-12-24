@@ -97,6 +97,13 @@ describe("props tables and keyboard tables", () => {
       );
     }
   });
+
+  it("gives the same keys for a menu item on both menus' pages", () => {
+    const chooses = (slug: string) =>
+      page(slug)?.keyboard?.find(({ action }) => action === "Chooses the item.")?.keys;
+    expect(chooses("menu")).toBe("Enter or Space");
+    expect(chooses("context-menu")).toBe(chooses("menu"));
+  });
 });
 
 describe("effect pages", () => {
