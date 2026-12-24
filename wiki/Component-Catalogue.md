@@ -138,7 +138,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Page Header](https://chrisholloway5.github.io/glowyx-ui/docs/components/page-header/) | The top of a page: where you are, its title, a line about it, actions and tabs. |
 | [Pager](https://chrisholloway5.github.io/glowyx-ui/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
+| [Previous and Next](https://chrisholloway5.github.io/glowyx-ui/docs/components/previous-next/) | Links at the end of an article to the one before and the one after. |
 | [Sidebar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
+| [Site Footer](https://chrisholloway5.github.io/glowyx-ui/docs/components/site-footer/) | The end of a website: groups of links, brand, small print and settings. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
 | [Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/stepper/) | Shows the steps of a task: what is done, where you are and what comes. |
 | [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
@@ -159,8 +161,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Resizable Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-panels/) | Panes beside or above each other whose borders can be dragged or moved by keys. |
 | [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) | A scrolling region with a slim scrollbar drawn in the theme. |
 | [Scroll Fade](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-fade/) | Fades the edge of a scrolling area where there is more to see. |
+| [Scroll Row](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-row/) | A row that scrolls sideways, with arrows and snapping: cards, filters, pictures. |
 | [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/) | A thin line between sections, across or down. |
+| [Split Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-layout/) | A main part with a narrower one beside it, which goes below when space runs out. |
 | [Stack](https://chrisholloway5.github.io/glowyx-ui/docs/components/stack/) | Lines things up in a row or a column, with a gap, padding, alignment and wrapping. |
+| [Sticky Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sticky-bar/) | Keeps a bar in sight while people scroll, and lets it look different once it sticks. |
 
 ## Overlays
 

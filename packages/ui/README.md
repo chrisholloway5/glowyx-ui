@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->261 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->266 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -135,8 +135,8 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Dates and times** (13): Calendar, Calendar Parts, Date Field, Date Presets, Date Range Field, Month Picker, Opening Hours, Range Calendar, Relative Time, Time Field, Time Picker, Time Zone Select [and 1 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#dates)
 - **Data display** (23): Avatar, Badge, Card, File Item, File Type Icon, Icon Tile, Illustration, Indicator, Item List, Kbd, Meter, Poll [and 11 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#data-display)
 - **Media** (13): Avatar Extras, Call Grid, Camera Capture, Device Frame, Image, Image Cropper, Image Placeholder, Lightbox, Media Player, Media Player Options, Photo Collage, Transcript [and 1 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#media)
-- **Navigation** (22): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
-- **Layout** (12): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Separator, Stack
+- **Navigation** (24): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
+- **Layout** (15): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Scroll Row, Separator [and 3 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#layout)
 - **Overlays** (18): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 6 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#overlays)
 - **Feedback** (22): Alert, Alert Actions, Banner, Callout, Circular Progress, Empty State, Floating Card, Inline Message, Load State, Loading Overlay, Permission Prompt, Process Steps [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
 - **Charts** (24): Area Chart, Bar Chart, Bar List, Bump Chart, Candlestick Chart, Chart Annotations, Chart Axis, Chart Frame, Chart Group, Chart Legend, Chart Table, Chart Tooltip [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#charts)
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->12,267 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->12,316 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

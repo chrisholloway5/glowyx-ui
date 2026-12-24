@@ -458,7 +458,7 @@ export const ScrollRowViewport = forwardRef<HTMLElement, ScrollRowViewportProps>
           look();
         },
       },
-      useMergedRefs<HTMLElement>(viewport, ref),
+      useMergedRefs<HTMLElement>(viewport as RefObject<HTMLElement>, ref),
       {
         // Safari takes a list without marks for no list.
         role: "list",

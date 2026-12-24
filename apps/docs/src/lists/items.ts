@@ -467,6 +467,7 @@ import popoverLayoutContextItem from "../content/items/popover-layout-context.ts
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
+import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import processStepsItem from "../content/items/process-steps.ts";
@@ -517,6 +518,7 @@ import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
+import scrollRowItem from "../content/items/scroll-row.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchCloseIconItem from "../content/items/search-close-icon.ts";
 import searchFieldItem from "../content/items/search-field.ts";
@@ -536,6 +538,7 @@ import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
+import siteFooterItem from "../content/items/site-footer.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
@@ -549,6 +552,7 @@ import sparklineItem from "../content/items/sparkline.ts";
 import speedDialItem from "../content/items/speed-dial.ts";
 import spinnerItem from "../content/items/spinner.ts";
 import splitButtonItem from "../content/items/split-button.ts";
+import splitLayoutItem from "../content/items/split-layout.ts";
 import splitTextItem from "../content/items/split-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
 import stackItem from "../content/items/stack.ts";
@@ -559,6 +563,7 @@ import stateIconItem from "../content/items/state-icon.ts";
 import statusItem from "../content/items/status.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
+import stickyBarItem from "../content/items/sticky-bar.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
@@ -843,7 +848,9 @@ export const items: readonly Item[] = [
   pageHeaderItem,
   pagerItem,
   paginationItem,
+  previousNextItem,
   sidebarItem,
+  siteFooterItem,
   skipLinkItem,
   stepperItem,
   tabNavItem,
@@ -859,8 +866,11 @@ export const items: readonly Item[] = [
   resizablePanelsItem,
   scrollAreaItem,
   scrollFadeItem,
+  scrollRowItem,
   separatorItem,
+  splitLayoutItem,
   stackItem,
+  stickyBarItem,
   alertDialogItem,
   bottomSheetItem,
   confirmItem,

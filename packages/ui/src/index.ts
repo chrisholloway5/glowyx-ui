@@ -1949,6 +1949,17 @@ export {
   type PreviewCardTriggerProps,
 } from "./components/ui/preview-card.js";
 export {
+  NextLink,
+  type NextLinkOwnProps,
+  type NextLinkProps,
+  PreviousLink,
+  type PreviousLinkOwnProps,
+  type PreviousLinkProps,
+  PreviousNext,
+  type PreviousNextOwnProps,
+  type PreviousNextProps,
+} from "./components/ui/previous-next.js";
+export {
   Price,
   PriceGroup,
   type PriceGroupOwnProps,
@@ -2174,6 +2185,19 @@ export {
   type ScrollFadeProps,
 } from "./components/ui/scroll-fade.js";
 export {
+  ScrollRow,
+  ScrollRowItem,
+  type ScrollRowItemProps,
+  ScrollRowNext,
+  type ScrollRowNextProps,
+  type ScrollRowOwnProps,
+  ScrollRowPrevious,
+  type ScrollRowPreviousProps,
+  type ScrollRowProps,
+  ScrollRowViewport,
+  type ScrollRowViewportProps,
+} from "./components/ui/scroll-row.js";
+export {
   SearchField,
   type SearchFieldChangeDetails,
   type SearchFieldOwnProps,
@@ -2323,6 +2347,27 @@ export {
   type UseSidebarReturn,
   useSidebar,
 } from "./components/ui/sidebar.js";
+export {
+  SiteFooter,
+  SiteFooterBar,
+  type SiteFooterBarProps,
+  SiteFooterBrand,
+  type SiteFooterBrandProps,
+  SiteFooterGroup,
+  type SiteFooterGroupOwnProps,
+  type SiteFooterGroupProps,
+  SiteFooterLink,
+  type SiteFooterLinkOwnProps,
+  type SiteFooterLinkProps,
+  SiteFooterMain,
+  type SiteFooterMainOwnProps,
+  type SiteFooterMainProps,
+  type SiteFooterOwnProps,
+  type SiteFooterProps,
+  SiteFooterSocial,
+  type SiteFooterSocialOwnProps,
+  type SiteFooterSocialProps,
+} from "./components/ui/site-footer.js";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.js";
 export {
   type SkeletonAnimation,
@@ -2401,6 +2446,16 @@ export {
   SplitButtonTrigger,
   type SplitButtonTriggerProps,
 } from "./components/ui/split-button.js";
+export {
+  SplitLayout,
+  SplitLayoutAside,
+  type SplitLayoutAsideOwnProps,
+  type SplitLayoutAsideProps,
+  SplitLayoutMain,
+  type SplitLayoutMainProps,
+  type SplitLayoutOwnProps,
+  type SplitLayoutProps,
+} from "./components/ui/split-layout.js";
 export { Stack, type StackOwnProps, type StackProps } from "./components/ui/stack.js";
 export {
   Stat,
@@ -2453,6 +2508,11 @@ export {
   StepperTrigger,
   type StepperTriggerProps,
 } from "./components/ui/stepper.js";
+export {
+  StickyBar,
+  type StickyBarOwnProps,
+  type StickyBarProps,
+} from "./components/ui/sticky-bar.js";
 export {
   StockStatus,
   type StockStatusLabels,

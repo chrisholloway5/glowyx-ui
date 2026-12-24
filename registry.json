@@ -1303,6 +1303,18 @@
       "registryDependencies": ["pagination-range"]
     },
     {
+      "name": "previous-next",
+      "type": "registry:ui",
+      "title": "Previous and Next",
+      "description": "Links at the end of an article to the one before and the one after.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/previous-next.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -1310,6 +1322,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Site Footer",
+      "description": "The end of a website: groups of links, brand, small print and settings.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/site-footer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1496,6 +1520,18 @@
       ]
     },
     {
+      "name": "scroll-row",
+      "type": "registry:ui",
+      "title": "Scroll Row",
+      "description": "A row that scrolls sideways, with arrows and snapping: cards, filters, pictures.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
@@ -1508,6 +1544,18 @@
       ]
     },
     {
+      "name": "split-layout",
+      "type": "registry:ui",
+      "title": "Split Layout",
+      "description": "A main part with a narrower one beside it, which goes below when space runs out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/split-layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stack",
       "type": "registry:ui",
       "title": "Stack",
@@ -1515,6 +1563,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sticky-bar",
+      "type": "registry:ui",
+      "title": "Sticky Bar",
+      "description": "Keeps a bar in sight while people scroll, and lets it look different once it sticks.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sticky-bar.tsx",
           "type": "registry:ui"
         }
       ]
