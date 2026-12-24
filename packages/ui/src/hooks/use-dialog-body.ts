@@ -1,6 +1,6 @@
 "use client";
 
-import { type ForwardedRef, type RefCallback, useEffect, useState } from "react";
+import { type ForwardedRef, type RefCallback, type RefObject, useEffect, useState } from "react";
 import { useMergedRefs } from "./use-merged-refs.js";
 import { type OverlayBodyProps, useOverlayBody } from "./use-overlay-body.js";
 
@@ -20,5 +20,6 @@ export function useDialogBody(given: ForwardedRef<HTMLElement>): {
     const window = ref.current?.closest('[role="dialog"], [role="alertdialog"]');
     setLabelledBy(window?.getAttribute("aria-labelledby") ?? undefined);
   });
-  return { ref: useMergedRefs<HTMLElement>(ref, given), bodyProps };
+  // React 18 types a ref without the null that it has before.
+  return { ref: useMergedRefs(ref as RefObject<HTMLElement>, given), bodyProps };
 }

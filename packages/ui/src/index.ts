@@ -432,6 +432,36 @@ export {
   type BottomNavProps,
 } from "./components/ui/bottom-nav.js";
 export {
+  BottomSheet,
+  BottomSheetBody,
+  type BottomSheetBodyProps,
+  BottomSheetClose,
+  type BottomSheetCloseProps,
+  BottomSheetContent,
+  type BottomSheetContentOwnProps,
+  type BottomSheetContentProps,
+  BottomSheetDescription,
+  type BottomSheetDescriptionProps,
+  BottomSheetFooter,
+  type BottomSheetFooterProps,
+  BottomSheetHandle,
+  type BottomSheetHandleLabels,
+  type BottomSheetHandleOwnProps,
+  type BottomSheetHandleProps,
+  BottomSheetHeader,
+  type BottomSheetHeaderProps,
+  type BottomSheetHeight,
+  type BottomSheetProps,
+  type BottomSheetSnapPoint,
+  type BottomSheetSnapPointChangeDetails,
+  BottomSheetSwipeArea,
+  type BottomSheetSwipeAreaProps,
+  BottomSheetTitle,
+  type BottomSheetTitleProps,
+  BottomSheetTrigger,
+  type BottomSheetTriggerProps,
+} from "./components/ui/bottom-sheet.js";
+export {
   Breadcrumbs,
   BreadcrumbsEllipsis,
   type BreadcrumbsEllipsisOwnProps,
@@ -771,6 +801,7 @@ export {
   DialogClose,
   type DialogCloseProps,
   DialogContent,
+  type DialogContentOwnProps,
   type DialogContentProps,
   DialogDescription,
   type DialogDescriptionProps,
@@ -793,11 +824,13 @@ export {
   openDialog,
   useDialogHost,
 } from "./components/ui/dialog-host.js";
+export { DialogBody, type DialogBodyProps } from "./components/ui/dialog-layout.js";
 export {
   Drawer,
   DrawerClose,
   type DrawerCloseProps,
   DrawerContent,
+  type DrawerContentOwnProps,
   type DrawerContentProps,
   DrawerDescription,
   type DrawerDescriptionProps,
@@ -812,6 +845,13 @@ export {
   DrawerTrigger,
   type DrawerTriggerProps,
 } from "./components/ui/drawer.js";
+export {
+  DrawerBar,
+  type DrawerBarOwnProps,
+  type DrawerBarProps,
+  DrawerBody,
+  type DrawerBodyProps,
+} from "./components/ui/drawer-layout.js";
 export {
   EmptyState,
   EmptyStateActions,

@@ -1256,6 +1256,18 @@
       ]
     },
     {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "Bottom Sheet",
+      "description": "A panel from the bottom that rests at several heights and follows the finger.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "confirm",
       "type": "registry:ui",
       "title": "Confirm",
@@ -1305,6 +1317,18 @@
       ]
     },
     {
+      "name": "dialog-layout",
+      "type": "registry:ui",
+      "title": "Dialog Layout",
+      "description": "Sizes for Dialog, and a body that scrolls between a fixed head and foot.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dialog-layout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -1312,6 +1336,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer-layout",
+      "type": "registry:ui",
+      "title": "Drawer Layout",
+      "description": "Fixed heads and feet, sizes, and drawers that leave the page in use.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/drawer-layout.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5507,6 +5543,18 @@
       ]
     },
     {
+      "name": "above-keyboard",
+      "type": "registry:lib",
+      "title": "Above Keyboard",
+      "description": "Keeps a fixed box in the part of the screen that a phone's keyboard leaves.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/above-keyboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "address-formats",
       "type": "registry:lib",
       "title": "Address Formats",
@@ -6139,6 +6187,18 @@
         {
           "path": "packages/ui/src/components/charts/diagram-links.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-dialog-body",
+      "type": "registry:hook",
+      "title": "Dialog Body Hook",
+      "description": "The scrolling body of dialogs, drawers and sheets, named by the window's title.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-dialog-body.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -7235,6 +7295,18 @@
       ]
     },
     {
+      "name": "sheet-heights",
+      "type": "registry:lib",
+      "title": "Sheet Heights",
+      "description": "Works out the heights at which a bottom sheet rests, in pixels.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sheet-heights.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "shop-data",
       "type": "registry:lib",
       "title": "Shop Data",
@@ -7806,6 +7878,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/webvtt.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "window-layout",
+      "type": "registry:lib",
+      "title": "Window Layout",
+      "description": "Tells the parts of a dialog or a drawer how their window scrolls.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/window-layout.ts",
           "type": "registry:lib"
         }
       ]

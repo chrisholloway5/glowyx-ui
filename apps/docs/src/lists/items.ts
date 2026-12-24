@@ -1,6 +1,7 @@
 // Written by `npm run sync` from the pieces' own files. Don't edit it.
 
 import type { Item } from "../content/item.ts";
+import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
@@ -30,6 +31,7 @@ import beamsItem from "../content/items/beams.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
 import bottomNavItem from "../content/items/bottom-nav.ts";
+import bottomSheetItem from "../content/items/bottom-sheet.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
@@ -115,12 +117,14 @@ import diagramLinksItem from "../content/items/diagram-links.ts";
 import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
+import dialogLayoutItem from "../content/items/dialog-layout.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
+import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
@@ -445,6 +449,7 @@ import selectionBarItem from "../content/items/selection-bar.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
+import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import showMoreItem from "../content/items/show-more.ts";
@@ -533,6 +538,7 @@ import useDateSettingsItem from "../content/items/use-date-settings.ts";
 import useDeadlineItem from "../content/items/use-deadline.ts";
 import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts";
 import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
+import useDialogBodyItem from "../content/items/use-dialog-body.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
@@ -610,6 +616,7 @@ import virtualListItem from "../content/items/virtual-list.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
+import windowLayoutItem from "../content/items/window-layout.ts";
 import worldOutlineItem from "../content/items/world-outline.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
@@ -718,11 +725,14 @@ export const items: readonly Item[] = [
   separatorItem,
   stackItem,
   alertDialogItem,
+  bottomSheetItem,
   confirmItem,
   contextMenuItem,
   dialogItem,
   dialogHostItem,
+  dialogLayoutItem,
   drawerItem,
+  drawerLayoutItem,
   hoverCardItem,
   menuItem,
   popoverItem,
@@ -1030,6 +1040,7 @@ export const items: readonly Item[] = [
   useVoiceRecorderItem,
   useWakeLockItem,
   useWindowSizeItem,
+  aboveKeyboardItem,
   addressFormatsItem,
   arcPathItem,
   articleDataItem,
@@ -1083,6 +1094,7 @@ export const items: readonly Item[] = [
   rateLimitItem,
   decimalTextItem,
   diagramLinksItem,
+  useDialogBodyItem,
   dialogFrameItem,
   directionProviderItem,
   dockLensItem,
@@ -1175,6 +1187,7 @@ export const items: readonly Item[] = [
   scrollToStartItem,
   seededRandomItem,
   useSeekSliderItem,
+  sheetHeightsItem,
   shopDataItem,
   sitePageItem,
   skipLinkTargetItem,
@@ -1223,5 +1236,6 @@ export const items: readonly Item[] = [
   useTightRowItem,
   variantOptionsItem,
   webvttItem,
+  windowLayoutItem,
   worldOutlineItem,
 ];

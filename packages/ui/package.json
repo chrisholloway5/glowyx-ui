@@ -121,6 +121,10 @@
       "types": "./dist/components/ui/bottom-nav.d.ts",
       "default": "./dist/components/ui/bottom-nav.js"
     },
+    "./bottom-sheet": {
+      "types": "./dist/components/ui/bottom-sheet.d.ts",
+      "default": "./dist/components/ui/bottom-sheet.js"
+    },
     "./breadcrumbs": {
       "types": "./dist/components/ui/breadcrumbs.d.ts",
       "default": "./dist/components/ui/breadcrumbs.js"
@@ -349,6 +353,10 @@
       "types": "./dist/components/ui/dialog-host.d.ts",
       "default": "./dist/components/ui/dialog-host.js"
     },
+    "./dialog-layout": {
+      "types": "./dist/components/ui/dialog-layout.d.ts",
+      "default": "./dist/components/ui/dialog-layout.js"
+    },
     "./direction-provider": {
       "types": "./dist/lib/direction-provider.d.ts",
       "default": "./dist/lib/direction-provider.js"
@@ -368,6 +376,10 @@
     "./drawer": {
       "types": "./dist/components/ui/drawer.d.ts",
       "default": "./dist/components/ui/drawer.js"
+    },
+    "./drawer-layout": {
+      "types": "./dist/components/ui/drawer-layout.d.ts",
+      "default": "./dist/components/ui/drawer-layout.js"
     },
     "./duration-format": {
       "types": "./dist/lib/duration-format.d.ts",

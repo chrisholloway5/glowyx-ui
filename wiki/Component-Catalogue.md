@@ -144,11 +144,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/) | Asks the user to confirm before an action happens. |
+| [Bottom Sheet](https://chrisholloway5.github.io/glowyx-ui/docs/components/bottom-sheet/) | A panel from the bottom that rests at several heights and follows the finger. |
 | [Confirm](https://chrisholloway5.github.io/glowyx-ui/docs/components/confirm/) | Asks before something happens, in one line of code or as a ready dialog. |
 | [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) | A menu of actions that opens at the pointer on right-click or long press. |
 | [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/) | A window over the page that traps focus and returns it when it closes. |
 | [Dialog Host](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog-host/) | Opens any dialog from code and waits for its answer. |
+| [Dialog Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog-layout/) | Sizes for Dialog, and a body that scrolls between a fixed head and foot. |
 | [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/) | A panel that slides in from an edge of the screen and can be swiped away. |
+| [Drawer Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer-layout/) | Fixed heads and feet, sizes, and drawers that leave the page in use. |
 | [Hover Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-card/) | Details of a person or thing, on hover, by keyboard and by touch. |
 | [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/) | A list of actions that opens from a button. |
 | [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
