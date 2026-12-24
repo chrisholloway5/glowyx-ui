@@ -71,6 +71,22 @@ function Form({ children, ...props }: ComponentPropsWithoutRef<"form">) {
   );
 }
 
+/** Says that it has saved as it resets, and moves the focus to that. */
+function Saving() {
+  const [saved, setSaved] = useState(false);
+  return (
+    // In one update with the reset, as a form action does it.
+    <Form onReset={() => queueMicrotask(() => setSaved(true))}>
+      {saved ? (
+        <p tabIndex={-1} ref={(message) => message?.focus()}>
+          Saved
+        </p>
+      ) : null}
+      <Demo name="fruit" />
+    </Form>
+  );
+}
+
 /** Its button resets the form and takes itself and the second Select away. */
 function Shrinking() {
   const [whole, setWhole] = useState(true);
@@ -311,6 +327,32 @@ describe("Select", () => {
     expect(fruitTrigger()).toHaveFocus();
     await act(async () => form.requestSubmit());
     expect(saved).toEqual(["pear", "apple"]);
+  });
+
+  it("doesn't take the focus on a reset, though its trigger has autoFocus", async () => {
+    render(
+      <Form>
+        <Select items={fruits}>
+          <SelectTrigger aria-label="Fruit" autoFocus>
+            <SelectValue />
+          </SelectTrigger>
+        </Select>
+      </Form>,
+    );
+    const before = fruitTrigger();
+    expect(before).toHaveFocus();
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(fruitTrigger()).not.toBe(before);
+    expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
+  });
+
+  it("leaves the focus on a message that the page focuses as the form resets", async () => {
+    render(<Saving />);
+    const before = fruitTrigger();
+    act(() => before.focus());
+    await act(async () => screen.getByRole<HTMLFormElement>("form", { name: "Order" }).reset());
+    expect(fruitTrigger()).not.toBe(before);
+    expect(screen.getByText("Saved")).toHaveFocus();
   });
 
   // The hidden inputs it submits stand beside it, and a reset changes how many there are.

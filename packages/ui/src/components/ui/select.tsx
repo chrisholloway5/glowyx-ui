@@ -3,7 +3,7 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import { forwardRef, useEffect, useRef } from "react";
+import { createContext, forwardRef, useContext, useEffect, useRef } from "react";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { labelClasses } from "../../lib/label-classes.js";
@@ -42,6 +42,9 @@ function resetDetails(): BaseSelect.Root.OpenChangeEventDetails {
   };
 }
 
+/** Whether a reset of the form has started the Select again. */
+const RestartedContext = createContext(false);
+
 /** `Multiple` is `true` for several values. */
 export type SelectProps<
   Value = unknown,
@@ -72,7 +75,7 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
   }, [key, open, onOpenChange]);
 
   return (
-    <>
+    <RestartedContext.Provider value={key > 0}>
       <BaseSelect.Root
         key={key}
         // Starting again after a reset must not open the list again.
@@ -87,7 +90,7 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
       {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
           and a second text field stops Enter from submitting a form that has no submit button. */}
       <input ref={ref} type="hidden" form={props.form} />
-    </>
+    </RestartedContext.Provider>
   );
 }
 
@@ -121,7 +124,8 @@ export interface SelectTriggerProps extends BaseSelect.Trigger.Props {
 
 /** The button that shows the value and opens the list. Without a visible label, give it an `aria-label`. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  function SelectTrigger({ size: sizeProp = "md", className, children, ...props }, ref) {
+  function SelectTrigger({ size: sizeProp = "md", className, children, autoFocus, ...props }, ref) {
+    const restarted = useContext(RestartedContext);
     const size = sizeProp === "default" ? "md" : sizeProp;
     return (
       <BaseSelect.Trigger
@@ -136,6 +140,8 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
           ],
           className,
         )}
+        // Starting again after a reset must not take the focus from where it is.
+        autoFocus={autoFocus && !restarted}
         {...props}
       >
         {children}
