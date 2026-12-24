@@ -6,6 +6,8 @@ import {
   AlertDialogClose,
   AlertDialogContent,
   AlertDialogTitle,
+  Avatar,
+  AvatarFallback,
   Badge,
   Button,
   Combobox,
@@ -90,6 +92,11 @@ const longItems = (
       <FileIcon aria-hidden="true" /> <span>{word}</span>
     </MenuItem>
     <MenuCheckboxItem defaultChecked>{word}</MenuCheckboxItem>
+    <MenuSub>
+      <MenuSubTrigger>
+        <FileIcon aria-hidden="true" /> <span>{word}</span>
+      </MenuSubTrigger>
+    </MenuSub>
   </>
 );
 
@@ -101,6 +108,41 @@ const countries = [
   ["United Arab Emirates", "+971"],
   ["Bosnia and Herzegovina", "+387"],
   ["Saint Vincent and the Grenadines", "+1784"],
+];
+
+/** An address wider than its row, with each thing that people put beside one. */
+const mail = "anna.kowalska@example.com";
+const avatar = (
+  <Avatar>
+    <AvatarFallback>AK</AvatarFallback>
+  </Avatar>
+);
+const people = [
+  <>
+    {avatar} <span>{mail}</span>
+  </>,
+  <>
+    {avatar}
+    <div>
+      <div>Anna</div>
+      <div>{mail}</div>
+    </div>
+  </>,
+  <>
+    <span>{mail}</span> <Badge>Administrator</Badge>
+  </>,
+  <>
+    {avatar} <span>{mail}</span> <Badge>Admin</Badge>
+  </>,
+  <>
+    {avatar} <span>{mail}</span> <span>Admin</span>
+  </>,
+  <>
+    <span>{mail}</span> <span>Administrator</span>
+  </>,
+  <>
+    <FileIcon aria-hidden="true" /> <span>{mail}</span> <span>12 KB</span>
+  </>,
 ];
 
 /** A menu item that asks before it acts: the item's own onClick opens the dialog. */
@@ -205,6 +247,22 @@ function App() {
             {countries.map(([country, code]) => (
               <ComboboxItem key={country} value={country}>
                 {country} <span>{code}</span>
+              </ComboboxItem>
+            ))}
+            <ComboboxItem value="first">
+              <span>+239</span> <span>São Tomé and Príncipe Islands</span>
+            </ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <Combobox>
+        <ComboboxInput aria-label="Person" />
+        <ComboboxContent>
+          <ComboboxList>
+            {people.map((person, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes
+              <ComboboxItem key={index} value={String(index)}>
+                {person}
               </ComboboxItem>
             ))}
           </ComboboxList>

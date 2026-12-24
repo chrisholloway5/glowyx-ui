@@ -30,9 +30,13 @@ export const popupClasses = {
     "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none",
     // No specificity, so that a size of the icon's own wins.
     "[:where(&>svg)]:size-4 [:where(&>svg)]:shrink-0",
-    // Only the item's own text breaks in mid-word to make room. A part inside it (a count, a code)
-    // keeps its words, unless one is longer than the row, less an icon and its gap.
-    "[:where(&>*)]:wrap-break-word [:where(&:not(:has(>svg))>*)]:max-w-full [:where(&:has(>svg)>*)]:max-w-[calc(100%-1.5rem)]",
+    // Text may break in mid-word to make room, but not the last part of an item (a count, a code):
+    // it keeps its words, and wraps between them before anything else gives way.
+    "[:where(&>:not(svg,:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:wrap-break-word [:where(&>:not(svg,:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:shrink-999",
+    // A word that is longer than the row still breaks: at the row's width, less an icon and its gap,
+    // or less what else stands before it, up to a large Avatar.
+    "[:where(&:not(:has(>svg))>:not(:not(svg)+:not([data-slot])))]:max-w-full [:where(&:has(>svg)>:not(:not(svg)+:not([data-slot])))]:max-w-[calc(100%-1.5rem)]",
+    "[:where(&>:not(svg)+:not([data-slot]))]:max-w-[calc(100%-3.5rem)]",
     // A shortcut that doesn't fit beside its label goes below it, at the item's end.
     "has-[>[data-slot=menu-shortcut]]:flex-wrap has-[>[data-slot=menu-shortcut]]:gap-y-0",
     // The fill alone is 1.1:1 against the popup, so a line in `input` (3:1) marks the item.

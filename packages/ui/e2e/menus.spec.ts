@@ -258,6 +258,44 @@ test.describe("one long word on a 320px screen", () => {
     }
   }
 
+  for (const dir of ["ltr", "rtl"] as const) {
+    test(`a long address leaves room for what stands beside it, ${dir}`, async ({ page }) => {
+      await open(page, { dir });
+      await page.getByRole("combobox", { name: "Person" }).click();
+      await popup(page);
+      const list = page.locator("[data-slot=combobox-list]");
+      expect(await list.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+      const options = await page.getByRole("option").all();
+      expect(options).toHaveLength(7);
+      for (const [at, option] of options.entries()) {
+        // How far the text and the parts run past the option's padding, on the worse side.
+        const over = await option.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const { paddingLeft, paddingRight } = getComputedStyle(el);
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const rects = Array.from(range.getClientRects());
+          return Math.max(
+            box.left + Number.parseFloat(paddingLeft) - Math.min(...rects.map((r) => r.left)),
+            Math.max(...rects.map((r) => r.right)) - box.right + Number.parseFloat(paddingRight),
+          );
+        });
+        expect(over, `option ${at}`).toBeLessThanOrEqual(0.5);
+      }
+      // The words beside the address stay whole.
+      const role = page.getByText(/^Admin/);
+      for (const text of await role.all()) {
+        expect(
+          await text.evaluate((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getClientRects().length;
+          }),
+        ).toBe(1);
+      }
+    });
+  }
+
   test("a list still lines up with the field it belongs to", async ({ page }) => {
     await open(page);
     const width = async (selector: string) =>
@@ -280,7 +318,7 @@ test.describe("one long word on a 320px screen", () => {
     await open(page);
     await page.getByRole("combobox", { name: "Country" }).click();
     await popup(page);
-    for (const code of ["+971", "+387", "+1784"]) {
+    for (const code of ["+971", "+387", "+1784", "+239"]) {
       const lines = await page.getByText(code, { exact: true }).evaluate((el) => {
         const range = document.createRange();
         range.selectNodeContents(el);
