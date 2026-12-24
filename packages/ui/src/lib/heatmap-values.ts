@@ -159,9 +159,10 @@ export function readHeatmap(
   let missing = false;
   let empty = true;
   for (const cell of cells.flat()) {
-    if ("text" in cell) {
+    const text = "text" in cell ? cell.text : undefined;
+    if (text !== undefined) {
       empty = false;
-      letters = Math.max(letters, cell.text.length);
+      letters = Math.max(letters, text.length);
     } else missing = true;
   }
 
