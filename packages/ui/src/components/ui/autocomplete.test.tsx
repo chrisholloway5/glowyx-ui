@@ -165,6 +165,8 @@ describe("Autocomplete", () => {
     await userEvent.click(await screen.findByRole("option", { name: "Anna Schmidt, Oak Road 2" }));
     expect(onItemSelect).toHaveBeenCalledExactlyOnceWith(customers[1], expect.anything());
     expect(field()).toHaveValue("Anna Schmidt");
+    // A list that is still closing would open again with its highlight where the mouse left it.
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
     await userEvent.keyboard("{ArrowDown}");
     await screen.findAllByRole("option");
     await userEvent.keyboard("{ArrowDown}{Enter}");
