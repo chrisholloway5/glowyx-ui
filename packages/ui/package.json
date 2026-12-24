@@ -109,6 +109,14 @@
       "types": "./dist/components/effects/gradient-text.d.ts",
       "default": "./dist/components/effects/gradient-text.js"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
     "./input": {
       "types": "./dist/components/ui/input.d.ts",
       "default": "./dist/components/ui/input.js"
@@ -254,7 +262,7 @@
     "accessibility"
   ],
   "scripts": {
-    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node ../../scripts/icons/build.ts && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts",
     "prepack": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

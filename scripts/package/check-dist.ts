@@ -537,10 +537,11 @@ const written = new Set(["./package.json", ...files.map((file) => `./${rel(file)
 problems.push(...entryPointProblems(manifest.exports, indexJs, written));
 
 // A path gives everything its file exports, so a helper in a component's file would be public API.
+// The icons stay out of the index on purpose: they are thousands of names.
 const pathTypes = new Map(
   Object.entries(manifest.exports).flatMap(([path, entry]) => {
     const types = typeof entry === "string" ? undefined : entry.types;
-    if (!types || !written.has(types)) return [];
+    if (!types || !written.has(types) || path === "./icons") return [];
     return [[path, readFileSync(join(dist, "..", types), "utf8")] as const];
   }),
 );

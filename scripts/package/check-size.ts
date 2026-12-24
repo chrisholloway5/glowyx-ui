@@ -1,6 +1,6 @@
 /**
  * Verifies what an app bundles from the built package: Button brings no chart code, each chart
- * comes without the others, and the four together fit their budget. Exits non-zero with one line per
+ * comes without the others, the four together fit their budget, and an icon brings only itself. Exits non-zero with one line per
  * problem, or prints `size ok (charts <n> B gzipped of 15000)`. Run:
  * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
  * node_modules (default: this repo).
@@ -47,8 +47,8 @@ interface Bundle {
   files: string[];
 }
 
-/** A production build, called `label` in problems, whose one module imports `names` from glowyx-ui. */
-async function bundle(label: string, names = [label]): Promise<Bundle> {
+/** A production build, called `label` in problems, whose one module imports `names` from `source`. */
+async function bundle(label: string, names = [label], source = "glowyx-ui"): Promise<Bundle> {
   const entry = "\0entry";
   const list = names.join(", ");
   const result = await build({
@@ -62,7 +62,7 @@ async function bundle(label: string, names = [label]): Promise<Bundle> {
         name: "entry",
         resolveId: (id) => (id === entry ? id : undefined),
         load: (id) =>
-          id === entry ? `import { ${list} } from "glowyx-ui"; export { ${list} };` : undefined,
+          id === entry ? `import { ${list} } from "${source}"; export { ${list} };` : undefined,
       },
     ],
     build: {
@@ -118,6 +118,14 @@ for (const name of readdirSync(join(dist, "components", "charts"))) {
 }
 const size = gzipSync(all.code).length;
 if (size > BUDGET) problems.push(`the charts are ${size} B gzipped, over the ${BUDGET} B budget`);
+
+// One icon in one style: its paths and the few lines that all icons share.
+const icon = await bundle("CalendarIcon", ["CalendarIcon"], "glowyx-ui/icons");
+const others = icon.files.filter((file) => /\/dist\/icons\/(?!calendar\.js|index\.js)/.test(file));
+if (others.length > 0) problems.push(`the CalendarIcon build contains ${others.join(", ")}`);
+if (icon.code.includes("CalendarSolidIcon")) {
+  problems.push("the CalendarIcon build contains the other styles");
+}
 
 if (problems.length > 0) fail();
 console.log(`size ok (charts ${size} B gzipped of ${BUDGET})`);
