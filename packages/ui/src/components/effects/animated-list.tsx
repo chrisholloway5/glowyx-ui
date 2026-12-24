@@ -4,21 +4,30 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
+  type AnimationEvent,
   Children,
   type CSSProperties,
   cloneElement,
+  type FocusEvent,
   Fragment,
   forwardRef,
   isValidElement,
   type ReactElement,
   type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
   useRef,
 } from "react";
+import { useAttach } from "../../hooks/use-attach.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
 
 const ORDER = "--glowyx-animated-list-order";
+const LATE = "data-animated-list-late";
+const ENTERED = "data-animated-list-entered";
+const ENTER = "glowyx-animated-list-enter";
 
 /** The last item of a list of any length starts within this many staggers. */
 const maxOrder = 8;
@@ -44,6 +53,29 @@ function markItems(children: ReactNode, counter: { index: number }): ReactNode {
     } as Partial<ItemProps>);
   });
 }
+
+// The server has no layout, and React 18 warns about useLayoutEffect there.
+const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
+
+interface Place {
+  left: number;
+  top: number;
+  /** The order the item entered with. React writes a new one when another is put above it. */
+  order: string;
+}
+
+function itemsOf(list: HTMLElement): HTMLElement[] {
+  return (Array.from(list.children) as HTMLElement[]).filter((child) =>
+    child.hasAttribute("data-animated-list-item"),
+  );
+}
+
+/** These items have arrived: nothing may play them again. */
+function finish(items: HTMLElement[]): void {
+  for (const el of items) el.setAttribute(ENTERED, "");
+}
+
+const isEntering = (animation: Animation) => (animation as CSSAnimation).animationName === ENTER;
 
 /** Safari drops the role from a list without markers. Any other element says itself what it is. */
 function isList(render: AnimatedListProps["render"]): boolean {
@@ -92,7 +124,96 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
+  /** The element of the last commit, to know when `render` has brought another. */
+  const root = useRef<HTMLElement | null>(null);
+  /** Where each item was after the last commit, in their order. */
+  const places = useRef<Map<HTMLElement, Place> | null>(null);
+  const observer = useRef<ResizeObserver | null>(null);
   const [state] = useReveal(ref, { replay });
+  const held = state === "armed";
+
+  // Before the effect below, which reads the marks.
+  useBrowserLayoutEffect(() => {
+    if (!ref.current) return;
+    const items = itemsOf(ref.current);
+    if (state === "done") finish(items);
+    // Held is a new beginning.
+    if (state === "armed") {
+      for (const el of items) {
+        el.removeAttribute(LATE);
+        el.removeAttribute(ENTERED);
+      }
+    }
+  }, [state]);
+
+  // After every commit, before paint: which items are new, and which keep the order they came in.
+  useBrowserLayoutEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+    const items = itemsOf(list);
+    // Another `render` makes new copies of items that were here already.
+    if (root.current !== null && root.current !== list) {
+      places.current = null;
+      if (!held) finish(items);
+    }
+    root.current = list;
+
+    const old = places.current;
+    let added = 0;
+    const orders = items.map((el, i) => {
+      if (held) return orderOf(i);
+      if (!old) return el.style.getPropertyValue(ORDER);
+      const from = old.get(el);
+      if (from) return from.order;
+      el.setAttribute(LATE, "");
+      return orderOf(added++);
+    });
+    items.forEach((el, i) => {
+      el.style.setProperty(ORDER, orders[i] as string);
+    });
+
+    // The same items in the same order: nothing has moved, and no layout is read.
+    const before = old && [...old.keys()];
+    if (old && before?.length === items.length && items.every((el, i) => el === before[i])) {
+      items.forEach((el, i) => {
+        (old.get(el) as Place).order = orders[i] as string;
+      });
+      return;
+    }
+
+    const now = new Map<HTMLElement, Place>();
+    items.forEach((el, i) => {
+      now.set(el, { left: el.offsetLeft, top: el.offsetTop, order: orders[i] as string });
+      if (!old?.has(el)) observer.current?.observe(el);
+    });
+    for (const el of before ?? []) if (!now.has(el)) observer.current?.unobserve(el);
+    places.current = now;
+  });
+
+  const attach = useCallback((list: HTMLElement) => {
+    // Items that ended before hydration can't tell us so. A held list has no animations to ask about.
+    if (list.getAttribute("data-reveal") !== "armed") {
+      finish(
+        itemsOf(list).filter((el) => el.getAnimations && !el.getAnimations().some(isEntering)),
+      );
+    }
+    if (typeof ResizeObserver === "undefined") return undefined;
+    // A resize, or an item that grows, moves the others: note it, so that they don't slide from there.
+    const sizes = new ResizeObserver(() => {
+      for (const [el, place] of places.current ?? []) {
+        place.left = el.offsetLeft;
+        place.top = el.offsetTop;
+      }
+    });
+    // The items too: a list of a fixed height keeps its size when one of them grows.
+    for (const el of [list, ...itemsOf(list)]) sizes.observe(el);
+    observer.current = sizes;
+    return () => {
+      sizes.disconnect();
+      observer.current = null;
+    };
+  }, []);
+  useAttach(ref, attach);
 
   const own: Record<string, unknown> = {
     "data-glowyx-animated-list": "",
@@ -108,6 +229,16 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
       ...style,
     } as CSSProperties,
     children: markItems(children, { index: 0 }),
+    onAnimationEnd: (event: AnimationEvent<HTMLElement>) => {
+      const target = event.target as HTMLElement;
+      if (event.animationName === ENTER && target.parentElement === event.currentTarget) {
+        finish([target]);
+      }
+    },
+    // Whoever tabs into an item must see at once where they are.
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      finish(itemsOf(event.currentTarget).filter((el) => el.contains(event.target)));
+    },
   };
   // Left out, not undefined: own props come last, and a caller's own role stays.
   if (props.role === undefined && isList(render)) own.role = "list";
