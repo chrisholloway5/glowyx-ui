@@ -350,7 +350,12 @@ ${sourceLine(files.button ?? [])}`}
             you the line to paste.
           </P>
           <P>
-            TypeScript finds paths such as <InlineCode>glowyx-ui/button</InlineCode> with{" "}
+            In the package, each component has a path of its own as well, such as{" "}
+            <InlineCode>glowyx-ui/dialog</InlineCode>. Both give you the same component.{" "}
+            <GuideLink to="vite" hash="in-development">
+              With Vite
+            </GuideLink>{" "}
+            its own path starts sooner. TypeScript finds these paths with{" "}
             <InlineCode>moduleResolution</InlineCode> set to <InlineCode>bundler</InlineCode>,{" "}
             <InlineCode>node16</InlineCode> or <InlineCode>nodenext</InlineCode>, not with the old{" "}
             <InlineCode>node</InlineCode>.
@@ -367,16 +372,16 @@ ${sourceLine(files.button ?? [])}`}
           <P>Most parts have the names you know. These names, props and values differ:</P>
           <ShadcnNames />
           <SubHeading id="beside-shadcn-ui">Keep both</SubHeading>
-          <P>
-            To keep both, give ours a folder. Change one alias in{" "}
-            <InlineCode>components.json</InlineCode> before you add them:
-          </P>
-          <CodeBlock lang="json" title="components.json" code={`"ui": "@/components/glowyx-ui"`} />
           {/* Not a P, which can't hold a list that opens. */}
           <div className="max-w-[36rem] text-pretty leading-7">
             Some of our components have the same file name as one of shadcn/ui's:{" "}
             <Names ids={sameFile} />. Copied into the same folder, ours would replace yours.
           </div>
+          <P>
+            To keep both, give ours a folder. Change one alias in{" "}
+            <InlineCode>components.json</InlineCode> before you add them:
+          </P>
+          <CodeBlock lang="json" title="components.json" code={`"ui": "@/components/glowyx-ui"`} />
           <P>
             Leave the other aliases as they are, and change this one back before you next add a
             shadcn/ui component.
