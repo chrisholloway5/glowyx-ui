@@ -631,6 +631,23 @@ describe("LineChart", () => {
     expect(container).toHaveTextContent("1.840");
   });
 
+  it("keeps the row that a keyboard reached before React did", async () => {
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(<Visits />);
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // The server's slider works by itself: Home and Arrow Right.
+    slider().focus();
+    (slider() as HTMLInputElement).value = "1";
+    await act(async () => {
+      hydrateRoot(container, <Visits />);
+    });
+    expect(slider()).toHaveFocus();
+    expect(slider()).toHaveValue("1");
+    expect(slider()).toHaveAttribute("aria-valuetext", expect.stringMatching(/^Tue: /));
+    expect(document.querySelector("[data-slot=line-chart-tooltip-title]")).toHaveTextContent("Tue");
+  });
+
   it("has no axe violations", async () => {
     const { container, rerender } = render(<Visits description="Up 12% on last week" />);
     await expectNoA11yViolations(document.body);

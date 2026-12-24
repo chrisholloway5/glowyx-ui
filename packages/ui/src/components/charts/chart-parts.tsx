@@ -183,12 +183,22 @@ function useChartCursor(
   const windowLeft = useRef(false);
   /** Whether this visit to the chart has already kept an Escape. */
   const escaped = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Rows can shrink under a selected one: the cursor stays on a row that exists.
   const chosen = pointed ?? selected;
   const index = chosen === null ? null : Math.min(chosen, count - 1);
   const active = shown ? index : null;
   const showing = active !== null;
+
+  // The server's slider works before React is there. Somebody who is on it by then keeps their row, and sees it.
+  useBrowserLayoutEffect(() => {
+    const input = inputRef.current;
+    if (!input || (input.getRootNode() as Document | ShadowRoot).activeElement !== input) return;
+    focused.current = true;
+    setSelected(Number(input.value));
+    setShown(true);
+  }, []);
 
   // Other rows while the focus is away: the reader's row is the one with the label they left. Without it, or with
   // several, they start at the latest again. The labels come out of the key, which changes when one of them does;
@@ -292,6 +302,7 @@ function useChartCursor(
       },
     },
     input: {
+      ref: inputRef,
       onFocus: ({ currentTarget }: FocusEvent<HTMLInputElement>) => {
         focused.current = true;
         // Firefox leaves a chart that is partly in view as it is. The input's scroll margin holds the x axis and the
