@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, posix } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recipes } from "../../apps/docs/src/content/recipes.ts";
 import { browsers, secondsForPage, shardsFor } from "../../packages/ui/e2e/pieces/shards.ts";
@@ -138,9 +138,27 @@ describe("docs.yml", () => {
 });
 
 describe("guides.yml", () => {
+  const text = workflow("guides.yml");
+
   it("follows every recipe, in a job of its own", () => {
-    const [, asked = ""] = /recipe: \[([^\]]*)\]/.exec(workflow("guides.yml")) ?? [];
+    const [, asked = ""] = /recipe: \[([^\]]*)\]/.exec(text) ?? [];
     expect(asked.split(", ").sort()).toEqual(Object.keys(recipes).sort());
+  });
+
+  it("runs when a file changes that its script is made of", () => {
+    const made = new Set(["scripts/docs/check-guides.ts"]);
+    for (const file of made) {
+      const source = readFileSync(join(repo, file), "utf8");
+      for (const [, from = ""] of source.matchAll(/^import (?!type )[^;]+ from "(\.[^"]+)";$/gm))
+        made.add(posix.join(dirname(file), from));
+    }
+    expect(made.size).toBeGreaterThan(4);
+    const lists = Array.from(text.matchAll(/^ +paths:\n((?: +- ".+"\n)+)/gm), ([, list = ""]) =>
+      Array.from(list.matchAll(/"(.+)"/g), ([, path = ""]) => path.replace(/\*\*$/, "")),
+    );
+    expect(lists).toHaveLength(2);
+    for (const list of lists)
+      expect([...made].filter((file) => !list.some((path) => file.startsWith(path)))).toEqual([]);
   });
 });
 
