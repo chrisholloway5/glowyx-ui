@@ -263,11 +263,14 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
               <TableBody>
                 {period.revenue.map((row) => (
                   <TableRow key={row.label}>
-                    <TableHead scope="row">{row.label}</TableHead>
-                    <TableCell className="text-end tabular-nums">
+                    {/* Low enough for a week to fit, and for the box to cut a row that goes on. */}
+                    <TableHead scope="row" className="h-8">
+                      {row.label}
+                    </TableHead>
+                    <TableCell className="py-1.5 text-end tabular-nums">
                       {money.format(row.revenue)}
                     </TableCell>
-                    <TableCell className="text-end tabular-nums">
+                    <TableCell className="py-1.5 text-end tabular-nums">
                       {money.format(row.previousRevenue)}
                     </TableCell>
                   </TableRow>

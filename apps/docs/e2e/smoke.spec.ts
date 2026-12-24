@@ -426,6 +426,28 @@ for (const width of [360, 390]) {
   });
 }
 
+test("the dashboard's revenue table shows a whole week on a desktop, and says when there is more", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/blocks/analytics-dashboard/");
+  await page.getByRole("button", { name: "Table" }).click();
+  const table = page.locator("main [data-slot=scroll-area-viewport]");
+  // Of 30 days, the last row in view is cut through its text, not along its edge.
+  const cut = await table.evaluate((box) => {
+    const { bottom } = box.getBoundingClientRect();
+    const rows = [...box.querySelectorAll("tbody tr")].map((row) => row.getBoundingClientRect());
+    const row = rows.find((rect) => rect.top < bottom - 1 && rect.bottom > bottom + 1);
+    return row ? (bottom - row.top) / row.height : 0;
+  });
+  expect(cut).toBeGreaterThan(0.3);
+  expect(cut).toBeLessThan(0.7);
+
+  await page.getByRole("button", { name: "7 days" }).click();
+  await expect(table.locator("tbody tr")).toHaveCount(7);
+  expect(await table.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
+});
+
 test("the dashboard fits a 320px phone at twice the text size", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/blocks/analytics-dashboard/");
