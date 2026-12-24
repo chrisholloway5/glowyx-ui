@@ -7,6 +7,7 @@ import { useListQuery } from "./list-query";
 import { LoadFailed } from "./load-failed";
 import { NothingFits } from "./piece-finder";
 import { usePieceRows } from "./piece-rows";
+import type { Folder } from "./search/rows";
 
 const NAMES: readonly string[] = [];
 
@@ -22,7 +23,7 @@ export function ListFilter({
   children,
 }: {
   /** Whose names it goes through: "components", "hooks". */
-  folder: string;
+  folder: Folder;
   /** The category, as the names have it. Without one, all of the folder. */
   tag?: string;
   total: number;
