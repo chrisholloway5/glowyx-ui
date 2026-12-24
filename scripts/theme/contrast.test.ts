@@ -1,50 +1,22 @@
-import { formatCss, parse } from "culori";
+import { parse } from "culori";
 import { describe, expect, it } from "vitest";
 import { checkPair } from "../../packages/ui/src/lib/contrast-check.ts";
 import { everyLook, resolveColor } from "./resolve.ts";
-import { loadGroups, type Token } from "./tokens.ts";
+import { loadGroups } from "./tokens.ts";
+import { weakPairs } from "./weak-pairs.ts";
 
 const groups = loadGroups();
-const tokens = groups.flatMap((group) => group.tokens);
 const looks = everyLook(groups);
-
-/** A see-through surface has the page, a card or a popup below it: each is a surface of its own. */
-function surfaces(name: string, values: Readonly<Record<string, string>>): string[] {
-  const surface = resolveColor(`var(--${name})`, values);
-  const { alpha = 1, ...solid } = parse(surface) ?? { mode: "rgb", r: 0, g: 0, b: 0 };
-  if (alpha === 1) return [surface];
-  return ["background", "card", "popover"].map((below) =>
-    resolveColor(
-      `color-mix(in srgb, ${formatCss(solid)} ${alpha * 100}%, var(--${below}))`,
-      values,
-    ),
-  );
-}
-
-function weak(values: Readonly<Record<string, string>>) {
-  const check = (token: Token, use: "text" | "edge") =>
-    (token[use] ?? []).flatMap((partner) =>
-      surfaces(partner, values).flatMap((surface) => {
-        const { ratio, passes } = checkPair(
-          resolveColor(`var(--${token.name})`, values),
-          surface,
-          use,
-        );
-        return passes ? [] : [`${use} --${token.name} on --${partner}: ${ratio.toFixed(2)}`];
-      }),
-    );
-  return tokens.flatMap((token) => [...check(token, "text"), ...check(token, "edge")]);
-}
 
 describe("the contrast of every theme", () => {
   // Text at 4.5:1 and what carries meaning at 3:1: the lists `text` and `edge` of each variable.
   it.each(looks)("is enough in $name", ({ values }) => {
-    expect(weak(values)).toEqual([]);
+    expect(weakPairs(groups, values)).toEqual([]);
   });
 
   it("is found where it isn't", () => {
     const values = { ...looks[0]?.values, "muted-foreground": "oklch(0.7 0 0)" };
-    expect(weak(values)[0]).toBe("text --muted-foreground on --background: 2.60");
+    expect(weakPairs(groups, values)[0]).toBe("text --muted-foreground on --background: 2.60");
   });
 });
 
