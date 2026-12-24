@@ -18,6 +18,7 @@ import {
 } from "./field.js";
 import { Input } from "./input.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
+import { Slider } from "./slider.js";
 import { Switch } from "./switch.js";
 
 describe("Field", () => {
@@ -153,6 +154,32 @@ describe("Field", () => {
       </Fieldset>,
     );
     expect(screen.getByRole("group", { name: "Shipping address" })).toBeInTheDocument();
+  });
+
+  // The docs say so on the Field page and in the rows of these four.
+  it("passes a disabled Fieldset on to the Checkbox, Radio Group, Switch and Slider in a Field", () => {
+    render(
+      <Fieldset disabled>
+        <Field>
+          <Checkbox aria-label="Agree" />
+        </Field>
+        <Field>
+          <Switch aria-label="Notify" />
+        </Field>
+        <Field>
+          <RadioGroup aria-label="Plan">
+            <RadioGroupItem aria-label="Pro" value="pro" />
+          </RadioGroup>
+        </Field>
+        <Field>
+          <Slider aria-label="Volume" data-testid="volume" />
+        </Field>
+      </Fieldset>,
+    );
+    expect(screen.getByRole("checkbox")).toHaveAttribute("data-disabled");
+    expect(screen.getByRole("switch")).toHaveAttribute("data-disabled");
+    expect(screen.getByRole("radio")).toHaveAttribute("data-disabled");
+    expect(screen.getByTestId("volume")).toHaveAttribute("data-disabled");
   });
 
   it("merges className last and forwards ref on Field and Fieldset", () => {

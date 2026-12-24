@@ -324,7 +324,7 @@ const checkboxProps = {
     type: "boolean",
     default: "false",
     description:
-      "Stops the box from being checked or unchecked. A native disabled fieldset around it does not: pass disabled here, to its group or to its Field.",
+      "Stops the box from being checked or unchecked. A disabled Fieldset around it does so only when the box is in a Field, and a native disabled fieldset never does: pass disabled here, to its group or to its Field.",
   },
   indeterminate: {
     type: "boolean",
@@ -390,7 +390,7 @@ const radioGroupProps = {
     type: "boolean",
     default: "false",
     description:
-      "Stops every option from being checked. A native disabled fieldset around the group does not: pass disabled here or to its Field.",
+      "Stops every option from being checked. A disabled Fieldset around the group does so only when the group is in a Field, and a native disabled fieldset never does: pass disabled here or to its Field.",
   },
   inputRef: {
     type: "React.Ref<HTMLInputElement>",
@@ -435,7 +435,7 @@ const switchProps = {
     type: "boolean",
     default: "false",
     description:
-      "Stops the switch from being turned on or off. A native disabled fieldset around it does not: pass disabled here or to its Field.",
+      "Stops the switch from being turned on or off. A disabled Fieldset around it does so only when the switch is in a Field, and a native disabled fieldset never does: pass disabled here or to its Field.",
   },
 } satisfies Partial<PropDocs<SwitchProps>>;
 
@@ -793,6 +793,12 @@ const sliderProps = {
     type: '"horizontal" | "vertical"',
     default: '"horizontal"',
     description: "The direction the slider runs.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description:
+      "Stops the thumbs from being moved. A disabled Fieldset around it does so only when the slider is in a Field, and a native disabled fieldset never does: pass disabled here or to its Field.",
   },
   name: {
     type: "string",
@@ -2176,6 +2182,11 @@ export const componentDocs: ComponentDoc[] = [
         id: "long-descriptions",
         title: "Lists in a description",
         text: "FieldDescription is a paragraph, and HTML allows no list or second paragraph inside one. Pass `render={<div />}` for those.",
+      },
+      {
+        id: "disabled-fieldset",
+        title: "A disabled Fieldset",
+        text: "`<Fieldset disabled>` stops the controls in it. Checkbox, Radio Group, Switch and Slider each need a Field around them for that: without one they can still be changed, though the form doesn't send them. A native `<fieldset disabled>` doesn't stop those four, in a Field or not.",
       },
     ],
     props: [
