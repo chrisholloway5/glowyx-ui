@@ -77,6 +77,8 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidenote,
+  SidenoteArea,
   Skeleton,
   Slider,
   Spinner,
@@ -230,6 +232,9 @@ const onPage: Record<string, ReactNode> = {
       <TabsList aria-label="Views as pills">
         <TabsTrigger value="a">A</TabsTrigger>
       </TabsList>
+      <TabsList variant="enclosed" size="lg" aria-label="Views as folders">
+        <TabsTrigger value="a">A</TabsTrigger>
+      </TabsList>
     </Tabs>
   ),
   accordion: (
@@ -279,6 +284,14 @@ const onPage: Record<string, ReactNode> = {
   "gradient-text": <GradientText>Glow</GradientText>,
   aurora: <Aurora style={{ height: 60 }} />,
   container: <Container>Page</Container>,
+  // In the margin, which there is from 42rem on.
+  sidenote: (
+    <div style={{ width: 720 }}>
+      <SidenoteArea>
+        Oak<Sidenote>From the canal.</Sidenote>
+      </SidenoteArea>
+    </div>
+  ),
   image: <ImagePlaceholder />,
   "line-chart": <LineChart {...chart} label="Sold" />,
   "area-chart": (

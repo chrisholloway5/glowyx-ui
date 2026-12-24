@@ -174,8 +174,10 @@ test("without a radius nothing is round but what has to be", async ({ page }) =>
       .filter((element) => getComputedStyle(element).borderTopLeftRadius !== "0px")
       .map((element) => element.closest("[data-piece]")?.getAttribute("data-piece")),
   );
-  // A circle says that only one can be chosen, a dot is where a value lies, and light has no corners.
-  expect([...new Set(round)].sort()).toEqual(["area-chart", "aurora", "line-chart", "radio-group"]);
+  // A circle says that only one can be chosen, a dot is where a value lies, light has no corners, and a
+  // number in a circle calls a note.
+  const marks = ["area-chart", "aurora", "line-chart", "radio-group", "sidenote"];
+  expect([...new Set(round)].sort()).toEqual(marks);
 });
 
 test("controls grow with the text of the page", async ({ page }) => {
