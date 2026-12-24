@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -181,6 +181,28 @@ describe("OTPField", () => {
     expect(tries).toEqual(["111111", "111111", "111111", "222222"]);
   });
 
+  it("starts over on a phone too, whose keyboard names no keys, with the digit that was last", async () => {
+    const tries: string[] = [];
+    render(<Checked tries={tries} />);
+    await userEvent.click(box(0));
+    await userEvent.keyboard("234561");
+    // The box holds a 1 already, so React sees no change.
+    fireEvent.input(box(5), { target: { value: "1" } });
+    expect(code()).toBe("1_____");
+    expect(box(1)).toHaveFocus();
+    fireEvent.input(box(1), { target: { value: "2" } });
+    expect(code()).toBe("12____");
+    expect(tries).toEqual(["234561"]);
+  });
+
+  it("goes on to the next box when a phone types the character that is there already", async () => {
+    render(<OTPField aria-label="Code" defaultValue="123456" />);
+    await userEvent.click(box(1));
+    fireEvent.input(box(1), { target: { value: "2" } });
+    expect(box(2)).toHaveFocus();
+    expect(code()).toBe("123456");
+  });
+
   it("changes one character of a wrong code when that is the box somebody chose", async () => {
     const tries: string[] = [];
     render(<Checked tries={tries} />);
@@ -225,6 +247,23 @@ describe("OTPField", () => {
     await userEvent.keyboard("k7m9");
     expect(code()).toBe("K7M9");
     expect(box(0)).toHaveAttribute("inputmode", "text");
+  });
+
+  it("doesn't take the last key pressed twice for another code, whatever normalizeValue does", async () => {
+    const onValueComplete = vi.fn();
+    render(
+      <OTPField
+        aria-label="Code"
+        length={4}
+        validationType="alphanumeric"
+        normalizeValue={(value) => value.toUpperCase()}
+        onValueComplete={onValueComplete}
+      />,
+    );
+    await userEvent.click(box(0));
+    await userEvent.keyboard("k7mqq");
+    expect(code()).toBe("K7MQ");
+    expect(onValueComplete).toHaveBeenCalledTimes(1);
   });
 
   it("gives the first box the field's name and says the place of the others", async () => {

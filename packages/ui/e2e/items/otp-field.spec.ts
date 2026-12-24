@@ -26,6 +26,17 @@ test("text that arrives at once, as from a message, fills every box", { tag: "@e
   await expect(page.locator("output")).toHaveText("482915");
 });
 
+test("a phone's keyboard, which names no keys, can type the last digit again after an error", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  await boxes(page, "Checked").first().click();
+  for (const digit of "234561") await page.keyboard.insertText(digit);
+  await expect(page.locator("output")).toHaveText("234561");
+  for (const digit of "123456") await page.keyboard.insertText(digit);
+  await expect(page.locator("output")).toHaveText("234561 123456");
+});
+
 test("runs from left to right on a right-to-left page, with the arrow keys", async ({ page }) => {
   await open(page, { dir: "rtl" });
   const all = boxes(page, "Large");

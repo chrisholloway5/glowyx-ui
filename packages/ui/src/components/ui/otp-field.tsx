@@ -92,7 +92,7 @@ export interface OTPFieldOwnProps {
 
 type SlotEvents = Pick<
   BaseOTPField.Input.Props,
-  "onChange" | "onKeyDown" | "onMouseDown" | "onPaste"
+  "onChange" | "onInput" | "onKeyDown" | "onMouseDown" | "onPaste"
 >;
 
 type SlotContext = Pick<OTPFieldOwnProps, "slotLabel"> &
@@ -127,6 +127,7 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
     slotLabel,
     inputRef,
     validationType = "numeric",
+    normalizeValue,
     value,
     defaultValue = "",
     onValueChange,
@@ -197,7 +198,9 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
       }
       if (box !== all[all.length - 1]) return false;
       const kept = Array.from(before).slice(0, -1).join("");
-      if (chosen.current || before !== kept + character) retype(kept, character);
+      const next = kept + character;
+      // The last key pressed twice is no other try.
+      if (chosen.current || before !== (normalizeValue?.(next) ?? next)) retype(kept, character);
       return true;
     };
 
@@ -230,6 +233,14 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
         else if (!before || !retry(box, text)) return;
         event.preventBaseUIHandler();
       },
+      onInput(event) {
+        const box = event.currentTarget;
+        // A phone's keyboard typed the character that the box holds. React calls that no change, so
+        // onChange stays silent and the key would be lost.
+        if (!box.value || box.value !== box.defaultValue || retry(box, box.value)) return;
+        const all = slots();
+        all[all.indexOf(box) + 1]?.focus();
+      },
       onPaste(event) {
         const box = event.currentTarget;
         if (event.defaultPrevented || box.readOnly) return;
@@ -244,7 +255,7 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
         retype("", code);
       },
     };
-  }, [validationType]);
+  }, [validationType, normalizeValue]);
 
   const context = useMemo(
     () => ({
@@ -276,6 +287,7 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
         dir={dir}
         length={length}
         validationType={validationType}
+        normalizeValue={normalizeValue}
         value={held ?? current}
         onValueChange={(next, details) => {
           onValueChange?.(next, details);
@@ -360,7 +372,7 @@ export type OTPFieldSlotProps = Omit<BaseOTPField.Input.Props, "render" | "child
 
 /** One box, for one character. */
 export const OTPFieldSlot = forwardRef<HTMLInputElement, OTPFieldSlotProps>(function OTPFieldSlot(
-  { className, onChange, onKeyDown, onMouseDown, onPaste, ...props },
+  { className, onChange, onInput, onKeyDown, onMouseDown, onPaste, ...props },
   forwardedRef,
 ) {
   const { size, variant, slotLabel, autoFocus, events, ...aria } = useContext(OTPFieldContext);
@@ -381,7 +393,7 @@ export const OTPFieldSlot = forwardRef<HTMLInputElement, OTPFieldSlotProps>(func
         className,
       )}
       {...props}
-      {...mergeProps<"input">(events, { onChange, onKeyDown, onMouseDown, onPaste })}
+      {...mergeProps<"input">(events, { onChange, onInput, onKeyDown, onMouseDown, onPaste })}
       // Base UI knows a box's place, and gives the first the name of the field.
       render={({ ref, ...slot }, { index, length }) => {
         const own = index === 0 ? aria : props;
