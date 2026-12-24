@@ -27,6 +27,8 @@ const words = [
   "cancel",
   "empty",
   "tooLong(over)",
+  "left(left)",
+  "limit(max)",
   "sent",
   "failed",
 ] satisfies readonly (keyof CommentLabels | `${keyof CommentLabels}(${string})`)[];
@@ -137,7 +139,8 @@ const threadProps: PropDocs<CommentThreadOwnProps<never>> = {
   order: {
     type: '"oldest" | "newest"',
     default: '"oldest"',
-    description: "Which of comments comes first. Replies stand as you give them.",
+    description:
+      "Which of comments comes first. newest sorts them by their time, those without one first. With oldest, and in replies, they stand as you give them.",
   },
   lines: {
     type: '"threads" | "none"',
@@ -210,7 +213,7 @@ const formProps: PropDocs<CommentFormOwnProps> = {
   maxLength: {
     type: "number",
     description:
-      "The most characters. The count shows from 80% on. More can be written, but not sent, so that nothing is cut off.",
+      "The most characters. A ring shows how full it is from 80% on. More can be written, but not sent, so that nothing is cut off.",
   },
   order: {
     type: '"oldest" | "newest"',

@@ -1,4 +1,11 @@
-import { Button, Comment, type CommentData, CommentReplies, CommentThread } from "glowyx-ui";
+import {
+  Button,
+  Comment,
+  type CommentData,
+  CommentForm,
+  CommentReplies,
+  CommentThread,
+} from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -42,6 +49,14 @@ function Page() {
           ]);
         }}
       />
+      <CommentThread
+        label="Left out"
+        comments={["a", "b"].map((id) => ({ id: `out-${id}`, author: { name: id }, body: id }))}
+        renderComment={(comment, props) => comment.body === "b" && <Comment {...props} />}
+      />
+      <div data-testid="form" style={{ width: 240 }}>
+        <CommentForm author={{ name: "Mia Lund" }} onSubmit={() => {}} maxLength={200} />
+      </div>
       <div style={{ height: 1500 }} />
       <CommentThread label="Far">
         <Comment

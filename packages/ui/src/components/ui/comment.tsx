@@ -89,6 +89,10 @@ export interface CommentLabels {
   empty: string;
   /** When there is too much. Default `"That is 12 characters too many."`. */
   tooLong: (over: number) => string;
+  /** How many more there may be, for screen readers. Default `"12 characters left"`. */
+  left: (left: number) => string;
+  /** How many there may be, for screen readers. Default `"Up to 200 characters"`. */
+  limit: (max: number) => string;
   /** Said to screen readers. Default `"Comment sent"`. */
   sent: string;
   /** Said to screen readers, and shown under a box whose words are still in it. Default `"The comment wasn't sent. Try again."`. */
@@ -112,6 +116,8 @@ const defaultLabels: CommentLabels = {
   cancel: "Cancel",
   empty: "Write something first.",
   tooLong: (over) => `That is ${over} ${over === 1 ? "character" : "characters"} too many.`,
+  left: (left) => `${left} ${left === 1 ? "character" : "characters"} left`,
+  limit: (max) => `Up to ${max} ${max === 1 ? "character" : "characters"}`,
   sent: "Comment sent",
   failed: "The comment wasn't sent. Try again.",
 };
@@ -137,6 +143,7 @@ const ThreadContext = createContext<Thread>({
 /** The replies that a comment holds, as its line and its form need to know them. */
 interface Branch {
   open: boolean;
+  empty: boolean;
   setOpen: (open: boolean) => void;
 }
 
@@ -159,7 +166,11 @@ function useThread(own: {
 }): Thread {
   const thread = useContext(ThreadContext);
   const { size = thread.size, labels } = own;
-  return { ...thread, size, labels: labels ? { ...thread.labels, ...labels } : thread.labels };
+  // The same one while nothing changes, or each letter of an answer would draw all replies again.
+  return useMemo(
+    () => ({ ...thread, size, labels: labels ? { ...thread.labels, ...labels } : thread.labels }),
+    [thread, size, labels],
+  );
 }
 
 const textSizes: Record<Size, string> = {
@@ -338,7 +349,7 @@ export const CommentActions = forwardRef<HTMLElement, CommentActionsProps>(
       "div",
       "comment-actions",
       // The words of a first ghost button stand below those of the comment.
-      "mt-1 flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground [&>[data-variant=ghost]:first-child]:-ms-3 print:hidden",
+      "mt-1 flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground [&>[data-variant=ghost]:first-child]:-ms-3.5 print:hidden",
       props,
       ref,
     );
@@ -362,6 +373,8 @@ const isPromise = (value: unknown): value is Promise<unknown> =>
 /** Sends words, and holds on to them until they have arrived: nobody may lose what they wrote. */
 function useOutbox(send: Send | undefined, labels: CommentLabels) {
   const [items, setItems] = useState<readonly Sent[]>([]);
+  /** Whether words are on their way that are still in the box. Here, since the box may be closed. */
+  const [waiting, setWaiting] = useState(false);
   const count = useRef(0);
   const { announce, region } = useAnnounce({ delay: 100 });
 
@@ -377,6 +390,7 @@ function useOutbox(send: Send | undefined, labels: CommentLabels) {
           : [...now, { key, text, state }],
       );
     const fail = () => {
+      setWaiting(false);
       if (!wait) put("failed");
       announce(labels.failed);
       return false;
@@ -392,8 +406,10 @@ function useOutbox(send: Send | undefined, labels: CommentLabels) {
       announce(labels.sent);
       return true;
     }
-    if (!wait) put("pending");
+    if (wait) setWaiting(true);
+    else put("pending");
     return answer.then(() => {
+      setWaiting(false);
       drop();
       announce(labels.sent);
       return true;
@@ -403,7 +419,7 @@ function useOutbox(send: Send | undefined, labels: CommentLabels) {
     (key: number) => setItems((now) => now.filter((item) => item.key !== key)),
     [],
   );
-  return { items, post, remove, announce, region };
+  return { items, waiting, post, remove, announce, region };
 }
 
 type Outbox = ReturnType<typeof useOutbox>;
@@ -622,7 +638,7 @@ function Box({
   const id = useId();
   const [text, setText] = useControllableState({ value, defaultValue, onValueChange });
   const [problem, setProblem] = useState("");
-  const [pending, setPending] = useState(false);
+  const pending = outbox.waiting;
   const borrowed = useBorrowedFocus(Boolean(onCancel));
   const setField = useMergedRefs<HTMLTextAreaElement>(borrowed, (element) => {
     field.current = element;
@@ -646,11 +662,7 @@ function Box({
       void outbox.post(words);
       return;
     }
-    const answer = outbox.post(words, true);
-    if (isPromise(answer)) setPending(true);
-    const arrived = await answer;
-    setPending(false);
-    if (arrived) {
+    if (await outbox.post(words, true)) {
       setText(defaultValue);
       onSent?.();
     } else setProblem(labels.failed);
@@ -710,7 +722,15 @@ function Box({
             {problem}
           </p>
           {maxLength !== undefined && (
-            <CharacterCount value={text} max={maxLength} threshold={0.8} className="me-1" />
+            // A ring, which has room beside the buttons on a phone too.
+            <CharacterCount
+              value={text}
+              max={maxLength}
+              threshold={0.8}
+              variant="ring"
+              limitLabel={labels.limit(maxLength)}
+              format={({ left }) => (left < 0 ? labels.tooLong(-left) : labels.left(left))}
+            />
           )}
           {onCancel && (
             <Button type="button" variant="ghost" size="sm" disabled={pending} onClick={onCancel}>
@@ -983,22 +1003,24 @@ export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
         <>
           <div data-slot="comment-side" className="flex shrink-0 flex-col items-center gap-1">
             <Face author={removed ? undefined : author} size={thread.size} />
-            {hasReplies && thread.lines === "threads" && (branch?.open ?? true) && (
-              // For the pointer alone: the button with the number of replies does the same for everybody.
-              <button
-                type="button"
-                tabIndex={-1}
-                aria-hidden="true"
-                data-slot="comment-line"
-                className="group/line flex min-h-0 w-6 flex-1 cursor-pointer justify-center border-0 bg-transparent p-0"
-                onClick={() => branch?.setOpen(false)}
-              >
-                <span
-                  data-slot="comment-line-mark"
-                  className="h-full w-px bg-border transition-colors duration-150 group-hover/line:w-0.5 group-hover/line:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText]"
-                />
-              </button>
-            )}
+            {hasReplies &&
+              thread.lines === "threads" &&
+              (!branch || (branch.open && !branch.empty)) && (
+                // For the pointer alone: the button with the number of replies does the same for everybody.
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  data-slot="comment-line"
+                  className="group/line flex min-h-0 w-6 flex-1 cursor-pointer justify-center border-0 bg-transparent p-0"
+                  onClick={() => branch?.setOpen(false)}
+                >
+                  <span
+                    data-slot="comment-line-mark"
+                    className="h-full w-px bg-border transition-colors duration-150 group-hover/line:w-0.5 group-hover/line:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText]"
+                  />
+                </button>
+              )}
           </div>
           <div data-slot="comment-main" className="min-w-0 flex-1">
             {content}
@@ -1035,6 +1057,7 @@ const asItems = (children: ReactNode) =>
     <li
       key={typeof child === "object" && "key" in child ? (child.key ?? i) : i}
       data-slot="comment-item"
+      className="empty:hidden"
     >
       {child}
     </li>
@@ -1073,17 +1096,18 @@ export const CommentReplies = forwardRef<HTMLDivElement, CommentRepliesProps>(
       onValueChange: onOpenChange,
       name: "open",
     });
+    const items = asItems(children);
+    const empty = items.length === 0;
     useIsomorphicLayoutEffect(() => {
-      setBranch?.({ open, setOpen });
+      setBranch?.({ open, empty, setOpen });
       return () => setBranch?.(null);
-    }, [open, setOpen, setBranch]);
+    }, [open, empty, setOpen, setBranch]);
     const reveal = useCallback(() => {
       revealParents();
       setOpen(true);
     }, [revealParents, setOpen]);
 
-    const items = asItems(children);
-    if (items.length === 0) return null;
+    if (empty) return null;
     return (
       <Collapsible
         ref={ref}
@@ -1146,7 +1170,10 @@ export interface CommentThreadOwnProps<Data extends CommentData> {
   user?: CommentAuthor | undefined;
   /** How deep replies go. Deeper ones stay at the last level and say whom they answer. Default `3`. */
   maxDepth?: number | undefined;
-  /** Which of `comments` comes first. Replies always begin with the oldest. Default `"oldest"`. */
+  /**
+   * Which of `comments` comes first: with `"newest"` they are sorted by their time, and those without one
+   * come first. With `"oldest"`, and in replies, they stand as you give them. Default `"oldest"`.
+   */
   order?: Order | undefined;
   /** Draws a line from each comment down along its replies, whose press folds them. Default `"threads"`. */
   lines?: "threads" | "none" | undefined;
@@ -1167,12 +1194,12 @@ export type CommentThreadProps<Data extends CommentData = CommentData> =
 const countAll = (comments: readonly CommentData[]): number =>
   comments.reduce((sum, { replies = [] }) => sum + 1 + countAll(replies), 0);
 
-/** Its moment, or `NaN` for what is none. */
+/** Its moment. One without a time, such as one on its way, is newer than all others. */
 function momentOf({ time }: CommentData): number {
   try {
-    return time == null ? Number.NaN : epochOf(time);
+    return time == null ? Number.POSITIVE_INFINITY : epochOf(time);
   } catch {
-    return Number.NaN;
+    return Number.POSITIVE_INFINITY;
   }
 }
 

@@ -55,6 +55,27 @@ test("the line beside replies folds them, and Tab passes it by", async ({ page }
   await expect(thread.getByText("Two")).toBeHidden();
 });
 
+test("Reply stands below the words, and what isn't drawn takes no room", async ({ page }) => {
+  await open(page);
+  const startOf = (selector: string) =>
+    page
+      .getByRole("region", { name: "Sent" })
+      .locator(selector)
+      .first()
+      .evaluate((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getBoundingClientRect().left;
+      });
+  expect(await startOf("[data-slot=comment-actions] button")).toBeCloseTo(
+    await startOf("[data-slot=comment-body]"),
+    0,
+  );
+  const thread = page.getByRole("region", { name: "Left out" });
+  const [list, comment] = [thread.getByRole("list"), thread.getByRole("article")];
+  expect((await list.boundingBox())?.y).toBe((await comment.boundingBox())?.y);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 320, height: 640 } });
   test("the deepest reply has room for words, and long ones wrap", async ({ page }) => {
@@ -62,5 +83,13 @@ test.describe("on a phone", () => {
     const body = page.getByText(/^https:/);
     expect((await body.boundingBox())?.width).toBeGreaterThan(180);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
+  test("the button that sends is right below the box, with a limit too", async ({ page }) => {
+    await open(page);
+    const form = page.getByTestId("form");
+    const field = await form.getByRole("textbox").boundingBox();
+    const send = await form.getByRole("button", { name: "Comment" }).boundingBox();
+    expect((send?.y ?? 0) - (field?.y ?? 0) - (field?.height ?? 0)).toBeLessThan(12);
   });
 });

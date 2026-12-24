@@ -165,7 +165,74 @@ describe("Reply", () => {
   });
 });
 
+describe("Reply on its way", () => {
+  it("can't be sent again from a box that was closed and opened", async () => {
+    const user = userEvent.setup();
+    let arrive = () => {};
+    const onReply = vi.fn(() => new Promise<void>((resolve) => (arrive = resolve)));
+    render(<One onReply={onReply} />);
+    const reply = screen.getByRole("button", { name: "Reply to Ana Silva" });
+    await user.click(reply);
+    await user.keyboard("Hello{Control>}{Enter}{/Control}");
+    await user.click(reply);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    await user.click(reply);
+    expect(box()).toHaveAttribute("readonly");
+    await user.keyboard("{Control>}{Enter}{/Control}");
+    expect(onReply).toHaveBeenCalledOnce();
+    await act(async () => arrive());
+    expect(screen.queryByRole("textbox")).toBeNull();
+    await user.click(reply);
+    expect(box()).toHaveValue("");
+  });
+
+  it("doesn't draw the replies again at each letter", async () => {
+    const user = userEvent.setup();
+    const replies = vi.fn((count: number) => `${count} answers`);
+    render(
+      <CommentThread
+        label="Comments"
+        comments={chain("A", "B")}
+        onReply={() => {}}
+        labels={{ replies }}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Reply to A" }));
+    expect(replies).toHaveBeenCalled();
+    replies.mockClear();
+    await user.type(box(), "Thanks");
+    expect(box()).toHaveValue("Thanks");
+    expect(replies).not.toHaveBeenCalled();
+  });
+});
+
 describe("CommentForm", () => {
+  it("counts in your own words, and says once what is too much", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <CommentForm
+        onSubmit={() => {}}
+        maxLength={5}
+        labels={{
+          limit: (max) => `Höchstens ${max} Zeichen`,
+          left: (left) => `Noch ${left} Zeichen`,
+          tooLong: (over) => `${over} Zeichen zu viel`,
+        }}
+      />,
+    );
+    expect(container).toHaveTextContent("Höchstens 5 Zeichen");
+    await user.type(box(), "Viere");
+    await waitFor(() => expect(container).toHaveTextContent("Noch 0 Zeichen"));
+    await user.keyboard("rl");
+    await user.click(screen.getByRole("button", { name: "Comment" }));
+    expect(box()).toHaveAccessibleDescription("2 Zeichen zu viel");
+    expect(container).not.toHaveTextContent(/character/);
+    const seen = [...container.querySelectorAll("p,[data-slot^=character-count-]")].filter(
+      (element) => /zu viel/.test(element.textContent ?? ""),
+    );
+    expect(seen).toHaveLength(1);
+  });
+
   it("sends with Ctrl+Enter, and not nothing", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
@@ -251,6 +318,39 @@ describe("CommentThread", () => {
     await waitFor(() => expect(screen.queryByRole("article", { name: /^B/ })).toBeNull());
     await user.click(fold);
     expect(article(/^B/)).toBeInTheDocument();
+  });
+
+  it("draws no line for replies that there aren't", () => {
+    const { rerender } = render(<One replies={<CommentReplies>{[]}</CommentReplies>} />);
+    const line = () => document.querySelector("[data-slot=comment-line]");
+    expect(line()).toBeNull();
+    rerender(
+      <One
+        replies={
+          <CommentReplies>
+            <Comment author={ben}>I oiled it.</Comment>
+          </CommentReplies>
+        }
+      />,
+    );
+    expect(line()).not.toBeNull();
+  });
+
+  it("takes comments without a time for the newest", () => {
+    const at = (id: string, day?: number): CommentData => ({
+      ...{ id, author: ana, body: id },
+      time: day ? `2024-03-0${day}T10:00:00Z` : null,
+    });
+    render(
+      <CommentThread
+        label="Comments"
+        order="newest"
+        comments={[at("one", 1), at("sending"), at("three", 3), at("two", 2)]}
+      />,
+    );
+    expect(
+      [...document.querySelectorAll("[data-slot=comment-body]")].map((body) => body.textContent),
+    ).toEqual(["sending", "three", "two", "one"]);
   });
 
   it("begins with the oldest or the newest, and leaves the replies as they came", () => {
