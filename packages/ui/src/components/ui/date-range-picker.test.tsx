@@ -302,6 +302,54 @@ describe("with times", () => {
   });
 });
 
+describe("with times and limits", () => {
+  it("takes a time at once where nothing has to be applied", async () => {
+    const at = user();
+    const onValueChange = vi.fn();
+    render(
+      <Typed
+        granularity="minute"
+        needsConfirm={false}
+        defaultValue={{ start: "2026-12-24T22:00", end: "2026-12-25T06:00" }}
+        onValueChange={onValueChange}
+      />,
+    );
+    await at.click(opener());
+    await popup();
+    const end = within(inPopup().getByRole("group", { name: "End time" }));
+    await at.click(end.getByRole("spinbutton", { name: /hour/ }));
+    await at.keyboard("0730");
+    expect(onValueChange).toHaveBeenLastCalledWith({
+      start: "2026-12-24T22:00",
+      end: "2026-12-25T07:30",
+    });
+    expect(screen.getByRole("dialog")).toBeVisible();
+  });
+
+  it("begins a range on the first day at the first minute allowed", async () => {
+    const at = user();
+    const onValueChange = vi.fn();
+    render(
+      <Typed
+        granularity="minute"
+        min="2026-12-10T14:00"
+        max="2026-12-12T18:00"
+        onValueChange={onValueChange}
+      />,
+    );
+    await at.click(opener());
+    await popup();
+    await at.click(day("10 December"));
+    await at.click(day("12 December"));
+    expect(inPopup().queryByRole("alert")).toBeNull();
+    await at.click(button("Apply"));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith({
+      start: "2026-12-10T14:00",
+      end: "2026-12-12T18:00",
+    });
+  });
+});
+
 it("submits both names, and goes back to its default when the form resets", async () => {
   const at = user();
   const onSubmit = vi.fn();

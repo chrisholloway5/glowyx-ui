@@ -255,6 +255,7 @@ export function DateRangePicker({
         }}
         resetRef={resetRef}
         resets={resets}
+        disabled={shared.disabled}
       >
         <PickerContext.Provider
           value={{ shared, value, commit, needsConfirm, defaultTimes, side, setSide }}
@@ -294,7 +295,10 @@ const choosingClasses = [
  * for the value and what DateRangePicker says already.
  */
 export const DateRangePickerField = forwardRef<HTMLDivElement, DateRangePickerFieldProps>(
-  function DateRangePickerField({ className, onKeyDown, onBlur, onFocus, ...props }, forwardedRef) {
+  function DateRangePickerField(
+    { className, onKeyDown, onFocusCapture, onBlur, onFocus, ...props },
+    forwardedRef,
+  ) {
     const { shared, value, commit, side, setSide } = usePicker("DateRangePickerField");
     const { open } = useDatePopup();
     const frame = useDatePopupFrame();
@@ -326,7 +330,10 @@ export const DateRangePickerField = forwardRef<HTMLDivElement, DateRangePickerFi
           if (!open && event.altKey && event.key === "ArrowDown") setSide(sideOf(event.target));
           frame.onKeyDown(event);
         }}
-        onFocusCapture={frame.onFocusCapture}
+        onFocusCapture={(event) => {
+          onFocusCapture?.(event);
+          frame.onFocusCapture(event);
+        }}
         onBlur={(event) => {
           onBlur?.(event);
           frame.onBlur(event);
@@ -488,14 +495,27 @@ function DateRangePickerPanel({
   const finished = (range: DateRange) =>
     range.start && range.end ? true : Boolean(allowOpen && (range.start || range.end));
 
-  const choose = (next: DateRange, isAll = Boolean(next.start && next.end)) => {
+  /** On the first or the last day that is allowed, a time beyond the limit gives way to it. */
+  const timeOn = (day: string | null | undefined, time: PlainTime | null) => {
+    const nearest = day && time ? clampDate(`${day}T${time}`, min, max) : "";
+    return (nearest.slice(0, 10) === day && nearest.slice(11, 16)) || time;
+  };
+  const choose = (range: DateRange, isAll = Boolean(range.start && range.end)) => {
     setSide(null);
+    const next: Draft = {
+      ...current,
+      range,
+      times: [
+        locked === "start" ? times[0] : timeOn(range.start, times[0]),
+        locked === "end" ? times[1] : timeOn(range.end, times[1]),
+      ],
+    };
     if (needsConfirm || !isAll) {
-      setDraft({ ...current, range: next });
+      setDraft(next);
       return;
     }
     setDraft(null);
-    commit(orNull(compose({ range: next, times })));
+    commit(orNull(compose(next)));
     if (!isByArrow.current) close();
   };
 
@@ -508,19 +528,19 @@ function DateRangePickerPanel({
     : (side ?? (range.start && !range.end ? "end" : range.end && !range.start ? "start" : null));
   const open: DateRange = wanted ? { ...range, [wanted]: null } : range;
 
-  const composed = compose(current);
-  const isTimed = !hasTime || ((!range.start || times[0]) && (!range.end || times[1]));
+  const isTimedWith = (times: Draft["times"]) =>
+    !hasTime || ((!range.start || times[0]) && (!range.end || times[1]));
   const isOut = (date: string | null | undefined, side: DateRangeSide) =>
     hasTime && date && side !== locked && clampDate(date, min, max) !== date;
-  const problem = !isTimed
-    ? undefined
-    : composed.start && composed.end && composed.end < composed.start
-      ? words.reversed
-      : isOut(composed.start, "start") || isOut(composed.end, "end")
-        ? words.outOfRange
-        : undefined;
+  const problemWith = (times: Draft["times"]) => {
+    if (!isTimedWith(times)) return undefined;
+    const { start, end } = compose({ range, times });
+    if (start && end && end < start) return words.reversed;
+    return isOut(start, "start") || isOut(end, "end") ? words.outOfRange : undefined;
+  };
+  const problem = problemWith(times);
   const isComplete =
-    Boolean(isTimed) && !problem && (finished(range) || (!range.start && !range.end));
+    Boolean(isTimedWith(times)) && !problem && (finished(range) || (!range.start && !range.end));
 
   const panel: PanelContextValue = {
     ...{ range, times, view, needsConfirm, open, choose, problem, isComplete },
@@ -530,9 +550,16 @@ function DateRangePickerPanel({
       const date = range[next];
       if (date) view.show({ start: date, end: date });
     },
-    setTimes: (next) => setDraft({ ...current, times: next }),
+    setTimes: (next) => {
+      if (needsConfirm || !finished(range) || !isTimedWith(next) || problemWith(next)) {
+        setDraft({ ...current, times: next });
+        return;
+      }
+      setDraft(null);
+      commit(orNull(compose({ range, times: next })));
+    },
     apply: () => {
-      commit(orNull(composed));
+      commit(orNull(compose(current)));
       close();
     },
   };
@@ -609,7 +636,7 @@ export type DateRangePickerCalendarProps = Omit<
 
 /** The months in the popup, and with `granularity="minute"` the two times below them. It takes RangeCalendar's props but for the value and the limits. */
 export const DateRangePickerCalendar = forwardRef<HTMLDivElement, DateRangePickerCalendarProps>(
-  function DateRangePickerCalendar({ marks, ...props }, ref) {
+  function DateRangePickerCalendar({ marks, className, ...props }, ref) {
     const { shared, side } = usePicker("DateRangePickerCalendar");
     const { min, max, locked, minDays, maxDays, isDateDisabled, acrossDisabled } = shared;
     const { disabled, readOnly, granularity } = shared;
@@ -629,6 +656,8 @@ export const DateRangePickerCalendar = forwardRef<HTMLDivElement, DateRangePicke
           {...props}
           {...{ minDays, maxDays, isDateDisabled, acrossDisabled, disabled, readOnly }}
           ref={ref}
+          // On a phone the popup is a little wider than a month.
+          className={cn("mx-auto", className)}
           min={from}
           max={to}
           value={open}
