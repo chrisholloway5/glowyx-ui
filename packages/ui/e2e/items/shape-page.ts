@@ -45,7 +45,7 @@ export function shapePage(id: string) {
 
   return {
     wear,
-    open: async (page: Page, scene: "Nested" | "Popups", options: ShapeOptions = {}) => {
+    open: async (page: Page, scene: "Nested" | "Popups" | "Fields", options: ShapeOptions = {}) => {
       await open(page, scene, options);
       await page.addStyleTag({ content: options.moving ? css : `${css}${still}` });
       await wear(page, options);

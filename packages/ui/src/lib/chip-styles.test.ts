@@ -7,11 +7,12 @@ import { fieldVariants } from "./field-variants.js";
 
 const sizes: FieldSize[] = ["sm", "md", "lg"];
 
-/** The number in the one class that starts with `name`: a quarter of a rem each, 4px. */
+/** The number in the one class that starts with `name`: a quarter of a rem each, 4px. Of a `min()` the first one, which holds at Input's usual height. */
 const steps = (classes: string, name: string) => {
   const found = defaultClasses(classes).filter((each) => each.startsWith(`${name}-`));
   expect(found, name).toHaveLength(1);
-  return Number(found[0]?.slice(name.length + 1)) * 4;
+  const value = found[0]?.slice(name.length + 1) ?? "";
+  return Number(value.match(/^\[min\(--spacing\(([\d.]+)\)/)?.[1] ?? value) * 4;
 };
 
 describe("chipClasses", () => {
