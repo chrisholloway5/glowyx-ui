@@ -26,6 +26,7 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useElapsed } from "../../hooks/use-elapsed.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { formatDuration } from "../../lib/duration-format.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -45,7 +46,10 @@ export type ProcessStepStatus = RunStatus | "skipped";
 
 /** What ProcessStepsSummary says something about. */
 export interface ProcessStepsPlace {
-  /** The step that counts most now, from 1: a failed one, one that waits, one that runs, the next. */
+  /**
+   * The step that counts most now, from 1: a failed one, one that waits, one that runs, the next. 0
+   * while there are none.
+   */
   step: number;
   count: number;
   /** Its title, when that is text. */
@@ -70,6 +74,7 @@ const words: ProcessStepsLabels & { status: Record<ProcessStepStatus, string> } 
   status: { ...runStatusLabels, skipped: "Skipped" },
   progress: (percent) => `Running, ${percent}`,
   summary: ({ step, count, title, status }) => {
+    if (count === 0) return "No steps yet";
     if (status === "done") return count === 1 ? "Done" : `All ${count} steps are done`;
     const where = `Step ${step} of ${count}`;
     const what = title ? `: ${title}` : "";
@@ -130,7 +135,7 @@ const EndedContext = createContext(false);
 
 interface Step {
   status: ProcessStepStatus;
-  progress: number | undefined;
+  progress: number | null | undefined;
   hasContent: boolean;
 }
 const StepContext = createContext<Step | null>(null);
@@ -171,7 +176,9 @@ const toStatus = (status: string | undefined): ProcessStepStatus =>
 const urgency: readonly ProcessStepStatus[] = ["error", "waiting", "running", "stopped", "pending"];
 
 function placeIn(steps: readonly { status: ProcessStepStatus; node: ReactNode }[]) {
-  const status = urgency.find((one) => steps.some((step) => step.status === one)) ?? "done";
+  const status =
+    urgency.find((one) => steps.some((step) => step.status === one)) ??
+    (steps.length > 0 ? "done" : "pending");
   const at = steps.findIndex((step) => step.status === status);
   const step = status === "done" ? steps.length : at + 1;
   const node = steps[step - 1]?.node;
@@ -274,6 +281,20 @@ export const ProcessSteps = forwardRef<HTMLDivElement, ProcessStepsProps>(functi
   const folds = foldDone && done >= FOLD_FROM;
   const shown = folds && !isUnfolded ? steps.slice(done) : steps;
   const count = shown.length + (folds ? 1 : 0);
+
+  const fold = useRef<HTMLButtonElement>(null);
+  const hadFocus = useRef<Element | null>(null);
+  const foldedBefore = useRef(steps.length - shown.length);
+  // No dependencies: what has gone for another reason mustn't be taken for folded later.
+  useIsomorphicLayoutEffect(() => {
+    const folded = steps.length - shown.length;
+    const isGone = hadFocus.current?.isConnected === false;
+    // The step that had the focus is in the row now, so the focus goes there too.
+    if (isGone && folded > foldedBefore.current) fold.current?.focus({ preventScroll: true });
+    if (isGone) hadFocus.current = null;
+    foldedBefore.current = folded;
+  });
+
   const row = orientation === "horizontal" && count > 1 ? `n${count}` : undefined;
 
   return (
@@ -297,10 +318,17 @@ export const ProcessSteps = forwardRef<HTMLDivElement, ProcessStepsProps>(functi
                 role="list"
                 aria-label={label}
                 className={cn("grid list-none grid-cols-1", densityClasses[density])}
+                onFocus={({ target }) => {
+                  hadFocus.current = target;
+                }}
+                onBlur={() => {
+                  hadFocus.current = null;
+                }}
               >
                 {folds && (
                   <Row status="done" row={row}>
                     <button
+                      ref={fold}
                       type="button"
                       data-slot="process-steps-fold"
                       aria-expanded={isUnfolded}
@@ -361,7 +389,13 @@ const markClasses: Record<ProcessStepStatus, string> = {
   skipped: "border border-input border-dashed text-muted-foreground",
 };
 
-function Mark({ status, progress }: { status: ProcessStepStatus; progress: number | undefined }) {
+function Mark({
+  status,
+  progress,
+}: {
+  status: ProcessStepStatus;
+  progress: number | null | undefined;
+}) {
   const Icon = icons[status];
   return (
     <span
@@ -400,7 +434,7 @@ const gapClasses = { comfortable: "not-last:pb-6", compact: "not-last:pb-3" };
 
 interface RowProps extends PartProps<"li"> {
   status: ProcessStepStatus;
-  progress?: number | undefined;
+  progress?: number | null | undefined;
   row: string | undefined;
 }
 
@@ -438,8 +472,8 @@ export interface ProcessStepOwnProps {
    * that isn't known counts as pending. Default `"pending"`.
    */
   status?: ProcessStepStatus | undefined;
-  /** How far a running step has got, from 0 to 100. Without it, the ring turns. */
-  progress?: number | undefined;
+  /** How far a running step has got, from 0 to 100. Without it, or with `null`, the ring turns. */
+  progress?: number | null | undefined;
   /** Whether its ProcessStepContent is open, when you decide that. */
   open?: boolean | undefined;
   /**
@@ -522,7 +556,7 @@ export const ProcessStepTitle = forwardRef<HTMLElement, ProcessStepTitleProps>(
     if (!step) throw new Error("Glowyx UI: ProcessStepTitle must be inside a ProcessStep.");
     const { status, progress, hasContent } = step;
     const word =
-      status === "running" && progress !== undefined
+      status === "running" && progress != null
         ? words.progress(
             new Intl.NumberFormat(locale, { style: "percent" }).format(
               Math.floor(Math.min(100, Math.max(0, progress))) / 100,

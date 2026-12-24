@@ -55,8 +55,9 @@ const stepProps: PropDocs<ProcessStepOwnProps> = {
       "Where it is. waiting needs a person to go on. After a step that failed or was stopped, a pending one is drawn as skipped.",
   },
   progress: {
-    type: "number",
-    description: "How far a running step has got, from 0 to 100. Without it, the ring turns.",
+    type: "number | null",
+    description:
+      "How far a running step has got, from 0 to 100. Without it, or with null, the ring turns.",
   },
   open: {
     type: "boolean",

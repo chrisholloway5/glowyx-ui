@@ -93,6 +93,26 @@ describe("ProcessSteps", () => {
     expect(items()).toEqual(["Fetch, Done", "Build, Failed", "Test, Skipped", "Publish, Skipped"]);
   });
 
+  it("doesn't call a job done that has no steps yet", async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Job states={["running"]} />);
+    rerender(<Job states={[]} />);
+    expect(summary()).toBe("No steps yet");
+    await act(async () => void (await vi.advanceTimersByTimeAsync(700)));
+    expect(said()).toBeEmptyDOMElement();
+  });
+
+  it("says nothing of how far a step is when that is null", () => {
+    render(
+      <ProcessSteps>
+        <ProcessStep status="running" progress={null}>
+          <ProcessStepTitle>Upload</ProcessStepTitle>
+        </ProcessStep>
+      </ProcessSteps>,
+    );
+    expect(items()).toEqual(["Upload, Running"]);
+  });
+
   it("takes a word it doesn't know for pending", () => {
     render(<Job states={["queued" as ProcessStepStatus]} />);
     expect(items()).toEqual(["Fetch, Pending"]);
@@ -144,6 +164,13 @@ describe("ProcessSteps", () => {
     expect(screen.getByRole("button", { expanded: true })).toHaveFocus();
     // Counted over all of them, folded or not.
     expect(summary()).toBe("Step 4 of 5: Publish");
+  });
+
+  it("keeps the focus when the step that has it is folded away", () => {
+    const { rerender } = render(<Job withLogs foldDone states={["done", "done", "running"]} />);
+    act(() => screen.getByRole("button", { name: /Test/ }).focus());
+    rerender(<Job withLogs foldDone states={["done", "done", "done", "running"]} />);
+    expect(screen.getByRole("button", { name: "3 done" })).toHaveFocus();
   });
 
   it("doesn't fold two", () => {
