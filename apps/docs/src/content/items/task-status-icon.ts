@@ -87,4 +87,8 @@ export default {
     "Hidden from screen readers, so put the state in words beside it. Where there is no room for a word, as in a narrow table, name it with label. Each state has a shape of its own, so nobody has to tell the colours apart.",
   motion:
     "While a task is pending, a quarter of the ring turns once a second. When it ends, the ring closes from where it is and the mark draws itself, in half a second; an error shakes once, by 2 units of 24. All of it is CSS, and nothing plays for a state the page opens with. With reduced motion nothing turns: a pending ring stands still with a gap in it, and changes are instant.",
+  size: {
+    limit: 1800,
+    why: "It holds six drawings, two looks and the times of every change between them, and it stands in for a spinner and four status icons.",
+  },
 } as const satisfies Item;
