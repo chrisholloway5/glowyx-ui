@@ -39,6 +39,8 @@ type Box<T> = { value: T } | null;
 interface Shown<T> {
   /** What is shown instead of the saved value. */
   choice: Box<T>;
+  /** The saved value it stands in for: another one ends it. */
+  saved: T;
   pending: boolean;
   error: unknown;
 }
@@ -47,7 +49,7 @@ interface Shown<T> {
 const LONGEST = 2 ** 31 - 1;
 
 /** Sends one change at a time, and always the newest. It lives longer than its component. */
-function createSender<T>(first: UseOptimisticValueOptions<T>, show: (next: Shown<T>) => void) {
+function createSender<T>(first: UseOptimisticValueOptions<T>, onChange: (next: Shown<T>) => void) {
   let options = first;
   let waiting: Box<T> = null;
   let sending: { value: T; saved: T } | null = null;
@@ -56,6 +58,7 @@ function createSender<T>(first: UseOptimisticValueOptions<T>, show: (next: Shown
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const same = (a: T, b: T) => (options.isEqual ?? Object.is)(a, b);
+  const show = (next: Omit<Shown<T>, "saved">) => onChange({ ...next, saved: options.value });
   const onServer = () => (accepted ? accepted.value : options.value);
 
   function settle(request: typeof sending, answer: CommitAnswer<T>, failure: Box<unknown>) {
@@ -96,7 +99,7 @@ function createSender<T>(first: UseOptimisticValueOptions<T>, show: (next: Shown
       settle(request, undefined, { value: reason ?? new Error("The change wasn't saved.") });
     try {
       const answer = options.onCommit(value);
-      if (answer && "then" in answer) {
+      if (answer && typeof answer === "object" && "then" in answer) {
         answer.then((late) => settle(request, late, null), fail);
       } else {
         settle(request, answer, null);
@@ -110,7 +113,10 @@ function createSender<T>(first: UseOptimisticValueOptions<T>, show: (next: Shown
     update(next: UseOptimisticValueOptions<T>) {
       const changed = !same(options.value, next.value);
       options = next;
-      if (changed) accepted = null;
+      if (!changed) return;
+      // The page only now shows the change before the one on its way. That is no word on this one.
+      if (sending && accepted && same(accepted.value, next.value)) sending.saved = next.value;
+      accepted = null;
     },
     set(next: T | ((last: T) => T)) {
       const last = waiting ?? sending;
@@ -145,18 +151,19 @@ export function useOptimisticValue<T>(
   options: UseOptimisticValueOptions<T>,
 ): UseOptimisticValueReturn<T> {
   const { value: saved, isEqual = Object.is } = options;
-  const [shown, setShown] = useState<Shown<T>>({ choice: null, pending: false, error: null });
+  const [shown, setShown] = useState<Shown<T>>({
+    choice: null,
+    saved,
+    pending: false,
+    error: null,
+  });
   const [sender] = useState(() => createSender(options, setShown));
-  const [before, setBefore] = useState<{ value: T }>({ value: saved });
 
   let { choice } = shown;
   // In the same render: an effect would show the old choice once more.
-  if (!isEqual(before.value, saved)) {
-    setBefore({ value: saved });
-    if (!shown.pending && choice) {
-      choice = null;
-      setShown({ ...shown, choice });
-    }
+  if (choice && !shown.pending && !isEqual(shown.saved, saved)) {
+    choice = null;
+    setShown({ ...shown, choice });
   }
 
   useInsertionEffect(() => sender.update(options));

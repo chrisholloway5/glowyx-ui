@@ -157,6 +157,33 @@ describe("useOptimisticValue", () => {
     expect(result.current).toMatchObject({ value: 3, pending: false });
   });
 
+  it("doesn't take the late echo of an earlier change for the answer to this one", async () => {
+    const { result, set, save, answer } = setup();
+    set(2);
+    set(3);
+    await answer(0);
+    save(2);
+    expect(result.current).toMatchObject({ value: 3, pending: true });
+    await answer(1);
+    expect(result.current).toMatchObject({ value: 3, pending: false });
+    save(3);
+    save(4);
+    expect(result.current.value).toBe(4);
+  });
+
+  it("survives a list that is made anew at every render without isEqual", () => {
+    const { result } = renderHook(() => useOptimisticValue({ value: ["new"], onCommit: () => {} }));
+    act(() => result.current.set(["new", "blue"]));
+    expect(result.current).toMatchObject({ value: ["new"], pending: false });
+  });
+
+  it("counts any other answer as saved", () => {
+    const onCommit = vi.fn(() => true as unknown as undefined);
+    const { result, set } = setup({ onCommit });
+    set(2);
+    expect(result.current).toMatchObject({ value: 2, error: null });
+  });
+
   it("counts as saved without a promise, and catches what is thrown", () => {
     const onCommit = vi.fn();
     const { result, set } = setup({ onCommit });
