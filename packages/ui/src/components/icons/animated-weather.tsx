@@ -100,38 +100,44 @@ const run = (d: string, delay: number): IconPart => ({
   },
 });
 
-export const AnimatedSunIcon = /* @__PURE__ */ create("AnimatedSunIcon", () => [
-  { shape: "circle", attrs: { cx: 12, cy: 12, r: 4 }, fill: true },
-  line(
-    "M19 12h2M16.95 16.95l1.41 1.41M12 19v2M7.05 16.95l-1.41 1.41M5 12H3M7.05 7.05 5.64 5.64M12 5V3M16.95 7.05l1.41-1.41",
-    // By exactly one ray, which looks as it did before.
-    {
-      duration: 700,
-      origin: [12, 12],
-      easing: "ease-in-out",
-      keyframes: [{ rotate: "0deg" }, { rotate: "45deg" }],
-    },
-  ),
-]);
+export const AnimatedSunIcon = /* @__PURE__ */ create(
+  "AnimatedSunIcon",
+  (): readonly IconPart[] => [
+    { shape: "circle", attrs: { cx: 12, cy: 12, r: 4 }, fill: true },
+    line(
+      "M19 12h2M16.95 16.95l1.41 1.41M12 19v2M7.05 16.95l-1.41 1.41M5 12H3M7.05 7.05 5.64 5.64M12 5V3M16.95 7.05l1.41-1.41",
+      // By exactly one ray, which looks as it did before.
+      {
+        duration: 700,
+        origin: [12, 12],
+        easing: "ease-in-out",
+        keyframes: [{ rotate: "0deg" }, { rotate: "45deg" }],
+      },
+    ),
+  ],
+);
 
-export const AnimatedMoonIcon = /* @__PURE__ */ create("AnimatedMoonIcon", () => [
-  {
-    shape: "path",
-    attrs: { d: "M21 12.12A9 9 0 1 1 11.88 3 6.5 6.5 0 0 0 21 12.12z" },
-    fill: true,
-    motion: swing(-10, 900, [12, 12]),
-  },
-  line("M18 4v4M16 6h4", {
-    duration: 900,
-    origin: [18, 6],
-    keyframes: [
-      { scale: "1", opacity: 1, easing: "ease-out" },
-      { scale: "0.4", opacity: 0, offset: 0.3, easing: "ease-out" },
-      { scale: "1.2", opacity: 1, offset: 0.7, easing: "ease-in-out" },
-      { scale: "1", opacity: 1 },
-    ],
-  }),
-]);
+export const AnimatedMoonIcon = /* @__PURE__ */ create(
+  "AnimatedMoonIcon",
+  (): readonly IconPart[] => [
+    {
+      shape: "path",
+      attrs: { d: "M21 12.12A9 9 0 1 1 11.88 3 6.5 6.5 0 0 0 21 12.12z" },
+      fill: true,
+      motion: swing(-10, 900, [12, 12]),
+    },
+    line("M18 4v4M16 6h4", {
+      duration: 900,
+      origin: [18, 6],
+      keyframes: [
+        { scale: "1", opacity: 1, easing: "ease-out" },
+        { scale: "0.4", opacity: 0, offset: 0.3, easing: "ease-out" },
+        { scale: "1.2", opacity: 1, offset: 0.7, easing: "ease-in-out" },
+        { scale: "1", opacity: 1 },
+      ],
+    }),
+  ],
+);
 
 export const AnimatedCloudIcon = /* @__PURE__ */ create("AnimatedCloudIcon", () => [
   cloud(6, drift(2, 1200)),
@@ -163,32 +169,35 @@ export const AnimatedSnowIcon = /* @__PURE__ */ create("AnimatedSnowIcon", () =>
   line("M14 21v.01", fall(0, 1.8, 1300, 250, 0.8)),
 ]);
 
-export const AnimatedLightningIcon = /* @__PURE__ */ create("AnimatedLightningIcon", () => {
-  const dash = { strokeDasharray: "100px 200px" };
-  const undrawn = { ...dash, strokeDashoffset: "101px" };
-  const drawn = { ...dash, strokeDashoffset: "0px" };
-  return [
-    // Open below, where the bolt comes out.
-    { shape: "path", attrs: { d: cloudEdge(3) }, fill: true },
-    {
-      shape: "path",
-      attrs: { d: "M12.75 11.5 10 16h4l-2.75 5", pathLength: 100 },
-      // Fast flashes can bring on seizures (WCAG 2.3.1): in more than a second the bolt goes and comes
-      // back once, and the wait at the end belongs to it.
-      motion: {
-        duration: 1200,
-        keyframes: [
-          { ...drawn, opacity: 1, offset: 0, easing: "ease-out" },
-          { ...drawn, opacity: 0, offset: 0.2 },
-          { ...undrawn, opacity: 0, offset: 0.2 },
-          { ...undrawn, opacity: 1, offset: 0.25, easing: "ease-in" },
-          { ...drawn, opacity: 1, offset: 0.45 },
-          { ...drawn, opacity: 1, offset: 1 },
-        ],
+export const AnimatedLightningIcon = /* @__PURE__ */ create(
+  "AnimatedLightningIcon",
+  (): readonly IconPart[] => {
+    const dash = { strokeDasharray: "100px 200px" };
+    const undrawn = { ...dash, strokeDashoffset: "101px" };
+    const drawn = { ...dash, strokeDashoffset: "0px" };
+    return [
+      // Open below, where the bolt comes out.
+      { shape: "path", attrs: { d: cloudEdge(3) }, fill: true },
+      {
+        shape: "path",
+        attrs: { d: "M12.75 11.5 10 16h4l-2.75 5", pathLength: 100 },
+        // Fast flashes can bring on seizures (WCAG 2.3.1): in more than a second the bolt goes and comes
+        // back once, and the wait at the end belongs to it.
+        motion: {
+          duration: 1200,
+          keyframes: [
+            { ...drawn, opacity: 1, offset: 0, easing: "ease-out" },
+            { ...drawn, opacity: 0, offset: 0.2 },
+            { ...undrawn, opacity: 0, offset: 0.2 },
+            { ...undrawn, opacity: 1, offset: 0.25, easing: "ease-in" },
+            { ...drawn, opacity: 1, offset: 0.45 },
+            { ...drawn, opacity: 1, offset: 1 },
+          ],
+        },
       },
-    },
-  ];
-});
+    ];
+  },
+);
 
 export const AnimatedWindIcon = /* @__PURE__ */ create("AnimatedWindIcon", () => [
   run("M3 8.5h7a2.75 2.75 0 1 0-2.6-3.65", 0),
@@ -202,31 +211,34 @@ export const AnimatedFogIcon = /* @__PURE__ */ create("AnimatedFogIcon", () => [
   line("M3 20h3M10 20h11", drift(-1.5, 1400)),
 ]);
 
-export const AnimatedThermometerIcon = /* @__PURE__ */ create("AnimatedThermometerIcon", () => {
-  const level = (share: number) => ({ strokeDasharray: `${share}px 200px` });
-  return [
-    {
-      shape: "path",
-      attrs: { d: "M9 13.15V6a3 3 0 0 1 6 0v7.15a4.5 4.5 0 1 1-6 0z" },
-      fill: true,
-    },
-    { shape: "circle", attrs: { cx: 12, cy: 16.5, r: 0.75 } },
-    {
-      shape: "path",
-      attrs: { d: "M12 16.5v-10", pathLength: 100, strokeDasharray: "60 200" },
-      motion: {
-        duration: 1000,
-        easing: "ease-in-out",
-        keyframes: [
-          level(60),
-          { ...level(100), offset: 0.4 },
-          { ...level(45), offset: 0.75 },
-          level(60),
-        ],
+export const AnimatedThermometerIcon = /* @__PURE__ */ create(
+  "AnimatedThermometerIcon",
+  (): readonly IconPart[] => {
+    const level = (share: number) => ({ strokeDasharray: `${share}px 200px` });
+    return [
+      {
+        shape: "path",
+        attrs: { d: "M9 13.15V6a3 3 0 0 1 6 0v7.15a4.5 4.5 0 1 1-6 0z" },
+        fill: true,
       },
-    },
-  ];
-});
+      { shape: "circle", attrs: { cx: 12, cy: 16.5, r: 0.75 } },
+      {
+        shape: "path",
+        attrs: { d: "M12 16.5v-10", pathLength: 100, strokeDasharray: "60 200" },
+        motion: {
+          duration: 1000,
+          easing: "ease-in-out",
+          keyframes: [
+            level(60),
+            { ...level(100), offset: 0.4 },
+            { ...level(45), offset: 0.75 },
+            level(60),
+          ],
+        },
+      },
+    ];
+  },
+);
 
 export const AnimatedCloudMoonIcon = /* @__PURE__ */ create("AnimatedCloudMoonIcon", () => {
   const up = rise(2.5, 800);
@@ -239,8 +251,11 @@ export const AnimatedCloudMoonIcon = /* @__PURE__ */ create("AnimatedCloudMoonIc
   ];
 });
 
-export const AnimatedSunriseIcon = /* @__PURE__ */ create("AnimatedSunriseIcon", () => [
-  { shape: "path", attrs: { d: "M7 15a5 5 0 0 1 10 0" }, fill: true, motion: rise(2.5, 800) },
-  { ...line("M12 7V5M6.34 9.34 4.93 7.93M17.66 9.34l1.41-1.41"), motion: rise(2.5, 800) },
-  line("M3 15h18M8 19h8"),
-]);
+export const AnimatedSunriseIcon = /* @__PURE__ */ create(
+  "AnimatedSunriseIcon",
+  (): readonly IconPart[] => [
+    { shape: "path", attrs: { d: "M7 15a5 5 0 0 1 10 0" }, fill: true, motion: rise(2.5, 800) },
+    { ...line("M12 7V5M6.34 9.34 4.93 7.93M17.66 9.34l1.41-1.41"), motion: rise(2.5, 800) },
+    line("M3 15h18M8 19h8"),
+  ],
+);
