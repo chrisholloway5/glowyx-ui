@@ -43,6 +43,18 @@ const light = (root: Locator) =>
     Number((el as HTMLElement).style.getPropertyValue("--glowyx-tilt-card-light")),
   );
 
+/** The least that it is lit in the next 40 frames. */
+const leastLight = (root: Locator) =>
+  root.evaluate(async (el) => {
+    let least = 1;
+    for (let i = 0; i < 40; i++) {
+      await new Promise(requestAnimationFrame);
+      const now = (el as HTMLElement).style.getPropertyValue("--glowyx-tilt-card-light");
+      least = Math.min(least, Number(now));
+    }
+    return least;
+  });
+
 /**
  * Whether the browser draws perspective. Playwright's WebKit for Windows doesn't: it makes all of a
  * turned element equally smaller or larger, and its hit test does the same. There the edge that
@@ -83,8 +95,9 @@ test("holds on at every edge, and turns once", async ({ page }) => {
     for (const step of [2, 1, 0]) {
       await page.mouse.move(left + (i > 1 ? step : 0), top + (i > 1 ? 0 : step));
       await page.waitForTimeout(600);
-      // A card that has let go is on its way down by now, and still has data-tilting.
-      await expect.poll(() => light(root)).toBeGreaterThan(0.9);
+      // A card that lets go still has data-tilting, and takes hold again after a few frames.
+      await expect.poll(() => light(root)).toBe(1);
+      expect(await leastLight(root)).toBeGreaterThan(0.995);
     }
     // The side nearest the pointer has come forward: the card is still what the pointer is on.
     if (depth) {
