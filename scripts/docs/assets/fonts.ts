@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { FontItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { axesFamilyOf, familyOf, stackOf } from "../../../apps/docs/src/site/fonts/family.ts";
+import { italicFile } from "../../../apps/docs/src/site/fonts/install.ts";
 import { hasSign, signsOf, writeSigns } from "../../../apps/docs/src/site/fonts/signs.ts";
 import { ownTexts } from "../../../apps/docs/src/site/fonts/specimens.ts";
 import { loadItems, repo } from "../../items/load.ts";
@@ -24,6 +25,13 @@ export interface FontFiles extends Pinned {
   files: Readonly<Record<string, number>>;
   /** The one with every axis, for Latin letters. */
   axes?: Readonly<Record<string, number>>;
+  /** Its italics for Latin letters, in the regular weight where it has several files. */
+  italic?: Readonly<Record<string, number>>;
+  /**
+   * For a font of another script than Latin: what its letters weigh, in one weight. Of a font in a
+   * hundred files it is the usual file.
+   */
+  own?: number;
   /** What they can write, as site/fonts/signs.ts writes it. */
   signs: string;
 }
@@ -75,6 +83,21 @@ function shown({ about, font }: FontItem, faces: readonly Face[]): readonly Face
   return font.subsets.length > 0 ? faces : faces.map(withoutRange);
 }
 
+/** What a browser loads for a text in the script that the font is made for. */
+function ownBytes(item: FontItem, faces: readonly Face[], sizes: Readonly<Record<string, number>>) {
+  const { about, font } = item;
+  const text = ownTexts(item);
+  if (!text) return undefined;
+  const weight = font.weights?.find((each) => each === "400") ?? font.weights?.[0];
+  const needed = faces
+    .filter((face) => !weight || face.file.includes(`-${weight}-`))
+    // One that isn't cut has everything in the file for Latin letters.
+    .filter((face) => !face.range || (!LATIN.test(face.file) && isFor(face, text)))
+    .map(({ file }) => sizes[file] ?? 0);
+  const all = needed.reduce((sum, size) => sum + size, 0);
+  return about?.sliced ? Math.round(all / needed.length) : all;
+}
+
 interface Made {
   row: FontFiles;
   /** By name: the woff2 files and the licence. */
@@ -83,6 +106,8 @@ interface Made {
   css: string;
   /** Those of the file with every axis. */
   axesCss?: string;
+  /** That of its italics. */
+  italicCss?: string;
 }
 
 const bytesOf = (files: ReadonlyMap<string, Buffer>, faces: readonly Face[]) =>
@@ -99,9 +124,13 @@ async function make(item: FontItem, kept: FontFiles | undefined, base: string): 
   const axes = about?.axesCss
     ? (await facesOf(about.axesCss)).filter(({ file }) => LATIN.test(file))
     : [];
+  const italics = about?.italic
+    ? (await facesOf(italicFile(font))).filter(({ file }) => LATIN.test(file))
+    : [];
 
   const files = new Map<string, Buffer>();
-  for (const { file } of [...faces, ...axes]) files.set(file, await open(`files/${file}`));
+  for (const { file } of [...faces, ...axes, ...italics])
+    files.set(file, await open(`files/${file}`));
 
   const sizes = bytesOf(files, faces);
   const same = kept && Object.keys(kept.files).join() === Object.keys(sizes).join();
@@ -117,18 +146,25 @@ async function make(item: FontItem, kept: FontFiles | undefined, base: string): 
       ),
     );
   const folder = `${base}/fonts/${id}`;
+  const own = ownBytes(item, faces, sizes);
   return {
     row: {
       version,
       integrity,
       files: sizes,
       ...(axes.length > 0 && { axes: bytesOf(files, axes) }),
+      ...(italics.length > 0 && { italic: bytesOf(files, italics) }),
+      ...(own && { own }),
       signs: same ? kept.signs : signs(),
     },
     files: files.set("licence.txt", await open("LICENSE")),
     css: faces.map((face) => faceRule(familyOf(font), folder, face)).join("\n"),
     ...(axes.length > 0 && {
       axesCss: axes.map((face) => faceRule(axesFamilyOf(font), folder, face)).join("\n"),
+    }),
+    // Under the font's own name: `font-style: italic` finds them there.
+    ...(italics.length > 0 && {
+      italicCss: italics.map((face) => faceRule(familyOf(font), folder, face)).join("\n"),
     }),
   };
 }
@@ -196,11 +232,12 @@ export async function makeFonts(
 
   const made = await fewAtOnce(families, (item) => make(item, kept[item.font.dependency], base));
   for (const [i, item] of families.entries()) {
-    const { row, files: own, css: rules, axesCss } = made[i] as Made;
+    const { row, files: own, css: rules, axesCss, italicCss } = made[i] as Made;
     rows[item.font.dependency] = row;
     css.set(item.id, rules);
     files.set(`fonts/${item.id}.css`, `${rules}\n`);
     if (axesCss) files.set(`fonts/${item.id}/axes.css`, `${axesCss}\n`);
+    if (italicCss) files.set(`fonts/${item.id}/italic.css`, `${italicCss}\n`);
     for (const [name, content] of own) files.set(`fonts/${item.id}/${name}`, content);
   }
   for (const item of wanted.filter(({ pairing }) => pairing)) {

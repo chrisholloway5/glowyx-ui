@@ -20,11 +20,13 @@ const pageOf = (item: FontItem): [string, string] => {
 const sum = (sizes: Readonly<Record<string, number>>) =>
   Object.values(sizes).reduce((all, size) => all + size, 0);
 
-const factsOf = ({ version, files, axes, signs }: FontFiles): FontFileFacts => ({
+const factsOf = ({ version, files, axes, italic, own, signs }: FontFiles): FontFileFacts => ({
   version,
   files: Object.keys(files).length,
   bytes: sum(files),
   ...(axes && { axesBytes: sum(axes) }),
+  ...(italic && { italicBytes: sum(italic) }),
+  ...(own && { ownBytes: own }),
   signs,
 });
 

@@ -167,9 +167,10 @@ describe("font-files.json", () => {
   });
 
   it("keeps all files together under 30 MB", () => {
-    const sizes = Object.values(known).flatMap(({ files, axes }) => [
+    const sizes = Object.values(known).flatMap(({ files, axes, italic }) => [
       ...Object.values(files),
       ...Object.values(axes ?? {}),
+      ...Object.values(italic ?? {}),
     ]);
     expect(sizes.length).toBeGreaterThan(families.length);
     expect(sizes.reduce((sum, size) => sum + size, 0)).toBeLessThan(30e6);
@@ -187,6 +188,19 @@ describe("font-files.json", () => {
       const [, bytes = 0] = latin.find(([name]) => name.includes("-400-")) ?? latin[0] ?? [];
       expect(Math.abs(bytes / 1024 - (item.about?.latinKb ?? 0)), item.id).toBeLessThan(1.5);
     }
+  });
+
+  it("has italics for every font whose entry says so, and for no other", () => {
+    for (const item of families) {
+      const files = Object.keys(rowOf(item)?.italic ?? {});
+      expect(files.length > 0, item.id).toBe(item.about?.italic ?? false);
+      for (const name of files) expect(name).toMatch(/-latin-.*italic\.woff2$/);
+    }
+  });
+
+  it("weighs the letters of every other script than Latin", () => {
+    for (const item of families)
+      expect((rowOf(item)?.own ?? 0) > 0, item.id).toBe(item.about?.scripts[0] !== "Latin");
   });
 
   it("shows every font in words that it can write", () => {

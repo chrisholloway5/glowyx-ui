@@ -117,6 +117,11 @@ ${fontsIn(uses)
 
 ${rulesSnippet(uses)}`;
 
-/** The stylesheet with a font's italics. */
-export const italicSheet = ({ dependency, weights }: Font): string =>
-  `${dependency}/${weights ? `${weights[0]}-italic` : "wght-italic"}.css`;
+/** The stylesheet with a font's italics, in its package. */
+export const italicFile = ({ weights }: Pick<Font, "weights">): string => {
+  const weight = weights?.find((each) => each === "400") ?? weights?.[0];
+  return `${weight ? `${weight}-italic` : "wght-italic"}.css`;
+};
+
+/** The same, as an app imports it. */
+export const italicSheet = (font: Font): string => `${font.dependency}/${italicFile(font)}`;

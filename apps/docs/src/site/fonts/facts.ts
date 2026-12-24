@@ -7,6 +7,13 @@ export interface FontFileFacts {
   bytes: number;
   /** The file with all axes, which is asked for when somebody moves one. */
   axesBytes?: number;
+  /** The italics for Latin letters, which are asked for when somebody wants to see them. */
+  italicBytes?: number;
+  /**
+   * What the letters of the script that it is made for weigh, when that isn't Latin. Of a font in a
+   * hundred files it is the usual file.
+   */
+  ownBytes?: number;
   /** What it can write, as signs.ts reads it. */
   signs: string;
 }
