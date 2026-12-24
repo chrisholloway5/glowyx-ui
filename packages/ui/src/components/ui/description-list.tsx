@@ -20,7 +20,7 @@ export interface DescriptionListItem {
   /** Tells it from the others when they change places. Default: its place. */
   id?: string | undefined;
   term: ReactNode;
-  value?: ReactNode;
+  value?: ReactNode | undefined;
   /** Stands before the term. */
   icon?: ReactNode | undefined;
   /** How many columns it takes. */
