@@ -74,9 +74,11 @@ function needsReact19(library: Library, { id, show, kind }: Shown): boolean {
 function run(job: Job, folder: string, zone: string): Promise<Page[]> {
   const file = join(folder, `${job.phase}.json`);
   writeFileSync(file, JSON.stringify(job));
+  // Playwright sets FORCE_COLOR. Beside a NO_COLOR of one's own Node warns of the two, and a warning counts.
+  const { NO_COLOR: _, ...env } = process.env;
   return new Promise((done, fail) => {
     const child = spawn(process.execPath, [join(here, "server-run.ts"), file], {
-      env: { ...process.env, TZ: zone },
+      env: { ...env, TZ: zone },
       stdio: ["ignore", "inherit", "inherit"],
     });
     child.once("error", fail);
