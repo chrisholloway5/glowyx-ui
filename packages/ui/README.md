@@ -100,18 +100,19 @@ With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Ge
 Each drawing has a path of its own, with a component for each of its five styles:
 
 ```tsx
-import { CalendarIcon, CalendarSolidIcon } from "glowyx-ui/icons/calendar";
+import { Button } from "glowyx-ui";
+import { CalendarIcon } from "glowyx-ui/icons/calendar";
 
-export function Booking() {
+export function ChooseDay() {
   return (
-    <p>
-      <CalendarIcon /> 24 December <CalendarSolidIcon size={24} title="Booked" />
-    </p>
+    <Button>
+      <CalendarIcon /> Choose a day
+    </Button>
   );
 }
 ```
 
-The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, until you say otherwise. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for, or read more in [Using icons](https://glowyx-ui.com/docs/using-icons/).
+The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, unless you give it a `size` or a class. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for, or read more in [Using icons](https://glowyx-ui.com/docs/using-icons/).
 
 ## What each path has
 
@@ -125,6 +126,9 @@ The style is in the name: `CalendarIcon` is the outline, and the others are `Cal
 | `glowyx-ui/styles.css` | Without Tailwind CSS: the theme and the classes, ready-made |
 | `glowyx-ui/themes/effect-gradients.css` | Gradients for your own elements. [Shadows, frosted surfaces and edges](https://glowyx-ui.com/docs/themes/) have files too. Without Tailwind CSS, take them from `themes/plain` |
 | `glowyx-ui/colors.css` | For Tailwind CSS v4: colour scales for light and dark, such as `bg-teal-3` |
+| `glowyx-ui/type-scale.css` | Five sets of text sizes, by a class such as `type-reading` |
+| `glowyx-ui/system-fonts.css` | Fonts that devices have already, by a class such as `font-stack-humanist` |
+| `glowyx-ui/language-styles.css` | What scripts other than Latin need, such as more room between lines, by `lang` alone |
 | `glowyx-ui/tokens.json` | The theme's variables, for design tools |
 
 ## Next.js with webpack
