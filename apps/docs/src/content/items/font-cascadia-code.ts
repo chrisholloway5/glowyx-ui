@@ -37,7 +37,8 @@ export default {
         for: "text",
       },
     ],
-    copyright: "Copyright (c) 2019 - Present, Microsoft Corporation,",
+    copyright:
+      "Copyright (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code.",
     licenceText: "https://github.com/google/fonts/blob/main/ofl/cascadiacode/OFL.txt",
     reservedName: true,
   },

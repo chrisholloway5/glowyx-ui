@@ -41,7 +41,8 @@ export default {
         for: "headings",
       },
     ],
-    copyright: "Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)",
+    copyright:
+      'Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro) with Reserved Font Name "Bitter Pro".',
     licenceText: "https://github.com/google/fonts/blob/main/ofl/bitter/OFL.txt",
     reservedName: true,
   },

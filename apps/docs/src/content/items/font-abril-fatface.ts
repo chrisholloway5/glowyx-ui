@@ -36,7 +36,8 @@ export default {
         for: "text",
       },
     ],
-    copyright: "Copyright (c) 2011, TypeTogether (www.type-together.com)",
+    copyright:
+      'Copyright (c) 2011, TypeTogether (www.type-together.com), with Reserved Font Names "Abril" and "Abril Fatface"',
     licenceText: "https://github.com/google/fonts/blob/main/ofl/abrilfatface/OFL.txt",
     reservedName: true,
   },

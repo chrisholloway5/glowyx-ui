@@ -32,7 +32,8 @@ export default {
         for: "text",
       },
     ],
-    copyright: "Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),",
+    copyright:
+      'Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com), with Reserved Font Name "Limelight".',
     licenceText: "https://github.com/google/fonts/blob/main/ofl/limelight/OFL.txt",
     reservedName: true,
   },

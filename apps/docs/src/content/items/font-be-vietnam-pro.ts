@@ -31,7 +31,7 @@ export default {
       },
     ],
     copyright:
-      "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro),",
+      "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
     licenceText: "https://github.com/google/fonts/blob/main/ofl/bevietnampro/OFL.txt",
   },
 } as const satisfies Item;
