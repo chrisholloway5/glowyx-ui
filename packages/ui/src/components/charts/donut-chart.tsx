@@ -120,18 +120,6 @@ const sizes = {
 /** The name in the middle, inside the hole. */
 const labelWidths = { thin: "max-w-[62%]", md: "max-w-1/2", thick: "max-w-[36%]" } as const;
 
-/**
- * A name in the legend. A table column never gets narrower than its longest word, so below the
- * ring a word may break anywhere to fit. Beside it, that would squeeze every name before the ring
- * gave way, so there only a word wider than the column's cap breaks. The cap is the chart's width
- * less 19rem (the ring, the gap, and 6rem for the swatch and numbers), and never under 6rem.
- */
-const nameClasses = {
-  sm: "min-w-0 wrap-anywhere @sm:max-w-[max(6rem,100cqi-15rem)] @sm:wrap-break-word",
-  md: "min-w-0 wrap-anywhere @sm:max-w-[max(6rem,100cqi-19rem)] @sm:wrap-break-word",
-  lg: "min-w-0 wrap-anywhere @sm:max-w-[max(6rem,100cqi-23rem)] @sm:wrap-break-word",
-} as const;
-
 const segmentClasses =
   "transition-opacity duration-150 data-dimmed:opacity-35 motion-reduce:transition-none";
 
@@ -338,7 +326,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
       totalLabel={totalLabel}
       total={total}
       patterns={{ id: patternId, patterns, pixel }}
-      nameClass={nameClasses[size]}
+      size={size}
+      padded={canPick || given !== undefined}
       picked={selected?.id}
       onPick={canPick ? (id) => pick(rows.find((row) => row.id === id)) : undefined}
       onHover={setHovered}

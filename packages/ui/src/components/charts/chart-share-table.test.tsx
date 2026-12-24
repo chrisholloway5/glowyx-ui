@@ -16,7 +16,8 @@ const table = (props: Partial<ChartShareTableProps> = {}) => (
     totalLabel="Total"
     total="12"
     patterns={{ id: "p", patterns: false, pixel: 1 }}
-    nameClass="min-w-0"
+    size="md"
+    padded={false}
     picked={undefined}
     onHover={() => {}}
     {...props}
