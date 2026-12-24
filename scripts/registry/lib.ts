@@ -558,6 +558,31 @@ function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVar
   };
 }
 
+/**
+ * The two switches between day and night, as tokens.css sets them. A copied file of colours reads them, and
+ * a project that only copies files has nothing else that sets them. Then both colours of a pair would count
+ * at once, which is no colour: a button in a part with `brand-teal` had no fill.
+ */
+const switches = `
+/* Which of each pair of colours counts: the first by day, the second in a dark part. */
+@layer theme {
+  .dark .light,
+  :host(.dark) .light,
+  :host,
+  :root {
+    --glowyx-if-light: initial;
+    --glowyx-if-dark: ;
+  }
+
+  :host(.dark),
+  .dark {
+    --glowyx-if-light: ;
+    --glowyx-if-dark: initial;
+  }
+}
+`;
+const withSwitches = (css: string) => (css.includes("var(--glowyx-if-") ? css + switches : css);
+
 export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>(item.registryDependencies);
@@ -578,7 +603,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
       };
     }
     const place = { path, type: file.type, target: targetFor(file.path) };
-    if (path.endsWith(".css")) return { ...place, content: source };
+    if (path.endsWith(".css")) return { ...place, content: withSwitches(source) };
     // A lone one pairs with the next in the file, and an import between them would be missed. Write it as {"`"}.
     if (source.replace(STRING_OR_COMMENT, "").includes("`")) {
       throw new Error(`${file.path} has a backtick without a pair, so its imports can't be read`);
