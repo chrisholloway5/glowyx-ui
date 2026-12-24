@@ -1368,6 +1368,14 @@ export {
   type ConfirmPopoverTriggerProps,
 } from "./components/ui/confirm-popover.js";
 export {
+  ConnectionNotice,
+  type ConnectionNoticeContext,
+  type ConnectionNoticeLabels,
+  type ConnectionNoticeOwnProps,
+  type ConnectionNoticeProps,
+  type ConnectionNoticeStatus,
+} from "./components/ui/connection-notice.js";
+export {
   Container,
   ContainerBleed,
   type ContainerBleedOwnProps,
@@ -1676,6 +1684,20 @@ export {
   EmptyStateTitle,
   type EmptyStateTitleProps,
 } from "./components/ui/empty-state.js";
+export {
+  ErrorBoundary,
+  type ErrorBoundaryProps,
+  type ErrorBoundaryScope,
+  ErrorFallback,
+  type ErrorFallbackContext,
+  type ErrorFallbackLabels,
+  type ErrorFallbackOwnProps,
+  type ErrorFallbackProps,
+  type ErrorFallbackState,
+  type ErrorResetDetails,
+  type UseErrorBoundaryReturn,
+  useErrorBoundary,
+} from "./components/ui/error-boundary.js";
 export {
   ErrorSummary,
   type ErrorSummaryEntry,
@@ -3713,6 +3735,15 @@ export {
   toast,
 } from "./components/ui/toast.js";
 export {
+  type ToastProgressErrorOptions,
+  type ToastProgressHandle,
+  type ToastProgressOptions,
+  ToastTimer,
+  type ToastTimerOwnProps,
+  type ToastTimerProps,
+  toastProgress,
+} from "./components/ui/toast-extras.js";
+export {
   Toggle,
   type ToggleOwnProps,
   type ToggleProps,
@@ -3794,6 +3825,18 @@ export {
   type TranscriptSearchProps,
 } from "./components/ui/transcript.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
+export {
+  toastUndo,
+  type UndoableLabels,
+  type UndoCommitContext,
+  type UndoToastHandle,
+  type UndoToastLabels,
+  type UndoToastLookOptions,
+  type UndoToastOptions,
+  type UseUndoableOptions,
+  type UseUndoableReturn,
+  useUndoable,
+} from "./components/ui/undo-toast.js";
 export {
   VideoEmbed,
   type VideoEmbedLabels,

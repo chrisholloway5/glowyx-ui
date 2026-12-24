@@ -2385,6 +2385,18 @@
       ]
     },
     {
+      "name": "connection-notice",
+      "type": "registry:ui",
+      "title": "Connection Notice",
+      "description": "Says that the connection is gone, when it tries again, and that it is back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/connection-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cookie-consent",
       "type": "registry:ui",
       "title": "Cookie Consent",
@@ -2404,6 +2416,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "error-boundary",
+      "type": "registry:ui",
+      "title": "Error Boundary",
+      "description": "Keeps a crash in one part of a page from taking the rest with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/error-boundary.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2623,6 +2647,32 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "toast-extras",
+      "type": "registry:ui",
+      "title": "Toast Extras",
+      "description": "Progress, pictures, two buttons and time left for toasts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toast-extras.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["toast"]
+    },
+    {
+      "name": "undo-toast",
+      "type": "registry:ui",
+      "title": "Undo Toast",
+      "description": "Does the thing at once and gives a few seconds to take it back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/undo-toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["toast"]
     },
     {
       "name": "area-chart",
@@ -10969,6 +11019,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/timeline-spans.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toast-store",
+      "type": "registry:lib",
+      "title": "Toast Store",
+      "description": "The queue of toasts that toast() fills and the Toaster shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/toast-store.ts",
           "type": "registry:lib"
         }
       ]

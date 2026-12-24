@@ -417,6 +417,10 @@
       "types": "./dist/components/ui/confirm-popover.d.ts",
       "default": "./dist/components/ui/confirm-popover.js"
     },
+    "./connection-notice": {
+      "types": "./dist/components/ui/connection-notice.d.ts",
+      "default": "./dist/components/ui/connection-notice.js"
+    },
     "./consent-record": {
       "types": "./dist/lib/consent-record.d.ts",
       "default": "./dist/lib/consent-record.js"
@@ -624,6 +628,10 @@
     "./empty-state": {
       "types": "./dist/components/ui/empty-state.d.ts",
       "default": "./dist/components/ui/empty-state.js"
+    },
+    "./error-boundary": {
+      "types": "./dist/components/ui/error-boundary.d.ts",
+      "default": "./dist/components/ui/error-boundary.js"
     },
     "./error-summary": {
       "types": "./dist/components/ui/error-summary.d.ts",
@@ -1777,6 +1785,10 @@
       "types": "./dist/components/ui/toast.d.ts",
       "default": "./dist/components/ui/toast.js"
     },
+    "./toast-extras": {
+      "types": "./dist/components/ui/toast-extras.d.ts",
+      "default": "./dist/components/ui/toast-extras.js"
+    },
     "./toggle": {
       "types": "./dist/components/ui/toggle.d.ts",
       "default": "./dist/components/ui/toggle.js"
@@ -1848,6 +1860,10 @@
     "./typewriter": {
       "types": "./dist/components/effects/typewriter.d.ts",
       "default": "./dist/components/effects/typewriter.js"
+    },
+    "./undo-toast": {
+      "types": "./dist/components/ui/undo-toast.d.ts",
+      "default": "./dist/components/ui/undo-toast.js"
     },
     "./use-address-state": {
       "types": "./dist/hooks/use-address-state.d.ts",

@@ -243,8 +243,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Banner](https://chrisholloway5.github.io/glowyx-ui/docs/components/banner/) | A message for the whole app or page, across its full width. |
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
+| [Connection Notice](https://chrisholloway5.github.io/glowyx-ui/docs/components/connection-notice/) | Says that the connection is gone, when it tries again, and that it is back. |
 | [Cookie Consent](https://chrisholloway5.github.io/glowyx-ui/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
 | [Empty State](https://chrisholloway5.github.io/glowyx-ui/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
+| [Error Boundary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-boundary/) | Keeps a crash in one part of a page from taking the rest with it. |
 | [Feedback Prompt](https://chrisholloway5.github.io/glowyx-ui/docs/components/feedback-prompt/) | Asks how something was: thumbs, faces or 0 to 10, and why, if one wants to say. |
 | [Floating Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/floating-card/) | A small card in a corner for news or a question, that leaves the page in use. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
@@ -263,6 +265,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Skeleton Layouts](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
 | [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) | A spinning mark that says something is loading. |
 | [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
+| [Toast Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast-extras/) | Progress, pictures, two buttons and time left for toasts. |
+| [Undo Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/undo-toast/) | Does the thing at once and gives a few seconds to take it back. |
 
 ## Charts
 

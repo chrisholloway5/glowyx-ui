@@ -61,7 +61,7 @@ export interface ErrorResetDetails {
 }
 
 export interface ErrorBoundaryProps {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /**
    * What stands in the place of the children after a crash: a node, or a function that makes one from
    * the error. Default `<ErrorFallback />`.
@@ -331,7 +331,7 @@ export interface ErrorFallbackOwnProps {
   /** A whole page, a card or a line. Default: the boundary's `scope`, else `"section"`. */
   scope?: ErrorBoundaryScope | undefined;
   /** What went wrong, for the details. Default: what the boundary has caught. */
-  error?: unknown;
+  error?: unknown | undefined;
   /** Default: what the boundary's `onError` returned. */
   eventId?: string | undefined;
   /** Default: the boundary's. */

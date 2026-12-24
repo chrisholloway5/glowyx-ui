@@ -103,6 +103,7 @@ export const drawings = {
   "editable-chart": () => import("../variants/editable-chart.tsx"),
   "email-field": () => import("../variants/email-field.tsx"),
   "empty-state": () => import("../variants/empty-state.tsx"),
+  "error-boundary": () => import("../variants/error-boundary.tsx"),
   "error-summary": () => import("../variants/error-summary.tsx"),
   "expanding-button": () => import("../variants/expanding-button.tsx"),
   "expanding-panels": () => import("../variants/expanding-panels.tsx"),

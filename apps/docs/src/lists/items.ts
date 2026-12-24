@@ -142,6 +142,7 @@ import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
+import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
@@ -214,6 +215,7 @@ import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
+import errorBoundaryItem from "../content/items/error-boundary.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
@@ -734,6 +736,8 @@ import timelineChartItem from "../content/items/timeline-chart.ts";
 import timelineSpansItem from "../content/items/timeline-spans.ts";
 import timerItem from "../content/items/timer.ts";
 import toastItem from "../content/items/toast.ts";
+import toastExtrasItem from "../content/items/toast-extras.ts";
+import toastStoreItem from "../content/items/toast-store.ts";
 import toggleItem from "../content/items/toggle.ts";
 import toggleGroupItem from "../content/items/toggle-group.ts";
 import toggleStyleItem from "../content/items/toggle-style.ts";
@@ -757,6 +761,7 @@ import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
 import typewriterItem from "../content/items/typewriter.ts";
+import undoToastItem from "../content/items/undo-toast.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
@@ -1111,8 +1116,10 @@ export const items: readonly Item[] = [
   bannerItem,
   calloutItem,
   circularProgressItem,
+  connectionNoticeItem,
   cookieConsentItem,
   emptyStateItem,
+  errorBoundaryItem,
   feedbackPromptItem,
   floatingCardItem,
   inlineMessageItem,
@@ -1131,6 +1138,8 @@ export const items: readonly Item[] = [
   skeletonLayoutsItem,
   spinnerItem,
   toastItem,
+  toastExtrasItem,
+  undoToastItem,
   areaChartItem,
   barChartItem,
   barListItem,
@@ -1776,6 +1785,7 @@ export const items: readonly Item[] = [
   timeZoneItem,
   timeZoneSelectDataItem,
   timelineSpansItem,
+  toastStoreItem,
   toggleStyleItem,
   tokenSourceItem,
   toneStylesItem,
