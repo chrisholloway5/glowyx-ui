@@ -344,6 +344,33 @@ describe("FeedbackPrompt", () => {
     expect(screen.getByText("Wir lesen jede Antwort.")).toBeInTheDocument();
   });
 
+  it("still sends the answer when the scale has handlers of its own", async () => {
+    const onSubmit = vi.fn();
+    const onValueChange = vi.fn();
+    const onBlur = vi.fn();
+    render(
+      <FeedbackPrompt onSubmit={onSubmit}>
+        <FeedbackQuestion />
+        <FeedbackScale {...{ onValueChange, onBlur }} />
+      </FeedbackPrompt>,
+    );
+    await press(radio("Yes"));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("up", expect.anything());
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    act(() => radio("Yes").focus());
+    fireEvent.keyDown(radio("Yes"), { key: "ArrowRight" });
+    await pass(0);
+    fireEvent.blur(radio("No"));
+    expect(onBlur).toHaveBeenCalled();
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ value: "down" }));
+
+    onValueChange.mockImplementation((_, details) => details.cancel());
+    await press(radio("Yes"));
+    expect(radio("No")).toBeChecked();
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+  });
+
   it("says so when a part stands alone", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     expect(() => render(<FeedbackQuestion />)).toThrow("must be inside a FeedbackPrompt");

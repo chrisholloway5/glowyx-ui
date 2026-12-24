@@ -706,6 +706,7 @@ const scoreClasses = cn(
 export const FeedbackScale = forwardRef<HTMLDivElement, FeedbackScaleProps>(
   function FeedbackScale(props, ref) {
     const prompt = useContext(PromptContext);
+    const { onValueChange, onKeyDownCapture, onBlur } = props;
     const {
       scale = "thumbs",
       size = "md",
@@ -714,15 +715,30 @@ export const FeedbackScale = forwardRef<HTMLDivElement, FeedbackScaleProps>(
       ...rest
     }: FeedbackScaleProps = prompt
       ? {
+          "aria-labelledby": props["aria-label"] === undefined ? prompt.questionId : undefined,
+          ...props,
           scale: prompt.scale,
           size: prompt.size,
           labels: prompt.labels,
           value: prompt.value,
-          onValueChange: prompt.change,
-          "aria-labelledby": props["aria-label"] === undefined ? prompt.questionId : undefined,
-          onKeyDownCapture: prompt.onScaleKey,
-          onBlur: prompt.onScaleLeft,
-          ...props,
+          // Beside its own handlers, or a part that has one would send nothing.
+          onValueChange(value, details) {
+            let isStopped = false;
+            const cancel = () => {
+              isStopped = true;
+              details.cancel();
+            };
+            onValueChange?.(value, { event: details.event, cancel });
+            if (!isStopped) prompt.change(value, details);
+          },
+          onKeyDownCapture(event) {
+            onKeyDownCapture?.(event);
+            prompt.onScaleKey(event);
+          },
+          onBlur(event) {
+            onBlur?.(event);
+            prompt.onScaleLeft(event);
+          },
         }
       : props;
     if (prompt?.isOver) return null;
