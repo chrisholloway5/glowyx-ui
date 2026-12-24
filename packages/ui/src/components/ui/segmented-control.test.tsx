@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -134,7 +134,7 @@ describe("SegmentedControl", () => {
     expect(screen.getByText("Choose a view.")).toBeVisible();
     expect(radio("Day")).toHaveFocus();
     await userEvent.click(radio("Month"));
-    expect(screen.queryByText("Choose a view.")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("Choose a view.")).toBeNull());
     await userEvent.click(screen.getByRole("button"));
     expect(onFormSubmit.mock.lastCall?.[0]).toEqual({ view: "month" });
   });

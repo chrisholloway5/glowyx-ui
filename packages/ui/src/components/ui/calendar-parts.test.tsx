@@ -261,7 +261,7 @@ describe("the months", () => {
       <Demo min="2024-05-01" max="2026-12-31" selected="2026-12-24" frame={{ caption: "menus" }} />,
     );
     await userEvent.click(screen.getByRole("combobox", { name: "Choose a year" }));
-    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual([
+    expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual([
       "2024",
       "2025",
       "2026",
@@ -269,7 +269,7 @@ describe("the months", () => {
     await userEvent.click(screen.getByRole("option", { name: "2024" }));
     expect(grids()).toEqual(["December 2024"]);
     await userEvent.click(screen.getByRole("combobox", { name: "Choose a month" }));
-    const months = screen.getAllByRole("option").map((option) => option.textContent);
+    const months = (await screen.findAllByRole("option")).map((option) => option.textContent);
     expect(months).toHaveLength(8);
     expect(months[0]).toBe("May");
     await userEvent.click(screen.getByRole("option", { name: "May" }));

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, StrictMode } from "react";
+import { createRef, forwardRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -12,9 +12,12 @@ import { Input } from "./input.js";
 
 const words = "Eleven digits, on your last tax letter.";
 
-const Tip = (props: Partial<InfoTipProps>) => (
-  <InfoTip {...({ label: "About the tax number", children: words, ...props } as InfoTipProps)} />
-);
+const Tip = forwardRef<HTMLButtonElement, Partial<InfoTipProps>>((props, ref) => (
+  <InfoTip
+    ref={ref}
+    {...({ label: "About the tax number", children: words, ...props } as InfoTipProps)}
+  />
+));
 
 const button = () => screen.getByRole("button", { name: "About the tax number" });
 const popup = () => screen.queryByRole("dialog", { name: "About the tax number" });

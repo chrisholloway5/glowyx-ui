@@ -1,6 +1,6 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type RefAttributes } from "react";
+import { createRef, forwardRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -13,11 +13,11 @@ const MOMENT = "2026-12-24T19:00:00Z";
 const plain = (text: string | null | undefined) => text?.replace(/[\u00a0\u202f\u2009]/g, " ");
 
 /** The reader is in Berlin. */
-const At = (props: LocalTimeProps & RefAttributes<HTMLElement>) => (
+const At = forwardRef<HTMLElement, LocalTimeProps>((props, ref) => (
   <DateSettingsProvider timeZone="Europe/Berlin" locale="en-GB">
-    <LocalTime data-testid="time" {...props} />
+    <LocalTime ref={ref} data-testid="time" {...props} />
   </DateSettingsProvider>
-);
+));
 const textOf = (props: LocalTimeProps) => {
   const { container, unmount } = render(<At {...props} />);
   const text = plain(container.textContent);
@@ -189,7 +189,7 @@ describe("LocalTime", () => {
     );
     expect(await screen.findByText("next day")).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByText("next day")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("next day")).toBeNull());
   });
 
   it("is a clock with live, that names its city", () => {

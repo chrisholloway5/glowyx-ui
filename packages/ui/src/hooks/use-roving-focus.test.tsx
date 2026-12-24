@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ReactNode, StrictMode, useState } from "react";
+import { forwardRef, type ReactNode, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -425,7 +425,8 @@ function Parts() {
   );
 }
 
-function Removable({ ref, ...props }: ReturnType<ReturnType<typeof useRovingFocus>["itemProps"]>) {
+type RemovableProps = Omit<ReturnType<ReturnType<typeof useRovingFocus>["itemProps"]>, "ref">;
+const Removable = forwardRef<HTMLButtonElement, RemovableProps>((props, ref) => {
   const [gone, setGone] = useState(false);
   return (
     <>
@@ -439,7 +440,7 @@ function Removable({ ref, ...props }: ReturnType<ReturnType<typeof useRovingFocu
       </button>
     </>
   );
-}
+});
 
 function Fields() {
   const { rootProps, itemProps } = useRovingFocus({ typeahead: true, orientation: "both" });

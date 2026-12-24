@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type RefAttributes, useState } from "react";
+import { createRef, forwardRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -9,9 +9,9 @@ import { DateStrip, type DateStripProps } from "./date-strip.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
 
-const Strip = (props: DateStripProps & RefAttributes<HTMLDivElement>) => (
-  <DateStrip aria-label="Day" locale="en-GB" today="2026-12-24" {...props} />
-);
+const Strip = forwardRef<HTMLDivElement, DateStripProps>((props, ref) => (
+  <DateStrip ref={ref} aria-label="Day" locale="en-GB" today="2026-12-24" {...props} />
+));
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const month = () => document.querySelector("[data-slot=date-strip-month]")?.textContent;
 const focused = () => document.activeElement?.getAttribute("data-date");

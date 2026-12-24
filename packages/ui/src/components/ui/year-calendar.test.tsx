@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type RefAttributes, useState } from "react";
+import { createRef, forwardRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -16,8 +16,9 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const Year = (props: YearCalendarProps & RefAttributes<HTMLDivElement>) => (
+const Year = forwardRef<HTMLDivElement, YearCalendarProps>((props, ref) => (
   <YearCalendar
+    ref={ref}
     aria-label="Days off"
     locale="en-GB"
     year={2026}
@@ -25,7 +26,7 @@ const Year = (props: YearCalendarProps & RefAttributes<HTMLDivElement>) => (
     timeZone="UTC"
     {...props}
   />
-);
+));
 
 const cell = (date: string) => {
   const day = document.querySelector<HTMLElement>(`[data-date="${date}"]`);
