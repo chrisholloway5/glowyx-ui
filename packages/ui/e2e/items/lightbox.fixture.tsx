@@ -1,0 +1,31 @@
+import { Lightbox, LightboxContent, type LightboxItem, LightboxTrigger } from "glowyx-ui";
+
+const draw = (name: string, color: string, width: number, height: number): LightboxItem => ({
+  src: `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path fill="${color}" d="M0 0h${width}v${height}H0z"/><circle cx="${width / 2}" cy="${height / 2}" r="40" fill="#fff"/></svg>`,
+  )}`,
+  alt: name,
+  width,
+  height,
+});
+
+const items = [
+  draw("Red", "#a33", 2400, 1200),
+  draw("Green", "#373", 2400, 1200),
+  { ...draw("Small", "#337", 240, 160), caption: "A small one" },
+];
+
+export function Gallery() {
+  return (
+    <Lightbox items={items}>
+      <div style={{ display: "flex", gap: 8, padding: 24 }}>
+        {items.map(({ src, alt }, index) => (
+          <LightboxTrigger key={alt} index={index}>
+            <img src={src} alt={alt} width={80} height={80} style={{ objectFit: "cover" }} />
+          </LightboxTrigger>
+        ))}
+      </div>
+      <LightboxContent actions={["zoom", "rotate"]} />
+    </Lightbox>
+  );
+}
