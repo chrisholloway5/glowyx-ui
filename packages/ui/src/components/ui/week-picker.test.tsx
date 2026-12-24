@@ -191,6 +191,20 @@ describe("WeekCalendar", () => {
     expect(error).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("2027-W53"));
   });
 
+  it("refuses a day in place of an ISO week, which would be sent as it is", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <Sent>
+        <Weeks name="week" value="2026-12-24" />
+        <Weeks numbering="locale" names={["a", "b"]} value={{ start: "soon", end: "later" }} />
+      </Sent>,
+    );
+    expect(screen.queryAllByRole("row", { selected: true })).toEqual([]);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("2026-12-24"));
+    await userEvent.click(week("Save"));
+    expect(document.querySelector("output")).toHaveTextContent("[]");
+  });
+
   it("chooses nothing while it is read-only or disabled", async () => {
     const onValueChange = vi.fn();
     const { rerender } = render(<Weeks readOnly onValueChange={onValueChange} />);
@@ -287,6 +301,21 @@ describe("WeekPicker", () => {
     await userEvent.click(week("Save"));
     expect(screen.getByRole("status")).toHaveTextContent(
       '[["from","2026-12-20"],["to","2026-12-26"]]',
+    );
+  });
+
+  it("sends the week that is shown when its end is missing", async () => {
+    render(
+      <Sent>
+        <Picker
+          {...{ numbering: "locale", names: ["from", "to"], required: true }}
+          defaultValue={{ start: "2026-12-21", end: null }}
+        />
+      </Sent>,
+    );
+    await userEvent.click(week("Save"));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      '[["from","2026-12-21"],["to","2026-12-27"]]',
     );
   });
 

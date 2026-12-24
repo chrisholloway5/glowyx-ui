@@ -198,12 +198,19 @@ function warn(message: string): void {
 
 const pad = (value: number, length: number) => String(value).padStart(length, "0");
 
-/** The first day of a week, or `null` when the value names none. */
-function startOf(value: string | null | undefined, weekStartsOn: number): PlainDate | null {
+/**
+ * The first day of a week, or `null` when the value names none. An ISO week is a text of its own: a
+ * day in its place would be shown as a week, and sent as a day.
+ */
+function startOf(
+  value: string | null | undefined,
+  isIso: boolean,
+  weekStartsOn: number,
+): PlainDate | null {
   if (!value) return null;
-  if (isPlainDate(value)) return startOfWeek(value, weekStartsOn);
+  if (!isIso && isPlainDate(value)) return startOfWeek(value, weekStartsOn);
   try {
-    if (/^\d{4}-W\d\d$/.test(value)) return periodRange(value).start;
+    if (isIso && /^\d{4}-W\d\d$/.test(value)) return periodRange(value).start;
   } catch {
     // Most years have no week 53. The one after it would be a guess.
   }
@@ -235,8 +242,11 @@ function useWeeks(props: WeekCalendarOwnProps) {
   });
   /** The value as the form has it: one text, or the two ends. */
   const textsOf = (value: string | DateRange | null): FieldGroupList => {
-    if (typeof value === "string") return startOf(value, weekStartsOn) ? [value] : [];
-    return value?.start ? [value.start, value.end] : [];
+    const text = typeof value === "string" ? value : value?.start;
+    const start = startOf(text, isIso, weekStartsOn);
+    if (!text || !start) return [];
+    // An end may still be missing. The week that is shown has one.
+    return typeof value === "string" ? [text] : [text, value?.end ?? addDays(start, 6)];
   };
   const canChoose = ({ start, end }: WeekPickerDates) =>
     allowPartial
@@ -254,11 +264,11 @@ function useWeeks(props: WeekCalendarOwnProps) {
     invalid: props.invalid,
     form: props.form,
     message: ([first]: FieldGroupList) => {
-      const start = startOf(first, weekStartsOn);
+      const start = startOf(first, isIso, weekStartsOn);
       return start && !canChoose(weekFrom(start)) ? words.outOfRange : undefined;
     },
   });
-  const start = startOf(group.value[0], weekStartsOn);
+  const start = startOf(group.value[0], isIso, weekStartsOn);
 
   const choose = (next: PlainDate | null) => {
     if (next === start || readOnly || group.disabled) return;
