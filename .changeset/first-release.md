@@ -5,30 +5,31 @@
 The first release: 46 free, MIT-licensed React components. (0.0.0 was a placeholder.)
 
 - **Two ways to use them.** Install the package, or copy a component's source into your project with the shadcn CLI. Both come from the same code.
-- **With or without Tailwind CSS.** Import `glowyx-ui/theme.css` into a Tailwind CSS v4 app, or the ready-made `glowyx-ui/styles.css` into an app without Tailwind.
+- **With or without Tailwind CSS.** Import `glowyx-ui/theme.css` into a Tailwind CSS v4 app, or the ready-made `glowyx-ui/styles.css` into an app without Tailwind. It styles the components and leaves your own elements alone.
 - **Yours to theme.** Colours and corners are CSS variables, for light and dark mode. They keep shadcn/ui's names, so a shadcn/ui theme works as it is.
-- **Accessible.** The interactive parts are built on [Base UI](https://base-ui.com). The components and charts are tested with axe, and most controls with a keyboard too.
-- **Ready for server rendering.** Works in the Next.js App Router. If you build with webpack, one setting keeps the components you don't use out of the page: Getting started has it.
+- **Accessible.** The interactive parts are built on [Base UI](https://base-ui.com). Every core component and chart is tested with axe, and most controls with a keyboard too.
+- **Ready for server rendering.** It works in the Next.js App Router, and parts that are only markup, such as Card and Badge, stay server components. If you build with webpack, one setting keeps the components you don't use out of the page: [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack) has it.
+- **Right to left.** The components follow the page's writing direction. Wrap your app in `DirectionProvider` so that the arrow keys do too.
 
-It needs React 18.2 or later, and it ships as ES modules with TypeScript types. Every component has a live preview and its props in the [docs](https://chrisholloway5.github.io/glowyx-ui/).
+It needs React 18.2 or later, and it ships as ES modules with TypeScript types. Import everything from `glowyx-ui`, or a component from a path of its own, such as `glowyx-ui/button`. The [docs](https://chrisholloway5.github.io/glowyx-ui/) have a live preview and the props of every component.
 
 Until 1.0, a minor version such as 0.2.0 may change how a component is used. This changelog will mark each such change "Breaking:" and say what to do. A patch version such as 0.1.1 only fixes things.
 
 ### Forms and inputs
 
-- **Button**: six variants, three heights, icon sizes and a loading state that keeps focus. `buttonVariants` gives a link the same look.
-- **Input**: a text field with clear focus and invalid states.
+- **Button**: six variants, three heights, four icon sizes and a loading state that keeps focus. `buttonVariants` gives a link the same look.
+- **Input**: a text field in three heights, with clear focus and invalid states.
 - **Textarea**: a multi-line text field that can grow with its content.
 - **Label**: a form label that dims when its control is disabled.
 - **Field**: ties a control to its label, description and error message, and groups controls in a fieldset.
-- **Form**: checks its fields on submit, moves the focus to the first wrong one and shows errors from a server.
+- **Form**: checks its fields on submit, shows the error of every wrong one, moves the focus to the first, and takes errors from your server.
 - **Checkbox**: with an indeterminate state, and a group that one checkbox can check all at once.
 - **Radio Group**: options where only one can be chosen.
 - **Switch**: an on/off control for settings that take effect at once.
 - **Slider**: picks a value or a range, by dragging or with the arrow keys.
 - **Select**: picks one option, or several, from a list that opens from a button.
-- **Combobox**: a select you can type in to filter the options.
-- **Toggle**: a button that stays pressed until it is pressed again.
+- **Combobox**: a select you can type in to filter the options. It takes one choice or several.
+- **Toggle**: a button that stays pressed until it is pressed again. `toggleVariants` gives its look to one of your own.
 - **Toggle Group**: a row of toggles where one or several can be pressed.
 - **Number Field**: a number input with minus and plus buttons, limits and formatting.
 
@@ -75,7 +76,7 @@ Drawn in SVG and HTML, with no charting library. Every chart but Sparkline, whic
 - **Donut Chart**: the parts of a whole. The smallest are gathered under "Other".
 - **Sparkline**: the shape of a trend, beside a number.
 
-Their colours are five new theme variables, `--chart-1` to `--chart-5`, for light and dark mode.
+Their colours are five theme variables, `--chart-1` to `--chart-5`, for light and dark mode.
 
 The copy registry also has `analytics-dashboard`, a whole dashboard built from these components. It isn't in the package.
 
