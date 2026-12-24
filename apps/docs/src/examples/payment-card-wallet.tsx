@@ -11,7 +11,7 @@ export default function PaymentCardWallet() {
     <ul aria-label="Your cards" className="flex w-full max-w-75 flex-col">
       {cards.map((card) => (
         <li key={card.last4} className="not-first:-mt-[48%]">
-          <PaymentCard {...card} name="Aylin Demir" mark={<PaymentMark />} />
+          <PaymentCard {...card} name="Aylin Demir" mark={<PaymentMark size="sm" />} />
         </li>
       ))}
     </ul>
