@@ -22,6 +22,7 @@ import {
 } from "react";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -538,7 +539,7 @@ export const HoverCardContent = forwardRef<HTMLDivElement, HoverCardContentProps
   ) {
     const { card } = useHoverCard("HoverCardContent");
     return (
-      <BasePopover.Portal container={container}>
+      <BasePopover.Portal container={container} className={useThemeScope()}>
         <BasePopover.Positioner
           // The types of React 18 know no ref that says that it may be empty.
           // eslint-disable-next-line -- it wants what an earlier render or an event left there

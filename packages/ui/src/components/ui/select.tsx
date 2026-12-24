@@ -6,6 +6,7 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { createContext, forwardRef, useContext, useEffect, useRef } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { labelClasses } from "../../lib/label-classes.js";
@@ -228,7 +229,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
   ref,
 ) {
   return (
-    <BaseSelect.Portal container={container}>
+    <BaseSelect.Portal container={container} className={useThemeScope()}>
       <BaseSelect.Positioner
         data-slot="select-positioner"
         className={popupClasses.positioner}

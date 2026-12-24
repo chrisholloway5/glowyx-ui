@@ -13,6 +13,7 @@ import {
   useRef,
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { keepAboveKeyboard } from "../../lib/above-keyboard.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
@@ -123,7 +124,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
     [framed],
   );
   return (
-    <BaseDialog.Portal container={container}>
+    <BaseDialog.Portal container={container} className={useThemeScope()}>
       {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
       <BaseDialog.Backdrop
         forceRender

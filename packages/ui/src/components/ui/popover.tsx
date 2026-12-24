@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { PopoverLayoutContext, type PopoverLayoutValue } from "../../lib/popover-layout-context.js";
@@ -119,7 +120,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
     const layout = useMemo(() => ({ setArrowPadding, firstFocus }), []);
     const hasArrow = arrowPadding !== null;
     return (
-      <BasePopover.Portal container={container}>
+      <BasePopover.Portal container={container} className={useThemeScope()}>
         <BasePopover.Positioner
           data-slot="popover-positioner"
           className={popupClasses.positioner}

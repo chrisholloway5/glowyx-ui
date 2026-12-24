@@ -2,6 +2,7 @@
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -82,7 +83,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
     ref,
   ) {
     return (
-      <BaseTooltip.Portal container={container}>
+      <BaseTooltip.Portal container={container} className={useThemeScope()}>
         <BaseTooltip.Positioner
           data-slot="tooltip-positioner"
           className={popupClasses.positioner}

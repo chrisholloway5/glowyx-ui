@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { menuContentClasses, popupClasses } from "../../lib/popup-styles.js";
 
@@ -45,7 +46,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
   ref,
 ) {
   return (
-    <BaseMenu.Portal container={container}>
+    <BaseMenu.Portal container={container} className={useThemeScope()}>
       <BaseMenu.Positioner
         data-slot="menu-positioner"
         className={popupClasses.positioner}

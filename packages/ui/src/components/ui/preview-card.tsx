@@ -3,6 +3,7 @@
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { cn } from "cn";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -56,7 +57,7 @@ export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentP
     ref,
   ) {
     return (
-      <BasePreviewCard.Portal container={container}>
+      <BasePreviewCard.Portal container={container} className={useThemeScope()}>
         <BasePreviewCard.Positioner
           data-slot="preview-card-positioner"
           className={popupClasses.positioner}

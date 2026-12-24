@@ -22,6 +22,7 @@ import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { MatchText, matchScore } from "../../lib/match-score.js";
@@ -527,7 +528,7 @@ export const AutocompleteContent = forwardRef<HTMLDivElement, AutocompleteConten
       };
     }, [hasContent]);
     return (
-      <BaseAutocomplete.Portal container={container}>
+      <BaseAutocomplete.Portal container={container} className={useThemeScope()}>
         <BaseAutocomplete.Positioner
           data-slot="autocomplete-positioner"
           className={popupClasses.positioner}

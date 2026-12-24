@@ -19,6 +19,7 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useResizeHandle } from "../../hooks/use-resize-handle.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -454,7 +455,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(func
     </BaseDrawer.Viewport>
   );
   return (
-    <BaseDrawer.Portal container={container}>
+    <BaseDrawer.Portal container={container} className={useThemeScope()}>
       {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
       {backdrop === "dim" && (
         <BaseDrawer.Backdrop

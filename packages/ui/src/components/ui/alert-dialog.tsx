@@ -4,6 +4,7 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import { cn } from "cn";
 import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -47,7 +48,7 @@ const sizeClasses = { sm: "max-w-[22rem]", md: "max-w-md" };
 export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
   function AlertDialogContent({ className, container, size = "md", ...props }, ref) {
     return (
-      <BaseAlertDialog.Portal container={container}>
+      <BaseAlertDialog.Portal container={container} className={useThemeScope()}>
         {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
         <BaseAlertDialog.Backdrop
           forceRender

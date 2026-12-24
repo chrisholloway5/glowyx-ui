@@ -25,6 +25,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -369,7 +370,7 @@ export const BottomSheetContent = forwardRef<HTMLDivElement, BottomSheetContentP
     };
 
     return (
-      <BaseDrawer.Portal container={container}>
+      <BaseDrawer.Portal container={container} className={useThemeScope()}>
         {/* A page in use is dimmed only when there is a height at which it isn't. */}
         {(modal !== false || several) && (
           // forceRender: inside another dialog or drawer, Base UI would leave the backdrop out.

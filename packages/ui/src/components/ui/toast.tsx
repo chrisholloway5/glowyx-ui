@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -569,7 +570,7 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
   }, []);
   return (
     <BaseToast.Provider toastManager={manager} limit={limit} timeout={timeout}>
-      <BaseToast.Portal container={container}>
+      <BaseToast.Portal container={container} className={useThemeScope()}>
         <BaseToast.Viewport
           ref={ref}
           aria-label={label}

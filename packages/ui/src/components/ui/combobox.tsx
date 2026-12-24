@@ -6,6 +6,7 @@ import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { createContext, forwardRef, useContext, useMemo, useState } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -261,7 +262,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
     ref,
   ) {
     return (
-      <BaseCombobox.Portal container={container}>
+      <BaseCombobox.Portal container={container} className={useThemeScope()}>
         <BaseCombobox.Positioner
           data-slot="combobox-positioner"
           className={popupClasses.positioner}
