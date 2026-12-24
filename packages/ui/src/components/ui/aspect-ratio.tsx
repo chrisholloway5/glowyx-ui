@@ -46,6 +46,8 @@ const boxClasses = cn(
   "relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] *:[grid-area:1/1]",
   // Clipped and not hidden: a box with overflow hidden never grows with its content.
   "wrap-break-word overflow-clip rounded-md bg-muted",
+  // Safari alone knows this property, and alone keeps a grid from growing out of its shape.
+  "supports-[hanging-punctuation:first]:min-h-fit",
   // Around the box and not in it, for when it is rendered as a link or a button.
   "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
   // In dark mode a hairline, or a dark picture has no edge. --glow-dark is 0 in light mode.
