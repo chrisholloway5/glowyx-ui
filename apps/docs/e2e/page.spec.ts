@@ -56,6 +56,20 @@ test("a file is copied without being opened", async ({ page, context }) => {
   expect(code).not.toContain("glowyx-ui");
 });
 
+test("commands are in the words of the package manager that somebody uses, on every page", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/select/");
+  const install = page.getByRole("region", { name: "Installation" });
+  const choice = install.getByRole("group", { name: "Package manager" });
+  await choice.getByRole("button", { name: "pnpm" }).click();
+  await expect(install.getByText("pnpm add glowyx-ui")).toBeVisible();
+  await install.getByRole("tab", { name: "CLI" }).click();
+  await expect(install.getByText(/^pnpm dlx shadcn@latest add .+\/select\.json$/)).toBeVisible();
+  await page.goto("/docs/components/button/");
+  await expect(install.getByText(/^pnpm add glowyx-ui/)).toBeVisible();
+});
+
 test("a file that can't be fetched says so, leads to GitHub, and is asked for again", async ({
   page,
 }) => {
@@ -76,12 +90,13 @@ test("while motion is paused for the site, an example that moves waits for a pre
 }) => {
   await page.addInitScript((key) => localStorage.setItem(key, "off"), MOTION_KEY);
   await page.goto("/docs/components/gradient-text/");
-  const example = page.getByRole("region", { name: "Examples" });
-  const play = example.getByRole("button", { name: "Play this example" });
-  await expect(play).toBeVisible();
-  await play.click();
-  await expect(play).toHaveCount(0);
-  await expect(example.getByText("Slow and calm")).toBeVisible();
+  const examples = page.getByRole("region", { name: "Examples" });
+  const waiting = examples.getByRole("button", { name: "Play this example" });
+  await expect(waiting).toHaveCount(2);
+  await waiting.first().click();
+  await expect(waiting).toHaveCount(1);
+  await waiting.click();
+  await expect(examples.getByText("Slow and calm")).toBeVisible();
 });
 
 test("a page fits a 320px phone at twice the text size, with its commands in words", async ({

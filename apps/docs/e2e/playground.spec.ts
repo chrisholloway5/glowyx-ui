@@ -213,6 +213,43 @@ test("opens the controls that are folded away when the address leads to one", as
   await expect(page.locator(`[id="${last}"]`)).toBeInViewport();
 });
 
+test("Try it leads to the control on a phone too, below the stage that stays in sight", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, "select");
+  await page.getByRole("link", { name: /^Try it ?: size$/ }).click();
+  const chosen = page.getByRole("group", { name: "size" }).getByRole("button", { name: "md" });
+  await expect(chosen).toBeFocused();
+  const under = await chosen.evaluate((chip) => {
+    const { x, y, width, height } = chip.getBoundingClientRect();
+    const top = document.elementFromPoint(x + width / 2, y + height / 2);
+    return top !== null && !chip.contains(top) ? top.outerHTML : "";
+  });
+  expect(under).toBe("");
+});
+
+test("holds a tooltip open while its side changes, and lets go of it again", async ({ page }) => {
+  await open(page, "tooltip");
+  const panel = panelOf(page);
+  const held = panel.getByRole("switch", { name: "open" });
+  await held.click();
+  const popup = page.locator("[data-slot=tooltip-content]");
+  await expect(popup).toBeVisible();
+  await expect(held).toBeFocused();
+  const trigger = stageOf(page).getByRole("button", { name: "Add item" });
+  const right = async () =>
+    ((await popup.boundingBox())?.x ?? 0) > ((await trigger.boundingBox())?.x ?? 0) + 20;
+  await panel.getByRole("button", { name: "right", exact: true }).click();
+  await expect.poll(right).toBe(true);
+  await expect(codeOf(page)).toContainText("<Tooltip open>");
+  await page.getByRole("heading", { name: "Installation" }).scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 900);
+  await expect(popup).toBeHidden();
+  await held.click();
+  await expect(popup).toHaveCount(0);
+});
+
 test.describe("without script", () => {
   test.use({ javaScriptEnabled: false });
   test("has the piece and all of its code, and no controls that do nothing", async ({ page }) => {
