@@ -77,6 +77,14 @@ function Tracker({ correction }: { correction?: string }) {
   );
 }
 
+/** The same app, which also says whether it runs. */
+function ControlledTracker() {
+  const [state, setState] = useState<TimerState>();
+  return (
+    <Controlled startedAt={state?.startedAt} elapsed={state?.elapsed} onStateChange={setState} />
+  );
+}
+
 describe("a stopwatch", () => {
   it("starts, pauses, goes on and is reset, with buttons that say so", () => {
     render(<Stopwatch />);
@@ -222,6 +230,30 @@ describe("a set time", () => {
     expect(onEnd).toHaveBeenCalledOnce();
   });
 
+  it("stops when it may no longer go on after the end, and can be started anew", () => {
+    const onEnd = vi.fn();
+    const onRunningChange = vi.fn();
+    const timer = (overrun: boolean) => (
+      <Timer
+        mode="down"
+        duration={5}
+        overrun={overrun}
+        defaultRunning
+        onEnd={onEnd}
+        onRunningChange={onRunningChange}
+      />
+    );
+    const { rerender } = render(timer(true));
+    wait(8);
+    rerender(timer(false));
+    expect(face()).toBe("0:00");
+    expect(onEnd).toHaveBeenCalledOnce();
+    expect(onRunningChange).toHaveBeenCalledExactlyOnceWith(false, { reason: "end" });
+    press("Start");
+    wait(1);
+    expect(face()).toBe("0:04");
+  });
+
   it("keeps what has passed when the duration changes", () => {
     const { rerender } = render(<Timer mode="down" duration={60} defaultRunning />);
     wait(20);
@@ -298,6 +330,30 @@ describe("what is kept", () => {
     expect(face()).toBe("1:00:11");
   });
 
+  it("gives a start that is right by a clock that was set back", () => {
+    const onStateChange = vi.fn();
+    render(<Stopwatch defaultRunning onStateChange={onStateChange} />);
+    wait(10);
+    act(() => {
+      vi.setSystemTime(Date.now() - 3_600_000);
+      window.dispatchEvent(new Event("focus"));
+    });
+    press("Lap");
+    expect(onStateChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ startedAt: "2026-12-24T11:00:00.000Z", laps: [10] }),
+    );
+  });
+
+  it("ends each of two times that are shown one after the other", () => {
+    const onEnd = vi.fn();
+    const timer = (startedAt: string) => (
+      <Timer mode="down" duration={60} startedAt={startedAt} onEnd={onEnd} />
+    );
+    const { rerender } = render(timer("2026-12-24T11:58:00Z"));
+    rerender(timer("2026-12-24T11:57:00Z"));
+    expect(onEnd.mock.calls).toEqual([[{ overBy: 60 }], [{ overBy: 120 }]]);
+  });
+
   it("says at once that time is up when it ended while nobody looked", () => {
     const onEnd = vi.fn();
     render(
@@ -339,6 +395,18 @@ it("does what the app says when it is controlled", () => {
   ]);
 });
 
+it("keeps its time when an app controls it and gives the state back as well", () => {
+  render(<ControlledTracker />);
+  press("Start");
+  wait(7);
+  press("Pause");
+  expect(face()).toBe("0:07");
+  wait(20);
+  press("Continue");
+  wait(2);
+  expect(face()).toBe("0:09");
+});
+
 describe("for screen readers", () => {
   it("says when it starts, pauses, has a minute left and ends, and never the seconds", () => {
     render(<Timer mode="down" duration={90} locale="en" />);
@@ -358,6 +426,17 @@ describe("for screen readers", () => {
     expect(said()).toBe("Time is up");
     press("Reset");
     expect(said()).toBe("");
+  });
+
+  it("says that it starts when it was reset and has a minute from the start", () => {
+    const { rerender } = render(<Timer mode="down" duration={90} locale="en" />);
+    press("Start");
+    wait(10);
+    press("Reset");
+    rerender(<Timer mode="down" duration={60} locale="en" />);
+    press("Start");
+    wait(1);
+    expect(said()).toBe("Started, 1 minute");
   });
 
   it("has words of the app's own", () => {

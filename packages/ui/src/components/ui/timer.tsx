@@ -153,7 +153,7 @@ function createClock(first: {
   /** It is to run, and starts as soon as it is on the page. */
   let isDue = first.runs && since === null;
   let course: Course = { isDown: false, limit: null, overrun: false };
-  let onEnd = (_overBy: number) => {};
+  let onEnd = (_overBy: number, _isFirst: boolean) => {};
   let hasEnded = false;
   let isMinuteAhead = false;
   let event: Reading["event"] = null;
@@ -193,14 +193,16 @@ function createClock(first: {
     const at = elapsed();
     const left = limit === null ? Number.POSITIVE_INFINITY : limit - at;
     if (left > 0) hasEnded = false;
-    if (left <= 0 && !hasEnded) {
+    // Again when it went on after its end, and may no longer.
+    if (left <= 0 && !(hasEnded && overrun)) {
+      const isFirst = !hasEnded;
       hasEnded = true;
       if (!overrun) {
         base = limit ?? 0;
         since = null;
       }
-      publish("finished");
-      onEnd(Math.max(0, -left) / 1000);
+      publish(isFirst ? "finished" : undefined);
+      onEnd(Math.max(0, -left) / 1000, isFirst);
       look();
       return;
     }
@@ -274,6 +276,7 @@ function createClock(first: {
       laps = [];
       event = null;
       hasEnded = false;
+      isMinuteAhead = false;
       publish();
       look();
     },
@@ -285,16 +288,20 @@ function createClock(first: {
     },
     /** Follows what was kept elsewhere, unless it is what this clock said itself. */
     follow: (nextBase: number, nextSince: number | null) => {
-      const isSame = Math.abs(base - nextBase) < 2 && Math.abs((since ?? 0) - (nextSince ?? 0)) < 2;
+      const start = nextSince === null ? null : nextSince + shift;
+      const isSame = Math.abs(base - nextBase) < 2 && Math.abs((since ?? 0) - (start ?? 0)) < 2;
       if (isSame) return;
       base = nextBase;
-      since = nextSince;
+      since = start;
+      // Another time, with an end of its own.
+      if (!course.overrun) hasEnded = false;
       isDue = false;
       publish();
       look();
     },
     state: (): TimerState => ({
-      startedAt: since === null ? null : new Date(since).toISOString(),
+      // By the clock as it is set now, or after a reload the start could lie in the future.
+      startedAt: since === null ? null : new Date(since - shift).toISOString(),
       elapsed: Math.round(base) / 1000,
       running: since !== null,
       laps: laps.map((lap) => Math.round(lap) / 1000),
@@ -334,28 +341,29 @@ export function useTimer(options: UseTimerOptions = {}): UseTimerReturn {
   } = options;
   const base = millis(options.elapsed);
   const epoch = options.startedAt == null ? Number.NaN : epochOf(options.startedAt);
-  const since = Number.isNaN(epoch) || wanted === false ? null : epoch;
+  const since = Number.isNaN(epoch) ? null : epoch;
   const isDown = mode === "down";
   const limit = duration === undefined && !isDown ? null : millis(duration);
 
   const [{ clock, onServer }] = useState(() => {
     const laps = (options.defaultLaps ?? []).map((lap) => lap * 1000);
-    const runs = since !== null || (wanted ?? defaultRunning);
+    const start = wanted === false ? null : since;
+    const runs = start !== null || (wanted ?? defaultRunning);
     const passed =
-      since === null ? 0 : now === undefined ? null : Math.max(0, epochOf(now) - since);
+      start === null ? 0 : now === undefined ? null : Math.max(0, epochOf(now) - start);
     const onServer: Reading = {
       elapsed: passed === null ? null : base + passed,
       running: runs,
       laps,
       event: null,
     };
-    return { clock: createClock({ base, since, runs, laps }), onServer };
+    return { clock: createClock({ base, since: start, runs, laps }), onServer };
   });
   const reading = useSyncExternalStore(clock.subscribe, clock.read, () => onServer);
 
   const report = () => onStateChange?.(clock.state());
-  const end = useStableCallback((overBy: number) => {
-    onEnd?.({ overBy });
+  const end = useStableCallback((overBy: number, isFirst: boolean) => {
+    if (isFirst) onEnd?.({ overBy });
     if (overrun) return;
     onRunningChange?.(false, { reason: "end" });
     report();
@@ -370,8 +378,8 @@ export function useTimer(options: UseTimerOptions = {}): UseTimerReturn {
   useIsomorphicLayoutEffect(() => {
     if (seen.current.base === base && seen.current.since === since) return;
     seen.current = { base, since };
-    clock.follow(base, since);
-  }, [clock, base, since]);
+    clock.follow(base, wanted === false ? null : since);
+  }, [clock, base, since, wanted]);
 
   const steered = useRef(wanted);
   const follow = useStableCallback((running: boolean) => {
