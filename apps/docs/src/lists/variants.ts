@@ -179,6 +179,7 @@ export const drawings = {
   "quantity-stepper": () => import("../variants/quantity-stepper.tsx"),
   "radio-group": () => import("../variants/radio-group.tsx"),
   "range-area-chart": () => import("../variants/range-area-chart.tsx"),
+  "range-bar-chart": () => import("../variants/range-bar-chart.tsx"),
   "range-calendar": () => import("../variants/range-calendar.tsx"),
   "ranking-list": () => import("../variants/ranking-list.tsx"),
   rating: () => import("../variants/rating.tsx"),

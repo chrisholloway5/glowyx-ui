@@ -255,13 +255,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
 | [Editable Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
-| [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. |
+| [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends. |
 | [Linear Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/linear-gauge/) | One reading on a straight scale with ticks, zones and a pointer. |
 | [Mirror Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/mirror-bar-chart/) | Two sides growing out from a shared middle, such as age groups or money in and out. |
 | [Pareto Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pareto-chart/) | Sorted bars with a rising line of their share, to find the few causes that matter. |
 | [Pie Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
 | [Progress Ring](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress-ring/) | One to four goals as rings that close, and go on past 100%. |
 | [Range Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
+| [Range Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-bar-chart/) | Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
 | [Timeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |

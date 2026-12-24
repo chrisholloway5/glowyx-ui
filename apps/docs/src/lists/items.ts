@@ -71,6 +71,7 @@ import chartAxisItem from "../content/items/chart-axis.ts";
 import chartAxisMathItem from "../content/items/chart-axis-math.ts";
 import chartBarsItem from "../content/items/chart-bars.ts";
 import chartBoxesItem from "../content/items/chart-boxes.ts";
+import chartCanvasItem from "../content/items/chart-canvas.ts";
 import chartColorScaleItem from "../content/items/chart-color-scale.ts";
 import chartContextItem from "../content/items/chart-context.ts";
 import chartFigureItem from "../content/items/chart-figure.ts";
@@ -403,6 +404,8 @@ import layoutPropsItem from "../content/items/layout-props.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
 import lineChartItem from "../content/items/line-chart.ts";
+import lineChartAdditionsItem from "../content/items/line-chart-additions.ts";
+import lineChartMathItem from "../content/items/line-chart-math.ts";
 import linearGaugeItem from "../content/items/linear-gauge.ts";
 import linearGaugeLayoutItem from "../content/items/linear-gauge-layout.ts";
 import linearGaugeTextsItem from "../content/items/linear-gauge-texts.ts";
@@ -508,6 +511,8 @@ import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rangeAreaChartItem from "../content/items/range-area-chart.ts";
+import rangeBarChartItem from "../content/items/range-bar-chart.ts";
+import rangeBarMathItem from "../content/items/range-bar-math.ts";
 import rangeCalendarItem from "../content/items/range-calendar.ts";
 import rankingListItem from "../content/items/ranking-list.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
@@ -988,6 +993,7 @@ export const items: readonly Item[] = [
   pieChartItem,
   progressRingItem,
   rangeAreaChartItem,
+  rangeBarChartItem,
   sparklineItem,
   stackedBarChartItem,
   timelineChartItem,
@@ -1326,6 +1332,7 @@ export const items: readonly Item[] = [
   chartAxisMathItem,
   chartBarsItem,
   chartBoxesItem,
+  chartCanvasItem,
   chartColorScaleItem,
   chartContextItem,
   chartFigureItem,
@@ -1424,6 +1431,8 @@ export const items: readonly Item[] = [
   languageStylesItem,
   layeredLayoutItem,
   layoutPropsItem,
+  lineChartMathItem,
+  lineChartAdditionsItem,
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
   markActionItem,
@@ -1463,6 +1472,7 @@ export const items: readonly Item[] = [
   pricingMathItem,
   qrEncodeItem,
   queryConditionsItem,
+  rangeBarMathItem,
   readSpamTrapItem,
   regionDataItem,
   regionListItem,

@@ -233,6 +233,10 @@
       "types": "./dist/components/charts/chart-bars.d.ts",
       "default": "./dist/components/charts/chart-bars.js"
     },
+    "./chart-canvas": {
+      "types": "./dist/lib/chart-canvas.d.ts",
+      "default": "./dist/lib/chart-canvas.js"
+    },
     "./chart-frame": {
       "types": "./dist/components/charts/chart-frame.d.ts",
       "default": "./dist/components/charts/chart-frame.js"
@@ -1076,6 +1080,10 @@
     "./range-area-chart": {
       "types": "./dist/components/charts/range-area-chart.d.ts",
       "default": "./dist/components/charts/range-area-chart.js"
+    },
+    "./range-bar-chart": {
+      "types": "./dist/components/charts/range-bar-chart.d.ts",
+      "default": "./dist/components/charts/range-bar-chart.js"
     },
     "./range-calendar": {
       "types": "./dist/components/ui/range-calendar.d.ts",

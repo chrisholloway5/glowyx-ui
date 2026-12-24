@@ -117,8 +117,8 @@ export default {
   description:
     "Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month.",
   size: {
-    limit: 3700,
-    why: "Both ends, a dot for equal ones, the marker and the texts at either end are drawn for bars, capsules and lines, level and upright.",
+    limit: 3750,
+    why: "Both ends, a dot for equal ones, the marker, the texts at either end and what stands for a missing range are drawn for bars, capsules and lines, level and upright.",
   },
   category: "charts",
   keywords: ["floating bars", "span chart", "dumbbell", "salary bands", "min max", "interval"],
@@ -154,7 +154,7 @@ export default {
     {
       id: "edge-cases",
       title: "Equal and missing ends",
-      text: "A range whose two ends are the same is a round dot, not a bar that can't be seen. Where an end is missing, the row stays with its name and No data in place of the bar, and its marker is still drawn.",
+      text: 'A range whose two ends are the same is a round dot, not a bar that can\'t be seen. Where an end is missing, the row stays with its name and No data in place of the bar, and its marker is still drawn. An axis of powers has no place for zero and below, so with `valueScale="log"` a range that reaches there has no bar, only its values in tooltip and table: take `symlog` for those.',
     },
     {
       id: "which-chart",

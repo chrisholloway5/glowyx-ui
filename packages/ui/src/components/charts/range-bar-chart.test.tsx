@@ -92,6 +92,20 @@ describe("bars", () => {
     expect(table()[4]).toEqual(["Intern", "30", "Not set", "Not set", "32"]);
   });
 
+  it("aren't drawn where an axis of powers has no place for an end", () => {
+    const data = [
+      { role: "Zero", from: 0, to: 100, median: null },
+      { role: "Ten", from: 10, to: 100, median: null },
+    ];
+    render(<Chart data={data} valueScale={"log" as never} />);
+    expect(all("bar")).toHaveLength(1);
+    expect(texts("end-label")).toEqual(["10", "100"]);
+    // The values are there, so nothing says that they aren't.
+    expect(texts("missing")).toEqual([]);
+    fireEvent.change(slider(), { target: { value: "0" } });
+    expect(said()).toBe("Zero: Range 0 to 100");
+  });
+
   it("draw a marker as a tick within, and as a dot outside", () => {
     render(<Chart marker={{ key: "median", label: "Median" }} />);
     expect(all("marker").map((marker) => marker.hasAttribute("data-outside"))).toEqual([
@@ -192,6 +206,26 @@ describe("several ranges", () => {
     expect(new Set(all("bar").map((bar) => bar.dataset.series))).toEqual(new Set(["before"]));
     expect(said()).not.toContain("Now");
   });
+});
+
+it("says once that an upright row has none of its ranges, and nothing where one is there", () => {
+  const data = [
+    { role: "None", from: null, to: null, median: null },
+    { role: "Some", from: 1, to: null, median: 2 },
+    { role: "Full", from: 1, to: 3, median: 2 },
+  ];
+  render(
+    <Chart
+      data={data}
+      orientation="vertical"
+      ranges={[
+        { key: "a", label: "A", low: "from", high: "to" },
+        { key: "b", label: "B", low: "from", high: "median" },
+      ]}
+    />,
+  );
+  expect(texts("missing")).toEqual(["No data"]);
+  expect(all("bar")).toHaveLength(3);
 });
 
 it("picks a row by its name in a sorted chart too", () => {

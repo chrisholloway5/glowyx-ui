@@ -175,6 +175,7 @@ export {
   type LineChartOwnProps,
   type LineChartProps,
   type LineChartSeries,
+  type LineChartZone,
 } from "./components/charts/line-chart.js";
 export {
   LinearGauge,
@@ -210,6 +211,14 @@ export {
   type RangeAreaChartProps,
   type RangeAreaChartRange,
 } from "./components/charts/range-area-chart.js";
+export {
+  RangeBarChart,
+  type RangeBarChartKey,
+  type RangeBarChartMarker,
+  type RangeBarChartOwnProps,
+  type RangeBarChartProps,
+  type RangeBarChartRange,
+} from "./components/charts/range-bar-chart.js";
 export {
   Sparkline,
   type SparklineOwnProps,
@@ -3467,6 +3476,17 @@ export {
 } from "./lib/availability-utils.js";
 export { initialsOf } from "./lib/avatar-initials.js";
 export { buttonVariants } from "./lib/button-variants.js";
+export {
+  type CanvasPoint,
+  type CanvasPointStyle,
+  type ChartCanvasView,
+  type ChartCanvasWatch,
+  type DrawPointsOptions,
+  drawPoints,
+  findPoint,
+  resolveChartColor,
+  watchChartCanvas,
+} from "./lib/chart-canvas.js";
 export type { ColorScaleOptions } from "./lib/chart-color-scale.js";
 export {
   type AverageConvergence,

@@ -2472,7 +2472,7 @@
       "name": "line-chart",
       "type": "registry:ui",
       "title": "Line Chart",
-      "description": "A trend over an ordered axis, with up to five series, any of which can fill the area beneath it.",
+      "description": "A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends.",
       "files": [
         {
           "path": "packages/ui/src/components/charts/line-chart.tsx",
@@ -2548,6 +2548,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/range-area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "range-bar-chart",
+      "type": "registry:ui",
+      "title": "Range Bar Chart",
+      "description": "Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/range-bar-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7230,6 +7242,18 @@
       ]
     },
     {
+      "name": "chart-canvas",
+      "type": "registry:lib",
+      "title": "Chart Canvas",
+      "description": "Draws thousands of points on a canvas in the same colours and shapes as the rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-canvas.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-color-scale",
       "type": "registry:lib",
       "title": "Chart Colour Scale",
@@ -8394,6 +8418,30 @@
       ]
     },
     {
+      "name": "line-chart-math",
+      "type": "registry:lib",
+      "title": "Line Chart math",
+      "description": "Where a line's forecast, gaps, zones and extremes lie, and its change since a first value, as plain functions.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/line-chart-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-additions",
+      "type": "registry:component",
+      "title": "Line Chart on a frame",
+      "description": "Line Chart as it is drawn on a Chart Frame, for time axes, steps, forecasts, zones and names at the ends.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/line-chart-additions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "linear-gauge-layout",
       "type": "registry:lib",
       "title": "Linear Gauge Layout",
@@ -8857,6 +8905,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/query-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "range-bar-math",
+      "type": "registry:lib",
+      "title": "Range Bar math",
+      "description": "Reads, sorts and writes the ranges of Range Bar Chart, numbers and times alike, as plain functions.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/range-bar-math.ts",
           "type": "registry:lib"
         }
       ]

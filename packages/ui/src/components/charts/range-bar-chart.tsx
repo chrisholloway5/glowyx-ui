@@ -209,8 +209,9 @@ function Bars({
     parts.flatMap((part) =>
       series.map(({ index }) =>
         visible.map((row) => {
-          const at = ranges[index]?.[part][row] ?? null;
-          return at === null ? null : frame.y(at);
+          const at = frame.y(ranges[index]?.[part][row] ?? Number.NaN);
+          // Zero has no place on an axis of powers.
+          return Number.isNaN(at) ? null : at;
         }),
       ),
     ),
@@ -263,21 +264,26 @@ function Bars({
       />
     ) : null;
     if (!known) {
-      // The row stays, and says why it has no bar.
+      // The row stays, and says why it has no bar. Upright, several of them have no room for it, but all as one.
+      const none = ({ index }: ChartSeriesView) =>
+        spanOf(ranges[index] as PlacedRange, row) === null;
+      const says = upright && count > 1 ? s === 0 && series.every(none) : none(item);
       return (
         <>
-          <span
-            data-slot={`${slot}-missing`}
-            className={cn(
-              "absolute text-muted-foreground",
-              upright
-                ? "bottom-1 -translate-x-1/2 truncate"
-                : "left-1 -translate-y-1/2 whitespace-nowrap",
-            )}
-            style={upright ? { left: at, maxWidth: room } : { top: at }}
-          >
-            <bdi data-slot={`${slot}-missing-text`}>{frame.noValueLabel}</bdi>
-          </span>
+          {says ? (
+            <span
+              data-slot={`${slot}-missing`}
+              className={cn(
+                "absolute text-muted-foreground",
+                upright
+                  ? "bottom-1 -translate-x-1/2 truncate"
+                  : "left-1 -translate-y-1/2 whitespace-nowrap",
+              )}
+              style={upright ? { left: center, maxWidth: percent(band) } : { top: at }}
+            >
+              <bdi data-slot={`${slot}-missing-text`}>{frame.noValueLabel}</bdi>
+            </span>
+          ) : null}
           {dot}
         </>
       );
@@ -626,6 +632,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RangeBarChart(
           data-slot="range-bar-chart-markers"
           aria-hidden="true"
           className="flex flex-wrap gap-x-4 gap-y-1 pb-1 text-muted-foreground [grid-area:above]"
+          // Below the legend, which begins with the row names and not with the plot.
+          style={{ marginLeft: "calc(-1 * var(--chart-gutter))" }}
         >
           {markers.map(({ key, marker: own }) => (
             <span
