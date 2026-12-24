@@ -1,0 +1,55 @@
+{
+  "id": "gpu",
+  "title": "Graphics card",
+  "category": "devices",
+  "tags": ["graphics", "video card", "rendering", "compute"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 6.75], [21.75, 6.75, 2.25], [21.75, 17.25, 2.25], [2.25, 17.25]],
+      "close": true
+    },
+    {
+      "role": "hole",
+      "circle": [8, 12, 2.5],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "circle": [16, 12, 2.5],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "circle": [8, 12, 3],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [16, 12, 3],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [8, 12, 1.25],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [16, 12, 1.25],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 2.25, 20.25]
+    },
+    {
+      "role": "body",
+      "points": [[5.25, 17.25], [5.25, 20.25, 0.75], [11.25, 20.25, 0.75], [11.25, 17.25]],
+      "close": true
+    }
+  ],
+  "allow": {
+    "line": "the bracket is the edge of the card: its ends show above and below it"
+  }
+}

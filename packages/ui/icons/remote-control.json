@@ -1,0 +1,14 @@
+{
+  "id": "remote-control",
+  "title": "Remote control",
+  "category": "devices",
+  "tags": ["tv remote", "controller", "clicker", "zapper"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 2.25, 10.5, 19.5, 3.75] },
+    { "role": "hole", "circle": [12, 7.5, 2.25] },
+    { "role": "dot", "circle": [10.25, 13.75, 1] },
+    { "role": "dot", "circle": [13.75, 13.75, 1] },
+    { "role": "dot", "circle": [10.25, 17.25, 1] },
+    { "role": "dot", "circle": [13.75, 17.25, 1] }
+  ]
+}

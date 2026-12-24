@@ -1,0 +1,17 @@
+{
+  "id": "keyboard",
+  "title": "Keyboard",
+  "category": "devices",
+  "tags": ["typing", "shortcuts", "input", "keys"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3.75] },
+    { "role": "dot", "circle": [6.75, 8.5, 1] },
+    { "role": "dot", "circle": [10.25, 8.5, 1] },
+    { "role": "dot", "circle": [13.75, 8.5, 1] },
+    { "role": "dot", "circle": [17.25, 8.5, 1] },
+    { "role": "dot", "circle": [8.5, 12, 1] },
+    { "role": "dot", "circle": [12, 12, 1] },
+    { "role": "dot", "circle": [15.5, 12, 1] },
+    { "role": "cut", "line": [8.25, 15.75, 15.75, 15.75] }
+  ]
+}

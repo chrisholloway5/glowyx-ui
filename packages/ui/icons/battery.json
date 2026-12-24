@@ -1,0 +1,10 @@
+{
+  "id": "battery",
+  "title": "Battery empty",
+  "category": "devices",
+  "tags": ["power", "charge", "energy", "flat battery"],
+  "shapes": [
+    { "part": "battery" },
+    { "role": "hole", "rect": [3.75, 8.25, 13.5, 7.5, 2.25], "only": "solid" }
+  ]
+}
