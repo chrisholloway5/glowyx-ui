@@ -67,7 +67,11 @@ export default {
   props: [{ component: "BorderBeam", rows: borderBeamProps, inherits: renderNote("span") }],
   // A thin or a bold line, a short or a long light. Colours and pace are anybody's own.
   variants: { axes: { width: [1, 2, 4], length: [64, 140, 280] } },
+  size: {
+    limit: 2750,
+    why: "It traces the path round the element itself, with four different corners and borders, because the CSS shapes that could do it are too new for our oldest browsers.",
+  },
   accessibility:
     "Decorative: hidden from assistive tech, and clicks pass through it. If the light means something, such as a recommended plan, say it in text too. The default colours keep their contrast in light and dark mode. Check your own.",
-  motion: `Its lights move with transform only, around a path measured from your element, so the pace is even on every side and corner. When it is still from the start, the light rests on the top-left corner. ${pausesNote}`,
+  motion: `Its lights move with transform only, around a path measured from your element, so the pace is even on every side and corner. While the element changes size, the path is measured again in every frame, which costs more than the light itself. When it is still from the start, the light rests on the top-left corner. ${pausesNote}`,
 } as const satisfies Item;
