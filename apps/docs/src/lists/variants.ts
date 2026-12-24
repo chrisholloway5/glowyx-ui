@@ -113,6 +113,7 @@ export const drawings = {
   "generated-image": () => import("../variants/generated-image.tsx"),
   grid: () => import("../variants/grid.tsx"),
   "grid-pattern": () => import("../variants/grid-pattern.tsx"),
+  "horizon-chart": () => import("../variants/horizon-chart.tsx"),
   "hover-card": () => import("../variants/hover-card.tsx"),
   "hover-highlight": () => import("../variants/hover-highlight.tsx"),
   "icon-button": () => import("../variants/icon-button.tsx"),

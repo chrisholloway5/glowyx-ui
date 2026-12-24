@@ -281,6 +281,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Dumbbell Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
 | [Editable Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
+| [Horizon Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/horizon-chart/) | Dozens of time series in thin rows, by folding high values into stronger layers. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends. |
 | [Linear Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/linear-gauge/) | One reading on a straight scale with ticks, zones and a pointer. |
 | [Liquid Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/liquid-gauge/) | A vessel filled to its level: a tank, a battery, a glass of water. |

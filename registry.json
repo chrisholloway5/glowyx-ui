@@ -2781,6 +2781,18 @@
       ]
     },
     {
+      "name": "horizon-chart",
+      "type": "registry:ui",
+      "title": "Horizon Chart",
+      "description": "Dozens of time series in thin rows, by folding high values into stronger layers.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/horizon-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:ui",
       "title": "Line Chart",
@@ -8797,6 +8809,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/hold-hidden-inputs.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "horizon-chart-bands",
+      "type": "registry:lib",
+      "title": "Horizon Chart Bands",
+      "description": "How a Horizon Chart cuts its values into bands and folds its rows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/horizon-chart-bands.ts",
           "type": "registry:lib"
         }
       ]

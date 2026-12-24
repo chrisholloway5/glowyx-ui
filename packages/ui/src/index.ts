@@ -193,6 +193,13 @@ export {
   type FunnelChartProps,
 } from "./components/charts/funnel-chart.js";
 export {
+  HorizonChart,
+  type HorizonChartAnnotation,
+  type HorizonChartOwnProps,
+  type HorizonChartProps,
+  type HorizonChartSeries,
+} from "./components/charts/horizon-chart.js";
+export {
   LineChart,
   type LineChartOwnProps,
   type LineChartProps,

@@ -392,6 +392,8 @@ import heroPartsItem from "../content/items/hero-parts.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
+import horizonChartItem from "../content/items/horizon-chart.ts";
+import horizonChartBandsItem from "../content/items/horizon-chart-bands.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
 import hoverHighlightItem from "../content/items/hover-highlight.ts";
@@ -1063,6 +1065,7 @@ export const items: readonly Item[] = [
   dumbbellChartItem,
   editableChartItem,
   funnelChartItem,
+  horizonChartItem,
   lineChartItem,
   linearGaugeItem,
   liquidGaugeItem,
@@ -1514,6 +1517,7 @@ export const items: readonly Item[] = [
   hierarchyDataItem,
   highlightCodeItem,
   holdHiddenInputsItem,
+  horizonChartBandsItem,
   hotkeyItem,
   iconPartsItem,
   imageColorsItem,

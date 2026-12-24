@@ -224,6 +224,18 @@ describe("HorizonChart", () => {
     expect(slider()).toHaveAttribute("aria-valuetext", "11:00: Every series is switched off");
   });
 
+  it("is as high as the rows that show, and keeps their room only while they load", () => {
+    const figure = () => document.querySelector<HTMLElement>('[data-slot="horizon-chart"]');
+    const many = Array.from({ length: 40 }, (_, i) => ({ key: "a" as const, label: `db-${i}` }));
+    const { rerender } = render(chart({ hiddenSeries: ["b", "c"] }));
+    expect(figure()?.style.minHeight).toBe("");
+    expect(slots("reading")[0]?.style.minHeight).toBe("1.75rem");
+    rerender(chart({ data: [], series: many }));
+    expect(figure()?.style.minHeight).toBe("min(75rem, 12rem)");
+    rerender(chart({ data: [], series: many, loading: true }));
+    expect(figure()?.style.minHeight).toBe("75rem");
+  });
+
   it("picks a moment, and says so", async () => {
     const onValueChange = vi.fn();
     render(chart({ onValueChange, defaultValue: "10:00" }));

@@ -721,6 +721,10 @@
       "types": "./dist/lib/highlight-code.d.ts",
       "default": "./dist/lib/highlight-code.js"
     },
+    "./horizon-chart": {
+      "types": "./dist/components/charts/horizon-chart.d.ts",
+      "default": "./dist/components/charts/horizon-chart.js"
+    },
     "./hotkey": {
       "types": "./dist/lib/hotkey.d.ts",
       "default": "./dist/lib/hotkey.js"

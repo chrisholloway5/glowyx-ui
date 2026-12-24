@@ -387,8 +387,8 @@ function Reading({ folding, showValue, tooltip, words, children }: ReadingProps)
         // Table and slider say the names and the values.
         aria-hidden="true"
         className="pointer-events-none relative mt-2 [grid-area:plot]"
-        // The chart is as high as its rows.
-        style={{ minHeight: `${Math.max(3, all)}rem` }}
+        // The chart is as high as its rows. Without one there is a sentence to read.
+        style={{ minHeight: `${count > 0 ? all : 3}rem` }}
       >
         {lanes.map((s, i) => {
           const value = valueAt(s, at);
@@ -649,6 +649,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function HorizonChart(
   };
 
   const count = Math.max(1, given.length);
+  const room = `${count * (height + GAP)}rem`;
+  const blank = reaches.every((reach) => reach.low > reach.high);
   // Some of the values, and those that are most likely the longest: thousands would take long to write.
   const stride = Math.ceil(data.length / 40);
   const widest = values.flatMap((line, s) =>
@@ -701,8 +703,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function HorizonChart(
       onValueChange={picks ? setPicked : undefined}
       noValueLabel={noValueLabel}
       // As high as its rows: the frame's plot has a height of its own, and would share it out among them.
-      className={cn("h-auto [&>[data-slot=horizon-chart-stage]]:basis-auto!", className)}
-      style={{ minHeight: `${count * (height + GAP)}rem`, ...style }}
+      className={cn("h-auto min-h-min [&>[data-slot=horizon-chart-stage]]:basis-auto!", className)}
+      // While nothing is there to draw, the placeholder has the room that the rows will take, and "No data" no more than it needs.
+      style={blank ? { minHeight: props.loading ? room : `min(${room}, 12rem)`, ...style } : style}
     >
       <ChartPlot>
         <Lanes folding={folding} />
