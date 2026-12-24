@@ -31,8 +31,11 @@ export const tones: Readonly<Record<string, Shares>> = {
 /** Under the pointer and pressed, a tone goes on towards the text, so its label gets clearer. */
 const states = { hover: 0.7, active: 0.4 };
 
-/** The share of the text colour in a line. The edge of a field has more than the one between two parts. */
-export const lines = { border: 60, input: 75 };
+/**
+ * The share of the text colour in every line and in the edge of a field, in percent. A switch that is off and
+ * the rest of a slider are filled with the same: any darker, and they would look like what is on.
+ */
+export const line = 60;
 
 /** Code takes these from the series of a chart, with less of the text in them than 7:1 needs. */
 const code = {
@@ -63,7 +66,7 @@ function values(part: Part): Record<string, string> {
   return Object.fromEntries([
     ...words.map((token) => [token, text]),
     ...fills.map((token) => [token, mix(part(token, [50, 50]), page)]),
-    ...Object.entries(lines).map(([token, share]) => [token, mix(`${text} ${share}%`, page)]),
+    ...["border", "input"].map((token) => [token, mix(`${text} ${line}%`, page)]),
     ...Object.keys(tones).flatMap((token) => [
       [token, tone(token)],
       [`${token}-foreground`, page],
