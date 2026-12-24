@@ -114,10 +114,10 @@ export default {
   category: "data-display",
   keywords: [
     "data table",
+    "data grid",
     "sorting",
     "rows and columns",
     "row selection",
-    "grid",
     "sticky header",
     "pinned column",
     "dense table",

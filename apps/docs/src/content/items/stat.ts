@@ -139,7 +139,16 @@ export default {
   title: "Stat",
   description: "One figure with its name, its change and room for a small chart.",
   category: "data-display",
-  keywords: ["kpi", "metric", "number", "statistic", "figure", "trend", "dashboard tile"],
+  keywords: [
+    "stat card",
+    "kpi",
+    "metric",
+    "number",
+    "statistic",
+    "figure",
+    "trend",
+    "dashboard tile",
+  ],
   imports: ["Stat", "StatChange", "StatLabel", "StatValue"],
   usage:
     'export function Orders() {\n  return (\n    <Stat surface="card">\n      <StatLabel>Orders</StatLabel>\n      <StatValue value={1284} />\n      <StatChange value={0.12} from="from last month" />\n    </Stat>\n  );\n}',

@@ -142,7 +142,16 @@ export default {
   title: "Command",
   description: "A search field over a list of commands or pages, worked from the keyboard.",
   category: "navigation",
-  keywords: ["command menu", "search", "quick actions", "launcher", "filter", "listbox"],
+  keywords: [
+    "command menu",
+    "command palette",
+    "cmdk",
+    "search",
+    "quick actions",
+    "launcher",
+    "filter",
+    "listbox",
+  ],
   imports: [
     "Command",
     "CommandEmpty",

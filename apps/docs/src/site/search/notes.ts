@@ -7,13 +7,17 @@ const A_NAME = 70;
 /** The title itself was typed. */
 const THE_TITLE = 98;
 
-/** What we don't have, by a name people give it. Nothing as soon as a piece goes by that name. */
+/**
+ * What we don't have, by a name people give it. Nothing as soon as a piece goes by that name, which a
+ * heading or a prop on its page is not.
+ */
 export function missing(groups: readonly HitGroup[], query: string): NotHere | undefined {
   const typed = normalise(query);
   const found = notHere.find(({ names }) => names.includes(typed));
   const has = groups.some(
     ({ folder, hits }) =>
-      (folder === "components" || folder === "blocks") && (hits[0]?.score ?? 0) >= A_NAME,
+      (folder === "components" || folder === "blocks") &&
+      hits.some(({ score, section }) => score >= A_NAME && !section),
   );
   return has ? undefined : found;
 }
@@ -51,9 +55,7 @@ export function noteOn(
   query: string,
 ): { text: string; href: string; link: string } | undefined {
   const lack = missing(groups, query);
-  if (lack) {
-    return { text: lack.note, href: `/docs/components/${lack.to}/`, link: `Go to ${lack.title}` };
-  }
+  if (lack) return { text: lack.note, href: lack.href, link: `Go to ${lack.title}` };
   // Without the props nobody can say that something isn't among them.
   const half = library.parts && halfFound(library, groups, query);
   if (!half) return;
