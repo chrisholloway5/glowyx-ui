@@ -28,7 +28,8 @@ export default function ResultMarkInADialog() {
         {deleted ? (
           <>
             <ResultMark variant="solid" className="mx-auto mt-4" />
-            <DialogHeader className="text-center">
+            {/* The close button is up beside the mark, so the words need no room for it. */}
+            <DialogHeader className="pe-0 text-center">
               <DialogTitle ref={title} tabIndex={-1} className="outline-none">
                 Workspace deleted
               </DialogTitle>
