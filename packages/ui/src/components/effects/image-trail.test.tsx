@@ -181,6 +181,26 @@ describe("Image Trail", () => {
     expect(layer).not.toHaveAttribute("aria-hidden");
   });
 
+  it("keeps the keyboard out of what it leaves behind", () => {
+    const { root } = show({
+      images: undefined,
+      items: [
+        <a key="a" href="/a">
+          A
+        </a>,
+      ],
+    });
+    const links = [...root.querySelectorAll('a[href="/a"]')];
+    expect(links.length).toBeGreaterThan(1);
+    for (const link of links) expect(link.closest("[inert]")).not.toBeNull();
+  });
+
+  it("keeps to three over one place whatever size it is given", () => {
+    const { root } = show({ every: 20, size: Number.NaN });
+    for (let i = 0; i < 40; i++) move(root, i % 2 ? 340 : 300);
+    expect(made).toHaveLength(3);
+  });
+
   it("takes anything instead of pictures", () => {
     const { root } = show({
       images: undefined,

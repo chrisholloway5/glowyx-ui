@@ -32,7 +32,7 @@ export default function ImageTrailStudio() {
       render={<section />}
       className="grid min-h-96 w-full place-items-center rounded-xl border border-border p-6 text-center"
     >
-      <div className="max-w-md rounded-xl bg-background p-5">
+      <div className="max-w-sm rounded-xl bg-background p-5">
         <h4 className="text-balance font-semibold text-3xl tracking-tight sm:text-4xl">
           Pictures from a slow year outdoors
         </h4>

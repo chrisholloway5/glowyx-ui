@@ -24,12 +24,12 @@ const styles = [
 /** Where the still ones lie, in percent of the section: round its edge, so that the words keep the middle. */
 const places = [
   [13, 26],
-  [87, 34],
-  [70, 88],
-  [27, 86],
+  [88, 32],
+  [83, 87],
+  [17, 84],
   [60, 9],
-  [93, 80],
-  [5, 72],
+  [94, 58],
+  [6, 56],
   [38, 5],
 ] as const;
 
@@ -106,6 +106,7 @@ export const ImageTrail = forwardRef<HTMLElement, ImageTrailProps>(function Imag
   const count = shown.length;
   const most = whole(max, 1, 24, 8);
   const lean = within(turn, 0, 45, 6);
+  const wide = within(size, 24, 600, 160);
   // Each element keeps its picture, and by the time one has its turn again it has long faded. Few
   // pictures are repeated for that.
   const pool = count && count * Math.ceil(most / count);
@@ -135,7 +136,7 @@ export const ImageTrail = forwardRef<HTMLElement, ImageTrailProps>(function Imag
   const lay = (x: number, y: number) => {
     const now = performance.now();
     const state = trail.current;
-    const width = Math.min(size, (layer.current?.offsetWidth ?? 0) * 0.4);
+    const width = Math.min(wide, (layer.current?.offsetWidth ?? 0) * 0.4);
     state.recent = state.recent.filter(({ at }) => now - at < 1000);
     const near = state.recent.filter((one) => Math.hypot(one.x - x, one.y - y) < width);
     if (near.length >= flashes) return;
@@ -204,6 +205,8 @@ export const ImageTrail = forwardRef<HTMLElement, ImageTrailProps>(function Imag
     <div
       key={`${kind}-${i}`}
       data-image-trail-print={kind}
+      // Out of the Tab order too. The word, because only it works in React 18 and 19 alike.
+      {...({ inert: "inert" } as object)}
       style={
         place &&
         ({
@@ -221,7 +224,7 @@ export const ImageTrail = forwardRef<HTMLElement, ImageTrailProps>(function Imag
     "data-glowyx-image-trail": "",
     className: cn("glowyx relative isolate overflow-hidden", className),
     style: {
-      "--glowyx-image-trail-size": `${within(size, 24, 600, 160)}px`,
+      "--glowyx-image-trail-size": `${wide}px`,
       ...style,
     } as CSSProperties,
     children: (

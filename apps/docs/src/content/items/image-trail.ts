@@ -114,7 +114,7 @@ export default {
     ],
   },
   accessibility:
-    "The pictures are decoration and hidden from screen readers. With label they are one image with that name. Every press goes through to what is in front, and nothing new comes up while the pointer is over a link or a button. At most three pictures a second come up over the same place, so nothing flashes.",
+    "The pictures are decoration and hidden from screen readers. With label they are one image with that name. Nothing in them can be reached with Tab. Every press goes through to what is in front, and nothing new comes up while the pointer is over a link or a button. At most three pictures a second come up over the same place, so nothing flashes.",
   motion:
     "Pictures come by distance, so a still pointer leaves none and a quick one leaves an even track. No more than max are seen at once, and nothing is added to the page on the way. With reduced motion only the still pictures show.",
 } as const satisfies Item;
