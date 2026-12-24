@@ -217,6 +217,17 @@ describe("BorderBeam's way round", () => {
     },
   );
 
+  it("has larger lights on a bold line, up to the height of the box", () => {
+    recordAnimate();
+    const { beam, host, set } = show({ width: 20 });
+    expect(css(beam(), "ring-size")).toBe("160px");
+    box.height = 60;
+    triggerResize(host);
+    expect(css(beam(), "ring-size")).toBe("60px");
+    set({ width: 4 });
+    expect(css(beam(), "ring-size")).toBe("40px");
+  });
+
   it("starts in the middle of the top left corner and goes clockwise, along the middle of the line", () => {
     const made = recordAnimate();
     show();

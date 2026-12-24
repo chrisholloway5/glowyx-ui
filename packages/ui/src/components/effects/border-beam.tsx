@@ -17,11 +17,13 @@ const pace = 140;
 /** The size of a light, in pixels, on the border and on the surface. build() makes both smaller in a small box. */
 const ringSize = 40;
 const spillSize = 120;
+/** A light on the border is at least this many times as wide as the line. Smaller ones show as beads. */
+const bold = 8;
 
 // The ring's mask leaves only the part of its lights that lies on the border. Chrome before 120 knows
 // the prefixed form alone.
 const styles = [
-  `[data-border-beam-ring]{--glowyx-border-beam-size:var(--glowyx-border-beam-ring-size,${ringSize}px);`,
+  `[data-border-beam-ring]{--glowyx-border-beam-size:var(--glowyx-border-beam-ring-size,max(${ringSize}px,var(--glowyx-border-beam-width) * ${bold}));`,
   "position:absolute;inset:0;box-sizing:border-box;border-radius:inherit;padding:var(--glowyx-border-beam-width);",
   "-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;",
   "mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}",
@@ -219,7 +221,7 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
           Math.min(thick, w / 2, h / 2),
         );
         // No larger than the box is high, or a light on the top edge would light the bottom one too.
-        const size = Math.min(ringSize, w, h);
+        const size = Math.min(Math.max(ringSize, bold * thick), w, h);
         // Half a light apart at most, or the tail falls into dots.
         const reach = Math.min(long, 0.4 * lap, ((ring.length - 1) * size) / 2);
         set("ring-size", `${size}px`);
