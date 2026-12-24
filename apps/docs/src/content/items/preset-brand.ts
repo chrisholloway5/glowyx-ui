@@ -43,5 +43,5 @@ export default {
     "preset-brand-all": "One card in all eighteen",
   },
   accessibility:
-    "Over the default theme and every grey preset, the label of a button has at least 4.7:1 in all eighteen, links on the page and on cards at least 4.5:1, and the focus ring 3:1. In a menu of colours write the name of each, or give it as the label: a swatch alone says nothing to a screen reader.",
+    "Over the default theme and every grey preset, the label of a button has at least 5:1 in all eighteen, words in the main colour on the page, on cards and on a quiet fill at least 4.5:1, and the focus ring 3:1. In a menu of colours write the name of each, or give it as the label: a swatch alone says nothing to a screen reader.",
 } as const satisfies Item;

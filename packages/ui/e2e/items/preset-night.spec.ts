@@ -93,7 +93,7 @@ test("does the same in a shadow root, on its host and inside", everywhere, async
       `<div class="${host}"><template shadowrootmode="open"><style>${styles}${nightCss}</style><div class="${inside}"><i style="color: var(--background)"></i></div></template></div>`,
     );
     const lightness = await page.evaluate(() => {
-      const brush = new OffscreenCanvas(1, 1).getContext("2d");
+      const brush = document.createElement("canvas").getContext("2d");
       const el = document.querySelector("body > div")?.shadowRoot?.querySelector("i");
       if (!brush || !el) throw new Error("nothing to look at");
       brush.fillStyle = getComputedStyle(el).color;
@@ -117,7 +117,7 @@ test("on black the cards are not black, and fields and words are lighter in dim"
       host: `${nightCss} body { background: var(--background) }`,
     });
     looks[night] = await page.evaluate(() => {
-      const brush = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+      const brush = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
       if (!brush) throw new Error("no canvas");
       /** How light the colour is, from 0 to 255. */
       const light = (selector: string, name: "backgroundColor" | "borderTopColor" | "color") => {

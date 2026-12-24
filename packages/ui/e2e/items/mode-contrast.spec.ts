@@ -35,8 +35,10 @@ const wantedIn = (mode: Mode, primary = ours[mode].primary) => {
 };
 const plainIn = (mode: Mode, primary = ours[mode].primary) =>
   looked.map((token) => (token === "primary" ? primary : ours[mode][token]) ?? "");
-const teal = (mode: Mode) =>
-  brandValues(brands.teal ?? { light: [0, 0], dark: [0, 0] }, mode).primary;
+const teal = (mode: Mode) => {
+  if (!brands.teal) throw new Error("There is no teal");
+  return brandValues(brands.teal, mode).primary;
+};
 
 const day = "rgb(0, 90, 60)";
 const night = "rgb(90, 220, 170)";
@@ -142,7 +144,7 @@ test("components get frames and full words, and forced colours stay as they are"
 }) => {
   const look = () =>
     page.evaluate(() => {
-      const brush = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+      const brush = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
       if (!brush) throw new Error("no canvas");
       const pixel = (colour: string) => {
         brush.clearRect(0, 0, 1, 1);

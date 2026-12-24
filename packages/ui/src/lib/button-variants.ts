@@ -61,7 +61,7 @@ export const buttonVariants = cva(
       variant: {
         default: [
           // A theme, a brand preset or the contrast mode may say the colour under the pointer. Where
-          // none does, the fill fades a little, which costs a label of 4.7:1 its 4.5.
+          // none does, the fill fades a little, which costs a label of 5:1 its 4.5.
           "bg-primary text-primary-foreground shadow-xs [:where(&:not(:disabled,[data-disabled]))]:hover:bg-(--primary-hover,color-mix(in_oklab,--theme(--color-primary)_90%,transparent)) focus-visible:ring-ring",
           press.strong,
           forcedEdge,

@@ -46,7 +46,7 @@ export const paintedIn = (
         last.append(inner);
         last = inner;
       }
-      const brush = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+      const brush = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
       if (!brush) throw new Error("no canvas");
       return wanted.map((colour) => {
         last.style.color = "";

@@ -30,7 +30,7 @@ const sights: Readonly<Record<string, readonly (readonly [number, number, number
   ],
 };
 const toLight = converter("lrgb");
-const shown = toGamut("rgb");
+const shown = toGamut("rgb", "oklch");
 const apart = differenceCiede2000();
 
 function seenWith(sight: string, colour: string): Color {
