@@ -19,7 +19,11 @@ const props: PropDocs<QuantityStepperOwnProps> = {
     default: "step",
     description: "The least.",
   },
-  max: { type: "number", description: "The most, such as what is in stock." },
+  max: {
+    type: "number",
+    description:
+      "The most, such as what is in stock. With 0 the Add button of collapsed adds nothing.",
+  },
   step: {
     type: "number",
     default: "1",

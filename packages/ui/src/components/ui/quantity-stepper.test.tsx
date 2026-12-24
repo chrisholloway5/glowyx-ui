@@ -178,6 +178,21 @@ describe("the buttons", () => {
     expect(onRemove).toHaveBeenCalledOnce();
   });
 
+  it("take a slow press for a press where holding does nothing", () => {
+    vi.useFakeTimers();
+    const slowly = (target: HTMLElement) => {
+      fireEvent.pointerDown(target, { button: 0 });
+      act(() => vi.advanceTimersByTime(700));
+      fireEvent.pointerUp(target);
+      fireEvent.click(target, { detail: 1 });
+    };
+    const { values } = draw({ collapsed: "zero" });
+    slowly(screen.getByRole("button", { name: "Add" }));
+    expect(values()).toEqual([1]);
+    slowly(screen.getByRole("button", { name: "Remove" }));
+    expect(values()).toEqual([1, 0]);
+  });
+
   it("go to the most from a quantity that is no longer there", async () => {
     const { values } = draw({ value: 9, max: 4 });
     expect(input()).toHaveValue("9");
@@ -235,6 +250,18 @@ describe("collapsed", () => {
       event: expect.any(Event),
     });
     expect(screen.getByRole("button", { name: "Add Dal" })).toHaveFocus();
+  });
+
+  it("adds nothing when there is nothing left, and says so", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { onValueChange } = draw({ collapsed: "zero", max: 0 });
+    const add = screen.getByRole("button", { name: "Add" });
+    expect(add).toHaveAttribute("aria-disabled", "true");
+    expect(add).toHaveAccessibleDescription("Only 0 available");
+    await userEvent.click(add);
+    expect(onValueChange).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(600));
+    expect(spoken()).toBe("Only 0 available");
   });
 
   it("leaves the focus where it went when a typed 0 closes it", async () => {

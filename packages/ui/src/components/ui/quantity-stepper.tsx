@@ -157,8 +157,10 @@ const StepButton = forwardRef<HTMLButtonElement, StepButtonProps>(function StepB
     if (event.button !== 0) return;
     const { nativeEvent } = event;
     const run = () => {
+      if (!tick(nativeEvent)) return;
+      // Only now: where holding does nothing, as on the bin, a slow press is still a press.
       held.current = true;
-      if (tick(nativeEvent)) timer.current = setTimeout(run, REPEAT);
+      timer.current = setTimeout(run, REPEAT);
     };
     timer.current = setTimeout(run, HOLD);
   };
@@ -266,7 +268,9 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
     const isCollapsed = collapses && current <= 0;
     const removable = collapses || onRemove !== undefined;
     const atLow = current <= low;
-    const atHigh = current >= high;
+    /** There is less in stock than the least, so nothing can be added. */
+    const scarce = max !== undefined && max < low;
+    const atHigh = scarce || current >= high;
 
     const writeNumber = (quantity: number, options?: Intl.NumberFormatOptions) =>
       new Intl.NumberFormat(locale, {
@@ -351,7 +355,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
         steps > 0
           ? Math.min(down(from) + steps * step, high)
           : Math.max(Math.min(up(from) + steps * step, high), low);
-      if (steps > 0 ? from < high : from > low) {
+      if (steps > 0 ? from < high && !scarce : from > low) {
         change(times(Math.round(next / step)), steps > 0 ? "increment" : "decrement", event);
         return true;
       }
@@ -362,7 +366,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
     };
 
     const increase = (event: Event) => {
-      if (isCollapsed) {
+      if (isCollapsed && !scarce) {
         setOpens(true);
         change(low, "increment", event);
       } else {
@@ -446,6 +450,8 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                     ref={input}
                     id={field.id}
                     type="text"
+                    // On a page from right to left "0.5 kg" would be drawn as "kg 0.5".
+                    dir="auto"
                     inputMode={places ? "decimal" : "numeric"}
                     autoComplete="off"
                     autoCorrect="off"
@@ -511,6 +517,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                 ) : (
                   <span
                     data-slot="quantity-stepper-value"
+                    dir="auto"
                     style={numberStyle}
                     className={cn(
                       numberClasses,
@@ -536,9 +543,9 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                 ref={plus}
                 data-slot={isCollapsed ? "quantity-stepper-add" : "quantity-stepper-increment"}
                 aria-label={isCollapsed ? words.add(itemName) : words.increase(itemName)}
-                aria-describedby={atHigh && !isCollapsed ? `${id}-max` : undefined}
+                aria-describedby={atHigh ? `${id}-max` : undefined}
                 disabled={field.disabled}
-                blocked={atHigh && !isCollapsed}
+                blocked={atHigh}
                 onStep={increase}
                 onHold={(event) => !isCollapsed && move(1, event)}
                 className={buttonSize[size]}
@@ -598,7 +605,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
             );
           }}
         </FormValue>
-        {atHigh && !isCollapsed && (
+        {atHigh && (
           <span hidden id={`${id}-max`}>
             {words.max(write(max ?? high))}
           </span>
