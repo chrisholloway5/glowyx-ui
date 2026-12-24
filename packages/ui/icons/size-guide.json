@@ -1,0 +1,24 @@
+{
+  "id": "size-guide",
+  "title": "Size guide",
+  "category": "commerce",
+  "tags": ["measurements", "fit", "clothing size", "dimensions"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 2.25a3.75 3 0 0 0 7.5 0h.75l5.25 3-1.75 4-2.75-1v4.5a1.5 1.5 0 0 1-1.5 1.5h-7.5a1.5 1.5 0 0 1-1.5-1.5v-4.5l-2.75 1-1.75-4 5.25-3z"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 18.75, 21.75, 18.75]
+    },
+    {
+      "role": "line",
+      "points": [[4.75, 16.25], [2.25, 18.75], [4.75, 21.25]]
+    },
+    {
+      "role": "line",
+      "points": [[19.25, 16.25], [21.75, 18.75], [19.25, 21.25]]
+    }
+  ]
+}

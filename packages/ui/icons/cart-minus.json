@@ -1,0 +1,19 @@
+{
+  "id": "cart-minus",
+  "title": "Cart with minus",
+  "category": "commerce",
+  "tags": ["remove from cart", "take out", "fewer", "reduce quantity"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "cart"
+    },
+    {
+      "part": "badge-minus",
+      "move": [-4.5, -13.5],
+      "clear": {
+        "rect": [13.5, 11.25, 10.5, 12.75, 5.25]
+      }
+    }
+  ]
+}

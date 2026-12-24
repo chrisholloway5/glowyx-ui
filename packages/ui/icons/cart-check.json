@@ -1,0 +1,19 @@
+{
+  "id": "cart-check",
+  "title": "Cart with check",
+  "category": "commerce",
+  "tags": ["in cart", "order placed", "checkout done", "added to cart"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "cart"
+    },
+    {
+      "part": "badge-check",
+      "move": [-4.5, -13.5],
+      "clear": {
+        "rect": [13.5, 11.25, 10.5, 12.75, 5.25]
+      }
+    }
+  ]
+}

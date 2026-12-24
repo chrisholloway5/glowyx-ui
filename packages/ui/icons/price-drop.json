@@ -1,0 +1,14 @@
+{
+  "id": "price-drop",
+  "title": "Price drop",
+  "category": "commerce",
+  "tags": ["cheaper", "reduced", "sale", "price alert"],
+  "shapes": [
+    {
+      "part": "tag"
+    },
+    {
+      "part": "badge-arrow-down"
+    }
+  ]
+}

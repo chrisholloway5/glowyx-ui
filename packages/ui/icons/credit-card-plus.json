@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-plus",
+  "title": "Credit card with plus",
+  "category": "commerce",
+  "tags": ["add card", "new payment method", "link card", "save card"],
+  "shapes": [
+    {
+      "part": "card"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}
