@@ -24,7 +24,7 @@ const save = () => new Promise((done) => setTimeout(done, 900));
 
 export default function SaveBarTop() {
   return (
-    <div className="h-80 w-full max-w-lg overflow-y-auto rounded-lg border border-border">
+    <div className="@container h-80 w-full max-w-lg overflow-y-auto rounded-lg border border-border">
       <Form className="gap-0">
         <SaveBar side="top" variant="edge" guard={false} onSave={save} className="rounded-t-lg">
           <SaveBarMessage />
@@ -34,7 +34,7 @@ export default function SaveBarTop() {
             </Button>
           </SaveBarActions>
         </SaveBar>
-        <div className="flex flex-col gap-6 px-6 py-16">
+        <div className="flex flex-col gap-6 px-6 pt-36 pb-16 @md:pt-16">
           {Object.entries(fields).map(([label, value]) => (
             <Field key={label} name={label.toLowerCase()}>
               <FieldLabel>{label}</FieldLabel>

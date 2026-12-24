@@ -32,7 +32,8 @@ const barRows: PropDocs<SaveBarOwnProps> = {
   side: {
     type: '"bottom" | "top"',
     default: '"bottom"',
-    description: "The edge it keeps to. At the bottom it goes last in the form, at the top first.",
+    description:
+      "The edge it keeps to. At the bottom it goes last in the form, at the top first, where it lies over what comes next: leave room there.",
   },
   strategy: {
     type: '"sticky" | "fixed" | "static"',
@@ -177,7 +178,7 @@ export default {
     {
       id: "changes",
       title: "What counts as a change",
-      text: "The bar compares what the form would send with what was last saved, name by name. So a value that is typed back is no change, and every control with a `name` counts, a Select or a Slider too. A field without a `name` is not seen. Render the form when its values are there: values that arrive later look like changes.",
+      text: "The bar compares what the form would send with what was last saved, name by name. So a value that is typed back is no change, and every control with a `name` counts, a Select or a Slider too. A field without a `name` is not seen, and one that is disabled counts as it did before, so a form may be locked while it saves. Render the form when its values are there: values that arrive later look like changes.",
     },
     {
       id: "own",
