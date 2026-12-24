@@ -292,7 +292,19 @@ export const LoadState = forwardRef<HTMLElement, LoadStateProps>(function LoadSt
   const hydrated = useHydrated();
   const [trying, setTrying] = useState(false);
   /** The last outcome. A new try doesn't change it. */
-  const [outcome, setOutcome] = useState<View>("loading");
+  // It begins with today's: a set state while the page is hydrated makes React 18 forget that it is, and
+  // then the time below would differ from the server's.
+  const [outcome, setOutcome] = useState<View>(() =>
+    status === "success"
+      ? isEmpty
+        ? "empty"
+        : "ready"
+      : status === "error"
+        ? keepContent && updatedAt && !isEmpty
+          ? "stale"
+          : "error"
+        : "loading",
+  );
 
   // What came at `updatedAt` may have been an empty list, and there is nothing to keep of that.
   const hasContent = outcome === "ready" || outcome === "stale" || (Boolean(updatedAt) && !isEmpty);
