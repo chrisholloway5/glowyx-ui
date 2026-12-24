@@ -109,6 +109,25 @@ describe("newPiece", () => {
     expect(make("chart", "pie", { title: 'The "pie"' })).toThrow("a title has no quotes");
   });
 
+  it("refuses an id whose name in code is taken", async () => {
+    const make = (kind: string, id: string, category?: string) => () =>
+      newPiece(library, kind, id, { category });
+    expect(make("component", "map", "media")).toThrow(
+      '"map" can\'t be the id of a component: in code it is Map, and JavaScript has that already',
+    );
+    expect(make("block", "error", "app-templates")).toThrow(/in code it is Error/);
+    expect(make("lib", "parse-int")).toThrow(/in code it is parseInt/);
+    expect(make("lib", "switch-case")).not.toThrow();
+    expect(make("lib", "delete")).toThrow(/in code it is delete/);
+    // A theme and a font have no name in code, and a browser's own names are free.
+    expect(make("theme", "date")).not.toThrow();
+    expect(make("component", "image", "media")).not.toThrow();
+    const made = await loadLibrary(folderOf(entry("lib", "grid-2")));
+    expect(() => newPiece(made, "lib", "grid2")).toThrow(
+      '"grid2" is too near to "grid-2": in code both are grid2',
+    );
+  });
+
   it("never writes over a file", async () => {
     const example = "apps/docs/src/examples/pie-basic.tsx";
     const made: Library = await loadLibrary(folderOf({ ...entry("lib", "a"), [example]: "" }));
