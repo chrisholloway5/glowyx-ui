@@ -4,17 +4,10 @@
   "homepage": "https://chrisholloway5.github.io/glowyx-ui",
   "items": [
     {
-      "name": "theme",
-      "type": "registry:theme",
-      "title": "Glowyx theme",
-      "description": "The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens.",
-      "files": []
-    },
-    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button in six variants, three heights and four icon sizes, with a loading state that keeps focus.",
+      "description": "A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/button.tsx",
@@ -23,37 +16,25 @@
       ]
     },
     {
-      "name": "input",
+      "name": "checkbox",
       "type": "registry:ui",
-      "title": "Input",
-      "description": "A text field with visible focus and invalid states.",
+      "title": "Checkbox",
+      "description": "A checkbox with an indeterminate state, and a group a parent checkbox can check all at once.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/input.tsx",
+          "path": "packages/ui/src/components/ui/checkbox.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "textarea",
+      "name": "combobox",
       "type": "registry:ui",
-      "title": "Textarea",
-      "description": "A multi-line text field that can grow with its content.",
+      "title": "Combobox",
+      "description": "A select you can type in to filter the options.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/textarea.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "label",
-      "type": "registry:ui",
-      "title": "Label",
-      "description": "A form label that dims when its control is disabled.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/label.tsx",
+          "path": "packages/ui/src/components/ui/combobox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -83,13 +64,37 @@
       ]
     },
     {
-      "name": "checkbox",
+      "name": "input",
       "type": "registry:ui",
-      "title": "Checkbox",
-      "description": "A checkbox with an indeterminate state, and a group a parent checkbox can check all at once.",
+      "title": "Input",
+      "description": "A text field with a visible focus ring and an invalid state.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/checkbox.tsx",
+          "path": "packages/ui/src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A form label that dims when its control is disabled.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number input with minus and plus buttons, limits and formatting.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -107,13 +112,13 @@
       ]
     },
     {
-      "name": "switch",
+      "name": "select",
       "type": "registry:ui",
-      "title": "Switch",
-      "description": "An on/off control for settings that take effect at once.",
+      "title": "Select",
+      "description": "Pick one option, or several, from a list that opens from a button.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/switch.tsx",
+          "path": "packages/ui/src/components/ui/select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -131,25 +136,25 @@
       ]
     },
     {
-      "name": "select",
+      "name": "switch",
       "type": "registry:ui",
-      "title": "Select",
-      "description": "Pick one option, or several, from a list that opens from a button.",
+      "title": "Switch",
+      "description": "An on/off control for settings that take effect at once.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/select.tsx",
+          "path": "packages/ui/src/components/ui/switch.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "combobox",
+      "name": "textarea",
       "type": "registry:ui",
-      "title": "Combobox",
-      "description": "A select you can type in to filter the options.",
+      "title": "Textarea",
+      "description": "A multi-line text field that can grow with its content.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/combobox.tsx",
+          "path": "packages/ui/src/components/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -179,18 +184,6 @@
       ]
     },
     {
-      "name": "number-field",
-      "type": "registry:ui",
-      "title": "Number Field",
-      "description": "A number input with minus and plus buttons, limits and formatting.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/number-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -206,7 +199,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A short label for a status, a count or a category.",
+      "description": "A short label for a status, a count or a category. It stays on one line.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/badge.tsx",
@@ -227,18 +220,6 @@
       ]
     },
     {
-      "name": "table",
-      "type": "registry:ui",
-      "title": "Table",
-      "description": "A semantic table with a caption, header, body, footer and sortable columns.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/table.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -251,182 +232,13 @@
       ]
     },
     {
-      "name": "separator",
+      "name": "table",
       "type": "registry:ui",
-      "title": "Separator",
-      "description": "A thin line between sections, across or down.",
+      "title": "Table",
+      "description": "A semantic table with a caption, header, body, footer and sortable columns.",
       "files": [
         {
-          "path": "packages/ui/src/components/ui/separator.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "skeleton",
-      "type": "registry:ui",
-      "title": "Skeleton",
-      "description": "A placeholder in the shape of content that is still loading.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "progress",
-      "type": "registry:ui",
-      "title": "Progress",
-      "description": "A bar that shows how far a task has got, or that it is under way.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/progress.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "spinner",
-      "type": "registry:ui",
-      "title": "Spinner",
-      "description": "A spinning mark that says something is loading.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/spinner.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "alert",
-      "type": "registry:ui",
-      "title": "Alert",
-      "description": "A message that stands out from the page, with an optional status.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/alert.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toast",
-      "type": "registry:ui",
-      "title": "Toast",
-      "description": "Short messages at the edge of the screen that go away on their own, or wait for an answer.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/toast.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "dialog",
-      "type": "registry:ui",
-      "title": "Dialog",
-      "description": "A window over the page that traps focus and returns it when it closes.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/dialog.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "alert-dialog",
-      "type": "registry:ui",
-      "title": "Alert Dialog",
-      "description": "Asks the user to confirm before an action happens.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/alert-dialog.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "drawer",
-      "type": "registry:ui",
-      "title": "Drawer",
-      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/drawer.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "popover",
-      "type": "registry:ui",
-      "title": "Popover",
-      "description": "Extra content or controls in a panel that opens from a button.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/popover.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:ui",
-      "title": "Tooltip",
-      "description": "A short visual label that appears when a control is hovered or focused.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/tooltip.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "preview-card",
-      "type": "registry:ui",
-      "title": "Preview Card",
-      "description": "A preview of a link's destination that appears on hover.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/preview-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "menu",
-      "type": "registry:ui",
-      "title": "Menu",
-      "description": "A list of actions that opens from a button.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "context-menu",
-      "type": "registry:ui",
-      "title": "Context Menu",
-      "description": "A menu of actions that opens at the pointer on right-click or long press.",
-      "registryDependencies": ["menu"],
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/context-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tabs",
-      "type": "registry:ui",
-      "title": "Tabs",
-      "description": "Panels of content shown one at a time, chosen from a row of tabs.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/tabs.tsx",
+          "path": "packages/ui/src/components/ui/table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -444,18 +256,6 @@
       ]
     },
     {
-      "name": "collapsible",
-      "type": "registry:ui",
-      "title": "Collapsible",
-      "description": "One section that opens and closes from a trigger.",
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/collapsible.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
@@ -463,6 +263,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One section that opens and closes from a trigger.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -476,10 +288,19 @@
         {
           "path": "packages/ui/src/components/ui/pagination.tsx",
           "type": "registry:ui"
-        },
+        }
+      ],
+      "registryDependencies": ["pagination-range"]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Panels of content shown one at a time, chosen from a row of tabs.",
+      "files": [
         {
-          "path": "packages/ui/src/lib/pagination-range.ts",
-          "type": "registry:lib"
+          "path": "packages/ui/src/components/ui/tabs.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -496,37 +317,170 @@
       ]
     },
     {
-      "name": "gradient-text",
+      "name": "separator",
       "type": "registry:ui",
-      "title": "Gradient Text",
-      "description": "Text painted with a slowly moving gradient that stays readable and still under reduced motion.",
+      "title": "Separator",
+      "description": "A thin line between sections, across or down.",
       "files": [
         {
-          "path": "packages/ui/src/components/effects/gradient-text.tsx",
+          "path": "packages/ui/src/components/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "aurora",
+      "name": "alert-dialog",
       "type": "registry:ui",
-      "title": "Aurora",
-      "description": "A drifting light background that pauses off-screen and stays still under reduced motion.",
+      "title": "Alert Dialog",
+      "description": "Asks the user to confirm before an action happens.",
       "files": [
         {
-          "path": "packages/ui/src/components/effects/aurora.tsx",
+          "path": "packages/ui/src/components/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "line-chart",
+      "name": "context-menu",
       "type": "registry:ui",
-      "title": "Line Chart",
-      "description": "A trend over an ordered axis, with up to five series, any of which can fill the area beneath it.",
+      "title": "Context Menu",
+      "description": "A menu of actions that opens at the pointer on right-click or long press.",
       "files": [
         {
-          "path": "packages/ui/src/components/charts/line-chart.tsx",
+          "path": "packages/ui/src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["menu"]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page that traps focus and returns it when it closes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions that opens from a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Extra content or controls in a panel that opens from a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "A preview of a link's destination that appears on hover.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short visual label that appears when a control is hovered or focused.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stands out from the page, with an optional status.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that shows how far a task has got, or that it is under way.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder in the shape of content that is still loading.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A spinning mark that says something is loading.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages at the edge of the screen that go away on their own, or wait for an answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]
@@ -556,6 +510,18 @@
       ]
     },
     {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "A trend over an ordered axis, with up to five series, any of which can fill the area beneath it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
@@ -568,28 +534,51 @@
       ]
     },
     {
-      "name": "chart-parts",
-      "type": "registry:component",
-      "title": "Chart parts",
-      "description": "The keyboard slider, legend, axes, tooltip and hidden table that Line Chart and Bar Chart share, and the locale they share with Donut Chart.",
+      "name": "gradient-text",
+      "type": "registry:ui",
+      "title": "Gradient Text",
+      "description": "Text painted with a slowly moving gradient. The words stay real, selectable text.",
       "files": [
         {
-          "path": "packages/ui/src/components/charts/chart-parts.tsx",
+          "path": "packages/ui/src/components/effects/gradient-text.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "use-reduced-motion",
-      "type": "registry:hook",
-      "title": "useReducedMotion",
-      "description": "Whether the user has asked their system for reduced motion.",
+      "name": "aurora",
+      "type": "registry:ui",
+      "title": "Aurora",
+      "description": "Soft, drifting light behind your content.",
       "files": [
         {
-          "path": "packages/ui/src/hooks/use-reduced-motion.ts",
-          "type": "registry:hook"
+          "path": "packages/ui/src/components/effects/aurora.tsx",
+          "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "analytics-dashboard",
+      "type": "registry:block",
+      "title": "Analytics dashboard",
+      "description": "A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Glowyx theme",
+      "description": "The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens.",
+      "files": []
     },
     {
       "name": "use-in-view",
@@ -616,49 +605,49 @@
       ]
     },
     {
-      "name": "use-part",
+      "name": "use-reduced-motion",
       "type": "registry:hook",
-      "title": "usePart",
-      "description": "Builds a component part on a plain element: its data-slot and classes, then the caller's className and props.",
+      "title": "useReducedMotion",
+      "description": "Whether the user has asked their system for reduced motion.",
       "files": [
         {
-          "path": "packages/ui/src/hooks/use-part.ts",
+          "path": "packages/ui/src/hooks/use-reduced-motion.ts",
           "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "use-form-reset",
-      "type": "registry:hook",
-      "title": "useFormReset",
-      "description": "Starts a control again when its form resets, so what it shows and what it submits agree.",
-      "files": [
-        {
-          "path": "packages/ui/src/hooks/use-form-reset.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-reveal-invalid",
-      "type": "registry:hook",
-      "title": "useRevealInvalid",
-      "description": "Opens a closed panel when its form is sent with an invalid field inside.",
-      "files": [
-        {
-          "path": "packages/ui/src/hooks/use-reveal-invalid.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "merge-class-name",
+      "name": "button-variants",
       "type": "registry:lib",
-      "title": "Merge className",
-      "description": "Joins a component's classes with the caller's className, whether a string or Base UI's state function.",
+      "title": "Button variants",
+      "description": "The classes of a button, for any element that should look like one.",
       "files": [
         {
-          "path": "packages/ui/src/lib/merge-class-name.ts",
+          "path": "packages/ui/src/lib/button-variants.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-parts",
+      "type": "registry:component",
+      "title": "Chart parts",
+      "description": "The keyboard slider, legend, axes, tooltip and hidden table that Line Chart and Bar Chart share, and the locale they share with Donut Chart.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-utils",
+      "type": "registry:lib",
+      "title": "Chart utils",
+      "description": "Scales, ticks, paths, shares and number formats the charts share, as plain functions.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-utils.ts",
           "type": "registry:lib"
         }
       ]
@@ -676,61 +665,13 @@
       ]
     },
     {
-      "name": "hold-hidden-inputs",
+      "name": "dialog-frame",
       "type": "registry:lib",
-      "title": "Hold hidden inputs",
-      "description": "Keeps a control's hidden input inside the part around it, so it scrolls with the rest.",
+      "title": "Dialog frame",
+      "description": "The frame that Dialog, Alert Dialog and Drawer share.",
       "files": [
         {
-          "path": "packages/ui/src/lib/hold-hidden-inputs.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "status-styles",
-      "type": "registry:lib",
-      "title": "Status styles",
-      "description": "The filled status chips Alert, Toast and Badge share.",
-      "files": [
-        {
-          "path": "packages/ui/src/lib/status-styles.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "popup-styles",
-      "type": "registry:lib",
-      "title": "Popup styles",
-      "description": "Shared classes for the popups and dialogs.",
-      "files": [
-        {
-          "path": "packages/ui/src/lib/popup-styles.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "button-variants",
-      "type": "registry:lib",
-      "title": "Button variants",
-      "description": "The classes of a button, for any element that should look like one.",
-      "files": [
-        {
-          "path": "packages/ui/src/lib/button-variants.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "label-classes",
-      "type": "registry:lib",
-      "title": "Label classes",
-      "description": "The look that Label and the label parts of other controls share.",
-      "files": [
-        {
-          "path": "packages/ui/src/lib/label-classes.ts",
+          "path": "packages/ui/src/lib/dialog-frame.ts",
           "type": "registry:lib"
         }
       ]
@@ -748,13 +689,13 @@
       ]
     },
     {
-      "name": "dialog-frame",
+      "name": "hold-hidden-inputs",
       "type": "registry:lib",
-      "title": "Dialog frame",
-      "description": "The frame that Dialog, Alert Dialog and Drawer share.",
+      "title": "Hold hidden inputs",
+      "description": "Keeps a control's hidden input inside the part around it, so it scrolls with the rest.",
       "files": [
         {
-          "path": "packages/ui/src/lib/dialog-frame.ts",
+          "path": "packages/ui/src/lib/hold-hidden-inputs.ts",
           "type": "registry:lib"
         }
       ]
@@ -772,6 +713,66 @@
       ]
     },
     {
+      "name": "label-classes",
+      "type": "registry:lib",
+      "title": "Label classes",
+      "description": "The look that Label and the label parts of other controls share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/label-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "merge-class-name",
+      "type": "registry:lib",
+      "title": "Merge className",
+      "description": "Joins a component's classes with the caller's className, whether a string or Base UI's state function.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/merge-class-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pagination-range",
+      "type": "registry:lib",
+      "title": "Pagination range",
+      "description": "Which page numbers to show, and where the gaps go.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/pagination-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "popup-styles",
+      "type": "registry:lib",
+      "title": "Popup styles",
+      "description": "Shared classes for the popups and dialogs.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-styles",
+      "type": "registry:lib",
+      "title": "Status styles",
+      "description": "The filled status chips Alert, Toast and Badge share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/status-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "toggle-style",
       "type": "registry:lib",
       "title": "Toggle style",
@@ -784,30 +785,38 @@
       ]
     },
     {
-      "name": "chart-utils",
-      "type": "registry:lib",
-      "title": "Chart utils",
-      "description": "Scales, ticks, paths, shares and number formats the charts share, as plain functions.",
+      "name": "use-form-reset",
+      "type": "registry:hook",
+      "title": "useFormReset",
+      "description": "Starts a control again when its form resets, so what it shows and what it submits agree.",
       "files": [
         {
-          "path": "packages/ui/src/lib/chart-utils.ts",
-          "type": "registry:lib"
+          "path": "packages/ui/src/hooks/use-form-reset.ts",
+          "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "analytics-dashboard",
-      "type": "registry:block",
-      "title": "Analytics dashboard",
-      "description": "A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components.",
+      "name": "use-part",
+      "type": "registry:hook",
+      "title": "usePart",
+      "description": "Builds a component part on a plain element: its data-slot and classes, then the caller's className and props.",
       "files": [
         {
-          "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard.tsx",
-          "type": "registry:component"
-        },
+          "path": "packages/ui/src/hooks/use-part.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-reveal-invalid",
+      "type": "registry:hook",
+      "title": "useRevealInvalid",
+      "description": "Opens a closed panel when its form is sent with an invalid field inside.",
+      "files": [
         {
-          "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard-data.ts",
-          "type": "registry:component"
+          "path": "packages/ui/src/hooks/use-reveal-invalid.ts",
+          "type": "registry:hook"
         }
       ]
     }

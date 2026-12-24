@@ -49,3 +49,14 @@ export function example(name: string): Record<string, string> {
       "export default function Example() {\n  return null;\n}\n",
   };
 }
+
+/** The files that lists are written into, as small as they can be. */
+export const shell: Readonly<Record<string, string>> = {
+  "registry.json": '{ "name": "glowyx", "items": [] }',
+  "packages/ui/package.json": '{ "name": "glowyx-ui", "exports": {}, "files": ["dist"] }',
+  "README.md":
+    "It has <!-- sync:components -->0 components<!-- /sync:components -->.\n\n<!-- sync:groups -->\n<!-- /sync:groups -->\n",
+  "packages/ui/README.md": "<!-- sync:groups -->\n<!-- /sync:groups -->\n",
+  "wiki/Home.md": "All <!-- sync:looks --><!-- /sync:looks -->, free.\n",
+  "wiki/Component-Catalogue.md": "<!-- sync:catalogue -->\n<!-- /sync:catalogue -->\n",
+};

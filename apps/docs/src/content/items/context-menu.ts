@@ -37,6 +37,7 @@ export default {
   description: "A menu of actions that opens at the pointer on right-click or long press.",
   category: "overlays",
   keywords: ["right-click menu", "right click", "long press", "actions"],
+  needs: ["menu"],
   imports: ["ContextMenu", "ContextMenuContent", "ContextMenuTrigger", "MenuItem", "MenuSeparator"],
   usage:
     'export function FileCard() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="rounded-lg border p-6">Q3 report.pdf</ContextMenuTrigger>\n      <ContextMenuContent>\n        <MenuItem>Open</MenuItem>\n        <MenuItem>Rename</MenuItem>\n        <MenuSeparator />\n        <MenuItem variant="destructive">Delete</MenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',

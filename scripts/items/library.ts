@@ -153,9 +153,10 @@ export function neededFiles(library: Library): (id: string) => string[] {
     };
     if (!library.byId.has(id)) throw new Error(`no piece is called "${id}"`);
     addPiece(id);
+    const own = (path: string) => Number(posix.basename(path) === id);
     return [...files]
       .filter((path) => path.startsWith(`${SOURCES}/`))
-      .sort((a, b) => Number(stemOf(b) === id) - Number(stemOf(a) === id) || byPath(a, b))
-      .map(moduleOf);
+      .map(moduleOf)
+      .sort((a, b) => own(b) - own(a) || byPath(a, b));
   };
 }
