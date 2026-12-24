@@ -1,0 +1,266 @@
+{
+  "title": "Space, size, corner and line",
+  "description": "What several components share: how high a control is, how round a field, how wide the ring of the focus. A component's own variable comes before these.",
+  "tokens": {
+    "glowyx-gap-inline": {
+      "type": "size",
+      "description": "Between a label and the mark beside it.",
+      "derives": "0.5rem"
+    },
+    "glowyx-gap-stack": {
+      "type": "size",
+      "description": "Between the parts of one group: the choices of a list, the lines of a popover.",
+      "derives": "0.75rem"
+    },
+    "glowyx-gap-group": {
+      "type": "size",
+      "description": "Between the fields of a form.",
+      "derives": "1.5rem"
+    },
+    "glowyx-pad-field-sm": {
+      "type": "size",
+      "description": "At the sides inside a small field.",
+      "derives": "0.625rem"
+    },
+    "glowyx-pad-field-md": {
+      "type": "size",
+      "description": "At the sides inside a field.",
+      "derives": "0.75rem"
+    },
+    "glowyx-pad-field-lg": {
+      "type": "size",
+      "description": "At the sides inside a large field.",
+      "derives": "1rem"
+    },
+    "glowyx-pad-cell": {
+      "type": "size",
+      "description": "At the sides of a table's cell, in a table of the middle size.",
+      "derives": "0.75rem"
+    },
+    "glowyx-pad-card": {
+      "type": "size",
+      "description": "Inside a card, on all four sides.",
+      "derives": "1.5rem"
+    },
+    "glowyx-pad-popup": {
+      "type": "size",
+      "description": "Between the edge of a menu or list and its rows.",
+      "derives": "0.25rem"
+    },
+    "glowyx-pad-dialog": {
+      "type": "size",
+      "description": "Inside a dialog or drawer.",
+      "derives": "1.5rem"
+    },
+    "glowyx-pad-page": {
+      "type": "size",
+      "description": "At the sides of the page, set by Container; by default 1rem on a phone and 2rem on a wide screen.",
+      "derives": "1.5rem"
+    },
+    "glowyx-control-xs": {
+      "type": "size",
+      "description": "The height of the smallest button, which holds an icon only.",
+      "derives": "1.5rem"
+    },
+    "glowyx-control-sm": {
+      "type": "size",
+      "description": "The height of a small button or field.",
+      "derives": "2rem"
+    },
+    "glowyx-control-md": {
+      "type": "size",
+      "description": "The height of a button or field.",
+      "derives": "2.5rem"
+    },
+    "glowyx-control-lg": {
+      "type": "size",
+      "description": "The height of a large button or field.",
+      "derives": "2.75rem"
+    },
+    "glowyx-control-pad-sm": {
+      "type": "size",
+      "description": "At the sides inside a small button.",
+      "derives": "0.875rem"
+    },
+    "glowyx-control-pad-md": {
+      "type": "size",
+      "description": "At the sides inside a button.",
+      "derives": "1.25rem"
+    },
+    "glowyx-control-pad-lg": {
+      "type": "size",
+      "description": "At the sides inside a large button.",
+      "derives": "1.5rem"
+    },
+    "glowyx-control-gap-xs": {
+      "type": "size",
+      "description": "Between icon and text in the smallest button.",
+      "derives": "0.25rem"
+    },
+    "glowyx-control-gap-sm": {
+      "type": "size",
+      "description": "Between icon and text in a small button.",
+      "derives": "0.375rem"
+    },
+    "glowyx-control-gap-md": {
+      "type": "size",
+      "description": "Between icon and text in a button.",
+      "derives": "0.5rem"
+    },
+    "glowyx-control-gap-lg": {
+      "type": "size",
+      "description": "Between icon and text in a large button.",
+      "derives": "0.5rem"
+    },
+    "glowyx-control-text-xs": {
+      "type": "size",
+      "description": "The text of the smallest button.",
+      "derives": "0.75rem"
+    },
+    "glowyx-control-text-sm": {
+      "type": "size",
+      "description": "The text of a small button or field; a field keeps 16px on a phone, or iOS would zoom in.",
+      "derives": "0.8125rem"
+    },
+    "glowyx-control-text-md": {
+      "type": "size",
+      "description": "The text of a button or field; a field keeps 16px on a phone, or iOS would zoom in.",
+      "derives": "0.875rem"
+    },
+    "glowyx-control-text-lg": {
+      "type": "size",
+      "description": "The text of a large button or field; a field keeps 16px on a phone, or iOS would zoom in.",
+      "derives": "1rem"
+    },
+    "glowyx-icon-sm": {
+      "type": "size",
+      "description": "An icon in a small button.",
+      "derives": "0.875rem"
+    },
+    "glowyx-icon-md": {
+      "type": "size",
+      "description": "An icon in a button, and a spinner.",
+      "derives": "1rem"
+    },
+    "glowyx-target": {
+      "type": "size",
+      "description": "The least height of a small target, such as the steps of a number field; under 24px it is hard to hit.",
+      "derives": "1.5rem"
+    },
+    "glowyx-width-prose": {
+      "type": "size",
+      "description": "The widest a Container for running text gets.",
+      "derives": "65ch"
+    },
+    "glowyx-width-page": {
+      "type": "size",
+      "description": "The widest a Container for a page gets.",
+      "derives": "72rem"
+    },
+    "glowyx-width-wide": {
+      "type": "size",
+      "description": "The widest a wide Container gets.",
+      "derives": "90rem"
+    },
+    "glowyx-width-dialog-sm": {
+      "type": "size",
+      "description": "The width of a small dialog.",
+      "derives": "24rem"
+    },
+    "glowyx-width-dialog": {
+      "type": "size",
+      "description": "The width of a dialog.",
+      "derives": "32rem"
+    },
+    "glowyx-width-dialog-lg": {
+      "type": "size",
+      "description": "The width of a large dialog.",
+      "derives": "48rem"
+    },
+    "glowyx-width-sheet": {
+      "type": "size",
+      "description": "The width of a drawer at a side.",
+      "derives": "24rem"
+    },
+    "glowyx-radius-control": {
+      "type": "radius",
+      "description": "The corner of buttons and what looks like one; the default makes them round at the ends.",
+      "derives": "calc(var(--radius) * 4)"
+    },
+    "glowyx-radius-field": {
+      "type": "radius",
+      "description": "The corner of fields.",
+      "derives": "calc(var(--radius) * 0.875)"
+    },
+    "glowyx-radius-card": {
+      "type": "radius",
+      "description": "The corner of cards, dialogs and tables with a frame.",
+      "derives": "calc(var(--radius) * 1.25)"
+    },
+    "glowyx-radius-popup": {
+      "type": "radius",
+      "description": "The corner of menus, lists, popovers and toasts.",
+      "derives": "var(--radius)"
+    },
+    "glowyx-radius-item": {
+      "type": "radius",
+      "description": "The corner of a row in a menu or list; by itself it follows --glowyx-radius-popup, which must then be one length.",
+      "derives": "calc(var(--radius) * 0.75)"
+    },
+    "glowyx-radius-chip": {
+      "type": "radius",
+      "description": "The corner of a badge.",
+      "derives": "calc(var(--radius) * 4)"
+    },
+    "glowyx-radius-media": {
+      "type": "radius",
+      "description": "The corner of pictures and videos.",
+      "derives": "calc(var(--radius) * 1.25)"
+    },
+    "glowyx-radius-mark": {
+      "type": "radius",
+      "description": "The corner of what is very small: a checkbox, a key.",
+      "derives": "min(calc(var(--radius) / 3), 0.375rem)"
+    },
+    "glowyx-line": {
+      "type": "size",
+      "description": "The line around fields, cards, menus and the rest, and the one between rows.",
+      "derives": "1px"
+    },
+    "glowyx-line-strong": {
+      "type": "size",
+      "description": "The line that marks something: below the chosen tab, around a slider's thumb.",
+      "derives": "2px"
+    },
+    "glowyx-ring-width": {
+      "type": "size",
+      "description": "The ring around what has the focus; under 2px it is hard to see.",
+      "derives": "3px"
+    },
+    "glowyx-ring-offset": {
+      "type": "size",
+      "description": "Between a button and the ring of its focus.",
+      "derives": "2px"
+    },
+    "glowyx-cursor-action": {
+      "type": "keyword",
+      "description": "The pointer over what can be pressed; \"default\" is what desktop apps show.",
+      "derives": "pointer"
+    },
+    "glowyx-cursor-choice": {
+      "type": "keyword",
+      "description": "The pointer over a row of a menu or list, and over a select.",
+      "derives": "default"
+    },
+    "glowyx-cursor-disabled": {
+      "type": "keyword",
+      "description": "The pointer over what is disabled.",
+      "derives": "not-allowed"
+    },
+    "glowyx-cursor-drag": {
+      "type": "keyword",
+      "description": "The pointer over what can be dragged.",
+      "derives": "grab"
+    }
+  }
+}
