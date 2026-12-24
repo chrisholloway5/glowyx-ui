@@ -537,7 +537,7 @@ function DrawnChart({
             <div data-slot={`${chart}-tooltip-title`} className="font-medium">
               {rows[cursor.active]}
             </div>
-            <div data-slot={`${chart}-tooltip-list`} className="flex flex-col gap-1">
+            <div data-slot={`${chart}-tooltip-list`} className="mt-1.5 flex flex-col gap-1">
               {series.map((item, s) => {
                 const value = valueAt(s, cursor.active as number);
                 return (
