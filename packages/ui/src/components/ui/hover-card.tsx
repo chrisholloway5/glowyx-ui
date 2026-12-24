@@ -125,7 +125,8 @@ interface Group {
   shown: Set<Card>;
   opened: (card: Card) => void;
   closed: (card: Card) => void;
-  stop: () => void;
+  /** Called when the group is there. Returns what is done when it goes. */
+  start: () => () => void;
 }
 
 const HoverCardGroupContext = createContext<{ group: Group; warm: boolean } | null>(null);
@@ -142,6 +143,7 @@ export function HoverCardGroup({ children }: HoverCardGroupProps) {
   const [warm, setWarm] = useState(false);
   const [group] = useState<Group>(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let isHere = false;
     const shown = new Set<Card>();
     return {
       shown,
@@ -156,12 +158,19 @@ export function HoverCardGroup({ children }: HoverCardGroupProps) {
       closed(card) {
         shown.delete(card);
         clearTimeout(timer);
-        if (shown.size === 0) timer = setTimeout(() => setWarm(false), WARM);
+        // The cards of a group that goes say so after it has gone.
+        if (isHere && shown.size === 0) timer = setTimeout(() => setWarm(false), WARM);
       },
-      stop: () => clearTimeout(timer),
+      start() {
+        isHere = true;
+        return () => {
+          isHere = false;
+          clearTimeout(timer);
+        };
+      },
     };
   });
-  useEffect(() => group.stop, [group]);
+  useEffect(() => group.start(), [group]);
   const value = useMemo(() => ({ group, warm }), [group, warm]);
 
   return <HoverCardGroupContext.Provider value={value}>{children}</HoverCardGroupContext.Provider>;
