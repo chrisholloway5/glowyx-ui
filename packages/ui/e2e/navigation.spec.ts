@@ -37,7 +37,7 @@ test("the focus stays on a Next that its own press disables", async ({ page }) =
   await expect(next).not.toBeFocused();
 });
 
-test("what is out of use doesn't light up under the mouse", async ({ page }) => {
+test("what is out of use doesn't light up under the mouse or a press", async ({ page }) => {
   await open(page);
   const pages = page.getByRole("navigation", { name: "Pagination" });
   const buttons = page.getByRole("navigation", { name: "Buttons" });
@@ -45,7 +45,7 @@ test("what is out of use doesn't light up under the mouse", async ({ page }) => 
   const look = (locator: Locator) =>
     locator.evaluate((element) => {
       const style = getComputedStyle(element);
-      return `${style.backgroundColor} ${style.color}`;
+      return `${style.backgroundColor} ${style.color} ${style.boxShadow}`;
     });
   const underMouse = async (locator: Locator) => {
     await locator.hover({ force: true });
@@ -62,6 +62,10 @@ test("what is out of use doesn't light up under the mouse", async ({ page }) => 
   ]) {
     const rest = await look(part);
     expect(await underMouse(part), String(part)).toBe(rest);
+    await page.mouse.down();
+    await page.waitForTimeout(200);
+    expect(await look(part), `${part}, pressed`).toBe(rest);
+    await page.mouse.up();
   }
   // What is in use still does.
   for (const part of [

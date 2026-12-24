@@ -69,25 +69,17 @@ function linkParts({
   return { props: plain, own: outOfUse };
 }
 
-/** Out of use: `disabled` on a rendered button, and in forced colours grey for a link too. */
-const outOfUseClasses = [
-  "disabled:cursor-not-allowed disabled:opacity-50",
-  "not-forced-colors:data-disabled:hover:bg-transparent not-forced-colors:disabled:hover:bg-transparent",
-  "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
-  "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:not-aria-busy:opacity-100",
-];
-
 /**
- * The current page: its own fill under the mouse when it is out of use, and in forced colours,
- * which leave it nothing but a border otherwise, a selection. What is inside takes its colours.
+ * The current page in forced colours, which leave it nothing but a border otherwise: a selection.
+ * What is inside takes its colours. Out of use it is grey. Those classes name the same states as
+ * buttonVariants does, `not-aria-busy` included, so that they take the place of Button's own grey.
  */
 const currentClasses = [
-  "not-forced-colors:data-disabled:hover:bg-background not-forced-colors:disabled:hover:bg-background",
   "forced-color-adjust-none forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:hover:bg-[Highlight]",
   "forced-colors:**:border-current! forced-colors:**:bg-transparent! forced-colors:**:text-inherit!",
   "forced-colors:focus-visible:[box-shadow:none] forced-colors:focus-visible:outline-[CanvasText]",
-  "forced-colors:disabled:border-[GrayText] forced-colors:disabled:bg-[GrayText] forced-colors:disabled:text-[Canvas]",
-  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText] forced-colors:data-disabled:text-[Canvas]",
+  "forced-colors:disabled:not-aria-busy:bg-[GrayText] forced-colors:disabled:not-aria-busy:text-[Canvas]",
+  "forced-colors:data-disabled:not-aria-busy:bg-[GrayText] forced-colors:data-disabled:not-aria-busy:text-[Canvas]",
 ];
 
 export interface PaginationLinkOwnProps {
@@ -117,7 +109,6 @@ export const PaginationLink = forwardRef<HTMLElement, PaginationLinkProps>(funct
     cn(
       buttonVariants({ variant: current ? "outline" : "ghost" }),
       "h-9 min-w-9 px-2.5 tabular-nums sm:h-10 sm:min-w-10 sm:px-3",
-      outOfUseClasses,
       current && currentClasses,
     ),
     link.props,
@@ -137,12 +128,7 @@ export interface PaginationStepOwnProps {
 }
 export type PaginationPreviousProps = PaginationStepOwnProps & Omit<PartProps<"a">, "children">;
 
-const stepClasses = cn(
-  buttonVariants({ variant: "ghost" }),
-  // relative holds the name while it is hidden, or it would escape a scrolling container.
-  "relative h-9 min-w-9 gap-1 px-2.5 sm:h-10",
-  outOfUseClasses,
-);
+const stepClasses = cn(buttonVariants({ variant: "ghost" }), "h-9 min-w-9 gap-1 px-2.5 sm:h-10");
 
 /**
  * The link to the page before. Below the sm breakpoint only its arrow shows; the name stays. Pass

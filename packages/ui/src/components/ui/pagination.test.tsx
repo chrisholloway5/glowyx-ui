@@ -72,7 +72,7 @@ describe("Pagination", () => {
       ["Next", "lucide-chevron-right"],
     ] as const) {
       const link = screen.getByRole("link", { name });
-      expect(link).toHaveClass("relative");
+      expect(link).toHaveClass("[:where(&:has(.sr-only))]:relative");
       const text = screen.getByText(name);
       expect(text.tagName).toBe("SPAN");
       expect(text).toHaveClass("sr-only", "sm:not-sr-only");
