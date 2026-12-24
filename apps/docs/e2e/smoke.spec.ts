@@ -758,6 +758,13 @@ test("the block page has its sections in order, with names from the code set as 
     "recentOrders",
     "OrdersCard",
     "emptyLabel",
+    "--chart-1",
+    "--chart-5",
+    "hsl(12 76% 61%)",
+    "--muted-foreground",
+    "12 76% 61%",
+    "hsl()",
+    "@theme",
   ]);
   await expect(makeItYours).not.toContainText("`");
 });
