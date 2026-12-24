@@ -139,6 +139,17 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
     else expect(sources.join()).toMatch(new RegExp(`[/{]components/\\w+/${item.id}[,.]`));
   });
 
+  // Without them, the trigger of Tooltip's own example would be a button without styles.
+  it("gives the lines of the other components that its page's code draws", () => {
+    if (item.kind === "hook") return;
+    const { sources, linked } = readTab(item, "Package");
+    const drawn = needed().items.filter((id) => items.some((one) => one.id === id && isDrawn(one)));
+    const missing = drawn.filter((id) => !new RegExp(`/${id}[,.}]`).test(sources.join()));
+    expect(missing).toEqual([]);
+    const brought = withDependencies(item.id).map(({ name }) => name);
+    expect([...brought, ...linked]).toEqual(expect.arrayContaining(drawn));
+  });
+
   it("adds what its page imports with the CLI", () => {
     const { added, installed } = readTab(item, "CLI");
     const slugs = added.map((url) => {

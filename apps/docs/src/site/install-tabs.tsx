@@ -1,8 +1,9 @@
 import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
-import { hasPage } from "../content/kinds.ts";
+import { isDrawn } from "../content/kinds.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
+import { items } from "../lists/items.ts";
 import { BlockFiles, FileList } from "./block-files";
 import { CodeBlock } from "./code-block";
 import { CodeFile } from "./code-file";
@@ -42,7 +43,9 @@ function ThemeNote() {
 }
 
 /** For apps that would rather name what they use than have a class for everything in the package. */
-function LightWay({ item }: { item: DrawnItem }) {
+function LightWay({ item, others }: { item: DrawnItem; others: readonly string[] }) {
+  const drawn = others.filter((id) => items.some((one) => one.id === id && isDrawn(one)));
+  const lineFor = (id: string) => sourceLine(filesByPiece[id] ?? []);
   return (
     <>
       <P>
@@ -50,23 +53,31 @@ function LightWay({ item }: { item: DrawnItem }) {
         <InlineCode>theme.css</InlineCode>, your stylesheet holds only the classes of the components
         it names. The line for {item.title}:
       </P>
-      <CodeBlock lang="css" code={sourceLine(filesByPiece[item.id] ?? [])} />
+      <CodeBlock lang="css" code={lineFor(item.id)} />
+      {drawn.length > 0 ? (
+        <>
+          <P>
+            The usage and examples on this page also need <ComponentLinks slugs={drawn} />:
+          </P>
+          <CodeBlock lang="css" code={drawn.map(lineFor).join("\n")} />
+        </>
+      ) : null}
+      <P>
+        The paths suit a stylesheet in a folder beside <InlineCode>node_modules</InlineCode>, such
+        as <InlineCode>src</InlineCode> or <InlineCode>app</InlineCode>.{" "}
+        <TextLink href="/docs/getting-started/#install-the-package">Getting started</TextLink> shows
+        the whole stylesheet.
+      </P>
     </>
   );
 }
 
 /** Package / CLI / Manual install instructions for one piece that is a file of its own. */
 export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
-  const { items: copied } = collect(item.id);
+  const { files, packages, items: brings } = collect(item.id);
   const used = importedOn(item);
   // What the page's own code needs beside the piece and what comes with it.
-  const others = used.pieces.filter((slug) => !copied.has(slug)).sort();
-  // Shared code has no page to be copied from, so its files stand with the piece's own.
-  const withPage = others.filter((slug) => items.some((each) => each.id === slug && hasPage(each)));
-  const { files, packages } = collect(
-    item.id,
-    ...others.filter((slug) => !withPage.includes(slug)),
-  );
+  const others = used.pieces.filter((slug) => !brings.has(slug)).sort();
   const brought = new Set([item.id, ...others].flatMap((name) => collect(name).packages));
   const toInstall = [...new Set([...packages, ...used.packages])];
   const folder = item.kind === "hook" ? "hooks" : "components/ui";
@@ -87,7 +98,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
               <ThemeNote />
               <CodeBlock lang="bash" code={["npm install glowyx-ui", ...used.packages].join(" ")} />
               <CodeBlock lang="tsx" code={importStatement(item.imports, "glowyx-ui")} />
-              {item.kind === "hook" ? null : <LightWay item={item} />}
+              {item.kind === "hook" ? null : <LightWay item={item} others={others} />}
             </div>
           ),
         },
