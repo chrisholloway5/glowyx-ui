@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { Input, Label } from "glowyx-ui";
 import { type ReactNode, useDeferredValue, useEffect, useId, useState } from "react";
+import { focusFilter } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
 import { SiteLink } from "../site-link";
 import { countOf, findVariables, type VariableGroup } from "./rows.ts";
@@ -67,7 +68,11 @@ export function VariableFinder({
             {looking && all ? `${number} of ${total}` : ""}
           </p>
         </search>
-        <nav aria-label="Groups of variables">
+        {/* On a phone they would stand between the words and what they find. */}
+        <nav
+          aria-label="Groups of variables"
+          className={looking && all ? "max-sm:hidden" : undefined}
+        >
           <ul className="flex flex-wrap gap-2">
             {groups.map(({ id, title, count }) => (
               <li key={id}>
@@ -88,7 +93,10 @@ export function VariableFinder({
           No variable has all of these words.{" "}
           <button
             type="button"
-            onClick={() => change({ q: "" })}
+            onClick={(press) => {
+              change({ q: "" });
+              focusFilter(press);
+            }}
             className="cursor-pointer rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             Show them all again

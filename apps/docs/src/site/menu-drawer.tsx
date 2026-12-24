@@ -59,12 +59,18 @@ export function MenuDrawer({ open, onOpenChange, pathname }: MenuDrawerProps) {
           current?.scrollIntoView({ block: "center" });
           return current ?? true;
         }}
-        className="[&_[data-slot=drawer-inner]]:isolate [&_[data-slot=drawer-inner]]:scroll-pt-16"
+        className="[&_[data-slot=drawer-inner]:has([data-words])]:scroll-pt-28 [&_[data-slot=drawer-inner]]:isolate [&_[data-slot=drawer-inner]]:scroll-pt-16"
         finalFocus={() => !chosen.current}
       >
         {/* It stays, or what scrolls would run under the close button. */}
         <DrawerHeader className="sticky -top-6 z-1 -mx-6 -mt-6 bg-popover px-6 pt-6 pb-2">
           <DrawerTitle>Menu</DrawerTitle>
+          {/* Up here, because the list below opens at the page you are on. */}
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: hears of the link inside, which takes the keys */}
+          {/* biome-ignore lint/a11y/useKeyWithClickEvents: Enter on a link is a click */}
+          <div className="contents sm:hidden" onClick={choose}>
+            <YourTheme className="max-w-full self-start [&_button_[data-words]]:not-sr-only" />
+          </div>
         </DrawerHeader>
         <nav aria-label="Docs" className="-mx-3">
           {/* Opened later on another page, it starts with that page's group. */}
@@ -77,11 +83,6 @@ export function MenuDrawer({ open, onOpenChange, pathname }: MenuDrawerProps) {
             onClick={choose}
           />
         </nav>
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: hears of the link inside, which takes the keys */}
-        {/* biome-ignore lint/a11y/useKeyWithClickEvents: Enter on a link is a click */}
-        <div className="flex sm:hidden" onClick={choose}>
-          <YourTheme />
-        </div>
         <div className="mt-auto flex items-center justify-between gap-4 border-border border-t pt-4">
           <div className="flex gap-6">
             <a
