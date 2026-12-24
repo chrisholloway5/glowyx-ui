@@ -2063,6 +2063,7 @@ export const componentDocs: ComponentDoc[] = [
     category: "forms",
     registryName: "field",
     imports: ["Button", "Field", "FieldDescription", "FieldError", "FieldLabel", "Form", "Input"],
+    clientUsage: true,
     usage:
       'export function Receipts() {\n  return (\n    <Form onFormSubmit={(values) => console.log(values.email)}>\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" required />\n        <FieldDescription>We send receipts here.</FieldDescription>\n        <FieldError>Enter your email address.</FieldError>\n      </Field>\n      <Button type="submit">Save</Button>\n    </Form>\n  );\n}',
     examples: ["field-basic", "field-error", "field-fieldset", "field-terms"],
@@ -2107,6 +2108,7 @@ export const componentDocs: ComponentDoc[] = [
     category: "forms",
     registryName: "form",
     imports: ["Button", "Field", "FieldError", "FieldLabel", "Form", "Input"],
+    clientUsage: true,
     usage:
       'export function SignUp() {\n  return (\n    <Form onFormSubmit={(values) => console.log(values.email)}>\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" required />\n        <FieldError>Enter your email address.</FieldError>\n      </Field>\n      <Button type="submit">Sign up</Button>\n    </Form>\n  );\n}',
     examples: ["form-basic", "form-server-errors", "form-react-action"],
