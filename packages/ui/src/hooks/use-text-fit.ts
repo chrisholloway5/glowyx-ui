@@ -63,6 +63,9 @@ interface Wish {
   by: "width" | "box";
 }
 
+/** What the last answer was given for, before there is one. */
+const nothingAsked = { words: "", room: "", width: 0, height: 0 };
+
 const px = (value: string) => Number.parseFloat(value) || 0;
 /** What the size is written with: a hundredth of a px, never rounded up. */
 const down = (size: number) => Math.floor(size * 100) / 100;
@@ -282,7 +285,7 @@ export function useTextFit({
   const ownBox = useRef<HTMLElement | null>(null);
   const watched = useRef<{ text: HTMLElement; box: HTMLElement; stop: () => void } | null>(null);
   /** What the last answer was given for: the text and the options, and the room. */
-  const asked = useRef({ words: "", room: "", width: 0, height: 0 });
+  const asked = useRef(nothingAsked);
   /** Whether an answer was set that no layout effect has seen yet. */
   const drawn = useRef(false);
   /** The room in which the text got so large that it brought a scrollbar, and when. */
@@ -296,6 +299,7 @@ export function useTextFit({
     const at = watched.current;
     const mine = why === "rendered" && drawn.current;
     if (why === "rendered") drawn.current = false;
+    if (disabled) asked.current = nothingAsked;
     if (!at || disabled) return;
     const { width, height } = roomIn(at.box);
     // Rounded, so that no fraction of a pixel sets it off.
@@ -340,7 +344,7 @@ export function useTextFit({
     if (before?.text !== element || before?.box !== box) {
       before?.stop();
       watched.current = null;
-      asked.current = { words: "", room: "", width: 0, height: 0 };
+      asked.current = nothingAsked;
       if (element && box) {
         const stopSize = observeSize(box, () => check("changed"), { box: "content-box" });
         // A clock in the text, or a page translator, changes it without this component.

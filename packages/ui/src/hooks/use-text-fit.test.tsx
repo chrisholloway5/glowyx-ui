@@ -139,6 +139,16 @@ describe("useTextFit", () => {
     expect(answer().size).toBe(72.63);
   });
 
+  it("catches up with a box that changed while it was disabled", () => {
+    const { rerender } = render(<Title />);
+    rerender(<Title disabled />);
+    room = 200;
+    act(() => triggerResize(screen.getByTestId("box"), 200, 50));
+    expect(answer().size).toBe(133.16);
+    rerender(<Title />);
+    expect(answer().size).toBe(66.5);
+  });
+
   it("guesses a size for a server from the letters, and writes a part of the width when it may", () => {
     expect(renderToString(<Title />)).toContain("font-size:1rem");
     expect(renderToString(<Guess words="Garden" />)).toMatch(
