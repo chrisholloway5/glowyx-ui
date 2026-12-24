@@ -23,8 +23,11 @@ const hasSize = ({ width, height }: PlotSize) => positive(width) && positive(hei
 export interface SwarmOptions {
   /** The lane the dots stand in. */
   size: PlotSize;
-  /** One radius, or one for each value. Add half of the air you want between two dots. */
-  radius: number | readonly number[];
+  /**
+   * One radius, or one for each value, where a missing one takes no room. Add half of the air you want
+   * between two dots.
+   */
+  radius: number | readonly (number | null | undefined)[];
   /** "horizontal" when the value axis runs from side to side. Default "horizontal". */
   orientation?: "horizontal" | "vertical" | undefined;
 }
@@ -121,7 +124,6 @@ function pile(dots: readonly Dot[], { height, widest, drawn, apart }: Lane) {
 function mayFit(dots: readonly Dot[], { height, smallest, widest, drawn, apart }: Lane) {
   if (2 * widest * drawn > height + HAIR) return false;
   const radius = smallest * apart;
-  if (radius === 0) return true;
   const most = (height - 2 * smallest * drawn) / (Math.sqrt(3) * radius) + 1 + HAIR;
   let start = 0;
   return dots.every((dot, i) => {
@@ -178,22 +180,24 @@ export function swarm(
 
   let widest = 0;
   let smallest = Number.POSITIVE_INFINITY;
-  for (const dot of dots) {
-    widest = Math.max(widest, dot.radius);
-    smallest = Math.min(smallest, dot.radius);
+  // One without a size has none to lose, and must not keep the others from shrinking.
+  const sized = dots.filter((dot) => dot.radius > 0);
+  for (const { radius } of sized) {
+    widest = Math.max(widest, radius);
+    smallest = Math.min(smallest, radius);
   }
 
   let scale = 1;
   let offsets: Float64Array | null = null;
   if (height > 0 && widest > 0) {
-    const least = smallest > 0 ? Math.min(1, SMALLEST / smallest) : 1;
+    const least = Math.min(1, SMALLEST / smallest);
     // Down in small steps until all fit. From the smallest size on only the distances shrink, so the dots
     // overlap. A crowd that needs more than that no longer has the shape of a swarm: it stands in columns.
     let apart = 1;
     while (!offsets && apart >= least / 2) {
       scale = Math.max(least, apart);
       const lane = { height, smallest, widest, drawn: scale, apart };
-      if (mayFit(dots, lane)) offsets = pile(dots, lane);
+      if (mayFit(sized, lane)) offsets = pile(dots, lane);
       apart = apart > least ? Math.max(least, apart * 0.95) : apart * 0.95;
     }
     offsets ??= columns(dots, { height, smallest, widest, drawn: scale, apart });

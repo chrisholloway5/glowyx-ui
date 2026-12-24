@@ -26,7 +26,7 @@ const plot = { width: 600, height: 200 };
 const inPixels = (
   { dots, scale }: ReturnType<typeof swarm>,
   size: { width: number; height: number },
-  radius: number | readonly number[],
+  radius: number | readonly (number | null)[],
 ) =>
   dots.flatMap((dot, i) =>
     dot
@@ -93,6 +93,27 @@ describe("swarm", () => {
     for (const { y, r } of inPixels(result, size, radius)) {
       expect(y - r).toBeGreaterThanOrEqual(-1e-6);
       expect(y + r).toBeLessThanOrEqual(120 + 1e-6);
+    }
+  });
+
+  it("shrinks bubbles also when one of them has no size", () => {
+    const places = scattered(150).map((value) => value * 100);
+    const radius = scattered(150, 9).map((value, i) => (i === 40 ? null : 4 + value * 6));
+    const size = { width: 700, height: 120 };
+    const result = swarm(places, { size, radius });
+    expect(result.scale).toBeLessThan(1);
+    const sized = inPixels(result, size, radius).filter((dot) => dot.r > 0);
+    expect(sized).toHaveLength(149);
+    expect(deepest(sized)).toBeLessThan(1e-6);
+  });
+
+  it("gives lanes one dot size when each is laid out again with the smallest scale", () => {
+    const size = { width: 500, height: 70 };
+    const lanes = [60, 150, 400].map((count) => scattered(count, count).map((v) => 20 + v * 60));
+    const scale = Math.min(...lanes.map((lane) => swarm(lane, { size, radius: 6 }).scale));
+    expect(scale).toBeLessThan(1);
+    for (const lane of lanes) {
+      expect(swarm(lane, { size, radius: 6 * scale }).scale).toBeCloseTo(1, 9);
     }
   });
 
