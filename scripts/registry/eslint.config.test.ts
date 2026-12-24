@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { ESLint } from "eslint";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
 const eslint = new ESLint({
   cwd: import.meta.dirname,
@@ -11,6 +11,9 @@ async function lint(filePath: string, code: string): Promise<string[]> {
   const results = await eslint.lintText(code, { filePath });
   return results.flatMap(({ messages }) => messages.map((message) => message.message));
 }
+
+// The first call for a kind of file loads its parser, which can take longer than a test may on a busy machine.
+vi.setConfig({ testTimeout: 60_000 });
 
 it("reads a generic arrow function in a .ts file, where it can't be a JSX tag", async () => {
   expect(await lint("first.ts", "export const first = <T>(items: T[]) => items[0];\n")).toEqual([]);
