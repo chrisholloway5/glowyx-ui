@@ -149,8 +149,9 @@ export function Sidebar({
                   ))}
                 </noscript>
               </h2>
-              {/* At once: the effect above needs to know where the current link ends up. */}
-              <CollapsibleContent className="transition-none">
+              {/* As high as its list from the start: the effect above needs to know where the current link
+                  ends up, and a panel that is still opening has no height yet. */}
+              <CollapsibleContent className="h-auto transition-none data-starting-style:h-auto data-starting-style:overflow-visible">
                 <div className="p-1 pb-3">
                   <Pages pages={pages} pathname={pathname} onChoose={close} />
                 </div>

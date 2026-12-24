@@ -95,11 +95,13 @@ test("the sidebar opens at the page you are on, however far down its list", asyn
   await expect(nav.getByRole("link", { name: "Components", exact: true })).toBeInViewport({
     ratio: 1,
   });
-  await page.locator("main").getByRole("link", { name: "Sparkline", exact: true }).click();
-  await expect(page.locator("main h1")).toHaveText("Sparkline");
-  await expect(nav.getByRole("link", { name: "Sparkline", exact: true })).toBeInViewport({
-    ratio: 1,
-  });
+  // From a page whose group is closed: last in the first group, among many, and last of all.
+  for (const name of ["Toggle Group", "Tabs", "Sparkline"]) {
+    await page.goto("/docs/components/");
+    await page.locator("main").getByRole("link", { name, exact: true }).click();
+    await expect(page.locator("main h1")).toHaveText(name);
+    await expect(nav.getByRole("link", { name, exact: true })).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
