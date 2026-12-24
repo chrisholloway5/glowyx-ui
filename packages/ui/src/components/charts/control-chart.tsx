@@ -14,7 +14,12 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { pointShapes } from "../../lib/chart-marks.js";
 import type { TimeKey } from "../../lib/chart-sampling.js";
-import type { IndexScaleKind } from "../../lib/chart-scales.js";
+import {
+  type IndexScaleKind,
+  type IndexScaleRow,
+  indexScale as placeRows,
+} from "../../lib/chart-scales.js";
+import { formatTime } from "../../lib/chart-time.js";
 import {
   colorOf,
   type LabelKey,
@@ -23,6 +28,7 @@ import {
   type Point,
   readValue,
   round,
+  valueFormat,
 } from "../../lib/chart-utils.js";
 import {
   type ControlKind,
@@ -31,7 +37,7 @@ import {
   controlLimits,
   controlSignals,
 } from "../../lib/control-chart-signals.js";
-import { measuredFormat } from "../../lib/density-chart-groups.js";
+import { measuredFormat, measuredOptions } from "../../lib/density-chart-groups.js";
 import { type ChartBaseProps, ChartFrame, ChartPlot } from "./chart-frame.js";
 import { ChartEndLabels, ChartLines, ChartPath } from "./chart-lines.js";
 
@@ -68,7 +74,7 @@ export interface ControlChartOwnProps<T extends object = object>
   valueKey: NumericKey<T>;
   /** Worked out from the values, or limits that you know. Default "auto". */
   limits?: "auto" | ControlLimits | undefined;
-  /** Works the limits out from the first so many rows, of each phase where there are some. Default from all. */
+  /** Works the limits out from the first so many rows, ten or more, of each phase where there are some. Default from all. */
   baselineRows?: number | undefined;
   /** What a value is: one measurement, the mean of several, or a share from 0 to 1. Default "individual". */
   kind?: ControlKind | undefined;
@@ -173,9 +179,10 @@ function Limits({ phases, zones }: { phases: readonly Phase[]; zones: boolean })
       };
       const [first, last] = [rows[0] as number, rows.at(-1) as number];
       return [
-        ...(i > 0 ? [null, at(first, borders[i - 1])] : []),
+        // A chart of one row has it in the middle, and its limits run from edge to edge.
+        ...(i > 0 ? [null, at(first, borders[i - 1])] : x(first) > 0 ? [at(first, 0)] : []),
         ...rows.map((row) => at(row)),
-        ...(i < placed.length - 1 ? [at(last, borders[i])] : []),
+        ...(i < placed.length - 1 ? [at(last, borders[i])] : x(last) < 100 ? [at(last, 100)] : []),
       ];
     });
   const series = (s: number) => line((row) => values[s]?.[row] ?? null);
@@ -311,6 +318,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
     zones = false,
     signals: wanted = ["outside", "run"],
     phases: givenPhases = [],
+    indexScale = "label",
+    timeZone,
     valueLabel = "Value",
     limitLabels,
     signalLabel = "Signal",
@@ -331,6 +340,24 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
   const values = data.map((row) => readValue(row, valueKey));
   const counts = countKey === undefined ? undefined : data.map((row) => readValue(row, countKey));
 
+  // What the tooltip calls the rows, for the table and the list.
+  const fields = data.map((row) => (row as Record<string, IndexScaleRow<IndexScaleKind>>)[index]);
+  const axis =
+    indexScale === "label"
+      ? null
+      : placeRows(fields as IndexScaleRow<IndexScaleKind>[], {
+          kind: indexScale,
+          mode: "point",
+          timeZone,
+        });
+  const rowNames = data.map((row, i) => {
+    const at = axis?.values[i] ?? null;
+    if (at === null) return labelOf(row, index);
+    return indexScale === "time"
+      ? formatTime(at, axis?.rowUnit ?? "day", locale, timeZone)
+      : valueFormat(locale, { maximumFractionDigits: 6 }).format(at);
+  });
+
   const starts = givenPhases
     .flatMap(({ from, label }) => {
       const row = data.findIndex((one) => labelOf(one, index) === from);
@@ -348,8 +375,16 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
       given === "auto"
         ? controlLimits(own, { kind, counts: counts?.slice(from, to), baselineRows })
         : own.map(() => given);
-    const known = own.filter((value) => value !== null).length;
-    if (known > 0 && limits.every((one) => one === null)) few.push({ count: known, label });
+    if (own.some((value) => value !== null) && limits.every((one) => one === null)) {
+      // Those that limits can come from: without its count a mean or a share says nothing.
+      const usable = own
+        .slice(0, baselineRows)
+        .filter(
+          (value, i) =>
+            value !== null && (kind === "individual" || !counts || (counts[from + i] ?? 0) > 0),
+        );
+      few.push({ count: usable.length, label });
+    }
     // Each phase by itself: a row of eight doesn't go on past a repair.
     return { limits, signals: controlSignals(own, limits, wanted) };
   });
@@ -357,15 +392,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
   const signals = worked.flatMap((phase) => phase.signals);
 
   const base = givenFormat ?? (kind === "share" ? { style: "percent" as const } : undefined);
-  const digits =
-    measuredFormat(
-      values.filter((value) => value !== null),
-      locale,
-      base,
-    ).resolvedOptions().maximumFractionDigits ?? 0;
+  const numeric = values.filter((value) => value !== null);
+  const measured = measuredOptions(numeric, locale, base);
   // A share of 1.8% isn't one of 2%.
-  const format = { ...base, maximumFractionDigits: givenFormat ? digits : Math.max(1, digits) };
-  const numbers = new Intl.NumberFormat(locale, format);
+  const format =
+    measured && !givenFormat
+      ? { ...measured, maximumFractionDigits: Math.max(1, measured.maximumFractionDigits ?? 1) }
+      : measured;
+  const numbers = measuredFormat(numeric, locale, format);
   const write = (value: number | null | undefined) =>
     typeof value === "number" ? numbers.format(value) : noValueLabel;
   const names = { high: "Upper limit", center: "Centre", low: "Lower limit", ...limitLabels };
@@ -391,7 +425,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
   const line = "var(--muted-foreground)";
   const words = [
     stateText({
-      count: values.filter((value) => value !== null).length,
+      count: numeric.length,
       signals: marked.length,
       center: latest ? write(latest.center) : null,
       low: latest ? write(latest.low) : null,
@@ -407,6 +441,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
       slot="control-chart"
       data={data}
       index={index as never}
+      indexScale={indexScale}
+      timeZone={timeZone}
       series={
         [
           { key: valueKey, label: valueLabel, color: line },
@@ -440,8 +476,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
       summaryText={words.join(" ")}
       table={{
         head: [indexLabel ?? index, valueLabel, names.low, names.center, names.high, signalLabel],
-        rows: data.map((row, i) => ({
-          header: labelOf(row, index),
+        rows: data.map((_, i) => ({
+          header: rowNames[i] ?? "",
           cells: [...[0, LOW, CENTER, HIGH].map((s) => write(lists[s]?.[i])), textAt(i)],
         })),
       }}
@@ -480,9 +516,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
         <div data-slot="control-chart-findings" className="relative">
           <ul data-slot="control-chart-findings-list" className="sr-only">
             {marked.map((row) => (
-              <li key={row}>
-                {`${labelOf(data[row] as object, index)}: ${write(values[row])}, ${textAt(row)}`}
-              </li>
+              <li key={row}>{`${rowNames[row]}: ${write(values[row])}, ${textAt(row)}`}</li>
             ))}
           </ul>
         </div>

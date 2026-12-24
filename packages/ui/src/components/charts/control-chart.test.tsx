@@ -85,6 +85,43 @@ describe("ControlChart", () => {
     expect(cells(1)).toEqual(["10", "No data", "No data", "No data", ""]);
   });
 
+  it("counts only the values that limits can come from", () => {
+    const { rerender } = render(chart({ baselineRows: 5 }));
+    expect(slots("few")[0]).toHaveTextContent("Limits need ten values. 5 so far.");
+    const data = rowsOf(
+      calm,
+      calm.map((_, i) => (i < 4 ? 0 : 20)),
+    );
+    rerender(chart({ data, kind: "mean", countKey: "count" }));
+    expect(slots("few")[0]).toHaveTextContent("Limits need ten values. 8 so far.");
+  });
+
+  it("draws given limits from edge to edge beside a single value", () => {
+    render(chart({ data: rowsOf([10]), limits: { center: 10, low: 5, high: 15 } }));
+    const lines = slots("path").map((path) => path.getAttribute("d"));
+    expect(lines).toHaveLength(3);
+    for (const line of lines) expect(line).toMatch(/^M0 .*L100 [\d.]+$/);
+  });
+
+  it("calls the rows of a time axis by the same name everywhere", () => {
+    const data = [...calm, 30].map((value, i) => ({
+      batch: `2026-03-${String(i + 1).padStart(2, "0")}`,
+      value,
+      count: 1,
+    }));
+    render(chart({ data, indexScale: "time", baselineRows: 12 }));
+    const [name] = (slider().getAttribute("aria-valuetext") ?? "").split(": ");
+    expect(name).toBe("Mar 13, 2026");
+    expect(screen.getByRole("listitem")).toHaveTextContent(`${name}: 30`);
+    expect(screen.getByRole("rowheader", { name })).toBeInTheDocument();
+  });
+
+  it("keeps the digits of a short format", () => {
+    const data = rowsOf(calm.map((value) => value * 123));
+    render(chart({ data, format: { notation: "compact" } }));
+    expect(cells(1).slice(0, 4)).toEqual(["1.2K", "699", "1.4K", "2K"]);
+  });
+
   it("gives a phase limits of its own", () => {
     const data = rowsOf([...calm, ...calm.map((value) => value + 100)]);
     render(

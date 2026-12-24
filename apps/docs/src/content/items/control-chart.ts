@@ -38,7 +38,7 @@ const controlChartProps = {
     type: "number",
     default: "all rows",
     description:
-      "Works the limits out from the first so many rows, of each phase where there are some, so that a process that drifts can't shift its own yardstick.",
+      "Works the limits out from the first so many rows, at least ten, of each phase where there are some, so that a process that drifts can't shift its own yardstick.",
   },
   kind: {
     type: '"individual" | "mean" | "share"',
