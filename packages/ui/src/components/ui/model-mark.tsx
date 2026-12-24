@@ -68,7 +68,7 @@ const colors = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;
  * are the tone, brought so near to the text colour that all have 4.5:1, also over the pattern.
  */
 const tinted =
-  "[--glowyx-model-mark-fill:color-mix(in_oklab,var(--glowyx-model-mark-tone)_calc(12%_+_6%_*_var(--glow-dark,0)),--theme(--color-card))] [--glowyx-model-mark-ink:color-mix(in_oklab,var(--glowyx-model-mark-tone)_60%,--theme(--color-card-foreground))]";
+  "[--glowyx-model-mark-fill:color-mix(in_oklab,var(--glowyx-model-mark-tone)_calc(12%_+_6%_*_var(--glow-dark,0)),--theme(--color-card))] [--glowyx-model-mark-ink:color-mix(in_oklab,var(--glowyx-model-mark-tone)_calc(54%_-_6%_*_var(--glow-dark,0)),--theme(--color-card-foreground))]";
 
 const toneClasses: Record<ModelMarkColor, string> = {
   neutral:
@@ -104,7 +104,7 @@ const shapeClasses = {
 };
 
 /** More letters are smaller ones. */
-const lengthClasses = ["", "", "", "text-[0.75em]", "text-[0.6em]"];
+const lengthClasses = ["", "", "", "text-[0.75em]", "text-[0.55em]"];
 
 const layer = "absolute inset-0 -z-1 size-full";
 
@@ -113,6 +113,7 @@ function Hexagon() {
     <svg data-slot="model-mark-shape" aria-hidden="true" viewBox="0 0 24 24" className={layer}>
       {/* The line has the colour of the fill and rounds the corners. */}
       <path
+        data-slot="model-mark-outline"
         d="M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z"
         strokeWidth="4"
         strokeLinejoin="round"
@@ -134,18 +135,19 @@ function Pattern({ name }: { name: string }) {
       viewBox="0 0 24 24"
       className={cn(
         layer,
-        "fill-(--glowyx-model-mark-tone) stroke-(--glowyx-model-mark-tone) forced-colors:hidden",
+        // On a dark fill the same share of a tone is brighter, and the letters would lose against it.
+        "opacity-[calc(1_-_0.25_*_var(--glow-dark,0))] fill-(--glowyx-model-mark-tone) stroke-(--glowyx-model-mark-tone) forced-colors:hidden",
       )}
     >
-      <circle cx={large[0]} cy={large[1]} r={between(7, 13)} strokeWidth="0" opacity="0.13" />
+      <circle cx={large[0]} cy={large[1]} r={between(7, 13)} strokeWidth="0" opacity="0.12" />
       <circle
         cx={between(2, 22)}
         cy={between(1, 9)}
         r={between(3, 6)}
         strokeWidth="0"
-        opacity="0.13"
+        opacity="0.12"
       />
-      <path d={`M${between(-2, 26)} -2 ${between(-2, 26)} 26`} strokeWidth="1.5" opacity="0.2" />
+      <path d={`M${between(-2, 26)} -2 ${between(-2, 26)} 26`} strokeWidth="1.5" opacity="0.16" />
     </svg>
   );
 }
