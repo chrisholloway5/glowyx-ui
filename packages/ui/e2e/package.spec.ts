@@ -60,15 +60,19 @@ function computed(page: Page, testId: string) {
   );
 }
 
-/** The page has two sheets: ours, then the app's. Puts ours last, or takes it away. */
-function ours(page: Page, change: "last" | "gone") {
+/**
+ * The page has two sheets: ours, then the app's. Puts ours last, takes it away, or puts it in a layer
+ * between the app's `base` and `utilities`.
+ */
+function ours(page: Page, change: "last" | "gone" | "layered") {
   return page.evaluate((to) => {
     const sheet = Array.from(document.querySelectorAll("style")).find((style) =>
       style.textContent?.includes("--primary-foreground:"),
     );
     if (!sheet) throw new Error("The page has no stylesheet of ours");
     if (to === "last") document.head.append(sheet);
-    else sheet.remove();
+    else if (to === "gone") sheet.remove();
+    else sheet.textContent = `@layer base,glowyx,utilities;@layer glowyx{${sheet.textContent}}`;
   }, change);
 }
 
@@ -125,6 +129,37 @@ test("an app's Tailwind 4.0 classes work on our components when ours load last",
   await button.evaluate((el) => el.classList.add("app-dashed", "app-moved"));
   await expect(button).toHaveCSS("border-style", "dashed");
   await expect(button).toHaveCSS("translate", "16px");
+});
+
+// shadcn/ui puts a data-slot on every part too, with Tailwind's class names, so our sheet takes them
+// for ours. An app with Tailwind imports it into a layer before its own utilities, and those win.
+test("an app's own shadcn/ui parts keep their styles when ours load in a layer", async ({
+  page,
+}) => {
+  await open(page, {
+    host: `@layer base{*{border-color:rgb(1,2,3)}}
+      @layer utilities{.p-4{padding:16px}.lg\\:p-8{padding:32px}.border{border-width:1px}
+      .hidden{display:none}.md\\:flex{display:flex}.app-ps-3{padding-left:12px}}`,
+  });
+  await ours(page, "layered");
+  const styles = await page.evaluate(() => {
+    const card = document.createElement("div");
+    card.dataset.slot = "card";
+    card.className = "hidden border p-4 md:flex lg:p-8";
+    const cell = document.createElement("div");
+    cell.dataset.slot = "table-cell";
+    cell.className = "app-ps-3";
+    document.body.append(card, cell);
+    return [card, cell].map((el) => {
+      const { display, padding, borderTopWidth, borderTopColor } = getComputedStyle(el);
+      return [display, padding, borderTopWidth, borderTopColor].join(" ");
+    });
+  });
+  expect(styles).toEqual(["flex 32px 1px rgb(1, 2, 3)", "block 0px 0px 0px 12px 0px rgb(1, 2, 3)"]);
+  // Our own components are drawn as they are without the layer.
+  const button = page.getByTestId("parts").getByRole("button", { name: "Save" });
+  await expect(button).toHaveCSS("padding", "0px 20px");
+  await expect(button).toHaveCSS("border-top-width", "1px");
 });
 
 test("Aurora fills its section, behind the text and out of the pointer's way", async ({ page }) => {

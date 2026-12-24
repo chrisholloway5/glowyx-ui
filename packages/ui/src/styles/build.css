@@ -55,7 +55,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 0 solid;
+  /* Without the colour: an app with shadcn/ui sets one for every element, and marks its own as we do. */
+  border-width: 0;
+  border-style: solid;
+}
+
+/* The browser has a border colour of its own for these. */
+:where(button[data-slot], fieldset[data-slot], input[data-slot], textarea[data-slot]) {
+  border-color: currentcolor;
 }
 
 :where(button[data-slot], input[data-slot], textarea[data-slot]) {
