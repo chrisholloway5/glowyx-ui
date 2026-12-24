@@ -394,9 +394,9 @@ const COLOURED = [
   "(?:mask-(?:[a-z]+-)?)?(?:from|to)|scrollbar-(?:thumb|track)",
 ].join("|");
 
-/** Whether a source names the token, as a variable or in a class that takes a colour. */
+/** Whether a source names the token, as a variable, as Tailwind's colour or in a class that takes a colour. */
 export function usesToken(source: string, token: string): boolean {
-  return new RegExp(`(?<![\\w-])(?:--|(?:${COLOURED})-)${token}(?![\\w-])`).test(source);
+  return new RegExp(`(?<![\\w-])(?:--(?:color-)?|(?:${COLOURED})-)${token}(?![\\w-])`).test(source);
 }
 
 const numbered = (name: string, from: number, to: number) =>
@@ -443,7 +443,7 @@ export function cssVarsFor(
  */
 export function roleColorsFor(source: string, roles: TokenMap): TokenMap | undefined {
   const used = Object.entries(roles).filter(([name]) =>
-    new RegExp(`(?<![\\w-])(?:${COLOURED})-${name}(?![\\w-])`).test(source),
+    new RegExp(`(?<![\\w-])(?:--color|${COLOURED})-${name}(?![\\w-])`).test(source),
   );
   if (used.length === 0) return undefined;
   return Object.fromEntries(
@@ -520,6 +520,13 @@ function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVar
   // What a theme leaves out stays as the default has it, as in an app that installed the package.
   const own = name === "theme" ? ctx.tokens : parseTokens(ctx.read(file), file);
   const { wireframe } = ctx;
+  // What only a theme states goes back to its default, as in tokens.css, or the theme's colour would show.
+  const back = Object.fromEntries(
+    Object.keys(own.light)
+      .filter((token) => !(token in ctx.tokens.light))
+      .map((token) => [token, "initial"]),
+  );
+  const grey = (tokens: TokenMap) => asRule({ ...back, ...withSidebar(tokens) });
   return {
     cssVars: {
       // shadcn's own steps give other corners from the same --radius.
@@ -533,8 +540,8 @@ function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVar
       "@layer theme": { ":root": { "color-scheme": "light" } },
       ".dark": { "color-scheme": "dark" },
       ...(wireframe && {
-        ".wireframe.wireframe": asRule(withSidebar(wireframe.light)),
-        ".wireframe.dark, .wireframe .dark, .dark .wireframe": asRule(withSidebar(wireframe.dark)),
+        ".wireframe.wireframe": grey(wireframe.light),
+        ".wireframe.dark, .wireframe .dark, .dark .wireframe": grey(wireframe.dark),
       }),
     },
   };
@@ -559,15 +566,16 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
       : serveBlockFile(source, file.path, item, ctx);
     for (const d of served.dependencies) dependencies.add(d);
     for (const n of served.registryNames) registryNames.add(n);
-    const vars = cssVarsFor(source, ctx.tokens);
+    const roles = roleColorsFor(source, ctx.roles ?? {});
+    if (roles) usedRoles = { ...usedRoles, ...roles };
+    // What stands in for a role is mixed from colours that the project may lack too.
+    const vars = cssVarsFor([source, ...Object.values(roles ?? {})].join("\n"), ctx.tokens);
     if (vars) {
       usedVars = {
         light: { ...usedVars?.light, ...vars.light },
         dark: { ...usedVars?.dark, ...vars.dark },
       };
     }
-    const roles = roleColorsFor(source, ctx.roles ?? {});
-    if (roles) usedRoles = { ...usedRoles, ...roles };
     return { path, type: file.type, target: targetFor(file.path), content: served.content };
   });
 

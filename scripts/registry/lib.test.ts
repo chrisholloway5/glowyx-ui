@@ -496,6 +496,9 @@ export const title = cn("text-lg");
     expect(roleColorsFor('"hover:bg-primary-soft/50"', roles)).toEqual({
       "color-primary-soft": `var(--primary-soft, ${soft})`,
     });
+    expect(roleColorsFor('"bg-[color:--theme(--color-primary-soft)]"', roles)).toEqual({
+      "color-primary-soft": `var(--primary-soft, ${soft})`,
+    });
     // It has its default with it already, and a word is no class.
     expect(roleColorsFor('"bg-(--primary-soft,red)"; const link = 1;', roles)).toBeUndefined();
     const built = buildItem(packageItem("card", "components/ui/card.tsx"), {
@@ -510,6 +513,21 @@ export const title = cn("text-lg");
       theme: { "color-link": "var(--link, var(--primary))" },
       light: {},
       dark: {},
+    });
+  });
+
+  it("brings what a role colour is mixed from, which a project of shadcn's may lack", () => {
+    const own = parseTokens(":root{--success: green;}.dark{--success: lime;}");
+    const built = buildItem(packageItem("card", "components/ui/card.tsx"), {
+      ...context,
+      tokens: own,
+      roles: { "success-soft": "color-mix(in oklab, var(--success) 12%, var(--background))" },
+      read: () => 'export const Card = () => <a className="bg-success-soft" />;\n',
+    });
+    expect(built.cssVars).toMatchObject({ light: { success: "green" }, dark: { success: "lime" } });
+    // Read as Tailwind's colour, it has to be there as well: Tailwind drops the whole class without it.
+    expect(cssVarsFor('"text-[color:--theme(--color-success)]"', own)?.light).toEqual({
+      success: "green",
     });
   });
 
@@ -892,6 +910,21 @@ export const title = cn("text-lg");
     });
     const button = packageItem("button", "components/ui/button.tsx");
     expect(buildItem(button, { ...context, wireframe }).css).toBeUndefined();
+  });
+
+  it("takes a theme's own hover back in the wireframe mode", () => {
+    const sheet = `--radius-lg: var(--radius); @layer theme {
+      :root { --primary: red; --primary-hover: maroon; } .dark { --primary: pink; --primary-hover: ivory; } }`;
+    const wireframe = { light: { primary: "gray" }, dark: { primary: "silver" } };
+    const moss = { ...theme, name: "moss" };
+    const { css } = buildItem(moss, { ...context, wireframe, read: () => sheet });
+    expect(css).toMatchObject({
+      ".wireframe.wireframe": { "--primary": "gray", "--primary-hover": "initial" },
+      ".wireframe.dark, .wireframe .dark, .dark .wireframe": {
+        "--primary": "silver",
+        "--primary-hover": "initial",
+      },
+    });
   });
 
   it("passes a font on as the CLI takes it", () => {
