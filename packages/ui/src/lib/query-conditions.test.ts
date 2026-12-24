@@ -15,7 +15,7 @@ import {
 interface Order {
   status: string | null;
   total: number | null;
-  due: string | Date | null;
+  due: string | number | Date | null;
   owner: string;
   tags: string[];
   paid: boolean | null;
@@ -118,7 +118,11 @@ describe("testCondition", () => {
     const at = (due: Order["due"]) => ({ ...order, due });
     expect(matches(at("2026-12-24T23:30:00Z"), "due", "is", "2026-12-24")).toBe(true);
     expect(matches(at(new Date(2026, 11, 24, 23, 30)), "due", "is", "2026-12-24")).toBe(true);
+    expect(matches(at(new Date(2026, 11, 24, 23, 30).getTime()), "due", "is", "2026-12-24")).toBe(
+      true,
+    );
     expect(matches(at(new Date(Number.NaN)), "due", "empty")).toBe(true);
+    expect(matches(at(Number.NaN), "due", "empty")).toBe(true);
     expect(matches(at("soon"), "due", "empty")).toBe(true);
   });
 
@@ -130,7 +134,9 @@ describe("testCondition", () => {
       ["total", "more", "abc"],
       ["total", "between", [5]],
       ["total", "between", [5, null]],
-      ["due", "is", "2026-02-31"],
+      ["due", "is", "2026-02-29"],
+      ["due", "is", "2026-04-31"],
+      ["due", "is", "2026-13-01"],
       ["status", "is", []],
       ["status", "sounds-like", "open"],
       ["status", "constructor", "open"],
@@ -274,6 +280,11 @@ describe("queryToText", () => {
     expect(queryToText(condition("status", "sounds-like", "gone"), fields)).toBe(
       "Status sounds-like gone",
     );
+    expect(
+      queryToText(condition("status", "constructor", "gone"), fields, { words: { operators: {} } }),
+    ).toBe("Status constructor gone");
+    // Of a day, only a text is one: 7 may be the number of days of an operator of your own.
+    expect(queryToText(condition("due", "last", 7), fields)).toBe("Due last 7");
   });
 
   it("speaks another language", () => {
@@ -401,5 +412,7 @@ describe("the text of conditions", () => {
       ["customer", "starts", "harbour bak"],
       ["owner", "is", "ada lo"],
     ]);
+    expect(plain(back('owner:"ada\\').conditions)).toEqual([["owner", "is", "ada"]]);
+    expect(back('blue:"ada\\').rest).toBe('blue:"ada\\');
   });
 });

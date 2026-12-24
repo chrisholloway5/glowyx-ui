@@ -6,10 +6,10 @@ export default {
   title: "Query Conditions",
   description: "The shape of filters and rules, and functions that test, name and share them.",
   exports: [
-    "QueryInput",
     "QueryCondition",
     "QueryEditorProps",
     "QueryField",
+    "QueryInput",
     "QueryNode",
     "QueryOperator",
     "QueryOption",
@@ -24,7 +24,7 @@ export default {
     "testQuery",
   ],
   size: {
-    limit: 3500,
+    limit: 3700,
     why: "It tests conditions, says them and writes them as text. An app carries only what it calls.",
   },
 } as const satisfies Item;

@@ -134,10 +134,20 @@ const ofKind: Record<QueryField["kind"], readonly Known[]> = {
 };
 const ofSeveral: readonly Known[] = ["include", "exclude", "include-all", "empty", "not-empty"];
 
+/** The caller's word for an operator. Its name may come from an address, and be "constructor". */
+const ownWord = ({ operators = {} }: QueryWords, operator: string): string | undefined =>
+  Object.hasOwn(operators, operator) ? operators[operator] : undefined;
+
+const offeredBy = ({
+  kind,
+  multiple,
+  operators,
+}: QueryField): readonly (string | QueryOperator)[] =>
+  operators ?? (kind === "choice" && multiple ? ofSeveral : ofKind[kind]);
+
 /** The operators a field offers, the usual one first. */
 export function operatorsFor(field: QueryField, words: QueryWords = {}): QueryOperator[] {
-  const own = field.kind === "choice" && field.multiple ? ofSeveral : ofKind[field.kind];
-  return (field.operators ?? own).map((operator) => {
+  return offeredBy(field).map((operator) => {
     const { value, label, needsValue } =
       typeof operator !== "string"
         ? operator
@@ -146,7 +156,7 @@ export function operatorsFor(field: QueryField, words: QueryWords = {}): QueryOp
             label: isKnown(operator) ? labels[operator] : operator,
             needsValue: !isEmptiness(operator),
           };
-    return { value, label: words.operators?.[value] ?? label, needsValue };
+    return { value, label: ownWord(words, value) ?? label, needsValue };
   });
 }
 
@@ -172,6 +182,8 @@ function dayOf(value: unknown): string | undefined {
   }
   const [day] = (typeof value === "string" && /^\d{4}-\d\d-\d\d(?!\d)/.exec(value)) || [];
   if (!day) return undefined;
+  // Every month has these, and a table asks for many.
+  if (/-(0[1-9]|1[0-2])-(0[1-9]|1\d|2[0-8])$/.test(day)) return day;
   // A day that no month has moves on to the next month, or is no date at all.
   const date = new Date(`${day}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(day) ? day : undefined;
@@ -203,16 +215,22 @@ const isNothing = (value: unknown) => listOf(value).every((one) => one == null |
 /** The field and the operator of a condition, and its values to compare with: only if it is whole. */
 function whole<Row>(condition: QueryCondition, fields: readonly QueryField<Row>[]) {
   const field = fields.find(({ id }) => id === condition.field);
-  const operator =
-    field && operatorsFor(field as QueryField).find(({ value }) => value === condition.operator);
-  if (!operator) return undefined;
-  if (!operator.needsValue) return { field, wanted: [] };
+  const { operator } = condition;
+  // Without operatorsFor, which makes a list: this runs for every record of a table.
+  const offered =
+    field &&
+    offeredBy(field as QueryField).find(
+      (one) => (typeof one === "string" ? one : one.value) === operator,
+    );
+  if (!offered) return undefined;
+  const needsValue = typeof offered === "string" ? !isEmptiness(offered) : offered.needsValue;
+  if (!needsValue) return { field, wanted: [] };
   if (isNothing(condition.value)) return undefined;
   // What an operator of the field's own takes is for its own test to know.
-  if (!isKnown(operator.value)) return { field, wanted: [] };
+  if (!isKnown(operator)) return { field, wanted: [] };
   const wanted = listOf(condition.value).map((value) => comparable(field.kind, value));
   if (wanted.includes(undefined)) return undefined;
-  if (operator.value === "between" && wanted.length !== 2) return undefined;
+  if (operator === "between" && wanted.length !== 2) return undefined;
   return { field, wanted: wanted as (string | number | boolean)[] };
 }
 
@@ -244,6 +262,8 @@ function judge<Row>(
   if (own !== undefined || !isKnown(operator)) return own;
 
   const has = listOf(value)
+    // A record may hold a moment as its milliseconds.
+    .map((one) => (field.kind === "date" && typeof one === "number" ? new Date(one) : one))
     .map((one) => comparable(field.kind, one))
     .filter((one) => one !== undefined);
   /** Whether any value of the record stands so to any value of the condition. */
@@ -378,7 +398,7 @@ export function queryToText<Row>(
       field && operatorsFor(field, words).find((one) => one.value === condition.operator);
     const label =
       known?.label ??
-      words.operators?.[condition.operator] ??
+      ownWord(words, condition.operator) ??
       (isKnown(condition.operator) ? labels[condition.operator] : condition.operator);
     let value = "";
     if (known?.needsValue ?? !isEmptiness(condition.operator)) {
@@ -499,7 +519,7 @@ function readValue(
   text: string,
 ): Pick<QueryCondition, "operator" | "value"> | undefined {
   const held: string[] = [];
-  const body = text.replace(/"((?:\\.|[^"\\])*)(?:"|$)/g, (_, inside: string) => {
+  const body = text.replace(/"((?:\\.|[^"\\])*)(?:"|\\?$)/g, (_, inside: string) => {
     held.push(inside.replace(/\\(.)/g, "$1"));
     return `${mark}${held.length - 1}${mark}`;
   });
@@ -571,8 +591,10 @@ export function searchToConditions<Row>(
   const known = fields as readonly QueryField[];
   const conditions: QueryCondition[] = [];
   const rest: string[] = [];
-  // A word goes on through the spaces of a quoted part.
-  for (const [word] of text.replaceAll(mark, "").matchAll(/(?:"(?:\\.|[^"\\])*(?:"|$)|[^\s"])+/g)) {
+  // A word goes on through the spaces of a quoted part. One that isn't closed goes on to the end,
+  // where a single backslash may stand while somebody types.
+  const words = /(?:"(?:\\.|[^"\\])*(?:"|\\?$)|[^\s"])+/g;
+  for (const [word] of text.replaceAll(mark, "").matchAll(words)) {
     const [, minus, name = "", value = ""] =
       /^(-?)("(?:\\.|[^"\\])*"|[^":]+):(.+)$/s.exec(word) ?? [];
     const plain = name.startsWith('"') ? name.slice(1, -1).replace(/\\(.)/g, "$1") : name;
