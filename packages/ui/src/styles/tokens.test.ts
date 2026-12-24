@@ -194,8 +194,9 @@ describe("theme tokens", () => {
     ["outline", "background", "foreground"],
     ["ghost", undefined, "foreground"],
     ["link", undefined, "primary"],
-  ] as const)("the %s button's press shows, and its label keeps 4.5:1", (variant, fill, label) => {
-    const classes = buttonVariants({ variant });
+    ["link", undefined, "primary", "icon"],
+  ] as const)("the %s button's press shows, its label at 4.5:1", (variant, fill, label, size) => {
+    const classes = buttonVariants({ variant, size });
     const press = /:active:inset-shadow-\[[\d_]+px_--theme\(--color-foreground\/(\d+)%\)\]/.exec(
       classes,
     );
@@ -205,7 +206,8 @@ describe("theme tokens", () => {
         classes,
       );
     const plain = /:hover:bg-([a-z]+)(?:\/(\d+))?(?: |$)/.exec(classes);
-    if (!mix && !plain) expect(variant).toBe("link");
+    // A link with a label is underlined instead.
+    if (!mix && !plain) expect([variant, size]).toEqual(["link", undefined]);
     for (const [mode, tokens] of Object.entries(modes)) {
       const token = (name: string) => tokens[name] ?? "";
       for (const surface of ["background", "card", "popover"] as const) {

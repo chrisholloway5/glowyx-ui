@@ -115,7 +115,9 @@ async function fill(page: Page, id: string) {
     await Promise.all(el.getAnimations().map((animation) => animation.finished));
     const { backgroundColor, boxShadow, textDecorationLine } = getComputedStyle(el);
     const press = /[^,]*\([^)]*\)[^,]* 0px 0px 0px 999px inset/.exec(boxShadow)?.[0].trim();
-    return { fill: `${backgroundColor} ${textDecorationLine}`, press };
+    // An icon has nothing to underline.
+    const underline = el.textContent ? textDecorationLine : "none";
+    return { fill: `${backgroundColor} ${underline}`, press };
   });
 }
 
@@ -135,13 +137,12 @@ for (const dark of [false, true]) {
   const theme = dark ? "dark" : "light";
   test(`each variant shows a pointer and a press in the ${theme} theme`, async ({ page }) => {
     await open(page, { dark });
-    for (const id of [...filled, "outline", "ghost", "link", "filled-link"]) {
+    for (const id of [...filled, "outline", "ghost", "link", "icon-link", "filled-link"]) {
       const { rest, hover, pressed } = await states(page, id);
       expect(hover.fill, id).not.toBe(rest.fill);
       expect([rest.press, hover.press], id).toEqual([undefined, undefined]);
       expect(pressed, id).toEqual({ fill: hover.fill, press: expect.any(String) });
     }
-    expect((await states(page, "icon-link")).pressed.press).toEqual(expect.any(String));
   });
 }
 

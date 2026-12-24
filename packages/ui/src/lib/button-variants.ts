@@ -95,6 +95,14 @@ export const buttonVariants = cva(
         "icon-lg": "size-11 gap-2 text-base [&_svg:not([class*='size-'])]:size-4",
       },
     },
+    compoundVariants: [
+      {
+        // There is no text to underline under a pointer, so it takes ghost's fill.
+        variant: "link",
+        size: ["icon-xs", "icon-sm", "icon", "icon-lg"],
+        class: "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted",
+      },
+    ],
     defaultVariants: { variant: "default", size: "md" },
   },
 );
