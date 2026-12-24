@@ -140,5 +140,7 @@ describe("isMaskComplete", () => {
     expect(isMaskComplete(date, "2412202")).toBe(false);
     expect(isMaskComplete(date, "241220261")).toBe(false);
     expect(isMaskComplete(date, "x24122026")).toBe(false);
+    // An IBAN has the letters from A to Z only.
+    expect(isMaskComplete(masks.iban, "NO93é6011117947")).toBe(false);
   });
 });

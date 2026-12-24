@@ -193,7 +193,7 @@ function creditCardSpacing(raw: string): string {
 /** Masks for what everybody writes in one way. They know the shape, not whether the number exists. */
 export const masks = {
   /** In fours, as long as its country has it. */
-  iban,
+  iban: { pattern: iban, allow: /[\da-z]/i },
   /** Ten characters or thirteen. Where the other hyphens go depends on the publisher. */
   isbn: {
     pattern: (raw: string) => (/^97[89]/.test(raw) ? "000-000000*[000]" : "000000000*"),
