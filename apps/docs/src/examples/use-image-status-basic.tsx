@@ -9,10 +9,9 @@ const harbour = `data:image/svg+xml,${encodeURIComponent(
 
 export default function UseImageStatusBasic() {
   const { status, ...image } = useImageStatus(harbour);
-  const isDark = status === "loaded";
 
   return (
-    <article className="relative isolate flex aspect-16/10 w-full max-w-sm flex-col justify-end overflow-hidden rounded-xl bg-muted p-5">
+    <article className="relative isolate flex aspect-16/10 w-full max-w-sm flex-col justify-end overflow-hidden rounded-xl bg-muted">
       {status === "loading" && <Skeleton className="absolute inset-0 -z-10 rounded-none" />}
       {/* biome-ignore lint/performance/noImgElement: a framework's image component takes the same props. */}
       <img
@@ -21,8 +20,10 @@ export default function UseImageStatusBasic() {
         alt="A sailing boat in the harbour at dusk"
         className="absolute inset-0 -z-10 size-full object-cover"
       />
-      {/* Light words only once there is something dark behind them. */}
-      <div className={isDark ? "text-white" : "text-foreground"}>
+      {/* Light words, and the shade they need, only once there is a picture behind them. */}
+      <div
+        className={`p-5 ${status === "loaded" ? "bg-linear-to-t from-black/70 via-black/50 to-transparent pt-12 text-white" : "text-foreground"}`}
+      >
         <h3 className="font-semibold text-lg">Evenings on the water</h3>
         <p className="text-sm">From May to September, every day at seven</p>
       </div>

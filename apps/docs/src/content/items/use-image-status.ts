@@ -53,6 +53,12 @@ export default {
       text: "Such a picture stays `loading` until it comes near the window. Don't hide it with `display: none` meanwhile: the browser would then never fetch it.",
     },
     {
+      id: "same-address",
+      title: "The same address once more",
+      text: "After an error the status stays until the address changes or another img takes the first one's place. To try the same address again, count the tries and give the count to the component that calls the hook, as its `key`.",
+      code: "<Portrait key={tries} src={src} />",
+    },
+    {
       id: "own-handlers",
       title: "With handlers of your own",
       text: "Call both, or use `onStatusChange`:",
