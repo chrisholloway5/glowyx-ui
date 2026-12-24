@@ -13,7 +13,10 @@ export default function UseInViewBasic() {
           {inView ? "The photo is in view" : "The photo is out of view"}
         </Badge>
       </p>
-      <ScrollArea aria-label="A story with a photo" className="h-44 w-full rounded-lg border">
+      <ScrollArea
+        aria-label="A story with a photo"
+        className="h-44 w-full rounded-lg border border-border"
+      >
         <div className="flex flex-col gap-4 p-4 leading-7">
           <p>
             The first firing of the year is always the slowest. The kiln has stood cold since
