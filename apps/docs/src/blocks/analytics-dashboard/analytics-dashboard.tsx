@@ -378,7 +378,7 @@ function TargetCard({ period }: PeriodCardProps) {
       <CardHeader>
         <CardTitle render={<h2>Target</h2>} />
       </CardHeader>
-      <CardContent className="flex grow flex-col justify-center gap-2">
+      <CardContent className="flex flex-col gap-2">
         <p className="pb-2 text-muted-foreground text-sm">
           <span className="font-semibold text-2xl text-foreground tabular-nums">
             {missing > 0 ? money.format(missing) : "Target reached"}

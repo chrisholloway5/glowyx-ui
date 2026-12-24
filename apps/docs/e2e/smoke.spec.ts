@@ -448,6 +448,25 @@ test("the dashboard's revenue table shows a whole week on a desktop, and says wh
   expect(await table.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
 });
 
+test("the dashboard's target starts under its title, as the cards beside it do", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/blocks/analytics-dashboard/");
+  const gapUnderTitle = (name: string) =>
+    page
+      .locator("main [data-slot=card]", { has: page.getByRole("heading", { name, exact: true }) })
+      .evaluate((card) => {
+        const [title, content] = ["card-header", "card-content"].map((slot) =>
+          card.querySelector(`[data-slot=${slot}]`),
+        );
+        const first = content?.firstElementChild;
+        if (!title || !first) throw new Error("the card has no title or no content");
+        return first.getBoundingClientRect().top - title.getBoundingClientRect().bottom;
+      });
+  expect(await gapUnderTitle("Target")).toBeCloseTo(await gapUnderTitle("Top products"), 0);
+});
+
 test("the dashboard fits a 320px phone at twice the text size", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/blocks/analytics-dashboard/");
