@@ -151,6 +151,12 @@ test("nothing beside it moves, from the first frame to the last", async ({ page 
   expect(await places(page)).toBe(1);
 });
 
+test("is done at once when the script comes after it has ended", async ({ page }) => {
+  // Otherwise it would play again whenever a tab panel that holds it is shown.
+  const root = await open(page, "Headline", { hydrate: 2500 });
+  await expect(root).toHaveAttribute("data-reveal", "done");
+});
+
 test("a new status comes out of the static as well", async ({ page }) => {
   const root = await open(page, "Status");
   await expect(root).toHaveAttribute("data-reveal", "done");

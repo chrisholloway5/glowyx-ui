@@ -65,13 +65,14 @@ const styles = [
   "[data-glowyx-scramble-text] [data-scramble-text-cell]{position:relative}",
   "[data-glowyx-scramble-text] [data-scramble-text-noise],[data-glowyx-scramble-text] [data-scramble-text-cell]::after{position:absolute;left:0;right:0;display:flex;justify-content:center;top:50%;height:1.2em;margin-top:-.6em;overflow-x:visible;overflow-y:clip;line-height:1.2;white-space:pre;letter-spacing:0;text-align:center;text-indent:0;color:var(--glowyx-scramble-text-front);visibility:hidden}",
   "[data-glowyx-scramble-text] [data-scramble-text-cell]::after{content:attr(data-still);color:var(--glowyx-scramble-text-light)}",
-  "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{content:attr(data-noise);display:block;height:3.6em}",
+  // At rest it stands on the last mark. No animation may hold it there: useReveal waits for all to be gone.
+  "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{content:attr(data-noise);display:block;height:3.6em;transform:translateY(-66.67%)}",
   "@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none){",
   // It starts .1ms before the last mark ends, so that no frame falls between the two.
   "[data-glowyx-scramble-text] [data-scramble-text-cell]{animation:glowyx-scramble-text-ink min(.6s,max(.24s,20 * var(--glowyx-scramble-text-stagger))) ease-out calc(var(--glowyx-scramble-text-at) + var(--glowyx-scramble-text-duration) - .1ms) backwards}",
   "[data-glowyx-scramble-text] [data-scramble-text-cell]::after{animation:glowyx-scramble-text-still 1ms linear var(--glowyx-scramble-text-at) backwards}",
   "[data-glowyx-scramble-text] [data-scramble-text-noise]{animation:glowyx-scramble-text-lit var(--glowyx-scramble-text-duration) linear var(--glowyx-scramble-text-at)}",
-  "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{animation:glowyx-scramble-text-noise var(--glowyx-scramble-text-duration) steps(3) var(--glowyx-scramble-text-at) both}",
+  "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{animation:glowyx-scramble-text-noise var(--glowyx-scramble-text-duration) steps(3) var(--glowyx-scramble-text-at) backwards}",
   ["armed", "done"]
     .flatMap((state) =>
       ["*", "*::before", "*::after"].map(
