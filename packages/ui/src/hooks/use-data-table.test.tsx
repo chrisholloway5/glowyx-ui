@@ -143,6 +143,35 @@ describe("useDataTable, its rows", () => {
     }
   });
 
+  it("takes a page that only the new page size has, asked for in the same event", () => {
+    const { result } = use();
+    act(() => {
+      result.current.setPageSize(5);
+      result.current.setPage(5);
+    });
+    expect(shown(result.current)).toEqual(["o21", "o22", "o23", "o24", "o25"]);
+  });
+
+  it("goes by the first language of a list, as the browser gives it", () => {
+    const rows = ["Zorn", "Ärlig"].map((customer) => ({
+      ...(orders[0] as Order),
+      id: customer,
+      customer,
+    }));
+    const { result, rerender } = use({
+      rows,
+      locale: ["sv-SE", "en"],
+      defaultState: { sort: [{ column: "customer", direction: "ascending" }] },
+    });
+    // In Swedish, Ä comes after Z.
+    expect(shown(result.current)).toEqual(["Zorn", "Ärlig"]);
+    const first = result.current;
+    rerender({ rows, locale: ["sv-SE", "en"] });
+    expect(result.current).toBe(first);
+    rerender({ rows, locale: new Intl.Locale("de") });
+    expect(shown(result.current)).toEqual(["Ärlig", "Zorn"]);
+  });
+
   it("holds pinned rows on every page, as long as they match", () => {
     const { result } = use({ defaultState: { pageSize: 5 } });
     act(() => {
@@ -344,6 +373,17 @@ describe("useDataTable, whose state it is", () => {
       selected: ["o2"],
       sort: [{ column: "amount", direction: "descending" }],
     });
+  });
+
+  it("settles with a filter whose day is none", () => {
+    const filters = () => [
+      { id: "a", field: "amount", operator: "more" as const, value: new Date(Number.NaN) },
+    ];
+    const { result, rerender } = renderHook(() =>
+      useDataTable({ rows: orders, columns, getRowId, state: { filters: filters() } }),
+    );
+    rerender();
+    expect(result.current.state.page).toBe(1);
   });
 
   it("says nothing when it is asked for what it is", () => {

@@ -172,7 +172,7 @@ function complete(given: Partial<DataTableState> | undefined, under: DataTableSt
 /** Whether two values are alike all the way down. The state is JSON, but for a day in a filter. */
 function same(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true;
-  if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+  if (a instanceof Date && b instanceof Date) return Object.is(a.getTime(), b.getTime());
   if (Array.isArray(a) && Array.isArray(b)) {
     return a.length === b.length && a.every((each, i) => same(each, b[i]));
   }
@@ -404,8 +404,9 @@ function createSetters<Row>(setOwn: (change: (own: Own) => Own) => void) {
     },
     setSearch: (search) => change("search", { search }),
     setPage(page) {
-      const { pageCount = Number.POSITIVE_INFINITY } = latest;
-      change("page", { page: Math.min(Math.max(1, Math.floor(page) || 1), pageCount) });
+      // After another change in the same event there may be more pages than before. The next render knows.
+      const last = (!latest.asked && latest.pageCount) || Number.POSITIVE_INFINITY;
+      change("page", { page: Math.min(Math.max(1, Math.floor(page) || 1), last) });
     },
     setPageSize(pageSize) {
       const { pageSize: before } = now();
@@ -488,7 +489,7 @@ const warned = new Set<string>();
  * your own.
  */
 export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableModel<Row> {
-  const { mode = "client", selectionMode = "none", isRowSelectable, locale } = options;
+  const { mode = "client", selectionMode = "none", isRowSelectable } = options;
   // The ids go with the rows and not with the function, which most people write anew in every render.
   const { rows, getRowId } = useKept(
     { rows: options.rows, getRowId: options.getRowId },
@@ -543,17 +544,18 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
 
   const { search, filters, sort, pageSize, pinnedRows, allMatching } = wanted;
   const onServer = mode === "server";
-  const localeKey = String(locale ?? "en");
+  // By its text: a list of languages is often written anew, and an Intl.Locale has no members to compare.
+  const locale = useKept(options.locale, (last, next) =>
+    String(last) === String(next) ? last : next,
+  );
   const found = useMemo(
     () =>
-      onServer
-        ? rows
-        : searchRows(filterRows(rows, columns, filters), columns, search, { locale: localeKey }),
-    [onServer, rows, columns, filters, search, localeKey],
+      onServer ? rows : searchRows(filterRows(rows, columns, filters), columns, search, { locale }),
+    [onServer, rows, columns, filters, search, locale],
   );
   const matchingRows = useMemo(
-    () => (onServer ? found : sortRows(found, columns, sort, { locale: localeKey })),
-    [onServer, found, columns, sort, localeKey],
+    () => (onServer ? found : sortRows(found, columns, sort, { locale })),
+    [onServer, found, columns, sort, locale],
   );
 
   const pages = useMemo(() => {
