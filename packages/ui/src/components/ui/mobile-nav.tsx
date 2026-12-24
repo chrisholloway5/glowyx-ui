@@ -307,7 +307,7 @@ export const MobileNavTrigger = forwardRef<HTMLElement, MobileNavTriggerProps>(
     forwardedRef,
   ) {
     const { open, setOpen, contentId, trigger, from } = useNav("MobileNavTrigger");
-    const ref = useMergedRefs<HTMLElement>(trigger, forwardedRef);
+    const ref = useMergedRefs<HTMLElement>(trigger as RefObject<HTMLElement>, forwardedRef);
     return (
       <Button
         variant="ghost"

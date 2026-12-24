@@ -368,11 +368,13 @@ import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
+import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
 import moneyItem from "../content/items/money.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
 import navItemClassesItem from "../content/items/nav-item-classes.ts";
+import navLevelsItem from "../content/items/nav-levels.ts";
 import navListItem from "../content/items/nav-list.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
@@ -383,6 +385,7 @@ import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
 import packingLayoutItem from "../content/items/packing-layout.ts";
+import pageHeaderItem from "../content/items/page-header.ts";
 import pageLookItem from "../content/items/page-look.ts";
 import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
@@ -718,7 +721,10 @@ export const items: readonly Item[] = [
   commandItem,
   loadMoreItem,
   menubarItem,
+  mobileNavItem,
+  navLevelsItem,
   navListItem,
+  pageHeaderItem,
   pagerItem,
   paginationItem,
   sidebarItem,

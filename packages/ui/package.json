@@ -677,6 +677,10 @@
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
     },
+    "./mobile-nav": {
+      "types": "./dist/components/ui/mobile-nav.d.ts",
+      "default": "./dist/components/ui/mobile-nav.js"
+    },
     "./model-mark": {
       "types": "./dist/components/ui/model-mark.d.ts",
       "default": "./dist/components/ui/model-mark.js"
@@ -692,6 +696,10 @@
     "./nav-item-classes": {
       "types": "./dist/lib/nav-item-classes.d.ts",
       "default": "./dist/lib/nav-item-classes.js"
+    },
+    "./nav-levels": {
+      "types": "./dist/components/ui/nav-levels.d.ts",
+      "default": "./dist/components/ui/nav-levels.js"
     },
     "./nav-list": {
       "types": "./dist/components/ui/nav-list.d.ts",
@@ -724,6 +732,10 @@
     "./overflow-list": {
       "types": "./dist/components/ui/overflow-list.d.ts",
       "default": "./dist/components/ui/overflow-list.js"
+    },
+    "./page-header": {
+      "types": "./dist/components/ui/page-header.d.ts",
+      "default": "./dist/components/ui/page-header.js"
     },
     "./pager": {
       "types": "./dist/components/ui/pager.d.ts",

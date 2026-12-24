@@ -1014,6 +1014,30 @@
       "registryDependencies": ["menu"]
     },
     {
+      "name": "mobile-nav",
+      "type": "registry:ui",
+      "title": "Mobile Nav",
+      "description": "A website's navigation on a phone: a menu button and a panel with every link.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mobile-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nav-levels",
+      "type": "registry:ui",
+      "title": "Nav Levels",
+      "description": "Goes through a deep navigation one level at a time, with a way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/nav-levels.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "nav-list",
       "type": "registry:ui",
       "title": "Nav List",
@@ -1021,6 +1045,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/nav-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "description": "The top of a page: where you are, its title, a line about it, actions and tabs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/page-header.tsx",
           "type": "registry:ui"
         }
       ]
