@@ -1,4 +1,4 @@
-import { Field, WeekdayPicker } from "glowyx-ui";
+import { Field, FieldLabel, WeekdayPicker } from "glowyx-ui";
 
 export function Narrow() {
   return (
@@ -19,7 +19,8 @@ export function Long() {
 export function InField() {
   return (
     <form>
-      <Field label="Repeat on" name="days">
+      <Field name="days">
+        <FieldLabel>Repeat on</FieldLabel>
         <WeekdayPicker required locale="en-GB" />
       </Field>
       <button type="submit">Save</button>
