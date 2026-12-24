@@ -1,0 +1,26 @@
+{
+  "id": "trousers",
+  "title": "Trousers",
+  "category": "fashion",
+  "tags": ["pants", "jeans", "clothing", "bottoms"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [6.75, 2.25],
+        [17.25, 2.25],
+        [18.75, 21.75],
+        [13.5, 21.75],
+        [12, 10.5, 0.5],
+        [10.5, 21.75],
+        [5.25, 21.75]
+      ],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [6.5, 6.75, 17.5, 6.75]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "sunglasses",
+  "title": "Sunglasses",
+  "category": "fashion",
+  "tags": ["shades", "summer", "eyewear", "cool"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z"
+    },
+    {
+      "role": "body",
+      "path": "M14.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z"
+    },
+    {
+      "role": "dot",
+      "path": "M2.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z",
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "path": "M14.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z",
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [9.75, 12, 14.25, 12],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [9.75, 12.5, 14.25, 12.5],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 12], [4.25, 6.75, 1.5], [6.75, 6.75]],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 12], [4.25, 6.75, 1.5], [6.75, 6.75]],
+      "flip": "x",
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "points": [[3, 12.5], [4.5, 7, 1.5], [6.75, 7]],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[3, 12.5], [4.5, 7, 1.5], [6.75, 7]],
+      "flip": "x",
+      "only": "solid"
+    }
+  ]
+}

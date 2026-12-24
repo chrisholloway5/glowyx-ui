@@ -1,0 +1,19 @@
+{
+  "id": "ring",
+  "title": "Ring",
+  "category": "fashion",
+  "tags": ["jewelry", "jewellery", "wedding", "engagement"],
+  "shapes": [
+    {
+      "role": "line",
+      "circle": [12, 15, 6.75]
+    },
+    {
+      "role": "body",
+      "points": [[9, 2.25], [15, 2.25], [17.25, 5.25], [12, 10.5], [6.75, 5.25]],
+      "r": 0.5,
+      "close": true,
+      "clear": 1.5
+    }
+  ]
+}

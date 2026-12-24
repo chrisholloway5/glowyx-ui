@@ -1,0 +1,27 @@
+{
+  "id": "sewing",
+  "title": "Needle and thread",
+  "category": "fashion",
+  "tags": ["needlework", "tailor", "mend", "craft", "alteration"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 21, 12.25, 11]
+    },
+    {
+      "role": "body",
+      "ellipse": [14.75, 8.5, 3.5, 2.25],
+      "turn": [-45, 14.75, 8.5]
+    },
+    {
+      "role": "hole",
+      "ellipse": [14.75, 8.5, 2.25, 1],
+      "turn": [-45, 14.75, 8.5],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "path": "M17.25 6c1.25-1.75 2.75-3 4-1.75 1.5 1.75-.25 4.75-2.75 7.25-2 2-3.5 5-1.5 7 1.25 1.5 3.25 1.25 4.75.25"
+    }
+  ]
+}
