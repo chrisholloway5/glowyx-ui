@@ -127,7 +127,6 @@ export default {
   imports: ["ToolPicker", "ToolPickerContent", "ToolPickerItem", "ToolPickerTrigger"],
   usage:
     'export function Tools() {\n  return (\n    <ToolPicker defaultValue={["web"]}>\n      <ToolPickerTrigger />\n      <ToolPickerContent>\n        <ToolPickerItem value="web" title="Web search" description="Finds pages" />\n        <ToolPickerItem value="files" title="Your files" />\n      </ToolPickerContent>\n    </ToolPicker>\n  );\n}',
-  clientUsage: true,
   examples: [
     "tool-picker-basic",
     "tool-picker-connected-apps",
