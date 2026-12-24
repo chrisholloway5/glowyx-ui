@@ -8,7 +8,7 @@ export interface WhyRenderChange {
   name: string;
   /**
    * `"changed"` for another value, `"same"` for a new object or function that is equal to the old
-   * one, `"unknown"` for one that is too large to tell.
+   * one, `"unknown"` for one that is too large to tell, or can't be read.
    */
   kind: "changed" | "same" | "unknown";
   /** What to read: `1 → 2`, or `new object, same content`. */
@@ -53,6 +53,10 @@ const isElement = (value: object): value is { type: unknown; key: unknown; props
 /** What a value is made of, or `undefined` for one that keeps it to itself: a class, an element. */
 function partsOf(value: object): Parts | undefined {
   if (Array.isArray(value)) return value as unknown as Parts;
+  // By its keys if they are words: they name the place, and tell a secret.
+  if (value instanceof Map && [...value.keys()].every((key) => typeof key === "string")) {
+    return Object.fromEntries(value);
+  }
   if (value instanceof Map || value instanceof Set) return [...value] as unknown as Parts;
   // Not its owner, which leads through all of React's own tree.
   if (isElement(value)) return { type: value.type, key: value.key, props: value.props };
@@ -155,14 +159,17 @@ function whatKind(value: unknown): string {
 
 function changeOf(name: string, from: unknown, to: unknown): WhyRenderChange | undefined {
   if (Object.is(from, to)) return undefined;
-  const search: Search = { left: ENTRIES, seen: new Map() };
-  let level: number;
   try {
-    level = compare(from, to, [name], search);
+    return describe(name, from, to);
   } catch {
-    // A getter or a proxy that throws.
-    level = UNKNOWN;
+    // A getter or a proxy that throws. It mustn't take the component with it.
+    return { name, kind: "unknown", text: "can't be read" };
   }
+}
+
+function describe(name: string, from: unknown, to: unknown): WhyRenderChange {
+  const search: Search = { left: ENTRIES, seen: new Map() };
+  const level = compare(from, to, [name], search);
   const what = whatKind(to);
   if (level === UNKNOWN)
     return { name, kind: "unknown", text: `new ${what}, too large to compare` };

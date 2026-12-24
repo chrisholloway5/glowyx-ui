@@ -110,13 +110,21 @@ describe("useWhyRender", () => {
         throw new Error("not here");
       },
     });
-    expect(change(trap(), trap())?.kind).toBe("unknown");
+    for (const [from, to] of [
+      [trap(), trap()],
+      [trap(), null],
+      [null, trap()],
+    ]) {
+      expect(change(from, to)).toMatchObject({ kind: "unknown", text: "can't be read" });
+    }
   });
 
   it("writes secrets as dots, wherever they are", () => {
     expect(change("a1", "b2", "password")?.text).toBe("•••• → ••••");
     expect(change({ apiKey: "a1" }, { apiKey: "b2" })?.text).toBe("•••• → ••••");
     expect(change(null, { accessToken: "a1" })?.text).toBe("null → { accessToken: •••• }");
+    const map = (value: string) => new Map([["password", value]]);
+    expect(change(map("a1"), map("b2"))).toMatchObject({ name: "x.password", text: "•••• → ••••" });
     expect(change("a", "b", "compass")?.text).toBe('"a" → "b"');
   });
 
