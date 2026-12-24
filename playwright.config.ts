@@ -1,10 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/** The effects, in every engine: a clean run in one says little about the others. */
+/**
+ * The effects, in every engine: a clean run in one says little about the others. At one device pixel
+ * for each CSS pixel, which is what the tests read: at Safari's two, a picture takes WebKit four times as long.
+ */
 const effects = (engine: string, device: string) => ({
   name: `effects-${engine}`,
   testDir: "packages/ui/e2e/effects",
-  use: { ...devices[device] },
+  use: { ...devices[device], deviceScaleFactor: 1 },
 });
 
 /**

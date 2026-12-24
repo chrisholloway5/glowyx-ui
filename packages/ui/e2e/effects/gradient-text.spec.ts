@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+import { animations, effectPage, expectGoesOnFromPause, picture, states } from "./page.js";
+
+const { open } = effectPage("gradient-text");
+
+test("Gradient Text takes duration seconds for one pass", async ({ page }) => {
+  const root = await open(page, "Headline");
+  await expect.poll(() => states(root)).toEqual(["running"]);
+  expect((await animations(root)).map((animation) => animation.seconds)).toEqual([8]);
+});
+
+test("paused holds the frame Gradient Text is on, and it goes on from there", async ({ page }) => {
+  await expectGoesOnFromPause(page, await open(page, "Headline"));
+});
+
+test("Gradient Text paints the whole of a slanted word and moves nothing beside it", async ({
+  page,
+}) => {
+  const measure = async (scene: "Slanted" | "Solid") => {
+    await open(page, scene);
+    await page.addStyleTag({ content: "body{background:white}" });
+    const line = page.getByTestId(scene.toLowerCase());
+    await line.scrollIntoViewIfNeeded();
+    const rect = await line.boundingBox();
+    if (!rect) throw new Error("No box");
+    const { at, width, height } = await picture(page, { ...rect, x: 0, width: 400 });
+    const inked = Array.from({ length: width }, (_, x) => x).filter((x) =>
+      Array.from({ length: height }, (_, y) => at(x, y)[0] ?? 255).some((red) => red < 128),
+    );
+    const after = await line.locator("i").evaluate((el) => el.getBoundingClientRect().x);
+    return { from: inked[0], to: inked.at(-1), after };
+  };
+  const slanted = await measure("Slanted");
+  const solid = await measure("Solid");
+  expect(slanted.after).toBe(solid.after);
+  expect(Math.abs((slanted.from ?? Number.NaN) - (solid.from ?? 0))).toBeLessThanOrEqual(1);
+  expect(Math.abs((slanted.to ?? Number.NaN) - (solid.to ?? 0))).toBeLessThanOrEqual(1);
+});
+
+// Browsers leave backgrounds out of a printed page, and on screen these words are nothing else.
+test("Gradient Text prints in the colour of its heading", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  const root = await open(page, "Headline");
+  const [image, color, heading] = await root.evaluate((el) => {
+    const own = getComputedStyle(el);
+    return [own.backgroundImage, own.color, getComputedStyle(el.parentElement ?? el).color];
+  });
+  expect(image).toBe("none");
+  expect(color).toBe(heading);
+});
