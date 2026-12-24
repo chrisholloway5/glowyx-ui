@@ -59,4 +59,42 @@ export default {
   accessibility:
     "Give an icon-only toggle an aria-label. To put several together, use Toggle Group. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-toggle-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner; on a Toggle Group it sets that of all its toggles.",
+    },
+    {
+      name: "--glowyx-toggle-height-sm",
+      default: "var(--glowyx-control-sm, 2rem)",
+      description: "The height of a small one.",
+    },
+    {
+      name: "--glowyx-toggle-height-md",
+      default: "var(--glowyx-control-md, 2.5rem)",
+      description: "The height of the middle one.",
+    },
+    {
+      name: "--glowyx-toggle-height-lg",
+      default: "var(--glowyx-control-lg, 2.75rem)",
+      description: "The height of a large one.",
+    },
+    {
+      name: "--glowyx-toggle-pad-sm",
+      default: "0.75rem",
+      description: "The space at the sides of a small one.",
+    },
+    {
+      name: "--glowyx-toggle-pad-md",
+      default: "1rem",
+      description: "The space at the sides of the middle one.",
+    },
+    {
+      name: "--glowyx-toggle-pad-lg",
+      default: "1.25rem",
+      description: "The space at the sides of a large one.",
+    },
+  ],
 } as const satisfies Item;

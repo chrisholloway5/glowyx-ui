@@ -78,4 +78,7 @@ export default {
   accessibility:
     "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    { name: "--glowyx-toggle-group-gap", default: "0.375rem", description: "Between the toggles." },
+  ],
 } as const satisfies Item;

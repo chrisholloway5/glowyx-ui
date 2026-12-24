@@ -26,8 +26,8 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function
         className={(state) =>
           mergeClassName(
             state.orientation === "vertical"
-              ? "flex w-fit shrink-0 flex-col gap-1.5"
-              : "flex max-w-full shrink-0 flex-wrap items-center gap-1.5",
+              ? "flex w-fit shrink-0 flex-col gap-(--glowyx-toggle-group-gap,--spacing(1.5))"
+              : "flex max-w-full shrink-0 flex-wrap items-center gap-(--glowyx-toggle-group-gap,--spacing(1.5))",
             className,
           )(state)
         }
