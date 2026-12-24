@@ -10,6 +10,9 @@ import { Tabs } from "./tabs";
 
 const Start = () => <TextLink href="/docs/getting-started/">Getting started</TextLink>;
 
+/** Brings a template into an app, and needs nothing set up before. */
+export const addCommand = (id: string) => `npx shadcn@latest add ${REGISTRY_URL}/${id}.json`;
+
 /** Three ways to get a template. Its files are yours to change with each, so the CLI, which brings them all, comes first. */
 export function BlockInstallTabs({
   block: { id },
@@ -28,10 +31,7 @@ export function BlockInstallTabs({
           title: "CLI",
           content: (
             <div className="flex flex-col gap-3">
-              <Command
-                what="the shadcn command"
-                command={`npx shadcn@latest add ${REGISTRY_URL}/${id}.json`}
-              />
+              <Command what="the shadcn command" command={addCommand(id)} />
               <P>
                 Or, with the Glowyx registry in <InlineCode>components.json</InlineCode>, as{" "}
                 <Start /> shows:

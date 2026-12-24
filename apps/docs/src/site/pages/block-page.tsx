@@ -1,13 +1,14 @@
 import { Fragment } from "react";
 import { familyTitle, kindOf, kindTitle, tradesOf, tradeTitle } from "../../content/families.ts";
 import type { BlockItem } from "../../content/item.ts";
-import { categories } from "../../content/kinds.ts";
+import { categories, themeSort } from "../../content/kinds.ts";
 import { pictures } from "../../generated/pictures";
 import { items } from "../../lists/items.ts";
 import { TemplateCard } from "../block-card";
 import { readBlockFiles, sizeOf } from "../block-files";
 import { BlockFrame } from "../block-frame";
-import { BlockInstallTabs } from "../block-install";
+import { addCommand, BlockInstallTabs } from "../block-install";
+import { importedBy, movesWith } from "../block-pieces";
 import { rowOf } from "../block-rows.ts";
 import { CodeBlock } from "../code-block";
 import { ComponentLinks } from "../component-links";
@@ -15,7 +16,6 @@ import { DocsPage, type DocsSection } from "../docs-page";
 import { PageFoot } from "../page-foot";
 import { Picture } from "../picture";
 import { InlineCode, P, TextLink, TextWithCode } from "../prose";
-import { importedNames, pieceWith } from "../public-names";
 import { accessibilitySection, motionSection, noteSections } from "./sections";
 
 const GALLERY = "/docs/blocks/";
@@ -34,11 +34,8 @@ export default function Page() {
 }`;
 }
 
-/** The pieces that a block's files import, by title. */
-function importedBy(files: readonly { code: string }[]): string[] {
-  const pieces = files.flatMap(({ code }) => importedNames(code, "glowyx-ui")).map(pieceWith);
-  return [...new Set(pieces)].sort((a, b) => a.title.localeCompare(b.title)).map(({ id }) => id);
-}
+const manyThemes =
+  items.filter(({ id, kind }) => kind === "theme" && themeSort(id) === "theme").length > 1;
 
 /** "Templates / Pricing / Pricing plans": the gallery, and the gallery with only those. */
 function Path({ family, category }: Pick<BlockItem, "family" | "category">) {
@@ -134,7 +131,13 @@ export function BlockPage({ item }: { item: BlockItem }) {
       lead={item.description}
       facts={<Facts item={item} size={sizeOf(files)} components={imported.length} />}
       wide={
-        <BlockFrame id={item.id} label={`${item.title} preview`}>
+        <BlockFrame
+          id={item.id}
+          label={`${item.title} preview`}
+          command={addCommand(item.id)}
+          moves={movesWith(imported)}
+          themes={manyThemes}
+        >
           <Picture id={item.id} width={1280} />
         </BlockFrame>
       }
@@ -177,7 +180,7 @@ export function BlockPage({ item }: { item: BlockItem }) {
             </dl>
           ) : (
             <P>
-              <ComponentLinks slugs={imported} />.
+              <ComponentLinks slugs={imported.map(({ id }) => id)} />.
             </P>
           ),
         },

@@ -3,10 +3,13 @@
 import { cn } from "cn";
 import { buttonVariants, Toggle, ToggleGroup, useResizeHandle } from "glowyx-ui";
 import { Maximize2, Monitor, Smartphone, Tablet } from "lucide-react";
+import dynamic from "next/dynamic";
 import {
   type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
+  useCallback,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -14,11 +17,20 @@ import {
 } from "react";
 import { withBasePath } from "./base-path";
 import { isScreen, screenNames, screens } from "./block-screens";
+import { CopyInstall, PauseMotion } from "./block-tools";
 import { chipClass } from "./chosen";
+import { useListQuery } from "./list-query";
 import { SiteLink } from "./site-link";
 import { dressFrame } from "./theme/apply";
 import { useWidth } from "./use-width";
 
+/** It brings a whole Select along, so it comes once the page is there. Its place is kept. */
+const ThemeChoice = dynamic(() => import("./block-theme").then((file) => file.ThemeChoice), {
+  ssr: false,
+  loading: () => <span data-needs-script="" className="h-8 w-36 sm:w-48" />,
+});
+
+const NAMES = ["size"] as const;
 const icons = { desktop: Monitor, tablet: Tablet, phone: Smartphone };
 
 /** The narrowest and the widest window that the frame can be. */
@@ -26,6 +38,8 @@ const LEAST = 320;
 const MOST = 1280;
 /** The room at each side of the frame, where the handle stands. */
 const SIDE = 24;
+/** A frame gets no lower than this for a low template, such as a header, whose menus need room too. */
+const LOWEST = 384;
 /** A column narrower than this shows the template at its own width, with nothing to choose. */
 const CHOOSE_FROM = 448;
 
@@ -44,6 +58,41 @@ export const spreadOf = (width: number, room: number): number =>
 export function widthOf(spread: number, room: number): number {
   const width = spread <= room ? spread : room + (spread - room) * beyond(room);
   return Math.round(Math.min(MOST, Math.max(LEAST, width)));
+}
+
+/** The width that an address asks for: "phone", or a number that somebody dragged to. */
+export function widthFrom(size = ""): number {
+  if (isScreen(size)) return screens[size].width;
+  const width = /^\d+$/.test(size) ? Number(size) : MOST;
+  return Math.min(MOST, Math.max(LEAST, width));
+}
+
+/** And back. A desktop is what the page opens with, so the address says nothing of it. */
+export function sizeOf(width: number): string {
+  if (width === MOST) return "";
+  return screenNames.find((name) => screens[name].width === width) ?? String(width);
+}
+
+/**
+ * How high the template in a frame is, in its own pixels, once it has loaded. It only grows, so a
+ * template that follows the height of its window stops at the first answer, and nothing below the
+ * frame goes up and down with its edge.
+ */
+function useContentHeight() {
+  const [height, setHeight] = useState<number>();
+  const observer = useRef<ResizeObserver>(undefined);
+  useEffect(() => () => observer.current?.disconnect(), []);
+  const watch = useCallback((frame: HTMLIFrameElement) => {
+    observer.current?.disconnect();
+    const main = frame.contentDocument?.getElementById("content");
+    if (!main) return;
+    observer.current = new ResizeObserver(() => {
+      const now = Math.ceil(main.getBoundingClientRect().height);
+      setHeight((before = 0) => Math.max(before, now));
+    });
+    observer.current.observe(main);
+  }, []);
+  return [height, watch] as const;
 }
 
 /** The handle at the frame's edge. The frame stays in the middle, so it grows at both sides. */
@@ -114,10 +163,19 @@ function Handle({
 export function BlockFrame({
   id,
   label,
+  command,
+  moves,
+  themes,
   children,
 }: {
   id: string;
   label: string;
+  /** Brings the template into an app. */
+  command: string;
+  /** Whether something in it moves by itself. */
+  moves: boolean;
+  /** Whether there are themes to choose from. */
+  themes: boolean;
   /** Its picture, which stands there until the frame has loaded. */
   children?: ReactNode;
 }) {
@@ -125,15 +183,20 @@ export function BlockFrame({
   const frameId = useId();
   const frame = useRef<HTMLIFrameElement>(null);
   const [column, columnWidth] = useWidth<HTMLDivElement>();
-  const [chosen, setWidth] = useState(MOST);
+  const [{ values }, change] = useListQuery(NAMES);
+  const chosen = widthFrom(values.size);
+  const setWidth = (next: number) => change({ values: { size: sizeOf(next) } });
+  const [contentHeight, watchHeight] = useContentHeight();
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
 
   // It may have loaded before this page woke up. Without script nothing hides it.
   useLayoutEffect(() => {
     const page = frame.current?.contentDocument;
-    setLoading(!(page?.readyState === "complete" && page.URL !== "about:blank"));
-  }, []);
+    const there = page?.readyState === "complete" && page.URL !== "about:blank";
+    setLoading(!there);
+    if (there && frame.current) watchHeight(frame.current);
+  }, [watchHeight]);
 
   const choosing = columnWidth !== undefined && columnWidth >= CHOOSE_FROM;
   // The border of the stage is 1 px at each side.
@@ -171,13 +234,15 @@ export function BlockFrame({
         >
           {width} px
         </span>
-        <SiteLink
-          href={fullPage}
-          className={buttonVariants({ variant: "outline", size: "sm", className: "ms-auto" })}
-        >
-          <Maximize2 aria-hidden="true" />
-          Open alone
-        </SiteLink>
+        <div className="ms-auto flex flex-wrap items-center gap-2 @max-md:ms-0">
+          {themes ? <ThemeChoice /> : null}
+          {moves ? <PauseMotion /> : null}
+          <CopyInstall command={command} />
+          <SiteLink href={fullPage} className={buttonVariants({ variant: "outline", size: "sm" })}>
+            <Maximize2 aria-hidden="true" />
+            Open alone
+          </SiteLink>
+        </div>
       </div>
       <div
         ref={column}
@@ -186,7 +251,17 @@ export function BlockFrame({
         {/* As high at every width of the window, so nothing below moves. */}
         <div
           className="relative mx-auto h-[min(46rem,72svh)] max-w-full @md:h-[min(46rem,72svh,115cqw)]"
-          style={measured ? { width: width * scale } : undefined}
+          style={
+            measured
+              ? {
+                  width: width * scale,
+                  // With the border of 1 px above and below.
+                  ...(contentHeight !== undefined && {
+                    maxHeight: Math.max(LOWEST, Math.ceil(contentHeight * scale) + 2),
+                  }),
+                }
+              : undefined
+          }
         >
           <div className="absolute inset-0 overflow-hidden bg-background @md:rounded-lg @md:border @md:border-border @md:shadow-sm">
             {loading && width === MOST ? children : null}
@@ -198,6 +273,7 @@ export function BlockFrame({
               loading="lazy"
               onLoad={({ currentTarget }) => {
                 dressFrame(currentTarget);
+                watchHeight(currentTarget);
                 setLoading(false);
               }}
               className={cn(
