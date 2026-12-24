@@ -32,17 +32,22 @@ export interface ChartRangeState {
   isFull: boolean;
   /**
    * Shows this stretch, cut to the data. An end that is dragged too near the other stops there. To move
-   * both ends use `pan`, which doesn't squeeze them at an edge.
+   * both ends use `move` or `pan`, which don't squeeze them at an edge.
    */
   set(range: ChartRange): void;
   /** Shows a stretch `factor` times shorter (below 1: longer). The value `at` keeps its place, by default the middle. */
   zoom(factor: number, at?: number): void;
+  /**
+   * Moves the range so that it begins here, for a window that is dragged: past an edge it waits there until
+   * the pointer is back, which steps of `pan` wouldn't.
+   */
+  move(from: number): void;
   /** Moves the range by this share of its own length: 1 is one screen on, -0.1 a tenth back. */
   pan(share: number): void;
   reset(): void;
   /**
    * For a polite live region: `textOf` the range once it has rested for half a second after `set`, `zoom`,
-   * `pan` or `reset`. Empty before, and unchanged when only the data moves the range.
+   * `move`, `pan` or `reset`. Empty before, and unchanged when only the data moves the range.
    */
   announcement: string;
 }
@@ -57,16 +62,23 @@ const REST = 500;
 
 const isStretch = ([lo, hi]: Span) => hi > lo && Number.isFinite(hi - lo);
 
+/**
+ * What sums of these places may miss by. Not a share of the data's length: a billionth of a year is 30 ms,
+ * and rows can be nearer than that.
+ */
+const noise = ([lo, hi]: Span) => Math.max(Math.abs(lo), Math.abs(hi)) * 8e-15;
+
 const shortest = ([lo, hi]: Span, minSpan: number) =>
   // Without a shortest span there is still a limit, or zooming in would end at no length at all.
   Math.min(hi - lo, minSpan > 0 ? minSpan : (hi - lo) * 1e-6);
 
 /** `span` from `from` on, moved into the data, or `null` when that is all of it. */
 function place(from: number, span: number, [lo, hi]: Span): ChartRange {
-  if (span >= (hi - lo) * (1 - 1e-9)) return null;
+  const near = noise([lo, hi]);
+  if (span >= hi - lo - near) return null;
   if (from <= lo) return [lo, lo + span];
   // The edge itself, not a sum that may miss it by a rounding: a range follows new rows only from the edge.
-  return from + span >= hi - (hi - lo) * 1e-9 ? [hi - span, hi] : [from, from + span];
+  return from + span >= hi - near ? [hi - span, hi] : [from, from + span];
 }
 
 function meets(range: Span, [lo, hi]: Span): boolean {
@@ -80,14 +92,14 @@ function fit(range: ChartRange, full: Span, minSpan: number): ChartRange {
   const to = Math.min(Math.max(range[0], range[1]), full[1]);
   const least = shortest(full, minSpan);
   // Not the bare comparison: a range of just this length would be made again at every render.
-  if (to - from >= least * (1 - 1e-9)) return place(from, to - from, full);
-  return place((from + to - least) / 2, least, full);
+  if (to - from >= least - noise(full)) return place(from, to - from, full);
+  return place(from + (to - from - least) / 2, least, full);
 }
 
 /** The same but for float noise. */
-function same(a: ChartRange, b: ChartRange, [lo, hi]: Span): boolean {
+function same(a: ChartRange, b: ChartRange, full: Span): boolean {
   if (!a || !b) return a === b;
-  const near = (hi - lo) * 1e-9;
+  const near = noise(full);
   return Math.abs(a[0] - b[0]) <= near && Math.abs(a[1] - b[1]) <= near;
 }
 
@@ -100,7 +112,10 @@ function follow(
 ): ChartRange | undefined {
   if (!range) return undefined;
   const shown = fit(range, before, minSpan);
-  if (shown && shown[1] === before[1] && full[1] > before[1] && meets(before, full)) {
+  // One that reaches beyond the old rows was given together with the new ones, or waits for rows that were
+  // taken out: it says itself where it wants to be.
+  const beyond = Math.max(range[0], range[1]) > before[1] + noise(before);
+  if (shown?.[1] === before[1] && !beyond && full[1] > before[1] && meets(before, full)) {
     return place(full[1] - (shown[1] - shown[0]), shown[1] - shown[0], full);
   }
   return meets(range, full) ? undefined : null;
@@ -199,6 +214,10 @@ export function useChartRange({
       setAsked((count) => count + 1);
       now.onRangeChange?.(next);
     };
+    const move = (from: number) => {
+      const { range, full } = latest.current;
+      if (range && !Number.isNaN(from)) ask(place(from, range[1] - range[0], full));
+    };
     return {
       set(next: ChartRange) {
         const { range, full, minSpan } = latest.current;
@@ -220,15 +239,14 @@ export function useChartRange({
         const [start, end] = range ?? full;
         const span = end - start;
         const next = Math.max(span / factor, shortest(full, minSpan));
-        const middle = (start + end) / 2;
+        const middle = start + span / 2;
         const still = Math.min(end, Math.max(start, Number.isFinite(at) ? (at as number) : middle));
         ask(place(still - ((still - start) / span) * next, next, full));
       },
+      move,
       pan(share: number) {
-        const { range, full } = latest.current;
-        if (!range || !Number.isFinite(share)) return;
-        const span = range[1] - range[0];
-        ask(place(range[0] + share * span, span, full));
+        const { range } = latest.current;
+        if (range) move(range[0] + share * (range[1] - range[0]));
       },
       reset: () => ask(null),
     };

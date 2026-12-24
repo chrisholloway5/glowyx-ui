@@ -124,10 +124,25 @@ describe("useChartRange", () => {
     expect(result.current.range).toEqual([0, 10]);
   });
 
-  it("does nothing with a pan while everything shows", () => {
+  it("keeps a dragged window at the edge until the pointer is back", () => {
+    const { result } = setup({ defaultRange: [10, 20] });
+    act(() => result.current.move(13));
+    expect(result.current.range).toEqual([13, 23]);
+    act(() => result.current.move(60));
+    expect(result.current.range).toEqual([19, 29]);
+    act(() => result.current.move(40));
+    expect(result.current.range).toEqual([19, 29]);
+    act(() => result.current.move(Number.NEGATIVE_INFINITY));
+    expect(result.current.range).toEqual([0, 10]);
+    act(() => result.current.move(Number.NaN));
+    expect(result.current.range).toEqual([0, 10]);
+  });
+
+  it("does nothing with a pan or a move while everything shows", () => {
     const onRangeChange = vi.fn();
     const { result } = setup({ onRangeChange });
     act(() => result.current.pan(1));
+    act(() => result.current.move(5));
     expect(result.current.range).toBeNull();
     expect(onRangeChange).not.toHaveBeenCalled();
   });
@@ -145,7 +160,7 @@ describe("useChartRange", () => {
     const before = result.current;
     rerender({ range: [3, 9], full: [0, 29] });
     expect(result.current.range).toBe(before.range);
-    for (const name of ["set", "zoom", "pan", "reset"] as const)
+    for (const name of ["set", "zoom", "move", "pan", "reset"] as const)
       expect(result.current[name]).toBe(before[name]);
   });
 
@@ -175,6 +190,14 @@ describe("useChartRange", () => {
       expect(onRangeChange).toHaveBeenCalledTimes(1);
     });
 
+    it("leaves a range alone that the caller moves together with the data", () => {
+      const onRangeChange = vi.fn();
+      const { result, rerender } = setup({ range: [20, 29], onRangeChange });
+      rerender({ range: [25, 34], onRangeChange, full: [0, 34] });
+      expect(result.current.range).toEqual([25, 34]);
+      expect(onRangeChange).not.toHaveBeenCalled();
+    });
+
     it("follows new rows when the caller agrees", () => {
       const { result, rerender } = renderHook(
         ({ rows }) => {
@@ -200,6 +223,19 @@ describe("useChartRange", () => {
       rerender({ full: [0, 40], onRangeChange });
       expect(result.current.range).toEqual([20.5, 29.5]);
       expect(onRangeChange).toHaveBeenCalledTimes(2);
+    });
+
+    it("gives a range back whole after a filter took its last rows out for a while", () => {
+      const onRangeChange = vi.fn();
+      const { result, rerender } = setup({ defaultRange: [20, 29], onRangeChange });
+      rerender({ full: [0, 25], onRangeChange });
+      expect(result.current.range).toEqual([20, 25]);
+      rerender({ full, onRangeChange });
+      expect(result.current.range).toEqual([20, 29]);
+      expect(onRangeChange).not.toHaveBeenCalled();
+      // From here on it is at the edge again.
+      rerender({ full: [0, 30], onRangeChange });
+      expect(result.current.range).toEqual([21, 30]);
     });
 
     it("keeps showing everything when everything showed", () => {
@@ -301,6 +337,24 @@ describe("useChartRange", () => {
       expect(to, `step ${i}`).toBeLessThanOrEqual(hi);
       expect(to - from, `step ${i}`).toBeGreaterThan(minSpan * (1 - 1e-6));
     }
+  });
+
+  it("reaches rows a few milliseconds apart in a year, and moves among them", () => {
+    const start = 1.76e12;
+    const { result } = setup({ full: [start, start + 3.15e10], minSpan: 2 });
+    for (let i = 0; i < 80; i++) act(() => result.current.zoom(1.5, start + 1e10));
+    const [from, to] = result.current.range as [number, number];
+    expect(to - from).toBeCloseTo(2, 2);
+    act(() => result.current.pan(1));
+    expect(result.current.range?.[0]).toBeCloseTo(to, 2);
+  });
+
+  it("finds the middle of places whose sum no number can hold", () => {
+    const { result } = setup({ full: [1e308, 1.6e308], minSpan: 1e306 });
+    act(() => result.current.zoom(2));
+    expect((result.current.range?.[0] as number) / 1e308).toBeCloseTo(1.15, 9);
+    act(() => result.current.set([1.3e308, 1.3e308]));
+    expect((result.current.range?.[0] as number) / 1e308).toBeCloseTo(1.295, 9);
   });
 
   it("follows from the edge also where numbers aren't exact", () => {
