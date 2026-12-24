@@ -23,9 +23,12 @@ export default function UseScrollProgressStep() {
   const [step, setStep] = useState(0);
 
   // The state is a whole number, so it renders twice on the way down and not at every pixel.
-  useScrollProgress(text, (progress) => {
-    setStep(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
-  });
+  // It starts a little after the text comes in, or the next step would light up before its text is in view.
+  useScrollProgress(
+    text,
+    (progress) => setStep(Math.min(steps.length - 1, Math.floor(progress * steps.length))),
+    { from: 0.1 },
+  );
 
   return (
     <div className="w-full max-w-sm overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
