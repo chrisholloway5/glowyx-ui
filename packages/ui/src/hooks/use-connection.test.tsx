@@ -139,6 +139,15 @@ describe("useConnection", () => {
     expect(now().retryAt).toBe(Date.now() + 1000);
   });
 
+  it("doesn't try either when people come back while the browser says there is no network", async () => {
+    const { ping } = setup();
+    await browserSays(false);
+    await show("hidden");
+    await show("visible");
+    await flush(60_000);
+    expect(ping).not.toHaveBeenCalled();
+  });
+
   it("takes a failed request as a reason to look, not as an outage", async () => {
     const { now, ping } = setup();
     act(() => now().report(false));

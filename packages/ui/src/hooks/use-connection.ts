@@ -204,8 +204,9 @@ function createWatch() {
       visible = next;
       if (!running || answer.status !== "offline") return;
       clearTimeout(timer);
-      if (next) void look();
-      else if (!current) set("offline");
+      if (!next) {
+        if (!current) set("offline");
+      } else if (!browserIsOffline()) void look();
     },
     start(isVisible: boolean) {
       running = true;
