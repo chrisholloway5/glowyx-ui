@@ -244,10 +244,6 @@ for (const { screen, width, host } of [
     test.use({ viewport: { width, height: 664 } });
 
     test("a popover and a preview card with one long word stay on the screen", async ({ page }) => {
-      test.fail(
-        true,
-        "Remove this once popupClasses.surface has max-w-(--available-width) wrap-break-word.",
-      );
       await open(page, { host });
       await page.getByRole("button", { name: "Long popover" }).click();
       await settled(popoverOf(page));
