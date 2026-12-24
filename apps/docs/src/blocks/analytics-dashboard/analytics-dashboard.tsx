@@ -408,7 +408,8 @@ function OrdersCard() {
         <CardTitle render={<h2>Recent orders</h2>} />
       </CardHeader>
       <CardContent>
-        <Table>
+        {/* Closer together on a phone, so that the amounts fit beside the rest. */}
+        <Table className="@max-lg:[&_:is(td,th):first-child]:ps-0 @max-lg:[&_:is(td,th):last-child]:pe-0 @max-lg:[&_:is(td,th)]:px-1.5">
           <TableCaption className="sr-only">Recent orders</TableCaption>
           <TableHeader>
             <TableRow>
@@ -424,7 +425,7 @@ function OrdersCard() {
                 <TableCell>{order.id}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <Avatar size="sm" aria-hidden="true">
+                    <Avatar size="sm" aria-hidden="true" className="@max-lg:hidden">
                       <AvatarFallback>{order.initials}</AvatarFallback>
                     </Avatar>
                     {order.customer}

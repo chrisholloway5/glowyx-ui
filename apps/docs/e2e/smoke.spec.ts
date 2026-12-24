@@ -414,6 +414,18 @@ for (const [width, columns, tiles] of [
   });
 }
 
+// 320px is too narrow for four columns, but the phones most people have aren't.
+for (const width of [360, 390]) {
+  test(`the dashboard's orders table shows all its columns at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/blocks/analytics-dashboard/");
+    await page.evaluate(() => document.fonts.ready);
+    const orders = page.locator("main [data-slot=table-container]").last();
+    await expect(orders.getByRole("columnheader")).toHaveCount(4);
+    expect(await orders.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  });
+}
+
 test("the dashboard fits a 320px phone at twice the text size", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/blocks/analytics-dashboard/");
