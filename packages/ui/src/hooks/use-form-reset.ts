@@ -112,12 +112,6 @@ export function useFormReset<E extends Element>(
         focused.current = focusFrom(element.current, undefined);
       }
       element.current = node;
-      // React has just seen to the new control's autoFocus, and the page's effects come later: if the
-      // control has the focus by now, it took it from what still is on the page.
-      const was = focused.current;
-      if (node && was && was.own !== node && focusFrom(node, undefined).path !== null) {
-        if (was.element?.isConnected) (was.element as HTMLElement).focus({ preventScroll: true });
-      }
       // A ref function may return its own clean-up (React 19), and then expects no call with null.
       if (node === null && cleanUp.current) {
         cleanUp.current();
@@ -125,6 +119,12 @@ export function useFormReset<E extends Element>(
         return;
       }
       cleanUp.current = attach(forwardedRef, node);
+      // The new control has had its autoFocus and its user's ref by now, and the page's effects come
+      // later: if it has the focus, it took it from what still is on the page.
+      const was = focused.current;
+      if (node && was && was.own !== node && focusFrom(node, undefined).path !== null) {
+        if (was.element?.isConnected) (was.element as HTMLElement).focus({ preventScroll: true });
+      }
     },
     [forwardedRef],
   );

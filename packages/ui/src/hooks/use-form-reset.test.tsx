@@ -207,6 +207,33 @@ describe("useFormReset", () => {
     host.remove();
   });
 
+  it("keeps the focus that the page gives a control in a shadow root before it starts again", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = host.attachShadow({ mode: "open" });
+    render(
+      createPortal(
+        <form>
+          <Control />
+        </form>,
+        root as unknown as Element,
+      ),
+    );
+    const inside = () => root.querySelector<HTMLElement>("[role=switch]");
+    const before = inside();
+    expect(root.activeElement).toBeNull();
+    await act(async () => {
+      root.querySelector("form")?.reset();
+      // The hook has heard the reset by now, and React hasn't drawn the new control yet.
+      await new Promise((done) => setTimeout(done, 0));
+      expect(inside()).toBe(before);
+      before?.focus();
+    });
+    expect(inside()).not.toBe(before);
+    expect(root.activeElement).toBe(inside());
+    host.remove();
+  });
+
   it("leaves a control alone while it is busy, and starts it again at the next reset", async () => {
     const form = (dragging: boolean) => (
       <Form>
@@ -293,6 +320,22 @@ describe("useFormReset", () => {
     const button = screen.getByRole("button", { name: "Reset" });
     act(() => button.focus());
     await act(async () => screen.getByTestId<HTMLFormElement>("form").reset());
+    expect(button).toHaveFocus();
+  });
+
+  it("gives the focus back when the new control's own ref takes it", async () => {
+    const takeFocus = (element: HTMLElement | null) => element?.focus();
+    render(
+      <Form>
+        <Control ref={takeFocus} />
+      </Form>,
+    );
+    const before = control();
+    expect(before).toHaveFocus();
+    const button = screen.getByRole("button", { name: "Reset" });
+    act(() => button.focus());
+    await act(async () => screen.getByTestId<HTMLFormElement>("form").reset());
+    expect(control()).not.toBe(before);
     expect(button).toHaveFocus();
   });
 
