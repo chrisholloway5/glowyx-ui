@@ -94,7 +94,10 @@ function leave(user: () => void) {
  * browser hands over nothing, and people hear nothing either.
  */
 function mayHear(player: HTMLMediaElement): boolean {
-  if (player.crossOrigin !== null) return true;
+  // What a page puts together itself, such as a MediaSource, has no address and is its own.
+  if (player.crossOrigin !== null || player.srcObject) return true;
+  // The browser reads the address a moment after it is set, and "playing" asks again.
+  if (!player.currentSrc) return false;
   try {
     const { protocol, origin } = new URL(player.currentSrc, document.baseURI);
     return protocol === "data:" || origin === location.origin;

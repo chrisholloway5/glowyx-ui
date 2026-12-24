@@ -88,18 +88,27 @@ class FakeStream extends EventTarget {
 
 const asSource = (stream: FakeStream) => stream as unknown as MediaStream;
 
-function player({ src = "/voice.mp3", paused = false, crossOrigin = null as string | null } = {}) {
+function player({
+  src = "/voice.mp3",
+  paused = false,
+  crossOrigin = null as string | null,
+  srcObject = null as object | null,
+} = {}) {
   const element = document.createElement("audio");
   let stopped = paused;
+  let currentSrc = src && new URL(src, location.href).href;
   Object.defineProperties(element, {
     paused: { get: () => stopped },
-    currentSrc: { value: new URL(src, location.href).href },
+    currentSrc: { get: () => currentSrc },
     crossOrigin: { value: crossOrigin },
-    srcObject: { value: null },
+    srcObject: { value: srcObject },
   });
   return {
     ref: { current: element } as RefObject<HTMLMediaElement | null>,
     element,
+    choose(next: string) {
+      currentSrc = next;
+    },
     play() {
       stopped = false;
       fireEvent(element, new Event("playing"));
@@ -402,6 +411,24 @@ describe("useAudioLevel", () => {
       expect(sources).toEqual([]);
       const permitted = player({ src, crossOrigin: "anonymous" });
       expect(settled(setup(permitted.ref).result.current)).toBeGreaterThan(0.6);
+    });
+
+    it("waits until it is known where the file comes from", () => {
+      // play() in the press that shows the player: the browser reads its address a moment later.
+      const voice = player({ src: "" });
+      const { result } = setup(voice.ref);
+      expect(sources).toEqual([]);
+      voice.choose("https://cdn.example/voice.mp3");
+      voice.play();
+      expect(sources).toEqual([]);
+      voice.choose(new URL("/voice.mp3", location.href).href);
+      voice.play();
+      expect(settled(result.current)).toBeGreaterThan(0.6);
+    });
+
+    it("measures one that plays what the page itself puts together, without an address", () => {
+      const { ref } = player({ src: "", srcObject: {} });
+      expect(settled(setup(ref).result.current)).toBeGreaterThan(0.6);
     });
 
     it("gives 0 for one that the app has connected itself", () => {
