@@ -304,17 +304,23 @@ function useLoaded(load: LoadOptions | undefined): Loaded {
 
 type Counts = "matching" | "none" | Readonly<Record<string, number>>;
 
-interface ControlProps<Row> extends Look {
-  table: DataTableModel<Row>;
-  field: QueryField;
+interface Held {
   filter: FilterValue | undefined;
   onFilter: (filter: FilterValue | null) => void;
+}
+
+interface FieldProps<Row> extends Look {
+  table: DataTableModel<Row>;
+  field: QueryField;
   /** Enter in a field, after its value has been handed on. */
   onEnter: () => void;
   counts: Counts;
-  loaded: Loaded;
   /** Closes what the control stands in. */
   close: () => void;
+}
+
+interface ControlProps<Row> extends FieldProps<Row>, Held {
+  loaded: Loaded;
 }
 
 /** One thing to tick: the whole line can be pressed. */
@@ -326,7 +332,7 @@ function Line({
   disabled,
 }: {
   control: ReactNode;
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   children: ReactNode;
   count?: string | undefined;
   disabled: boolean;
@@ -532,7 +538,7 @@ function ChoiceControl<Row>({
  * table only when the table has changed by itself, or the last key would be lost.
  */
 function useTyped<Text>(
-  { filter, onFilter, onEnter }: Pick<ControlProps<unknown>, "filter" | "onFilter" | "onEnter">,
+  { filter, onFilter, onEnter }: Held & { onEnter: () => void },
   read: (filter: FilterValue | undefined) => Text,
   write: (text: Text) => FilterValue | null,
 ) {
@@ -950,7 +956,11 @@ export interface DataTableFiltersOwnProps<Row> extends SharedProps<Row> {
    * The numbers beside the options. `"matching"` counts the rows that match all other filters, `"none"`
    * leaves them out, and an object gives them by column and value. Default `"matching"`.
    */
-  counts?: "matching" | "none" | Readonly<Record<string, Readonly<Record<string, number>>>>;
+  counts?:
+    | "matching"
+    | "none"
+    | Readonly<Record<string, Readonly<Record<string, number>>>>
+    | undefined;
   /** Loads the options of the choices named here, by column, when they are first looked at. */
   loadOptions?: Readonly<Record<string, LoadOptions>> | undefined;
   /** Names the group for screen readers. Default: the word for "Filters". */
@@ -965,7 +975,7 @@ function PanelGroup<Row>({
   source,
   loadOptions,
   ...props
-}: Omit<ControlProps<Row>, "filter" | "onFilter" | "loaded"> & {
+}: FieldProps<Row> & {
   source: Source;
   loadOptions: LoadOptions | undefined;
 }) {

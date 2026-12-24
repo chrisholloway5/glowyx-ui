@@ -56,7 +56,7 @@ function answer(filters: DataTableState["filters"]) {
 }
 async function loadCities() {
   await new Promise((resolve) => setTimeout(resolve, 700));
-  return cities.toSorted().map((value) => ({ value, label: value }));
+  return [...cities].sort().map((value) => ({ value, label: value }));
 }
 
 export default function DataTableFiltersServer() {
