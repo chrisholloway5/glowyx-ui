@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useInsertionEffect, useMemo, useState } from "react";
 import type { QueryCondition } from "../lib/query-conditions.js";
 import {
   type DataColumn,
@@ -242,14 +242,24 @@ function arrange<Row>(
   );
 }
 
+/** Holds a value from one render to the next, which a render may read. */
+function memory<T>(value: T) {
+  let held = value;
+  return {
+    read: () => held,
+    hold(next: T) {
+      held = next;
+    },
+  };
+}
+
 /** Gives the value of the last render back while the new one is alike. */
 function useKept<T>(value: T, keep: (last: T, next: T) => T): T {
-  const last = useRef(value);
-  const kept = keep(last.current, value);
+  // Not a state of its own: rows and columns that are written anew in every render would never settle.
+  const [last] = useState(() => memory(value));
+  const kept = keep(last.read(), value);
   // Not while rendering, which may be thrown away.
-  useInsertionEffect(() => {
-    last.current = kept;
-  });
+  useInsertionEffect(() => last.hold(kept));
   return kept;
 }
 
@@ -305,11 +315,10 @@ type Setters<Row> = Pick<
 
 const without = (list: readonly string[], id: string) => list.filter((each) => each !== id);
 
-function createSetters<Row>(
-  latest: { readonly current: Now<Row> },
-  setOwn: (change: (own: Own) => Own) => void,
-): Setters<Row> {
-  const now = () => latest.current.asked ?? latest.current.state;
+function createSetters<Row>(setOwn: (change: (own: Own) => Own) => void) {
+  // Nobody can press anything before the first render has told.
+  let latest = null as unknown as Now<Row>;
+  const now = () => latest.asked ?? latest.state;
 
   function change(name: keyof DataTableState | "several", patch: Partial<DataTableState>) {
     const last = now();
@@ -324,9 +333,9 @@ function createSetters<Row>(
       changed.selected ??= last.selected;
     }
     const next = { ...last, ...changed };
-    latest.current.asked = next;
+    latest.asked = next;
     setOwn((own) => ({ state: { ...own.state, ...changed }, query: queryOf(next) }));
-    latest.current.options.onStateChange?.(next, name);
+    latest.options.onStateChange?.(next, name);
   }
 
   function select(selected: readonly string[]) {
@@ -338,12 +347,12 @@ function createSetters<Row>(
     const { allMatching, selected } = now();
     // A server's other pages can't be named: what is left are the rows people see.
     if (!allMatching) return selected;
-    const { pageIds, matchingIds, options } = latest.current;
+    const { pageIds, matchingIds, options } = latest;
     return options.mode === "server" ? pageIds : [...new Set([...selected, ...matchingIds])];
   }
 
   function toggleRow(ids: string | readonly string[], selected?: boolean) {
-    const { options, isLocked } = latest.current;
+    const { options, isLocked } = latest;
     const { selectionMode = "none" } = options;
     if (selectionMode === "none") return;
     const list = (typeof ids === "string" ? [ids] : ids).filter((id) => !isLocked(id));
@@ -362,7 +371,7 @@ function createSetters<Row>(
     select([...others]);
   }
 
-  return {
+  const setters: Setters<Row> = {
     setSort: (sort) => change("sort", { sort }),
     toggleSort(column, { add = false } = {}) {
       const { sort } = now();
@@ -395,19 +404,19 @@ function createSetters<Row>(
     },
     setSearch: (search) => change("search", { search }),
     setPage(page) {
-      const { pageCount = Number.POSITIVE_INFINITY } = latest.current;
+      const { pageCount = Number.POSITIVE_INFINITY } = latest;
       change("page", { page: Math.min(Math.max(1, Math.floor(page) || 1), pageCount) });
     },
     setPageSize(pageSize) {
       const { pageSize: before } = now();
-      const page = latest.current.asked?.page ?? latest.current.page;
+      const page = latest.asked?.page ?? latest.page;
       const first = before === "all" ? 0 : (page - 1) * before;
       const next = pageSize === "all" || !(pageSize >= 1) ? 1 : Math.floor(first / pageSize) + 1;
       change("pageSize", { pageSize, page: next });
     },
     toggleRow,
     togglePage(selected) {
-      const { pageIds, options } = latest.current;
+      const { pageIds, options } = latest;
       const before = new Set(selectedNow());
       const add = selected ?? !pageIds.every((id) => before.has(id));
       const count = pageIds.filter((id) => before.has(id) !== add).length;
@@ -416,7 +425,7 @@ function createSetters<Row>(
       return { selected: add, count };
     },
     selectAllMatching() {
-      const { options, matchingIds, rowCount } = latest.current;
+      const { options, matchingIds, rowCount } = latest;
       if (options.selectionMode !== "multiple") return { count: 0 };
       const onServer = options.mode === "server";
       // A server gets the filters and no list of ids, which would only be those of the pages one has seen.
@@ -450,16 +459,23 @@ function createSetters<Row>(
       change("pinnedRows", { pinnedRows });
     },
     setWidth(column, width) {
-      const { [column]: _, ...widths } = now().widths;
       if (width !== null && !Number.isFinite(width)) return;
-      change("widths", { widths: width === null ? widths : { ...widths, [column]: width } });
+      const others = Object.entries(now().widths).filter(([id]) => id !== column);
+      const own = width === null ? [] : [[column, width] as const];
+      change("widths", { widths: Object.fromEntries([...others, ...own]) });
     },
     setState(state) {
       const next = complete(state, now());
       const given = slices.filter((slice) => state[slice] !== undefined);
       change("several", Object.fromEntries(given.map((slice) => [slice, next[slice]])));
     },
-    reset: () => change("several", latest.current.start),
+    reset: () => change("several", latest.start),
+  };
+  return {
+    setters,
+    tell(now: Now<Row>) {
+      latest = now;
+    },
   };
 }
 
@@ -472,8 +488,12 @@ const warned = new Set<string>();
  * your own.
  */
 export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableModel<Row> {
-  const { mode = "client", selectionMode = "none", getRowId, isRowSelectable, locale } = options;
-  const rows = useKept(options.rows, (last, next) => (sameMembers(last, next) ? last : next));
+  const { mode = "client", selectionMode = "none", isRowSelectable, locale } = options;
+  // The ids go with the rows and not with the function, which most people write anew in every render.
+  const { rows, getRowId } = useKept(
+    { rows: options.rows, getRowId: options.getRowId },
+    (last, next) => (sameMembers(last.rows, next.rows) ? last : next),
+  );
   const columns = useKept(options.columns, (last, next) => (sameColumns(last, next) ? last : next));
 
   const [start] = useState(() => complete(options.defaultState, defaultTableState));
@@ -494,15 +514,13 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
     });
   }
 
-  // The ids go with the rows and not with the function, which most people write anew in every render.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the same row has the same id, whichever function says it.
   const { byId, idOf } = useMemo(() => {
     const ids = new Map(rows.map((row) => [row, String(getRowId(row))]));
     return {
       byId: new Map([...ids].map(([row, id]) => [id, row])),
       idOf: (row: Row) => ids.get(row) ?? String(getRowId(row)),
     };
-  }, [rows]);
+  }, [rows, getRowId]);
 
   useEffect(() => {
     if (byId.size === rows.length || !inDevelopment()) return;
@@ -584,8 +602,7 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
   const visibleColumns = useMemo(() => arrange(columns, state), [columns, state]);
   const kept = useKept(visibleColumns, (last, next) => (sameMembers(last, next) ? last : next));
 
-  const latest = useRef<Now<Row>>(null as unknown as Now<Row>);
-  const [setters] = useState(() => createSetters<Row>(latest, setOwn));
+  const [{ setters, tell }] = useState(() => createSetters<Row>(setOwn));
   const current: Now<Row> = {
     options,
     state: { ...state, page: wanted.page },
@@ -599,9 +616,7 @@ export function useDataTable<Row>(options: UseDataTableOptions<Row>): DataTableM
     asked: null,
   };
   // With this render the owner has answered, so what was asked for is over.
-  useInsertionEffect(() => {
-    latest.current = current;
-  });
+  useInsertionEffect(() => tell(current));
 
   return useMemo(() => {
     const chosen = new Set(state.selected);
