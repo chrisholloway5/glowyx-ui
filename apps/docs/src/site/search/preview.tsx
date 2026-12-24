@@ -1,8 +1,10 @@
 import { type CSSProperties, useEffect, useState } from "react";
 import { loadFace } from "../fonts/load-face";
+import { type Art, iconStyles } from "../icons/art";
+import { loadIcon } from "../icons/load";
 import { pictureSizes, pictureSrc } from "../picture-src";
 import { useDark } from "../theme-toggle";
-import { IconDrawing } from "./drawing";
+import { fetchAtRest, IconDrawing } from "./drawing";
 import type { Entry } from "./entries";
 import type { Texts } from "./rows";
 
@@ -12,17 +14,11 @@ const SAMPLE = "Aa Bb Cc 123";
 function Sample({ id, title }: { id: string; title: string }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    let gone = false;
     setReady(false);
-    loadFace(id, title + SAMPLE).then(
-      () => {
-        if (!gone) setReady(true);
-      },
-      () => {},
+    return fetchAtRest(
+      () => loadFace(id, title + SAMPLE),
+      () => setReady(true),
     );
-    return () => {
-      gone = true;
-    };
   }, [id, title]);
   const style: CSSProperties = { fontFamily: `"${title} Variable", "${title}"` };
   return (
@@ -33,6 +29,54 @@ function Sample({ id, title }: { id: string; title: string }) {
     >
       <span className="line-clamp-2 text-3xl leading-tight">{title}</span>
       <span className="truncate text-lg text-muted-foreground">{SAMPLE}</span>
+    </div>
+  );
+}
+
+function Shape({ art: { tone, stroke, fill } }: { art: Art }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-7"
+    >
+      {tone && (
+        <path
+          d={tone.d}
+          opacity={tone.opacity}
+          {...(tone.width
+            ? { stroke: "currentColor", strokeWidth: tone.width }
+            : { fill: "currentColor", fillRule: "evenodd" })}
+        />
+      )}
+      {stroke && <path d={stroke.d} stroke="currentColor" strokeWidth={stroke.width} />}
+      {fill && <path d={fill} fill="currentColor" fillRule="evenodd" />}
+    </svg>
+  );
+}
+
+/** A drawing, large in outline, and small in each of its styles. */
+function Styles({ id, category }: { id: string; category: string }) {
+  const [arts, setArts] = useState<readonly Art[]>();
+  useEffect(() => {
+    return fetchAtRest(
+      () => loadIcon(id, category.toLowerCase()),
+      (icon) => setArts(iconStyles.map((style) => icon[style])),
+    );
+  }, [id, category]);
+  return (
+    <div>
+      <div className="grid h-36 place-items-center">
+        <IconDrawing id={id} category={category} className="size-20" />
+      </div>
+      <div className="flex h-14 items-center justify-around border-border border-t px-2">
+        {arts?.map((art, at) => (
+          <Shape key={iconStyles[at]} art={art} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -66,16 +110,19 @@ export function Preview({ entry, texts }: { entry: Entry | undefined; texts: Tex
   const [id, title, words, tag, flags] = row;
   const drawn =
     folder === "icons" ? (
-      <div className="grid aspect-[8/5] place-items-center">
-        <IconDrawing id={id} category={tag} className="size-24" />
-      </div>
+      <Styles id={id} category={tag} />
     ) : folder === "fonts" && tag !== "Pairing" ? (
       <Sample id={id} title={title} />
     ) : flags.includes("p") ? (
       <Shot id={id} template={folder === "blocks"} />
     ) : null;
   const text = folder === "icons" ? undefined : texts?.[id];
-  const others = words.split(", ").filter(Boolean).slice(0, 6).join(", ");
+  const said = new Set([title.toLowerCase(), tag.toLowerCase()]);
+  const others = words
+    .split(", ")
+    .filter((word) => word && !said.has(word.toLowerCase()))
+    .slice(0, 6)
+    .join(", ");
   return (
     <div key={entry.id} className="flex flex-col gap-4 p-4">
       {drawn && (
@@ -91,7 +138,7 @@ export function Preview({ entry, texts }: { entry: Entry | undefined; texts: Tex
         {text && <p className="text-pretty text-muted-foreground">{text}</p>}
         {others && (
           <p className="text-muted-foreground text-xs">
-            <span className="text-foreground">Also called</span> {others}
+            <span className="text-foreground">Also found by</span> {others}
           </p>
         )}
       </div>

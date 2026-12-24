@@ -27,6 +27,29 @@ export function Outline({
   );
 }
 
+/** Long enough that a word typed in one go asks for the files of its last letter alone. */
+const REST = 100;
+
+/**
+ * Fetches something for a row once typing or the arrow keys rest on it, and hands it over unless the
+ * row has gone by then. Returns what an effect returns. Without the file the row still has its name.
+ */
+export function fetchAtRest<T>(fetch: () => Promise<T>, use: (value: T) => void): () => void {
+  let gone = false;
+  const timer = setTimeout(() => {
+    fetch().then(
+      (value) => {
+        if (!gone) use(value);
+      },
+      () => {},
+    );
+  }, REST);
+  return () => {
+    gone = true;
+    clearTimeout(timer);
+  };
+}
+
 /** The files that are here, so that a row that comes back has its drawing at once. */
 const here = new Map<string, Drawings>();
 
@@ -43,18 +66,13 @@ export function IconDrawing({
   const [, setCome] = useState("");
   useEffect(() => {
     if (here.has(category)) return;
-    let gone = false;
-    loadDrawings(category).then(
+    return fetchAtRest(
+      () => loadDrawings(category),
       (drawings) => {
         here.set(category, drawings);
-        if (!gone) setCome(category);
+        setCome(category);
       },
-      // The name says which it is.
-      () => {},
     );
-    return () => {
-      gone = true;
-    };
   }, [category]);
   return <Outline drawing={here.get(category)?.[id] ?? ["", ""]} className={className} />;
 }

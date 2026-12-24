@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { familyTitle, templateWords } from "../../../apps/docs/src/content/families.ts";
 import type { DrawnItem, HookItem, Item, PageItem } from "../../../apps/docs/src/content/item.ts";
@@ -16,10 +16,12 @@ import { allPages, type SitePage } from "../../../apps/docs/src/content/pages.ts
 import { sectionsOf } from "../../../apps/docs/src/content/sections.ts";
 import { iconGroups } from "../../../apps/docs/src/lists/groups.ts";
 import type { NameRow } from "../../../apps/docs/src/site/find-pieces.ts";
+import { iconRow } from "../../../apps/docs/src/site/icons/rows.ts";
 import type { PartsRow } from "../../../apps/docs/src/site/search/rows.ts";
 import { drawingIds, readDrawing } from "../../icons/drawing.ts";
 import { art } from "../../icons/styles.ts";
 import { repo } from "../../items/load.ts";
+import { iconFacts } from "../icons.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
 /** The folders of /docs/ whose pages are pieces. Each has a list of names, and so do the drawings and the other pages. */
@@ -60,13 +62,6 @@ function rowOf(item: PageItem, pictures: string): NameRow {
   return [item.id, item.title, wordsOf(item), tagOf(item), flags];
 }
 
-interface Drawing {
-  id: string;
-  title: string;
-  category: string;
-  tags: readonly string[];
-}
-
 /**
  * search/drawings/<category>.json: the outline of every drawing in one category, as its lines and its
  * filled parts, by id. Search asks for the categories of the drawings it shows, two or three kilobytes
@@ -84,20 +79,11 @@ export function drawingFiles(): Map<string, string> {
   return new Map([...files].map(([name, file]) => [`search/drawings/${name}.json`, sheet(file)]));
 }
 
-/** Every drawn icon, by its name and what it is good for. */
-export function drawingRows(): NameRow[] {
-  const folder = join(repo, "packages", "ui", "icons");
-  return readdirSync(folder)
-    .filter((file) => file.endsWith(".json"))
-    .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as Drawing)
-    .map(({ id, title, tags, category }) => [
-      id,
-      title,
-      tags.join(", "),
-      iconGroups[category]?.title ?? "",
-      "",
-    ]);
-}
+/** Every drawn icon in the order of its gallery, which finds the same ones. */
+export const drawingRows = (): NameRow[] =>
+  iconFacts().map(({ id, title, tags, category }) =>
+    iconRow([id, title], iconGroups[category]?.title ?? "", tags),
+  );
 
 function pageTag({ path, group }: SitePage): string {
   if (group === "guides") return "Guide";

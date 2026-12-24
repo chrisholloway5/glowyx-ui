@@ -17,6 +17,7 @@ export const queries: readonly (readonly [
   ["but", "button", "the start of a name"],
   ["tog", "toggle", "over Toggle Group"],
   ["card", "card", "over all other cards"],
+  ["weather icons", ["icon:cloud", "icon:sun", "icon:sunny"], "a category of the drawings"],
   ["text", ["text", "blur-text"], "a word of many names, over Textarea"],
   ["modal", "dialog", "Bootstrap, Ant, Chakra"],
   ["dropdown menu", "menu", "shadcn, Radix"],

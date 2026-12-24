@@ -100,12 +100,14 @@ function DoorRow({ entry }: { entry: Extract<Entry, { kind: "door" }> }) {
       data-entry={entry.id}
       className="gap-3 sm:py-3"
     >
-      <Outline drawing={icon} className="size-5 text-muted-foreground" />
+      <Outline drawing={icon} className="size-5 text-muted-foreground @max-3xs:hidden" />
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{title} </span>
-        <span className="block text-muted-foreground text-xs">{what} </span>
+        <span className="block text-muted-foreground text-xs @max-3xs:hidden">{what} </span>
       </span>
-      <span className="text-muted-foreground text-xs tabular-nums">{inFigures(count)}</span>
+      <span className="text-muted-foreground text-xs tabular-nums @max-[9rem]:hidden">
+        {inFigures(count)}
+      </span>
     </CommandItem>
   );
 }
@@ -128,7 +130,9 @@ function HitRow({
         <span className="block">
           <CommandItemText className="font-medium">{title}</CommandItemText>
           {section && <span className="text-muted-foreground">› {section} </span>}
-          {via && !section && <span className="ms-1.5 text-muted-foreground text-xs">{via} </span>}
+          {via && !section && via !== tag && (
+            <span className="ms-1.5 text-muted-foreground text-xs">{via} </span>
+          )}
         </span>
         {text !== undefined && (
           <span
@@ -321,7 +325,10 @@ function Search({
         <div className="flex min-w-0 flex-1 flex-col">
           <CommandList<Entry>
             renderGroup={renderGroup}
-            className={cn("max-h-none p-1.5 empty:flex-none", !typed && "flex flex-col sm:p-2.5")}
+            className={cn(
+              "@container max-h-none p-1.5 empty:flex-none",
+              !typed && "flex flex-col sm:p-2.5",
+            )}
           >
             {(item) => <Row entry={item} texts={library.texts} />}
           </CommandList>

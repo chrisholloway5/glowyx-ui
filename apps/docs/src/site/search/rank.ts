@@ -81,6 +81,9 @@ const weights: Readonly<Partial<Record<Folder, number>>> = {
   hooks: 0.98,
 };
 
+/** "Text icons" and the like: whoever types "text" rarely means them. */
+const A_PART_OF_A_LIST = /^\/docs\/(?:icons|variables)\/./;
+
 /** A page has to fit this well before a thing on it counts. */
 const A_PAGE = 50;
 /** From this many letters on, props, headings and sentences are searched by themselves. */
@@ -380,6 +383,11 @@ function slippedIn(
 function hitsIn(folder: Folder, library: Library, reading: Reading, slips: boolean): Hit[] {
   const rows = library.rows[folder] ?? [];
   const found = slips ? slippedIn(folder, rows, reading) : findIn(folder, rows, library, reading);
+  for (const [at, { score }] of folder === "pages" ? found : []) {
+    if (A_PART_OF_A_LIST.test((rows[at] as NameRow)[0])) {
+      found.set(at, { ...(found.get(at) as Found), score: score * 0.9 });
+    }
+  }
   return [...found]
     .sort(([a, one], [b, other]) => other.score - one.score || a - b)
     .map(([at, { score, via, section, detail, hash = "" }]) => {
