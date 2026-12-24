@@ -164,6 +164,11 @@ interface SlideControls {
   rotate: () => void;
 }
 
+interface Opener {
+  trigger: HTMLElement | null;
+  opens: boolean;
+}
+
 interface LightboxContextValue {
   items: readonly LightboxItem[];
   index: number;
@@ -179,8 +184,9 @@ interface LightboxContextValue {
   /** The trigger of an item, first of all the one that was pressed. */
   triggerOf: (index: number) => HTMLElement | undefined;
   /** The trigger that was pressed, and whether that is what opens it now. */
-  opener: { current: HTMLElement | null; opens: boolean };
+  opener: { current: Opener };
   controls: { current: SlideControls | null };
+  setControls: (controls: SlideControls | null) => void;
   /** Called by a LightboxContent of the caller's, whose place the default one then leaves. */
   addContent: () => () => void;
 }
@@ -299,10 +305,10 @@ export function Lightbox({
   }, [moved, index, setIndex]);
 
   const controls = useRef<SlideControls | null>(null);
-  const [opener] = useState((): LightboxContextValue["opener"] => ({
-    current: null,
-    opens: false,
-  }));
+  const setControls = useStableCallback((next: SlideControls | null) => {
+    controls.current = next;
+  });
+  const opener = useRef<Opener>({ trigger: null, opens: false });
   const [triggers] = useState(() => new Map<HTMLElement, number>());
 
   const change = useStableCallback((next: boolean, details: LightboxChangeDetails) => {
@@ -315,15 +321,14 @@ export function Lightbox({
     if (!details.isCanceled) setOwnOpen(next);
   });
   const triggerOf = useStableCallback((at: number) => {
-    const pressed = opener.current;
+    const pressed = opener.current.trigger;
     if (pressed && triggers.get(pressed) === at) return pressed;
     for (const [trigger, index] of triggers) if (index === at) return trigger;
     return undefined;
   });
   const openFrom = useStableCallback((at: number, trigger: HTMLElement, event: MouseEvent) => {
     if (items.length === 0) return;
-    opener.current = trigger;
-    opener.opens = true;
+    opener.current = { trigger, opens: true };
     setIndex(at);
     change(true, detailsOf("trigger-press", event, trigger));
   });
@@ -362,6 +367,7 @@ export function Lightbox({
         triggerOf,
         opener,
         controls,
+        setControls,
         addContent,
       }}
     >
@@ -498,7 +504,7 @@ const Content = forwardRef<HTMLDivElement, LightboxContentProps>(function Conten
         aria-label={label}
         // Not a button: Space would press it, and its ring would be the first thing people see.
         initialFocus={popup}
-        finalFocus={() => triggerOf(index) ?? opener.current ?? true}
+        finalFocus={() => triggerOf(index) ?? opener.current.trigger ?? true}
         className={mergeClassName(
           [
             // The dark tokens in light mode too, for everything in it.
@@ -654,7 +660,8 @@ function Viewer({
   keys,
 }: ViewerProps) {
   const lightbox = useLightbox();
-  const { items, index, setIndex, loop, open, close, controls, triggerOf, opener } = lightbox;
+  const { items, index, setIndex, loop, open, close, controls, setControls, triggerOf, opener } =
+    lightbox;
   const count = items.length;
   const item = items[index];
   const src = item?.src;
@@ -733,10 +740,10 @@ function Viewer({
     // Opened again before it had gone: a swipe down has left it where the finger was.
     if (open) root?.removeAttribute("style");
     if (!open) flight(true);
-    else if (opener.opens) flight(false);
+    else if (opener.current.opens) flight(false);
     // Opened by the app: the one that was pressed last time has nothing to do with it.
-    else opener.current = null;
-    opener.opens = false;
+    else opener.current.trigger = null;
+    opener.current.opens = false;
   }, [open, flight, opener]);
 
   const { announce, region } = useAnnounce();
@@ -1023,7 +1030,7 @@ function Viewer({
                     zoom={zoom}
                     turns={turns[own.src] ?? 0}
                     thumbnail={own.thumbnail ?? thumbnailOn(triggerOf(number))}
-                    controls={controls}
+                    onControls={setControls}
                     onZoomable={setCanZoom}
                     onEnlarge={(is) => setEnlargedKey(is ? slideKey : null)}
                     onTurn={() =>
@@ -1331,7 +1338,7 @@ interface PictureSlideProps extends SlideProps {
   zoom: boolean;
   turns: number;
   thumbnail: string | undefined;
-  controls: { current: SlideControls | null };
+  onControls: (controls: SlideControls | null) => void;
   onEnlarge: (enlarged: boolean) => void;
   onTurn: () => void;
 }
@@ -1346,7 +1353,7 @@ function PictureSlide({
   zoom,
   turns,
   thumbnail,
-  controls,
+  onControls,
   onZoomable,
   onEnlarge,
   onTurn,
@@ -1376,22 +1383,22 @@ function PictureSlide({
   const sideways = turns % 2 === 1;
   const content = sideways ? { width: height, height: width } : { width, height };
   const loaded = status === "loaded";
-  const pan = usePanZoom({
-    content,
-    disabled: !zoom || !loaded,
-    // Nothing else in here scrolls.
-    wheel: "always",
-    // A large scan can be read at its own size, on a phone too.
-    maxZoom: Math.max(8, Math.max(width, height) / 300),
-  });
-  const enlarged = loaded && pan.view.zoom > 1.01;
+  const { view, frameRef, frameProps, contentRef, contentProps, fit, zoomTo, zoomBy, panBy } =
+    usePanZoom({
+      content,
+      disabled: !zoom || !loaded,
+      // Nothing else in here scrolls.
+      wheel: "always",
+      // A large scan can be read at its own size, on a phone too.
+      maxZoom: Math.max(8, Math.max(width, height) / 300),
+    });
+  const enlarged = loaded && view.zoom > 1.01;
 
   useZoomable(current, loaded, onZoomable);
   const enlarge = useStableCallback(onEnlarge);
   useIsomorphicLayoutEffect(() => {
     if (current) enlarge(enlarged);
   }, [current, enlarged, enlarge]);
-  const { fit } = pan;
   useEffect(() => {
     if (!current) fit();
   }, [current, fit]);
@@ -1419,7 +1426,6 @@ function PictureSlide({
   useIsomorphicLayoutEffect(() => {
     latest.current = enlarged;
   });
-  const { zoomTo, zoomBy, panBy } = pan;
   const turn = useStableCallback(() => {
     before.current = rotor.current?.offsetWidth ?? 0;
     fit();
@@ -1427,17 +1433,15 @@ function PictureSlide({
   });
   useIsomorphicLayoutEffect(() => {
     if (!current || !loaded) return;
-    controls.current = {
+    onControls({
       enlarged: () => latest.current,
       zoomTo: (zoom) => zoomTo(zoom),
       zoomBy: (factor) => zoomBy(factor),
       panBy,
       rotate: turn,
-    };
-    return () => {
-      controls.current = null;
-    };
-  }, [current, loaded, controls, zoomTo, zoomBy, panBy, turn]);
+    });
+    return () => onControls(null);
+  }, [current, loaded, onControls, zoomTo, zoomBy, panBy, turn]);
 
   const imageRef = useMergedRefs<HTMLImageElement>(image, ref);
   if (status === "error" || status === "idle") return <Broken item={item} labels={labels} />;
@@ -1451,14 +1455,14 @@ function PictureSlide({
   return (
     <>
       <div
-        ref={pan.frameRef}
-        {...pan.frameProps}
+        ref={frameRef}
+        {...frameProps}
         tabIndex={undefined}
         data-slot="lightbox-frame"
         data-empty=""
         className="size-full"
         style={{
-          ...pan.frameProps.style,
+          ...frameProps.style,
           // No picture is drawn larger than it is, until somebody enlarges it.
           ...(known && { maxWidth: content.width, maxHeight: content.height }),
           // Enlarged it fills the window, and its edges can still be drawn out from under the buttons.
@@ -1467,7 +1471,7 @@ function PictureSlide({
           touchAction: "none",
         }}
       >
-        <div ref={pan.contentRef} {...pan.contentProps} data-slot="lightbox-picture">
+        <div ref={contentRef} {...contentProps} data-slot="lightbox-picture">
           <div
             data-slot="lightbox-flyer"
             data-lightbox-fly={known ? "" : undefined}

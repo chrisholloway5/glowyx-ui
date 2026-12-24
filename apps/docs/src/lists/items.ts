@@ -356,6 +356,7 @@ import languageStylesItem from "../content/items/language-styles.ts";
 import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
+import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
 import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
@@ -416,6 +417,7 @@ import paymentMarkItem from "../content/items/payment-mark.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
+import photoCollageItem from "../content/items/photo-collage.ts";
 import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
@@ -753,8 +755,10 @@ export const items: readonly Item[] = [
   imageItem,
   imageCropperItem,
   imagePlaceholderItem,
+  lightboxItem,
   mediaPlayerItem,
   mediaPlayerOptionsItem,
+  photoCollageItem,
   transcriptItem,
   waveformItem,
   accordionItem,

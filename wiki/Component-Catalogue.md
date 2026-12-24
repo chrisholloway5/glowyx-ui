@@ -105,8 +105,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
 | [Image Cropper](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
 | [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
+| [Lightbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/lightbox/) | Shows a page's pictures and videos large, one after the other. |
 | [Media Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Media Player Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
+| [Photo Collage](https://chrisholloway5.github.io/glowyx-ui/docs/components/photo-collage/) | The photos of a post or a message as one tidy block, however many there are. |
 | [Transcript](https://chrisholloway5.github.io/glowyx-ui/docs/components/transcript/) | The words of a video or recording, marked as they are said and pressed to jump. |
 | [Waveform](https://chrisholloway5.github.io/glowyx-ui/docs/components/waveform/) | Draws a recording's loudness to seek in, or a voice while somebody speaks. |
 

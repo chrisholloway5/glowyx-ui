@@ -1228,6 +1228,25 @@ export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
 export {
+  Lightbox,
+  type LightboxAction,
+  LightboxCaption,
+  type LightboxCaptionProps,
+  type LightboxChangeDetails,
+  LightboxContent,
+  type LightboxContentOwnProps,
+  type LightboxContentProps,
+  type LightboxItem,
+  type LightboxLabels,
+  type LightboxProps,
+  LightboxThumbnails,
+  type LightboxThumbnailsProps,
+  type LightboxTrack,
+  LightboxTrigger,
+  type LightboxTriggerOwnProps,
+  type LightboxTriggerProps,
+} from "./components/ui/lightbox.js";
+export {
   LikeButton,
   type LikeButtonOwnProps,
   type LikeButtonProps,
@@ -1685,6 +1704,12 @@ export {
   type PhoneInputProblem,
   type PhoneInputProps,
 } from "./components/ui/phone-input.js";
+export {
+  PhotoCollage,
+  type PhotoCollageItem,
+  type PhotoCollageOwnProps,
+  type PhotoCollageProps,
+} from "./components/ui/photo-collage.js";
 export {
   Poll,
   type PollChoice,

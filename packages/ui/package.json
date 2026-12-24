@@ -633,6 +633,10 @@
       "types": "./dist/lib/layout-props.d.ts",
       "default": "./dist/lib/layout-props.js"
     },
+    "./lightbox": {
+      "types": "./dist/components/ui/lightbox.d.ts",
+      "default": "./dist/components/ui/lightbox.js"
+    },
     "./like-button": {
       "types": "./dist/components/ui/like-button.d.ts",
       "default": "./dist/components/ui/like-button.js"
@@ -820,6 +824,10 @@
     "./phone-number": {
       "types": "./dist/lib/phone-number.d.ts",
       "default": "./dist/lib/phone-number.js"
+    },
+    "./photo-collage": {
+      "types": "./dist/components/ui/photo-collage.d.ts",
+      "default": "./dist/components/ui/photo-collage.js"
     },
     "./pie-chart": {
       "types": "./dist/components/charts/pie-chart.d.ts",

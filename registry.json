@@ -965,6 +965,18 @@
       ]
     },
     {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "Shows a page's pictures and videos large, one after the other.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/lightbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "media-player",
       "type": "registry:ui",
       "title": "Media Player",
@@ -984,6 +996,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/media-player-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-collage",
+      "type": "registry:ui",
+      "title": "Photo Collage",
+      "description": "The photos of a post or a message as one tidy block, however many there are.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/photo-collage.tsx",
           "type": "registry:ui"
         }
       ]
