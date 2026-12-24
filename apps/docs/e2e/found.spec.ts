@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { SITE_URL } from "../src/content/site";
+import type { NameRow } from "../src/site/find-pieces";
 
 /** Whether anything on the page reaches past its sides. */
 const tooWide = (page: Page) =>
@@ -29,6 +30,19 @@ test.describe("an address without a page", () => {
       await held;
       await route.continue();
     });
+    // Pictures are taken when the site goes online. Here the piece that is meant has one in any case.
+    await page.route("**/search/components.json", async (route) => {
+      await held;
+      const response = await route.fetch();
+      const rows = ((await response.json()) as NameRow[]).map(([id, title, words, tag, flags]) =>
+        id === "menu" ? [id, title, words, tag, `${flags}p`] : [id, title, words, tag, flags],
+      );
+      await route.fulfill({ response, json: rows });
+    });
+    const picture = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"/>';
+    await page.route("**/pictures/menu-*.webp", (route) =>
+      route.fulfill({ contentType: "image/svg+xml", body: picture }),
+    );
     await page.goto(WRONG);
     const main = page.getByRole("main");
     await expect(main.getByText(WRONG)).toBeVisible();
