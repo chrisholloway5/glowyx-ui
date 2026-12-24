@@ -91,16 +91,25 @@ With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Ge
 
 ## Next.js with webpack
 
-If you build with webpack, the default before Next.js 16, a server component that imports an interactive component, such as Button, sends every component to the browser. Name the package in your Next.js config to send only what the page uses:
+If you build with webpack, the default before Next.js 16, a server component that imports an interactive component, such as Button, sends every component to the browser, unless you add this to `next.config.ts`:
 
-```js
-// next.config.mjs
-export default {
-  experimental: { optimizePackageImports: ["glowyx-ui"] },
+```ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: [
+      "glowyx-ui",
+    ],
+  },
 };
+
+export default nextConfig;
 ```
 
 Without the setting, import everything from its own path instead, such as `glowyx-ui/button` and `glowyx-ui/button-variants`: a single import from `glowyx-ui` in a server component can bring the rest back. Turbopack needs neither.
+
+Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack).
 
 ## Or copy the source
 

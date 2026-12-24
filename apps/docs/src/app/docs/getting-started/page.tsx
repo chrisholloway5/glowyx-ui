@@ -36,17 +36,18 @@ const ownTheme = `:root {
   --chart-1: var(--primary);
 }`;
 
+// In backticks, because the lint of a new Next.js app refuses quotes in the text of an element.
 const followSystem = `<script>
   const saved =
-    localStorage.getItem("theme");
+    localStorage.getItem(\`theme\`);
   const system = matchMedia(
-    "(prefers-color-scheme: dark)",
+    \`(prefers-color-scheme: dark)\`,
   );
   const dark = saved
-    ? saved === "dark"
+    ? saved === \`dark\`
     : system.matches;
   document.documentElement
-    .classList.toggle("dark", dark);
+    .classList.toggle(\`dark\`, dark);
 </script>`;
 
 const scrollingLayout = `.main {
@@ -76,7 +77,16 @@ const prefixStyles = `@layer theme, base, glowyx,
   components, utilities;
 @import "tailwindcss" prefix(tw);
 @import "glowyx-ui/styles.css"
-  layer(glowyx);`;
+  layer(glowyx);
+
+/* Your dark: classes follow .dark,
+   as the components do. Leave this
+   out if yours follow the system. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+}`;
 
 const aliases = `{
   "aliases": {
@@ -124,6 +134,14 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;`;
+
+const postcssConfig = `const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;`;
 
 const jestConfig = `transformIgnorePatterns: [
   "/node_modules/(?!.pnpm|glowyx-ui)",
@@ -240,6 +258,10 @@ export default function GettingStarted() {
           </P>
           <CodeBlock lang="css" code={prefixStyles} />
           <P>
+            Theme classes of your own, such as <InlineCode>tw:bg-primary</InlineCode>, make no CSS
+            this way, unless your own <InlineCode>@theme</InlineCode> has the colour.
+          </P>
+          <P>
             In that layer, your own classes win over ours. So do shadcn/ui&apos;s components and the
             colours of its theme, if you have them. Colours inside{" "}
             <InlineCode>@layer base</InlineCode>, where the upgrade from Tailwind CSS v3 leaves
@@ -269,7 +291,9 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="tsx" code={'import {\n  Button,\n} from "@/components/ui/button";'} />
         <P>
-          To install by name, add the Glowyx registry to <InlineCode>components.json</InlineCode>:
+          To install by name, add the Glowyx registry to <InlineCode>components.json</InlineCode>.
+          If the file has <InlineCode>registries</InlineCode> already, as a new one does, put the{" "}
+          <InlineCode>@glowyx</InlineCode> line inside it:
         </P>
         <CodeBlock
           lang="json"
@@ -281,6 +305,10 @@ export default function GettingStarted() {
           use the Glowyx colours as well, add the theme:
         </P>
         <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/theme" />
+        <P>
+          The CLI warns that it overwrites variables and components. Answer{" "}
+          <InlineCode>y</InlineCode>: only your stylesheet changes.
+        </P>
         <P>
           It changes your own corners with <InlineCode>rounded-sm</InlineCode> to{" "}
           <InlineCode>rounded-xl</InlineCode> as well.
@@ -454,6 +482,12 @@ export default function GettingStarted() {
           <InlineCode>glowyx-ui/button-variants</InlineCode>: a single import from{" "}
           <InlineCode>glowyx-ui</InlineCode> in a server component can bring the rest back.
         </P>
+        <P>
+          Tailwind CSS needs the package <InlineCode>@tailwindcss/postcss</InlineCode> with webpack,
+          and this <InlineCode>postcss.config.mjs</InlineCode>, because a new app is set up for
+          Turbopack only:
+        </P>
+        <CodeBlock lang="tsx" code={postcssConfig} />
       </Section>
 
       <Section id="tests-with-jest" title="Tests with Jest">
