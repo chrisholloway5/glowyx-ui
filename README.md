@@ -50,7 +50,7 @@ The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks
 
 - **Accessibility is tested.** WCAG 2.2 AA is what we test for. [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode.
 - **One source, two routes.** The package and the copied files are the same components. CI copies every one into a new app with the shadcn CLI, then type-checks and builds it.
-- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in.
+- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in. [Set your own](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme) in your stylesheet.
 - **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
 - **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
 - **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.

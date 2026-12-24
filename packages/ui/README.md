@@ -75,7 +75,7 @@ export default function App() {
 
 If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it as it is beside shadcn/ui: it takes shadcn/ui's own components for ours and restyles them. With a Tailwind prefix, or on Tailwind CSS v3, [import it as the docs show](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#prefix-or-v3).
 
-**For dark mode**, add the class `dark` to `<html>`.
+**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme).
 
 ## Next.js with webpack
 
