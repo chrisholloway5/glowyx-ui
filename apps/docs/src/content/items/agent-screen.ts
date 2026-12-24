@@ -131,7 +131,6 @@ export default {
     "remote desktop",
     "screen sharing",
     "session replay",
-    "automation",
   ],
   imports: ["AgentScreen"],
   usage:

@@ -366,7 +366,9 @@ function useRemote(onInput: Send | undefined): Remote {
   return { send, release };
 }
 
-function modifiersOf(event: Modifiers & { getModifierState: (key: string) => boolean }): Modifiers {
+function modifiersOf(
+  event: Modifiers & { getModifierState: (key: "AltGraph") => boolean },
+): Modifiers {
   // Windows says Ctrl and Alt for AltGr, with which many write an @ or a bracket.
   const isWriting = event.getModifierState("AltGraph");
   return {
