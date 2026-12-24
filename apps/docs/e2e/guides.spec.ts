@@ -1,0 +1,225 @@
+import { expect, type Page, test } from "@playwright/test";
+import axe from "axe-core";
+import { NARROW, pageProblems } from "../../../scripts/docs/check-page";
+import { guideHref, guideList } from "../src/content/guides";
+import { itemHref } from "../src/content/kinds";
+import { movedSections } from "../src/content/moved";
+import { effectLists } from "../src/content/what-pieces-do";
+import { items } from "../src/lists/items";
+
+const guides = guideList.map(({ slug }) => guideHref(slug));
+
+const sideways = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+async function axeProblems(page: Page) {
+  await page.evaluate(axe.source);
+  return page.evaluate(async () => {
+    const { violations } = await (window as unknown as { axe: typeof axe }).axe.run(document, {
+      runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
+    });
+    return violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target)}`);
+  });
+}
+
+/** What moves in the page's own content now. */
+const running = (page: Page) =>
+  page.evaluate(
+    () =>
+      document.getAnimations().filter((animation) => {
+        const { target } = animation.effect as KeyframeEffect;
+        return animation.playState === "running" && target?.closest("main") != null;
+      }).length,
+  );
+
+for (const path of guides) {
+  test.describe(path, () => {
+    test("fits every width and larger text, and is silent in the console", async ({ page }) => {
+      expect(await pageProblems(page, { path })).toEqual([]);
+      for (const width of [768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await sideways(page), `${width}px`).toBeLessThanOrEqual(0);
+      }
+      // Larger text, and the space between letters, words and lines that WCAG 1.4.12 asks room for.
+      await page.setViewportSize({ width: NARROW, height: 800 });
+      for (const css of [
+        "html { font-size: 200% }",
+        "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }",
+      ]) {
+        const style = await page.addStyleTag({ content: css });
+        expect(await sideways(page), css).toBeLessThanOrEqual(0);
+        await style.evaluate((element) => (element as HTMLElement).remove());
+      }
+    });
+
+    test("leads to each of its sections, clear of the header", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(path);
+      const header = page.locator("header").first();
+      const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+      for (const link of await links.all()) {
+        await link.click();
+        const id = (await link.getAttribute("href"))?.slice(1);
+        const heading = page.locator(`[id="${id}"]`);
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        const [top, bottom] = await Promise.all([
+          heading.evaluate((element) => element.getBoundingClientRect().top),
+          header.evaluate((element) => element.getBoundingClientRect().bottom),
+        ]);
+        expect(top, id).toBeGreaterThanOrEqual(bottom);
+      }
+    });
+
+    test("has nothing that axe finds, on a phone by day and a desktop by night", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: NARROW, height: 800 });
+      await page.goto(path);
+      expect(await axeProblems(page)).toEqual([]);
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.evaluate(() => localStorage.setItem("theme", "dark"));
+      await page.reload();
+      await expect(page.locator("html")).toHaveClass(/dark/);
+      expect(await axeProblems(page)).toEqual([]);
+    });
+
+    test("says every word without script, and has no button that does nothing", async ({
+      page,
+      browser,
+    }) => {
+      const count = (on: Page) =>
+        Promise.all(["h2", "pre", "ol > li"].map((what) => on.locator(`main ${what}`).count()));
+      await page.goto(path);
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const still = await context.newPage();
+      await still.goto(path);
+      expect(await count(still)).toEqual(await count(page));
+      const buttons = still.locator("main button:visible:not([inert] *)");
+      // The pieces that a guide shows are drawn as they are. What belongs to the site goes.
+      expect(await buttons.filter({ hasText: /^(Copy|Pause motion|Play motion)/ }).count()).toBe(0);
+      await context.close();
+    });
+  });
+}
+
+test.describe("Motion", () => {
+  const path = guideHref("motion");
+  const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+
+  test("stops the panel, and it stays stopped until the visitor starts it", async ({ page }) => {
+    await page.goto(path);
+    await expect.poll(() => running(page)).toBeGreaterThan(0);
+    await button(page, "Pause motion").press("Enter");
+    await expect.poll(() => running(page)).toBe(0);
+    await expect(button(page, "Play motion")).toBeFocused();
+    await page.reload();
+    await expect(button(page, "Play motion")).toBeVisible();
+    expect(await running(page)).toBe(0);
+    await button(page, "Play motion").click();
+    await expect.poll(() => running(page)).toBeGreaterThan(0);
+  });
+
+  test("has a sentence in place of the button for less motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    await expect(page.getByText("Your system asks for less motion")).toBeVisible();
+    await expect(button(page, "Pause motion")).toBeHidden();
+    expect(await running(page)).toBe(0);
+  });
+});
+
+test("effects that end by themselves end within five seconds", async ({ page }) => {
+  test.slow();
+  for (const id of effectLists.ending) {
+    const item = items.find((each) => each.id === id);
+    if (!item || item.kind === "lib") throw new Error(`No page for ${id}`);
+    await page.goto(itemHref(item));
+    const preview = page.getByRole("tabpanel").or(page.getByRole("region", { name: "Playground" }));
+    await preview.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(5500);
+    const words = () => preview.first().innerText();
+    const before = await words();
+    await page.waitForTimeout(500);
+    expect(await words(), id).toBe(before);
+    expect(await running(page), id).toBe(0);
+  }
+});
+
+test("the theme sets the colour scheme, whatever a meta element says", async ({ page }) => {
+  await page.goto(guideHref("dark-mode"));
+  const scheme = await page.evaluate(() => {
+    document.head.insertAdjacentHTML("beforeend", '<meta name="color-scheme" content="dark">');
+    return getComputedStyle(document.documentElement).colorScheme;
+  });
+  expect(scheme).toBe("light");
+});
+
+test("a long command is whole on a phone and keeps clear of its button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(guideHref("nextjs"));
+  const line = page.locator("main code", { hasText: "registry add" }).first();
+  await line.scrollIntoViewIfNeeded();
+  expect(await line.evaluate((code) => code.scrollWidth - code.clientWidth)).toBeLessThanOrEqual(0);
+  await page.setViewportSize({ width: 1440, height: 800 });
+  const [code, copy] = await Promise.all([
+    line.boundingBox(),
+    line.locator("xpath=..").getByRole("button").boundingBox(),
+  ]);
+  expect((code?.x ?? 0) + (code?.width ?? 0)).toBeLessThanOrEqual(copy?.x ?? 0);
+});
+
+test.describe("Getting started", () => {
+  const path = guideHref("getting-started");
+
+  test("shows the dialog as a picture that nothing reaches", async ({ page }) => {
+    await page.goto(path);
+    const plate = page.locator("[inert]", { hasText: "Edit profile" });
+    await expect(plate.getByText("Save")).toBeVisible();
+    const box = await plate.boundingBox();
+    const dialog = await plate.locator("[data-slot=dialog-content]").boundingBox();
+    expect(dialog?.y).toBeGreaterThan(box?.y ?? Number.POSITIVE_INFINITY);
+    // The real one on the page still opens, and Escape closes it.
+    const opener = page.getByRole("button", { name: "Edit profile" });
+    await opener.click();
+    await expect(page.getByRole("dialog", { name: "Edit profile" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Edit profile" })).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(plate.getByText("Save")).toBeVisible();
+  });
+
+  for (const id of [
+    "dark-mode",
+    "style-a-part",
+    "nextjs-with-webpack",
+    "content-security-policy",
+  ] as const) {
+    test(`takes #${id} on to its page`, async ({ page, browser }) => {
+      await page.goto("/docs/hooks/");
+      await page.goto(`${path}#${id}`);
+      await expect(page).toHaveURL(new RegExp(`${movedSections[id]}$`));
+      const [, hash] = movedSections[id].split("#");
+      if (hash) await expect(page.locator(`[id="${hash}"]`)).toBeInViewport();
+      await page.goBack();
+      await expect(page).toHaveURL(/\/docs\/hooks\/$/);
+
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const still = await context.newPage();
+      await still.goto(`${path}#${id}`);
+      await expect(still.locator(`[id="${id}"]`)).toBeInViewport();
+      await context.close();
+    });
+  }
+
+  test("leaves its own sections, and links followed on the page, where they are", async ({
+    page,
+  }) => {
+    await page.goto(`${path}#prefix-or-v3`);
+    await expect(page.locator("#prefix-or-v3")).toBeInViewport();
+    await page.evaluate(() => {
+      window.location.hash = "#dark-mode";
+    });
+    await expect(page.locator("#dark-mode")).toBeInViewport();
+    await expect(page).toHaveURL(/\/docs\/getting-started\/#dark-mode$/);
+  });
+});
