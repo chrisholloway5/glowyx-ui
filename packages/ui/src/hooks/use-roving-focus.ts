@@ -179,6 +179,9 @@ function nextIn(
   return undefined;
 }
 
+const isSame = (a: ReadonlyMap<string, Element>, b: ReadonlyMap<string, Element>) =>
+  a.size === b.size && [...a].every(([key, element]) => b.get(key) === element);
+
 /** The elements by key, outside of React. */
 function createItems(changed: () => void) {
   const elements = new Map<string, HTMLElement>();
@@ -237,14 +240,23 @@ export function useRovingFocus({
     },
     name: "active",
   });
-  const [, refresh] = useState({});
-  const [items] = useState(() => createItems(() => refresh({})));
+  /** Another one makes the group render, and with it the effect below look at the items again. */
+  const [round, setRound] = useState({});
+  const [items] = useState(() =>
+    createItems(() =>
+      // Asked once all refs are set. One written in place is taken off and put on again with every
+      // render: nothing has changed then, and a render for it would lead to the next without end.
+      setRound(() => (isSame(items.elements, seen.current.elements) ? seen.current.round : {})),
+    ),
+  );
   /** The item that has the focus, or holds what has it. */
   const [focused, setFocused] = useState<string | null>(null);
   /** Where Tab comes in. `undefined` until the page was read: without a script Tab reaches all. */
   const [stop, setStop] = useState<string | null | undefined>(undefined);
   /** What the last effect saw, to know who stood beside an item that is gone. */
   const seen = useRef({
+    round,
+    elements: new Map<string, HTMLElement>(),
     order: [] as string[],
     lastUsed,
     used: lastUsed,
@@ -305,7 +317,7 @@ export function useRovingFocus({
       next = wanted.find(isUsable) ?? wanted.find(isAllowed) ?? null;
       setStop(next);
     }
-    seen.current = { order, lastUsed, used, stop: next };
+    seen.current = { round, elements: new Map(elements), order, lastUsed, used, stop: next };
   });
 
   const moveTo = (key: string | undefined, event: Event) => {
@@ -388,7 +400,9 @@ export function useRovingFocus({
       setFocused(key ?? null);
       if (key !== undefined) setLastUsed(key, { reason: "focus", event: nativeEvent });
     },
-    onBlur({ relatedTarget, currentTarget }) {
+    onBlur({ target, relatedTarget, currentTarget }) {
+      // The whole window has gone to the background: the item gets the focus back with it.
+      if ((currentTarget.getRootNode() as Document | ShadowRoot).activeElement === target) return;
       if (!currentTarget.contains(relatedTarget)) setFocused(null);
     },
     onClickCapture(event) {

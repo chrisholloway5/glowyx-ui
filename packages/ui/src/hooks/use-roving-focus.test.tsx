@@ -351,6 +351,16 @@ describe("a removed item", () => {
     expect(stops()).toEqual(["c"]);
   });
 
+  it("hands on the focus also while the window is in the background", () => {
+    const { rerender } = render(<Group selected="a" />);
+    act(() => item("b").focus());
+    // The browser says blur then, but the item stays the one that has the focus.
+    fireEvent.blur(item("b"));
+    expect(active()).toBe("b");
+    rerender(<Group selected="a" keys={["a", "c", "d"]} />);
+    expect(focused()).toBe("c");
+  });
+
   it("doesn't take the focus back from where somebody has put it", () => {
     const { rerender } = render(<Group />);
     act(() => item("b").focus());
@@ -370,6 +380,34 @@ describe("a removed item", () => {
     fireEvent.click(screen.getByText("remove"));
     expect(focused()).toBe("two");
     expect(stops()).toEqual(["two"]);
+  });
+});
+
+/** Its refs are new with every render, so React takes them off and puts them on again each time. */
+function InlineRefs({ keys }: { keys: readonly string[] }) {
+  const { rootProps, itemProps } = useRovingFocus();
+  return (
+    <div role="toolbar" {...rootProps}>
+      {keys.map((key) => {
+        const { ref, ...props } = itemProps(key);
+        return (
+          <button key={key} type="button" ref={(element) => ref(element)} {...props}>
+            {key}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+describe("a ref written in place", () => {
+  it("doesn't render for ever, and still hands on the focus", () => {
+    const { rerender } = render(<InlineRefs keys={letters} />, { wrapper: StrictMode });
+    expect(stops()).toEqual(["a"]);
+    act(() => item("b").focus());
+    rerender(<InlineRefs keys={["a", "c", "d"]} />);
+    expect(focused()).toBe("c");
+    expect(stops()).toEqual(["c"]);
   });
 });
 
