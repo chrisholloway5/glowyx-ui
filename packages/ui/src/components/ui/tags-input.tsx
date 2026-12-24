@@ -491,8 +491,9 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
 
   const errorOf = (all: readonly string[], index: number): string | null => {
     if (index >= max) return labels.tooMany(max);
+    if (!validate) return null;
     const others = all.filter((_, i) => i !== index);
-    return validate?.(all[index] as string, others) || null;
+    return validate(all[index] as string, others) || null;
   };
   const errors = tags.map((_, index) => errorOf(tags, index));
   const firstWrong = errors.findIndex((error) => error !== null);
@@ -555,6 +556,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
         added.push(tag);
       }
     }
+    const before = latest.current[at];
     if (!isSameList(next, latest.current)) change(next, gone > 0 ? "edit" : "add", event);
     if (duplicates === "flash" && known.length > 0) {
       setFlashing(next.flatMap((tag, i) => (known.some((each) => isSame(each, tag)) ? [i] : [])));
@@ -566,6 +568,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       said.push(labels.invalid(next[wrong] as string, errorOf(next, wrong) as string));
     } else if (added.length > 0) said.push(labels.added(added));
     if (known.length > 0) said.push(labels.duplicate(known[0] as string));
+    else if (gone > 0 && added.length === 0) said.push(labels.removed(before as string));
     if (added.length > 0 && next.length >= max) said.push(labels.full(max));
     if (said.length > 0) announce(said.join(". "));
   };
@@ -683,6 +686,10 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
 
   const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
+    // Base UI empties the box with Escape once the list is gone. Here that key is the dialog's.
+    if (event.key === "Escape" && !isListOpen) {
+      (event as { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
+    }
     if (event.defaultPrevented || !canChange || !isPlainKey(event)) return;
     const { key, currentTarget } = event;
     if (key === "Enter" || key === "Tab") {

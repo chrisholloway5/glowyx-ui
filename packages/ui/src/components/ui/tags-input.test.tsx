@@ -266,6 +266,29 @@ describe("TagsInput", () => {
     expect(tags()).toEqual(["rye", "oat"]);
   });
 
+  it("goes on from the owner's tags when a removal is refused", async () => {
+    const onValueChange = vi.fn();
+    render(<TagsInput aria-label="Tags" value={["a", "b"]} onValueChange={onValueChange} />);
+    await userEvent.click(box());
+    await userEvent.keyboard("{ArrowLeft}{Delete}");
+    expect(tag("b")).toHaveFocus();
+    act(() => box().focus());
+    paste("c, d");
+    expect(onValueChange.mock.lastCall?.[0]).toEqual(["a", "b", "c", "d"]);
+    await userEvent.keyboard("x");
+    expect(box()).toHaveFocus();
+    expect(box()).toHaveValue("x");
+  });
+
+  it("says that a tag is gone when it was edited to nothing", async () => {
+    render(<Article defaultValue={["a", "b"]} />);
+    await userEvent.click(box());
+    await userEvent.keyboard("{ArrowLeft}{Enter}{Backspace}{Enter}");
+    expect(tags()).toEqual(["a"]);
+    expect(box()).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("b removed"));
+  });
+
   it("belongs to its Field: label, required, the reason, and the focus on the wrong tag", async () => {
     const onFormSubmit = vi.fn();
     const { container } = render(
@@ -323,6 +346,17 @@ describe("TagsInput", () => {
     expect(tags()).toEqual(["rye", "rye flour", "spel", "spelt"]);
     act(() => box().form?.requestSubmit());
     expect(onSend).toHaveBeenLastCalledWith(["rye", "rye flour", "spel", "spelt"]);
+  });
+
+  it("keeps the text at Escape when no suggestion is there", async () => {
+    render(<Article suggestions={["spelt"]} />);
+    await userEvent.type(box(), "spe");
+    expect(await screen.findAllByRole("option")).toHaveLength(1);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryAllByRole("option")).toEqual([]));
+    expect(box()).toHaveValue("spe");
+    await userEvent.keyboard("{Escape}");
+    expect(box()).toHaveValue("spe");
   });
 
   it("is a Field's own control with suggestions too", async () => {
