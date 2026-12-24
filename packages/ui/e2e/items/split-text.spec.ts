@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { itemPage, testEffectPage } from "./page.js";
 
-const { open } = effectPage("split-text");
+const { open } = itemPage("split-text");
 testEffectPage("split-text", open, { scene: "Headline" });
 
 /** What a piece looks like at `ms` of its own clock. */
@@ -25,9 +25,9 @@ const hidden = (root: Locator) =>
       }).length,
   );
 
-test("letters arrive in the first colour, cool through the second, and end in the text's own", async ({
-  page,
-}) => {
+test("letters arrive in the first colour, cool through the second, and end in the text's own", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Slow");
   const letter = root.locator("[data-split-text-letter]").first();
   expect(await at(letter, 0)).toMatchObject({ color: "rgb(255, 0, 0)", opacity: 0.003 });
@@ -42,7 +42,7 @@ test("letters arrive in the first colour, cool through the second, and end in th
   expect(low.top - (await at(word, 10_640)).top).toBeCloseTo(16, 0); // .4em of 40 px
 });
 
-test("new colours show at once, in mid-flight", async ({ page }) => {
+test("new colours show at once, in mid-flight", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Slow");
   await page.getByRole("button", { name: "Other colours" }).click();
   const letter = root.locator("[data-split-text-letter]").first();
@@ -50,7 +50,9 @@ test("new colours show at once, in mid-flight", async ({ page }) => {
 });
 
 for (const scene of ["Headline", "Long"]) {
-  test(`every letter of ${scene} has arrived within 1.3 seconds`, async ({ page }) => {
+  test(`every letter of ${scene} has arrived within 1.3 seconds`, { tag: "@engines" }, async ({
+    page,
+  }) => {
     // Held from the start, because on a busy machine they could be over before they are read.
     await page.addInitScript(() => {
       const sheet = new CSSStyleSheet();
@@ -69,13 +71,13 @@ for (const scene of ["Headline", "Long"]) {
   });
 }
 
-test("shows every letter without script", async ({ page }) => {
+test("shows every letter without script", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   await page.waitForTimeout(2000);
   expect(await hidden(root)).toBe(0);
 });
 
-test("is finished from the start under reduced motion", async ({ page }) => {
+test("is finished from the start under reduced motion", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const root = await open(page, "Slow", { hydrate: "never" });
   expect(await hidden(root)).toBe(0);
@@ -84,7 +86,10 @@ test("is finished from the start under reduced motion", async ({ page }) => {
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
 
-  test("keeps to the system's colours when they are forced", async ({ page, browserName }) => {
+  test("keeps to the system's colours when they are forced", { tag: "@engines" }, async ({
+    page,
+    browserName,
+  }) => {
     test.skip(browserName === "webkit", "it has no forced colours");
     const root = await open(page, "Slow");
     const text = await root.evaluate((el) => getComputedStyle(el.parentElement ?? el).color);
@@ -94,7 +99,7 @@ test.describe("in forced colours", () => {
   });
 });
 
-test("moves nothing beside it, and no letter sideways", async ({ page }) => {
+test("moves nothing beside it, and no letter sideways", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Slow");
   const places = () =>
     page.evaluate(() => ({
@@ -114,10 +119,9 @@ test("moves nothing beside it, and no letter sideways", async ({ page }) => {
 
 for (const dir of ["ltr", "rtl"] as const) {
   for (const width of [1280, 320]) {
-    test(`puts every word where plain text has it, ${dir} at ${width} px`, async ({
-      page,
-      browserName,
-    }) => {
+    test(`puts every word where plain text has it, ${dir} at ${width} px`, {
+      tag: "@engines",
+    }, async ({ page, browserName }) => {
       await page.setViewportSize({ width, height: 900 });
       // Without motion and script, because a reveal below the fold would be held.
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -166,7 +170,7 @@ for (const dir of ["ltr", "rtl"] as const) {
   }
 }
 
-test("is selected once, with its words whole", async ({ page }) => {
+test("is selected once, with its words whole", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline");
   await expect(root).toHaveAttribute("data-reveal", "done");
   // Engines differ about a space at the end.
@@ -180,7 +184,9 @@ test("is selected once, with its words whole", async ({ page }) => {
   expect(await selected()).toBe("moves");
 });
 
-test("breaks a word that is wider than the screen, and keeps a link's line", async ({ page }) => {
+test("breaks a word that is wider than the screen, and keeps a link's line", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Narrow");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -191,7 +197,9 @@ test("breaks a word that is wider than the screen, and keeps a link's line", asy
   expect(lines).toEqual(["underline", "underline", "underline"]);
 });
 
-test("draws the caller's line, on the text itself or on the link around it", async ({ page }) => {
+test("draws the caller's line, on the text itself or on the link around it", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Lines");
   const lines = (id: string) =>
     page
@@ -214,7 +222,9 @@ test("draws the caller's line, on the text itself or on the link around it", asy
   ).toEqual(["rgb(255, 0, 0)", "wavy", "3px"]);
 });
 
-test("leaves the page's own layers in their order when it is mounted later", async ({ page }) => {
+test("leaves the page's own layers in their order when it is mounted later", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Later");
   const colours = () =>
     page.evaluate(() =>
@@ -234,7 +244,9 @@ test("leaves the page's own layers in their order when it is mounted later", asy
   expect(await colours()).toEqual(own);
 });
 
-test("a link's line comes with its words, under the spaces too", async ({ page }) => {
+test("a link's line comes with its words, under the spaces too", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Lines");
   const gaps = page.getByTestId("parent").locator("[data-split-text-gap]");
   await expect(gaps).toHaveCount(2);
@@ -257,9 +269,9 @@ test("a link's line comes with its words, under the spaces too", async ({ page }
   }
 });
 
-test("the copy for screen readers doesn't make the page taller from inside a panel", async ({
-  page,
-}) => {
+test("the copy for screen readers doesn't make the page taller from inside a panel", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Panel");
   const [content, view] = await page.evaluate(() => [
     document.documentElement.scrollHeight,
