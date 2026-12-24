@@ -289,6 +289,10 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
 
   const last = steps.length - 1;
   const below = placement === "below";
+  // Letters are a little wider than digits, one with another.
+  const letters = Math.max(
+    ...steps.map((_, i) => text(i).length * (/\p{L}/u.test(text(i)) ? 1.15 : 1)),
+  );
   const children = (
     <>
       <span
@@ -301,11 +305,7 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
           last > 0 && below && "@md:order-last @md:basis-auto @md:text-end",
         )}
         // As wide as the longest, so that the slider doesn't move with it.
-        style={
-          last > 0 && below
-            ? { minWidth: `${Math.max(...steps.map((_, i) => text(i).length))}ch` }
-            : undefined
-        }
+        style={last > 0 && below ? { minWidth: `${Math.ceil(letters)}ch` } : undefined}
       >
         <bdi>{date}</bdi>
       </span>
@@ -346,7 +346,7 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
               >
                 <Slider.Indicator
                   data-slot="chart-player-range"
-                  className="select-none rounded-full bg-primary dark:shadow-[0_0_6px_color-mix(in_oklab,var(--primary)_60%,transparent)] forced-colors:bg-[Highlight]"
+                  className="select-none rounded-full bg-primary shadow-[0_0_6px_color-mix(in_oklab,var(--primary)_calc(60%_*_var(--glow-dark,0)),transparent)] forced-colors:bg-[Highlight]"
                 />
                 {steps.length < MARKS
                   ? steps.map((each, i) => (

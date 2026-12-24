@@ -335,7 +335,7 @@ function Active({ look }: { look: Look }) {
         <span
           key={item.key}
           data-slot={`${slot}-halo`}
-          className="absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color-mix(in_oklch,var(--chart-color)_20%,transparent)] dark:size-8 forced-colors:border-2 forced-colors:border-[CanvasText]"
+          className="absolute size-[calc(1.75rem_+_0.25rem_*_var(--glow-dark,0))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color-mix(in_oklch,var(--chart-color)_20%,transparent)] forced-colors:border-2 forced-colors:border-[CanvasText]"
           style={{
             ...colorOf(item.color),
             [level ? "left" : "top"]: percent(at),
