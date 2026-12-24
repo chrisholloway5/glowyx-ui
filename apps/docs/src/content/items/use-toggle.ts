@@ -51,7 +51,7 @@ export default {
     },
   ],
   signature:
-    "useToggle(initial?: boolean): [value: boolean, toggle: () => void, setValue: Dispatch<SetStateAction<boolean>>]\nuseToggle<const T>(values: readonly T[], initial?: T): [value: T, next: () => void, setValue: Dispatch<SetStateAction<T>>]",
+    "useToggle(initial?: boolean): [value: boolean, toggle: () => void, setValue: Dispatch<SetStateAction<boolean>>]\nuseToggle<const T>(values: readonly T[], initial?: NoInfer<T>): [value: T, next: () => void, setValue: Dispatch<SetStateAction<T>>]",
   parameters: {
     values: {
       type: "readonly T[]",

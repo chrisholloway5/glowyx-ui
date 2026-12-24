@@ -102,4 +102,12 @@ describe("useToggle", () => {
     expectTypeOf(on.current[0]).toEqualTypeOf<boolean>();
     expectTypeOf(on.current[1]).toEqualTypeOf<() => void>();
   });
+
+  it("doesn't let a slip of the pen in the first value become one of the list", () => {
+    // @ts-expect-error: "bord" isn't in the list
+    const { result } = renderHook(() => useToggle(["list", "board"], "bord"));
+    // What isn't in the list goes to the first next, as for a value that left it.
+    act(() => result.current[1]());
+    expect(result.current[0]).toBe("list");
+  });
 });

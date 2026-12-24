@@ -15,7 +15,7 @@ export function useToggle(
 ): [value: boolean, toggle: () => void, setValue: Dispatch<SetStateAction<boolean>>];
 export function useToggle<const T>(
   values: readonly T[],
-  initial?: T,
+  initial?: NoInfer<T>,
 ): [value: T, next: () => void, setValue: Dispatch<SetStateAction<T>>];
 export function useToggle(
   first: boolean | readonly unknown[] = false,
