@@ -2,11 +2,19 @@
 
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Alert,
   Aurora,
   Badge,
   Button,
   buttonVariants,
+  Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Combobox,
   ComboboxContent,
   ComboboxGroup,
@@ -27,6 +35,11 @@ import {
   MenuItem,
   MenuTrigger,
   PaginationLink,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   SelectContent,
   SelectGroup,
@@ -34,9 +47,18 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Switch,
+  Table,
+  TableBody,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Toggle,
+  ToggleGroup,
 } from "glowyx-ui";
-import { Component, type ReactElement, type ReactNode } from "react";
+import { Component, type ReactElement, type ReactNode, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** What "Coming from shadcn/ui" and "Style a part" say of props, values and slots. tsc checks the values. */
@@ -67,6 +89,25 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
 });
+
+/** The states that people bring along, on our controls. */
+function Plans() {
+  const [plan, setPlan] = useState("pro");
+  const [either, setEither] = useState<string | null>("pro");
+  const [views, setViews] = useState(["grid"]);
+  return (
+    <>
+      {/* @ts-expect-error The state has no room for null. */}
+      <Select value={plan} onValueChange={setPlan} />
+      <Select value={either} onValueChange={setEither} />
+      {/* @ts-expect-error A ToggleGroup's value is a list. */}
+      <ToggleGroup onValueChange={setPlan} />
+      <ToggleGroup multiple value={views} onValueChange={setViews} />
+      <RadioGroup value={plan} onValueChange={setPlan} />
+      <Tabs value={plan} onValueChange={setPlan} />
+    </>
+  );
+}
 
 describe("the names table", () => {
   it.each([
@@ -180,6 +221,73 @@ describe("the names table", () => {
     cleanup();
     await show(plan({ pro: "Pro plan" }));
     expect(screen.getByRole("combobox").textContent).toBe("Pro plan");
+  });
+
+  it("names the attributes that parts carry in place of data-state", async () => {
+    await show(
+      <>
+        <Tabs defaultValue="people">
+          <TabsList>
+            <TabsTrigger value="people">People</TabsTrigger>
+          </TabsList>
+          <TabsContent value="people">Three people</TabsContent>
+        </Tabs>
+        <Checkbox defaultChecked aria-label="News" />
+        <Switch defaultChecked aria-label="Sound" />
+        <RadioGroup defaultValue="pro">
+          <RadioGroupItem value="pro" aria-label="Pro" />
+        </RadioGroup>
+        <Toggle defaultPressed>Bold</Toggle>
+        <Accordion defaultValue={["fees"]}>
+          <AccordionItem value="fees">
+            <AccordionTrigger>Fees</AccordionTrigger>
+            <AccordionContent>None</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger>More</CollapsibleTrigger>
+          <CollapsibleContent>Details</CollapsibleContent>
+        </Collapsible>
+        <Popover defaultOpen>
+          <PopoverTrigger>Info</PopoverTrigger>
+          <PopoverContent>Hello</PopoverContent>
+        </Popover>
+      </>,
+    );
+    const slotsWith = (attribute: string) =>
+      [...document.querySelectorAll(`[data-slot][${attribute}]`)].map((part) =>
+        part.getAttribute("data-slot"),
+      );
+    expect(slotsWith("data-active")).toContain("tabs-trigger");
+    expect(slotsWith("data-checked")).toEqual(
+      expect.arrayContaining(["checkbox", "switch", "radio-group-item"]),
+    );
+    expect(slotsWith("data-pressed")).toContain("toggle");
+    expect(slotsWith("data-open")).toEqual(
+      expect.arrayContaining(["accordion-content", "collapsible-content", "popover-content"]),
+    );
+    expect(slotsWith("data-popup-open")).toEqual(["popover-trigger"]);
+    expect(slotsWith("data-panel-open")).toEqual(
+      expect.arrayContaining(["accordion-trigger", "collapsible-trigger"]),
+    );
+    expect(document.querySelectorAll("[data-state]")).toHaveLength(0);
+  });
+
+  it("colours a TableRow from data-state too", async () => {
+    await show(
+      <Table>
+        <TableBody>
+          <TableRow data-state="selected" />
+        </TableBody>
+      </Table>,
+    );
+    expect(screen.getByRole("row").className).toContain("data-[state=selected]:bg-");
+  });
+
+  // tsc checks what Plans holds. An expected error that isn't there fails it too.
+  it("needs room for null in a Select's state, and for a list in a ToggleGroup's", async () => {
+    await show(<Plans />);
+    expect(errors).toEqual([]);
   });
 
   it("names props and values that do something", async () => {

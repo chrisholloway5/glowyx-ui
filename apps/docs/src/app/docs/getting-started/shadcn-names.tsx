@@ -40,9 +40,32 @@ export const shadcnNames: NameRow[] = [
     note: (
       <>
         Such as <InlineCode>{'{ pro: "Pro" }'}</InlineCode>. Without it, a closed Select shows the
-        value, not its label.
+        value, not its label. Its <InlineCode>onValueChange</InlineCode> can give{" "}
+        <InlineCode>null</InlineCode>: TypeScript refuses{" "}
+        <InlineCode>onValueChange={"{setPlan}"}</InlineCode> until your state can hold it too.
       </>
     ),
+  },
+  {
+    shadcn: ["data-[state=active]:", "data-[state=checked]:", "data-[state=on]:"],
+    glowyx: ["data-active:", "data-checked:", "data-pressed:"],
+    note: (
+      <>
+        In your own classes: for a tab; for a Checkbox, a Switch or a radio button; and for a
+        Toggle. No part here has <InlineCode>data-state</InlineCode>, so the old classes give no
+        error and do nothing.
+      </>
+    ),
+  },
+  {
+    shadcn: ["data-[state=open]:"],
+    glowyx: ["data-open:", "data-popup-open:", "data-panel-open:"],
+    note: "The first on what opens, the second on a popup's trigger, the third on the trigger of an Accordion or Collapsible.",
+  },
+  {
+    shadcn: ['data-state="selected"'],
+    glowyx: ["data-selected"],
+    note: "On a TableRow, which takes both.",
   },
   {
     shadcn: ["DropdownMenu", "DropdownMenuItem"],
@@ -109,7 +132,16 @@ export const shadcnNames: NameRow[] = [
       </>
     ),
   },
-  { shadcn: ["ToggleGroupItem"], glowyx: ["Toggle"] },
+  {
+    shadcn: ["ToggleGroupItem"],
+    glowyx: ["Toggle"],
+    note: (
+      <>
+        A ToggleGroup&apos;s value is always a list. For{" "}
+        <InlineCode>{'type="multiple"'}</InlineCode>, write <InlineCode>multiple</InlineCode>.
+      </>
+    ),
+  },
   { shadcn: ["FieldSet", "FieldLegend"], glowyx: ["Fieldset", "FieldsetLegend"] },
   {
     shadcn: ['variant="destructive"'],
