@@ -482,7 +482,7 @@ export function paintMarks(
   context.globalAlpha = 1;
   context.globalCompositeOperation = "source-over";
   context.shadowColor = "transparent";
-  if ("filter" in context) context.filter = "none";
+  if (context.filter !== undefined) context.filter = "none";
   // A canvas in the page has the spaces of the text around it.
   if ("letterSpacing" in context) {
     context.letterSpacing = "0px";
