@@ -68,7 +68,7 @@ export interface BannerOwnProps {
    * Where that is remembered: `"local"` for good, `"session"` until the tab is closed, `"cookie"` where a
    * server can read it, or a store of your own. Default `"local"`.
    */
-  store?: UseDismissedOptions["store"];
+  store?: UseDismissedOptions["store"] | undefined;
   /** Whether it shows, when you hold that state yourself. */
   open?: boolean | undefined;
   /**
