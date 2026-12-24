@@ -3,7 +3,18 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useRef } from "react";
+import {
+  type CSSProperties,
+  type FocusEvent,
+  forwardRef,
+  type PointerEvent,
+  useEffect,
+  useRef,
+} from "react";
+import { type PointerFrame, usePointerFollow } from "../../hooks/use-pointer-follow.js";
+import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { type DockLabel, fit, push, range } from "../../lib/dock-lens.js";
+import { within } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
 
 // A rule that undoes one of the classes below starts with [data-glowyx-dock], so that it wins in the
@@ -65,6 +76,50 @@ export interface DockOwnProps {
 
 export type DockProps = Omit<useRender.ComponentProps<"nav">, "ref"> & DockOwnProps;
 
+/** An item where it rests: its left edge and its middle, in px from the bar's border box. */
+interface Cell {
+  el: HTMLElement;
+  left: number;
+  width: number;
+  middle: number;
+  /** Half the width of its label. */
+  half: number;
+}
+
+const itemsOf = (root: HTMLElement) =>
+  Array.from(root.querySelectorAll<HTMLElement>("[data-dock-item]"));
+
+const labelOf = (item: Element | undefined) =>
+  item?.querySelector<HTMLElement>("[data-dock-label]") ?? undefined;
+
+const halfOf = (item: Element) => (labelOf(item)?.offsetWidth ?? 0) / 2;
+
+/** The label floats beyond the icon. On a phone and on paper it stands under it. */
+const floats = (label: Element | undefined) =>
+  label !== undefined && getComputedStyle(label).position !== "static";
+
+function put(el: HTMLElement, name: string, value: number, unit = ""): void {
+  el.style.setProperty(`--glowyx-dock-${name}`, `${value.toFixed(unit ? 2 : 4)}${unit}`);
+}
+
+/** An item whose label shows, and where its middle is now. */
+interface Shown extends DockLabel {
+  el: HTMLElement;
+}
+
+/** An item as it is drawn now. */
+function shownAt(el: HTMLElement): Shown {
+  const { left, width } = el.getBoundingClientRect();
+  return { el, at: left + width / 2, half: halfOf(el) };
+}
+
+/** Keeps one or two labels on a page of this width, and apart. The first one stays put if it can. */
+function place(first: Shown, second: Shown | undefined, width: number): void {
+  const [a, b] = fit(first, second, width);
+  put(first.el, "nudge", a, "px");
+  if (second) put(second.el, "nudge", b, "px");
+}
+
 /**
  * A bar of icon links or buttons that grow under the pointer, each over a small lamp. Its children
  * are DockItems. For tools instead of pages, pass `render={<div role="group" />}`.
@@ -84,11 +139,166 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
+  const bar = useRef<{
+    box?: PointerFrame["box"];
+    cells: Cell[];
+    /** The labels float, and there is one row. */
+    lens: boolean;
+    /** What the icon at the pointer may gain: .4 at a magnification of 1.4. */
+    most: number;
+    /** Width of the page without its scrollbar. */
+    page: number;
+  }>({ cells: [], lens: false, most: 0, page: 0 });
+  // The items, not what was measured of them: a scroll measures again, and the marks stay.
+  const marked = useRef<{ active?: HTMLElement | undefined; beside?: HTMLElement | undefined }>({});
+
+  /** Moves a mark to another item. A label that was put away may show at the next visit. */
+  const mark = (name: "active" | "beside", to: HTMLElement | undefined) => {
+    const from = marked.current[name];
+    if (from === to) return;
+    marked.current[name] = to;
+    from?.removeAttribute(`data-${name}`);
+    if (from && !from.matches(":focus-visible")) from.removeAttribute("data-dismissed");
+    to?.setAttribute(`data-${name}`, "");
+  };
+
+  usePointerFollow(
+    ref,
+    ({ x, y, presence, box }) => {
+      const root = ref.current;
+      if (!root) return;
+      const now = bar.current;
+
+      if (now.box !== box) {
+        // All reads, before anything is written. Offsets leave transforms out.
+        now.box = box;
+        const items = itemsOf(root);
+        const [first] = items;
+        now.lens = floats(labelOf(first)) && items.every((el) => el.offsetTop === first?.offsetTop);
+        now.cells = items.map((el) => ({
+          el,
+          left: el.offsetLeft + root.clientLeft,
+          width: el.offsetWidth,
+          middle: el.offsetTop + root.clientTop + el.offsetHeight / 2,
+          half: halfOf(el),
+        }));
+        now.page = document.documentElement.clientWidth;
+        const room = Math.min(box.left, now.page - box.left - box.width);
+        const wanted = within(magnification, 1, 2, 1.4) - 1;
+        now.most = now.lens ? Math.max(0, Math.min(wanted, (2 * (room - 8)) / range)) : 0;
+      }
+
+      const extra = now.most * presence;
+      const shown = new Map<HTMLElement | undefined, Shown>();
+      let nearest: HTMLElement | undefined;
+      let best = Number.POSITIVE_INFINITY;
+      for (const { el, left, width, middle, half } of now.cells) {
+        const a = left + push(left - x, extra);
+        const b = left + width + push(left + width - x, extra);
+        const centre = left + width / 2;
+        const far = Math.hypot(centre - x, now.lens ? 0 : middle - y);
+        const near = Math.max(0, 1 - far / range);
+        put(el, "shift", (a + b) / 2 - centre, "px");
+        put(el, "scale", width ? (b - a) / width : 1);
+        put(el, "lamp", near * near * presence);
+        shown.set(el, { el, at: box.left + (a + b) / 2, half });
+        if (far < best) {
+          best = far;
+          nearest = el;
+        }
+      }
+      put(root, "start", push(-x, extra), "px");
+      put(root, "end", push(box.width - x, extra), "px");
+
+      const active = presence > 0.35 ? nearest : undefined;
+      // The pointer on one item and focus on another: both labels stay, as WCAG 1.4.13 asks.
+      const other = active?.matches(":focus-visible") ? ":hover" : ":focus-visible";
+      const beside =
+        active && now.lens
+          ? now.cells.find(({ el }) => el !== active && el.matches(other))?.el
+          : undefined;
+      // Placed before it shows: WebKit goes on scrolling to where a label once stood outside the page.
+      const first = shown.get(active);
+      if (first && now.lens) place(first, shown.get(beside), now.page);
+      mark("active", active);
+      mark("beside", beside);
+    },
+    {
+      direct: true,
+      focus: true,
+      // Sliding along a label must not light the item behind it and take the label away.
+      answer: ({ target }) => {
+        const over = target instanceof Element ? target.closest("[data-dock-label]") : null;
+        return over && floats(over) ? "hold" : "follow";
+      },
+    },
+  );
+
+  const reduced = useReducedMotion();
+
+  // Without the hook, `:hover` shows a label before any handler runs, and Chromium and WebKit go on
+  // scrolling to where it first stood. So each one has its place before anyone comes.
+  useEffect(() => {
+    if (!reduced) return;
+    const placeAll = () => {
+      const root = ref.current;
+      if (!root) return;
+      const width = document.documentElement.clientWidth;
+      for (const one of itemsOf(root).map(shownAt)) place(one, undefined, width);
+    };
+    placeAll();
+    window.addEventListener("resize", placeAll);
+    return () => window.removeEventListener("resize", placeAll);
+  }, [reduced]);
+
+  // WCAG 1.4.13: Escape puts the labels away without moving the pointer or the focus.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const root = ref.current;
+      if (event.key !== "Escape" || !root) return;
+      const followed = root.hasAttribute("data-following");
+      for (const el of itemsOf(root)) {
+        const up = followed
+          ? el.matches("[data-active],[data-beside]")
+          : el.matches(":hover") || el.matches(":focus-visible");
+        if (up) el.setAttribute("data-dismissed", "");
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  /** The pointer or the focus has reached something in the bar. */
+  const onReach = ({ target, relatedTarget }: PointerEvent | FocusEvent) => {
+    const root = ref.current;
+    const item = target instanceof Element ? target.closest<HTMLElement>("[data-dock-item]") : null;
+    if (!root || !item) return;
+    // From one piece of the item to another is no new visit.
+    if (!(relatedTarget instanceof Node && item.contains(relatedTarget)))
+      item.removeAttribute("data-dismissed");
+    // Under reduced motion the hook isn't there to place the labels.
+    if (root.hasAttribute("data-following") || !floats(labelOf(item))) return;
+    const second = itemsOf(root).find(
+      (el) => el !== item && (el.matches(":hover") || el.matches(":focus-visible")),
+    );
+    place(shownAt(item), second && shownAt(second), document.documentElement.clientWidth);
+  };
+
+  /** Focus or the pointer has gone from the bar while the other one leads: no frame will say so. */
+  const onGone = () => {
+    const { beside } = marked.current;
+    if (beside && !beside.matches(":hover") && !beside.matches(":focus-visible"))
+      mark("beside", undefined);
+  };
 
   const own: Record<string, unknown> = {
     "aria-label": label,
     "data-glowyx-dock": "",
     "data-side": side,
+    onPointerOver: onReach,
+    onFocus: onReach,
+    onPointerLeave: onGone,
+    onBlur: onGone,
     className: cn(
       "glowyx relative isolate box-border inline-block max-w-full rounded-xl border border-border bg-card p-2 text-card-foreground shadow-foreground/6 shadow-xs",
       className,
