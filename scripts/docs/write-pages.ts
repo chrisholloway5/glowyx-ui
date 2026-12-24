@@ -95,9 +95,10 @@ function pagesOf(item: PageItem): [path: string, text: string][] {
   if (kind === "font") {
     const { import: name, subsets, weights } = item.font;
     // Next.js reads the call as it stands here, and serves the files itself.
-    const load = `const font = ${name}({ subsets: ${JSON.stringify(subsets)}, ${
-      weights ? `weight: ${JSON.stringify(weights)}, ` : ""
-    }display: "swap" });`;
+    const load = `const font = ${name}({ ${
+      // A font without any to choose from takes no such option.
+      subsets.length > 0 ? `subsets: ${JSON.stringify(subsets)}, ` : ""
+    }${weights ? `weight: ${JSON.stringify(weights)}, ` : ""}display: "swap" });`;
     return [
       [
         main,

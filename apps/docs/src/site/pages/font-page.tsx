@@ -55,8 +55,7 @@ export function FontPage({ item, className }: { item: FontItem; className: strin
                   title="app/layout.tsx"
                   code={`import { ${font.import} } from "next/font/google";
 
-const font = ${font.import}({
-  subsets: [${list(font.subsets)}],${weight}
+const font = ${font.import}({${font.subsets.length > 0 ? `\n  subsets: [${list(font.subsets)}],` : ""}${weight}
   variable: "${font.variable}",
 });
 
@@ -112,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ) : (
             "as a variable font, in every weight it has"
           )}
-          , for these scripts: {font.subsets.join(", ")}.
+          {font.subsets.length > 0 ? `, for these scripts: ${font.subsets.join(", ")}` : null}.
         </P>
       </Section>
     </div>
