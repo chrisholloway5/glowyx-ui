@@ -186,7 +186,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Chat and AI** (22)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
 - [**Commerce** (32)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
 - [**App templates** (1)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard
-- [**Themes and styles** (10)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Clear signals mode, Frosted surfaces, Gradients, Grey presets, Lines and edges, More contrast mode
+- [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
 - [**Typography** (11)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
 - [**Fonts and pairings** (150)](https://glowyx-ui.com/docs/fonts/): Inter, Geist, Playfair Display, JetBrains Mono, Atkinson Hyperlegible Next, Noto Sans Arabic, Noto Sans JP, Editorial Pairing
 - [**Hooks** (102)](https://glowyx-ui.com/docs/hooks/): useCopy, useHotkey, useMediaQuery, useInView, useUndo, useScrollLock, useDataTable, useVirtualRows

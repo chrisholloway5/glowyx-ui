@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (22) ·
 [Commerce](#commerce) (32) ·
 [App templates](#app-templates) (1) ·
-[Themes and styles](#themes-and-styles) (10) ·
+[Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (11) ·
 [Fonts and pairings](#fonts-and-pairings) (150) ·
 [Hooks](#hooks) (102)
@@ -527,14 +527,21 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/) | Eighteen colours for buttons, links and focus, over any theme and any grey. |
 | [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/) | Status colours over any theme that people who confuse red and green can tell apart. |
+| [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/) | Seven corner styles, from square to full, for a page or a part of it. |
+| [Density presets](https://glowyx-ui.com/docs/themes/preset-density/) | Four densities that change heights and gaps, never the reading size. |
+| [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/) | Six kinds of depth: flat, line, quiet, soft, deep and hard. |
+| [Field presets](https://glowyx-ui.com/docs/themes/preset-field/) | Four looks for everything people type and pick in: outline, filled, underline, plain. |
+| [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/) | Five focus styles that are all strong enough to find at a glance. |
 | [Frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/) | Twelve see-through surfaces as classes, on which words stay readable whatever is behind. |
 | [Glowyx theme](https://glowyx-ui.com/docs/themes/theme/) | The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens. |
 | [Gradients](https://glowyx-ui.com/docs/themes/effect-gradients/) | Seventy-two gradients as classes, each with the text colour that reads on it. |
 | [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/) | Six casts for the greys of a page: neutral, cool, violet, green, sand or clay. |
 | [Lines and edges](https://glowyx-ui.com/docs/themes/effect-lines/) | Fourteen edges for boxes and six dividers as classes. |
 | [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) | Lifts any theme to 7:1 text and clear edges when somebody asks for it. |
+| [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/) | Five temperaments, from no movement at all to springy. |
 | [Night presets](https://glowyx-ui.com/docs/themes/preset-night/) | Two other darks for any theme: dimmed for long hours, true black for OLED screens. |
 | [Shadows](https://glowyx-ui.com/docs/themes/effect-shadows/) | Forty-eight shadows as classes, in eight characters and six heights. |
+| [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) | Four text sizes for a page or a part of it, on top of what the browser is set to. |
 
 ## Typography
 
