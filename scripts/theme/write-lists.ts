@@ -96,22 +96,25 @@ export interface TokenRows {
 export const tokenGroups: readonly TokenRows[] = ${JSON.stringify(groups)};`;
 }
 
+/** A theme's source for a mode, a step of a colour scale or the text on it, and a named style. */
+const OWN_VALUE = /--glowyx-(?:(?:light|dark)-[\w-]+|[a-z]+-(?:a?\d+|on))\s*:|@utility\s/g;
+
 /**
  * How many variables there are, each once however many modes it has, and how many ready values and styles
- * for them: each colour of a theme by day and by night, the wireframe mode's, and each \`@utility\`, which
- * is how a file names a shadow or a gradient.
+ * for them: each colour of a theme by day and by night, the wireframe mode's, each step of a colour scale,
+ * and each `@utility`, which is how a file names a shadow or a gradient.
  */
 export function themeCounts(library: Library) {
   const groups = groupsOf(library);
   const tokens = groups.flatMap((group) => group.tokens).filter(isDeclared);
   const colours = tokens.filter(({ type }) => type === "color");
-  const inFiles = library
-    .files(`${SOURCES}/themes`)
+  const inFiles = [`${SOURCES}/themes`, `${SOURCES}/styles/colors`]
+    .flatMap((folder) => library.files(folder))
     .filter((path) => path.endsWith(".css"))
     .sort(byPath)
     .reduce((sum, path) => {
       const css = library.read(path).replace(/\/\*[\s\S]*?\*\//g, "");
-      return sum + (css.match(/--glowyx-(?:light|dark)-[\w-]+\s*:|@utility\s/g) ?? []).length;
+      return sum + (css.match(OWN_VALUE) ?? []).length;
     }, 0);
   // Day and night, of the default theme and of the wireframe mode.
   return { variables: counted(groups).length, styles: colours.length * 4 + inFiles };

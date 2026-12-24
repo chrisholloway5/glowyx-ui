@@ -1,0 +1,33 @@
+/* Written by `node scripts/theme/color-scales.ts`. Don't edit it. */
+@layer theme {
+  :host,
+  :root {
+    --glowyx-black-a1: oklch(0 0 0 / 0.03);
+    --glowyx-black-a2: oklch(0 0 0 / 0.06);
+    --glowyx-black-a3: oklch(0 0 0 / 0.1);
+    --glowyx-black-a4: oklch(0 0 0 / 0.15);
+    --glowyx-black-a5: oklch(0 0 0 / 0.2);
+    --glowyx-black-a6: oklch(0 0 0 / 0.3);
+    --glowyx-black-a7: oklch(0 0 0 / 0.4);
+    --glowyx-black-a8: oklch(0 0 0 / 0.5);
+    --glowyx-black-a9: oklch(0 0 0 / 0.6);
+    --glowyx-black-a10: oklch(0 0 0 / 0.7);
+    --glowyx-black-a11: oklch(0 0 0 / 0.8);
+    --glowyx-black-a12: oklch(0 0 0 / 0.9);
+  }
+}
+
+@theme default inline {
+  --color-black-a1: var(--glowyx-black-a1);
+  --color-black-a2: var(--glowyx-black-a2);
+  --color-black-a3: var(--glowyx-black-a3);
+  --color-black-a4: var(--glowyx-black-a4);
+  --color-black-a5: var(--glowyx-black-a5);
+  --color-black-a6: var(--glowyx-black-a6);
+  --color-black-a7: var(--glowyx-black-a7);
+  --color-black-a8: var(--glowyx-black-a8);
+  --color-black-a9: var(--glowyx-black-a9);
+  --color-black-a10: var(--glowyx-black-a10);
+  --color-black-a11: var(--glowyx-black-a11);
+  --color-black-a12: var(--glowyx-black-a12);
+}

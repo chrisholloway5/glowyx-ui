@@ -1,0 +1,87 @@
+/* Written by `node scripts/theme/color-scales.ts`. Don't edit it. */
+@layer theme {
+  .dark .light,
+  :host(.dark) .light,
+  :host,
+  :root {
+    --glowyx-cyan-1: oklch(0.99 0.003 212);
+    --glowyx-cyan-2: oklch(0.975 0.008 212);
+    --glowyx-cyan-3: oklch(0.95 0.02 212);
+    --glowyx-cyan-4: oklch(0.925 0.033 212);
+    --glowyx-cyan-5: oklch(0.895 0.045 212);
+    --glowyx-cyan-6: oklch(0.85 0.055 212);
+    --glowyx-cyan-7: oklch(0.78 0.069 212);
+    --glowyx-cyan-8: oklch(0.64 0.102 212);
+    --glowyx-cyan-9: oklch(0.7 0.12 212);
+    --glowyx-cyan-10: oklch(0.65 0.113 212);
+    --glowyx-cyan-11: oklch(0.488 0.085 212);
+    --glowyx-cyan-12: oklch(0.3 0.052 212);
+    --glowyx-cyan-a1: transparent;
+    --glowyx-cyan-a2: oklch(0.57 0.104 221 / 0.033);
+    --glowyx-cyan-a3: oklch(0.636 0.116 220.5 / 0.101);
+    --glowyx-cyan-a4: oklch(0.657 0.12 220.5 / 0.172);
+    --glowyx-cyan-a5: oklch(0.6488 0.1182 220.16 / 0.249);
+    --glowyx-cyan-a6: oklch(0.61 0.111 220 / 0.339);
+    --glowyx-cyan-a7: oklch(0.57 0.103 219 / 0.477);
+    --glowyx-cyan-a8: oklch(0.5832 0.1032 215.34 / 0.841);
+    --glowyx-cyan-a9: oklch(0.685 0.12 213.3 / 0.936);
+    --glowyx-cyan-a10: oklch(0.648 0.113 212.2 / 0.991);
+    --glowyx-cyan-a11: oklch(0.488 0.085 212 / 0.999);
+    --glowyx-cyan-a12: oklch(0.2978 0.0519 212.11 / 0.997);
+    --glowyx-cyan-on: oklch(0 0 0);
+  }
+
+  :host(.dark),
+  .dark {
+    --glowyx-cyan-1: oklch(0.17 0.017 212);
+    --glowyx-cyan-2: oklch(0.2 0.021 212);
+    --glowyx-cyan-3: oklch(0.245 0.036 212);
+    --glowyx-cyan-4: oklch(0.285 0.048 212);
+    --glowyx-cyan-5: oklch(0.33 0.057 212);
+    --glowyx-cyan-6: oklch(0.385 0.062 212);
+    --glowyx-cyan-7: oklch(0.46 0.072 212);
+    --glowyx-cyan-8: oklch(0.56 0.09 212);
+    --glowyx-cyan-10: oklch(0.75 0.12 212);
+    --glowyx-cyan-11: oklch(0.8 0.09 212);
+    --glowyx-cyan-12: oklch(0.95 0.03 212);
+    --glowyx-cyan-a2: oklch(0.89 0.115 204 / 0.032);
+    --glowyx-cyan-a3: oklch(0.83 0.144 213 / 0.095);
+    --glowyx-cyan-a4: oklch(0.3656 0.064 213.21 / 0.574);
+    --glowyx-cyan-a5: oklch(0.3722 0.065 212.55 / 0.781);
+    --glowyx-cyan-a6: oklch(0.8351 0.1423 212.38 / 0.284);
+    --glowyx-cyan-a7: oklch(0.842 0.1376 211.94 / 0.388);
+    --glowyx-cyan-a8: oklch(0.8412 0.1383 211.95 / 0.54);
+    --glowyx-cyan-a9: oklch(0.8355 0.1438 211.87 / 0.771);
+    --glowyx-cyan-a10: oklch(0.8444 0.1357 211.84 / 0.841);
+    --glowyx-cyan-a11: oklch(0.8849 0.0996 211.61 / 0.864);
+    --glowyx-cyan-a12: oklch(0.9649 0.0301 210.85 / 0.978);
+  }
+}
+
+@theme default inline {
+  --color-cyan-1: var(--glowyx-cyan-1);
+  --color-cyan-2: var(--glowyx-cyan-2);
+  --color-cyan-3: var(--glowyx-cyan-3);
+  --color-cyan-4: var(--glowyx-cyan-4);
+  --color-cyan-5: var(--glowyx-cyan-5);
+  --color-cyan-6: var(--glowyx-cyan-6);
+  --color-cyan-7: var(--glowyx-cyan-7);
+  --color-cyan-8: var(--glowyx-cyan-8);
+  --color-cyan-9: var(--glowyx-cyan-9);
+  --color-cyan-10: var(--glowyx-cyan-10);
+  --color-cyan-11: var(--glowyx-cyan-11);
+  --color-cyan-12: var(--glowyx-cyan-12);
+  --color-cyan-a1: var(--glowyx-cyan-a1);
+  --color-cyan-a2: var(--glowyx-cyan-a2);
+  --color-cyan-a3: var(--glowyx-cyan-a3);
+  --color-cyan-a4: var(--glowyx-cyan-a4);
+  --color-cyan-a5: var(--glowyx-cyan-a5);
+  --color-cyan-a6: var(--glowyx-cyan-a6);
+  --color-cyan-a7: var(--glowyx-cyan-a7);
+  --color-cyan-a8: var(--glowyx-cyan-a8);
+  --color-cyan-a9: var(--glowyx-cyan-a9);
+  --color-cyan-a10: var(--glowyx-cyan-a10);
+  --color-cyan-a11: var(--glowyx-cyan-a11);
+  --color-cyan-a12: var(--glowyx-cyan-a12);
+  --color-cyan-on: var(--glowyx-cyan-on);
+}
