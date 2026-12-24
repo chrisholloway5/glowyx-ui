@@ -248,6 +248,19 @@ describe("CheckboxCard", () => {
 });
 
 describe("SwitchCard", () => {
+  it("has its switch at the end, also when the prop is passed on without a value", () => {
+    render(
+      <>
+        <SwitchCard aria-label="One" />
+        <SwitchCard aria-label="Two" indicator={undefined} />
+        <SwitchCard aria-label="Three" indicator="start" />
+      </>,
+    );
+    const [one, two, three] = screen.getAllByRole("switch").map((each) => each.className);
+    expect(two).toBe(one);
+    expect(three).not.toBe(one);
+  });
+
   it("is a switch, named and described as the others", async () => {
     const onCheckedChange = vi.fn();
     const user = userEvent.setup();

@@ -73,7 +73,7 @@ const metaProps: PropDocs<ChoiceCardMetaOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Set it when a link or a button is inside. A press there does its own work and doesn't choose the card, and it isn't read with the choice.",
+      "Set it when a link, a button or another control is inside. A press there does its own work and doesn't choose the card, and it isn't read with the choice.",
   },
 };
 

@@ -42,7 +42,7 @@ export interface ChoiceCardOwnProps {
   /** The style of the card. */
   style?: CSSProperties | undefined;
   /** The parts: ChoiceCardMedia first, then the title, the description and the meta. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
@@ -76,13 +76,44 @@ function pressControl(event: MouseEvent<HTMLElement>) {
   control.click();
 }
 
+/**
+ * What `choiceClasses.selected` and `.states` do, but for the card's own control alone: a switch in
+ * the meta that is on, or a stepper at its minimum, says nothing about the card.
+ */
+const stateClasses = [
+  // In :where, so that every other state wins over it.
+  "[@media(hover:hover)]:[&:where(:hover:not(:has(>:is([data-disabled],[data-readonly]))))]:[--choice-edge:color-mix(in_oklab,var(--input)_60%,var(--foreground))]",
+  "has-[>[data-checked]]:inset-ring has-[>[data-checked]]:inset-ring-(color:--choice-edge) has-[>[data-checked]]:[--choice-edge:var(--primary)]",
+  "has-[>[data-checked]]:[--choice-bg:color-mix(in_oklab,var(--primary)_8%,var(--background))]",
+  // In the dark, what is chosen gives a little light.
+  "has-[>[data-checked]]:shadow-[0_0_1.25rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*28%),transparent)]",
+  // Drawn over a picture that runs to the edge, which would cover the ring of the frame.
+  "after:pointer-events-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)-1px)] has-[>[data-checked]]:after:inset-ring has-[>[data-checked]]:after:inset-ring-(color:--choice-edge)",
+  "forced-colors:has-[>[data-checked]]:border-[Highlight]",
+  // The control's ring goes around the card.
+  "has-[>[data-slot=choice-card-control]:focus-visible]:ring-[3px] has-[>[data-slot=choice-card-control]:focus-visible]:ring-ring",
+  "has-[>[data-slot=choice-card-control]:focus-visible]:ring-offset-2 has-[>[data-slot=choice-card-control]:focus-visible]:ring-offset-background",
+  "has-[>[data-slot=choice-card-control]:focus-visible]:outline-hidden",
+  // An error of a group is said once, below it. Only what stands alone turns red as a whole.
+  "[&:not([role=group]_*,[role=radiogroup]_*):has(>:is([data-invalid],[aria-invalid=true]))]:[--choice-edge:var(--destructive)]",
+  "forced-colors:[&:not([role=group]_*,[role=radiogroup]_*):has(>:is([data-invalid],[aria-invalid=true]))]:border-dashed",
+  // Read-only keeps its contrast and loses what invites a press.
+  "[&:has(>[data-readonly])]:cursor-default [&:has(>[data-readonly])]:[--choice-bg:var(--muted)]",
+  // What describes a disabled card may say why it is, so that isn't dimmed with the rest.
+  "has-[>[data-disabled]]:cursor-not-allowed has-[>[data-disabled]]:[&>:not([data-slot=choice-card-description],[data-slot=choice-card-meta])]:opacity-50!",
+  "forced-colors:[&:has(>[data-disabled])]:border-[GrayText] forced-colors:[&:has(>[data-disabled])]:text-[GrayText]",
+  "forced-colors:has-[>[data-disabled]]:[&>*]:opacity-100!",
+].join(" ");
+
 const layoutClasses = {
   // The columns: control, media, text, meta, control. What isn't there takes no room, so the parts
   // have margins and not a gap.
   row: [
-    "grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] grid-rows-[auto_1fr] items-start",
-    // A title alone stands in the middle of its icon.
-    "not-has-[>[data-slot=choice-card-description]]:grid-rows-[1fr] not-has-[>[data-slot=choice-card-description]]:items-center",
+    // A long price wraps before it leaves the title no room.
+    "grid-cols-[auto_auto_minmax(0,1fr)_fit-content(50%)_auto] grid-rows-[auto_1fr] items-start",
+    // A title alone stands in the middle of its icon, and in the first row: in a card that a
+    // neighbour makes higher, it stays on one line with the neighbour's.
+    "not-has-[>[data-slot=choice-card-description]]:items-center not-has-[>[data-slot=choice-card-description]]:*:row-end-2",
   ].join(" "),
   // The last row takes what a higher neighbour leaves over, so that prices stand on one line.
   stack: [
@@ -97,6 +128,25 @@ const controlClasses = {
     start:
       "col-start-1 row-start-1 me-3 [[data-slot=choice-card]:has(>[data-slot=choice-card-media])>&]:row-start-2",
     end: "col-start-3 row-start-1 ms-3 [[data-slot=choice-card]:has(>[data-slot=choice-card-media])>&]:row-start-2",
+  },
+};
+
+/** A control in the corner: on the title's first line, or on the picture above it. */
+const cornerClasses = {
+  sm: "end-3 top-[calc(--spacing(3)+(1lh-1rem)/2)]",
+  md: "end-4 top-[calc(--spacing(4)+(1lh-1rem)/2)]",
+  lg: "end-5 top-[calc(--spacing(5)+(1lh-1rem)/2)]",
+};
+const onPicture =
+  "[[data-slot=choice-card]:has(>[data-slot=choice-card-media][data-variant=picture])>&]:end-3 [[data-slot=choice-card]:has(>[data-slot=choice-card-media][data-variant=picture])>&]:top-3";
+
+/** Room for it beside the text. Media in a stack stand there instead. */
+const cornerRoom = {
+  row: { sm: "pe-10", md: "pe-11", lg: "pe-12" },
+  stack: {
+    sm: "not-has-[>[data-slot=choice-card-media]]:pe-10",
+    md: "not-has-[>[data-slot=choice-card-media]]:pe-11",
+    lg: "not-has-[>[data-slot=choice-card-media]]:pe-12",
   },
 };
 
@@ -147,7 +197,9 @@ function useCard(
       !inCorner && controlClasses[layout][indicator],
       !inCorner && firstLine[kind === "switch" ? "switch" : "small"],
       // Above a picture.
-      inCorner && "absolute end-3 top-3 z-1",
+      inCorner && ["absolute z-1", cornerClasses[size], layout === "stack" && onPicture],
+      // Its ring goes around the card.
+      "[&:focus-visible]:outline-none [&:focus-visible]:ring-0 [&:focus-visible]:ring-offset-0",
       // Still there for the keys and for screen readers. The tick stands in for it.
       indicator === "none" && "opacity-0!",
       // The group is wrong: its marks say so, without a red frame for each card.
@@ -165,21 +217,10 @@ function useCard(
       className={cn(
         choiceClasses.surface,
         choiceClasses.size[size],
-        choiceClasses.selected,
-        choiceClasses.states,
+        stateClasses,
         "grid gap-0",
         layoutClasses[layout],
-        inCorner && layout === "row" && "pe-10",
-        // An error of a group is said once, below it. Only what stands alone turns red as a whole.
-        "[&:not([role=group]_*,[role=radiogroup]_*):has(>:is([data-invalid],[aria-invalid=true]))]:[--choice-edge:var(--destructive)]",
-        "forced-colors:[&:not([role=group]_*,[role=radiogroup]_*):has(>:is([data-invalid],[aria-invalid=true]))]:border-dashed",
-        // Drawn over a picture that runs to the edge, which would cover the ring of the frame.
-        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)-1px)] has-data-checked:after:inset-ring has-data-checked:after:inset-ring-(color:--choice-edge)",
-        // In the dark, what is chosen gives a little light.
-        "has-data-checked:shadow-[0_0_1.25rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*28%),transparent)]",
-        // What describes a disabled card may say why it is, so that isn't dimmed with the rest.
-        "has-data-disabled:opacity-100 has-data-disabled:[&>:not([data-slot=choice-card-description],[data-slot=choice-card-meta])]:opacity-50!",
-        "forced-colors:has-data-disabled:[&>*]:opacity-100!",
+        inCorner && cornerRoom[layout][size],
         className,
       )}
       style={style}
@@ -255,7 +296,10 @@ export interface SwitchCardProps
  * other prop goes to the switch.
  */
 export const SwitchCard = forwardRef<HTMLElement, SwitchCardProps>(function SwitchCard(props, ref) {
-  const [own, rest] = split<ChoiceCardOwnProps & typeof props>({ indicator: "end", ...props });
+  const [own, rest] = split<ChoiceCardOwnProps & typeof props>({
+    ...props,
+    indicator: props.indicator ?? "end",
+  });
   const { control, draw } = useCard(own, rest, "switch");
   return draw(<Switch ref={ref} {...rest} {...control} />);
 });
@@ -299,6 +343,7 @@ export const ChoiceCardMedia = forwardRef<HTMLElement, ChoiceCardMediaProps>(
       ),
       props,
       ref,
+      { "data-variant": variant },
     );
   },
 );
@@ -350,7 +395,7 @@ export const ChoiceCardDescription = forwardRef<HTMLElement, ChoiceCardDescripti
 
 export interface ChoiceCardMetaOwnProps {
   /**
-   * Says that a link or a button is in it: a press there does its own work and doesn't choose the
+   * Says that a link, a button or another control is in it: a press there does its own work and doesn't choose the
    * card, and it isn't read with the choice. Default `false`.
    */
   interactive?: boolean | undefined;
@@ -375,8 +420,9 @@ export const ChoiceCardMeta = forwardRef<HTMLElement, ChoiceCardMetaProps>(funct
         : "col-start-2 mt-3 self-end justify-self-start",
       interactive && "cursor-auto",
     ),
-    { ...props, id, ...(interactive && { "data-interactive": "" }) } as typeof props,
+    { ...props, id },
     ref,
+    { "data-interactive": interactive ? "" : undefined },
   );
 });
 

@@ -4,7 +4,7 @@ import { fixture } from "../support.js";
 const open = fixture("../items/choice-card.fixture");
 
 const cards = (page: Page) =>
-  page.locator("[data-slot=choice-card]").evaluateAll((all) =>
+  page.locator("#cards [data-slot=choice-card]").evaluateAll((all) =>
     all.map((card) => {
       const { x, y, width, height } = card.getBoundingClientRect();
       return [x, y, width, height].map(Math.round);
@@ -54,4 +54,56 @@ test("marking a text with the mouse chooses nothing, and neither does a link", a
   // The mark is gone, so a plain press chooses again.
   await text.click();
   await expect(team).toBeChecked();
+});
+
+/** What a card looks like, without its place and size. */
+const look = (page: Page, id: string) =>
+  page.getByTestId(id).evaluate((control) => {
+    const card = control.closest("[data-slot=choice-card]") as HTMLElement;
+    const title = card.querySelector("[data-slot=choice-card-title]") as HTMLElement;
+    const { borderColor, backgroundColor, boxShadow, cursor, opacity } = getComputedStyle(card);
+    return [
+      borderColor,
+      backgroundColor,
+      boxShadow,
+      cursor,
+      opacity,
+      getComputedStyle(title).opacity,
+    ];
+  });
+
+test("what is on or disabled inside of a card is no state of the card", async ({ page }) => {
+  await open(page);
+  const plain = await look(page, "plain");
+  expect(await look(page, "stepper")).toEqual(plain);
+  expect(await look(page, "switch")).toEqual(plain);
+  // The focus of a control inside is its own too.
+  await page.getByTestId("switch").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("switch")).toBeFocused();
+  expect(await look(page, "switch")).toEqual(plain);
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByTestId("switch")).toBeFocused();
+  await expect.poll(() => look(page, "switch")).not.toEqual(plain);
+});
+
+test("a long title stays clear of the control in the corner", async ({ page }) => {
+  await open(page);
+  const gaps = await page
+    .locator("#corners [data-slot=choice-card][data-layout=stack]")
+    .evaluateAll((all) =>
+      all.map((card) => {
+        const title = card.querySelector("[data-slot=choice-card-title]") as HTMLElement;
+        const control = card.querySelector("[role=checkbox]") as HTMLElement;
+        return control.getBoundingClientRect().left - title.getBoundingClientRect().right;
+      }),
+    );
+  expect(gaps).toHaveLength(3);
+  for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(8);
+});
+
+test("titles of one row stand on one line, with a description or without", async ({ page }) => {
+  await open(page);
+  const top = async (id: string) => (await page.getByTestId(id).boundingBox())?.y ?? Number.NaN;
+  expect(await top("short")).toBeCloseTo(await top("tall"), 0);
 });

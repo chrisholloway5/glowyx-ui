@@ -1,11 +1,14 @@
 import {
+  CheckboxCard,
   ChoiceCardDescription,
   ChoiceCardGroup,
   ChoiceCardMedia,
   ChoiceCardMeta,
   ChoiceCardTitle,
+  NumberField,
   RadioCard,
   RadioGroup,
+  Switch,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -19,7 +22,9 @@ const plans = [
   { id: "company", title: "Company", text: "Single sign-on." },
 ];
 
-createRoot(document.getElementById("root") as HTMLElement).render(
+const long = "A title that goes on for so long that it needs a second line and then a third";
+
+const cards = (
   <RadioGroup aria-label="Plan">
     <ChoiceCardGroup columns={3}>
       {plans.map(({ id, title, text }) => (
@@ -35,5 +40,51 @@ createRoot(document.getElementById("root") as HTMLElement).render(
         </RadioCard>
       ))}
     </ChoiceCardGroup>
-  </RadioGroup>,
+  </RadioGroup>
+);
+
+/** Controls of their own in a card, which are no state of the card. */
+const inside = (
+  <ChoiceCardGroup>
+    <CheckboxCard data-testid="plain">
+      <ChoiceCardTitle>Plain</ChoiceCardTitle>
+    </CheckboxCard>
+    <CheckboxCard data-testid="stepper">
+      <ChoiceCardTitle>Seats</ChoiceCardTitle>
+      <ChoiceCardMeta interactive>
+        <NumberField aria-label="How many" min={0} defaultValue={0} />
+      </ChoiceCardMeta>
+    </CheckboxCard>
+    <CheckboxCard data-testid="switch">
+      <ChoiceCardTitle>Backups</ChoiceCardTitle>
+      <ChoiceCardMeta interactive>
+        <Switch aria-label="Each hour" defaultChecked />
+      </ChoiceCardMeta>
+    </CheckboxCard>
+  </ChoiceCardGroup>
+);
+
+const corners = (
+  <ChoiceCardGroup columns={3}>
+    {(["sm", "md", "lg"] as const).map((size) => (
+      <CheckboxCard key={size} size={size} layout="stack" indicator="corner">
+        <ChoiceCardTitle>{long}</ChoiceCardTitle>
+      </CheckboxCard>
+    ))}
+    <CheckboxCard>
+      <ChoiceCardTitle data-testid="short">Short</ChoiceCardTitle>
+    </CheckboxCard>
+    <CheckboxCard>
+      <ChoiceCardTitle data-testid="tall">Tall</ChoiceCardTitle>
+      <ChoiceCardDescription>{long}</ChoiceCardDescription>
+    </CheckboxCard>
+  </ChoiceCardGroup>
+);
+
+createRoot(document.getElementById("root") as HTMLElement).render(
+  <>
+    <div id="cards">{cards}</div>
+    <div id="inside">{inside}</div>
+    <div id="corners">{corners}</div>
+  </>,
 );
