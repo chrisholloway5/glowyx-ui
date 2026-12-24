@@ -1,0 +1,54 @@
+{
+  "id": "steering-wheel",
+  "title": "Steering wheel",
+  "category": "transport",
+  "tags": ["drive", "driver", "control", "car"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "hole",
+      "circle": [12, 12, 7.25],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 12, 9, 12],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [15, 12, 21.75, 12],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [12, 15, 12, 21.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [4, 12, 9, 12],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [15, 12, 20, 12],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [12, 15, 12, 20],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "circle": [12, 12, 3]
+    }
+  ],
+  "allow": {
+    "line": "the spokes cross the open part of the wheel, so they show in solid"
+  }
+}

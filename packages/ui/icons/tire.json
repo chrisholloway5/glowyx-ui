@@ -1,0 +1,38 @@
+{
+  "id": "tire",
+  "title": "Tire",
+  "category": "transport",
+  "tags": ["tyre", "wheel", "garage", "car service"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M9 2.25h6a5.25 9.75 0 0 1 0 19.5h-6a5.25 9.75 0 0 1 0-19.5z"
+    },
+    {
+      "role": "cut",
+      "path": "M9 2.25a5.25 9.75 0 0 1 0 19.5",
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M10.5.5v2.25a5.25 9.75 0 0 1 0 18.5v2.25",
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "ellipse": [9, 12, 2.25, 4.5]
+    },
+    {
+      "role": "cut",
+      "line": [17.25, 12, 20.25, 12]
+    },
+    {
+      "role": "cut",
+      "line": [16.5, 6.75, 19.5, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [16.5, 17.25, 19.5, 17.25]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "van",
+  "title": "Van",
+  "category": "transport",
+  "tags": ["minibus", "delivery", "transporter", "camper"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 17.25, 1.5],
+        [2.25, 3.75, 2.25],
+        [15.75, 3.75, 2.25],
+        [21.75, 11.25, 1.5],
+        [21.75, 17.25, 1.5]
+      ],
+      "close": true
+    },
+    {
+      "role": "hole",
+      "points": [[11.25, 6.75], [14.25, 6.75], [17.75, 11.25], [11.25, 11.25]],
+      "close": true,
+      "r": 0.5
+    },
+    {
+      "role": "body",
+      "circle": [6.75, 17.25, 2.25],
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "circle": [17.25, 17.25, 2.25],
+      "clear": 1.5
+    }
+  ]
+}
