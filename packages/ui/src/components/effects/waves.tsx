@@ -105,7 +105,7 @@ export interface WavesOwnProps {
   colors?: readonly string[] | undefined;
   /**
    * Speed multiplier: `2` is twice as fast, `0` or less holds the swells where they are. Default `1`
-   * (the near swell repeats every 20 seconds). Another speed while they move puts them in another place.
+   * (the near swell repeats every 20 seconds). Another speed above 0 puts them in another place.
    */
   speed?: number | undefined;
   /** Holds the swells where they are. They go on from there. Default `false`. */
