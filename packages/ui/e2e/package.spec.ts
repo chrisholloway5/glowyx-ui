@@ -36,7 +36,7 @@ function hostStyles(): string {
   const rules = (list: typeof classes) =>
     list
       .flatMap(([name, declarations]) =>
-        [name, `app-${name}`].map((each) => `.${each.replace(/[:/]/g, "\\$&")}{${declarations}}`),
+        [name, `app-${name}`].map((each) => `.${each.replace(/[^\w-]/g, "\\$&")}{${declarations}}`),
       )
       .join("");
   return `${rules(classes)}@media (min-width:768px){${rules(wide)}}`;
