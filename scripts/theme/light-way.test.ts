@@ -131,8 +131,8 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
     expect(styled.length).toBeGreaterThan(40);
     expect(styled.filter((name) => !light.has(name))).toEqual([]);
 
-    // Classes of Table and Skeleton, whose files are in Button's folder.
-    for (const name of ["border-collapse", "animate-pulse"]) {
+    // Classes of Table and Textarea, whose files are in Button's folder.
+    for (const name of ["border-separate", "field-sizing-content"]) {
       expect([name, whole.has(name), light.has(name)]).toEqual([name, true, false]);
     }
     expect(light.size).toBeLessThan(whole.size / 2);
