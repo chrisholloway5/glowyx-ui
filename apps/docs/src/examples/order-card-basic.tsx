@@ -1,3 +1,5 @@
+"use client";
+
 import { OrderCard, OrderCardActions, OrderCardHeader, OrderCardItems } from "glowyx-ui";
 
 /** Drawn here so that nothing has to be loaded. Yours are files: "/shirt.jpg". */

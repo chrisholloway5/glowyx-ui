@@ -1193,7 +1193,11 @@ function stretchOf(text: string, width: number, height: number): number {
   return natural > 0 && width > 0 ? width / natural : 1;
 }
 
-const lineOf = (text: string) => text.replace(/\n+$/, "");
+const lineOf = (text: string) => {
+  let end = text.length;
+  while (text[end - 1] === "\n") end--;
+  return text.slice(0, end);
+};
 
 const px = (value: number) =>
   `calc(var(--glowyx-document-viewer-scale) * ${Number(value.toFixed(3))})`;
