@@ -61,7 +61,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-overlays`.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push. The owner merges.
-  - Commits are authored as `chrisholloway5` only.
+  - Commits are authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - Push at the end of every task.
 - **Notation:** `Part<P, E>` means `React.ForwardRefExoticComponent<P & React.RefAttributes<E>>`.
 - **className:** every wrapper merges `className` with `mergeClassName(base, className)` from `lib/merge-class-name.ts` (Task 1).

@@ -65,7 +65,7 @@ What changes or is added, with exact values:
   - The branch's first commit is the approved design, at `docs/superpowers/specs/2026-12-23-glowyx-ui-charts-dashboard-design.md`. The same commit adds the library spec's §6 charts line and the visual direction's "Chart colours" table.
   - This plan is the second commit. The controller makes both, and neither is a task.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push.
-  - Commits are authored as `chrisholloway5` only.
+  - Commits are authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - Push at the end of every task. Never force-push.
   - After each push, wait for CI to finish and read its conclusions with `gh pr checks`. A job still running is not a pass. Milestone 3 carried a failing Linux leg from its first task to its last unnoticed.
   - Commit subjects are short imperative sentences in sentence case: "Add Line Chart", "Document Line Chart".

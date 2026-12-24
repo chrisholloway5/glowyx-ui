@@ -62,7 +62,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-navigation-data`, cut from `main` after milestone 3's PR merges.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push.
-  - Commits are authored as `chrisholloway5` only.
+  - Commits are authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - Push at the end of every task. Never force-push.
   - After each push, wait for CI to finish and read its conclusions with `gh pr checks`. A job still running is not a pass. Milestone 3 carried a failing Linux leg from its first task to its last unnoticed.
   - Commit subjects are short imperative sentences in sentence case: "Add Tabs", "Document Tabs".

@@ -51,7 +51,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-forms`.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push. The owner merges.
-  - Commits are authored as `chrisholloway5` only.
+  - Commits are authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - Push at the end of every task.
 - **Notation:** `Part<P, E>` below means `React.ForwardRefExoticComponent<P & React.RefAttributes<E>>`. Every Base UI wrapper merges `className` whether the caller passes a string or Base UI's state function, as `input.tsx` does.
 - **`data-slot` on every part.** The prebuilt stylesheet's reset targets `[data-slot]`. The root is named `<component>` and the other parts `<component>-<part>`, for example `select-trigger`.
