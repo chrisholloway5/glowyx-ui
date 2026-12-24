@@ -27,7 +27,7 @@ export default {
     {
       id: "own-blob",
       title: "A Blob of your own",
-      text: "The address belongs to the object, not to what is in it. Make a Blob in `useMemo`, in state or in an event. One made while rendering is a new one in each render, so React stops with “Too many re-renders” or “Maximum update depth exceeded”.",
+      text: "The address belongs to the object, not to what is in it. Make a Blob in `useMemo`, in state or in an event. One made while rendering is a new one in each render, so React stops with “Maximum update depth exceeded”.",
       code: 'const blob = useMemo(() => new Blob([text], { type: "text/plain" }), [text]);\nconst url = useObjectUrl(blob);',
     },
     {

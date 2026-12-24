@@ -47,6 +47,11 @@ function Probe({ source }: { source: Source }) {
   return <i>{String(useObjectUrl(source))}</i>;
 }
 
+/** The mistake the page warns of: a new Blob in each render. */
+function Careless() {
+  return <i>{useObjectUrl(new Blob(["a"]))}</i>;
+}
+
 /** Renders the hook, and keeps each answer it gave with whether the address still worked then. */
 function setup(first: Source, strict = false) {
   const answers: (string | undefined)[] = [];
@@ -144,6 +149,12 @@ describe("useObjectUrl", () => {
     expect(document.body).toHaveTextContent("Loading");
     settle();
     expect(made).toEqual([]);
+  });
+
+  it("ends in React's error for a Blob made while rendering, as the page says", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<Careless />)).toThrow("Maximum update depth exceeded");
+    error.mockRestore();
   });
 
   it("gives undefined on a server, and makes nothing there", () => {

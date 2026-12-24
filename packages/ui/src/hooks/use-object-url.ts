@@ -10,7 +10,7 @@ const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : use
  * component goes. A string comes back as it is, so one prop can take a file or an address.
  * `undefined` on the server, in the first render and without a file; the address is there before the
  * browser paints. Keep a Blob you make yourself in `useMemo` or state: one made in render is a new
- * one each time, and so would be its address, without end.
+ * one each time, and so is its address, until React stops with "Maximum update depth exceeded".
  */
 export function useObjectUrl(source: Blob | string | null | undefined): string | undefined {
   const blob = typeof source === "string" ? undefined : (source ?? undefined);
