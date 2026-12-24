@@ -416,6 +416,31 @@ describe("smoothTrend", () => {
     });
   });
 
+  it("never runs far off where points are few or stand in groups", () => {
+    // Two points close together give a steep line, which says nothing about a place far from both.
+    for (let seed = 1; seed < 400; seed++) {
+      const count = 3 + (seed % 12);
+      const ys = scattered(count, seed + 5_000);
+      const points = scattered(count, seed).map((x, i) => ({
+        x: x ** (1 + (seed % 4)) * 100,
+        y: ys[i] as number,
+      }));
+      const [low, high] = [Math.min(...ys), Math.max(...ys)];
+      for (const { y } of smoothTrend(points, seed % 2 ? 0.5 : 0.2)) {
+        expect(y).toBeGreaterThan(low - (high - low));
+        expect(y).toBeLessThan(high + (high - low));
+      }
+    }
+  });
+
+  it("counts all points at one x, whichever row they stand in", () => {
+    const rows = [1, 2, 3, 3, 3, 3, 3, 3, 3, 4].map((x, i) => ({ x, y: (i * 7) % 10 }));
+    const curve = smoothTrend(rows, 0.3);
+    smoothTrend([...rows].reverse(), 0.3).forEach(({ y }, i) => {
+      expect(y).toBeCloseTo(curve[i]?.y as number, 9);
+    });
+  });
+
   it("is plain for few points, one place and none", () => {
     for (const { x, y } of smoothTrend([
       { x: 1, y: 10 },

@@ -461,7 +461,8 @@ const inRuns = (values: Float64Array, size: number) =>
  * A line that bends with the points (LOESS): at each of 80 places from the smallest to the largest x, a
  * straight line through the nearest points, the closer ones counting for more. `span` is the share of
  * all points that each place looks at: less follows closer, more is calmer. An outlier pulls the line
- * towards it, as nothing is left out.
+ * towards it, as nothing is left out. Where points are few it leans on the straight line through all of
+ * them, so that it never runs far off between two.
  */
 export function smoothTrend(points: ChartPairs, span = 0.5): { x: number; y: number }[] {
   let { x, y } = pairsOf(points);
@@ -483,6 +484,8 @@ export function smoothTrend(points: ChartPairs, span = 0.5): { x: number; y: num
     y = inRuns(y, size);
   }
 
+  // Only what the straight line through all points leaves over is bent.
+  const slope = linearTrend(points)?.slope ?? 0;
   const total = x.length;
   const share = Number.isNaN(span) ? 0.5 : Math.min(1, Math.max(0, span));
   const near = Math.min(total, Math.max(3, Math.ceil(share * total)));
@@ -493,27 +496,35 @@ export function smoothTrend(points: ChartPairs, span = 0.5): { x: number; y: num
       (x[start + near] as number) - place < place - (x[start] as number)
     )
       start++;
-    // A little wider than the farthest point, so that it counts for more than nothing.
+    // A little wider than the farthest point, so that it counts for more than nothing. All points within
+    // it count, also more than `near` of them: of several at one x none is better than the others.
     const reach =
-      Math.max(place - (x[start] as number), (x[start + near - 1] as number) - place) * 1.001 || 1;
+      Math.max(place - (x[start] as number), (x[start + near - 1] as number) - place) * 1.001 ||
+      Number.MIN_VALUE;
+    let i = start;
+    while (i > 0 && place - (x[i - 1] as number) < reach) i--;
     let w = 0;
     let wd = 0;
     let wdd = 0;
     let wy = 0;
     let wdy = 0;
-    for (let i = start; i < start + near; i++) {
+    for (; i < total && (x[i] as number) - place < reach; i++) {
       const distance = ((x[i] as number) - place) / reach;
       const closeness = 1 - Math.abs(distance * distance * distance);
       const weight = closeness * closeness * closeness;
+      const rest = (y[i] as number) - slope * distance * reach;
       w += weight;
       wd += weight * distance;
       wdd += weight * distance * distance;
-      wy += weight * (y[i] as number);
-      wdy += weight * distance * (y[i] as number);
+      wy += weight * rest;
+      wdy += weight * distance * rest;
     }
     const spread = w * wdd - wd * wd;
-    // Points at one x have no direction, only a mean.
-    return { x: place, y: spread > 1e-12 * w * wdd ? (wdd * wy - wd * wdy) / spread : wy / w };
+    // Points at one x have no direction, only a mean. Those close together have one, but it says little
+    // about a place far from them. Evenly spread points never lie further off than 1.6 of their deviations.
+    if (!(spread > 1e-12 * w * wdd)) return { x: place, y: wy / w };
+    const trust = Math.min(1, (2 * Math.sqrt(spread)) / Math.abs(wd));
+    return { x: place, y: wy / w - (trust * (wd / w) * (w * wdy - wd * wy)) / spread };
   });
 }
 
