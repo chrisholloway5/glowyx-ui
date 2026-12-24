@@ -2316,7 +2316,7 @@ export const componentDocs: ComponentDoc[] = [
   {
     slug: "select",
     title: "Select",
-    description: "Pick one option from a list that opens from a button.",
+    description: "Pick one option, or several, from a list that opens from a button.",
     category: "forms",
     registryName: "select",
     imports: [
