@@ -6,7 +6,7 @@ const load = fixture("../items/document-viewer.fixture");
 
 declare global {
   interface Window {
-    show: (props?: Partial<DocumentViewerProps>) => void;
+    showDocument: (props?: Partial<DocumentViewerProps>) => void;
   }
 }
 
@@ -114,7 +114,7 @@ test("a large page is reached to both sides from right to left", { tag: "@engine
   page,
 }) => {
   await load(page, { dir: "rtl" });
-  await page.evaluate(() => window.show({ defaultZoom: "width", zoom: 2 }));
+  await page.evaluate(() => window.showDocument({ defaultZoom: "width", zoom: 2 }));
   await expect.poll(async () => (await box(page, 1)).width).toBe(1600);
   const frame = await scroller(page).boundingBox();
   if (!frame) throw new Error("The pages have no frame");
@@ -145,7 +145,7 @@ test.describe("in a narrow frame", () => {
 
 test("one page at a time is turned over by keys", async ({ page }) => {
   await load(page);
-  await page.evaluate(() => window.show({ layout: "single", defaultZoom: "width" }));
+  await page.evaluate(() => window.showDocument({ layout: "single", defaultZoom: "width" }));
   await scroller(page).focus();
   // The page is higher than the frame, so the first key scrolls it.
   await page.keyboard.press("PageDown");

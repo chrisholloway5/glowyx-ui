@@ -24,6 +24,13 @@ const sources = {
   password: source(() => Promise.reject(new DocumentSourceError("password"))),
 };
 
+/** What it is called, since the states begin alike on a server. */
+const labels = {
+  loading: "A report on its way",
+  error: "A damaged report",
+  password: "A protected report",
+};
+
 export default function DocumentViewerVariant({
   layout,
   zoom,
@@ -37,6 +44,6 @@ export default function DocumentViewerVariant({
   return state === "ready" ? (
     <DocumentViewer {...props} pages={pages} defaultPage={2} />
   ) : (
-    <DocumentViewer {...props} source={sources[state]} href="#file" />
+    <DocumentViewer {...props} source={sources[state]} label={labels[state]} href="#file" />
   );
 }

@@ -24,5 +24,5 @@ const show = (props: Partial<DocumentViewerProps> = {}) =>
       <DocumentViewer {...({ pages, ...props } as DocumentViewerProps)} className="h-full" />
     </div>,
   );
-Object.assign(window, { show });
+Object.assign(window, { showDocument: show });
 show();

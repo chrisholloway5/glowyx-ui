@@ -109,20 +109,15 @@ export default {
   description: "Pages of a document to read, enlarge, turn and leaf through.",
   category: "media",
   keywords: ["pdf", "pdf viewer", "pdf.js", "document preview", "file preview", "scan", "pages"],
-  imports: ["DocumentViewer", "createPdfSource"],
-  usage: `import * as pdfjs from "pdfjs-dist";
+  imports: ["DocumentViewer"],
+  usage: `const pages = [
+  { src: "/report/1.webp", width: 1240, height: 1754, text: "Report of the year" },
+  { src: "/report/2.webp", width: 1240, height: 1754, text: "Visitors, month by month" },
+];
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url,
-).toString();
-
-const rules = createPdfSource(pdfjs, { url: "/house-rules.pdf" });
-
-export function HouseRules() {
-  return <DocumentViewer source={rules} href="/house-rules.pdf" />;
+export function Report() {
+  return <DocumentViewer pages={pages} href="/report.pdf" label="Report of the year" />;
 }`,
-  clientUsage: true,
   examples: [
     "document-viewer-pages",
     "document-viewer-overlay",
@@ -160,7 +155,8 @@ export function HouseRules() {
     {
       id: "pdf",
       title: "PDF files",
-      text: "A PDF is drawn by pdf.js, which you install yourself (`npm install pdfjs-dist`), so apps that only show scans don't carry it. Set its worker once, as in the code above, and pass it to `createPdfSource` with a `url` or with the file as `data`. pdf.js needs a browser: in Next.js load the component that imports it with `dynamic` and `ssr: false`.",
+      text: "A PDF is drawn by pdf.js, which you install yourself (`npm install pdfjs-dist`), so apps that only show scans don't carry it. Set its worker once, as here, and pass it to `createPdfSource` with a `url` or with the file as `data`. pdf.js needs a browser: in Next.js load the component that imports it with `dynamic` and `ssr: false`.",
+      code: 'import { createPdfSource, DocumentViewer } from "glowyx-ui";\nimport * as pdfjs from "pdfjs-dist";\n\npdfjs.GlobalWorkerOptions.workerSrc = new URL(\n  "pdfjs-dist/build/pdf.worker.min.mjs",\n  import.meta.url,\n).toString();\n\nconst rules = createPdfSource(pdfjs, { url: "/house-rules.pdf" });\n\nexport function HouseRules() {\n  return <DocumentViewer source={rules} href="/house-rules.pdf" />;\n}',
     },
     {
       id: "own-source",
