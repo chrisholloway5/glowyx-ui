@@ -59,8 +59,14 @@ export const shownOn = (id: string, css: string) => {
   return {
     count: all.length,
     shown: themeSort(id) === "preset" ? (one ? [one] : []) : forCard(all, SIX),
+    names: all.map(({ name }) => name),
   };
 };
+
+/** What the classes are called behind the word that they share: "purple" of brand-purple, "blue hour" of gradient-blue-hour. */
+const calledBy = (names: readonly string[]) => [
+  ...new Set(names.map((name) => name.split("-").slice(1).join(" ").replace(/ \d+$/, ""))),
+];
 
 /** The colour themes round the colour wheel, and then the greys. */
 export const wheelOf = (items: readonly Item[], read: (id: string) => string): ThemeItem[] =>
@@ -90,9 +96,10 @@ export function themeCards(items: readonly Item[], read: (id: string) => string)
   });
   const withClasses = (sort: "preset" | "style") =>
     of(sort).map((item): ClassCard => {
-      const { count, shown } = shownOn(item.id, read(item.id));
+      const { count, shown, names } = shownOn(item.id, read(item.id));
       return {
         ...card(item),
+        words: [...item.keywords, ...calledBy(names)].join(", "),
         count,
         shown: shown.map(({ name, sample, darkOnly }) => ({ name, sample, darkOnly })),
       };

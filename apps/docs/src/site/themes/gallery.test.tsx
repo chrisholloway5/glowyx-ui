@@ -79,6 +79,20 @@ describe("ThemeGallery", () => {
     expect(titles()).toEqual(["Lava"]);
   });
 
+  it("finds a preset and a style by what one of its classes is called", async () => {
+    render(<ThemeGallery {...themeCards(items, readTheme)} />);
+    const field = screen.getByRole("searchbox");
+    for (const [word, title] of [
+      ["purple", "Brand colour presets"],
+      ["compact", "Density presets"],
+      ["springy", "Motion presets"],
+      ["blue hour", "Gradients"],
+    ] as const) {
+      fireEvent.change(field, { target: { value: word } });
+      await waitFor(() => expect(titles()).toEqual([title]));
+    }
+  });
+
   it("narrows down to a colour, and says when nothing is left", async () => {
     render(<ThemeGallery {...cards} />);
     fireEvent.click(screen.getByRole("button", { name: "Red" }));
