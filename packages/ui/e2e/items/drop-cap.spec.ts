@@ -88,6 +88,21 @@ test("pushes three lines aside and no fourth", everywhere, async ({ page }) => {
 });
 
 test(
+  "keeps a box to its lines in a font that stands low, at any size",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    for (const lines of [2, 3, 4, 5]) {
+      for (const size of [14, 32]) {
+        const starts = await lineStarts(page.getByTestId(`low-${lines}-${size}`));
+        const aside = starts.filter((start) => start > 20).length;
+        expect(aside, `${lines} lines at ${size}px`).toBe(lines);
+      }
+    }
+  },
+);
+
+test(
   "hangs outside of the text where there is room, and is sunk where there is none",
   everywhere,
   async ({ page }) => {

@@ -65,6 +65,15 @@ describe("DropCap", () => {
     expect(hasLetter()).toBe(false);
   });
 
+  it("sees such a script behind a quotation mark too", () => {
+    render(
+      <DropCap>
+        «تفتح الحديقة أبوابها في الثامنة صباحا، خذ خريطة من المدخل وابدأ من البركة.»
+      </DropCap>,
+    );
+    expect(hasLetter()).toBe(false);
+  });
+
   it("sets the first words in small capitals and splits none of them", () => {
     const { rerender } = render(<DropCap smallCaps={3}>{long}</DropCap>);
     const words = () => document.querySelector("[data-slot=drop-cap-words]")?.textContent;

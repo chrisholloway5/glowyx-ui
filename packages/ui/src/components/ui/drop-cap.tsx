@@ -87,8 +87,15 @@ function withSmallCaps(node: ReactNode, words: number): ReactNode {
 /** How wide the letter is about, in ems of its own, for the one that hangs in the margin. */
 function widthOf(text: string): number {
   const [, quote, letter = ""] = /^\s*(\p{P}*)(.)/u.exec(text) ?? [];
+  const [plain = ""] = letter.normalize("NFD");
   const own =
-    square.test(letter) || /[MWÆŒ]/.test(letter) ? 1.05 : /[IJ1]/.test(letter) ? 0.5 : 0.86;
+    square.test(letter) || /[MWÆŒЖМФШЩЫЮ]/.test(plain)
+      ? 1.05
+      : /[IJ]/.test(plain)
+        ? 0.5
+        : /[BEFLPSTZ\d]/.test(plain)
+          ? 0.76
+          : 0.86;
   return own + (quote ? 0.5 : 0);
 }
 
@@ -141,13 +148,14 @@ const variants = {
     "first-letter:pb-[0.12em] first-letter:-mb-[0.17em] supports-[-moz-appearance:none]:first-letter:mb-[calc((1lh-var(--glowyx-drop-cap-ratio)*1em)/2-0.22em)]",
     "md:first-letter:ms-[calc((var(--glowyx-drop-cap-width,0.86)+0.1)*-1em)]",
   ),
-  // A pixel less than the lines are tall, or it can take one line more.
+  // The square is as tall as its lines, and in a font that stands low it would reach into the next one and
+  // push that aside too. So a little less room is kept free below than it takes.
   // Chrome and Safari know no `padding-inline` on a first letter, so this is the one with four sides.
   box: cn(
     float,
     initial,
     "first-letter:rounded-md first-letter:[padding:calc((1lh-var(--glowyx-drop-cap-ratio)*1em)/2)_0.14em] first-letter:[print-color-adjust:exact]",
-    "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[padding:calc((1lh-1cap)/2-1px)_0.5em]",
+    "supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:[padding:calc((1lh-1cap)/2-1px)_0.5em] supports-[(initial-letter:2)_or_(-webkit-initial-letter:2)]:first-letter:-mb-[0.15em]",
   ),
 } as const;
 
@@ -196,8 +204,9 @@ export const DropCap = forwardRef<HTMLElement, DropCapProps>(function DropCap(
   const { children: inside, ...own } = paragraph?.props ?? {};
   const inner = paragraph ? inside : children;
   const { text, whole } = textIn(paragraph ?? children);
-  const begins = text.trimStart();
-  const drawn = !(whole && begins.length < ENOUGH) && !joining.test(begins.charAt(0));
+  // A quotation mark at the start says nothing of the script.
+  const [first = ""] = /[^\s\p{P}\p{S}]/u.exec(text) ?? [];
+  const drawn = !(whole && text.trim().length < ENOUGH) && !joining.test(first);
   const words = drawn && smallCaps >= 1 ? Math.floor(smallCaps) : 0;
 
   return usePart(
