@@ -209,9 +209,10 @@ export const BookToggleIcon = forwardRef<SVGSVGElement, BookToggleIconProps>(
 export const LinkToggleIcon = forwardRef<SVGSVGElement, LinkToggleIconProps>(
   function LinkToggleIcon(props, ref) {
     const half = "transition-[translate] duration-200 ease-out";
-    // Each half has half of the bar between them, which draws back as they part.
+    // Each half has half of the bar between them, which draws back as they part. What is left of it
+    // fades, or its round end would stay as a dot in each link.
     const bar =
-      "transition-[stroke-dasharray] duration-200 ease-out [stroke-dasharray:calc(0.5px_+_var(--glowyx-icon-on)*3px)_20px]";
+      "opacity-(--glowyx-icon-on) [transition-property:stroke-dasharray,opacity] duration-200 ease-out [stroke-dasharray:calc(0.5px_+_var(--glowyx-icon-on)*3px)_20px]";
     return (
       <Icon ref={ref} {...props} slot="link-toggle-icon">
         <g transform="rotate(-45 12 12)">

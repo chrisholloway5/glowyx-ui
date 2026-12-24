@@ -53,6 +53,15 @@ describe.each(icons)("the %s", (name, Icon) => {
   });
 });
 
+describe("LinkToggleIcon", () => {
+  it("leaves nothing of the bar in links that are apart", () => {
+    render(<LinkToggleIcon on={false} />);
+    const bars = document.querySelectorAll("[data-slot=link-toggle-icon-bar]");
+    expect(bars).toHaveLength(2);
+    for (const bar of bars) expect(bar).toHaveClass("opacity-(--glowyx-icon-on)");
+  });
+});
+
 describe("what is asked for besides", () => {
   it("draws a keyhole", () => {
     const { rerender } = render(<LockToggleIcon />);
