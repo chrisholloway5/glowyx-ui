@@ -72,17 +72,6 @@ const rootClasses = {
   horizontal: "relative @container flex min-w-0 flex-col gap-3 text-xs",
 };
 
-/**
- * An x label is centred under its bars, so one wider than its band would leave the axis at either end. The first and
- * the last stop at the axis's edges instead: half a band is all the room they have on that side. A hidden label takes
- * no width, or it would widen the page unseen; it is measured by its text, which this leaves alone.
- */
-const xLabelClasses = [
-  "[&_[data-slot=bar-chart-x-label]:first-child]:translate-x-[max(-50%,calc((var(--chart-gutter)-100cqi)/var(--chart-bands)/2))]",
-  "[&_[data-slot=bar-chart-x-label]:last-child]:translate-x-[min(-50%,calc((100cqi-var(--chart-gutter))/var(--chart-bands)/2-100%))]",
-  "[&_[data-slot=bar-chart-x-label][data-hidden]]:max-w-0",
-];
-
 const percent = (n: number) => `${round(n)}%`;
 
 /** One bar in its series' colour and fill. The caller places it, sizes it and rounds its value end. */
@@ -352,7 +341,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
   return usePart(
     "figure",
     "bar-chart",
-    horizontal ? rootClasses.horizontal : cn(rootClasses.vertical, xLabelClasses),
+    rootClasses[orientation],
     {
       ...props,
       children:
@@ -400,7 +389,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
     {
       "aria-label": label,
       ...(description && hasData ? { "aria-describedby": descriptionId } : {}),
-      ...(horizontal ? {} : { style: { "--chart-bands": rows.length } }),
     },
   );
 });

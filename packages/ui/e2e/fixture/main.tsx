@@ -172,6 +172,12 @@ const weeks = [5, 12, 19, 26, 2, 9, 16, 23, 2, 9, 16, 23, 30].map((day, i) => ({
   visits: 20 + i * 5,
 }));
 
+// A month of days, as a chart of daily figures has: every label is wider than its band.
+const days = Array.from({ length: 30 }, (_, i) => ({
+  day: `${i + 1} Dec 2026`,
+  orders: 40 + ((i * 7) % 25),
+}));
+
 // Profit by product, in two years. Trivets' losses are tiny beside what the kettles make.
 const profits = [
   { product: "Enamel kettle", profit: 12400, before: 9800 },
@@ -817,6 +823,15 @@ function App() {
           index="week"
           series={[{ key: "visits", label: "Visits" }]}
           label="Visits by week"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-days" style={{ width: "100%" }}>
+        <BarChart
+          data={days}
+          index="day"
+          series={[{ key: "orders", label: "Orders" }]}
+          label="Orders by day"
           locale="en-US"
         />
       </div>

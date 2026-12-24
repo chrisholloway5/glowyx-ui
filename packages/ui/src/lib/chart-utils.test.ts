@@ -241,7 +241,9 @@ describe("label strides", () => {
 
   it("fits labels with 8px between neighbours", () => {
     expect(fitStride(Array(11).fill(40), 500, "point")).toBe(2);
-    expect(fitStride(Array(10).fill(40), 500, "band")).toBe(2);
+    // Ten bands are 50px wide each.
+    expect(fitStride(Array(10).fill(42), 500, "band")).toBe(1);
+    expect(fitStride(Array(10).fill(43), 500, "band")).toBe(2);
     expect(labelSlot(1, 1, "point")).toBe(1);
     expect(fitStride([600, 600], 500, "point")).toBe(2);
   });
@@ -252,6 +254,22 @@ describe("label strides", () => {
     expect(labelSlot(11, 1, "point")).toBeCloseTo(0.1 / 1.5, 6);
     // Of two points, each label starts or ends at an edge.
     expect(labelSlot(2, 1, "point")).toBe(0.5);
+  });
+
+  it("keeps every label inside the axis and clear of its neighbours, however many show", () => {
+    for (const mode of ["point", "band"] as const) {
+      for (let count = 2; count <= 60; count++) {
+        for (let stride = 1; stride <= count; stride++) {
+          const width = labelSlot(count, stride, mode);
+          // As the axis places them: centred, but stopped at its edges.
+          const starts = labelledIndices(count, stride).map((i) =>
+            Math.max(0, Math.min(xPercent(i, count, mode) / 100 - width / 2, 1 - width)),
+          );
+          const gaps = starts.slice(1).map((start, i) => start - (starts[i] as number) - width);
+          expect(Math.min(0, ...gaps), `${count} ${mode}s, every ${stride}`).toBeCloseTo(0, 9);
+        }
+      }
+    }
   });
 
   it("keeps the server's labels on an axis with no width", () => {

@@ -636,12 +636,9 @@ describe("BarChart", () => {
     }
   });
 
-  it("takes a caller's style beside its own", () => {
+  it("takes a caller's style", () => {
     render(<Customers style={{ height: 300 }} />);
-    const figure = screen.getByRole("figure", { name: "Customers" });
-    expect(figure.style.height).toBe("300px");
-    // The first and last x labels are placed by it.
-    expect(figure.style.getPropertyValue("--chart-bands")).toBe("6");
+    expect(screen.getByRole("figure", { name: "Customers" }).style.height).toBe("300px");
   });
 
   it("puts data-slot on every part", () => {

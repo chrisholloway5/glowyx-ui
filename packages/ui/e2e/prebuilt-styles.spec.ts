@@ -1505,14 +1505,15 @@ for (const [condition, host] of [
     });
 
     for (const resizeObserver of ["live", "inert"] as const) {
-      test(`chart labels never overlap or leave the chart, at 320 and 1280px, in any font (${resizeObserver})`, async ({
+      test(`chart labels never overlap or leave the chart, at 320, 576 and 1280px, in any font (${resizeObserver})`, async ({
         page,
       }) => {
-        for (const width of [320, 1280]) {
+        for (const width of [320, 576, 1280]) {
           await page.setViewportSize({ width, height: 900 });
           await open(page, host, { resizeObserver });
-          for (const chart of ["line-chart", "bar-chart"]) {
-            const root = page.getByTestId(chart);
+          for (const id of ["line-chart", "bar-chart", "bar-chart-days"]) {
+            const chart = id === "line-chart" ? id : "bar-chart";
+            const root = page.getByTestId(id);
             const axis = root.locator(`[data-slot=${chart}-x-axis]`);
             if (resizeObserver === "live") await expect(axis).toHaveAttribute("data-measured", "");
             const axisBox = (await axis.boundingBox()) as { x: number; width: number };
@@ -1530,23 +1531,22 @@ for (const [condition, host] of [
                   })
                   .sort((a, b) => a.left - b.left),
               );
-            expect(labels.length, `${chart} at ${width}px`).toBeGreaterThan(1);
+            expect(labels.length, `${id} at ${width}px`).toBeGreaterThan(1);
             for (const [i, label] of labels.entries()) {
               const next = labels[i + 1];
               if (next)
-                expect(label.right, `${chart} label ${i} at ${width}px`).toBeLessThanOrEqual(
+                expect(label.right, `${id} label ${i} at ${width}px`).toBeLessThanOrEqual(
                   next.left + 0.5,
                 );
               expect(label.left).toBeGreaterThanOrEqual(axisBox.x - 0.5);
               expect(label.right).toBeLessThanOrEqual(axisBox.x + axisBox.width + 0.5);
-              if (resizeObserver === "live")
-                expect(label.cut, `${chart} label ${i} cut`).toBe(false);
+              if (resizeObserver === "live") expect(label.cut, `${id} label ${i} cut`).toBe(false);
             }
             const ticks = await root
               .locator(`[data-slot=${chart}-tick]`)
               .evaluateAll((els) => els.map((el) => el.scrollWidth <= el.clientWidth));
             expect(ticks.length).toBeGreaterThan(1);
-            expect(ticks.every(Boolean), `${chart} ticks at ${width}px`).toBe(true);
+            expect(ticks.every(Boolean), `${id} ticks at ${width}px`).toBe(true);
             // Still unmeasured by now, so the observer really is inert, and the labels above are the server's.
             if (resizeObserver === "inert") await expect(axis).not.toHaveAttribute("data-measured");
           }

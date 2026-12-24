@@ -216,13 +216,11 @@ export function labelledIndices(count: number, stride: number): number[] {
 /** The share of the axis one label may take at `stride` (1 when one label shows). */
 export function labelSlot(count: number, stride: number, mode: "point" | "band"): number {
   if (labelledIndices(count, stride).length <= 1) return 1;
-  if (mode === "band") {
-    const gap = stride / count;
-    return gap / (1 + gap);
-  }
-  // Labels are centred under their points, but the first and the last stop at the axis's edges. So an end label and
-  // half of the next share one gap, and two labels alone share the axis.
-  return Math.min(0.5, ((2 / 3) * stride) / (count - 1));
+  // Labels are centred under their points or bands, but the first and the last stop at the axis's edges. So an end
+  // label and half of the next share one gap, and in a band chart the half band beside it too. Two labels alone share
+  // the axis.
+  const slot = mode === "point" ? stride / (1.5 * (count - 1)) : (stride + 0.5) / (1.5 * count);
+  return Math.min(0.5, slot);
 }
 
 /** The smallest stride whose labels all fit uncut with `gap` px between them; count when none does; null when the axis has no width. */

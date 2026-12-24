@@ -331,7 +331,7 @@ function useChartCursor(
 }
 
 /**
- * How far to move a label that starts at `at` percent of a line's axis: back by half its width, or by what keeps it
+ * How far to move a label that starts at `at` percent of the x axis: back by half its width, or by what keeps it
  * between the axis's edges, which only the first and the last label that show ever need. The axis is as wide as the
  * chart, less the gutter.
  */
@@ -572,7 +572,7 @@ function DrawnChart({
               style={
                 {
                   left: `${at}%`,
-                  "--chart-x": mode === "band" ? "-50%" : centredInside(at),
+                  "--chart-x": centredInside(at),
                 } as CSSProperties
               }
             >
