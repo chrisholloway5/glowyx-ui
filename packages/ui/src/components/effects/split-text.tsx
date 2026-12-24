@@ -15,6 +15,29 @@ const defaultColors = [coral, deepen(cobalt, 90)];
 const maxSpread = 0.5;
 const defaultStagger = { letter: 0.03, word: 0.08 } as const;
 
+const wait =
+  "calc(var(--glowyx-split-text-delay) + var(--glowyx-split-text-hold, 0s) + var(--glowyx-split-text-index) * var(--glowyx-split-text-stagger))";
+const pieces = ":is([data-split-text-word],[data-split-text-letter],[data-split-text-gap])";
+
+// Keyframes without an end: a piece that has arrived is plain text, and nothing holds it. Letters stay
+// inline and only their word moves, which keeps the kerning. At opacity 0 browsers wouldn't count
+// the headline as painted until it has finished. On paper and with reduced motion the text is simply there.
+const styles = [
+  "@keyframes glowyx-split-text-rise{from{transform:translateY(.4em)}}",
+  // Coral turns to cobalt in one short step, because between the two lies a mauve.
+  "@keyframes glowyx-split-text-cool{from{opacity:.003;color:var(--glowyx-split-text-edge)}22%{opacity:1;color:var(--glowyx-split-text-edge)}25%{color:var(--glowyx-split-text-body)}45%{color:var(--glowyx-split-text-body)}}",
+  "@keyframes glowyx-split-text-gap{from{opacity:.003}}",
+  "@media screen and (prefers-reduced-motion: no-preference){",
+  `[data-glowyx-split-text] [data-split-text-word]{animation:glowyx-split-text-rise calc(var(--glowyx-split-text-duration) * .8) cubic-bezier(.2,.7,.2,1) ${wait} backwards}`,
+  `[data-glowyx-split-text] [data-split-text-letter]{animation:glowyx-split-text-cool var(--glowyx-split-text-duration) linear ${wait} backwards}`,
+  `[data-glowyx-split-text] [data-split-text-gap]{animation:glowyx-split-text-gap calc(var(--glowyx-split-text-duration) * .22) linear ${wait} backwards}`,
+  // Time for an ordinary scroll to bring the text in.
+  "[data-glowyx-split-text][data-reveal=playing]{--glowyx-split-text-hold:.15s}",
+  "[data-glowyx-split-text][data-reveal=armed] [data-split-text-copy]{visibility:hidden}",
+  `[data-glowyx-split-text][data-reveal=armed] ${pieces}{animation:none}`,
+  `[data-glowyx-split-text][data-reveal=done] ${pieces}{animation:none}}`,
+].join("");
+
 export interface SplitTextOwnProps {
   /** The text to reveal: a string, a number, or a mix such as `Hello {name}`. No elements. */
   children?: TextChildren | undefined;
@@ -140,6 +163,8 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
             ),
           )}
         </span>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-split-text", precedence: "default" }}>{styles}</style>
       </>
     ),
   };
