@@ -17,7 +17,7 @@ const defaultColors: readonly [string, string, string] = [
 const baseDurations = [20, 27, 34] as const;
 
 // Opacity .35 is as strong as the light can be while the theme's muted text on it keeps 4.5:1, in
-// both modes and in a section as large as a desktop screen, when the layers meet.
+// both modes and in a section as large as a full HD screen, when the layers meet.
 const styles = [
   "[data-glowyx-aurora] [data-aurora-layer]{position:absolute;width:70%;height:70%;border-radius:50%;",
   "background:radial-gradient(closest-side,var(--glowyx-aurora-color),transparent);",
