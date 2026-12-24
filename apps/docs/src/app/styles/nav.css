@@ -81,12 +81,28 @@
       @apply relative flex min-w-0 flex-col gap-2;
     }
     & .plate {
-      @apply overflow-hidden rounded-lg border border-border bg-muted transition-colors motion-reduce:transition-none;
+      @apply relative overflow-hidden rounded-lg border border-border bg-muted transition-colors motion-reduce:transition-none;
+    }
+    /* A small sign on what plays when it is pointed at, where somebody has a pointer and wants motion. */
+    & .plate[data-plays]::after {
+      @apply absolute end-3 bottom-3 hidden h-2.5 w-2 bg-muted-foreground motion-safe:pointer-fine:block rtl:-scale-x-100 forced-colors:bg-[CanvasText];
+      content: "";
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    & .plate:has(.scene)::after {
+      @apply hidden!;
+    }
+    /* The piece itself over its picture, laid out wider and drawn as wide as the plate. */
+    & .scene {
+      @apply absolute start-0 top-0 grid aspect-8/5 origin-top-left place-items-center overflow-hidden bg-background px-6 transition-opacity duration-200 starting:opacity-0 rtl:origin-top-right;
+    }
+    & .scene[data-fills] {
+      @apply place-items-stretch p-0 *:rounded-none!;
     }
     & li:hover .plate {
       @apply border-foreground/40;
     }
-    & p {
+    & li > p {
       @apply text-muted-foreground text-sm;
     }
   }

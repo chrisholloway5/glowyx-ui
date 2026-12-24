@@ -13,6 +13,7 @@ import {
 import { isNew } from "../../../apps/docs/src/content/on-npm.ts";
 import { otherNames } from "../../../apps/docs/src/content/other-names.ts";
 import { allPages, type SitePage } from "../../../apps/docs/src/content/pages.ts";
+import { plays } from "../../../apps/docs/src/content/plays.ts";
 import { sectionsOf } from "../../../apps/docs/src/content/sections.ts";
 import { iconGroups } from "../../../apps/docs/src/lists/groups.ts";
 import type { NameRow } from "../../../apps/docs/src/site/find-pieces.ts";
@@ -58,7 +59,7 @@ const wordsOf = (item: PageItem): string =>
 function rowOf(item: PageItem, pictures: string): NameRow {
   const shot = item.kind === "block" ? `${item.id}-1280-light.webp` : `${item.id}-light.webp`;
   const fresh = (isDrawn(item) || item.kind === "hook") && isNew(item.id);
-  const flags = `${existsSync(join(pictures, shot)) ? "p" : ""}${fresh ? "n" : ""}`;
+  const flags = `${existsSync(join(pictures, shot)) ? "p" : ""}${fresh ? "n" : ""}${plays(item) ? "m" : ""}`;
   return [item.id, item.title, wordsOf(item), tagOf(item), flags];
 }
 

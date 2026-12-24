@@ -8,7 +8,7 @@ export type NameRow = readonly [
   words: string,
   /** What stands beside its name in a list: "Forms and inputs". */
   tag: string,
-  /** "p": it has a picture. "n": npm doesn't have it yet. */
+  /** "p": it has a picture. "n": npm doesn't have it yet. "m": it moves by itself. */
   flags: string,
 ];
 

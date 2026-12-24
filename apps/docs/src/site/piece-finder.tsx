@@ -21,6 +21,7 @@ import { LoadFailed } from "./load-failed";
 import { pictureSizes, pictureSrc } from "./picture-src";
 import { usePieceRows } from "./piece-rows";
 import { PieceTile } from "./piece-tile";
+import { PlayOnPoint } from "./play-on-point";
 import { openSearch } from "./search/open";
 
 /** A category of the page: its id is the address of its section. */
@@ -85,6 +86,7 @@ function Found({
             title={row[1]}
             fresh={row[4].includes("n")}
             picture={<RowPicture row={row} />}
+            plays={row[4].includes("m")}
           >
             <p>{row[3]}</p>
           </PieceTile>
@@ -239,17 +241,19 @@ export function PieceFinder({
       </div>
 
       {failed && wanted ? <LoadFailed what="list" retry={retry} /> : null}
-      {found && found.length > 0 ? (
-        <Found
-          rows={found}
-          shown={query.shown || STEP}
-          onMore={() => change({ shown: (query.shown || STEP) + STEP })}
-        />
-      ) : null}
       {found?.length === 0 ? <NothingFits words={words.trim()} /> : null}
-      <div hidden={found !== undefined} className="flex flex-col gap-14">
-        {children}
-      </div>
+      <PlayOnPoint>
+        {found && found.length > 0 ? (
+          <Found
+            rows={found}
+            shown={query.shown || STEP}
+            onMore={() => change({ shown: (query.shown || STEP) + STEP })}
+          />
+        ) : null}
+        <div hidden={found !== undefined} className="flex flex-col gap-14">
+          {children}
+        </div>
+      </PlayOnPoint>
     </div>
   );
 }

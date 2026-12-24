@@ -9,6 +9,7 @@ import { items } from "../../lists/items.ts";
 import { ListFilter } from "../list-filter";
 import { PieceCard } from "../piece-card";
 import { PieceTile } from "../piece-tile";
+import { PlayOnPoint } from "../play-on-point";
 import { PageHeader, TextLink } from "../prose";
 
 /** From this many pieces on, a filter helps more than it is in the way. */
@@ -34,13 +35,15 @@ export function CategoryPage({ category }: { category: ListedCategory }) {
       ))}
     </ul>
   ) : (
-    <ul className="piece-grid piece-grid-told">
-      {pieces.map((item) => (
-        <PieceCard key={item.id} item={item}>
-          <p>{item.description}</p>
-        </PieceCard>
-      ))}
-    </ul>
+    <PlayOnPoint>
+      <ul className="piece-grid piece-grid-told">
+        {pieces.map((item) => (
+          <PieceCard key={item.id} item={item}>
+            <p>{item.description}</p>
+          </PieceCard>
+        ))}
+      </ul>
+    </PlayOnPoint>
   );
   return (
     <div data-full-width="" className="flex flex-col gap-8">

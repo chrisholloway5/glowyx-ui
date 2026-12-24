@@ -332,6 +332,27 @@ test("a category's page shows all of its pieces, and its filter hides what doesn
   await expect(status(page)).toHaveText(`${count} of ${forms.pieces.length}`);
 });
 
+test("an effect plays over its picture while it is pointed at, or its link has the focus", async ({
+  page,
+}) => {
+  await page.goto("/docs/categories/background-effects/");
+  const scene = page.locator("main [data-scene]");
+  const aurora = tiles(page).filter({ hasText: "Aurora" });
+  await aurora.hover();
+  await expect(scene).toHaveAttribute("data-scene", "aurora");
+  const [over, under] = [await scene.boundingBox(), await aurora.locator(".plate").boundingBox()];
+  expect(Math.abs((over?.width ?? 0) - (under?.width ?? 0))).toBeLessThanOrEqual(2);
+  await heading(page).hover();
+  await expect(scene).toHaveCount(0);
+
+  await aurora.getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  await expect(scene).toHaveAttribute("data-scene", "beams");
+  // The scene is a picture: the whole tile still leads to the page.
+  await aurora.click({ position: { x: 100, y: 60 } });
+  await expect(heading(page)).toHaveText("Aurora");
+});
+
 for (const path of ["/docs/components/", "/docs/categories/forms/", "/docs/hooks/"]) {
   test(`${path} passes axe by day and by night, and with the menu open`, async ({ page }) => {
     for (const colorScheme of ["light", "dark"] as const) {
