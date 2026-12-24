@@ -148,7 +148,7 @@ export const SiteFooterBrand = forwardRef<HTMLElement, SiteFooterBrandProps>(
     return usePart(
       "div",
       "site-footer-brand",
-      "flex max-w-md flex-col items-start gap-4 text-muted-foreground wrap-break-word",
+      "flex max-w-md flex-col items-start gap-4 text-muted-foreground wrap-anywhere",
       props,
       ref,
     );
@@ -269,7 +269,7 @@ export const SiteFooterLink = forwardRef<HTMLElement, SiteFooterLinkProps>(funct
       tone="muted"
       aria-current={props["aria-current"] ?? (isCurrent ? "page" : undefined)}
       className={cn(
-        "inline-block max-w-full py-1 hover:text-foreground aria-[current]:font-medium aria-[current]:text-foreground pointer-coarse:py-2.5",
+        "inline-block max-w-full py-1 hover:text-foreground [&[aria-current]:not([aria-current=false])]:font-medium [&[aria-current]:not([aria-current=false])]:text-foreground pointer-coarse:py-2.5",
         className,
       )}
     >
@@ -335,6 +335,8 @@ export const SiteFooterBar = forwardRef<HTMLElement, SiteFooterBarProps>(
       "site-footer-bar",
       cn(
         "flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground wrap-break-word [:where(&>:first-child)]:me-auto [:where(&>*)]:min-w-0",
+        // With several links on a phone the copyright has a line of its own, or it would tear them apart.
+        "max-sm:[:where(&:has(>:nth-child(3))>:first-child)]:basis-full",
         // Below the groups a line sets it apart.
         "[[data-slot=site-footer-main]~&]:mt-10 [[data-slot=site-footer-main]~&]:border-border [[data-slot=site-footer-main]~&]:border-t [[data-slot=site-footer-main]~&]:pt-6",
       ),

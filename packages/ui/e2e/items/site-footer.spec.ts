@@ -44,3 +44,29 @@ test("from 640px on they are open, and their headings are no buttons", {
   await expect(footer.getByRole("heading")).toHaveCount(4);
   await expect(footer.getByRole("link")).toHaveCount(8);
 });
+
+test("on a phone the links of the last row stay together, below the copyright", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  const small = page.getByTestId("small");
+  const top = async (text: string) =>
+    Math.round((await small.getByText(text, { exact: true }).boundingBox())?.y ?? -1);
+  expect(await top("Cookies")).toBe(await top("Accessibility"));
+  expect(await top("Cookies")).toBeGreaterThan(await top("© 2026 Tidepool"));
+  await page.setViewportSize({ width: 700, height: 700 });
+  await expect
+    .poll(async () => (await top("Cookies")) - (await top("© 2026 Tidepool")))
+    .toBeLessThan(10);
+});
+
+test("only the current link stands out, and a long name breaks", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  const small = page.getByTestId("small");
+  await expect(small.getByRole("link", { name: "Cookies" })).toHaveCSS("font-weight", "400");
+  await expect(small.getByRole("link", { name: "Accessibility" })).toHaveCSS("font-weight", "500");
+  const brand = small.locator("[data-slot=site-footer-brand]");
+  expect(await brand.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+});

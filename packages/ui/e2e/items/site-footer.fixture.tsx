@@ -1,6 +1,7 @@
 import {
   SiteFooter,
   SiteFooterBar,
+  SiteFooterBrand,
   SiteFooterGroup,
   SiteFooterLink,
   SiteFooterMain,
@@ -28,5 +29,20 @@ if (root)
     <>
       <Scene phone="open" />
       <Scene phone="fold" />
+      <SiteFooter data-testid="small">
+        <SiteFooterMain
+          label="Small"
+          brand={<SiteFooterBrand>{"Donaudampfschifffahrt".repeat(4)}</SiteFooterBrand>}
+        />
+        <SiteFooterBar>
+          <p style={{ margin: 0 }}>© 2026 Tidepool</p>
+          <SiteFooterLink href="#a" aria-current={false}>
+            Cookies
+          </SiteFooterLink>
+          <SiteFooterLink href="#b" aria-current="page">
+            Accessibility
+          </SiteFooterLink>
+        </SiteFooterBar>
+      </SiteFooter>
     </>,
   );
