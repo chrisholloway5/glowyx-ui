@@ -267,6 +267,15 @@ function App() {
         <SelectContent>
           <SelectItem value="short">Short</SelectItem>
           <SelectItem value={word}>{word}</SelectItem>
+          <SelectItem value="icon">
+            <FileIcon aria-hidden="true" /> Report
+          </SelectItem>
+          <SelectItem value="file">
+            <FileIcon aria-hidden="true" /> {word}
+          </SelectItem>
+          <SelectItem value="mail">
+            <FileIcon aria-hidden="true" /> <span>{word}</span>
+          </SelectItem>
         </SelectContent>
       </Select>
       <Combobox>

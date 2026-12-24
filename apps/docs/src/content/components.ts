@@ -2303,7 +2303,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "marks",
         title: "A mark beside a label",
-        text: "To put a mark such as an icon or a circle with initials beside an option's label, wrap both in a span with the classes flex items-center gap-2, and give the mark shrink-0 to keep its width when the label wraps; Avatar and Badge have it already.",
+        text: "An icon can stand in the option before its label. For another mark, such as a circle with initials, wrap the mark and the label in a span with the classes flex items-center gap-2, and give the mark shrink-0 to keep its width when the label wraps; Avatar and Badge have it already.",
       },
     ],
     props: [

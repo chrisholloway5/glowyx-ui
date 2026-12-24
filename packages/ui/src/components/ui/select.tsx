@@ -26,6 +26,11 @@ const arrowSize = { sm: "[&>svg]:size-3.5", md: "[&>svg]:size-4", lg: "[&>svg]:s
 const scrollArrowClasses =
   "inset-x-0 z-1 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground not-data-visible:hidden [&_svg]:size-4";
 
+// An icon before an option's label: beside it, 16px unless it has a size of its own, and with room
+// for a long word. An option of plain text stays a plain line of text.
+const itemTextClasses =
+  "has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2 has-[>svg]:wrap-anywhere [:where(&>svg)]:size-4 [&>svg]:shrink-0";
+
 /** What `onOpenChange` hears when a reset closes the list. It has closed, so there is nothing to call off. */
 function resetDetails(): BaseSelect.Root.OpenChangeEventDetails {
   return {
@@ -269,8 +274,9 @@ export type SelectItemProps = BaseSelect.Item.Props;
 /**
  * An option of the list, chosen by its `value`.
  *
- * To put a mark beside its label, wrap both in a span with `flex items-center gap-2` and give the
- * mark `shrink-0`, so that it keeps its width when the label wraps. Avatar and Badge have it already.
+ * An icon can stand before the label. For another mark, wrap it and the label in a span with
+ * `flex items-center gap-2` and give the mark `shrink-0`, so that it keeps its width when the label
+ * wraps. Avatar and Badge have it already.
  */
 export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem(
   { className, children, ...props },
@@ -283,7 +289,9 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
       className={mergeClassName(popupClasses.item, className)}
       {...props}
     >
-      <BaseSelect.ItemText data-slot="select-item-text">{children}</BaseSelect.ItemText>
+      <BaseSelect.ItemText data-slot="select-item-text" className={itemTextClasses}>
+        {children}
+      </BaseSelect.ItemText>
       <BaseSelect.ItemIndicator
         data-slot="select-item-indicator"
         className={popupClasses.itemIndicator}

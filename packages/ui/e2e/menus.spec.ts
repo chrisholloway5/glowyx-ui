@@ -476,6 +476,32 @@ test("an icon is 16px in every kind of item, and the rows are as high as each ot
   expect((await measure(option)).icon).toEqual([16, 16]);
 });
 
+test("an icon in a Select's option is 16px, in the middle of its text's line", async ({ page }) => {
+  await open(page);
+  await page.getByRole("combobox", { name: "Long select" }).click();
+  await popup(page);
+  const { icon, offset, gap } = await itemOf(page, "Report").evaluate((el) => {
+    const mark = (el.querySelector("svg") as Element).getBoundingClientRect();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let label = walker.nextNode() as Text;
+    while (!label.data.includes("Report")) label = walker.nextNode() as Text;
+    const range = document.createRange();
+    range.setStart(label, label.data.indexOf("Report"));
+    range.setEnd(label, label.data.length);
+    const text = range.getBoundingClientRect();
+    return {
+      icon: [mark.width, mark.height],
+      offset: mark.y + mark.height / 2 - text.y - text.height / 2,
+      gap: text.left - mark.right,
+    };
+  });
+  expect(icon).toEqual([16, 16]);
+  expect(Math.abs(offset)).toBeLessThanOrEqual(1);
+  expect(gap).toBeCloseTo(8, 0);
+  const height = async (text: string) => (await itemOf(page, text).boundingBox())?.height;
+  expect(await height("Report")).toBe(await height("Short"));
+});
+
 test("a Sparkline in a menu item fills its own box, not an icon's", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Marks" }).click();
