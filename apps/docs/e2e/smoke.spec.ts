@@ -74,6 +74,54 @@ for (const mode of ["light", "dark"] as const) {
   });
 }
 
+test("the home page's moving light and heading stop and go on with a button", async ({ page }) => {
+  await page.goto("/");
+  const states = () =>
+    page.evaluate(() => document.getAnimations().map((animation) => animation.playState));
+  await expect.poll(states).toEqual(Array(4).fill("running"));
+  await tabTo(page, page.getByRole("button", { name: "Pause motion" }));
+  await page.keyboard.press("Enter");
+  await expect.poll(states).toEqual(Array(4).fill("paused"));
+  // The same button, so the focus stays, under the name of what it does now.
+  const resume = page.getByRole("button", { name: "Resume motion" });
+  await expect(resume).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect.poll(states).toEqual(Array(4).fill("running"));
+});
+
+for (const [slug, examples] of [
+  ["aurora", 1],
+  ["gradient-text", 2],
+] as const) {
+  test(`every example of ${slug} has a button that stops it`, async ({ page }) => {
+    await page.goto(`/docs/components/${slug}/`);
+    const running = () =>
+      page.evaluate(
+        () => document.getAnimations().filter(({ playState }) => playState === "running").length,
+      );
+    const pause = page.getByRole("button", { name: "Pause motion" });
+    await expect(pause).toHaveCount(examples);
+    for (let left = examples; left > 0; left -= 1) {
+      await pause.first().scrollIntoViewIfNeeded();
+      await expect.poll(running).toBeGreaterThan(0);
+      await pause.first().click();
+      await expect(pause).toHaveCount(left - 1);
+      await expect.poll(running).toBe(0);
+    }
+  });
+}
+
+test.describe("with reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("nothing moves on the home page, so no button offers to stop it", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Get started" })).toBeVisible();
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    await expect(page.getByRole("button", { name: "Pause motion" })).toHaveCount(0);
+  });
+});
+
 for (const width of [320, 340]) {
   test(`the site's name stays on one line at ${width}px, and the page fits`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

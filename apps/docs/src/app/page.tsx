@@ -1,10 +1,9 @@
-import { Aurora, buttonVariants, GradientText } from "glowyx-ui";
 import Image from "next/image";
-import Link from "next/link";
 import dark from "../../../../.github/assets/components-dark.png";
 import light from "../../../../.github/assets/components-light.png";
 import { componentDocs } from "../content/components";
 import { CodeBlock } from "../site/code-block";
+import { Hero } from "../site/hero";
 import { REGISTRY_URL } from "../site/install-tabs";
 import { SubHeading, TextLink } from "../site/prose";
 
@@ -14,29 +13,7 @@ const picture =
 export default function Home() {
   return (
     <main id="content" tabIndex={-1} className="outline-none">
-      <section className="relative isolate overflow-hidden border-border border-b">
-        <Aurora />
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-36">
-          <h1 className="max-w-4xl font-extrabold font-stretch-expanded text-5xl leading-none tracking-tight sm:text-7xl">
-            Build something <GradientText>brilliant</GradientText>
-          </h1>
-          <p className="max-w-2xl text-foreground text-lg sm:text-xl">
-            Accessible React components, charts and animated effects, free and MIT licensed. Install
-            the package, or copy the source into your project with the shadcn CLI.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/docs/getting-started/" className={buttonVariants({ size: "lg" })}>
-              Get started
-            </Link>
-            <Link
-              href="/docs/components/"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              Browse components
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <section aria-labelledby="components" className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
         <h2
