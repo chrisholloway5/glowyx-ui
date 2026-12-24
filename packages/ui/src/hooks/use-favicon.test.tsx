@@ -162,6 +162,15 @@ describe("useFavicon", () => {
     expect(icons()).toEqual(["/shop.png"]);
   });
 
+  it("puts its icon back when a script clears all icons away", async () => {
+    render(<Icon badge />);
+    await later();
+    for (const link of document.querySelectorAll("link")) link.remove();
+    document.head.insertAdjacentHTML("beforeend", '<link rel="icon" href="/large.png">');
+    await later();
+    expect(icons()).toEqual([expect.stringMatching(/^data:/)]);
+  });
+
   it("looks for /favicon.ico when the page names no icon", async () => {
     document.head.innerHTML = "<title>Inbox</title>";
     render(<Icon badge />).unmount();

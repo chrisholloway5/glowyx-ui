@@ -209,16 +209,17 @@ function show(href: string) {
     own.rel = "icon";
   }
   own.href = href;
-  putAside();
-  if (!own.isConnected) document.head.append(own);
+  settle();
 }
 
-function putAside() {
+/** Leaves ours as the only icon, whatever a router has added or cleared away. */
+function settle() {
   for (const link of pageLinks()) {
     if (link.rel === ASIDE) continue;
     aside.set(link, link.rel);
     link.rel = ASIDE;
   }
+  if (own && !own.isConnected) document.head.append(own);
 }
 
 function giveBack() {
@@ -253,8 +254,7 @@ function draw() {
     wish.color,
   ]);
   if (key === drawn) {
-    // A router may have brought new links along.
-    if (own) putAside();
+    if (own) settle();
     return;
   }
   drawn = key;
