@@ -8,6 +8,16 @@ const seven = [1, 2, 3, 4, 5, 6, 7];
 const picks = (colors: readonly string[]) =>
   colors.map((color) => Number(/-(\d),/.exec(color)?.[1]));
 
+/** The milliseconds of the fastest of five runs: the others also measure what else the machine does. */
+function fastest(run: () => void): number {
+  const times = Array.from({ length: 5 }, () => {
+    const before = performance.now();
+    run();
+    return performance.now() - before;
+  });
+  return Math.min(...times);
+}
+
 describe("colorSteps", () => {
   it("makes five steps of the same width from the least to the most", () => {
     const scale = colorSteps([0, 100, 20]);
@@ -232,11 +242,12 @@ describe("colorSteps", () => {
   it("measures and sorts 100,000 values in a moment, by any method", () => {
     const values = Array.from({ length: 100_000 }, (_, i) => (i * 7919) % 10_007);
     for (const method of ["equal", "quantile", "sqrt"] as const) {
-      const before = performance.now();
-      const { stepOf } = colorSteps(values, { method });
-      for (const value of values) stepOf(value);
-      // Some 5 ms, and 30 by quantile, which sorts.
-      expect(performance.now() - before).toBeLessThan(1000);
+      const time = fastest(() => {
+        const { stepOf } = colorSteps(values, { method });
+        for (const value of values) stepOf(value);
+      });
+      // 3 ms measured, and 23 by quantile, which sorts.
+      expect(time).toBeLessThan(1000);
     }
   });
 
