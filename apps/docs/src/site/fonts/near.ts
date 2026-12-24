@@ -27,21 +27,18 @@ function watch(element: Element, seen: Seen): () => void {
   };
 }
 
-/** Whether an element has been in the window, or close to it, for a moment. It stays true. */
-export function useNear(ref: RefObject<Element | null>): boolean {
+/**
+ * Whether an element is in the window or close to it now, and whether it has been there for a moment,
+ * which stays true.
+ */
+export function useNear(ref: RefObject<Element | null>): { here: boolean; near: boolean } {
+  const [here, setHere] = useState(false);
   const [near, setNear] = useState(false);
+  useEffect(() => (ref.current ? watch(ref.current, setHere) : undefined), [ref]);
   useEffect(() => {
-    const element = ref.current;
-    if (near || !element) return;
-    let timer: ReturnType<typeof setTimeout>;
-    const stop = watch(element, (now) => {
-      clearTimeout(timer);
-      if (now) timer = setTimeout(() => setNear(true), REST);
-    });
-    return () => {
-      clearTimeout(timer);
-      stop();
-    };
-  }, [ref, near]);
-  return near;
+    if (!here || near) return;
+    const timer = setTimeout(() => setNear(true), REST);
+    return () => clearTimeout(timer);
+  }, [here, near]);
+  return { here, near };
 }

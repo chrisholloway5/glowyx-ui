@@ -1,1 +1,29 @@
 /* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+
+/*
+ * The gallery's field for words stays under the header. What a link leads to, and what takes the focus
+ * on the way back up, stays clear of both.
+ */
+html:has([data-words-bar]) {
+  scroll-padding-top: calc(var(--head) + 7.5rem);
+}
+
+/*
+ * A line of the gallery that is far from the window isn't drawn, which keeps typing quick on an old
+ * phone: each line is another font. It takes the height that it will have.
+ */
+.font-line {
+  content-visibility: auto;
+  contain-intrinsic-height: auto calc(var(--line) * 1.35 * var(--rows) + 1.5rem);
+}
+
+/* The focus is drawn round the whole line, so the whole line comes into view with it. */
+.font-line-link {
+  scroll-margin-block: calc(var(--line) * 0.7 * var(--rows) + 1rem);
+}
+
+@container (min-width: 42rem) {
+  .font-line {
+    contain-intrinsic-height: auto max(var(--line) * 1.35 * var(--rows), 2.5rem);
+  }
+}

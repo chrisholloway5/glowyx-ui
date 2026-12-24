@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import {
   Input,
-  Label,
   Select,
   SelectContent,
   SelectItem,
@@ -18,7 +18,6 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
-  useId,
   useMemo,
   useRef,
   useState,
@@ -27,13 +26,16 @@ import { withBasePath } from "../base-path";
 import { chipClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
 import { useListQuery } from "../list-query";
-import { TextLink } from "../prose";
+import { PartLink, TextLink } from "../prose";
 import { loadRows } from "../search/rows";
+import { lettersIn } from "./fit";
 import { type Gallery, GalleryContext, type Row } from "./gallery-context";
-import { readSigns, type Signs } from "./signs";
+import { missingSigns, readSigns, type Signs } from "./signs";
 import { LINE, LONGEST } from "./specimens";
+import { WordsField } from "./words";
 
-const NAMES = ["text", "class", "script", "size"] as const;
+/** `signs=all`: only the fonts that can write every sign of the visitor's words. */
+const NAMES = ["text", "class", "script", "size", "signs"] as const;
 /** The sizes one can ask for, in kB. */
 const SIZES = ["20", "30", "40"];
 /** Nobody reads a line that is smaller. Then the words take several. */
@@ -78,12 +80,12 @@ function useNames(wanted: boolean, all: readonly Row[]) {
   return names;
 }
 
-/** How large the words can be, and in how many lines, for this width and number of signs. */
-export function fitOf(width: number, signs: number, size: number, root = 16) {
+/** How large the words can be, and in how many lines, for this width and number of letters. */
+export function fitOf(width: number, letters: number, size: number, root = 16) {
   const wanted = (size / 16) * root;
-  // A sign is about half as wide as it is high, and two thirds in a wide font.
-  const line = Math.max((SMALLEST / 16) * root, Math.min(wanted, (1.9 * width) / signs));
-  const all = signs * line * 0.65;
+  // A letter is about half as wide as it is high, and two thirds in a wide font.
+  const line = Math.max((SMALLEST / 16) * root, Math.min(wanted, (1.9 * width) / letters));
+  const all = letters * line * 0.65;
   return { line, rows: line < wanted && all > width * 1.3 ? Math.ceil(all / width) : 1 };
 }
 
@@ -93,13 +95,14 @@ const sizeFor = (width: number) => (width >= 700 ? 48 : width >= 440 ? 36 : 28);
 export interface FontsGalleryProps {
   classes: readonly { id: string; title: string }[];
   scripts: readonly string[];
+  /** What stands below the long list: a heading's id, and the words of the link to it. */
+  parts: readonly { id: string; title: string }[];
   /** The lines and pairings, drawn by the server. */
   children: ReactNode;
 }
 
 /** The gallery's words, size and filters, over lines that the server has drawn. */
-export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) {
-  const id = useId();
+export function FontsGallery({ classes, scripts, parts, children }: FontsGalleryProps) {
   const [{ q, values }, change] = useListQuery(NAMES);
   const set = (name: (typeof NAMES)[number], value: string) =>
     change({ values: { [name]: value } });
@@ -107,6 +110,7 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
   const text = useDeferredValue(typed.trim());
 
   const [size, setSize] = useState<number>();
+  const [bold, setBold] = useState(false);
   const [width, setWidth] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -134,25 +138,41 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
   const most = SIZES.find((each) => each === values.size);
   const words = useDeferredValue(q).trim();
   const names = useNames(words !== "" && all.length > 0, all);
+  const signs = useSigns(text !== "");
+  const missing = useMemo(
+    () =>
+      text && signs
+        ? new Map([...signs].map(([id, has]) => [id, missingSigns(has, text)] as const))
+        : null,
+    [text, signs],
+  );
+  const lacks = useCallback(
+    ({ id, family }: Row) => !family?.partial && (missing?.get(id)?.length ?? 0) > 0,
+    [missing],
+  );
+  const whole = values.signs === "all" && missing !== null;
   const shown = useMemo(() => {
     // Until the names are there, the list stays as it is.
     const found = words && names ? new Set(findPieces(names, words).map(([id]) => id)) : null;
-    if (all.length === 0 || !(found || kind || script || most)) return null;
+    if (all.length === 0 || !(found || kind || script || most || whole)) return null;
     return new Set(
       all
-        .filter(({ id, family }) => {
+        .filter((row) => {
+          const { id, family } = row;
           if (found && !found.has(id)) return false;
           // A pairing is several fonts, so what is asked of one font leaves it out.
-          if (!family) return !(kind || script || most);
+          if (!family) return !(kind || script || most || whole);
           return (
             (!kind || family.class === kind) &&
             (!script || family.scripts.includes(script)) &&
-            (!most || family.kb <= Number(most))
+            // A font in a hundred files has no size that one could ask for.
+            (!most || (family.kb !== undefined && family.kb <= Number(most))) &&
+            !(whole && lacks(row))
           );
         })
         .map(({ id }) => id),
     );
-  }, [all, names, words, kind, script, most]);
+  }, [all, names, words, kind, script, most, whole, lacks]);
 
   const families = all.filter(({ family }) => family);
   const pairings = all.length - families.length;
@@ -172,39 +192,44 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
   const root = measured
     ? Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
     : 16;
-  const { line, rows: lines } = fitOf(width, [...(text || LINE)].length, now, root);
+  const { line, rows: lines } = fitOf(width, lettersIn(text || LINE), now, root);
   const gallery = useMemo<Gallery>(
-    () => ({ text, signs: null, shown, fit: `${width} ${line}`, rows: measured ? lines : 1, tell }),
-    [text, shown, width, line, lines, measured, tell],
+    () => ({
+      text,
+      missing,
+      weight: bold ? 700 : 400,
+      shown,
+      fit: `${width} ${line}`,
+      rows: measured ? lines : 1,
+      tell,
+    }),
+    [text, missing, bold, shown, width, line, lines, measured, tell],
   );
-  const signs = useSigns(text !== "");
-  const value = useMemo(() => ({ ...gallery, signs }), [gallery, signs]);
+  const someLack = missing !== null && families.some(lacks);
 
   const nothing = shown?.size === 0;
-  const clear = () => change({ q: "", values: { class: "", script: "", size: "" } });
+  const clear = () => change({ q: "", values: { class: "", script: "", size: "", signs: "" } });
 
   return (
-    <GalleryContext value={value}>
+    <GalleryContext value={gallery}>
       <div className="flex flex-col [--primary:var(--foreground)]">
         <div
           data-needs-script=""
-          className="sticky top-(--head) z-20 -mx-4 flex items-end gap-6 border-border border-b bg-background px-4 pt-3 pb-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"
+          data-words-bar=""
+          className="sticky top-(--head) z-20 -mx-4 flex items-end gap-3 sm:gap-6 border-border border-b bg-background px-4 pt-3 pb-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"
         >
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <Label htmlFor={`${id}-text`}>Your words</Label>
-            <Input
-              id={`${id}-text`}
-              size="lg"
-              value={typed}
-              onValueChange={(next) => set("text", next)}
-              maxLength={LONGEST}
-              placeholder={LINE}
-              autoComplete="off"
-              spellCheck={false}
-              dir="auto"
-              className="text-lg"
-            />
+            <WordsField typed={typed} onType={(next) => set("text", next)} own={LINE} />
           </div>
+          <Toggle
+            variant="outline"
+            aria-label="Bold"
+            pressed={bold}
+            onPressedChange={setBold}
+            className={cn("mb-0.5 w-10 shrink-0 font-extrabold", chipClass)}
+          >
+            B
+          </Toggle>
           <Slider
             value={now}
             onValueChange={setSize}
@@ -294,9 +319,32 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
             </Select>
           </div>
         </div>
-        <p role="status" className="pt-3 pb-1 text-muted-foreground text-sm tabular-nums">
-          {all.length > 0 ? status : null}
-        </p>
+        <div className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-muted-foreground text-sm">
+          <p role="status" className="tabular-nums">
+            {all.length > 0 ? status : null}
+          </p>
+          {someLack ? (
+            <Toggle
+              size="sm"
+              variant="outline"
+              pressed={whole}
+              onPressedChange={(on) => set("signs", on ? "all" : "")}
+              className={chipClass}
+            >
+              Only fonts with all your signs
+            </Toggle>
+          ) : null}
+          {/* The list above them is long: nobody would find them by scrolling. */}
+          {shown ? null : (
+            <p className="flex gap-4 sm:ms-auto">
+              {parts.map(({ id, title }) => (
+                <PartLink key={id} to={id}>
+                  {title}
+                </PartLink>
+              ))}
+            </p>
+          )}
+        </div>
 
         {nothing ? (
           <div className="flex flex-col items-start gap-2 py-10">

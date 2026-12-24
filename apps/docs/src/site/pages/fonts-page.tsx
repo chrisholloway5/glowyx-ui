@@ -1,15 +1,15 @@
 import type { FontItem } from "../../content/item.ts";
 import { itemHref } from "../../content/kinds.ts";
+import { fontFiles } from "../../generated/font-files";
 import { items } from "../../lists/items.ts";
 import { DocsPage } from "../docs-page";
 import { stackOf } from "../fonts/family";
 import { FontLine } from "../fonts/font-line";
 import { FontsGallery } from "../fonts/fonts-gallery";
 import { classTitles, type Family, isFamily, isLatin, mixed, scriptsOf } from "../fonts/order";
-import { PairingItem, UseFonts, YourWords } from "../fonts/pairing-card";
+import { PairingItem, PairingLink, UseFonts, YourWords } from "../fonts/pairing-card";
 import { PairingSpecimen } from "../fonts/pairing-specimen";
 import { LINE, ownSpecimen } from "../fonts/specimens";
-import { TextLink } from "../prose";
 
 const fonts = items.filter((item) => item.kind === "font") as readonly FontItem[];
 const families = fonts.filter(isFamily);
@@ -19,19 +19,24 @@ const byId = new Map(fonts.map((font) => [font.id, font]));
 function Line({ item }: { item: Family }) {
   const { id, title, font, about } = item;
   const own = ownSpecimen(item);
-  const kb = about.latinKb ?? 0;
+  const latin = isLatin(item);
+  // Those of the letters it is made for: 20 kB of Latin ones say nothing of a font for Urdu.
+  const kb = latin ? about.latinKb : Math.round((fontFiles[id]?.ownBytes ?? 0) / 1024);
   return (
     <FontLine
       row={{
         id,
         title,
-        family: { class: about.class, scripts: about.scripts, kb },
+        family: {
+          class: about.class,
+          scripts: about.scripts,
+          ...(about.sliced ? { partial: true } : { kb }),
+        },
       }}
       href={itemHref(item)}
       stack={stackOf(font)}
-      facts={`${isLatin(item) ? classTitles[about.class] : about.scripts[0]}, ${kb} kB`}
+      facts={`${latin ? classTitles[about.class] : about.scripts[0]}, ${about.sliced ? "in parts" : `${kb} kB`}`}
       own={own ? { text: own.line, lang: own.lang, rtl: own.rtl } : { text: LINE }}
-      partial={about.sliced}
     />
   );
 }
@@ -74,6 +79,10 @@ export function FontsPage() {
             .filter(([id]) => families.some(({ about }) => about.class === id))
             .map(([id, title]) => ({ id, title }))}
           scripts={scriptsOf(families)}
+          parts={[
+            { id: "scripts", title: `${others.length} for other scripts` },
+            { id: "pairings", title: `${pairings.length} pairings` },
+          ]}
         >
           <ul aria-label="Fonts for Latin letters">
             {latin.map((item) => (
@@ -107,7 +116,7 @@ export function FontsPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <h3 className="font-medium">
-                        <TextLink href={itemHref(item)}>{item.title}</TextLink>
+                        <PairingLink href={itemHref(item)}>{item.title}</PairingLink>
                       </h3>
                       <p className="text-muted-foreground text-sm">{item.description}</p>
                     </div>

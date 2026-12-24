@@ -2,13 +2,31 @@
 
 import { Button } from "glowyx-ui";
 import { type ReactNode, useEffect, useState } from "react";
+import { TextLink } from "../prose";
 import { showFonts } from "../theme/apply";
 import { Faced } from "./faced";
 import { type Row, useGallery } from "./gallery-context";
+import { useTyped, useWords, WordsField, withWords } from "./words";
 
 /** The visitor's words, or these until there are some. */
 export function YourWords({ own }: { own: string }) {
-  return useGallery().text || own;
+  const here = useWords();
+  return useGallery().text || here || own;
+}
+
+/** From the gallery to a pairing's page, with the visitor's words. */
+export function PairingLink({ href, children }: { href: string; children: ReactNode }) {
+  return <TextLink href={withWords(href, useGallery().text)}>{children}</TextLink>;
+}
+
+/** The field for the words that a pairing's own page has as its headline. */
+export function PairingWords({ own }: { own: string }) {
+  const [typed, type] = useTyped();
+  return (
+    <div data-needs-script="" className="flex min-w-0 max-w-3xl grow basis-64 flex-col gap-1.5">
+      <WordsField typed={typed} onType={type} own={own} />
+    </div>
+  );
 }
 
 /** A pairing in the gallery: gone when the filters say so. */

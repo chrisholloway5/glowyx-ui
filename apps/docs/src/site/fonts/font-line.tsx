@@ -1,12 +1,13 @@
 "use client";
 
 import { cn } from "cn";
-import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { TextLink } from "../prose";
 import { useFace } from "./faced";
+import { fitLine } from "./fit";
 import { type Row, useGallery } from "./gallery-context";
 import { useNear } from "./near";
-import { missingSigns } from "./signs";
+import { withWords } from "./words";
 
 export interface FontLineProps {
   row: Row & Required<Pick<Row, "family">>;
@@ -17,11 +18,9 @@ export interface FontLineProps {
   facts: string;
   /** What it says until a visitor types something. */
   own: { text: string; lang?: string | undefined; rtl?: true | undefined };
-  /** The site has only the files that our own texts need: the whole font has thousands of signs. */
-  partial?: true | undefined;
 }
 
-/** The words, with what the font can't write in grey: there the next font in line stands in. */
+/** The words, with what the font can't write in grey and underlined: there the next font in line stands in. */
 function Marked({ text, missing }: { text: string; missing: readonly string[] }) {
   if (missing.length === 0) return text;
   const lacks = new Set(missing);
@@ -31,46 +30,19 @@ function Marked({ text, missing }: { text: string; missing: readonly string[] })
     if (last && last.lacks === lacks.has(sign)) last.text += sign;
     else parts.push({ text: sign, lacks: lacks.has(sign) });
   }
-  return parts.map((part, i) =>
-    part.lacks ? (
+  return parts.map((part, i) => (
+    <span
       // biome-ignore lint/suspicious/noArrayIndexKey: parts of a text have no other name
-      <span key={i} className="text-muted-foreground/60">
-        {part.text}
-      </span>
-    ) : (
-      // biome-ignore lint/suspicious/noArrayIndexKey: parts of a text have no other name
-      <Fragment key={i}>{part.text}</Fragment>
-    ),
-  );
-}
-
-let pen: CanvasRenderingContext2D | null | undefined;
-
-/** How much smaller a text has to be so that its signs stay in their row: Nastaliq hangs far below its line. */
-export function shrinkOf(
-  { baseline, up, down, height }: Record<"baseline" | "up" | "down" | "height", number>,
-  room = 8,
-) {
-  const above = up - baseline;
-  return Math.max(1, (baseline + down) / (height + room), above > 0 ? above / room : 1);
-}
-
-/** The same for a line on the page, which has its font. */
-function tooHigh(element: HTMLElement, words: string) {
-  pen ??= document.createElement("canvas").getContext("2d");
-  if (!pen) return 1;
-  const { fontFamily, fontSize, fontWeight, direction } = getComputedStyle(element);
-  pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
-  pen.direction = direction === "rtl" ? "rtl" : "ltr";
-  const size = pen.measureText(words);
-  const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = size;
-  const height = element.clientHeight;
-  return shrinkOf({
-    baseline: (height - ascent - descent) / 2 + ascent,
-    up: size.actualBoundingBoxAscent,
-    down: size.actualBoundingBoxDescent,
-    height,
-  });
+      key={i}
+      className={
+        part.lacks
+          ? "text-muted-foreground underline decoration-1 decoration-dotted underline-offset-[0.2em]"
+          : undefined
+      }
+    >
+      {part.text}
+    </span>
+  ));
 }
 
 const SHOWN = 6;
@@ -78,15 +50,14 @@ const listOf = (signs: readonly string[]) =>
   signs.length > SHOWN ? `${signs.slice(0, SHOWN).join(" ")} …` : signs.join(" ");
 
 /** One font of the gallery, in the visitor's words. Its height is known before the font is. */
-export function FontLine({ row, href, stack, facts, own, partial }: FontLineProps) {
-  const { text, signs, shown, fit, rows, tell } = useGallery();
+export function FontLine({ row, href, stack, facts, own }: FontLineProps) {
+  const { text, missing: lacking, weight, shown, fit, rows, tell } = useGallery();
   const line = useRef<HTMLLIElement>(null);
   const sample = useRef<HTMLSpanElement>(null);
-  const near = useNear(line);
+  const { here, near } = useNear(line);
   const words = text || own.text;
-  const state = useFace(row.id, words, near);
-  const known = text ? signs?.get(row.id) : undefined;
-  const missing = known ? missingSigns(known, text) : [];
+  const { state, weight: drawn } = useFace(row.id, words, near, weight);
+  const missing = lacking?.get(row.id) ?? [];
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a row stays what it is
   useEffect(() => tell(row), [tell]);
@@ -95,24 +66,22 @@ export function FontLine({ row, href, stack, facts, own, partial }: FontLineProp
   // biome-ignore lint/correctness/useExhaustiveDependencies: measured again when one of these changes
   useLayoutEffect(() => {
     const element = sample.current;
-    if (!element) return;
-    element.style.fontSize = "";
-    if (state !== "ready" || rows > 1) return;
-    const wide = element.scrollWidth / element.clientWidth;
-    const over = Math.max(wide > 1 ? wide * 1.01 : 1, tooHigh(element, words));
-    if (over > 1) element.style.fontSize = `calc(var(--line) / ${over.toFixed(3)})`;
-  }, [state, words, fit, rows]);
+    // One that nobody sees is measured when it comes near: 130 fonts at once would hold up the typing.
+    if (!element || !here) return;
+    if (state === "ready" && rows === 1) fitLine(element, words);
+    else element.style.fontSize = "";
+  }, [here, state, drawn, words, fit, rows]);
 
   return (
     <li
       ref={line}
       hidden={shown !== null && !shown.has(row.id)}
-      className="relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-1 border-border border-b py-3 hover:bg-muted/40 has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring @2xl:grid-cols-[11rem_minmax(0,1fr)] @2xl:items-center"
+      className="font-line relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-1 border-border border-b py-3 hover:bg-muted/40 has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring @2xl:grid-cols-[11rem_minmax(0,1fr)] @2xl:items-center"
     >
       <div className="flex flex-wrap items-baseline gap-x-3 text-sm @2xl:flex-col">
         <TextLink
-          href={text ? `${href}?text=${encodeURIComponent(text)}` : href}
-          className="font-medium text-foreground no-underline after:absolute after:inset-0 hover:underline focus-visible:ring-0"
+          href={withWords(href, text)}
+          className="font-line-link font-medium text-foreground no-underline after:absolute after:inset-0 hover:underline focus-visible:ring-0"
         >
           {row.title}
         </TextLink>
@@ -121,7 +90,7 @@ export function FontLine({ row, href, stack, facts, own, partial }: FontLineProp
         </span>
         {missing.length > 0 ? (
           <span className="font-medium">
-            {partial ? "Only a part of it is here" : `Has no ${listOf(missing)}`}
+            {row.family.partial ? "Only a part of it is here" : `Has no ${listOf(missing)}`}
           </span>
         ) : null}
       </div>
@@ -130,7 +99,7 @@ export function FontLine({ row, href, stack, facts, own, partial }: FontLineProp
         data-sample=""
         lang={text ? undefined : own.lang}
         dir={text ? "auto" : own.rtl ? "rtl" : undefined}
-        style={{ fontFamily: stack }}
+        style={{ fontFamily: stack, fontWeight: drawn, fontSynthesis: "none" }}
         className={cn(
           "block h-[calc(var(--line)*1.35*var(--rows))] overflow-x-clip text-start text-[length:var(--line)] leading-[1.35] motion-safe:transition-colors",
           rows > 1 ? "wrap-anywhere" : "whitespace-nowrap",
