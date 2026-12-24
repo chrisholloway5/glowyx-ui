@@ -3,9 +3,10 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { createContext, forwardRef, useContext, useMemo, useState } from "react";
+import { createContext, forwardRef, useCallback, useContext, useMemo, useState } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
@@ -92,6 +93,9 @@ function putNamedFirst(
 /** Whether a reset of the form has started the Combobox again. */
 const RestartedContext = createContext(false);
 
+/** What has been typed since the list opened. */
+const TypedContext = createContext("");
+
 function ComboboxRoot({
   autoHighlight = true,
   defaultOpen,
@@ -117,33 +121,35 @@ function ComboboxRoot({
   );
   return (
     <RestartedContext.Provider value={key > 0}>
-      <BaseCombobox.Root
-        key={key}
-        autoHighlight={autoHighlight}
-        // Starting again after a reset must not open the list again.
-        defaultOpen={key === 0 && defaultOpen}
-        {...props}
-        items={ordered}
-        onInputValueChange={(text, details) => {
-          const { inputType } = details.event as InputEvent;
-          // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
-          if (text !== "" && text.trim() === "" && inputType?.startsWith("insert")) {
-            details.cancel();
-            return;
-          }
-          onInputValueChange?.(text, details);
-          if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
-        }}
-        onOpenChange={(open, details) => {
-          onOpenChange?.(open, details);
-          if (open && details.reason !== "input-change") setTyped("");
-        }}
-        onOpenChangeComplete={(open) => {
-          onOpenChangeComplete?.(open);
-          // Not before: the options would change places while the list fades out.
-          if (!open) setTyped("");
-        }}
-      />
+      <TypedContext.Provider value={typed}>
+        <BaseCombobox.Root
+          key={key}
+          autoHighlight={autoHighlight}
+          // Starting again after a reset must not open the list again.
+          defaultOpen={key === 0 && defaultOpen}
+          {...props}
+          items={ordered}
+          onInputValueChange={(text, details) => {
+            const { inputType } = details.event as InputEvent;
+            // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
+            if (text !== "" && text.trim() === "" && inputType?.startsWith("insert")) {
+              details.cancel();
+              return;
+            }
+            onInputValueChange?.(text, details);
+            if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
+          }}
+          onOpenChange={(open, details) => {
+            onOpenChange?.(open, details);
+            if (open && details.reason !== "input-change") setTyped("");
+          }}
+          onOpenChangeComplete={(open) => {
+            onOpenChangeComplete?.(open);
+            // Not before: the options would change places while the list fades out.
+            if (!open) setTyped("");
+          }}
+        />
+      </TypedContext.Provider>
       {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
           and a second text field stops Enter from submitting a form that has no submit button. */}
       <input ref={ref} type="hidden" form={props.form} />
@@ -335,9 +341,20 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
   { className, children, ...props },
   ref,
 ) {
+  const typed = useContext(TypedContext);
+  const shared = useMergedRefs(ref);
+  // Enter takes an option by its place, and Base UI hears only a moment later that options have
+  // changed places: an Enter in between would take the one that was first before. A new ref for each
+  // text has React hand the options out again, and then Base UI counts them at once.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new function for each text
+  const counted = useCallback(
+    (element: HTMLDivElement | null) => shared(element),
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
+    [shared, typed],
+  );
   return (
     <BaseCombobox.Item
-      ref={ref}
+      ref={counted}
       data-slot="combobox-item"
       className={mergeClassName(popupClasses.item, className)}
       {...props}

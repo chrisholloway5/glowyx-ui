@@ -188,6 +188,20 @@ describe("Combobox", () => {
     expect(screen.getByRole("combobox", { name: "Place" })).toHaveValue("Kansas");
   });
 
+  it("takes the option that has just come first when Enter follows without a pause", async () => {
+    render(<Items items={["Arkansas", "Kansas"]} />);
+    const input = screen.getByRole("combobox", { name: "Place" });
+    // Base UI hears of options that changed places only after a pause, which this one doesn't make.
+    const hasty = userEvent.setup({ delay: null });
+    await userEvent.type(input, "Kansa");
+    await hasty.keyboard("s{Enter}");
+    expect(input).toHaveValue("Kansas");
+    await userEvent.clear(input);
+    await userEvent.type(input, "Kansas");
+    await hasty.keyboard("{Backspace}{Enter}");
+    expect(input).toHaveValue("Arkansas");
+  });
+
   it("submits no value on Enter when nothing matches the text", async () => {
     const onSend = vi.fn();
     render(<Order onSend={onSend} />);
