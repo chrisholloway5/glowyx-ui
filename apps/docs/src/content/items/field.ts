@@ -52,6 +52,7 @@ export default {
   clientUsage: true,
   usage:
     'export function Receipts() {\n  return (\n    <Form onFormSubmit={(values) => console.log(values.email)}>\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" required />\n        <FieldDescription>We send receipts here.</FieldDescription>\n        <FieldError>Enter your email address.</FieldError>\n      </Field>\n      <Button type="submit">Save</Button>\n    </Form>\n  );\n}',
+  picture: { example: "field-error", press: "Send receipts here" },
   examples: ["field-basic", "field-error", "field-fieldset", "field-terms"],
   notes: [
     {

@@ -79,6 +79,7 @@ export default {
   imports: ["DateField", "Field", "FieldError", "FieldLabel"],
   usage:
     'export function DeliveryField() {\n  return (\n    <Field validationMode="onBlur">\n      <FieldLabel>Delivery date</FieldLabel>\n      <DateField name="delivery" locale="en-GB" min="2026-12-24" />\n      <FieldError />\n    </Field>\n  );\n}',
+  picture: { example: "date-field-date-and-time" },
   examples: [
     "date-field-basic",
     "date-field-limits",

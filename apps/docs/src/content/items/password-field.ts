@@ -60,6 +60,7 @@ export default {
   imports: ["Field", "FieldLabel", "PasswordField"],
   usage:
     'export function SignInPassword() {\n  return (\n    <Field name="password">\n      <FieldLabel>Password</FieldLabel>\n      <PasswordField required />\n    </Field>\n  );\n}',
+  picture: { example: "password-field-controlled" },
   examples: ["password-field-basic", "password-field-new", "password-field-controlled"],
   exampleTitles: {
     "password-field-new": "A new password",

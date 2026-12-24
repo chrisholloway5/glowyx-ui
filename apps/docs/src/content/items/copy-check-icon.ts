@@ -24,6 +24,7 @@ export default {
   imports: ["CopyCheckIcon"],
   usage:
     "export function CopyState({ copied }: { copied: boolean }) {\n  return <CopyCheckIcon on={copied} />;\n}",
+  picture: { example: "copy-check-icon-shapes" },
   examples: ["copy-check-icon-basic", "copy-check-icon-with-a-word", "copy-check-icon-shapes"],
   notes: [
     {

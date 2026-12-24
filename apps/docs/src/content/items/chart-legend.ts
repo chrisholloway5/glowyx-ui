@@ -116,6 +116,7 @@ export default {
   imports: ["ChartLegend"],
   usage:
     'export function Shops() {\n  return (\n    <ChartLegend\n      series={[\n        { key: "north", label: "North" },\n        { key: "south", label: "South" },\n      ]}\n    />\n  );\n}',
+  picture: { example: "chart-legend-values" },
   examples: [
     "chart-legend-basic",
     "chart-legend-toggle",
