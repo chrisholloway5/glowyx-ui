@@ -14,6 +14,7 @@ export function LongWords() {
       <Separator data-testid="word" labelPosition="start">
         <SeparatorLabel>{"w".repeat(80)}</SeparatorLabel>
       </Separator>
+      <Separator data-testid="bare word">{"w".repeat(80)}</Separator>
     </>
   );
 }
@@ -40,6 +41,9 @@ export function Pressed() {
     <>
       <Separator data-testid="button" className="text-xs">
         <SeparatorLabel render={<button type="button" />}>More</SeparatorLabel>
+      </Separator>
+      <Separator className="text-xs">
+        <SeparatorLabel render={<a href="#page-1" />}>1</SeparatorLabel>
       </Separator>
       <Separator data-testid="Button">
         <SeparatorLabel render={<Button size="sm" />}>Load earlier</SeparatorLabel>

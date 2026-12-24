@@ -116,6 +116,20 @@ test("words to press are 24px high and as far from the lines as others", {
   expect(quiet).not.toBe(await computedColor(page, "var(--foreground)"));
 });
 
+test("a single letter to press is 24px wide, with the letter in its middle", async ({ page }) => {
+  await open(page);
+  const link = page.getByRole("link", { name: "1", exact: true });
+  const { width, off } = await link.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    return { width: box.width, off: (text.left + text.right - box.left - box.right) / 2 };
+  });
+  expect(width).toBeGreaterThanOrEqual(24);
+  expect(off).toBeCloseTo(0, 0);
+});
+
 test("a Button keeps its own look", async ({ page }) => {
   await open(page);
   const button = page.getByRole("button", { name: "Load earlier" });
@@ -123,6 +137,14 @@ test("a Button keeps its own look", async ({ page }) => {
   await expect(button).toHaveCSS("padding-left", "14px");
   await button.hover();
   await expect(button).toHaveCSS("color", await computedColor(page, "var(--primary-foreground)"));
+});
+
+test("without a SeparatorLabel, a long word breaks too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page);
+  const { all, last } = await measure(page, "bare word");
+  expect(last.width).toBeGreaterThanOrEqual(16);
+  expect(last.right).toBeLessThanOrEqual(all.right);
 });
 
 test("a class of the caller's wins, and a button out of use looks it", async ({ page }) => {

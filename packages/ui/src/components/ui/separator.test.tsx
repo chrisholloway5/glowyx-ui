@@ -172,6 +172,16 @@ describe("Separator with words", () => {
         3 new
       </Separator>,
     );
-    expect(screen.getByRole("group", { name: "Unread" })).toBeInTheDocument();
+    const group = screen.getByRole("group", { name: "Unread" });
+    expect(group).not.toHaveAttribute("aria-orientation");
+  });
+
+  it("says which way it runs when the caller makes it a separator all the same", () => {
+    render(
+      <Separator role="separator" orientation="vertical">
+        or
+      </Separator>,
+    );
+    expect(screen.getByRole("separator")).toHaveAttribute("aria-orientation", "vertical");
   });
 });

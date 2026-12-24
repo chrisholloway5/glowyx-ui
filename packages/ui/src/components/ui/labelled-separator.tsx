@@ -11,7 +11,7 @@ export type SeparatorLabelProps = PartProps<"span">;
 const pressable = [
   // The padding gives the ring room, and the margin keeps the words as far from the lines as others.
   "[:where(&:is(a,button):not(.glowyx)):not(br)]:-mx-1.5 [:where(&:is(a,button):not(.glowyx)):not(br)]:px-1.5 [:where(&:is(a,button):not(.glowyx)):not(br)]:rounded-sm",
-  "[:where(&:is(a,button):not(.glowyx)):not(br)]:flex [:where(&:is(a,button):not(.glowyx)):not(br)]:min-h-6 [:where(&:is(a,button):not(.glowyx)):not(br)]:items-center [:where(&:is(a,button):not(.glowyx)):not(br)]:gap-1.5",
+  "[:where(&:is(a,button):not(.glowyx)):not(br)]:flex [:where(&:is(a,button):not(.glowyx)):not(br)]:min-h-6 [:where(&:is(a,button):not(.glowyx)):not(br)]:min-w-6 [:where(&:is(a,button):not(.glowyx)):not(br)]:items-center [:where(&:is(a,button):not(.glowyx)):not(br)]:justify-center [:where(&:is(a,button):not(.glowyx)):not(br)]:gap-1.5",
   "[:where(&:is(a,button):not(.glowyx)):not(br)]:transition-[color,box-shadow] [:where(&:is(a,button):not(.glowyx)):not(br)]:duration-150 motion-reduce:transition-none",
   "[:where(&:is(a,button):not(.glowyx,:disabled)):not(br)]:cursor-pointer [:where(&:is(a,button):not(.glowyx,:disabled):hover):not(br)]:text-foreground",
   "[:where(&:disabled:not(.glowyx)):not(br)]:cursor-not-allowed [:where(&:disabled:not(.glowyx)):not(br)]:opacity-50 forced-colors:[:where(&:disabled:not(.glowyx)):not(br)]:text-[GrayText] forced-colors:[:where(&:disabled:not(.glowyx)):not(br)]:opacity-100",
@@ -22,12 +22,6 @@ const pressable = [
 /** The words in a `Separator`. Pass `render` to make them a heading, a link or a button. */
 export const SeparatorLabel = forwardRef<HTMLElement, SeparatorLabelProps>(
   function SeparatorLabel(props, ref) {
-    return usePart(
-      "span",
-      "separator-label",
-      `wrap-break-word min-w-0 text-center ${pressable}`,
-      props,
-      ref,
-    );
+    return usePart("span", "separator-label", pressable, props, ref);
   },
 );

@@ -47,12 +47,17 @@ const halfFades = {
 
 const bare =
   "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch";
-/** The words' look is on the element around them, so that a class there reaches them. */
+/**
+ * The words' look is on the element around them, so that a class there reaches them, and bare text
+ * wraps as a SeparatorLabel does.
+ */
 const labelled = {
-  horizontal: "flex w-full min-w-0 items-center gap-3 font-medium text-muted-foreground text-sm",
+  // wrap-anywhere lets a long word break before it pushes a line out.
+  horizontal:
+    "flex w-full min-w-0 items-center gap-3 wrap-anywhere text-center font-medium text-muted-foreground text-sm",
   // As wide as its longest word at least, or "or" could break in two between wide columns.
   vertical:
-    "flex min-w-min flex-col items-center gap-2 self-stretch font-medium text-muted-foreground text-sm",
+    "wrap-break-word flex min-w-min flex-col items-center gap-2 self-stretch text-center font-medium text-muted-foreground text-sm",
 };
 const lineSizes = { horizontal: "h-px min-w-4", vertical: "min-h-4 w-px" };
 
@@ -104,7 +109,8 @@ export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(function Sep
       data-variant={hasWords || variant !== "solid" ? variant : undefined}
       data-label-position={hasWords ? labelPosition : undefined}
       className={mergeClassName(hasWords ? labelled[orientation] : lineClasses, className)}
-      {...(hasWords && noSeparator)}
+      // A caller who wants a separator all the same, such as a handle to drag, gets a whole one.
+      {...(hasWords && props.role !== "separator" && noSeparator)}
       {...props}
     >
       {hasWords ? (
