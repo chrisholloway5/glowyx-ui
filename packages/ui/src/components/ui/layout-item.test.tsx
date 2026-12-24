@@ -76,10 +76,10 @@ describe("LayoutItem", () => {
     expect(screen.getByTestId("stack")).toHaveTextContent("Messages3 new");
   });
 
-  it("stands in the middle of an edge as large as its content, unless it has a size", () => {
-    const { rerender } = render(<LayoutItem data-testid="item" place="top" />);
-    expect(item()).toHaveClass("mx-auto", "w-fit");
-    rerender(<LayoutItem data-testid="item" place="top" width={8} />);
+  it("leaves a placed component the size it has of its own", () => {
+    render(<LayoutItem data-testid="item" place="center" render={<Card className="h-9 w-20" />} />);
+    expect(item()).toHaveClass("m-auto", "h-9", "w-20");
+    expect(item()).not.toHaveClass("h-fit");
     expect(item()).not.toHaveClass("w-fit");
   });
 

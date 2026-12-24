@@ -25,7 +25,7 @@ const steps: readonly Step[] = ["base", ...widths];
 /** One value, or one for each width from which it holds: `{ base: "column", md: "row" }`. */
 export type Responsive<T> = T | { [At in Step]?: T | undefined };
 
-/** A number counts quarter rems, as Tailwind does: 4 is 1rem. A string is any CSS length. */
+/** A number counts quarter rems, as Tailwind does: 4 is 1rem, and "4" too. A string is any CSS length. */
 export type Space = number | string;
 
 /**
@@ -162,13 +162,15 @@ export function combine<Made>(
 
 /** A length in CSS. Undefined for a number that is none, and for text that would end the declaration. */
 function length(value: Space, signed: boolean): string | undefined {
-  if (typeof value !== "number") {
-    const text = String(value).trim();
-    if (text === "0") return "0px"; // Inside calc(), a bare 0 is no length.
-    return text === "" || /[;{}]/.test(text) ? undefined : text;
+  const text = String(value).trim();
+  // "4" is no length in CSS: it would take the whole declaration away. It is meant as 4.
+  const number = text === "" ? Number.NaN : Number(text);
+  if (Number.isNaN(number)) {
+    return text === "" || text === "NaN" || /[;{}]/.test(text) ? undefined : text;
   }
-  if (!Number.isFinite(value) || (value < 0 && !signed)) return;
-  return value === 0 ? "0px" : `calc(var(--spacing, 0.25rem) * ${value})`;
+  if (!Number.isFinite(number) || (number < 0 && !signed)) return;
+  // Inside calc(), a bare 0 is no length.
+  return number === 0 ? "0px" : `calc(var(--spacing, 0.25rem) * ${number})`;
 }
 
 export const spaceSteps = (value: Responsive<Space> | undefined, signed = false) =>
@@ -229,16 +231,19 @@ export function layoutStyle<Props extends LayoutOwnProps>(
   return { className: cn(classes), style, rest };
 }
 
-/** The edges a placed child holds on to. Between two of them, it stands in the middle. */
+/**
+ * The edges a placed child holds on to. Between two of them, it stands in the middle, as large
+ * as its content. That weighs nothing: a button or an avatar keeps the size it has of its own.
+ */
 const places: Record<NonNullable<LayoutItemOwnProps["place"]>, string> = {
   "top-start": "top-(--glowyx-inset) start-(--glowyx-inset)",
-  top: "inset-x-(--glowyx-inset) top-(--glowyx-inset) mx-auto w-fit",
+  top: "inset-x-(--glowyx-inset) top-(--glowyx-inset) mx-auto [:where(&)]:w-fit",
   "top-end": "end-(--glowyx-inset) top-(--glowyx-inset)",
-  start: "inset-y-(--glowyx-inset) start-(--glowyx-inset) my-auto h-fit",
-  center: "inset-(--glowyx-inset) m-auto h-fit w-fit",
-  end: "inset-y-(--glowyx-inset) end-(--glowyx-inset) my-auto h-fit",
+  start: "inset-y-(--glowyx-inset) start-(--glowyx-inset) my-auto [:where(&)]:h-fit",
+  center: "inset-(--glowyx-inset) m-auto [:where(&)]:h-fit [:where(&)]:w-fit",
+  end: "inset-y-(--glowyx-inset) end-(--glowyx-inset) my-auto [:where(&)]:h-fit",
   "bottom-start": "start-(--glowyx-inset) bottom-(--glowyx-inset)",
-  bottom: "inset-x-(--glowyx-inset) bottom-(--glowyx-inset) mx-auto w-fit",
+  bottom: "inset-x-(--glowyx-inset) bottom-(--glowyx-inset) mx-auto [:where(&)]:w-fit",
   "bottom-end": "end-(--glowyx-inset) bottom-(--glowyx-inset)",
 };
 
@@ -252,9 +257,12 @@ const inColumn = "var(--glowyx-y, 0)";
 const sizeSteps = (value: Responsive<Size> | undefined) =>
   stepsOf(value, (each) => (each === "hug" || each === "fill" ? each : length(each, false)));
 
-/** A share of the parent, such as 50%, isn't fixed: two of them and a gap have to fit. */
+/**
+ * A share of the parent, such as 50%, isn't fixed: two of them and a gap have to fit. Nor is a size that
+ * comes from the content: a long text would run over instead of going on in a new line.
+ */
 const isFixed = (size: string | undefined) =>
-  size !== undefined && size !== "hug" && size !== "fill" && !size.includes("%");
+  size !== undefined && !/^(hug|fill|auto|fit-content)$|%/.test(size);
 
 /**
  * The sizes and the place of a child, as classes and variables. What "fill" means depends on the parent:
@@ -367,9 +375,13 @@ export function layoutItemStyle<Props extends LayoutItemOwnProps>(
   const start = stepsOf(columnStart, (each) => (isCount(each) ? each : undefined));
   if (isGiven(span) || isGiven(start)) {
     const column = combine([span, start], (now) => {
-      const [over, from] = [now(span), now(start) ?? "auto"];
+      const [over, from] = [now(span), now(start)];
       if (over === "full") return "1 / -1";
-      return over ? `${from} / span min(${over}, var(--glowyx-columns, ${over}))` : `${from}`;
+      if (!over) return `${from ?? "auto"}`;
+      // What the columns before its start leave of the Grid.
+      const before = from ? from - 1 : 0;
+      const room = `var(--glowyx-columns, ${over + before})${before ? ` - ${before}` : ""}`;
+      return `${from ?? "auto"} / span min(${over}, ${room})`;
     });
     write("grid-column", "col-(--glowyx-grid-column)", column);
   }

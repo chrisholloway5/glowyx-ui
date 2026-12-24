@@ -65,6 +65,19 @@ test("two halves and a gap fit", async ({ page }) => {
   expect((await box(page, "half")).width).toBe(290);
 });
 
+test("an automatic width leaves room for the others", async ({ page }) => {
+  await open(page);
+  expect((await box(page, "auto")).width).toBe(140);
+});
+
+test("a placed component keeps the size it has of its own", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  expect((await box(page, "placed button")).height).toBe(32);
+  expect(await box(page, "placed avatar")).toMatchObject({ width: 40, height: 40 });
+});
+
 for (const dir of ["ltr", "rtl"] as const) {
   test(`${dir}: a placed child sits at its place and takes no gap`, { tag: "@engines" }, async ({
     page,
@@ -94,6 +107,7 @@ test("spans columns of a grid, but no more than its parent has", { tag: "@engine
   await open(page);
   expect((await box(page, "spans")).width).toBe(200);
   expect((await box(page, "spans too many")).width).toBe(200);
+  expect((await box(page, "spans past the end")).width).toBe(100);
   expect((await box(page, "starts second")).x - (await box(page, "grid")).x).toBe(100);
   const tracks = await page
     .getByTestId("grid")

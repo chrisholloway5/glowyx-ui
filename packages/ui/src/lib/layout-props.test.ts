@@ -23,6 +23,13 @@ describe("space", () => {
     }
   });
 
+  it("reads a number in a string as a number: as a length it would be none, and the gap gone", () => {
+    for (const four of ["4", " 4 "]) {
+      expect(layoutStyle({ gap: four }).style).toEqual(layoutStyle({ gap: 4 }).style);
+    }
+    expect(layoutStyle({ gap: "-4" }).style).toEqual({});
+  });
+
   it("drops what is no length, and what would end the declaration in a server's HTML", () => {
     for (const wrong of [-1, Number.NaN, Number.POSITIVE_INFINITY, "", "  ", "0;color:red"]) {
       const { className, style } = layoutStyle({ gap: wrong, padding: { md: wrong } });
@@ -106,7 +113,9 @@ describe("layoutItemStyle", () => {
   it("keeps a fixed size from shrinking, but not a share", () => {
     expect(at({ width: 20 })["--glowyx-flex"]).toBe("calc(1 * 0) var(--glowyx-y, 0) auto");
     expect(at({ width: 20, height: 20 })["--glowyx-flex"]).toBe("calc(1 * 0) 0 auto");
-    expect(at({ width: "50%" })["--glowyx-flex"]).toBeUndefined();
+    for (const loose of ["50%", "auto", "fit-content"]) {
+      expect(at({ width: loose })["--glowyx-flex"], loose).toBeUndefined();
+    }
   });
 
   it("takes its share, and 1 for a share that is no number", () => {
@@ -127,6 +136,10 @@ describe("layoutItemStyle", () => {
   it("spans no more columns than the Grid has", () => {
     expect(at({ columnSpan: 4 })["--glowyx-grid-column"]).toBe(
       "auto / span min(4, var(--glowyx-columns, 4))",
+    );
+    // From the second column on there is one column less.
+    expect(at({ columnSpan: 4, columnStart: 2 })["--glowyx-grid-column"]).toBe(
+      "2 / span min(4, var(--glowyx-columns, 5) - 1)",
     );
     expect(at({ columnSpan: "full", columnStart: 2 })["--glowyx-grid-column"]).toBe("1 / -1");
     expect(at({ columnStart: 2 })["--glowyx-grid-column"]).toBe("2");

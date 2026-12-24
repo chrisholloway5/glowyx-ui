@@ -1,4 +1,4 @@
-import { LayoutItem, Stack } from "glowyx-ui";
+import { Avatar, Button, LayoutItem, Stack } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const grid = { display: "grid", gridTemplateColumns: "repeat(2, 100px)" };
@@ -93,6 +93,21 @@ function Scenes() {
         <LayoutItem width="50px" height="50px" />
       </Stack>
 
+      {/* What has a size of its own keeps it, in the middle of an edge too. */}
+      <Stack width="200px" height="100px">
+        <LayoutItem data-testid="placed button" place="end" render={<Button size="sm" />}>
+          Clear
+        </LayoutItem>
+        <LayoutItem data-testid="placed avatar" place="center" render={<Avatar />} />
+      </Stack>
+
+      <Stack direction="row" width="200px" gap="10px">
+        <LayoutItem data-testid="auto" width={{ base: "fill", sm: "auto" }}>
+          {"Many short words. ".repeat(10)}
+        </LayoutItem>
+        <LayoutItem width="50px" />
+      </Stack>
+
       <div data-testid="grid" style={grid}>
         <LayoutItem data-testid="spans" columnSpan={2}>
           a
@@ -103,6 +118,14 @@ function Scenes() {
           style={{ "--glowyx-columns": 2 } as object}
         >
           b
+        </LayoutItem>
+        <LayoutItem
+          data-testid="spans past the end"
+          columnStart={2}
+          columnSpan={2}
+          style={{ "--glowyx-columns": 2 } as object}
+        >
+          d
         </LayoutItem>
         <LayoutItem data-testid="starts second" columnStart={2} rowSpan={2} height="fill">
           c
