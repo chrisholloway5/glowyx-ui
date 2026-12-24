@@ -169,19 +169,26 @@ export function usePointerFollow(
         }
         const target = focused();
         if (!target) return;
-        // Offsets leave transforms out, so an effect that moves the target can't chase itself.
+        // Offsets leave transforms out, so an effect that moves the target can't chase itself. They
+        // leave scrolling out too.
         tx = target.offsetWidth / 2;
         ty = target.offsetHeight / 2;
         if (target === el) return;
         tx += el.clientLeft;
         ty += el.clientTop;
-        for (
-          let n: Element | null = target;
-          n instanceof HTMLElement && n !== el;
-          n = n.offsetParent
-        ) {
-          tx += n.offsetLeft;
-          ty += n.offsetTop;
+        let next: Element | null = target; // The next one whose offsets count.
+        let lifted = false; // Out of the flow, so what scrolls below `next` doesn't move it.
+        for (let n: HTMLElement | null = target; n && n !== el; n = n.parentElement) {
+          if (n === next) {
+            tx += n.offsetLeft;
+            ty += n.offsetTop;
+            next = n.offsetParent;
+            lifted = /absolute|fixed/.test(getComputedStyle(n).position);
+          }
+          const parent: HTMLElement | null = n.parentElement;
+          if (!parent || (lifted && parent !== next)) continue;
+          tx -= parent.scrollLeft;
+          ty -= parent.scrollTop;
         }
       };
       const tick = (now: number) => {

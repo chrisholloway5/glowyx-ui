@@ -510,6 +510,26 @@ describe("usePointerFollow", () => {
       for (const [{ presence }] of apply.mock.calls) expect(presence).toBe(1);
     });
 
+    it("counts what a panel around it has scrolled, unless it is placed from further out", () => {
+      const apply: Apply = vi.fn();
+      render(
+        <Probe apply={apply} focus>
+          <div data-testid="panel">
+            <button type="button">Send</button>
+          </div>
+        </Probe>,
+      );
+      screen.getByTestId("panel").scrollTop = 15;
+      stubFocusable(button());
+      button().focus();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 20, presence: 1 });
+      button().style.position = "absolute";
+      window.dispatchEvent(new Event("scroll"));
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+    });
+
     it("takes no notice of focus unless it is asked to", () => {
       const apply = renderButton({});
       button().focus();
