@@ -62,6 +62,9 @@ function settling(onSize: OnSize): { report: Report; stop: () => void } {
   };
 }
 
+/** Asked this way round, as the style of an element that left the page is empty. */
+const isVertical = (style: CSSStyleDeclaration) => /^(vertical|sideways)/.test(style.writingMode);
+
 /** Width and height as the page shows them: vertical text turns "inline" and "block" round. */
 function sizeOf(entry: ResizeObserverEntry, box: Box): SizeEntry {
   const parts = box === "border-box" ? entry.borderBoxSize : entry.contentBoxSize;
@@ -72,7 +75,7 @@ function sizeOf(entry: ResizeObserverEntry, box: Box): SizeEntry {
     inline = Math.max(inline, part.inlineSize);
     block += part.blockSize;
   }
-  const vertical = !getComputedStyle(entry.target).writingMode.startsWith("horizontal");
+  const vertical = isVertical(getComputedStyle(entry.target));
   return vertical ? { width: block, height: inline } : { width: inline, height: block };
 }
 
@@ -126,7 +129,7 @@ function measure(element: Element, box: Box): [SizeEntry, ResizeObserverEntry] {
       height - less("padding-top", "padding-bottom", "border-top-width", "border-bottom-width"),
     ),
   };
-  const vertical = style.writingMode.startsWith("vertical");
+  const vertical = isVertical(style);
   const asPart = (size: SizeEntry) => [
     vertical
       ? { inlineSize: size.height, blockSize: size.width }

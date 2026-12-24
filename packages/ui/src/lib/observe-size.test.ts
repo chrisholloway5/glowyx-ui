@@ -99,6 +99,15 @@ describe("observeSize", () => {
     expect(onSize.mock.calls[0]?.[0]).toEqual({ width: 50, height: 120 });
   });
 
+  it("keeps width and height where the style is empty, as in some stand-ins for a browser", () => {
+    vi.stubGlobal("getComputedStyle", () => ({ writingMode: "" }));
+    const a = element();
+    const onSize = vi.fn();
+    watch(a, onSize);
+    triggerResize(a, 120, 50);
+    expect(onSize.mock.calls[0]?.[0]).toEqual({ width: 120, height: 50 });
+  });
+
   it("an error in one callback doesn't keep the next from its size", () => {
     const report = vi.fn();
     vi.stubGlobal("reportError", report);
