@@ -801,8 +801,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
         : timeTickTexts(marked, unit, resolved, timeZone);
     indexTicks = marked.map((tick, i) => ({
       place: scale.at(tick),
-      text: "",
-      ...texts[i],
+      ...(texts[i] ?? { text: "" }),
       row: null,
     }));
   }
