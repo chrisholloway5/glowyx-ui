@@ -89,6 +89,34 @@ describe("with a field", () => {
     await waitFor(() => expect(opener()).toHaveFocus());
   });
 
+  it("needs no Field", async () => {
+    const alone = (disabled = false) => (
+      <DateRangePicker {...settings} defaultValue={christmas} disabled={disabled}>
+        <DateRangePickerField aria-label="Stay" />
+        <DateRangePickerContent />
+      </DateRangePicker>
+    );
+    expect(renderToString(alone())).toContain('data-slot="date-range-picker-button"');
+    const { rerender } = render(alone());
+    await userEvent.click(opener());
+    await popup();
+    await userEvent.keyboard("{Escape}");
+    rerender(alone(true));
+    expect(opener()).toBeDisabled();
+  });
+
+  it("is out of use with its Field", () => {
+    render(
+      <Field disabled>
+        <FieldLabel>Stay</FieldLabel>
+        <DateRangePicker {...settings}>
+          <DateRangePickerField />
+        </DateRangePicker>
+      </Field>,
+    );
+    expect(opener()).toBeDisabled();
+  });
+
   it("drops half a range when it closes", async () => {
     const at = user();
     const onValueChange = vi.fn();

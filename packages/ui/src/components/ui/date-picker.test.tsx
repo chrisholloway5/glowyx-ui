@@ -186,6 +186,22 @@ describe("with a field", () => {
     expect(opener()).toBeDisabled();
   });
 
+  it("needs no Field", async () => {
+    const alone = (disabled = false) => (
+      <DatePicker {...settings} defaultValue="2026-12-24" disabled={disabled}>
+        <DatePickerField aria-label="Delivery" />
+        <DatePickerContent />
+      </DatePicker>
+    );
+    expect(renderToString(alone())).toContain('data-slot="date-picker-button"');
+    const { rerender } = render(alone());
+    await userEvent.click(opener());
+    await dialog();
+    await userEvent.keyboard("{Escape}");
+    rerender(alone(true));
+    expect(opener()).toBeDisabled();
+  });
+
   it("opens a calendar to look at when it is read-only", async () => {
     render(<Typed readOnly defaultValue="2026-12-24" />);
     await userEvent.click(opener());
