@@ -21,6 +21,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
@@ -93,8 +94,11 @@ export interface ColorPickerLabels {
   blue: string;
   lightness: string;
   chroma: string;
-  /** After a text that is no colour. Default "“blau” is no colour. It is still #1d4ed8." */
-  refused: (text: string, value: string) => string;
+  /**
+   * After a text that is no colour. `value` is the one that stays, `null` for none. Default "“blau”
+   * is no colour. It is still #1d4ed8."
+   */
+  refused: (text: string, value: string | null) => string;
   /** Default "Pick a colour from the screen". */
   eyeDropper: string;
   /** Default "Swatches". */
@@ -127,7 +131,8 @@ const defaultLabels: ColorPickerLabels = {
   blue: "Blue",
   lightness: "Lightness",
   chroma: "Chroma",
-  refused: (text, value) => `“${text}” is no colour. It is still ${value}.`,
+  refused: (text, value) =>
+    value === null ? `“${text}” is no colour.` : `“${text}” is no colour. It is still ${value}.`,
   eyeDropper: "Pick a colour from the screen",
   swatches: "Swatches",
   contrast: (level) => contrastWords[level],
@@ -145,8 +150,8 @@ export interface ColorPickerOwnProps {
   /** The colour at the start, and after a form's reset. Default `null`. */
   defaultValue?: string | null | undefined;
   /**
-   * Runs with every new colour, written in `format`: many times while something is dragged. Only an
-   * emptied ColorField gives `null`.
+   * Runs with every new colour, written in `format`: many times while something is dragged. `null`
+   * comes from an emptied ColorField, and from a drag called off that began without a colour.
    */
   onValueChange?: ((value: string | null, details: ColorPickerChangeDetails) => void) | undefined;
   /** Runs once at the end of a drag, of a key press or of typing: the moment to save. */
@@ -220,6 +225,10 @@ const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
 /** What tells two colours apart: a screen shows no finer steps. */
 const sameColor = (a: Color, b: Color) => formatColor(a) === formatColor(b);
+
+/** Black, grey and white have no hue to give, so the one on the slider stays. */
+const keepHue = (next: Color, { h }: Color): Color =>
+  next.s === 0 || next.v === 0 ? { ...next, h } : next;
 
 /** Where a picker without a colour begins: any hue then shows at once. */
 const start: Color = { space: "hsv", h: 0, s: 1, v: 1, alpha: 1 };
@@ -454,7 +463,7 @@ function Sample({ className }: { className: string }) {
 export interface ColorPickerTriggerOwnProps {
   /** The height, as Button's: 32, 40 or 44px. Default `"md"`. */
   size?: FieldSize | undefined;
-  /** A border, a soft fill, or neither until it has the focus. Default `"outline"`. */
+  /** A border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
   variant?: FieldVariant | undefined;
   /** A square with the colour alone. Its name still says which one it is. Default `false`. */
   swatchOnly?: boolean | undefined;
@@ -467,9 +476,11 @@ export type ColorPickerTriggerProps = Omit<PopoverTriggerProps, "className"> & {
 /** The button that opens the popup: the colour, and how it is written. `children` take the place of the text. */
 export const ColorPickerTrigger = forwardRef<HTMLButtonElement, ColorPickerTriggerProps>(
   function ColorPickerTrigger(
-    { size = "md", variant = "outline", swatchOnly = false, className, children, ...props },
+    { size = "md", variant: ownVariant, swatchOnly = false, className, children, ...props },
     ref,
   ) {
+    const inherited = useContext(FieldVariantContext);
+    const variant = ownVariant ?? inherited;
     const { picker, words, wordsId, named } = useTrigger("ColorPickerTrigger");
     const { field, value, labels, readOnly, describedBy } = picker;
     return (
@@ -500,6 +511,8 @@ export const ColorPickerTrigger = forwardRef<HTMLButtonElement, ColorPickerTrigg
         {!swatchOnly && (
           <span
             data-slot="color-picker-value"
+            // From right to left, "#ff0000" would have its sign at the wrong end.
+            dir={value !== null && children == null ? "ltr" : undefined}
             className={cn(
               "min-w-0 truncate tabular-nums",
               value === null && "text-muted-foreground",
@@ -657,6 +670,8 @@ export const ColorPickerArea = forwardRef<HTMLDivElement, ColorPickerAreaProps>(
           if (readOnly) return;
           const next = Number(event.currentTarget.value) / 100;
           set({ ...latest(), [own]: next }, "keyboard", event.nativeEvent);
+          // Each of its steps is a change of its own, without a key that comes up.
+          commit();
         },
         onKeyUp: commit,
         onBlur: commit,
@@ -772,6 +787,7 @@ const Track = forwardRef<HTMLDivElement, TrackProps>(function Track(
           onChange={(event) => {
             if (readOnly) return;
             set(to(Number(event.currentTarget.value), latest()), "keyboard", event.nativeEvent);
+            commit();
           }}
           onKeyUp={commit}
           onBlur={commit}
@@ -864,8 +880,7 @@ function useColorText(format: ColorFormat, canBeEmpty: boolean) {
   const take = (text: string, event: Event) => {
     const next = parseColor(text);
     if (!next) return false;
-    // Grey has no hue to give, so the one on the slider stays.
-    set(next.s === 0 || next.v === 0 ? { ...next, h: latest().h } : next, "input", event);
+    set(keepHue(next, latest()), "input", event);
     return true;
   };
   /** Says whether the text could be used. */
@@ -880,7 +895,7 @@ function useColorText(format: ColorFormat, canBeEmpty: boolean) {
       commit();
       return true;
     }
-    const text = labels.refused(draft.trim(), written || labels.none);
+    const text = labels.refused(draft.trim(), written || null);
     setNotice({ text, at: value });
     announce(text);
     return false;
@@ -977,17 +992,13 @@ function ChannelInput({ channel, format }: { channel: Channel; format: ColorForm
   const write = (number: number, event: Event) => {
     const from = convertColor(latest(), format as "rgb");
     const next = convertColor({ ...from, [key]: clamp(number, max) * unit } as AnyColor, "hsv");
-    const isHue = key === "h";
-    set(
-      !isHue && (next.s === 0 || next.v === 0) ? { ...next, h: latest().h } : next,
-      "input",
-      event,
-    );
+    set(key === "h" ? next : keepHue(next, latest()), "input", event);
   };
+  const typed = () => Number.parseFloat(asciiDigits(draft ?? "").replace(",", "."));
   const finish = (event: Event) => {
     if (draft === null) return;
     setDraft(null);
-    const number = Number.parseFloat(asciiDigits(draft).replace(",", "."));
+    const number = typed();
     if (!Number.isNaN(number)) write(number, event);
     commit();
   };
@@ -1021,8 +1032,10 @@ function ChannelInput({ channel, format }: { channel: Channel; format: ColorForm
           if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
           event.preventDefault();
           const by = (event.key === "ArrowUp" ? step : -step) * (event.shiftKey ? 10 : 1);
+          // From what was just typed, as in any number field.
+          const from = typed();
           setDraft(null);
-          write(Number(shown) + by, event.nativeEvent);
+          write((Number.isNaN(from) ? Number(shown) : from) + by, event.nativeEvent);
         }}
         className={cn(
           fieldClasses.box,
@@ -1056,7 +1069,9 @@ export type ColorPickerInputProps = PartProps & ColorPickerInputOwnProps;
 export const ColorPickerInput = forwardRef<HTMLDivElement, ColorPickerInputProps>(
   function ColorPickerInput({ channels = false, showFormat = true, className, ...props }, ref) {
     const { format: own, alpha, labels, field } = usePicker("ColorPickerInput");
-    const [format, setFormat] = useState(own);
+    // Until somebody chooses one, it is the picker's, which may change.
+    const [chosen, setChosen] = useState<ColorFormat | null>(null);
+    const format = chosen ?? own;
     const { input, message } = useColorText(format, false);
     const numbers = channels ? channelsOf(format, alpha, labels) : [];
     const choice = showFormat && (
@@ -1065,7 +1080,7 @@ export const ColorPickerInput = forwardRef<HTMLDivElement, ColorPickerInputProps
         aria-label={labels.format}
         disabled={field.disabled}
         value={format}
-        onValueChange={(next) => setFormat(next as ColorFormat)}
+        onValueChange={(next) => setChosen(next as ColorFormat)}
         className={numbers.length > 0 ? "w-22 shrink-0" : undefined}
       >
         {formats.map((format) => (
@@ -1134,13 +1149,14 @@ export type ColorPickerSwatchesProps = Omit<
 /** Colours to choose with one press: those of a brand, or the last ones. Up to about 40. */
 export const ColorPickerSwatches = forwardRef<HTMLDivElement, ColorPickerSwatchesProps>(
   function ColorPickerSwatches({ colors, size = "sm", ...props }, ref) {
-    const { value, color, set, commit, labels, readOnly, field } = usePicker("ColorPickerSwatches");
+    const picker = usePicker("ColorPickerSwatches");
+    const { value, color, alpha, set, latest, commit, labels, readOnly, field } = picker;
     const all = (
       colors as readonly (ColorSwatchPickerColor | { colors: readonly ColorSwatchPickerColor[] })[]
     ).flatMap((entry) => ("colors" in entry ? entry.colors : [entry]));
     const chosen = all.find((swatch) => {
       const known = value !== null && parseColor(swatch.value);
-      return known && sameColor(known, color);
+      return known && sameColor(alpha ? known : { ...known, alpha: 1 }, color);
     });
     return (
       <ColorSwatchPicker
@@ -1156,7 +1172,7 @@ export const ColorPickerSwatches = forwardRef<HTMLDivElement, ColorPickerSwatche
         onValueChange={(next: string, details) => {
           const color = parseColor(next);
           if (!color) return;
-          set(color, "swatch", details.event);
+          set(keepHue(color, latest()), "swatch", details.event);
           commit();
         }}
       />
@@ -1178,7 +1194,7 @@ export type ColorPickerEyeDropperProps = Omit<ButtonProps, "children" | "loading
 
 /** Picks a colour from anywhere on the screen. Where the browser can't, it isn't there. */
 export const ColorPickerEyeDropper = forwardRef<HTMLElement, ColorPickerEyeDropperProps>(
-  function ColorPickerEyeDropper({ onClick, ...props }, ref) {
+  function ColorPickerEyeDropper({ onClick, disabled, ...props }, ref) {
     const { set, commit, latest, labels, field, readOnly } = usePicker("ColorPickerEyeDropper");
     const known = useSyncExternalStore(nothing, hasDropper, () => false);
     const picking = useRef<AbortController | null>(null);
@@ -1195,7 +1211,7 @@ export const ColorPickerEyeDropper = forwardRef<HTMLElement, ColorPickerEyeDropp
         const color = parseColor(sRGBHex);
         if (!color || control.signal.aborted) return;
         // A pixel has no opacity to give.
-        set({ ...color, alpha: latest().alpha }, "eye-dropper");
+        set({ ...keepHue(color, latest()), alpha: latest().alpha }, "eye-dropper");
         commit();
       } catch {
         // Called off with Escape, which isn't a fault.
@@ -1210,7 +1226,7 @@ export const ColorPickerEyeDropper = forwardRef<HTMLElement, ColorPickerEyeDropp
         size="icon-sm"
         aria-label={labels.eyeDropper}
         data-slot="color-picker-eye-dropper"
-        disabled={field.disabled || readOnly}
+        disabled={disabled || field.disabled || readOnly}
         onClick={(event) => {
           onClick?.(event);
           if (!event.defaultPrevented) void pick();
@@ -1254,7 +1270,8 @@ export const ColorPickerContrast = forwardRef<HTMLDivElement, ColorPickerContras
       announce(words);
     }, [level, words, announce]);
 
-    if (value === null || !below) return null;
+    // Of a colour that only the page knows, such as a variable, nothing can be said.
+    if (value === null || !parseColor(value) || !below) return null;
     const Icon = level === "AAA" || level === "AA" ? CircleCheckIcon : CircleAlertIcon;
     return (
       <div

@@ -11,7 +11,7 @@ export default function ColorPickerCommit() {
     <div className="flex w-full max-w-sm flex-col items-start gap-3">
       <div
         aria-hidden="true"
-        className="h-16 w-full rounded-lg"
+        className="h-16 w-full rounded-lg forced-color-adjust-none"
         style={{ background: color ?? undefined }}
       />
       <ColorPicker

@@ -23,7 +23,7 @@ export default function ColorPickerContrastExample() {
         <ColorPickerContrast against={paper} />
       </ColorPicker>
       <p
-        className="min-w-40 flex-1 rounded-lg p-4 text-sm"
+        className="min-w-40 flex-1 rounded-lg p-4 text-sm forced-color-adjust-none"
         style={{ background: paper, color: color ?? undefined }}
       >
         We are closed on Monday. Orders made before noon on Saturday still leave the same day.

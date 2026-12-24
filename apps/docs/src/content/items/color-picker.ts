@@ -23,7 +23,7 @@ const pickerProps: PropDocs<ColorPickerOwnProps> = {
   onValueChange: {
     type: "(value: string | null, details) => void",
     description:
-      "Runs with every new colour, many times while something is dragged. details.reason says how: drag, keyboard, input, swatch, eye-dropper or cancel. Only an emptied ColorField gives null.",
+      "Runs with every new colour, many times while something is dragged. details.reason says how: drag, keyboard, input, swatch, eye-dropper or cancel. null comes from an emptied ColorField, and from a drag called off that began without a colour.",
   },
   onValueCommitted: {
     type: "(value: string | null) => void",

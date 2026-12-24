@@ -14,11 +14,11 @@ export default function ColorPickerInline() {
 
   return (
     <div className="flex w-full max-w-lg flex-wrap overflow-hidden rounded-lg border border-border">
-      <div className="flex min-h-48 min-w-40 flex-1 items-center justify-center bg-muted p-6">
+      <div className="flex min-h-48 min-w-[min(10rem,100%)] flex-1 items-center justify-center bg-muted p-6">
         <div
           role="img"
           aria-label="Your shape"
-          className="size-24 rounded-2xl"
+          className="size-24 rounded-2xl forced-color-adjust-none"
           style={{ background: color ?? undefined }}
         />
       </div>

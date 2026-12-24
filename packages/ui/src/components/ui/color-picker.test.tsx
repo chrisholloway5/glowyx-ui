@@ -4,6 +4,7 @@ import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { FieldVariantProvider } from "../../hooks/field-variant-provider.js";
 import { Button } from "./button.js";
 import {
   ColorField,
@@ -335,6 +336,78 @@ describe("ColorPicker", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("is saved after each step of a screen reader on a phone, which presses no key", () => {
+    const onValueCommitted = vi.fn();
+    render(<Owned value="#804040" onValueCommitted={onValueCommitted} />);
+    fireEvent.change(slider("Brightness"), { target: { value: "60" } });
+    expect(onValueCommitted).toHaveBeenCalledTimes(1);
+    fireEvent.change(slider("Hue"), { target: { value: "120" } });
+    expect(onValueCommitted).toHaveBeenCalledTimes(2);
+  });
+
+  it("follows a format that changes, until somebody chooses one", async () => {
+    const { rerender } = render(<ColorPicker aria-label="Accent" value="#ff0000" />);
+    rerender(<ColorPicker aria-label="Accent" value="#ff0000" format="rgb" />);
+    expect(code()).toHaveValue("rgb(255 0 0)");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Format" }), "hsl");
+    rerender(<ColorPicker aria-label="Accent" value="#ff0000" format="hex" />);
+    expect(code()).toHaveValue("hsl(0 100% 50%)");
+  });
+
+  it("steps on from the number that was just typed", async () => {
+    render(
+      <ColorPicker aria-label="Accent" defaultValue="#1d4ed8" format="rgb">
+        <ColorPickerInput channels />
+      </ColorPicker>,
+    );
+    const red = screen.getByRole("textbox", { name: "Red" });
+    await userEvent.clear(red);
+    await userEvent.type(red, "100{ArrowUp}");
+    expect(red).toHaveValue("101");
+  });
+
+  it("keeps the hue when the swatch is a grey, and marks one that is see-through", async () => {
+    render(
+      <ColorPicker aria-label="Accent" defaultValue="#1d4ed8">
+        <ColorPickerHue />
+        <ColorPickerSwatches
+          colors={[
+            { value: "#808080", name: "Grey" },
+            { value: "#15803d80", name: "Glass" },
+          ]}
+        />
+      </ColorPicker>,
+    );
+    await userEvent.click(screen.getByRole("radio", { name: "Grey" }));
+    expect(slider("Hue")).toHaveValue("224");
+    // Without `alpha` its opacity goes, and it is still the one that was chosen.
+    await userEvent.click(screen.getByRole("radio", { name: "Glass" }));
+    expect(screen.getByRole("radio", { name: "Glass" })).toBeChecked();
+  });
+
+  it("doesn't judge a colour that only the page knows", () => {
+    const { container } = render(
+      <ColorPicker aria-label="Text" value="var(--primary)">
+        <ColorPickerTrigger />
+        <ColorPickerContrast />
+      </ColorPicker>,
+    );
+    expect(container.querySelector("[data-slot=color-picker-contrast]")).toBeNull();
+    expect(screen.getByRole("button", { name: "Text, var(--primary)" })).toBeVisible();
+  });
+
+  it("has a trigger in the look of the fields around it, with its code from left to right", () => {
+    render(
+      <FieldVariantProvider variant="soft">
+        <ColorPicker aria-label="Accent" defaultValue="#ff0000">
+          <ColorPickerTrigger />
+        </ColorPicker>
+      </FieldVariantProvider>,
+    );
+    expect(screen.getByRole("button")).toHaveAttribute("data-variant", "soft");
+    expect(screen.getByText("#ff0000")).toHaveAttribute("dir", "ltr");
+  });
+
   it("changes nothing when it is read-only", async () => {
     layOut();
     const onValueChange = vi.fn();
@@ -427,6 +500,13 @@ describe("ColorField", () => {
     await userEvent.type(input(), "blau{Enter}");
     expect(onSubmit).not.toHaveBeenCalled();
     expect(input()).toHaveValue("#1d4ed8");
+  });
+
+  it("says of a wrong text only that, while there is no colour", async () => {
+    render(<FormPage />);
+    await userEvent.type(input(), "blau");
+    await userEvent.tab();
+    expect(screen.getByText("“blau” is no colour.")).toBeVisible();
   });
 
   it("has no colour when it is emptied", async () => {
