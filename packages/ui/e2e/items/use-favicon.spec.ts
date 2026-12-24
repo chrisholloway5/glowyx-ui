@@ -38,9 +38,15 @@ const setIcon = (page: Page, href: string) =>
 
 const isGreen = [0, 160, 0, 255];
 
-test("draws a dot and a ring on the page's icon", { tag: "@engines" }, async ({ page }) => {
+test("draws a dot and a ring on the page's icon", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   await open(page, "Mark");
-  await setIcon(page, green);
+  // Firefox draws nothing for one without a size, and there the hook takes a letter.
+  const sized = green.replace("viewBox", `${encodeURIComponent('width="32" height="32" ')}viewBox`);
+  const icon = browserName === "firefox" ? sized : green;
+  await setIcon(page, icon);
 
   await ask(page, { badge: true, color: "rgb(200, 0, 0)" });
   await expect
@@ -55,7 +61,7 @@ test("draws a dot and a ring on the page's icon", { tag: "@engines" }, async ({ 
   expect((await colors(page, [32, 32]))[0]).toEqual(isGreen);
 
   await ask(page, {});
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", green);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", icon);
 });
 
 test("takes the theme's colours, and a letter where the icon can't be read", async ({ page }) => {

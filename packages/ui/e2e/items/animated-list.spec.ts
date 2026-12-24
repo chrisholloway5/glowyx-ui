@@ -119,10 +119,12 @@ test("shows every item without script, and at once under reduced motion", {
 
 test("the others move over for an item put on top", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Feed");
+  // What moves at first may not have begun yet.
+  await page.waitForTimeout(300);
   await atRest(page);
   const old = root.locator("li", { hasText: "Row 1" });
-  // An engine may show the new place once before the slide takes hold.
-  const { before, tops } = await follow(old, "Add", 3);
+  // An engine may show the new place for some frames before the slide takes hold.
+  const { before, tops } = await follow(old, "Add", 10);
   expect(Math.min(...tops)).toBeGreaterThanOrEqual(before);
   expect(Math.min(...tops)).toBeLessThan(before + 72);
   await atRest(page);

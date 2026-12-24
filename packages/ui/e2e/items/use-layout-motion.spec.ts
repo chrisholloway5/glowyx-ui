@@ -15,7 +15,8 @@ const change = (page: Page, parts: number[], selector = "[data-motion-key]") =>
         Object.fromEntries(
           [...document.querySelectorAll(selector)].map((el) => {
             const { x, y, width, height } = el.getBoundingClientRect();
-            const round = (px: number) => Math.round(px * 10) / 10;
+            // With 0 added, -0 is 0.
+            const round = (px: number) => Math.round(px * 10) / 10 + 0;
             return [
               el.textContent,
               { x: round(x), y: round(y), w: round(width), h: round(height) },

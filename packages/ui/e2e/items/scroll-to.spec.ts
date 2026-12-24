@@ -25,7 +25,8 @@ test("glides to a heading below the sticky header, and gives it the focus", {
   });
   expect(seen.arrived).toBe(true);
   expect(seen.steps).toBeGreaterThan(3);
-  expect(await top(page, "prices")).toBeCloseTo(70, 0);
+  // Firefox scrolls by whole pixels to a heading that lies between two.
+  expect(Math.abs((await top(page, "prices")) - 70)).toBeLessThan(1);
   await expect(page.locator("#prices")).toBeFocused();
   // Tab goes on from there.
   await page.keyboard.press("Tab");

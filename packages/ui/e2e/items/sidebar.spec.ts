@@ -176,7 +176,8 @@ test("dragging the rail resizes it, folds it, and is remembered", { tag: "@engin
   const left = await mainLeft(page);
   expect(left).toBeLessThan(310);
   await page.reload();
-  await expect.poll(() => mainLeft(page)).toBe(left);
+  // It may have been on its last step still when it was measured.
+  await expect.poll(async () => Math.abs((await mainLeft(page)) - left)).toBeLessThan(4);
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
 
   await rail.dblclick();

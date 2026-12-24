@@ -51,7 +51,8 @@ test("takes no room, and leaves the child's box as it is", { tag }, async ({ pag
   const boxes = await page.locator("button").evaluateAll((all) =>
     all.map((one) => {
       const { y, width, height } = one.getBoundingClientRect();
-      return { y, width, height };
+      // Firefox counts in sixtieths of a pixel.
+      return { y, width: Math.round(width * 10), height };
     }),
   );
   expect(boxes[0]).toEqual(boxes[1]);

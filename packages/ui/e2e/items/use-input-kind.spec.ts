@@ -15,18 +15,23 @@ const deafTo = (page: Page, types: string[]) =>
 
 test.use({ hasTouch: true });
 
-test("follows the hand from a finger to the mouse to the keyboard", { tag }, async ({ page }) => {
+test("follows the hand from a finger to the mouse to the keyboard", { tag }, async ({
+  page,
+  browserName,
+}) => {
+  // WebKit's build for Linux calls a finger a mouse.
+  const finger = browserName === "webkit" && process.platform === "linux" ? "mouse" : "touch";
   await open(page);
   const kind = page.getByTestId("kind");
   await expect(kind).toHaveText("nothing");
   const button = page.getByRole("button");
   await button.tap();
-  await expect(kind).toHaveText("touch");
-  await expect(page.getByTestId("asked")).toHaveText("touch");
+  await expect(kind).toHaveText(finger);
+  await expect(page.getByTestId("asked")).toHaveText(finger);
   // The browser presses the box as well, with a second click.
   await page.getByText("Agree").tap();
   await expect(page.getByRole("checkbox")).toBeChecked();
-  await expect(kind).toHaveText("touch");
+  await expect(kind).toHaveText(finger);
   await page.getByText("Agree").click();
   await expect(page.getByRole("checkbox")).not.toBeChecked();
   await expect(kind).toHaveText("mouse");

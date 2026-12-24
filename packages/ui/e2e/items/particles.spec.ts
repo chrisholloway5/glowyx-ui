@@ -167,6 +167,7 @@ test("takes on another theme while it stands still", { tag: "@engines" }, async 
 // Specks and halos that lie on one another would add up, and the words over them could no longer be read.
 test("no speck is stronger than its ink, however many meet", { tag: "@engines" }, async ({
   page,
+  browserName,
 }) => {
   for (const [dark, strongest] of [
     [false, 0.85],
@@ -193,26 +194,13 @@ test("no speck is stronger than its ink, however many meet", { tag: "@engines" }
       const inks = [...document.querySelectorAll("[data-particles-ink]")].map(
         (ink) => getComputedStyle(ink).opacity,
       );
-      // Whether this browser takes a disc away from what is there, which is how the specks keep apart.
-      const pen = Object.assign(document.createElement("canvas"), {
-        width: 9,
-        height: 9,
-      }).getContext("2d") as CanvasRenderingContext2D;
-      const disc = () => {
-        pen.beginPath();
-        pen.arc(4.5, 4.5, 4, 0, 2 * Math.PI);
-        pen.fill();
-      };
-      disc();
-      pen.globalCompositeOperation = "destination-out";
-      disc();
-      const takesAway = pen.getImageData(4, 4, 1, 1).data[3] === 0;
-      const around = `${colour} at ${x},${y} of ${width} × ${height}, inks ${inks}, takes away: ${takesAway}\n${rows.join("\n")}`;
-      return { most: most / 255, around, takesAway };
+      const around = `${colour} at ${x},${y} of ${width} × ${height}, inks ${inks}\n${rows.join("\n")}`;
+      return { most: most / 255, around };
     });
     expect(found.most, found.around).toBeGreaterThan(strongest - 0.1);
-    // WebKit's build for Linux doesn't, so there two of them add up.
-    expect(found.most, found.around).toBeLessThan(found.takesAway ? strongest + 0.07 : 0.99);
+    // On WebKit's build for Linux single pixels of two that meet add up. No Safari draws with it.
+    const isLinux = browserName === "webkit" && process.platform === "linux";
+    expect(found.most, found.around).toBeLessThan(isLinux ? 0.99 : strongest + 0.07);
   }
 });
 

@@ -31,7 +31,7 @@ export default function PulseRingCallButton() {
             <IconButton
               label="Answer"
               size="lg"
-              className="bg-success text-success-foreground hover:bg-success/90"
+              className="bg-success text-success-foreground hover:bg-success/90 forced-colors:border"
               onClick={() => setCall("answered")}
             >
               <Phone />
