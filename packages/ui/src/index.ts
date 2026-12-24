@@ -823,6 +823,11 @@ export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
+export {
+  LikeButton,
+  type LikeButtonOwnProps,
+  type LikeButtonProps,
+} from "./components/ui/like-button.js";
 export { Link, type LinkOwnProps, type LinkProps } from "./components/ui/link.js";
 export {
   LinkArea,

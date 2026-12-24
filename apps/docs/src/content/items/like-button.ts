@@ -98,7 +98,7 @@ export default {
     {
       id: "count",
       title: "count or defaultCount",
-      text: "With `defaultCount` the button counts for you: give it the number you loaded, and `defaultPressed` if the visitor's own like is among them. With `count` it shows your number and never changes it, so add the visitor's like yourself. Take `count` when the number changes while people watch.",
+      text: "With `defaultCount` the button counts for you: give it the number you loaded, and `defaultPressed` if the visitor's own like is among them. If you hold `pressed` yourself, it has to be right from the first render, since a like that is loaded later would be counted once more. With `count` it shows your number and never changes it, so add the visitor's like yourself. Take `count` when the number or the visitor's like arrives later, or changes while people watch.",
       code: "// The button counts\n<LikeButton defaultCount={post.likes} defaultPressed={post.likedByMe} />\n\n// You count\n<LikeButton count={likes} pressed={liked} onPressedChange={save} />",
     },
     {

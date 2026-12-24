@@ -465,6 +465,10 @@
       "types": "./dist/lib/layout-props.d.ts",
       "default": "./dist/lib/layout-props.js"
     },
+    "./like-button": {
+      "types": "./dist/components/ui/like-button.d.ts",
+      "default": "./dist/components/ui/like-button.js"
+    },
     "./line-chart": {
       "types": "./dist/components/charts/line-chart.d.ts",
       "default": "./dist/components/charts/line-chart.js"

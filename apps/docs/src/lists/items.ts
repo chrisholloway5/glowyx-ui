@@ -291,6 +291,7 @@ import labelledSeparatorItem from "../content/items/labelled-separator.ts";
 import languageStylesItem from "../content/items/language-styles.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
+import likeButtonItem from "../content/items/like-button.ts";
 import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
@@ -555,6 +556,7 @@ export const items: readonly Item[] = [
   inputItem,
   inputGroupItem,
   labelItem,
+  likeButtonItem,
   nativeSelectItem,
   numberFieldItem,
   otpFieldItem,

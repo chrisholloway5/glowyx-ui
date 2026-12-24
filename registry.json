@@ -220,6 +220,18 @@
       ]
     },
     {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like Button",
+      "description": "A like with its count, that answers at once and can be taken back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "native-select",
       "type": "registry:ui",
       "title": "Native Select",

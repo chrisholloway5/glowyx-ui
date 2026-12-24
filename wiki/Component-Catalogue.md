@@ -28,6 +28,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
+| [Like Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
 | [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |

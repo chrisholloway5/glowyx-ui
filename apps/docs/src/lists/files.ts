@@ -646,6 +646,17 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
   ],
   "layout-item": ["components/ui/layout-item", "hooks/use-part", "lib/layout-props"],
+  "like-button": [
+    "components/ui/like-button",
+    "components/icons/favorite-icons",
+    "hooks/use-controllable-state",
+    "hooks/use-format-locale",
+    "hooks/use-reduced-motion",
+    "hooks/use-stable-callback",
+    "lib/glow",
+    "lib/merge-class-name",
+    "lib/state-icon",
+  ],
   "line-chart": [
     "components/charts/line-chart",
     "components/charts/chart-parts",

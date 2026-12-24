@@ -63,6 +63,7 @@ export const drawings = {
   "input-group": () => import("../variants/input-group.tsx"),
   "labelled-separator": () => import("../variants/labelled-separator.tsx"),
   "layout-item": () => import("../variants/layout-item.tsx"),
+  "like-button": () => import("../variants/like-button.tsx"),
   "line-chart": () => import("../variants/line-chart.tsx"),
   link: () => import("../variants/link.tsx"),
   "link-overlay": () => import("../variants/link-overlay.tsx"),
