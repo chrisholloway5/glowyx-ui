@@ -75,6 +75,32 @@ describe("Getting started", () => {
     expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
   });
 
+  it("puts the prebuilt styles below an app's own prefixed classes", async () => {
+    const { build } = await compile(snippetWith("prefix(tw)"), {
+      loadStylesheet: async (id, base) => ({
+        path: id,
+        base,
+        content:
+          id === "glowyx-ui/styles.css"
+            ? ".ours { padding: 20px }"
+            : readFileSync(createRequire(import.meta.url).resolve("tailwindcss/index.css"), "utf8"),
+      }),
+    });
+    const css = build(["tw:p-2"]);
+    expect(css).toMatch(/@layer theme, base, components, utilities;/);
+    expect(css).toMatch(/@layer components \{\s*\.ours \{/);
+    expect(css).toMatch(/@layer utilities \{\s*\.tw\\:p-2 \{/);
+  });
+
+  it("names paths that the package has", () => {
+    const { exports } = JSON.parse(readFileSync(join(styles, "../../package.json"), "utf8"));
+    const paths = [...html.matchAll(/glowyx-ui\/([a-z-]+(?:\.css)?)(?=[<"&])/g)].map(
+      ([, path]) => `./${path}`,
+    );
+    expect(paths).toContain("./button");
+    expect(paths.filter((path) => !(path in exports) && !landing.includes(path))).toEqual([]);
+  });
+
   // A code block is 356px wide on a 390px phone: 39 characters, less its padding. A URL can't break.
   it("keeps its code within the width of a phone", () => {
     const lines = snippets.flatMap((snippet) => snippet.split("\n"));

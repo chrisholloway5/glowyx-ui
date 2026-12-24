@@ -45,6 +45,10 @@ const tailwindStyles = `@import "tailwindcss";
 @custom-variant dark
   (&:where(.dark, .dark *));`;
 
+const prefixStyles = `@import "tailwindcss" prefix(tw);
+@import "glowyx-ui/styles.css"
+  layer(components);`;
+
 const aliases = `{
   "aliases": {
     "ui": "@/components/ui",
@@ -140,7 +144,11 @@ export default function GettingStarted() {
         <P>
           Add the theme to your main stylesheet. Tailwind then generates the classes the components
           use, and your own classes can use the theme too, such as{" "}
-          <InlineCode>bg-primary</InlineCode>.
+          <InlineCode>bg-primary</InlineCode>. If your Tailwind has a prefix, or is v3,{" "}
+          <a href="#prefix-or-v3" className={linkClasses}>
+            use the prebuilt stylesheet
+          </a>{" "}
+          instead.
         </P>
         <CodeBlock lang="css" code={tailwindStyles} />
         <P>
@@ -150,14 +158,14 @@ export default function GettingStarted() {
         </P>
 
         <SubHeading>Without Tailwind</SubHeading>
-        <P>
-          Import the prebuilt stylesheet once, for example in your root layout. It holds the theme
-          and every class the components use, on the components only, and it leaves your own base
-          styles alone. The layout classes in our examples, such as <InlineCode>flex</InlineCode>,{" "}
-          <InlineCode>gap-4</InlineCode> and <InlineCode>max-w-sm</InlineCode>, are yours to write
-          in your own CSS.
-        </P>
+        <P>Import the prebuilt stylesheet once, for example in your root layout:</P>
         <CodeBlock lang="tsx" code={'import "glowyx-ui/styles.css";'} />
+        <P>
+          It holds the theme and every class the components use, on the components only, and it
+          leaves your own base styles alone. The layout classes in our examples, such as{" "}
+          <InlineCode>flex</InlineCode>, <InlineCode>gap-4</InlineCode> and{" "}
+          <InlineCode>max-w-sm</InlineCode>, are yours to write in your own CSS.
+        </P>
         <P>
           Put it above your own stylesheet. Then a class you pass with{" "}
           <InlineCode>className</InlineCode> wins over ours.
@@ -179,6 +187,25 @@ export default function GettingStarted() {
             'import { Button } from "glowyx-ui";\n\nexport function SaveButton() {\n  return <Button>Save changes</Button>;\n}'
           }
         />
+
+        <div id="prefix-or-v3" className="flex scroll-mt-24 flex-col gap-4">
+          <SubHeading>With a Tailwind prefix, or Tailwind CSS v3</SubHeading>
+          <P>
+            <InlineCode>theme.css</InlineCode> works in neither. With a prefix, import the prebuilt
+            stylesheet in its place:
+          </P>
+          <CodeBlock lang="css" code={prefixStyles} />
+          <P>
+            In that layer, your own classes win over ours, and so do the colours of a shadcn/ui
+            theme you already have.
+          </P>
+          <P>
+            With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> as in a project without
+            Tailwind. If yours has shadcn/ui&apos;s theme, move it to Tailwind CSS v4 first. Its v3
+            theme and ours use the same token names for values in different formats, so either your
+            colours or ours stop working.
+          </P>
+        </div>
       </Section>
 
       <Section id="copy-with-the-shadcn-cli" title="Copy with the shadcn CLI">
@@ -189,6 +216,14 @@ export default function GettingStarted() {
           <InlineCode>npx shadcn@latest init</InlineCode> writes.
         </P>
         <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY}/button.json`} />
+        <P>
+          Then import it from there. Some names{" "}
+          <a href="#coming-from-shadcn-ui" className={linkClasses}>
+            differ from shadcn/ui&apos;s
+          </a>
+          .
+        </P>
+        <CodeBlock lang="tsx" code={'import {\n  Button,\n} from "@/components/ui/button";'} />
         <P>
           To install by name, add the Glowyx registry to <InlineCode>components.json</InlineCode>:
         </P>
@@ -221,9 +256,12 @@ export default function GettingStarted() {
 
         <SubHeading>With a Tailwind prefix, or Tailwind CSS v3</SubHeading>
         <P>
-          Install the package instead, and import <InlineCode>glowyx-ui/styles.css</InlineCode> as
-          in a project without Tailwind. The CLI leaves most of our classes without your prefix, and
-          v3 doesn&apos;t know all of them.
+          Copied components don&apos;t work there. The CLI leaves most of our classes without your
+          prefix, and v3 doesn&apos;t know all of them.{" "}
+          <a href="#prefix-or-v3" className={linkClasses}>
+            Install the package
+          </a>{" "}
+          instead.
         </P>
       </Section>
 
