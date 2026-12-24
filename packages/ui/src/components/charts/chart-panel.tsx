@@ -32,6 +32,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useSteadyPending } from "../../hooks/use-steady-pending.js";
 import { cardClasses } from "../../lib/card-classes.js";
 import { statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Button } from "../ui/button.js";
 import {
   EmptyState,
@@ -280,7 +281,7 @@ export const ChartPanelHeader = forwardRef<HTMLElement, ChartPanelHeaderProps>(
     const { table, view, setView, labels } = usePanel("ChartPanelHeader");
     const list = Children.toArray(children);
     const isActions = (child: ReactNode) =>
-      isValidElement(child) && child.type === ChartPanelActions;
+      isValidElement(child) && typeOf(child) === ChartPanelActions;
     const actions = list.filter(isActions);
     return usePart(
       "div",

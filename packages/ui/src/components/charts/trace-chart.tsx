@@ -69,6 +69,7 @@ import {
   type TraceSpan,
   type TraceTree,
 } from "../../lib/trace-tree.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Button } from "../ui/button.js";
 import { SearchField } from "../ui/search-field.js";
 import { SearchHighlight } from "../ui/search-highlight.js";
@@ -865,7 +866,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
   };
   // What stands above the rows comes before them for the keyboard too.
   const parts = Children.toArray(children);
-  const isAfter = (part: ReactNode) => isValidElement(part) && part.type === TraceChartDetails;
+  const isAfter = (part: ReactNode) => isValidElement(part) && typeOf(part) === TraceChartDetails;
 
   const cells =
     "relative grid w-full min-w-0 [grid-template-columns:var(--trace-names)_minmax(0,1fr)_var(--trace-tracks)] @max-md:[grid-template-columns:minmax(0,1fr)]";

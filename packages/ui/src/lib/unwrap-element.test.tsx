@@ -1,7 +1,7 @@
 import { isValidElement, lazy } from "react";
-import { describe, expect, it } from "vitest";
-import { fromServer, hasServerComponents } from "../../test/from-server.js";
-import { isLink, unwrapElement } from "./unwrap-element.js";
+import { describe, expect, it, vi } from "vitest";
+import { fromServer, hasServerComponents, referenceTo } from "../../test/from-server.js";
+import { isLink, typeOf, unwrapElement } from "./unwrap-element.js";
 
 describe("unwrapElement", () => {
   it.runIf(hasServerComponents)("gives the element itself, with its key", async () => {
@@ -31,6 +31,22 @@ describe("unwrapElement", () => {
 
 /** A router's own link has its address in `to`. */
 const RouterLink = (_: { to: string }) => null;
+
+describe("typeOf", () => {
+  it("finds the component behind a reference from a server component", () => {
+    const Reference = referenceTo(RouterLink);
+    expect(typeOf(<Reference to="/docs" />)).toBe(RouterLink);
+    expect(typeOf(<RouterLink to="/docs" />)).toBe(RouterLink);
+    expect(typeOf(<p>Docs</p>)).toBe("p");
+  });
+
+  it("doesn't load a component that the app loads late", () => {
+    const load = vi.fn(async () => ({ default: () => null }));
+    const Late = lazy(load);
+    expect(typeOf(<Late />)).toBe(Late);
+    expect(load).not.toHaveBeenCalled();
+  });
+});
 
 describe("isLink", () => {
   it("knows a plain link and a router's", () => {

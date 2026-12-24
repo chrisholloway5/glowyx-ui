@@ -21,7 +21,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useSteadyPending } from "../../hooks/use-steady-pending.js";
 import { statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
-import { unwrapElement } from "../../lib/unwrap-element.js";
+import { typeOf, unwrapElement } from "../../lib/unwrap-element.js";
 import { Button } from "./button.js";
 import {
   EmptyState,
@@ -174,7 +174,7 @@ export function LoadStateError({ children }: LoadStateErrorProps): ReactElement 
 type Part = typeof LoadStateLoading | typeof LoadStateEmpty | typeof LoadStateError;
 const isPart = (child: Content, part: Part) => {
   const node = unwrapElement(child);
-  return isValidElement(node) && node.type === part;
+  return isValidElement(node) && typeOf(node) === part;
 };
 
 function messageOf(error: unknown): string | undefined {

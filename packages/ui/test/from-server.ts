@@ -22,3 +22,13 @@ export async function fromServer<Props>(
   await module;
   return node as unknown as ReactElement<Props>;
 }
+
+/** A client component as a server component hands it over: a reference, which React looks up. */
+export function referenceTo<Component>(component: Component): Component {
+  const reference = {
+    $$typeof: Symbol.for("react.lazy"),
+    _payload: Promise.resolve(component),
+    _init: () => component,
+  };
+  return reference as unknown as Component;
+}

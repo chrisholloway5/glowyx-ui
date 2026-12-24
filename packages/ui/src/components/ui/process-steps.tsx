@@ -32,7 +32,7 @@ import { formatDuration } from "../../lib/duration-format.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type RunStatus, runStatusLabels, toRunStatus } from "../../lib/run-status.js";
 import type { InstantLike } from "../../lib/time-zone.js";
-import { unwrapElement } from "../../lib/unwrap-element.js";
+import { typeOf, unwrapElement } from "../../lib/unwrap-element.js";
 import { CircularProgress } from "./circular-progress.js";
 import {
   Collapsible,
@@ -161,7 +161,7 @@ function flat(children: ReactNode, path = ""): Child[] {
 }
 
 const isPart = (node: ReactNode, part: unknown): node is ReactElement<{ children?: ReactNode }> =>
-  isValidElement(node) && node.type === part;
+  isValidElement(node) && typeOf(node) === part;
 
 /** The text of a node, as far as it can be read without drawing it. */
 function textOf(given: ReactNode): string {

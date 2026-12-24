@@ -26,6 +26,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 import {
   Collapsible,
@@ -84,7 +85,8 @@ const sameList = (a: readonly string[], b: readonly string[]) =>
 function stepsIn(children: ReactNode): string[] {
   return Children.toArray(children).flatMap((child) => {
     if (!isValidElement<{ value?: string; children?: ReactNode }>(child)) return [];
-    const { type, props } = child;
+    const { props } = child;
+    const type = typeOf(child);
     if (type === CheckoutSection) return props.value === undefined ? [] : [props.value];
     return type === Fragment || typeof type === "string" ? stepsIn(props.children) : [];
   });

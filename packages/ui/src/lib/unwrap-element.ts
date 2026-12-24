@@ -23,6 +23,27 @@ export function unwrapElement<Node>(node: Node): Node {
   return inside.length === 1 ? (inside[0] as Node) : node;
 }
 
+/** What React keeps of a component until it is there, and how to ask for it. */
+interface Reference {
+  $$typeof?: unknown;
+  _payload?: { then?: unknown } | null;
+  _init?: (payload: unknown) => unknown;
+}
+
+/**
+ * What draws an element, to compare with a component of ours. An element from a server component has a
+ * reference in place of a client component. Where that is still on its way, React waits here as it
+ * would to draw the element. A component that the app loads late stays what it is.
+ */
+export function typeOf(element: ReactElement): unknown {
+  const type = element.type as unknown as Reference;
+  const isReference =
+    type.$$typeof === LAZY &&
+    typeof type._init === "function" &&
+    typeof type._payload?.then === "function";
+  return isReference ? type._init?.(type._payload) : type;
+}
+
 /** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
 export function isLink(render: unknown): render is ReactElement {
   const element = unwrapElement(render);

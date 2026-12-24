@@ -4,5 +4,6 @@ export default {
   kind: "lib",
   id: "unwrap-element",
   title: "Unwrap Element",
-  description: "Gives an element from a server component without the wrapper it can arrive in.",
+  description:
+    "Reads an element from a server component: without its wrapper, and with the component that draws it.",
 } as const satisfies Item;

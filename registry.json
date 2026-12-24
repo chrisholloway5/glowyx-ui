@@ -12288,7 +12288,7 @@
       "name": "unwrap-element",
       "type": "registry:lib",
       "title": "Unwrap Element",
-      "description": "Gives an element from a server component without the wrapper it can arrive in.",
+      "description": "Reads an element from a server component: without its wrapper, and with the component that draws it.",
       "files": [
         {
           "path": "packages/ui/src/lib/unwrap-element.ts",
