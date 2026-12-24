@@ -378,6 +378,10 @@ export function packHierarchy<T>(
     for (const bubble of bubbles) {
       const small = bubble.inside.filter((inside) => 2 * inside.r * scale < least);
       const record = bubble.mark.node;
+      // Merging changes the scale, so a second round may find more. They join the circle merged before, whatever size
+      // that has: a branch has one at most.
+      const before = bubble.inside.find(({ mark }) => mark.merged);
+      if (before && small.length > 0 && !small.includes(before)) small.push(before);
       if (small.length < 2 || !record) continue;
       merges = true;
       if (small.length === bubble.inside.length && bubble.parent) {
@@ -385,7 +389,6 @@ export function packHierarchy<T>(
         bubble.inside = [];
         continue;
       }
-      // A second round may find more, which join the ones merged before.
       const merged = small
         .flatMap(({ mark }) => mark.merged ?? [mark.node as HierarchyRecord<T>])
         .sort((a, b) => b.value - a.value);

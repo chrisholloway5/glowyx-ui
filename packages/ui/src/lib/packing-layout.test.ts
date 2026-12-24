@@ -285,6 +285,23 @@ describe("packHierarchy", () => {
     expect(circles).toHaveLength(8);
   });
 
+  it("has one merged circle in a branch, also where merging makes others too small", () => {
+    for (const [values, options] of [
+      [[184, 9, 121, 20, 10, 6, 19, 20, 169], { least: 63, gap: 3 }],
+      [[20, 165, 20, 17, 5], { least: 49 }],
+    ] as const) {
+      const circles = circlesOf(branch("All", leaf("big", 353), flat(...values)), options);
+      const alone = circlesOf(flat(...values), options);
+      for (const list of [circles, alone]) {
+        expect(new Set(list.map(({ id }) => id)).size).toBe(list.length);
+        const rest = list.filter(({ merged }) => merged);
+        expect(rest.length).toBeLessThanOrEqual(1);
+        const small = list.filter(({ node, r }) => node && 2 * r < options.least);
+        expect(small.length).toBeLessThanOrEqual(rest.length === 0 ? 1 : 0);
+      }
+    }
+  });
+
   it("shuts a branch whose circles are all too small, and merges it if it is too", () => {
     const many = (name: string, value: number) =>
       branch(name, ...Array.from({ length: 40 }, (_, i) => leaf(`${name}${i}`, value)));
