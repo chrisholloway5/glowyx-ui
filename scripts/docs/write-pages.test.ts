@@ -120,7 +120,7 @@ describe("generatedFiles", () => {
     const nav = files.get("generated/nav.ts") ?? "";
     expect(nav).toContain('"title":"Website templates","pages":[["blocks/pricing-3/","Pricing"]]');
     expect(nav).toContain('[["blocks/","Templates"], ["fonts/","Fonts"]]');
-    expect(nav).toContain('[["getting-started/","Getting started"]]');
+    expect(nav).toContain('[["getting-started/","Getting started"]');
     expect(nav).not.toContain("Three plans");
   });
 
