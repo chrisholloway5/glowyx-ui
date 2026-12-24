@@ -15,7 +15,10 @@ export interface Sector extends Arc {
 export interface ArcShape extends Sector {
   /** The space to leave between two neighbours: each gives up half of it, along its whole side. Default 0. */
   gap?: number | undefined;
-  /** The radius of the corners. `Infinity` rounds the ends of a ring fully. Default 0. */
+  /**
+   * The radius of the corners. `Infinity` rounds the ends of a ring fully. Default 0. A short piece has smaller corners,
+   * which stand out over the round end of a track beneath it: clip the piece to the track's path.
+   */
   corner?: number | undefined;
 }
 
