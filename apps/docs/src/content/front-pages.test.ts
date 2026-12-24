@@ -28,10 +28,7 @@ const registry = (JSON.parse(read("registry.json")) as { items: { name: string; 
 // places that read it, once everything on it is here. The release pull request sets the version,
 // and from then on nothing may be missing: finish what is, or take it off the pages.
 const { version } = JSON.parse(read("packages/ui/package.json")) as { version: string };
-const onTheWay = [
-  { title: "Form", slug: "form", category: "forms" },
-  { title: "Analytics dashboard", slug: "analytics-dashboard", category: "blocks" },
-];
+const onTheWay = [{ title: "Form", slug: "form", category: "forms" }];
 const landing =
   version === "0.0.0"
     ? onTheWay.filter(({ slug }) => !registry.some(({ name }) => name === slug))
@@ -39,7 +36,7 @@ const landing =
 
 const components: { title: string; slug: string; category: string }[] = [
   ...componentDocs,
-  ...landing.filter(({ category }) => category !== "blocks"),
+  ...landing,
 ];
 const items = new Set([...registry.map(({ name }) => name), ...landing.map(({ slug }) => slug)]);
 const effects = components.filter(({ category }) => category.endsWith("-effects"));
