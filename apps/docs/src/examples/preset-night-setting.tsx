@@ -23,7 +23,7 @@ export default function PresetNightSetting() {
     <ThemeScope
       mode={dark ? "dark" : "light"}
       night={night}
-      className="w-full max-w-sm rounded-xl border border-border p-5"
+      className="w-full max-w-sm rounded-xl border border-border p-2 sm:p-5"
     >
       <Card>
         <CardHeader>

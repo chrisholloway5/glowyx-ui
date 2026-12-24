@@ -19,6 +19,7 @@
     --glowyx-dark-night-accent: 100%;
     --glowyx-dark-night-line: 100%;
     --glowyx-dark-night-mark: 100%;
+    --glowyx-dark-night-danger: 100%;
     --glowyx-dark-night-words: 100%;
     --glowyx-dark-night-label: 100%;
   }
@@ -33,6 +34,7 @@
     --glowyx-dark-night-accent: 100%;
     --glowyx-dark-night-line: 95%;
     --glowyx-dark-night-mark: 90%;
+    --glowyx-dark-night-danger: 90%;
     --glowyx-dark-night-words: 50%;
     --glowyx-dark-night-label: 0%;
   }
@@ -47,6 +49,7 @@
     --glowyx-dark-night-accent: 85%;
     --glowyx-dark-night-line: 100%;
     --glowyx-dark-night-mark: 100%;
+    --glowyx-dark-night-danger: 100%;
     --glowyx-dark-night-words: 100%;
     --glowyx-dark-night-label: 100%;
   }
@@ -138,15 +141,6 @@
         color-mix(
           in oklab,
           var(--glowyx-dark-input, oklch(0.52 0.015 265)) var(--glowyx-dark-night-mark),
-          var(--glowyx-dark-night-with)
-        )
-      );
-    --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive, inherit))
-      var(
-        --glowyx-if-dark,
-        color-mix(
-          in oklab,
-          var(--glowyx-dark-destructive, oklch(0.67 0.2 27)) var(--glowyx-dark-night-mark),
           var(--glowyx-dark-night-with)
         )
       );
@@ -255,6 +249,16 @@
         color-mix(
           in oklab,
           var(--glowyx-dark-chart-12, oklch(0.83 0.124 220)) var(--glowyx-dark-night-mark),
+          var(--glowyx-dark-night-with)
+        )
+      );
+    --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive, inherit))
+      var(
+        --glowyx-if-dark,
+        color-mix(
+          in oklab,
+          var(--glowyx-dark-destructive, oklch(0.67 0.2 27))
+            max(var(--glowyx-dark-night-danger), var(--glowyx-dark-night-danger-least, 0%)),
           var(--glowyx-dark-night-with)
         )
       );

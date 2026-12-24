@@ -19,7 +19,7 @@ export default function PresetGrayAll() {
               <p className="text-sm">Ferry to the island</p>
               <p className="text-muted-foreground text-sm">Every hour until ten.</p>
               <div className="mt-3 flex gap-2">
-                <Input aria-label={`Name, ${gray} ${mode}`} placeholder="Your name" />
+                <Input aria-label={`Name, ${gray} ${mode}`} placeholder="Name" />
                 <Button variant="secondary">Book</Button>
               </div>
             </div>

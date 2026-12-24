@@ -20,7 +20,8 @@ export const groups = {
   fill: ["muted", "secondary"],
   accent: ["accent"],
   line: ["border"],
-  mark: ["input", "destructive", ...charts.map((number) => `chart-${number}`)],
+  mark: ["input", ...charts.map((number) => `chart-${number}`)],
+  danger: ["destructive"],
   words: ["muted-foreground"],
   label: charts.map((number) => `chart-on-${number}`),
 } as const satisfies Readonly<Record<string, readonly string[]>>;
@@ -33,9 +34,15 @@ interface Night {
   own: Readonly<Record<Group, number>>;
 }
 
+/**
+ * How much of the danger colour stays at the least, for signals.ts to say: whiter, its orange would come
+ * too close to its yellow.
+ */
+export const LEAST_DANGER = "--glowyx-dark-night-danger-least";
+
 const all = { page: 100, card: 100, popup: 100, fill: 100, accent: 100, line: 100 };
 export const nights: Readonly<Record<string, Night>> = {
-  normal: { with: "black", own: { ...all, mark: 100, words: 100, label: 100 } },
+  normal: { with: "black", own: { ...all, mark: 100, danger: 100, words: 100, label: 100 } },
   dim: {
     with: "white",
     own: {
@@ -46,6 +53,7 @@ export const nights: Readonly<Record<string, Night>> = {
       accent: 100,
       line: 95,
       mark: 90,
+      danger: 90,
       words: 50,
       label: 0,
     },
@@ -60,6 +68,7 @@ export const nights: Readonly<Record<string, Night>> = {
       fill: 85,
       accent: 85,
       mark: 100,
+      danger: 100,
       words: 100,
       label: 100,
     },
@@ -79,15 +88,16 @@ const mix = (token: string, share: string, to: string) =>
 
 const entries = Object.entries(groups) as [Group, readonly string[]][];
 
-/** What a night makes of the colours of the dark, as expressions over the theme's sources. */
-export const nightValues = (night: Night): Record<string, string> =>
+/**
+ * What a night makes of the colours of the dark, as expressions over the theme's sources. Of the danger
+ * colour stays `leastDanger` percent or more.
+ */
+export const nightValues = (night: Night, leastDanger = 0): Record<string, string> =>
   Object.fromEntries(
-    entries.flatMap(([group, tokens]) =>
-      tokens.map((token) => [
-        token,
-        mix(token, `${night.own[group]}%`, towards(group, night.with)),
-      ]),
-    ),
+    entries.flatMap(([group, tokens]) => {
+      const share = Math.max(night.own[group], group === "danger" ? leastDanger : 0);
+      return tokens.map((token) => [token, mix(token, `${share}%`, towards(group, night.with))]);
+    }),
   );
 
 const about = `
@@ -129,7 +139,9 @@ export const nightCss = () =>
             // By day it is what it would be without us. That needs no value of the default theme.
             `--${token}: var(--glowyx-if-light, var(--glowyx-light-${token}, inherit)) var(--glowyx-if-dark, ${mix(
               token,
-              `var(--glowyx-dark-night-${group})`,
+              group === "danger"
+                ? `max(var(--glowyx-dark-night-danger), var(${LEAST_DANGER}, 0%))`
+                : `var(--glowyx-dark-night-${group})`,
               towards(group, "var(--glowyx-dark-night-with)"),
             )});`,
         ),

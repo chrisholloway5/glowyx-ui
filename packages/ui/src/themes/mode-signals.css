@@ -1,0 +1,55 @@
+/*
+ * Clear signals: the class `signals-clear` on html, or on any part of a page, makes success blue, danger a
+ * burnt orange, warnings yellow and information grey, by day and by night, over any theme. Their soft, line
+ * and text shades and the colours for up and down in a chart follow. A theme inside gets them too.
+ *
+ * Written by `node scripts/theme/presets/colour-files.ts` from the table in signals.ts. Don't edit it.
+ */
+@layer theme {
+  :host(.signals-clear.signals-clear),
+  .signals-clear.signals-clear,
+  :host(.signals-clear.signals-clear) :where([class*="theme-"]),
+  .signals-clear.signals-clear :where([class*="theme-"]) {
+    --glowyx-light-success: oklch(0.52 0.13 245);
+    --glowyx-dark-success: oklch(0.75 0.137 245);
+    --glowyx-light-success-foreground: oklch(0.99 0.005 245);
+    --glowyx-dark-success-foreground: oklch(0.17 0.03 245);
+    --glowyx-light-warning: oklch(0.84 0.15 95);
+    --glowyx-dark-warning: oklch(0.85 0.15 95);
+    --glowyx-light-warning-foreground: oklch(0.26 0.05 83);
+    --glowyx-dark-warning-foreground: oklch(0.26 0.05 83);
+    --glowyx-light-info: oklch(0.4 0.015 265);
+    --glowyx-dark-info: oklch(0.88 0.015 265);
+    --glowyx-light-info-foreground: oklch(0.99 0.005 265);
+    --glowyx-dark-info-foreground: oklch(0.17 0.03 265);
+    --glowyx-light-destructive: oklch(0.54 0.147 48);
+    --glowyx-dark-destructive: oklch(0.688 0.16 48);
+    --glowyx-light-destructive-foreground: oklch(0.99 0.005 48);
+    --glowyx-dark-destructive-foreground: oklch(0.17 0.03 48);
+    --glowyx-light-destructive-hover: oklch(0.513 0.139 48);
+    --glowyx-dark-destructive-hover: oklch(0.713 0.147 48);
+    --glowyx-light-destructive-active: oklch(0.475 0.129 48);
+    --glowyx-dark-destructive-active: oklch(0.754 0.126 48);
+    --glowyx-dark-night-danger-least: 98%;
+    --success: var(--glowyx-if-light, var(--glowyx-light-success))
+      var(--glowyx-if-dark, var(--glowyx-dark-success));
+    --success-foreground: var(--glowyx-if-light, var(--glowyx-light-success-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-success-foreground));
+    --warning: var(--glowyx-if-light, var(--glowyx-light-warning))
+      var(--glowyx-if-dark, var(--glowyx-dark-warning));
+    --warning-foreground: var(--glowyx-if-light, var(--glowyx-light-warning-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-warning-foreground));
+    --info: var(--glowyx-if-light, var(--glowyx-light-info))
+      var(--glowyx-if-dark, var(--glowyx-dark-info));
+    --info-foreground: var(--glowyx-if-light, var(--glowyx-light-info-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-info-foreground));
+    --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive));
+    --destructive-foreground: var(--glowyx-if-light, var(--glowyx-light-destructive-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-foreground));
+    --destructive-hover: var(--glowyx-if-light, var(--glowyx-light-destructive-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
+    --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
+  }
+}
