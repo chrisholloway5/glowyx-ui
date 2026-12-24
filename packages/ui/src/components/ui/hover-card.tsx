@@ -536,7 +536,8 @@ export const HoverCardContent = forwardRef<HTMLDivElement, HoverCardContentProps
     return (
       <BasePopover.Portal container={container}>
         <BasePopover.Positioner
-          ref={card.positioner}
+          // The types of React 18 know no ref that says that it may be empty.
+          ref={card.positioner as RefObject<HTMLDivElement>}
           data-slot="hover-card-positioner"
           className={popupClasses.positioner}
           side={side}
