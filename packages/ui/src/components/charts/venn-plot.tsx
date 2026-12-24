@@ -8,8 +8,6 @@ import { vennRegions } from "../../lib/venn-circles.js";
 import type { VennPlace, VennPlot as VennPlotLayout } from "../../lib/venn-labels.js";
 import type { VennMask } from "../../lib/venn-sets.js";
 
-// Physical sides: -translate-1/2. A text stands on the middle of its place, which is the same on every page.
-
 export interface VennPlotProps {
   slot: string;
   layout: VennPlotLayout;

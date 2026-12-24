@@ -136,7 +136,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MarimekkoChart(
     ofAllLabel = "{share} of all",
     tileText,
     shareLabel = "Share of all",
-    widthLabel = widthKey,
+    widthLabel = widthKey ?? "",
     notDrawnLabel = "not drawn",
     largestLabel,
     actionText = (name, picked) => `${picked ? "Deselect" : "Select"} ${name}`,
@@ -284,7 +284,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MarimekkoChart(
         head: [
           indexLabel,
           ...(hasWidths ? [shareLabel] : []),
-          ...(widthKey ? [widthLabel as string] : []),
+          ...(widthKey ? [widthLabel] : []),
           ...series.map(({ label }) => label),
         ],
         rows: columns.map((column, i) => {
