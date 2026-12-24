@@ -1,8 +1,9 @@
+import type { Menu as BaseMenu } from "@base-ui/react/menu";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
@@ -142,6 +143,9 @@ describe("Menu", () => {
     expect(document.querySelectorAll("[data-slot=menu-radio-group]")).toHaveLength(8);
     const props: MenuRadioGroupProps<Sort> = { value: "date" };
     expect(props.value).toBe("date");
+    // Without a type it takes any value, as Base UI's does.
+    expectTypeOf<MenuRadioGroupProps>().toEqualTypeOf<BaseMenu.RadioGroup.Props>();
+    expectTypeOf<MenuRadioGroupProps["value"]>().toBeAny();
   });
 
   it("opens a submenu with ArrowRight and closes it with ArrowLeft", async () => {

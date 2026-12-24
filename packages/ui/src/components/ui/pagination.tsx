@@ -65,8 +65,7 @@ function linkParts({
 } {
   // Without an href from the caller, none goes to the link in `render`: it would wipe out its own.
   if (!disabled) return { props, own: href === undefined ? {} : { href } };
-  const { render: _render, onClick: _onClick, ...plain } = props;
-  return { props: plain, own: outOfUse };
+  return { props: { ...props, render: undefined, onClick: undefined }, own: outOfUse };
 }
 
 /**

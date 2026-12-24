@@ -29,7 +29,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",
-    "@babel/eslint-parser": "8.1.8",
     "@biomejs/biome": "^2.6.11",
     "@changesets/cli": "^3.2.0",
     "@playwright/test": "^1.66.1",
@@ -45,8 +44,6 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
     "culori": "^4.0.2",
-    "eslint": "10.17.0",
-    "eslint-plugin-react-hooks": "7.1.1",
     "jsdom": "^31.3.0",
     "lightningcss": "^1.33.0",
     "publint": "0.3.25",

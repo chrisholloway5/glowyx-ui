@@ -1,3 +1,4 @@
+import type { Form as BaseForm } from "@base-ui/react/form";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, useState } from "react";
@@ -264,6 +265,18 @@ describe("Form", () => {
       .extract<(...args: never[]) => void>()
       .parameter(0)
       .toEqualTypeOf<Values>();
+  });
+
+  it("leaves the values open when its caller doesn't say what they are, as Base UI does", () => {
+    render(
+      <Form
+        onFormSubmit={(values) => {
+          expectTypeOf(values).toEqualTypeOf<BaseForm.Values>();
+          expectTypeOf(values.email).toBeAny();
+        }}
+      />,
+    );
+    expectTypeOf<FormProps>().toEqualTypeOf<BaseForm.Props>();
   });
 
   it("server-renders without touching window", () => {

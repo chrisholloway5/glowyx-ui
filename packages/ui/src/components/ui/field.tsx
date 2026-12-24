@@ -64,8 +64,8 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
           labelText,
           "data-disabled:opacity-50",
           // A checkbox or radio stands on the first line of a long label. In :where, so that a class
-          // on the control still wins.
-          "[:where(&>:is([data-slot=checkbox],[data-slot=radio-group-item]))]:mt-[calc((1lh-1rem)/2)] [:where(&>:is([data-slot=checkbox],[data-slot=radio-group-item]))]:self-start",
+          // on the control still wins; `:not(br)` weighs just more than styles.css's reset of margins.
+          "[:where(&>:is([data-slot=checkbox],[data-slot=radio-group-item])):not(br)]:mt-[calc((1lh-1rem)/2)] [:where(&>:is([data-slot=checkbox],[data-slot=radio-group-item]))]:self-start",
         ],
         className,
       )}

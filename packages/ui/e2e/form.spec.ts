@@ -1,7 +1,13 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { compile } from "tailwindcss";
 import { computedColor, fixture } from "./support.js";
 
 const open = fixture("form");
+const dist = join(import.meta.dirname, "..", "dist");
+const tailwind = createRequire(import.meta.url).resolve("tailwindcss/index.css");
 
 const errors = (form: Locator) => form.locator("[data-slot=field-error]");
 const send = (form: Locator) => form.getByRole("button", { name: "Send" }).click();
@@ -234,6 +240,45 @@ test.describe("on a phone", () => {
     }
   });
 });
+
+/** Puts what Tailwind makes of the page's classes in the place of our prebuilt stylesheet. */
+async function switchToTailwind(page: Page) {
+  const { build } = await compile('@import "tailwindcss"; @import "glowyx-ui/theme.css";', {
+    loadStylesheet: async (id, base) => {
+      const file = id === "tailwindcss" ? tailwind : join(dist, id.replace("glowyx-ui/", ""));
+      return { path: id, base, content: readFileSync(file, "utf8") };
+    },
+  });
+  const classes = await page.evaluate(() =>
+    [...document.querySelectorAll("[class]")].flatMap((element) => [...element.classList]),
+  );
+  await page.evaluate((css) => {
+    const ours = document.querySelector("style");
+    if (ours) ours.textContent = css;
+  }, build(classes));
+}
+
+for (const route of ["styles.css", "Tailwind"]) {
+  test(`with ${route}, a checkbox and a radio stand in the middle of a tall line, unless their own class moves them`, async ({
+    page,
+  }) => {
+    await open(page, { host: route === "styles.css" ? ".lower { margin-top: 3px }" : "" });
+    if (route === "Tailwind") await switchToTailwind(page);
+    const controls = await page.getByTestId("tall-options").evaluate((options) =>
+      [...options.querySelectorAll("label")].map((label) => {
+        const box = (label.querySelector("[data-slot]") as Element).getBoundingClientRect();
+        const line = (label.lastElementChild as Element).getBoundingClientRect();
+        return { line: line.height, top: Math.round((box.top - line.top) * 10) / 10 };
+      }),
+    );
+    // A 16px control in a line of 28px has 6px above it.
+    expect(controls).toEqual([
+      { line: 28, top: 6 },
+      { line: 28, top: 6 },
+      { line: 28, top: 3 },
+    ]);
+  });
+}
 
 test("an error is red, and the description above it is not", async ({ page }) => {
   await open(page);
