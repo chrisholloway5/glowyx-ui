@@ -54,15 +54,15 @@ function dataPlaces(size: number): [number, number][] {
   const version = (size - 17) / 4;
   const lines =
     version === 1 ? [] : (marks.split("|")[version - 2] as string).split(" ").map(Number);
+  const last = lines.at(-1);
+  // Three corners have the large marks.
+  const small = lines.flatMap((cx) =>
+    lines
+      .filter((cy) => !(cx === 6 && (cy === 6 || cy === last)) && !(cy === 6 && cx === last))
+      .map((cy) => [cx, cy] as const),
+  );
   const nearMark = (x: number, y: number) =>
-    lines.some((cx) =>
-      lines.some((cy) => {
-        // Three corners have the large marks.
-        const ends = [6, lines.at(-1)];
-        const isCorner = ends.includes(cx) && ends.includes(cy) && (cx === 6 || cy === 6);
-        return !isCorner && Math.abs(x - cx) <= 2 && Math.abs(y - cy) <= 2;
-      }),
-    );
+    small.some(([cx, cy]) => Math.abs(x - cx) <= 2 && Math.abs(y - cy) <= 2);
   const isFixed = (x: number, y: number) =>
     x === 6 ||
     y === 6 ||
