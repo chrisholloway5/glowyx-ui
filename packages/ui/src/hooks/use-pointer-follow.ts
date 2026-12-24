@@ -92,16 +92,32 @@ export function usePointerFollow(
       let gliding = false;
       let box: PointerFrame["box"] | undefined;
       let readAt = 0;
+      let placed = "";
       let dirty = true;
       let frame = 0;
       let last = 0;
 
+      /** Where layout has put the element. Turning the element itself changes none of it. */
+      const place = () => {
+        const r = el.parentElement?.getBoundingClientRect();
+        return `${r?.left},${r?.top},${el.offsetLeft},${el.offsetTop},${el.offsetWidth},${el.offsetHeight}`;
+      };
       const measure = () => {
         const r = el.getBoundingClientRect();
+        placed = place();
         readAt = performance.now();
         dirty = false;
         box = { left: r.left, top: r.top, width: r.width, height: r.height };
         return box;
+      };
+      /**
+       * Whether the box has to be read again while it is followed: no event says that something above
+       * it has grown. Of an element that the effect turns, only when layout has moved it, because its
+       * edge may have leant away from under the pointer.
+       */
+      const moved = () => {
+        readAt = performance.now();
+        return getComputedStyle(el).transform === "none" || place() !== placed;
       };
       /** How far a viewport point is from the box at rest: 0 inside it, Infinity beyond its reach. */
       const gap = (px: number, py: number) => {
@@ -237,8 +253,9 @@ export function usePointerFollow(
       const move = (event: PointerEvent) => {
         if (event.pointerType === "touch") return;
         let current = box;
-        const arriving = event.type === "pointerenter" || performance.now() - readAt > 250;
-        if (dirty || !current || (tp === 0 && arriving)) current = measure();
+        const old = performance.now() - readAt > 250;
+        const again = tp ? old && moved() : old || event.type === "pointerenter";
+        if (dirty || !current || again) current = measure();
         const { clientX: px, clientY: py } = event;
         const own = gap(px, py);
         // The box at rest decides, not the browser's hit test alone: an edge that tilts away from

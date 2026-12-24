@@ -219,6 +219,59 @@ describe("usePointerFollow", () => {
     expect(last(apply)).toMatchObject({ x: 220, y: 25, presence: 1 });
   });
 
+  describe("when something above it changes size, which no scroll reports", () => {
+    /** Follows at (150, 125), then has the box 50 px further down. */
+    const renderShifted = () => {
+      const apply: Apply = vi.fn();
+      render(<Probe apply={apply} />);
+      move(probe(), 150, 125);
+      settle();
+      rect.mockReturnValue(new DOMRect(100, 150, 200, 100));
+      vi.advanceTimersByTime(260);
+      return apply;
+    };
+
+    it("finds its new place on the next move", () => {
+      const apply = renderShifted();
+      move(probe(), 150, 200);
+      settle();
+      expect(last(apply)).toMatchObject({ x: 50, y: 50, presence: 1 });
+    });
+
+    it("lets go of a pointer that is no longer over it", () => {
+      const apply = renderShifted();
+      move(document.body, 150, 125);
+      settle();
+      expect(last(apply).presence).toBe(0);
+    });
+
+    // An effect that turns the element itself: the box is smaller then, and the edge leans away.
+    it("doesn't take its own turning for a new place", () => {
+      const apply: Apply = vi.fn();
+      render(<Probe apply={apply} />);
+      const el = probe();
+      el.style.transform = "rotateX(6deg)";
+      move(el, 150, 101);
+      settle();
+      const turned = (top: number) =>
+        rect.mockImplementation(function (this: HTMLElement) {
+          return this === el ? new DOMRect(102, top, 196, 94) : box;
+        } as () => DOMRect);
+      turned(103);
+      vi.advanceTimersByTime(260);
+      move(document.body, 150, 101);
+      settle();
+      expect(last(apply)).toMatchObject({ x: 50, y: 1, presence: 1 });
+      // Layout has moved it as well.
+      Object.defineProperty(el, "offsetTop", { value: 50 });
+      turned(153);
+      vi.advanceTimersByTime(260);
+      move(document.body, 150, 101);
+      settle();
+      expect(last(apply).presence).toBe(0);
+    });
+  });
+
   it("lets go when the page scrolls it away from under the pointer", () => {
     const apply: Apply = vi.fn();
     render(<Probe apply={apply} />);
@@ -257,15 +310,16 @@ describe("usePointerFollow", () => {
   it("looks four times a second at most where it is, while the pointer moves out of reach", () => {
     render(<Probe apply={vi.fn()} reach={32} />);
     move(window, 500, 500);
-    expect(rect).toHaveBeenCalledTimes(1);
+    const reads = () => rect.mock.contexts.filter((on) => (on as unknown) === probe()).length;
+    expect(reads()).toBe(1);
     for (let i = 0; i < 10; i++) {
       vi.advanceTimersByTime(20);
       move(window, 500 + i, 500);
     }
-    expect(rect).toHaveBeenCalledTimes(1);
+    expect(reads()).toBe(1);
     vi.advanceTimersByTime(60);
     move(window, 520, 500);
-    expect(rect).toHaveBeenCalledTimes(2);
+    expect(reads()).toBe(2);
   });
 
   it("ignores touch, and follows a pen", () => {
