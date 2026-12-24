@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { contrastNextToText, effectPage, picture, testEffectPage } from "./page.js";
+import { contrastNextToText, itemPage, picture, testEffectPage } from "./page.js";
 
 // Firefox can say here that the machine has no mouse, so that (hover: hover) is false, though the test
 // moves one. 6 is a mouse: a fine pointer that can hover.
@@ -9,7 +9,7 @@ test.use({
   },
 });
 
-const { open } = effectPage("magnetic");
+const { open } = itemPage("magnetic");
 testEffectPage("magnetic", open, { scene: "Hero" });
 
 /** How far it leans and how bright its light is, as the browser draws them. */
@@ -28,7 +28,9 @@ const boxOf = async (root: Locator) => {
 };
 
 for (const dir of ["ltr", "rtl"] as const) {
-  test(`leans towards the pointer and lets go beyond its reach, ${dir}`, async ({ page }) => {
+  test(`leans towards the pointer and lets go beyond its reach, ${dir}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Pair", { dir });
     const box = await boxOf(root);
     const middle = box.y + box.height / 2;
@@ -44,7 +46,9 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
-test("a click lands wherever it was aimed, while the button moves", async ({ page }) => {
+test("a click lands wherever it was aimed, while the button moves", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Pair");
   const { x, y, width, height } = await boxOf(root);
   let clicks = 0;
@@ -62,7 +66,9 @@ test("a click lands wherever it was aimed, while the button moves", async ({ pag
   await expect(page.locator("output")).toHaveText(String(clicks));
 });
 
-test("stays under a pointer that crosses it, however far it may move", async ({ page }) => {
+test("stays under a pointer that crosses it, however far it may move", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Far");
   const { x, y, width, height } = await boxOf(root);
   for (let turn = 1; turn <= 6; turn++) {
@@ -77,7 +83,7 @@ test("stays under a pointer that crosses it, however far it may move", async ({ 
   }
 });
 
-test("one light and one lean for two neighbours", async ({ page }) => {
+test("one light and one lean for two neighbours", { tag: "@engines" }, async ({ page }) => {
   const first = await open(page, "Pair");
   const second = page.locator("[data-glowyx-magnetic]").nth(1);
   const { x, y, width, height } = await boxOf(first);
@@ -106,7 +112,9 @@ test("one light and one lean for two neighbours", async ({ page }) => {
     .toEqual([0.8, 0]);
 });
 
-test("goes back to rest when it is scrolled out of reach of a still pointer", async ({ page }) => {
+test("goes back to rest when it is scrolled out of reach of a still pointer", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Pair");
   const { x, y } = await boxOf(root);
   await page.mouse.move(x + 20, y + 10);
@@ -120,9 +128,9 @@ for (const [how, hydrate, reducedMotion] of [
   ["without script", "never", "no-preference"],
   ["under reduced motion", "now", "reduce"],
 ] as const) {
-  test(`${how} it stays put and lights up on hover, but not round a disabled button`, async ({
-    page,
-  }) => {
+  test(`${how} it stays put and lights up on hover, but not round a disabled button`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     let root = await open(page, "Hero", { hydrate });
     await root.hover();
@@ -136,9 +144,9 @@ for (const [how, hydrate, reducedMotion] of [
 }
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
-  test(`its light goes out when a press starts the button loading, motion: ${reducedMotion}`, async ({
-    page,
-  }) => {
+  test(`its light goes out when a press starts the button loading, motion: ${reducedMotion}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     const root = await open(page, "Busy");
     await root.hover();
@@ -150,14 +158,16 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
-test("fills its parent when it is told to, and its button with it", async ({ page }) => {
+test("fills its parent when it is told to, and its button with it", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Wide");
   expect((await boxOf(page.getByRole("button"))).width).toBe(300);
 });
 
-test("takes the room in a column, a grid and a row that its button takes alone", async ({
-  page,
-}) => {
+test("takes the room in a column, a grid and a row that its button takes alone", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Stretched");
   const all = await page.locator("main > div").evaluateAll((places) =>
     places.map((place) => {
@@ -177,9 +187,9 @@ test("takes the room in a column, a grid and a row that its button takes alone",
 });
 
 for (const dark of [false, true]) {
-  test(`its light leaves words without a background readable, ${dark ? "dark" : "light"}`, async ({
-    page,
-  }) => {
+  test(`its light leaves words without a background readable, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await open(page, "Bare", { dark });
     for (const variant of [0, 1]) {
       const root = page.locator("[data-glowyx-magnetic]").nth(variant);
@@ -205,9 +215,9 @@ const luminance = (rgb: number[]) => {
 };
 
 for (const dark of [false, true]) {
-  test(`small print 16 px away stays readable under its light, ${dark ? "dark" : "light"}`, async ({
-    page,
-  }) => {
+  test(`small print 16 px away stays readable under its light, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Caption", { dark });
     const { x, y, width, height } = await boxOf(root);
     await page.mouse.move(x + width / 2, y + height + 30);
@@ -236,7 +246,7 @@ for (const dark of [false, true]) {
   });
 }
 
-test("prints at rest and without its light", async ({ page }) => {
+test("prints at rest and without its light", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Hero");
   await root.hover({ position: { x: 4, y: 4 } });
   await expect.poll(async () => (await drawn(root)).x).toBeLessThan(-1);
@@ -249,7 +259,7 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "Safari has no forced colours");
 
-  test("leans without a light", async ({ page }) => {
+  test("leans without a light", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Hero");
     await root.hover({ position: { x: 4, y: 4 } });
     await expect.poll(async () => (await drawn(root)).x).toBeLessThan(-1);
@@ -260,7 +270,7 @@ test.describe("in forced colours", () => {
 test.describe("on a touch screen", () => {
   test.use({ hasTouch: true });
 
-  test("nothing sticks after a tap", async ({ page }) => {
+  test("nothing sticks after a tap", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Hero");
     await root.tap();
     await page.waitForTimeout(400);
