@@ -1,0 +1,354 @@
+/**
+ * Stand-ins for web fonts: a font that the device has, stretched to the size of the coming one, so that
+ * lines break where they will break and nothing jumps when it arrives. next/font does this by itself; this
+ * is for everybody else.
+ */
+
+/** A font that comes with some systems, and whose letters were measured. */
+export type LocalFont =
+  | "Arial"
+  | "Helvetica Neue"
+  | "Roboto"
+  | "Georgia"
+  | "Times New Roman"
+  | "Noto Serif"
+  | "Courier New"
+  | "Menlo"
+  | "Roboto Mono";
+
+/** The numbers of a font, as its file has them. */
+export interface FontMetrics {
+  /** The font's name in your CSS. */
+  family: string;
+  /** What its letters look like, which decides what stands in for it. */
+  class: "sans" | "serif" | "mono";
+  /** From the file's table `hhea`, in its own units. */
+  ascent: number;
+  /** Also from `hhea`. Fonts have it as a negative number, and a positive one means the same. */
+  descent: number;
+  lineGap: number;
+  unitsPerEm: number;
+  /**
+   * How wide its letters are on average, each counted as often as people write it in Latin text:
+   * `xWidthAvg` of the package `@capsizecss/unpack`. Without it only the height is matched, as for scripts
+   * whose local fonts differ from system to system.
+   */
+  averageWidth?: number | undefined;
+  /** The same for its bold. Leave it out for a font without one. */
+  boldWidth?: number | undefined;
+  /** `false` when no font on the common systems can stand in for it. */
+  standIn?: false | undefined;
+}
+
+export interface FontFallbackOptions {
+  /** The local fonts to try, the best first. By default three of its class. */
+  from?: readonly LocalFont[] | undefined;
+  /** The font's name in your CSS, when it isn't the one of the metrics. */
+  family?: string | undefined;
+}
+
+export interface FontFallback {
+  /** The `@font-face` rules of the stand-in: put them in a stylesheet. Empty when there is none. */
+  css: string;
+  /** The value for `font-family`: the font, its stand-in, and the system's own. */
+  fontFamily: string;
+}
+
+interface LocalFace {
+  /** Its names in `local()`: browsers go by the full name or the PostScript name. */
+  names: readonly string[];
+  bold: readonly string[];
+  /** The average widths of its letters, as a part of the font size. */
+  width: number;
+  boldWidth: number;
+}
+
+/** Measured as the web fonts were, each in its own file. */
+const localFaces: Record<LocalFont, LocalFace> = {
+  Arial: {
+    names: ["Arial", "ArialMT"],
+    bold: ["Arial Bold", "Arial-BoldMT"],
+    width: 913 / 2048,
+    boldWidth: 983 / 2048,
+  },
+  "Helvetica Neue": {
+    names: ["Helvetica Neue", "HelveticaNeue"],
+    bold: ["Helvetica Neue Bold", "HelveticaNeue-Bold"],
+    width: 0.45,
+    boldWidth: 0.48,
+  },
+  Roboto: {
+    names: ["Roboto", "Roboto-Regular"],
+    bold: ["Roboto Bold", "Roboto-Bold"],
+    width: 911 / 2048,
+    boldWidth: 926 / 2048,
+  },
+  Georgia: {
+    names: ["Georgia"],
+    bold: ["Georgia Bold", "Georgia-Bold"],
+    width: 913 / 2048,
+    boldWidth: 1062 / 2048,
+  },
+  "Times New Roman": {
+    names: ["Times New Roman", "TimesNewRomanPSMT"],
+    bold: ["Times New Roman Bold", "TimesNewRomanPS-BoldMT"],
+    width: 832 / 2048,
+    boldWidth: 886 / 2048,
+  },
+  "Noto Serif": {
+    names: ["Noto Serif", "Noto Serif Regular", "NotoSerif-Regular"],
+    bold: ["Noto Serif Bold", "NotoSerif-Bold"],
+    width: 0.481,
+    boldWidth: 0.512,
+  },
+  "Courier New": {
+    names: ["Courier New", "CourierNewPSMT"],
+    bold: ["Courier New Bold", "CourierNewPS-BoldMT"],
+    width: 1229 / 2048,
+    boldWidth: 1229 / 2048,
+  },
+  Menlo: {
+    names: ["Menlo Regular", "Menlo-Regular"],
+    bold: ["Menlo Bold", "Menlo-Bold"],
+    width: 1233 / 2048,
+    boldWidth: 1233 / 2048,
+  },
+  "Roboto Mono": {
+    names: ["Roboto Mono", "Roboto Mono Regular", "RobotoMono-Regular"],
+    bold: ["Roboto Mono Bold", "RobotoMono-Bold"],
+    width: 1229 / 2048,
+    boldWidth: 1229 / 2048,
+  },
+};
+
+const classes = {
+  sans: {
+    from: ["Arial", "Helvetica Neue", "Roboto"],
+    generic: "ui-sans-serif, system-ui, sans-serif",
+  },
+  serif: {
+    from: ["Georgia", "Times New Roman", "Noto Serif"],
+    generic: "ui-serif, Georgia, serif",
+  },
+  mono: {
+    from: ["Courier New", "Menlo", "Roboto Mono"],
+    generic: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+  },
+} as const satisfies Record<FontMetrics["class"], { from: readonly LocalFont[]; generic: string }>;
+
+/** A name between quotes, whatever is in it. `<` is written out, so that it can't end a style element. */
+const quoted = (name: string) =>
+  `"${name.replace(/["\\<\n\r\f]/g, (sign) => `\\${sign.charCodeAt(0).toString(16)} `)}"`;
+
+const percent = (part: number) => `${Number((part * 100).toFixed(2))}%`;
+
+/** What a bundler puts in: a copied file must compile without Node's types. */
+declare const process: { env: { NODE_ENV?: string } };
+
+function warn(message: string) {
+  try {
+    if (process.env.NODE_ENV !== "production") console.warn(`Glowyx UI: ${message}`);
+  } catch {
+    // A page without a bundler has no `process`: it is somebody's finished page.
+  }
+}
+
+/** A function, since `fontFallbacks["toString"]` is something too. */
+const known = (id: string) => (Object.hasOwn(fontFallbacks, id) ? fontFallbacks[id] : undefined);
+
+/**
+ * A stand-in for a font, named `"<Family> Fallback"`: its CSS, and the `font-family` that uses it. Pass the
+ * id of a font from Font List, or the metrics of a font of your own.
+ */
+export function fontFallbackCss(
+  font: string | FontMetrics,
+  options: FontFallbackOptions = {},
+): FontFallback {
+  const metrics = typeof font === "string" ? known(font) : font;
+  if (!metrics) {
+    warn(
+      `fontFallbackCss doesn't know the font "${font}". Pass an id such as "font-inter", or the font's own metrics.`,
+    );
+    const { generic } = classes.sans;
+    return {
+      css: "",
+      fontFamily: options.family ? `${quoted(options.family)}, ${generic}` : generic,
+    };
+  }
+  const { from, generic } = classes[metrics.class];
+  const family = options.family ?? metrics.family;
+  const faces = (options.from ?? from).filter((name) => {
+    const measured = Object.hasOwn(localFaces, name);
+    if (!measured) warn(`fontFallbackCss has no measures of "${name}".`);
+    return measured;
+  });
+  if (metrics.standIn === false || faces.length === 0)
+    return { css: "", fontFamily: `${quoted(family)}, ${generic}` };
+
+  const standIn = quoted(`${family.replace(/ Variable$/, "")} Fallback`);
+  const { ascent, descent, lineGap, unitsPerEm, averageWidth, boldWidth } = metrics;
+
+  const rule = (names: readonly string[], weight: string, web?: number, local = 1) => {
+    // The letters are scaled by this, and so are the heights, which would then be wrong by as much.
+    const size = web ? web / unitsPerEm / local : 1;
+    const height = (value: number) => percent(Math.abs(value) / unitsPerEm / size);
+    return [
+      "@font-face {",
+      `  font-family: ${standIn};`,
+      `  src: ${names.map((name) => `local(${quoted(name)})`).join(", ")};`,
+      `  font-weight: ${weight};`,
+      ...(web ? [`  size-adjust: ${percent(size)};`] : []),
+      `  ascent-override: ${height(ascent)};`,
+      `  descent-override: ${height(descent)};`,
+      `  line-gap-override: ${height(lineGap)};`,
+      "}",
+    ].join("\n");
+  };
+  // Of two rules for the same name a browser takes the last whose font it finds, so the best one ends the list.
+  const css = [...faces].reverse().flatMap((name) => {
+    const { names, bold, width, boldWidth: localBold } = localFaces[name];
+    if (averageWidth && !boldWidth) return rule(names, "100 900", averageWidth, width);
+    return [
+      rule(names, "100 500", averageWidth, width),
+      rule(bold, "600 900", boldWidth, localBold),
+    ];
+  });
+  return { css: `${css.join("\n")}\n`, fontFamily: `${quoted(family)}, ${standIn}, ${generic}` };
+}
+
+// Written by `node scripts/fonts/write.ts` from the fonts' files. Don't edit what follows.
+
+/** The metrics of every font in Font List, by its id. */
+// biome-ignore format: one to a line, so that a change shows as one.
+export const fontFallbacks: Readonly<Record<string, FontMetrics>> = {
+  "font-archivo": { family: "Archivo Variable", class: "sans", ascent: 878, descent: -210, lineGap: 0, unitsPerEm: 1000, averageWidth: 440, boldWidth: 472 },
+  "font-atkinson-hyperlegible-next": { family: "Atkinson Hyperlegible Next Variable", class: "sans", ascent: 984, descent: -316, lineGap: 0, unitsPerEm: 1000, averageWidth: 444, boldWidth: 478 },
+  "font-be-vietnam-pro": { family: "Be Vietnam Pro", class: "sans", ascent: 1000, descent: -265, lineGap: 0, unitsPerEm: 1000, averageWidth: 492, boldWidth: 511 },
+  "font-bricolage-grotesque": { family: "Bricolage Grotesque Variable", class: "sans", ascent: 930, descent: -270, lineGap: 0, unitsPerEm: 1000, averageWidth: 470, boldWidth: 489 },
+  "font-cairo": { family: "Cairo Variable", class: "sans", ascent: 1303, descent: -571, lineGap: 0, unitsPerEm: 1000 },
+  "font-dm-sans": { family: "DM Sans Variable", class: "sans", ascent: 992, descent: -310, lineGap: 0, unitsPerEm: 1000, averageWidth: 466, boldWidth: 493 },
+  "font-figtree": { family: "Figtree Variable", class: "sans", ascent: 950, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 449, boldWidth: 463 },
+  "font-geist": { family: "Geist Variable", class: "sans", ascent: 1005, descent: -295, lineGap: 0, unitsPerEm: 1000, averageWidth: 467, boldWidth: 499 },
+  "font-google-sans-flex": { family: "Google Sans Flex Variable", class: "sans", ascent: 1932, descent: -572, lineGap: 0, unitsPerEm: 2000, averageWidth: 903, boldWidth: 983 },
+  "font-hanken-grotesk": { family: "Hanken Grotesk Variable", class: "sans", ascent: 1000, descent: -303, lineGap: 0, unitsPerEm: 1000, averageWidth: 450, boldWidth: 457 },
+  "font-heebo": { family: "Heebo Variable", class: "sans", ascent: 2146, descent: -862, lineGap: 0, unitsPerEm: 2048 },
+  "font-ibm-plex-sans": { family: "IBM Plex Sans Variable", class: "sans", ascent: 1025, descent: -275, lineGap: 0, unitsPerEm: 1000, averageWidth: 451, boldWidth: 473 },
+  "font-ibm-plex-sans-arabic": { family: "IBM Plex Sans Arabic", class: "sans", ascent: 1085, descent: -415, lineGap: 0, unitsPerEm: 1000 },
+  "font-instrument-sans": { family: "Instrument Sans Variable", class: "sans", ascent: 970, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 458, boldWidth: 478 },
+  "font-inter": { family: "Inter Variable", class: "sans", ascent: 1984, descent: -494, lineGap: 0, unitsPerEm: 2048, averageWidth: 978, boldWidth: 1008 },
+  "font-josefin-sans": { family: "Josefin Sans Variable", class: "sans", ascent: 750, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 456, boldWidth: 485 },
+  "font-kanit": { family: "Kanit", class: "sans", ascent: 1100, descent: -395, lineGap: 0, unitsPerEm: 1000 },
+  "font-lato": { family: "Lato", class: "sans", ascent: 1974, descent: -426, lineGap: 0, unitsPerEm: 2000, averageWidth: 871, boldWidth: 891 },
+  "font-lexend": { family: "Lexend Variable", class: "sans", ascent: 1000, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 490, boldWidth: 519 },
+  "font-manrope": { family: "Manrope Variable", class: "sans", ascent: 2132, descent: -600, lineGap: 0, unitsPerEm: 2000, averageWidth: 920, boldWidth: 971 },
+  "font-mona-sans": { family: "Mona Sans Variable", class: "sans", ascent: 1090, descent: -320, lineGap: 0, unitsPerEm: 1000, averageWidth: 464, boldWidth: 488 },
+  "font-montserrat": { family: "Montserrat Variable", class: "sans", ascent: 968, descent: -251, lineGap: 0, unitsPerEm: 1000, averageWidth: 503, boldWidth: 530 },
+  "font-mukta": { family: "Mukta", class: "sans", ascent: 1130, descent: -532, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans": { family: "Noto Sans Variable", class: "sans", ascent: 1069, descent: -293, lineGap: 0, unitsPerEm: 1000, averageWidth: 474, boldWidth: 503 },
+  "font-noto-sans-arabic": { family: "Noto Sans Arabic Variable", class: "sans", ascent: 1374, descent: -738, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-armenian": { family: "Noto Sans Armenian Variable", class: "sans", ascent: 1068, descent: -292, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-bengali": { family: "Noto Sans Bengali Variable", class: "sans", ascent: 917, descent: -408, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-devanagari": { family: "Noto Sans Devanagari Variable", class: "sans", ascent: 896, descent: -408, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-ethiopic": { family: "Noto Sans Ethiopic Variable", class: "sans", ascent: 1069, descent: -293, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-georgian": { family: "Noto Sans Georgian Variable", class: "sans", ascent: 1068, descent: -292, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-gujarati": { family: "Noto Sans Gujarati Variable", class: "sans", ascent: 896, descent: -408, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-gurmukhi": { family: "Noto Sans Gurmukhi Variable", class: "sans", ascent: 896, descent: -408, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-hebrew": { family: "Noto Sans Hebrew Variable", class: "sans", ascent: 1068, descent: -292, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-jp": { family: "Noto Sans JP Variable", class: "sans", ascent: 1160, descent: -288, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-sans-kr": { family: "Noto Sans KR Variable", class: "sans", ascent: 1160, descent: -288, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-sans-kannada": { family: "Noto Sans Kannada Variable", class: "sans", ascent: 809, descent: -540, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-khmer": { family: "Noto Sans Khmer Variable", class: "sans", ascent: 1069, descent: -293, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-lao": { family: "Noto Sans Lao Variable", class: "sans", ascent: 1183, descent: -462, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-malayalam": { family: "Noto Sans Malayalam Variable", class: "sans", ascent: 864, descent: -383, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-myanmar": { family: "Noto Sans Myanmar Variable", class: "sans", ascent: 1324, descent: -860, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-oriya": { family: "Noto Sans Oriya Variable", class: "sans", ascent: 1069, descent: -293, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-sc": { family: "Noto Sans SC Variable", class: "sans", ascent: 1160, descent: -288, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-sans-sinhala": { family: "Noto Sans Sinhala Variable", class: "sans", ascent: 1011, descent: -293, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-tc": { family: "Noto Sans TC Variable", class: "sans", ascent: 1160, descent: -288, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-sans-tamil": { family: "Noto Sans Tamil Variable", class: "sans", ascent: 870, descent: -370, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-telugu": { family: "Noto Sans Telugu Variable", class: "sans", ascent: 869, descent: -483, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-sans-thai": { family: "Noto Sans Thai Variable", class: "sans", ascent: 1061, descent: -450, lineGap: 0, unitsPerEm: 1000 },
+  "font-nunito": { family: "Nunito Variable", class: "sans", ascent: 1011, descent: -353, lineGap: 0, unitsPerEm: 1000, averageWidth: 452, boldWidth: 470 },
+  "font-onest": { family: "Onest Variable", class: "sans", ascent: 970, descent: -305, lineGap: 0, unitsPerEm: 1000, averageWidth: 469, boldWidth: 483 },
+  "font-open-sans": { family: "Open Sans Variable", class: "sans", ascent: 2189, descent: -600, lineGap: 0, unitsPerEm: 2048, averageWidth: 960, boldWidth: 1030 },
+  "font-outfit": { family: "Outfit Variable", class: "sans", ascent: 1000, descent: -260, lineGap: 0, unitsPerEm: 1000, averageWidth: 445, boldWidth: 461 },
+  "font-plus-jakarta-sans": { family: "Plus Jakarta Sans Variable", class: "sans", ascent: 1038, descent: -222, lineGap: 0, unitsPerEm: 1000, averageWidth: 468, boldWidth: 484 },
+  "font-poppins": { family: "Poppins", class: "sans", ascent: 1050, descent: -350, lineGap: 100, unitsPerEm: 1000, averageWidth: 500, boldWidth: 515 },
+  "font-public-sans": { family: "Public Sans Variable", class: "sans", ascent: 1900, descent: -450, lineGap: 0, unitsPerEm: 2000, averageWidth: 935, boldWidth: 959 },
+  "font-quicksand": { family: "Quicksand Variable", class: "sans", ascent: 1000, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 465, boldWidth: 489 },
+  "font-raleway": { family: "Raleway Variable", class: "sans", ascent: 940, descent: -234, lineGap: 0, unitsPerEm: 1000, averageWidth: 463, boldWidth: 481 },
+  "font-recursive": { family: "Recursive Variable", class: "sans", ascent: 950, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 510, boldWidth: 510 },
+  "font-roboto": { family: "Roboto Variable", class: "sans", ascent: 1900, descent: -500, lineGap: 0, unitsPerEm: 2048, averageWidth: 911, boldWidth: 926 },
+  "font-roboto-condensed": { family: "Roboto Condensed Variable", class: "sans", ascent: 1900, descent: -500, lineGap: 0, unitsPerEm: 2048, averageWidth: 811, boldWidth: 826 },
+  "font-rubik": { family: "Rubik Variable", class: "sans", ascent: 935, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 468, boldWidth: 501 },
+  "font-sarabun": { family: "Sarabun", class: "sans", ascent: 1068, descent: -232, lineGap: 0, unitsPerEm: 1000 },
+  "font-source-sans-3": { family: "Source Sans 3 Variable", class: "sans", ascent: 1024, descent: -400, lineGap: 0, unitsPerEm: 1000, averageWidth: 418, boldWidth: 443 },
+  "font-space-grotesk": { family: "Space Grotesk Variable", class: "sans", ascent: 984, descent: -292, lineGap: 0, unitsPerEm: 1000, averageWidth: 489, boldWidth: 490 },
+  "font-vazirmatn": { family: "Vazirmatn Variable", class: "sans", ascent: 2100, descent: -1100, lineGap: 0, unitsPerEm: 2048 },
+  "font-work-sans": { family: "Work Sans Variable", class: "sans", ascent: 930, descent: -243, lineGap: 0, unitsPerEm: 1000, averageWidth: 499, boldWidth: 502 },
+  "font-zen-kaku-gothic-new": { family: "Zen Kaku Gothic New", class: "sans", ascent: 1160, descent: -288, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-amiri": { family: "Amiri", class: "serif", ascent: 1124, descent: -634, lineGap: 0, unitsPerEm: 1000 },
+  "font-bodoni-moda": { family: "Bodoni Moda Variable", class: "serif", ascent: 2250, descent: -800, lineGap: 0, unitsPerEm: 2000, averageWidth: 928, boldWidth: 980 },
+  "font-cormorant-garamond": { family: "Cormorant Garamond Variable", class: "serif", ascent: 924, descent: -287, lineGap: 0, unitsPerEm: 1000, averageWidth: 394, boldWidth: 398 },
+  "font-dm-serif-display": { family: "DM Serif Display", class: "serif", ascent: 1036, descent: -335, lineGap: 0, unitsPerEm: 1000, averageWidth: 446 },
+  "font-eb-garamond": { family: "EB Garamond Variable", class: "serif", ascent: 1007, descent: -298, lineGap: 0, unitsPerEm: 1000, averageWidth: 385, boldWidth: 424 },
+  "font-frank-ruhl-libre": { family: "Frank Ruhl Libre Variable", class: "serif", ascent: 957, descent: -334, lineGap: 0, unitsPerEm: 1000 },
+  "font-fraunces": { family: "Fraunces Variable", class: "serif", ascent: 1956, descent: -510, lineGap: 0, unitsPerEm: 2000, averageWidth: 938, boldWidth: 1000 },
+  "font-instrument-serif": { family: "Instrument Serif", class: "serif", ascent: 990, descent: -310, lineGap: 0, unitsPerEm: 1000, averageWidth: 341 },
+  "font-libre-baskerville": { family: "Libre Baskerville Variable", class: "serif", ascent: 970, descent: -270, lineGap: 0, unitsPerEm: 1000, averageWidth: 517, boldWidth: 530 },
+  "font-literata": { family: "Literata Variable", class: "serif", ascent: 1177, descent: -308, lineGap: 0, unitsPerEm: 1000, averageWidth: 480, boldWidth: 512 },
+  "font-lora": { family: "Lora Variable", class: "serif", ascent: 1006, descent: -274, lineGap: 0, unitsPerEm: 1000, averageWidth: 468, boldWidth: 482 },
+  "font-merriweather": { family: "Merriweather Variable", class: "serif", ascent: 984, descent: -273, lineGap: 0, unitsPerEm: 1000, averageWidth: 496, boldWidth: 505 },
+  "font-newsreader": { family: "Newsreader Variable", class: "serif", ascent: 1470, descent: -530, lineGap: 0, unitsPerEm: 2000, averageWidth: 857, boldWidth: 923 },
+  "font-noto-naskh-arabic": { family: "Noto Naskh Arabic Variable", class: "serif", ascent: 1069, descent: -634, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-nastaliq-urdu": { family: "Noto Nastaliq Urdu Variable", class: "serif", ascent: 1904, descent: -596, lineGap: 0, unitsPerEm: 1000 },
+  "font-noto-serif": { family: "Noto Serif Variable", class: "serif", ascent: 1069, descent: -293, lineGap: 0, unitsPerEm: 1000, averageWidth: 481, boldWidth: 512 },
+  "font-noto-serif-jp": { family: "Noto Serif JP Variable", class: "serif", ascent: 1151, descent: -286, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-serif-kr": { family: "Noto Serif KR Variable", class: "serif", ascent: 1151, descent: -286, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-serif-sc": { family: "Noto Serif SC Variable", class: "serif", ascent: 1151, descent: -286, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-noto-serif-tc": { family: "Noto Serif TC Variable", class: "serif", ascent: 1151, descent: -286, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-playfair-display": { family: "Playfair Display Variable", class: "serif", ascent: 1082, descent: -251, lineGap: 0, unitsPerEm: 1000, averageWidth: 452, boldWidth: 463 },
+  "font-stix-two-math": { family: "STIX Two Math", class: "serif", ascent: 762, descent: -238, lineGap: 250, unitsPerEm: 1000, standIn: false },
+  "font-stix-two-text": { family: "STIX Two Text Variable", class: "serif", ascent: 762, descent: -238, lineGap: 250, unitsPerEm: 1000, averageWidth: 426, boldWidth: 471 },
+  "font-source-serif-4": { family: "Source Serif 4 Variable", class: "serif", ascent: 1036, descent: -335, lineGap: 0, unitsPerEm: 1000, averageWidth: 479, boldWidth: 494 },
+  "font-spectral": { family: "Spectral", class: "serif", ascent: 1059, descent: -463, lineGap: 0, unitsPerEm: 1000, averageWidth: 446, boldWidth: 464 },
+  "font-bitter": { family: "Bitter Variable", class: "serif", ascent: 935, descent: -265, lineGap: 0, unitsPerEm: 1000, averageWidth: 465, boldWidth: 474 },
+  "font-roboto-slab": { family: "Roboto Slab Variable", class: "serif", ascent: 2146, descent: -555, lineGap: 0, unitsPerEm: 2048, averageWidth: 972, boldWidth: 984 },
+  "font-zilla-slab": { family: "Zilla Slab", class: "serif", ascent: 944, descent: -256, lineGap: 0, unitsPerEm: 1000, averageWidth: 434, boldWidth: 443 },
+  "font-atkinson-hyperlegible-mono": { family: "Atkinson Hyperlegible Mono Variable", class: "mono", ascent: 984, descent: -316, lineGap: 0, unitsPerEm: 1000, averageWidth: 632, boldWidth: 632 },
+  "font-cascadia-code": { family: "Cascadia Code Variable", class: "mono", ascent: 1900, descent: -480, lineGap: 0, unitsPerEm: 2048, averageWidth: 1200, boldWidth: 1200 },
+  "font-courier-prime": { family: "Courier Prime", class: "mono", ascent: 1600, descent: -700, lineGap: 0, unitsPerEm: 2048, averageWidth: 1228, boldWidth: 1228 },
+  "font-fira-code": { family: "Fira Code Variable", class: "mono", ascent: 1980, descent: -644, lineGap: 0, unitsPerEm: 2000, averageWidth: 1200, boldWidth: 1200 },
+  "font-geist-mono": { family: "Geist Mono Variable", class: "mono", ascent: 1005, descent: -295, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-ibm-plex-mono": { family: "IBM Plex Mono", class: "mono", ascent: 1025, descent: -275, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-jetbrains-mono": { family: "JetBrains Mono Variable", class: "mono", ascent: 1020, descent: -300, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-martian-mono": { family: "Martian Mono Variable", class: "mono", ascent: 1000, descent: -200, lineGap: 0, unitsPerEm: 1000, averageWidth: 700, boldWidth: 700 },
+  "font-noto-sans-mono": { family: "Noto Sans Mono Variable", class: "mono", ascent: 1069, descent: -293, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-roboto-mono": { family: "Roboto Mono Variable", class: "mono", ascent: 2146, descent: -555, lineGap: 0, unitsPerEm: 2048, averageWidth: 1229, boldWidth: 1229 },
+  "font-source-code-pro": { family: "Source Code Pro Variable", class: "mono", ascent: 984, descent: -273, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-space-mono": { family: "Space Mono", class: "mono", ascent: 1120, descent: -361, lineGap: 0, unitsPerEm: 1000, averageWidth: 612, boldWidth: 612 },
+  "font-victor-mono": { family: "Victor Mono Variable", class: "mono", ascent: 1100, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-abril-fatface": { family: "Abril Fatface", class: "serif", ascent: 1058, descent: -291, lineGap: 0, unitsPerEm: 1000, averageWidth: 461 },
+  "font-alfa-slab-one": { family: "Alfa Slab One", class: "serif", ascent: 1036, descent: -333, lineGap: 0, unitsPerEm: 1000, averageWidth: 538 },
+  "font-anton": { family: "Anton", class: "sans", ascent: 2409, descent: -674, lineGap: 0, unitsPerEm: 2048, averageWidth: 828 },
+  "font-bebas-neue": { family: "Bebas Neue", class: "sans", ascent: 900, descent: -300, lineGap: 0, unitsPerEm: 1000, averageWidth: 342 },
+  "font-big-shoulders": { family: "Big Shoulders Variable", class: "sans", ascent: 1971, descent: -429, lineGap: 0, unitsPerEm: 2000, averageWidth: 673, boldWidth: 785 },
+  "font-cinzel": { family: "Cinzel Variable", class: "serif", ascent: 976, descent: -372, lineGap: 0, unitsPerEm: 1000, averageWidth: 556, boldWidth: 567 },
+  "font-doto": { family: "Doto Variable", class: "sans", ascent: 950, descent: -250, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 600 },
+  "font-fredoka": { family: "Fredoka Variable", class: "sans", ascent: 974, descent: -236, lineGap: 0, unitsPerEm: 1000, averageWidth: 454, boldWidth: 456 },
+  "font-limelight": { family: "Limelight", class: "serif", ascent: 1864, descent: -629, lineGap: 0, unitsPerEm: 2048, averageWidth: 1096 },
+  "font-orbitron": { family: "Orbitron Variable", class: "sans", ascent: 1011, descent: -243, lineGap: 0, unitsPerEm: 1000, averageWidth: 553, boldWidth: 563 },
+  "font-oswald": { family: "Oswald Variable", class: "sans", ascent: 1193, descent: -289, lineGap: 0, unitsPerEm: 1000, averageWidth: 363, boldWidth: 411 },
+  "font-pixelify-sans": { family: "Pixelify Sans Variable", class: "sans", ascent: 920, descent: -280, lineGap: 0, unitsPerEm: 1000, averageWidth: 502, boldWidth: 517 },
+  "font-syne": { family: "Syne Variable", class: "sans", ascent: 925, descent: -275, lineGap: 0, unitsPerEm: 1000, averageWidth: 439, boldWidth: 548 },
+  "font-unbounded": { family: "Unbounded Variable", class: "sans", ascent: 995, descent: -245, lineGap: 0, unitsPerEm: 1000, averageWidth: 600, boldWidth: 633 },
+  "font-caveat": { family: "Caveat Variable", class: "sans", ascent: 960, descent: -300, lineGap: 0, unitsPerEm: 1000, averageWidth: 343, boldWidth: 349 },
+  "font-dancing-script": { family: "Dancing Script Variable", class: "sans", ascent: 920, descent: -280, lineGap: 0, unitsPerEm: 1000, averageWidth: 363, boldWidth: 373 },
+  "font-great-vibes": { family: "Great Vibes", class: "sans", ascent: 851, descent: -401, lineGap: 0, unitsPerEm: 1000, averageWidth: 304 },
+  "font-kalam": { family: "Kalam", class: "sans", ascent: 1063, descent: -531, lineGap: 0, unitsPerEm: 1000, averageWidth: 435, boldWidth: 458 },
+  "font-lxgw-wenkai-tc": { family: "LXGW WenKai TC", class: "sans", ascent: 1032, descent: -285, lineGap: 0, unitsPerEm: 1000, standIn: false },
+  "font-pacifico": { family: "Pacifico", class: "sans", ascent: 1303, descent: -453, lineGap: 0, unitsPerEm: 1000, averageWidth: 423 },
+  "font-permanent-marker": { family: "Permanent Marker", class: "sans", ascent: 1136, descent: -325, lineGap: 31, unitsPerEm: 1024, averageWidth: 519 },
+  "font-playwrite-us-modern": { family: "Playwrite US Modern Variable", class: "sans", ascent: 1352, descent: -440, lineGap: 0, unitsPerEm: 1000, averageWidth: 511 },
+  "font-shantell-sans": { family: "Shantell Sans Variable", class: "sans", ascent: 1020, descent: -320, lineGap: 0, unitsPerEm: 1000, averageWidth: 505, boldWidth: 542 },
+};
