@@ -218,6 +218,6 @@ export const recentOrders: readonly OrderRow[] = [
   { id: "#5226", customer: "Maya Lindqvist", initials: "ML", status: "Paid", amount: 144 },
   { id: "#5225", customer: "Theo Marchetti", initials: "TM", status: "Pending", amount: 61.5 },
   { id: "#5224", customer: "Priya Nair", initials: "PN", status: "Paid", amount: 188 },
-  { id: "#5223", customer: "Eleanor Whitcombe", initials: "EW", status: "Refunded", amount: 58 },
+  { id: "#5223", customer: "Eleanor Whitlock", initials: "EW", status: "Refunded", amount: 58 },
   { id: "#5222", customer: "Kwame Asante", initials: "KA", status: "Failed", amount: 96.25 },
 ];

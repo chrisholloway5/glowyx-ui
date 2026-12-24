@@ -410,8 +410,8 @@ function OrdersCard() {
         <CardTitle render={<h2>Recent orders</h2>} />
       </CardHeader>
       <CardContent>
-        {/* Closer together on a phone, so that the amounts fit beside the rest. */}
-        <Table className="@max-lg:[&_:is(td,th):first-child]:ps-0 @max-lg:[&_:is(td,th):last-child]:pe-0 @max-lg:[&_:is(td,th)]:px-1.5">
+        {/* Closer together on a phone, so that the amounts fit beside the rest in a wide font too. */}
+        <Table className="@max-lg:[&_:is(td,th):first-child]:ps-0 @max-lg:[&_:is(td,th):last-child]:pe-0 @max-lg:[&_:is(td,th)]:px-1">
           <TableCaption className="sr-only">Recent orders</TableCaption>
           <TableHeader>
             <TableRow>

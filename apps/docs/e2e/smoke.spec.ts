@@ -426,6 +426,23 @@ for (const width of [360, 390]) {
   });
 }
 
+// The same table isn't as wide everywhere: Linux can draw each letter a whole number of pixels wide,
+// and an app that installs the block has a font of its own.
+test("the dashboard's orders table fits a 360px phone in a wide font too", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto("/blocks/analytics-dashboard/");
+  await page.evaluate(() => document.fonts.ready);
+  const orders = page.locator("main [data-slot=table-container]").last();
+  // Sets the letters apart until the text is as wide as in DejaVu Sans, where this word takes 69px.
+  await orders.getByRole("columnheader", { name: "Customer" }).evaluate((header) => {
+    const text = document.createRange();
+    text.selectNodeContents(header);
+    const missing = 69 - text.getBoundingClientRect().width;
+    document.body.style.letterSpacing = `${missing / "Customer".length}px`;
+  });
+  expect(await orders.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+});
+
 test("the dashboard's revenue table shows a whole week on a desktop, and says when there is more", async ({
   page,
 }) => {
