@@ -157,6 +157,24 @@ it("a quiet button on a solid surface keeps its label at 4.5:1 under a pointer, 
   }
 });
 
+it("the focus ring of a Button in a solid surface shows on it at 3:1", () => {
+  const ring = quietButtonsOnSolid.split(" ").filter((name) => name.includes("[--ring:"));
+  // A filled Button keeps its own ring and the offset inside it: its label's colour, which is made for
+  // its own fill, can be lost on the surface.
+  expect(ring).toEqual([
+    "[&_.glowyx:is([data-variant=outline],[data-variant=ghost],[data-variant=link])]:[--ring:currentColor]",
+  ]);
+  for (const at of modes) {
+    for (const tone of tones) {
+      const fill = String(painted(toneSurfaces.solid[tone], "bg", at));
+      const [offset, own] = ["background", "ring"].map((name) =>
+        wcagContrast(at.colors[name] ?? "", fill),
+      );
+      expect(Math.max(offset ?? 0, own ?? 0), `${tone}, ${at.mode}`).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
+
 it("status-styles keeps its names and values, which Alert, Toast and Badge are typed by", () => {
   expect(Object.keys(statusClasses)).toEqual(["default", "info", "success", "warning", "error"]);
   expect(statusClasses.default).toBe("bg-muted text-foreground");

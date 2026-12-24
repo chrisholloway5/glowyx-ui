@@ -104,11 +104,12 @@ export const toneChipOnSolid: Record<Tone, string> = {
 
 /**
  * For a solid surface: a Button inside it that has no fill of its own takes the surface's text colour
- * for its line, its label and its focus ring. Under a pointer it has a thin veil of that colour. Found by
+ * for its line, its label and its focus ring. Under a pointer it has a thin veil of that colour. A filled
+ * Button keeps its own ring, which shows on every tone together with the offset inside it. Found by
  * Button's mark, since a trigger that renders a Button gives it a data-slot of its own.
  */
 export const quietButtonsOnSolid = [
-  "[&_.glowyx[data-variant]]:[--ring:currentColor]",
+  "[&_.glowyx:is([data-variant=outline],[data-variant=ghost],[data-variant=link])]:[--ring:currentColor]",
   "[&_.glowyx:is([data-variant=outline],[data-variant=ghost],[data-variant=link])]:bg-transparent",
   "[&_.glowyx:is([data-variant=outline],[data-variant=ghost],[data-variant=link])]:text-inherit",
   "[&_.glowyx[data-variant=outline]]:border-current/70",
