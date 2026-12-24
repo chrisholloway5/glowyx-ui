@@ -103,6 +103,15 @@ describe("PulseRing", () => {
     expect(lines()).toHaveLength(2);
   });
 
+  it("starts anew with another number of rings, or a new one would be out of step", () => {
+    const { svg, set } = show();
+    const first = svg();
+    set({ distance: 20 });
+    expect(svg()).toBe(first);
+    set({ rings: 3 });
+    expect(svg()).not.toBe(first);
+  });
+
   it.each([
     [undefined, "infinite"],
     [3, "3"],

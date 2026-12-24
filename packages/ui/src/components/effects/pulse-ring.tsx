@@ -201,7 +201,8 @@ export const PulseRing = forwardRef<HTMLElement, PulseRingProps>(function PulseR
           {children}
           {round.on && radius !== null && (
             <svg
-              key={round.time}
+              // Anew with another number of rings: one that comes later would be out of step for good.
+              key={`${round.time} ${count}`}
               aria-hidden="true"
               className="glowyx pointer-events-none absolute inset-0 -z-10 size-full overflow-visible print:hidden"
               onAnimationEnd={end}
