@@ -44,20 +44,28 @@ const aliases = `{
   }
 }`;
 
-const stopAction = `<DialogTrigger
-  onClick={(event) => {
-    if (!saved) event.preventBaseUIHandler();
+const stopAction = `<Dialog
+  onOpenChange={(_open, details) => {
+    if (saving) details.cancel();
   }}
 >
-  Publish
-</DialogTrigger>`;
+  …
+</Dialog>`;
 
-const lateValues = `<Select value={settings?.plan ?? null}>…</Select>
-<Switch checked={settings?.weekly ?? false} />
-<ToggleGroup value={settings?.days ?? []}>…</ToggleGroup>
-<Input value={settings?.name ?? ""} />`;
+const lateValues = `<Select value={data?.plan ?? null}>
+  …
+</Select>
+<Switch
+  checked={data?.weekly ?? false}
+/>
+<ToggleGroup value={data?.days ?? []}>
+  …
+</ToggleGroup>
+<Input value={data?.name ?? ""} />`;
 
-const rightToLeft = `import { DirectionProvider } from "glowyx-ui";
+const rightToLeft = `import {
+  DirectionProvider,
+} from "glowyx-ui";
 
 <DirectionProvider direction="rtl">
   <App />
@@ -196,20 +204,26 @@ export default function GettingStarted() {
       </Section>
 
       <Section id="two-rules" title="Two rules worth knowing">
+        <SubHeading>Stop what a component does by itself</SubHeading>
         <P>
-          <strong>To stop what a component does by itself,</strong> call{" "}
-          <InlineCode>event.preventBaseUIHandler()</InlineCode>.{" "}
-          <InlineCode>event.preventDefault()</InlineCode> doesn&apos;t stop it. In a change handler,
-          such as <InlineCode>onOpenChange</InlineCode>, call{" "}
-          <InlineCode>details.cancel()</InlineCode>: details is its second argument.
+          Call <InlineCode>details.cancel()</InlineCode> in its change handler, such as{" "}
+          <InlineCode>onOpenChange</InlineCode> or <InlineCode>onValueChange</InlineCode>.{" "}
+          <InlineCode>details</InlineCode> is the second argument:
         </P>
         <CodeBlock lang="tsx" code={stopAction} />
         <P>
-          <strong>While data loads, pass an empty value, never undefined.</strong> Most controls
-          that start with <InlineCode>undefined</InlineCode> ignore a value given later. Pass{" "}
-          <InlineCode>null</InlineCode>, or <InlineCode>false</InlineCode> for a switch,{" "}
-          <InlineCode>[]</InlineCode> for a group and <InlineCode>&quot;&quot;</InlineCode> for an
-          Input:
+          <InlineCode>event.preventDefault()</InlineCode> in <InlineCode>onClick</InlineCode>{" "}
+          doesn&apos;t stop it. <InlineCode>event.preventBaseUIHandler()</InlineCode> does, but only
+          where the click itself acts, as on a Dialog&apos;s trigger. Menu, Select and Tabs act
+          before the click.
+        </P>
+
+        <SubHeading>While data loads, pass an empty value</SubHeading>
+        <P>
+          Most controls that start with <InlineCode>undefined</InlineCode> ignore a value given
+          later. Pass <InlineCode>null</InlineCode>, or <InlineCode>false</InlineCode> for anything
+          that is on or off, <InlineCode>[]</InlineCode> for a group, a number for a Slider and{" "}
+          <InlineCode>&quot;&quot;</InlineCode> for an Input:
         </P>
         <CodeBlock lang="tsx" code={lateValues} />
       </Section>

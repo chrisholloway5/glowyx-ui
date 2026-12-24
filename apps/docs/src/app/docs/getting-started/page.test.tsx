@@ -10,16 +10,17 @@ import { shadcnNames } from "./shadcn-names";
 
 const styles = join(import.meta.dirname, "../../../../../../packages/ui/src/styles");
 
-// What the page names already and another lane of 0.1.0 brings. Delete this list, and the two
-// places that read it, once the package exports both.
-const landing = ["DirectionProvider", "SelectFieldLabel"];
+// What the page names already and another lane of 0.1.0 brings. Delete this list, and the
+// places that read it, once the package exports them all.
+const landing = ["DirectionProvider", "SelectFieldLabel", "./button"];
 const exported = new Set([...Object.keys(glowyx), ...landing]);
 
+let html: string;
 let snippets: string[];
 
 beforeAll(async () => {
   const { prelude } = await prerender(<GettingStarted />);
-  const html = await new Response(prelude).text();
+  html = await new Response(prelude).text();
   snippets = [...html.matchAll(/<pre[^>]*>(.*?)<\/pre>/gs)].map(([, code = ""]) =>
     code
       .replace(/<[^>]*>/g, "")
@@ -44,7 +45,10 @@ describe("Getting started", () => {
   it("imports only what the package exports", () => {
     const names = snippets.flatMap((snippet) =>
       [...snippet.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)].flatMap(([, list = ""]) =>
-        list.split(",").map((name) => name.trim()),
+        list
+          .split(",")
+          .map((name) => name.trim())
+          .filter(Boolean),
       ),
     );
     expect(names).toContain("Button");
