@@ -3,10 +3,12 @@ import { BlockFiles, readBlockFiles } from "../block-files";
 import { BlockPreview } from "../block-preview";
 import { CodeBlock } from "../code-block";
 import { ComponentLinks } from "../component-links";
+import { DocsPage } from "../docs-page";
 import { BlockInstallTabs } from "../install-tabs";
-import { InlineCode, P, PageHeader, Section, TextWithCode } from "../prose";
+import { PageFoot } from "../page-foot";
+import { InlineCode, P, TextWithCode } from "../prose";
 import { importedNames, pieceWith } from "../public-names";
-import { Accessibility, Motion, Notes } from "./sections";
+import { accessibilitySection, motionSection, noteSections } from "./sections";
 
 /** How to render a block, imported from where the CLI puts it. */
 export function blockUsage(id: string): string {
@@ -32,59 +34,66 @@ function importedBy(files: readonly { code: string }[]): string[] {
 export function BlockPage({ item }: { item: BlockItem }) {
   const files = readBlockFiles(item.id);
   return (
-    <div className="flex flex-col gap-14">
-      {/* As wide as the page lets it, so the block's widest layout fits. */}
-      <div className="flex flex-col gap-8">
-        <PageHeader title={item.title}>{item.description}</PageHeader>
+    <DocsPage
+      title={item.title}
+      lead={item.description}
+      wide={
         <BlockPreview
           id={item.id}
           label={`${item.title} preview`}
           code={<BlockFiles files={files} />}
         />
-      </div>
-
-      <Section id="installation" title="Installation">
-        <BlockInstallTabs block={item} />
-      </Section>
-
-      <Section id="usage" title="Usage">
-        <CodeBlock lang="tsx" code={blockUsage(item.id)} />
-        <P>
-          The CLI puts the block at that path. If you copied its files yourself, import it from the
-          folder you put them in, such as <InlineCode>{`./${item.id}/${item.id}`}</InlineCode>.
-        </P>
-      </Section>
-
-      <Section id="built-with" title="Built with">
-        {item.builtWith ? (
-          <ul className="list-disc ps-5 leading-7">
-            {item.builtWith.map(({ region, components }) => (
-              <li key={region}>
-                {region}: <ComponentLinks slugs={components} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <P>
-            <ComponentLinks slugs={importedBy(files)} />.
-          </P>
-        )}
-      </Section>
-
-      <Section id="make-it-yours" title="Make it yours">
-        {item.makeItYours.map(({ text, code, lang }) => (
-          <div key={text} className="flex flex-col gap-3">
+      }
+      sections={[
+        { id: "installation", title: "Installation", content: <BlockInstallTabs block={item} /> },
+        {
+          id: "usage",
+          title: "Usage",
+          content: (
+            <>
+              <CodeBlock lang="tsx" code={blockUsage(item.id)} />
+              <P>
+                The CLI puts the block at that path. If you copied its files yourself, import it
+                from the folder you put them in, such as{" "}
+                <InlineCode>{`./${item.id}/${item.id}`}</InlineCode>.
+              </P>
+            </>
+          ),
+        },
+        {
+          id: "built-with",
+          title: "Built with",
+          content: item.builtWith ? (
+            <ul className="list-disc ps-5 leading-7">
+              {item.builtWith.map(({ region, components }) => (
+                <li key={region}>
+                  {region}: <ComponentLinks slugs={components} />
+                </li>
+              ))}
+            </ul>
+          ) : (
             <P>
-              <TextWithCode>{text}</TextWithCode>
+              <ComponentLinks slugs={importedBy(files)} />.
             </P>
-            {code ? <CodeBlock lang={lang ?? "tsx"} code={code} /> : null}
-          </div>
-        ))}
-      </Section>
-
-      <Notes notes={item.notes} />
-      <Accessibility keyboard={item.keyboard} text={item.accessibility} />
-      <Motion text={item.motion} />
-    </div>
+          ),
+        },
+        {
+          id: "make-it-yours",
+          title: "Make it yours",
+          content: item.makeItYours.map(({ text, code, lang }) => (
+            <div key={text} className="flex flex-col gap-3">
+              <P>
+                <TextWithCode>{text}</TextWithCode>
+              </P>
+              {code ? <CodeBlock lang={lang ?? "tsx"} code={code} /> : null}
+            </div>
+          )),
+        },
+        ...noteSections(item.notes),
+        ...accessibilitySection(item.accessibility, item.keyboard),
+        ...motionSection(item.motion),
+      ]}
+      foot={<PageFoot item={item} />}
+    />
   );
 }

@@ -61,7 +61,7 @@ const sections = (text: string) => [
       .replace(/[^\w\s-]/g, "")
       .replace(/\s/g, "-"),
   ),
-  ...[...text.matchAll(/\bid="([\w-]+)"/g)].map(([, id = ""]) => id),
+  ...[...text.matchAll(/\bid(?:=|: )"([\w-]+)"/g)].map(([, id = ""]) => id),
 ];
 
 describe("the front pages", () => {

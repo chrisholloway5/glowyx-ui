@@ -3,15 +3,15 @@
 import { cn } from "cn";
 import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "glowyx-ui";
 import { ChevronDown } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { categoryAt, docsHref, type NavCategory, type NavPage } from "./nav";
+import { SiteLink } from "./site-link";
 
 const row =
   "block rounded-md px-3 py-1.5 text-muted-foreground focus-visible:outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground";
 
-/** Links to pages of the docs. Without prefetching: hundreds would each fetch a page nobody asked for. */
+/** Links to pages of the docs. */
 function Pages({
   pages,
   pathname,
@@ -25,15 +25,14 @@ function Pages({
     <ul className="flex flex-col gap-0.5">
       {pages.map(([path, title]) => (
         <li key={path}>
-          <Link
+          <SiteLink
             href={docsHref(path)}
-            prefetch={false}
             aria-current={pathname === docsHref(path) ? "page" : undefined}
             onClick={onChoose}
             className={row}
           >
             {title}
-          </Link>
+          </SiteLink>
         </li>
       ))}
     </ul>
@@ -89,7 +88,7 @@ export function Sidebar({
       ref={navRef}
       aria-label="Docs"
       // The padding, and the margin that makes up for it, keep the focus rings whole.
-      className="text-sm md:sticky md:top-25 md:-m-1 md:max-h-[calc(100dvh-6.5rem)] md:scroll-py-1 md:overflow-y-auto md:overscroll-contain md:p-1"
+      className="text-sm md:sticky md:top-[calc(var(--head)+2.25rem)] md:-m-1 md:max-h-[calc(100dvh-var(--head)-2.5rem)] md:scroll-py-1 md:overflow-y-auto md:overscroll-contain md:p-1"
     >
       <Button
         variant="ghost"

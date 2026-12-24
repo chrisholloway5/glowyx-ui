@@ -21,9 +21,20 @@
   --text-code: 0.8125rem;
 }
 
-/* Keeps what takes focus, and the heading a link leads to, clear of the sticky site header. */
+/*
+ * The header's height, for what stands under it: 0 where it lets go of the top (site/site-header.tsx).
+ * site/head-height.tsx corrects it when large text needs a second row. The padding keeps what takes the
+ * focus, and the heading that a link leads to, clear of the header.
+ */
 html {
-  scroll-padding-top: 5rem;
+  --head: calc(4rem + 1px);
+  scroll-padding-top: calc(var(--head) + 1.5rem);
+}
+
+@media (max-height: 26rem), (max-width: 17rem) {
+  html {
+    --head: 0px;
+  }
 }
 
 body {

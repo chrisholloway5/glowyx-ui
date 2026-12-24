@@ -14,11 +14,13 @@ import type { CSSProperties } from "react";
 import type { ThemeItem } from "../../content/item.ts";
 import { REGISTRY_URL } from "../../content/site.ts";
 import { CodeBlock } from "../code-block";
-import { InlineCode, P, PageHeader, Section, TextLink } from "../prose";
+import { DocsPage } from "../docs-page";
+import { PageFoot } from "../page-foot";
+import { InlineCode, P, TextLink } from "../prose";
 import { cell, codeText, headCell, scroller } from "../table-classes";
 import { Tabs } from "../tabs";
 import { readTheme, type ThemeTokens, tokensOf } from "../theme-tokens";
-import { Notes } from "./sections";
+import { noteSections } from "./sections";
 
 const charts = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5"];
 
@@ -129,83 +131,87 @@ export function ThemePage({ item }: { item: ThemeItem }) {
   // The default theme comes with the stylesheets themselves.
   const own = item.id !== "theme";
   return (
-    <div className="flex flex-col gap-14">
-      <div className="flex flex-col gap-8">
-        <PageHeader title={item.title}>{item.description}</PageHeader>
+    <DocsPage
+      title={item.title}
+      lead={item.description}
+      wide={
         <div className="flex flex-wrap gap-4">
           <Sample mode="light" tokens={tokens} />
           <Sample mode="dark" tokens={tokens} />
         </div>
-      </div>
-
-      <Section id="installation" title="Installation">
-        <Tabs
-          label="Installation"
-          items={[
-            {
-              title: "Package",
-              content: (
-                <div className="flex flex-col gap-3">
-                  {own ? (
-                    <P>
-                      In a project with Tailwind, import it in your stylesheet after{" "}
-                      <InlineCode>theme.css</InlineCode>:
-                    </P>
-                  ) : (
-                    <P>
-                      It comes with <InlineCode>theme.css</InlineCode> and with{" "}
-                      <InlineCode>styles.css</InlineCode>, so there is nothing to add.{" "}
-                      <TextLink href="/docs/getting-started/">Getting started</TextLink> shows both.
-                    </P>
-                  )}
-                  <CodeBlock
-                    lang="css"
-                    code={`@import "tailwindcss";\n@import "glowyx-ui/theme.css";${own ? `\n@import "glowyx-ui/themes/${item.id}.css";` : ""}`}
-                  />
-                  {own ? (
-                    <>
-                      <P>
-                        Without Tailwind, import it after <InlineCode>styles.css</InlineCode>:
-                      </P>
+      }
+      sections={[
+        {
+          id: "installation",
+          title: "Installation",
+          content: (
+            <Tabs
+              label="Installation"
+              items={[
+                {
+                  title: "Package",
+                  content: (
+                    <div className="flex flex-col gap-3">
+                      {own ? (
+                        <P>
+                          In a project with Tailwind, import it in your stylesheet after{" "}
+                          <InlineCode>theme.css</InlineCode>:
+                        </P>
+                      ) : (
+                        <P>
+                          It comes with <InlineCode>theme.css</InlineCode> and with{" "}
+                          <InlineCode>styles.css</InlineCode>, so there is nothing to add.{" "}
+                          <TextLink href="/docs/getting-started/">Getting started</TextLink> shows
+                          both.
+                        </P>
+                      )}
                       <CodeBlock
-                        lang="tsx"
-                        code={`import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/${item.id}.css";`}
+                        lang="css"
+                        code={`@import "tailwindcss";\n@import "glowyx-ui/theme.css";${own ? `\n@import "glowyx-ui/themes/${item.id}.css";` : ""}`}
                       />
-                    </>
-                  ) : null}
-                </div>
-              ),
-            },
-            {
-              title: "CLI",
-              content: (
-                <div className="flex flex-col gap-3">
-                  <CodeBlock
-                    lang="bash"
-                    code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
-                  />
-                  <P>The CLI writes the variables into your project&apos;s stylesheet.</P>
-                </div>
-              ),
-            },
-            {
-              title: "Manual",
-              content: (
-                <div className="flex flex-col gap-3 [&_pre]:max-h-96">
-                  <P>Copy the variables into your stylesheet.</P>
-                  <CodeBlock lang="css" code={css} />
-                </div>
-              ),
-            },
-          ]}
-        />
-      </Section>
-
-      <Notes notes={item.notes} />
-
-      <Section id="variables" title="Variables">
-        <TokensTable tokens={tokens} />
-      </Section>
-    </div>
+                      {own ? (
+                        <>
+                          <P>
+                            Without Tailwind, import it after <InlineCode>styles.css</InlineCode>:
+                          </P>
+                          <CodeBlock
+                            lang="tsx"
+                            code={`import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/${item.id}.css";`}
+                          />
+                        </>
+                      ) : null}
+                    </div>
+                  ),
+                },
+                {
+                  title: "CLI",
+                  content: (
+                    <div className="flex flex-col gap-3">
+                      <CodeBlock
+                        lang="bash"
+                        code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
+                      />
+                      <P>The CLI writes the variables into your project&apos;s stylesheet.</P>
+                    </div>
+                  ),
+                },
+                {
+                  title: "Manual",
+                  content: (
+                    <div className="flex flex-col gap-3 [&_pre]:max-h-96">
+                      <P>Copy the variables into your stylesheet.</P>
+                      <CodeBlock lang="css" code={css} />
+                    </div>
+                  ),
+                },
+              ]}
+            />
+          ),
+        },
+        ...noteSections(item.notes),
+        { id: "variables", title: "Variables", content: <TokensTable tokens={tokens} /> },
+      ]}
+      foot={<PageFoot item={item} />}
+    />
   );
 }

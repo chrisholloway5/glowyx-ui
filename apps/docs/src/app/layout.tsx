@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { SITE_URL } from "../content/site.ts";
-import { SiteHeader } from "../site/site-header";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
 
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <SiteHeader />
         {children}
         <Toaster />
       </body>

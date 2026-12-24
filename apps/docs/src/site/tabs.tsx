@@ -23,7 +23,15 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
         ))}
       </TabsList>
       {items.map((item, index) => (
-        <TabsContent key={item.title} value={index} keepMounted className="rounded-lg">
+        // `hidden` keeps a closed panel from the keyboard and from screen readers. `inert` would do so
+        // without script too, where the stylesheet shows every panel.
+        <TabsContent
+          key={item.title}
+          value={index}
+          keepMounted
+          inert={false}
+          className="rounded-lg"
+        >
           {item.content}
         </TabsContent>
       ))}

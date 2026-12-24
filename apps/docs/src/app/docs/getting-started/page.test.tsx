@@ -289,7 +289,7 @@ describe("Getting started", () => {
   });
 
   it("links to every section in order, and to nothing that isn't there", () => {
-    const links = [...page.querySelectorAll('nav[aria-label="On this page"] a')];
+    const links = [...page.querySelectorAll('nav[aria-labelledby="on-this-page"] a')];
     const headings = [...page.querySelectorAll("h2[id]")];
     expect(headings.length).toBeGreaterThan(0);
     expect(links.map((link) => [link.getAttribute("href"), link.textContent])).toEqual(

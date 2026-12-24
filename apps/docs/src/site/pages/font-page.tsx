@@ -1,9 +1,11 @@
 import type { FontItem } from "../../content/item.ts";
 import { REGISTRY_URL } from "../../content/site.ts";
 import { CodeBlock } from "../code-block";
-import { InlineCode, P, PageHeader, Section, TextLink } from "../prose";
+import { DocsPage } from "../docs-page";
+import { PageFoot } from "../page-foot";
+import { InlineCode, P, TextLink } from "../prose";
 import { Tabs } from "../tabs";
-import { Notes } from "./sections";
+import { noteSections } from "./sections";
 
 const licences: Record<FontItem["font"]["licence"], string> = {
   "OFL-1.1": "SIL Open Font License 1.1",
@@ -21,10 +23,11 @@ export function FontPage({ item, className }: { item: FontItem; className: strin
   const files = font.weights?.map((each) => `${package_}/${each}.css`) ?? [package_];
   const name = `${font.family}${package_.startsWith("@fontsource-variable/") ? " Variable" : ""}`;
   return (
-    <div className="flex flex-col gap-14">
-      <div className="flex max-w-3xl flex-col gap-8">
-        <PageHeader title={item.title}>{item.description}</PageHeader>
-        {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls */}
+    <DocsPage
+      title={item.title}
+      lead={item.description}
+      wide={
+        // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls
         <div
           role="group"
           aria-label={`${item.title} sample`}
@@ -41,19 +44,22 @@ export function FontPage({ item, className }: { item: FontItem; className: strin
             ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp; ! ? @ # % ( ) £ €
           </p>
         </div>
-      </div>
-
-      <Section id="installation" title="Installation">
-        <Tabs
-          label="Installation"
-          items={[
-            {
-              title: "Next.js",
-              content: (
-                <CodeBlock
-                  lang="tsx"
-                  title="app/layout.tsx"
-                  code={`import { ${font.import} } from "next/font/google";
+      }
+      sections={[
+        {
+          id: "installation",
+          title: "Installation",
+          content: (
+            <Tabs
+              label="Installation"
+              items={[
+                {
+                  title: "Next.js",
+                  content: (
+                    <CodeBlock
+                      lang="tsx"
+                      title="app/layout.tsx"
+                      code={`import { ${font.import} } from "next/font/google";
 
 const font = ${font.import}({
   subsets: [${list(font.subsets)}],${weight}
@@ -67,54 +73,59 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }`}
-                />
-              ),
-            },
-            {
-              title: "npm",
-              content: (
-                <div className="flex flex-col gap-3">
-                  <CodeBlock lang="bash" code={`npm install ${package_}`} />
-                  <CodeBlock
-                    lang="css"
-                    code={`${files.map((file) => `@import "${file}";`).join("\n")}
+                    />
+                  ),
+                },
+                {
+                  title: "npm",
+                  content: (
+                    <div className="flex flex-col gap-3">
+                      <CodeBlock lang="bash" code={`npm install ${package_}`} />
+                      <CodeBlock
+                        lang="css"
+                        code={`${files.map((file) => `@import "${file}";`).join("\n")}
 
 :root {
   ${font.variable}: "${name}", ${font.fallback};
 }`}
-                  />
-                </div>
-              ),
-            },
-            {
-              title: "CLI",
-              content: (
-                <CodeBlock
-                  lang="bash"
-                  code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
-                />
-              ),
-            },
-          ]}
-        />
-      </Section>
-
-      <Notes notes={item.notes} />
-
-      <Section id="licence" title="Licence">
-        <P>
-          {font.family} is free to use under the{" "}
-          <TextLink href={font.source}>{licences[font.licence]}</TextLink>. It comes{" "}
-          {font.weights ? (
-            <>
-              in the weights <InlineCode>{font.weights.join(", ")}</InlineCode>
-            </>
-          ) : (
-            "as a variable font, in every weight it has"
-          )}
-          , for these scripts: {font.subsets.join(", ")}.
-        </P>
-      </Section>
-    </div>
+                      />
+                    </div>
+                  ),
+                },
+                {
+                  title: "CLI",
+                  content: (
+                    <CodeBlock
+                      lang="bash"
+                      code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
+                    />
+                  ),
+                },
+              ]}
+            />
+          ),
+        },
+        ...noteSections(item.notes),
+        {
+          id: "licence",
+          title: "Licence",
+          content: (
+            <P>
+              {font.family} is free to use under the{" "}
+              <TextLink href={font.source}>{licences[font.licence]}</TextLink>. It comes{" "}
+              {font.weights ? (
+                <>
+                  in the weights <InlineCode>{font.weights.join(", ")}</InlineCode>
+                </>
+              ) : (
+                "as a variable font, in every weight it has"
+              )}
+              , for these scripts: {font.subsets.join(", ")}.
+            </P>
+          ),
+        },
+      ]}
+      foot={<PageFoot item={item} />}
+    />
   );
 }

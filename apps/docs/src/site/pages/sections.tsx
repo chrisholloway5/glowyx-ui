@@ -2,9 +2,10 @@ import type { ComponentType } from "react";
 import type { DrawnItem, HookItem, Key, Note } from "../../content/item.ts";
 import { usageSnippet } from "../../content/snippets.ts";
 import { CodeBlock } from "../code-block";
+import type { DocsSection } from "../docs-page";
 import { Preview } from "../preview";
 import { KeyboardTable } from "../props-table";
-import { P, Section, SubHeading, TextWithCode } from "../prose";
+import { P, SubHeading, TextWithCode } from "../prose";
 
 /** The sections that the pages of several kinds share. */
 
@@ -37,67 +38,64 @@ export function FirstExample({ item, examples }: { item: WithExamples; examples:
   return <Example name={item.examples[0]} label={`${item.title} example`} examples={examples} />;
 }
 
-export function MoreExamples({ item, examples }: { item: WithExamples; examples: Examples }) {
+/** The other examples, for a piece that has some. */
+export function moreExamples(item: WithExamples, examples: Examples): DocsSection[] {
   const more = item.examples.slice(1);
-  if (more.length === 0) return null;
-  return (
-    <Section id="examples" title="Examples">
-      {more.map((key) => {
-        const title = exampleTitle(key, item);
-        return (
-          <div key={key} className="flex flex-col gap-3">
-            <SubHeading>{title}</SubHeading>
-            <Example name={key} label={`${title} example`} examples={examples} />
-          </div>
-        );
-      })}
-    </Section>
-  );
+  if (more.length === 0) return [];
+  const content = more.map((key) => {
+    const title = exampleTitle(key, item);
+    return (
+      <div key={key} className="flex flex-col gap-3">
+        <SubHeading>{title}</SubHeading>
+        <Example name={key} label={`${title} example`} examples={examples} />
+      </div>
+    );
+  });
+  return [{ id: "examples", title: "Examples", content }];
 }
 
-export function Usage({ item }: { item: WithExamples }) {
-  return (
-    <Section id="usage" title="Usage">
-      <CodeBlock lang="tsx" code={usageSnippet(item)} />
-    </Section>
-  );
-}
+export const usageSection = (item: WithExamples): DocsSection => ({
+  id: "usage",
+  title: "Usage",
+  content: <CodeBlock lang="tsx" code={usageSnippet(item)} />,
+});
 
-export function Notes({ notes }: { notes: readonly Note[] | undefined }) {
-  return notes?.map((note) => (
-    <Section key={note.id} id={note.id} title={note.title}>
-      <P>
-        <TextWithCode>{note.text}</TextWithCode>
-      </P>
-      {note.code ? <CodeBlock lang={note.lang ?? "tsx"} code={note.code} /> : null}
-    </Section>
-  ));
-}
+export const noteSections = (notes: readonly Note[] = []): DocsSection[] =>
+  notes.map(({ id, title, text, code, lang }) => ({
+    id,
+    title,
+    content: (
+      <>
+        <P>
+          <TextWithCode>{text}</TextWithCode>
+        </P>
+        {code ? <CodeBlock lang={lang ?? "tsx"} code={code} /> : null}
+      </>
+    ),
+  }));
 
-export function Accessibility({
-  keyboard,
-  text,
-}: {
-  keyboard: readonly Key[] | undefined;
-  text: string;
-}) {
-  return (
-    <Section id="accessibility" title="Keyboard and accessibility">
+export function accessibilitySection(
+  text: string | undefined,
+  keyboard?: readonly Key[],
+): DocsSection[] {
+  if (!text) return [];
+  const content = (
+    <>
       {keyboard ? <KeyboardTable keys={keyboard} /> : null}
       <P>
         <TextWithCode>{text}</TextWithCode>
       </P>
-    </Section>
+    </>
   );
+  return [{ id: "accessibility", title: "Keyboard and accessibility", content }];
 }
 
-export function Motion({ text }: { text: string | undefined }) {
-  if (!text) return null;
-  return (
-    <Section id="motion" title="Motion and performance">
-      <P>
-        <TextWithCode>{text}</TextWithCode>
-      </P>
-    </Section>
+export function motionSection(text: string | undefined): DocsSection[] {
+  if (!text) return [];
+  const content = (
+    <P>
+      <TextWithCode>{text}</TextWithCode>
+    </P>
   );
+  return [{ id: "motion", title: "Motion and performance", content }];
 }
