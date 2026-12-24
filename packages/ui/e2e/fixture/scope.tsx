@@ -1,5 +1,6 @@
 // One of everything, in the states that draw the most: scope.spec.ts looks for an element with a
-// class of ours that nothing marks as ours. The page's own elements have no classes.
+// class of ours that nothing marks as ours, and contrast.spec.ts for text that can't be read. The
+// page's own elements have no classes.
 import * as ui from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -118,6 +119,7 @@ function Core() {
         <ui.Tabs defaultValue="account">
           <ui.TabsList aria-label="Settings">
             <ui.TabsTrigger value="account">Account</ui.TabsTrigger>
+            <ui.TabsTrigger value="billing">Billing</ui.TabsTrigger>
           </ui.TabsList>
           <ui.TabsContent value="account">Your account.</ui.TabsContent>
         </ui.Tabs>
@@ -164,7 +166,32 @@ function Controls() {
       <ui.NumberField aria-label="Guests" defaultValue={2} />
       <ui.ToggleGroup aria-label="Align" defaultValue={["start"]}>
         <ui.Toggle value="start">Start</ui.Toggle>
+        <ui.Toggle value="end">End</ui.Toggle>
       </ui.ToggleGroup>
+    </>
+  );
+}
+
+/** Every colour that text of ours comes in. */
+function Colours() {
+  return (
+    <>
+      {(["secondary", "outline", "ghost", "destructive", "link"] as const).map((variant) => (
+        <ui.Button key={variant} variant={variant}>
+          {variant}
+        </ui.Button>
+      ))}
+      {(["secondary", "outline", "info", "success", "warning", "error"] as const).map((variant) => (
+        <ui.Badge key={variant} variant={variant}>
+          {variant}
+        </ui.Badge>
+      ))}
+      <ui.Input aria-label="Name" placeholder="Ana Silva" />
+      <ui.Select>
+        <ui.SelectTrigger aria-label="Size">
+          <ui.SelectValue placeholder="Pick a size" />
+        </ui.SelectTrigger>
+      </ui.Select>
     </>
   );
 }
@@ -266,6 +293,7 @@ function Popups() {
             Edit <ui.MenuShortcut>⌘E</ui.MenuShortcut>
           </ui.MenuItem>
           <ui.MenuLinkItem href="#settings">Settings</ui.MenuLinkItem>
+          <ui.MenuItem variant="destructive">Delete</ui.MenuItem>
           <ui.MenuSeparator />
           <ui.MenuGroup>
             <ui.MenuGroupLabel>Show</ui.MenuGroupLabel>
@@ -361,6 +389,7 @@ function App() {
       </section>
       <Core />
       <Controls />
+      <Colours />
       <Charts />
       <ui.Toaster />
       {popups ? <Popups /> : null}
