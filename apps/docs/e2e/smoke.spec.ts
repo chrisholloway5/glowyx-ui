@@ -53,6 +53,27 @@ test("theme toggle switches and remembers dark mode", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
 });
 
+for (const mode of ["light", "dark"] as const) {
+  test(`the home page shows the components in ${mode} mode, and links to the dashboard`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: mode });
+    await page.goto("/");
+    const picture = page.getByRole("img", { name: /^A pottery studio's page/ });
+    await expect(picture).toHaveCount(1);
+    await picture.scrollIntoViewIfNeeded();
+    await expect(picture).toHaveAttribute("src", new RegExp(`components-${mode}`));
+    await expect
+      .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBe(1920);
+    await expect(
+      page.getByRole("heading", { name: `${componentDocs.length} components` }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Analytics dashboard" }).click();
+    await expect(page.locator("main h1").first()).toHaveText("Analytics dashboard");
+  });
+}
+
 test("Browse components leads to a list of every component, with what each one is", async ({
   page,
 }) => {

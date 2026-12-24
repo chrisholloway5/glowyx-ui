@@ -1,8 +1,15 @@
 import { Aurora, buttonVariants, GradientText } from "glowyx-ui";
+import Image from "next/image";
 import Link from "next/link";
+import dark from "../../../../.github/assets/components-dark.png";
+import light from "../../../../.github/assets/components-light.png";
+import { componentDocs } from "../content/components";
 import { CodeBlock } from "../site/code-block";
 import { REGISTRY_URL } from "../site/install-tabs";
 import { SubHeading, TextLink } from "../site/prose";
+
+const picture =
+  "A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.";
 
 export default function Home() {
   return (
@@ -29,6 +36,26 @@ export default function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="components" className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
+        <h2
+          id="components"
+          className="font-extrabold font-stretch-expanded text-3xl tracking-tight sm:text-4xl"
+        >
+          {componentDocs.length} components
+        </h2>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          Form controls, dialogs, menus, tables, charts and effects, in light and dark mode. Try
+          them together in the{" "}
+          <TextLink href="/docs/blocks/analytics-dashboard/" className="text-foreground">
+            Analytics dashboard
+          </TextLink>
+          , a whole page you can copy.
+        </p>
+        {/* A picture that isn't shown isn't loaded either: next/image loads them lazily. */}
+        <Image src={light} alt={picture} className="mt-10 h-auto w-full dark:hidden" />
+        <Image src={dark} alt={picture} className="mt-10 hidden h-auto w-full dark:block" />
       </section>
 
       <section aria-labelledby="install" className="mx-auto max-w-5xl px-4 py-20 sm:px-6">
