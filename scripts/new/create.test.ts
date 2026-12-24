@@ -175,8 +175,10 @@ describe("a new piece of every kind", () => {
     expect(run(tsc, "--noEmit", "-p", "packages/ui")).toBe("");
     expect(run(tsc, "--noEmit", "-p", "apps/docs/tsconfig.typecheck.json")).toBe("");
     const tests = files.filter((path) => path.includes(".test."));
-    expect(run("node_modules/vitest/vitest.mjs", "run", ...tests, "apps/docs/src/variants")).toBe(
-      "",
-    );
+    // One worker for all: this runs beside the other tests, which have theirs.
+    const options = ["--pool=threads", "--maxWorkers=1", "--no-isolate"];
+    expect(
+      run("node_modules/vitest/vitest.mjs", "run", ...options, ...tests, "apps/docs/src/variants"),
+    ).toBe("");
   });
 });
