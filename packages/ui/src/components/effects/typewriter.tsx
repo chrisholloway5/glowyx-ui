@@ -322,7 +322,8 @@ export const Typewriter = forwardRef<HTMLElement, TypewriterProps>(function Type
       "glowyx relative",
       // Without kerning, ligatures and trimmed brackets, a text in pieces is as wide as the sizer that is whole.
       several &&
-        "inline-grid max-w-full [font-kerning:none] [font-variant-ligatures:none] [text-decoration:inherit] [text-spacing-trim:space-all]",
+        // From the start of that room: in a centred headline, a short text would stand away from the sentence.
+        "inline-grid max-w-full text-start indent-0 [font-kerning:none] [font-variant-ligatures:none] [text-decoration:inherit] [text-spacing-trim:space-all]",
       className,
     ),
     style: {

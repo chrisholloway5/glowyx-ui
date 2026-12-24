@@ -107,3 +107,11 @@ export function Lines() {
     </div>
   );
 }
+
+export function Centred() {
+  return (
+    <h1 style={{ textAlign: "center", textIndent: 40 }}>
+      Built for <Typewriter text={["you", "landing pages"]} paused />
+    </h1>
+  );
+}

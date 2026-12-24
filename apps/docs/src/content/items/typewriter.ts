@@ -74,6 +74,11 @@ export default {
       title: "Playing it again",
       text: "One text plays once. Give the component a new `key` to play it again on demand, or set `replay` to play it each time it comes back into view. When you raise `delay` or lower `speed`, keep the whole under five seconds: what moves for longer needs a way to stop it.",
     },
+    {
+      id: "room",
+      title: "The room a cycle keeps",
+      text: "Several texts keep the width of the widest, so nothing beside them moves. After a short text that leaves a gap: put them at the end of a line. In a centred headline each text still follows the sentence. Where they have a line to themselves, `text-center` in `className` puts each one in the middle.",
+    },
   ],
   examples: ["typewriter-headline", "typewriter-several-texts"],
   props: [{ component: "Typewriter", rows: typewriterProps, inherits: renderNote("span") }],

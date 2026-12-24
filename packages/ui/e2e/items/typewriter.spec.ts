@@ -361,6 +361,16 @@ test("breaks its lines where plain text does, between letters too", async ({ pag
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test("a cycle follows the sentence, in centred and indented text too", async ({ page }) => {
+  const root = await open(page, "Centred");
+  const gap = await root.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el.querySelector("[data-phase]") as HTMLElement);
+    return range.getBoundingClientRect().left - el.getBoundingClientRect().left;
+  });
+  expect(Math.abs(gap)).toBeLessThan(1);
+});
+
 test("Arabic words stay joined and in order, with a number between them", async ({ page }) => {
   await open(page, "Arabic", { hydrate: "never" });
   await expectPlainOrder(page, "[data-phase]");

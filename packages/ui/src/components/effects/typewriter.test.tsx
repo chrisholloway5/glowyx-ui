@@ -291,6 +291,16 @@ describe("Typewriter", () => {
     expect(root()).not.toHaveAttribute("data-caret");
   });
 
+  it("starts each text of a cycle at the start of its room, unless it is told otherwise", () => {
+    const { rerender } = render(<Typewriter text={["ab", "cd"]} />);
+    expect(root()).toHaveClass("text-start", "indent-0");
+    rerender(<Typewriter text={["ab", "cd"]} className="text-center" />);
+    expect(root()).toHaveClass("text-center");
+    expect(root()).not.toHaveClass("text-start");
+    rerender(<Typewriter text="ab" />);
+    expect(root()).not.toHaveClass("text-start");
+  });
+
   it("changes no quotation mark on the page", () => {
     const html = renderToString(<Typewriter text="ab" />);
     expect(html).not.toMatch(/(open|close)-quote/);
