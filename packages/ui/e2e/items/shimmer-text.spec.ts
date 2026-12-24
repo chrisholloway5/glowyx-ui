@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, picture, states, testEffectPage, worstContrast } from "./page.js";
+import { itemPage, picture, states, testEffectPage, worstContrast } from "./page.js";
 
-const { open } = effectPage("shimmer-text");
+const { open } = itemPage("shimmer-text");
 testEffectPage("shimmer-text", open, { scene: "Status", continuous: true });
 
 /** Where the light is: 100% and 0% are its two places outside the text. */
@@ -47,9 +47,9 @@ const holdMidway = (root: Locator) =>
   });
 
 for (const dark of [false, true]) {
-  test(`every colour it passes through keeps 4.5:1, ${dark ? "dark" : "light"}`, async ({
-    page,
-  }) => {
+  test(`every colour it passes through keeps 4.5:1, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Bar", { dark });
     // The light crosses in the first 1.92 s.
     const moments = Array.from({ length: 11 }, (_, i) => i * 0.2);
@@ -60,7 +60,7 @@ for (const dark of [false, true]) {
   });
 }
 
-test("the light crosses in reading order, then rests", async ({ page }) => {
+test("the light crosses in reading order, then rests", { tag: "@engines" }, async ({ page }) => {
   for (const [dir, slant, from, to] of [
     ["ltr", "linear-gradient(105deg", 100, 0],
     ["rtl", "linear-gradient(-105deg", 0, 100],
@@ -85,7 +85,7 @@ test("the light crosses in reading order, then rests", async ({ page }) => {
   }
 });
 
-test("keeps the tails and slanted ends of a tight line", async ({ page }) => {
+test("keeps the tails and slanted ends of a tight line", { tag: "@engines" }, async ({ page }) => {
   await holdMidway(await open(page, "Tails"));
   const ink = async (i: number) => {
     const box = await page.locator("[data-line]").nth(i).boundingBox();
@@ -99,9 +99,9 @@ test("keeps the tails and slanted ends of a tight line", async ({ page }) => {
   expect(Math.abs(lit.width - black.width), "the slanted f").toBeLessThanOrEqual(1);
 });
 
-test("holds its place off screen, goes out when paused, and starts from the beginning", async ({
-  page,
-}) => {
+test("holds its place off screen, goes out when paused, and starts from the beginning", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Status");
   // Scrolled away in the frame that finds the light on its way: a slow machine can't miss it.
   await root.evaluate(async (el) => {
@@ -133,9 +133,9 @@ test("holds its place off screen, goes out when paused, and starts from the begi
   expect(at).toBeLessThanOrEqual(elapsed + 50);
 });
 
-test("the light is out under reduced motion, without script and at duration 0", async ({
-  page,
-}) => {
+test("the light is out under reduced motion, without script and at duration 0", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await place(await open(page, "Status"))).toBe(100);
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -147,7 +147,9 @@ test("the light is out under reduced motion, without script and at duration 0", 
   expect(await place(unlit)).toBe(100);
 });
 
-test("elements inside it that hide the light keep their words", async ({ page }) => {
+test("elements inside it that hide the light keep their words", { tag: "@engines" }, async ({
+  page,
+}) => {
   // In from the edges, where a border or a round corner would count as words.
   const words = async (element: Locator) => {
     const box = await element.boundingBox();
@@ -182,7 +184,9 @@ async function coral(page: Page, block: Locator) {
   return found;
 }
 
-test("a tall block is evenly coloured while the light is out", async ({ page }) => {
+test("a tall block is evenly coloured while the light is out", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Tall");
   const unlit = page.locator("[data-glowyx-shimmer-text]").nth(1);
   expect(await coral(page, unlit), "at duration 0").toBe(0);
@@ -199,7 +203,7 @@ test.describe("without script", () => {
   test.use({ javaScriptEnabled: false });
 
   // Read, not looked at: with script off, Firefox can't open a picture in the page.
-  test("the words are plain text", async ({ page }) => {
+  test("the words are plain text", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Tall", { hydrate: "never" });
     const { ground, fill, colour } = await root.evaluate((el) => {
       const style = getComputedStyle(el);
@@ -213,7 +217,7 @@ test.describe("without script", () => {
   });
 });
 
-test("new colours and words don't start the light again", async ({ page }) => {
+test("new colours and words don't start the light again", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Live");
   await expect(root).not.toHaveAttribute("data-paused");
   const { before, after, elapsed } = await root.evaluate(async (el) => {
@@ -232,7 +236,7 @@ test("new colours and words don't start the light again", async ({ page }) => {
   expect(after - before).toBeLessThan(elapsed + 100);
 });
 
-test("selected text can be read as well as plain text", async ({ page }) => {
+test("selected text can be read as well as plain text", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Status");
   await holdMidway(root);
   await page.evaluate(() => getSelection()?.selectAllChildren(document.body));
@@ -246,7 +250,7 @@ test("selected text can be read as well as plain text", async ({ page }) => {
   expect(lit.contrast).toBeGreaterThan(usual.contrast * 0.8);
 });
 
-test("prints in its resting colour", async ({ page }) => {
+test("prints in its resting colour", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   const root = await open(page, "Status");
   const { fill, muted, ground } = await root.evaluate((el) => {
@@ -267,7 +271,7 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "WebKit has no forced colours");
 
-  test("is plain text", async ({ page }) => {
+  test("is plain text", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Status");
     expect(await root.evaluate((el) => getComputedStyle(el).backgroundImage)).toBe("none");
     const box = await root.boundingBox();
