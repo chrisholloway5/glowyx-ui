@@ -46,6 +46,7 @@
     },
     "link": {
       "type": "color",
+      "utility": false,
       "description": "A link in a text.",
       "derives": "var(--primary)",
       "text": ["background", "card", "popover"]
@@ -64,12 +65,14 @@
     },
     "placeholder": {
       "type": "color",
+      "utility": false,
       "description": "The example that stands in an empty field.",
       "derives": "var(--muted-foreground)",
       "text": ["background", "card", "popover", "field", "muted"]
     },
     "selection": {
       "type": "color",
+      "utility": false,
       "description": "Behind text that somebody marks.",
       "derives": "var(--primary)"
     },
@@ -81,6 +84,7 @@
     },
     "highlight": {
       "type": "color",
+      "utility": false,
       "description": "Behind a word that a search found.",
       "derives": "color-mix(in oklab, var(--warning) 35%, var(--background))"
     },
@@ -103,6 +107,7 @@
     },
     "icon": {
       "type": "color",
+      "utility": false,
       "description": "An icon that says something.",
       "derives": "var(--foreground)",
       "edge": ["background", "card", "popover", "muted"]
@@ -132,11 +137,13 @@
     },
     "divider": {
       "type": "color",
+      "utility": false,
       "description": "The line between two things in a list.",
       "derives": "var(--border)"
     },
     "field": {
       "type": "color",
+      "utility": false,
       "description": "The fill of a field.",
       "derives": "var(--background)"
     },
@@ -163,6 +170,7 @@
     },
     "track": {
       "type": "color",
+      "utility": false,
       "description": "What a switch or a slider runs in.",
       "derives": "var(--input)",
       "edge": ["background", "card", "popover"]
@@ -175,12 +183,14 @@
     },
     "thumb": {
       "type": "color",
+      "utility": false,
       "description": "What moves in a switch or a slider.",
       "derives": "var(--background)",
       "edge": ["track", "track-fill"]
     },
     "skeleton": {
       "type": "color",
+      "utility": false,
       "description": "The shape that stands for what is still loading.",
       "derives": "var(--muted)"
     },
@@ -208,6 +218,7 @@
     },
     "chip": {
       "type": "color",
+      "utility": false,
       "description": "The fill of a chip.",
       "derives": "var(--secondary)"
     },

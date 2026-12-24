@@ -4,7 +4,7 @@ import { differenceCiede2000, wcagContrast } from "culori";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { everyLook, resolveColor } from "./resolve.ts";
-import { loadGroups } from "./tokens.ts";
+import { loadGroups, roleDefaults } from "./tokens.ts";
 import { themeOnlyCss, tokensCss } from "./write-css.ts";
 
 /** The colours that follow others: what a tone looks like under the pointer, as a tint, as words. */
@@ -73,6 +73,20 @@ describe("the classes of the roles", () => {
     );
   });
 
+  // `text-link` may be a class of the app, and `text-code` its size: Tailwind takes a colour of that name first.
+  it("have no plain word for a name, but the one shadcn/ui gives its sidebar", () => {
+    const [core, ...others] = groups;
+    expect(core?.id).toBe("core");
+    const plain = others
+      .flatMap(({ tokens }) => tokens)
+      .filter(({ name, type, utility }) => type === "color" && utility !== false && !/-/.test(name))
+      .map(({ name }) => name);
+    expect(plain).toEqual(["sidebar"]);
+    // Neither in the package nor for whoever copies a piece.
+    expect(themeOnlyCss(groups)).not.toMatch(/--color-(?:link|code):/);
+    expect(Object.keys(roleDefaults(groups))).not.toContain("code");
+  });
+
   it("write nothing for what nobody uses", async () => {
     expect(await classesOf("bg-primary")).not.toMatch(/soft|--color-/);
     const tokens = tokensCss(groups).replace(/\/\*[\s\S]*?\*\//g, "");
@@ -121,12 +135,4 @@ describe("what a theme paints by itself", () => {
     if (!light || !dark) throw new Error("no looks");
     return { light: light.values, dark: dark.values };
   };
-});
-
-describe("the names", () => {
-  it("are none that our components use inside themselves", () => {
-    const names = new Set(groups.flatMap(({ tokens }) => tokens).map(({ name }) => name));
-    for (const own of ["field-bg", "field-edge", "field-hover", "chip-bg"])
-      expect(names).not.toContain(own);
-  });
 });

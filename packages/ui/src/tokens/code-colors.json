@@ -4,6 +4,7 @@
   "tokens": {
     "code": {
       "type": "color",
+      "utility": false,
       "description": "The ground of a block of code.",
       "derives": "var(--card)"
     },

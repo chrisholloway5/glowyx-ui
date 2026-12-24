@@ -18,7 +18,8 @@
  * - `wireframe`, for a declared one: its value in the wireframe mode, or both as [light, dark].
  * - `text`, the surfaces on which it is read as text (4.5:1), and `edge`, those from which it has to
  *   stand out as a line or a shape (3:1). The checks of every theme go by these.
- * - `utility: false`, for a colour that gets no Tailwind classes. All others do: `bg-<name>`.
+ * - `utility: false`, for a colour that gets no Tailwind classes. All others do: `bg-<name>`. One whose name
+ *   is a plain word has none: `text-link` or `text-code` may be an app's own class or size, and would change.
  * - `switch: true`, for one that only says which mode it is. Themes leave it alone and nobody counts it.
  *
  * `utilities` holds variables of Tailwind's theme that are worked out from tokens: `radius-sm`.
@@ -188,9 +189,11 @@ export const defaultValues = (groups: readonly TokenGroup[]): Record<Mode, Value
   dark: valuesOf(groups, ({ dark }) => dark),
 });
 
-/** What stands in for each colour that is declared nowhere, by its name. */
+/** What stands in for each colour that is declared nowhere and has classes, by its name. */
 export const roleDefaults = (groups: readonly TokenGroup[]): Values =>
-  valuesOf(groups, ({ type, derives }) => (type === "color" ? derives : undefined));
+  valuesOf(groups, ({ type, derives, utility }) =>
+    type === "color" && utility !== false ? derives : undefined,
+  );
 
 /** The wireframe mode in the same form. */
 export const wireframeValues = (groups: readonly TokenGroup[]): Record<Mode, Values> => ({
