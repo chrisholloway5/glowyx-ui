@@ -524,8 +524,8 @@ export const ReviewCardPhotos = forwardRef<HTMLElement, ReviewCardPhotosProps>(
                   onClick={(event) => onPhotoClick(index, event)}
                   className={cn(
                     tile,
-                    "cursor-pointer p-0 transition-[border-color] duration-150 hover:border-foreground/60 motion-reduce:transition-none",
-                    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    "cursor-(--glowyx-cursor-action,pointer) p-0 transition-[border-color] duration-150 hover:border-foreground/60 motion-reduce:transition-none",
+                    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
                   )}
                 >
                   <Photo src={src} alt="" />

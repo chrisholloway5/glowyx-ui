@@ -765,10 +765,10 @@ export const DateRangePickerFooter = forwardRef<HTMLDivElement, DateRangePickerF
                   disabled={isOff || locked === side}
                   onClick={() => panel.chooseSide(side)}
                   className={cn(
-                    "min-h-8 cursor-pointer rounded-md border border-transparent px-2 tabular-nums",
+                    "min-h-8 cursor-(--glowyx-cursor-action,pointer) rounded-md border border-transparent px-2 tabular-nums",
                     "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
                     "hover:border-input aria-pressed:border-primary aria-pressed:bg-background",
-                    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                     "disabled:pointer-events-none forced-colors:aria-pressed:border-[Highlight] forced-colors:aria-pressed:border-2",
                     date ? "text-foreground" : "text-muted-foreground",
                   )}

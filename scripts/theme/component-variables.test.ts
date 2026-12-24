@@ -54,10 +54,18 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-radius-item": ["@item"],
   "glowyx-radius-popup": ["calc(var(--radius) * 0.75) + var(--glowyx-pad-popup, 0.25rem)"],
   "glowyx-scroll-area-bar-size": ["0.5rem"],
+  "glowyx-slider-thumb": ["1rem", "1.5rem"],
+  "glowyx-slider-track": ["0.25rem", "0.5rem"],
   "glowyx-table-cell-x": ["0.5rem", "1rem"],
   "glowyx-table-cell-y": ["0.375rem", "1rem"],
+  "glowyx-tabs-height": [
+    "var(--glowyx-control-xs, 1.5rem)",
+    "calc(var(--glowyx-control-lg, 2.75rem) - 0.5rem)",
+    "var(--glowyx-control-md, 2.5rem)",
+    "var(--glowyx-control-lg, 2.75rem)",
+  ],
   "glowyx-tabs-line": ["var(--glowyx-line-strong, 0.125rem)"],
-  "glowyx-tabs-radius": ["calc(var(--radius) * 1.25)"],
+  "glowyx-tabs-radius": ["calc(var(--radius) * 1.25)", "calc(var(--radius) * 0.875)"],
   "glowyx-textarea-pad": ["0.5rem"],
   "glowyx-toast-edge": ["1rem"],
   "glowyx-toast-shadow": [shadow],
@@ -108,7 +116,8 @@ describe("a variable of space, size, corner or line", () => {
             name,
           ) ?? [];
         if (!utility || utility === "bg" || type === "color" || !ours.has(variable)) return [];
-        const own = `${before}${plain[utility] ?? `${utility}-4`}`;
+        const same = utility.startsWith("rounded-") ? `${utility}-none` : `${utility}-4`;
+        const own = `${before}${plain[utility] ?? same}`;
         return cn(name, own) === own ? [] : [`${name} stays beside ${own}`];
       });
     expect(kept).toEqual([]);

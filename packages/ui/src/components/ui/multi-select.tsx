@@ -509,11 +509,11 @@ const frameHeight = { sm: "min-h-8", md: "min-h-10", lg: "min-h-11" };
 const textStart = { sm: "ps-1.5", md: "ps-1.5", lg: "ps-2.5" };
 
 const iconButtonClasses = [
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-  "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
 const iconButtonSizes = {
@@ -685,7 +685,7 @@ export const MultiSelectField = forwardRef<HTMLInputElement, MultiSelectFieldPro
           // It only takes a new line below the chips when there is something to read in it.
           select.isTyping || isRow || !showsChips ? "min-w-16" : "min-w-4",
           "flex-1 self-stretch text-ellipsis border-0 bg-transparent text-foreground",
-          "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+          "outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
           fieldClasses.typing,
           fieldClasses.text[size],
           textStart[size],
@@ -758,7 +758,7 @@ export const MultiSelectField = forwardRef<HTMLInputElement, MultiSelectFieldPro
                 chipClasses.chip,
                 chipClasses.tone.default,
                 chipClasses.size[size],
-                "shrink-0 cursor-pointer px-2 tabular-nums hover:border-input disabled:cursor-not-allowed",
+                "shrink-0 cursor-(--glowyx-cursor-action,pointer) px-2 tabular-nums hover:border-input disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
               )}
             >
               +{cut.length}
@@ -859,7 +859,7 @@ export const MultiSelectChip = forwardRef<HTMLSpanElement, MultiSelectChipProps>
           chipClasses.size[chip.size],
           chip.isRow && "max-w-40 shrink-0",
           // The chip is marked and not the small button in it.
-          "has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring",
+          "has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[button:focus-visible]:ring-ring",
           "forced-colors:has-[button:focus-visible]:outline-2 forced-colors:has-[button:focus-visible]:outline-[Highlight]",
           className,
         )}

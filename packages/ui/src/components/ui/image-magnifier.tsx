@@ -534,11 +534,11 @@ const layerClasses =
   "pointer-events-none invisible absolute block scale-95 opacity-0 transition-[opacity,scale,visibility] duration-150 data-shown:visible data-shown:scale-100 data-shown:opacity-100 motion-reduce:scale-100 motion-reduce:transition-none print:hidden";
 
 const buttonClasses = cn(
-  "absolute end-2 bottom-2 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white inset-ring inset-ring-white/20 print:hidden",
+  "absolute end-2 bottom-2 z-10 inline-flex size-8 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full bg-black/65 text-white inset-ring inset-ring-white/20 print:hidden",
   "transition-colors duration-150 hover:bg-black/80 motion-reduce:transition-none",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   "data-pressed:bg-white data-pressed:text-black data-pressed:inset-ring-black/20 data-pressed:hover:bg-white/90",
-  "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-black/65",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-60 disabled:hover:bg-black/65",
   "forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-pressed:bg-[Highlight]! forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
   "[&_svg]:size-4",
 );

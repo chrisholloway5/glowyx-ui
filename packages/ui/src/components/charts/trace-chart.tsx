@@ -956,7 +956,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                         <div
                           {...handle}
                           data-slot={`${slot}-handle`}
-                          className="absolute inset-y-0 end-0 flex w-6 touch-none cursor-col-resize justify-center rounded-sm before:my-1.5 before:w-px before:bg-border hover:before:bg-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset data-dragging:before:bg-primary @max-md:hidden print:hidden"
+                          className="absolute inset-y-0 end-0 flex w-6 touch-none cursor-col-resize justify-center rounded-sm before:my-1.5 before:w-px before:bg-border hover:before:bg-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset data-dragging:before:bg-primary @max-md:hidden print:hidden"
                         />
                       </div>
                       <div
@@ -1101,7 +1101,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                               data-status={status}
                               className={cn(
                                 cells,
-                                "scroll-mt-10 cursor-pointer select-none items-center rounded-sm hover:bg-foreground/4 focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset data-selected:bg-primary/10 forced-colors:data-selected:outline-2 forced-colors:data-selected:outline-[Highlight] forced-colors:data-selected:-outline-offset-2",
+                                "scroll-mt-10 cursor-(--glowyx-cursor-action,pointer) select-none items-center rounded-sm hover:bg-foreground/4 focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset data-selected:bg-primary/10 forced-colors:data-selected:outline-2 forced-colors:data-selected:outline-[Highlight] forced-colors:data-selected:-outline-offset-2",
                                 size === "sm" ? "min-h-6" : "min-h-8",
                                 // The bar belongs to the name above it, and not to the next one.
                                 "@max-md:pt-0.5 @max-md:pb-2",
@@ -1128,7 +1128,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                     aria-label={labels.toggle(name, open)}
                                     disabled={matches !== undefined}
                                     data-slot={`${slot}-toggle`}
-                                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/8 hover:text-foreground disabled:pointer-events-none"
+                                    className="flex size-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/8 hover:text-foreground disabled:pointer-events-none"
                                     onClick={(event) => {
                                       event.stopPropagation();
                                       setOpen(node, !open);

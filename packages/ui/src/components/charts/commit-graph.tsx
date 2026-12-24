@@ -380,7 +380,7 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
           ? fillTemplate(text.merge, { commits: and.format(parents.map(short)) })
           : null;
     const control =
-      "rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset";
+      "rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset";
     const cut = isPicked ? cn("wrap-anywhere min-w-0", look.pad) : "min-w-0 truncate";
     const name = (
       <span
@@ -428,7 +428,7 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
                 type="button"
                 data-slot={`${slot}-button`}
                 aria-pressed={isPicked}
-                className={cn(fill, control, "cursor-pointer")}
+                className={cn(fill, control, "cursor-(--glowyx-cursor-action,pointer)")}
                 onClick={() => setPicked(isPicked ? null : id)}
               >
                 {name}

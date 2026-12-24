@@ -209,7 +209,7 @@ export const JourneyMap = forwardRef<HTMLElement, JourneyMapProps>(function Jour
         aria-pressed={id === picked}
         className={cn(
           look,
-          "cursor-pointer rounded-md underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
+          "cursor-(--glowyx-cursor-action,pointer) rounded-md underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
         )}
         onClick={() => setPicked(id === picked ? null : id)}
       >

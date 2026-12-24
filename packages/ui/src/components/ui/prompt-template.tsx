@@ -477,10 +477,10 @@ function TextGap({ gap }: { gap: Gap }) {
         "relative my-0.75 inline-grid min-w-10 grid-cols-[minmax(0,auto)] align-baseline leading-normal",
         tileClasses,
         "data-empty:border-dashed",
-        "has-focus-visible:border-ring has-focus-visible:border-solid has-focus-visible:ring-[3px] has-focus-visible:ring-ring",
+        "has-focus-visible:border-ring has-focus-visible:border-solid has-focus-visible:ring-(length:--glowyx-ring-width,3px) has-focus-visible:ring-ring",
         "has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive",
         "forced-colors:has-aria-invalid:border-2 forced-colors:has-focus-visible:outline-2 forced-colors:has-focus-visible:outline-[Highlight]",
-        "has-disabled:cursor-not-allowed has-disabled:opacity-50 forced-colors:has-disabled:border-[GrayText] forced-colors:has-disabled:opacity-100",
+        "has-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) has-disabled:opacity-50 forced-colors:has-disabled:border-[GrayText] forced-colors:has-disabled:opacity-100",
       )}
     >
       <span
@@ -508,7 +508,7 @@ function TextGap({ gap }: { gap: Gap }) {
         className={cn(
           "wrap-anywhere absolute inset-0 block size-full resize-none overflow-y-auto rounded-[inherit] border-0 bg-transparent px-2 py-0.5 [font:inherit]",
           "text-inherit placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground placeholder:opacity-100",
-          "focus-visible:outline-hidden disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+          "focus-visible:outline-hidden disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
         )}
         onKeyDown={onKeyDown}
         onChange={({ currentTarget: box }) => {

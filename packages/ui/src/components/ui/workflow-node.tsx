@@ -184,8 +184,8 @@ export const WorkflowNode = forwardRef<HTMLElement, WorkflowNodeProps>(function 
     cn(
       "group/workflow-node relative flex min-w-0 max-w-full flex-col rounded-lg border border-border bg-card text-start text-card-foreground shadow-foreground/6 shadow-xs",
       "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      "[&:is(button,a)]:cursor-pointer [&:is(button,a)]:hover:border-input [&:is(button,a)]:hover:bg-muted",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+      "[&:is(button,a)]:cursor-(--glowyx-cursor-action,pointer) [&:is(button,a)]:hover:border-input [&:is(button,a)]:hover:bg-muted",
       size === "sm" ? "w-48" : "w-60",
       status && statusClasses[status],
       disabled && "border-dashed border-input text-muted-foreground shadow-none",
@@ -267,7 +267,8 @@ export const WorkflowNodeHeader = forwardRef<HTMLElement, WorkflowNodeHeaderProp
         "flex min-w-0 items-start",
         small ? "gap-2 p-2" : "gap-2.5 p-3",
         // A finger that starts here moves the step and not the page.
-        canvas && "cursor-grab touch-none select-none active:cursor-grabbing",
+        canvas &&
+          "cursor-(--glowyx-cursor-drag,grab) touch-none select-none active:cursor-grabbing",
       ),
       {
         ...props,
@@ -303,7 +304,7 @@ export const WorkflowNodeHeader = forwardRef<HTMLElement, WorkflowNodeHeaderProp
                   <PopoverTrigger
                     data-slot="workflow-node-error"
                     // 24px high for a finger, in a line of 16.
-                    className="-my-1 flex h-6 w-fit max-w-full cursor-pointer items-center gap-1 rounded-sm text-destructive text-xs focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                    className="-my-1 flex h-6 w-fit max-w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-1 rounded-sm text-destructive text-xs focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                   >
                     {StatusIcon && (
                       <StatusIcon
@@ -575,7 +576,11 @@ export const WorkflowPort = forwardRef<HTMLElement, WorkflowPortProps>(function 
   const areaClasses = cn(
     "group/workflow-port absolute z-1 flex size-6 items-center justify-center",
     sideClasses[side],
-    canvas ? (full ? "cursor-not-allowed" : "cursor-crosshair touch-none") : "pointer-events-none",
+    canvas
+      ? full
+        ? "cursor-(--glowyx-cursor-disabled,not-allowed)"
+        : "cursor-crosshair touch-none"
+      : "pointer-events-none",
   );
 
   return usePart(

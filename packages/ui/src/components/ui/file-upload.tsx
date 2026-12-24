@@ -939,11 +939,12 @@ export const FileUploadDropzone = forwardRef<HTMLElement, FileUploadDropzoneProp
             isRow
               ? ["flex-wrap items-center text-start", rowSizes[size]]
               : ["flex-col items-center justify-center text-center", areaSizes[size]],
-            invalid && "border-destructive ring-[3px] ring-destructive/25 forced-colors:border-2",
+            invalid &&
+              "border-destructive ring-(length:--glowyx-ring-width,3px) ring-destructive/25 forced-colors:border-2",
             over && (isWrong ? heldWrong : held),
             disabled
-              ? "cursor-not-allowed forced-colors:border-[GrayText] forced-colors:text-[GrayText]"
-              : "cursor-pointer hover:bg-[color-mix(in_oklab,--theme(--color-foreground)_2%,--theme(--color-background))]",
+              ? "cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:border-[GrayText] forced-colors:text-[GrayText]"
+              : "cursor-(--glowyx-cursor-action,pointer) hover:bg-[color-mix(in_oklab,--theme(--color-foreground)_2%,--theme(--color-background))]",
           ),
       {
         ...props,
@@ -1145,7 +1146,7 @@ const OwnItem = forwardRef<HTMLElement, PartProps<"li"> & { file: UploadFile }>(
   const item = usePart(
     "li",
     "file-upload-item",
-    "relative flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-card-foreground text-sm wrap-anywhere focus-visible:outline-[3px] focus-visible:outline-offset-2 data-[state=error]:border-destructive",
+    "relative flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-card-foreground text-sm wrap-anywhere focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2 data-[state=error]:border-destructive",
     {
       ...props,
       children: (

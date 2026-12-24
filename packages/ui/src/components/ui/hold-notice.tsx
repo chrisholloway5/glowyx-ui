@@ -349,7 +349,7 @@ export const HoldNotice = forwardRef<HTMLDivElement, HoldNoticeProps>(function H
                 data-slot="hold-notice-text"
                 // Takes the focus when the button that had it is done.
                 tabIndex={-1}
-                className="flex min-w-[min(100%,14rem)] flex-1 items-start gap-3 rounded-sm outline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                className="flex min-w-[min(100%,14rem)] flex-1 items-start gap-3 rounded-sm outline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
               >
                 <Icon
                   data-slot="hold-notice-icon"

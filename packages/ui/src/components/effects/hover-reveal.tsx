@@ -257,7 +257,7 @@ export const HoverReveal = forwardRef<HTMLElement, HoverRevealProps>(function Ho
     className: cn(
       // Not overflow-hidden: the browser would scroll the frame to a link that has the focus.
       "glowyx group/hover-reveal relative isolate block aspect-4/3 w-full min-w-0 overflow-clip rounded-xl bg-muted",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       // Room for the line that stays, the fade over it and two lines more, however small the frame is.
       "min-h-[var(--glowyx-hover-reveal-least,0px)]",
       // On paper the words stand under the picture, in black: a browser leaves the scrim out.
@@ -307,8 +307,8 @@ export const HoverReveal = forwardRef<HTMLElement, HoverRevealProps>(function Ho
             aria-expanded={open}
             aria-label={label}
             className={cn(
-              "glowyx absolute end-3 top-3 box-border z-4 grid size-9 cursor-pointer place-items-center rounded-full border border-border bg-popover text-popover-foreground shadow-sm",
-              "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+              "glowyx absolute end-3 top-3 box-border z-4 grid size-9 cursor-(--glowyx-cursor-action,pointer) place-items-center rounded-full border border-border bg-popover text-popover-foreground shadow-sm",
+              "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
               // With a mouse it is only there for the keyboard.
               "[@media(hover:hover)]:not-focus-visible:sr-only",
             )}
@@ -444,7 +444,7 @@ export const HoverRevealContent = forwardRef<HTMLElement, HoverRevealContentProp
                 {...(link ? { tabIndex: -1 } : role && { tabIndex, role: "group", ...name })}
                 className={cn(
                   "glowyx box-border min-h-0 overflow-y-auto px-4 pb-4",
-                  "focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring",
+                  "focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
                   // Clear of the button.
                   !held && ["pt-4", !shown && "pe-14"],
                 )}

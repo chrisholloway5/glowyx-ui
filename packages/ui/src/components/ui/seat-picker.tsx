@@ -605,7 +605,7 @@ export const SeatPicker = forwardRef<HTMLDivElement, SeatPickerProps>(function S
                 data-disabled={field.disabled ? "" : undefined}
                 onFocus={field.onFocus}
                 onBlur={field.onBlur}
-                className="flex min-w-0 flex-col gap-4 data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100"
+                className="flex min-w-0 flex-col gap-4 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100"
               >
                 {children ?? (
                   <>
@@ -1043,7 +1043,7 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
             "[&_[data-ring]]:hidden [&_[data-ring]]:fill-none [&_[data-ring]]:stroke-[2.5] [&_[data-ring]]:stroke-ring forced-colors:[&_[data-ring]]:stroke-[Highlight]",
             "[&_[data-seat]:focus-visible]:outline-hidden [&_[data-seat]:focus-visible>[data-ring]]:block",
             !isLocked &&
-              "[&_[data-seat]:not([data-status])]:cursor-pointer [@media(hover:hover)]:[&_[data-seat]:not([data-status],[data-selected]):hover>:first-child]:fill-[color-mix(in_oklab,var(--glowyx-seat-picker-zone)_40%,var(--card))]",
+              "[&_[data-seat]:not([data-status])]:cursor-(--glowyx-cursor-action,pointer) [@media(hover:hover)]:[&_[data-seat]:not([data-status],[data-selected]):hover>:first-child]:fill-[color-mix(in_oklab,var(--glowyx-seat-picker-zone)_40%,var(--card))]",
           )}
           onKeyDown={onKeyDown}
           onFocus={({ target }) => {
@@ -1332,7 +1332,7 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
         tabIndex={-1}
         data-slot="seat-picker-list"
         className={cn(
-          "flex min-w-0 flex-col gap-2 rounded-lg focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "flex min-w-0 flex-col gap-2 rounded-lg focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           className,
         )}
         {...props}

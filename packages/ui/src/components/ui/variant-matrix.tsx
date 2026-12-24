@@ -405,9 +405,9 @@ function Quantity({ cell, quantity, disabled, look }: QuantityProps) {
         className={cn(
           "block w-full min-w-14 rounded-sm border border-transparent bg-transparent px-1.5 text-center text-foreground tabular-nums",
           "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
-          "not-read-only:not-disabled:hover:border-input focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
+          "not-read-only:not-disabled:hover:border-input focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
           "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive forced-colors:aria-invalid:border-2 forced-colors:aria-invalid:border-dashed",
-          "read-only:cursor-default disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+          "read-only:cursor-default disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
           "selection:bg-primary selection:text-primary-foreground",
           fieldClasses.text[size],
           fieldClasses.height[size],

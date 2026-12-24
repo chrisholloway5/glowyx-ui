@@ -614,7 +614,7 @@ export const ChartPanelContent = forwardRef<HTMLElement, ChartPanelContentProps>
               ref={body}
               data-slot="chart-panel-body"
               aria-busy={isBusy(phase) || undefined}
-              className="flex min-w-0 grow flex-col rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+              className="flex min-w-0 grow flex-col rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
             >
               <ChartPanelContext.Provider value={panel.forChart}>
                 {content}

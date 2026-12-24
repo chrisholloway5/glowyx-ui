@@ -931,9 +931,9 @@ export const MaskPainterCanvas = forwardRef<HTMLElement, MaskPainterCanvasProps>
       "mask-painter-canvas",
       cn(
         "isolate mx-auto max-w-full shrink-0 select-none rounded-xl bg-muted [-webkit-touch-callout:none]",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
         "forced-colors:border forced-colors:border-[CanvasText]",
-        disabled && "cursor-not-allowed opacity-50",
+        disabled && "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50",
       ),
       {
         ...props,

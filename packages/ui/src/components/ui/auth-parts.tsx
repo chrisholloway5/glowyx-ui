@@ -21,7 +21,7 @@ export {
 
 /** A link in a line of small text. Its line tells it from the words around it, as the colour alone may not. */
 const linkClasses =
-  "rounded-xs font-medium text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+  "rounded-xs font-medium text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 export interface AuthPageOwnProps {
   /** Where the panel and its words stand. Default `"center"`. */
@@ -149,7 +149,7 @@ export const AuthTitle = forwardRef<HTMLElement, AuthTitleProps>(function AuthTi
   return usePart(
     "h1",
     "auth-title",
-    "wrap-anywhere max-w-full text-balance rounded-xs font-bold text-xl leading-snug tracking-tight focus-visible:outline-[3px] focus-visible:outline-ring",
+    "wrap-anywhere max-w-full text-balance rounded-xs font-bold text-xl leading-snug tracking-tight focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring",
     props,
     ref,
   );
@@ -280,7 +280,10 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
   const change = {
     "data-slot": "auth-identity-change",
     "aria-describedby": id,
-    className: cn(linkClasses, "inline-flex min-h-6 cursor-pointer items-center"),
+    className: cn(
+      linkClasses,
+      "inline-flex min-h-6 cursor-(--glowyx-cursor-action,pointer) items-center",
+    ),
   };
   return usePart(
     "div",

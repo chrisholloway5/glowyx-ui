@@ -509,7 +509,7 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
               <Trigger
                 ref={main}
                 className={cn(
-                  "absolute inset-0 cursor-pointer focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed",
+                  "absolute inset-0 cursor-(--glowyx-cursor-action,pointer) focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
                   corners,
                 )}
                 label={

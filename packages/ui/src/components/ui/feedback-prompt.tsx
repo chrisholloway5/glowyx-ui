@@ -573,11 +573,11 @@ const faces = [
 ];
 
 const stepClasses = cn(
-  "relative flex aspect-square min-w-[24px] cursor-pointer items-center justify-center rounded-full border border-(color:--glowyx-feedback-scale-line) bg-background text-foreground",
+  "relative flex aspect-square min-w-[24px] cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full border border-(color:--glowyx-feedback-scale-line) bg-background text-foreground",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[@media(hover:hover)]:not-data-checked:not-data-disabled:not-data-readonly:hover:bg-muted",
-  "not-data-checked:data-readonly:bg-muted data-readonly:cursor-default data-disabled:cursor-not-allowed",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "not-data-checked:data-readonly:bg-muted data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:[print-color-adjust:exact]",
   // In the dark, what is chosen gives a little light.
   "data-checked:shadow-[0_0_1rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*45%),transparent)]",
@@ -868,7 +868,7 @@ export const FeedbackThanks = forwardRef<HTMLDivElement, FeedbackThanksProps>(
       "feedback-thanks",
       cn(
         "flex min-w-0 rounded-md transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
         // Clear of the cross.
         isFloating && isOver && "me-9",
       ),

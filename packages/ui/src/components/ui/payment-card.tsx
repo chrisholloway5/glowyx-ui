@@ -547,7 +547,7 @@ export const PaymentCard = forwardRef<HTMLElement, PaymentCardProps>(function Pa
                 aria-label={accessibleName}
                 aria-describedby={hint}
                 className={cn(
-                  "absolute inset-0 size-full cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden",
+                  "absolute inset-0 size-full cursor-(--glowyx-cursor-action,pointer) focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background focus-visible:outline-hidden",
                   corners,
                 )}
                 onClick={() => setSide(side === "front" ? "back" : "front")}

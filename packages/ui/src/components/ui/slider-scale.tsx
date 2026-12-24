@@ -284,7 +284,7 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
           onClick={press}
           style={vertical || (at > 0 && at < 1) ? place : undefined}
           className={cn(
-            "pointer-events-auto relative w-max max-w-full cursor-pointer select-none wrap-break-word",
+            "pointer-events-auto relative w-max max-w-full cursor-(--glowyx-cursor-action,pointer) select-none wrap-break-word",
             "group-data-current/mark:text-foreground data-crowded:pointer-events-none data-crowded:invisible",
             "group-data-disabled/slider:pointer-events-none forced-colors:group-data-disabled/slider:text-[GrayText]",
             vertical ? "translate-y-1/2 self-end" : "text-center",

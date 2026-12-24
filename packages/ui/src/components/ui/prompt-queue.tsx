@@ -633,7 +633,7 @@ export const PromptQueue = forwardRef<HTMLElement, PromptQueueProps>(function Pr
               )}
             >
               {many && (
-                <CollapsibleTrigger className="group/prompt-queue-trigger flex min-h-6 cursor-pointer items-center gap-2 rounded-md px-1 font-medium hover:text-foreground">
+                <CollapsibleTrigger className="group/prompt-queue-trigger flex min-h-6 cursor-(--glowyx-cursor-action,pointer) items-center gap-2 rounded-md px-1 font-medium hover:text-foreground">
                   <ChevronDownIcon
                     aria-hidden="true"
                     data-slot="prompt-queue-chevron"
@@ -698,7 +698,9 @@ export const PromptQueue = forwardRef<HTMLElement, PromptQueueProps>(function Pr
                   <PromptQueueItem
                     key={item.id}
                     {...order.itemProps(item.id)}
-                    className={cn(items.length > 1 && onItemsChange && "cursor-grab")}
+                    className={cn(
+                      items.length > 1 && onItemsChange && "cursor-(--glowyx-cursor-drag,grab)",
+                    )}
                     size={size}
                     text={item.text}
                     attachments={item.attachments}

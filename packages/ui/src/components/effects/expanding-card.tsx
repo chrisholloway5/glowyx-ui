@@ -129,7 +129,7 @@ export const ExpandingCardPreview = forwardRef<HTMLElement, ExpandingCardPreview
         "not-has-[[data-slot=expanding-card-trigger][data-disabled]]:hover:shadow-md",
         // Not visibility: the focus has to come back to the button in it.
         "data-away:opacity-0",
-        "outline-ring has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-[3px] has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-offset-2",
+        "outline-ring has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-(length:--glowyx-ring-width,3px) has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-offset-2",
         // Other links and buttons lie above the surface that opens the view.
         "[:where(&_:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:relative",
         "[:where(&_:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:z-2",
@@ -155,7 +155,7 @@ export const ExpandingCardTrigger = forwardRef<HTMLButtonElement, ExpandingCardT
         data-slot="expanding-card-trigger"
         className={mergeClassName(
           cn(
-            "cursor-pointer appearance-none border-0 bg-transparent p-0 text-start text-inherit [font:inherit] wrap-break-word data-disabled:cursor-not-allowed",
+            "cursor-(--glowyx-cursor-action,pointer) appearance-none border-0 bg-transparent p-0 text-start text-inherit [font:inherit] wrap-break-word data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
             "after:absolute after:inset-0 after:z-1 after:content-['']",
             // The card draws the focus.
             "focus-visible:underline focus-visible:outline-0",
@@ -297,8 +297,8 @@ export const ExpandingCardClose = forwardRef<HTMLButtonElement, ExpandingCardClo
         className={mergeClassName(
           corner
             ? cn(
-                "sticky top-3 z-2 order-first ms-auto me-3 mt-3 -mb-12 box-border inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-popover p-0 text-popover-foreground shadow-sm hover:bg-muted",
-                "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                "sticky top-3 z-2 order-first ms-auto me-3 mt-3 -mb-12 box-border inline-flex size-9 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full border border-border bg-popover p-0 text-popover-foreground shadow-sm hover:bg-muted",
+                "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
               )
             : "",
           className,

@@ -208,18 +208,18 @@ export function useDatePopupFrame() {
 
 /** While the popup is open, the ring stays round the field that it belongs to. */
 export const openFrameClasses = [
-  "has-[[data-popup-open]]:border-ring has-[[data-popup-open]]:ring-[3px] has-[[data-popup-open]]:ring-ring",
+  "has-[[data-popup-open]]:border-ring has-[[data-popup-open]]:ring-(length:--glowyx-ring-width,3px) has-[[data-popup-open]]:ring-ring",
   "data-invalid:has-[[data-popup-open]]:border-destructive data-invalid:has-[[data-popup-open]]:ring-destructive",
   "forced-colors:has-[[data-popup-open]]:outline-2 forced-colors:has-[[data-popup-open]]:outline-[Highlight]",
 ].join(" ");
 
 const buttonClasses = {
   base: [
-    "-me-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground",
+    "-me-1 inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground",
     "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
     "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
     "data-popup-open:bg-(--field-hover,var(--muted)) data-popup-open:text-foreground",
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   ].join(" "),
   size: { sm: "size-6", md: "size-7", lg: "size-7" } satisfies Record<FieldSize, string>,

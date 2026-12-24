@@ -559,10 +559,10 @@ const pictureSizes = { sm: "size-12", md: "size-16", lg: "size-20" };
 const chipCorners = "rounded-[min(calc(var(--radius)*0.625),0.75rem)]";
 
 const frameClasses = [
-  "relative isolate inline-flex max-w-full shrink-0 cursor-pointer select-none items-center justify-center border",
+  "relative isolate inline-flex max-w-full shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center border",
   "transition-[border-color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
   // Dashes say that there is no such pair, chosen or not.
   "data-missing:border-dashed",
   "forced-colors:data-checked:border-[Highlight] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
@@ -864,8 +864,8 @@ export const VariantOptionValues = forwardRef<HTMLDivElement, VariantOptionValue
                 setOpen(true);
               }}
               className={cn(
-                "inline-flex cursor-pointer items-center justify-center border border-transparent bg-muted font-medium text-foreground tabular-nums hover:border-input",
-                "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center border border-transparent bg-muted font-medium text-foreground tabular-nums hover:border-input",
+                "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
                 "disabled:pointer-events-none disabled:opacity-50 forced-colors:border-[ButtonBorder]",
                 look === "picture" ? [pictureSizes[size], "text-sm"] : chipSizes[size],
                 look === "swatch" ? "rounded-full" : chipCorners,

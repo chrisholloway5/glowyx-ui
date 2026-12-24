@@ -212,16 +212,16 @@ const icons = {
 const toolClasses = [
   // Marks a tool that is drawn as an element of the caller's own, for styles.css, as in Button.
   "glowyx",
-  "inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius)*0.5)] font-medium text-foreground no-underline",
+  "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius)*0.5)] font-medium text-foreground no-underline",
   // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
   "[:where(&:has(.sr-only))]:relative",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   // Inside, as the next tool is only 2px away and a row that scrolls would cut it off.
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
   // No specificity of its own, so that the caller's hover: and active: win.
   "[:where(&:not([data-disabled]))]:hover:bg-muted [:where(&:not([data-disabled]))]:active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
   "data-popup-open:bg-muted",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
   "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ].join(" ");

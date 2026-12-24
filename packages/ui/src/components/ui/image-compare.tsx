@@ -303,7 +303,7 @@ export const ImageCompare = forwardRef<HTMLElement, ImageCompareProps>(function 
             // On paper nothing can be dragged, so both are printed whole.
             "print:flex print:flex-wrap print:gap-2",
             isUpright ? "cursor-ns-resize" : "cursor-ew-resize",
-            "has-[[data-slot=image-compare-input]:disabled]:cursor-not-allowed",
+            "has-[[data-slot=image-compare-input]:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed)",
           ],
     ),
     {
@@ -443,7 +443,7 @@ const handlePlaces = {
 } as const;
 
 const ringClasses =
-  "rounded-full group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-[3px] group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-ring group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-solid group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-offset-2";
+  "rounded-full group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-(length:--glowyx-ring-width,3px) group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-ring group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-solid group-has-[[data-slot=image-compare-input]:focus-visible]/image-compare:outline-offset-2";
 
 const handleClasses =
   // Where there is an ImageCompareHandle, this one only holds the input.

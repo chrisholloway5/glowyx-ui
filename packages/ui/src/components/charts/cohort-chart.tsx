@@ -345,7 +345,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
                       data-slot={`${slot}-pick`}
                       aria-pressed={isPicked}
                       onClick={() => setPicked(isPicked ? null : id)}
-                      className="-mx-1 flex min-h-6 min-w-6 cursor-pointer items-center rounded-sm px-1 text-start underline decoration-muted-foreground/50 decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset aria-pressed:font-medium aria-pressed:decoration-solid"
+                      className="-mx-1 flex min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) items-center rounded-sm px-1 text-start underline decoration-muted-foreground/50 decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset aria-pressed:font-medium aria-pressed:decoration-solid"
                     >
                       {nameOf(cohort.label)}
                     </button>

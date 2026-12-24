@@ -405,7 +405,10 @@ function Panels({
       : undefined;
 
   return (
-    <Stage current={current} className={cn(styles.name, pick && "cursor-pointer")}>
+    <Stage
+      current={current}
+      className={cn(styles.name, pick && "cursor-(--glowyx-cursor-action,pointer)")}
+    >
       {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
       <style {...{ href: styles.name, precedence: "default" }}>{styles.css}</style>
       <ul
@@ -414,7 +417,7 @@ function Panels({
         aria-label={frame.label}
         data-slot={`${slot}-list`}
         // The plots don't mirror, and so the first one stands at the left too, beside the numbers. Texts go by the page.
-        className="list-none items-end [direction:ltr] pb-(--chart-foot) peer-focus-visible:[&_[data-current]>[data-ring]]:outline-hidden peer-focus-visible:[&_[data-current]>[data-ring]]:ring-[3px]"
+        className="list-none items-end [direction:ltr] pb-(--chart-foot) peer-focus-visible:[&_[data-current]>[data-ring]]:outline-hidden peer-focus-visible:[&_[data-current]>[data-ring]]:ring-(length:--glowyx-ring-width,3px)"
       >
         {shown.map((group, i) => {
           const panel = given[group] as PanelGroup;
@@ -464,7 +467,7 @@ function Panels({
                       tabIndex={-1}
                       aria-pressed={selected}
                       data-slot={`${slot}-name`}
-                      className="wrap-anywhere -my-1 min-h-6 min-w-0 cursor-pointer rounded-sm text-start font-medium text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                      className="wrap-anywhere -my-1 min-h-6 min-w-0 cursor-(--glowyx-cursor-action,pointer) rounded-sm text-start font-medium text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                       onClick={(event) => {
                         // The plot around it picks too.
                         event.stopPropagation();

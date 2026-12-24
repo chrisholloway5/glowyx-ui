@@ -1505,7 +1505,7 @@ function OpenLink() {
       target="_blank"
       rel="noopener"
       data-slot="document-viewer-open"
-      className="inline-flex min-h-6 items-center gap-1.5 rounded-sm text-primary text-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+      className="inline-flex min-h-6 items-center gap-1.5 rounded-sm text-primary text-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
     >
       {labels.open}
       <ExternalLinkIcon aria-hidden="true" data-slot="document-viewer-icon" className="size-3.5" />
@@ -1628,7 +1628,7 @@ export const DocumentViewerPages = forwardRef<HTMLElement, DocumentViewerPagesPr
           className={cn(
             // The place on the page is held by us: the browser's own way would count twice.
             "absolute inset-0 overflow-auto overscroll-x-contain [overflow-anchor:none] [scrollbar-color:var(--input)_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin]",
-            "focus-visible:-outline-offset-3 focus-visible:outline-[3px] focus-visible:outline-ring",
+            "focus-visible:-outline-offset-3 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring",
           )}
           style={{ containerType: "size" }}
         >

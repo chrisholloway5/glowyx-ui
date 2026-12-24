@@ -212,7 +212,7 @@ export const Sidenote = forwardRef<HTMLElement, SidenoteProps>(function Sidenote
               onClick={() => setOpen(!open)}
               className={cn(
                 // 24px to press, which the margins take back, so that no line gets higher or longer.
-                "group/sidenote relative -mx-0.5 -my-3 inline-flex h-6 min-w-6 cursor-pointer select-none items-center justify-center rounded-md px-1 align-[0.25em] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                "group/sidenote relative -mx-0.5 -my-3 inline-flex h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center rounded-md px-1 align-[0.25em] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                 onlyToOpen,
               )}
             >
