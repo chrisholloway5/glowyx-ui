@@ -107,7 +107,7 @@ export default {
     {
       id: "number",
       title: "What the number means",
-      text: 'It is how many rows the action is for, also of those out of sight, and the bar says where they are: "14 selected, 10 on other pages, 2 hidden by a filter". Rows that `isRowSelectable` refuses are never among them.',
+      text: 'It is how many rows the action is for, also of those out of sight, and the bar says where they are: "14 selected, 10 on other pages, 2 hidden by filters". Rows that `isRowSelectable` refuses are never among them.',
     },
     {
       id: "which-one",

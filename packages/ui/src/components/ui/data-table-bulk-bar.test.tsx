@@ -104,7 +104,7 @@ describe("DataTableBulkBar", () => {
     expect(part("where")).toBe("2 on other pages");
     unmount();
     render(<Orders options={{ defaultState: { filters: late, selected: ["o1", "o2", "o38"] } }} />);
-    expect(part("where")).toBe("1 on other pages, 1 hidden by a filter");
+    expect(part("where")).toBe("1 on other pages, 1 hidden by filters");
   });
 
   describe("all that match", () => {
@@ -125,7 +125,7 @@ describe("DataTableBulkBar", () => {
 
       act(() => model.setFilters(late));
       expect(model.state.allMatching).toBe(false);
-      expect(part("where")).toBe("10 on other pages, 20 hidden by a filter");
+      expect(part("where")).toBe("10 on other pages, 20 hidden by filters");
     });
 
     it("says that it means the filter, and leaves out rows that can't be selected", async () => {

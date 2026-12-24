@@ -43,7 +43,7 @@ export interface DataTableBulkBarLabels {
   allSelected: string;
   /** Selected rows on other pages: "10 on other pages". */
   otherPages: (count: string) => string;
-  /** Selected rows that the search or a filter hides: "2 hidden by a filter". */
+  /** Selected rows that the search or a filter hides: "2 hidden by filters". */
   hidden: (count: string) => string;
   /** Selected rows that a server's table can't place any better: "10 not on this page". */
   elsewhere: (count: string) => string;
@@ -65,7 +65,7 @@ const defaultLabels: DataTableBulkBarLabels = {
   none: "Nothing selected",
   allSelected: "All matching rows selected",
   otherPages: (count) => `${count} on other pages`,
-  hidden: (count) => `${count} hidden by a filter`,
+  hidden: (count) => `${count} hidden by filters`,
   elsewhere: (count) => `${count} not on this page`,
   selectAll: (count, filtered) =>
     ["Select all", count, filtered && "that match"].filter(Boolean).join(" "),

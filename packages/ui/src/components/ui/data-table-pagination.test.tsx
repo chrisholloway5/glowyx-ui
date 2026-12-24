@@ -159,7 +159,7 @@ describe("DataTablePagination", () => {
       unmount();
       const filters = [{ id: "a", field: "status", operator: "is", value: ["late"] }];
       render(<Orders options={some(["o1", "o2", "o3"], { filters })} />);
-      expect(part("selected")).toBe("3 selected, 2 hidden by a filter");
+      expect(part("selected")).toBe("3 selected, 2 hidden by filters");
     });
 
     it("says nothing without one, or when it is told not to", () => {
