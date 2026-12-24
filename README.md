@@ -21,7 +21,7 @@
 
 </div>
 
-Glowyx UI is a free React library of 46 components: buttons, form controls, dialogs, menus, tables, charts and animated effects, built on [Base UI](https://base-ui.com). Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->46 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects, built on [Base UI](https://base-ui.com). Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -36,18 +36,30 @@ npm install glowyx-ui
 
 ## What's in it
 
-| Group | Components |
+Counted in every variant, size and state you can ask for with props, that makes <!-- sync:looks -->182 components and variants<!-- /sync:looks -->.
+
+<!-- sync:groups -->
+
+| Group | What is in it |
 |:---|:---|
-| Forms and inputs&nbsp;(15) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/), [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/), [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/), [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/), [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) |
-| Data display&nbsp;(9) | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/), [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/), [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/), [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/), [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/), [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/), [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/), [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/), [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) |
-| Overlays and feedback&nbsp;(10) | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/), [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/), [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/), [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/), [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/), [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/), [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/), [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/), [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/), [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) |
-| Navigation and layout&nbsp;(6) | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/), [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/), [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/), [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/), [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/), [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) |
-| Charts&nbsp;(4) | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/), [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/), [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/), [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) |
-| Effects&nbsp;(2) | [Gradient Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/gradient-text/), [Aurora](https://chrisholloway5.github.io/glowyx-ui/docs/components/aurora/) |
+| Forms and inputs&nbsp;(15) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/), [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/), [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/), [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/), [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/) [and 3 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms) |
+| Data display&nbsp;(5) | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/), [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/), [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/), [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/), [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) |
+| Navigation&nbsp;(5) | [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/), [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/), [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/), [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/), [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) |
+| Layout&nbsp;(2) | [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/), [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/) |
+| Overlays&nbsp;(8) | [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/), [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/), [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/), [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/), [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/), [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/), [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/), [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/) |
+| Feedback&nbsp;(5) | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/), [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/), [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/), [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/), [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/) |
+| Charts&nbsp;(4) | [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/), [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/), [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/), [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) |
+| Text effects&nbsp;(1) | [Gradient Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/gradient-text/) |
+| Background effects&nbsp;(1) | [Aurora](https://chrisholloway5.github.io/glowyx-ui/docs/components/aurora/) |
+| App templates&nbsp;(1) | [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/) |
+| Themes&nbsp;(1) | [Glowyx theme](https://chrisholloway5.github.io/glowyx-ui/docs/themes/theme/) |
+| Hooks&nbsp;(3) | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/), [usePageVisible](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-page-visible/), [useReducedMotion](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-reduced-motion/) |
 
-Each name links to its page in the docs, with a live preview, the code, the props and accessibility notes.
+<!-- /sync:groups -->
 
-The [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/) is a whole page built from these components. It isn't in the package: copy it with `npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json`.
+Each name links to its page in the docs. A component's page has a live preview, the code, the props and accessibility notes.
+
+Templates are whole pages and sections built from these components, such as the [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/). They aren't in the package: copy one with the shadcn CLI, as in `npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json`.
 
 ## What makes it different
 
@@ -175,7 +187,7 @@ Add the class `dark` to `<html>`, and every component switches to its dark colou
 
 ## What comes next
 
-- **0.2.0:** 19 more effects, among them text reveals, particle and grid backgrounds, tilt and spotlight cards, a marquee and a dock.
+- **0.2.0:** more effects, among them text reveals, particle and grid backgrounds, tilt and spotlight cards, a marquee and a dock.
 - **After that:** prop playgrounds, a theme customiser and search in the docs.
 
 The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) has the full list. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).

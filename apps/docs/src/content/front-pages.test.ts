@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { componentDocs } from "./components";
+import { counts } from "../lists/counts.ts";
+import { items } from "../lists/items.ts";
+import { categories, itemHref } from "./kinds.ts";
 
 /** What people read before they reach the docs: the two READMEs, the contributor files and the wiki. */
 
@@ -21,39 +23,10 @@ const pages = [
 const site = "https://chrisholloway5.github.io/glowyx-ui";
 const github = "https://github.com/chrisholloway5/glowyx-ui";
 
-const registry = (JSON.parse(read("registry.json")) as { items: { name: string; type: string }[] })
-  .items;
+const registry = (JSON.parse(read("registry.json")) as { items: { name: string }[] }).items;
+const registryItems = new Set(registry.map(({ name }) => name));
 
-const components: { title: string; slug: string; category: string }[] = componentDocs;
-const items = new Set(registry.map(({ name }) => name));
-const effects = components.filter(({ category }) => category.endsWith("-effects"));
-const charts = components.filter(({ category }) => category === "charts");
-const core = components.length - effects.length - charts.length;
-
-/** The groups that both READMEs list the components in. */
-const groups: [string, { title: string; slug: string }[]][] = [
-  ["Forms and inputs", components.filter(({ category }) => category === "forms")],
-  ["Data display", components.filter(({ category }) => category === "data-display")],
-  ["Overlays and feedback", components.filter(({ category }) => category === "overlays")],
-  ["Navigation and layout", components.filter(({ category }) => category === "navigation")],
-  ["Charts", charts],
-  ["Effects", effects],
-];
-
-/** The names in the catalogue's planned tables: the first cell of each row. */
-const planned = (read("wiki/Component-Catalogue.md").split(/^## Planned/m)[1] ?? "")
-  .split("\n")
-  .filter((line) => /^\| (?!Effect |-)/.test(line))
-  .map((line) => line.split("|")[1]?.trim() ?? "");
-
-const pageLink = ({ title, slug }: { title: string; slug: string }) =>
-  `[${title}](${site}/docs/components/${slug}/)`;
-
-/** The links to component pages in a text, once each, in alphabetical order. */
-function componentLinks(text: string): string[] {
-  const links = text.match(/\[[^\]]+\]\([^)]*\/docs\/components\/[^)]*\)/g) ?? [];
-  return [...new Set(links)].sort();
-}
+const pieces = items.flatMap((item) => (item.kind === "lib" ? [] : [item]));
 
 /** The names in "One, Two and Three." */
 const names = (list = "") => list.replace(/\.$/, "").split(/, | and /);
@@ -91,28 +64,28 @@ const sections = (text: string) => [
 ];
 
 describe("the front pages", () => {
-  it.each(["README.md", "wiki/Component-Catalogue.md"])(
-    "%s links every component to its docs page, and nothing else",
-    (page) => {
-      expect(componentLinks(read(page))).toEqual(components.map(pageLink).sort());
-    },
-  );
-
-  it.each(groups)("README.md links and counts the components under %s", (name, own) => {
-    const row = read("README.md").match(`\\| ${name}(?: |&nbsp;)\\((\\d+)\\) \\|(.*)\\|`);
-    expect(componentLinks(row?.[2] ?? "")).toEqual(own.map(pageLink).sort());
-    expect(Number(row?.[1])).toBe(own.length);
+  // `npm run sync` writes the lists and the counts, and scripts/sync tests what it writes. These rules
+  // are for what people write around them.
+  it.each(pages)("%s links to pieces that have a page", (page) => {
+    const known = new Set(pieces.map((item) => `${site}${itemHref(item)}`));
+    const linked = targets(read(page)).filter((to) =>
+      /\/docs\/(?:components|hooks|blocks|themes|fonts)\/[^#]/.test(to),
+    );
+    expect(linked.filter((to) => !known.has(to))).toEqual([]);
   });
 
-  it.each(groups)("the package README names the components under %s", (name, own) => {
-    const line = read("packages/ui/README.md").match(`\\*\\*${name}:\\*\\* (.+)`);
-    expect((line?.[1] ?? "").split(", ").sort()).toEqual(own.map(({ title }) => title).sort());
+  it("the catalogue links every piece", () => {
+    const linked = new Set(targets(read("wiki/Component-Catalogue.md")));
+    expect(pieces.length).toBeGreaterThan(0);
+    expect(pieces.filter((item) => !linked.has(`${site}${itemHref(item)}`))).toEqual([]);
   });
 
-  it("the catalogue plans only effects that have no docs page yet", () => {
-    expect(planned.length).toBeGreaterThan(0);
-    const released = components.map(({ title }) => title);
-    expect(planned.filter((name) => released.includes(name))).toEqual([]);
+  it.each(["README.md", "packages/ui/README.md"])("%s counts every group", (page) => {
+    const text = read(page).replaceAll("&nbsp;", " ").replaceAll("**", "");
+    for (const [category, count] of Object.entries(counts.categories)) {
+      const group = `${categories[category as keyof typeof categories]} (${count})`;
+      expect(text.includes(group), group).toBe(count > 0);
+    }
   });
 
   // The roadmap says what each release held, which stays true when the library grows. So its numbers
@@ -122,7 +95,7 @@ describe("the front pages", () => {
     const parts = [...first.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
     const total = parts.reduce((sum, [, count]) => sum + Number(count), 0);
     expect(total).toBe(Number(first.match(/(\d+) components\b/)?.[1]));
-    const released = components.map(({ title }) => title);
+    const released = pieces.map(({ title }) => title);
     for (const kind of ["charts", "animated effects"]) {
       const [, count, , list] = parts.find((part) => part[2] === kind) ?? [];
       expect(names(list).length, kind).toBe(Number(count));
@@ -134,31 +107,25 @@ describe("the front pages", () => {
       names(list),
     );
     expect(effectNames.length).toBe(Number(next.match(/(\d+) more effects/)?.[1]));
-    expect(planned.filter((name) => !effectNames.includes(name))).toEqual([]);
   });
 
   it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(
-    "%s says how many components there are",
+    "%s says how many components there are, and how many with their variants",
     (page) => {
-      const totals = [...read(page).matchAll(/(\d+) components\b/g)].map(([, count]) => count);
-      expect(totals).toContain(String(components.length));
+      const number = (value: number) => value.toLocaleString("en-US");
+      expect(read(page)).toContain(`-->${number(counts.components)} components<!--`);
+      expect(read(page)).toContain(`-->${number(counts.looks)} components and variants<!--`);
     },
   );
 
+  // A count that somebody writes is wrong as soon as the next piece is in.
   it.each(pages.filter((page) => page !== "wiki/Roadmap.md"))(
-    "%s states no other count",
+    "%s has no count but those that sync writes",
     (page) => {
-      const text = read(page);
-      const facts: [RegExp, number][] = [
-        [/(\d+) (?:React )?components\b/g, components.length],
-        [/(\d+) core components\b/g, core],
-        [/(\d+) charts\b/g, charts.length],
-        [/(\d+) (?:animated )?effects\b/g, effects.length],
-        [/(\d+) more (?:animated )?effects\b/g, planned.length],
-      ];
-      for (const [claim, count] of facts)
-        for (const [words, number] of text.matchAll(claim))
-          expect(Number(number), words).toBe(count);
+      const text = read(page).replace(/<!-- sync:([\w-]+) -->[\s\S]*?<!-- \/sync:\1 -->/g, "");
+      const claims =
+        /\b\d[\d,]*\+? (?:[a-z]+ ){0,2}(?:components|charts|effects|icons|hooks|templates|blocks|themes|fonts|variants)\b/gi;
+      expect(text.match(claims) ?? []).toEqual([]);
     },
   );
 
@@ -177,7 +144,7 @@ describe("the front pages", () => {
     const named = [...read(page).matchAll(/\/r\/([\w-]+)\.json|\/docs\/blocks\/([\w-]+)\//g)].map(
       ([, item, block]) => item ?? block ?? "",
     );
-    expect(named.filter((name) => name !== "registry" && !items.has(name))).toEqual([]);
+    expect(named.filter((name) => name !== "registry" && !registryItems.has(name))).toEqual([]);
   });
 
   it("README.md copies every component that the example on the copied files imports", () => {
