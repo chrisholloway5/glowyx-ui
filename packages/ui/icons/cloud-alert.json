@@ -1,0 +1,19 @@
+{
+  "id": "cloud-alert",
+  "title": "Cloud with alert",
+  "category": "connectivity",
+  "tags": ["sync error", "not saved", "service issue", "warning"],
+  "shapes": [
+    {
+      "part": "cloud"
+    },
+    {
+      "role": "cut",
+      "line": [12, 8.75, 12, 12]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 15.25, 1]
+    }
+  ]
+}

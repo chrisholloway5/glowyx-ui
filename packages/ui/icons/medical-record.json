@@ -1,0 +1,29 @@
+{
+  "id": "medical-record",
+  "title": "Medical record",
+  "category": "health",
+  "tags": ["patient file", "chart", "health report", "history"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 3.75, 16.5, 18, 3.75]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 2.25, 7.5, 3, 1.5],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "line": [12, 9, 12, 13.5]
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 11.25, 14.25, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 17.25, 15.75, 17.25]
+    }
+  ]
+}

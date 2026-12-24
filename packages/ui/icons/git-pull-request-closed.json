@@ -1,0 +1,36 @@
+{
+  "id": "git-pull-request-closed",
+  "title": "Closed pull request",
+  "category": "development",
+  "tags": ["rejected", "declined", "closed merge request", "abandoned"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 7.5, 5.25, 16.5]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 16.5, 18.75, 10.5]
+    },
+    {
+      "role": "line",
+      "line": [16.5, 3, 21, 7.5]
+    },
+    {
+      "role": "line",
+      "line": [21, 3, 16.5, 7.5]
+    }
+  ]
+}

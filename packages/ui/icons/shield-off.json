@@ -1,0 +1,17 @@
+{
+  "id": "shield-off",
+  "title": "Shield off",
+  "category": "security",
+  "tags": ["protection off", "disabled security", "unsafe", "no protection"],
+  "allow": {
+    "lucide": "the set's own shield and slash, as in all of their families"
+  },
+  "shapes": [
+    {
+      "part": "shield"
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "air-conditioner",
+  "title": "Air conditioner",
+  "category": "home",
+  "tags": ["cooling", "climate", "ac", "hvac"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 9, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 9.75, 17.25, 9.75]
+    },
+    {
+      "role": "line",
+      "path": "M6.75 15.75c0 2.75-1 4.5-3 4.5"
+    },
+    {
+      "role": "line",
+      "line": [12, 15.75, 12, 20.25]
+    },
+    {
+      "role": "line",
+      "path": "M17.25 15.75c0 2.75 1 4.5 3 4.5"
+    }
+  ]
+}

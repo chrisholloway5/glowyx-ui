@@ -1,0 +1,47 @@
+{
+  "id": "shredder",
+  "title": "Shredder",
+  "category": "work",
+  "tags": ["destroy document", "delete forever", "confidential", "privacy"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[6.75, 6.75, 0], [6.75, 2.25, 1.5], [17.25, 2.25, 1.5], [17.25, 6.75, 0]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 6.75, 19.5, 6, 2.25],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 6.75, 19.5, 6, 2.25],
+      "only": "solid",
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 9.75, 17.25, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 15.75, 6.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [10.25, 15.75, 10.25, 18.75]
+    },
+    {
+      "role": "line",
+      "line": [13.75, 15.75, 13.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 15.75, 17.25, 18.75]
+    }
+  ],
+  "allow": {
+    "pixels": "four strips share the width of the sheet evenly"
+  }
+}

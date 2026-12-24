@@ -1,0 +1,20 @@
+{
+  "id": "pencil",
+  "title": "Pencil",
+  "category": "interface",
+  "tags": ["edit", "write", "change", "modify", "rename", "compose"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [3, 21, 0.75],
+        [4.75, 14.75, 1.5],
+        [16.5, 3, 2.25],
+        [21, 7.5, 2.25],
+        [9.25, 19.25, 1.5]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [13.5, 6, 18, 10.5] }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "bug-off",
+  "title": "Bug off",
+  "category": "development",
+  "tags": ["fixed", "resolved bug", "no errors", "tested"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [6.75, 4.5, 10.5, 17.25, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [15, 5.5, 16.5, 2.5]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 12.25, 3, 8.5]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 12.25, 21, 8.5]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 15.75, 6.75, 15.75]
+    },
+    {
+      "role": "line",
+      "line": [7, 18.5, 3.75, 21.75]
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

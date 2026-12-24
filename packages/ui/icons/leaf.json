@@ -1,0 +1,14 @@
+{
+  "id": "leaf",
+  "title": "Leaf",
+  "category": "nature",
+  "tags": ["plant", "eco", "green", "organic", "vegan"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M20.25 3.75c.5 8.75-2 16.5-9.75 16.5a6.75 6.75 0 0 1-6.75-6.75C3.75 5.5 12.5 4.75 20.25 3.75z"
+    },
+    { "role": "cut", "line": [15, 9, 9.75, 14.25] },
+    { "role": "line", "line": [5.75, 18.25, 3, 21] }
+  ]
+}

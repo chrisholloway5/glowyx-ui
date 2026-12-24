@@ -1,0 +1,34 @@
+{
+  "id": "wifi-off",
+  "title": "Wi-Fi off",
+  "category": "connectivity",
+  "tags": ["no internet", "offline", "disconnected", "no signal"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 18.75, 0.75],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 18.75, 1.25],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "arc": [12, 18.75, 5.25, 228, 312]
+    },
+    {
+      "role": "line",
+      "arc": [12, 18.75, 9.75, 228, 312]
+    },
+    {
+      "role": "line",
+      "arc": [12, 18.75, 14.25, 228, 312],
+      "soft": true
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

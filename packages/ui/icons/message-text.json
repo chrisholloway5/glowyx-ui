@@ -1,0 +1,19 @@
+{
+  "id": "message-text",
+  "title": "Message with text",
+  "category": "communication",
+  "tags": ["comment", "sms", "chat", "feedback", "note"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 8.25, 16.5, 8.25]
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 11.25, 12.75, 11.25]
+    }
+  ]
+}

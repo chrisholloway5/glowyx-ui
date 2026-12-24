@@ -1,0 +1,14 @@
+{
+  "id": "message-off",
+  "title": "Message off",
+  "category": "communication",
+  "tags": ["comments disabled", "mute chat", "no messages", "silence conversation"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "circuit",
+  "title": "Circuit board",
+  "category": "devices",
+  "tags": ["electronics", "hardware", "pcb", "technology"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "dot", "circle": [8.25, 14.25, 1.5] },
+    { "role": "dot", "circle": [14.25, 8.25, 1.5] },
+    { "role": "dot", "circle": [14.25, 14.25, 1.5] },
+    { "role": "cut", "line": [8.25, 3.75, 8.25, 14.25] },
+    { "role": "cut", "line": [20.25, 8.25, 14.25, 8.25] },
+    { "role": "cut", "line": [14.25, 20.25, 14.25, 14.25] }
+  ]
+}

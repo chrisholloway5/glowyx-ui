@@ -1,0 +1,25 @@
+{
+  "id": "hanger",
+  "title": "Clothes hanger",
+  "category": "fashion",
+  "tags": ["wardrobe", "fitting room", "clothes", "laundry"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 10.5, 0.5], [24.25, 20.25, 1.5], [-0.25, 20.25, 1.5]],
+      "r": 0,
+      "close": true
+    },
+    {
+      "role": "hole",
+      "points": [[12, 13.5, 0.25], [18.25, 18.5, 0.25], [5.75, 18.5, 0.25]],
+      "r": 0,
+      "close": true,
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "path": "M9 5.25a3 3 0 1 1 4.25 2.75C12.25 8.5 12 9.25 12 10.5"
+    }
+  ]
+}

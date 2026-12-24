@@ -1,0 +1,37 @@
+{
+  "id": "send-backward",
+  "title": "Send backward",
+  "category": "design",
+  "tags": ["one layer down", "arrange", "lower", "order"],
+  "shapes": [
+    {
+      "role": "dot",
+      "points": [
+        [1.5, 1.5, 3],
+        [12.75, 1.5, 2.25],
+        [12.75, 8.25, 0.75],
+        [8.25, 8.25, 0.75],
+        [8.25, 12.75, 0.75],
+        [1.5, 12.75, 2.25]
+      ],
+      "close": true
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 11.25, 9, 9, 2.25]
+    },
+    {
+      "role": "hole",
+      "rect": [12.75, 12.75, 6, 6, 0.75],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [18.75, 2.25, 18.75, 7.5]
+    },
+    {
+      "role": "line",
+      "points": [[16.5, 5.25], [18.75, 7.5], [21, 5.25]]
+    }
+  ]
+}

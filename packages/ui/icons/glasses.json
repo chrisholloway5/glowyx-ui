@@ -1,0 +1,39 @@
+{
+  "id": "glasses",
+  "title": "Glasses",
+  "category": "health",
+  "tags": ["spectacles", "reading", "vision", "optician", "eyewear"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [6, 14.25, 3.75]
+    },
+    {
+      "role": "hole",
+      "circle": [6, 14.25, 2],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "circle": [18, 14.25, 3.75]
+    },
+    {
+      "role": "hole",
+      "circle": [18, 14.25, 2],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "path": "M9.75 14.25a2.25 2.25 0 0 1 4.5 0"
+    },
+    {
+      "role": "line",
+      "points": [[2.5, 13], [4.25, 6.75, 1.5], [6.75, 6.75]]
+    },
+    {
+      "role": "line",
+      "points": [[2.5, 13], [4.25, 6.75, 1.5], [6.75, 6.75]],
+      "flip": "x"
+    }
+  ]
+}

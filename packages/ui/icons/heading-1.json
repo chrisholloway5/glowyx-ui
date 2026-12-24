@@ -1,0 +1,24 @@
+{
+  "id": "heading-1",
+  "title": "Heading 1",
+  "category": "text",
+  "tags": ["h1", "title", "headline", "level one"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 2.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 3.75, 11.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 11.25, 12]
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 13.25], [20.25, 11.25], [20.25, 20.25]]
+    }
+  ]
+}

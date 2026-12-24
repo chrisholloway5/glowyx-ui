@@ -1,0 +1,25 @@
+{
+  "id": "circle-arrow-left",
+  "title": "Arrow left in circle",
+  "category": "arrows",
+  "tags": ["back", "previous slide", "return", "go back"],
+  "mirror": true,
+  "allow": {
+    "lucide": "a circle and straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 12, 16.5, 12],
+      "flip": "x"
+    },
+    {
+      "role": "cut",
+      "points": [[12, 7.5], [16.5, 12], [12, 16.5]],
+      "flip": "x"
+    }
+  ]
+}

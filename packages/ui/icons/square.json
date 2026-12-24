@@ -1,0 +1,11 @@
+{
+  "id": "square",
+  "title": "Square",
+  "category": "status",
+  "tags": ["unchecked", "checkbox", "shape", "empty", "box"],
+  "shapes": [
+    {
+      "part": "square"
+    }
+  ]
+}

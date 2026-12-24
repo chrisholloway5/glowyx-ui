@@ -1,0 +1,14 @@
+{
+  "id": "folder-clock",
+  "title": "Recent folder",
+  "category": "files",
+  "tags": ["recent", "history", "scheduled backup", "pending"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-clock"
+    }
+  ]
+}

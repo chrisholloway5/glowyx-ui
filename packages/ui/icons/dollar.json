@@ -1,0 +1,20 @@
+{
+  "id": "dollar",
+  "title": "Dollar",
+  "category": "math",
+  "tags": ["usd", "money", "currency", "price"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M17.25 8.25A3 3 0 0 0 14.25 5.25H10.25A3.25 3.25 0 0 0 10.25 12H13.75A3.25 3.25 0 0 1 13.75 18.75H9.75A3 3 0 0 1 6.75 15.75"
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 18.75, 12, 21.75]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-off",
+  "title": "Cloud off",
+  "category": "connectivity",
+  "tags": ["offline", "no connection", "not synced", "unavailable"],
+  "shapes": [
+    {
+      "part": "cloud"
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

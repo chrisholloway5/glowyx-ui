@@ -1,0 +1,14 @@
+{
+  "id": "folder-x",
+  "title": "Folder with cross",
+  "category": "files",
+  "tags": ["delete folder", "empty", "unavailable", "failed"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-cross"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dress",
+  "title": "Dress",
+  "category": "fashion",
+  "tags": ["clothing", "women's wear", "gown", "fashion"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 2.25a3.75 3.75 0 0 0 7.5 0l1.5 4.5-2.25 4.5 4.5 8.25c-2 1.5-4.5 2.25-7.5 2.25s-5.5-.75-7.5-2.25L9 11.25l-2.25-4.5z"
+    },
+    {
+      "role": "cut",
+      "line": [9, 11.25, 15, 11.25]
+    }
+  ]
+}

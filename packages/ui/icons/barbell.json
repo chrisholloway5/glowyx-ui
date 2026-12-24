@@ -1,0 +1,36 @@
+{
+  "id": "barbell",
+  "title": "Barbell",
+  "category": "sports",
+  "tags": ["weightlifting", "gym", "bench press", "training"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [9.75, 12, 14.25, 12]
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 5.25, 4.5, 13.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 5.25, 4.5, 13.5, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 9, 2.25, 15]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 9, 21.75, 15]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 5.25, 12]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 12, 21.75, 12]
+    }
+  ]
+}

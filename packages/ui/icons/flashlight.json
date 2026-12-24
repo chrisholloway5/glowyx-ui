@@ -1,0 +1,38 @@
+{
+  "id": "flashlight",
+  "title": "Flashlight",
+  "category": "tools",
+  "tags": ["torch", "light", "search in the dark", "camping"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [6.75, 9, 1.25],
+        [17.25, 9, 1.25],
+        [15, 14.25, 1],
+        [15, 24.25, 2.25],
+        [9, 24.25, 2.25],
+        [9, 14.25, 1]
+      ],
+      "close": true,
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [12, 17, 12, 19],
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [12.75, 2.25, 12.75, 4.5]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 6.75, 19.5, 4.5]
+    },
+    {
+      "role": "line",
+      "line": [19.5, 11.25, 21.75, 11.25]
+    }
+  ]
+}

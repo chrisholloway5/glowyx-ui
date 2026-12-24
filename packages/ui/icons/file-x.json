@@ -1,0 +1,14 @@
+{
+  "id": "file-x",
+  "title": "File with cross",
+  "category": "files",
+  "tags": ["delete file", "failed", "rejected", "invalid document"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "badge-cross"
+    }
+  ]
+}

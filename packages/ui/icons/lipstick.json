@@ -1,0 +1,38 @@
+{
+  "id": "lipstick",
+  "title": "Lipstick",
+  "category": "fashion",
+  "tags": ["makeup", "make-up", "cosmetics", "beauty"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [6.75, 15.75, 10.5, 6, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 11.25, 7.5, 4.5, 0],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[9.75, 11.25, 0], [9.75, 5.25, 1], [14.25, 1.5, 1], [14.25, 11.25, 0]],
+      "r": 0,
+      "close": true
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 17.25, 10.5, 4.5, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 11.25, 7.5, 3, 0],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [9, 11.25, 15, 11.25]
+    }
+  ]
+}

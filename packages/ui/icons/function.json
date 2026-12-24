@@ -1,0 +1,24 @@
+{
+  "id": "function",
+  "title": "Function",
+  "category": "development",
+  "tags": ["formula", "method", "fx", "calculate"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M14.25 3.75c-2.25-.75-4 .25-4.5 3L7.5 17.25c-.5 2.75-2 3.75-4.25 3"
+    },
+    {
+      "role": "line",
+      "line": [5.25, 9.75, 13.5, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 14.25, 20.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 14.25, 14.25, 20.25]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "italic",
+  "title": "Italic",
+  "category": "text",
+  "tags": ["emphasis", "slanted", "oblique", "format"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [9.75, 3.75, 18.75, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 20.25, 14.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 3.75, 9.75, 20.25]
+    }
+  ]
+}

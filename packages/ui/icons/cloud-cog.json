@@ -1,0 +1,17 @@
+{
+  "id": "cloud-cog",
+  "title": "Cloud settings",
+  "category": "connectivity",
+  "tags": ["configure hosting", "cloud service", "managed", "administration"],
+  "shapes": [
+    {
+      "part": "cloud"
+    },
+    {
+      "part": "badge-gear"
+    }
+  ],
+  "allow": {
+    "area": "the lowest tooth of the shared gear badge ends 0.18 over the edge, as in every drawing with it"
+  }
+}

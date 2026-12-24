@@ -1,0 +1,17 @@
+{
+  "id": "regex",
+  "title": "Regular expression",
+  "category": "development",
+  "tags": ["pattern", "match", "search pattern", "wildcard"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [14.25, 9.75, 14.25, 3],
+      "repeat": [6, 14.25, 9.75]
+    },
+    {
+      "role": "dot",
+      "circle": [5.25, 18.75, 2.25]
+    }
+  ]
+}

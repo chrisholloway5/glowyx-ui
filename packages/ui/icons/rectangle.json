@@ -1,0 +1,12 @@
+{
+  "id": "rectangle",
+  "title": "Rectangle",
+  "category": "design",
+  "tags": ["shape", "box", "landscape", "geometry"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 19.5, 13.5, 3]
+    }
+  ]
+}

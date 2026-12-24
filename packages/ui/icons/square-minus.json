@@ -1,0 +1,14 @@
+{
+  "id": "square-minus",
+  "title": "Minus in square",
+  "category": "status",
+  "tags": ["indeterminate", "mixed", "collapse", "partly selected"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "part": "mark-minus"
+    }
+  ]
+}

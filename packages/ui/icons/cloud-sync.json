@@ -1,0 +1,46 @@
+{
+  "id": "cloud-sync",
+  "title": "Cloud sync",
+  "category": "connectivity",
+  "tags": ["synchronize", "synchronise", "update", "saving"],
+  "shapes": [
+    {
+      "part": "cloud",
+      "move": [0, -3]
+    },
+    {
+      "role": "line",
+      "arc": [12, 17.25, 3.75, 204, 312],
+      "repeat": [2, 12, 17.25],
+      "clear": {
+        "circle": [12, 17.25, 7]
+      }
+    },
+    {
+      "role": "dot",
+      "points": [[16.5, 12.25], [16.5, 16.25], [12.5, 16.25]],
+      "r": 0.5,
+      "close": true,
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "points": [[7.5, 22.25], [7.5, 18.25], [11.5, 18.25]],
+      "r": 0.5,
+      "close": true,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[15.75, 13.75], [15.75, 15.5], [14, 15.5]],
+      "close": true,
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "points": [[8.25, 20.75], [8.25, 19], [10, 19]],
+      "close": true,
+      "only": "solid"
+    }
+  ]
+}

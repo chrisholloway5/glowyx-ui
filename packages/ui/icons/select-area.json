@@ -1,0 +1,19 @@
+{
+  "id": "select-area",
+  "title": "Select area",
+  "category": "design",
+  "tags": ["marquee", "selection box", "region", "drag select"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 6.75], [3.75, 3.75, 3], [6.75, 3.75]],
+      "repeat": [4, 12, 12]
+    },
+    {
+      "role": "line",
+      "line": [11, 3.75, 13, 3.75],
+      "repeat": [4, 12, 12],
+      "soft": true
+    }
+  ]
+}

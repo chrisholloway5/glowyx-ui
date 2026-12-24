@@ -1,0 +1,28 @@
+{
+  "id": "swatches",
+  "title": "Color swatches",
+  "category": "design",
+  "tags": ["color scheme", "colour samples", "brand colors", "paint chips"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 7.5, 19.5, 2.25],
+      "turn": [90, 6, 18]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 7.5, 19.5, 2.25],
+      "turn": [45, 6, 18],
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 7.5, 19.5, 2.25],
+      "clear": 1.5
+    },
+    {
+      "role": "dot",
+      "circle": [6, 18, 1.25]
+    }
+  ]
+}

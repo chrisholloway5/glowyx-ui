@@ -1,0 +1,25 @@
+{
+  "id": "contactless",
+  "title": "Contactless",
+  "category": "connectivity",
+  "tags": ["tap to pay", "nearby", "wireless payment", "touch"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [1.5, 12, 4.5, -32, 32]
+    },
+    {
+      "role": "line",
+      "arc": [1.5, 12, 9, -32, 32]
+    },
+    {
+      "role": "line",
+      "arc": [1.5, 12, 13.5, -32, 32]
+    },
+    {
+      "role": "line",
+      "arc": [1.5, 12, 18, -32, 32],
+      "soft": true
+    }
+  ]
+}

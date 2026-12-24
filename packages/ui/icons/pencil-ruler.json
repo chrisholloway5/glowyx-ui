@@ -1,0 +1,39 @@
+{
+  "id": "pencil-ruler",
+  "title": "Pencil and ruler",
+  "category": "design",
+  "tags": ["design", "draft", "tools", "create", "sketch"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 2.25, 7.5, 19.5, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 6.75, 6.75, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 12, 6.75, 12]
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 17.25, 6.75, 17.25]
+    },
+    {
+      "role": "body",
+      "points": [
+        [14.25, 2.25, 1.5],
+        [20.25, 2.25, 1.5],
+        [20.25, 16.5, 1],
+        [17.25, 21.75, 0.75],
+        [14.25, 16.5, 1]
+      ],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 6.75, 20.25, 6.75]
+    }
+  ]
+}

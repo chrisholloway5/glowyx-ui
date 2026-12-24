@@ -1,0 +1,23 @@
+{
+  "id": "atom",
+  "title": "Atom",
+  "category": "education",
+  "tags": ["physics", "science", "nuclear", "molecule", "energy"],
+  "shapes": [
+    {
+      "role": "line",
+      "ellipse": [12, 12, 11.75, 4.5],
+      "turn": 45,
+      "soft": true
+    },
+    {
+      "role": "line",
+      "ellipse": [12, 12, 11.75, 4.5],
+      "turn": -45
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 1.75]
+    }
+  ]
+}

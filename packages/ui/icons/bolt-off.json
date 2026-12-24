@@ -1,0 +1,23 @@
+{
+  "id": "bolt-off",
+  "title": "Bolt off",
+  "category": "home",
+  "tags": ["power cut", "no electricity", "outage", "flash off"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [14.25, 1.5, 0.75],
+        [3.75, 14.25, 1.5],
+        [10.5, 14.25, 0.5],
+        [9.75, 22.5, 0.75],
+        [20.25, 9.75, 1.5],
+        [13.5, 9.75, 0.5]
+      ],
+      "close": true
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

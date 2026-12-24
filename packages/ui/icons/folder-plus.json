@@ -1,0 +1,14 @@
+{
+  "id": "folder-plus",
+  "title": "Folder with plus",
+  "category": "files",
+  "tags": ["new folder", "create directory", "add folder", "make folder"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "grip",
+  "title": "Grip",
+  "category": "interface",
+  "tags": ["drag handle", "reorder", "move", "sort", "grab"],
+  "shapes": [
+    { "part": "bead", "move": [-3.75, -7.25] },
+    { "part": "bead", "move": [-3.75, 0] },
+    { "part": "bead", "move": [-3.75, 7.25] },
+    { "part": "bead", "move": [3.75, -7.25] },
+    { "part": "bead", "move": [3.75, 0] },
+    { "part": "bead", "move": [3.75, 7.25] }
+  ]
+}

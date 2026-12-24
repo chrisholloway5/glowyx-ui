@@ -1,0 +1,20 @@
+{
+  "id": "chart-funnel",
+  "title": "Funnel chart",
+  "category": "charts",
+  "tags": ["conversion", "stages", "sales pipeline", "drop-off"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 19.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 9.75, 13.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 17.25, 7.5, 4.5, 1.5]
+    }
+  ]
+}

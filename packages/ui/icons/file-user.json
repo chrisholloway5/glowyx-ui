@@ -1,0 +1,19 @@
+{
+  "id": "file-user",
+  "title": "File with person",
+  "category": "files",
+  "tags": ["resume", "cv", "profile", "application", "personal record"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 13, 2]
+    },
+    {
+      "role": "dot",
+      "path": "M8.25 18.75a3.75 2.75 0 0 1 7.5 0a.5 .5 0 0 1-.5 .5h-6.5a.5 .5 0 0 1-.5-.5z"
+    }
+  ]
+}

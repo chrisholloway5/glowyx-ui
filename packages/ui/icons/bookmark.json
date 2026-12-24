@@ -1,0 +1,7 @@
+{
+  "id": "bookmark",
+  "title": "Bookmark",
+  "category": "interface",
+  "tags": ["save", "read later", "keep", "favorite", "favourite"],
+  "shapes": [{ "part": "bookmark" }]
+}

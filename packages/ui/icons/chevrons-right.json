@@ -1,0 +1,23 @@
+{
+  "id": "chevrons-right",
+  "title": "Double chevron right",
+  "category": "arrows",
+  "tags": ["last page", "expand sidebar", "end", "jump ahead"],
+  "mirror": true,
+  "allow": {
+    "size": "two heads of the arrows, as wide as the single chevron"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 12], [12, 5.25], [18.75, 12]],
+      "turn": 90
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 18.75], [12, 12], [18.75, 18.75]],
+      "soft": true,
+      "turn": 90
+    }
+  ]
+}

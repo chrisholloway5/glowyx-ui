@@ -1,0 +1,27 @@
+{
+  "id": "medal",
+  "title": "Medal",
+  "category": "sports",
+  "tags": ["award", "winner", "rank", "honor", "honour"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 2.25, 0.75], [20.25, 2.25, 0.75], [15, 12], [9, 12]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "points": [[7.5, 2.25], [12, 7.25], [16.5, 2.25]]
+    },
+    {
+      "role": "body",
+      "circle": [12, 16.5, 5.25],
+      "clear": 1.5
+    },
+    {
+      "role": "dot",
+      "star": [12, 16.75, 2.75, 1.25, 5],
+      "r": 0.25
+    }
+  ]
+}

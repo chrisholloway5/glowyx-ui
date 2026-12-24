@@ -1,0 +1,22 @@
+{
+  "id": "arrow-down-left",
+  "title": "Arrow down left",
+  "category": "arrows",
+  "tags": ["south west", "diagonal", "received", "incoming"],
+  "mirror": true,
+  "allow": {
+    "size": "as long as the upright arrows, with the tip on the pixels"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 18.75, 18.75, 5.25],
+      "turn": 180
+    },
+    {
+      "role": "line",
+      "points": [[9, 5.25], [18.75, 5.25], [18.75, 15]],
+      "turn": 180
+    }
+  ]
+}

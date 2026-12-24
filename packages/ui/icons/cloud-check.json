@@ -1,0 +1,15 @@
+{
+  "id": "cloud-check",
+  "title": "Cloud with check",
+  "category": "connectivity",
+  "tags": ["saved", "synced", "backed up", "online"],
+  "shapes": [
+    {
+      "part": "cloud"
+    },
+    {
+      "role": "cut",
+      "points": [[8, 12.75], [10.5, 15.25], [14.25, 11.5]]
+    }
+  ]
+}

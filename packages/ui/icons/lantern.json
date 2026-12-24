@@ -1,0 +1,43 @@
+{
+  "id": "lantern",
+  "title": "Lantern",
+  "category": "games",
+  "tags": ["festival", "lunar new year", "light", "decoration"],
+  "shapes": [
+    {
+      "role": "body",
+      "ellipse": [12, 11.25, 8.75, 6]
+    },
+    {
+      "role": "cut",
+      "ellipse": [12, 11.25, 3.75, 6]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 5.25, 15.75, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 17.25, 15.75, 17.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 5.25, 12, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 17.25, 12, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 17.25, 8.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 17.25, 15.75, 20.25]
+    }
+  ],
+  "allow": {
+    "gap": "the fringe hangs from the ring under the lantern, which joins the two"
+  }
+}

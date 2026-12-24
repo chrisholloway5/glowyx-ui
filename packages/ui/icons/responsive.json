@@ -1,0 +1,16 @@
+{
+  "id": "responsive",
+  "title": "Responsive design",
+  "category": "layout",
+  "tags": ["devices", "breakpoints", "mobile and desktop", "adaptive"],
+  "shapes": [
+    {
+      "part": "monitor"
+    },
+    {
+      "role": "body",
+      "rect": [15.75, 9.75, 6, 10.5, 2.25],
+      "clear": 1.5
+    }
+  ]
+}

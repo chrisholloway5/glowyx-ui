@@ -1,0 +1,17 @@
+{
+  "id": "image-down",
+  "title": "Image download",
+  "category": "media",
+  "tags": ["save image", "export picture", "download photo", "save photo"],
+  "shapes": [
+    {
+      "part": "image"
+    },
+    {
+      "part": "badge-arrow-down"
+    }
+  ],
+  "allow": {
+    "double": "an arrow and a plus, the badges of every family, on the same picture"
+  }
+}

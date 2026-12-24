@@ -1,0 +1,37 @@
+{
+  "id": "cloud-sun",
+  "title": "Sun behind cloud",
+  "category": "weather",
+  "tags": ["partly cloudy", "mild", "forecast", "fair"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [14.25, 9.5, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [21, 9.5, 21.5, 9.5]
+    },
+    {
+      "role": "line",
+      "line": [21, 9.5, 21.5, 9.5],
+      "turn": [225, 14.25, 9.5]
+    },
+    {
+      "role": "line",
+      "line": [21, 9.5, 21.5, 9.5],
+      "turn": [270, 14.25, 9.5]
+    },
+    {
+      "role": "line",
+      "line": [21, 9.5, 21.5, 9.5],
+      "turn": [315, 14.25, 9.5]
+    },
+    {
+      "role": "body",
+      "path": "M5.75 20.25A3.5 3.5 0 0 1 4.5 13.5 4.75 4.75 0 0 1 13.75 13.25 3.5 3.5 0 0 1 14 20.25z",
+      "move": [0, 1.5],
+      "clear": 1.5
+    }
+  ]
+}

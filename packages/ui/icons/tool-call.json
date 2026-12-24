@@ -1,0 +1,20 @@
+{
+  "id": "tool-call",
+  "title": "Tool call",
+  "category": "ai",
+  "tags": ["function call", "use tool", "action", "agent tool"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[6, 8.25], [2.25, 12], [6, 15.75]]
+    },
+    {
+      "role": "line",
+      "points": [[18, 8.25], [21.75, 12], [18, 15.75]]
+    },
+    {
+      "role": "dot",
+      "path": "M10.75 3.25V6.25A1.25 1.25 0 0 0 13.25 6.25V3.25A3.75 3.75 0 0 1 13.5 10.25V19.5A1.5 1.5 0 0 1 10.5 19.5V10.25A3.75 3.75 0 0 1 10.75 3.25Z"
+    }
+  ]
+}

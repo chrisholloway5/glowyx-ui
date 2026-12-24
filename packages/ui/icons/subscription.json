@@ -1,0 +1,26 @@
+{
+  "id": "subscription",
+  "title": "Subscription",
+  "category": "business",
+  "tags": ["recurring payment", "renewal", "membership", "plan"],
+  "allow": {
+    "centre": "the arrows at the lower right are the badge, and the card stays where the bank card is"
+  },
+  "shapes": [
+    {
+      "part": "card"
+    },
+    {
+      "role": "dot",
+      "path": "M15 18v-.25a2 2 0 0 1 2-2h2.75V14.75l2.75 1.75-2.75 1.75v-1H17a.5.5 0 0 0-.5.5V18a.75.75 0 0 1-1.5 0z",
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    },
+    {
+      "role": "dot",
+      "path": "M15 18v-.25a2 2 0 0 1 2-2h2.75V14.75l2.75 1.75-2.75 1.75v-1H17a.5.5 0 0 0-.5.5V18a.75.75 0 0 1-1.5 0z",
+      "turn": [180, 18.75, 18.625]
+    }
+  ]
+}

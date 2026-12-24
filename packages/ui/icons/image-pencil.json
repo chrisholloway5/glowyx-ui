@@ -1,0 +1,14 @@
+{
+  "id": "image-pencil",
+  "title": "Image edit",
+  "category": "media",
+  "tags": ["edit photo", "annotate", "retouch", "change picture"],
+  "shapes": [
+    {
+      "part": "image"
+    },
+    {
+      "part": "badge-pencil"
+    }
+  ]
+}

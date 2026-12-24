@@ -1,0 +1,24 @@
+{
+  "id": "tornado",
+  "title": "Tornado",
+  "category": "weather",
+  "tags": ["twister", "storm", "cyclone", "severe weather"],
+  "shapes": [
+    {
+      "role": "body",
+      "ellipse": [12, 5.25, 9, 3]
+    },
+    {
+      "role": "line",
+      "path": "M6 11.75c3.5 1.75 9.25 1.75 12.75 0"
+    },
+    {
+      "role": "line",
+      "path": "M10.5 16.25c2 1 5.25 1 7.25 0"
+    },
+    {
+      "role": "line",
+      "path": "M10.5 20.75c1 .5 2.5 .5 3.5 0"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "molecule",
+  "title": "Molecule",
+  "category": "education",
+  "tags": ["chemistry", "compound", "formula", "structure"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8.25, 9.5],
+        [14.25, 12.75],
+        [14.25, 18.25],
+        [8.25, 21.5],
+        [2.25, 18.25],
+        [2.25, 12.75]
+      ],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 14.75, 5.25, 16.75]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 9.5, 8.25, 6.75]
+    },
+    {
+      "role": "body",
+      "circle": [8.25, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 12.75, 17.5, 11]
+    },
+    {
+      "role": "body",
+      "circle": [19.5, 10, 2.25]
+    }
+  ]
+}

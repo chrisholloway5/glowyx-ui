@@ -1,0 +1,56 @@
+{
+  "id": "priority-high",
+  "title": "High priority",
+  "category": "work",
+  "tags": ["urgent", "important", "severity", "top"],
+  "shapes": [
+    {
+      "role": "dot",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "rect": [9.75, 9.75, 4.5, 10.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "rect": [9.75, 9.75, 4.5, 10.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 9.75, 4.5, 10.5, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "rect": [17.25, 3.75, 4.5, 16.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "rect": [17.25, 3.75, 4.5, 16.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [17.25, 3.75, 4.5, 16.5, 1.5],
+      "only": "solid"
+    }
+  ],
+  "allow": {
+    "weight": "all three bars are full, which is what sets it apart from medium and low"
+  }
+}

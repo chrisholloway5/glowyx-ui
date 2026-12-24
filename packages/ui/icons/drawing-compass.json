@@ -1,0 +1,31 @@
+{
+  "id": "drawing-compass",
+  "title": "Drawing compass",
+  "category": "design",
+  "tags": ["geometry", "draw circle", "architecture", "precision"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 3.75]
+    },
+    {
+      "role": "body",
+      "circle": [12, 6, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [10.75, 8, 4.5, 17.75]
+    },
+    {
+      "role": "line",
+      "line": [13.25, 8, 19.5, 17.75]
+    },
+    {
+      "role": "line",
+      "arc": [12, 12.5, 9.25, 35, 110]
+    }
+  ],
+  "allow": {
+    "gap": "both legs start on the ring of the hinge"
+  }
+}

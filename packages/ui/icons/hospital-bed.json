@@ -1,0 +1,36 @@
+{
+  "id": "hospital-bed",
+  "title": "Hospital bed",
+  "category": "health",
+  "tags": ["ward", "patient", "inpatient", "care"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 3.75], [2.25, 14.25], [21.25, 14.25]],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 3.75], [2.25, 14.25], [21.75, 14.25]],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [7.5, 9, 2.25]
+    },
+    {
+      "role": "body",
+      "points": [[12.75, 14.25, 0], [12.75, 6.75, 2.25], [21.75, 6.75, 3], [21.75, 14.25, 0]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "path": "M5.25 14.25V18a.75 .75 0 1 1 0 1.5a.75 .75 0 1 1 0-1.5"
+    },
+    {
+      "role": "line",
+      "path": "M18.75 14.25V18a.75 .75 0 1 1 0 1.5a.75 .75 0 1 1 0-1.5"
+    }
+  ]
+}

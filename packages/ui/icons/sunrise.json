@@ -1,0 +1,34 @@
+{
+  "id": "sunrise",
+  "title": "Sunrise",
+  "category": "weather",
+  "tags": ["dawn", "morning", "sun up", "daybreak"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6.75 20.25a5.25 5.25 0 0 1 10.5 0z"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 20.25, 21.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 20.25, 21.75, 20.25],
+      "turn": [225, 12, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 20.25, 21.75, 20.25],
+      "turn": [315, 12, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 3, 12, 11.25]
+    },
+    {
+      "role": "line",
+      "points": [[8.25, 6.75], [12, 3], [15.75, 6.75]]
+    }
+  ]
+}

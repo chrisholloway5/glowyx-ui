@@ -1,0 +1,25 @@
+{
+  "id": "virus",
+  "title": "Virus",
+  "category": "health",
+  "tags": ["disease", "infection", "germ", "malware", "flu"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 5.25]
+    },
+    {
+      "role": "line",
+      "path": "M12 6.75v-3a.75 .75 0 1 0 0-1.5a.75 .75 0 1 0 0 1.5",
+      "repeat": [6, 12, 12]
+    },
+    {
+      "role": "dot",
+      "circle": [10.5, 10.5, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [13.75, 13, 1]
+    }
+  ]
+}

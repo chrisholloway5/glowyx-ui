@@ -1,0 +1,36 @@
+{
+  "id": "split-bill",
+  "title": "Split bill",
+  "category": "business",
+  "tags": ["share costs", "divide", "separate checks", "expenses"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [3.75, 2.25, 3],
+        [20.25, 2.25, 3],
+        [20.25, 21.25],
+        [17.5, 19.25],
+        [14.75, 21.25],
+        [12, 19.25],
+        [9.25, 21.25],
+        [6.5, 19.25],
+        [3.75, 21.25]
+      ],
+      "r": 0.5,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [12, 5.25, 12, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 9.75, 12, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [12, 14.25, 12, 15.75]
+    }
+  ]
+}

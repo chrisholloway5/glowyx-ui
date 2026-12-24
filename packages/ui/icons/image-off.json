@@ -1,0 +1,24 @@
+{
+  "id": "image-off",
+  "title": "Image off",
+  "category": "media",
+  "tags": ["no image", "broken image", "missing photo", "hide"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "circle": [15.75, 9, 1.5]
+    },
+    {
+      "role": "cut",
+      "points": [[5.75, 16.5], [8, 14.25], [10.25, 16.5]],
+      "r": 0.75
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

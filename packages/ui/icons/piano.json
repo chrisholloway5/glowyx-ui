@@ -1,0 +1,13 @@
+{
+  "id": "piano",
+  "title": "Piano",
+  "category": "audio",
+  "tags": ["keyboard", "keys", "instrument", "music"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3] },
+    { "role": "dot", "rect": [6.75, 3.75, 3, 9, 0.75] },
+    { "role": "dot", "rect": [14.25, 3.75, 3, 9, 0.75] },
+    { "role": "cut", "line": [8.25, 12.75, 8.25, 20.25] },
+    { "role": "cut", "line": [15.75, 12.75, 15.75, 20.25] }
+  ]
+}

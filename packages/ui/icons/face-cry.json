@@ -1,0 +1,20 @@
+{
+  "id": "face-cry",
+  "title": "Crying face",
+  "category": "people",
+  "tags": ["tears", "upset", "grief", "emoji"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "cut",
+      "arc": [10, 18, 3, 220, 320]
+    },
+    {
+      "role": "body",
+      "path": "M18.75 13.5c1.5 1.75 3 3.5 3 5.25a3 3 0 0 1-6 0c0-1.75 1.5-3.5 3-5.25z",
+      "clear": 1.5
+    }
+  ]
+}

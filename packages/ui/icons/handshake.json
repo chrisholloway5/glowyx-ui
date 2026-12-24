@@ -1,0 +1,32 @@
+{
+  "id": "handshake",
+  "title": "Handshake",
+  "category": "business",
+  "tags": ["deal", "partnership", "agreement", "cooperation"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 5.25, 2.25, 11.25]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 5.25, 21.75, 11.25]
+    },
+    {
+      "role": "body",
+      "path": "M5.25 6.75h4.25l2.5 1.5l2.5-1.5h4.25v7.25a1.75 1.75 0 0 1-2.25 2.25a1.75 1.75 0 0 1-2.25 2.25a1.75 1.75 0 0 1-2.75 1.25L5.25 14.25z"
+    },
+    {
+      "role": "cut",
+      "path": "M12 8.25L9 10.75a1.5 1.5 0 0 0 2 2.25l2.5-1.75l5.25 2.25"
+    },
+    {
+      "role": "cut",
+      "line": [16.5, 16.25, 15, 15.25]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 18.5, 12.5, 17]
+    }
+  ]
+}

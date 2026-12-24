@@ -1,0 +1,23 @@
+{
+  "id": "arrow-to-top",
+  "title": "Arrow to top",
+  "category": "arrows",
+  "tags": ["to start", "back to top", "move to top", "first"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 12, 17.25, 12],
+      "turn": 270
+    },
+    {
+      "role": "line",
+      "points": [[12, 6.75], [17.25, 12], [12, 17.25]],
+      "turn": 270
+    },
+    {
+      "role": "line",
+      "line": [21.75, 5.25, 21.75, 18.75],
+      "turn": 270
+    }
+  ]
+}

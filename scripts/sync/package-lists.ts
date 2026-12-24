@@ -40,6 +40,8 @@ export function packageExports(library: Library): Exports {
     .sort((a, b) => byPath(a.name, b.name));
   const themes = library.files(`${SOURCES}/themes`).filter((path) => path.endsWith(".css"));
   const light = existsSync(join(library.root, SOURCES, "styles/theme-only.css"));
+  // Thousands of names: they have an index of their own, and the barrel has none of them.
+  const icons = existsSync(join(library.root, "packages/ui/icons"));
   return {
     ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
     "./styles.css": styles("styles.css"),
@@ -51,6 +53,10 @@ export function packageExports(library: Library): Exports {
         { types: `./dist/${module}.d.ts`, default: `./dist/${module}.js` },
       ]),
     ),
+    ...(icons && {
+      "./icons": { types: "./dist/icons/index.d.ts", default: "./dist/icons/index.js" },
+      "./icons/*": { types: "./dist/icons/*.d.ts", default: "./dist/icons/*.js" },
+    }),
     ...Object.fromEntries(
       themes.map((path) => {
         const name = `themes/${posix.basename(path)}`;

@@ -1,0 +1,7 @@
+{
+  "id": "phone",
+  "title": "Phone",
+  "category": "communication",
+  "tags": ["call", "telephone", "receiver", "contact", "ring"],
+  "shapes": [{ "part": "phone" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "playlist",
+  "title": "Playlist",
+  "category": "audio",
+  "tags": ["queue", "songs", "tracks", "up next"],
+  "shapes": [
+    { "role": "body", "circle": [4.5, 11.25, 2.25] },
+    { "role": "line", "path": "M6.75 11.25V3.75c0 2 3.75 2 3.75 4.75", "only": "lines" },
+    { "role": "line", "path": "M6.25 11.25V3.75c0 2 3.75 2 3.75 4.75", "only": "solid" },
+    { "role": "line", "line": [14.25, 5.25, 21.75, 5.25], "soft": true },
+    { "role": "line", "line": [14.25, 11.25, 21.75, 11.25], "soft": true },
+    { "role": "line", "line": [2.25, 18.75, 21.75, 18.75], "soft": true }
+  ]
+}

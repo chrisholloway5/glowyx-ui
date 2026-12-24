@@ -1,0 +1,20 @@
+{
+  "id": "columns-three",
+  "title": "Three columns",
+  "category": "layout",
+  "tags": ["board", "three columns", "equal split", "layout"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 4.5, 13.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 5.25, 4.5, 13.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [17.25, 5.25, 4.5, 13.5, 1.5]
+    }
+  ]
+}

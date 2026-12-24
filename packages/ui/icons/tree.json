@@ -1,0 +1,30 @@
+{
+  "id": "tree",
+  "title": "Tree",
+  "category": "nature",
+  "tags": ["forest", "nature", "park", "oak", "environment"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M7.5 17.25A4.75 4.75 0 0 1 6 8.25a6 6 0 0 1 12 0a4.75 4.75 0 0 1-1.5 9z"
+    },
+    {
+      "role": "cut",
+      "line": [12, 9.75, 12, 17.25],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [12, 9.75, 12, 14.25],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [12, 13.5, 14.25, 11.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 17.25, 12, 21.75]
+    }
+  ]
+}

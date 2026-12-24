@@ -1,0 +1,16 @@
+{
+  "id": "droplets",
+  "title": "Droplets",
+  "category": "weather",
+  "tags": ["humidity", "moisture", "dew point", "liquid"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 6.5a1 1 0 0 1 1.5 0c2.5 2.75 5.5 5.5 5.5 9a6.25 6.25 0 0 1-12.5 0c0-3.5 3-6.25 5.5-9z"
+    },
+    {
+      "role": "body",
+      "path": "M17.75 2.5a.75.75 0 0 1 1 0c1.25 1.25 2.75 2.75 2.75 4.5a3.25 3.25 0 0 1-6.5 0c0-1.75 1.5-3.25 2.75-4.5z"
+    }
+  ]
+}

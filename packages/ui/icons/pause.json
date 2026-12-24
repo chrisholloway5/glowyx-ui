@@ -1,0 +1,16 @@
+{
+  "id": "pause",
+  "title": "Pause",
+  "category": "media",
+  "tags": ["hold", "break", "interrupt", "wait"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 3.75, 4.5, 16.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 3.75, 4.5, 16.5, 1.5]
+    }
+  ]
+}

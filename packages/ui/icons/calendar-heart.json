@@ -1,0 +1,15 @@
+{
+  "id": "calendar-heart",
+  "title": "Calendar with heart",
+  "category": "time",
+  "tags": ["wedding", "date night", "cycle", "save the date"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "role": "dot",
+      "path": "M12.75 19a1.25 1.25 0 0 1-1.5 0c-2-1.5-3.25-2.75-3.25-4.5a2.25 2.25 0 0 1 4-1.25 2.25 2.25 0 0 1 4 1.25c0 1.75-1.25 3-3.25 4.5z"
+    }
+  ]
+}

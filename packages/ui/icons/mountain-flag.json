@@ -1,0 +1,31 @@
+{
+  "id": "mountain-flag",
+  "title": "Goal",
+  "category": "work",
+  "tags": ["goal", "ambition", "objective", "success", "summit"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[11.25, 21.75], [16.5, 12], [21.75, 21.75]],
+      "close": true,
+      "r": 1.5
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 21.75], [9.75, 9], [17.25, 21.75]],
+      "close": true,
+      "r": 1.5,
+      "clear": 1.5
+    },
+    {
+      "role": "line",
+      "line": [9.75, 2.25, 9.75, 10.5]
+    },
+    {
+      "role": "body",
+      "points": [[9.75, 2.25], [16.5, 4.5], [9.75, 6.75]],
+      "r": 0.75,
+      "close": true
+    }
+  ]
+}

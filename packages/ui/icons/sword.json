@@ -1,0 +1,36 @@
+{
+  "id": "sword",
+  "title": "Sword",
+  "category": "games",
+  "tags": ["fight", "weapon", "fantasy", "battle", "attack"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, -1.25, 0.5], [14.25, 1, 0.5], [14.25, 15.75], [9.75, 15.75], [9.75, 1, 0.5]],
+      "close": true,
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [7.5, 15.75, 16.5, 15.75],
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [12, 15.75, 12, 21.25],
+      "turn": 45
+    },
+    {
+      "role": "dot",
+      "circle": [12, 22.75, 1.75],
+      "turn": 45,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [12, 22.75, 1],
+      "turn": 45,
+      "only": "solid"
+    }
+  ]
+}

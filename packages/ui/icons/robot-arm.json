@@ -1,0 +1,33 @@
+{
+  "id": "robot-arm",
+  "title": "Robot arm",
+  "category": "tools",
+  "tags": ["automation", "manufacturing", "assembly", "industry"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [6.75, 17.25, 9, 8.25]
+    },
+    {
+      "role": "line",
+      "points": [[12.75, 5.25], [18.75, 5.25, 1.5], [18.75, 11.25]]
+    },
+    {
+      "role": "body",
+      "circle": [9.75, 5.25, 3]
+    },
+    {
+      "role": "dot",
+      "circle": [9.75, 5.25, 0.75]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 17.25, 9, 4.5, 1.5]
+    },
+    {
+      "role": "line",
+      "points": [[15.75, 15.75], [15.75, 11.25, 1.5], [21.75, 11.25, 1.5], [21.75, 15.75]]
+    }
+  ]
+}

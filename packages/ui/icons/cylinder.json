@@ -1,0 +1,22 @@
+{
+  "id": "cylinder",
+  "title": "Cylinder",
+  "category": "design",
+  "tags": ["3d", "tube", "can", "shape"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 5.25a6.75 3 0 0 1 13.5 0v13.5a6.75 3 0 0 1-13.5 0z"
+    },
+    {
+      "role": "cut",
+      "path": "M5.25 5.25a6.75 3 0 0 0 13.5 0",
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M3.75 5.5C7 9.25 17 9.25 20.25 5.5",
+      "only": "solid"
+    }
+  ]
+}

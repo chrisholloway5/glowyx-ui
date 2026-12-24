@@ -1,0 +1,20 @@
+{
+  "id": "arrow-up-right",
+  "title": "Arrow up right",
+  "category": "arrows",
+  "tags": ["external", "north east", "growth", "open"],
+  "mirror": true,
+  "allow": {
+    "size": "as long as the upright arrows, with the tip on the pixels"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 18.75, 18.75, 5.25]
+    },
+    {
+      "role": "line",
+      "points": [[9, 5.25], [18.75, 5.25], [18.75, 15]]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "network",
+  "title": "Network",
+  "category": "connectivity",
+  "tags": ["lan", "topology", "connected", "nodes"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 5.25, 3]
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 3]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 18.75, 3]
+    },
+    {
+      "role": "line",
+      "line": [12, 8.25, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 15.75], [5.25, 12], [18.75, 12], [18.75, 15.75]],
+      "r": 1.5
+    }
+  ]
+}

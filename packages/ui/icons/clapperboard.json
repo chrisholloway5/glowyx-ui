@@ -1,0 +1,39 @@
+{
+  "id": "clapperboard",
+  "title": "Clapperboard",
+  "category": "media",
+  "tags": ["movie", "scene", "take", "director", "action"],
+  "allow": {
+    "gap": "the stripe lies on the clap bar, which meets the slate beside it at the hinge"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 11.25], [20.25, 11.25, 1.5], [20.25, 21.75, 3.75], [3.75, 21.75, 3.75]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[3.75, 11.25, 0.75], [2.5, 7, 1.5], [19, 2, 1.5], [20.25, 6.25, 1.5]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [7.75, 10, 10, 4.75],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [8.5, 8.25, 10, 4.75],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [13.75, 8.25, 15.75, 3]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 15.75, 12.75, 15.75]
+    }
+  ]
+}

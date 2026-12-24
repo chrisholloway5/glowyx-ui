@@ -1,0 +1,16 @@
+{
+  "id": "file-up",
+  "title": "File upload",
+  "category": "files",
+  "tags": ["upload document", "import", "send file", "submit"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "arrow-mini",
+      "turn": 270,
+      "move": [0, 3]
+    }
+  ]
+}

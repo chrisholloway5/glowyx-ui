@@ -1,0 +1,34 @@
+{
+  "id": "scissors",
+  "title": "Scissors",
+  "category": "design",
+  "tags": ["cut", "trim", "clip", "coupon"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [6.75, 18, 3.75]
+    },
+    {
+      "role": "body",
+      "circle": [17.25, 18, 3.75]
+    },
+    {
+      "role": "hole",
+      "circle": [6.75, 18, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [17.25, 18, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [8.75, 14.75, 16.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [15.25, 14.75, 7.5, 2.25]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pound",
+  "title": "Pound",
+  "category": "math",
+  "tags": ["gbp", "sterling", "money", "currency"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M17.25 8.25A4.5 4.5 0 0 0 8.25 8.25V15C8.25 17.5 7.25 19.25 5.25 20.25H18.75"
+    },
+    {
+      "role": "line",
+      "line": [5.25, 12.75, 14.25, 12.75]
+    }
+  ]
+}

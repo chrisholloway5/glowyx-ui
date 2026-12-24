@@ -1,0 +1,37 @@
+{
+  "id": "train",
+  "title": "Train",
+  "category": "transport",
+  "tags": ["railway", "railroad", "rail", "station", "commute"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 17.25, 3], [5.25, 2.25, 5.25], [18.75, 2.25, 5.25], [18.75, 17.25, 3]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 9.75, 18.75, 9.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 2.25, 12, 9.75]
+    },
+    {
+      "role": "dot",
+      "circle": [8.75, 13.5, 1.25]
+    },
+    {
+      "role": "dot",
+      "circle": [15.25, 13.5, 1.25]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 17.25, 5.25, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 17.25, 18.75, 21.75]
+    }
+  ]
+}

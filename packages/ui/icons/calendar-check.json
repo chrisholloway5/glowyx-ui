@@ -1,0 +1,10 @@
+{
+  "id": "calendar-check",
+  "title": "Calendar with tick",
+  "category": "time",
+  "tags": ["booked", "confirmed", "appointment", "event done"],
+  "shapes": [
+    { "part": "calendar" },
+    { "role": "cut", "points": [[8.75, 15.25], [11, 17.5], [15.25, 13]] }
+  ]
+}

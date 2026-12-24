@@ -1,0 +1,19 @@
+{
+  "id": "file-audio",
+  "title": "Audio file",
+  "category": "files",
+  "tags": ["sound", "music", "mp3", "song", "recording"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "dot",
+      "circle": [10.25, 17.25, 1.75]
+    },
+    {
+      "role": "cut",
+      "path": "M11.25 17.25V11.25c0 1.75 3 1.75 3 4"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "yoga",
+  "title": "Yoga",
+  "category": "sports",
+  "tags": ["meditation", "mindfulness", "relax", "wellness", "balance"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[4.5, 14.25], [12, 9.75, 0.75], [19.5, 14.25]]
+    },
+    {
+      "role": "line",
+      "line": [12, 9.75, 12, 14.25]
+    },
+    {
+      "role": "body",
+      "points": [[12, 14.25, 0.75], [25, 21.75, 1.25], [-1, 21.75, 1.25]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [9, 21.75, 14.25, 18.75]
+    }
+  ]
+}

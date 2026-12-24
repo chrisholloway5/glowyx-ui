@@ -1,0 +1,25 @@
+{
+  "id": "kick-scooter",
+  "title": "Kick scooter",
+  "category": "transport",
+  "tags": ["e-scooter", "micromobility", "rental", "ride"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[12, 3.75], [15.75, 3.75, 1], [18.75, 16.5]]
+    },
+    {
+      "role": "line",
+      "points": [[7.5, 18.75], [12.75, 18.75, 2.25], [17.25, 10.5]]
+    }
+  ]
+}

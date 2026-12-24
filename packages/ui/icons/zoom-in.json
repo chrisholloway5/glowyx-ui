@@ -1,0 +1,8 @@
+{
+  "id": "zoom-in",
+  "title": "Zoom in",
+  "category": "interface",
+  "tags": ["magnify", "enlarge", "closer", "increase", "magnifying glass"],
+  "shapes": [{ "part": "lens" }, { "part": "mark-plus", "move": [-1.5, -1.5] }],
+  "allow": { "pixels": "the mark sits in the middle of the lens" }
+}

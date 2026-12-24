@@ -1,0 +1,20 @@
+{
+  "id": "chart-gantt",
+  "title": "Gantt chart",
+  "category": "charts",
+  "tags": ["project plan", "schedule", "timeline", "tasks"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 9, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 9.75, 10.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [12.75, 17.25, 9, 4.5, 1.5]
+    }
+  ]
+}

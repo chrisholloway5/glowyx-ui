@@ -1,0 +1,14 @@
+{
+  "id": "calendar-pencil",
+  "title": "Calendar edit",
+  "category": "time",
+  "tags": ["edit event", "change date", "reschedule", "move appointment"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "part": "badge-pencil"
+    }
+  ]
+}

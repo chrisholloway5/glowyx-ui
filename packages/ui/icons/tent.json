@@ -1,0 +1,25 @@
+{
+  "id": "tent",
+  "title": "Tent",
+  "category": "travel",
+  "tags": ["camping", "outdoor", "campsite", "festival"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M10.75 4.5a1.25 1.25 0 0 1 2.5 0c1.25 5.25 4 9.75 7.75 12.75a1.75 1.75 0 0 1-1 3H4a1.75 1.75 0 0 1-1-3C6.75 14.25 9.5 9.75 10.75 4.5z"
+    },
+    {
+      "role": "cut",
+      "points": [[7.75, 20.25], [12, 12], [16.25, 20.25]],
+      "r": 0.75,
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "only": "solid",
+      "points": [[8.5, 21.25], [12, 13.25], [15.5, 21.25]],
+      "r": 0.5,
+      "close": true
+    }
+  ]
+}

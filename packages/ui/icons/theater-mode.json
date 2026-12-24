@@ -1,0 +1,20 @@
+{
+  "id": "theater-mode",
+  "title": "Theater mode",
+  "category": "media",
+  "tags": ["theatre mode", "wide view", "cinema mode", "player size"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 6.75, 19.5, 10.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 21.75, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 20.25, 21.75, 20.25]
+    }
+  ]
+}

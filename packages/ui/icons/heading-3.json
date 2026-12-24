@@ -1,0 +1,24 @@
+{
+  "id": "heading-3",
+  "title": "Heading 3",
+  "category": "text",
+  "tags": ["h3", "subsection", "headline", "level three"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 2.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 3.75, 11.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 11.25, 12]
+    },
+    {
+      "role": "line",
+      "path": "M15.75 11.25h5.5l-3.25 3.5h.75a2.75 2.75 0 1 1-2.75 3.75"
+    }
+  ]
+}

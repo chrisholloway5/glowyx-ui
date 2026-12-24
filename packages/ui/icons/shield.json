@@ -1,0 +1,11 @@
+{
+  "id": "shield",
+  "title": "Shield",
+  "category": "security",
+  "tags": ["security", "protection", "safe", "defense", "defence"],
+  "shapes": [
+    {
+      "part": "shield"
+    }
+  ]
+}

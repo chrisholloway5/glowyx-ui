@@ -1,0 +1,16 @@
+{
+  "id": "underline",
+  "title": "Underline",
+  "category": "text",
+  "tags": ["format", "text", "emphasis", "line"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M6.75 2.25v7.5a5.25 5.25 0 0 0 10.5 0v-7.5"
+    },
+    {
+      "role": "line",
+      "line": [5.25, 20.25, 18.75, 20.25]
+    }
+  ]
+}

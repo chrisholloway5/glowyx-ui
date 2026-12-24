@@ -1,0 +1,7 @@
+{
+  "title": "Exclamation mark for a frame",
+  "shapes": [
+    { "role": "cut", "line": [12, 7.5, 12, 12.75] },
+    { "role": "dot", "circle": [12, 16.25, 1] }
+  ]
+}

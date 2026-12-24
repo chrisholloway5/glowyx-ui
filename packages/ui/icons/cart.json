@@ -1,0 +1,8 @@
+{
+  "id": "cart",
+  "title": "Shopping cart",
+  "category": "commerce",
+  "tags": ["shop", "trolley", "basket", "checkout", "buy"],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }]
+}

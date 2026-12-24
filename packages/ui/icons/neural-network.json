@@ -1,0 +1,36 @@
+{
+  "id": "neural-network",
+  "title": "Neural network",
+  "category": "ai",
+  "tags": ["deep learning", "layers", "model", "machine learning"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [4.5, 7.5, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [4.5, 16.5, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [12, 4.5, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [12, 12, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [12, 19.5, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [19.5, 12, 2.25]
+    },
+    {
+      "role": "line",
+      "path": "M6.75 6.5L9.75 5.5M6.5 8.75L10 10.75M6.5 15.25L10 13.25M6.75 17.5L9.75 18.5M13.75 6.25L17.75 10.25M14.25 12L17.25 12M13.75 17.75L17.75 13.75"
+    }
+  ]
+}

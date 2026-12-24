@@ -1,0 +1,16 @@
+{
+  "id": "kettlebell",
+  "title": "Kettlebell",
+  "category": "sports",
+  "tags": ["gym", "strength", "workout", "strength training"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M9 21.75a1.5 1.5 0 0 1-.75-.25a7.5 7.5 0 1 1 7.5 0a1.5 1.5 0 0 1-.75.25z"
+    },
+    {
+      "role": "line",
+      "points": [[8.25, 8.5], [7.5, 2.25, 1.5], [16.5, 2.25, 1.5], [15.75, 8.5]]
+    }
+  ]
+}

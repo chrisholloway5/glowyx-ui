@@ -1,0 +1,26 @@
+{
+  "id": "chart-area",
+  "title": "Area chart",
+  "category": "charts",
+  "tags": ["volume", "trend", "cumulative", "graph"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 3.75], [3.75, 20.25], [20.25, 20.25]],
+      "r": 3
+    },
+    {
+      "role": "body",
+      "points": [
+        [6.75, 17.25],
+        [6.75, 11.25],
+        [10.5, 7.5],
+        [14.25, 11.25],
+        [20.25, 5.25],
+        [20.25, 17.25]
+      ],
+      "r": 1.5,
+      "close": true
+    }
+  ]
+}

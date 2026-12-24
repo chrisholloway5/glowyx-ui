@@ -1,0 +1,20 @@
+{
+  "id": "distribute-x",
+  "title": "Distribute horizontally",
+  "category": "design",
+  "tags": ["spread", "equal spacing", "space evenly", "justify"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [3.75, 2.25, 3.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 2.25, 20.25, 21.75]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 5.25, 7.5, 13.5, 2.25]
+    }
+  ]
+}

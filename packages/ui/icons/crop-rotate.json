@@ -1,0 +1,36 @@
+{
+  "id": "crop-rotate",
+  "title": "Crop and rotate",
+  "category": "media",
+  "tags": ["straighten", "rotate image", "adjust", "turn"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 9.75], [12.75, 9.75, 0.75], [12.75, 17.25], [5.25, 17.25, 0.75]],
+      "close": true
+    },
+    {
+      "role": "hole",
+      "rect": [5.5, 10, 7, 7, 0],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 6.75], [5.25, 17.25], [15.75, 17.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 9.75], [12.75, 9.75], [12.75, 20.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "path": "M11.25 3.75h3a4.5 4.5 0 0 1 4.5 4.5v4.5"
+    },
+    {
+      "role": "line",
+      "points": [[16.25, 10.25], [18.75, 12.75], [21.25, 10.25]]
+    }
+  ]
+}

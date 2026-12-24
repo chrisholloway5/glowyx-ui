@@ -1,0 +1,15 @@
+{
+  "id": "file-sparkle",
+  "title": "AI document",
+  "category": "ai",
+  "tags": ["summarize", "summarise", "generate text", "ai writing"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "dot",
+      "path": "M11.5 11A0.5 0.5 0 0 1 12.5 11C13 13.25 13.75 14 16 14.5A0.5 0.5 0 0 1 16 15.5C13.75 16 13 16.75 12.5 19A0.5 0.5 0 0 1 11.5 19C11 16.75 10.25 16 8 15.5A0.5 0.5 0 0 1 8 14.5C10.25 14 11 13.25 11.5 11Z"
+    }
+  ]
+}

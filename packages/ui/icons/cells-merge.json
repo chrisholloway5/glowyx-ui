@@ -1,0 +1,36 @@
+{
+  "id": "cells-merge",
+  "title": "Merge cells",
+  "category": "text",
+  "tags": ["combine cells", "join", "span", "table"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 3.75, 12, 7.5]
+    },
+    {
+      "role": "cut",
+      "line": [12, 16.5, 12, 20.25]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 12, 9.75, 12]
+    },
+    {
+      "role": "cut",
+      "points": [[7.5, 9.75], [9.75, 12], [7.5, 14.25]]
+    },
+    {
+      "role": "cut",
+      "line": [18.75, 12, 14.25, 12]
+    },
+    {
+      "role": "cut",
+      "points": [[16.5, 9.75], [14.25, 12], [16.5, 14.25]]
+    }
+  ]
+}

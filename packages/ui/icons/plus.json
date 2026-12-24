@@ -1,0 +1,10 @@
+{
+  "id": "plus",
+  "title": "Plus",
+  "category": "interface",
+  "tags": ["add", "new", "create", "insert", "increase", "more"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 12, 20.25, 12] },
+    { "role": "line", "line": [12, 3.75, 12, 20.25] }
+  ]
+}

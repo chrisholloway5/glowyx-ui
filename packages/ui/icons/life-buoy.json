@@ -1,0 +1,29 @@
+{
+  "id": "life-buoy",
+  "title": "Life buoy",
+  "category": "status",
+  "tags": ["support", "rescue", "help center", "help centre", "safety"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "hole",
+      "circle": [12, 12, 4.5]
+    },
+    {
+      "role": "dot",
+      "rect": [10.75, 2.25, 2.5, 5.25, 0],
+      "turn": 45,
+      "repeat": [4, 12, 12],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "rect": [10.5, 2.75, 3, 3.5, 0.5],
+      "turn": 45,
+      "repeat": [4, 12, 12],
+      "only": "solid"
+    }
+  ]
+}

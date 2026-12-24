@@ -1,0 +1,22 @@
+{
+  "id": "wheelchair",
+  "title": "Wheelchair",
+  "category": "health",
+  "tags": ["accessible", "disability", "mobility", "step-free"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [9.75, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[9.75, 9.75], [9.75, 14.25], [15.75, 14.25], [18, 20.25], [20.25, 20.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "arc": [9.75, 15.75, 6, 50, 235]
+    }
+  ]
+}

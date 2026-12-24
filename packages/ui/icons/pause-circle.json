@@ -1,0 +1,19 @@
+{
+  "id": "pause-circle",
+  "title": "Pause in circle",
+  "category": "media",
+  "tags": ["on hold", "paused", "interrupt", "break"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 8.25, 9.75, 15.75]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 8.25, 14.25, 15.75]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cup",
+  "title": "Cup",
+  "category": "food",
+  "tags": ["coffee", "tea", "mug", "drink", "break", "cafe"],
+  "shapes": [
+    { "role": "body", "path": "M2.25 8.25h15v7.5a4.5 4.5 0 0 1-4.5 4.5h-6a4.5 4.5 0 0 1-4.5-4.5z" },
+    { "role": "line", "path": "M17.25 9.75h1.5a3 3 0 0 1 0 6h-1.5" },
+    { "role": "line", "line": [7.5, 2.25, 7.5, 4.5] },
+    { "role": "line", "line": [12, 2.25, 12, 4.5] }
+  ]
+}

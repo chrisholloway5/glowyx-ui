@@ -1,0 +1,22 @@
+{
+  "id": "tennis-ball",
+  "title": "Tennis ball",
+  "category": "sports",
+  "tags": ["tennis", "padel", "match", "court"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "cut",
+      "arc": [0, 12, 8.5, -53.55, 53.55],
+      "turn": -45
+    },
+    {
+      "role": "cut",
+      "arc": [24, 12, 8.5, 126.45, 233.55],
+      "turn": -45
+    }
+  ]
+}

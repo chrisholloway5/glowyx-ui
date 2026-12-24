@@ -1,0 +1,14 @@
+{
+  "id": "package-search",
+  "title": "Package search",
+  "category": "commerce",
+  "tags": ["track order", "tracking", "find shipment", "where is my order"],
+  "shapes": [
+    {
+      "part": "package"
+    },
+    {
+      "part": "badge-search"
+    }
+  ]
+}

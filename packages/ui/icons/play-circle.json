@@ -1,0 +1,17 @@
+{
+  "id": "play-circle",
+  "title": "Play in circle",
+  "category": "media",
+  "tags": ["watch video", "start", "preview", "listen"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "hole",
+      "points": [[9.75, 7.5], [17.25, 12], [9.75, 16.5]],
+      "r": 1.25,
+      "close": true
+    }
+  ]
+}

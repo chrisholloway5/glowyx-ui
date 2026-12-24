@@ -1,0 +1,25 @@
+{
+  "id": "cloud-lightning",
+  "title": "Thunderstorm",
+  "category": "weather",
+  "tags": ["thunder", "lightning", "storm", "severe weather"],
+  "shapes": [
+    {
+      "part": "cloud",
+      "move": [0, -3]
+    },
+    {
+      "role": "dot",
+      "points": [
+        [14.25, 10.25, 0.5],
+        [8, 18, 0.75],
+        [11.5, 18],
+        [10, 23.5, 0.5],
+        [16.25, 15.75, 0.75],
+        [12.75, 15.75]
+      ],
+      "close": true,
+      "clear": 1.5
+    }
+  ]
+}

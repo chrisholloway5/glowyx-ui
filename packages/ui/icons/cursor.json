@@ -1,0 +1,22 @@
+{
+  "id": "cursor",
+  "title": "Cursor",
+  "category": "design",
+  "tags": ["pointer", "mouse", "select tool", "arrow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.5, 2.5],
+        [19.5, 8.5],
+        [14, 11.25],
+        [20.5, 17.75],
+        [17.75, 20.5],
+        [11.25, 14],
+        [8.5, 19.5]
+      ],
+      "r": 1,
+      "close": true
+    }
+  ]
+}

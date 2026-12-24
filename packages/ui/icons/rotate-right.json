@@ -1,0 +1,23 @@
+{
+  "id": "rotate-right",
+  "title": "Rotate right",
+  "category": "arrows",
+  "tags": ["turn", "clockwise", "90 degrees", "orientation"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 11.25, 10.5, 10.5, 2.25],
+      "flip": "x"
+    },
+    {
+      "role": "line",
+      "points": [[20.25, 17.25], [20.25, 5.25, 5.25], [8.25, 5.25]],
+      "flip": "x"
+    },
+    {
+      "role": "line",
+      "points": [[11.25, 2.25], [8.25, 5.25], [11.25, 8.25]],
+      "flip": "x"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "angle",
+  "title": "Angle",
+  "category": "math",
+  "tags": ["degrees", "geometry", "slope", "rotation"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[17.25, 3.75], [2.25, 18.75], [21.75, 18.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "arc": [2.25, 18.75, 10.5, 315, 360],
+      "soft": true
+    }
+  ]
+}

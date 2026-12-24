@@ -1,0 +1,20 @@
+{
+  "id": "pi",
+  "title": "Pi",
+  "category": "math",
+  "tags": ["constant", "circle", "mathematics", "formula"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M3.75 7.5A2.25 2.25 0 0 1 6 5.25H20.25"
+    },
+    {
+      "role": "line",
+      "path": "M8.25 5.25C8.25 11.25 7.75 15.5 6 18.75"
+    },
+    {
+      "role": "line",
+      "path": "M15.75 5.25V15.75A3 3 0 0 0 18.75 18.75H19.5"
+    }
+  ]
+}

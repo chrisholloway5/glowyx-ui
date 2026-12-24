@@ -1,0 +1,14 @@
+{
+  "id": "calendar-minus",
+  "title": "Calendar with minus",
+  "category": "time",
+  "tags": ["remove event", "day off", "unschedule", "delete date"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "part": "badge-minus"
+    }
+  ]
+}

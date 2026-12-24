@@ -1,0 +1,28 @@
+{
+  "id": "floor-plan",
+  "title": "Floor plan",
+  "category": "buildings",
+  "tags": ["layout", "apartment", "rooms", "architecture", "blueprint"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 3.75, 16.5, 16.5, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 3.75, 9.75, 12.75]
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 12.75, 6, 12.75]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 11.25, 20.25, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 16.5, 14.25, 20.25]
+    }
+  ]
+}

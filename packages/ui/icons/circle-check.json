@@ -1,0 +1,14 @@
+{
+  "id": "circle-check",
+  "title": "Check in circle",
+  "category": "status",
+  "tags": ["success", "done", "complete", "valid", "approved"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "part": "mark-check"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "screen-share",
+  "title": "Share screen",
+  "category": "communication",
+  "tags": ["present", "screen sharing", "cast screen", "show"],
+  "shapes": [
+    {
+      "part": "monitor"
+    },
+    {
+      "part": "arrow-mini",
+      "turn": 270,
+      "move": [0, -1.5]
+    }
+  ]
+}

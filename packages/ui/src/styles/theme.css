@@ -8,3 +8,5 @@
 
 /* The classes of every component. theme-only.css leaves this folder out, and the later line wins. */
 @source "./";
+/* The icons are path data and nothing else: their one class is in lib. */
+@source not "./icons";

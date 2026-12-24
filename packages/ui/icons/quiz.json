@@ -1,0 +1,32 @@
+{
+  "id": "quiz",
+  "title": "Quiz",
+  "category": "education",
+  "tags": ["test", "exam", "questions", "grading", "assessment"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 2.25, 16.5, 19.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "points": [[7, 8.25], [8.5, 9.75], [11, 6.75]]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 8.25, 16.5, 8.25]
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 14.25, 10.5, 17.25]
+    },
+    {
+      "role": "cut",
+      "line": [10.5, 14.25, 7.5, 17.25]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 15.75, 16.5, 15.75]
+    }
+  ]
+}

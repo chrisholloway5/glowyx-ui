@@ -1,0 +1,11 @@
+{
+  "id": "database",
+  "title": "Database",
+  "category": "data",
+  "tags": ["storage", "sql", "data", "records", "backend"],
+  "shapes": [
+    {
+      "part": "database"
+    }
+  ]
+}

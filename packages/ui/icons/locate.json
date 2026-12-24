@@ -1,0 +1,21 @@
+{
+  "id": "locate",
+  "title": "My location",
+  "category": "maps",
+  "tags": ["current location", "gps", "find me", "position"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 6]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 6],
+      "repeat": [4, 12, 12]
+    }
+  ]
+}

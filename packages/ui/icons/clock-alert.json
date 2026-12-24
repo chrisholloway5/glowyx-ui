@@ -1,0 +1,14 @@
+{
+  "id": "clock-alert",
+  "title": "Clock with alert",
+  "category": "time",
+  "tags": ["overdue", "late", "deadline", "expired"],
+  "shapes": [
+    {
+      "part": "dial"
+    },
+    {
+      "part": "badge-alert"
+    }
+  ]
+}

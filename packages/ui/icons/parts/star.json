@@ -1,0 +1,4 @@
+{
+  "title": "Star with soft tips",
+  "shapes": [{ "role": "body", "star": [12, 12.75, 10.75, 5.25, 5], "r": 1.25 }]
+}

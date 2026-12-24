@@ -1,0 +1,15 @@
+{
+  "id": "calendar-x",
+  "title": "Calendar with cross",
+  "category": "time",
+  "tags": ["cancelled", "canceled event", "unavailable", "holiday"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "part": "mark-cross",
+      "move": [0, 3.75]
+    }
+  ]
+}

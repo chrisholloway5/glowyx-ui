@@ -1,0 +1,26 @@
+{
+  "id": "test-tube",
+  "title": "Test tube",
+  "category": "education",
+  "tags": ["lab sample", "experiment", "chemistry", "blood test"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 3.75H15.75V19.5A3.75 3.75 0 0 1 8.25 19.5Z",
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [6.75, 3.75, 17.25, 3.75],
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 11.25, 18, 11.25]
+    },
+    {
+      "role": "dot",
+      "circle": [9.25, 15.25, 1]
+    }
+  ]
+}

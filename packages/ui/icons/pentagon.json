@@ -1,0 +1,14 @@
+{
+  "id": "pentagon",
+  "title": "Pentagon",
+  "category": "design",
+  "tags": ["shape", "geometry", "five sides", "polygon"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 9.25], [18.25, 21.75], [5.75, 21.75], [1.75, 9.25]],
+      "r": 2.25,
+      "close": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "folder-user",
+  "title": "Shared folder",
+  "category": "files",
+  "tags": ["team folder", "shared", "people", "client files"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-user"
+    }
+  ]
+}

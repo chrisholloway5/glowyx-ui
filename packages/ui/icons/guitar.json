@@ -1,0 +1,17 @@
+{
+  "id": "guitar",
+  "title": "Guitar",
+  "category": "audio",
+  "tags": ["instrument", "strings", "band", "acoustic"],
+  "shapes": [
+    { "role": "body", "rect": [10.25, 0, 3.5, 3.75, 0.75], "turn": 45 },
+    { "role": "line", "line": [12, 3.75, 12, 8.75], "turn": 45 },
+    {
+      "role": "body",
+      "path": "M12 8.75c2.5 0 4 1.5 4 3.5c0 1.25-.75 1.75-.75 2.5c0 1 2 1.5 2 3.5a5.25 5.25 0 0 1-10.5 0c0-2 2-2.5 2-3.5c0-.75-.75-1.25-.75-2.5c0-2 1.5-3.5 4-3.5z",
+      "turn": 45
+    },
+    { "role": "dot", "circle": [12, 14, 1.25], "turn": 45 },
+    { "role": "cut", "line": [10, 19, 14, 19], "turn": 45 }
+  ]
+}

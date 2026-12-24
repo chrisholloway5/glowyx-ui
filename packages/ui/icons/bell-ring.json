@@ -1,0 +1,11 @@
+{
+  "id": "bell-ring",
+  "title": "Ringing bell",
+  "category": "interface",
+  "tags": ["new notification", "alarm", "active", "sound"],
+  "shapes": [
+    { "part": "bell" },
+    { "role": "line", "arc": [12, 9, 9.75, 184, 222] },
+    { "role": "line", "arc": [12, 9, 9.75, 318, 356] }
+  ]
+}

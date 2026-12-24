@@ -1,0 +1,14 @@
+{
+  "id": "file-search",
+  "title": "File search",
+  "category": "files",
+  "tags": ["find in file", "preview", "inspect", "look up"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "badge-search"
+    }
+  ]
+}

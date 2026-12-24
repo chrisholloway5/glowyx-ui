@@ -1,0 +1,34 @@
+{
+  "id": "layers-plus",
+  "title": "Layers with plus",
+  "category": "design",
+  "tags": ["new layer", "add level", "duplicate layer", "insert layer"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.25, 1.5], [21.75, 7.5, 1.5], [12, 12.75, 1.5], [2.25, 7.5, 1.5]],
+      "close": true,
+      "move": [0, 9]
+    },
+    {
+      "role": "body",
+      "points": [[12, 2.25, 1.5], [21.75, 7.5, 1.5], [12, 12.75, 1.5], [2.25, 7.5, 1.5]],
+      "close": true,
+      "move": [0, 4.5],
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "points": [[12, 2.25, 1.5], [21.75, 7.5, 1.5], [12, 12.75, 1.5], [2.25, 7.5, 1.5]],
+      "close": true,
+      "clear": 1.5
+    },
+    {
+      "part": "badge-plus",
+      "clear": {
+        "points": [[12.75, 14.75], [22.5, 9.25], [24, 24], [12.75, 24]],
+        "close": true
+      }
+    }
+  ]
+}

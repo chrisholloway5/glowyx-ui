@@ -1,0 +1,32 @@
+{
+  "id": "read-aloud",
+  "title": "Read aloud",
+  "category": "ai",
+  "tags": ["text to speech", "listen", "speak", "narrate", "voice"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 21.75, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 8.25, 8.25, 8.25]
+    },
+    {
+      "role": "body",
+      "points": [
+        [6.75, 12.75, 0.75],
+        [9.75, 12.75, 0.5],
+        [14.25, 8.5, 0.75],
+        [14.25, 21.5, 0.75],
+        [9.75, 17.25, 0.5],
+        [6.75, 17.25, 0.75]
+      ],
+      "close": true
+    },
+    {
+      "role": "line",
+      "arc": [12.75, 15, 6, 320, 400]
+    }
+  ]
+}

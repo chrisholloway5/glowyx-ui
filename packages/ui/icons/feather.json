@@ -1,0 +1,26 @@
+{
+  "id": "feather",
+  "title": "Feather",
+  "category": "nature",
+  "tags": ["light", "lightweight", "write", "bird", "soft"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M21 3c-6 0-10.5 1.75-12.5 5.5c-1.25 2.25-1.25 4.75-.75 7.75c3.25.25 5.5 0 7.25-1l-1.25-2.5l4-.5c2.25-2.5 3.25-5.5 3.25-9.25z"
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 8.25, 7.75, 16.25],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 8.25, 9.75, 14.25],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [7.75, 16.25, 3, 21]
+    }
+  ]
+}

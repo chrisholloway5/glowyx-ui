@@ -1,0 +1,20 @@
+{
+  "id": "video-off",
+  "title": "Video camera off",
+  "category": "media",
+  "tags": ["camera off", "no video", "stop video", "disable camera"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[15.75, 10.75], [21.75, 6.75, 1.5], [21.75, 17.25, 1.5], [15.75, 13.25]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 13.5, 13.5, 3.75]
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

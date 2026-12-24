@@ -1,0 +1,16 @@
+{
+  "id": "panel-top",
+  "title": "Top panel",
+  "category": "layout",
+  "tags": ["header", "toolbar", "navbar", "app bar"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "rect": [4.5, 6, 15, 3, 1]
+    }
+  ]
+}

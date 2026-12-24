@@ -1,0 +1,17 @@
+{
+  "id": "file-video",
+  "title": "Video file",
+  "category": "files",
+  "tags": ["movie", "clip", "mp4", "recording"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "dot",
+      "points": [[9.5, 11.25], [16, 15.25], [9.5, 19.25]],
+      "r": 1,
+      "close": true
+    }
+  ]
+}

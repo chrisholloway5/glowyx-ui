@@ -1,0 +1,13 @@
+{
+  "id": "arrow-left",
+  "title": "Arrow left",
+  "category": "arrows",
+  "tags": ["back", "previous", "west", "return"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "arrow",
+      "flip": "x"
+    }
+  ]
+}

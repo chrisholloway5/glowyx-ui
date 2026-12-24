@@ -1,0 +1,18 @@
+{
+  "id": "cloud-moon",
+  "title": "Moon behind cloud",
+  "category": "weather",
+  "tags": ["cloudy night", "forecast", "evening", "night weather"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M14.5 2.25A6.5 6.5 0 1 0 21.75 9.5A5 5 0 0 1 14.5 2.25Z"
+    },
+    {
+      "role": "body",
+      "path": "M5.75 20.25A3.5 3.5 0 0 1 4.5 13.5 4.75 4.75 0 0 1 13.75 13.25 3.5 3.5 0 0 1 14 20.25z",
+      "move": [0, 1.5],
+      "clear": 1.5
+    }
+  ]
+}

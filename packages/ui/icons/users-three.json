@@ -1,0 +1,29 @@
+{
+  "id": "users-three",
+  "title": "Community",
+  "category": "people",
+  "tags": ["group", "crowd", "team", "department", "audience"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [4.5, 10.75, 2]
+    },
+    {
+      "role": "body",
+      "circle": [19.5, 10.75, 2]
+    },
+    {
+      "role": "body",
+      "path": "M2.25 18a2.25 2.25 0 0 1 2.25-2.25h15a2.25 2.25 0 0 1 2.25 2.25 2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25z"
+    },
+    {
+      "role": "body",
+      "path": "M7.5 17.25a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v.75a2.25 2.25 0 0 1-2.25 2.25h-4.5a2.25 2.25 0 0 1-2.25-2.25z",
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "circle": [12, 7.5, 3.25]
+    }
+  ]
+}

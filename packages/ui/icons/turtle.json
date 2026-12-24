@@ -1,0 +1,41 @@
+{
+  "id": "turtle",
+  "title": "Turtle",
+  "category": "nature",
+  "tags": ["slow", "tortoise", "animal", "speed"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M16.25 9.75c.5-1 1.5-1.5 2.5-1.5a3 3 0 0 1 0 6h-1.5z"
+    },
+    {
+      "role": "body",
+      "path": "M4.5 14.25v3a1.5 1.5 0 0 0 1.5 1.5h.75a1.5 1.5 0 0 0 1.5-1.5v-3z"
+    },
+    {
+      "role": "body",
+      "path": "M11.25 14.25v3a1.5 1.5 0 0 0 1.5 1.5h.75a1.5 1.5 0 0 0 1.5-1.5v-3z"
+    },
+    {
+      "role": "body",
+      "path": "M2.25 14.25a7.5 9 0 0 1 15 0z",
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "path": "M2.25 14.25a7.5 9 0 0 1 15 0z",
+      "only": "solid",
+      "clear": 1.25
+    },
+    {
+      "role": "cut",
+      "points": [[5.25, 14.25], [7.5, 9.75], [12, 9.75], [14.25, 14.25]],
+      "r": 0.75
+    }
+  ],
+  "allow": {
+    "gap": "the head and the front leg both end on the rim of the shell",
+    "pixels": "the legs stand evenly under the shell, one side of each is sharp"
+  }
+}

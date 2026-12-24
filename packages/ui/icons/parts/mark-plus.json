@@ -1,0 +1,7 @@
+{
+  "title": "Plus for a frame",
+  "shapes": [
+    { "role": "cut", "line": [8.25, 12, 15.75, 12] },
+    { "role": "cut", "line": [12, 8.25, 12, 15.75] }
+  ]
+}

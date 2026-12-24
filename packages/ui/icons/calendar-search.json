@@ -1,0 +1,14 @@
+{
+  "id": "calendar-search",
+  "title": "Calendar search",
+  "category": "time",
+  "tags": ["find date", "availability", "look up event", "find event"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "part": "badge-search"
+    }
+  ]
+}

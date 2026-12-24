@@ -1,0 +1,13 @@
+{
+  "id": "phone-down",
+  "title": "Hang up",
+  "category": "communication",
+  "tags": ["end call", "decline", "hang up", "leave"],
+  "shapes": [
+    {
+      "part": "phone",
+      "turn": 135,
+      "move": [0, 1.75]
+    }
+  ]
+}

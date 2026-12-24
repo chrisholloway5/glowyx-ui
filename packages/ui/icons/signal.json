@@ -1,0 +1,26 @@
+{
+  "id": "signal",
+  "title": "Signal",
+  "category": "connectivity",
+  "tags": ["reception", "mobile network", "bars", "coverage"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 15.75, 5.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [9.75, 11.25, 9.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 6.75, 14.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 3.75, 18.75, 20.25],
+      "soft": true
+    }
+  ]
+}

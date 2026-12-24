@@ -1,0 +1,24 @@
+{
+  "id": "joystick",
+  "title": "Joystick",
+  "category": "games",
+  "tags": ["arcade", "retro game", "controller", "play"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 5.25, 3]
+    },
+    {
+      "role": "line",
+      "line": [12, 8.25, 12, 15.75]
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 15.75, 16.5, 6, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 18.75, 16.5, 18.75]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 /**
+/**
  * Verifies what an app bundles from the built package: Button brings no chart or effect code, each
- * chart and effect comes without the others, and the effects of size-budgets.ts fit their budgets
- * with all that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with
- * one line per problem, or prints `size ok (<n> charts and effects)`. Run:
- * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
- * node_modules (default: this repo).
+ * chart and effect comes without the others, an icon brings only itself, and the effects of
+ * size-budgets.ts fit their budgets with all that they bring. What a piece's own file weighs is
+ * size.ts's work. Exits non-zero with one line per problem, or prints `size ok (<n> charts and
+ * effects)`. Run: `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui
+ * in its node_modules (default: this repo).
  */
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, createLogger, type Rolldown } from "vite";
 import { effects } from "./size-budgets.ts";
@@ -36,10 +37,14 @@ interface Bundle {
 }
 
 /**
- * A production build, called `label` in problems, whose one module imports `names` from glowyx-ui.
+ * A production build, called `label` in problems, whose one module imports `names` from `source`.
  * Gives nothing for a build that fails, whose problems it adds.
  */
-async function bundle(label: string, names: readonly string[]): Promise<Bundle | undefined> {
+async function bundle(
+  label: string,
+  names: readonly string[],
+  source = "glowyx-ui",
+): Promise<Bundle | undefined> {
   const entry = "\0entry";
   const list = names.join(", ");
   const result = await build({
@@ -53,7 +58,7 @@ async function bundle(label: string, names: readonly string[]): Promise<Bundle |
         name: "entry",
         resolveId: (id) => (id === entry ? id : undefined),
         load: (id) =>
-          id === entry ? `import { ${list} } from "glowyx-ui"; export { ${list} };` : undefined,
+          id === entry ? `import { ${list} } from "${source}"; export { ${list} };` : undefined,
       },
     ],
     build: {
@@ -141,7 +146,22 @@ await Promise.all(
     for (const [i, path] of queue) results[i] = await checkPiece(path);
   }),
 );
-problems.push(...results.flat());
+problems.push(...results.flat(), ...(await checkIcon()));
+
+/** One icon in one style: its paths, and the few lines that all icons share. */
+async function checkIcon(): Promise<string[]> {
+  const icon = await bundle("CalendarIcon", ["CalendarIcon"], "glowyx-ui/icons");
+  if (!icon) return [];
+  const others = icon.files
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => /\/dist\/icons\/(?!calendar\.js|index\.js)/.test(file))
+    .map((file) => basename(file));
+  return [
+    // There may be a thousand of them, and a few tell enough.
+    ...(others.length > 0 ? [others.slice(0, 3).join(", ")] : []),
+    ...(icon.code.includes("CalendarSolidIcon") ? ["the other styles"] : []),
+  ].map((what) => `the CalendarIcon build contains ${what}`);
+}
 
 if (problems.length > 0) fail();
 console.log(`size ok (${pieces.length} charts and effects)`);

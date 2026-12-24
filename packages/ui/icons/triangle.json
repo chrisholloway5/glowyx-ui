@@ -1,0 +1,14 @@
+{
+  "id": "triangle",
+  "title": "Triangle",
+  "category": "design",
+  "tags": ["shape", "geometry", "three sides", "delta"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 0.75], [23.25, 20.25], [0.75, 20.25]],
+      "r": 2.25,
+      "close": true
+    }
+  ]
+}

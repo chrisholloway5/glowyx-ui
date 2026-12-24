@@ -1,0 +1,24 @@
+{
+  "id": "binary",
+  "title": "Binary",
+  "category": "development",
+  "tags": ["bits", "machine code", "digital", "data"],
+  "shapes": [
+    {
+      "role": "line",
+      "rect": [3.75, 2.25, 6, 7.5, 3]
+    },
+    {
+      "role": "line",
+      "points": [[14.75, 3.75], [17.25, 2.25], [17.25, 9.75]]
+    },
+    {
+      "role": "line",
+      "points": [[4.25, 15.75], [6.75, 14.25], [6.75, 21.75]]
+    },
+    {
+      "role": "line",
+      "rect": [14.25, 14.25, 6, 7.5, 3]
+    }
+  ]
+}

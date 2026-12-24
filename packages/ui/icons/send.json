@@ -1,0 +1,19 @@
+{
+  "id": "send",
+  "title": "Send",
+  "category": "communication",
+  "tags": ["paper plane", "submit", "deliver", "message", "post"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[21.75, 2.25, 1.25], [14.5, 22.5], [10, 14], [1.5, 9.5]],
+      "r": 1.5,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [10, 14, 14.25, 9.75]
+    }
+  ]
+}

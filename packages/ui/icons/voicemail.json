@@ -1,0 +1,39 @@
+{
+  "id": "voicemail",
+  "title": "Voicemail",
+  "category": "communication",
+  "tags": ["answering machine", "recorded message", "mailbox", "audio message"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [6, 12, 3.75]
+    },
+    {
+      "role": "body",
+      "circle": [18, 12, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [6, 15.75, 18, 15.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [6, 14.75, 12, 1, 0.5],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [6, 12, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [18, 12, 1.5],
+      "only": "solid"
+    }
+  ],
+  "allow": {
+    "lucide": "two spools joined by the tape are the sign itself, known from every phone"
+  }
+}

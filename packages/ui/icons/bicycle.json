@@ -1,0 +1,39 @@
+{
+  "id": "bicycle",
+  "title": "Bicycle",
+  "category": "transport",
+  "tags": ["bike", "cycling", "ride", "cycle lane", "sport"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "circle": [6, 15.75, 3.5]
+    },
+    {
+      "role": "line",
+      "circle": [18, 15.75, 3.5]
+    },
+    {
+      "role": "line",
+      "line": [6, 15.75, 8.25, 8.25]
+    },
+    {
+      "role": "body",
+      "points": [[8.25, 8.25], [14.75, 8.25], [12, 13.25]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "points": [[16.5, 3.75], [13, 3.75], [18, 15.75]],
+      "r": 1
+    },
+    {
+      "role": "line",
+      "line": [8.25, 8.25, 6.75, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 5.25, 8.25, 5.25]
+    }
+  ]
+}

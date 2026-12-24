@@ -1,0 +1,4 @@
+{
+  "title": "Square frame for a mark",
+  "shapes": [{ "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] }]
+}

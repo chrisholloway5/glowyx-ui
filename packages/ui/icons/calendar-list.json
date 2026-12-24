@@ -1,0 +1,27 @@
+{
+  "id": "calendar-list",
+  "title": "Agenda",
+  "category": "time",
+  "tags": ["agenda", "schedule", "programme", "program", "itinerary"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 14.25, 1]
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 14.25, 16.5, 14.25]
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 17.25, 1]
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 17.25, 15, 17.25]
+    }
+  ]
+}

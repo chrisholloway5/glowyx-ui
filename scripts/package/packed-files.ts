@@ -1,3 +1,5 @@
+import { holds } from "./entry-points.ts";
+
 /** The rules for what the npm package holds. Paths are relative to the package's root. */
 export type PackageFiles = ReadonlyMap<string, string>;
 
@@ -23,7 +25,7 @@ export function packedProblems(files: PackageFiles, manifest: Manifest): string[
   );
   for (const entry of new Set([manifest.types ?? "./dist/index.d.ts", ...entries])) {
     const path = entry.replace(/^\.\//, "");
-    if (!DOCUMENTS.includes(path) && !files.has(path)) {
+    if (!DOCUMENTS.includes(path) && !holds(files.keys(), path)) {
       problems.push(`${path} is missing, and package.json points to it`);
     }
   }

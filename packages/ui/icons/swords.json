@@ -1,0 +1,53 @@
+{
+  "id": "swords",
+  "title": "Crossed swords",
+  "category": "games",
+  "tags": ["versus", "battle", "duel", "player versus player"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [12, -0.5, 0.5],
+        [14.25, 1.75, 0.5],
+        [14.25, 17.25],
+        [9.75, 17.25],
+        [9.75, 1.75, 0.5]
+      ],
+      "close": true,
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "line": [8.75, 17.25, 15.25, 17.25],
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "line": [12, 17.25, 12, 23.25],
+      "turn": -45
+    },
+    {
+      "role": "body",
+      "points": [
+        [12, -0.5, 0.5],
+        [14.25, 1.75, 0.5],
+        [14.25, 17.25],
+        [9.75, 17.25],
+        [9.75, 1.75, 0.5]
+      ],
+      "close": true,
+      "turn": 45,
+      "clear": 1.5
+    },
+    {
+      "role": "line",
+      "line": [8.75, 17.25, 15.25, 17.25],
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [12, 17.25, 12, 23.25],
+      "turn": 45
+    }
+  ]
+}

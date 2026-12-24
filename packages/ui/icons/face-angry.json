@@ -1,0 +1,32 @@
+{
+  "id": "face-angry",
+  "title": "Angry face",
+  "category": "people",
+  "tags": ["mad", "furious", "annoyed", "emoji"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "dot",
+      "circle": [8.75, 12, 1.25]
+    },
+    {
+      "role": "dot",
+      "circle": [15.25, 12, 1.25]
+    },
+    {
+      "role": "cut",
+      "line": [7, 7.25, 10.25, 9]
+    },
+    {
+      "role": "cut",
+      "line": [17, 7.25, 13.75, 9]
+    },
+    {
+      "role": "cut",
+      "arc": [12, 18.75, 3.75, 215, 325]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "folder-up",
+  "title": "Folder upload",
+  "category": "files",
+  "tags": ["upload folder", "import", "parent folder", "send"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-arrow-up"
+    }
+  ]
+}

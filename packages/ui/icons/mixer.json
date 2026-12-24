@@ -1,0 +1,18 @@
+{
+  "id": "mixer",
+  "title": "Mixing desk",
+  "category": "audio",
+  "tags": ["studio", "faders", "sound engineer", "console"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3] },
+    { "role": "dot", "circle": [6.75, 7.25, 1.25] },
+    { "role": "cut", "line": [6.75, 10.5, 6.75, 17.25] },
+    { "role": "cut", "line": [5.75, 15.75, 7.75, 15.75] },
+    { "role": "dot", "circle": [12, 7.25, 1.25] },
+    { "role": "cut", "line": [12, 10.5, 12, 17.25] },
+    { "role": "cut", "line": [11, 12.75, 13, 12.75] },
+    { "role": "dot", "circle": [17.25, 7.25, 1.25] },
+    { "role": "cut", "line": [17.25, 10.5, 17.25, 17.25] },
+    { "role": "cut", "line": [16.25, 14.25, 18.25, 14.25] }
+  ]
+}

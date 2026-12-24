@@ -1,0 +1,21 @@
+{
+  "id": "circle-half",
+  "title": "Half-filled circle",
+  "category": "status",
+  "tags": ["in progress", "partial", "half done", "status"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "dot",
+      "path": "M12 5.25a6.75 6.75 0 0 1 0 13.5z",
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "path": "M12 4.5a7.5 7.5 0 0 0 0 15z",
+      "only": "solid"
+    }
+  ]
+}

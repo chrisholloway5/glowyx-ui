@@ -1,0 +1,18 @@
+{
+  "id": "face-smile",
+  "title": "Smiling face",
+  "category": "people",
+  "tags": ["smiley", "happy", "emoji", "mood", "satisfied"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "cut",
+      "arc": [12, 11.25, 5.25, 30, 150]
+    }
+  ],
+  "allow": {
+    "lucide": "a circle, two eyes and an arc: the face every smiley has"
+  }
+}

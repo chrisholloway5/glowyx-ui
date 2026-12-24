@@ -1,0 +1,25 @@
+{
+  "id": "first-aid",
+  "title": "First aid kit",
+  "category": "health",
+  "tags": ["emergency", "medical", "medicine box", "help"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[8.25, 6.75], [8.25, 2.25], [15.75, 2.25], [15.75, 6.75]],
+      "r": 1.5
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 6.75, 19.5, 15, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 17.25]
+    },
+    {
+      "role": "cut",
+      "line": [9, 14.25, 15, 14.25]
+    }
+  ]
+}

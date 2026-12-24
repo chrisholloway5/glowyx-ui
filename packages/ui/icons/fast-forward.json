@@ -1,0 +1,20 @@
+{
+  "id": "fast-forward",
+  "title": "Fast forward",
+  "category": "media",
+  "tags": ["speed up", "ahead", "seek", "quick"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 3.75], [11.75, 12], [3.75, 20.25]],
+      "r": 1.5,
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[14.25, 3.75], [22.25, 12], [14.25, 20.25]],
+      "r": 1.5,
+      "close": true
+    }
+  ]
+}

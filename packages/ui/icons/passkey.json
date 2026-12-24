@@ -1,0 +1,28 @@
+{
+  "id": "passkey",
+  "title": "Passkey",
+  "category": "security",
+  "tags": ["passwordless", "sign in", "webauthn", "credentials"],
+  "shapes": [
+    {
+      "part": "user-beside"
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 8.25, 2.25]
+    },
+    {
+      "role": "hole",
+      "circle": [18.75, 8.25, 1],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[18.75, 10.5], [18.75, 20.25], [21, 20.25]]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 17.25, 21, 17.25]
+    }
+  ]
+}

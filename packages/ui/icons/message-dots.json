@@ -1,0 +1,23 @@
+{
+  "id": "message-dots",
+  "title": "Message with dots",
+  "category": "communication",
+  "tags": ["typing", "writing", "waiting for reply", "chat"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "role": "dot",
+      "circle": [7.5, 9.75, 1.25]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 9.75, 1.25]
+    },
+    {
+      "role": "dot",
+      "circle": [16.5, 9.75, 1.25]
+    }
+  ]
+}

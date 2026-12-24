@@ -1,0 +1,22 @@
+{
+  "id": "aspect-ratio",
+  "title": "Aspect ratio",
+  "category": "media",
+  "tags": ["16x9", "dimensions", "proportion", "screen format"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "points": [[6.75, 12], [6.75, 8.25], [10.5, 8.25]],
+      "r": 0.75
+    },
+    {
+      "role": "cut",
+      "points": [[17.25, 12], [17.25, 15.75], [13.5, 15.75]],
+      "r": 0.75
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "command",
+  "title": "Command key",
+  "category": "development",
+  "tags": ["shortcut", "keyboard", "hotkey", "modifier"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M8.25 5.25a3 3 0 1 0-3 3h13.5a3 3 0 1 0-3-3v13.5a3 3 0 1 0 3-3H5.25a3 3 0 1 0 3 3z"
+    }
+  ]
+}

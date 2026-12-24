@@ -1,0 +1,14 @@
+{
+  "id": "circle-plus",
+  "title": "Plus in circle",
+  "category": "status",
+  "tags": ["add", "new", "create", "insert"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "part": "mark-plus"
+    }
+  ]
+}

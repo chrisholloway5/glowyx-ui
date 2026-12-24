@@ -1,0 +1,28 @@
+{
+  "id": "traffic-light",
+  "title": "Traffic light",
+  "category": "transport",
+  "tags": ["signal", "stop and go", "junction", "status"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [6.75, 2.25, 10.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 6, 1.5]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 10.5, 1.5]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 15, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [12, 18.75, 12, 21.75]
+    }
+  ]
+}

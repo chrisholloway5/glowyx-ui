@@ -10,8 +10,9 @@ export type Exports = Record<string, string | Record<string, string>>;
  * such import undoes the rest, so none may be missing. A module that gives the barrel only types needs
  * none: types add nothing to a page. Each stylesheet that is for an app to import has a path too, with
  * types beside it, because TypeScript 7 rejects an import it knows nothing about: the first two always,
- * the theme without the scan and the other themes when they were built. `files` holds the package's
- * files, each starting with "./".
+ * the theme without the scan and the other themes when they were built. The icons have an index of
+ * their own and a path for each drawing, so that none of them is in the barrel. `files` holds the
+ * package's files, each starting with "./".
  */
 export function entryPointProblems(
   exports: Exports,
@@ -31,6 +32,11 @@ export function entryPointProblems(
     .map((name) => `${name}.css`);
   for (const name of ["styles.css", "theme.css", ...themes]) {
     const entry = { types: `./dist/${name}.d.ts`, default: `./dist/${name}` };
+    expected.set(`./${name}`, JSON.stringify(entry));
+  }
+  for (const name of ["icons", "icons/*"]) {
+    const module = name === "icons" ? "icons/index" : name;
+    const entry = { types: `./dist/${module}.d.ts`, default: `./dist/${module}.js` };
     expected.set(`./${name}`, JSON.stringify(entry));
   }
   for (const [, module = ""] of index.matchAll(/\bfrom\s*["']\.\/([^"']+)\.js["']/g)) {
@@ -53,7 +59,7 @@ export function entryPointProblems(
       problems.push(`package.json exports "${path}", which dist/index.js doesn't`);
     }
     for (const file of typeof entry === "string" ? [entry] : Object.values(entry)) {
-      if (!files.has(file)) {
+      if (path === "./icons/*" ? !holds(files, file) : !files.has(file)) {
         problems.push(`package.json exports ${file}, which the build didn't write`);
       }
     }
@@ -61,16 +67,14 @@ export function entryPointProblems(
   return problems;
 }
 
-/** Where the names of the barrel, src/index.ts, and those of the types built from it differ. */
-export function barrelProblems(barrel: string, types: string): string[] {
-  const named = new Set(exportedNames(barrel));
-  const built = new Set(exportedNames(types));
-  return [
-    ...[...named].filter((name) => !built.has(name)).map((name) => `lacks ${name}`),
-    ...[...built]
-      .filter((name) => !named.has(name))
-      .map((name) => `has ${name}, and src/index.ts doesn't`),
-  ].map((problem) => `dist/index.d.ts ${problem}`);
+/** Whether a file is there, or for a path with a star, any that fits it. */
+export function holds(files: Iterable<string>, path: string): boolean {
+  const [start = "", end] = path.split("*");
+  for (const file of files) {
+    if (end === undefined ? file === path : file.startsWith(start) && file.endsWith(end))
+      return true;
+  }
+  return false;
 }
 
 /** The names a .d.ts file exports, as tsc writes it, or the barrel, which has the same form. */

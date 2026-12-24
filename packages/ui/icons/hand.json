@@ -1,0 +1,7 @@
+{
+  "id": "hand",
+  "title": "Raised hand",
+  "category": "people",
+  "tags": ["palm", "stop", "wave", "high five", "volunteer"],
+  "shapes": [{ "part": "hand" }]
+}

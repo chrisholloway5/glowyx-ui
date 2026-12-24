@@ -1,0 +1,4 @@
+{
+  "title": "Slash across the whole icon, for off",
+  "shapes": [{ "role": "line", "line": [3, 3, 21, 21], "clear": 1.25 }]
+}

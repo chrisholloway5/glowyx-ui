@@ -1,0 +1,17 @@
+{
+  "id": "signature",
+  "title": "Signature",
+  "category": "work",
+  "tags": ["sign", "autograph", "e-sign", "approve", "initials"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 13.5c4.5-.75 9.25-4.25 9.25-8 0-1.5-1-2.25-2.25-2.25-2.75 0-4.25 4-4.25 7.5 0 3.25 1 5.25 3 5.25 2.75 0 3.5-5 5.75-5 2 0 .5 4.5 2.75 4.5 1.5 0 2-2 5.25-2"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 20.25, 21.75, 20.25],
+      "soft": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "distribute-y",
+  "title": "Distribute vertically",
+  "category": "design",
+  "tags": ["spread", "equal spacing", "space evenly", "stack"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 21.75, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 20.25, 21.75, 20.25]
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 8.25, 13.5, 7.5, 2.25]
+    }
+  ]
+}

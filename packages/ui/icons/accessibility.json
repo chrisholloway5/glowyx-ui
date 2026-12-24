@@ -1,0 +1,27 @@
+{
+  "id": "accessibility",
+  "title": "Accessibility",
+  "category": "health",
+  "tags": ["a11y", "inclusive", "universal access", "disability"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 7, 1.25]
+    },
+    {
+      "role": "cut",
+      "points": [[7.5, 10.25], [12, 11.25], [16.5, 10.25]]
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 14.25]
+    },
+    {
+      "role": "cut",
+      "points": [[9.75, 18], [12, 14.25], [14.25, 18]]
+    }
+  ]
+}

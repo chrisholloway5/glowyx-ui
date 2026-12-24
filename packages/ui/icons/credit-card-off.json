@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-off",
+  "title": "Credit card off",
+  "category": "commerce",
+  "tags": ["payment failed", "declined", "no card needed", "cancel card"],
+  "shapes": [
+    {
+      "part": "card"
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

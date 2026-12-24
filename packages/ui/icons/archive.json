@@ -1,0 +1,21 @@
+{
+  "id": "archive",
+  "title": "Archive",
+  "category": "files",
+  "tags": ["store", "box", "put away", "old", "records"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 6.75, 16.5, 13.5, 3]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 4.5, 1.5],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 14.25, 14.25, 14.25]
+    }
+  ]
+}

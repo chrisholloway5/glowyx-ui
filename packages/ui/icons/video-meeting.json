@@ -1,0 +1,32 @@
+{
+  "id": "video-meeting",
+  "title": "Video meeting",
+  "category": "communication",
+  "tags": ["video conference", "gallery view", "group call", "webinar"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 3.75, 12, 20.25]
+    },
+    {
+      "role": "dot",
+      "circle": [7.25, 9.25, 1.5]
+    },
+    {
+      "role": "dot",
+      "path": "M4.75 15.5a2.5 2.75 0 0 1 5 0a.75 .75 0 0 1-.75 .75h-3.5a.75 .75 0 0 1-.75-.75z"
+    },
+    {
+      "role": "dot",
+      "circle": [16.75, 9.25, 1.5]
+    },
+    {
+      "role": "dot",
+      "path": "M14.25 15.5a2.5 2.75 0 0 1 5 0a.75 .75 0 0 1-.75 .75h-3.5a.75 .75 0 0 1-.75-.75z"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "archive-restore",
+  "title": "Restore from archive",
+  "category": "files",
+  "tags": ["unarchive", "recover", "bring back", "restore"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 6.75, 16.5, 13.5, 3]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 4.5, 1.5],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "line": [12, 12, 12, 17.25]
+    },
+    {
+      "role": "cut",
+      "points": [[9.25, 14.5], [12, 11.75], [14.75, 14.5]]
+    }
+  ]
+}

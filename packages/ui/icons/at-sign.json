@@ -1,0 +1,16 @@
+{
+  "id": "at-sign",
+  "title": "At sign",
+  "category": "communication",
+  "tags": ["mention", "email address", "username", "handle"],
+  "shapes": [
+    {
+      "role": "line",
+      "circle": [12, 12, 3.75]
+    },
+    {
+      "role": "line",
+      "path": "M15.75 8.25v4.5a3 3 0 0 0 6 0V9.75a7.5 7.5 0 0 0-7.5-7.5h-4.5a7.5 7.5 0 0 0-7.5 7.5v4.5a7.5 7.5 0 0 0 7.5 7.5h6"
+    }
+  ]
+}

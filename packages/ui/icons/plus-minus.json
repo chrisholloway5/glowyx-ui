@@ -1,0 +1,20 @@
+{
+  "id": "plus-minus",
+  "title": "Plus or minus",
+  "category": "math",
+  "tags": ["tolerance", "margin of error", "deviation", "range"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [6, 9.75, 18, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [12, 3.75, 12, 15.75]
+    },
+    {
+      "role": "line",
+      "line": [6, 20.25, 18, 20.25]
+    }
+  ]
+}

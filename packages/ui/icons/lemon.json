@@ -1,0 +1,56 @@
+{
+  "id": "lemon",
+  "title": "Citrus",
+  "category": "food",
+  "tags": ["lemon", "orange", "lime", "fruit", "vitamin c"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 7.5h19.5a9.75 9.75 0 0 1-19.5 0z",
+      "turn": -45,
+      "move": [1.75, 1.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 7.5, 12, 13.5],
+      "turn": -45,
+      "move": [1.75, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [12, 7.5, 7.75, 11.75],
+      "turn": -45,
+      "move": [1.75, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [12, 7.5, 16.25, 11.75],
+      "turn": -45,
+      "move": [1.75, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [12, 10.75, 12, 14],
+      "turn": -45,
+      "move": [1.75, 1.75],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [9.25, 10.25, 7.25, 12.25],
+      "turn": -45,
+      "move": [1.75, 1.75],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [14.75, 10.25, 16.75, 12.25],
+      "turn": -45,
+      "move": [1.75, 1.75],
+      "only": "solid"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "file-code",
+  "title": "Code file",
+  "category": "files",
+  "tags": ["source", "script", "developer", "html", "program"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "cut",
+      "points": [[10, 13], [8, 15], [10, 17]]
+    },
+    {
+      "role": "cut",
+      "points": [[14, 13], [16, 15], [14, 17]]
+    }
+  ]
+}

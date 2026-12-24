@@ -11,12 +11,16 @@ const good = {
   ".": entry("index"),
   "./button": entry("components/ui/button"),
   "./card": entry("components/ui/card"),
+  "./icons": entry("icons/index"),
+  "./icons/*": entry("icons/*"),
   "./styles.css": { types: "./dist/styles.css.d.ts", default: "./dist/styles.css" },
   "./theme.css": { types: "./dist/theme.css.d.ts", default: "./dist/theme.css" },
   "./package.json": "./package.json",
 };
 const files = new Set(
-  Object.values(good).flatMap((each) => (typeof each === "string" ? [each] : Object.values(each))),
+  Object.values({ ...good, "./icons/*": entry("icons/bell") }).flatMap((each) =>
+    typeof each === "string" ? [each] : Object.values(each),
+  ),
 );
 
 describe("entryPointProblems", () => {
@@ -54,6 +58,20 @@ describe("entryPointProblems", () => {
       'package.json exports "./*", which dist/index.js doesn\'t',
       "package.json exports ./dist/components/ui/*.d.ts, which the build didn't write",
       "package.json exports ./dist/components/ui/*.js, which the build didn't write",
+    ]);
+  });
+
+  it("names the icons when their paths are missing, or lead to nothing", () => {
+    const { "./icons/*": _, ...exports } = good;
+    expect(entryPointProblems(exports, index, files)).toEqual([
+      'package.json lacks the export "./icons/*": {"types":"./dist/icons/*.d.ts","default":"./dist/icons/*.js"}',
+    ]);
+    const without = new Set([...files].filter((file) => !file.includes("icons/")));
+    expect(entryPointProblems(good, index, without)).toEqual([
+      "package.json exports ./dist/icons/index.d.ts, which the build didn't write",
+      "package.json exports ./dist/icons/index.js, which the build didn't write",
+      "package.json exports ./dist/icons/*.d.ts, which the build didn't write",
+      "package.json exports ./dist/icons/*.js, which the build didn't write",
     ]);
   });
 

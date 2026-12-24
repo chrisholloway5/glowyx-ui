@@ -1,0 +1,20 @@
+{
+  "id": "gauge",
+  "title": "Gauge",
+  "category": "charts",
+  "tags": ["speed", "performance", "meter", "score", "kpi"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 15a9.75 9.75 0 0 1 19.5 0v1.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25z"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 14.25, 1.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 14.25, 16.25, 10]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { chartColoursCode } from "../../../content/shared/charts.ts";
 import { itemHref } from "../../../content/kinds";
+import { chartColoursCode } from "../../../content/shared/charts.ts";
 import { sourceLine } from "../../../content/source-line";
 import { files } from "../../../lists/files";
 import { items } from "../../../lists/items";

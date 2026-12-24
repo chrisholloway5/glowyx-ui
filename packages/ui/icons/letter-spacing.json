@@ -1,0 +1,25 @@
+{
+  "id": "letter-spacing",
+  "title": "Letter spacing",
+  "category": "text",
+  "tags": ["tracking", "kerning", "gap", "character spacing"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 2.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 3.75, 21.75, 20.25]
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 17.25], [12, 5.25], [17.25, 17.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [8.75, 12.75, 15.25, 12.75]
+    }
+  ]
+}

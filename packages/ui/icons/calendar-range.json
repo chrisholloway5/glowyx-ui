@@ -1,0 +1,23 @@
+{
+  "id": "calendar-range",
+  "title": "Date range",
+  "category": "time",
+  "tags": ["from to", "period", "duration", "start end"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 15.75, 15.75, 15.75]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 13.5, 8.25, 18]
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 13.5, 15.75, 18]
+    }
+  ]
+}

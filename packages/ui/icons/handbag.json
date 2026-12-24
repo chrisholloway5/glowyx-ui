@@ -1,0 +1,32 @@
+{
+  "id": "handbag",
+  "title": "Handbag",
+  "category": "fashion",
+  "tags": ["purse", "accessory", "fashion", "leather goods"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[4.25, 9.75, 2.25], [19.75, 9.75, 2.25], [21.75, 20.25, 3], [2.25, 20.25, 3]],
+      "r": 0,
+      "close": true
+    },
+    {
+      "role": "line",
+      "path": "M7.5 9.75v-1.5a4.5 4.5 0 0 1 9 0v1.5"
+    },
+    {
+      "role": "cut",
+      "line": [3.5, 14.25, 20.5, 14.25]
+    },
+    {
+      "role": "dot",
+      "rect": [10.5, 12.75, 3, 3.75, 1],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "rect": [10.5, 12.75, 3, 3.75, 1],
+      "only": "solid"
+    }
+  ]
+}

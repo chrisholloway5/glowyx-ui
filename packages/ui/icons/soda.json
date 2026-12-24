@@ -1,0 +1,35 @@
+{
+  "id": "soda",
+  "title": "Soft drink",
+  "category": "food",
+  "tags": ["cola", "soda", "fizzy drink", "lemonade", "fast food"],
+  "allow": {
+    "line": "the lid juts out on both sides of the cup"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 8.25h13.5l-1.25 11.75a2 2 0 0 1-2 1.75h-7a2 2 0 0 1-2-1.75z"
+    },
+    {
+      "role": "line",
+      "line": [3.75, 8.25, 20.25, 8.25]
+    },
+    {
+      "role": "line",
+      "points": [[12, 8.25], [13.25, 2.25, 1], [17.25, 2.25]]
+    },
+    {
+      "role": "dot",
+      "circle": [10, 12.5, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [14, 14.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [10.5, 17.5, 1]
+    }
+  ]
+}

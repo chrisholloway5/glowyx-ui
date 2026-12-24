@@ -1,0 +1,28 @@
+{
+  "id": "timesheet",
+  "title": "Timesheet",
+  "category": "work",
+  "tags": ["hours", "time tracking", "attendance", "payroll"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 3.75, 16.5, 18, 3.75]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 2.25, 7.5, 3, 1.5],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 11.25, 15.75, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 15.75, 10.5, 15.75]
+    },
+    {
+      "part": "badge-clock"
+    }
+  ]
+}

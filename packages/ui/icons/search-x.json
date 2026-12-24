@@ -1,0 +1,18 @@
+{
+  "id": "search-x",
+  "title": "Search with cross",
+  "category": "text",
+  "tags": ["no results", "nothing found", "clear search", "empty state"],
+  "shapes": [
+    {
+      "part": "lens"
+    },
+    {
+      "part": "mark-cross",
+      "move": [-1.5, -1.5]
+    }
+  ],
+  "allow": {
+    "lucide": "a circle and straight strokes at 45 degrees, from the shared lens and mark"
+  }
+}

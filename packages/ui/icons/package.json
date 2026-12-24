@@ -1,0 +1,17 @@
+{
+  "id": "package",
+  "title": "Package",
+  "category": "commerce",
+  "tags": [
+    "parcel",
+    "box",
+    "delivery",
+    "shipping",
+    "order"
+  ],
+  "shapes": [
+    {
+      "part": "package"
+    }
+  ]
+}

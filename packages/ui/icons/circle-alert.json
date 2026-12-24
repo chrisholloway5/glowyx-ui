@@ -1,0 +1,7 @@
+{
+  "id": "circle-alert",
+  "title": "Alert in a circle",
+  "category": "status",
+  "tags": ["error", "warning", "attention", "important", "problem"],
+  "shapes": [{ "part": "disc" }, { "part": "mark-alert" }]
+}

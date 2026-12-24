@@ -1,0 +1,30 @@
+{
+  "id": "sort-descending",
+  "title": "Sort descending",
+  "category": "text",
+  "tags": ["order", "largest first", "high to low", "sort"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [6.75, 3.75, 6.75, 20.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[3, 16.5], [6.75, 20.25], [10.5, 16.5]],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [14.25, 5.25, 21.75, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 12, 18.75, 12]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 18.75, 16.5, 18.75]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "server-off",
+  "title": "Server off",
+  "category": "data",
+  "tags": ["offline", "outage", "down", "maintenance"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 6, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 6.75, 10.5, 6.75]
+    },
+    {
+      "role": "dot",
+      "circle": [17.25, 6.75, 1]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 14.25, 19.5, 6, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 17.25, 10.5, 17.25]
+    },
+    {
+      "role": "dot",
+      "circle": [17.25, 17.25, 1]
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "dropper",
+  "title": "Color picker",
+  "category": "design",
+  "tags": ["eyedropper", "pick color", "sample", "colour", "pipette"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[9, 7.5], [9, 0.5, 3], [15, 0.5, 3], [15, 7.5]],
+      "close": true,
+      "turn": 45
+    },
+    {
+      "role": "body",
+      "points": [[9, 7.5], [15, 7.5], [15, 18.5, 1.5], [12, 25.5, 1], [9, 18.5, 1.5]],
+      "close": true,
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [6.75, 7.5, 17.25, 7.5],
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [9, 14.5, 15, 14.5],
+      "turn": 45
+    }
+  ]
+}

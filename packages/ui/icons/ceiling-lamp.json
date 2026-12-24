@@ -1,0 +1,20 @@
+{
+  "id": "ceiling-lamp",
+  "title": "Ceiling lamp",
+  "category": "home",
+  "tags": ["pendant", "light", "lighting", "kitchen"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 7.5]
+    },
+    {
+      "role": "body",
+      "path": "M2.25 17.25a9.75 9.75 0 0 1 19.5 0z"
+    },
+    {
+      "role": "line",
+      "arc": [12, 17.25, 3.75, 0, 180]
+    }
+  ]
+}

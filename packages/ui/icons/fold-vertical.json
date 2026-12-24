@@ -1,0 +1,28 @@
+{
+  "id": "fold-vertical",
+  "title": "Fold",
+  "category": "arrows",
+  "tags": ["collapse all", "hide lines", "compress", "close section"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[6.75, 2.25], [12, 7.5], [17.25, 2.25]],
+      "repeat": [2, 12, 12]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 5.25, 12],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [10.5, 12, 13.5, 12],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [18.75, 12, 21.75, 12],
+      "soft": true
+    }
+  ]
+}
