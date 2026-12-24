@@ -122,9 +122,21 @@ describe("eventSchema", () => {
     const both = read(eventSchema({ ...event, online: true }, { site }));
     expect(both.eventAttendanceMode).toMatch(/MixedEvent/);
     expect(both.location[1]).toEqual({ "@type": "VirtualLocation", url: `${site}/events/repair` });
-    expect(read(eventSchema({ ...event, status: "online" })).eventAttendanceMode).toMatch(
-      /OnlineEvent/,
-    );
+    const left = read(eventSchema({ ...event, status: "online" }, { site }));
+    expect(left.eventAttendanceMode).toMatch(/OnlineEvent/);
+    expect(left.location).toEqual({ "@type": "VirtualLocation", url: `${site}/events/repair` });
+  });
+
+  it("takes the null of a database for what isn't known", () => {
+    const empty = {
+      place: { name: "Town hall", address: null },
+      host: null,
+      offer: null,
+    } as object;
+    expect(read(eventSchema({ ...event, ...empty, picture: null } as typeof event))).toMatchObject({
+      location: { "@type": "Place", name: "Town hall" },
+      startDate: "2026-07-04T14:00:00+01:00",
+    });
   });
 
   it("has a price only when there is one", () => {

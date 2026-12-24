@@ -119,8 +119,11 @@ type Offers = SchemaOffer | readonly SchemaOffer[];
 /** The address of a picture, or of the same one in several shapes. */
 type Pictures = string | readonly string[];
 
+/** A database says null where the types say undefined, and that mustn't take the page down either. */
+const isGiven = (value: unknown) => value !== undefined && value !== null;
+
 const list = <T,>(value: T | readonly T[] | undefined): readonly T[] =>
-  value === undefined ? [] : Array.isArray(value) ? (value as readonly T[]) : [value as T];
+  !isGiven(value) ? [] : Array.isArray(value) ? (value as readonly T[]) : [value as T];
 
 /** The whole address, where the site's is known. */
 function whole(href: string | undefined, { site }: SchemaOptions): string | undefined {
@@ -136,7 +139,7 @@ const pictures = (value: Pictures | undefined, options: SchemaOptions) =>
   list(value).map((picture) => whole(picture, options));
 
 const named = (type: string, value: SchemaName | undefined, options: SchemaOptions) =>
-  value === undefined
+  !value
     ? undefined
     : typeof value === "string"
       ? { "@type": type, name: value }
@@ -149,7 +152,7 @@ function placeOf(place: SchemaPlace | undefined) {
     "@type": "Place",
     name,
     address:
-      typeof address === "object"
+      address && typeof address === "object"
         ? {
             "@type": "PostalAddress",
             streetAddress: address.lines?.join(", "),
@@ -203,7 +206,7 @@ function offersOf(
   page?: string,
 ) {
   const all = list(offers).map(({ price, currency, stock, name, href, from }) => {
-    const known = price !== undefined && price !== null && price !== "";
+    const known = isGiven(price) && price !== "";
     if (!known && !stock) return undefined;
     return {
       "@type": "Offer",
@@ -262,9 +265,10 @@ export function eventSchema(event: SchemaEvent, options: SchemaOptions = {}): Sc
   const { timeZone, status = "planned", place, href } = event;
   const online = event.online || status === "online";
   const url = whole(href, options);
-  const room = placeOf(place);
+  // Or search engines would go on sending people to the place it has left.
+  const room = status === "online" ? undefined : placeOf(place);
   const net = online ? { "@type": "VirtualLocation", url } : undefined;
-  const mode = online ? (place && status !== "online" ? "Mixed" : "Online") : place && "Offline";
+  const mode = online ? (room ? "Mixed" : "Online") : room && "Offline";
   return {
     "@type": "Event",
     name: event.title,
@@ -328,8 +332,6 @@ export type JobKind =
   | "volunteer"
   | "per-diem"
   | "other";
-
-const isGiven = (value: unknown) => value !== undefined && value !== null;
 
 /**
  * One job. A closed one is `null`, for which Structured Data writes nothing, so that search engines

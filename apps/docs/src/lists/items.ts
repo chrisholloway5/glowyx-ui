@@ -84,6 +84,7 @@ import effectNumbersItem from "../content/items/effect-numbers.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
+import feedXmlItem from "../content/items/feed-xml.ts";
 import fieldItem from "../content/items/field.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
 import fieldTriggerItem from "../content/items/field-trigger.ts";
@@ -300,6 +301,7 @@ import observeSizeItem from "../content/items/observe-size.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
+import pageLookItem from "../content/items/page-look.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
@@ -355,6 +357,7 @@ import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
+import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
 import skipLinkItem from "../content/items/skip-link.ts";
@@ -373,6 +376,7 @@ import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
 import statusItem from "../content/items/status.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
+import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import switchItem from "../content/items/switch.ts";
 import tabNavItem from "../content/items/tab-nav.ts";
@@ -881,6 +885,7 @@ export const items: readonly Item[] = [
   edgeInsetItem,
   effectNumbersItem,
   eventLayoutItem,
+  feedXmlItem,
   fieldStylesItem,
   fieldTriggerStylesItem,
   fieldVariantProviderItem,
@@ -913,6 +918,7 @@ export const items: readonly Item[] = [
   nearControlItem,
   observeSizeItem,
   overlayFrameItem,
+  pageLookItem,
   paginationRangeItem,
   panelSizesItem,
   particleFieldItem,
@@ -941,10 +947,12 @@ export const items: readonly Item[] = [
   scrollRangeItem,
   scrollToStartItem,
   seededRandomItem,
+  sitePageItem,
   skipLinkTargetItem,
   statFigureItem,
   stateIconItem,
   statusStylesItem,
+  structuredDataItem,
   submitKeyItem,
   tabbableItem,
   tableFileItem,

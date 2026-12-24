@@ -5182,6 +5182,18 @@
       ]
     },
     {
+      "name": "feed-xml",
+      "type": "registry:lib",
+      "title": "Feed XML",
+      "description": "Writes an Atom feed from a list of entries, for changelogs, status, jobs and blogs.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/feed-xml.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "field-styles",
       "type": "registry:lib",
       "title": "Field styles",
@@ -5566,6 +5578,18 @@
       ]
     },
     {
+      "name": "page-look",
+      "type": "registry:lib",
+      "title": "Page Look",
+      "description": "Gives one page its own colours, corners and typefaces, in light and in dark.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/page-look.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "pagination-range",
       "type": "registry:lib",
       "title": "Pagination range",
@@ -5902,6 +5926,18 @@
       ]
     },
     {
+      "name": "site-page",
+      "type": "registry:component",
+      "title": "Site Page",
+      "description": "The frame of a whole web page: skip link, header, one main, footer, and the page's look.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/site-page.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "skip-link-target",
       "type": "registry:lib",
       "title": "Skip Link Target",
@@ -5946,6 +5982,18 @@
         {
           "path": "packages/ui/src/lib/status-styles.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "structured-data",
+      "type": "registry:component",
+      "title": "Structured Data",
+      "description": "Tells search engines what the page is about, from the same facts people read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/structured-data.tsx",
+          "type": "registry:ui"
         }
       ]
     },
