@@ -26,17 +26,28 @@ export function siteSettings(env: Record<string, string | undefined>): SiteSetti
   return { basePath, registryBaseUrl };
 }
 
-/** One line per link or file outside the base path, and per registry item that points to localhost. */
-export async function siteProblems(out: string, basePath: string): Promise<string[]> {
+/**
+ * One line per link or file outside the base path, and per registry item that points to localhost.
+ * `madeUp` gives the addresses that the examples on a page may hold (made-up-links.ts).
+ */
+export async function siteProblems(
+  out: string,
+  basePath: string,
+  madeUp: (page: string) => readonly RegExp[] = () => [],
+): Promise<string[]> {
   if (!basePath) return [];
   const paths = (await readdir(out, { recursive: true })).map((path) => path.replaceAll("\\", "/"));
   const problems = new Set<string>();
   for (const path of paths.sort()) {
     if (path.endsWith(".html")) {
       const html = await readFile(join(out, path), "utf8");
-      // "/…" but not "//…", which is another site.
-      for (const [, target = ""] of html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
-        if (!`${target.replace(/[?#].*/, "")}/`.startsWith(`${basePath}/`)) {
+      const allowed = madeUp(path);
+      // Only what stands in a tag: code on show may hold src="/sea.mp3" as its text.
+      for (const [tag] of html.matchAll(/<[a-z][^<>]*>/gi)) {
+        // "/…" but not "//…", which is another site.
+        for (const [, target = ""] of tag.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
+          if (`${target.replace(/[?#].*/, "")}/`.startsWith(`${basePath}/`)) continue;
+          if (allowed.some((address) => address.test(target))) continue;
           problems.add(`${path} points to ${target}, outside ${basePath}`);
         }
       }

@@ -8,7 +8,10 @@
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import type { Item } from "../../apps/docs/src/content/item.ts";
+import { blockFiles, loadLibrary } from "../items/library.ts";
 import { siteProblems, siteSettings } from "./deployed.ts";
+import { madeUpLinks } from "./made-up-links.ts";
 import { removeSegments } from "./remove-segments.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
@@ -40,7 +43,13 @@ run("npm", ["run", "build", "-w", "docs"]);
 const { files, bytes } = await removeSegments(out);
 console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
 
-const problems = await siteProblems(out, basePath);
+const library = await loadLibrary();
+const sourcesOf = (item: Item) =>
+  item.kind === "block"
+    ? blockFiles(library, item.id)
+    : ("examples" in item ? item.examples : []).map((id) => `apps/docs/src/examples/${id}.tsx`);
+const madeUp = madeUpLinks(library.items, (item) => sourcesOf(item).map(library.read));
+const problems = await siteProblems(out, basePath, madeUp);
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   process.exit(1);

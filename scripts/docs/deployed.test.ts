@@ -67,6 +67,18 @@ describe("siteProblems", () => {
     ]);
   });
 
+  it("passes over code on show, and the addresses that a page's examples may hold", async () => {
+    await put(
+      "docs/a/index.html",
+      '<pre>&lt;audio src="/sea.mp3"></pre><a href="/orders">Orders</a>',
+    );
+    await put("docs/b/index.html", '<a href="/orders">Orders</a>');
+    const madeUp = (page: string) => (page === "docs/a/index.html" ? [/^\/orders$/] : []);
+    expect(await siteProblems(out, "/glowyx-ui", madeUp)).toEqual([
+      "docs/b/index.html points to /orders, outside /glowyx-ui",
+    ]);
+  });
+
   it("finds a registry item that points to this machine", async () => {
     await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
     expect(await siteProblems(out, "/glowyx-ui")).toEqual(["r/card.json points to localhost"]);
