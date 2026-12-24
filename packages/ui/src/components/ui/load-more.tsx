@@ -456,7 +456,7 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
         </>
       ),
     },
-    merged as never,
+    merged,
     { "data-state": state, "data-variant": variant },
   );
   // An empty list has words of its own.
