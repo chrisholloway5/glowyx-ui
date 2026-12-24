@@ -82,7 +82,9 @@ test("paused at any moment, it ends on a whole word and stands still", async ({ 
   for (let i = 0; i < 7; i++) {
     await page.waitForTimeout(100 + i * 70);
     await page.getByRole("button", { name: "Pause motion" }).click();
-    await page.waitForTimeout(700);
+    // Asked, not timed: on a busy machine a change can take longer to begin than it lasts.
+    await expect(root).toHaveAttribute("data-paused", "asked");
+    await expect.poll(() => running(root), `pause ${i}`).toBe(0);
     const shown = await root.evaluate((el) => {
       const left = (piece: Element | null) => piece?.getBoundingClientRect().x ?? Number.NaN;
       const pair = el.querySelector("[data-rotating-text-pair]") as Element;
@@ -95,8 +97,6 @@ test("paused at any moment, it ends on a whole word and stands still", async ({ 
     });
     expect(shown.moved, `pause ${i}`).toBeLessThan(1);
     expect(shown.oldIsGone, `pause ${i}`).toBe(true);
-    await page.waitForTimeout(500);
-    expect(await running(root), `pause ${i}`).toBe(0);
     await page.getByRole("button", { name: "Resume motion" }).click();
   }
 });
