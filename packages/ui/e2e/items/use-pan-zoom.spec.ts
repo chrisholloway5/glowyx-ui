@@ -107,13 +107,29 @@ test("a drag in a field marks its text", async ({ page }) => {
   expect(await view(page)).toEqual(before);
 });
 
-test("the focus on something out of view doesn't scroll the frame askew", {
+test("what the keyboard reaches out of view is moved into it, and the frame isn't scrolled", {
   tag: "@engines",
 }, async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: "Three" }).click();
+  // By keyboard, so that the focus is one that shows. Safari's Tab passes over links by default.
+  await page.getByRole("button", { name: "Three" }).press("Enter");
   await expect.poll(async () => (await view(page)).zoom).toBe(3);
-  await page.getByRole("link", { name: "Shed" }).focus();
+  const shed = page.getByRole("link", { name: "Shed" });
+  await expect(shed).not.toBeInViewport();
+  await shed.focus();
+  await expect
+    .poll(async () => {
+      const link = await shed.boundingBox();
+      const around = await frame(page).boundingBox();
+      if (!link || !around) throw new Error("Not drawn");
+      return (
+        link.x >= around.x &&
+        link.y >= around.y &&
+        link.x + link.width <= around.x + around.width &&
+        link.y + link.height <= around.y + around.height
+      );
+    })
+    .toBe(true);
   expect(await frame(page).evaluate((el) => [el.scrollLeft, el.scrollTop])).toEqual([0, 0]);
 });
 

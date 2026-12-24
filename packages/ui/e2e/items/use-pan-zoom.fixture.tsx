@@ -26,7 +26,7 @@ function Plan() {
             defaultValue="Some words"
             style={{ position: "absolute", left: "45%", top: "60%", width: 100 }}
           />
-          <a href="#shed" style={{ position: "absolute", left: "92%", top: "90%" }}>
+          <a href="#shed" style={{ position: "absolute", left: "80%", top: "85%" }}>
             Shed
           </a>
         </div>

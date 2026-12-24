@@ -3,6 +3,7 @@
 import {
   type CSSProperties,
   type DragEvent,
+  type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent as ReactPointerEvent,
@@ -86,6 +87,7 @@ export interface UsePanZoomReturn {
     onClickCapture: (event: MouseEvent<HTMLElement>) => void;
     onDragStart: (event: DragEvent<HTMLElement>) => void;
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
+    onFocus: (event: FocusEvent<HTMLElement>) => void;
   };
   /** For the content, together with `contentProps`: one element, straight in the frame. */
   contentRef: RefCallback<HTMLElement | SVGElement>;
@@ -118,6 +120,9 @@ const KEY_ZOOM = 1.5;
 /** An arrow key moves by this part of the frame. */
 const KEY_MOVE = 1 / 8;
 
+/** How far from the frame's edge something stands that the focus brought into view, in px. */
+const FOCUS_ROOM = 8;
+
 /** Where a mouse marks text, or moves a control of its own. A finger marks nothing by moving. */
 const EDITABLE = "input,textarea,select,[contenteditable]:not([contenteditable=false])";
 const SLIDING = "input[type=range]";
@@ -126,6 +131,13 @@ const PRESSABLE = `a[href],button,label,summary,[role=button],${EDITABLE}`;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const same = (a: PanZoomView, b: PanZoomView) => a.x === b.x && a.y === b.y && a.zoom === b.zoom;
+const sameLimits = (a: Settings, b: Settings) =>
+  a.content.width === b.content.width &&
+  a.content.height === b.content.height &&
+  a.minZoom === b.minZoom &&
+  a.maxZoom === b.maxZoom &&
+  a.actualSize === b.actualSize &&
+  a.bounds === b.bounds;
 const isSize = ({ width, height }: Size) => width > 0 && height > 0;
 
 /** The content's size in the frame at a zoom of 1. */
@@ -215,6 +227,8 @@ function createMover(first: PanZoomView) {
   let swallow: ReturnType<typeof setTimeout> | undefined;
   let lastPress: (Point & { time: number }) | null = null;
   let safariZoom = 1;
+  /** Set while the browser works off a press, which may give the focus to something. */
+  let pressing: ReturnType<typeof setTimeout> | undefined;
 
   const write = () => {
     if (content) content.style.transform = transformOf(view);
@@ -233,11 +247,12 @@ function createMover(first: PanZoomView) {
     if (content) content.style.willChange = "transform";
   };
   const rest = () => {
+    // A hand that lets go while a button's glide goes on: it rests when that has arrived.
+    if (glide) return;
     clearTimeout(resting);
-    if (goal && !glide) {
-      show(goal);
-      goal = null;
-    }
+    if (goal) show(goal);
+    goal = null;
+    keepWithin();
     if (content) content.style.willChange = "";
     const changed = before && !same(before, view);
     before = null;
@@ -264,6 +279,10 @@ function createMover(first: PanZoomView) {
     };
     const { width, height } = room as Size;
     return { x: along(next.x, one.width, width), y: along(next.y, one.height, height), zoom };
+  };
+  /** Puts a view right that the frame, the content or the limits have left behind by changing. */
+  const keepWithin = () => {
+    if (room && !settings.controlled && !glide && !grip) show(allowed(goal ?? view));
   };
   /** Zooms to `zoom` within the limits, so that it doesn't move on when it can't grow any more. */
   const zoomed = (from: PanZoomView, zoom: number, at: Point) =>
@@ -497,7 +516,9 @@ function createMover(first: PanZoomView) {
     if (event.target === frame || event.target === frame?.ownerDocument) letGo(event);
   };
   const onSelectStart = (event: Event) => {
-    if (mayDrag() && !press?.target.closest(EDITABLE)) event.preventDefault();
+    // Nor does the second press of a double one mark the word under it.
+    const isSecond = lastPress !== null && event.timeStamp - lastPress.time < DOUBLE_TIME;
+    if ((mayDrag() || isSecond) && !press?.target.closest(EDITABLE)) event.preventDefault();
   };
   // On the page and not on the frame, which a quick hand leaves with its first move.
   const listen = (on: boolean) => {
@@ -535,21 +556,22 @@ function createMover(first: PanZoomView) {
         if (!isSize(size)) return;
         room = { width: size.width, height: size.height };
         settings.onRoom(room);
-        if (!settings.controlled && !glide && !grip) show(allowed(goal ?? view));
+        keepWithin();
       },
       { box: "content-box" },
     );
     detach = () => {
+      // Before the hand is let go, so that nobody is told of a view any more.
+      stop();
+      room = null;
       before = null;
       release();
-      stop();
       if (content) content.style.willChange = "";
       unobserve();
       element.removeEventListener("wheel", onWheel);
       element.removeEventListener("touchmove", onTouchMove);
       for (const name of gestures) element.removeEventListener(name, onSafariGesture);
       frame = null;
-      room = null;
       detach = null;
     };
   };
@@ -559,10 +581,12 @@ function createMover(first: PanZoomView) {
     actions,
     /** Takes what a render says. */
     update(next: Settings, shown: PanZoomView) {
+      const isNew = settings !== undefined && !sameLimits(settings, next);
       settings = next;
       if (next.controlled) view = shown;
       if (next.disabled && grip) release();
       write();
+      if (isNew) keepWithin();
     },
     frameRef(element: HTMLElement | null) {
       given = element;
@@ -581,6 +605,10 @@ function createMover(first: PanZoomView) {
     },
     onPointerDown(event: ReactPointerEvent<HTMLElement>) {
       const target = event.target as Element;
+      clearTimeout(pressing);
+      pressing = setTimeout(() => {
+        pressing = undefined;
+      });
       if (settings.disabled || event.defaultPrevented || event.button !== 0) return;
       // React's events also come up from a popup that belongs to the content and stands elsewhere.
       if (!event.currentTarget.contains(target)) return;
@@ -630,6 +658,31 @@ function createMover(first: PanZoomView) {
       else if (event.key === "0") actions.fit();
       else return;
       event.preventDefault();
+    },
+    /** The frame never scrolls, so what Tab reaches out of view has to be moved into it. */
+    onFocus({ target }: FocusEvent<HTMLElement>) {
+      // Buttons that lie over the content, in the same frame, don't move with it.
+      if (target === content || !content?.contains(target)) return;
+      // What a press gave the focus to is where somebody was looking.
+      if (pressing !== undefined || !target.matches(":focus-visible") || !measured()) return;
+      const box = target.getBoundingClientRect();
+      const start = placeUnder(view, { x: box.left, y: box.top });
+      const end = placeUnder(view, { x: box.right, y: box.bottom });
+      const from = goal ?? view;
+      const one = atOne();
+      const along = (at: number, first: number, last: number, size: number, space: number) => {
+        const half = space / (2 * size * from.zoom);
+        if (first >= at - half && last <= at + half) return at;
+        const reach = half - FOCUS_ROOM / (size * from.zoom);
+        // Of what is larger than the frame, the beginning.
+        return Math.min(Math.max(at, last - reach), first + reach);
+      };
+      const { width, height } = room as Size;
+      go({
+        x: along(from.x, start.x, end.x, one.width, width),
+        y: along(from.y, start.y, end.y, one.height, height),
+        zoom: from.zoom,
+      });
     },
   };
 }
@@ -710,6 +763,7 @@ export function usePanZoom({
       onClickCapture: mover.onClickCapture,
       onDragStart: mover.onDragStart,
       onKeyDown: mover.onKeyDown,
+      onFocus: mover.onFocus,
     },
     contentRef: mover.contentRef,
     contentProps: {

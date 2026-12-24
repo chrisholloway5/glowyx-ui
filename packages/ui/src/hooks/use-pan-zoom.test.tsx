@@ -30,6 +30,7 @@ function Frame(options: Partial<UsePanZoomOptions>) {
         </button>
         <input aria-label="Name" />
       </div>
+      <a href="#legend">Legend</a>
     </div>
   );
 }
@@ -395,6 +396,20 @@ describe("usePanZoom", () => {
     });
   });
 
+  it("ends a glide that began in the middle of a drag where the glide ends", () => {
+    const onViewCommitted = vi.fn();
+    setup({ defaultView: { x: 0.5, y: 0.5, zoom: 2 }, onViewCommitted });
+    down(200, 100);
+    move(220, 100);
+    act(() => api.zoomTo(4));
+    wait(32);
+    up(220, 100);
+    expect(onViewCommitted).not.toHaveBeenCalled();
+    settle();
+    expect(api.view.zoom).toBe(4);
+    expect(onViewCommitted.mock.calls).toEqual([[api.view]]);
+  });
+
   describe("a double press", () => {
     const press = (x: number, target?: Element) => {
       down(x, 100, { ...(target && { target }) });
@@ -412,6 +427,18 @@ describe("usePanZoom", () => {
       press(100);
       settle();
       expect(api.view).toEqual({ x: 0.5, y: 0.5, zoom: 1 });
+    });
+
+    it("marks no text", () => {
+      setup();
+      const marks = () =>
+        fireEvent(content(), new Event("selectstart", { cancelable: true, bubbles: true }));
+      down(280, 100);
+      expect(marks()).toBe(true);
+      up(280, 100);
+      down(280, 100);
+      expect(marks()).toBe(false);
+      up(280, 100);
     });
 
     it("isn't one on a button, slowly, or in two places", () => {
@@ -567,6 +594,75 @@ describe("usePanZoom", () => {
     expect(api.view.x).toBe(0.5);
   });
 
+  it("keeps to the bounds when the frame changes its size during a glide", () => {
+    setup({ defaultView: { x: 0.5, y: 0.5, zoom: 4 } });
+    act(() => api.showArea({ x: 0, y: 0, width: 0.5, height: 0.5 }));
+    wait(32);
+    resize(800, 200);
+    settle();
+    // The whole width is in the frame now, so it stays in the middle.
+    expect(api.view).toEqual({ x: 0.5, y: 0.25, zoom: 2 });
+  });
+
+  it("keeps to the bounds when the content or the limits change", () => {
+    const { rerender } = setup({ defaultView: { x: 0.2, y: 0.5, zoom: 4 } });
+    rerender(<Frame maxZoom={2} />);
+    expect(api.view).toEqual({ x: 0.25, y: 0.5, zoom: 2 });
+    // The next picture is upright: all its width is in the frame.
+    rerender(<Frame maxZoom={2} content={{ width: 200, height: 400 }} />);
+    expect(api.view).toEqual({ x: 0.5, y: 0.5, zoom: 2 });
+  });
+
+  describe("the focus on something inside", () => {
+    /** Puts the button at this place of the window, and the focus on it as Tab does. */
+    const focus = (left: number, top: number, byKeyboard = true, role = "button") => {
+      const button = screen.getByRole(role);
+      button.getBoundingClientRect = () => new DOMRect(left, top, 80, 30);
+      const matches = (selector: string) =>
+        selector === ":focus-visible"
+          ? byKeyboard
+          : Element.prototype.matches.call(button, selector);
+      Object.assign(button, { matches });
+      act(() => button.focus());
+      settle();
+    };
+
+    it("moves what is out of view into it, and not further than that", () => {
+      setup({ defaultView: { x: 0.5, y: 0.5, zoom: 4 } });
+      focus(500, 60);
+      // Its end stood at 580, and stands 8px from the edge at 400.
+      expect(api.view).toEqual({ x: expect.closeTo(0.5 + 188 / 1600), y: 0.5, zoom: 4 });
+    });
+
+    it("moves nothing for what lies over the content, or close to the edge", () => {
+      setup({ defaultView: { x: 0.5, y: 0.5, zoom: 4 } });
+      focus(500, 60, true, "link");
+      expect(api.view.x).toBe(0.5);
+      focus(318, 2);
+      expect(api.view).toEqual({ x: 0.5, y: 0.5, zoom: 4 });
+    });
+
+    it("moves nothing for what is in view, or was pressed", () => {
+      const { rerender } = setup({ defaultView: { x: 0.5, y: 0.5, zoom: 4 } });
+      focus(100, 60);
+      expect(api.view.x).toBe(0.5);
+      act(() => screen.getByRole("button").blur());
+      focus(500, 60, false);
+      expect(api.view.x).toBe(0.5);
+      act(() => screen.getByRole("button").blur());
+      rerender(<Frame disabled />);
+      focus(-300, 60);
+      expect(api.view.x).toBeLessThan(0.5);
+    });
+
+    it("moves nothing under a mouse that presses a field", () => {
+      setup({ defaultView: { x: 0.5, y: 0.5, zoom: 4 } });
+      down(390, 60, { target: screen.getByRole("textbox") });
+      focus(350, 60, true, "textbox");
+      expect(api.view.x).toBe(0.5);
+    });
+  });
+
   describe("a view that somebody else keeps", () => {
     it("is drawn as it is", () => {
       const { rerender } = setup({ view: { x: 0.2, y: 0.5, zoom: 1 } });
@@ -626,5 +722,17 @@ describe("usePanZoom", () => {
     expect([...MockResizeObserver.instances].flatMap((one) => [...one.elements])).toEqual([]);
     move(260, 100);
     expect(onViewCommitted).not.toHaveBeenCalled();
+  });
+
+  it("tells nobody of a view once it has gone", async () => {
+    const onViewChange = vi.fn();
+    const { unmount } = setup({ defaultView: { x: 0.5, y: 0.5, zoom: 2 }, onViewChange });
+    down(200, 100);
+    move(220, 100);
+    pointer("pointermove", 260, 100, { target: document.body });
+    onViewChange.mockClear();
+    unmount();
+    await act(async () => {});
+    expect(onViewChange).not.toHaveBeenCalled();
   });
 });

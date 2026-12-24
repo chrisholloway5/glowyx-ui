@@ -6,8 +6,8 @@ import { useState } from "react";
 const steps = [
   { title: "Order comes in", who: "Shop", x: 40, y: 150 },
   { title: "Check the stock", who: "Warehouse", x: 340, y: 150 },
-  { title: "Pack and send", who: "Warehouse", x: 640, y: 40 },
-  { title: "Tell the customer", who: "Service", x: 640, y: 260 },
+  { title: "Pack and send", who: "Warehouse", x: 640, y: 20 },
+  { title: "Tell the customer", who: "Service", x: 640, y: 280 },
 ];
 
 export default function UsePanZoomActualSize() {
@@ -33,7 +33,7 @@ export default function UsePanZoomActualSize() {
         <div ref={contentRef} {...contentProps}>
           <svg aria-hidden="true" viewBox="0 0 880 400" className="absolute inset-0 size-full">
             <path
-              d="M240 200H340M540 200C600 200 580 90 640 90M540 200C600 200 580 310 640 310"
+              d="M240 200H340M540 200C600 200 580 70 640 70M540 200C600 200 580 330 640 330"
               className="fill-none stroke-2 stroke-input"
             />
           </svg>

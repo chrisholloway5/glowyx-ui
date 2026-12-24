@@ -170,11 +170,11 @@ export default {
     rows,
   },
   accessibility:
-    'The frame takes the focus: arrow keys move, plus and minus zoom, 0 shows everything. Give it `role="group"` and a name. When nothing can move, the arrow keys scroll the page. Not everybody can pinch or drag, so put buttons beside it that do the same, as the examples do.',
+    'The frame takes the focus: arrow keys move, plus and minus zoom, 0 shows everything. Give it `role="group"` and a name. When nothing can move, the arrow keys scroll the page. A link or a button inside that Tab reaches out of view is moved into it. Not everybody can pinch or drag, so put buttons beside it that do the same, as the examples do.',
   motion:
     "A zoom by a key, a button or a double press takes 200ms, and none with reduced motion. What a hand moves follows it at once. Only the transform changes, so the browser lays nothing out.",
   size: {
-    limit: 4100,
-    why: "One frame has to take a mouse, one and two fingers, a wheel, a trackpad in each browser and the keys, keep the content within its bounds, and let go cleanly whatever ends a gesture.",
+    limit: 4200,
+    why: "One frame has to take a mouse, one and two fingers, a wheel, a trackpad in each browser and the keys, keep the content within its bounds, bring what Tab reaches into view, and let go cleanly whatever ends a gesture.",
   },
 } as const satisfies Item;
