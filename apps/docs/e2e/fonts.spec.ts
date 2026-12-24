@@ -200,6 +200,26 @@ test("a font or a pairing is put on the whole site, stays on, and is taken off a
   await expect(title).not.toHaveCSS("font-family", /Fraunces|DM Sans/);
 });
 
+test("on a phone the menu has the way back to our fonts in sight, on whatever page it opens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/fonts/font-pairing-elegant/");
+  await page.getByRole("button", { name: /^Use on this site/ }).click();
+  await expect(
+    page.getByText("Back to ours is in the header, or on a phone in the menu."),
+  ).toBeVisible();
+  // Far down in the list of the menu, which opens there.
+  await page.goto("/docs/hooks/use-toggle/");
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.locator("[aria-current=page]")).toBeFocused();
+  await expect(menu.getByText("Back to ours")).toBeInViewport({ ratio: 1 });
+  await menu.getByRole("button", { name: "Back to ours" }).click();
+  await expect(menu.getByRole("status")).toHaveText("The site wears the Glowyx theme again.");
+  await expect(menu.getByText("Back to ours")).toBeHidden();
+});
+
 test("a font for Thai stands in Thai beside its partner for Latin letters", async ({ page }) => {
   await page.goto("/docs/fonts/font-noto-sans-thai/");
   const part = page.locator("section").filter({ has: page.locator("#goes-with") });

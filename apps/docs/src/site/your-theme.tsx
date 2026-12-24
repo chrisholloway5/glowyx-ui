@@ -10,6 +10,9 @@ import { clearVisit, renewKept, useVisitFonts, useVisitTheme } from "./theme/app
 const themeHref = (id: string) =>
   id.startsWith("custom:") ? `/theme/?${id.slice("custom:".length)}` : `/docs/themes/${id}/`;
 
+/** For what dresses the site: where the way back is. Below 640 px the menu has it. */
+export const WAY_BACK = "Back to ours is in the header, or on a phone in the menu.";
+
 /**
  * What the site wears for this visitor, and the way back to ours. It shows nothing while that is ours,
  * but stays in the page: whoever presses "Back to ours" keeps their place and hears that it worked.
