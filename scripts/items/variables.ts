@@ -101,10 +101,13 @@ const groupOf = ({ name, group }: Token): VariableGroup => {
   return "colors";
 };
 
+/** The variables of a group that somebody may set. A switch only says which mode it is. */
+const settable = ({ tokens }: TokenGroup) => tokens.filter((token) => !token.switch);
+
 /** The groups with their words, in the order of their pages. */
 export function groupWords(root = repo): Readonly<Record<VariableGroup, GroupWords>> {
   const groups = loadGroups(root);
-  const ids = [...new Set(groups.flatMap(({ tokens }) => tokens.map(groupOf)))];
+  const ids = [...new Set(groups.flatMap((group) => settable(group).map(groupOf)))];
   const files = new Map(groups.map((group) => [groupOfFile(group.id), group]));
   const wordsOf = (id: string): GroupWords => {
     const { title = id, description = "" } = files.get(id) ?? {};
@@ -143,9 +146,6 @@ function rowOf(token: Token, group: VariableGroup, usedBy: readonly string[] = [
     usedBy,
   };
 }
-
-/** The variables of a group that somebody may set. A switch only says which mode it is. */
-const settable = ({ tokens }: TokenGroup) => tokens.filter((token) => !token.switch);
 
 /** Every row. scripts/theme/tokens.test.ts checks that no source reads a variable that isn't in the list. */
 export function variableRows(items: readonly Item[], root = repo): readonly VariableRow[] {
