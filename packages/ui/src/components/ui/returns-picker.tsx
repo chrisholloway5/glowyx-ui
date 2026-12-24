@@ -512,7 +512,8 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                           data-slot="returns-picker-all"
                           data-disabled={disabled ? "" : undefined}
                           className={cn(
-                            "flex min-w-0 cursor-pointer items-center gap-3 border-border border-b px-3 data-disabled:cursor-not-allowed",
+                            "flex min-w-0 cursor-pointer items-center gap-3 rounded-t-[calc(var(--radius)-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-not-allowed motion-reduce:transition-none",
+                            "[@media(hover:hover)]:[&:where(:hover:not([data-disabled]))]:bg-[--theme(--color-foreground/4%)]",
                             density === "compact" ? "min-h-9 py-1.5" : "min-h-11 py-2.5",
                           )}
                         >
@@ -521,7 +522,7 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                             indeterminate={count > 0 && count < most}
                             disabled={disabled}
                             aria-labelledby={`${id}-all`}
-                            aria-describedby={cn(`${id}-count`, errorId)}
+                            aria-describedby={errorId ? `${id}-count ${errorId}` : `${id}-count`}
                             aria-invalid={errorId ? true : undefined}
                             onCheckedChange={(all, { event }) => changeAll(all, event)}
                           />
@@ -788,6 +789,8 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
           className={cn(
             "flex min-w-0 items-start gap-3 rounded-[inherit] px-3 transition-colors duration-150 motion-reduce:transition-none",
             density === "compact" ? "py-2" : "py-3",
+            // What has opened below it goes on to the edge.
+            open && "rounded-b-none",
             disabled
               ? "cursor-not-allowed forced-colors:text-[GrayText]"
               : "cursor-pointer [@media(hover:hover)]:hover:bg-[--theme(--color-foreground/4%)]",
