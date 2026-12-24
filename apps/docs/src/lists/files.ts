@@ -77,7 +77,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/popup-styles",
   ],
-  "context-menu": ["components/ui/context-menu", "lib/merge-class-name", "lib/popup-styles"],
+  "context-menu": [
+    "components/ui/context-menu",
+    "components/ui/menu",
+    "hooks/use-part",
+    "lib/merge-class-name",
+    "lib/popup-styles",
+  ],
   dialog: [
     "components/ui/dialog",
     "hooks/use-part",
@@ -133,7 +139,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-styles",
     "lib/merge-class-name",
   ],
-  pagination: ["components/ui/pagination", "hooks/use-part", "lib/button-variants"],
+  pagination: [
+    "components/ui/pagination",
+    "hooks/use-part",
+    "lib/button-variants",
+    "lib/pagination-range",
+  ],
   popover: [
     "components/ui/popover",
     "lib/keep-open-on-toast-press",

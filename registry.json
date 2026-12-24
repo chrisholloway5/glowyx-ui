@@ -289,7 +289,8 @@
           "path": "packages/ui/src/components/ui/pagination.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "registryDependencies": ["pagination-range"]
     },
     {
       "name": "tabs",
@@ -349,7 +350,8 @@
           "path": "packages/ui/src/components/ui/context-menu.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "registryDependencies": ["menu"]
     },
     {
       "name": "dialog",
