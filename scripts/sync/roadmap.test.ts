@@ -1,8 +1,12 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadLibrary } from "../items/library.ts";
-import { entry, folderOf, shell } from "../items/made-up.ts";
+import { entry, example, folderOf, shell } from "../items/made-up.ts";
+import { writeFiles } from "./files.ts";
 import { fill } from "./front-pages.ts";
-import { roadmapParts } from "./roadmap.ts";
+import { lists } from "./lists.ts";
+import { recordRelease, roadmapParts } from "./roadmap.ts";
 
 const docs = "https://glowyx-ui.com/docs";
 const released = (version: string, pieces: object, counts = {}) => ({
@@ -130,6 +134,105 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
     const library = await made({ "scripts/release/released.json": "<<<<<<< HEAD\n{}" });
     expect(() => roadmapParts(library)).toThrow(
       "scripts/release/released.json: isn't JSON any more. Take the side with the later version.",
+    );
+  });
+});
+
+describe("a release", () => {
+  const ROADMAP = "wiki/Roadmap.md";
+  const RELEASED = "scripts/release/released.json";
+  const EMPTY = "<!-- sync:next -->\n<!-- /sync:next -->";
+  const piece = (id: string, name: string) => ({
+    ...entry("component", id, { title: name }),
+    ...example(`${id}-basic`),
+    [`packages/ui/src/components/ui/${id}.tsx`]: `export const ${name} = 1;`,
+  });
+  const files = {
+    ...shell,
+    ...released("0.1.0", { component: ["field"] }, { icons: 0, styles: 0 }),
+    ...piece("field", "Field"),
+    ...piece("dial", "Dial"),
+    [ROADMAP]: `# Roadmap
+
+## 0.1.0: the first release
+
+One component
+
+<!-- sync:release -->
+<!-- /sync:release -->
+
+### New docs
+
+Words by hand
+
+## What is planned
+
+- A tree
+`,
+  };
+  const read = (root: string, path: string) => readFileSync(join(root, path), "utf8");
+  const sync = async (root: string) => writeFiles((await lists(root)).outOfDate, root);
+
+  it("makes the version's numbers plain text, and room below them for the next version", async () => {
+    const root = folderOf(files);
+    await sync(root);
+    const built = read(root, ROADMAP);
+    expect(built).toContain(
+      "\n\n<!-- sync:release -->\n\n## 0.2.0: from 1 components to 2\n\n| In",
+    );
+
+    const written = recordRelease(await loadLibrary(root), "0.2.0");
+    expect(written.map(([path]) => path)).toEqual([ROADMAP, RELEASED]);
+    writeFiles(written, root);
+    const out = read(root, ROADMAP);
+    expect(out).toBe(
+      built
+        .replace("<!-- sync:release -->\n\n", "")
+        .replace("\n\n<!-- /sync:release -->", "")
+        .replace("## What is planned", `${EMPTY}\n\n## What is planned`),
+    );
+    expect(JSON.parse(read(root, RELEASED))).toEqual({
+      version: "0.2.0",
+      pieces: { component: ["dial", "field"] },
+      counts: { looks: 2, icons: 0, styles: 0, variables: 2 },
+    });
+    expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
+
+    // The next piece changes nothing but the section on its own version.
+    writeFiles(Object.entries(piece("knob", "Knob")), root);
+    await sync(root);
+    const [above = "", below = ""] = out.split(EMPTY);
+    const later = read(root, ROADMAP);
+    expect(later.startsWith(above)).toBe(true);
+    expect(later.endsWith(below)).toBe(true);
+    expect(later.slice(above.length)).toMatch(
+      /^<!-- sync:next -->\n\n## 0\.3\.0: from 2 components to 3\n\n\*\*Not released yet\.\*\* .* gives you 0\.2\.0\.\n/,
+    );
+  });
+
+  it("takes the version that it is given, and a page that ends with the section", async () => {
+    const page = "# Roadmap\n\n<!-- sync:next --><!-- /sync:next -->\n";
+    const library = await loadLibrary(folderOf({ ...files, [ROADMAP]: page }));
+    const [[, text = ""] = []] = recordRelease(library, "1.0.0");
+    expect(text).toMatch(/^# Roadmap\n\n## 1\.0\.0: from 1 components to 2\n/);
+    expect(text.endsWith(`names them all.\n\n${EMPTY}\n`)).toBe(true);
+  });
+
+  it("leaves the page alone when it brings nothing new", async () => {
+    const pieces = { component: ["dial", "field"] };
+    const same = released("0.2.0", pieces, { looks: 2, icons: 0, styles: 0, variables: 2 });
+    const library = await loadLibrary(folderOf({ ...files, ...same }));
+    expect(recordRelease(library, "0.2.1")).toEqual([
+      [RELEASED, expect.stringContaining('"version": "0.2.1"')],
+    ]);
+    // Run again, it has nothing to do.
+    expect(recordRelease(library, "0.2.0")).toEqual([]);
+  });
+
+  it("says what the page lacks", async () => {
+    const library = await loadLibrary(folderOf({ ...files, [ROADMAP]: "# Roadmap\n" }));
+    expect(() => recordRelease(library, "0.2.0")).toThrow(
+      `wiki/Roadmap.md: has no part for 0.2.0. Put this where its section goes:\n${EMPTY}`,
     );
   });
 });

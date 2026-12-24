@@ -1,15 +1,18 @@
 /**
  * The roadmap's section on the version that is being built: what the library holds, and what of it is
- * new. `npm run sync` writes it into wiki/Roadmap.md.
+ * new. `npm run sync` writes it into wiki/Roadmap.md until a release turns it into plain text
+ * (scripts/release/record.ts), so a version that is out keeps its numbers.
  */
 import type { Kind, PageItem } from "../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { styles as iconStyles } from "../icons/styles.ts";
 import type { Library } from "../items/library.ts";
-import { contentsOf, lastRelease, stylesOf } from "../release/contents.ts";
+import { contentsOf, lastRelease, RELEASED, stylesOf } from "../release/contents.ts";
 import { countsOf, drawingFiles } from "./docs-lists.ts";
+import { formatted } from "./files.ts";
 import { groups, link, type Part, site } from "./front-pages.ts";
 import { picks } from "./front-picks.ts";
+import { Problems } from "./problems.ts";
 
 export const ROADMAP = "wiki/Roadmap.md";
 
@@ -189,7 +192,10 @@ export function roadmapSection(
   };
 }
 
-/** The version that is being built comes one minor step after the last: every new piece brings such a note. */
+/**
+ * What the version that is being built will be called: a new component brings a note for a minor step in
+ * .changeset/. A release passes the real version.
+ */
 function nextVersion(version: string): string {
   const [major, minor] = version.split(".");
   return `${major}.${Number(minor) + 1}.0`;
@@ -209,4 +215,34 @@ export function roadmapParts(library: Library): Record<"release" | "next", Part>
     release: { lines: [heading, body].join("\n\n") },
     next: { lines: [heading, notYet, body].join("\n\n") },
   };
+}
+
+const PART = /<!-- *sync:(release|next) *-->[\s\S]*?<!-- *\/sync:\1 *-->/;
+const EMPTY_PART = "<!-- sync:next -->\n<!-- /sync:next -->";
+
+/**
+ * What a release writes, by path. On the page the section on this version becomes plain text, which stays
+ * as it is when the library grows, and the part for the next version goes below it. The other file is the
+ * list from which that version's news are counted.
+ */
+export function recordRelease(library: Library, version: string): [string, string][] {
+  if (version === lastRelease(library).version) return [];
+  const contents = JSON.stringify(contentsOf(library, version), null, 2);
+  const files = formatted([[RELEASED, contents]]);
+  const section = roadmapSection(library, version);
+  if (!section) return files;
+
+  const page = library.read(ROADMAP);
+  const part = PART.exec(page);
+  if (!part) {
+    throw new Problems(
+      `${ROADMAP}: has no part for ${version}. Put this where its section goes:\n${EMPTY_PART}`,
+    );
+  }
+  const below = page.slice(part.index + part[0].length);
+  // Up to the next heading it is what somebody wrote about this version, beside its numbers.
+  const heading = below.search(/^## /m);
+  const [own, rest] = heading < 0 ? [below, ""] : [below.slice(0, heading), below.slice(heading)];
+  const above = `${page.slice(0, part.index)}${section.heading}\n\n${section.body}${own.trimEnd()}`;
+  return [[ROADMAP, `${[above, EMPTY_PART, rest].join("\n\n").trimEnd()}\n`], ...files];
 }
