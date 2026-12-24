@@ -89,6 +89,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       aria-label={namesThumb ? undefined : label}
       aria-labelledby={namesThumb ? undefined : labelledBy}
       aria-describedby={single ? undefined : describedBy}
+      // On the group too, or its label and its value pass for text that is only too pale.
+      aria-disabled={props.disabled || undefined}
       className={mergeClassName(
         [
           "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
