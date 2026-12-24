@@ -1,0 +1,28 @@
+{
+  "id": "stopwatch",
+  "title": "Stopwatch",
+  "category": "time",
+  "tags": ["timer", "lap", "speed", "race", "measure time"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 13.5, 8.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [9.75, 2.25, 14.25, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [17.75, 7.75, 19.5, 6]
+    },
+    {
+      "role": "dot",
+      "path": "M11.25 9a.75 .75 0 0 1 1.5 0v3.25a1.5 1.5 0 1 1-1.5 0z"
+    }
+  ]
+}

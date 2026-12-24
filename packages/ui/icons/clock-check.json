@@ -1,0 +1,17 @@
+{
+  "id": "clock-check",
+  "title": "Clock with check",
+  "category": "time",
+  "tags": ["on time", "punctual", "time approved", "done"],
+  "shapes": [
+    {
+      "part": "dial"
+    },
+    {
+      "part": "badge-check"
+    }
+  ],
+  "allow": {
+    "lucide": "a round face and two hands, the plain geometry of any clock"
+  }
+}

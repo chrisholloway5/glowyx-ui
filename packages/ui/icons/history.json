@@ -1,0 +1,20 @@
+{
+  "id": "history",
+  "title": "History",
+  "category": "time",
+  "tags": ["recent", "past", "versions", "restore", "log"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [12.75, 12, 8.25, 180, 505]
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 9.75], [4.5, 12], [6.75, 9.75]]
+    },
+    {
+      "role": "line",
+      "points": [[12.75, 7.5], [12.75, 12.75], [16.5, 12.75]]
+    }
+  ]
+}

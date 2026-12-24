@@ -1,0 +1,16 @@
+{
+  "id": "calendar-star",
+  "title": "Calendar with star",
+  "category": "time",
+  "tags": ["special day", "event", "anniversary", "highlight"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "role": "dot",
+      "star": [12, 16.25, 4.75, 2.25, 5],
+      "r": 0.5
+    }
+  ]
+}

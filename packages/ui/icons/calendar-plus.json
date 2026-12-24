@@ -1,0 +1,14 @@
+{
+  "id": "calendar-plus",
+  "title": "Calendar with plus",
+  "category": "time",
+  "tags": ["new event", "add date", "book", "schedule"],
+  "shapes": [
+    {
+      "part": "calendar"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

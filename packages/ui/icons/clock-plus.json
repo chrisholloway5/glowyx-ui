@@ -1,0 +1,17 @@
+{
+  "id": "clock-plus",
+  "title": "Clock with plus",
+  "category": "time",
+  "tags": ["add time", "extend", "overtime", "log hours"],
+  "shapes": [
+    {
+      "part": "dial"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ],
+  "allow": {
+    "lucide": "a round face and two hands, the plain geometry of any clock"
+  }
+}
