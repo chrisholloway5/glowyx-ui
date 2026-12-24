@@ -7,7 +7,11 @@ import type marquee from "../content/items/marquee.ts";
 
 const teams = ["Halden", "Fernmoor", "Quillet", "Ostrava"];
 
-export default function MarqueeVariant({ fade, reverse }: CombinationOf<typeof marquee>) {
+export default function MarqueeVariant({
+  orientation,
+  fade,
+  reverse,
+}: CombinationOf<typeof marquee>) {
   const [paused, setPaused] = useState(false);
 
   return (
@@ -20,7 +24,15 @@ export default function MarqueeVariant({ fade, reverse }: CombinationOf<typeof m
       >
         {paused ? "Resume motion" : "Pause motion"}
       </Button>
-      <Marquee role="group" aria-label="Teams" fade={fade} reverse={reverse} paused={paused}>
+      <Marquee
+        role="group"
+        aria-label="Teams"
+        orientation={orientation}
+        fade={fade}
+        reverse={reverse}
+        paused={paused}
+        className={orientation === "vertical" ? "h-56 text-center" : undefined}
+      >
         {teams.map((team) => (
           <span key={team} className="font-bold text-lg">
             {team}

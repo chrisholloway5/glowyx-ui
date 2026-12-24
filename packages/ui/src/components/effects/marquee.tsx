@@ -38,10 +38,11 @@ const MOST = 100;
 const loud = "iframe,object,embed,audio[controls],video[controls],[contenteditable]";
 
 const soft = "min(var(--glowyx-marquee-fade),12%)";
-const mask = `linear-gradient(to right,transparent,#000 ${soft},#000 calc(100% - ${soft}),transparent)`;
+const mask = `linear-gradient(var(--glowyx-marquee-axis,to right),transparent,#000 ${soft},#000 calc(100% - ${soft}),transparent)`;
 const thumb = "var(--input,oklch(0.65 0.015 265))";
 const styles = [
-  "@keyframes glowyx-marquee-scroll{to{transform:translateX(var(--glowyx-marquee-shift))}}",
+  "@keyframes glowyx-marquee-scroll",
+  "{to{transform:translate(var(--glowyx-marquee-shift),var(--glowyx-marquee-climb,0))}}",
   "@media (prefers-reduced-motion: no-preference){",
   "[data-glowyx-marquee]:not([data-still]) [data-marquee-track]",
   "{animation:glowyx-marquee-scroll 60s linear infinite;",
@@ -55,7 +56,7 @@ const styles = [
   "[data-glowyx-marquee]{scrollbar-width:none}[data-glowyx-marquee]::-webkit-scrollbar{display:none}",
   // Chromium ignores ::-webkit-scrollbar with any other value than auto.
   "[data-glowyx-marquee][data-still=hand]{scrollbar-width:auto}",
-  "[data-glowyx-marquee][data-still=hand]::-webkit-scrollbar{display:block;height:6px}",
+  "[data-glowyx-marquee][data-still=hand]::-webkit-scrollbar{display:block;width:6px;height:6px}",
   "[data-glowyx-marquee][data-still=hand]::-webkit-scrollbar-thumb",
   `{border-radius:9px;background:${thumb}}`,
   "@supports not selector(::-webkit-scrollbar){[data-glowyx-marquee][data-still=hand]",
@@ -66,6 +67,11 @@ const styles = [
 
 export interface MarqueeOwnProps {
   /**
+   * `"vertical"` makes it a column that runs up. It needs a height from you, such as `h-96`: without
+   * one it shows its items once and stands still. Default `"horizontal"`.
+   */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /**
    * Speed multiplier: `2` is twice as fast, `0` or less does what `paused` does. Default `1`: 40
    * pixels a second, however much the row holds.
    */
@@ -73,11 +79,11 @@ export interface MarqueeOwnProps {
   /** Space between items, in pixels, from 0 to 1000. Default `48`. */
   gap?: number | undefined;
   /**
-   * Width of the soft fade at each end, in pixels, from 0 to 1000 and up to 12% of the row. `0` for
+   * Length of the soft fade at each end, in pixels, from 0 to 1000 and up to 12% of the row. `0` for
    * none. Default `64`.
    */
   fade?: number | undefined;
-  /** Moves towards the end of the line instead of the start. Default `false`. */
+  /** Moves towards the end of the line instead of the start, and a column down. Default `false`. */
   reverse?: boolean | undefined;
   /**
    * Stops the row and lets people scroll it by hand. Give them a button that sets it: hovering alone
@@ -97,8 +103,10 @@ interface Row {
   /** Groups on the page, the caller's own included. */
   groups: number;
   rtl: boolean;
-  /** Height of the scrollbar, in pixels. */
+  /** Thickness of the scrollbar, in pixels. */
   bar: number;
+  /** A column whose height comes from its items alone. With repeats it would grow for ever. */
+  flat: boolean;
   /** The row needs a Tab stop of its own: it scrolls, and nothing in it takes focus. */
   stop: boolean;
   /** A repeat holds something that only `inert` keeps out of the Tab order. */
@@ -112,42 +120,80 @@ const sent: Row = {
   groups: 2,
   rtl: false,
   bar: 0,
+  flat: false,
   stop: false,
   inert: true,
 };
+/** A column's height isn't known yet, and a repeat would make one without a height twice as high. */
+const sentColumn: Row = { ...sent, groups: 1 };
 
 const allIn = (element: Element) => [...element.querySelectorAll<HTMLElement>("*")];
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 
-/** An element's width as it is laid out. Its box on the screen is another in a parent with a `transform`. */
-const widthOf = (element: Element) =>
-  px(getComputedStyle(element).width) || element.getBoundingClientRect().width;
+/** An element's length as it is laid out. Its box on the screen is another in a parent with a `transform`. */
+function lengthOf(element: Element, vertical: boolean) {
+  const side = vertical ? "height" : "width";
+  return px(getComputedStyle(element)[side]) || element.getBoundingClientRect()[side];
+}
 
 /**
  * Where the row is, in its own pixels: how far the first group is past the place where it rests, how
- * wide it is, how far it is from that place to the row's far end, and the scrollbar's height.
+ * long it is, how far it is from that place to the row's far end, and the scrollbar's thickness.
  */
-function measureRow(root: HTMLElement, group: Element) {
+function measureRow(root: HTMLElement, group: Element, vertical: boolean) {
   const css = getComputedStyle(root);
-  const rtl = css.direction === "rtl";
+  const rtl = !vertical && css.direction === "rtl";
   const box = root.getBoundingClientRect();
   const from = group.getBoundingClientRect();
-  const loop = widthOf(group);
+  const loop = lengthOf(group, vertical);
   /** Pixels on the screen for one of the row's own. */
-  const scale = from.width / loop || 1;
-  const padding = px(rtl ? css.paddingRight : css.paddingLeft);
-  const border = px(rtl ? css.borderRightWidth : css.borderLeftWidth);
-  const borders = px(css.borderTopWidth) + px(css.borderBottomWidth);
+  const scale = (vertical ? from.height : from.width) / loop || 1;
+  const across = px(css.borderLeftWidth) + px(css.borderRightWidth);
+  const down = px(css.borderTopWidth) + px(css.borderBottomWidth);
+  const padding = px(vertical ? css.paddingTop : rtl ? css.paddingRight : css.paddingLeft);
+  const border = px(
+    vertical ? css.borderTopWidth : rtl ? css.borderRightWidth : css.borderLeftWidth,
+  );
+  const past = vertical ? box.top - from.top : rtl ? from.right - box.right : box.left - from.left;
+  const bar = vertical
+    ? root.offsetWidth - root.clientWidth - across
+    : root.offsetHeight - root.clientHeight - down;
   return {
     rtl,
     from,
     scale,
     loop,
-    by: (rtl ? from.right - box.right : box.left - from.left) / scale + border + padding,
-    width: root.clientWidth - padding,
-    bar: Math.max(0, Math.round(root.offsetHeight - root.clientHeight - borders)),
+    by: past / scale + border + padding,
+    room: (vertical ? root.clientHeight : root.clientWidth) - padding,
+    bar: Math.max(0, Math.round(bar)),
   };
+}
+
+/** Whether a column has no height but that of its items: taken for empty, it has none. */
+function growsWithItems(root: HTMLElement) {
+  const { contain } = root.style;
+  root.style.contain = "size";
+  const { paddingTop, paddingBottom } = getComputedStyle(root);
+  const grows = root.clientHeight <= px(paddingTop) + px(paddingBottom);
+  root.style.contain = contain;
+  return grows;
+}
+
+/** What a bundler puts in: a copied file must compile without Node's types. */
+declare const process: { env: { NODE_ENV?: string } };
+
+/** In development, says why a column stands still. */
+function warnOfHeight() {
+  try {
+    if (process.env.NODE_ENV === "production") return;
+  } catch {
+    // Without a bundler there is no `process`, and nobody is developing.
+    return;
+  }
+  console.warn(
+    'Glowyx UI: a Marquee with orientation="vertical" has no height of its own, so it shows its items once and stands still. Give it one, such as className="h-96". A max-height is not enough.',
+  );
 }
 
 /** The animation that moves the track. There is none while the row is still or motion is reduced. */
@@ -159,16 +205,12 @@ const clockOf = (track: Element | null) =>
     : undefined;
 
 /** How many groups reach `far` pixels past the row's start. A row that runs needs one more to move into view. */
-const groupsFor = (still: boolean, far: number, width: number) =>
-  Math.min(MOST, Math.max(still ? 1 : 2, Math.ceil(far / width) + (still ? 0 : 1)));
+const groupsFor = (still: boolean, far: number, loop: number) =>
+  Math.min(MOST, Math.max(still ? 1 : 2, Math.ceil(far / loop) + (still ? 0 : 1)));
 
-/**
- * A row of your own content that scrolls without end. It glides to a stop under the pointer, and
- * brings what the keyboard reaches into view. Each direct child is one item. The items are rendered
- * more than once, so leave out form fields, players and elements with an `id`.
- */
-export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
+const Strip = forwardRef<HTMLElement, MarqueeProps>(function Strip(
   {
+    orientation = "horizontal",
     speed,
     gap = 48,
     fade = 64,
@@ -182,6 +224,8 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
   },
   forwardedRef,
 ) {
+  /** Never changes: Marquee makes another Strip for the other one. */
+  const vertical = orientation === "vertical";
   const ref = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const first = useRef<HTMLDivElement>(null);
@@ -189,7 +233,10 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
   const running = useRunning(ref, stopped);
   const reduced = useReducedMotion();
 
-  const [row, setRow] = useState(sent);
+  const [row, setRow] = useState(vertical ? sentColumn : sent);
+  const still = stopped || row.flat;
+  /** A column that repeats would measure its own repeats, and keep them. */
+  const groups = row.flat ? 1 : row.groups;
   /** Keeps the old object when nothing in it changes, or the observers would render for ever. */
   const change = useCallback((next: Partial<Row>) => {
     setRow((now) =>
@@ -222,50 +269,63 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 
   const setRate = useCallback(() => {
     const clock = clockOf(track.current);
-    const width = first.current && widthOf(first.current);
-    if (!clock || !width) return;
+    const loop = first.current && lengthOf(first.current, vertical);
+    if (!clock || !loop) return;
     // Never 0: Chromium draws an animation that is paused at rate 0 at its first frame.
     clock.playbackRate =
-      ((latest.current.rate * PIXELS * LOOP) / 1000 / width) * Math.max(pace.current, 0.001);
-  }, []);
+      ((latest.current.rate * PIXELS * LOOP) / 1000 / loop) * Math.max(pace.current, 0.001);
+  }, [vertical]);
 
   /** Puts the row `by` pixels past the place where it rests, whichever form it has. */
-  const moveTo = useCallback((by: number) => {
-    const root = ref.current;
-    const width = first.current && widthOf(first.current);
-    if (!root || !width) return;
-    if (latest.current.still) {
-      const left = getComputedStyle(root).direction === "rtl" ? -by : by;
-      root.scrollTo?.({ left, behavior: "instant" });
-      return;
-    }
-    const clock = clockOf(track.current);
-    if (!clock) return;
-    const part = latest.current.reverse ? 1 - by / width : by / width;
-    clock.currentTime =
-      (Math.floor(Number(clock.currentTime) / LOOP) + Math.min(part, 0.99999)) * LOOP;
-  }, []);
+  const moveTo = useCallback(
+    (by: number) => {
+      const root = ref.current;
+      const loop = first.current && lengthOf(first.current, vertical);
+      if (!root || !loop) return;
+      if (latest.current.still) {
+        if (vertical) return root.scrollTo?.({ top: by, behavior: "instant" });
+        const left = getComputedStyle(root).direction === "rtl" ? -by : by;
+        root.scrollTo?.({ left, behavior: "instant" });
+        return;
+      }
+      const clock = clockOf(track.current);
+      if (!clock) return;
+      const part = latest.current.reverse ? 1 - by / loop : by / loop;
+      clock.currentTime =
+        (Math.floor(Number(clock.currentTime) / LOOP) + Math.min(part, 0.99999)) * LOOP;
+    },
+    [vertical],
+  );
 
+  const flatBefore = useRef(false);
   const measure = useCallback(() => {
     const root = ref.current;
     const group = first.current;
     if (!root || !group) return;
+    const { rtl, loop, room, bar } = measureRow(root, group, vertical);
+    // Without a length there is nothing to go by: no children, or display: none.
+    if (!loop) return;
+    const flat = vertical && growsWithItems(root);
+    if (flat && !flatBefore.current) warnOfHeight();
+    flatBefore.current = flat;
+    change({ flat });
+    if (room <= 0) return;
     const { still } = latest.current;
-    const { rtl, loop, width, bar } = measureRow(root, group);
-    // Without a width there is nothing to go by: no children, or display: none.
-    if (width <= 0 || !loop) return;
+    const [scrolled, over] = vertical
+      ? [root.scrollTop, root.scrollHeight - root.clientHeight]
+      : [root.scrollLeft, root.scrollWidth - root.clientWidth];
     change({
       // Somebody may have scrolled further than one group. A pixel less, for what browsers round.
-      groups: groupsFor(still, still ? Math.abs(root.scrollLeft) + width - 1 : width, loop),
+      groups: groupsFor(still, still ? Math.abs(scrolled) + room - 1 : room, loop),
       rtl,
       bar: still ? bar : 0,
       stop:
         still &&
-        root.scrollWidth > root.clientWidth + 1 &&
+        over > 1 &&
         !allIn(group).some((el) => el.tabIndex >= 0 && !el.matches(":disabled")),
     });
     setRate();
-  }, [change, setRate]);
+  }, [change, setRate, vertical]);
 
   // The other direction would mirror the row, so its clock is turned round with it. Before the next
   // effect reads where the row is: by now the page has the new direction.
@@ -285,25 +345,24 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
   const place = useRef(0);
   useBrowserLayoutEffect(() => {
     const root = ref.current;
-    let groups: number | undefined;
+    let needed: number | undefined;
     if (root && first.current) {
-      const { by, loop, width } = measureRow(root, first.current);
+      const { by, loop, room } = measureRow(root, first.current, vertical);
       if (loop) place.current = ((by % loop) + loop) % loop;
-      if (loop && width > 0)
-        groups = groupsFor(stopped, stopped ? place.current + width : width, loop);
+      if (loop && room > 0) needed = groupsFor(still, still ? place.current + room : room, loop);
     }
     pace.current = 0;
     setArrived(0);
-    change({ live: true, still: stopped, ...(groups && { groups }) });
-  }, [stopped, change]);
+    change({ live: true, still, ...(needed && { groups: needed }) });
+  }, [still, change, vertical]);
 
   // Then, in the new form: put the row back there.
   useBrowserLayoutEffect(() => {
     if (!row.live) return;
-    if (!row.still && ref.current) ref.current.scrollLeft = 0;
+    if (!row.still && ref.current) ref.current[vertical ? "scrollTop" : "scrollLeft"] = 0;
     moveTo(place.current);
     measure();
-  }, [row.live, row.still, moveTo, measure]);
+  }, [row.live, row.still, moveTo, measure, vertical]);
 
   useBrowserLayoutEffect(setRate, [rate, setRate]);
 
@@ -375,13 +434,19 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
     const root = ref.current;
     const group = first.current;
     if (reduced || !root || !group) return;
-    const { rtl, from, scale, loop, by, width } = measureRow(root, group);
+    const { rtl, from, scale, loop, by, room } = measureRow(root, group, vertical);
+    const side = vertical ? "height" : "width";
     let item = target;
     while (item.parentElement && item.parentElement !== group) item = item.parentElement;
     let box = item.getBoundingClientRect();
-    if (box.width / scale > width - 2 * ROOM) box = target.getBoundingClientRect();
-    const at = (rtl ? from.right - box.right : box.left - from.left) / scale;
-    const least = at + box.width / scale + ROOM - width;
+    if (box[side] / scale > room - 2 * ROOM) box = target.getBoundingClientRect();
+    const past = vertical
+      ? box.top - from.top
+      : rtl
+        ? from.right - box.right
+        : box.left - from.left;
+    const at = past / scale;
+    const least = at + box[side] / scale + ROOM - room;
     const most = at - ROOM;
     // The pause comes a frame later. Not quite at a loop's end, which would take the item away in it.
     const end = latest.current.still ? 0 : 0.1;
@@ -392,7 +457,8 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 
   const own: Record<string, unknown> = {
     "data-glowyx-marquee": "",
-    "data-paused": pausedValue(stopped, running && !(held && arrived === 0)),
+    "data-orientation": orientation,
+    "data-paused": pausedValue(stopped, running && !row.flat && !(held && arrived === 0)),
     "data-still": row.still ? (row.live ? "hand" : "") : undefined,
     // -1, because Firefox makes every scroller a Tab stop.
     ...(row.live && row.still && !reduced && { tabIndex: row.stop ? 0 : -1 }),
@@ -424,8 +490,20 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
       }
     },
     className: cn(
-      "glowyx relative box-border w-full contain-inline-size pt-3 pb-[calc(12px-var(--glowyx-marquee-bar,0px))]",
-      row.still ? "scroll-px-4 overflow-x-auto overflow-y-hidden" : "overflow-x-clip",
+      "glowyx relative box-border w-full",
+      vertical
+        ? [
+            "ps-3 pe-[calc(12px-var(--glowyx-marquee-bar,0px))]",
+            row.still ? "scroll-py-4 overflow-x-hidden overflow-y-auto" : "overflow-y-clip",
+            // Its repeats never push its end, or the row it is in, further down.
+            row.live && !row.flat && "[contain:size]",
+            // Whole, whatever height the caller gave it.
+            "motion-reduce:h-auto! motion-reduce:max-h-none! motion-reduce:[contain:none]!",
+          ]
+        : [
+            "contain-inline-size pt-3 pb-[calc(12px-var(--glowyx-marquee-bar,0px))]",
+            row.still ? "scroll-px-4 overflow-x-auto overflow-y-hidden" : "overflow-x-clip",
+          ],
       "motion-reduce:overflow-visible",
       "focus-visible:outline-3 focus-visible:outline-ring focus-visible:-outline-offset-3",
       className,
@@ -434,7 +512,9 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
       "--glowyx-marquee-gap": `${within(gap, 0, 1000, 48)}px`,
       "--glowyx-marquee-fade": `${within(fade, 0, 1000, 64)}px`,
       "--glowyx-marquee-direction": reverse ? "reverse" : "normal",
-      "--glowyx-marquee-shift": `${(row.rtl ? 100 : -100) / row.groups}%`,
+      "--glowyx-marquee-axis": vertical ? "to bottom" : "to right",
+      "--glowyx-marquee-shift": vertical ? "0%" : `${(row.rtl ? 100 : -100) / groups}%`,
+      "--glowyx-marquee-climb": vertical ? `${-100 / groups}%` : "0%",
       "--glowyx-marquee-bar": `${row.bar}px`,
       ...style,
     } as CSSProperties,
@@ -443,11 +523,11 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
         <div
           ref={track}
           data-marquee-track=""
-          className="glowyx flex w-max motion-reduce:w-full"
+          className={cn("glowyx flex", vertical ? "flex-col" : "w-max motion-reduce:w-full")}
           // A row that was hidden and is shown again has a new animation, at a rate of 1.
           onAnimationStart={setRate}
         >
-          {Array.from({ length: row.groups }, (_, i) => {
+          {Array.from({ length: groups }, (_, i) => {
             const copy: Record<string, unknown> = {
               "data-marquee-copy": "",
               "aria-hidden": "true",
@@ -461,8 +541,10 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
                 ref={i ? undefined : first}
                 data-marquee-group=""
                 className={cn(
-                  "glowyx box-border flex shrink-0 items-center gap-(--glowyx-marquee-gap) px-[calc(var(--glowyx-marquee-gap)/2)]",
-                  "motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-[calc(var(--glowyx-marquee-gap)/2)]",
+                  "glowyx box-border flex shrink-0 gap-(--glowyx-marquee-gap)",
+                  vertical
+                    ? "flex-col py-[calc(var(--glowyx-marquee-gap)/2)] motion-reduce:grid motion-reduce:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] motion-reduce:items-start"
+                    : "items-center px-[calc(var(--glowyx-marquee-gap)/2)] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-[calc(var(--glowyx-marquee-gap)/2)]",
                   i > 0 && "select-none motion-reduce:hidden",
                 )}
                 {...(i > 0 && copy)}
@@ -484,4 +566,14 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
     ref: [forwardedRef, ref],
     props: mergeProps<"div">(props, own),
   });
+});
+
+/**
+ * A row or a column of your own content that scrolls without end. It glides to a stop under the pointer, and
+ * brings what the keyboard reaches into view. Each direct child is one item. The items are rendered
+ * more than once, so leave out form fields, players and elements with an `id`.
+ */
+export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(props, ref) {
+  // The two measure, scroll and move along another axis, so a change starts from the beginning.
+  return <Strip key={props.orientation === "vertical" ? "column" : "row"} {...props} ref={ref} />;
 });

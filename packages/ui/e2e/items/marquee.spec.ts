@@ -452,3 +452,130 @@ test("fades its ends only while nobody has to read them", { tag: "@engines" }, a
   await press(page, "Pause motion");
   await expect.poll(fades).toBe(false);
 });
+
+/** How far a column's first group is above the place where it rests, and what a loop is long. */
+const climbed = (root: Locator) =>
+  root.evaluate(async (el) => {
+    await new Promise(requestAnimationFrame);
+    const group = (el.querySelector("[data-marquee-group]") as Element).getBoundingClientRect();
+    return {
+      by: el.getBoundingClientRect().top - group.top,
+      at: Number(document.timeline.currentTime),
+      loop: group.height,
+    };
+  });
+
+test("a column goes up 40 pixels a second, and is no higher than it was told", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const root = await open(page, "Down");
+  await page.waitForTimeout(800);
+  const from = await climbed(root);
+  await page.waitForTimeout(1000);
+  const to = await climbed(root);
+  const far = (to.by - from.by + from.loop) % from.loop;
+  expect(Math.abs((far / (to.at - from.at)) * 1000 - 40)).toBeLessThan(1);
+  const size = await root.evaluate((el) => ({
+    high: (el as HTMLElement).offsetHeight,
+    wide: (el as HTMLElement).offsetWidth,
+    // The gap at the seam is the gap everywhere.
+    gaps: [...el.querySelectorAll("button")].slice(1, 9).map((item, i) => {
+      const before = el.querySelectorAll("button")[i] as Element;
+      return Math.round(item.getBoundingClientRect().top - before.getBoundingClientRect().bottom);
+    }),
+  }));
+  expect(size).toEqual({ high: 300, wide: 240, gaps: Array(8).fill(16) });
+});
+
+test("a column pauses on the spot, is scrolled with the arrow keys, and goes on from there", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const root = await open(page, "DownWords");
+  await expect.poll(async () => (await climbed(root)).by).toBeGreaterThan(20);
+  const press = (name: string) =>
+    page.getByRole("button", { name }).evaluate(async (button) => {
+      const group = document.querySelector("[data-marquee-group]") as Element;
+      const now = () => {
+        const { top, width } = group.getBoundingClientRect();
+        return { top, width };
+      };
+      await new Promise(requestAnimationFrame);
+      const before = now();
+      (button as HTMLElement).click();
+      await Promise.resolve();
+      return { shift: Math.abs(now().top - before.top), wider: now().width - before.width };
+    });
+  const stop = await press("Pause motion");
+  expect(stop.shift).toBeLessThan(1.5);
+  expect(stop.wider).toBe(0);
+  expect(await running(root)).toBe(0);
+  await page.getByRole("button", { name: "Resume motion" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(root).toBeFocused();
+  await root.evaluate((el) => el.scrollTo({ top: 0, behavior: "instant" }));
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => root.evaluate((el) => el.scrollTop)).toBeGreaterThan(10);
+  await page.waitForTimeout(500);
+  const go = await press("Resume motion");
+  expect(go.shift).toBeLessThan(1.5);
+  expect(go.wider).toBe(0);
+});
+
+test("a column brings each item that Tab reaches into view, and stands still for it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const root = await open(page, "Down");
+  await page.getByRole("button", { name: "Pause motion" }).focus();
+  const whole = () =>
+    page.evaluate(async () => {
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const el = document.activeElement as Element;
+      const row = el.closest("[data-glowyx-marquee]")?.getBoundingClientRect();
+      const item = el.getBoundingClientRect();
+      const inside = row && item.top >= row.top + 5 && item.bottom <= row.bottom - 5;
+      return `${el.textContent}${inside && !el.closest("[aria-hidden]") ? "" : " is cut off"}`;
+    });
+  for (const name of ["Halden", "Fernmoor", "Quillet", "Ostrava", "Pikework", "Lumenry"]) {
+    await page.keyboard.press("Tab");
+    expect(await whole()).toBe(name);
+    expect(await running(root)).toBe(0);
+    expect(await root.evaluate((el) => el.scrollTop)).toBe(0);
+  }
+});
+
+test("a wheel over a column that runs scrolls the page", async ({ page }) => {
+  const root = await open(page, "Down");
+  await page.evaluate(() => {
+    document.body.style.paddingBottom = "200vh";
+  });
+  await root.hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+});
+
+test("a column takes the height of the grid's row, and never adds to it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const root = await open(page, "Beside");
+  await expect.poll(() => running(root)).toBe(1);
+  expect(await root.evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(260);
+});
+
+test("a column shows every item once under reduced motion, as high as it needs", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const hydrate of ["never", "now"] as const) {
+    const root = await open(page, "Down", { hydrate });
+    const found = await root.evaluate((el) => {
+      const row = el.getBoundingClientRect();
+      const seen = [...el.querySelectorAll("button")].filter((one) => one.checkVisibility());
+      return {
+        items: seen.length,
+        out: seen.filter((one) => one.getBoundingClientRect().bottom > row.bottom).length,
+        over: (el.nextElementSibling as Element).getBoundingClientRect().top < row.bottom,
+      };
+    });
+    expect(found).toEqual({ items: 7, out: 0, over: false });
+  }
+});

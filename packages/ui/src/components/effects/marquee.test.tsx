@@ -491,3 +491,133 @@ describe("Marquee", () => {
     });
   });
 });
+
+describe("a column", () => {
+  /** What a layout would say: the column is `C` px high, or as high as its items, and one group `H`. */
+  const column = { C: 400 as number | "items", H: 300, top: 0 };
+
+  beforeEach(() => {
+    Object.assign(column, { C: 400, H: 300, top: 0 });
+    Object.assign(track, { currentTime: 0, playbackRate: 1 });
+    setAnimations([track as Partial<CSSAnimation>]);
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+        "performance",
+      ],
+    });
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockImplementation(function (this: Element) {
+      if (typeof column.C === "number") return column.C;
+      const { contain } = (this as HTMLElement).style;
+      const empty = contain === "size" || this.classList.contains("[contain:size]");
+      return empty ? 0 : column.H * this.querySelectorAll("[data-marquee-group]").length;
+    });
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      return this.hasAttribute("data-marquee-group")
+        ? new DOMRect(0, column.top, 200, column.H)
+        : new DOMRect(0, 0, 200, 400);
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  const col = (props: MarqueeProps = {}) => (
+    <Marquee data-testid="column" orientation="vertical" {...props}>
+      {links}
+    </Marquee>
+  );
+  const root = () => screen.getByTestId("column");
+  const groups = () => root().querySelectorAll("[data-marquee-group]").length;
+  const climb = () => root().style.getPropertyValue("--glowyx-marquee-climb");
+
+  it("is sent with its items once, to scroll by hand", () => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(col());
+    expect(page.querySelectorAll("[data-marquee-group]")).toHaveLength(1);
+    expect(page.querySelector("[data-glowyx-marquee]")).toHaveClass("overflow-y-auto");
+  });
+
+  it("covers its height and no more, and moves up by one group exactly", () => {
+    const { rerender } = render(col());
+    expect(groups()).toBe(3);
+    expect(climb()).toBe(`${-100 / 3}%`);
+    expect(root().style.getPropertyValue("--glowyx-marquee-shift")).toBe("0%");
+    expect(root()).toHaveClass("[contain:size]", "overflow-y-clip");
+    column.C = 700;
+    act(() => triggerResize(root()));
+    expect(groups()).toBe(4);
+    rerender(col({ reverse: true }));
+    expect(root().style.getPropertyValue("--glowyx-marquee-direction")).toBe("reverse");
+  });
+
+  it("goes 40 pixels a second", () => {
+    render(col());
+    act(() => triggerIntersection(root(), true));
+    act(() => {
+      for (let at = 0; at < 800; at += 16) vi.advanceTimersByTime(16);
+    });
+    expect(track.playbackRate).toBeCloseTo(8, 4);
+  });
+
+  it("stands still with its items once, and says why, while it has no height", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    column.C = "items";
+    render(col(), { wrapper: StrictMode });
+    act(() => triggerIntersection(root(), true));
+    expect(groups()).toBe(1);
+    expect(root()).toHaveAttribute("data-still", "hand");
+    expect(root()).toHaveAttribute("data-paused", "");
+    expect(root()).not.toHaveClass("[contain:size]");
+    expect(root().style.contain).toBe("");
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]?.[0]).toContain("h-96");
+    // It starts as soon as it gets one.
+    column.C = 400;
+    act(() => triggerResize(root()));
+    expect(groups()).toBe(3);
+    expect(root()).not.toHaveAttribute("data-still");
+    expect(root()).not.toHaveAttribute("data-paused");
+  });
+
+  it("says nothing about a height while it is hidden", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    Object.assign(column, { C: 0, H: 0 });
+    render(col());
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("is scrolled up and down by hand while paused, from where it stopped", () => {
+    const scrollTo = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollTo", { value: scrollTo, configurable: true });
+    const { rerender } = render(col());
+    column.top = -120;
+    rerender(col({ paused: true }));
+    expect(scrollTo.mock.calls.at(-1)).toEqual([{ top: 120, behavior: "instant" }]);
+    expect(root()).toHaveClass("overflow-y-auto", "[contain:size]");
+    column.top = -210;
+    rerender(col());
+    expect(track.currentTime / 60_000).toBeCloseTo(0.7, 4);
+    Reflect.deleteProperty(Element.prototype, "scrollTo");
+  });
+
+  it("starts from the beginning when a row becomes a column", () => {
+    const { rerender } = render(col({ orientation: "horizontal" }));
+    const row = root();
+    rerender(col());
+    expect(root()).not.toBe(row);
+    expect(root()).toHaveAttribute("data-orientation", "vertical");
+  });
+
+  it("is a wall in columns under reduced motion, as high as it needs", () => {
+    render(col());
+    expect(root()).toHaveClass("motion-reduce:h-auto!", "motion-reduce:[contain:none]!");
+    expect(root().querySelector("[data-marquee-group]")).toHaveClass("motion-reduce:grid");
+  });
+});

@@ -121,3 +121,30 @@ export const Below = () => (
     </div>
   </main>
 );
+
+/** A column of cards of different heights. */
+function Column({ children, ...props }: MarqueeProps) {
+  return (
+    <div style={{ width: 240 }}>
+      <Row orientation="vertical" gap={16} style={{ height: 300 }} {...props}>
+        {children ??
+          names.map((name, i) => (
+            <button key={name} type="button" style={{ height: 40 + 10 * i }}>
+              {name}
+            </button>
+          ))}
+      </Row>
+    </div>
+  );
+}
+export const Down = () => <Column />;
+export const DownWords = () => <Column>{words}</Column>;
+/** Nothing here gives the column a height, so it must not grow by its own repeats. */
+export const NoHeight = () => <Column style={{}} />;
+/** One column is as high as the row of the grid, which the other one makes. */
+export const Beside = () => (
+  <main style={{ display: "grid", gridTemplateColumns: "200px 200px" }}>
+    <div style={{ height: 260 }}>Something of its own height</div>
+    <Marquee orientation="vertical">{words}</Marquee>
+  </main>
+);
