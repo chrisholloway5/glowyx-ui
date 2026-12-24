@@ -31,18 +31,21 @@ export function BlockFrame({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="@container flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <ToggleGroup
           aria-label="Preview width"
           size="sm"
-          className="flex-wrap"
+          // Only the widths that fit: the frame is never wider than the page's column.
+          className="@max-sm:hidden flex-wrap"
           value={[width]}
           // Pressing the chosen width again sends no value: the frame goes back to that width.
           onValueChange={([next]) => choose((next as Width | undefined) ?? width)}
         >
           <Toggle value="full">Full</Toggle>
-          <Toggle value="tablet">Tablet 768</Toggle>
+          <Toggle value="tablet" className="@max-3xl:hidden">
+            Tablet 768
+          </Toggle>
           <Toggle value="phone">Phone 360</Toggle>
         </ToggleGroup>
         <Link href={fullPage} className={buttonVariants({ variant: "outline", size: "sm" })}>
@@ -54,7 +57,7 @@ export function BlockFrame({
         ref={frame}
         role="group"
         aria-label={label}
-        className="relative max-w-full resize-x overflow-auto rounded-lg border border-border bg-background"
+        className="relative min-w-[min(20rem,100%)] max-w-full resize-x overflow-auto rounded-lg border border-border bg-background"
         style={{ width: widths[width] }}
       >
         {children}

@@ -496,16 +496,27 @@ test("the period switch updates the numbers and the charts", async ({ page }) =>
   await expect(page.getByRole("slider", { name: "Revenue" })).toHaveAttribute("max", "6");
 });
 
-test("the block page previews the dashboard at phone width", async ({ page }) => {
+test("the block page previews the dashboard at each width, or at one you drag it to", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/docs/blocks/analytics-dashboard/");
   const frame = page.getByRole("group", { name: "Analytics dashboard preview" });
   const cards = frame.locator("[data-slot=card]:has(h2)");
   const phone = page.getByRole("button", { name: "Phone 360" });
+  const widthOf = async () => (await frame.boundingBox())?.width;
+  expect(await distinctLefts(cards)).toBe(3);
+  await expect(frame).toHaveCSS("resize", "horizontal");
+
+  await page.getByRole("button", { name: "Tablet 768" }).click();
+  await expect.poll(widthOf).toBeCloseTo(768, 0);
+  expect(await distinctLefts(cards)).toBe(2);
+  await page.getByRole("button", { name: "Full" }).click();
+  await expect.poll(widthOf).toBeGreaterThan(900);
   expect(await distinctLefts(cards)).toBe(3);
 
   await phone.click();
-  await expect.poll(async () => (await frame.boundingBox())?.width).toBeCloseTo(360, 0);
+  await expect.poll(widthOf).toBeCloseTo(360, 0);
   expect(await distinctLefts(cards)).toBe(1);
 
   // Dragging the frame's corner sets its width by hand. The pressed button puts it back.
@@ -514,12 +525,35 @@ test("the block page previews the dashboard at phone width", async ({ page }) =>
   });
   await phone.click();
   await expect(phone).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(async () => (await frame.boundingBox())?.width).toBeCloseTo(360, 0);
+  await expect.poll(widthOf).toBeCloseTo(360, 0);
+
+  // However far it is dragged, it stays as wide as the narrowest phone.
+  await frame.evaluate((el) => {
+    el.style.width = "15px";
+  });
+  await expect.poll(widthOf).toBeCloseTo(320, 0);
 
   await page.getByRole("link", { name: "Open full page" }).click();
   await expect(page).toHaveURL(/\/blocks\/analytics-dashboard\/$/);
   await expect(page.getByRole("navigation", { name: "Docs" })).toHaveCount(0);
   await expect(page.locator("main h1")).toHaveText("Overview");
+});
+
+test("the block page offers only the preview widths that fit", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  const button = (name: string) => page.getByRole("button", { name });
+  await expect(button("Full")).toBeVisible();
+  await expect(button("Tablet 768")).toBeHidden();
+  // The arrow keys pass over the hidden one.
+  await button("Full").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(button("Phone 360")).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(button("Full")).toBeHidden();
+  await expect(button("Phone 360")).toBeHidden();
+  await expect(page.getByRole("link", { name: "Open full page" })).toBeVisible();
 });
 
 test("nothing on the block page takes focus under the site header", async ({ page }) => {
