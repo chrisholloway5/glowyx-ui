@@ -222,4 +222,8 @@ export default {
   ],
   motion:
     "Squares never move. While one part is pointed at or picked the others fade in 150 ms, and at once with reduced motion.",
+  size: {
+    limit: 3_200,
+    why: "It draws the squares with their patterns and any icon, and a legend whose names can be picked.",
+  },
 } as const satisfies Item;

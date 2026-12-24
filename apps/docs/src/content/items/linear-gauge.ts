@@ -178,4 +178,8 @@ export default {
     'With one reading the gauge is a meter that says the value and its band in words: "21°C, Comfortable". Several readings are a figure with a meter for each. Without a value there is no meter, since one has to have a number, but a group with the same name that says No data. The bands and the target are read as its description. Bands are told apart by gaps and by their names as well as by colour. A gauge takes no focus. Forced colours and print keep the scale.',
   motion:
     "Pointers and bars glide to a new value in 300 ms, and are there at once with reduced motion.",
+  size: {
+    limit: 3_200,
+    why: "It draws a scale both ways, with bands, a target, and one reading or several.",
+  },
 } as const satisfies Item;

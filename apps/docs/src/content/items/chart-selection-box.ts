@@ -136,4 +136,8 @@ export default {
   ],
   accessibility:
     "Nothing needs dragging: with Select pressed two clicks or taps set two corners, and the keyboard draws from the chart's slider. The count is announced once it rests, it stands in the chart's summary, and the slider says of each row whether it is in the box. What is outside pales, and the box has an edge, so nothing hangs on colour alone.",
+  size: {
+    limit: 3_300,
+    why: "It draws a box by mouse, touch and keyboard, and words what is in it.",
+  },
 } as const satisfies Item;

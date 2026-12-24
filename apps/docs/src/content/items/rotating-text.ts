@@ -72,15 +72,12 @@ export default {
   motion:
     "It stops off screen and when paused is set. A pause always ends on a whole word. With reduced motion, only the first word is shown, so choose one that finishes the sentence; with loop set to false it is the last.",
   exceptions: [
-    {
-      check: "large-text",
-      example: "rotating-text-headline-ending",
-      why: "In the middle of a change each of the two words is cut off where the other one begins.",
-    },
-    ...(["narrow", "rtl", "large-text"] as const).map((check) => ({
-      check,
-      example: "rotating-text-last-word-stays",
-      why: "In the middle of a change each of the two words is cut off where the other one begins.",
-    })),
+    ...(["narrow", "rtl", "large-text"] as const).flatMap((check) =>
+      ["rotating-text-headline-ending", "rotating-text-last-word-stays"].map((example) => ({
+        check,
+        example,
+        why: "In the middle of a change each of the two words is cut off where the other one begins.",
+      })),
+    ),
   ],
 } as const satisfies Item;

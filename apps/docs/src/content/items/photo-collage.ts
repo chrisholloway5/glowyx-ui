@@ -135,4 +135,11 @@ export default {
   accessibility:
     "It is a list with your label, and each photo has its own `alt`. The last one also says how many more there are. With `lightbox` the photos are links to the large files, with `onPhotoClick` alone they are buttons, and without either there is nothing to press. The ring over an upload is a progress bar of its own beside the photo.",
   motion: "Each photo fades in when it is loaded, and is there at once with reduced motion.",
+  exceptions: [
+    {
+      check: "reduced-motion",
+      example: "photo-collage-message",
+      why: "The rings say how far the photos are, step by step, until all are sent.",
+    },
+  ],
 } as const satisfies Item;
