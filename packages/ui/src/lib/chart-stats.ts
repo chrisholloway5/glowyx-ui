@@ -15,7 +15,10 @@ interface Limits {
   max?: number | undefined;
 }
 
-/** How wide the bins are: one of `count`, `width` and `edges`, or none of them for a width that suits the values. */
+/**
+ * How wide the bins are: one of `count`, `width` and `edges`, or none of them for a width that suits the
+ * values. Only where whole numbers get a bin each do the first and the last reach half a step past a limit.
+ */
 export type BinOptions =
   | (Limits & {
       /** About how many bins, so that their edges stay round. Between a `min` and a `max` exactly as many. */
@@ -23,10 +26,18 @@ export type BinOptions =
       width?: never | undefined;
       edges?: never | undefined;
     })
-  | (Limits & { width: number; count?: never | undefined; edges?: never | undefined })
+  | (Limits & {
+      /** Taken as it is, unless it would make more than 200 bins. */
+      width: number;
+      count?: never | undefined;
+      edges?: never | undefined;
+    })
   | {
-      /** The bins' own ends, for several groups that share them. Every bin comes back, also without a value. */
-      edges: readonly number[];
+      /**
+       * The bins' own ends, or the bins of all values together, for several groups that share them. Every
+       * bin comes back, also without a value.
+       */
+      edges: readonly number[] | readonly Bin[];
       count?: never | undefined;
       width?: never | undefined;
       min?: never | undefined;
@@ -102,15 +113,6 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
   const width = positive(options.width);
   const count = positive(options.count);
 
-  if (!width && !count && whole && span < 20 && Number.isInteger(start) && Number.isInteger(end)) {
-    return Array.from({ length: span + 2 }, (_, i) => start - 0.5 + i);
-  }
-  if (span === 0) {
-    const step = width ?? roundStep(Math.abs(start) / 10 || 1, false);
-    const from = clean(Math.floor(start / step + 1e-9) * step);
-    return [Math.min(start, from), Math.max(start, clean(from + step))];
-  }
-
   // Freedman and Diaconis: twice the box, divided by the cube root of the count. When half the values
   // are equal there is no box, and Sturges's rule goes by the count alone.
   const box = valueAt(values, 75) - valueAt(values, 25);
@@ -123,9 +125,24 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
   const widest = roundStep(span / (MOST_BINS - 2), whole);
   let step = width ?? Math.max(widest, roundStep(wished, whole));
 
-  if (min !== undefined && max !== undefined && !width) {
+  // Equal parts of the room. Whole numbers keep whole steps: parts of 5.2 hold six of them, then five.
+  if (span > 0 && min !== undefined && max !== undefined && !width && (count || !whole)) {
     return between(min, max, Math.max(1, Math.round(span / (count ? wished : step))));
   }
+  // A bin for each whole number has it in its middle. With the edges on the numbers, the last bin, closed
+  // at both ends, would hold two of them.
+  const single = step === 1 || (!width && !count && span < 20);
+  if (whole && single && span < MOST_BINS && Number.isInteger(start) && Number.isInteger(end)) {
+    return Array.from({ length: span + 2 }, (_, i) => start - 0.5 + i);
+  }
+  if (span === 0) {
+    step = width ?? roundStep(Math.abs(start) / 10 || 1, false);
+    if (min !== undefined) return [min, clean(min + step)];
+    if (max !== undefined) return [clean(max - step), max];
+    const from = clean(Math.floor(start / step + 1e-9) * step);
+    return [Math.min(start, from), Math.max(start, clean(from + step))];
+  }
+
   // Steps are counted from 0, or from the limit that is given.
   const origin = min ?? max ?? 0;
   const stepsTo = () => [
@@ -141,7 +158,7 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
     clean(origin + (from + i) * step),
   );
   // The noise of a division must not leave a value outside, nor the last step go past the limit.
-  edges[0] = Math.min(start, edges[0] as number);
+  edges[0] = min ?? Math.min(start, edges[0] as number);
   const final = edges[edges.length - 1] as number;
   edges[edges.length - 1] = max ?? Math.max(end, final);
   return edges;
@@ -151,7 +168,8 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
  * Counts values into bins next to each other. Each is closed at its start and open at its end, the last
  * one closed at both: a value on an edge is in the next bin, and all counts together are the number of
  * values. The width follows Freedman and Diaconis, then goes up to the next round number, for at most
- * 200 bins. Up to twenty whole numbers get a bin each, with the number in its middle.
+ * 200 bins. Up to twenty whole numbers get a bin each, with the number in its middle, and so do more of
+ * them where a bin is 1 wide.
  *
  * No values give no bins.
  */
@@ -160,7 +178,11 @@ export function bins(values: ChartValues, options: BinOptions = {}): Bin[] {
   let max = isNumber(options.max) ? options.max : undefined;
   let edges: ArrayLike<number> = [];
   if (options.edges) {
-    edges = sorted(options.edges);
+    edges = sorted(
+      (options.edges as readonly (number | Bin)[]).flatMap((edge) =>
+        typeof edge === "number" ? edge : [edge.from, edge.to],
+      ),
+    );
     min = edges[0];
     max = edges[edges.length - 1];
   }

@@ -99,6 +99,27 @@ describe("bins", () => {
     expect(bins([1, 21]).length).toBeLessThan(20);
   });
 
+  it("gives them one each also when asked for as many bins, or for a width of 1", () => {
+    // With the edges on the numbers, 4 and 5 would share the last bin.
+    const stars = [1, 2, 3, 3, 4, 4, 4, 5, 5];
+    for (const options of [{ count: 5 }, { width: 1 }, { min: 1, max: 5, width: 1 }]) {
+      const counted = bins(stars, options);
+      expect(counted.map((bin) => bin.count)).toEqual([1, 1, 2, 3, 2]);
+      expect(counted[0]).toMatchObject({ from: 0.5, to: 1.5 });
+    }
+    const ages = Array.from({ length: 60_000 }, (_, i) => 18 + (i % 60));
+    expect(new Set(bins(ages, { width: 1 }).map((bin) => bin.count))).toEqual(new Set([1_000]));
+  });
+
+  it("keeps whole steps for whole numbers between two limits, too", () => {
+    // 47 years in nine equal parts of 5.2 would hold six ages, then five, with edges nobody can read.
+    const ages = Array.from({ length: 480 }, (_, i) => 18 + (i % 48));
+    const counted = bins(ages, { min: 18, max: 65 });
+    expect(edgesOf(counted)).toEqual([18, 28, 38, 48, 58, 65]);
+    expect(counted.map((bin) => bin.count)).toEqual([100, 100, 100, 100, 80]);
+    expect(bins(ages, { min: 18, max: 65, count: 4 })).toHaveLength(4);
+  });
+
   it("holds as many whole numbers in one bin as in the next", () => {
     // A width of 2.5 would hold three, then two, and draw a comb from an even spread.
     const counted = bins(
@@ -134,6 +155,25 @@ describe("bins", () => {
       { from: 5, to: 10, count: 0 },
     ]);
     expect(bins([1], { edges: [1] })).toEqual([]);
+  });
+
+  it("takes the bins of all values for each of its groups", () => {
+    const groups = [scattered(80), scattered(50, 4).map((value) => value + 2)];
+    const all = bins(groups.flat());
+    const each = groups.map((group) => bins(group, { edges: all }));
+    for (const counted of each) expect(edgesOf(counted)).toEqual(edgesOf(all));
+    expect(all.map((bin) => bin.count)).toEqual(
+      all.map((_, i) => each.reduce((sum, counted) => sum + (counted[i]?.count ?? 0), 0)),
+    );
+    // @ts-expect-error Either ends or bins.
+    bins([1], { edges: [0, { from: 0, to: 1, count: 0 }] });
+  });
+
+  it("keeps to a limit exactly, also with one value on it", () => {
+    expect(bins([0.37], { min: 0.37 })).toEqual([{ from: 0.37, to: 0.42, count: 1 }]);
+    expect(bins([6.5], { max: 6.5, width: 2 })).toEqual([{ from: 4.5, to: 6.5, count: 1 }]);
+    const min = 0.030518956849351537;
+    expect(bins([0.1, 0.9], { min, width: 0.1 })[0]?.from).toBe(min);
   });
 
   it("gives one bin for one distinct value, and none for none", () => {

@@ -25,7 +25,7 @@ export default {
     "smoothTrend",
   ],
   size: {
-    limit: 3_000,
+    limit: 3_200,
     why: "It holds ten separate functions, and an app only gets those that its charts import.",
   },
 } as const satisfies LibItem;
