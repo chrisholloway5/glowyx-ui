@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
+import { type Ref, type RefObject, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { useActivePlace } from "../../hooks/use-active-place.js";
 import { type ChartCursor, useChartCursor } from "../../hooks/use-chart-cursor.js";
 import { matrixStep } from "../../lib/mark-steps.js";
@@ -33,7 +33,7 @@ export interface MatrixPlotProps extends Omit<MatrixCellsProps, "active" | "pick
   onPick?: ((index: number) => void) | undefined;
   actionText: (name: string, picked: boolean) => string;
   hintLabel: string;
-  pointer?: { current: MatrixPointer | null } | undefined;
+  pointer?: Ref<MatrixPointer> | undefined;
 }
 
 /**
@@ -111,13 +111,7 @@ export function MatrixPlot({
     onPick: pick,
   });
   const { active, index, show, hide } = cursor;
-  useEffect(() => {
-    if (!pointer) return;
-    pointer.current = { show, hide };
-    return () => {
-      pointer.current = null;
-    };
-  }, [pointer, show, hide]);
+  useImperativeHandle(pointer, () => ({ show, hide }), [show, hide]);
   const place = useActivePlace(plotRef, `${slot}-active`, active);
 
   return (

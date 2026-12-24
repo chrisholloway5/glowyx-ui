@@ -5,7 +5,14 @@ import { type ForwardedRef, forwardRef, useCallback, useMemo, useRef } from "rea
 import { useOwnState } from "../../hooks/chart-context.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
-import { type AdjacencyMatrixOrder, readAdjacency } from "../../lib/adjacency-matrix-view.js";
+import {
+  type AdjacencyMatrixOrder,
+  betweenColor,
+  ground,
+  readAdjacency,
+  ringColor,
+  ringed,
+} from "../../lib/adjacency-matrix-view.js";
 import { type ColorScaleOptions, colorSteps } from "../../lib/chart-color-scale.js";
 import { seriesStyle, shadeOf } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
@@ -88,14 +95,6 @@ const sizes = {
   lg: { cell: 2, height: "max-h-160" },
 } as const;
 
-/** The empty places: fainter outside of a group's block, darker where a node would meet itself. */
-const ground = (share: number) =>
-  `color-mix(in oklab, var(--muted-foreground, currentColor) ${share}%, var(--card, Canvas))`;
-const between = "color-mix(in oklab, var(--foreground, currentColor) 60%, var(--card, Canvas))";
-const ringColor = "var(--foreground, currentColor)";
-/** A cell in a frame, with the card between the two. */
-const ringed = (fill: string) =>
-  `linear-gradient(${fill} 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, linear-gradient(var(--card, Canvas) 0 0) center / calc(100% - 3px) calc(100% - 3px) no-repeat, ${ringColor}`;
 /** matrix-cells draws more than 3,000 places as shapes, whose fill is a plain colour. */
 const isLarge = (count: number) => count * count > 3000;
 
@@ -169,7 +168,7 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
     const colorOfGroup = useCallback(
       (group: string | null) => {
         const place = groups.findIndex(({ name }) => name === group);
-        return place < 0 ? between : seriesStyle(place, groups[place]?.color).color;
+        return place < 0 ? betweenColor : seriesStyle(place, groups[place]?.color).color;
       },
       [groups],
     );
@@ -188,7 +187,10 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
         }
         const step = scale.stepOf(link.value) ?? 0;
         const [from, to] = [nodes[row] as LinkedNode, nodes[column] as LinkedNode];
-        const grouped = shadeOf(from.group === to.group ? colorOfGroup(from.group) : between, 0);
+        const grouped = shadeOf(
+          from.group === to.group ? colorOfGroup(from.group) : betweenColor,
+          0,
+        );
         const fill =
           colorBy === "group"
             ? grouped.fill
@@ -383,7 +385,7 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
             swatch="cell"
             series={[
               ...groups.map(({ name }) => ({ key: name, label: name, color: colorOfGroup(name) })),
-              { key: "\u0000", label: betweenLabel, color: between },
+              { key: "\u0000", label: betweenLabel, color: betweenColor },
             ]}
           />
         ) : weighted ? (

@@ -25,6 +25,17 @@ export interface AdjacencyView {
   linkAt(row: number, column: number): DrawnLink | undefined;
 }
 
+/** The empty places: fainter outside of a group's block, darker where a node would meet itself. */
+export const ground = (share: number) =>
+  `color-mix(in oklab, var(--muted-foreground, currentColor) ${share}%, var(--card, Canvas))`;
+/** Links from one group to another. */
+export const betweenColor =
+  "color-mix(in oklab, var(--foreground, currentColor) 60%, var(--card, Canvas))";
+export const ringColor = "var(--foreground, currentColor)";
+/** A cell in a frame, with the card between the two. */
+export const ringed = (fill: string) =>
+  `linear-gradient(${fill} 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, linear-gradient(var(--card, Canvas) 0 0) center / calc(100% - 3px) calc(100% - 3px) no-repeat, ${ringColor}`;
+
 /** What an adjacency matrix draws. `compare` orders two names, as the reader's language does. */
 export function readAdjacency(
   nodes: readonly GraphNode[] | undefined,
