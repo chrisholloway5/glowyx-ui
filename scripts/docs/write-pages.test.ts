@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { BlockItem, FontItem, Item } from "../../apps/docs/src/content/item.ts";
 import { loadItems, repo } from "../items/load.ts";
+import { panelOf } from "./panel/scene.ts";
 import { generatedFiles, writePages } from "./write-pages.ts";
 
 const all = await loadItems();
@@ -60,9 +61,26 @@ describe("generatedFiles", () => {
       const imported = [...text.matchAll(/from "@\/examples\/([\w-]+)\.tsx"/g)].map(
         ([, name]) => name,
       );
-      expect(imported, item.id).toEqual([...item.examples]);
+      const { scene } = panelOf(item) ?? {};
+      expect(imported, item.id).toEqual(item.examples.filter((example) => example !== scene));
       expect(text).toContain(`from "@/content/items/${item.id}.ts"`);
       expect(text).not.toContain("@/lists/");
+    }
+  });
+
+  it("opens a piece on its live panel, and names the control of each prop for the table", () => {
+    const files = generatedFiles(all);
+    const button = files.get(page("components/button")) ?? "";
+    expect(button).toContain('import Panel from "@/generated/panels/button.tsx";');
+    expect(button).toContain('"variant":"control-Button-variant"');
+    expect(button).not.toContain("-children");
+    for (const item of all) {
+      if (!("examples" in item)) continue;
+      const folder = item.kind === "hook" ? "hooks" : "components";
+      const text = files.get(page(`${folder}/${item.id}`)) ?? "";
+      const panel = panelOf(item);
+      expect(text.includes("panel={{"), item.id).toBe(panel !== undefined);
+      if (panel) expect(files.has(`generated/panels/${item.id}.tsx`), item.id).toBe(true);
     }
   });
 

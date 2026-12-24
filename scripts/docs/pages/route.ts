@@ -1,6 +1,8 @@
 /** What the writers of pages share: the text of a route. */
 import type { DrawnItem, HookItem, PageItem } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
+import { controlId, TEXT } from "../../../apps/docs/src/site/panel/control.ts";
+import { type Panel, panelOf } from "../panel/scene.ts";
 
 /** The first line of every written file. */
 export const HEAD = "// Written by scripts/docs/write-pages.ts. Don't edit it.\n";
@@ -67,6 +69,16 @@ export function overviewOf(folder: string, all: readonly PageItem[]): [string, s
   ];
 }
 
+/** The live panel as a page's prop: its scene, and the id of each control by part and prop. */
+function panelProp({ scene, controls }: Panel): string {
+  const ids: Record<string, Record<string, string>> = {};
+  for (const { part, prop } of controls) {
+    // The words between two tags are no prop of its table.
+    if (prop !== TEXT) ids[part] = { ...ids[part], [prop]: controlId(part, prop) };
+  }
+  return ` panel={{ Panel, scene: ${quote(scene)}, controls: ${JSON.stringify(ids)} }}`;
+}
+
 /**
  * The route of a piece with examples. One route with a parameter would do for all of them, but Next.js
  * puts whatever a route can show into the script of each page made from it. So each imports its own.
@@ -77,10 +89,13 @@ export function withExamples(
 ): [string, string][] {
   const { id } = item;
   const main = pageFileOf(item);
-  const examples = item.examples.map(
+  const panel = panelOf(item);
+  // The panel has its scene already.
+  const shown = item.examples.filter((example) => example !== panel?.scene);
+  const examples = shown.map(
     (example) => `import ${pascal(example)} from "@/examples/${example}.tsx";`,
   );
-  const drawn = item.examples.map((example) => `${quote(example)}: ${pascal(example)}`).join(", ");
+  const drawn = shown.map((example) => `${quote(example)}: ${pascal(example)}`).join(", ");
   const variants = isDrawn(item) && item.variants !== null;
   const page: [string, string] = [
     main,
@@ -90,9 +105,10 @@ export function withExamples(
         entryImport(item),
         ...examples,
         templateImport(template.name, template.file),
+        ...(panel ? [`import Panel from "@/generated/panels/${id}.tsx";`] : []),
         ...(variants ? [`import { Variants } from "./variants";`] : []),
       ],
-      page: `<${template.name} item={item} examples={{ ${drawn} }}${variants ? " variants={Variants}" : ""} />`,
+      page: `<${template.name} item={item} examples={{ ${drawn} }}${variants ? " variants={Variants}" : ""}${panel ? panelProp(panel) : ""} />`,
     }),
   ];
   if (!variants) return [page];
