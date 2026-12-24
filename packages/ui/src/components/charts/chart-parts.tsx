@@ -187,12 +187,13 @@ function useChartCursor(
   const showing = active !== null;
 
   // Other rows while the focus is away: the reader's row is the one with the label they left. Without it, or with
-  // several, they start at the latest again.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the key changes when a row's label does, the array more often
+  // several, they start at the latest again. The labels come out of the key, which changes when one of them does;
+  // the array is often a new one with the same labels.
   useEffect(() => {
     if (focused.current || left.current === null) return;
-    const at = rows.indexOf(left.current);
-    setSelected(at < 0 || rows.lastIndexOf(left.current) !== at ? null : at);
+    const labels = labelsKey.split("\u0000").slice(1);
+    const at = labels.indexOf(left.current);
+    setSelected(at < 0 || labels.lastIndexOf(left.current) !== at ? null : at);
   }, [labelsKey]);
 
   // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the window. That press only
