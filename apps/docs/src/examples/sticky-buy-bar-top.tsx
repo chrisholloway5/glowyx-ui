@@ -1,7 +1,10 @@
 "use client";
 
-import { AddToCartButton, Price, SampleGood, StickyBuyBar } from "glowyx-ui";
+import { AddToCartButton, Image, Price, StickyBuyBar } from "glowyx-ui";
 import { useRef } from "react";
+
+/** Drawn here so that nothing has to be loaded. Yours is a file: "/lamp.jpg". */
+const lamp = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><path fill="#dfe5ee" d="M0 0h160v160H0z"/><path fill="#6f86a8" fill-rule="evenodd" d="M58 36h44l16 44H42zM76 80h8v40h20v8H56v-8h20z"/></svg>`)}`;
 
 const reviews = [
   ["Lies", "It lights the whole table and doesn't blind anybody."],
@@ -23,7 +26,7 @@ export default function StickyBuyBarTop() {
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reached by keyboard */}
         <section aria-label="Product page" tabIndex={0} className="h-80 overflow-y-auto">
           <div className="flex flex-wrap items-center gap-6 p-5">
-            <SampleGood good="lamp" className="size-40 rounded-xl" />
+            <Image src={lamp} alt="" shape="rounded" className="size-40 rounded-xl" />
             <div className="flex flex-col items-start gap-3">
               <h3 className="font-semibold text-xl">Desk lamp</h3>
               {price}
@@ -46,7 +49,7 @@ export default function StickyBuyBarTop() {
           side="top"
           from="always"
           strategy="absolute"
-          product={{ name: "Desk lamp", image: <SampleGood good="lamp" />, price }}
+          product={{ name: "Desk lamp", image: lamp, price }}
           action={<AddToCartButton itemName="Desk lamp" />}
         />
       </div>

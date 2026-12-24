@@ -1,7 +1,10 @@
 "use client";
 
-import { AddToCartButton, Price, SampleGood, StickyBuyBar } from "glowyx-ui";
+import { AddToCartButton, Image, Price, StickyBuyBar } from "glowyx-ui";
 import { useRef, useState } from "react";
+
+/** Drawn here so that nothing has to be loaded. Yours is a file: "/shirt.jpg". */
+const shirt = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><path fill="#dfe5ee" d="M0 0h160v160H0z"/><path fill="#6f86a8" fill-rule="evenodd" d="M60 34l-30 14-12 34 18 8 6-12v52h76V78l6 12 18-8-12-34-30-14c-6 10-34 10-40 0z"/></svg>`)}`;
 
 const facts = [
   ["Cloth", "Linen, 180 g"],
@@ -26,7 +29,7 @@ export default function StickyBuyBarBasic() {
     <div className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-border bg-background">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reached by keyboard */}
       <section aria-label="Product page" tabIndex={0} className="h-104 overflow-y-auto">
-        <SampleGood good="shirt" className="h-56 w-full" />
+        <Image src={shirt} alt="" shape="square" className="h-56 w-full" />
         <div className="flex flex-col gap-4 p-5 pb-24">
           <div>
             <h3 className="font-semibold text-xl">Linen shirt</h3>
@@ -55,7 +58,7 @@ export default function StickyBuyBarBasic() {
         product={{
           name: "Linen shirt",
           detail: "Blue, M",
-          image: <SampleGood good="shirt" />,
+          image: shirt,
           price,
         }}
         action={button}

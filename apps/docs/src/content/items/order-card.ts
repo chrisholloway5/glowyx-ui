@@ -14,12 +14,10 @@ import type { PropDocs } from "../types.ts";
 const props: PropDocs<OrderCardOwnProps> = {
   number: {
     type: "string | number",
-    required: true,
     description: "The order's number, as your customers know it.",
   },
   status: {
     type: "OrderCardState",
-    required: true,
     description: "How it stands: label, tone, detail and icon. The words are yours.",
   },
   placedAt: {
@@ -80,7 +78,6 @@ const props: PropDocs<OrderCardOwnProps> = {
 const state: PropDocs<OrderCardState> = {
   label: {
     type: "string",
-    required: true,
     description: 'The state in words, with its day if there is one: "Arrives Tuesday".',
   },
   tone: {
@@ -98,7 +95,6 @@ const state: PropDocs<OrderCardState> = {
 const items: PropDocs<OrderCardItemsOwnProps> = {
   items: {
     type: "readonly OrderCardItem[]",
-    required: true,
     description: "What was bought. A single thing has its name beside its picture.",
   },
   limit: {
@@ -114,7 +110,7 @@ const items: PropDocs<OrderCardItemsOwnProps> = {
 };
 
 const item: PropDocs<OrderCardItem> = {
-  name: { type: "string", required: true, description: "What it is. It names the picture." },
+  name: { type: "string", description: "What it is. It names the picture." },
   image: {
     type: "ReactNode",
     description:
@@ -142,7 +138,6 @@ const actions: PropDocs<OrderCardActionsOwnProps> = {
 const action: PropDocs<OrderCardAction> = {
   label: {
     type: "string",
-    required: true,
     description: "What it does. The order's number is added to its name.",
   },
   href: { type: "string", description: "Makes it a link." },
@@ -190,15 +185,9 @@ export default {
   description: "One past order in a list: its state, day, goods, total and what can be done.",
   category: "commerce",
   keywords: ["order history", "past orders", "purchase", "my orders", "account", "order status"],
-  imports: [
-    "OrderCard",
-    "OrderCardHeader",
-    "OrderCardStatus",
-    "OrderCardItems",
-    "OrderCardActions",
-  ],
+  imports: ["OrderCard", "OrderCardHeader", "OrderCardItems", "OrderCardActions"],
   usage:
-    '<OrderCard\n  number="10482"\n  status={{ label: "Arrives Tuesday", tone: "info" }}\n  placedAt="2026-12-18T09:12:00Z"\n  timeZone="Europe/Dublin"\n  total="96.50"\n  currency="EUR"\n  href="/orders/10482"\n>\n  <OrderCardHeader />\n  <OrderCardItems items={[{ name: "Linen shirt", image: "/shirt.jpg" }]} />\n  <OrderCardActions actions={[{ label: "Buy again", onClick: () => {} }]} />\n</OrderCard>',
+    '<OrderCard\n  number="10482"\n  status={{ label: "Arrives Tuesday", tone: "info" }}\n  placedAt="2026-12-18T09:12:00Z"\n  timeZone="Europe/Dublin"\n  total="96.50"\n  currency="EUR"\n  href="/orders/10482"\n>\n  <OrderCardHeader />\n  <OrderCardItems items={[{ name: "Linen shirt", image: "/shirt.jpg" }]} />\n  <OrderCardActions actions={[{ label: "Track parcel", href: "/track/10482" }]} />\n</OrderCard>',
   examples: ["order-card-basic", "order-card-list", "order-card-partly", "order-card-cancelled"],
   exampleTitles: {
     "order-card-basic": "An order on its way",

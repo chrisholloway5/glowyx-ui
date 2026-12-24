@@ -9,7 +9,6 @@ import type { PropDocs } from "../types.ts";
 const props: PropDocs<FreeShippingMeterOwnProps> = {
   value: {
     type: "number | string | null",
-    required: true,
     description:
       "What the cart comes to, or how many items count. Pass what your rule counts. null while it isn't known.",
   },
@@ -67,12 +66,10 @@ const props: PropDocs<FreeShippingMeterOwnProps> = {
 const goal: PropDocs<FreeShippingMeterGoal> = {
   at: {
     type: "number | string",
-    required: true,
     description: "The worth of the cart, or the number of items, from which on it is reached.",
   },
   label: {
     type: "string",
-    required: true,
     description:
       'What there is to get, as it stands in the middle of a sentence: "free delivery", "a gift".',
   },

@@ -1,4 +1,4 @@
-import { AddToCartButton, Price, SampleGood, StickyBuyBar } from "glowyx-ui";
+import { AddToCartButton, ImagePlaceholder, Price, StickyBuyBar } from "glowyx-ui";
 import type { CombinationOf } from "../content/item.ts";
 import type stickyBuyBar from "../content/items/sticky-buy-bar.ts";
 
@@ -24,7 +24,7 @@ export default function StickyBuyBarVariant({
         product={{
           name: "Linen shirt",
           detail: state === "with a choice missing" ? "No size" : "Blue, M",
-          image: <SampleGood good="shirt" />,
+          image: <ImagePlaceholder kind="product" size="sm" />,
           price: <Price value="48.00" currency="EUR" locale="en-IE" />,
         }}
         action={

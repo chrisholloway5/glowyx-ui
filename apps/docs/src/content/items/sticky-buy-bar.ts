@@ -63,7 +63,7 @@ const props: PropDocs<StickyBuyBarOwnProps> = {
 };
 
 const product: PropDocs<StickyBuyBarProduct> = {
-  name: { type: "string", required: true, description: "What it is." },
+  name: { type: "string", description: "What it is." },
   image: {
     type: "ReactNode",
     description:
@@ -86,7 +86,9 @@ export default {
     "mobile buy bar",
     "sticky footer",
   ],
-  imports: ["StickyBuyBar"],
+  imports: ["AddToCartButton", "StickyBuyBar"],
+  usageImports: [{ from: "react", names: ["useRef"] }],
+  clientUsage: true,
   usage:
     'export function BuyLinenShirt() {\n  const target = useRef<HTMLDivElement>(null);\n  return (\n    <>\n      <div ref={target}>\n        <AddToCartButton itemName="Linen shirt" />\n      </div>\n      <StickyBuyBar\n        target={target}\n        product={{ name: "Linen shirt", image: "/shirt.jpg", detail: "Blue, M" }}\n        action={<AddToCartButton itemName="Linen shirt" />}\n      />\n    </>\n  );\n}',
   examples: ["sticky-buy-bar-basic", "sticky-buy-bar-top", "sticky-buy-bar-choice-missing"],
@@ -139,6 +141,6 @@ export default {
     { keys: "Tab", action: "Reaches the bar after the main button, while the bar is there." },
   ],
   accessibility:
-    "It is a region with a name such as “Buy Linen shirt”. It isn't announced when it comes, and its name is text and no second heading. While it is closed it can't be reached or read. If the focus is in it when it closes, the focus goes to the main button. What gets the focus in the page scrolls clear of it. A server draws nothing, so without a script there is the main button alone.",
+    "It is a region with a name such as “Buy Linen shirt”. It isn't announced when it comes, and its name is text and no second heading. While it is closed it can't be reached or read. If the focus is in it when it closes, the focus goes to the main button. What gets the focus in the page scrolls clear of it. A server draws nothing unless the bar is open from the start at every width, so without a script there is the main button alone.",
   motion: "It slides in over 200 ms. With reduced motion it is there at once.",
 } as const satisfies Item;

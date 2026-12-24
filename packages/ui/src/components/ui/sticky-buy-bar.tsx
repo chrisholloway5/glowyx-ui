@@ -192,7 +192,7 @@ const safeInset = {
 /**
  * Keeps the way to buy at hand once the main button has been scrolled out of sight. It comes when that
  * has gone at the top, not while it is still to come, and it goes when the button is back. A server
- * draws nothing: the main button is there.
+ * draws nothing, unless it is open from the start at every width: the main button is there.
  */
 export const StickyBuyBar = forwardRef<HTMLElement, StickyBuyBarProps>(function StickyBuyBar(
   {
@@ -224,7 +224,8 @@ export const StickyBuyBar = forwardRef<HTMLElement, StickyBuyBarProps>(function 
   });
   const isHydrated = useHydrated();
   const isWide = useMediaQuery("(min-width: 48rem)");
-  const isDrawn = isHydrated && (from === "always" || !isWide);
+  // A server doesn't know the window, so it draws only what is open at every width.
+  const isDrawn = from === "always" ? isHydrated || open : isHydrated && !isWide;
 
   const main = useElementOf(target);
   const end = useElementOf(endRef);

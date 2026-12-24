@@ -87,7 +87,6 @@ const props: PropDocs<GiftOptionsOwnProps> = {
 const value: PropDocs<GiftOptionsValue> = {
   gift: {
     type: "boolean",
-    required: true,
     description: "Whether it is a gift. When it isn't, nothing else is in the value.",
   },
   wrap: { type: "string", description: "The id of the chosen wrapping. Left out for none." },
@@ -98,8 +97,8 @@ const value: PropDocs<GiftOptionsValue> = {
 };
 
 const wrap: PropDocs<GiftWrap> = {
-  id: { type: "string", required: true, description: "What the value holds." },
-  label: { type: "string", required: true, description: "What it is called." },
+  id: { type: "string", description: "What the value holds." },
+  label: { type: "string", description: "What it is called." },
   price: {
     type: "number | string",
     description: "What it costs. 0 is written as “Free”.",
@@ -164,7 +163,7 @@ export default {
   description: "Makes an order a gift: wrapping, a message on a card, no prices in the parcel.",
   category: "commerce",
   keywords: ["gift wrap", "gift message", "greeting card", "present", "gift receipt", "checkout"],
-  imports: ["GiftOptions", "GiftOptionsReceipt", "GiftOptionsWrap", "GiftOptionsMessage"],
+  imports: ["GiftOptions"],
   usage:
     '<GiftOptions\n  wraps={[\n    { id: "kraft", label: "Kraft paper", price: "2.50" },\n    { id: "cloth", label: "Linen cloth", price: "6.50" },\n  ]}\n  suggestions={["Happy birthday!", "Thank you!"]}\n  currency="EUR"\n/>',
   examples: [

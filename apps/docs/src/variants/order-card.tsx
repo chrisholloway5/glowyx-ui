@@ -1,10 +1,4 @@
-import {
-  OrderCard,
-  OrderCardActions,
-  OrderCardHeader,
-  OrderCardItems,
-  SampleGood,
-} from "glowyx-ui";
+import { OrderCard, OrderCardActions, OrderCardHeader, OrderCardItems } from "glowyx-ui";
 import type { CombinationOf } from "../content/item.ts";
 import type orderCard from "../content/items/order-card.ts";
 
@@ -36,13 +30,7 @@ export default function OrderCardVariant({
         href="#order"
       >
         <OrderCardHeader />
-        <OrderCardItems
-          look={look}
-          items={[
-            { name: "Linen shirt", image: <SampleGood good="shirt" /> },
-            { name: "Bowl", image: <SampleGood good="bowl" /> },
-          ]}
-        />
+        <OrderCardItems look={look} items={[{ name: "Linen shirt" }, { name: "Bowl" }]} />
         <OrderCardActions fold={0} actions={[{ label: "Buy again" }]} />
       </OrderCard>
     </div>

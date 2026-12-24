@@ -1,7 +1,10 @@
 "use client";
 
-import { AddToCartButton, Price, SampleGood, StickyBuyBar, Toggle, ToggleGroup } from "glowyx-ui";
+import { AddToCartButton, Image, Price, StickyBuyBar, Toggle, ToggleGroup } from "glowyx-ui";
 import { useRef, useState } from "react";
+
+/** Drawn here so that nothing has to be loaded. Yours is a file: "/shoe.jpg". */
+const shoe = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><path fill="#dfe5ee" d="M0 0h160v160H0z"/><path fill="#6f86a8" fill-rule="evenodd" d="M28 62c14 10 26 8 34-2l34 28c14 8 36 4 38 22v10H28z"/></svg>`)}`;
 
 export default function StickyBuyBarChoiceMissing() {
   const [size, setSize] = useState<string>();
@@ -38,7 +41,7 @@ export default function StickyBuyBarChoiceMissing() {
           </ToggleGroup>
           {button}
         </div>
-        <SampleGood good="shoe" className="h-64 w-full" />
+        <Image src={shoe} alt="" shape="square" className="h-64 w-full" />
         <p className="p-5 pb-24 text-muted-foreground text-sm leading-6">
           Cotton canvas on a sole of natural rubber. They run a little large: between two sizes,
           take the smaller one. The insole comes out, so that it can dry after a walk in the rain.

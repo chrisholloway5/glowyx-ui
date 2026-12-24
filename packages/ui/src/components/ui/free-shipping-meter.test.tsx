@@ -214,7 +214,17 @@ it("text alone has an icon and no bar", () => {
 
 it("takes ref, className and attributes, and is drawn whole by a server", async () => {
   const ref = createRef<HTMLDivElement>();
-  const { container } = render(<Meter ref={ref} className="mt-2" id="meter" value={20} />);
+  const { container } = render(
+    <FreeShippingMeter
+      ref={ref}
+      className="mt-2"
+      id="meter"
+      value={20}
+      goal={50}
+      currency="EUR"
+      locale="en-IE"
+    />,
+  );
   expect(ref.current).toHaveClass("mt-2");
   expect(ref.current).toHaveAttribute("id", "meter");
   expect(renderToString(<Meter value={20} />)).toContain("to free delivery");

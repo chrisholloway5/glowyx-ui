@@ -184,6 +184,10 @@ describe("StickyBuyBar", () => {
   it("draws nothing on a server", () => {
     const target: RefObject<HTMLElement> = { current: null as unknown as HTMLElement };
     expect(renderToString(<StickyBuyBar target={target} product={product} defaultOpen />)).toBe("");
+    // What its owner has open at every width is no guess.
+    expect(renderToString(<StickyBuyBar product={product} open from="always" />)).toContain(
+      "Linen",
+    );
   });
 
   it("has no accessibility violations", async () => {

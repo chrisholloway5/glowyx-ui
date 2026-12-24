@@ -9,7 +9,7 @@ import { renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const ownProps: PropDocs<AppStoreButtonOwnProps> = {
-  title: { type: "string", required: true, description: 'The large line, such as "Android".' },
+  title: { type: "string", description: 'The large line, such as "Android".' },
   label: { type: "string", default: '"Get it for"', description: "The small line above it." },
   platform: {
     type: '"phone" | "tablet" | "desktop" | "web" | "terminal"',
@@ -106,7 +106,7 @@ export default {
   description: "Leads to your app for a phone or a computer, in a neutral look of its own.",
   category: "commerce",
   keywords: ["download app", "mobile app", "app badge", "get the app", "qr code", "store badge"],
-  imports: ["AppStoreButton", "AppStoreButtons"],
+  imports: ["AppStoreButton"],
   usage: '<AppStoreButton href="https://example.com/android" title="Android" />',
   examples: [
     "app-store-button-basic",
@@ -144,7 +144,14 @@ export default {
     },
   ],
   props: [
-    { component: "AppStoreButton", rows: props, inherits: renderNote("a") },
+    {
+      component: "AppStoreButton",
+      rows: props,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any attribute of a link, such as target. More on render in",
+      },
+    },
     { component: "AppStoreButtons", rows: row },
     { component: "AppStoreButtonLabels", rows: labels },
   ],

@@ -42,7 +42,9 @@ export default function FreeShippingMeterInACart() {
               <CartLineTitle />
               <CartLineQuantity
                 min={1}
-                onValueChange={(next) => setQuantities(quantities.with(index, next))}
+                onValueChange={(next) =>
+                  setQuantities(quantities.map((each, at) => (at === index ? next : each)))
+                }
               />
               <CartLinePrice value={total} each={each} />
             </CartLine>
