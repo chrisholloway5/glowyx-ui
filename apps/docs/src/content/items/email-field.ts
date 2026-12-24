@@ -146,6 +146,10 @@ export default {
         when: { help: ["none"], state: ["suggesting"] },
         why: "Without help there is nothing to suggest.",
       },
+      {
+        when: { help: ["suggestion"], state: ["default", "invalid", "disabled"] },
+        why: "The suggestion shows only once an address looks mistyped.",
+      },
     ],
   },
   keyboard: [
