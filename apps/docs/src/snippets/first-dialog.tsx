@@ -1,12 +1,16 @@
 import {
   Button,
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Field,
+  FieldLabel,
+  Input,
 } from "glowyx-ui";
 
 export function EditProfile() {
@@ -16,10 +20,14 @@ export function EditProfile() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Change your name.</DialogDescription>
+          <DialogDescription>Your team sees this name.</DialogDescription>
         </DialogHeader>
+        <Field name="name">
+          <FieldLabel>Name</FieldLabel>
+          <Input defaultValue="Ines Sousa" />
+        </Field>
         <DialogFooter>
-          <Button>Save</Button>
+          <DialogClose render={<Button />}>Save</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

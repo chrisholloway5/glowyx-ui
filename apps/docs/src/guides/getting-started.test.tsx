@@ -36,6 +36,19 @@ describe("Getting started", () => {
     ]);
   });
 
+  it("has a command to copy for each way before anything else", () => {
+    const first = guide.page.getElementById("copy-or-install")?.closest("section");
+    const commands = [...(first?.querySelectorAll(".code > code") ?? [])];
+    expect(commands.map((line) => line.textContent)).toEqual([
+      "npm install glowyx-ui",
+      "npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json",
+    ]);
+    const picture = first?.querySelector("[inert]");
+    if (!picture) throw new Error("no picture");
+    for (const line of commands)
+      expect(line.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   // The READMEs on npm can't be changed, and they link here.
   it("keeps every address it ever had, once", () => {
     const stayed = ["prefix-or-v3", "one-at-a-time", "beside-shadcn-ui", "versions"];

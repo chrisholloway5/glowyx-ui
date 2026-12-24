@@ -8,6 +8,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Field,
+  FieldLabel,
+  Input,
 } from "glowyx-ui";
 import { useState } from "react";
 
@@ -23,7 +26,7 @@ export function DialogStill() {
       aria-hidden="true"
       // Keeps what is `fixed` in here. Not a class: without its stylesheet the dialog would cover the page.
       style={{ transform: "translateZ(0)" }}
-      className="relative isolate h-80 overflow-hidden rounded-lg border border-border bg-[radial-gradient(28rem_14rem_at_50%_55%,color-mix(in_oklab,var(--glow-1)_38%,transparent),transparent)] [&_[data-slot=dialog-backdrop]]:hidden"
+      className="relative isolate h-96 overflow-hidden rounded-lg border border-border bg-[radial-gradient(28rem_14rem_at_50%_55%,color-mix(in_oklab,var(--glow-1)_38%,transparent),transparent)] [&_[data-slot=dialog-backdrop]]:hidden"
     >
       <div ref={setStage} className="absolute inset-0" />
       {stage ? (
@@ -36,8 +39,12 @@ export function DialogStill() {
           >
             <DialogHeader>
               <DialogTitle render={<p />}>Edit profile</DialogTitle>
-              <DialogDescription>Change your name.</DialogDescription>
+              <DialogDescription>Your team sees this name.</DialogDescription>
             </DialogHeader>
+            <Field>
+              <FieldLabel>Name</FieldLabel>
+              <Input defaultValue="Ines Sousa" />
+            </Field>
             <DialogFooter>
               <Button>Save</Button>
             </DialogFooter>

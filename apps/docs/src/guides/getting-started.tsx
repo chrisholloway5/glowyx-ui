@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { movedSections } from "../content/moved.ts";
 import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
+import { REGISTRY_URL } from "../content/site.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files } from "../lists/files.ts";
 import { CodeBlock } from "../site/code-block";
@@ -59,25 +60,28 @@ export const guide: Guide = {
       title: "Install or copy?",
       content: (
         <>
-          <List>
-            <li>
-              <strong className="font-semibold">Install the package</strong> to use the components
-              as they are and get updates from npm. It works with Tailwind CSS v4 or without
-              Tailwind.
-            </li>
-            <li>
-              <strong className="font-semibold">Copy the source</strong> to change how a component
-              works. It needs Tailwind CSS v4. The files are yours, and so are the updates: to get
-              one, add the component again.
-            </li>
-          </List>
-          <P>Either way, this is our Dialog, in the theme this page has now:</P>
-          <DialogStill />
+          <P>
+            <strong className="font-semibold">Install the package</strong> to use the components as
+            they are and get updates from npm. It works with Tailwind CSS v4 or without Tailwind.
+            After this, <PartLink to="install-the-package">add the theme</PartLink>:
+          </P>
+          <Command command="npm install glowyx-ui" what="the command for the package" />
+          <P>
+            <strong className="font-semibold">Copy the source</strong> to change how a component
+            works. It needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>. The
+            files are yours, and so are the updates: to get one, add the component again.{" "}
+            <PartLink to="copy-with-the-shadcn-cli">Set it up</PartLink>, or start with one:
+          </P>
+          <Command
+            command={`npx shadcn@latest add ${REGISTRY_URL}/dialog.json`}
+            what="the command for a copy of Dialog"
+          />
           <P>
             Starting from nothing? <GuideLink to="nextjs">Next.js</GuideLink> and{" "}
             <GuideLink to="vite">Vite</GuideLink> go from an empty folder to a finished page, by
-            both routes.
+            both routes. Either way, this is our Dialog, in the theme this page has now:
           </P>
+          <DialogStill />
         </>
       ),
     },
@@ -91,12 +95,17 @@ export const guide: Guide = {
             111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
           </P>
           <Command command="npm install glowyx-ui" what="the npm command" />
-          <SubHeading>With Tailwind CSS v4</SubHeading>
+          <P>
+            Then it needs one stylesheet, and which one depends on your app:{" "}
+            <PartLink to="with-tailwind">with Tailwind CSS v4</PartLink>,{" "}
+            <PartLink to="without-tailwind">without Tailwind</PartLink>, or{" "}
+            <PartLink to="prefix-or-v3">with a prefix or v3</PartLink>.
+          </P>
+          <SubHeading id="with-tailwind">With Tailwind CSS v4</SubHeading>
           <P>
             Add the theme to your main stylesheet, below Tailwind's own import. Tailwind then makes
             the classes the components use, and your own classes can use the theme too, such as{" "}
-            <InlineCode>bg-primary</InlineCode>. If your Tailwind has a prefix, or is v3,{" "}
-            <PartLink to="prefix-or-v3">use the prebuilt stylesheet</PartLink> instead.
+            <InlineCode>bg-primary</InlineCode>.
           </P>
           <CodeBlock
             lang="css"
