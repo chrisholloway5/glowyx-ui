@@ -37,7 +37,6 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  type DialogContentProps,
   DialogTitle,
   DialogTrigger,
   type DialogTriggerProps,
