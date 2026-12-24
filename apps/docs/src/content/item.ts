@@ -173,28 +173,107 @@ export interface ThemeItem extends WithPage {
   category: "themes";
 }
 
-/** An openly licensed family. It has no file: this is all there is. */
+/** The variable of a font for one script. Such a font stands beside the page's own, for some languages. */
+type ScriptVariable =
+  | "--font-arabic"
+  | "--font-armenian"
+  | "--font-bengali"
+  | "--font-chinese-simplified"
+  | "--font-chinese-traditional"
+  | "--font-devanagari"
+  | "--font-ethiopic"
+  | "--font-georgian"
+  | "--font-gujarati"
+  | "--font-gurmukhi"
+  | "--font-hebrew"
+  | "--font-japanese"
+  | "--font-kannada"
+  | "--font-khmer"
+  | "--font-korean"
+  | "--font-lao"
+  | "--font-malayalam"
+  | "--font-math"
+  | "--font-myanmar"
+  | "--font-oriya"
+  | "--font-sinhala"
+  | "--font-tamil"
+  | "--font-telugu"
+  | "--font-thai"
+  | "--font-urdu";
+
+/** An openly licensed family, or a pairing of some. It has no file: this is all there is. */
 export interface FontItem extends WithPage {
   kind: "font";
   category: "typography";
+  /** For a pairing, the family of its headings. `needs` brings the others. */
   font: {
     /** As CSS names it: "Inter". */
     family: string;
     /** Its name in next/font/google: "JetBrains_Mono". */
     import: string;
     /** The variable that carries it. */
-    variable: "--font-sans" | "--font-serif" | "--font-mono" | "--font-heading";
+    variable: "--font-sans" | "--font-serif" | "--font-mono" | "--font-heading" | ScriptVariable;
+    /**
+     * What is set in it, as a CSS selector: headings, or the text in one language. Without it, the
+     * CLI sets the whole page in the variable's font.
+     */
+    selector?: string;
     /** What stands in for it while it loads: "ui-sans-serif, system-ui, sans-serif". */
     fallback: string;
     /** The package with its files, for an app without next/font. */
     dependency: `@fontsource/${string}` | `@fontsource-variable/${string}`;
     /** Left out for a variable font, which has them all. */
     weights?: Filled<`${number}`>;
-    subsets: Filled<string>;
+    /** What next/font loads ahead of time. Empty for the few fonts that Google doesn't cut into subsets. */
+    subsets: readonly string[];
     licence: "OFL-1.1" | "Apache-2.0" | "UFL-1.0";
     /** The page that states the licence. */
     source: `https://${string}`;
   };
+  /** What helps somebody choose it. A pairing leaves that to the pages of its fonts. */
+  about?: FontFacts;
+  /** For a pairing: the entry of the font for each job. The same one may have two. */
+  pairing?: {
+    heading: string;
+    body: string;
+    mono: string;
+    /** For text in Arabic. */
+    arabic?: string;
+  };
+}
+
+export interface FontFacts {
+  class: "sans" | "serif" | "slab" | "mono" | "display" | "handwriting";
+  /** What it can write, the script it is made for first: "Greek", "Simplified Chinese". */
+  scripts: Filled<string>;
+  /** The languages that `font.selector` names, as `lang` has them: "ja". */
+  languages?: Filled<string>;
+  /** What can be varied, for a variable font. */
+  axes?: Filled<{ tag: string; min: number; max: number; default: number }>;
+  /**
+   * The package's stylesheet with more axes than the weight, which is all that its usual one and
+   * next/font load by themselves: "wdth.css". It takes the place of the usual one. next/font has `axes`.
+   */
+  axesCss?: `${string}.css`;
+  /** Set when it has italics of its own. An app loads them separately. */
+  italic?: true;
+  /**
+   * What its Latin letters weigh in KiB, as a woff2 file: all weights of a variable font, or the
+   * regular one. A font whose signs aren't cut into subsets weighs this much altogether.
+   */
+  latinKb?: number;
+  /** Set when its signs come in about a hundred files, of which a page loads those it needs. */
+  sliced?: true;
+  /** Goes on after "It suits": "dashboards, forms and tables". */
+  suits: string;
+  /** The entries of fonts to set beside it, and what for: "headings", "code". */
+  goesWith: Filled<{ font: string; for: string }>;
+  /** The line its licence asks to be kept with the files. */
+  copyright: string;
+  /** The licence's text, as its designers gave it. */
+  licenceText: `https://${string}`;
+  /** Set when its name may not be used for a changed version. */
+  reservedName?: true;
 }
 
 /**
