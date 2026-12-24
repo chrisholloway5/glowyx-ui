@@ -1,0 +1,38 @@
+import type { Item } from "../item.ts";
+
+export default {
+  kind: "lib",
+  id: "date-format",
+  title: "Date Format",
+  description: "Writes and reads dates and times the way each language does, through Intl alone.",
+  exports: [
+    "HourCycle",
+    "DateGranularity",
+    "DateFieldPart",
+    "DateFieldToken",
+    "DateFieldOrderOptions",
+    "DateParts",
+    "FormatDateOptions",
+    "FormatTimeOptions",
+    "ParseDateOptions",
+    "ParseTimeOptions",
+    "TypedDate",
+    "TypedTime",
+    "TypedError",
+    "formatDate",
+    "formatTimeOfDay",
+    "formatDateRange",
+    "dateFieldOrder",
+    "dateFieldNames",
+    "dateFieldHint",
+    "hourCycleOf",
+    "parseTypedDate",
+    "parseTypedTime",
+    "normalizeDigits",
+    "weekdayNames",
+  ],
+  size: {
+    limit: 5200,
+    why: "It writes dates and reads typed ones in every language. A bundler takes only what is used: formatDate alone brings a fifth of it.",
+  },
+} as const satisfies Item;

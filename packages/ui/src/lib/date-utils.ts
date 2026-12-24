@@ -129,7 +129,7 @@ const fridayAndSaturdayOff = "BH DZ EG IL IQ JO KW LY OM QA SA SD SY YD YE";
 const weekdayKeys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
 /** The locale as Intl reads it: the first one of a list, the environment's own without any. */
-function localeOf(locale: Intl.LocalesArgument): Intl.Locale {
+export function localeOf(locale: Intl.LocalesArgument): Intl.Locale {
   const first = Array.isArray(locale) ? locale[0] : locale;
   return new Intl.Locale(
     (first as string | Intl.Locale | undefined) ??
