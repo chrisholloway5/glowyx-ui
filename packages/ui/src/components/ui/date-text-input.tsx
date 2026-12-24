@@ -149,6 +149,10 @@ const isDate = (value: string | null | undefined): value is string => {
   return isPlainDate(day) && (time === undefined || parseTime(time) !== null) && rest === undefined;
 };
 
+// A date that we wrote reads in its own language's direction: "18. März" would lose its 18 on a page
+// from right to left. Physical sides: text-right. There it stays where it was typed.
+const writtenClasses = "[&_input]:[unicode-bidi:plaintext] rtl:[&_input]:text-right";
+
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 /**
@@ -399,6 +403,7 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
               ref={ref}
               size={size}
               variant={variant}
+              className={!typing && value ? writtenClasses : undefined}
               icon={icon}
               showClear={clearable && !isIdle}
               clearLabel={settings.labels.clear}
