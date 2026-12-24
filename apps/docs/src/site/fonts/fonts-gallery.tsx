@@ -28,6 +28,7 @@ import { chipClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
 import { useListQuery } from "../list-query";
 import { TextLink } from "../prose";
+import { loadRows } from "../search/rows";
 import { type Gallery, GalleryContext, type Row } from "./gallery-context";
 import { readSigns, type Signs } from "./signs";
 import { LINE, LONGEST } from "./specimens";
@@ -57,6 +58,24 @@ function useSigns(wanted: boolean) {
     };
   }, [wanted, signs]);
   return signs;
+}
+
+/** The names that the site's search knows for fonts, asked for with the first word somebody looks for. */
+function useNames(wanted: boolean, all: readonly Row[]) {
+  const [names, setNames] = useState<readonly NameRow[] | null>(null);
+  useEffect(() => {
+    if (!wanted || names) return;
+    let current = true;
+    loadRows("fonts").then(
+      (rows) => current && setNames(rows),
+      // Without them the titles have to do.
+      () => current && setNames(all.map(({ id, title }) => [id, title, "", "", ""])),
+    );
+    return () => {
+      current = false;
+    };
+  }, [wanted, names, all]);
+  return names;
 }
 
 /** How large the words can be, and in how many lines, for this width and number of signs. */
@@ -113,15 +132,16 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
   const kind = classes.find((each) => each.id === values.class)?.id;
   const script = scripts.find((each) => each === values.script);
   const most = SIZES.find((each) => each === values.size);
-  const words = useDeferredValue(q);
+  const words = useDeferredValue(q).trim();
+  const names = useNames(words !== "" && all.length > 0, all);
   const shown = useMemo(() => {
-    if (all.length === 0 || !(words.trim() || kind || script || most)) return null;
-    const names = all.map(({ id, title, words }): NameRow => [id, title, words, "", ""]);
-    const found = new Set(findPieces(names, words).map(([id]) => id));
+    // Until the names are there, the list stays as it is.
+    const found = words && names ? new Set(findPieces(names, words).map(([id]) => id)) : null;
+    if (all.length === 0 || !(found || kind || script || most)) return null;
     return new Set(
       all
         .filter(({ id, family }) => {
-          if (!found.has(id)) return false;
+          if (found && !found.has(id)) return false;
           // A pairing is several fonts, so what is asked of one font leaves it out.
           if (!family) return !(kind || script || most);
           return (
@@ -132,7 +152,7 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
         })
         .map(({ id }) => id),
     );
-  }, [all, words, kind, script, most]);
+  }, [all, names, words, kind, script, most]);
 
   const families = all.filter(({ family }) => family);
   const pairings = all.length - families.length;

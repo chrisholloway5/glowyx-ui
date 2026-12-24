@@ -17,7 +17,7 @@ const pairings = fonts.filter(({ pairing }) => pairing);
 const byId = new Map(fonts.map((font) => [font.id, font]));
 
 function Line({ item }: { item: Family }) {
-  const { id, title, keywords, font, about } = item;
+  const { id, title, font, about } = item;
   const own = ownSpecimen(item);
   const kb = about.latinKb ?? 0;
   return (
@@ -25,7 +25,6 @@ function Line({ item }: { item: Family }) {
       row={{
         id,
         title,
-        words: keywords.join(", "),
         family: { class: about.class, scripts: about.scripts, kb },
       }}
       href={itemHref(item)}
@@ -101,7 +100,7 @@ export function FontsPage() {
               {pairings.map((item, i) => (
                 <PairingItem
                   key={item.id}
-                  row={{ id: item.id, title: item.title, words: item.keywords.join(", ") }}
+                  row={{ id: item.id, title: item.title }}
                   fonts={[...new Set(Object.values(item.pairing ?? {}))]}
                 >
                   <PairingSpecimen item={item} byId={byId} at={i} words={YourWords} />

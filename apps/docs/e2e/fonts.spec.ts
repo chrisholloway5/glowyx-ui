@@ -1,0 +1,177 @@
+import { createRequire } from "node:module";
+import { expect, type Page, test } from "@playwright/test";
+import type { run } from "axe-core";
+
+const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+
+/** What a page asks for under /fonts/, in bytes by address, and every other host it turns to. */
+function watchFonts(page: Page) {
+  const files = new Map<string, number>();
+  const hosts = new Set<string>();
+  page.on("response", async (response) => {
+    const { host, pathname } = new URL(response.url());
+    hosts.add(host);
+    if (!pathname.endsWith(".woff2") || !pathname.includes("/fonts/")) return;
+    files.set(pathname, (await response.body().catch(() => Buffer.alloc(0))).length);
+  });
+  return { files, hosts };
+}
+
+const line = (page: Page, name: string) =>
+  page
+    .locator("main li")
+    .filter({ has: page.getByRole("link", { name, exact: true }) })
+    .filter({ has: page.locator("[data-sample]") });
+const sample = (page: Page, name: string) => line(page, name).locator("[data-sample]");
+/** Whether a font's file is there for this text. */
+const isLoaded = (page: Page, family: string, text: string) =>
+  page.evaluate(
+    ([name, words]) =>
+      [...document.fonts].some((face) => face.family.includes(name) && face.status === "loaded") &&
+      document.fonts.check(`16px "${name}"`, words),
+    [family, text] as const,
+  );
+const sideways = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+test("the gallery sets each line in its font as it comes near, from this site alone", async ({
+  page,
+}) => {
+  const { files, hosts } = watchFonts(page);
+  await page.goto("/docs/fonts/");
+  await expect.poll(() => isLoaded(page, "Bodoni Moda Variable", "Quay")).toBe(true);
+  await page.waitForLoadState("networkidle");
+  const bytes = [...files.values()].reduce((sum, size) => sum + size, 0);
+  expect(files.size).toBeGreaterThan(3);
+  expect(bytes).toBeLessThan(400 * 1024);
+  expect([...hosts]).toEqual([new URL(page.url()).host]);
+
+  expect(await isLoaded(page, "Noto Sans Thai Variable", "ม")).toBe(false);
+  await line(page, "Noto Sans Thai").scrollIntoViewIfNeeded();
+  await expect.poll(() => isLoaded(page, "Noto Sans Thai Variable", "ม")).toBe(true);
+});
+
+test("words typed once stand in every line, in the address and on the font's own page", async ({
+  page,
+}) => {
+  await page.goto("/docs/fonts/");
+  const field = page.getByLabel("Your words");
+  await field.fill("Łódź, piętro 3");
+  await expect(sample(page, "Inter")).toHaveText("Łódź, piętro 3");
+  await expect(line(page, "Limelight")).not.toContainText("Has no");
+  await field.fill("Кава, 3 €");
+  await expect(line(page, "Anton")).toContainText("Has no К а в");
+  await expect(page).toHaveURL(/text=/);
+  // It stays in view while the list goes by.
+  await line(page, "Noto Sans Thai").scrollIntoViewIfNeeded();
+  await expect(field).toBeInViewport();
+
+  await line(page, "Inter").getByRole("link").click();
+  await expect(page).toHaveURL(/\/docs\/fonts\/font-inter\/\?text=/);
+  await expect(page.getByLabel("Your words")).toHaveValue("Кава, 3 €");
+  await page.goBack();
+  await expect(page.getByLabel("Your words")).toHaveValue("Кава, 3 €");
+});
+
+test("a line keeps its height when its font comes, and wide fonts fit their line", async ({
+  page,
+}) => {
+  await page.goto("/docs/fonts/");
+  const place = sample(page, "Unbounded");
+  const height = () => place.evaluate((element) => element.getBoundingClientRect().height);
+  const before = await height();
+  await place.scrollIntoViewIfNeeded();
+  await expect.poll(() => isLoaded(page, "Unbounded Variable", "Quay")).toBe(true);
+  expect(await height()).toBe(before);
+  await expect
+    .poll(() => place.evaluate((element) => element.scrollWidth - element.clientWidth))
+    .toBeLessThanOrEqual(1);
+});
+
+test("filters narrow the list, and the address brings them back", async ({ page }) => {
+  await page.goto("/docs/fonts/?script=Greek");
+  await page.getByRole("button", { name: "Mono", exact: true }).click();
+  const status = page.getByRole("status").filter({ hasText: "fonts" });
+  await expect(status).toHaveText(/^\d of \d+ fonts$/);
+  await expect(line(page, "JetBrains Mono")).toBeVisible();
+  await expect(line(page, "Inter")).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Pairings" })).toBeHidden();
+  await expect(page).toHaveURL(/class=mono/);
+  await page.reload();
+  await expect(status).toHaveText(/^\d of \d+ fonts$/);
+  await page.getByLabel("Name or use").fill("no such font");
+  await expect(page.getByText("No font here fits that.")).toBeVisible();
+});
+
+for (const path of [
+  "/docs/fonts/",
+  "/docs/fonts/font-recursive/",
+  "/docs/fonts/font-noto-nastaliq-urdu/",
+  "/docs/fonts/font-pairing-launch/",
+]) {
+  test(`${path} fits a phone, with the longest text and with text at 200%`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`${path}?text=${encodeURIComponent("Wide words ".repeat(8).trim())}`);
+    await expect.poll(() => sideways(page)).toBeLessThanOrEqual(0);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    await page.setViewportSize({ width: 640, height: 640 });
+    await expect.poll(() => sideways(page)).toBeLessThanOrEqual(0);
+  });
+
+  test(`${path} has nothing that axe finds, by day and by night`, async ({ page }) => {
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      await page.addScriptTag({ path: axe });
+      const found = await page.evaluate(async () => {
+        const { axe } = window as unknown as { axe: { run: typeof run } };
+        const { violations } = await axe.run("main", {
+          runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+        });
+        return violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`);
+      });
+      expect(found, colorScheme).toEqual([]);
+    }
+  });
+}
+
+test("an axis brings the file that has it, and the CSS to copy", async ({ page }) => {
+  const { files } = watchFonts(page);
+  await page.goto("/docs/fonts/font-fraunces/");
+  await page.waitForLoadState("networkidle");
+  expect([...files.keys()].some((path) => path.includes("-full-"))).toBe(false);
+  await page.getByRole("slider", { name: "Softness" }).focus();
+  await page.keyboard.press("End");
+  await expect(page.getByText('font-variation-settings: "SOFT" 100;')).toBeVisible();
+  await expect.poll(() => [...files.keys()].some((path) => path.includes("-full-"))).toBe(true);
+  await page.getByRole("slider", { name: "Weight" }).focus();
+  await page.keyboard.press("End");
+  await expect(page.getByText("font-weight: 900; font-variation-settings")).toBeVisible();
+});
+
+test("a font with weights of its own offers those and no slider", async ({ page }) => {
+  await page.goto("/docs/fonts/font-poppins/");
+  const weights = page.getByRole("group", { name: "Weight" });
+  await expect(weights.getByRole("button")).toHaveText(["Regular", "Medium", "Semibold", "Bold"]);
+  await weights.getByRole("button", { name: "Bold", exact: true }).click();
+  await expect(page.locator("main p").filter({ hasText: /^Quay 7/ })).toHaveCSS(
+    "font-weight",
+    "700",
+  );
+  await expect(page.getByRole("slider", { name: "Weight" })).toHaveCount(0);
+});
+
+test("without script a font's page still stands in its font, with its licence", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  const { files } = watchFonts(page);
+  await page.goto("/docs/fonts/font-amiri/");
+  await expect.poll(() => files.size).toBeGreaterThan(0);
+  await expect(page.locator("main blockquote")).toContainText("Copyright");
+  await expect(page.locator("main")).toContainText("يولد جميع الناس");
+  await page.goto("/docs/fonts/");
+  await expect(line(page, "Inter")).toBeVisible();
+  await page.close();
+});

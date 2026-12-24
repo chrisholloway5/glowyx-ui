@@ -7,8 +7,6 @@ import type { Signs } from "./signs";
 export interface Row {
   id: string;
   title: string;
-  /** What else people call it, or what it is for. */
-  words: string;
   /** Left out for a pairing. */
   family?: { class: string; scripts: readonly string[]; kb: number };
 }
