@@ -142,11 +142,34 @@ test("the long ones fall to the end of the line", everywhere, async ({ page }) =
 });
 
 test(
+  "the direction decides, not the page round it or the language",
+  everywhere,
+  async ({ page }) => {
+    const island =
+      '<p dir="ltr" class="shadow-long-4"></p><p dir="ltr" lang="ar" class="shadow-long-4"></p>' +
+      '<p dir="ltr" class="edge-thick-start"></p><hr dir="ltr" class="rule-fade-start">';
+    const read = () =>
+      page.locator("body > div > *").evaluateAll((all) =>
+        all.map((el) => {
+          const { boxShadow, backgroundImage } = getComputedStyle(el);
+          return [boxShadow, backgroundImage, getComputedStyle(el, "::after").backgroundPosition];
+        }),
+      );
+    await openStyled(page, `<div>${island}</div>`);
+    const alone = await read();
+    await openStyled(page, `<div>${island}</div>`, { dir: "rtl" });
+    expect(await read()).toEqual(alone);
+    await openStyled(page, `<div>${island.replaceAll('dir="ltr"', "")}</div>`, { dir: "rtl" });
+    const turned = await read();
+    for (const [at, styles] of turned.entries()) expect(styles).not.toEqual(alone[at]);
+  },
+);
+
+test(
   "what is inside has none of it, and strength 0 or the wireframe mode takes it away",
   everywhere,
   async ({ page }) => {
     const body = shadowNames
-      .filter((name) => !name.includes("-hard-"))
       .map((name) => `<p class="${name}"><b class="shadow-inset-sm">in</b></p>`)
       .join("");
     const strong = (selector: string) =>

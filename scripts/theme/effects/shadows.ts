@@ -1,6 +1,6 @@
 /** effect-shadows.css: eight characters of shadow in six heights, and the steps and roles of the theme. */
 import { loadGroups } from "../tokens.ts";
-import { boxShadow, RTL, type Sheet, type Styles, WIREFRAME } from "./sheet.ts";
+import { boxShadow, inRtl, type Sheet, type Styles, WIREFRAME } from "./sheet.ts";
 
 /** How far each height stands off the page, in pixels. */
 const heights = [1, 2, 6, 12, 24, 40];
@@ -61,7 +61,7 @@ function body(value: string): Styles {
   return {
     "--glowyx-shadow-side": "1",
     ...withShadow(value),
-    [RTL]: { "--glowyx-shadow-side": "-1" },
+    ...inRtl({ "--glowyx-shadow-side": "-1" }),
   };
 }
 

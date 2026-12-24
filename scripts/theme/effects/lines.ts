@@ -1,5 +1,5 @@
 /** effect-lines.css: fourteen edges for boxes, drawn in pseudo-elements, and six rules between things. */
-import { FORCED, RTL, type Sheet, type Styles } from "./sheet.ts";
+import { FORCED, inRtl, type Sheet, type Styles } from "./sheet.ts";
 
 const LINE = "var(--glowyx-line, 1px)";
 const times = (count: number) => `calc(${LINE} * ${count})`;
@@ -40,6 +40,9 @@ const CUTS = [".overflow-hidden", ".overflow-clip", ".overflow-auto", ".overflow
   .concat(".overflow-y-auto")
   .join(", ");
 
+/** A printer leaves backgrounds out, and with them the line, whose box has lost its border to it. */
+const ON_PAPER: Styles = { "print-color-adjust": "exact" };
+
 /** What every pseudo-element here is: over the box, and out of the way of every press. */
 const over: Styles = {
   content: '""',
@@ -47,6 +50,7 @@ const over: Styles = {
   "box-sizing": "border-box",
   "border-radius": "inherit",
   "pointer-events": "none",
+  ...ON_PAPER,
 };
 const OVER = "var(--glowyx-edge-over)";
 const outside = `calc(-1 * ${OVER})`;
@@ -85,16 +89,19 @@ const ring = (width: string): Styles => ({
 
 /** The same ring, and of it only what lies within `reach` of the sides that are named. */
 function ringNear(width: string, reach: string, both: boolean): Styles {
-  const window = (to: string) =>
-    `linear-gradient(${to}, #000 ${reach}, #0000 0 calc(100% - ${reach}), #000 0) intersect`;
+  const windows = ["to right", ...(both ? ["to bottom"] : [])].map(
+    (to) => `linear-gradient(${to}, #000 ${reach}, #0000 0 calc(100% - ${reach}), #000 0)`,
+  );
+  const layers = (each: string, ring: string, inner: string) =>
+    [...windows.map(() => each), ring, inner].join(", ");
+  // One by one: with a variable inside, `mask` isn't put into the words of a Chrome before 120, and
+  // without a mask the line would be a plate over the whole box.
   return {
     padding: width,
-    mask: [
-      window("to right"),
-      ...(both ? [window("to bottom")] : []),
-      `${flat("#000")} exclude`,
-      `${flat("#000")} content-box`,
-    ].join(", "),
+    "mask-image": [...windows, flat("#000"), flat("#000")].join(", "),
+    "mask-origin": layers("border-box", "border-box", "content-box"),
+    "mask-clip": layers("border-box", "border-box", "content-box"),
+    "mask-composite": layers("intersect", "exclude", "add"),
   };
 }
 
@@ -331,7 +338,7 @@ const edges = (): Record<string, Styles> => ({
   },
   "thick-start": {
     ...bar("0 0", `${times(4)} 100%`, "border-inline-start"),
-    [RTL]: { "&::after": { "background-position": "100% 0" } },
+    ...inRtl({ "&::after": { "background-position": "100% 0" } }),
   },
   "thick-top": bar("0 0", `100% ${times(4)}`, "border-top"),
   notched: notched(),
@@ -354,6 +361,7 @@ function rule(
 ): Styles {
   return {
     border: "0",
+    ...ON_PAPER,
     "background-color": "transparent",
     "background-image": lying("to right"),
     [upright ? `&:not(${UPRIGHT})` : "&"]: { height: thick },
@@ -405,9 +413,10 @@ const rules = (): Record<string, Styles> => ({
   fade: rule(LINE, (to) => `linear-gradient(${to}, #0000, ${RULE} 30% 70%, #0000)`),
   "fade-start": {
     ...rule(LINE, (to) => `linear-gradient(${to}, ${RULE} 20%, #0000)`),
-    [`${RTL}:not(${UPRIGHT})`]: {
-      "background-image": `linear-gradient(to left, ${RULE} 20%, #0000)`,
-    },
+    ...inRtl(
+      { "background-image": `linear-gradient(to left, ${RULE} 20%, #0000)` },
+      `:not(${UPRIGHT})`,
+    ),
   },
   double: rule(times(4), (to) => {
     const across = to === "to right" ? "to bottom" : "to right";

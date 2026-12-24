@@ -35,6 +35,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: calc(var(--glowyx-line, 1px) * 2);
       mask:
@@ -91,6 +92,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: var(--glowyx-line, 1px);
       mask:
@@ -149,6 +151,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: var(--glowyx-line, 1px);
       mask:
@@ -202,6 +205,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       border: calc(var(--glowyx-line, 1px) * 3) double
         var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 24%));
@@ -252,6 +256,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: 0;
       outline: var(--glowyx-line, 1px) solid
         var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 24%));
@@ -321,6 +326,7 @@
       box-sizing: border-box;
       border-radius: var(--glowyx-edge-turn);
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: 0 var(--glowyx-edge-turn);
       background:
@@ -414,6 +420,7 @@
       box-sizing: border-box;
       border-radius: var(--glowyx-edge-turn);
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: var(--glowyx-edge-turn) 0;
       background:
@@ -500,6 +507,7 @@
       box-sizing: border-box;
       border-radius: var(--glowyx-edge-turn);
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(5px - var(--glowyx-edge-over));
       padding: 0 var(--glowyx-edge-turn);
       background:
@@ -579,6 +587,7 @@
       box-sizing: border-box;
       border-radius: var(--glowyx-edge-turn);
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(5px - var(--glowyx-edge-over));
       padding: var(--glowyx-edge-turn) 0;
       background:
@@ -651,6 +660,7 @@
       box-sizing: border-box;
       border-radius: var(--glowyx-edge-turn);
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: 0 var(--glowyx-edge-turn);
       background:
@@ -832,6 +842,7 @@
       box-sizing: border-box;
       border-radius: var(--glowyx-edge-turn);
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: var(--glowyx-edge-turn) 0;
       background:
@@ -917,25 +928,26 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: calc(var(--glowyx-line, 1px) * 2);
-      mask:
+      mask-image:
         linear-gradient(
           to right,
           #000 calc(var(--glowyx-edge-corner) * 0.6 + 12px),
           #0000 0 calc(100% - calc(var(--glowyx-edge-corner) * 0.6 + 12px)),
           #000 0
-        )
-        intersect,
+        ),
         linear-gradient(
           to bottom,
           #000 calc(var(--glowyx-edge-corner) * 0.6 + 12px),
           #0000 0 calc(100% - calc(var(--glowyx-edge-corner) * 0.6 + 12px)),
           #000 0
-        )
-        intersect,
-        linear-gradient(#000 0 0) exclude,
-        linear-gradient(#000 0 0) content-box;
+        ),
+        linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+      mask-origin: border-box, border-box, border-box, content-box;
+      mask-clip: border-box, border-box, border-box, content-box;
+      mask-composite: intersect, intersect, exclude, add;
       background: var(--glowyx-edge-color, color-mix(in oklab, var(--foreground) 72%, var(--card)));
     }
 
@@ -1001,18 +1013,20 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: calc(var(--glowyx-line, 1px) * 2);
-      mask:
+      mask-image:
         linear-gradient(
           to right,
           #000 calc(var(--glowyx-edge-corner) * 0.5 + 10px),
           #0000 0 calc(100% - calc(var(--glowyx-edge-corner) * 0.5 + 10px)),
           #000 0
-        )
-        intersect,
-        linear-gradient(#000 0 0) exclude,
-        linear-gradient(#000 0 0) content-box;
+        ),
+        linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+      mask-origin: border-box, border-box, content-box;
+      mask-clip: border-box, border-box, content-box;
+      mask-composite: intersect, exclude, add;
       background: var(--glowyx-edge-color, color-mix(in oklab, var(--foreground) 72%, var(--card)));
     }
 
@@ -1061,6 +1075,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       background:
         linear-gradient(var(--glowyx-edge-color, var(--primary)) 0 0) 0 0 /
@@ -1082,9 +1097,17 @@
       }
     }
 
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       &::after {
         background-position: 100% 0;
+      }
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        &::after {
+          background-position: 100% 0;
+        }
       }
     }
   }
@@ -1115,6 +1138,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       background:
         linear-gradient(var(--glowyx-edge-color, var(--primary)) 0 0) 0 0 / 100%
@@ -1163,6 +1187,7 @@
       box-sizing: border-box;
       border-radius: 0;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: 6px;
       background:
         radial-gradient(
@@ -1256,6 +1281,7 @@
       box-sizing: border-box;
       border-radius: inherit;
       pointer-events: none;
+      print-color-adjust: exact;
       inset: calc(-1 * var(--glowyx-edge-over));
       padding: 7px;
       mask:
@@ -1292,6 +1318,7 @@
 @utility rule-fade {
   && {
     border: 0;
+    print-color-adjust: exact;
     background-color: transparent;
     background-image: linear-gradient(
       to right,
@@ -1329,6 +1356,7 @@
 @utility rule-fade-start {
   && {
     border: 0;
+    print-color-adjust: exact;
     background-color: transparent;
     background-image: linear-gradient(
       to right,
@@ -1359,14 +1387,24 @@
       }
     }
 
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *):not(
-      :where([aria-orientation="vertical"], [data-orientation="vertical"])
-    ) {
+    &:where(:dir(rtl)):not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
       background-image: linear-gradient(
         to left,
         var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 20%,
         #0000
       );
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *):not(
+        :where([aria-orientation="vertical"], [data-orientation="vertical"])
+      ) {
+        background-image: linear-gradient(
+          to left,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 20%,
+          #0000
+        );
+      }
     }
   }
 }
@@ -1374,6 +1412,7 @@
 @utility rule-double {
   && {
     border: 0;
+    print-color-adjust: exact;
     background-color: transparent;
     background-image: linear-gradient(
       to bottom,
@@ -1413,6 +1452,7 @@
 @utility rule-dots {
   && {
     border: 0;
+    print-color-adjust: exact;
     background-color: transparent;
     background-image: radial-gradient(
       circle,
@@ -1454,6 +1494,7 @@
 @utility rule-wave {
   && {
     border: 0;
+    print-color-adjust: exact;
     background-color: transparent;
     background-image:
       radial-gradient(
@@ -1491,6 +1532,7 @@
 @utility rule-notch {
   && {
     border: 0;
+    print-color-adjust: exact;
     background-color: transparent;
     background-image:
       linear-gradient(

@@ -101,6 +101,28 @@ describe("the files of ready styles", () => {
     for (const name of classesOf(id)) expect(css, name).toContain(`.${name}.${name}`);
   });
 
+  it.each(Object.keys(sheets))("have a plain one of %s that older browsers read too", (id) => {
+    const css = plainCss(sheetOf(id));
+    // The language says nothing about the direction: `lang="ar" dir="ltr"` is a transcription.
+    expect(css).not.toContain(":lang(");
+    // Chrome before 120 knows other words for a mask. Without one the line would hide the box.
+    const old = css.match(/-webkit-mask[\w-]*:[^;}]*/g) ?? [];
+    expect(old.filter((mask) => /\b(?:exclude|intersect|add)\b/.test(mask))).toEqual([]);
+    expect(old.length > 0).toBe(id === "effect-lines");
+  });
+
+  it("print every line, though a browser leaves backgrounds out on paper", () => {
+    for (const [name, body] of Object.entries(sheetOf("effect-lines").classes)) {
+      const drawn = name.startsWith("rule-")
+        ? [body]
+        : [body["&::before"], body["&::after"]].filter((part) => part !== undefined);
+      expect(drawn.length, name).toBeGreaterThan(0);
+      for (const part of drawn) {
+        expect(text(part as Styles, "print-color-adjust"), name).toBe("exact");
+      }
+    }
+  });
+
   it("bring their text for paper, where a browser leaves fills out", () => {
     const { classes } = sheetOf("effect-gradients");
     for (const [name, [, , , on]] of Object.entries(gradients)) {
@@ -208,6 +230,15 @@ describe("the gradients", () => {
 
 describe("the frosted surfaces", () => {
   const { classes } = sheetOf("effect-glass");
+  /** What a pane becomes inside another. */
+  const tintsInside = ["glass-thin-card", "glass-thin-primary"].map((name) => {
+    const nested = Object.entries(classes[name] ?? {}).findLast(([key]) => key.endsWith(") &"));
+    return text(nested?.[1] as Styles, "background-color");
+  });
+
+  it("are a tint inside another", () => {
+    expect(tintsInside.every((tint) => tint.startsWith("color-mix("))).toBe(true);
+  });
 
   it.each(looks)("keep 4.5:1 for their text over black and white in $name", ({ values }) => {
     for (const [name, body] of Object.entries(classes)) {
@@ -227,6 +258,18 @@ describe("the frosted surfaces", () => {
           Math.round((channel * alpha + below * (1 - alpha)) * 255),
         );
         const { ratio } = checkPair(ink, `rgb(${mixed.join(" ")})`, "text");
+        for (const inner of name.endsWith("-card") || name.endsWith("-primary")
+          ? tintsInside
+          : []) {
+          const film = parse(resolveColor(inner, values));
+          const { r, g, b } = converter("rgb")(film) ?? { r: 0, g: 0, b: 0 };
+          const { alpha: share = 1 } = film ?? {};
+          const both = [r, g, b].map((channel, at) =>
+            Math.round(channel * share * 255 + (mixed[at] ?? 0) * (1 - share)),
+          );
+          const inside = checkPair(ink, `rgb(${both.join(" ")})`, "text").ratio;
+          expect(inside, `${inner} in ${name} over ${below}`).toBeGreaterThanOrEqual(4.5);
+        }
         expect(ratio, `${name} over ${below ? "white" : "black"}`).toBeGreaterThanOrEqual(4.5);
         // As its docs promise.
         if (name !== "glass-thick-card") continue;

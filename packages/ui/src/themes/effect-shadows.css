@@ -803,8 +803,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -823,8 +829,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -843,8 +855,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -863,8 +881,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -883,8 +907,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -903,8 +933,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -922,8 +958,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -941,8 +983,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -960,8 +1008,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -979,8 +1033,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -998,8 +1058,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }
@@ -1017,8 +1083,14 @@
       var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
       var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
       var(--tw-shadow, 0 0 #0000);
-    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    &:where(:dir(rtl)) {
       --glowyx-shadow-side: -1;
+    }
+
+    @supports not selector(:dir(rtl)) {
+      &:where([dir="rtl"], [dir="rtl"] *) {
+        --glowyx-shadow-side: -1;
+      }
     }
   }
 }

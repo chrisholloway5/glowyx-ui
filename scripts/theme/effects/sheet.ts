@@ -44,8 +44,16 @@ export const boxShadow = ["inset-shadow", "inset-ring-shadow", "ring-offset-shad
   .map((name) => `var(--tw-${name}, 0 0 #0000)`)
   .join(", ");
 
-/** Where the text runs from right to left, as Tailwind's `rtl:` finds it. */
-export const RTL = '&:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *)';
+/**
+ * These styles where the text runs from right to left. Only a browser without `:dir()`, Chrome before 120,
+ * looks for the attribute: that takes a quote with `dir="ltr"` on an Arabic page for Arabic.
+ */
+export const inRtl = (styles: Styles, only = ""): Styles => ({
+  [`&:where(:dir(rtl))${only}`]: styles,
+  "@supports not selector(:dir(rtl))": {
+    [`&:where([dir="rtl"], [dir="rtl"] *)${only}`]: styles,
+  },
+});
 
 export const FORCED = "@media (forced-colors: active)";
 
@@ -95,6 +103,8 @@ export function plainCss(sheet: Sheet): string {
     code: Buffer.from(printed({ ...rulesOf(sheet), ...classes })),
     minify: true,
     include: Features.Nesting,
+    // It would guess the direction from the language, and Kurdish or a title in Latin letters goes wrong.
+    exclude: Features.DirSelector,
     targets: { chrome: version(111), safari: version(16, 4), firefox: version(128) },
   }).code.toString();
 }
