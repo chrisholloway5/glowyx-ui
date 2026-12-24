@@ -113,7 +113,8 @@ export async function focusStops(): Promise<{ kinds: number[]; nameless: string[
     "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}";
   document.head.append(quiet);
   stops = Array.from(document.querySelectorAll<HTMLElement>(focusable)).filter(
-    (el) => !guard(el) && !offTheWay(el),
+    // The focus in a frame is one of the page in it.
+    (el) => !guard(el) && !offTheWay(el) && !(el instanceof HTMLIFrameElement),
   );
   // All at first: a tab that takes the focus may take a panel away.
   const names = await namesOf(stops);

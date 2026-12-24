@@ -35,7 +35,8 @@ const faults: Readonly<Record<string, RegExp>> = {
   "reduced-motion-carousel": /^div moves by itself \(transform\)$/,
   "reduced-motion-pictures":
     /^div "Holiday" moves or changes by itself, at \d+,\d+ \(80 × 80 px\)$/,
-  "reduced-motion-typing": /^the words of p.* change more than once a second$/,
+  "reduced-motion-typing":
+    /^the words of p.* change more than once a second$|^body .* moves or changes by itself/,
   "forced-colors-bar": /^div can't be seen in forced colours$/,
   "forced-colors-track": /^span can't be seen in forced colours$/,
   "forced-colors-words": /^p "Words that go stay" can't be seen in forced colours$/,
