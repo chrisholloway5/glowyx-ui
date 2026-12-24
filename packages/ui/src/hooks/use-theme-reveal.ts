@@ -81,7 +81,15 @@ export function useThemeReveal({
     document.head.append(style);
     // A run that is still going on ends by itself here. The browser makes its change all the same, and
     // first, so the last choice wins.
-    const run = document.startViewTransition(() => flushSync(change));
+    const run = document.startViewTransition(() => {
+      try {
+        flushSync(change);
+      } catch (error) {
+        // Here, since Safari keeps to itself what goes wrong in a run. Thrown again, it ends the run.
+        reportError(error);
+        throw error;
+      }
+    });
     // The browser gives every press during a run to the html element, since the page lies under its own
     // picture. So a second press on the theme button would be lost: it ends the run instead, and is
     // made again on what is there.
@@ -100,8 +108,8 @@ export function useThemeReveal({
       document.removeEventListener("click", press);
     };
     run.finished.then(restore, restore);
-    // Rejected when a run is cut short, which is no fault. An error in `change` is reported by the
-    // promise of the change itself.
+    // Rejected when a run is cut short, which is no fault, and by an error that is reported already.
     run.ready.catch(() => {});
+    run.updateCallbackDone.catch(() => {});
   });
 }

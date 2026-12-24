@@ -45,6 +45,7 @@ beforeEach(() => {
       finished,
       skipTransition: () => finish(),
       ready: Promise.reject(new DOMException("skipped", "AbortError")),
+      updateCallbackDone: Promise.resolve(),
     };
   }) as unknown as typeof document.startViewTransition;
 });
@@ -141,6 +142,19 @@ describe("useThemeReveal", () => {
     expect(pressed).toHaveBeenCalledTimes(1);
     button.remove();
     Reflect.deleteProperty(document, "elementFromPoint");
+  });
+
+  it("reports an error in the change, and lets it end the run", () => {
+    render(<Page />);
+    const report = vi.fn();
+    vi.stubGlobal("reportError", report);
+    const error = new Error("no such theme");
+    reveal(() => {
+      throw error;
+    });
+    expect(() => runs[0]?.next()).toThrow(error);
+    expect(report).toHaveBeenCalledExactlyOnceWith(error);
+    vi.unstubAllGlobals();
   });
 
   it("makes the change at once with reduced motion, also when that is switched on later", () => {

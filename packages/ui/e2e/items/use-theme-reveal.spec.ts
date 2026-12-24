@@ -63,7 +63,9 @@ test("changes the theme and leaves nothing behind", { tag: "@engines" }, async (
   expect(await background(page)).toBe("rgb(0, 0, 0)");
 });
 
-test("an error in the change is reported once, and the run ends", async ({ page }) => {
+test("an error in the change is reported once, and the run ends", { tag: "@engines" }, async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on("pageerror", ({ message }) => errors.push(message));
   await open(page);
