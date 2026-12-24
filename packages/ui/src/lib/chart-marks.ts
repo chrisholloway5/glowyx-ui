@@ -41,7 +41,10 @@ const dotted = [2, 6];
 
 /** barFills, then: dots, cross-hatching, level stripes, upright stripes, and stripes that lean the other way. */
 const fills = [
-  ...barFills,
+  barFills[0],
+  barFills[1],
+  // Bar Chart adds this edge itself. Without it the stripes stand in a frame of the series' colour.
+  `${barFills[2]} forced-colors:border-[CanvasText]`,
   "border-[1.5px] border-(--chart-color) bg-card bg-[radial-gradient(circle,var(--chart-color)_1.25px,transparent_1.5px)] bg-size-[5px_5px] forced-colors:forced-color-adjust-none forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] forced-colors:bg-[radial-gradient(circle,CanvasText_1.25px,transparent_1.5px)]",
   "border-[1.5px] border-(--chart-color) bg-card bg-[repeating-linear-gradient(45deg,var(--chart-color)_0_1px,transparent_1px_6px),repeating-linear-gradient(135deg,var(--chart-color)_0_1px,transparent_1px_6px)] forced-colors:forced-color-adjust-none forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] forced-colors:bg-[repeating-linear-gradient(45deg,CanvasText_0_1px,transparent_1px_6px),repeating-linear-gradient(135deg,CanvasText_0_1px,transparent_1px_6px)]",
   "border-[1.5px] border-(--chart-color) bg-card bg-[repeating-linear-gradient(0deg,var(--chart-color)_0_2px,transparent_2px_6px)] forced-colors:forced-color-adjust-none forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] forced-colors:bg-[repeating-linear-gradient(0deg,CanvasText_0_2px,transparent_2px_6px)]",

@@ -48,7 +48,10 @@ describe("seriesStyle", () => {
       "butt",
       "butt",
     ]);
-    expect(eight.slice(0, 3).map((style) => style.fill)).toEqual([...barFills]);
+    const edge = "forced-colors:border-[CanvasText]";
+    expect(eight.slice(0, 3).map((style) => style.fill.replace(` ${edge}`, ""))).toEqual([
+      ...barFills,
+    ]);
   });
 
   it("gives eight series eight colours, dashes, fills and shapes", () => {
@@ -186,7 +189,7 @@ describe("the fills", () => {
       expect(fill).toContain("forced-colors:bg-[Canvas]");
       expect(left(fill)).not.toContain("--chart-color");
     }
-    for (const fill of fills.slice(3, 8)) {
+    for (const fill of fills.slice(2, 8)) {
       expect(fill).toContain("forced-colors:border-[CanvasText]");
     }
   });
