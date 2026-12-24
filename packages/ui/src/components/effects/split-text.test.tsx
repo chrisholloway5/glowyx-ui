@@ -1,8 +1,9 @@
-import { render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
-import { setAnimations } from "../../../test/observers.js";
+import { setAnimations, triggerIntersection } from "../../../test/observers.js";
 import { cobalt, coral, deepen } from "../../lib/glow.js";
 import { SplitText } from "./split-text.js";
 
@@ -18,6 +19,10 @@ const all = (piece: string) => [
 ];
 const value = (name: string, el = root()) =>
   el.style.getPropertyValue(`--glowyx-split-text-${name}`);
+const state = () => root().getAttribute("data-reveal");
+const see = (on: boolean) => act(() => triggerIntersection(root(), on));
+const end = (el: Element | undefined) =>
+  fireEvent.animationEnd(el as Element, { animationName: "glowyx-split-text-cool" });
 
 describe("SplitText", () => {
   // Something is running. Without it every reveal has ended when it mounts.
@@ -25,14 +30,14 @@ describe("SplitText", () => {
 
   it("is read once, as the plain text", () => {
     const name = "Ana";
-    const { getByRole } = render(
+    render(
       <h1>
         <SplitText>
           Hello {name}, {0}
         </SplitText>
       </h1>,
     );
-    expect(getByRole("heading")).toHaveAccessibleName("Hello Ana, 0");
+    expect(screen.getByRole("heading")).toHaveAccessibleName("Hello Ana, 0");
     const [read] = root().children;
     expect(read).toHaveTextContent("Hello Ana, 0");
     expect(read).toHaveClass("sr-only", "select-none");
@@ -127,5 +132,110 @@ describe("SplitText", () => {
     expect([value("edge"), value("body")]).toEqual([coral, deepen(cobalt, 90)]);
     rerender(<SplitText colors={["red"]}>Light</SplitText>);
     expect([value("edge"), value("body")]).toEqual(["red", "red"]);
+  });
+
+  it("is held off screen, plays when it is seen, and is done after its last letter", () => {
+    render(<SplitText>Light</SplitText>);
+    expect(state()).toBeNull();
+    see(false);
+    expect(state()).toBe("armed");
+    see(true);
+    expect(state()).toBe("playing");
+    end(all("letter")[0]);
+    expect(state()).toBe("playing");
+    end(all("letter").at(-1));
+    expect(state()).toBe("done");
+    see(false);
+    expect(state()).toBe("done");
+  });
+
+  it("is held again each time it leaves the screen with replay", () => {
+    render(<SplitText replay>Light</SplitText>);
+    see(true);
+    end(all("letter").at(-1));
+    expect(state()).toBe("done");
+    see(false);
+    expect(state()).toBe("armed");
+  });
+
+  it("is done at once when it ended before hydration", () => {
+    setAnimations([]);
+    render(<SplitText>Light</SplitText>);
+    expect(state()).toBe("done");
+  });
+
+  it("plays a text that arrives late, and shows another one at once", () => {
+    setAnimations([]);
+    const { rerender } = render(<SplitText>{""}</SplitText>);
+    expect(state()).toBe("done");
+    expect(
+      [...root().children].filter((el) => el.localName !== "style").map((el) => el.textContent),
+    ).toEqual(["", ""]);
+    setAnimations([{ animationName: "any" }]);
+    rerender(<SplitText>Light</SplitText>);
+    expect(state()).toBeNull();
+    end(all("letter").at(-1));
+    expect(state()).toBe("done");
+    rerender(<SplitText>Another light</SplitText>);
+    expect(state()).toBe("done");
+  });
+
+  it("keeps the letters on their way when the text gets longer", () => {
+    const { rerender } = render(<SplitText>Light</SplitText>);
+    const before = all("letter");
+    rerender(<SplitText>Lights on</SplitText>);
+    expect(before.every((el, i) => el === all("letter")[i])).toBe(true);
+    end(before[4]);
+    expect(state()).toBeNull();
+    end(all("letter").at(-1));
+    expect(state()).toBe("done");
+  });
+
+  it("is done when a shorter text ends on a letter that has arrived", () => {
+    const { rerender } = render(<SplitText>Light that moves</SplitText>);
+    setAnimations([]);
+    rerender(<SplitText>Light</SplitText>);
+    expect(state()).toBe("done");
+  });
+
+  it("plays again with a new key", () => {
+    const { rerender } = render(<SplitText key="1">Light</SplitText>);
+    end(all("letter").at(-1));
+    expect(state()).toBe("done");
+    rerender(<SplitText key="2">Light</SplitText>);
+    expect(state()).toBeNull();
+  });
+
+  it("stays held on another element, and plays there", () => {
+    const { rerender } = render(<SplitText render={<h1 />}>Light</SplitText>);
+    see(false);
+    rerender(<SplitText render={<h2 />}>Light</SplitText>);
+    expect(root().tagName).toBe("H2");
+    expect(state()).toBe("armed");
+    see(true);
+    expect(state()).toBe("playing");
+  });
+
+  it("shows all of its text when the link that holds it takes keyboard focus", () => {
+    render(
+      <a href="#x">
+        <SplitText>Light</SplitText>
+      </a>,
+    );
+    const link = screen.getByRole("link");
+    // jsdom's own :focus-visible is no guide.
+    vi.spyOn(link, "matches").mockImplementation(
+      (s) => s === ":focus-visible" || Element.prototype.matches.call(link, s),
+    );
+    see(false);
+    expect(state()).toBe("armed");
+    act(() => link.focus());
+    expect(state()).toBe("done");
+    see(false);
+    expect(state()).toBe("done");
+  });
+
+  it("has no data-reveal on the server", () => {
+    expect(renderToString(<SplitText>Light</SplitText>)).not.toMatch(/data-reveal="/);
   });
 });

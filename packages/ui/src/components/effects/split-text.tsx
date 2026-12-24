@@ -3,7 +3,8 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useMemo, useRef } from "react";
+import { type CSSProperties, forwardRef, useEffect, useMemo, useRef } from "react";
+import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
 import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
@@ -60,6 +61,16 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
   const ref = useRef<HTMLElement>(null);
   const text = textOf(children);
   const { inline, parts } = useMemo(() => textPieces(text), [text]);
+  // A text that arrives late plays. One that changes after that is simply there.
+  const [state, settle] = useReveal(ref, { replay, subject: text ? 1 : 0 });
+
+  // A text that got shorter can end on a letter that has arrived already: no event comes from it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: text and by say when to look again
+  useEffect(() => {
+    const letters = ref.current?.querySelectorAll("[data-split-text-letter]");
+    if (letters?.[letters.length - 1]?.getAnimations?.().length === 0) settle();
+  }, [text, by, settle]);
+
   const [edge, body] = pickColors(colors, defaultColors);
 
   let count = 0;
@@ -76,6 +87,7 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
 
   const own: Record<string, unknown> = {
     "data-glowyx-split-text": "",
+    "data-reveal": state === "auto" ? undefined : state,
     className: cn("glowyx relative [text-decoration:inherit]", className),
     style: {
       "--glowyx-split-text-edge": edge,
@@ -114,6 +126,7 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
                     key={l}
                     data-split-text-letter=""
                     style={place(first + l)}
+                    onAnimationEnd={first + l === last ? settle : undefined}
                   >
                     {letter}
                   </span>
