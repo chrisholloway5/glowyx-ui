@@ -162,8 +162,14 @@ export function useResizeHandle({
     if (keep && last !== held.size) onResizeEnd?.(last);
   };
 
+  useEffect(() => {
+    if (disabled) end(false);
+  });
+
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
-    if (event.button !== 0 || !event.isPrimary || drag.current) return;
+    if (event.button !== 0 || !event.isPrimary) return;
+    // Left over when the line went away in the middle of a drag, and is back.
+    end(false);
     const handle = event.currentTarget;
     const at = vertical ? event.clientX : event.clientY;
     const pane = !onResize && controls ? document.getElementById(controls) : null;

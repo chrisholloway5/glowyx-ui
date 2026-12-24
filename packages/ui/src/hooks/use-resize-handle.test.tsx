@@ -313,6 +313,21 @@ describe("useResizeHandle", () => {
     });
   });
 
+  it("lets go when it is disabled in the middle of a drag, and works again after", () => {
+    const { rerender } = render(<Split />);
+    pointer("down", 200);
+    pointer("move", 300);
+    frame();
+    rerender(<Split disabled />);
+    expect(pane().style.width).toBe("200px");
+    expect(screen.getByRole("status")).toHaveTextContent("still");
+    rerender(<Split />);
+    pointer("down", 200);
+    pointer("move", 250);
+    pointer("up", 250);
+    expect(now()).toBe(250);
+  });
+
   it("does nothing when disabled, and says so", () => {
     render(<Split disabled />);
     expect(handle()).toHaveAttribute("aria-disabled", "true");
