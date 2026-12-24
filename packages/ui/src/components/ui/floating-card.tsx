@@ -117,14 +117,18 @@ const seen = new Set<string>();
 function isCalm(): boolean {
   if (document.visibilityState === "hidden" || isEditable(document.activeElement)) return false;
   return ![...document.querySelectorAll("[role=dialog],[role=alertdialog],dialog[open]")].some(
-    (dialog) => dialog.getAttribute("aria-hidden") !== "true" && !dialog.closest("[hidden]"),
+    (dialog) =>
+      dialog.getAttribute("aria-hidden") !== "true" &&
+      // Many wait in the page unseen, such as a cookie banner that was answered. Safari 17.3 can't tell.
+      (dialog.checkVisibility?.({ visibilityProperty: true }) ?? !dialog.closest("[hidden]")),
   );
 }
 
 function scrolledShare(): number {
   const page = document.scrollingElement ?? document.documentElement;
   const room = page.scrollHeight - window.innerHeight;
-  return room > 0 ? page.scrollTop / room : 1;
+  // A pixel more: a zoomed page may stop a part of one before its end.
+  return room > 0 ? (page.scrollTop + 1) / room : 1;
 }
 
 /** How much of the window a phone's keyboard covers while somebody writes, in pixels. */
@@ -334,6 +338,8 @@ export const FloatingCard = forwardRef<HTMLElement, FloatingCardProps>(function 
       baseClasses,
       sideClasses[side],
       strategyClasses[strategy][side],
+      // On paper it would lie over each page.
+      isFixed && "print:hidden",
       alignClasses[align],
       sizeClasses[size],
       besidePicture[layout],
@@ -466,7 +472,10 @@ export const FloatingCardActions = forwardRef<HTMLDivElement, FloatingCardAction
       ref as ForwardedRef<HTMLElement>,
       {
         onClick(event: MouseEvent<HTMLElement>) {
-          if (!closeOnAction || !(event.target as Element).closest("a,button")) return;
+          const pressed = (event.target as Element).closest("a,button");
+          // A button that is loading takes the press, and does nothing.
+          if (!closeOnAction || !pressed || pressed.getAttribute("aria-disabled") === "true")
+            return;
           close("action-press", event.nativeEvent);
         },
       },

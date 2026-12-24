@@ -5,6 +5,8 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { triggerIntersection } from "../../../test/observers.js";
+import { Button } from "./button.js";
+import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
   FloatingCard,
   FloatingCardActions,
@@ -142,6 +144,26 @@ describe("FloatingCard, waiting", () => {
     expect(card("A webinar")).toBeInTheDocument();
   });
 
+  it("comes at the end of a page that stops between two pixels", async () => {
+    const page = document.documentElement;
+    vi.spyOn(page, "scrollHeight", "get").mockReturnValue(window.innerHeight + 1000);
+    page.scrollTop = 999.4;
+    render(<News showAfter={{ scrolled: 1 }} />);
+    await pass(4000);
+    expect(card()).toBeInTheDocument();
+    page.scrollTop = 0;
+  });
+
+  it("isn't held back by a dialog that waits in the page unseen", async () => {
+    const dialog = document.body.appendChild(document.createElement("div"));
+    dialog.role = "dialog";
+    dialog.checkVisibility = () => false;
+    render(<News />);
+    await pass(4000);
+    dialog.remove();
+    expect(card()).toBeInTheDocument();
+  });
+
   it("never comes by itself with defaultOpen={false}", async () => {
     render(<News defaultOpen={false} />);
     await pass(9000);
@@ -206,6 +228,36 @@ describe("FloatingCard, closing", () => {
       false,
       expect.objectContaining({ reason: "action-press" }),
     );
+  });
+
+  it("stays when the button pressed in it is still at work", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <FloatingCard defaultOpen closeOnAction label="News" onOpenChange={onOpenChange}>
+        <FloatingCardActions>
+          <Button loading>Save</Button>
+        </FloatingCardActions>
+      </FloatingCard>,
+    );
+    fireEvent.click(screen.getByRole("button"));
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("closes alone on Escape, and not the dialog around it", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Boards</DialogTitle>
+          <News defaultOpen strategy="absolute" />
+        </DialogContent>
+      </Dialog>,
+    );
+    act(() => screen.getByRole("link").focus());
+    await user.keyboard("{Escape}");
+    await vi.waitFor(() => expect(card()).toBeNull());
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
   it("follows open, and asks before it closes", async () => {
