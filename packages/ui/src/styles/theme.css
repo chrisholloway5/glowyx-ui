@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/correctness/noMissingVarFunction: --theme() takes the name alone. */
 /*
  * Tailwind v4 route: `@import "tailwindcss"; @import "glowyx-ui/theme.css";`
  * Adds the tokens and the token utilities (bg-primary, rounded-lg …), and tells
@@ -12,3 +13,76 @@
 @source not "./icons";
 /* The tokens for design tools: names and numbers. */
 @source not "./*.json";
+
+/*
+ * Tailwind works its text sizes out once, on the root. A part with a factor of its own, such as
+ * `letters-large` or a theme, gets them anew: your sizes, times the reader's factor and the theme's.
+ */
+@layer theme {
+  :host([class*="letters-"]),
+  [class*="letters-"],
+  [class*="theme-"] {
+    --text-xs: max(
+      0.75rem,
+      calc(--theme(--text-xs inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --text-sm: max(
+      0.75rem,
+      calc(--theme(--text-sm inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --text-base: max(
+      0.75rem,
+      calc(--theme(--text-base inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --text-lg: calc(
+      --theme(--text-lg inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-xl: calc(
+      --theme(--text-xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-2xl: calc(
+      --theme(--text-2xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-3xl: calc(
+      --theme(--text-3xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-4xl: calc(
+      --theme(--text-4xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-5xl: calc(
+      --theme(--text-5xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-6xl: calc(
+      --theme(--text-6xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-7xl: calc(
+      --theme(--text-7xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-8xl: calc(
+      --theme(--text-8xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+    --text-9xl: calc(
+      --theme(--text-9xl inline) *
+      var(--glowyx-type-scale, 1) *
+      var(--glowyx-type-base, 1)
+    );
+  }
+}

@@ -14,6 +14,26 @@
 @import "tailwindcss/utilities.css" source(none);
 @import "./theme-only.css";
 
+/* Tailwind's text sizes, times the reader's factor and the theme's. Nothing goes under 12px. */
+@theme inline reference {
+  --text-xs: max(0.75rem, calc(0.75rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1)));
+  --text-sm: max(
+    0.75rem,
+    calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+  --text-base: max(0.75rem, calc(1rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1)));
+  --text-lg: calc(1.125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-xl: calc(1.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-2xl: calc(1.5rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-3xl: calc(1.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-4xl: calc(2.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-5xl: calc(3rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-6xl: calc(3.75rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-7xl: calc(4.5rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-8xl: calc(6rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-9xl: calc(8rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+}
+
 /* A keyframe name belongs to the whole page, so Tailwind's own get names of ours. */
 @theme inline reference {
   --animate-spin: glowyx-spin 1s linear infinite;

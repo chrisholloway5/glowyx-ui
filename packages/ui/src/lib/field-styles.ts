@@ -38,16 +38,16 @@ export const fieldClasses = {
     md: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3)))",
     lg: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-lg,--spacing(4)))",
   },
-  // iOS zooms into a field whose text is under 16px, so a small screen and a finger both get 16px.
+  // iOS zooms into a field whose text is under 16px, so a small screen and a finger both get 16px or more.
   // Those change variables, so that any `text-*` size in className wins on every screen.
   text: {
-    sm: "text-(length:--field-text)/normal [--field-text:1rem] sm:[--field-text:var(--glowyx-control-text-sm,0.8125rem)] pointer-coarse:[--field-text:1rem]",
+    sm: "text-(length:--field-text)/normal [--field-text:max(1rem,--theme(--text-base))] sm:[--field-text:var(--glowyx-control-text-sm,0.8125rem)] pointer-coarse:[--field-text:max(1rem,--theme(--text-base))]",
     md: [
       "text-(length:--field-text)/(--field-leading)",
-      "[--field-text:1rem] sm:[--field-text:var(--glowyx-control-text-md,0.875rem)] pointer-coarse:[--field-text:1rem]",
+      "[--field-text:max(1rem,--theme(--text-base))] sm:[--field-text:var(--glowyx-control-text-md,0.875rem)] pointer-coarse:[--field-text:max(1rem,--theme(--text-base))]",
       "[--field-leading:1.5rem] sm:[--field-leading:1.25rem] pointer-coarse:[--field-leading:1.5rem]",
     ].join(" "),
-    lg: "text-(length:--field-text)/[var(--tw-leading,--theme(--text-base--line-height))] [--field-text:--theme(--text-base)] sm:[--field-text:var(--glowyx-control-text-lg,--theme(--text-base))] pointer-coarse:[--field-text:--theme(--text-base)]",
+    lg: "text-(length:--field-text)/[var(--tw-leading,--theme(--text-base--line-height))] [--field-text:max(1rem,--theme(--text-base))] sm:[--field-text:var(--glowyx-control-text-lg,--theme(--text-base))] pointer-coarse:[--field-text:max(1rem,--theme(--text-base))]",
   },
   typing:
     "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
