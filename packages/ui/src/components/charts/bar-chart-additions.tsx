@@ -1,15 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import {
-  type ForwardedRef,
-  forwardRef,
-  type ReactNode,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ForwardedRef, forwardRef, type ReactNode, useContext, useState } from "react";
 import {
   ChartContext,
   type ChartFrameView,
@@ -141,11 +133,6 @@ function Marks({
   // So many columns have no room for gaps.
   const size = given === "auto" && visible.length > 60 ? "full" : given;
   const against = single !== undefined && (goal ?? earlier) !== undefined;
-  // Other highlighted rows make a new group, whose bars mustn't grow from zero again.
-  const drawn = useRef(false);
-  useEffect(() => {
-    drawn.current = true;
-  }, []);
 
   // The bars of each colour are drawn together, and all of them in one go when nothing stands out.
   const groups = new Map<string, { rows: number[]; color: string | undefined; grey: boolean }>();
@@ -161,6 +148,11 @@ function Marks({
     if (group) group.rows.push(row);
     else groups.set(key, { rows: [row], color, grey });
   }
+  // A highlight that comes or goes makes new groups, whose bars mustn't grow from zero again.
+  const kinds = [...groups.keys()].join();
+  const [first] = useState(kinds);
+  const [regrouped, setRegrouped] = useState(false);
+  if (!regrouped && kinds !== first) setRegrouped(true);
   const [up, down] = goodWhen === "up" ? (["up", "down"] as const) : (["down", "up"] as const);
   const signs = colorBy === "sign" && single !== undefined;
   // In front of an earlier value a bar is narrower.
@@ -195,7 +187,7 @@ function Marks({
           frame={frame}
           visible={rows}
           color={color}
-          late={drawn.current}
+          late={regrouped}
           {...(earlier === undefined ? {} : { extent })}
         >
           <div

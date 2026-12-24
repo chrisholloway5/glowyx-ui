@@ -44,6 +44,10 @@ describe("BarChart with more than plain bars", () => {
     expect(plain({ labels: undefined, highlight: undefined, legend: true })).not.toContain(
       "bar-chart-stage",
     );
+    // These four belong to others, and by themselves mustn't reach the figure.
+    expect(
+      plain({ goalLabel: "Aim", reachedLabel: "ok", compareLabel: "Then", goodWhen: "up" }),
+    ).toBe(plain());
     expect(plain({ highlight: null })).toContain("bar-chart-stage");
     expect(plain({ legend: "toggle" })).toContain("bar-chart-stage");
   });
@@ -132,7 +136,12 @@ describe("BarChart with more than plain bars", () => {
     });
     expect(number(slots("bar")[0]?.style.height)).toBeGreaterThan(0);
     rerender(chart({ animate: "enter", highlight: "South" }));
-    expect(slots("bar").every((bar) => number(bar.style.height) > 0)).toBe(true);
+    const whole = () => slots("bar").every((bar) => number(bar.style.height) > 0);
+    expect(whole()).toBe(true);
+    // One that matches no row leaves only grey bars, and the others come back after it.
+    rerender(chart({ animate: "enter", highlight: "Nowhere" }));
+    rerender(chart({ animate: "enter", highlight: null }));
+    expect(whole()).toBe(true);
   });
 
   it("lets the other bars stand back without colours too", () => {

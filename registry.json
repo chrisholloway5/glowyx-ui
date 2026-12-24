@@ -1977,6 +1977,18 @@
       ]
     },
     {
+      "name": "difference-chart",
+      "type": "registry:ui",
+      "title": "Difference Chart",
+      "description": "Two lines with the space between them coloured by which one is ahead.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/difference-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "donut-chart",
       "type": "registry:ui",
       "title": "Donut Chart",
@@ -2032,6 +2044,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/pie-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "range-area-chart",
+      "type": "registry:ui",
+      "title": "Range Area Chart",
+      "description": "Shows a low and a high for each moment, such as temperatures or a forecast fan.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/range-area-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6366,6 +6390,18 @@
       ]
     },
     {
+      "name": "bar-chart-additions",
+      "type": "registry:component",
+      "title": "Bar Chart on a Chart Frame",
+      "description": "Draws a Bar Chart that has labels, goals, earlier values or bars to pick.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bar-chart-additions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "box-geometry",
       "type": "registry:lib",
       "title": "Box Geometry",
@@ -6570,6 +6606,18 @@
       ]
     },
     {
+      "name": "chart-row-names",
+      "type": "registry:lib",
+      "title": "Chart Row Names",
+      "description": "What a chart calls its rows and how it orders them, for a table or a sum of its own.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-row-names.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-sampling",
       "type": "registry:lib",
       "title": "Chart Sampling",
@@ -6649,6 +6697,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/chart-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-tooltip-lines",
+      "type": "registry:lib",
+      "title": "Chart Tooltip Lines",
+      "description": "Puts a long value of a chart's tooltip below its name where both don't fit.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-tooltip-lines.ts",
           "type": "registry:lib"
         }
       ]

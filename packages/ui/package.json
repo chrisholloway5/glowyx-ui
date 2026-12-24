@@ -397,6 +397,10 @@
       "types": "./dist/components/ui/dialog-layout.d.ts",
       "default": "./dist/components/ui/dialog-layout.js"
     },
+    "./difference-chart": {
+      "types": "./dist/components/charts/difference-chart.d.ts",
+      "default": "./dist/components/charts/difference-chart.js"
+    },
     "./direction-provider": {
       "types": "./dist/lib/direction-provider.d.ts",
       "default": "./dist/lib/direction-provider.js"
@@ -892,6 +896,10 @@
     "./radio-group": {
       "types": "./dist/components/ui/radio-group.d.ts",
       "default": "./dist/components/ui/radio-group.js"
+    },
+    "./range-area-chart": {
+      "types": "./dist/components/charts/range-area-chart.d.ts",
+      "default": "./dist/components/charts/range-area-chart.js"
     },
     "./range-calendar": {
       "types": "./dist/components/ui/range-calendar.d.ts",

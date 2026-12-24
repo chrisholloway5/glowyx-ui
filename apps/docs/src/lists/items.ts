@@ -29,6 +29,7 @@ import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
 import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
+import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
 import barListItem from "../content/items/bar-list.ts";
 import beamsItem from "../content/items/beams.ts";
 import blurTextItem from "../content/items/blur-text.ts";
@@ -69,6 +70,7 @@ import chartMarksItem from "../content/items/chart-marks.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartPatternsItem from "../content/items/chart-patterns.ts";
 import chartPointsItem from "../content/items/chart-points.ts";
+import chartRowNamesItem from "../content/items/chart-row-names.ts";
 import chartSamplingItem from "../content/items/chart-sampling.ts";
 import chartScaleLegendItem from "../content/items/chart-scale-legend.ts";
 import chartScalesItem from "../content/items/chart-scales.ts";
@@ -78,6 +80,7 @@ import chartSummaryItem from "../content/items/chart-summary.ts";
 import chartTableItem from "../content/items/chart-table.ts";
 import chartTimeItem from "../content/items/chart-time.ts";
 import chartTooltipItem from "../content/items/chart-tooltip.ts";
+import chartTooltipLinesItem from "../content/items/chart-tooltip-lines.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import chartZoomItem from "../content/items/chart-zoom.ts";
 import checkboxItem from "../content/items/checkbox.ts";
@@ -131,6 +134,7 @@ import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
 import dialogLayoutItem from "../content/items/dialog-layout.ts";
+import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
@@ -439,6 +443,7 @@ import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
+import rangeAreaChartItem from "../content/items/range-area-chart.ts";
 import rangeCalendarItem from "../content/items/range-calendar.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
@@ -847,11 +852,13 @@ export const items: readonly Item[] = [
   chartTableItem,
   chartTooltipItem,
   chartZoomItem,
+  differenceChartItem,
   donutChartItem,
   funnelChartItem,
   lineChartItem,
   mirrorBarChartItem,
   pieChartItem,
+  rangeAreaChartItem,
   sparklineItem,
   stackedBarChartItem,
   blurTextItem,
@@ -1161,6 +1168,7 @@ export const items: readonly Item[] = [
   availabilityUtilsItem,
   avatarInitialsItem,
   backgroundFrameItem,
+  barChartAdditionsItem,
   boxGeometryItem,
   buttonVariantsItem,
   calendarControlItem,
@@ -1178,6 +1186,7 @@ export const items: readonly Item[] = [
   chartPartsItem,
   chartPatternsItem,
   chartPointsItem,
+  chartRowNamesItem,
   chartSamplingItem,
   chartScaleLegendItem,
   chartScalesItem,
@@ -1185,6 +1194,7 @@ export const items: readonly Item[] = [
   chartStatsItem,
   chartSummaryItem,
   chartTimeItem,
+  chartTooltipLinesItem,
   chartUtilsItem,
   chipStylesItem,
   choiceStylesItem,

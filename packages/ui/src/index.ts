@@ -124,6 +124,12 @@ export {
   type ChartZoomToolbarProps,
 } from "./components/charts/chart-zoom.js";
 export {
+  DifferenceChart,
+  type DifferenceChartLevel,
+  type DifferenceChartOwnProps,
+  type DifferenceChartProps,
+} from "./components/charts/difference-chart.js";
+export {
   DonutChart,
   type DonutChartOwnProps,
   type DonutChartProps,
@@ -150,6 +156,12 @@ export {
   type PieChartOwnProps,
   type PieChartProps,
 } from "./components/charts/pie-chart.js";
+export {
+  RangeAreaChart,
+  type RangeAreaChartOwnProps,
+  type RangeAreaChartProps,
+  type RangeAreaChartRange,
+} from "./components/charts/range-area-chart.js";
 export {
   Sparkline,
   type SparklineOwnProps,

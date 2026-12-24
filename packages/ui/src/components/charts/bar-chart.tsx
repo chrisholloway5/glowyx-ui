@@ -435,10 +435,10 @@ const PlainBars = forwardRef<HTMLElement, PlainProps>(function BarChart(
   );
 });
 
-type FrameProp = Exclude<
-  keyof FramedBarsProps,
-  keyof PlainProps | "goalLabel" | "reachedLabel" | "compareLabel" | "goodWhen"
->;
+/** These say how another prop is read. By themselves they change nothing, and a figure doesn't know them. */
+const words = ["goalLabel", "reachedLabel", "compareLabel", "goodWhen"] as const;
+
+type FrameProp = Exclude<keyof FramedBarsProps, keyof PlainProps | (typeof words)[number]>;
 /** Each of these needs a ChartFrame. A record, so that a prop that is forgotten here doesn't compile. */
 const frameProps: Record<FrameProp, true> = {
   labels: true,
@@ -488,22 +488,18 @@ const frameNames = Object.keys(frameProps) as FrameProp[];
 const Chart = forwardRef<HTMLElement, FramedBarsProps>(function BarChart(props, ref) {
   const group = useContext(ChartGroupContext);
   const panel = useContext(ChartPanelContext);
-  const {
-    goalLabel: _,
-    reachedLabel: _r,
-    compareLabel: _c,
-    goodWhen: _g,
-    legend,
-    ...plain
-  } = props;
-  return group ||
+  const { legend } = props;
+  if (
+    group ||
     panel ||
     legend === "toggle" ||
-    frameNames.some((name) => props[name] !== undefined) ? (
-    <FramedBars {...props} ref={ref} />
-  ) : (
-    <PlainBars {...plain} legend={legend} ref={ref} />
-  );
+    frameNames.some((name) => props[name] !== undefined)
+  ) {
+    return <FramedBars {...props} ref={ref} />;
+  }
+  const plain = { ...props };
+  for (const name of words) delete plain[name];
+  return <PlainBars {...plain} legend={legend} ref={ref} />;
 });
 
 /** Bars that compare categories or periods, as columns or as ranked rows, with up to three series in each group. */
