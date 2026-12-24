@@ -185,6 +185,26 @@ describe("WheelPickerColumn", () => {
     expect(onValueChange.mock.calls).toEqual([[7]]);
   });
 
+  it("rests when a finger is taken from it by the browser", () => {
+    const onValueChange = vi.fn();
+    render(<Feet defaultValue={4} onValueChange={onValueChange} />);
+    fireEvent.touchStart(column("Feet"));
+    roll("Feet", 1);
+    act(() => vi.advanceTimersByTime(500));
+    fireEvent.touchCancel(column("Feet"));
+    act(() => vi.advanceTimersByTime(500));
+    expect(onValueChange.mock.calls).toEqual([[5]]);
+  });
+
+  it("follows its value again when its items went away under a roll", () => {
+    const { rerender } = render(<Feet value={4} />);
+    roll("Feet", 1);
+    rerender(<Feet value={4} items={[]} />);
+    act(() => vi.advanceTimersByTime(500));
+    rerender(<Feet value={6} />);
+    expect(column("Feet").scrollTop).toBe(2 * ROW);
+  });
+
   it("draws nothing wrong without items", () => {
     render(<Feet items={[]} />);
     press("Feet", "ArrowDown", "a", "Enter");

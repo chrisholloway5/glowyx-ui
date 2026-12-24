@@ -1,4 +1,12 @@
-import { DateWheel, TimeWheel, WheelPicker, WheelPickerColumn } from "glowyx-ui";
+import {
+  DateWheel,
+  Drawer,
+  DrawerContent,
+  DrawerTitle,
+  TimeWheel,
+  WheelPicker,
+  WheelPickerColumn,
+} from "glowyx-ui";
 import { useState } from "react";
 
 const letters = ["A", "B", "C", "D", "E", "F", "G", "H"].map((label) => ({ value: label, label }));
@@ -51,5 +59,18 @@ export function Hidden() {
         <TimeWheel aria-label="Alarm" locale="en-GB" defaultValue="17:42" />
       </div>
     </main>
+  );
+}
+
+export function InADrawer() {
+  return (
+    <Drawer defaultOpen side="bottom">
+      <DrawerContent>
+        <DrawerTitle>Alarm</DrawerTitle>
+        <WheelPicker aria-label="Letters">
+          <WheelPickerColumn aria-label="Letter" items={letters} defaultValue="A" />
+        </WheelPicker>
+      </DrawerContent>
+    </Drawer>
   );
 }

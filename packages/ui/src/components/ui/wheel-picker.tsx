@@ -343,7 +343,14 @@ function Column<Value extends WheelPickerValue>(
 
   const settle = useStableCallback(() => {
     clearTimeout(roll.timer);
-    if (!roll.moving || count === 0) return;
+    if (!roll.moving) return;
+    if (count === 0) {
+      // The items went away under it. When others come, it stands on the value again.
+      roll.moving = false;
+      roll.target = null;
+      setPassing(null);
+      return;
+    }
     const place = roll.target ?? placeNow();
     const at = mod(place, count);
     const open = nearestOpen(items, at);
@@ -495,6 +502,8 @@ function Column<Value extends WheelPickerValue>(
         role="listbox"
         tabIndex={disabled ? undefined : 0}
         data-slot="wheel-picker-list"
+        // Or a finger that rolls back over the first row would pull the Drawer around it.
+        data-base-ui-swipe-ignore="y"
         aria-activedescendant={count > 0 ? `${id}-${middle}` : undefined}
         aria-disabled={disabled || undefined}
         aria-readonly={readOnly || undefined}
@@ -542,6 +551,7 @@ function Column<Value extends WheelPickerValue>(
         onTouchCancel={(event) => {
           onTouchCancel?.(event);
           roll.held = false;
+          if (roll.moving) settleSoon();
         }}
         onClick={(event: MouseEvent<HTMLDivElement>) => {
           onClick?.(event);

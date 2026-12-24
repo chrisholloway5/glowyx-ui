@@ -98,6 +98,34 @@ test("a roll stops under a finger, and tells nothing before it is lifted", async
   expect(await inTheMiddle(page, "Letter")).toBe(await told(page).textContent());
 });
 
+test("a finger on a wheel at its end doesn't pull the drawer around it", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "fingers that move need Chromium's own protocol");
+  await open(page, "InADrawer");
+  const drawer = page.getByRole("dialog");
+  const top = () => drawer.evaluate((panel) => Math.round(panel.getBoundingClientRect().top));
+  // It has come in.
+  await expect
+    .poll(() => drawer.evaluate((panel) => panel.getAnimations({ subtree: true }).length))
+    .toBe(0);
+  const start = await top();
+  const box = await column(page, "Letter").boundingBox();
+  if (!box) throw new Error("no column");
+  const cdp = await page.context().newCDPSession(page);
+  const x = box.x + box.width / 2;
+  for (let by = 0; by <= 80; by += 10) {
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: by === 0 ? "touchStart" : "touchMove",
+      touchPoints: [{ x, y: box.y + 60 + by }],
+    });
+  }
+  expect(await top()).toBe(start);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(drawer).toBeVisible();
+});
+
 test("stands where the server drew it", { tag: "@engines" }, async ({ page }) => {
   await open(page, "FromAServer", { hydrate: "never" });
   const names = ["hour", "minute"];
