@@ -1,3 +1,4 @@
+import { chartColoursCode } from "./components";
 import type { BlockDoc } from "./types";
 
 /** Every block, in the order the sidebar lists them. */
@@ -53,6 +54,11 @@ export default function Page() {
         code: '<Skeleton className="h-56 w-full rounded-xl" />',
       },
       { text: 'A period with no data shows each chart\'s `emptyLabel`, "No data" by default.' },
+      {
+        text: "The charts take their colours from `--chart-1` to `--chart-5`. If your app already defines them, the CLI keeps yours. shadcn/ui's default chart colours are greys, and some are too faint for charts: put these in their place, or check each of yours at 3:1 against your cards. The charts need whole colours, such as `hsl(12 76% 61%)`, in these variables and in `--muted-foreground`, which draws the period before. A theme that came from Tailwind CSS v3 may hold bare numbers, such as `12 76% 61%`, which leave the charts without colours: move `hsl()` from `@theme` into the variables.",
+        code: chartColoursCode,
+        lang: "css",
+      },
     ],
     keyboard: [
       {

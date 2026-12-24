@@ -63,12 +63,12 @@ export default async function BlockPage({ params }: { params: Params }) {
       </Section>
 
       <Section id="make-it-yours" title="Make it yours">
-        {doc.makeItYours.map(({ text, code }) => (
+        {doc.makeItYours.map(({ text, code, lang }) => (
           <div key={text} className="flex flex-col gap-3">
             <P>
               <TextWithCode>{text}</TextWithCode>
             </P>
-            {code ? <CodeBlock lang="tsx" code={code} /> : null}
+            {code ? <CodeBlock lang={lang ?? "tsx"} code={code} /> : null}
           </div>
         ))}
       </Section>

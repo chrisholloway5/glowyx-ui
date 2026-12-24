@@ -63,7 +63,7 @@ export default async function ComponentPage({ params }: { params: Params }) {
           <P>
             <TextWithCode>{note.text}</TextWithCode>
           </P>
-          {note.code ? <CodeBlock lang="tsx" code={note.code} /> : null}
+          {note.code ? <CodeBlock lang={note.lang ?? "tsx"} code={note.code} /> : null}
         </Section>
       ))}
 

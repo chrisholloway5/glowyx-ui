@@ -60,8 +60,8 @@ export interface ComponentDoc {
   accessibility?: string;
   /** Effects and animated parts: reduced-motion behaviour and performance. */
   motion?: string;
-  /** Sections shown after Usage, in order. What `text` has between backticks is shown as code; `code` goes below it. */
-  notes?: { id: string; title: string; text: string; code?: string }[];
+  /** Sections shown after Usage, in order. What `text` has between backticks is shown as code; `code` goes below it, as TSX unless `lang` says CSS. */
+  notes?: { id: string; title: string; text: string; code?: string; lang?: "css" }[];
 }
 
 /** A block: a whole page to copy, made of the components. */
@@ -79,8 +79,8 @@ export interface BlockDoc {
   usage: string;
   /** Each region of the block, with the slugs of the components it uses. */
   builtWith: { region: string; components: string[] }[];
-  /** What to change, and where. A name between backticks is shown as code. */
-  makeItYours: { text: string; code?: string }[];
+  /** What to change, and where. A name between backticks is shown as code. `code` is TSX unless `lang` says CSS. */
+  makeItYours: { text: string; code?: string; lang?: "css" }[];
   keyboard: { keys: string; action: string }[];
   accessibility: string;
   motion: string;

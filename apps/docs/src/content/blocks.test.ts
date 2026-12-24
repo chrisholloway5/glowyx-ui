@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { blocks } from "../blocks/index";
 import { blockDocs } from "./blocks";
-import { componentDocs } from "./components";
+import { chartColoursCode, componentDocs } from "./components";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
 const registry = JSON.parse(readFileSync(join(docsRoot, "..", "..", "registry.json"), "utf8")) as {
@@ -53,6 +53,14 @@ describe("blockDocs", () => {
         doc.files.map((file) => `apps/docs/src/blocks/${doc.slug}/${file}`),
       );
     }
+  });
+
+  // shadcn/ui's own greys are 1.5:1 on a white card, and the CLI keeps them.
+  it("gives chart colours to paste for the dashboard's charts", () => {
+    const dashboard = blockDocs.find(({ slug }) => slug === "analytics-dashboard");
+    const colours = dashboard?.makeItYours.find(({ code }) => code === chartColoursCode);
+    expect(colours?.lang).toBe("css");
+    expect(colours?.text).toContain("shadcn/ui's default chart colours are greys");
   });
 
   it("links every component it is built with, and no other", () => {

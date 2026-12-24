@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { chartColoursCode } from "../../../content/components";
 import { CodeBlock } from "../../../site/code-block";
 import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
 import {
@@ -272,7 +273,20 @@ export default function GettingStarted() {
           <InlineCode>--chart-5</InlineCode>. The Glowyx theme sets each one in light and dark mode
           at a contrast of 3:1 or more against the card, background and popover colours, and adding
           a chart brings them. If your app already defines shadcn&apos;s chart tokens, the CLI keeps
-          yours: check each at 3:1 against the surface your charts sit on.
+          yours.
+        </P>
+        <P>
+          shadcn/ui&apos;s default chart colours are greys, and some are too faint for charts. Put
+          these in their place, or check each of yours at 3:1 against the surface your charts sit
+          on:
+        </P>
+        <CodeBlock lang="css" code={chartColoursCode} />
+        <P>
+          Charts need whole colours, such as <InlineCode>hsl(12 76% 61%)</InlineCode>, in these
+          variables and in <InlineCode>--muted-foreground</InlineCode>. A theme that came from
+          Tailwind CSS v3 may hold bare numbers, such as <InlineCode>12 76% 61%</InlineCode>, which
+          leave the charts without colours: move <InlineCode>hsl()</InlineCode> from{" "}
+          <InlineCode>@theme</InlineCode> into the variables.
         </P>
 
         <SubHeading>With an older components.json</SubHeading>

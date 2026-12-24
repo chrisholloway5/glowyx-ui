@@ -3,7 +3,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
 import { blockDocs } from "./blocks";
-import { chartColoursNote, componentDocs, partsNote, renderNote } from "./components";
+import {
+  chartColoursCode,
+  chartColoursNote,
+  componentDocs,
+  partsNote,
+  renderNote,
+} from "./components";
 import { nav } from "./nav";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
@@ -146,8 +152,23 @@ describe("chart pages", () => {
     expect(chartColoursNote).toEqual({
       id: "chart-colours",
       title: "Chart colours",
-      text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+      text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours. shadcn/ui's default chart colours are greys, and some are too faint for charts: put the ones below in their place, or check each of yours at 3:1 against the surface your charts sit on. Charts need whole colours, such as `hsl(12 76% 61%)`, in these variables and in `--muted-foreground`. A theme that came from Tailwind CSS v3 may hold bare numbers, such as `12 76% 61%`, which leave the charts without colours: move `hsl()` from `@theme` into the variables.",
+      code: chartColoursCode,
+      lang: "css",
     });
+  });
+
+  it("gives the theme's own chart colours to paste, light and dark", () => {
+    const tokens = readFileSync(
+      join(docsRoot, "..", "..", "packages", "ui", "src", "styles", "tokens.css"),
+      "utf8",
+    );
+    const theme = tokens.match(/--chart-\d: [^;]+;/g);
+    expect(theme).toHaveLength(10);
+    expect(chartColoursCode.match(/--chart-\d: [^;]+;/g)).toEqual(theme);
+    expect(chartColoursCode).toMatch(
+      /^:root \{(\n {2}--chart-.*){5}\n\}\n\n\.dark \{(\n {2}--chart-.*){5}\n\}$/,
+    );
   });
 
   it("describes only parts that the page's chart has", () => {

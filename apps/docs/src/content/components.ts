@@ -1753,11 +1753,30 @@ const descriptionNote = (part: string) => ({
   text: `${part} is a paragraph, so a list or a second paragraph inside it is invalid HTML. For those, give it \`render={<div />}\`.`,
 });
 
+/** The theme's chart colours, for an app whose own are too faint. */
+export const chartColoursCode = `:root {
+  --chart-1: oklch(0.5 0.22 265);
+  --chart-2: oklch(0.59 0.17 38);
+  --chart-3: oklch(0.65 0.13 82);
+  --chart-4: oklch(0.6 0.09 195);
+  --chart-5: oklch(0.42 0.14 330);
+}
+
+.dark {
+  --chart-1: oklch(0.7 0.16 265);
+  --chart-2: oklch(0.72 0.15 38);
+  --chart-3: oklch(0.87 0.14 90);
+  --chart-4: oklch(0.8 0.1 190);
+  --chart-5: oklch(0.6 0.15 330);
+}`;
+
 /** The note every chart page ends its notes with. */
 export const chartColoursNote = {
   id: "chart-colours",
   title: "Chart colours",
-  text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+  text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours. shadcn/ui's default chart colours are greys, and some are too faint for charts: put the ones below in their place, or check each of yours at 3:1 against the surface your charts sit on. Charts need whole colours, such as `hsl(12 76% 61%)`, in these variables and in `--muted-foreground`. A theme that came from Tailwind CSS v3 may hold bare numbers, such as `12 76% 61%`, which leave the charts without colours: move `hsl()` from `@theme` into the variables.",
+  code: chartColoursCode,
+  lang: "css" as const,
 };
 
 /** The motion note Bar Chart and Donut Chart share, about the parts each draws. */
