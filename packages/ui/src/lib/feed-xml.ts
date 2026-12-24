@@ -34,7 +34,10 @@ export interface FeedOptions {
   title: string;
   /** The page that the feed belongs to, whole: "https://quillfen.example/changelog". */
   url: string;
-  /** Where the feed itself is served: "https://quillfen.example/changelog/feed.xml". */
+  /**
+   * Where the feed itself is served: "https://quillfen.example/changelog/feed.xml". Entries whose id is no
+   * address are named after it, so readers take them all for new ones when it changes.
+   */
   feedUrl: string;
   /** Default: that of the entry changed last. */
   updated?: FeedDate | undefined;
@@ -94,22 +97,33 @@ function whole(address: string, base: string): string {
 
 /** A tag with its attributes, in which a ">" may stand between quotation marks. */
 const tag = /<[a-z](?:[^"'>]|"[^"]*"|'[^']*')*>/gi;
-const addresses = /(\s(?:href|src|poster|cite|srcset)\s*=\s*)("[^"]*"|'[^']*')/gi;
+/** With what stands before the name: another attribute's text, which may look like an address, goes by whole. */
+const attribute = /(\s)([^\s"'<>/=]+)(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'<>=`]+)/g;
+const addresses = /^(?:href|src|poster|cite|srcset)$/i;
 
 /** Makes the addresses in the tags whole, and leaves the text between them alone, code samples too. */
 function wholeHtml(html: string, base: string): string {
   return html.replace(tag, (found) =>
-    found.replace(addresses, (_, name: string, quoted: string) => {
-      const mark = quoted.charAt(0);
-      const value = quoted.slice(1, -1).trim();
+    found.replace(attribute, (all, space: string, name: string, equals: string, given: string) => {
+      if (!addresses.test(name)) return all;
+      // Tools that make HTML small leave the quotation marks out.
+      const bare = !/^["']/.test(given);
+      const mark = bare ? '"' : given.charAt(0);
+      const value = bare ? given : given.slice(1, -1).trim();
       const made = /srcset/i.test(name)
         ? value.replace(
             /(^|,)(\s*)([^\s,](?:\S*[^\s,])?)/g,
-            (_all, comma: string, space: string, address: string) =>
-              comma + space + whole(address, base),
+            (_, comma: string, gap: string, address: string) => comma + gap + whole(address, base),
           )
         : whole(value, base);
-      return name + mark + made.replaceAll(mark, mark === '"' ? "&quot;" : "&#39;") + mark;
+      return (
+        space +
+        name +
+        equals +
+        mark +
+        made.replaceAll(mark, mark === '"' ? "&quot;" : "&#39;") +
+        mark
+      );
     }),
   );
 }

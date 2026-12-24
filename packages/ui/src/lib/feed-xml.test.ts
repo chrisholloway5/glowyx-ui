@@ -63,6 +63,14 @@ describe("toAtom", () => {
     );
   });
 
+  it("reads tags without quotation marks, and leaves an attribute's own text alone", () => {
+    const html = `<p title=' href="/no"'><a class=x href=/help>Help</a><img src=a/b.png alt="">`;
+    expect(all(feed([entry("1", { html })]), "content")[0]).toBe(
+      `<p title=' href="/no"'><a class=x href="https://quillfen.example/help">Help</a>` +
+        '<img src="https://quillfen.example/changelog/a/b.png" alt="">',
+    );
+  });
+
   it("keeps an entry's id when its title and address change", () => {
     const id = (more: Partial<FeedEntry>) => all(feed([entry("3 2", more)]), "entry > id");
     expect(id({ title: "Mended", url: "/new" })).toEqual(id({}));
