@@ -45,6 +45,19 @@ it("shows both pastes, letter for letter, and copies what it shows", async () =>
   }
 });
 
+it("takes the whole theme along with one press, says so, and says when it couldn't", async () => {
+  const write = vi.fn(async () => {});
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText: write } });
+  render(<CssOutput settings={lemon} />);
+  const inPackage = within(panel("Package"));
+  fireEvent.click(inPackage.getByRole("button", { name: "Copy the CSS" }));
+  await inPackage.findByText("Copied. Now paste it into your stylesheet.");
+  expect(write).toHaveBeenLastCalledWith(themeCss(lemon, "package"));
+  write.mockRejectedValueOnce(new Error("not allowed"));
+  fireEvent.click(inPackage.getByRole("button", { name: "Copy the CSS" }));
+  await inPackage.findByText("Couldn't copy. Select the code and copy it instead.");
+});
+
 it("says which words have the least contrast, and never makes it better than it is", () => {
   render(<CssOutput settings={lemon} />);
   screen.getByText(/The closest is destructive on muted at 4\.58:1, in dark mode/);

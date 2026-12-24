@@ -1,3 +1,4 @@
+import { fitToSrgb, oklchToRgb, rgbToHex } from "./color.ts";
 import { defaultSettings } from "./settings.ts";
 
 /**
@@ -13,3 +14,11 @@ export const starters: readonly { name: string; hex: string }[] = [
   { name: "Fern", hex: "#166534" },
   { name: "Ink", hex: "#111111" },
 ];
+
+/** A brand colour for whoever has none yet: any hue, neither pale nor nearly black, and as strong as a brand's is. */
+export function anyColour(random: () => number = Math.random): string {
+  const between = (low: number, high: number) => low + random() * (high - low);
+  return rgbToHex(
+    oklchToRgb(fitToSrgb([between(0.42, 0.78), between(0.13, 0.26), between(0, 360)])),
+  );
+}

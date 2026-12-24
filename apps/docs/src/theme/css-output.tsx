@@ -1,6 +1,8 @@
 "use client";
 
-import { memo, type ReactNode } from "react";
+import { Button } from "glowyx-ui";
+import { Copy } from "lucide-react";
+import { memo, type ReactNode, useEffect, useRef, useState } from "react";
 import type { ThemeValues } from "../content/theme-css.ts";
 import { Command } from "../site/command";
 import { CopyButton } from "../site/copy-button";
@@ -54,6 +56,41 @@ const LiveCode = memo(function LiveCode({ code, label }: { code: string; label: 
   );
 });
 
+/** What the visitor came for: one press takes it along, before the hundred lines of it. */
+function CssToCopy({ code, label }: { code: string; label: string }) {
+  const [said, setSaid] = useState("");
+  const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(reset.current), []);
+
+  async function copy() {
+    clearTimeout(reset.current);
+    try {
+      await navigator.clipboard.writeText(code);
+      setSaid("Copied. Now paste it into your stylesheet.");
+    } catch {
+      setSaid("Couldn't copy. Select the code and copy it instead.");
+    }
+    reset.current = setTimeout(() => setSaid(""), 6000);
+  }
+
+  return (
+    <>
+      <div
+        className="flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden"
+        data-needs-script=""
+      >
+        <Button onClick={copy}>
+          <Copy aria-hidden="true" /> Copy the CSS
+        </Button>
+        <span role="status" className="text-sm">
+          {said}
+        </span>
+      </div>
+      <LiveCode label={label} code={code} />
+    </>
+  );
+}
+
 function Install({ font }: { font: MakerFont }) {
   const packages = font.from.map(({ name }) => name);
   const sheets = font.from.flatMap((each) => each.sheets);
@@ -73,7 +110,7 @@ function Install({ font }: { font: MakerFont }) {
 }
 
 /** The CSS of a theme to copy, for both kinds of project. */
-export function CssOutput({
+export const CssOutput = memo(function CssOutput({
   settings,
   start,
   font,
@@ -106,7 +143,7 @@ export function CssOutput({
                       Tailwind, put it in a stylesheet of your own and import that after{" "}
                       <InlineCode>glowyx-ui/styles.css</InlineCode>.
                     </P>
-                    <LiveCode
+                    <CssToCopy
                       label="Theme CSS, Package"
                       code={themeCss(settings, "package", given)}
                     />
@@ -130,7 +167,7 @@ export function CssOutput({
                       time? <TextLink href="/docs/getting-started/">Getting started</TextLink> has
                       the steps.
                     </P>
-                    <LiveCode label="Theme CSS, CLI" code={themeCss(settings, "copy", given)} />
+                    <CssToCopy label="Theme CSS, CLI" code={themeCss(settings, "copy", given)} />
                   </div>
                 ),
               },
@@ -154,4 +191,4 @@ export function CssOutput({
       <Palette values={values} brand={settings.brand} />
     </div>
   );
-}
+});

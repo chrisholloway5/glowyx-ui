@@ -8,6 +8,7 @@ import { Controls } from "./controls";
 import { makeTheme } from "./make-theme.ts";
 import { defaultSettings, type ThemeSettings } from "./settings.ts";
 import { arrive, type Shown } from "./shown.ts";
+import { starters } from "./starters.ts";
 
 const onChange = vi.fn();
 const onKeep = vi.fn();
@@ -65,6 +66,15 @@ describe("the theme maker's controls", () => {
     expect(onChange).toHaveBeenLastCalledWith({ font: "font-onest" });
     await user.click(screen.getByRole("switch", { name: "Use it across these docs" }));
     expect(onKeep).toHaveBeenCalledWith(true);
+  });
+
+  it("have a colour for whoever has none, and it isn't one of ours", async () => {
+    const user = userEvent.setup();
+    render(<Drawn shown={at()} />);
+    await user.click(screen.getByRole("button", { name: "Surprise me" }));
+    const { brand } = onChange.mock.lastCall?.[0] ?? {};
+    expect(brand).toMatch(/^#[\da-f]{6}$/);
+    expect(starters.map(({ hex }) => hex)).not.toContain(brand);
   });
 
   it("keep one colour pressed, and none for a colour of your own", async () => {

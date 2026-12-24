@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import {
+  Button,
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
@@ -20,7 +21,7 @@ import {
   Toggle,
   ToggleGroup,
 } from "glowyx-ui";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Shuffle, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 import { makerFonts } from "../generated/maker-fonts";
 import { themeStarts } from "../generated/theme-starts";
@@ -31,7 +32,7 @@ import { explain } from "./explain.ts";
 import type { Theme } from "./make-theme.ts";
 import { defaultSettings, MAX_RADIUS, RADIUS_STEP, type ThemeSettings } from "./settings.ts";
 import { leadsBack, type Shown } from "./shown.ts";
-import { starters } from "./starters.ts";
+import { anyColour, starters } from "./starters.ts";
 
 interface Choice {
   id: string;
@@ -211,6 +212,14 @@ export function Controls({
               </Toggle>
             ))}
           </ToggleGroup>
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => onChange({ brand: anyColour() })}
+          >
+            <Shuffle aria-hidden="true" /> Surprise me
+          </Button>
           {/* The sentence changes with the outcome alone, so a dragged colour doesn't make it chatter. */}
           <p role="status" className="text-sm">
             {start && start.id !== defaultSettings.from && start.brand === settings.brand
