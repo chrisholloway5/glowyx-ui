@@ -16,10 +16,12 @@ import {
   DashboardGrid,
   DashboardHeader,
   type DashboardProps,
+  type DashboardStatus,
   DashboardTitle,
   useDashboard,
   useDashboardNow,
 } from "./dashboard-parts.js";
+import { LoadStateEmpty } from "./load-state.js";
 
 const NOW = Date.parse("2026-12-24T13:00:00Z");
 const MINUTE = 60_000;
@@ -84,6 +86,8 @@ function Settings() {
   const { locale, currency, timeZone, cardLevel, density } = useDashboard();
   return <p>{[locale, currency, timeZone, cardLevel, density].join(" ")}</p>;
 }
+
+const Status = () => <p>{`status: ${useDashboard().status}`}</p>;
 
 function Clock() {
   return <p>{new Date(useDashboardNow() ?? 0).toISOString()}</p>;
@@ -182,6 +186,18 @@ describe("a card", () => {
     expect(card.style.getPropertyValue("--glowyx-dashboard-span")).toBe("8");
   });
 
+  it("takes an empty state in your own words from among its children", () => {
+    render(
+      <DashboardCard title="Returns" isEmpty>
+        <LoadStateEmpty>Nothing came back this week.</LoadStateEmpty>
+        <p>A list</p>
+      </DashboardCard>,
+    );
+    expect(screen.getByText("Nothing came back this week.")).toBeInTheDocument();
+    expect(screen.queryByText("No returns")).toBeNull();
+    expect(screen.queryByText("A list")).toBeNull();
+  });
+
   it("fails alone, and is tried again alone", async () => {
     const all = vi.fn();
     const one = vi.fn();
@@ -254,6 +270,43 @@ describe("the state of all", () => {
     expect(onRetry).not.toHaveBeenCalled();
     rerender(<Page freshness={{ updatedAt: NOW }} onRetry={onRetry} />);
     expect(warning()).toBeNull();
+  });
+
+  it("says a failed refresh in one place also when nothing can be pressed", async () => {
+    const freshness = { updatedAt: NOW - 14 * MINUTE };
+    const { rerender } = render(<Page freshness={freshness} />);
+    rerender(<Page freshness={freshness} status="error" />);
+    await settle();
+    expect(document.querySelectorAll("[data-slot=inline-message]")).toHaveLength(1);
+    expect(warning()).toHaveTextContent("Could not be refreshed. Updated 14 minutes ago");
+    expect(said()).toHaveLength(1);
+  });
+
+  it("tells a card of your own that the old figures still stand", () => {
+    const page = (status: DashboardStatus) => (
+      <Page status={status}>
+        <DashboardCard bare>
+          <Status />
+        </DashboardCard>
+      </Page>
+    );
+    const { rerender, unmount } = render(page("ready"));
+    rerender(page("error"));
+    expect(screen.getByText("status: ready")).toBeInTheDocument();
+    unmount();
+    render(page("error"));
+    expect(screen.getByText("status: error")).toBeInTheDocument();
+  });
+
+  it("knows of no old figures when a failed load is tried again as a refresh", () => {
+    const { rerender } = render(<Page status="error" />);
+    for (const status of ["refreshing", "error"] as const) {
+      rerender(<Page status={status} />);
+      expect(screen.getAllByText("Could not be loaded")).toHaveLength(2);
+      expect(screen.queryByText("1,204")).toBeNull();
+    }
+    rerender(<Page status="ready" />);
+    expect(screen.getByText("1,204")).toBeInTheDocument();
   });
 });
 

@@ -96,6 +96,7 @@ import countrySelectItem from "../content/items/country-select.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
+import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
 import dateFormatItem from "../content/items/date-format.ts";
@@ -1044,6 +1045,7 @@ export const items: readonly Item[] = [
   createIconItem,
   cropGeometryItem,
   dashboardMathItem,
+  dashboardPartsItem,
   dateFieldPartsItem,
   dateFormatItem,
   datePeriodsItem,

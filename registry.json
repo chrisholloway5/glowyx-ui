@@ -5879,6 +5879,18 @@
       ]
     },
     {
+      "name": "dashboard-parts",
+      "type": "registry:component",
+      "title": "Dashboard Parts",
+      "description": "The frame, grid, cards and freshness note that every dashboard here is made of.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/dashboard-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-field-parts",
       "type": "registry:component",
       "title": "Date Field Parts",

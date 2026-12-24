@@ -91,6 +91,8 @@ interface Context extends Pick<DashboardOwnProps, "now" | "error" | "onRetry"> {
   headingLevel: 1 | 2;
   density: "comfortable" | "compact";
   status: DashboardStatus;
+  /** What a card without a status of its own shows. */
+  cardStatus: DashboardStatus;
   labels: DashboardLabels;
   /** Whether the figures have been there, so that a failure leaves old ones. */
   seen: boolean;
@@ -113,6 +115,7 @@ const DashboardContext = createContext<Context>({
   headingLevel: 1,
   density: "comfortable",
   status: "ready",
+  cardStatus: "ready",
   labels: english,
   seen: true,
   problem: null,
@@ -128,6 +131,10 @@ export interface UseDashboardReturn {
   locale: Intl.LocalesArgument;
   currency: string | undefined;
   timeZone: TimeZoneId;
+  /**
+   * What a card has to show. It is `"error"` only while there is nothing to show: when a refresh fails it
+   * is `"ready"`, as the old figures stay.
+   */
   status: DashboardStatus;
   error: unknown;
   onRetry: (() => unknown) | undefined;
@@ -135,11 +142,11 @@ export interface UseDashboardReturn {
 
 /** The settings of the Dashboard around it, for a chart or a card of your own. */
 export function useDashboard(): UseDashboardReturn {
-  const { headingLevel, density, status, error, onRetry } = useContext(DashboardContext);
+  const { headingLevel, density, cardStatus, error, onRetry } = useContext(DashboardContext);
   const { locale, timeZone } = useDateSettings();
   const { currency } = useMoney();
   const cardLevel = headingLevel === 1 ? 2 : 3;
-  return { cardLevel, density, locale, currency, timeZone, status, error, onRetry };
+  return { cardLevel, density, locale, currency, timeZone, status: cardStatus, error, onRetry };
 }
 
 /**
@@ -177,10 +184,14 @@ export const Dashboard = forwardRef<HTMLElement, DashboardProps>(function Dashbo
   const [notes, setNotes] = useState(0);
 
   // Worked out while rendering, so that no frame shows the state before.
-  const seenNow = seen || status === "ready" || status === "refreshing";
+  // Of a first load that failed there are no figures, also when the next try calls itself a refresh.
+  const seenNow = seen || status === "ready" || (status === "refreshing" && problem !== "load");
   let problemNow = problem;
   if (status === "ready") problemNow = null;
   else if (status === "error") problemNow = seen ? "refresh" : "load";
+  // Old figures stay as they are when a refresh fails: that is said once, above them.
+  let cardStatus = status;
+  if (problemNow) cardStatus = problemNow === "load" ? "error" : "ready";
   if (seenNow !== seen) setSeen(seenNow);
   if (problemNow !== problem) setProblem(problemNow);
 
@@ -194,6 +205,7 @@ export const Dashboard = forwardRef<HTMLElement, DashboardProps>(function Dashbo
     density,
     now,
     status,
+    cardStatus,
     error,
     onRetry,
     labels: { ...english, ...labels },
@@ -497,11 +509,9 @@ export const DashboardCard = forwardRef<HTMLElement, DashboardCardProps>(functio
   },
   ref,
 ) {
-  const { density, labels, problem, ...dashboard } = useContext(DashboardContext);
+  const { density, labels, cardStatus, ...dashboard } = useContext(DashboardContext);
   const { locale } = useDateSettings();
   const own = status !== undefined;
-  // Old figures stay as they are when a refresh of the whole dashboard fails: that is said once, above.
-  const shared = problem === "load" ? "error" : problem ? "ready" : dashboard.status;
 
   const place = {
     "--glowyx-dashboard-span": span,
@@ -522,7 +532,7 @@ export const DashboardCard = forwardRef<HTMLElement, DashboardCardProps>(functio
         {list.filter(isHead)}
         <CardContent className={cn("flex grow flex-col", insets[density])}>
           <LoadState
-            status={states[status ?? shared]}
+            status={states[status ?? cardStatus]}
             refetching={status === "refreshing"}
             isEmpty={isEmpty}
             label={name}
@@ -534,15 +544,18 @@ export const DashboardCard = forwardRef<HTMLElement, DashboardCardProps>(functio
             rows={4}
             className={fills}
           >
-            {skeleton != null && <LoadStateLoading>{skeleton}</LoadStateLoading>}
-            {!own && (
-              <LoadStateError>
-                <p data-slot="dashboard-card-problem" className="text-muted-foreground text-sm">
-                  {labels.notLoaded}
-                </p>
-              </LoadStateError>
-            )}
-            {list.filter((child) => !isHead(child))}
+            {/* One flat list, or LoadState doesn't find a LoadStateEmpty among the children. */}
+            {[
+              skeleton != null && <LoadStateLoading key="skeleton">{skeleton}</LoadStateLoading>,
+              !own && (
+                <LoadStateError key="problem">
+                  <p data-slot="dashboard-card-problem" className="text-muted-foreground text-sm">
+                    {labels.notLoaded}
+                  </p>
+                </LoadStateError>
+              ),
+              ...list.filter((child) => !isHead(child)),
+            ]}
           </LoadState>
         </CardContent>
         {footer != null && <CardFooter className={insets[density]}>{footer}</CardFooter>}
@@ -663,10 +676,7 @@ export const DashboardFreshness = forwardRef<HTMLElement, DashboardFreshnessProp
     else if (time !== null) text = late ? say.stale(time) : say.updated(time);
 
     // Before the first paint, so that the grid's message doesn't show for a moment.
-    useIsomorphicLayoutEffect(
-      () => (canLoad ? addFreshness() : undefined),
-      [canLoad, addFreshness],
-    );
+    useIsomorphicLayoutEffect(addFreshness, [addFreshness]);
 
     /** Whether somebody pressed the button and waits for an answer. */
     const asked = useRef(false);

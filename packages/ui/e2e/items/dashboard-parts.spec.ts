@@ -72,6 +72,7 @@ test("a refresh moves nothing, and its failure is said in the place of the time"
   const warning = page.locator("[data-slot=inline-message]");
   await expect(warning).toContainText("Could not be refreshed. Updated 14 minutes ago");
   expect(await boxes(page, titles)).toEqual(before);
+  await expect(card(page, "Jobs finished")).toContainText("92");
 
   await refresh.focus();
   await page.keyboard.press("Enter");
