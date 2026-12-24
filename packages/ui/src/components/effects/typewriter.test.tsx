@@ -291,6 +291,11 @@ describe("Typewriter", () => {
     expect(root()).not.toHaveAttribute("data-caret");
   });
 
+  it("changes no quotation mark on the page", () => {
+    const html = renderToString(<Typewriter text="ab" />);
+    expect(html).not.toMatch(/(open|close)-quote/);
+  });
+
   it("keeps a link's underline under every piece", () => {
     render(<Typewriter text={["ab", "cd"]} />);
     for (const piece of [root(), visible(), clock()]) {

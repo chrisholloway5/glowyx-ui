@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { effectPage, picture, testEffectPage } from "./page.js";
 
 const { open } = effectPage("typewriter");
 testEffectPage("typewriter", open, { scene: "Cycle", continuous: true });
@@ -141,6 +141,46 @@ test("types in order, with one caret at any moment", async ({ page }) => {
   }
 });
 
+for (const [scene, side] of [
+  ["Headline", "left"],
+  ["Arabic", "right"],
+] as const) {
+  test(`draws its caret beside the ${side} edge, as tall as the letters: ${scene}`, async ({
+    page,
+  }) => {
+    const root = await open(page, scene, { hydrate: "never" });
+    // Nothing but the caret is there yet.
+    await seek(root, 0.2);
+    const { x, top, size } = await root.evaluate((el, side) => {
+      const letter = el.querySelectorAll("[data-typewriter-letter]")[1] as HTMLElement;
+      const box = letter.getClientRects()[0] as DOMRect;
+      return { x: box[side], top: box.top, size: Number.parseFloat(getComputedStyle(el).fontSize) };
+    }, side);
+    const clip = {
+      x: Math.max(0, Math.round(x) - 12),
+      y: Math.max(0, Math.round(top - size / 2)),
+      width: 24,
+      height: Math.round(size * 2),
+    };
+    const { at, width, height } = await picture(page, clip);
+    const rows = new Set<number>();
+    const columns = new Set<number>();
+    for (let row = 0; row < height; row++) {
+      for (let column = 0; column < width; column++) {
+        // Coral itself, not its glow.
+        const [red = 0, , blue = 0] = at(column, row);
+        if (red - blue < 110) continue;
+        rows.add(row);
+        columns.add(column);
+      }
+    }
+    expect(columns.size).toBeGreaterThanOrEqual(1);
+    expect(columns.size).toBeLessThanOrEqual(5);
+    expect(rows.size).toBeGreaterThan(size * 0.7);
+    expect(rows.size).toBeLessThan(size * 1.3);
+  });
+}
+
 test("a letter lands in coral, turns cobalt in one step, and cools to ink", async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   // As pixels: engines write the same colour in different ways.
@@ -277,6 +317,49 @@ for (const dir of ["ltr", "rtl"] as const) {
     });
   });
 }
+
+test("leaves the quotation marks after it as they are", async ({ page }) => {
+  await open(page, "Quotes");
+  const [before, after] = await page
+    .locator("q")
+    .evaluateAll((all) => all.map((q) => q.getBoundingClientRect().width));
+  expect(after).toBe(before);
+});
+
+test("breaks its lines where plain text does, between letters too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "Lines");
+  /** Every text as its lines, without the spaces at their ends. */
+  const lines = (selector: string) =>
+    page.locator(selector).evaluateAll((all) =>
+      all.map((el) => {
+        const found = [""];
+        const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let bottom: number | undefined;
+        while (texts.nextNode()) {
+          const node = texts.currentNode as Text;
+          for (let i = 0; i < node.length; i++) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const box = range.getBoundingClientRect();
+            if (box.width) {
+              if (bottom !== undefined && box.top >= bottom - 5) found.push("");
+              bottom = box.bottom;
+            }
+            found.push(`${found.pop()}${node.data[i]}`);
+          }
+        }
+        return found.map((line) => line.trim());
+      }),
+    );
+  const plain = await lines("[data-plain]");
+  expect(plain.map((text) => text.length > 1)).toEqual([true, true, true, true]);
+  expect((await lines("p [data-phase]")).slice(0, 4)).toEqual(plain);
+  // Chromium sets brackets that meet closer together, and only in a text that isn't cut.
+  expect(await lines("[data-one-line] [data-phase]")).toEqual([["「光」、「影」。（あ）、い"]]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
 
 test("Arabic words stay joined and in order, with a number between them", async ({ page }) => {
   await open(page, "Arabic", { hydrate: "never" });

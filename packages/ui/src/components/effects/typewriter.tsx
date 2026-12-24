@@ -24,6 +24,8 @@ const letter = "[data-typewriter-letter]";
 const from =
   "calc(var(--glowyx-typewriter-delay) + var(--glowyx-typewriter-at) * var(--glowyx-typewriter-tick))";
 const half = "var(--glowyx-typewriter-tick) / 2";
+/** The caret's width. Its font size is .78em, which makes a box in the line about .92em tall. */
+const wide = "max(2px,.07em)";
 
 // Each phase has a clock with a name of its own: CSS starts no animation again whose name stays.
 const styles = [
@@ -37,8 +39,13 @@ const styles = [
   "@keyframes glowyx-typewriter-held{}",
   "@keyframes glowyx-typewriter-erased{}",
   `${own} ${letter}{position:relative}`,
-  `${own}[data-caret] ${letter}::after{content:no-open-quote;position:absolute;left:100%;top:50%;margin:-.46em .05em 0;width:max(2px,.055em);height:.92em;border-radius:1em;background:var(--glowyx-typewriter-front);box-shadow:0 0 .3em var(--glowyx-typewriter-front);opacity:0}`,
-  `${own}[data-caret] ${letter}[data-rtl]::after{left:auto;right:100%}`,
+  // Its content is empty: the attribute is the root's. `no-open-quote` would change the quotation marks of
+  // the rest of the page.
+  `${own}[data-caret] ${letter}::after{content:attr(data-caret);position:absolute;left:100%;top:50%;margin:-.6em .07em 0;width:${wide};height:1.2em;font-size:.78em;line-height:0;border-radius:1em;background:var(--glowyx-typewriter-front);box-shadow:0 0 .4em var(--glowyx-typewriter-front);opacity:0}`,
+  `${own} ${letter}[data-rtl]::after{left:auto;right:100%}`,
+  // In the line, without taking room: with an absolute box between its letters, Firefox breaks a text at
+  // spaces only. Not right to left, where the browser would put a box in the line on the wrong side.
+  `${own} [dir=ltr] ${letter}::after{position:relative;top:-.1em;left:max(3px,.13em);margin:0 0 0 min(-2px,-.07em);padding-left:${wide}}`,
   // Where nothing is typed, a text that ends shows its end.
   "@media (prefers-reduced-motion: reduce),(forced-colors: active),print{",
   `${own} [data-typewriter-final]{display:block}`,
@@ -295,6 +302,8 @@ export const Typewriter = forwardRef<HTMLElement, TypewriterProps>(function Type
               })}
             >
               {piece.text}
+              {/* Between its absolute carets, Firefox breaks a right-to-left text at spaces only. */}
+              {!ltr && /[-\u2010-\u2014]$/.test(piece.text) && <wbr />}
             </span>
           );
         })}
@@ -311,9 +320,9 @@ export const Typewriter = forwardRef<HTMLElement, TypewriterProps>(function Type
     "data-paused": first ? undefined : pausedValue(stopped, running),
     className: cn(
       "glowyx relative",
-      // Without kerning and ligatures, a text in pieces is as wide as the sizer that is whole.
+      // Without kerning, ligatures and trimmed brackets, a text in pieces is as wide as the sizer that is whole.
       several &&
-        "inline-grid max-w-full [font-kerning:none] [font-variant-ligatures:none] [text-decoration:inherit]",
+        "inline-grid max-w-full [font-kerning:none] [font-variant-ligatures:none] [text-decoration:inherit] [text-spacing-trim:space-all]",
       className,
     ),
     style: {
