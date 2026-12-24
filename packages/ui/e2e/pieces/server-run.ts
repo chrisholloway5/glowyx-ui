@@ -42,7 +42,8 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
     pretendToBeVisual: true,
   });
   const global = globalThis as unknown as Record<string, unknown>;
-  const replaced = /^(Event|EventTarget|CustomEvent|MessageEvent|FormData|File|Blob|navigator)$/;
+  const replaced =
+    /^(Abort(Controller|Signal)|Event|EventTarget|CustomEvent|MessageEvent|FormData|File|Blob|navigator)$/;
   for (const key of Object.getOwnPropertyNames(window)) {
     if (key in global && !replaced.test(key)) continue;
     Object.defineProperty(global, key, {
@@ -64,6 +65,10 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
   for (const name of ["addEventListener", "removeEventListener", "dispatchEvent"] as const) {
     global[name] = window[name].bind(window);
   }
+  // Node has them for its own Blob, and jsdom, whose Blob this now is, has none.
+  let blobs = 0;
+  URL.createObjectURL = () => `blob:http://localhost/${++blobs}`;
+  URL.revokeObjectURL = () => {};
   window.Element.prototype.getAnimations ??= () => [];
   window.HTMLCanvasElement.prototype.getContext = () => null;
   window.addEventListener("error", (event) => say(String(event.error ?? event.message)));

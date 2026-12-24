@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, rmdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Kind } from "../../apps/docs/src/content/item.ts";
@@ -177,7 +177,8 @@ describe("a new piece of every kind", () => {
   }
   afterAll(() => {
     // The link goes first and alone, so that nothing reaches what it leads to.
-    rmdirSync(packages);
+    if (process.platform === "win32") rmdirSync(packages);
+    else unlinkSync(packages);
     rmSync(tree, { recursive: true, force: true });
   });
   const run = (script: string, ...args: string[]) => {
