@@ -303,7 +303,12 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
 
 export type ComboboxItemProps = BaseCombobox.Item.Props;
 
-/** An option. `value` is what choosing it gives to `onValueChange`; the chosen one has a tick. */
+/**
+ * An option. `value` is what choosing it gives to `onValueChange`; the chosen one has a tick.
+ *
+ * A mark of a set size that holds text or an icon, such as a circle with initials, needs `shrink-0`
+ * to keep its width beside a label that wraps. Avatar, Badge, Kbd and icons have it already.
+ */
 export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem(
   { className, children, ...props },
   ref,

@@ -266,6 +266,12 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
 
 export type SelectItemProps = BaseSelect.Item.Props;
 
+/**
+ * An option of the list, chosen by its `value`.
+ *
+ * To put a mark beside its label, wrap both in a span with `flex items-center gap-2` and give the
+ * mark `shrink-0`, so that it keeps its width when the label wraps. Avatar and Badge have it already.
+ */
 export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem(
   { className, children, ...props },
   ref,

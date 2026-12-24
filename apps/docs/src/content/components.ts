@@ -2299,6 +2299,13 @@ export const componentDocs: ComponentDoc[] = [
     usage:
       'const fruits = [\n  { value: "apple", label: "Apple" },\n  { value: "pear", label: "Pear" },\n];\n\nexport function FruitSelect() {\n  return (\n    <Select items={fruits}>\n      <SelectFieldLabel>Fruit</SelectFieldLabel>\n      <SelectTrigger>\n        <SelectValue placeholder="Pick a fruit" />\n      </SelectTrigger>\n      <SelectContent>\n        {fruits.map((fruit) => (\n          <SelectItem key={fruit.value} value={fruit.value}>\n            {fruit.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}',
     examples: ["select-basic", "select-groups", "select-multiple", "select-objects"],
+    notes: [
+      {
+        id: "marks",
+        title: "A mark beside a label",
+        text: "To put a mark such as an icon or a circle with initials beside an option's label, wrap both in a span with the classes flex items-center gap-2, and give the mark shrink-0 to keep its width when the label wraps; Avatar and Badge have it already.",
+      },
+    ],
     props: [
       {
         component: "Select",
@@ -2351,6 +2358,11 @@ export const componentDocs: ComponentDoc[] = [
         id: "objects",
         title: "Objects as options",
         text: "Objects of the form { value, label } work as they are: the label is shown and the value is submitted. For any other object, pass itemToStringLabel, itemToStringValue and isItemEqualToValue, or the field shows it as JSON. TypeScript doesn't take the type of the value from items, so name it: <Combobox<Person> items={people}>. The Objects example has all of it.",
+      },
+      {
+        id: "marks",
+        title: "A mark beside a label",
+        text: "A mark of a set size that holds text or an icon, such as a circle with initials, needs the class shrink-0 to keep its width beside a label that wraps; Avatar, Badge, Kbd and icons have it already.",
       },
       {
         id: "client-component",
@@ -3010,6 +3022,11 @@ export const componentDocs: ComponentDoc[] = [
         id: "groups",
         title: "Groups and submenus",
         text: "A MenuGroupLabel must sit inside a MenuGroup or a MenuRadioGroup: anywhere else the menu throws an error when it opens. In a right-to-left page inside DirectionProvider, submenus open to the left.",
+      },
+      {
+        id: "marks",
+        title: "A mark beside a label",
+        text: "A mark of a set size that holds text or an icon, such as a circle with initials, needs the class shrink-0 to keep its width beside a label that wraps; Avatar, Badge, Kbd and icons have it already.",
       },
       {
         id: "dialogs",

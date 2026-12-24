@@ -84,7 +84,12 @@ export interface MenuItemProps extends BaseMenu.Item.Props {
   variant?: "default" | "destructive" | undefined;
 }
 
-/** An action: pass `onClick`. For another page use MenuLinkItem. */
+/**
+ * An action: pass `onClick`. For another page use MenuLinkItem.
+ *
+ * A mark of a set size that holds text or an icon, such as a circle with initials, needs `shrink-0`
+ * to keep its width beside a label that wraps. Avatar, Badge, Kbd and icons have it already.
+ */
 export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
   { className, variant = "default", ...props },
   ref,
