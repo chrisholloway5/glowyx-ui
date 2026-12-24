@@ -11,9 +11,17 @@ type Json = Readonly<Record<string, unknown>>;
 
 const rounded = (x: number) => Number(x.toFixed(4));
 
-/** A colour as numbers. One that is mixed from others is worked out for the mode. */
-function colour(value: string, values: Values): Json {
-  const text = resolveColor(value, values);
+/**
+ * A colour as numbers. One that is mixed from others is worked out for the mode, and one that only a page can
+ * work out, such as `currentColor`, has none.
+ */
+function colour(value: string, values: Values): Json | undefined {
+  let text: string;
+  try {
+    text = resolveColor(value, values);
+  } catch {
+    return undefined;
+  }
   const [l = 0, c = 0, h = 0, alpha = 1] = (text.match(/none|-?[\d.]+(?:e[+-]?\d+)?/g) ?? []).map(
     (part) => (part === "none" ? 0 : Number(part)),
   );
@@ -38,9 +46,8 @@ function shadow(value: string, values: Values): Json | Json[] | undefined {
       /^((?:-?[\d.]+(?:px|rem)?\s+){2,4})(\S.*)$/s.exec(one.trim()) ?? [];
     const [offsetX, offsetY, blur = { value: 0, unit: "px" }, spread = { value: 0, unit: "px" }] =
       sizes.trim().split(/\s+/).map(length);
-    return offsetX && offsetY && paint
-      ? { color: colour(paint, values), offsetX, offsetY, blur, spread }
-      : undefined;
+    const color = paint ? colour(paint, values) : undefined;
+    return offsetX && offsetY && color ? { color, offsetX, offsetY, blur, spread } : undefined;
   });
   const [first, ...rest] = all;
   if (!first || rest.includes(undefined)) return undefined;
@@ -64,12 +71,15 @@ const forms: Partial<
   ],
   ease: [
     "cubicBezier",
-    (value) => /^cubic-bezier\((.*)\)$/.exec(value)?.[1]?.split(",").map(Number),
+    (value) => /^cubic-bezier\(([-\d.\s,]+)\)$/.exec(value)?.[1]?.split(",").map(Number),
   ],
   number: ["number", (value) => (/^-?[\d.]+$/.test(value) ? Number(value) : undefined)],
   font: [
     "fontFamily",
-    (value) => value.split(",").map((name) => name.trim().replace(/^["']|["']$/g, "")),
+    (value) =>
+      value.includes("(")
+        ? undefined
+        : value.split(",").map((name) => name.trim().replace(/^["']|["']$/g, "")),
   ],
 };
 

@@ -70,10 +70,17 @@ describe("the tokens for design tools", () => {
       token("strength", { type: "number", value: "0.5" }),
       token("two", { type: "shadow", value: "0 1px 2px #0003, 0 4px 8px 2px oklch(0 0 0 / 0.1)" }),
       token("line", { type: "keyword", value: "solid" }),
+      token("code", { type: "font", derives: "var(--font-mono, monospace)" }),
+      token("own", { type: "ease", derives: "cubic-bezier(var(--x), 0, 0.2, 1)" }),
+      token("sans", { type: "font", value: '"Inter", sans-serif' }),
+      token("words", { type: "color", derives: "currentColor" }),
+      token("turned", { type: "color", derives: "oklch(from var(--ink) l c 90)" }),
+      token("inner", { type: "shadow", derives: "0 1px 2px currentColor" }),
     );
     expect(Object.keys(tokens)).toEqual([
-      ...["$description", "ink", "soft", "zero", "quick", "out", "strength", "two"],
+      ...["$description", "ink", "soft", "zero", "quick", "out", "strength", "two", "sans"],
     ]);
+    expect(tokens.sans).toMatchObject({ $type: "fontFamily", $value: ["Inter", "sans-serif"] });
     expect(tokens.soft?.$value).toMatchObject({ components: [0, 0, 0], alpha: 0.1 });
     expect(tokens.zero?.$value).toEqual({ value: 0, unit: "px" });
     expect(tokens.quick).toMatchObject({ $type: "duration", $value: { value: 150, unit: "ms" } });
