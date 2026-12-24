@@ -103,7 +103,7 @@ body {
 }
 ```
 
-**If the app uses Tailwind CSS v4**, its stylesheet has to start with these lines, above any rules:
+**If the app uses Tailwind CSS v4**, 4.1 or later, its stylesheet has to start with these lines, above any rules:
 
 ```css
 @import "tailwindcss";
