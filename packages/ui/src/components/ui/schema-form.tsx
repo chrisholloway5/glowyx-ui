@@ -104,9 +104,17 @@ export interface SchemaFormLabels {
   atLeast: (count: number) => string;
   /** Default `"Tick no more than 3."`, with the field's `max`. */
   atMost: (count: number) => string;
+  /**
+   * Stands above the button when `onSubmit` fails and nobody says why. Default: what
+   * `useFormSubmit` says, that the connection may be at fault and that nothing is lost.
+   */
+  failed: string;
 }
 
-const english: SchemaFormLabels = {
+/** `failed` is the form's own word, and the hook that sends it has the English for it. */
+type FieldWords = Omit<SchemaFormLabels, "failed">;
+
+const english: FieldWords = {
   required: "required",
   optional: "(optional)",
   choose: "Choose…",
@@ -178,7 +186,7 @@ function useAnswers<E extends Element>(
     onValuesChange?.(next, { name });
   });
   const answers = useMemo(() => completeValues(fields, stored), [fields, stored]);
-  return { answers, change, ref };
+  return { answers, change, ref, key };
 }
 
 const optionOf = (option: string | FormFieldOption): FormFieldOption =>
@@ -189,10 +197,10 @@ const isBox = (kind: string | undefined) => kind === "checkbox" || kind === "swi
 /** The check of what no attribute of the browser says, or says in words that help nobody. */
 function checkOf(
   { kind, required, min, max, pattern, patternMessage }: FormFieldSpec,
-  labels: SchemaFormLabels,
+  labels: FieldWords,
 ) {
   if (kind === "checkboxes") {
-    const least = min ?? (required ? 1 : 0);
+    const least = Math.max(min ?? 0, required ? 1 : 0);
     return (value: unknown) => {
       const count = Array.isArray(value) ? value.length : 0;
       // Nothing at all is an answer when none is asked for.
@@ -223,7 +231,7 @@ interface SpecFieldProps {
   mark: "required" | "optional" | undefined;
   /** Whether other fields may stand beside it. */
   inGrid: boolean;
-  labels: SchemaFormLabels;
+  labels: FieldWords;
 }
 
 /** One field as it would be written by hand. Drawn again only when something about it changes. */
@@ -246,16 +254,18 @@ const SpecField = memo(function SpecField({
   const text = value === null || value === undefined ? "" : String(value);
   const shared = { required, readOnly };
 
+  // In one piece, or the mark of a long label would stand beside its lines and not after its end.
   const label = (
-    <>
+    <span>
       {spec.label}
       {mark && (
         <>
-          {" "}
-          <FieldMark kind={mark} label={labels[mark]} />
+          {/* A star never stands alone on a line. */}
+          {mark === "required" ? "\u00a0" : " "}
+          <FieldMark kind={mark} label={labels[mark]} className="ms-0" />
         </>
       )}
-    </>
+    </span>
   );
   const hint = description && <FieldDescription>{description}</FieldDescription>;
 
@@ -263,7 +273,7 @@ const SpecField = memo(function SpecField({
     <Fieldset
       render={
         group === "radio" ? (
-          <RadioGroup value={value ?? null} onValueChange={set} {...shared} />
+          <RadioGroup value={text || null} onValueChange={set} {...shared} />
         ) : (
           <CheckboxGroup
             value={Array.isArray(value) ? value : []}
@@ -294,7 +304,10 @@ const SpecField = memo(function SpecField({
   );
 
   const drawSelect = () => {
-    const chosen = options.filter((option) => option.value === text);
+    // An answer that the list no longer offers is still the answer. Without a line of its own the
+    // browser would show another one, and the form would send this.
+    const known = options.some((option) => option.value === text);
+    const offered = known || !text ? options : [...options, { value: text }];
     return (
       <NativeSelect
         size={size}
@@ -311,7 +324,7 @@ const SpecField = memo(function SpecField({
             {text ? labels.none : (placeholder ?? labels.choose)}
           </NativeSelectOption>
         )}
-        {(readOnly ? chosen : options).map((option) => (
+        {(readOnly ? offered.filter((option) => option.value === text) : offered).map((option) => (
           <NativeSelectOption
             key={option.value}
             value={option.value}
@@ -653,11 +666,21 @@ export const SchemaForm = forwardRef<HTMLFormElement, SchemaFormProps>(function 
   },
   forwardedRef,
 ) {
-  const { answers, change, ref } = useAnswers(
+  const { answers, change, ref, key } = useAnswers(
     { fields, values, defaultValues, onValuesChange },
     forwardedRef,
   );
-  const reply = useFormSubmit<SchemaFormValues>(async (sent, options) => onSubmit?.(sent, options));
+  const reply = useFormSubmit<SchemaFormValues>(
+    async (sent, options) => onSubmit?.(sent, options),
+    { offlineMessage: labels?.failed },
+  );
+  // What a server said was about answers that a reset has taken away.
+  const forget = useStableCallback(() => {
+    if (!reply.pending) reply.reset();
+  });
+  useEffect(() => {
+    if (key > 0) forget();
+  }, [key, forget]);
   const allErrors = useMemo(() => ({ ...errors, ...reply.errors }), [errors, reply.errors]);
 
   const all = fieldsIn(fields);

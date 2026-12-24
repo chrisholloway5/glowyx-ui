@@ -36,6 +36,8 @@ describe("the values of a list", () => {
   it("lets the form's values win over a field's default, and keeps what is no field's", () => {
     const spec = [named("a", { defaultValue: "one" }), named("b", { defaultValue: "two" })];
     expect(completeValues(spec, { a: "", id: 7 })).toEqual({ a: "", b: "two", id: 7 });
+    // Taken back is an answer, and a key without a value is none.
+    expect(completeValues(spec, { a: null, b: undefined })).toEqual({ a: null, b: "two" });
   });
 });
 

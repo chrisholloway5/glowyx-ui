@@ -148,7 +148,48 @@ describe("what it sends", () => {
   });
 });
 
+describe("after a refusal", () => {
+  it("forgets what the server said when the form is reset", async () => {
+    setup({
+      fields: contact,
+      defaultValues: { name: "Ada" },
+      actions: <Button type="reset">Undo</Button>,
+      onSubmit: async () => ({ ok: false, message: "Closed.", errors: { name: "Taken." } }),
+    });
+    await save();
+    expect(await screen.findByText("Taken.")).toBeVisible();
+    expect(screen.getByRole("alert")).toHaveTextContent("Closed.");
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(screen.queryByText("Taken.")).toBeNull());
+    expect(screen.queryByText("Closed.")).toBeNull();
+    expect(box(/^Name/)).toBeValid();
+  });
+
+  it("says in your words that it failed without a reason", async () => {
+    vi.spyOn(console, "error").mockReturnValue();
+    setup({
+      fields: contact,
+      defaultValues: { name: "Ada" },
+      labels: { failed: "Das ging nicht." },
+      onSubmit: () => Promise.reject(new Error("no network")),
+    });
+    await save();
+    expect(await screen.findByText("Das ging nicht.")).toBeVisible();
+  });
+});
+
 describe("checks", () => {
+  it("wants a tick in a required group, whatever its least number says", async () => {
+    const { onSubmit } = setup({
+      fields: [
+        { name: "t", label: "T", kind: "checkboxes", options: letters, min: 0, required: true },
+      ],
+    });
+    await save();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText("Tick at least 1.")).toBeVisible();
+  });
+
   it("counts the ticks of a group", async () => {
     const { onSubmit } = setup({
       fields: [
@@ -350,6 +391,28 @@ describe("how it reads", () => {
       />,
     );
     expect(screen.queryByRole("option", { name: "No answer" })).toBeNull();
+  });
+
+  it("shows an answer that its list no longer offers, and sends what it shows", async () => {
+    const field = { name: "s", label: "S", kind: "select", options: ["a", "b"], required: true };
+    const { sent, rerender } = setup({ fields: [field], defaultValues: { s: "gone" } });
+    expect(screen.getByRole("combobox")).toHaveDisplayValue("gone");
+    await save();
+    expect(sent()).toEqual({ s: "gone" });
+    rerender(<SchemaForm fields={[field]} readOnly values={{ s: "gone" }} />);
+    expect(screen.getByRole("combobox")).toHaveDisplayValue("gone");
+  });
+
+  it("takes a number for the option of the same name, in a select and in radio buttons", () => {
+    const fields = ["select", "radio"].map((kind) => ({
+      name: kind,
+      label: kind,
+      kind,
+      options: ["1", "2"],
+    }));
+    render(<SchemaForm fields={fields} values={{ select: 2, radio: 2 }} />);
+    expect(screen.getByRole("combobox")).toHaveValue("2");
+    expect(screen.getByRole("radio", { name: "2" })).toBeChecked();
   });
 
   it("names a section by its title, as a heading if asked", () => {

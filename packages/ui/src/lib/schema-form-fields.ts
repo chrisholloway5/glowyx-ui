@@ -96,13 +96,17 @@ function emptyValue(kind: string | undefined): unknown {
   return !kind || /^(text|email|tel|url|textarea)$/.test(kind) ? "" : null;
 }
 
-/** Every field with its value, and whatever else `values` holds. */
+/**
+ * Every field with its value, and whatever else `values` holds. An `undefined` in there, as from
+ * `{ phone: customer.phone }`, is no value: it would tell a control to keep its own.
+ */
 export function completeValues(spec: FormSpec, values: SchemaFormValues): SchemaFormValues {
   const own = fieldsIn(spec).map(({ name, kind, defaultValue }) => [
     name,
     defaultValue ?? emptyValue(kind),
   ]);
-  return { ...Object.fromEntries(own), ...values };
+  const given = Object.entries(values).filter(([, value]) => value !== undefined);
+  return Object.fromEntries([...own, ...given]);
 }
 
 const conditionsIn = ({ rules }: QueryNode): QueryCondition[] =>

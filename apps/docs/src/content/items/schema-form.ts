@@ -58,9 +58,9 @@ const fieldsRows: PropDocs<SchemaFormFieldsOwnProps> = {
     description: "Shows the answers, and lets nobody change them. The button is gone.",
   },
   labels: {
-    type: "{ required, optional, choose, none, more, atLeast, atMost }",
+    type: "{ required, optional, choose, none, more, atLeast, atMost, failed }",
     description:
-      "The words the form writes itself, for another language. atLeast and atMost get a number and give the message.",
+      "The words the form writes itself, for another language. atLeast and atMost get a number and give the message; failed stands above the button when onSubmit fails without a reason.",
   },
 };
 
@@ -138,7 +138,7 @@ export default {
     {
       id: "errors",
       title: "Errors from a server",
-      text: "Return them from `onSubmit` by the names of the fields. Each stands at its field, and the first one gets the focus. One for a name that no field has stands above the button, so none gets lost.",
+      text: "Return them from `onSubmit` by the names of the fields. Each stands at its field, and the first one gets the focus. One for a name that no field has stands above the button, so none gets lost. A reset of the form takes them all away.",
       code: 'onSubmit={async (values) => {\n  const reply = await save(values);\n  return reply.taken ? { ok: false, errors: { email: "This address is taken." } } : { ok: true };\n}}',
     },
     {
