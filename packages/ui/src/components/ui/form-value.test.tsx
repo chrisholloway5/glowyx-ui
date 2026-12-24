@@ -182,7 +182,7 @@ describe("FormValue", () => {
     expect(group).toHaveAccessibleDescription("Pick one.");
 
     await userEvent.click(good());
-    expect(screen.queryByText("Pick one.")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("Pick one.")).not.toBeInTheDocument());
     expect(group).not.toHaveAttribute("aria-invalid");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     expect(onFormSubmit).toHaveBeenCalledWith({ mood: "good" });
@@ -233,7 +233,7 @@ describe("FormValue", () => {
     render(<Taken />);
     expect(await screen.findByText("Taken.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
-    expect(screen.queryByText("Taken.")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("Taken.")).not.toBeInTheDocument());
   });
 
   it("checks on blur only once the focus has left all of the control", async () => {
