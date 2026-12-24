@@ -503,7 +503,7 @@ const tabsProps = {
   },
   defaultValue: {
     type: "string | number | null",
-    default: "0",
+    default: "the first tab that isn't disabled",
     description: "The value of the tab that starts selected, when you do not control it.",
   },
   onValueChange: {
