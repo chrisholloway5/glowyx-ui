@@ -17,7 +17,7 @@ export const CardHeader = forwardRef<HTMLElement, CardHeaderProps>(function Card
   return usePart(
     "div",
     "card-header",
-    "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 px-6 [&>:not([data-slot=card-action])]:col-start-1",
+    "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 px-(--glowyx-card-pad,var(--glowyx-pad-card,--spacing(6))) [&>:not([data-slot=card-action])]:col-start-1",
     props,
     ref,
   );
@@ -30,7 +30,7 @@ export const CardTitle = forwardRef<HTMLElement, CardTitleProps>(function CardTi
   return usePart(
     "div",
     "card-title",
-    "wrap-break-word font-semibold text-lg leading-snug tracking-tight",
+    "wrap-break-word font-(number:--glowyx-card-title-weight,--theme(--font-weight-semibold)) text-(length:--glowyx-card-title-text,--theme(--text-lg)) leading-snug tracking-tight",
     props,
     ref,
   );
@@ -61,7 +61,13 @@ export type CardContentProps = PartProps<"div">;
 
 export const CardContent = forwardRef<HTMLElement, CardContentProps>(
   function CardContent(props, ref) {
-    return usePart("div", "card-content", "wrap-break-word px-6", props, ref);
+    return usePart(
+      "div",
+      "card-content",
+      "wrap-break-word px-(--glowyx-card-pad,var(--glowyx-pad-card,--spacing(6)))",
+      props,
+      ref,
+    );
   },
 );
 
@@ -76,7 +82,7 @@ export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function Card
     "div",
     "card-footer",
     cn(
-      "flex items-center gap-3 px-6",
+      "flex items-center gap-3 px-(--glowyx-card-pad,var(--glowyx-pad-card,--spacing(6)))",
       // A wrapping row never shrinks a field or a text to fit: it moves the button below it. A
       // combobox is Select's trigger, which is a field. What is fixed is Base UI's, beside a trigger.
       "[:where(&:not(:has(>:not(a,button:not([role=combobox]),[style*=fixed]))))]:flex-wrap",

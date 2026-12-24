@@ -34,4 +34,34 @@ export default {
   variants: null,
   accessibility:
     "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",
+  variables: [
+    {
+      name: "--glowyx-card-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-card-pad",
+      default: "var(--glowyx-pad-card, 1.5rem)",
+      description: "The space inside, on all four sides.",
+    },
+    {
+      name: "--glowyx-card-gap",
+      default: "1.25rem",
+      description: "Between header, content and footer.",
+    },
+    {
+      name: "--glowyx-card-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around it; 0px takes it away.",
+    },
+    { name: "--glowyx-card-title-text", default: "1.125rem", description: "The title's text." },
+    {
+      name: "--glowyx-card-title-weight",
+      type: "number",
+      default: "600",
+      description: "How bold the title is.",
+    },
+  ],
 } as const satisfies Item;

@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import {
   Table,
   TableBody,
@@ -267,7 +268,7 @@ describe("Table", () => {
 });
 
 describe("Table, its looks", () => {
-  const classes = (element: Element) => new Set(element.className.split(" "));
+  const classes = (element: Element) => new Set(defaultClasses(element));
 
   it("draws today's table without any of the new props", () => {
     const { container } = render(<Example />);
@@ -281,10 +282,10 @@ describe("Table, its looks", () => {
       ]),
     );
     const cell = screen.getAllByRole("cell")[0] as HTMLElement;
-    expect(cell).toHaveClass("px-3", "py-2.5", "align-middle");
+    expect([...classes(cell)]).toEqual(expect.arrayContaining(["px-3", "py-2.5", "align-middle"]));
     expect(cell).not.toHaveClass("tabular-nums");
     const [row] = screen.getAllByRole("row");
-    expect(row).toHaveClass("border-b", "border-border");
+    expect(defaultClasses(row)).toEqual(expect.arrayContaining(["border-b", "border-border"]));
     expect(row).not.toHaveAttribute("data-tone");
     expect(container.querySelector("thead")).toHaveAttribute("class", "");
     expect(container.querySelector("tbody")).toHaveAttribute(
@@ -321,10 +322,12 @@ describe("Table, its looks", () => {
     );
     expect(screen.getByTestId("outer")).toHaveAttribute("data-size", "sm");
     const head = screen.getByRole("columnheader", { name: "Order" });
-    expect(head).toHaveClass("h-8", "px-2", "not-last:border-e");
+    expect(defaultClasses(head)).toEqual(
+      expect.arrayContaining(["h-8", "px-2", "not-last:border-e"]),
+    );
     const inner = screen.getByText("Inner");
-    expect(inner).toHaveClass("px-3", "py-2.5");
-    expect(inner).not.toHaveClass("not-last:border-e");
+    expect([...classes(inner)]).toEqual(expect.arrayContaining(["px-3", "py-2.5"]));
+    expect([...classes(inner)]).not.toContain("not-last:border-e");
     expect(inner.closest("tbody")?.className).not.toContain("nth-child(even)");
   });
 

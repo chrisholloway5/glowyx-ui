@@ -70,9 +70,9 @@ const separateBorders = {
   sticky: "border-separate border-spacing-0",
   pinned: "has-[>*>tr>[data-pin]]:border-separate has-[>*>tr>[data-pin]]:border-spacing-0",
   stickyLines:
-    "[&>*>tr>*]:border-border [&>*>tr>*]:border-b [&>:is(tbody,tfoot)>tr:last-child>*]:border-b-0 [&>tfoot>tr:first-child>*]:border-t",
+    "[&>*>tr>*]:border-border [&>*>tr>*]:border-b-(length:--glowyx-table-line,var(--glowyx-line,1px)) [&>:is(tbody,tfoot)>tr:last-child>*]:border-b-0 [&>tfoot>tr:first-child>*]:border-t-(length:--glowyx-table-line,var(--glowyx-line,1px))",
   pinnedLines:
-    "has-[>*>tr>[data-pin]]:[&>*>tr>*]:border-border has-[>*>tr>[data-pin]]:[&>*>tr>*]:border-b has-[>*>tr>[data-pin]]:[&>:is(tbody,tfoot)>tr:last-child>*]:border-b-0 has-[>*>tr>[data-pin]]:[&>tfoot>tr:first-child>*]:border-t",
+    "has-[>*>tr>[data-pin]]:[&>*>tr>*]:border-border has-[>*>tr>[data-pin]]:[&>*>tr>*]:border-b-(length:--glowyx-table-line,var(--glowyx-line,1px)) has-[>*>tr>[data-pin]]:[&>:is(tbody,tfoot)>tr:last-child>*]:border-b-0 has-[>*>tr>[data-pin]]:[&>tfoot>tr:first-child>*]:border-t-(length:--glowyx-table-line,var(--glowyx-line,1px))",
 };
 
 /** Light mode has a soft shadow, and dark mode, which shows none, a lighter line. */
@@ -290,7 +290,7 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
       })}
       style={maxHeight === undefined ? undefined : { maxHeight }}
       className={cn(
-        "relative isolate w-full rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "relative isolate w-full rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         // A box that scrolls, if only sideways, would hold a header back that is to stay on the page.
         onPage && fits
           ? "overflow-clip"
@@ -302,7 +302,7 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
         // nothing holds here.
         "[--glowyx-table-fill:transparent] [--glowyx-table-surface:--theme(--color-background)] in-data-[slot=card]:[--glowyx-table-surface:--theme(--color-card)] in-data-[slot=dialog-content]:[--glowyx-table-surface:--theme(--color-popover)]",
         card &&
-          "rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs in-data-[slot=dialog-content]:[--glowyx-table-surface:--theme(--color-card)] [--glowyx-table-surface:--theme(--color-card)]",
+          "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-table-line,var(--glowyx-line,1px)) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs in-data-[slot=dialog-content]:[--glowyx-table-surface:--theme(--color-card)] [--glowyx-table-surface:--theme(--color-card)]",
         containerClassName,
       )}
     >
@@ -363,7 +363,7 @@ export const TableBody = forwardRef<HTMLElement, TableBodyProps>(function TableB
       "[&>tr:last-child]:border-b-0",
       // Without weight: the fill of a tone or of a selected row wins.
       stripes &&
-        "[:where(&>tr:nth-child(even))]:bg-muted/40 [:where(&>tr:nth-child(even))]:[--glowyx-table-fill:--theme(--color-muted/40%)]",
+        "[:where(&>tr:nth-child(even))]:bg-(--glowyx-table-stripe,--theme(--color-muted/40%)) [:where(&>tr:nth-child(even))]:[--glowyx-table-fill:var(--glowyx-table-stripe,--theme(--color-muted/40%))]",
       // What takes the focus is scrolled clear of a header that stays on the page.
       sticky &&
         "[[data-sticks=page]>*>&_:is(a,button,input,select,textarea,summary,[tabindex])]:scroll-mt-[calc(var(--glowyx-table-head,2.5rem)_+_var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_0.5rem)]",
@@ -382,7 +382,7 @@ export const TableFooter = forwardRef<HTMLElement, TableFooterProps>(
       "tfoot",
       "table-footer",
       cn(
-        "border-border border-t bg-muted/50 font-medium [&>tr:last-child]:border-b-0",
+        "border-border border-t-(length:--glowyx-table-line,var(--glowyx-line,1px)) bg-muted/50 font-medium [&>tr:last-child]:border-b-0",
         "[--glowyx-table-fill:--theme(--color-muted/50%)]",
         lines === "none" && "border-t-0",
       ),
@@ -420,7 +420,8 @@ export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow
     "tr",
     "table-row",
     cn(
-      lines !== "none" && "border-border border-b",
+      lines !== "none" &&
+        "border-border border-b-(length:--glowyx-table-line,var(--glowyx-line,1px))",
       tone !== "default" && [toneRing[tone satisfies Tone], toneClasses],
       // Not muted: an avatar, a skeleton or a secondary badge would disappear in the row.
       "data-selected:bg-primary/12 aria-selected:bg-primary/12",
@@ -465,11 +466,15 @@ export type TableHeadProps = TableHeadOwnProps & PartProps<"th">;
 const checkboxInLine =
   "[&>[data-slot=checkbox]]:my-[calc((1lh-1rem)/2)] [&>[data-slot=checkbox]]:align-top";
 
-const headSizes: Record<Size, string> = { sm: "h-8 px-2", md: "h-10 px-3", lg: "h-13 px-4" };
+const headSizes: Record<Size, string> = {
+  sm: "h-8 px-(--glowyx-table-cell-x,--spacing(2))",
+  md: "h-10 px-(--glowyx-table-cell-x,var(--glowyx-pad-cell,--spacing(3)))",
+  lg: "h-13 px-(--glowyx-table-cell-x,--spacing(4))",
+};
 const cellSizes: Record<Size, string> = {
-  sm: "px-2 py-1.5",
-  md: "px-3 py-2.5",
-  lg: "px-4 py-4",
+  sm: "px-(--glowyx-table-cell-x,--spacing(2)) py-(--glowyx-table-cell-y,--spacing(1.5))",
+  md: "px-(--glowyx-table-cell-x,var(--glowyx-pad-cell,--spacing(3))) py-(--glowyx-table-cell-y,--spacing(2.5))",
+  lg: "px-(--glowyx-table-cell-x,--spacing(4)) py-(--glowyx-table-cell-y,--spacing(4))",
 };
 
 /**
@@ -494,7 +499,7 @@ const pinClasses = {
     "[[data-pin=start]~[data-pin=start]~[data-pin=start]~&]:start-(--glowyx-table-start-3,0px) [[data-pin=start]~[data-pin=start]~[data-pin=start]~&]:z-15 [[data-pin=start]~[data-pin=start]~[data-pin=start]~&]:after:opacity-(--glowyx-table-start-edge-3,0)",
   ),
   end: cn(
-    "after:end-full after:border-e after:bg-linear-to-l rtl:after:bg-linear-to-r",
+    "after:end-full after:border-e-(length:--glowyx-table-line,var(--glowyx-line,1px)) after:bg-linear-to-l rtl:after:bg-linear-to-r",
     "end-(--glowyx-table-end-0,0px) z-14 after:opacity-(--glowyx-table-end-edge-0,0)",
     "has-[~[data-pin=end]]:end-(--glowyx-table-end-1,0px) has-[~[data-pin=end]]:z-13 has-[~[data-pin=end]]:after:opacity-(--glowyx-table-end-edge-1,0)",
     "has-[~[data-pin=end]~[data-pin=end]]:end-(--glowyx-table-end-2,0px) has-[~[data-pin=end]~[data-pin=end]]:z-12 has-[~[data-pin=end]~[data-pin=end]]:after:opacity-(--glowyx-table-end-edge-2,0)",
@@ -509,7 +514,8 @@ function cellLook(
 ): string {
   return cn(
     checkboxInLine,
-    lines === "grid" && "border-border not-last:border-e",
+    lines === "grid" &&
+      "border-border not-last:border-e-(length:--glowyx-table-line,var(--glowyx-line,1px))",
     numeric && "text-end tabular-nums",
     pin && [pinClasses.both, pinClasses[pin]],
     truncate && "max-w-64",
@@ -542,7 +548,7 @@ export const TableHead = forwardRef<HTMLElement, TableHeadProps>(function TableH
         "th",
         "table-head",
         cn(
-          "whitespace-nowrap text-start align-middle font-medium text-muted-foreground",
+          "whitespace-nowrap text-start align-middle font-(number:--glowyx-table-head-weight,--theme(--font-weight-medium)) [:where(&)]:[font-size:var(--glowyx-table-head-text,revert-layer)] text-muted-foreground",
           headSizes[look.size],
           cellLook(look, { numeric, pin, truncate }),
         ),
@@ -611,7 +617,7 @@ export const TableSortButton = forwardRef<HTMLElement, TableSortButtonProps>(
       "button",
       "table-sort-button",
       cn(
-        "-mx-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-sort:text-foreground motion-reduce:transition-none [&>svg]:size-3.5 [&>svg]:shrink-0",
+        "-mx-2 inline-flex h-8 cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 rounded-md px-2 font-medium focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-sort:text-foreground motion-reduce:transition-none [&>svg]:size-3.5 [&>svg]:shrink-0",
         // A little less than its row, so that its ring isn't cut.
         size === "sm" && "h-6.5",
       ),

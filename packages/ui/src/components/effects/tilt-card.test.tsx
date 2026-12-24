@@ -1,6 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { clampRgb, interpolate, wcagContrast } from "culori";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import { setReducedMotion } from "../../../test/observers.js";
 import { defaultThemeCss } from "../../../test/themes.js";
@@ -47,8 +48,8 @@ describe("Tilt Card", () => {
       </TiltCard>,
     );
     expect(card()).toHaveAttribute("data-slot", "card");
-    for (const name of cardClasses.split(" ")) {
-      if (name !== "py-6") expect(card()).toHaveClass(name);
+    for (const name of defaultClasses(cardClasses)) {
+      if (name !== "py-6") expect(defaultClasses(card())).toEqual(expect.arrayContaining([name]));
     }
     expect(
       card().querySelectorAll("[data-slot=card-header], [data-slot=card-content]"),

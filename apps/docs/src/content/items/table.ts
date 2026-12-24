@@ -167,6 +167,12 @@ export default {
       text: "Text in a cell wraps. `truncate` keeps it on one line and lets the column grow to 16rem, or to a `max-w-…` class of the cell. With a `Truncate` in it, people read all of the text with a pointer, by keyboard and by touch.",
       code: '<TableCell truncate className="max-w-48">\n  <Truncate>{order.customer}</Truncate>\n</TableCell>',
     },
+    {
+      id: "own-space",
+      title: "Your own space in the cells",
+      text: "Between and beyond the three sizes, two variables set the space in every cell. For all tables at once, set them on `:root`:",
+      code: '<Table className="[--glowyx-table-cell-x:0.5rem] [--glowyx-table-cell-y:0.25rem]">…</Table>',
+    },
   ],
   props: [
     { component: "Table", rows: tableProps, inherits: partsNote },
@@ -202,7 +208,41 @@ export default {
   motion:
     "Colours and the shadow of a pinned column change over 150 ms; at once with reduced motion.",
   size: {
-    limit: 4300,
-    why: "Nine parts, and in the same file what keeps a header and columns in sight: where they stop, what lies under them and which of them a phone has room for.",
+    limit: 4450,
+    why: "Nine parts, and in the same file what keeps a header and columns in sight: where they stop, what lies under them and which of them a phone has room for. The variables' names weigh 150 bytes.",
   },
+  variables: [
+    {
+      name: "--glowyx-table-cell-x",
+      default: "var(--glowyx-pad-cell, 0.75rem)",
+      description: "The space at the sides of a cell, at every size.",
+    },
+    {
+      name: "--glowyx-table-cell-y",
+      default: "0.625rem",
+      description: "The space above and below in a cell, at every size.",
+    },
+    {
+      name: "--glowyx-table-head-text",
+      default: "revert-layer",
+      description: "The text of the head; by itself it is as big as the rest.",
+    },
+    {
+      name: "--glowyx-table-head-weight",
+      type: "number",
+      default: "500",
+      description: "How bold the head is.",
+    },
+    {
+      name: "--glowyx-table-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line between rows, columns and around it all.",
+    },
+    {
+      name: "--glowyx-table-stripe",
+      type: "color",
+      default: "color-mix(in oklab, var(--muted) 40%, transparent)",
+      description: "Every other row of a striped table.",
+    },
+  ],
 } as const satisfies Item;
