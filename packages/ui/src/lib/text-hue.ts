@@ -8,6 +8,9 @@ export type Hue = "hue-1" | "hue-2" | "hue-3" | "hue-4" | "hue-5" | "hue-6" | "h
  * `--glowyx-hue` holds the colour, for a line or a ring of the same one. They are the colours of a
  * chart's series, which every theme sets, and keep 3:1 on a card. A theme may lack the last three:
  * their fallbacks keep 3:1 in light and dark alike.
+ *
+ * `--theme()` first, since `--chart-1` can hold bare HSL channels; then the variable itself, for a
+ * theme that sets it without a `--color-chart-1`.
  */
 
 /** A tint of the card, so its text is the card's; deeper in dark mode, to lift from the page. The clear line is what forced colours draw. */
@@ -39,14 +42,14 @@ const looks = (hue: string) => ({
 export const hueClasses: Readonly<
   Record<Hue, Readonly<Record<"soft" | "outline" | "solid" | "dot", string>>>
 > = {
-  "hue-1": looks("[--glowyx-hue:var(--chart-1,oklch(0.5_0.22_265))]"),
-  "hue-2": looks("[--glowyx-hue:var(--chart-2,oklch(0.59_0.17_38))]"),
-  "hue-3": looks("[--glowyx-hue:var(--chart-3,oklch(0.65_0.13_82))]"),
-  "hue-4": looks("[--glowyx-hue:var(--chart-4,oklch(0.6_0.09_195))]"),
-  "hue-5": looks("[--glowyx-hue:var(--chart-5,oklch(0.42_0.14_330))]"),
-  "hue-6": looks("[--glowyx-hue:var(--chart-6,oklch(0.56_0.15_5))]"),
-  "hue-7": looks("[--glowyx-hue:var(--chart-7,oklch(0.585_0.132_160))]"),
-  "hue-8": looks("[--glowyx-hue:var(--chart-8,oklch(0.62_0.17_300))]"),
+  "hue-1": looks("[--glowyx-hue:--theme(--color-chart-1,var(--chart-1,oklch(0.5_0.22_265)))]"),
+  "hue-2": looks("[--glowyx-hue:--theme(--color-chart-2,var(--chart-2,oklch(0.59_0.17_38)))]"),
+  "hue-3": looks("[--glowyx-hue:--theme(--color-chart-3,var(--chart-3,oklch(0.65_0.13_82)))]"),
+  "hue-4": looks("[--glowyx-hue:--theme(--color-chart-4,var(--chart-4,oklch(0.6_0.09_195)))]"),
+  "hue-5": looks("[--glowyx-hue:--theme(--color-chart-5,var(--chart-5,oklch(0.42_0.14_330)))]"),
+  "hue-6": looks("[--glowyx-hue:--theme(--color-chart-6,var(--chart-6,oklch(0.56_0.15_5)))]"),
+  "hue-7": looks("[--glowyx-hue:--theme(--color-chart-7,var(--chart-7,oklch(0.585_0.132_160)))]"),
+  "hue-8": looks("[--glowyx-hue:--theme(--color-chart-8,var(--chart-8,oklch(0.62_0.17_300)))]"),
 };
 
 /**

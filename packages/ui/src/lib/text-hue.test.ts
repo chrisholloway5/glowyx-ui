@@ -66,7 +66,7 @@ const modes = [
 
 /** The colour a hue has with these variables, or the one it falls back to. */
 function colorOf(hue: Hue, colors: Record<string, string>): string {
-  const match = /\[--glowyx-hue:var\(--(chart-\d),(oklch\([^)]*\))\)\]/.exec(hueClasses[hue].dot);
+  const match = /var\(--(chart-\d),(oklch\([^)]*\))\)/.exec(hueClasses[hue].dot);
   if (!match?.[1] || !match[2]) throw new Error(`${hue} sets no --glowyx-hue`);
   return colors[match[1]] ?? match[2].replaceAll("_", " ");
 }
@@ -80,6 +80,16 @@ describe("hueClasses", () => {
         // The line that is left of it in forced colours.
         expect(classes.split(" ")).toContain("border");
       }
+    });
+  });
+
+  // An app may hold bare HSL channels in --chart-1 and wrap them in --color-chart-1: read raw, they are
+  // no colour, and every fill would vanish.
+  it("asks the theme for its colours before the tokens behind it", () => {
+    hues.forEach((hue, at) => {
+      expect(hueClasses[hue].dot).toContain(
+        `[--glowyx-hue:--theme(--color-chart-${at + 1},var(--chart-${at + 1},`,
+      );
     });
   });
 
