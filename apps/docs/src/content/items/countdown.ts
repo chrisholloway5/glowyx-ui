@@ -10,9 +10,8 @@ import type { PropDocs } from "../types.ts";
 const own: PropDocs<CountdownOwnProps> = {
   to: {
     type: "string | number | Date | null",
-    required: true,
     description:
-      "The moment it runs to: an ISO text with its zone, milliseconds since 1970 or a Date. null while you don't know it: the units then have dashes. A date alone throws, as it is another moment in each zone.",
+      "The moment it runs to: an ISO text with its zone, milliseconds since 1970 or a Date. null while you don't know it: the units then have dashes. A date alone throws, as it is another moment in each zone. Required.",
   },
   from: {
     type: "string | number | Date",
@@ -110,8 +109,7 @@ const time: PropDocs<CountdownTime> = {
 const unit: PropDocs<CountdownUnitOwnProps> = {
   unit: {
     type: '"day" | "hour" | "minute" | "second"',
-    required: true,
-    description: "Which one. It has to be among the units of the Countdown.",
+    description: "Which one. It has to be among the units of the Countdown. Required.",
   },
 };
 

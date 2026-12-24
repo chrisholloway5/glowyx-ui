@@ -15,8 +15,7 @@ import type { PropDocs } from "../types.ts";
 const grid: PropDocs<TimeGridOwnProps> = {
   columns: {
     type: "readonly TimeGridColumnData[]",
-    required: true,
-    description: "The columns, in order: the days of a week, or people on a day.",
+    description: "The columns, in order: the days of a week, or people on a day. Required.",
   },
   startHour: { type: "number", default: "0", description: "The first hour, 0 to 23." },
   endHour: { type: "number", default: "24", description: "The hour it ends at, up to 24." },
@@ -102,8 +101,7 @@ const grid: PropDocs<TimeGridOwnProps> = {
 const column: PropDocs<TimeGridColumnData> = {
   id: {
     type: "string",
-    required: true,
-    description: "Its own in the grid. For a week, its date will do.",
+    description: "Its own in the grid. For a week, its date will do. Required.",
   },
   date: {
     type: "string",
@@ -125,7 +123,7 @@ const column: PropDocs<TimeGridColumnData> = {
 };
 
 const columnProps: PropDocs<TimeGridColumnOwnProps<TimeGridItem>> = {
-  columnId: { type: "string", required: true, description: "The id of its column." },
+  columnId: { type: "string", description: "The id of its column. Required." },
   items: {
     type: "readonly TimeGridItem[]",
     description:
@@ -143,10 +141,9 @@ const item: PropDocs<TimeGridItem> = {
   event: { type: "{ id: string }", description: "Whatever the item stands for." },
   top: {
     type: "number",
-    required: true,
-    description: "Minutes from midnight to its upper edge.",
+    description: "Minutes from midnight to its upper edge. Required.",
   },
-  height: { type: "number", required: true, description: "Its height in minutes." },
+  height: { type: "number", description: "Its height in minutes. Required." },
   column: {
     type: "number",
     default: "0",
@@ -246,7 +243,6 @@ export default {
     "schedule",
     "planner",
     "calendar",
-    "resources",
     "time slots",
     "booking",
   ],
