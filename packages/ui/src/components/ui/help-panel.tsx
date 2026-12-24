@@ -1,6 +1,7 @@
 "use client";
 
 import { useDirection } from "@base-ui/react/direction-provider";
+import type { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { cn } from "cn";
 import { ArrowLeftIcon, CircleHelpIcon, XIcon } from "lucide-react";
 import {
@@ -643,7 +644,7 @@ export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
 );
 
 /** `container` is the element a drawer or a sheet is rendered into. Default: the body. */
-export interface HelpPanelOwnProps extends Pick<DrawerContentProps, "container"> {
+export interface HelpPanelOwnProps extends Pick<BaseDrawer.Portal.Props, "container"> {
   /**
    * `beside` takes room next to the page, `over` is a drawer that leaves the page in use, and on a phone
    * a sheet. `auto` is `beside` while the element around the panel is 60rem wide or more. Default `"auto"`.
