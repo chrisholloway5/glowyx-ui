@@ -239,25 +239,51 @@ const textLeft = (el: Locator) =>
     return range.getBoundingClientRect().left;
   });
 
-/** How far `el` is from the panel around it, which clips there, at the side where it is nearest. */
-const room = (el: Locator) =>
+/** Whether the section around `el` has settled, and lets a focus ring out on every side. */
+const unclipped = (el: Locator) =>
   el.evaluate((node) => {
-    const panel = node.parentElement?.closest("[data-open]:is([data-slot$=-content])");
+    const panel = node.closest("[data-open]:is([data-slot$=-content])");
     if (!panel) throw new Error("No open panel around it");
-    const [inner, outer] = [node.getBoundingClientRect(), panel.getBoundingClientRect()];
-    return Math.min(
-      inner.left - outer.left,
-      outer.right - inner.right,
-      inner.top - outer.top,
-      outer.bottom - inner.bottom,
-    );
+    return panel.getAnimations().length === 0 && getComputedStyle(panel).overflow === "visible";
   });
 
-/** Clicks `trigger` and gives the height of `box` before, at the start, half way, at the end and after. */
-async function motion(page: Page, trigger: Locator, box: Locator) {
-  const height = () => box.evaluate((el) => el.getBoundingClientRect().height);
+/** The edges of the focus ring that a trigger draws round its text, inside and outside its line. */
+const ring = (trigger: Locator) =>
+  trigger.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const style = getComputedStyle(el, "::before");
+    if (style.outlineStyle !== "solid") throw new Error("No ring");
+    const px = Number.parseFloat;
+    const width = px(style.outlineWidth);
+    const inner = {
+      left: box.left + px(style.left) - px(style.outlineOffset),
+      right: box.right - px(style.right) + px(style.outlineOffset),
+      top: box.top + px(style.top) - px(style.outlineOffset),
+      bottom: box.bottom - px(style.bottom) + px(style.outlineOffset),
+    };
+    return {
+      width,
+      inner,
+      outer: {
+        left: inner.left - width,
+        right: inner.right + width,
+        top: inner.top - width,
+        bottom: inner.bottom + width,
+      },
+    };
+  });
+
+/**
+ * Clicks `trigger` and gives a computed style of `box`, such as its height, before, at the start,
+ * half way, at the end and after. A box that isn't in the page has none.
+ */
+async function motion(page: Page, trigger: Locator, box: Locator, property = "height") {
+  const read = async () =>
+    (await box.count())
+      ? box.evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property)
+      : "";
   const running = () => page.evaluate(() => document.getAnimations().length);
-  const heights = [await height()];
+  const values = [await read()];
   await page.evaluate(() => {
     document.addEventListener(
       "transitionrun",
@@ -271,57 +297,74 @@ async function motion(page: Page, trigger: Locator, box: Locator) {
   await expect(async () => expect(await running()).toBeGreaterThan(0)).toPass();
   for (const time of [0, 75, 149.9]) {
     await page.evaluate((currentTime) => {
-      for (const animation of document.getAnimations()) animation.currentTime = currentTime;
+      for (const animation of document.getAnimations()) {
+        // The event that pauses them can come after this.
+        animation.pause();
+        animation.currentTime = currentTime;
+      }
     }, time);
-    heights.push(await height());
+    values.push(await read());
   }
   await page.evaluate(() => {
     for (const animation of document.getAnimations()) animation.finish();
   });
   await expect(async () => expect(await running()).toBe(0)).toPass();
-  heights.push(await height());
-  return heights;
+  values.push(await read());
+  return values;
 }
 
 test.describe("the edges of a section", () => {
   test.use({ viewport: { width: 320, height: 800 } });
 
-  // A ring is 3px wide, and a Checkbox's stands 2px off it.
-  test("leave room for a focus ring on every side", async ({ page }) => {
+  test("cut no focus ring off, but clip while they move", async ({ page }) => {
     await open(page);
     const accordion = page.getByTestId("edges-accordion");
     for (const name of ["Fields", "Nested", "Inner"]) {
       await accordion.getByRole("button", { name }).click();
     }
-    const fields = [accordion.getByLabel("First"), accordion.getByLabel("Last")];
+    for (const control of [
+      accordion.getByLabel("First"),
+      accordion.getByRole("button", { name: "Inner" }),
+    ]) {
+      await expect(async () => expect(await unclipped(control)).toBe(true)).toPass({
+        timeout: 2000,
+      });
+    }
     for (const kind of ["goes", "stays"]) {
       const collapsible = page.getByTestId(`edges-collapsible-${kind}`);
-      await collapsible.getByRole("button", { name: "More" }).click();
-      fields.push(collapsible.getByLabel("First"), collapsible.getByLabel("Last"));
-    }
-    for (const field of fields) {
-      await expect(async () => {
-        expect(await room(field), `${field}`).toBeGreaterThanOrEqual(5);
-      }).toPass({ timeout: 2000 });
+      const trigger = collapsible.getByRole("button", { name: "More" });
+      const panel = collapsible.locator("[data-slot=collapsible-content]");
+      const overflows = await motion(page, trigger, panel, "overflow");
+      expect(overflows.slice(1), `${kind} opens`).toEqual([
+        "hidden",
+        "hidden",
+        "hidden",
+        "visible",
+      ]);
+      const closing = await motion(page, trigger, panel, "overflow");
+      expect(closing.slice(0, 4), `${kind} closes`).toEqual([
+        "visible",
+        "hidden",
+        "hidden",
+        "hidden",
+      ]);
     }
   });
 
-  test("leave room between a trigger's text and its ring", async ({ page }) => {
+  test("leave room between a trigger's ring and what is in it and below it", async ({ page }) => {
     await open(page);
     const accordion = page.getByTestId("edges-accordion");
     const trigger = accordion.getByRole("button", { name: "Fields" });
     await page.keyboard.press("Tab");
-    await trigger.focus();
-    // The ring is 3px wide and inside the edge, where no parent can cut it.
-    expect(await trigger.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("3px inset");
-    const start = (await trigger.boundingBox())?.x ?? 0;
-    expect((await textLeft(trigger)) - start).toBeGreaterThanOrEqual(6);
-    // So the ring of a trigger in another section is whole too.
-    await accordion.getByRole("button", { name: "Nested" }).click();
-    const inner = accordion.getByRole("button", { name: "Inner" });
-    await expect(async () => {
-      expect(await room(inner)).toBeGreaterThanOrEqual(0);
-    }).toPass({ timeout: 2000 });
+    await trigger.press("Enter");
+    const first = accordion.getByLabel("First");
+    await expect(async () => expect(await unclipped(first)).toBe(true)).toPass({ timeout: 2000 });
+    const { width, inner, outer } = await ring(trigger);
+    expect(width).toBe(3);
+    expect((await textLeft(trigger)) - inner.left).toBeGreaterThanOrEqual(4);
+    expect(((await first.boundingBox())?.y ?? 0) - outer.bottom).toBeGreaterThanOrEqual(3);
+    const box = await trigger.boundingBox();
+    expect(outer.top).toBeGreaterThanOrEqual(box?.y ?? 0);
   });
 
   test("don't move what is in it, on a page with a reset of its own", async ({ page }) => {
@@ -350,17 +393,111 @@ test.describe("the edges of a section", () => {
     }
   });
 
-  test("give way to the caller's own padding, on a 320px screen too", async ({ page }) => {
+  test("add nothing to the caller's own spacing", async ({ page }) => {
+    // What Tailwind makes of the caller's classes: styles.css has only those we use.
+    const own = {
+      "ps-4": "padding-inline-start: 16px",
+      "pl-4": "padding-left: 16px",
+      "px-4": "padding-inline: 16px",
+      "p-4": "padding: 16px",
+      "mx-4": "margin-inline: 16px",
+      "mt-2": "margin-top: 8px",
+      "my-2": "margin-block: 8px",
+      "w-full": "width: 100%",
+      "md\\:px-6": "padding-inline: 24px",
+      border: "border: 1px solid",
+    };
+    const host = Object.entries(own).map(([name, rule]) => `.${name} { ${rule} }`);
+    await open(page, { host: host.join("\n") });
+    // Where the text starts and ends, from the edges of the box around it, and its gap from above.
+    const room = async (box: Locator, name: string, from: string) => {
+      const [outer, text, above] = await Promise.all([
+        box.boundingBox(),
+        box.getByText(name, { exact: true }).boundingBox(),
+        box.getByRole("button", { name: from }).boundingBox(),
+      ]);
+      if (!outer || !text || !above) throw new Error("Not drawn");
+      const end = outer.x + outer.width - text.x - text.width;
+      return [text.x - outer.x, end, text.y - above.y - above.height].map(Math.round);
+    };
+    for (const [className, expected] of [
+      ["", [0, 0, 0]],
+      ["ps-4", [16, 0, 0]],
+      ["pl-4", [16, 0, 0]],
+      ["px-4", [16, 16, 0]],
+      ["p-4", [16, 16, 16]],
+      ["mx-4", [16, 16, 0]],
+      ["mt-2", [0, 0, 8]],
+      ["my-2", [0, 0, 8]],
+      ["w-full", [0, 0, 0]],
+      ["md:px-6", [24, 24, 0]],
+      ["rounded-md border p-4", [17, 17, 17]],
+    ] as const) {
+      const box = page.getByTestId(`spacing ${className}`);
+      const trigger = box.getByRole("button", { name: "Question" });
+      expect(await room(box, "Content", "More"), `Collapsible, ${className}`).toEqual(expected);
+      if (!className.startsWith("m") || className === "md:px-6") {
+        expect(await room(box, "Answer", "Question"), `Accordion, ${className}`).toEqual(expected);
+        const start = (await textLeft(trigger)) - ((await box.boundingBox())?.x ?? 0);
+        expect(start, `trigger, ${className}`).toBeCloseTo(expected[0], 0);
+      }
+      // What comes after the panel starts where the panel ends.
+      const panel = await box.locator("[data-slot=collapsible-content]").boundingBox();
+      const line = await box.locator("hr").boundingBox();
+      const gap = (line?.y ?? 0) - (panel?.y ?? 0) - (panel?.height ?? 0);
+      expect(gap, `after, ${className}`).toBeCloseTo(className === "my-2" ? 8 : 0, 0);
+    }
+  });
+
+  test("keep the ring inside a trigger with padding of its own, on a 320px screen too", async ({
+    page,
+  }) => {
     await open(page);
     const padded = page.getByTestId("edges-padded");
-    expect(await textLeft(padded.getByRole("button", { name: "Padded" }))).toBeCloseTo(16, 0);
-    expect(await textLeft(padded.getByText("Answer"))).toBeCloseTo(16, 0);
-    expect(await textLeft(padded.getByText("Content"))).toBeCloseTo(16, 0);
+    const trigger = padded.getByRole("button", { name: "Padded" });
+    await page.keyboard.press("Tab");
+    await trigger.focus();
+    const { inner, outer } = await ring(trigger);
+    expect([outer.left, outer.right]).toEqual([0, 320]);
+    expect((await textLeft(trigger)) - inner.left).toBeGreaterThanOrEqual(4);
+    // With less room above and below, the ring still misses the text.
+    for (const padding of ["0px", "4px", "8px"]) {
+      await trigger.evaluate((el, value) => {
+        el.style.paddingBlock = value;
+      }, padding);
+      const box = await trigger.boundingBox();
+      const { inner: line } = await ring(trigger);
+      expect(line.top, padding).toBeLessThanOrEqual((box?.y ?? 0) + Number.parseFloat(padding));
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
+  test("don't make a box around them scroll sideways", async ({ page }) => {
+    await open(page);
+    await page.keyboard.press("Tab");
+    for (const id of ["accordion", "collapsible"]) {
+      const box = page.getByTestId(`scroller-${id}`);
+      await box.getByRole("button").first().focus();
+      const { client, scroll } = await box.evaluate((el) => ({
+        client: el.clientWidth,
+        scroll: el.scrollWidth,
+      }));
+      expect(scroll, id).toBe(client);
+    }
+  });
+
+  test("leave a Collapsible's whole trigger to click on", async ({ page }) => {
+    await open(page);
+    const box = page.getByTestId("spacing ");
+    const trigger = box.getByRole("button", { name: "More" });
+    await trigger.click({ position: { x: 40, y: 31 } });
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
   test("open and close without a jump", async ({ page }) => {
     await open(page);
+    const heights = async (trigger: Locator, box: Locator) =>
+      (await motion(page, trigger, box)).map(Number.parseFloat);
     for (const [id, name] of [
       ["edges-accordion", "Fields"],
       ["edges-collapsible-goes", "More"],
@@ -368,12 +505,12 @@ test.describe("the edges of a section", () => {
     ] as const) {
       const box = page.getByTestId(id);
       const trigger = box.getByRole("button", { name });
-      const [closed = 0, start, half = 0, end, opened = 0] = await motion(page, trigger, box);
+      const [closed = 0, start, half = 0, end, opened = 0] = await heights(trigger, box);
       expect(start, `${id} starts to open`).toBeCloseTo(closed, 0);
       expect(half, `${id} opens`).toBeGreaterThan(closed + 5);
       expect(half, `${id} opens`).toBeLessThan(opened);
       expect(end, `${id} has opened`).toBeCloseTo(opened, 0);
-      const closing = await motion(page, trigger, box);
+      const closing = await heights(trigger, box);
       expect(closing[1], `${id} starts to close`).toBeCloseTo(opened, 0);
       expect(closing[3], `${id} ends closing`).toBeCloseTo(closed, 0);
       expect(closing[4], `${id} has closed`).toBeCloseTo(closed, 0);
@@ -433,13 +570,11 @@ for (const colorScheme of ["light", "dark"] as const) {
       const trigger = states.getByRole("button", { name: "Closed" });
       await page.keyboard.press("Tab");
       await trigger.focus();
-      // Inside the edge, as the ring is.
-      expect(
-        await trigger.evaluate((el) => {
-          const { outlineStyle, outlineOffset } = getComputedStyle(el);
-          return [outlineStyle, outlineOffset];
-        }),
-      ).toEqual(["solid", "-2px"]);
+      // The ring itself, off the text, and no second outline round it.
+      const { width, inner } = await ring(trigger);
+      expect(width).toBe(3);
+      expect((await textLeft(trigger)) - inner.left).toBeGreaterThanOrEqual(4);
+      expect(await trigger.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
     });
   });
 }

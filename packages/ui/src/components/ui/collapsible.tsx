@@ -3,9 +3,9 @@
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { forwardRef } from "react";
 import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
+import { clipWhileMoving } from "../../lib/clip-while-moving.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { sideRoom } from "../../lib/side-room.js";
 
 export type CollapsibleProps = BaseCollapsible.Root.Props;
 
@@ -59,17 +59,14 @@ export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentP
         className={mergeClassName(
           [
             holdHiddenInputs,
-            // Room for a ring at the sides and, with the body's padding, at the top and the bottom.
-            sideRoom,
-            "-mt-1.5 -mb-1.5 data-starting-style:my-0 data-ending-style:my-0",
-            "h-(--collapsible-panel-height) overflow-hidden text-sm wrap-break-word transition-[height,margin] duration-150 ease-out",
-            "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
+            clipWhileMoving,
+            "h-(--collapsible-panel-height) text-sm wrap-break-word data-starting-style:h-0 data-ending-style:h-0",
           ],
           className,
         )}
         {...props}
       >
-        <div ref={body} data-slot="collapsible-body" className="py-1.5">
+        <div ref={body} data-slot="collapsible-body" className="flow-root">
           {children}
         </div>
       </BaseCollapsible.Panel>

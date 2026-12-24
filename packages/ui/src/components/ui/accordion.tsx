@@ -11,9 +11,9 @@ import {
   type RefAttributes,
 } from "react";
 import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
+import { clipWhileMoving } from "../../lib/clip-while-moving.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { sideRoom } from "../../lib/side-room.js";
 
 export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value>;
 
@@ -73,7 +73,7 @@ export interface AccordionTriggerProps extends BaseAccordion.Trigger.Props {
 
 /**
  * The button that opens and closes its section, inside a heading. Its text names the open section.
- * Its focus ring reaches 8px past the text at each side, unless you give it a `px-*` of your own.
+ * Its focus ring reaches 8px past the text at each side. With a `px-*` of your own it stays inside.
  */
 export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   function AccordionTrigger({ className, children, headingLevel = 3, ...props }, ref) {
@@ -88,10 +88,15 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
           data-slot="accordion-trigger"
           className={mergeClassName(
             [
-              sideRoom,
-              "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-start font-medium text-sm wrap-anywhere focus-visible:outline-hidden",
-              // Inside the edge, so no panel or card around it cuts the ring.
-              "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2",
+              "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md px-0 py-4 text-start font-medium text-sm wrap-anywhere focus-visible:outline-hidden",
+              // The ring is the outline of a box inside the trigger. It stands off the question and
+              // off what is below, takes up no room and makes nothing scroll. The box starts 12px
+              // from the trigger's top and bottom, or less where the trigger has little padding.
+              "forced-colors:focus-visible:outline-none [:where(&:focus-visible)]:relative",
+              "focus-visible:before:absolute focus-visible:before:inset-x-2 focus-visible:before:inset-y-[min(12px,50%-6px)]",
+              "focus-visible:before:rounded-[calc(var(--radius)-10px)] focus-visible:before:outline-[3px] focus-visible:before:outline-ring focus-visible:before:outline-offset-[5px]",
+              // While the caller sets no `px-*`, which takes the place of our `px-0`.
+              "focus-visible:[&[class~='px-0']]:before:inset-x-0",
               "data-disabled:cursor-not-allowed data-disabled:opacity-50",
               "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
               "[&>svg]:text-muted-foreground hover:[&>svg]:text-foreground data-panel-open:[&>svg]:rotate-180",
@@ -151,18 +156,15 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         className={mergeClassName(
           [
             holdHiddenInputs,
-            // Room for a ring at the sides and, with the body's padding, at the top.
-            sideRoom,
-            "-mt-1.5 data-starting-style:mt-0 data-ending-style:mt-0",
-            "h-(--accordion-panel-height) overflow-hidden text-sm transition-[height,margin] duration-150 ease-out",
-            "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
+            clipWhileMoving,
+            "h-(--accordion-panel-height) text-sm data-starting-style:h-0 data-ending-style:h-0",
           ],
           className,
         )}
         render={(own, state) => <PanelElement {...own} as={render} state={state} />}
         {...props}
       >
-        <div ref={body} data-slot="accordion-body" className="wrap-break-word pt-1.5 pb-4">
+        <div ref={body} data-slot="accordion-body" className="flow-root wrap-break-word pb-4">
           {children}
         </div>
       </BaseAccordion.Panel>

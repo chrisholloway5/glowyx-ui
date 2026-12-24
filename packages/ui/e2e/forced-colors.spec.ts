@@ -45,10 +45,13 @@ function outlines(page: Page) {
   return page.evaluate(() =>
     Array.from(document.querySelectorAll<HTMLElement>("body *"))
       .filter((el) => {
-        const s = getComputedStyle(el);
         // A hidden input, such as a slider's, is clipped to nothing, and its outline with it.
-        if (s.clipPath === "inset(50%)") return false;
-        return s.outlineStyle !== "none" && Number.parseFloat(s.outlineWidth) > 0;
+        if (getComputedStyle(el).clipPath === "inset(50%)") return false;
+        // An accordion's trigger draws its outline on a box inside it.
+        const before = getComputedStyle(el, "::before");
+        return [getComputedStyle(el), ...(before.content === "none" ? [] : [before])].some(
+          (s) => s.outlineStyle !== "none" && Number.parseFloat(s.outlineWidth) > 0,
+        );
       })
       .map((el) => ({
         part: el.dataset.slot ?? el.localName,
