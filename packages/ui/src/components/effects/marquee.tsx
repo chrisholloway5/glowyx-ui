@@ -118,19 +118,33 @@ const sent: Row = {
 
 const allIn = (element: Element) => [...element.querySelectorAll<HTMLElement>("*")];
 
-/** Where the first group rests, how far it is from there to the row's far end, and the scrollbar's height. */
-function measureRow(root: HTMLElement) {
+const px = (value: string) => Number.parseFloat(value) || 0;
+
+/** An element's width as it is laid out. Its box on the screen is another in a parent with a `transform`. */
+const widthOf = (element: Element) =>
+  px(getComputedStyle(element).width) || element.getBoundingClientRect().width;
+
+/**
+ * Where the row is, in its own pixels: how far the first group is past the place where it rests, how
+ * wide it is, how far it is from that place to the row's far end, and the scrollbar's height.
+ */
+function measureRow(root: HTMLElement, group: Element) {
   const css = getComputedStyle(root);
-  const px = (value: string) => Number.parseFloat(value) || 0;
   const rtl = css.direction === "rtl";
   const box = root.getBoundingClientRect();
+  const from = group.getBoundingClientRect();
+  const loop = widthOf(group);
+  /** Pixels on the screen for one of the row's own. */
+  const scale = from.width / loop || 1;
   const padding = px(rtl ? css.paddingRight : css.paddingLeft);
+  const border = px(rtl ? css.borderRightWidth : css.borderLeftWidth);
   const borders = px(css.borderTopWidth) + px(css.borderBottomWidth);
   return {
     rtl,
-    start: rtl
-      ? box.right - px(css.borderRightWidth) - padding
-      : box.left + px(css.borderLeftWidth) + padding,
+    from,
+    scale,
+    loop,
+    by: (rtl ? from.right - box.right : box.left - from.left) / scale + border + padding,
     width: root.clientWidth - padding,
     bar: Math.max(0, Math.round(root.offsetHeight - root.clientHeight - borders)),
   };
@@ -208,7 +222,7 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 
   const setRate = useCallback(() => {
     const clock = clockOf(track.current);
-    const width = first.current?.getBoundingClientRect().width;
+    const width = first.current && widthOf(first.current);
     if (!clock || !width) return;
     // Never 0: Chromium draws an animation that is paused at rate 0 at its first frame.
     clock.playbackRate =
@@ -218,7 +232,7 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
   /** Puts the row `by` pixels past the place where it rests, whichever form it has. */
   const moveTo = useCallback((by: number) => {
     const root = ref.current;
-    const width = first.current?.getBoundingClientRect().width;
+    const width = first.current && widthOf(first.current);
     if (!root || !width) return;
     if (latest.current.still) {
       const left = getComputedStyle(root).direction === "rtl" ? -by : by;
@@ -237,8 +251,7 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
     const group = first.current;
     if (!root || !group) return;
     const { still } = latest.current;
-    const { rtl, width, bar } = measureRow(root);
-    const loop = group.getBoundingClientRect().width;
+    const { rtl, loop, width, bar } = measureRow(root, group);
     // Without a width there is nothing to go by: no children, or display: none.
     if (width <= 0 || !loop) return;
     change({
@@ -272,14 +285,12 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
   const place = useRef(0);
   useBrowserLayoutEffect(() => {
     const root = ref.current;
-    const loop = first.current?.getBoundingClientRect();
     let groups: number | undefined;
-    if (root && loop?.width) {
-      const { rtl, start, width } = measureRow(root);
-      const by = rtl ? loop.right - start : start - loop.left;
-      place.current = ((by % loop.width) + loop.width) % loop.width;
-      if (width > 0)
-        groups = groupsFor(stopped, stopped ? place.current + width : width, loop.width);
+    if (root && first.current) {
+      const { by, loop, width } = measureRow(root, first.current);
+      if (loop) place.current = ((by % loop) + loop) % loop;
+      if (loop && width > 0)
+        groups = groupsFor(stopped, stopped ? place.current + width : width, loop);
     }
     pace.current = 0;
     setArrived(0);
@@ -364,18 +375,16 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
     const root = ref.current;
     const group = first.current;
     if (reduced || !root || !group) return;
-    const { rtl, start, width } = measureRow(root);
-    const loop = group.getBoundingClientRect();
+    const { rtl, from, scale, loop, by, width } = measureRow(root, group);
     let item = target;
     while (item.parentElement && item.parentElement !== group) item = item.parentElement;
     let box = item.getBoundingClientRect();
-    if (box.width > width - 2 * ROOM) box = target.getBoundingClientRect();
-    const from = rtl ? loop.right - box.right : box.left - loop.left;
-    const now = rtl ? loop.right - start : start - loop.left;
-    const least = from + box.width + ROOM - width;
-    const most = from - ROOM;
-    if (now >= least && now <= most) return;
-    moveTo(Math.max(0, Math.min(loop.width - 1, now < least ? least : most)));
+    if (box.width / scale > width - 2 * ROOM) box = target.getBoundingClientRect();
+    const at = (rtl ? from.right - box.right : box.left - from.left) / scale;
+    const least = at + box.width / scale + ROOM - width;
+    const most = at - ROOM;
+    if (by >= least && by <= most) return;
+    moveTo(Math.max(0, Math.min(loop - 1, by < least ? least : most)));
   };
 
   const own: Record<string, unknown> = {

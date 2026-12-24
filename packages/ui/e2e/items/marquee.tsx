@@ -76,6 +76,26 @@ export const Dialogs = () => (
     ))}
   </Row>
 );
+/** A slide or a preview that is drawn larger or smaller than it is laid out. */
+function Scaled({ scale, children }: { scale: number; children: ReactNode }) {
+  return (
+    <div style={{ width: 600, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+      <Row>{children}</Row>
+    </div>
+  );
+}
+const two = words.slice(0, 2);
+export const Larger = () => <Scaled scale={1.5}>{two}</Scaled>;
+export const Smaller = () => <Scaled scale={0.5}>{two}</Scaled>;
+export const SmallerButtons = () => (
+  <Scaled scale={0.5}>
+    {names.map((name) => (
+      <button key={name} type="button" style={{ width: 200 }}>
+        {name}
+      </button>
+    ))}
+  </Scaled>
+);
 /** One item wider than the window, with something to reach at its far end. */
 export const Wide = () => (
   <Row>

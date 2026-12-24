@@ -205,6 +205,49 @@ for (const way of ["its button", "the page behind it"]) {
   });
 }
 
+for (const [scene, scale, dir] of [
+  ["Larger", 1.5, "ltr"],
+  ["Larger", 1.5, "rtl"],
+  ["Smaller", 0.5, "ltr"],
+] as const) {
+  test(`fills the row and pauses on the spot in a parent at scale ${scale}, ${dir}`, async ({
+    page,
+  }) => {
+    const root = await open(page, scene, { dir });
+    await expect(root).not.toHaveAttribute("data-still");
+    /** Goes to a part of the loop, and says how much of the row's far end is empty there. */
+    const empty = (part: number) =>
+      root.evaluate(async (el, part) => {
+        const [clock] = el.getAnimations({ subtree: true });
+        if (!clock) throw new Error("Nothing moves");
+        clock.currentTime = part * 60_000;
+        await new Promise(requestAnimationFrame);
+        const row = el.getBoundingClientRect();
+        const last = [...el.querySelectorAll("[data-marquee-group]")].at(-1) as Element;
+        const end = last.getBoundingClientRect();
+        return getComputedStyle(el).direction === "rtl"
+          ? end.left - row.left
+          : row.right - end.right;
+      }, part);
+    expect(await empty(0.95)).toBeLessThan(1);
+    await empty(0.6);
+    // In the row's own pixels, because WebKit scrolls in whole ones.
+    expect((await press(page, "Pause motion")).shift / scale).toBeLessThan(1.5);
+    const { by, loop } = await moved(root);
+    expect(by / loop).toBeCloseTo(0.6, 1);
+    expect((await press(page, "Resume motion")).shift / scale).toBeLessThan(1.5);
+  });
+}
+
+test("brings each item that Tab reaches into view in a parent at scale 0.5", async ({ page }) => {
+  await open(page, "SmallerButtons");
+  await page.getByRole("button", { name: "Pause motion" }).focus();
+  for (const name of ["Halden", "Fernmoor", "Quillet", "Ostrava", "Pikework"]) {
+    await page.keyboard.press("Tab");
+    expect(await focused(page)).toBe(name);
+  }
+});
+
 test("turns on the spot", async ({ page }) => {
   const root = await open(page, "Words");
   await expect.poll(async () => (await moved(root)).by).toBeGreaterThan(30);
