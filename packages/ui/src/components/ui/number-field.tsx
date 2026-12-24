@@ -3,9 +3,11 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, useContext } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 // The frame is the root, where a caller's className goes. The steppers sit inside it, so it has less
@@ -26,7 +28,7 @@ const inputClasses = [
 const stepperClasses = [
   "inline-flex aspect-square h-[calc(100%-6px)] min-h-6 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-muted hover:text-foreground",
+  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   "disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible",
   "forced-colors:data-disabled:opacity-100",
@@ -50,6 +52,8 @@ function holdPasteTo(maxLength: number): BaseNumberField.Input.Props["onPaste"] 
 export interface NumberFieldOwnProps {
   /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
   size?: FieldSize | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
   /** Accessible name of the minus button. Default "Decrease". */
   decrementLabel?: string | undefined;
   /** Accessible name of the plus button. Default "Increase". */
@@ -77,6 +81,7 @@ export type NumberFieldProps = Omit<BaseNumberField.Root.Props, "children"> & Nu
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
   {
     size = "md",
+    variant,
     decrementLabel = "Decrease",
     incrementLabel = "Increase",
     placeholder,
@@ -98,6 +103,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
+  const inherited = useContext(FieldVariantContext);
   // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
   // which an undefined would take away.
   const inputProps = {
@@ -115,7 +121,12 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       ref={ref}
       data-slot="number-field"
       className={mergeClassName(
-        cn(frameClasses, fieldClasses.height[size], fieldClasses.text[size]),
+        cn(
+          frameClasses,
+          fieldClasses.height[size],
+          fieldClasses.text[size],
+          fieldVariants[variant ?? inherited],
+        ),
         className,
       )}
       {...props}

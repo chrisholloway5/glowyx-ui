@@ -2,8 +2,10 @@
 
 import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "cn";
-import { forwardRef } from "react";
+import { forwardRef, useContext } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const inputClasses = [
@@ -30,15 +32,19 @@ const fileClasses = [
 export interface InputOwnProps {
   /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
   size?: FieldSize | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
 }
 
 /** Every prop of Base UI's Input, but with our `size` in place of HTML's, which counts characters. */
 export type InputProps = Omit<BaseInput.Props, "size"> & InputOwnProps;
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { size = "md", className, ...props },
+  { size = "md", variant: variantProp, className, ...props },
   ref,
 ) {
+  const inherited = useContext(FieldVariantContext);
+  const variant = variantProp ?? inherited;
   return (
     <BaseInput
       ref={ref}
@@ -52,7 +58,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           fieldClasses.typing,
           fieldClasses.states,
           inputClasses,
+          fieldVariants[variant],
           props.type === "file" && fileClasses,
+          // The button's own fill can hardly be told from the soft one.
+          props.type === "file" && variant === "soft" && "file:bg-background",
         ),
         className,
       )}

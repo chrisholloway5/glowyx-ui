@@ -4,8 +4,10 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { createContext, forwardRef, useContext, useEffect, useRef } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -123,11 +125,17 @@ export interface SelectTriggerProps extends BaseSelect.Trigger.Props {
    * for `"md"`, for code written for shadcn/ui. Default `"md"`.
    */
   size?: FieldSize | "default" | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
 }
 
 /** The button that shows the value and opens the list. Without a visible label, give it an `aria-label`. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  function SelectTrigger({ size: sizeProp = "md", className, children, autoFocus, ...props }, ref) {
+  function SelectTrigger(
+    { size: sizeProp = "md", variant, className, children, autoFocus, ...props },
+    ref,
+  ) {
+    const inherited = useContext(FieldVariantContext);
     const restarted = useContext(RestartedContext);
     const size = sizeProp === "default" ? "md" : sizeProp;
     return (
@@ -140,6 +148,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             fieldClasses.height[size],
             fieldClasses.padding[size],
             fieldClasses.text[size],
+            fieldVariants[variant ?? inherited],
           ],
           className,
         )}

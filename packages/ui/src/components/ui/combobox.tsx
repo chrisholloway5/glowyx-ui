@@ -4,8 +4,10 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 import { createContext, forwardRef, useContext, useMemo, useState } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -23,7 +25,7 @@ const inputClasses = [
 const iconButtonClasses = [
   "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-muted hover:text-foreground",
+  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   // The frame dims them. `disabled:` is for a native disabled fieldset, which sets no data-disabled.
   "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
@@ -161,6 +163,8 @@ export interface ComboboxInputProps
   extends Omit<BaseCombobox.Input.Props, "size" | "disabled" | "readOnly" | "required"> {
   /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
   size?: FieldSize | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
   /** Shows a button that clears the choice, or all of them with `multiple`. Default `false`. */
   showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
@@ -174,6 +178,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(
     {
       size = "md",
+      variant,
       className,
       showClear = false,
       clearLabel = "Clear selection",
@@ -183,11 +188,15 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
     },
     ref,
   ) {
+    const inherited = useContext(FieldVariantContext);
     const restarted = useContext(RestartedContext);
     return (
       <BaseCombobox.InputGroup
         data-slot="combobox-frame"
-        className={mergeClassName([...frameClasses, fieldClasses.height[size]], className)}
+        className={mergeClassName(
+          [...frameClasses, fieldClasses.height[size], fieldVariants[variant ?? inherited]],
+          className,
+        )}
       >
         <BaseCombobox.Input
           ref={ref}
