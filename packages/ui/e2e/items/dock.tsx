@@ -1,5 +1,5 @@
 import { Dock, DockItem } from "glowyx-ui";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 const Icon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -40,6 +40,19 @@ export function Few() {
   );
 }
 
+const Scaled = ({ style }: { style: CSSProperties }) => (
+  <Page>
+    <div style={{ transformOrigin: "50% 0", ...style }}>
+      <Dock label="Main">{five.map(item)}</Dock>
+    </div>
+  </Page>
+);
+
+/** As in a preview or on a canvas: the page's pixels aren't the bar's own. */
+export const Larger = () => <Scaled style={{ transform: "scale(1.5)" }} />;
+export const Smaller = () => <Scaled style={{ transform: "scale(.7)" }} />;
+export const Zoomed = () => <Scaled style={{ zoom: 1.5 }} />;
+
 export function Seven() {
   return (
     <Page>
@@ -75,6 +88,48 @@ export function End() {
     <main style={{ paddingTop: 100, paddingInline: 16, textAlign: "end" }}>
       <Dock label="Main">{["Home", "Search", "Notifications and alerts"].map(item)}</Dock>
     </main>
+  );
+}
+
+export function EndLarger() {
+  return (
+    <main style={{ paddingTop: 100, paddingInline: 16, textAlign: "end" }}>
+      <div style={{ transform: "scale(1.5)", transformOrigin: "100% 0" }}>
+        <Dock label="Main">{["Home", "Search", "Notifications and alerts"].map(item)}</Dock>
+      </div>
+    </main>
+  );
+}
+
+const Box = ({ width, children }: { width: number; children: ReactNode }) => (
+  <div style={{ width, margin: "0 auto", paddingBlock: 60, overflow: "auto" }}>{children}</div>
+);
+
+/** In boxes that scroll: 10 px beside it, plenty, and one that a narrow box doesn't hold. */
+export function Boxes() {
+  return (
+    <Page>
+      <Box width={170}>
+        <Dock label="Narrow">{["Home", "Search", "Notifications"].map(item)}</Dock>
+      </Box>
+      <Box width={340}>
+        <Dock label="Wide">{five.map(item)}</Dock>
+      </Box>
+      <Box width={170}>
+        <Dock
+          label="Fixed"
+          style={{
+            position: "fixed",
+            insetInline: 0,
+            bottom: 16,
+            marginInline: "auto",
+            width: "fit-content",
+          }}
+        >
+          {five.map(item)}
+        </Dock>
+      </Box>
+    </Page>
   );
 }
 

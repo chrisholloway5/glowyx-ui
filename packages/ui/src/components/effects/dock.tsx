@@ -99,26 +99,60 @@ const halfOf = (item: Element) => (labelOf(item)?.offsetWidth ?? 0) / 2;
 const floats = (label: Element | undefined) =>
   label !== undefined && getComputedStyle(label).position !== "static";
 
+/** How large a parent's `transform` or `zoom` draws an element of this width in the viewport. */
+function scaleOf(el: HTMLElement, width: number): number {
+  const own = el.offsetWidth;
+  // Offsets are whole pixels, so less than one apart is no scale.
+  return own && width && Math.abs(width - own) >= 1 ? width / own : 1;
+}
+
+/** Where the bar and its labels have to stay, in viewport pixels: the page, or a box that cuts them off. */
+interface Sides {
+  left: number;
+  width: number;
+}
+
+function sidesOf(root: HTMLElement): Sides {
+  // Up to the body: what that one hides, the page hides.
+  for (let el: HTMLElement | null = root; el && el !== document.body; el = el.parentElement) {
+    const { overflowX, position } = getComputedStyle(el);
+    if (el !== root && /auto|scroll|hidden|clip/.test(overflowX)) {
+      const { left, width } = el.getBoundingClientRect();
+      const k = scaleOf(el, width);
+      return { left: left + k * el.clientLeft, width: k * el.clientWidth };
+    }
+    // The boxes round a fixed one don't hold it.
+    if (position === "fixed") break;
+  }
+  return { left: 0, width: document.documentElement.clientWidth };
+}
+
 function put(el: HTMLElement, name: string, value: number, unit = ""): void {
   el.style.setProperty(`--glowyx-dock-${name}`, `${value.toFixed(unit ? 2 : 4)}${unit}`);
 }
 
-/** An item whose label shows, and where its middle is now. */
+/** An item whose label shows, and where its middle is now, from the left one of the sides. */
 interface Shown extends DockLabel {
   el: HTMLElement;
 }
 
-/** An item as it is drawn now. */
-function shownAt(el: HTMLElement): Shown {
-  const { left, width } = el.getBoundingClientRect();
-  return { el, at: left + width / 2, half: halfOf(el) };
+/** Keeps one or two labels between the sides, and apart. The first one stays put if it can. */
+function place(first: Shown, second: Shown | undefined, width: number, k: number): void {
+  const [a, b] = fit(first, second, width);
+  put(first.el, "nudge", a / k, "px");
+  if (second) put(second.el, "nudge", b / k, "px");
 }
 
-/** Keeps one or two labels on a page of this width, and apart. The first one stays put if it can. */
-function place(first: Shown, second: Shown | undefined, width: number): void {
-  const [a, b] = fit(first, second, width);
-  put(first.el, "nudge", a, "px");
-  if (second) put(second.el, "nudge", b, "px");
+/** The same without the lens: each item is where it is drawn. */
+function placeStill(root: HTMLElement, first: HTMLElement[], second?: HTMLElement): void {
+  const sides = sidesOf(root);
+  const k = scaleOf(root, root.getBoundingClientRect().width);
+  const shownAt = (el: HTMLElement): Shown => {
+    const { left, width } = el.getBoundingClientRect();
+    return { el, at: left + width / 2 - sides.left, half: k * halfOf(el) };
+  };
+  const beside = second && shownAt(second);
+  for (const one of first.map(shownAt)) place(one, beside, sides.width, k);
 }
 
 /**
@@ -147,9 +181,12 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
     lens: boolean;
     /** What the icon at the pointer may gain: .4 at a magnification of 1.4. */
     most: number;
-    /** Width of the page without its scrollbar. */
-    page: number;
-  }>({ cells: [], lens: false, most: 0, page: 0 });
+    sides: Sides;
+    /** Viewport pixels to one of the bar's own, in which everything is written. */
+    k: number;
+  }>({ cells: [], lens: false, most: 0, sides: { left: 0, width: 0 }, k: 1 });
+  /** Where the pointer was last followed, in viewport pixels. */
+  const aimed = useRef({ x: 0, y: 0 });
   // The items, not what was measured of them: a scroll measures again, and the marks stay.
   const marked = useRef<{ active?: HTMLElement | undefined; beside?: HTMLElement | undefined }>({});
 
@@ -166,7 +203,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
 
   usePointerFollow(
     ref,
-    ({ x, y, presence, box }) => {
+    ({ x: fromLeft, y: fromTop, presence, box }) => {
       const root = ref.current;
       if (!root) return;
       const now = bar.current;
@@ -184,11 +221,20 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
           middle: el.offsetTop + root.clientTop + el.offsetHeight / 2,
           half: halfOf(el),
         }));
-        now.page = document.documentElement.clientWidth;
-        const room = Math.min(box.left, now.page - box.left - box.width);
+        now.sides = sidesOf(root);
+        now.k = scaleOf(root, box.width);
+        const start = box.left - now.sides.left;
+        const room = (Math.min(start, now.sides.width - start - box.width) - 8) / now.k;
         const wanted = within(magnification, 1, 2, 1.4) - 1;
-        now.most = now.lens ? Math.max(0, Math.min(wanted, (2 * (room - 8)) / range)) : 0;
+        now.most = now.lens ? Math.max(0, Math.min(wanted, (2 * room) / range)) : 0;
       }
+
+      const { k, sides } = now;
+      // The hook gives the pointer in viewport pixels, and the focus in the bar's own.
+      const { x: px, y: py } = aimed.current;
+      const pointed = fromLeft === px - box.left && fromTop === py - box.top;
+      const x = pointed ? fromLeft / k : fromLeft;
+      const y = pointed ? fromTop / k : fromTop;
 
       const extra = now.most * presence;
       const shown = new Map<HTMLElement | undefined, Shown>();
@@ -203,14 +249,14 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
         put(el, "shift", (a + b) / 2 - centre, "px");
         put(el, "scale", width ? (b - a) / width : 1);
         put(el, "lamp", near * near * presence);
-        shown.set(el, { el, at: box.left + (a + b) / 2, half });
+        shown.set(el, { el, at: box.left - sides.left + (k * (a + b)) / 2, half: k * half });
         if (far < best) {
           best = far;
           nearest = el;
         }
       }
       put(root, "start", push(-x, extra), "px");
-      put(root, "end", push(box.width - x, extra), "px");
+      put(root, "end", push(box.width / k - x, extra), "px");
 
       const active = presence > 0.35 ? nearest : undefined;
       // The pointer on one item and focus on another: both labels stay, as WCAG 1.4.13 asks.
@@ -221,7 +267,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
           : undefined;
       // Placed before it shows: WebKit goes on scrolling to where a label once stood outside the page.
       const first = shown.get(active);
-      if (first && now.lens) place(first, shown.get(beside), now.page);
+      if (first && now.lens) place(first, shown.get(beside), sides.width, k);
       mark("active", active);
       mark("beside", beside);
     },
@@ -229,9 +275,11 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
       direct: true,
       focus: true,
       // Sliding along a label must not light the item behind it and take the label away.
-      answer: ({ target }) => {
+      answer: ({ target, clientX, clientY }) => {
         const over = target instanceof Element ? target.closest("[data-dock-label]") : null;
-        return over && floats(over) ? "hold" : "follow";
+        if (over && floats(over)) return "hold";
+        aimed.current = { x: clientX, y: clientY };
+        return "follow";
       },
     },
   );
@@ -244,9 +292,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
     if (!reduced) return;
     const placeAll = () => {
       const root = ref.current;
-      if (!root) return;
-      const width = document.documentElement.clientWidth;
-      for (const one of itemsOf(root).map(shownAt)) place(one, undefined, width);
+      if (root) placeStill(root, itemsOf(root));
     };
     placeAll();
     window.addEventListener("resize", placeAll);
@@ -283,7 +329,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
     const second = itemsOf(root).find(
       (el) => el !== item && (el.matches(":hover") || el.matches(":focus-visible")),
     );
-    place(shownAt(item), second && shownAt(second), document.documentElement.clientWidth);
+    placeStill(root, [item], second);
   };
 
   /** Focus or the pointer has gone from the bar while the other one leads: no frame will say so. */

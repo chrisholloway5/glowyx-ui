@@ -203,12 +203,12 @@ describe("Dock's lens", () => {
     for (let i = 0; vi.getTimerCount() > 0 && i < 300; i++) vi.advanceTimersByTime(16);
   }
   /** Moves the pointer onto an item, with the events a browser sends for it. */
-  function pointAt(name: string, pointerType = "mouse"): void {
+  function pointAt(name: string, pointerType = "mouse", scale = 1): void {
     const from = hovered ?? null;
     hovered = item(name);
     const at = {
       bubbles: true,
-      clientX: 300 + 8 + 44 * names.indexOf(name) + 22,
+      clientX: 300 + scale * (8 + 44 * names.indexOf(name) + 22),
       clientY: 530,
       pointerType,
     };
@@ -267,6 +267,44 @@ describe("Dock's lens", () => {
     pointAt("Inbox");
     // 20 px of room, 8 of them kept: 2 × 12 / 120.
     expect(read("Inbox", "scale")).toBeCloseTo((44 + 2 * push(22, 0.2)) / 44, 3);
+  });
+
+  it("grows the icon under the pointer in a scaled parent, and the one that has the focus", () => {
+    // Drawn at 236 px, as the stub says, and laid out at half of it.
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(118);
+    show();
+    pointAt("Home", "mouse", 2);
+    expect(marked("active")).toEqual(["Home"]);
+    expect(read("Home", "shift")).toBeCloseTo(0, 2);
+    pointAt("Search", "mouse", 2);
+    expect(marked("active")).toEqual(["Search"]);
+    expect(read("Search", "shift")).toBeCloseTo(0, 2);
+    const bar = screen.getByRole("navigation").style;
+    expect(Number.parseFloat(bar.getPropertyValue("--glowyx-dock-end"))).toBeCloseTo(
+      push(118 - 74, 0.4),
+      2,
+    );
+    focus("Saved");
+    expect(marked("active")).toEqual(["Saved"]);
+    expect(read("Saved", "shift")).toBeCloseTo(0, 2);
+  });
+
+  it.each([
+    ["auto", 0.2],
+    ["hidden", 0.2],
+    ["visible", 0.4],
+  ])("counts the room to the sides of a box with overflow %s", (overflowX, extra) => {
+    show();
+    const box = screen.getByRole("navigation").parentElement as HTMLElement;
+    box.style.overflowX = overflowX;
+    // 20 px on each side of the bar, inside a border of 2.
+    Object.defineProperties(box, {
+      getBoundingClientRect: { value: () => new DOMRect(278, 400, 280, 200) },
+      clientLeft: { value: 2 },
+      clientWidth: { value: 276 },
+    });
+    pointAt("Inbox");
+    expect(read("Inbox", "scale")).toBeCloseTo((44 + 2 * push(22, extra)) / 44, 3);
   });
 
   it("lights and doesn't grow where the labels stand under the icons", () => {

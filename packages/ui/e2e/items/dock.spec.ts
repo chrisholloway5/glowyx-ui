@@ -52,10 +52,16 @@ async function tabTo(page: Page, browserName: string, root: Locator, index: numb
   await expect(item).toBeFocused();
 }
 
-for (const dir of ["ltr", "rtl"] as const) {
-  test(`what you aim at is what you get, ${dir}`, async ({ page }) => {
+for (const [scene, dir] of [
+  ["Few", "ltr"],
+  ["Few", "rtl"],
+  ["Larger", "ltr"],
+  ["Smaller", "ltr"],
+  ["Zoomed", "ltr"],
+] as const) {
+  test(`what you aim at is what you get, ${scene} ${dir}`, async ({ page }) => {
     test.slow();
-    const root = await open(page, "Few", { dir });
+    const root = await open(page, scene, { dir });
     const bar = await boxOf(root);
     const rest = await items(root).evaluateAll((all) =>
       all.map((el) => {
@@ -65,9 +71,10 @@ for (const dir of ["ltr", "rtl"] as const) {
     );
     const y = bar.y + bar.height / 2;
     // A stop every 7 px, in leaps from one to the next: a lens that comes late is found out.
-    const stops = Math.floor((bar.width - 20) / 7);
+    const from = Math.min(...rest.map(({ left }) => left)) + 1;
+    const stops = Math.floor((Math.max(...rest.map(({ right }) => right)) - from) / 7);
     for (let stop = 0; stop < stops; stop++) {
-      const x = bar.x + 10 + 7 * ((stop * 11) % stops);
+      const x = from + 7 * ((stop * 11) % stops);
       await page.mouse.move(x, y);
       await page.waitForTimeout(60);
       const under = await page.evaluate(
@@ -76,37 +83,66 @@ for (const dir of ["ltr", "rtl"] as const) {
         [x, y] as const,
       );
       // On the line between two items it may be either.
-      const right = rest.filter((el) => el.left - 1 <= x && x <= el.right + 1);
-      expect(
-        right.map(({ label }) => label),
-        `at ${x}`,
-      ).toContain(under);
+      const right = rest
+        .filter((el) => el.left - 1 <= x && x <= el.right + 1)
+        .map(({ label }) => label);
+      expect(right, `at ${x}`).toContain(under);
+      // The label is the only name people see, so it has to be that of the item they would click.
+      const named = root.locator("[data-active]");
+      await expect(named, `at ${x}`).toHaveCount(1);
+      expect(right, `the label at ${x}`).toContain(await named.textContent());
     }
   });
 }
 
-test("grown icons stay edge to edge, inside a bar that grows with them", async ({ page }) => {
-  const root = await open(page, "Few");
-  const { x, y } = await middleOf(items(root).nth(2));
-  const before = await boxOf(root);
+test("in a scaled parent the focus lights the item it is on, and so does the pointer after it", async ({
+  page,
+  browserName,
+}) => {
+  const root = await open(page, "Larger");
+  const rest = await middleOf(items(root).nth(3));
+  await tabTo(page, browserName, root, 3);
+  await expect.poll(() => showing(root)).toEqual(["Inbox"]);
+  await page.waitForTimeout(500);
+  expect(Math.abs((await middleOf(items(root).nth(3))).x - rest.x)).toBeLessThan(1);
+  const { x, y } = await middleOf(items(root).nth(0));
   await page.mouse.move(x, y);
-  await expect.poll(async () => (await scales(root))[2]).toBeGreaterThan(1.37);
-  await page.waitForTimeout(400);
-  const icons = await root.locator("[data-dock-icon]").evaluateAll((all) =>
-    all.map((el) => {
-      const { left, right } = el.getBoundingClientRect();
-      return { left, right };
-    }),
-  );
-  for (const [i, { left }] of icons.entries())
-    if (i > 0) expect(Math.abs(left - (icons[i - 1]?.right ?? 0))).toBeLessThan(0.5);
-  const start = await boxOf(root.locator("[data-dock-cap=start]"));
-  const end = await boxOf(root.locator("[data-dock-cap=end]"));
-  // 8 px of padding and a 1 px border on each side, as at rest.
-  expect(Math.abs((icons[0]?.left ?? 0) - start.x - 9)).toBeLessThan(0.5);
-  expect(Math.abs(end.x + end.width - (icons[4]?.right ?? 0) - 9)).toBeLessThan(0.5);
-  expect(await boxOf(root)).toEqual(before);
+  await expect.poll(() => showing(root)).toEqual(["Home", "Inbox"]);
+  await page.mouse.move(5, 700);
+  await expect.poll(() => showing(root)).toEqual(["Inbox"]);
+  await page.waitForTimeout(500);
+  expect(Math.abs((await middleOf(items(root).nth(3))).x - rest.x)).toBeLessThan(1);
 });
+
+for (const [scene, k] of [
+  ["Few", 1],
+  ["Larger", 1.5],
+  ["Smaller", 0.7],
+] as const)
+  test(`grown icons stay edge to edge, inside a bar that grows with them, ${scene}`, async ({
+    page,
+  }) => {
+    const root = await open(page, scene);
+    const { x, y } = await middleOf(items(root).nth(2));
+    const before = await boxOf(root);
+    await page.mouse.move(x, y);
+    await expect.poll(async () => (await scales(root))[2]).toBeGreaterThan(1.37);
+    await page.waitForTimeout(400);
+    const icons = await root.locator("[data-dock-icon]").evaluateAll((all) =>
+      all.map((el) => {
+        const { left, right } = el.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    for (const [i, { left }] of icons.entries())
+      if (i > 0) expect(Math.abs(left - (icons[i - 1]?.right ?? 0))).toBeLessThan(0.5);
+    const start = await boxOf(root.locator("[data-dock-cap=start]"));
+    const end = await boxOf(root.locator("[data-dock-cap=end]"));
+    // 8 px of padding and a 1 px border on each side, as at rest.
+    expect(Math.abs((icons[0]?.left ?? 0) - start.x - 9 * k)).toBeLessThan(0.5);
+    expect(Math.abs(end.x + end.width - (icons[4]?.right ?? 0) - 9 * k)).toBeLessThan(0.5);
+    expect(await boxOf(root)).toEqual(before);
+  });
 
 test("every target is at least 44 px each way", async ({ page }) => {
   const root = await open(page, "Few");
@@ -175,12 +211,17 @@ test("the pointer can go onto a label and along it", async ({ page }) => {
   expect(await showing(root)).toEqual(["Notifications and alerts"]);
 });
 
-for (const reducedMotion of ["no-preference", "reduce"] as const) {
-  test(`its longest label stays on the page and never makes it scroll sideways, ${reducedMotion}`, async ({
+for (const [scene, reducedMotion] of [
+  ["End", "no-preference"],
+  ["End", "reduce"],
+  ["EndLarger", "no-preference"],
+  ["EndLarger", "reduce"],
+] as const) {
+  test(`its longest label stays on the page and never makes it scroll sideways, ${scene} ${reducedMotion}`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion });
-    const root = await open(page, "End");
+    const root = await open(page, scene);
     expect(await sideways(page)).toBe(0);
     const { x, y } = await middleOf(items(root).nth(2));
     await page.mouse.move(x, y);
@@ -189,6 +230,33 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     expect(await sideways(page)).toBe(0);
     const label = await boxOf(labels(root).nth(2));
     expect(Math.abs(label.x + label.width - 1272)).toBeLessThan(1);
+  });
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`never makes a box round it scroll sideways, ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await open(page, "Boxes");
+    const dock = (name: string) => page.getByRole("navigation", { name });
+    const over = (name: string) =>
+      dock(name).evaluate(({ parentElement: box }) => box && box.scrollWidth - box.clientWidth);
+    for (const [name, index, label] of [
+      ["Narrow", 1, "Search"],
+      ["Narrow", 2, "Notifications"],
+      ["Wide", 2, "Projects"],
+    ] as const) {
+      const { x, y } = await middleOf(items(dock(name)).nth(index));
+      await page.mouse.move(x, y);
+      await expect.poll(() => showing(dock(name))).toEqual([label]);
+      await page.waitForTimeout(400);
+      expect(await over(name), label).toBe(0);
+    }
+    if (reducedMotion === "reduce") return;
+    // Where the box has room, and where it doesn't hold the dock, the icons grow in full.
+    expect((await scales(dock("Wide")))[2]).toBeGreaterThan(1.37);
+    const { x, y } = await middleOf(items(dock("Fixed")).nth(2));
+    await page.mouse.move(x, y);
+    await expect.poll(async () => (await scales(dock("Fixed")))[2]).toBeGreaterThan(1.37);
   });
 }
 

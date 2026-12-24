@@ -10,14 +10,14 @@ export function push(d: number, extra: number): number {
   return extra * (c / 2 + (range / (2 * Math.PI)) * Math.sin((Math.PI * c) / range));
 }
 
-/** A label: the middle of its item, in viewport pixels, and half its own width. */
+/** A label, in viewport pixels: the middle of its item, from the left of what holds it, and half its own width. */
 export interface DockLabel {
   at: number;
   half: number;
 }
 
 /**
- * How far to move one or two labels so that each stays 8 px inside a page of this width, and the two
+ * How far to move one or two labels so that each stays 8 px inside a page or a box of this width, and the two
  * stay 4 px apart. The first one stays put if it can.
  */
 export function fit(
