@@ -104,6 +104,6 @@ This is for you if you installed 0.0.0 from npm or copied components from the do
 - `styles.css` now reaches the components only. If your own elements used its classes, such as `flex`, write those yourself.
 - Combobox now highlights the first match as you type, and Enter takes it. `autoHighlight={false}` stops that.
 - `disabled`, `readOnly` and `required` go on Combobox, no longer on ComboboxInput. A `max-h-*` for a taller list goes on ComboboxContent, no longer on ComboboxList.
-- Radio Group's values are no longer `any`. If TypeScript rejects your `onValueChange`, give its value a type, such as `(value: string) => setPlan(value)`.
+- Radio Group's values are no longer `any`, and Toggle Group's now have the type of its `value` or `defaultValue`. If TypeScript rejects your `onValueChange`, give its value a type, such as `(value: string) => setPlan(value)`, or `string[]` for Toggle Group.
 - `CardPartProps` and `DialogPartProps` are now a type for each part, such as `CardHeaderProps`.
 - In your own CSS, the `data-slot` called `dialog-overlay` is now `dialog-backdrop`, and `select-label` is `select-field-label`. Number Field's border has moved from `number-field-group` to `number-field`.
