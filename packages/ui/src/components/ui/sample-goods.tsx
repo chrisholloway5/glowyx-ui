@@ -128,6 +128,8 @@ const pot = "M268 590h264l-26 190q-4 24-28 24H322q-24 0-28-24z";
 const frame = "M250 622l96-190h176l-134 190zM346 432l42 190M522 432l68 190M508 392l14 40";
 const cloth =
   "M110 728c26-44 66-76 118-88h352c50 12 88 44 112 88-14 30-30 48-58 64-90 14-130-4-214 4s-150 10-256-4c-28-16-42-36-54-64z";
+const loaf =
+  "M172 640c-10-130 100-196 230-196s238 60 230 190c-4 60-60 76-116 78H280c-60-2-104-16-108-72z";
 const plum = "M0-86c50-34 104 8 104 72S54 92 0 92s-104-42-104-106 54-106 104-72z";
 const fruit =
   "M296 552c50-34 104 8 104 72s-50 106-104 106-104-42-104-106 54-106 104-72zM504 552c50-34 104 8 104 72s-50 106-104 106-104-42-104-106 54-106 104-72z";
@@ -838,7 +840,7 @@ const goods = {
   },
   bread: {
     label: "Bread",
-    body: "M172 640c-10-130 100-196 230-196s238 60 230 190c-4 60-60 76-116 78H280c-60-2-104-16-108-72z",
+    body: loaf,
     material: "speckle",
     crop: [270, 440, 260],
     box: [110, 440, 692, 790],
@@ -846,8 +848,6 @@ const goods = {
     beside: "hand",
     use: ["table", 0.68],
     draw: (fills, side) => {
-      const loaf =
-        "M172 640c-10-130 100-196 230-196s238 60 230 190c-4 60-60 76-116 78H280c-60-2-104-16-108-72z";
       return (
         <>
           {contact(fills, 400, 800, 330, 22)}
@@ -1112,7 +1112,7 @@ const hand = (
   </g>
 );
 
-/** How far apart the marks of the measure are, in centimetres, and how many there are. */
+/** The measure beside a good: a mark for each centimetre, or for each ten when the good is high. */
 function measure(x: number, foot: number, height: number, perCm: number): ReactNode {
   const step = height > 30 ? 10 : 1;
   const top = foot - height * perCm;
@@ -1269,8 +1269,8 @@ export interface SampleGoodOwnProps {
   /** Any CSS colour for the part that varies: the cloth of a coat, the glaze of a bowl. Default `var(--chart-1)`. */
   color?: string | undefined;
   /**
-   * What the front and the back stand on: a calm field, nothing, or a low stand in front of an arch. The
-   * other views bring their own. Default `plain`.
+   * What the front and the back stand on: a calm field, nothing, or a low stand in front of an arch. A
+   * close-up stands on the field or on nothing, and the other views bring their own. Default `plain`.
    */
   ground?: "plain" | "none" | "scene" | undefined;
   /** Fills the box and is cut at the edges, or is shown whole on its ground. Default `cover`. */
