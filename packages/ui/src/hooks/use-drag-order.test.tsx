@@ -62,6 +62,32 @@ function apply(groups: readonly DragOrderGroup[], { item, to }: DragOrderMove): 
   });
 }
 
+function Nested({ onOuter, onInner }: Record<"onOuter" | "onInner", (item: string) => void>) {
+  const outer = useDragOrder({
+    groups: [{ id: "one", items: ["a", "b"] }],
+    grab: "item",
+    itemLabel: (item) => item,
+    onMove: ({ item }) => onOuter(item),
+  });
+  const inner = useDragOrder({
+    groups: [{ id: "two", items: ["x", "y"] }],
+    grab: "item",
+    itemLabel: (item) => item,
+    onMove: ({ item }) => onInner(item),
+  });
+  return (
+    <ul data-left="0" {...outer.groupProps("one")}>
+      <li data-testid="a" {...outer.itemProps("a")}>
+        <ul data-left="0" {...inner.groupProps("two")}>
+          <li data-testid="x" {...inner.itemProps("x")} />
+          <li data-testid="y" {...inner.itemProps("y")} />
+        </ul>
+      </li>
+      <li data-testid="b" {...outer.itemProps("b")} />
+    </ul>
+  );
+}
+
 const names = (id: string) =>
   [...screen.getByTestId(id).querySelectorAll("li")].map((li) => li.dataset.testid).join("");
 const handle = (item: string) => screen.getByRole("button", { name: `Move ${item.toUpperCase()}` });
@@ -289,6 +315,25 @@ describe("useDragOrder with a pointer", () => {
     pointer("pointermove", window, 10, 85);
     expect(order.dragging).toBeNull();
     expect(order.moves("a")).toEqual([]);
+  });
+});
+
+describe("useDragOrder in an item of another one", () => {
+  it("moves only the inner item that was taken, and the outer one by itself", () => {
+    const onOuter = vi.fn();
+    const onInner = vi.fn();
+    render(<Nested onOuter={onOuter} onInner={onInner} />);
+    const drag = (item: string) => {
+      pointer("pointerdown", screen.getByTestId(item), 10, 20);
+      pointer("pointermove", window, 10, 85);
+      pointer("pointerup", window, 10, 85);
+    };
+    drag("x");
+    expect(onInner).toHaveBeenCalledExactlyOnceWith("x");
+    expect(onOuter).not.toHaveBeenCalled();
+    drag("a");
+    expect(onOuter).toHaveBeenCalledExactlyOnceWith("a");
+    expect(onInner).toHaveBeenCalledTimes(1);
   });
 });
 

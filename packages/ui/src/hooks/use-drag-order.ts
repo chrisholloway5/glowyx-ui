@@ -217,6 +217,9 @@ const GLIDE = { duration: 200, easing: "cubic-bezier(0.2, 0, 0, 1)" };
 /** What people type or choose in. A press there is meant for it. */
 const FIELDS = "input,textarea,select,option,[contenteditable]:not([contenteditable=false])";
 
+/** Presses that took hold of something. The same event goes on to an item around that one, which stays. */
+const taken = new WeakSet<Event>();
+
 const boxOf = (element: Element): Box => {
   const { left, top, width, height } = element.getBoundingClientRect();
   return { left, top, width, height };
@@ -796,10 +799,11 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
 
   const press = (event: ReactPointerEvent<HTMLElement>, item: string, onHandle: boolean) => {
     const down = event.nativeEvent;
-    if (event.button !== 0 || !down.isPrimary || cancel.current) return;
+    if (event.button !== 0 || !down.isPrimary || cancel.current || taken.has(down)) return;
     // This opens the menu of the right button there.
     if (event.ctrlKey && isApple()) return;
     if (!onHandle && (event.target as Element).closest?.(FIELDS)) return;
+    taken.add(down);
     const target = event.currentTarget;
     const view = target.ownerDocument.defaultView ?? window;
     const { pointerId, clientX, clientY } = down;
