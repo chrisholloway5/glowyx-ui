@@ -66,6 +66,8 @@ function isShort(children: ReactNode): boolean {
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
     <code
+      // Code runs from left to right in every language.
+      dir="ltr"
       className={cn(
         "wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]",
         isShort(children)
