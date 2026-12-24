@@ -1,5 +1,6 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { type ReactNode, StrictMode, useRef } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { MockResizeObserver, setReducedMotion, triggerResize } from "../../test/observers.js";
@@ -31,12 +32,19 @@ function Probe({
 const box = new DOMRect(100, 100, 200, 100);
 
 const probe = () => screen.getByTestId("probe");
+const probeIn = (root: ParentNode) => root.querySelector("[data-testid=probe]") as HTMLElement;
 const button = () => screen.getByRole("button");
 
 /** A mouse move that starts at `target` and bubbles, as the browser sends it. */
 const move = (target: EventTarget, clientX: number, clientY: number, pointerType = "mouse") =>
   target.dispatchEvent(
-    new PointerEvent("pointermove", { bubbles: true, clientX, clientY, pointerType }),
+    new PointerEvent("pointermove", {
+      bubbles: true,
+      composed: true,
+      clientX,
+      clientY,
+      pointerType,
+    }),
   );
 
 /** One frame, at the 16 ms after which Vitest's own come. */
@@ -620,6 +628,47 @@ describe("usePointerFollow", () => {
       expect(last(apply)).toMatchObject({ x: 32, y: 38 });
       for (const [{ presence }] of apply.mock.calls) expect(presence).toBe(1);
     });
+  });
+
+  it("follows in the document it was drawn into, through a portal", () => {
+    const inner = document.body.appendChild(document.createElement("iframe")).contentDocument;
+    if (!inner?.defaultView) throw new Error("The frame has no document");
+    const apply: Apply = vi.fn();
+    render(createPortal(<Probe apply={apply} />, inner.body));
+    const el = probeIn(inner);
+    vi.spyOn(el, "getBoundingClientRect").mockReturnValue(box);
+    move(el, 150, 125);
+    settle();
+    expect(last(apply).presence).toBe(1);
+    move(inner.defaultView, 500, 500);
+    settle();
+    expect(last(apply).presence).toBe(0);
+    inner.defaultView.frameElement?.remove();
+  });
+
+  it("finds the focus in a shadow root", () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const shadow = host.attachShadow({ mode: "open" });
+    const apply: Apply = vi.fn();
+    render(
+      createPortal(
+        <Probe apply={apply} focus>
+          <button type="button">Send</button>
+        </Probe>,
+        shadow as unknown as Element,
+      ),
+    );
+    const inner = shadow.querySelector("button") as HTMLButtonElement;
+    stubFocusable(inner);
+    inner.focus();
+    settle();
+    expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+    // Seen from outside the root, every move is over the host.
+    move(probeIn(shadow), 150, 125);
+    move(inner, 320, 125);
+    settle();
+    expect(last(apply)).toMatchObject({ x: 220, y: 25, presence: 1 });
+    host.remove();
   });
 
   it("does nothing under reduced motion", () => {

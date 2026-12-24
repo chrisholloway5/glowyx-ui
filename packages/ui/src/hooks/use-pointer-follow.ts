@@ -80,6 +80,11 @@ export function usePointerFollow(
     (el: HTMLElement) => {
       if (reduced) return undefined;
 
+      // Its own ones: a portal may have drawn it into another window, or a shadow root may hold it.
+      const page = el.ownerDocument;
+      const view = page.defaultView ?? window;
+      const root = () => el.getRootNode() as Document | ShadowRoot;
+
       const x: Spring = { x: 0, v: 0 };
       const y: Spring = { x: 0, v: 0 };
       const p: Spring = { x: 0, v: 0 };
@@ -133,12 +138,12 @@ export function usePointerFollow(
         return gap(px, py);
       };
       const holds = (target: EventTarget | null | undefined) =>
-        target instanceof Node && el.contains(target);
+        target instanceof view.Node && el.contains(target);
       /**
        * Another element that shares the light is nearer. In a tie it goes to the one the pointer is
        * really over, then to the last in the map: the one that has the light, or had it last.
        */
-      const beaten = (px: number, py: number, own: number, over: EventTarget | null) => {
+      const beaten = (px: number, py: number, own: number, over: EventTarget | undefined) => {
         let after = false;
         for (const [other, its] of rivals ?? []) {
           if (other === el) {
@@ -148,14 +153,14 @@ export function usePointerFollow(
           const far = its(px, py);
           if (far < own) return true;
           if (far > own || far === Infinity) continue;
-          const covers = over instanceof Node && other.contains(over);
+          const covers = over instanceof view.Node && other.contains(over);
           if (covers === holds(over) ? after : covers) return true;
         }
         return false;
       };
       const focused = (): HTMLElement | undefined => {
-        const target = focus ? document.activeElement : null;
-        return target instanceof HTMLElement &&
+        const target = focus ? root().activeElement : null;
+        return target instanceof view.HTMLElement &&
           el.contains(target) &&
           target.matches(":focus-visible")
           ? target
@@ -204,7 +209,7 @@ export function usePointerFollow(
           current = measure();
           // Scrolled out from under a still pointer: no pointermove will say so.
           const left = tp && source === "pointer" && gap(cx, cy) === Infinity;
-          if (left && !holds(document.elementFromPoint?.(cx, cy))) drop();
+          if (left && !holds(root().elementFromPoint?.(cx, cy))) drop();
           else locate(current);
         }
         if (gliding) {
@@ -290,12 +295,14 @@ export function usePointerFollow(
         const again = tp ? old && moved() : old || event.type === "pointerenter";
         if (dirty || !current || again) current = measure();
         const { clientX: px, clientY: py } = event;
+        // The first of the path: outside a shadow root the target is its host.
+        const over = event.composedPath()[0];
         const own = gap(px, py);
         // The box at rest decides, not the browser's hit test alone: an edge that tilts away from
         // under the pointer is not a leave.
-        const here = own < Infinity || holds(event.target);
+        const here = own < Infinity || holds(over);
         const reply =
-          here && !beaten(px, py, own, event.target)
+          here && !beaten(px, py, own, over)
             ? (latest.current.answer?.(event) ?? "follow")
             : "release";
         if (reply === "hold") return;
@@ -314,7 +321,7 @@ export function usePointerFollow(
         }
         aim(current, !direct);
         // Adding the same listener again changes nothing.
-        if (!reach) window.addEventListener("pointermove", move, { passive: true });
+        if (!reach) view.addEventListener("pointermove", move, { passive: true });
       };
       // No pointerenter comes for a pointer that was already inside, so a move there starts it too.
       const start = (event: PointerEvent) => {
@@ -322,7 +329,7 @@ export function usePointerFollow(
       };
       /** The pointer is gone. The light goes out, or to what has the focus. */
       const drop = () => {
-        if (!reach) window.removeEventListener("pointermove", move);
+        if (!reach) view.removeEventListener("pointermove", move);
         if (source === "pointer" && !toFocus()) release();
       };
       const out = (event: PointerEvent) => {
@@ -339,30 +346,30 @@ export function usePointerFollow(
       };
 
       rivals?.set(el, distance);
-      if (reach) window.addEventListener("pointermove", move, { passive: true });
+      if (reach) view.addEventListener("pointermove", move, { passive: true });
       else {
         el.addEventListener("pointerenter", move);
         el.addEventListener("pointermove", start, { passive: true });
       }
-      document.addEventListener("pointerout", out);
+      page.addEventListener("pointerout", out);
       if (focus) {
         el.addEventListener("focusin", toFocus);
         el.addEventListener("focusout", focusOut);
       }
-      window.addEventListener("scroll", stale, { passive: true, capture: true });
-      window.addEventListener("resize", stale);
+      view.addEventListener("scroll", stale, { passive: true, capture: true });
+      view.addEventListener("resize", stale);
       el.setAttribute("data-following", "");
       if (focus) toFocus(); // Something inside may have had the focus before this ran.
 
       return () => {
-        window.removeEventListener("pointermove", move);
+        view.removeEventListener("pointermove", move);
         el.removeEventListener("pointerenter", move);
         el.removeEventListener("pointermove", start);
-        document.removeEventListener("pointerout", out);
+        page.removeEventListener("pointerout", out);
         el.removeEventListener("focusin", toFocus);
         el.removeEventListener("focusout", focusOut);
-        window.removeEventListener("scroll", stale, { capture: true });
-        window.removeEventListener("resize", stale);
+        view.removeEventListener("scroll", stale, { capture: true });
+        view.removeEventListener("resize", stale);
         unwatch();
         rivals?.delete(el);
         cancelAnimationFrame(frame);
