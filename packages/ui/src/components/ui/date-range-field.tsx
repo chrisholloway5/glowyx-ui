@@ -205,12 +205,7 @@ const ends = (range: DateRange | null | undefined): DateRange => ({
 
 const keyOf = ({ start, end }: DateRange) => `${start ?? ""}/${end ?? ""}`;
 
-// As Date Field's: with two dates the parts may need a second line.
-const heights: Record<FieldSize, string> = {
-  sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-1.5",
-  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-[min(--spacing(1),(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)]",
-  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-[min(--spacing(1),(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)]",
-};
+const gaps: Record<FieldSize, string> = { sm: "gap-1.5", md: "gap-2", lg: "gap-2" };
 
 const partClasses = [
   "h-6 min-w-6 items-center rounded-sm px-1",
@@ -542,7 +537,9 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
           "relative flex cursor-text items-center",
           fieldClasses.padding[size],
           fieldClasses.text[size],
-          heights[size],
+          // With two dates the parts may need a second line.
+          fieldClasses.growing[size],
+          gaps[size],
           fieldVariants[variant ?? inherited],
           className,
         )}

@@ -191,6 +191,7 @@ import dataTablePartsItem from "../content/items/data-table-parts.ts";
 import dataTableToolbarItem from "../content/items/data-table-toolbar.ts";
 import dataTableViewsItem from "../content/items/data-table-views.ts";
 import dateFieldItem from "../content/items/date-field.ts";
+import dateFieldContextItem from "../content/items/date-field-context.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
 import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
@@ -272,6 +273,7 @@ import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
+import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
 import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
 import fontAmiriItem from "../content/items/font-amiri.ts";
@@ -1784,6 +1786,7 @@ export const items = listOf(
   dashboardPartsItem,
   dataTableFilterValuesItem,
   dataTablePartsItem,
+  dateFieldContextItem,
   dateFieldPartsItem,
   dateFormatItem,
   datePeriodsItem,
@@ -1823,6 +1826,7 @@ export const items = listOf(
   fileRulesItem,
   fileSizeItem,
   findTextItem,
+  focusAfterMenuItem,
   fontFallbacksItem,
   fontListItem,
   forceLayoutItem,

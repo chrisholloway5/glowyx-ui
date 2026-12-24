@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { askFromMenu, menuWays } from "../menu-ways.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("page-header");
@@ -92,16 +93,29 @@ test("a long title wraps beside the actions, and nothing left out leaves a gap",
   expect(Math.abs(loading.height - height)).toBeLessThan(0.1);
 });
 
-test("an entry of the menu opens the dialog that stands around its button", async ({ page }) => {
+for (const way of menuWays) {
+  test(`an entry of the menu opens the dialog that stands around its button, by ${way.by}, ${way.pace}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, "Wide");
+    const button = page.getByRole("button", { name: "More actions" });
+    const dialog = page.getByRole("dialog", { name: "Archive all of them?" });
+    await askFromMenu(way, { button, entry: "Archive", dialog });
+    await expect(button).toBeFocused();
+  });
+}
+
+test("the button itself gets the focus back when it has room by then", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page, "Wide");
   await page.getByRole("button", { name: "More actions" }).click();
   await page.getByRole("menuitem", { name: "Archive" }).click();
-  await expect(page.getByRole("dialog", { name: "Archive all of them?" })).toBeVisible();
-  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.setViewportSize({ width: 1000, height: 700 });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "More actions" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Archive" })).toBeFocused();
 });
 
 test("with text at 200% the words of a button wrap on a phone", async ({ page }) => {
