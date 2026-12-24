@@ -125,7 +125,7 @@ export default {
     {
       id: "missing-ends",
       title: "Missing ends",
-      text: "A row that lacks one end breaks its band, and nothing is made up in between. One row between two gaps is drawn as a narrow column. A line over the bands goes its own way, with gaps of its own.",
+      text: "A row that lacks one end breaks its band, and nothing is made up in between. One row between two gaps is drawn as a narrow column. A line over the bands goes its own way, with gaps of its own. Where both ends are the same for several rows, a band has no width: set `edges` to keep it in sight.",
     },
     {
       id: "forecasts",

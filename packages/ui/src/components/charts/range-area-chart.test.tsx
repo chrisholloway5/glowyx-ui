@@ -139,6 +139,32 @@ describe("RangeAreaChart", () => {
     expect(samples[2]).toContain("38%");
   });
 
+  it("shows the inner band of a fan as strong as its sample when the outer one is switched off", () => {
+    const fan = {
+      nested: true,
+      ranges: [usual, { key: "inner", label: "50%", low: "innerLow", high: "innerHigh" }],
+      data: days.map((row) => ({ ...row, innerLow: 13, innerHigh: 15 })),
+    } as const;
+    const strength = () => Number(slots("band-fill").at(-1)?.getAttribute("fill-opacity"));
+    const { unmount } = render(chart(fan));
+    // On top of the 18% of the outer one.
+    expect(strength()).toBeCloseTo(0.24, 2);
+    unmount();
+    render(chart({ ...fan, hiddenSeries: ["usual"] }));
+    expect(strength()).toBeCloseTo(0.38, 2);
+  });
+
+  it("sums up a line from its first day to its last, however the rows are sorted", () => {
+    const data = ["2026-05-03", "2026-05-02", "2026-05-01"].map((day, i) => ({
+      day,
+      low: 1,
+      high: 9,
+      today: 3 - i,
+    }));
+    render(chart({ data, indexScale: "time" }));
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription(/Today: from 1 to 3/);
+  });
+
   it("tells two bands apart by their fill and their edges", () => {
     render(
       chart({

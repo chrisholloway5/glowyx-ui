@@ -20,7 +20,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { centredInside } from "../../lib/chart-axis-math.js";
 import { seriesStyle } from "../../lib/chart-marks.js";
-import { rowNames } from "../../lib/chart-row-names.js";
+import { readRows } from "../../lib/chart-row-names.js";
 import { sampleLines, type TimeKey } from "../../lib/chart-sampling.js";
 import type { IndexScaleKind } from "../../lib/chart-scales.js";
 import {
@@ -31,6 +31,7 @@ import {
   type StackSpan,
 } from "../../lib/chart-shapes.js";
 import { fillTemplate, summarizeSeries } from "../../lib/chart-summary.js";
+import { tooltipLines } from "../../lib/chart-tooltip-lines.js";
 import {
   type ChartSeries,
   colorOf,
@@ -110,8 +111,10 @@ const tint = (color: string, share: number) =>
 type Spans = readonly (StackSpan | null)[];
 
 interface BandsProps {
-  /** For each band: its place among the frame's series, its own colour, and how much of it is laid on. */
-  bands: readonly { series: number; color: string; alpha: number }[];
+  /** For each band: its place among the frame's series, its own colour, and how much of that shows. 0 is a pattern. */
+  bands: readonly { series: number; color: string; share: number }[];
+  /** Whether each lies on the one before it. */
+  nested: boolean;
   /** The place of the line that a fan opens from. */
   from: number | null;
   curve: ChartCurve;
@@ -129,10 +132,15 @@ function opened(frame: ChartFrameView, series: number, from: number | null): Spa
   return spans;
 }
 
-function Bands({ bands, from, curve, edges }: BandsProps) {
+function Bands({ bands, nested, from, curve, edges }: BandsProps) {
   const frame = useChartFrame("RangeAreaChart");
   const { slot, order } = frame;
   const shown = bands.filter(({ series }) => !frame.series[series]?.hidden);
+  // What is laid on the band below, so that the two together are as strong as the sample in the legend.
+  const alphas = shown.map(({ share }, i) => {
+    const below = nested ? (shown[i - 1]?.share ?? 0) : 0;
+    return 1 - (1 - share) / (1 - below);
+  });
   const rows = drawnRows(frame);
   const placeOf = new Map(order.map((row, i) => [row, i]));
   const spans = shown.map(({ series }) => opened(frame, series, from));
@@ -187,7 +195,7 @@ function Bands({ bands, from, curve, edges }: BandsProps) {
     }
   });
   const paths = layerPaths(layers, curve);
-  const patterned = layers.some(({ band }) => (shown[band]?.alpha ?? 0) === 0);
+  const patterned = layers.some(({ band }) => shown[band]?.share === 0);
   const polygons = patterned ? layerPolygons(layers, curve) : [];
   const pathOf = (band: number, part: "band" | "upper" | "lower") =>
     layers.map((layer, i) => (layer.band === band ? (paths[i]?.[part] ?? "") : "")).join("");
@@ -208,14 +216,14 @@ function Bands({ bands, from, curve, edges }: BandsProps) {
   return (
     <div data-slot={`${slot}-bands`} aria-hidden="true" className="absolute inset-0" style={clip}>
       <svg {...svg} aria-hidden="true" data-slot={`${slot}-fills`}>
-        {shown.map(({ color, alpha }, band) =>
-          alpha > 0 ? (
+        {shown.map(({ color, share }, band) =>
+          share > 0 ? (
             <path
               key={names[band]}
               data-slot={`${slot}-band-fill`}
               data-series={names[band]}
               d={pathOf(band, "band")}
-              fillOpacity={round(alpha)}
+              fillOpacity={round(alphas[band] as number)}
               className={cn("fill-(--chart-color) forced-colors:fill-none", faded(band))}
               style={colorOf(color)}
             />
@@ -223,7 +231,7 @@ function Bands({ bands, from, curve, edges }: BandsProps) {
         )}
       </svg>
       {layers.map(({ band }, i) =>
-        shown[band]?.alpha === 0 ? (
+        shown[band]?.share === 0 ? (
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: pieces between gaps are positions
             key={`${names[band]} ${i}`}
@@ -330,6 +338,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RangeAreaChart(
     baseline = "data",
     lowLabel = "{name}, low",
     highLabel = "{name}, high",
+    className,
     children,
     ...props
   },
@@ -363,12 +372,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RangeAreaChart(
       ? seriesStyle(place, range.color).color
       : (range.color ?? ranges[0]?.color ?? seriesStyle(0, lines[0]?.color).color);
     const share = several ? 0.24 : (own[i] ?? 0);
-    const below = several || i === 0 ? 0 : (own[i - 1] ?? 0);
     return {
       series: place,
       color,
-      // What is laid on the band below, so that the two together are as strong as the sample in the legend. A pattern is 0.
-      alpha: several && place > 0 ? 0 : 1 - (1 - share) / (1 - below),
+      share: several && place > 0 ? 0 : share,
       sample: several ? color : tint(color, share),
     };
   });
@@ -418,15 +425,15 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RangeAreaChart(
     })),
   ];
 
-  const names = rowNames(data, index, { kind: indexScale, locale, timeZone });
+  const { names, order } = readRows(data, index, { kind: indexScale, locale, timeZone });
   const summary = (shown: readonly number[]) => {
     const seen = shown.filter((s) => s < lines.length);
     return [
       seen.length > 0
         ? summarizeSeries(
-            names,
+            order.map((row) => names[row] as string),
             seen.map((s) => ({ label: lines[s]?.label ?? "" })),
-            seen.map((s) => lineValues[s] ?? []),
+            seen.map((s) => order.map((row) => lineValues[s]?.[row] ?? null)),
             { formatValue: write, text: words },
           )
         : "",
@@ -460,6 +467,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RangeAreaChart(
       {...props}
       ref={ref}
       slot="range-area-chart"
+      className={cn(tooltipLines, className)}
       data={data}
       index={index as never}
       series={series as never}
@@ -500,6 +508,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RangeAreaChart(
       <ChartPlot>
         <Bands
           bands={bands}
+          nested={nested}
           from={nested && lines.length > 0 ? 0 : null}
           curve={curve}
           edges={edges || several}

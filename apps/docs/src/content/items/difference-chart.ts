@@ -21,7 +21,7 @@ const differenceChartProps = {
   second: {
     type: "ChartSeries | { value: number, label: string, color?: string }",
     description:
-      "What the first is set against: a second line, such as the plan, or one number for all rows.",
+      'What the first is set against: a second line, such as the plan, or one number for all rows, whose line has the key "fixed level" in hiddenSeries.',
   },
   aboveLabel: {
     type: "string",

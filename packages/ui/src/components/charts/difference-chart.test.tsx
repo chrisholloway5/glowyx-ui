@@ -142,8 +142,39 @@ describe("DifferenceChart", () => {
 
   it("takes one number in place of a second line", () => {
     render(chart({ second: { value: 90, label: "Limit" } }));
-    expect(new Set(line("level")).size).toBe(1);
+    expect(new Set(line("fixed level")).size).toBe(1);
     expect(slider()).toHaveAttribute("aria-valuetext", "Mar: Actual 84, Limit 90, Below -6 -6.7%");
+  });
+
+  it("keeps the number apart from a field that is called level", () => {
+    const data = [3, 5].map((level, i) => ({ day: `${i}`, level }));
+    render(
+      <DifferenceChart
+        data={data}
+        index="day"
+        first={{ key: "level", label: "Water" }}
+        second={{ value: 4, label: "Flood" }}
+        label="Sales"
+        animate="none"
+      />,
+    );
+    expect(new Set(slots("line").map((path) => path.dataset.series)).size).toBe(2);
+  });
+
+  it("adds up from the first day on where the latest row comes first", () => {
+    const data = ["2026-05-03", "2026-05-02", "2026-05-01"].map((month, i) => ({
+      month,
+      actual: 10 + 10 ** i,
+      plan: 10,
+    }));
+    render(chart({ data, indexScale: "time", total: true }));
+    const totalAt = (row: number) => {
+      fireEvent.change(slider(), { target: { value: String(row) } });
+      return slider()
+        .getAttribute("aria-valuetext")
+        ?.match(/Total so far (.+)$/)?.[1];
+    };
+    expect([1, 0].map(totalAt)).toEqual(["+110", "+100"]);
   });
 
   it("adds the differences up", () => {

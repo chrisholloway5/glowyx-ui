@@ -19,11 +19,12 @@ import { useChartMotion } from "../../hooks/use-chart-motion.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
-import { rowNames } from "../../lib/chart-row-names.js";
+import { readRows } from "../../lib/chart-row-names.js";
 import type { TimeKey } from "../../lib/chart-sampling.js";
 import type { IndexScaleKind } from "../../lib/chart-scales.js";
 import { type ChartCurve, layerPolygons } from "../../lib/chart-shapes.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
+import { tooltipLines } from "../../lib/chart-tooltip-lines.js";
 import {
   type ChartSeries,
   colorOf,
@@ -93,8 +94,8 @@ type ErasedProps = Omit<DifferenceChartOwnProps<object>, "index" | "first" | "se
     idKey?: never | undefined;
   };
 
-/** The key of a second line that is one number, and has no field. */
-const LEVEL = "level";
+/** The key of a second line that is one number, and has no field. Nobody calls a field so, as they do "level". */
+const LEVEL = "fixed level";
 
 /** From which to which place a list has values without a gap. One alone is too short for a fill. */
 function runsOf(list: readonly (number | null)[]): [from: number, to: number][] {
@@ -274,6 +275,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DifferenceChart(
     differenceNote = "{first} is above {second} in {above} of {count} rows and below in {below}.",
     curve = "linear",
     baseline = "data",
+    className,
     children,
     ...props
   },
@@ -300,11 +302,15 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DifferenceChart(
     const other = values[1][row] ?? null;
     return value === null || other === null ? null : value - other;
   });
+  const { names, order } = readRows(data, index, { kind: indexScale, locale, timeZone });
+  // From left to right, whichever row comes first in the data.
+  const sums: (number | null)[] = data.map(() => null);
   let sum: number | null = null;
-  const sums = differences.map((difference) => {
+  for (const row of order) {
+    const difference = differences[row] ?? null;
     if (difference !== null) sum = (sum ?? 0) + difference;
-    return sum;
-  });
+    sums[row] = sum;
+  }
 
   // One format for both lines and what lies between them, or 0.12 less 0.1 would read 0.
   const all = [...values[0], ...values[1]];
@@ -377,6 +383,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DifferenceChart(
       {...props}
       ref={ref}
       slot="difference-chart"
+      className={cn(tooltipLines, className)}
       data={data}
       index={index as never}
       series={lines as never}
@@ -403,7 +410,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DifferenceChart(
           differenceLabel,
           ...(total ? [totalLabel] : []),
         ],
-        rows: rowNames(data, index, { kind: indexScale, locale, timeZone }).map((header, row) => {
+        rows: names.map((header, row) => {
           const part = shareAt(row);
           return {
             header,
