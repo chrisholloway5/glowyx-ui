@@ -27,6 +27,18 @@ for (const width of [140, 170, 220, 420]) {
   });
 }
 
+test("a unit of several words and a long word stay inside", async ({ page }) => {
+  await open(page);
+  const tile = page.getByTestId("long-words");
+  const edge = (await rect(tile)).right;
+  const short = tile.locator("[data-slot=stat-figure-short]");
+  await expect(short).toBeVisible();
+  expect((await rect(short)).right).toBeLessThanOrEqual(edge);
+  expect((await rect(tile.locator("[data-slot=stat-change-from]"))).right).toBeLessThanOrEqual(
+    edge,
+  );
+});
+
 test("a long figure is short in a narrow tile, and whole in a wide one", async ({ page }) => {
   await open(page);
   const million = (width: number) =>
@@ -62,6 +74,14 @@ test("a figure stands at the start from right to left too", async ({ page }) => 
   const stat = page.getByTestId("rtl");
   const figure = await rect(stat.locator("[data-slot=stat-figure-full]"));
   expect(figure.right).toBeCloseTo((await rect(stat)).right, 0);
+});
+
+test("figures stand on one line also where a tile has no change", async ({ page }) => {
+  await open(page);
+  const values = await page.getByTestId("uneven").locator("[data-slot=stat-value]").all();
+  const [one, two, three] = await Promise.all(values.map(rect));
+  expect(one?.top).toBeCloseTo(two?.top ?? 0, 0);
+  expect(three?.top).toBeCloseTo(two?.top ?? 0, 0);
 });
 
 test("a group keeps figures on one line, and a last tile as wide as the others", async ({

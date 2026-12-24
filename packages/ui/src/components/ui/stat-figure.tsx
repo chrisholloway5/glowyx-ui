@@ -75,7 +75,8 @@ export function StatFigure({ value, format, unit, locale, noValueLabel }: StatFi
                   unit={unit}
                   locale={locale}
                   label={null}
-                  className="text-xl"
+                  // A unit of several words is as long as before, and goes on in the next line.
+                  className="wrap-break-word whitespace-normal text-xl"
                 />
               </span>
             )}

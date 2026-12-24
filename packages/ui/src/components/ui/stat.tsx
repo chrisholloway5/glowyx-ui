@@ -267,6 +267,13 @@ export interface StatChangeOwnProps {
 
 export type StatChangeProps = StatChangeOwnProps & Omit<PartProps<"div">, "children">;
 
+/** Whether a number is written as 0, and so has no direction to show: 0.3 without decimals is. */
+function isWrittenAsZero(value: number, format: Intl.NumberFormatOptions): boolean {
+  // Only the digits count here, so in those that can be told from others, whatever the format's are.
+  const digits = { ...format, numberingSystem: "latn" } as Intl.NumberFormatOptions;
+  return !/[1-9]/.test(new Intl.NumberFormat("en-US", digits).format(value));
+}
+
 /** How the figure has changed: an arrow, a signed number and a colour that says whether that is good. */
 export const StatChange = forwardRef<HTMLDivElement, StatChangeProps>(function StatChange(
   {
@@ -284,8 +291,11 @@ export const StatChange = forwardRef<HTMLDivElement, StatChangeProps>(function S
   ref,
 ) {
   const known = typeof value === "number" && Number.isFinite(value) ? value : null;
-  // A percentage has one decimal at most. What it would write as 0% has no direction either.
-  const change = known !== null && !format && Math.abs(known) < 0.0005 ? 0 : known;
+  const change =
+    known !== null &&
+    isWrittenAsZero(known, format ?? { style: "percent", maximumFractionDigits: 1 })
+      ? 0
+      : known;
   const direction = change ? (change > 0 ? "up" : "down") : undefined;
   const verdict =
     direction && good !== "neither" ? (direction === good ? "good" : "bad") : undefined;
@@ -332,7 +342,11 @@ export const StatChange = forwardRef<HTMLDivElement, StatChangeProps>(function S
               {change === null ? noEarlierLabel : noChangeLabel}
             </span>
           )}
-          {from != null && change !== null && <span data-slot="stat-change-from">{from}</span>}
+          {from != null && change !== null && (
+            <span data-slot="stat-change-from" className="wrap-break-word min-w-0">
+              {from}
+            </span>
+          )}
         </div>
       ),
     },
@@ -418,6 +432,10 @@ export const StatGroup = forwardRef<HTMLUListElement, StatGroupProps>(function S
     "stat-group",
     cn(
       "grid list-none",
+      // A tile without a change or a detail among others that have one keeps its room below: a label
+      // that took it would push the figure under the line of the others.
+      "[&:has([data-slot=stat-change])_[data-slot=stat]:not(:has([data-slot=stat-change]))>[data-slot=stat-label]]:grow-0",
+      "[&:has([data-slot=stat-detail])_[data-slot=stat]:not(:has([data-slot=stat-detail]))>[data-slot=stat-label]]:grow-0",
       lines
         ? [
             // Each tile has a line at its start and one above. Those at the edge are pulled out and cut.

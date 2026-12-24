@@ -157,6 +157,16 @@ describe("StatChange", () => {
     expect(seen).toContain("\u2212$300");
   });
 
+  it("has no direction for what its format writes as 0", () => {
+    const whole = { maximumFractionDigits: 0 };
+    const none = { direction: "none", verdict: "none", read: "No change" };
+    expect(change({ value: 0.3, format: whole })).toMatchObject(none);
+    expect(change({ value: -0.001, format: { ...whole, style: "percent" } })).toMatchObject(none);
+    // Digits of another script are digits too.
+    const arabic = { numberingSystem: "arab" } as Intl.NumberFormatOptions;
+    expect(change({ value: 3, format: arabic })).toMatchObject({ direction: "up" });
+  });
+
   it.each([0, -0, 0.0001])("has no direction for %s", (value) => {
     expect(change({ value, from: "from May" })).toMatchObject({
       direction: "none",

@@ -61,11 +61,37 @@ if (root) {
           <StatValue value={3} />
         </Stat>
       </div>
+      <div data-testid="long-words" style={{ width: 150 }}>
+        <Stat surface="card">
+          <StatLabel>Load</StatLabel>
+          <StatValue value={1250} unit="requests per second" locale="en-US" />
+          <StatChange value={0.1} from="Donaudampfschifffahrtselektrizitätenhauptbetriebswerk" />
+        </Stat>
+      </div>
       <div dir="rtl" style={{ width: 300 }}>
         <Stat data-testid="rtl">
           <StatLabel>Orders</StatLabel>
           <StatValue value={12} locale="en-US" />
         </Stat>
+      </div>
+      <div data-testid="uneven" style={{ width: 640 }}>
+        <StatGroup label="Uneven">
+          <Stat>
+            <StatLabel>Orders</StatLabel>
+            <StatValue value={12} />
+          </Stat>
+          <Stat>
+            <StatLabel>Visits</StatLabel>
+            <StatValue value={34} />
+            <StatChange value={0.1} />
+          </Stat>
+          <Stat>
+            <StatLabel>Returns</StatLabel>
+            <StatValue value={5} />
+            <StatDetail>Since Monday</StatDetail>
+            <StatChange value={0} />
+          </Stat>
+        </StatGroup>
       </div>
       <div data-testid="group" style={{ width: 640 }}>
         <StatGroup label="Shop" columns={3} lines>
