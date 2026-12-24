@@ -73,6 +73,7 @@ export function IconGrid({
   groups,
   first,
   look,
+  waiting,
   onOpen,
   onWarm,
 }: {
@@ -81,6 +82,8 @@ export function IconGrid({
   /** The shapes that stand in the HTML. */
   first: Shapes | undefined;
   look: Look;
+  /** Another style is on its way. */
+  waiting: boolean;
   onOpen: (id: string) => void;
   /** Somebody points at an icon, or reaches one: soon it may be opened. */
   onWarm: () => void;
@@ -104,7 +107,9 @@ export function IconGrid({
     // biome-ignore lint/a11y/noStaticElementInteractions: the buttons in it take the keys and the clicks, and this hears them for all
     <div
       ref={root}
-      className="flex flex-col gap-10"
+      aria-busy={waiting || undefined}
+      // On a quick line the style is there before anything fades.
+      className="flex flex-col gap-10 transition-opacity duration-150 aria-busy:opacity-40 aria-busy:delay-200"
       style={
         {
           color: cssColor(look.color),
@@ -124,7 +129,12 @@ export function IconGrid({
       onKeyDown={move}
     >
       {groups.map(({ id, title, icons, href, quiet }) => (
-        <section key={id} aria-labelledby={id} className="flex flex-col gap-3">
+        <section
+          key={id}
+          aria-labelledby={id}
+          // Without script only the first category is drawn here, and the others on their pages.
+          className="flex flex-col gap-3 [@media(scripting:none)]:not-first:hidden"
+        >
           <h2
             id={id}
             className={

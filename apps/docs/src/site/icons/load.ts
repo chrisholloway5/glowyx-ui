@@ -3,6 +3,8 @@ import type { Art, CategoryShapes, IconStyle, Shapes } from "./art";
 import type { Tags } from "./rows";
 
 const kept = new Map<string, Promise<unknown>>();
+/** What has come, for those who can't wait for a promise. */
+const here = new Map<string, unknown>();
 
 /** Fetches a file of public/icons/ once a visit. After a failure the next call tries again. */
 function load<T>(file: string): Promise<T> {
@@ -12,7 +14,10 @@ function load<T>(file: string): Promise<T> {
     if (!response.ok) throw new Error(`${file} answered ${response.status}`);
     return response.json() as Promise<T>;
   });
-  answer.catch(() => kept.delete(file));
+  answer.then(
+    (content) => here.set(file, content),
+    () => kept.delete(file),
+  );
   kept.set(file, answer);
   return answer;
 }
@@ -25,6 +30,10 @@ export async function loadShapes(style: IconStyle, category?: string): Promise<S
   const all = await load<CategoryShapes>(`categories/${category}`);
   return Object.fromEntries(Object.entries(all).map(([id, arts]) => [id, arts[style]]));
 }
+
+/** One icon in all its styles, if its category is here already. */
+export const iconHere = (id: string, category: string) =>
+  (here.get(`categories/${category}`) as CategoryShapes | undefined)?.[id];
 
 /** One icon in all its styles. */
 export async function loadIcon(

@@ -17,17 +17,18 @@ import { ColorField } from "../color-field";
 import {
   type Art,
   cssColor,
+  DEFAULT_LOOK,
   type IconStyle,
   iconStyles,
   inside,
+  isTheme,
   type Look,
   SIZES,
+  TONE,
   themeColors,
 } from "./art";
 
 const titleOf = (style: string) => style.charAt(0).toUpperCase() + style.slice(1);
-/** What duotone's pale part has where nothing else is said, in per cent. */
-const TONE = 25;
 
 /** The five styles, each shown by the same drawing. */
 export function StyleSwitch({
@@ -101,33 +102,46 @@ export function SizeSlider({
   );
 }
 
-/** The colour of all icons, and how strong duotone's pale part is. */
+/** The colour of all icons, how strong duotone's pale part is, and their size where no slider stands beside it. */
 export function ColorSettings({
-  look: { color, tone },
+  look: { size, color, tone },
   duotone,
+  withSize,
   onChange,
+  className,
 }: {
   look: Look;
   duotone: boolean;
-  onChange: (change: { color?: string; tone?: number }) => void;
+  withSize?: boolean;
+  onChange: (change: Partial<Look>) => void;
+  className?: string;
 }) {
-  const own = color !== "" && !(color in themeColors);
+  const own = color !== "" && !isTheme(color);
   return (
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline" className="justify-start px-3">
+          <Button
+            variant="outline"
+            aria-label={withSize ? `Size and colour, ${size} px` : undefined}
+            className={`justify-start px-3 ${className ?? ""}`}
+          >
             <span
               data-swatch=""
               className={`${swatchClass} size-4 rounded-full`}
               style={{ backgroundColor: color ? cssColor(color) : "var(--foreground)" }}
             />
-            Colour
+            {withSize ? `${size} px` : "Colour"}
           </Button>
         }
       />
       <PopoverContent align="end" className="flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-5">
-        <PopoverTitle className="sr-only">Colour of the icons</PopoverTitle>
+        <PopoverTitle className="sr-only">
+          {withSize ? "Size and colour of the icons" : "Colour of the icons"}
+        </PopoverTitle>
+        {withSize ? (
+          <SizeSlider value={size} onValueChange={(next) => onChange({ size: next })} />
+        ) : null}
         <ToggleGroup
           aria-label="Colours of the theme"
           value={own ? [] : [color || "text"]}
@@ -162,7 +176,9 @@ export function ColorSettings({
             max={100}
             step={5}
             value={tone || TONE}
-            onValueChange={(next) => onChange({ tone: next as number })}
+            onValueChange={(next) =>
+              onChange({ tone: next === TONE ? DEFAULT_LOOK.tone : (next as number) })
+            }
             className="gap-0"
           >
             <SliderLabel>Second tone</SliderLabel>

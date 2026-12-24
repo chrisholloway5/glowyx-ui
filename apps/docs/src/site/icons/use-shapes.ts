@@ -15,7 +15,7 @@ const AT_ONCE = 80;
  * change of style.
  *
  * `list` says that other icons are in the list. The last shapes stay until those of another style are
- * there. `failed` when they don't come.
+ * there: `waiting`. `failed` when they don't come.
  */
 export function useShapes(
   root: RefObject<HTMLElement | null>,
@@ -32,10 +32,11 @@ export function useShapes(
     first: Shapes;
     list: unknown;
   },
-): { failed: boolean; retry: () => void } {
+): { waiting: boolean; failed: boolean; retry: () => void } {
   const shapes = useRef<{ style: IconStyle; of: Shapes }>({ style: "outline", of: first });
   const near = useRef(new Set<Element>());
   const [failed, setFailed] = useState(false);
+  const [shown, setShown] = useState<IconStyle>("outline");
   const [turn, setTurn] = useState(0);
 
   const draw = useRef((cell: Element) => {
@@ -55,6 +56,7 @@ export function useShapes(
       (of) => {
         if (!current) return;
         shapes.current = { style, of };
+        setShown(style);
         for (const cell of near.current) draw.current(cell);
       },
       () => {
@@ -93,5 +95,9 @@ export function useShapes(
     };
   }, [root, list]);
 
-  return { failed, retry: () => setTurn((before) => before + 1) };
+  return {
+    waiting: shown !== style && !failed,
+    failed,
+    retry: () => setTurn((before) => before + 1),
+  };
 }

@@ -13,8 +13,16 @@ import {
   useCopy,
   useMediaQuery,
 } from "glowyx-ui";
-import { Check, Copy, Download } from "lucide-react";
-import { type Ref, type RefObject, useEffect, useRef, useState } from "react";
+import { Check, ChevronLeft, ChevronRight, Copy, Download } from "lucide-react";
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { LoadFailed } from "../load-failed";
 import { paintedHex } from "../read-color";
 import { SiteLink } from "../site-link";
@@ -30,9 +38,16 @@ import {
   type Look,
   svgCode,
 } from "./art";
-import { loadIcon } from "./load";
+import { iconHere, loadIcon } from "./load";
 import { StyleSwitch } from "./look-settings";
+import type { IconName } from "./rows";
 import { PixelView, VectorView } from "./views";
+
+/** An icon that this one leads to. */
+interface Neighbour {
+  icon: IconName;
+  category: string;
+}
 
 export interface IconSheetProps {
   open: boolean;
@@ -47,6 +62,11 @@ export interface IconSheetProps {
   style: IconStyle;
   look: Look;
   onNpm: boolean;
+  /** The icons beside it in the list. Without them it is alone. */
+  previous: Neighbour | undefined;
+  next: Neighbour | undefined;
+  /** Shows another icon in its place. */
+  onMove: (id: string) => void;
   onStyle: (style: IconStyle) => void;
   /** Looks for icons of another word. */
   onWords: (words: string) => void;
@@ -55,7 +75,7 @@ export interface IconSheetProps {
   focusAfter: (id: string) => HTMLElement | null;
 }
 
-/** An icon in every style. The last one stays until the next is there. */
+/** An icon in every style: at once when its category is here, so that going from one to the next never blinks. */
 function useArts(id: string, category: string) {
   const [state, setState] = useState<{ id: string; arts?: Readonly<Record<IconStyle, Art>> }>();
   const [turn, setTurn] = useState(0);
@@ -75,9 +95,10 @@ function useArts(id: string, category: string) {
     };
   }, [id, category, turn]);
   const now = state?.id === id ? state : undefined;
+  const arts = iconHere(id, category) ?? now?.arts;
   return {
-    arts: now?.arts,
-    failed: now !== undefined && !now.arts,
+    arts,
+    failed: now !== undefined && !arts,
     retry: () => setTurn((before) => before + 1),
   };
 }
@@ -95,6 +116,19 @@ function save(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
 }
 
+/** A name in quotes goes to the next line whole. A phone has no line that would hold one, so there it runs on. */
+const whole = (code: string): ReactNode =>
+  code.split(/("[^"]+";?)/).map((part, at) =>
+    at % 2 ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one line keep their places
+      <span key={at} className="max-w-full sm:inline-block">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 /** One way to take the icon: what it is, its code when that is short, and its button. */
 function Take({
   name,
@@ -105,6 +139,7 @@ function Take({
   buttonRef,
 }: {
   name: string;
+  /** Empty as long as the drawing isn't there. */
   code: string;
   /** What stands there in place of a long code. */
   line?: string;
@@ -120,7 +155,7 @@ function Take({
           <span className="block text-muted-foreground text-xs">{line}</span>
         ) : (
           <code dir="ltr" className="wrap-anywhere block text-start font-mono text-code leading-5">
-            {code}
+            {whole(code)}
           </code>
         )}
       </span>
@@ -129,6 +164,7 @@ function Take({
         variant="ghost"
         size="sm"
         aria-label={`Copy ${name}`}
+        disabled={!code}
         onClick={(event) => onCopy(code, event.currentTarget)}
         className="shrink-0 px-2"
       >
@@ -140,25 +176,83 @@ function Take({
 }
 
 const TRUE_SIZES = [16, 20, 24, 32, 48];
+/** The name, and the way to the icons beside it, left of the button that closes. */
+const head = "flex items-start justify-between gap-3 pe-10";
+
+function Step({
+  to,
+  way,
+  onMove,
+}: {
+  to: Neighbour;
+  way: "Previous" | "Next";
+  onMove: (to: Neighbour) => void;
+}) {
+  const Arrow = way === "Next" ? ChevronRight : ChevronLeft;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label={`${way}: ${to.icon[1]}`}
+      onClick={() => onMove(to)}
+    >
+      <Arrow aria-hidden="true" className="rtl:-scale-x-100" />
+    </Button>
+  );
+}
 
 /** One icon: large on its grid, as 16 pixels, in every style and size, and every way to take it along. */
 export function IconSheet(props: IconSheetProps) {
-  const { open, id, title, word, onClose, focusAfter } = props;
+  const { open, id, title, word, previous, next, onMove, onClose, focusAfter } = props;
   const phone = useMediaQuery("(max-width: 639px)");
-  const onOpenChange = (next: boolean) => {
-    if (!next) onClose();
+  const onOpenChange = (now: boolean) => {
+    if (!now) onClose();
+  };
+  const [moved, setMoved] = useState(false);
+  if (moved && !open) setMoved(false);
+  const move = (to: Neighbour) => {
+    setMoved(true);
+    onMove(to.icon[0]);
+  };
+  // Their drawings are fetched before somebody asks for them.
+  const near = open ? [previous, next].map((one) => one?.category).join() : "";
+  useEffect(() => {
+    for (const one of near ? [previous, next] : [])
+      if (one) loadIcon(one.icon[0], one.category).catch(() => {});
+  }, [near, previous, next]);
+  /** The arrow keys go on to the next icon, but among the styles, where they go to the next style. */
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    const { key, target, currentTarget } = event;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+    if ((target as Element).closest("[role=group]")) return;
+    const back = (key === "ArrowLeft") === (getComputedStyle(currentTarget).direction === "ltr");
+    const to = back ? previous : next;
+    if (to) move(to);
   };
   const finalFocus = () => focusAfter(id) ?? true;
   // Enter opens an icon, and Enter once more copies it.
   const copyRef = useRef<HTMLButtonElement>(null);
   const about = `${word} icon`;
+  const steps = (
+    <div className="-mt-2 flex shrink-0">
+      {previous ? <Step to={previous} way="Previous" onMove={move} /> : null}
+      {next ? <Step to={next} way="Next" onMove={move} /> : null}
+      <span aria-live="polite" className="sr-only">
+        {moved ? title : ""}
+      </span>
+    </div>
+  );
   if (phone) {
     return (
       <Drawer side="bottom" open={open} onOpenChange={onOpenChange}>
-        <DrawerContent initialFocus={copyRef} finalFocus={finalFocus}>
-          <div className="flex flex-col gap-0.5 pe-10">
-            <DrawerTitle className="text-xl">{title}</DrawerTitle>
-            <DrawerDescription className="first-letter:uppercase">{about}</DrawerDescription>
+        <DrawerContent initialFocus={copyRef} finalFocus={finalFocus} onKeyDown={onKeyDown}>
+          <div className={head}>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <DrawerTitle className="text-xl">{title}</DrawerTitle>
+              <DrawerDescription className="first-letter:uppercase">{about}</DrawerDescription>
+            </div>
+            {steps}
           </div>
           <Body {...props} copyRef={copyRef} />
         </DrawerContent>
@@ -167,10 +261,18 @@ export function IconSheet(props: IconSheetProps) {
   }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent initialFocus={copyRef} finalFocus={finalFocus} className="max-w-3xl">
-        <div className="flex flex-col gap-0.5 pe-10">
-          <DialogTitle className="text-xl">{title}</DialogTitle>
-          <DialogDescription className="first-letter:uppercase">{about}</DialogDescription>
+      <DialogContent
+        initialFocus={copyRef}
+        finalFocus={finalFocus}
+        onKeyDown={onKeyDown}
+        className="max-w-4xl"
+      >
+        <div className={head}>
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <DialogTitle className="text-xl">{title}</DialogTitle>
+            <DialogDescription className="first-letter:uppercase">{about}</DialogDescription>
+          </div>
+          {steps}
         </div>
         <Body {...props} copyRef={copyRef} />
       </DialogContent>
@@ -193,28 +295,28 @@ function Body({
 }: IconSheetProps & { copyRef: RefObject<HTMLButtonElement | null> }) {
   const { arts, failed, retry } = useArts(id, category);
   const { copy, status } = useCopy({ resetAfter: 2500 });
-  const [last, setLast] = useState("");
+  const [last, setLast] = useState({ id, name: "" });
   const art = arts?.[style];
 
   if (failed) return <LoadFailed what="icon" retry={retry} />;
 
   const take = (name: string) => ({
     name,
-    copied: status === "copied" && last === name,
+    copied: status === "copied" && last.id === id && last.name === name,
     onCopy: (code: string, near: Element) => {
-      setLast(name);
+      setLast({ id, name });
       copy(code, { near });
     },
   });
   const said = {
     idle: "",
     copying: "",
-    copied: `Copied: ${last}`,
+    copied: `Copied: ${last.name}`,
     failed: "Couldn't copy. This browser doesn't let the page write to the clipboard.",
   }[status];
 
   return (
-    <div className="grid gap-x-8 gap-y-5 sm:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="grid gap-x-8 gap-y-5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
       <div className="grid grid-cols-2 gap-3 self-start sm:grid-cols-1">
         <VectorView art={art} look={look} />
         <PixelView art={art} look={look} />

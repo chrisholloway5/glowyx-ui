@@ -46,7 +46,7 @@ test("every icon is a button with its name, and only those near the window are d
 
   await page.mouse.move(800, 1000);
   for (let turn = 0; turn < 6; turn += 1) {
-    expect(await drawn(page)).toBeGreaterThan(60);
+    await expect.poll(() => drawn(page)).toBeGreaterThan(60);
     expect(await drawn(page)).toBeLessThanOrEqual(400);
     await page.mouse.wheel(0, 1700);
     await page.waitForTimeout(100);
@@ -185,6 +185,103 @@ test("an icon opened from an address is copied and downloaded as it looks", asyn
   await expect(words(page)).toHaveValue("forward");
 });
 
+test("the Back button closes an icon and keeps what was typed and chosen", async ({ page }) => {
+  await open(page);
+  await words(page).fill("calendar");
+  // At once, before the words are in the address.
+  await words(page).press("Enter");
+  const sheet = page.getByRole("dialog", { name: "Calendar" });
+  await expect(sheet).toBeVisible();
+  await expect(page).toHaveURL(/icon=calendar/);
+  await sheet.getByRole("button", { name: "Solid" }).click();
+  await page.goBack();
+  await expect(sheet).toBeHidden();
+  await expect(words(page)).toHaveValue("calendar");
+  await expect(page).toHaveURL(/\?q=calendar&style=solid$/);
+
+  // Closed in another way, it leaves no step behind that Back would have to take twice.
+  const steps = await page.evaluate(() => history.length);
+  for (let turn = 0; turn < 2; turn += 1) {
+    await icon(page, "Calendar").click();
+    await expect(sheet).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(page).toHaveURL(/\?q=calendar&style=solid$/);
+  }
+  expect(await page.evaluate(() => history.length)).toBe(steps);
+});
+
+test("from an open icon there is a way to the next one", async ({ page }) => {
+  await open(page, `${PAGE}?q=calendar`);
+  const names = await page.locator("[data-icon]").allTextContents();
+  const [first = "", second = ""] = names;
+  await icon(page, first).click();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("button", { name: `Next: ${second}` }).click();
+  await expect(sheet).toHaveAccessibleName(second);
+  await page.keyboard.press("ArrowLeft");
+  await expect(sheet).toHaveAccessibleName(first);
+  // Round to the last one.
+  await page.keyboard.press("ArrowLeft");
+  await expect(sheet).toHaveAccessibleName(names.at(-1) ?? "");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-icon]").last()).toBeFocused();
+});
+
+test("nothing is copied of a drawing that hasn't come yet", async ({ page }) => {
+  let come = () => {};
+  const waited = new Promise<void>((done) => {
+    come = done;
+  });
+  await page.route("**/icons/categories/time.json", async (route) => {
+    await waited;
+    await route.continue();
+  });
+  await open(page, `${PAGE}?icon=calendar`);
+  const svg = page.getByRole("dialog").getByRole("button", { name: "Copy SVG" });
+  await expect(svg).toBeDisabled();
+  come();
+  await expect(svg).toBeEnabled();
+});
+
+test("a style that is on its way says so", async ({ page }) => {
+  let come = () => {};
+  const waited = new Promise<void>((done) => {
+    come = done;
+  });
+  await page.route("**/icons/solid.json", async (route) => {
+    await waited;
+    await route.continue();
+  });
+  await open(page);
+  await page.getByRole("button", { name: "Solid" }).click();
+  await expect(page.locator("main [aria-busy=true]")).toHaveCount(1);
+  come();
+  await expect(page.locator('[data-drawn^="solid"]').first()).toBeAttached();
+  await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
+});
+
+test("words of the address that mean nothing are left out", async ({ page }) => {
+  await open(page, `${PAGE}?category=constructor&color=toString&style=loud`);
+  await expect(found(page)).toHaveText(`${counts.drawings.toLocaleString("en")} icons`);
+  await expect(icon(page, "Brain").locator("svg")).toHaveAttribute("data-drawn", "outline brain");
+});
+
+test("a phone shows icons in its first view, and has every setting", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await open(page);
+  await expect(icon(page, "Agent steps")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("combobox", { name: "Category" })).toBeVisible();
+  await page.getByRole("button", { name: "Duotone" }).click();
+  await page.getByRole("button", { name: "Size and colour, 24 px" }).click();
+  await page.getByRole("slider", { name: "Size" }).press("End");
+  // Back where it began, the second tone isn't a choice any more.
+  await page.getByRole("slider", { name: "Second tone" }).press("ArrowRight");
+  await expect(page).toHaveURL(/tone=30/);
+  await page.getByRole("slider", { name: "Second tone" }).press("ArrowLeft");
+  await expect(page).toHaveURL(/\?style=duotone&size=48$/);
+});
+
 test("shapes that don't come can be asked for again", async ({ page }) => {
   await page.route("**/icons/solid.json", (route) => route.abort());
   await open(page);
@@ -214,6 +311,20 @@ test.describe("without script", () => {
     await expect(words(page)).toBeHidden();
     await expect(page.getByRole("button", { name: "Solid" })).toBeHidden();
     await expect(page.getByRole("link", { name: "Weather" })).toBeVisible();
+  });
+
+  test("the page of all icons shows no empty boxes, and leads to the categories", async ({
+    page,
+  }) => {
+    await page.goto(PAGE);
+    const empty = await page
+      .locator("[data-icon]")
+      .evaluateAll((all) =>
+        all.filter((one) => one.checkVisibility() && !one.querySelector("path")),
+      );
+    expect(empty).toHaveLength(0);
+    const categories = page.getByRole("navigation", { name: "Categories" }).getByRole("link");
+    await expect(categories).toHaveCount(Object.keys(iconGroups).length);
   });
 });
 

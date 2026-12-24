@@ -33,19 +33,22 @@ import {
   DEFAULT_LOOK,
   type IconStyle,
   isIconStyle,
+  isTheme,
   type Look,
   type Shapes,
   SIZES,
-  themeColors,
 } from "./art";
 import { IconGrid, type IconGroup } from "./icon-grid";
 import type { IconSheetProps } from "./icon-sheet";
 import { loadTags } from "./load";
 import { ColorSettings, SizeSlider, StyleSwitch } from "./look-settings";
 import { type IconName, iconRow, suggestions, type Tags } from "./rows";
+import { useOpened } from "./use-opened";
 import { useShapes } from "./use-shapes";
 
 const NAMES = ["category", "style", "size", "color", "tone", "icon"] as const;
+const isCategory = (text: string | undefined): text is string =>
+  text !== undefined && Object.hasOwn(iconGroups, text);
 const titleOf = (category: string) => iconGroups[category]?.title ?? category;
 
 /** Each icon by its id, with its category. */
@@ -83,7 +86,7 @@ function lookOf(values: Readonly<Record<string, string>>): Look {
   const { size, color = "", tone } = values;
   return {
     size: numberOf(size, SIZES[0], SIZES[1]) || DEFAULT_LOOK.size,
-    color: color in themeColors ? color : color ? (readHex(color) ?? "") : "",
+    color: isTheme(color) ? color : (readHex(color) ?? ""),
     tone: numberOf(tone, 1, 100),
   };
 }
@@ -147,11 +150,13 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
   const inputId = useId();
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const [{ q, values }, change] = useListQuery(NAMES);
+  const [query, change] = useListQuery(NAMES);
+  const { q, values } = query;
+  const { open, close } = useOpened(query, NAMES, change);
   const { tags, settled } = useTags();
   const { Sheet, load: loadSheet, failed: sheetFailed } = useSheet();
 
-  const chosen = values.category && values.category in iconGroups ? values.category : undefined;
+  const chosen = isCategory(values.category) ? values.category : undefined;
   const category = only ?? chosen;
   const style = isIconStyle(values.style) ? values.style : "outline";
   const look = lookOf(values);
@@ -193,15 +198,15 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
   const total = category ? (iconGroups[category]?.count ?? 0) : byId.size;
 
   const jump = useRef(false);
-  const top = useRef<HTMLDivElement>(null);
+  const start = useRef<HTMLDivElement>(null);
   // Somebody who looks for another thing from far down the list wants its first icons.
   // biome-ignore lint/correctness/useExhaustiveDependencies: another list is what it waits for
   useLayoutEffect(() => {
-    if (!jump.current || !top.current) return;
+    if (!jump.current || !start.current) return;
     jump.current = false;
-    const { scrollMarginTop } = getComputedStyle(top.current);
-    if (top.current.getBoundingClientRect().top < Number.parseFloat(scrollMarginTop))
-      top.current.scrollIntoView({ block: "start", behavior: "instant" });
+    const { scrollMarginTop } = getComputedStyle(start.current);
+    if (start.current.getBoundingClientRect().top < Number.parseFloat(scrollMarginTop))
+      start.current.scrollIntoView({ block: "start", behavior: "instant" });
   }, [groups]);
 
   const shapes = useShapes(root, { style, category, first, list: groups });
@@ -216,21 +221,30 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
     jump.current = true;
     change(given);
   };
-  const open = (id: string) => set("icon", id);
-  const setLook = ({ color, tone }: { color?: string; tone?: number }) =>
+  const setLook = ({ size, color, tone }: Partial<Look>) =>
     change({
       values: {
+        ...(size !== undefined && { size: size === DEFAULT_LOOK.size ? "" : `${size}` }),
         ...(color !== undefined && { color: color.replace("#", "") }),
-        ...(tone !== undefined && { tone: `${tone}` }),
+        ...(tone !== undefined && { tone: tone ? `${tone}` : "" }),
       },
     });
+  const setCategory = (next: string) => seek({ values: { category: next } });
+
+  // The icons before and after the open one, in the order of the list and round its ends.
+  const inList = groups.flatMap(({ icons: names }) => names);
+  const at = inList.findIndex(([id]) => id === shown?.icon[0]);
+  const beside = (by: number) => {
+    const next = inList[(at + by + inList.length) % inList.length];
+    return at >= 0 && inList.length > 1 && next ? byId.get(next[0]) : undefined;
+  };
 
   return (
     <div className="@container flex flex-col">
       <div
-        className={`${FADE} sticky top-(--head) z-10 -mx-1 bg-background px-1 pt-2 pb-1 [@media(scripting:none)]:hidden`}
+        className={`${FADE} sticky top-(--head) z-10 -mx-1 flex gap-3 bg-background px-1 pt-2 pb-1 [@media(scripting:none)]:hidden`}
       >
-        <div className="relative">
+        <div className="relative min-w-0 flex-1">
           <label htmlFor={inputId} className="sr-only">
             Find an icon
           </label>
@@ -264,10 +278,18 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
             className="ps-9"
           />
         </div>
+        {only ? null : (
+          <CategorySelect
+            value={chosen}
+            onValueChange={setCategory}
+            size="lg"
+            className="w-48 @max-2xl:hidden"
+          />
+        )}
       </div>
       {/* In a high and wide window it stays too: a look is chosen while looking at any of the icons. */}
       <div
-        className={`${FADE} -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 bg-background px-1 pt-2 pb-2 [@media(scripting:none)]:hidden [@media(min-height:44rem)]:@2xl:sticky [@media(min-height:44rem)]:@2xl:top-[calc(var(--head)+3.75rem)] [@media(min-height:44rem)]:@2xl:z-10 @max-2xl:after:hidden [@media(max-height:43.99rem)]:after:hidden`}
+        className={`${FADE} -mx-1 flex flex-wrap items-center gap-x-6 gap-y-2 bg-background px-1 pt-2 pb-2 [@media(scripting:none)]:hidden [@media(min-height:44rem)]:@2xl:sticky [@media(min-height:44rem)]:@2xl:top-[calc(var(--head)+3.75rem)] [@media(min-height:44rem)]:@2xl:z-10 @max-2xl:after:hidden [@media(max-height:43.99rem)]:after:hidden`}
       >
         <StyleSwitch
           value={style}
@@ -277,42 +299,35 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
         />
         <SizeSlider
           value={look.size}
-          onValueChange={(size) => set("size", size === DEFAULT_LOOK.size ? "" : `${size}`)}
-          className="w-auto min-w-32 flex-1 @2xl:max-w-48"
+          onValueChange={(size) => setLook({ size })}
+          className={`w-auto min-w-32 flex-1 @2xl:max-w-48 ${only ? "" : "@max-2xl:hidden"}`}
         />
-        <ColorSettings look={look} duotone={style === "duotone"} onChange={setLook} />
-      </div>
-      <div
-        ref={top}
-        className="flex scroll-mt-[calc(var(--head)+3.75rem)] items-center justify-between gap-4 pt-1 pb-5 [@media(min-height:44rem)]:@2xl:scroll-mt-[calc(var(--head)+8.5rem)]"
-      >
-        <p role="status" className={only && !words ? "sr-only" : "text-muted-foreground text-sm"}>
+        <ColorSettings
+          look={look}
+          duotone={style === "duotone"}
+          onChange={setLook}
+          className={only ? "" : "@max-2xl:hidden"}
+        />
+        {/* On a phone one row holds both, so that the first icons are in the window. */}
+        {only ? null : (
+          <div className="flex w-full gap-2 @2xl:hidden">
+            <CategorySelect value={chosen} onValueChange={setCategory} className="min-w-0 flex-1" />
+            <ColorSettings look={look} duotone={style === "duotone"} withSize onChange={setLook} />
+          </div>
+        )}
+        <p
+          role="status"
+          className="sr-only text-muted-foreground text-sm tabular-nums @4xl:not-sr-only @4xl:ms-auto"
+        >
           {words
             ? `${count} of ${total.toLocaleString("en")} icons`
             : `${total.toLocaleString("en")} icons`}
         </p>
-        {only ? null : (
-          <Select
-            items={choices}
-            value={chosen ?? ALL}
-            onValueChange={(next) =>
-              seek({ values: { category: next === ALL ? "" : (next ?? "") } })
-            }
-          >
-            <SelectTrigger aria-label="Category" className="w-44 [@media(scripting:none)]:hidden">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {choices.map(({ value, label }) => (
-                <SelectItem key={value} value={value}>
-                  {label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        )}
       </div>
-
+      <div
+        ref={start}
+        className="scroll-mt-[calc(var(--head)+3.75rem)] pt-4 [@media(min-height:44rem)]:@2xl:scroll-mt-[calc(var(--head)+8.25rem)]"
+      />
       {shapes.failed || (sheetFailed && opened) ? (
         <div className="pb-6">
           <LoadFailed what="style" retry={shapes.failed ? shapes.retry : loadSheet} />
@@ -336,6 +351,7 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
         groups={groups}
         first={first}
         look={look}
+        waiting={shapes.waiting}
         onOpen={open}
         onWarm={loadSheet}
       />
@@ -352,16 +368,52 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
           look={look}
           onNpm={onNpm}
           onStyle={(next) => set("style", next === "outline" ? "" : next)}
-          onWords={(next) =>
-            seek({ q: next, values: { icon: "", ...(!only && { category: "" }) } })
-          }
-          onClose={() => set("icon", "")}
+          onWords={(next) => {
+            jump.current = true;
+            close({ q: next, ...(!only && { values: { category: "" } }) });
+          }}
+          previous={beside(-1)}
+          next={beside(1)}
+          onMove={open}
+          onClose={close}
           focusAfter={(id) =>
             root.current?.querySelector<HTMLElement>(`[data-icon="${id}"]`) ?? input.current
           }
         />
       ) : null}
     </div>
+  );
+}
+
+function CategorySelect({
+  value,
+  onValueChange,
+  size,
+  className,
+}: {
+  value: string | undefined;
+  /** "" for all. */
+  onValueChange: (category: string) => void;
+  size?: "lg";
+  className?: string;
+}) {
+  return (
+    <Select
+      items={choices}
+      value={value ?? ALL}
+      onValueChange={(next) => onValueChange(next && next !== ALL ? next : "")}
+    >
+      <SelectTrigger aria-label="Category" size={size} className={className}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {choices.map(({ value, label }) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -408,7 +460,9 @@ function NothingFound({
         </div>
       ) : null}
       <p className="text-muted-foreground text-sm">
-        Is one missing?{" "}
+        Logos of brands aren’t among these icons:{" "}
+        <TextLink href="https://simpleicons.org">Simple Icons</TextLink> has them. Is something else
+        missing?{" "}
         <TextLink href="https://github.com/chrisholloway5/glowyx-ui/issues/new/choose">
           Ask for it on GitHub
         </TextLink>

@@ -34,6 +34,8 @@ export interface Look {
 }
 export const SIZES = [16, 48] as const;
 export const DEFAULT_LOOK: Look = { size: 24, color: "", tone: 0 };
+/** What duotone's pale part has where nothing else is said, in per cent. */
+export const TONE = 25;
 
 /** The theme's colours for something that is drawn on the page, by their class: `text-primary`. */
 export const themeColors: Readonly<Record<string, string>> = {
@@ -42,7 +44,7 @@ export const themeColors: Readonly<Record<string, string>> = {
   primary: "Primary",
   destructive: "Destructive",
 };
-const isTheme = (color: string) => color in themeColors;
+export const isTheme = (color: string) => Object.hasOwn(themeColors, color);
 
 /** The colour for a style attribute of this site. */
 export const cssColor = (color: string) =>
