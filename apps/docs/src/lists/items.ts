@@ -82,6 +82,8 @@ import drawerItem from "../content/items/drawer.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
+import emptyStateItem from "../content/items/empty-state.ts";
+import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
@@ -283,6 +285,7 @@ import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
+import loadStateItem from "../content/items/load-state.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import matchScoreItem from "../content/items/match-score.ts";
@@ -359,6 +362,7 @@ import searchableSelectItem from "../content/items/searchable-select.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
 import selectItem from "../content/items/select.ts";
+import selectionBarItem from "../content/items/selection-bar.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
@@ -425,6 +429,7 @@ import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useClickOutsideItem from "../content/items/use-click-outside.ts";
+import useConnectionItem from "../content/items/use-connection.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
 import useCopyItem from "../content/items/use-copy.ts";
 import useCurrentLinkItem from "../content/items/use-current-link.ts";
@@ -463,6 +468,7 @@ import useNowItem from "../content/items/use-now.ts";
 import useObjectUrlItem from "../content/items/use-object-url.ts";
 import useOptimisticValueItem from "../content/items/use-optimistic-value.ts";
 import useOverflowItemsItem from "../content/items/use-overflow-items.ts";
+import useOverlayBodyItem from "../content/items/use-overlay-body.ts";
 import usePageVisibleItem from "../content/items/use-page-visible.ts";
 import usePanZoomItem from "../content/items/use-pan-zoom.ts";
 import usePartItem from "../content/items/use-part.ts";
@@ -594,10 +600,13 @@ export const items: readonly Item[] = [
   alertActionsItem,
   calloutItem,
   circularProgressItem,
+  emptyStateItem,
   inlineMessageItem,
+  loadStateItem,
   progressItem,
   resultItem,
   resultMarkItem,
+  selectionBarItem,
   skeletonItem,
   skeletonLayoutsItem,
   spinnerItem,
@@ -808,6 +817,7 @@ export const items: readonly Item[] = [
   useAudioLevelItem,
   useBreakpointItem,
   useClickOutsideItem,
+  useConnectionItem,
   useControllableStateItem,
   useCopyItem,
   useDateSegmentsItem,
@@ -899,6 +909,7 @@ export const items: readonly Item[] = [
   durationFormatItem,
   edgeInsetItem,
   effectNumbersItem,
+  emptyStateAnnouncerItem,
   eventLayoutItem,
   feedXmlItem,
   fieldStylesItem,
@@ -932,6 +943,7 @@ export const items: readonly Item[] = [
   navItemClassesItem,
   nearControlItem,
   observeSizeItem,
+  useOverlayBodyItem,
   overlayFrameItem,
   pageLookItem,
   paginationRangeItem,

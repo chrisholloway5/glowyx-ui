@@ -136,10 +136,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Alert Actions](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
+| [Empty State](https://chrisholloway5.github.io/glowyx-ui/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
+| [Load State](https://chrisholloway5.github.io/glowyx-ui/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
 | [Result](https://chrisholloway5.github.io/glowyx-ui/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
+| [Selection Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/selection-bar/) | Appears when things are selected, says how many and offers what to do with them. |
 | [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
 | [Skeleton Layouts](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
 | [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) | A spinning mark that says something is loading. |
@@ -400,6 +403,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useAudioLevel](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-audio-level/) | Measures how loud a microphone or a player is, from 0 to 1, for drawing a voice. |
 | [useBreakpoint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-breakpoint/) | Tells which of Tailwind's widths the window has reached, or picks a value by width. |
 | [useClickOutside](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |
+| [useConnection](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-connection/) | Tells whether requests really get through, not only what the browser believes. |
 | [useControllableState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
 | [useCopy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
 | [useDateSegments](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-date-segments/) | The engine behind date, time and duration fields: one small input for each part. |

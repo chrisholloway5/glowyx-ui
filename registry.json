@@ -1100,6 +1100,18 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "What stands in a list, table or page with nothing in it yet, and what to do.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-message",
       "type": "registry:ui",
       "title": "Inline Message",
@@ -1107,6 +1119,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/inline-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "load-state",
+      "type": "registry:ui",
+      "title": "Load State",
+      "description": "Switches a region between loading, content, empty and failed, and says so once.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/load-state.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1143,6 +1167,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/result-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selection-bar",
+      "type": "registry:ui",
+      "title": "Selection Bar",
+      "description": "Appears when things are selected, says how many and offers what to do with them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/selection-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4174,6 +4210,18 @@
       ]
     },
     {
+      "name": "use-connection",
+      "type": "registry:hook",
+      "title": "useConnection",
+      "description": "Tells whether requests really get through, not only what the browser believes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-connection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-controllable-state",
       "type": "registry:hook",
       "title": "useControllableState",
@@ -5254,6 +5302,18 @@
       ]
     },
     {
+      "name": "empty-state-announcer",
+      "type": "registry:component",
+      "title": "Empty State Announcer",
+      "description": "Reads the words of an Empty State to screen readers, once for each change.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/empty-state-announcer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-layout",
       "type": "registry:lib",
       "title": "Event Layout",
@@ -5646,6 +5706,18 @@
         {
           "path": "packages/ui/src/lib/observe-size.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-overlay-body",
+      "type": "registry:hook",
+      "title": "Overlay Body",
+      "description": "Makes a window's body scroll well: lines at its edges and a Tab stop when needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-overlay-body.ts",
+          "type": "registry:hook"
         }
       ]
     },

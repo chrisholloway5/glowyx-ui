@@ -24,6 +24,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/callout.js",
   "dist/components/ui/card.js",
   "dist/components/ui/container.js",
+  "dist/components/ui/empty-state.js",
   "dist/components/ui/file-type-icon.js",
   "dist/components/ui/hero-parts.js",
   "dist/components/ui/icon-tile.js",

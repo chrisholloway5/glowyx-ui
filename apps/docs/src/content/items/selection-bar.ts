@@ -140,6 +140,7 @@ export default {
   ],
   usage:
     'export function FileActions({ selected, onClear, onDelete }: {\n  selected: string[];\n  onClear: () => void;\n  onDelete: () => Promise<void>;\n}) {\n  return (\n    <SelectionBar count={selected.length} onClear={onClear}>\n      <SelectionBarCount />\n      <SelectionBarActions>\n        <SelectionBarAction variant="destructive" onClick={onDelete}>\n          Delete\n        </SelectionBarAction>\n      </SelectionBarActions>\n      <SelectionBarClear />\n    </SelectionBar>\n  );\n}',
+  clientUsage: true,
   examples: [
     "selection-bar-basic",
     "selection-bar-replace",
