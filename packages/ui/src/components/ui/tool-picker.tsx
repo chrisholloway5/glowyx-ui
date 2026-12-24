@@ -21,6 +21,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { Badge } from "./badge.js";
@@ -362,7 +363,7 @@ export const ToolPickerContent = forwardRef<HTMLDivElement, ToolPickerContentPro
     const { full, fullId, max, running, labels } = usePicker("ToolPickerContent");
     return (
       // In the page while it is closed: the trigger has its words from the items.
-      <BasePopover.Portal container={container} keepMounted>
+      <BasePopover.Portal container={container} className={useThemeScope()} keepMounted>
         <BasePopover.Positioner
           data-slot="tool-picker-positioner"
           className={popupClasses.positioner}

@@ -96,7 +96,7 @@ function classStart(key: string, listed: readonly (string | boolean)[]): string 
 function readerFor(storage: ThemeScriptOptions["storage"], key: string): string {
   if (storage === "none") return "null";
   if (storage !== "cookie") return `localStorage.getItem(${JSON.stringify(key)})`;
-  const name = encodeURIComponent(key).replace(/[.*()]/g, "\\$&");
+  const name = encodeURIComponent(key).replace(/[\\.*()]/g, "\\$&");
   return `decodeURIComponent(d.cookie.match(${JSON.stringify(`(?:^|; )${name}=([^;]*)`)})[1])`;
 }
 

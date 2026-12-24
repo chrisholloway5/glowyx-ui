@@ -19,6 +19,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { cardClasses } from "../../lib/card-classes.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { safeSeconds } from "../../lib/effect-numbers.js";
@@ -219,7 +220,7 @@ export const ExpandingCardContent = forwardRef<HTMLDivElement, ExpandingCardCont
   function ExpandingCardContent({ className, children, container, ...props }, ref) {
     const { size, duration, trigger } = useStore();
     return (
-      <BaseDialog.Portal container={container}>
+      <BaseDialog.Portal container={container} className={useThemeScope()}>
         <BaseDialog.Backdrop
           forceRender
           data-slot="expanding-card-backdrop"

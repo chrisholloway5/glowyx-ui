@@ -311,6 +311,8 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
       })}
       className={cn(
         "relative isolate h-(--glowyx-year-calendar-day) p-0 text-center tabular-nums",
+        // A day that gets the focus must not lie under the heading, which stays at the top.
+        "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+3.5rem)]",
         interactive &&
           "cursor-pointer rounded-md focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
         interactive &&

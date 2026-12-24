@@ -1090,7 +1090,7 @@ export const DocumentViewerToolbar = forwardRef<HTMLElement, DocumentViewerToolb
                   </Tool>
                 )}
                 {file && (
-                  <ToolLink label={labels.download} href={file} download={fileName ?? ""}>
+                  <ToolLink label={labels.download} href={file} download={fileName ?? true}>
                     <DownloadIcon aria-hidden="true" />
                   </ToolLink>
                 )}
@@ -1153,7 +1153,7 @@ export const DocumentViewerToolbar = forwardRef<HTMLElement, DocumentViewerToolb
                       </MenuItem>
                     )}
                     {file && (
-                      <MenuLinkItem href={file} download={fileName ?? ""}>
+                      <MenuLinkItem href={file} download={fileName ?? true}>
                         <DownloadIcon aria-hidden="true" />
                         {labels.download}
                       </MenuLinkItem>
