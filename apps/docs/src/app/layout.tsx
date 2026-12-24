@@ -1,8 +1,8 @@
-import { Toaster } from "glowyx-ui";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SITE_URL } from "../content/site.ts";
+import { SiteToaster } from "../site/site-toaster";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
 
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
-        <Toaster />
+        <SiteToaster />
       </body>
     </html>
   );

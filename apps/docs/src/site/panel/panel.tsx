@@ -57,9 +57,9 @@ const SHOWN = 8;
 /** Long enough that a slider's last step is the one that is seen. */
 const REPLAY_AFTER = 300;
 
-/** Nothing opens folded code then. */
+/** Nothing opens folded code then, and no control does anything. */
 const WITHOUT_SCRIPT =
-  "[data-folded] pre{max-height:none!important}[data-code-head]{display:inline!important}[data-panel-code]::after{display:none}";
+  "[data-panel] [data-needs-script]{display:none!important}[data-folded] pre{max-height:none!important}[data-code-head]{display:inline!important}[data-panel-code]::after{display:none}";
 
 const stages: Readonly<Record<Stage, string>> = {
   center:
@@ -280,7 +280,12 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
                   ) : null}
                 </div>
               ) : null}
-              <MadeUpLinks className={cn(stages[stage], (canPause || ends) && "@max-md:pt-14")}>
+              <MadeUpLinks
+                className={cn(
+                  stages[stage],
+                  stage !== "fill" && (canPause || ends) && "@max-md:pt-14",
+                )}
+              >
                 <Safe key={run}>
                   <GivenContext value={onStage}>{children}</GivenContext>
                 </Safe>

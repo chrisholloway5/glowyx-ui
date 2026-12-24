@@ -4,6 +4,7 @@
  * Without an id it counts them all and names those with fewer than two controls.
  */
 import { pathToFileURL } from "node:url";
+import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
 import type { Control } from "../../apps/docs/src/site/panel/control.ts";
 import { loadItems } from "../items/load.ts";
@@ -14,6 +15,23 @@ const shown = (value: unknown) => (value === undefined ? "–" : JSON.stringify(
 function lineOf({ prop, kind, start, options, range }: Control): string {
   const offers = options ? options.map(String).join(" ") : (range?.join(" ") ?? "");
   return `  ${prop}: ${kind}${offers ? ` (${offers})` : ""}, starts at ${shown(start)}`;
+}
+
+/** What a piece's panel shows, line by line, or why it has none. */
+export function panelLines(item: DrawnItem): string[] {
+  const panel = findPanel(item);
+  if (!panel) {
+    const why = item.panel?.none ?? "no part with a choice stands just once in a scene";
+    return [`no panel (${why})`];
+  }
+  const { scene, stage, moves, controls } = panel;
+  return [
+    `${scene}, stage ${stage}${moves ? `, moves ${moves.how}` : ""}`,
+    ...[...new Set(controls.map(({ part }) => part))].flatMap((part) => [
+      ` ${part}`,
+      ...controls.filter((control) => control.part === part).map(lineOf),
+    ]),
+  ];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
@@ -35,17 +53,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       process.exitCode = 1;
       continue;
     }
-    const panel = findPanel(item);
-    if (!panel) {
-      const why = item.panel?.none ?? "no part with a choice stands just once in a scene";
-      console.log(`${id}: no panel (${why})`);
-      continue;
-    }
-    const { scene, stage, moves, controls } = panel;
-    console.log(`${id}: ${scene}, stage ${stage}${moves ? `, moves ${moves.how}` : ""}`);
-    for (const part of new Set(controls.map((control) => control.part))) {
-      console.log(` ${part}`);
-      for (const control of controls) if (control.part === part) console.log(lineOf(control));
-    }
+    console.log(`${id}: ${panelLines(item).join("\n")}`);
   }
 }

@@ -32,7 +32,7 @@ async function open(page: Page, id: string) {
 /** Changes a control with nothing but keys. */
 async function pressKeys(page: Page, control: Locator) {
   const role = await control.getAttribute("role");
-  const inside = control.locator("input").first();
+  const inside = control.locator("input:not([type=color])").first();
   const chip = control.locator('button[aria-pressed="false"]').first();
   if (role === "switch") return control.press("Space");
   if (role === "combobox") {
@@ -75,7 +75,7 @@ for (const id of pieces) {
       await pressKeys(page, control);
       await expect.poll(() => code.textContent(), String(nameId)).not.toBe(before);
     }
-    const reset = panelOf(page).getByRole("button", { name: "Reset" });
+    const reset = panelOf(page).getByRole("button", { name: "Reset", exact: true });
     await reset.press("Enter");
     await expect(reset).toBeFocused();
     expect(await code.textContent()).toBe(opened);
@@ -117,10 +117,20 @@ test("copies the code as it stands, all of it", async ({ page, context }) => {
   await codeOf(page).hover();
   await panel.getByRole("button", { name: "Copy" }).click();
   await expect
-    .poll(async () => (await page.evaluate(() => navigator.clipboard.readText())).trim())
+    .poll(async () =>
+      (await page.evaluate(() => navigator.clipboard.readText())).trim().replaceAll("\r\n", "\n"),
+    )
     .toMatch(
       /^import \{ Button \} from "glowyx-ui";[\s\S]*<Button variant="outline">Send<\/Button>;\n\}$/,
     );
+});
+
+test("shows a toast once, though the scene brings a Toaster beside the site's", async ({
+  page,
+}) => {
+  await open(page, "toast");
+  await stageOf(page).getByRole("button", { name: "Save changes" }).click();
+  await expect(page.locator("[data-slot=toast]")).toHaveCount(1);
 });
 
 test("folds long code, and brings a change in it into view", async ({ page }) => {
@@ -172,7 +182,7 @@ test("has no Pause where the system asks for less motion, and says why", async (
 
 test("keeps the last colour while another is half typed", async ({ page }) => {
   await open(page, "aurora");
-  const field = panelOf(page).getByRole("textbox", { name: "colors 1" });
+  const field = panelOf(page).getByRole("textbox", { name: "colors 1", exact: true });
   await field.fill("#12");
   await expect(codeOf(page)).toContainText("<Aurora />");
   await field.fill("#123456");

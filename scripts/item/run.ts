@@ -14,6 +14,8 @@ import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Item } from "../../apps/docs/src/content/item.ts";
+import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
+import { panelLines } from "../docs/panels.ts";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { ENTRIES, repo } from "../items/load.ts";
 import { changedPieces, ownerIn, sourcePath } from "./pieces.ts";
@@ -173,7 +175,10 @@ async function run(): Promise<number> {
   // One piece is told of as it goes. Several are checked in one run, and told of one by one.
   const [first] = items;
   const alone = items.length === 1;
-  if (alone && first) console.log(title(first));
+  if (alone && first) {
+    console.log(title(first));
+    if (isDrawn(first)) console.log(`  live panel: ${panelLines(first).join("\n  ")}`);
+  }
   const outcomes = await runSteps(chosen, job, (outcome) => {
     if (alone) console.log(stepLines(outcome).join("\n"));
     else console.error(`${outcome.step}: ${outcome.skipped ?? `${outcome.seconds.toFixed(1)}s`}`);

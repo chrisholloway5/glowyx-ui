@@ -31,6 +31,8 @@ function panelFile({ item, controls, read, stage, moves }: FoundPanel): string {
     "template={__template}",
     ...(moves ? [`moves={${JSON.stringify(moves)}}`] : []),
   ];
+  // The site has a Toaster for all of its pages. It steps aside for the scene's.
+  const toaster = read.names.includes("Toaster");
   return `"use client";
 
 ${HEAD}
@@ -38,7 +40,7 @@ import type { Control as __Control } from "../../site/panel/control.ts";
 import { controlled as __controlled } from "../../site/panel/controlled.tsx";
 import { Panel as __Panel } from "../../site/panel/panel.tsx";
 import type { Template as __Template } from "../../site/panel/print.ts";
-${scene.code.trimEnd()}
+${toaster ? 'import { OwnToaster as __OwnToaster } from "../../site/site-toaster.tsx";\n' : ""}${scene.code.trimEnd()}
 
 const __controls: readonly __Control[] = [
 ${controls.map((control) => `  ${controlCode(control)},`).join("\n")}
@@ -51,7 +53,7 @@ export { __controls as controls, __template as template, ${scene.component} as S
 export default function __Page() {
   return (
     <__Panel ${props.join(" ")}>
-      <${scene.component} />
+      <${scene.component} />${toaster ? "\n      <__OwnToaster />" : ""}
     </__Panel>
   );
 }
