@@ -7,6 +7,7 @@ import { Menu } from "./menu";
 import { SearchButton } from "./search/search-button";
 import { SiteLink } from "./site-link";
 import { ThemeToggle } from "./theme-toggle";
+import { YourTheme } from "./your-theme";
 
 /**
  * The header of every page. Each page draws it, or its layout does, so that a page can hand it a
@@ -16,7 +17,7 @@ import { ThemeToggle } from "./theme-toggle";
 export function SiteHeader({
   tools,
 }: {
-  /** One control of the page's own, before the switches: 40 px wide below 768 px. */
+  /** One control of the page's own, before the switches: 40 px wide below 1280 px. */
   tools?: ReactNode;
 }) {
   return (
@@ -31,6 +32,10 @@ export function SiteHeader({
         </SiteLink>
         <MainNav links={mainLinks} />
         <div className="ms-auto flex flex-wrap items-center gap-1 print:hidden">
+          {/* Its dot alone where the names would break the line. */}
+          <YourTheme
+            className={`max-sm:hidden sm:max-md:[&_a>span:last-child]:sr-only ${tools ? "md:max-[88rem]:[&_a>span:last-child]:sr-only" : "lg:max-xl:[&_a>span:last-child]:sr-only"}`}
+          />
           <SearchButton />
           {tools}
           {/* Below 640 px the menu has them. */}

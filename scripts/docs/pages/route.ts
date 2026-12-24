@@ -54,21 +54,6 @@ export default function Page() {
 `;
 }
 
-/** The page that lists all pieces whose pages stand in one folder of /docs/, when there are some. */
-export function overviewOf(folder: string, all: readonly PageItem[]): [string, string][] {
-  if (!all.some(({ kind }) => kinds[kind].page === folder)) return [];
-  return [
-    [
-      docsPage(folder),
-      route({
-        path: `/docs/${folder}/`,
-        imports: [templateImport("Overview", "overview")],
-        page: `<Overview page=${quote(folder)} />`,
-      }),
-    ],
-  ];
-}
-
 /** The live panel as a page's prop: its scene, and the id of each control by part and prop. */
 function panelProp({ scene, controls }: Panel): string {
   const ids: Record<string, Record<string, string>> = {};

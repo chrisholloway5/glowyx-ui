@@ -28,8 +28,8 @@ export function AllComponents() {
   return (
     <div data-full-width="" className="flex flex-col gap-8">
       <PageHeader title="All components">
-        {inDigits(drawn.length)} components, from a button to a chart. Find one by its looks, or
-        type what it is for.
+        {inDigits(drawn.length)} components, from a button to a chart. Find one by its looks or its
+        job.
       </PageHeader>
       <PieceFinder
         total={drawn.length}

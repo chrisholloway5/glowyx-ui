@@ -402,3 +402,19 @@ test("on paper a page has its content, without the ways to others", async ({ pag
   await expect(sidebarOf(page)).toBeHidden();
   await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
 });
+
+test("the header stays one line high, also in a theme of the visitor's", async ({ page }) => {
+  await page.addInitScript(() => {
+    const worn = (id: string, title: string) =>
+      JSON.stringify({ id, title, css: "html:root{--x:1}", v: "" });
+    localStorage.setItem("glowyx-custom-theme", worn("custom:c=a", "A theme with a long name"));
+    localStorage.setItem("glowyx-custom-fonts", worn("font-onest", "Onest and Lora"));
+  });
+  for (const width of [320, 640, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/docs/components/");
+    if (width >= 640) await expect(page.locator("body > header a[title]")).toBeVisible();
+    const height = await page.locator("body > header").evaluate((el) => el.clientHeight);
+    expect(height, `${width} px wide`).toBeLessThanOrEqual(64);
+  }
+});

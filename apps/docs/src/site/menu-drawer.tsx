@@ -7,6 +7,7 @@ import { doors, guides, nav } from "../generated/nav";
 import { focusPage } from "./focus-on-navigate";
 import { NavGroups } from "./nav-groups";
 import { ThemeToggle } from "./theme-toggle";
+import { YourTheme } from "./your-theme";
 
 export interface MenuDrawerProps {
   open: boolean;
@@ -76,6 +77,11 @@ export function MenuDrawer({ open, onOpenChange, pathname }: MenuDrawerProps) {
             onClick={choose}
           />
         </nav>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: hears of the link inside, which takes the keys */}
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents: Enter on a link is a click */}
+        <div className="flex sm:hidden" onClick={choose}>
+          <YourTheme />
+        </div>
         <div className="mt-auto flex items-center justify-between gap-4 border-border border-t pt-4">
           <a
             href={GITHUB_URL}

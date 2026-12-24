@@ -4,15 +4,15 @@
  */
 @layer components {
   .main-nav {
-    @apply items-center gap-1 text-sm;
+    @apply items-center gap-1 text-sm xl:gap-2;
 
     & a {
-      @apply relative rounded-md px-3 py-2.5 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+      @apply relative rounded-md px-2.5 py-2.5 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
     }
 
     /* On the header's own line. */
     & a[aria-current] {
-      @apply text-foreground after:absolute after:inset-x-3 after:-bottom-[0.8125rem] after:h-0.5 max-lg:after:bottom-0.5 after:bg-foreground forced-colors:after:bg-[CanvasText];
+      @apply text-foreground after:absolute after:inset-x-2.5 after:-bottom-[0.8125rem] after:h-0.5 max-lg:after:bottom-0.5 after:bg-foreground forced-colors:after:bg-[CanvasText];
     }
   }
 
