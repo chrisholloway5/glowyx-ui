@@ -6,13 +6,13 @@ import { componentGroups, loadGroups } from "./tokens.ts";
 
 const library = await loadLibrary();
 /**
- * Code without comments, where an example may stand. A shadow takes the colour of a caller's
- * `shadow-red-500` before its own, which the list doesn't say.
+ * Code without comments, where an example may stand. A field has a second shadow, which nobody sees until
+ * a caller gives it a colour with `shadow-red-500`: the list doesn't say that.
  */
 const code = library.sources
   .filter((path) => /\.tsx?$/.test(path))
   .map((path) => library.read(path).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""))
-  .map((text) => text.replace(/var\(--tw-shadow-color,(rgb\([^()]*\))\)/g, "$1"));
+  .map((text) => text.replace(/[^,]+var\(--tw-shadow-color,transparent\),/g, ""));
 
 /** What each variable has behind its comma, wherever it is read. */
 const fallbacks = new Map<string, Set<string>>();

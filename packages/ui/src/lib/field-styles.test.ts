@@ -25,10 +25,10 @@ describe("fieldClasses", () => {
     expect(cn(raw).split(" ").sort()).toEqual(raw.split(" ").sort());
   });
 
-  // `shadow-red-500` gives the colour in a variable of Tailwind's, which only its own shadows read by themselves.
-  it("lets a caller colour its shadow", () => {
+  // As the class `shadow-xs` does. `shadow-red-500` gives its colour in a variable of Tailwind's.
+  it("has the smallest shadow of the app's theme, and lets a caller colour it", () => {
     const shadow = fieldClasses.box.split(" ").find((name) => name.startsWith("shadow-"));
-    expect(shadow).toContain("0_1px_2px_0_var(--tw-shadow-color,rgb(0_0_0_/_0.05))");
+    expect(shadow).toContain("0_1px_2px_0_var(--tw-shadow-color,transparent),--theme(--shadow-xs)");
     expect(cn(shadow, "shadow-red-500").split(" ")).toEqual([shadow, "shadow-red-500"]);
   });
 

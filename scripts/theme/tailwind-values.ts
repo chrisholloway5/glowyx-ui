@@ -4,6 +4,7 @@ const steps = {
   container: { sm: 24, lg: 32, "3xl": 48 },
   weight: { medium: 500, semibold: 600 },
 } as const;
+const shadowXs = "0 1px 2px 0 rgb(0 0 0 / 0.05)";
 
 /** As the core's `utilities` say. */
 const corners: Record<string, string> = {
@@ -28,6 +29,7 @@ export const resolveTailwind = (value: string) =>
       of(steps.container, name, "rem", whole),
     )
     .replace(/--theme\(--font-weight-(\w+)\)/g, (whole, name) => of(steps.weight, name, "", whole))
+    .replaceAll("--theme(--shadow-xs)", shadowXs)
     .replace(/--theme\(--color-([a-z-]+)\)/g, "var(--$1)")
     .replace(
       /--theme\(--color-([a-z-]+)\/(\d+%)\)/g,

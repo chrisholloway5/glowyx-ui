@@ -11,10 +11,11 @@ export function defaultClasses(of: Element | string | null | undefined): string[
     .filter((name) => name !== "" && !name.includes("revert-layer"));
 }
 
-/** Without our variables, and without a caller's `shadow-red-500`: `var(--glowyx-line,1px)` is `1px`. */
+/** Without our variables: `var(--glowyx-line,1px)` is `1px`. */
 function settled(name: string): string {
-  const [read] = /var\(--(?:glowyx-[\w-]+|tw-shadow-color),/.exec(name) ?? [];
-  if (!read) return name;
+  const [read] = /var\(--glowyx-[\w-]+,/.exec(name) ?? [];
+  // A shadow that nobody sees until a caller gives it a colour isn't part of the look.
+  if (!read) return name.replace(/[^:,]+var\(--tw-shadow-color,transparent\),/, "");
   const start = name.indexOf(read);
   const from = start + read.length;
   let depth = 1;
@@ -31,6 +32,7 @@ function shortName(name: string): string {
   const [, utility, read, slash = ""] =
     /^(.*-)\((?:[a-z]+:)?--glowyx-[\w-]+,(.*)\)(\/(?:\[.*\]|\d+))?$/.exec(name) ??
     /^(.*ring-offset-)\[length:(.*)\]$/.exec(name) ??
+    /^(.*shadow-)\[shadow:(--theme\(.*\))\]$/.exec(name) ??
     [];
   if (!utility || read === undefined) return name;
   // Of two steps the one that counts, as in a small table's `min(--spacing(3),--spacing(2))`.
@@ -40,7 +42,7 @@ function shortName(name: string): string {
   );
   const scale =
     /^--spacing\((.*)\)$/.exec(value) ??
-    /^--theme\(--(?:radius|text|container|font-weight|color)-([\w-]+)\)$/.exec(value);
+    /^--theme\(--(?:radius|text|container|font-weight|color|shadow)-([\w-]+)\)$/.exec(value);
   // `text-sm` brings its line with it.
   const end = slash.startsWith("/[var(--tw-leading,") ? "" : slash;
   if (scale) return `${utility}${scale[1]}${end}`;
