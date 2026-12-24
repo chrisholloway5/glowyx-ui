@@ -292,3 +292,11 @@ test("in a hidden slide, no word shows while it changes", async ({ page }) => {
   await expect(root.locator("[data-state=out]")).toBeAttached();
   expect(await heldAt(root, 200)).toEqual(["hidden", "hidden"]);
 });
+
+test("the old word is gone when the light has crossed", async ({ page }) => {
+  const root = await open(page, "Headline");
+  await expect(root.locator("[data-state=in]")).toHaveText("fast");
+  expect(await heldAt(root, 300)).toEqual(["visible", "visible"]);
+  // Not only out of its window: a slanted letter left a sliver on the edge.
+  expect(await heldAt(root, 600)).toEqual(["hidden", "visible"]);
+});

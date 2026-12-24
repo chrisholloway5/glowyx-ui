@@ -28,13 +28,16 @@ const styles = [
   "@keyframes glowyx-rotating-text-ink{from,45%{color:var(--glowyx-rotating-text-light)}}",
   `@keyframes glowyx-rotating-text-beam{from{transform:translateX(0);opacity:0}10%,80%{opacity:1}to${move(100)};opacity:0}}`,
   "@keyframes glowyx-rotating-text-clock{}",
+  "@keyframes glowyx-rotating-text-gone{to{visibility:hidden}}",
   `${root} [data-state=out]{visibility:hidden}`,
   // Where nothing moves, words that come to an end show the last one.
   `@media (prefers-reduced-motion: reduce),print{${root} [data-rotating-text-final]{display:block}${root} [data-rotating-text-final] ~ [data-rotating-text-slot]{display:none}}`,
   "@media screen and (prefers-reduced-motion: no-preference){",
   `${root} [data-rotating-text-pair]:not([data-ended]){animation:glowyx-rotating-text-clock var(--glowyx-rotating-text-total) linear}`,
-  // Inherited, not visible: a word must not show in a slide or a panel that is hidden.
-  `${root} [data-state=out]{visibility:inherit;animation:glowyx-rotating-text-close ${wipe} forwards}`,
+  // Inherited, not visible: a word must not show in a slide or a panel that is hidden. When its window
+  // is closed it goes for good, or a slanted letter leaves a sliver on the edge. In an animation of its
+  // own, because Chromium moves only transform and opacity off the main thread.
+  `${root} [data-state=out]{visibility:inherit;animation:glowyx-rotating-text-close ${wipe} forwards,glowyx-rotating-text-gone 0s ${change}s forwards}`,
   `${root} [data-state=out] [data-rotating-text-hold]{animation:glowyx-rotating-text-close-hold ${wipe} forwards}`,
   `${root} [data-state=in]{animation:glowyx-rotating-text-open ${wipe}}`,
   `${root} [data-state=in] [data-rotating-text-hold]{animation:glowyx-rotating-text-open-hold ${wipe}}`,
