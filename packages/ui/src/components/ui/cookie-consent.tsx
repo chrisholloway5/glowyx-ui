@@ -914,7 +914,7 @@ export const CookiePreferencesTrigger = forwardRef<HTMLElement, CookiePreference
     return usePart(
       "button",
       "cookie-preferences-trigger",
-      "min-h-6 cursor-pointer rounded-sm text-start underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "min-h-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm text-start underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       {
         type: "button",
         "aria-haspopup": "dialog",

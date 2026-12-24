@@ -761,8 +761,8 @@ function PlayButton({ voice, className }: { voice: VoicePickerVoice; className: 
       data-playing={own ? "" : undefined}
       aria-label={own ? labels.stop(voice.name) : labels.hear(voice.name)}
       className={cn(
-        "relative z-1 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-inherit",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "relative z-1 flex size-9 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full border-0 bg-transparent p-0 text-inherit",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         "transition-[filter] duration-150 hover:brightness-95 motion-reduce:transition-none",
         className,
       )}
@@ -903,7 +903,7 @@ export const VoicePickerItem = forwardRef<HTMLDivElement, VoicePickerItemProps>(
           aria-describedby={describedBy.filter(Boolean).join(" ") || undefined}
           data-slot="voice-picker-choice"
           className={cn(
-            "min-w-0 cursor-pointer outline-none data-disabled:cursor-not-allowed data-readonly:cursor-default",
+            "min-w-0 cursor-(--glowyx-cursor-action,pointer) outline-none data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default",
             popup
               ? [
                   "flex flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 self-stretch py-1.5 pe-2",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { useDataTable } from "../../hooks/use-data-table.js";
 import { Button } from "./button.js";
 import {
@@ -78,8 +79,8 @@ describe("DataTableToolbar", () => {
     for (const name of ["Search", "Share", "Refresh"]) {
       expect(screen.getByRole("button", { name })).toHaveAttribute("data-size", "sm");
     }
-    expect(screen.getByRole("button", { name: "New" })).toHaveClass("h-8");
-    expect(screen.getByRole("button", { name: "Big" })).toHaveClass("h-11");
+    expect(defaultClasses(screen.getByRole("button", { name: "New" }))).toContain("h-8");
+    expect(defaultClasses(screen.getByRole("button", { name: "Big" }))).toContain("h-11");
   });
 
   it("tells what follows how high it is while it sticks", () => {

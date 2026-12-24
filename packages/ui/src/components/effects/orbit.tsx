@@ -393,7 +393,7 @@ export const OrbitItem = forwardRef<HTMLElement, OrbitItemProps>(function OrbitI
         "glowyx pointer-events-auto box-border flex size-(--glowyx-orbit-size) shrink-0 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-card-foreground shadow-sm",
         "p-0 font-medium text-sm no-underline [font-family:inherit]",
         "[&>img]:size-full [&>img]:rounded-full [&>img]:object-cover [&>svg]:size-1/2",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         className,
       ),
     } as Record<string, unknown>),

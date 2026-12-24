@@ -310,16 +310,16 @@ const gridClasses = { with: "grid grid-cols-8", without: "grid grid-cols-7" };
 
 // The one button of a week lies over the whole row, so any of its days can be pressed.
 const weekButton = [
-  "flex size-full cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-muted-foreground tabular-nums [font:inherit] text-[length:min(0.75rem,6cqi)]",
+  "flex size-full cursor-(--glowyx-cursor-action,pointer) items-center justify-center border-0 bg-transparent p-0 text-muted-foreground tabular-nums [font:inherit] text-[length:min(0.75rem,6cqi)]",
   "after:absolute after:inset-0 after:rounded-md after:content-['']",
   "focus-visible:outline-hidden",
-  "disabled:cursor-not-allowed aria-disabled:cursor-not-allowed data-readonly:cursor-default",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default",
 ].join(" ");
 
 // The ring goes around all that a press would choose.
 const weekClasses = [
   "group/week relative isolate mt-1 content-stretch rounded-md",
-  "has-focus-visible:z-10 has-focus-visible:ring-[3px] has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background",
+  "has-focus-visible:z-10 has-focus-visible:ring-(length:--glowyx-ring-width,3px) has-focus-visible:ring-ring has-focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-focus-visible:ring-offset-background",
   "forced-colors:has-focus-visible:outline-2 forced-colors:has-focus-visible:outline-offset-2",
 ].join(" ");
 
@@ -791,9 +791,9 @@ export const WeekPicker = forwardRef<HTMLDivElement, WeekPickerProps>(function W
 
 const triggerHeights: Record<FieldSize, string> = {
   // Not a fixed height: with large text or in a narrow place a week needs two lines.
-  sm: "min-h-8 gap-1.5",
-  md: "min-h-10 gap-2 py-1",
-  lg: "min-h-11 gap-2 py-1",
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-1.5",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-1",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-1",
 };
 
 export interface WeekPickerTriggerOwnProps {

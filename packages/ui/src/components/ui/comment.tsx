@@ -181,7 +181,7 @@ const textSizes: Record<Size, string> = {
 const smallSizes: Record<Size, string> = { sm: "text-xs/5", md: "text-xs/5.5", lg: "text-sm/6" };
 
 const linkClasses =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 export interface CommentHeaderOwnProps {
   /** Who wrote it. Default: that of the comment around it, as for all of these. */
@@ -1010,7 +1010,7 @@ export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
                   tabIndex={-1}
                   aria-hidden="true"
                   data-slot="comment-line"
-                  className="group/line flex min-h-0 w-6 flex-1 cursor-pointer justify-center border-0 bg-transparent p-0"
+                  className="group/line flex min-h-0 w-6 flex-1 cursor-(--glowyx-cursor-action,pointer) justify-center border-0 bg-transparent p-0"
                   onClick={() => branch?.setOpen(false)}
                 >
                   <span

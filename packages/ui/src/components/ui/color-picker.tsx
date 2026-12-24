@@ -496,7 +496,7 @@ export const ColorPickerTrigger = forwardRef<HTMLButtonElement, ColorPickerTrigg
         data-invalid={field.invalid ? "" : undefined}
         data-readonly={readOnly ? "" : undefined}
         className={cn(
-          "relative inline-flex max-w-full cursor-pointer items-center gap-2 text-start",
+          "relative inline-flex max-w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-2 text-start",
           fieldClasses.box,
           fieldClasses.states,
           fieldClasses.height[size],
@@ -563,7 +563,7 @@ const thumbClasses = [
   "pointer-events-none absolute z-10 -ms-2.5 size-5 rounded-full forced-color-adjust-none",
   // Two rings, white and dark, so that one of them is seen on any colour.
   "border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.55),inset_0_0_0_1px_rgb(0_0_0/0.35)]",
-  "group-has-[:focus-visible]/drag:outline-[3px] group-has-[:focus-visible]/drag:outline-ring group-has-[:focus-visible]/drag:outline-offset-2 group-has-[:focus-visible]/drag:outline-solid",
+  "group-has-[:focus-visible]/drag:outline-(length:--glowyx-ring-width,3px) group-has-[:focus-visible]/drag:outline-ring group-has-[:focus-visible]/drag:outline-offset-2 group-has-[:focus-visible]/drag:outline-solid",
   "forced-colors:group-has-[:focus-visible]/drag:outline-[Highlight]",
 ].join(" ");
 // It lies over the whole, so that a screen reader's frame and a tap of its own are in the right place.
@@ -760,7 +760,7 @@ const Track = forwardRef<HTMLDivElement, TrackProps>(function Track(
         data-slot={`${slot}-control`}
         className={cn(
           "relative mx-2.5 h-full flex-1 before:absolute before:-inset-x-2.5 before:inset-y-0",
-          !readOnly && !field.disabled && "cursor-pointer",
+          !readOnly && !field.disabled && "cursor-(--glowyx-cursor-action,pointer)",
         )}
         {...drag}
         style={style}

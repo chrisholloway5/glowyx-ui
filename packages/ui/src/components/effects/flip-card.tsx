@@ -306,7 +306,7 @@ export const FlipCard = forwardRef<HTMLElement, FlipCardProps>(function FlipCard
     "data-flipped": flipped ? "" : undefined,
     className: cn(
       "relative grid min-w-0 grid-cols-[minmax(0,1fr)] print:gap-4",
-      pressAnywhere && "cursor-pointer",
+      pressAnywhere && "cursor-(--glowyx-cursor-action,pointer)",
       className,
     ),
     // On the root, which doesn't turn: a side's edge would slip out from under the pointer.
@@ -348,7 +348,7 @@ function useSide(
     `flip-card-${name}`,
     cn(
       cardClasses,
-      "[grid-area:1/1] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "[grid-area:1/1] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       // Out of the row, so that the front alone says how tall that is.
       scrolls && "absolute inset-0 overflow-y-auto overscroll-contain",
     ),

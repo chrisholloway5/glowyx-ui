@@ -534,7 +534,7 @@ const titleClasses =
   "relative min-w-0 flex-[1_1_8rem] text-start font-medium [line-height:inherit] wrap-anywhere [[data-status=pending]>*>&]:font-normal [[data-status=skipped]>*>&]:font-normal [[data-status=pending]>*>&]:text-muted-foreground [[data-status=skipped]>*>&]:text-muted-foreground";
 
 const foldableClasses =
-  "group/fold flex cursor-pointer items-start gap-1.5 rounded-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "group/fold flex cursor-(--glowyx-cursor-action,pointer) items-start gap-1.5 rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background";
 
 function Chevron() {
   return (

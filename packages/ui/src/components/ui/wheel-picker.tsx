@@ -136,7 +136,7 @@ export const WheelPicker = forwardRef<HTMLDivElement, WheelPickerProps>(function
             // The clear line is what forced colours draw when they take the fill away.
             "border border-transparent bg-muted",
             invalid &&
-              "border-destructive ring-[3px] ring-destructive/25 forced-colors:border-2 forced-colors:border-dashed",
+              "border-destructive ring-(length:--glowyx-ring-width,3px) ring-destructive/25 forced-colors:border-2 forced-colors:border-dashed",
           )}
         />
         {children}
@@ -178,7 +178,7 @@ export type WheelPickerColumnProps<Value extends WheelPickerValue = WheelPickerV
     Omit<HTMLAttributes<HTMLDivElement>, keyof WheelPickerColumnOwnProps | "children">;
 
 const rowClasses = [
-  "flex h-(--glowyx-wheel-picker-row) shrink-0 cursor-pointer snap-center flex-col items-center justify-center px-3 text-center text-muted-foreground",
+  "flex h-(--glowyx-wheel-picker-row) shrink-0 cursor-(--glowyx-cursor-action,pointer) snap-center flex-col items-center justify-center px-3 text-center text-muted-foreground",
   "aria-disabled:cursor-default aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText]",
   "data-selected:font-medium data-selected:text-foreground",
   // As wide as it would be in the middle, or the column would change its width while it rolls.
@@ -493,7 +493,7 @@ function Column<Value extends WheelPickerValue>(
         "relative min-w-0 flex-auto",
         // The row that a key moves, and not the whole column, whose faded ends would fade a ring too.
         "before:pointer-events-none before:absolute before:inset-x-0 before:top-1/2 before:z-10 before:h-(--glowyx-wheel-picker-row) before:-translate-y-1/2 before:rounded-md before:content-['']",
-        "has-focus-visible:before:ring-[3px] has-focus-visible:before:ring-ring",
+        "has-focus-visible:before:ring-(length:--glowyx-ring-width,3px) has-focus-visible:before:ring-ring",
         invalid && "has-focus-visible:before:ring-destructive",
         className,
       )}

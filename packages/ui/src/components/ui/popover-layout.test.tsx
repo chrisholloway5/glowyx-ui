@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import {
   Popover,
   PopoverContent,
@@ -62,7 +63,9 @@ describe("PopoverContent", () => {
       </Popover>,
     );
     const popup = await screen.findByRole("dialog");
-    expect(popup).toHaveClass("flex", "w-72", "flex-col", "gap-3", "p-4", "overflow-y-auto");
+    expect(defaultClasses(popup)).toEqual(
+      expect.arrayContaining(["flex", "w-72", "flex-col", "gap-3", "p-4", "overflow-y-auto"]),
+    );
     expect(popup).not.toHaveAttribute("data-size");
     expect(popup).not.toHaveAttribute("data-padding");
     expect([...popup.children].map(({ localName }) => localName)).toEqual(["h2", "p"]);

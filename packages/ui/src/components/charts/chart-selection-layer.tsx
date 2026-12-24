@@ -112,7 +112,7 @@ export function SelectionLayer({
               event.stopPropagation();
               onClear();
             }}
-            className="flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="flex size-6 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
           >
             <XIcon
               data-slot={`${slot}-selection-clear-icon`}

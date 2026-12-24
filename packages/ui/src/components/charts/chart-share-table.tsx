@@ -56,7 +56,7 @@ const labelClasses = {
 const nameClasses = "flex items-center gap-1.5";
 /** A name that can be picked: as large as a finger needs, and with room for the ring of its focus. */
 const buttonClasses =
-  "min-h-6 min-w-6 cursor-pointer rounded-sm text-start transition-colors duration-150 hover:text-foreground aria-pressed:font-medium aria-pressed:text-accent-foreground forced-colors:aria-pressed:text-[HighlightText] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none";
+  "min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm text-start transition-colors duration-150 hover:text-foreground aria-pressed:font-medium aria-pressed:text-accent-foreground forced-colors:aria-pressed:text-[HighlightText] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none";
 /** On the cells and not on their row, which can't have round corners. */
 const pickedClasses =
   "bg-accent text-accent-foreground [print-color-adjust:exact] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none";

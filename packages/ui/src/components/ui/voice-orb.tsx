@@ -458,7 +458,7 @@ export const VoiceOrb = forwardRef<HTMLElement, VoiceOrbProps>(function VoiceOrb
     cn(
       "relative isolate inline-flex shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 text-foreground [print-color-adjust:exact]",
       // As a button.
-      "[&:is(button,a)]:cursor-pointer focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "[&:is(button,a)]:cursor-(--glowyx-cursor-action,pointer) focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       sizes[size],
     ),
     {

@@ -77,7 +77,7 @@ const frameClasses = [
   fieldClasses.box,
   fieldClasses.frameStates,
   // The shared states ask for an input, which a textarea isn't.
-  "has-[textarea:disabled]:cursor-not-allowed has-[textarea:disabled]:opacity-50 has-[textarea:disabled]:[--field-edge:transparent]",
+  "has-[textarea:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[textarea:disabled]:opacity-50 has-[textarea:disabled]:[--field-edge:transparent]",
   "has-[textarea:disabled]:[&_[data-slot][data-disabled]]:opacity-100",
   "forced-colors:has-[textarea:disabled]:border-[GrayText] forced-colors:has-[textarea:disabled]:text-[GrayText] forced-colors:has-[textarea:disabled]:opacity-100",
   // The handle has a ring of its own. Two would leave open which of them has the focus.
@@ -94,7 +94,7 @@ const boxClasses = [
   "max-h-[min(calc(var(--glowyx-resizable-textarea-max)*1lh+var(--glowyx-resizable-textarea-pad)),80dvh)]",
   // On paper nobody can scroll.
   "print:field-sizing-content print:h-auto print:max-h-none",
-  "focus-visible:outline-hidden disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "focus-visible:outline-hidden disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   fieldClasses.typing,
 ];
 
@@ -133,7 +133,7 @@ const handleClasses = [
 const lineClasses = [
   "h-1 w-8 rounded-full bg-input transition-colors duration-150 motion-reduce:transition-none",
   "group-hover/handle:bg-[color-mix(in_oklab,var(--input)_50%,var(--foreground))]",
-  "group-focus-visible/handle:bg-primary group-focus-visible/handle:ring-[3px] group-focus-visible/handle:ring-ring",
+  "group-focus-visible/handle:bg-primary group-focus-visible/handle:ring-(length:--glowyx-ring-width,3px) group-focus-visible/handle:ring-ring",
   "group-data-dragging/handle:bg-primary",
   "forced-colors:bg-[ButtonText] forced-colors:group-focus-visible/handle:bg-[Highlight] forced-colors:group-focus-visible/handle:outline-2 forced-colors:group-focus-visible/handle:outline-offset-2",
 ];

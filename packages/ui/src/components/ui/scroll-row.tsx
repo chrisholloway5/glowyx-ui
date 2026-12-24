@@ -438,7 +438,7 @@ export const ScrollRowViewport = forwardRef<HTMLElement, ScrollRowViewportProps>
           : "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         fade && fadeClasses,
         // An outline and not a ring: a ring inside the edge lies below what the box holds.
-        "outline-ring focus-visible:outline-[3px] focus-visible:-outline-offset-[3px]",
+        "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px]",
         "print:flex-wrap print:overflow-visible",
       ),
       {
@@ -500,7 +500,7 @@ export const ScrollRowItem = forwardRef<HTMLElement, ScrollRowItemProps>(
 );
 
 const sideClasses = {
-  base: "absolute top-1/2 z-1 inline-flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] border border-border bg-popover text-popover-foreground shadow-md focus-visible:outline-hidden transition-[opacity,background-color] duration-150 hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none [@media(hover:none)]:hidden",
+  base: "absolute top-1/2 z-1 inline-flex -translate-y-1/2 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-popover text-popover-foreground shadow-md focus-visible:outline-hidden transition-[opacity,background-color] duration-150 hover:bg-muted focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none [@media(hover:none)]:hidden",
   size: {
     sm: "size-8 [&_svg]:size-4",
     md: "size-10 [&_svg]:size-4.5",

@@ -275,7 +275,7 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
                 <span
                   data-slot="cause-diagram-name"
                   className={cn(
-                    "wrap-anywhere max-w-full rounded-[calc(var(--radius)*4)] border border-[color-mix(in_oklab,var(--chart-color)_50%,transparent)] bg-[color-mix(in_oklab,var(--chart-color)_12%,var(--card))] px-2.5 py-0.5 font-medium text-card-foreground [print-color-adjust:exact]",
+                    "wrap-anywhere max-w-full rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-[color-mix(in_oklab,var(--chart-color)_50%,transparent)] bg-[color-mix(in_oklab,var(--chart-color)_12%,var(--card))] px-2.5 py-0.5 font-medium text-card-foreground [print-color-adjust:exact]",
                     half.name,
                     upright,
                     ways.name,
@@ -327,7 +327,7 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
                                   onClick={() => setPicked(on ? null : id)}
                                   className={cn(
                                     text,
-                                    "min-h-6 cursor-pointer rounded-sm px-1 text-start underline-offset-4 hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                                    "min-h-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm px-1 text-start underline-offset-4 hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                                     on &&
                                       "bg-primary text-primary-foreground [print-color-adjust:exact] hover:bg-primary hover:text-primary-foreground forced-colors:underline forced-colors:decoration-2",
                                   )}

@@ -535,7 +535,7 @@ export const SetupChecklist = forwardRef<HTMLElement, SetupChecklistProps>(funct
         data-slot="setup-checklist-hint"
         tabIndex={-1}
         className={cn(
-          "text-muted-foreground text-sm wrap-break-word focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "text-muted-foreground text-sm wrap-break-word focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           isFloating
             ? cn(
                 corner,

@@ -257,7 +257,7 @@ export const OpeningHoursStatus = forwardRef<HTMLSpanElement, OpeningHoursStatus
             state === null && "invisible",
             // A ring that stands still. A moving one would draw the eye for as long as it is open.
             state === "open" &&
-              "[&_[data-slot=status-dot]]:ring-[3px] [&_[data-slot=status-dot]]:ring-(--glowyx-tone)/25",
+              "[&_[data-slot=status-dot]]:ring-(length:--glowyx-ring-width,3px) [&_[data-slot=status-dot]]:ring-(--glowyx-tone)/25",
             className,
           )}
         >

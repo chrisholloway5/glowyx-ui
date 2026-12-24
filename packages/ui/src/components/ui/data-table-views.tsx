@@ -250,9 +250,9 @@ const nowOf = (table: ViewedTable, view: TableView) =>
 // ---- The looks.
 
 const heights = {
-  sm: "h-8 gap-1.5 px-2 text-[0.8125rem]",
-  md: "h-10 gap-2 px-2.5 text-sm",
-  lg: "h-11 gap-2 px-3 text-base",
+  sm: "h-(--glowyx-control-sm,--spacing(8)) gap-1.5 px-2 text-[0.8125rem]",
+  md: "h-(--glowyx-control-md,--spacing(10)) gap-2 px-2.5 text-sm",
+  lg: "h-(--glowyx-control-lg,--spacing(11)) gap-2 px-3 text-base",
 };
 
 /** Yellow alone is lost on white. */
@@ -696,7 +696,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
                         openOptions();
                       }}
                       className={cn(
-                        "relative inline-flex min-w-0 max-w-64 cursor-pointer select-none items-center rounded-md font-medium text-muted-foreground transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset data-checked:cursor-default data-checked:text-foreground motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+                        "relative inline-flex min-w-0 max-w-64 cursor-(--glowyx-cursor-action,pointer) select-none items-center rounded-md font-medium text-muted-foreground transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset data-checked:cursor-default data-checked:text-foreground motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
                         heights[size],
                         view === current && entries.length > 0 && "pe-1",
                       )}

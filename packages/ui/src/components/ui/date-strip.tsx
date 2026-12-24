@@ -179,9 +179,9 @@ const tileClasses = [
 
 /** Nothing but a place to press over the whole tile, so that its name is the date and not "Thu 24". */
 const dayClasses = [
-  "absolute inset-0 cursor-pointer rounded-[inherit] border-0 bg-transparent p-0",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
+  "absolute inset-0 cursor-(--glowyx-cursor-action,pointer) rounded-[inherit] border-0 bg-transparent p-0",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
 ].join(" ");
 
 const chosenDay = [

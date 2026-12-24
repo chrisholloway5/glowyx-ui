@@ -508,7 +508,7 @@ export type ConversationListItemProps = ConversationListItemOwnProps &
 
 const rowClasses = cn(
   navItemClasses({ variant: "plain" }),
-  "cursor-pointer border-0 bg-transparent text-foreground",
+  "cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent text-foreground",
   // On the whole row, so that it stays while the pointer is on the menu's button, and while that is open.
   "group-hover/conversation:bg-muted group-has-data-popup-open/conversation:bg-muted",
   "[&[aria-current]:not([aria-current=false])]:bg-secondary [&[aria-current]:not([aria-current=false])]:font-medium",
@@ -820,7 +820,7 @@ function RenameField({ label, title, mounted, className, onEnd }: RenameFieldPro
       className={cn(
         "box-border block w-full min-w-0 rounded-sm border-0 bg-background px-3 text-foreground text-sm inset-ring inset-ring-input",
         "selection:bg-primary selection:text-primary-foreground",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
         // iOS zooms into a field whose text is under 16px.
         "pointer-coarse:min-h-11 pointer-coarse:text-base forced-colors:border",
         className,
@@ -856,9 +856,9 @@ export const ConversationListActions = forwardRef<HTMLDivElement, ConversationLi
           data-slot="conversation-list-actions"
           aria-label={label ?? words.actions(row.title)}
           className={cn(
-            "absolute end-1 top-1/2 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground [&>svg]:size-4",
+            "absolute end-1 top-1/2 flex size-7 -translate-y-1/2 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground [&>svg]:size-4",
             "hover:bg-foreground/10 hover:text-foreground data-popup-open:bg-foreground/10 data-popup-open:text-foreground",
-            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+            "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
             // Unseen it can still be reached with Tab, and then it shows.
             "opacity-0 transition-opacity duration-150 motion-reduce:transition-none focus-visible:opacity-100 data-popup-open:opacity-100 group-hover/conversation:opacity-100 group-has-focus-visible/conversation:opacity-100",
             "pointer-coarse:size-10 pointer-coarse:opacity-100",

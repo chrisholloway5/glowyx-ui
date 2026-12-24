@@ -314,11 +314,11 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
         // A day that gets the focus must not lie under the heading, which stays at the top.
         "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+3.5rem)]",
         interactive &&
-          "cursor-pointer rounded-md focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "cursor-(--glowyx-cursor-action,pointer) rounded-md focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         interactive &&
           !isFilled &&
           "hover:not-aria-disabled:ring-1 hover:not-aria-disabled:ring-input",
-        "aria-disabled:cursor-not-allowed",
+        "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
       )}
     >
       {chosen && chosen !== "selected" && (
@@ -425,7 +425,7 @@ const Month = memo(
               data-month={weeks.flat().find(Boolean)?.date.slice(0, 7)}
               aria-label={label}
               disabled={disabled}
-              className="min-h-6 cursor-pointer rounded-sm px-1 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed"
+              className="min-h-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm px-1 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring disabled:cursor-(--glowyx-cursor-disabled,not-allowed)"
             >
               {title}
             </button>

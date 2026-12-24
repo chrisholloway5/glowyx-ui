@@ -363,7 +363,7 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
                   data-slot="chart-player-thumb"
                   aria-label={label}
                   getAriaValueText={(_, value) => text(value)}
-                  className="size-4 select-none rounded-full border-2 border-primary bg-background shadow-xs has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background forced-colors:border-[Canvas] forced-colors:bg-[ButtonText]"
+                  className="size-4 select-none rounded-full border-2 border-primary bg-background shadow-xs has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[:focus-visible]:ring-offset-background forced-colors:border-[Canvas] forced-colors:bg-[ButtonText]"
                 />
               </Slider.Track>
             </Slider.Control>

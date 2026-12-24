@@ -623,14 +623,14 @@ export const SaveStatus = forwardRef<HTMLSpanElement, SaveStatusProps>(function 
     cn(
       // Holds the hidden text, which would escape a box that scrolls.
       "relative inline-flex min-w-0 max-w-full items-start rounded-sm text-muted-foreground tabular-nums",
-      "outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-2",
+      "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
       "gap-1.5",
       size === "sm" ? "text-[0.8125rem]/5" : "text-sm/6",
       // One place, whatever stands in it. The button is wider, and reaches over its sides.
       iconOnly && ["items-center justify-center", size === "sm" ? "h-5 w-3.5" : "h-6 w-4"],
       variant === "badge" &&
         shown !== "idle" &&
-        "rounded-[calc(var(--radius)*4)] border border-border bg-card px-2.5 py-0.5 font-medium",
+        "rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-card px-2.5 py-0.5 font-medium",
     ),
     {
       ...props,

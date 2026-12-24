@@ -99,7 +99,7 @@ const signs = {
 } as const;
 
 const moreClasses =
-  "relative cursor-pointer rounded-sm text-muted-foreground underline decoration-current/40 underline-offset-[0.2em] transition-colors duration-150 after:absolute after:-inset-x-1 after:-inset-y-1.5 hover:text-foreground hover:decoration-current motion-reduce:transition-none outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:decoration-current";
+  "relative cursor-(--glowyx-cursor-action,pointer) rounded-sm text-muted-foreground underline decoration-current/40 underline-offset-[0.2em] transition-colors duration-150 after:absolute after:-inset-x-1 after:-inset-y-1.5 hover:text-foreground hover:decoration-current motion-reduce:transition-none outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2 focus-visible:decoration-current";
 
 /** Names or facts in one line, joined as the language does it: Ana, Ben and 3 more. */
 export const InlineList = forwardRef<HTMLElement, InlineListProps>(function InlineList(
@@ -202,7 +202,7 @@ export const InlineList = forwardRef<HTMLElement, InlineListProps>(function Inli
         }
         data-slot="inline-list-item"
         className={cn(
-          "rounded-sm outline-ring focus:outline-[3px] focus:outline-offset-2",
+          "rounded-sm outline-ring focus:outline-(length:--glowyx-ring-width,3px) focus:outline-offset-2",
           sentence ? "list-none" : "relative min-w-0 max-w-full list-none wrap-break-word",
           sentence && isList && "inline",
         )}

@@ -413,9 +413,9 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(function
             aria-label={words.use(offer.email)}
             className={cn(
               // Room for the question mark, which would stand alone on a second line.
-              "inline-flex max-w-[calc(100%-1em)] cursor-pointer rounded-sm align-bottom text-foreground underline decoration-muted-foreground underline-offset-3",
+              "inline-flex max-w-[calc(100%-1em)] cursor-(--glowyx-cursor-action,pointer) rounded-sm align-bottom text-foreground underline decoration-muted-foreground underline-offset-3",
               "transition-[text-decoration-color,box-shadow] duration-150 hover:decoration-foreground motion-reduce:transition-none",
-              "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+              "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
             )}
             onClick={() => {
               write(offer.email, "suggestion");
@@ -432,9 +432,9 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(function
         data-slot="email-field-keep"
         aria-label={words.keep(offer.text)}
         className={cn(
-          "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground",
+          "inline-flex size-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-md text-muted-foreground",
           "transition-[color,background-color,box-shadow] duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
-          "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         )}
         onClick={() => {
           refused.current.add(offer.text);

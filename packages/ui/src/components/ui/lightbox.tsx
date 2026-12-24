@@ -411,7 +411,7 @@ export const LightboxTrigger = forwardRef<HTMLAnchorElement, LightboxTriggerProp
     return usePart(
       "a",
       "lightbox-trigger",
-      "block cursor-zoom-in rounded-xl text-inherit no-underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "block cursor-zoom-in rounded-xl text-inherit no-underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       props,
       useMergedRefs(trigger, ref) as unknown as ForwardedRef<HTMLElement>,
       {
@@ -1664,8 +1664,8 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
                 onClick={() => goTo(i)}
                 data-slot="lightbox-thumbnail"
                 className={cn(
-                  "relative grid size-14 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-md bg-muted p-0 text-foreground",
-                  "outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-2",
+                  "relative grid size-14 shrink-0 cursor-(--glowyx-cursor-action,pointer) place-items-center overflow-hidden rounded-md bg-muted p-0 text-foreground",
+                  "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
                   "opacity-65 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none forced-colors:border",
                   // A line inside it is dark, so that the bright one shows on a bright picture too.
                   "aria-[current]:opacity-100 aria-[current]:after:absolute aria-[current]:after:inset-0 aria-[current]:after:rounded-[inherit] aria-[current]:after:border-2 aria-[current]:after:border-foreground aria-[current]:after:inset-ring-1 aria-[current]:after:inset-ring-background forced-colors:aria-[current]:after:border-[Highlight]",

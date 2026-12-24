@@ -475,7 +475,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
           "pointer-coarse:[--code-leading:1.5rem] pointer-coarse:[--code-text:1rem]",
           "min-h-[calc(var(--code-min)*var(--code-leading)+1rem+2px)] max-h-[calc(var(--code-max)*var(--code-leading)+1rem+2px)]",
           "grid scroll-ps-(--code-gutter)",
-          "has-[textarea:disabled]:cursor-not-allowed has-[textarea:disabled]:opacity-50",
+          "has-[textarea:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[textarea:disabled]:opacity-50",
           "forced-colors:has-[textarea:disabled]:border-[GrayText] forced-colors:has-[textarea:disabled]:opacity-100",
           "[--code-bg:var(--field-bg)]",
           look === "plain" && "[--code-bg:var(--background)]",
@@ -574,7 +574,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
               letters,
               spacing,
               "size-full resize-none overflow-hidden rounded-none border-0 bg-transparent text-foreground caret-foreground outline-none",
-              "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+              "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
               isColoured && "text-transparent",
             )}
             render={({ "aria-describedby": described, ...own }) => (
@@ -640,7 +640,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
                 type="button"
                 disabled={disabled}
                 data-slot="code-field-problem"
-                className="cursor-pointer rounded-sm border-0 bg-transparent p-0 text-start text-inherit wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:no-underline pointer-coarse:py-1.5 forced-colors:font-semibold"
+                className="cursor-(--glowyx-cursor-action,pointer) rounded-sm border-0 bg-transparent p-0 text-start text-inherit wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 disabled:hover:no-underline pointer-coarse:py-1.5 forced-colors:font-semibold"
                 onClick={() => goTo(problem)}
               >
                 {problemLabel(problem)}

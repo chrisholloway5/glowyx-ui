@@ -379,7 +379,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaffleChart(
                     data-dimmed={active && active.id !== part ? "" : undefined}
                     className={cn(
                       "transition-opacity duration-150 data-dimmed:opacity-35 motion-reduce:transition-none",
-                      canPick && part !== OTHER_SHARE && "cursor-pointer",
+                      canPick && part !== OTHER_SHARE && "cursor-(--glowyx-cursor-action,pointer)",
                       look.className,
                     )}
                     style={look.style}

@@ -122,7 +122,7 @@ function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>
           <span
             data-slot="sequence-diagram-number"
             className={cn(
-              "flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[calc(var(--radius)*4)] border px-1 text-[0.6875rem] tabular-nums [print-color-adjust:exact]",
+              "flex h-5 min-w-5 shrink-0 items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border px-1 text-[0.6875rem] tabular-nums [print-color-adjust:exact]",
               lit
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground",
@@ -138,7 +138,7 @@ function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>
               data-slot="sequence-diagram-button"
               onClick={() => onPress(number)}
               className={cn(
-                "wrap-anywhere -my-0.5 min-h-6 cursor-pointer rounded-sm text-start underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring @[32rem]/steps:text-center",
+                "wrap-anywhere -my-0.5 min-h-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm text-start underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring @[32rem]/steps:text-center",
                 clear,
               )}
             >

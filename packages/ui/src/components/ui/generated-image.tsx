@@ -229,7 +229,7 @@ function useShown(target: string | undefined) {
 
 const widths = { sm: "max-w-40", md: "max-w-80", lg: "max-w-lg" };
 const surround =
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background";
 
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
@@ -363,7 +363,7 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
           href,
           className: cn(
             "absolute inset-0 block rounded-[inherit] border-0 bg-transparent p-0",
-            render ? "cursor-pointer" : "cursor-zoom-in",
+            render ? "cursor-(--glowyx-cursor-action,pointer)" : "cursor-zoom-in",
             surround,
           ),
         },
@@ -487,7 +487,7 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
           >
             <span
               data-slot="generated-image-word"
-              className="max-w-full rounded-[calc(var(--radius)*4)] bg-background/85 px-2.5 py-1 font-medium text-xs tabular-nums wrap-break-word forced-colors:border"
+              className="max-w-full rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-background/85 px-2.5 py-1 font-medium text-xs tabular-nums wrap-break-word forced-colors:border"
             >
               {word}
               {known && (
@@ -531,9 +531,9 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
               aria-label={alt}
               data-slot="generated-image-choice"
               className={cn(
-                "absolute inset-0 cursor-pointer rounded-[inherit] data-disabled:cursor-not-allowed data-readonly:cursor-default",
+                "absolute inset-0 cursor-(--glowyx-cursor-action,pointer) rounded-[inherit] data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default",
                 "transition-shadow duration-150 motion-reduce:transition-none",
-                "data-checked:ring-2 data-checked:ring-primary data-checked:ring-offset-2 data-checked:ring-offset-background",
+                "data-checked:ring-2 data-checked:ring-primary data-checked:ring-offset-[length:var(--glowyx-ring-offset,2px)] data-checked:ring-offset-background",
                 surround,
                 // Thicker, or nobody would see that the chosen one has the focus too.
                 "data-checked:focus-visible:ring-[5px] data-checked:focus-visible:ring-ring",
@@ -795,7 +795,7 @@ export const GeneratedImageActions = forwardRef<HTMLDivElement, GeneratedImageAc
         data-slot="generated-image-actions"
         className={cn(
           // `dark` turns the tokens inside: on a picture of any colour the buttons are light on dark.
-          "dark absolute end-2 top-2 z-2 flex max-w-[calc(100%-1rem)] flex-wrap justify-end rounded-[calc(var(--radius)*4)] bg-background/75 text-foreground backdrop-blur-sm forced-colors:border forced-colors:bg-[Canvas]",
+          "dark absolute end-2 top-2 z-2 flex max-w-[calc(100%-1rem)] flex-wrap justify-end rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-background/75 text-foreground backdrop-blur-sm forced-colors:border forced-colors:bg-[Canvas]",
           className,
         )}
         {...props}

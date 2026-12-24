@@ -300,7 +300,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                   className={cn(
                     mark.className,
                     "transition-[transform,opacity] duration-150 data-dimmed:opacity-35 motion-reduce:transition-none",
-                    canPick && "cursor-pointer",
+                    canPick && "cursor-(--glowyx-cursor-action,pointer)",
                   )}
                   style={{ ...mark.style, transform: `translate(${push.x}px, ${push.y}px)` }}
                   onClick={canPick ? () => pick(id) : undefined}
@@ -365,7 +365,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                 classes.beside,
                 side > 0 ? "text-left" : "text-right",
                 pressable &&
-                  "group/label min-h-6 min-w-6 cursor-pointer rounded-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                  "group/label min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
               )}
               style={{
                 top: rem(top),

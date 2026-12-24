@@ -75,7 +75,7 @@ export type InfoTipProps = InfoTipOwnProps &
 const triggerClasses = {
   icon: [
     // Out of the line, which it would make higher, and which could break before it.
-    "absolute start-0 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full",
+    "absolute start-0 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center rounded-full",
     "transition-[color,background-color] duration-150 motion-reduce:transition-none",
     "hover:bg-muted data-popup-open:bg-muted",
     // An i in a circle on paper says that something is missing.
@@ -87,12 +87,12 @@ const triggerClasses = {
   },
   size: { sm: "[&>svg]:size-3.5", md: "[&>svg]:size-4" },
   word: [
-    "cursor-pointer rounded-xs underline decoration-dotted decoration-from-font underline-offset-4",
+    "cursor-(--glowyx-cursor-action,pointer) rounded-xs underline decoration-dotted decoration-from-font underline-offset-4",
     "hover:decoration-solid data-popup-open:decoration-solid",
   ].join(" "),
   shared: [
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-    "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+    "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
     "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
   ].join(" "),
 };

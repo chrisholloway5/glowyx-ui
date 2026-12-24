@@ -200,7 +200,7 @@ export const SiteFooterGroup = forwardRef<HTMLElement, SiteFooterGroupProps>(
                     aria-expanded={open}
                     aria-controls={`${id}-links`}
                     onClick={() => setOpen(!open)}
-                    className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-sm py-2 text-start font-medium focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset sm:hidden"
+                    className="flex min-h-11 w-full cursor-(--glowyx-cursor-action,pointer) items-center justify-between gap-3 rounded-sm py-2 text-start font-medium focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset sm:hidden"
                   >
                     <span data-slot="site-footer-toggle-text" className="min-w-0 wrap-anywhere">
                       {heading}

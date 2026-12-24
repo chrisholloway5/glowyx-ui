@@ -361,7 +361,9 @@ function Line({
       data-slot="data-table-filters-option"
       className={cn(
         "relative flex min-h-9 items-center gap-2.5 rounded-sm px-2 py-1 text-sm",
-        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-muted",
+        disabled
+          ? "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50"
+          : "cursor-(--glowyx-cursor-action,pointer) hover:bg-muted",
       )}
     >
       {control}

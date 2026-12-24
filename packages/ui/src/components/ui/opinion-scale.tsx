@@ -121,7 +121,7 @@ const boxClasses = [
   "[@media(hover:hover)]:not-data-checked:not-data-disabled:not-data-readonly:hover:bg-(--glowyx-opinion-scale-hover,var(--muted))",
   "not-data-checked:data-readonly:bg-muted",
   // Over its neighbours, which stand close.
-  "focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "focus-visible:z-10 focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   "forced-colors:data-disabled:border-[GrayText]",
   ...chosen,
 ];
@@ -136,11 +136,11 @@ const dotClasses = [
   "relative size-4 shrink-0 rounded-full border border-(color:--glowyx-opinion-scale-line) bg-background transition-[background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[@media(hover:hover)]:[[role=radio]:hover:not([data-checked],[data-disabled],[data-readonly])>&]:bg-muted",
   "[@media(hover:hover)]:[[role=radio]:hover:not([data-checked],[data-disabled],[data-readonly])>&]:border-foreground",
-  "[[role=radio]:focus-visible>&]:ring-[3px] [[role=radio]:focus-visible>&]:ring-ring [[role=radio]:focus-visible>&]:ring-offset-2 [[role=radio]:focus-visible>&]:ring-offset-background",
+  "[[role=radio]:focus-visible>&]:ring-(length:--glowyx-ring-width,3px) [[role=radio]:focus-visible>&]:ring-ring [[role=radio]:focus-visible>&]:ring-offset-[length:var(--glowyx-ring-offset,2px)] [[role=radio]:focus-visible>&]:ring-offset-background",
   "forced-colors:[[role=radio]:focus-visible>&]:outline-2 forced-colors:[[role=radio]:focus-visible>&]:outline-offset-2",
   "[[data-checked]>&]:border-(color:--glowyx-opinion-scale-edge) [[data-checked]>&]:bg-(--glowyx-opinion-scale-fill) [[data-checked]>&]:[print-color-adjust:exact]",
   // The ring inside tells it from an empty one in print and to people who see no colours.
-  "[[data-checked]>&]:inset-ring-[3px] [[data-checked]>&]:inset-ring-background",
+  "[[data-checked]>&]:inset-ring-(length:--glowyx-ring-width,3px) [[data-checked]>&]:inset-ring-background",
   "[[data-checked]>&]:shadow-[0_0_1rem_color-mix(in_oklab,var(--glowyx-opinion-scale-fill)_calc(var(--glow-dark,0)*60%),transparent)]",
   "forced-colors:[[data-checked]>&]:bg-[Highlight] forced-colors:[[data-disabled]>&]:border-[GrayText] forced-colors:[[data-checked][data-disabled]>&]:bg-[GrayText]",
 ];
@@ -288,9 +288,9 @@ export const OpinionScale = forwardRef<HTMLDivElement, OpinionScaleProps>(functi
         data-last={own.place === lastStep ? "" : undefined}
         aria-labelledby={own.labelledBy}
         className={cn(
-          "relative isolate flex min-w-0 cursor-pointer select-none items-center text-foreground tabular-nums leading-tight focus-visible:outline-hidden",
+          "relative isolate flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center text-foreground tabular-nums leading-tight focus-visible:outline-hidden",
           "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-          "data-checked:font-semibold data-disabled:cursor-not-allowed data-readonly:cursor-default forced-colors:data-disabled:text-[GrayText]",
+          "data-checked:font-semibold data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default forced-colors:data-disabled:text-[GrayText]",
           texts[size],
           step === "none"
             ? fills[tone === "sentiment" ? "neutral" : tone]

@@ -441,10 +441,10 @@ function Handles({
                 data-slot={`${slot}-grab`}
                 aria-hidden="true"
                 className={cn(
-                  "group/grab absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full peer-focus-visible:bg-card peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring peer-focus-visible:outline-hidden",
+                  "group/grab absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full peer-focus-visible:bg-card peer-focus-visible:ring-(length:--glowyx-ring-width,3px) peer-focus-visible:ring-ring peer-focus-visible:outline-hidden",
                   editable &&
                     (locked
-                      ? "pointer-events-auto cursor-not-allowed"
+                      ? "pointer-events-auto cursor-(--glowyx-cursor-disabled,not-allowed)"
                       : "pointer-events-auto touch-none pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-['']"),
                 )}
                 style={spot}

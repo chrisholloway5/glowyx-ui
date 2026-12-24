@@ -206,7 +206,7 @@ function Film({ mediaRef, started, className, ...props }: FilmProps) {
       className={cn(
         // No zoom by a double tap, which goes 10 seconds here.
         "aspect-(--glowyx-video-player-ratio) touch-manipulation",
-        !started && "cursor-pointer",
+        !started && "cursor-(--glowyx-cursor-action,pointer)",
         className,
       )}
       onPointerDown={(event: PointerEvent<HTMLVideoElement>) => {

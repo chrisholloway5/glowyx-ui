@@ -513,7 +513,7 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                           data-slot="returns-picker-all"
                           data-disabled={disabled ? "" : undefined}
                           className={cn(
-                            "flex min-w-0 cursor-pointer items-center gap-3 rounded-t-[calc(var(--radius)-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-not-allowed motion-reduce:transition-none",
+                            "flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-t-[calc(var(--radius)-1px)] border-border border-b px-3 transition-colors duration-150 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) motion-reduce:transition-none",
                             "[@media(hover:hover)]:[&:where(:hover:not([data-disabled]))]:bg-[--theme(--color-foreground/4%)]",
                             density === "compact" ? "min-h-9 py-1.5" : "min-h-11 py-2.5",
                           )}
@@ -672,7 +672,7 @@ function Outcomes({
               className={cn(
                 choiceClasses.surface,
                 choiceClasses.selected,
-                "gap-3 p-3 data-disabled:cursor-not-allowed",
+                "gap-3 p-3 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
                 "[@media(hover:hover)]:[&:where(:hover:not([data-disabled],[data-selected]))]:[--choice-edge:color-mix(in_oklab,var(--input)_60%,var(--foreground))]",
               )}
             >
@@ -793,8 +793,8 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
             // What has opened below it goes on to the edge.
             open && "rounded-b-none",
             disabled
-              ? "cursor-not-allowed forced-colors:text-[GrayText]"
-              : "cursor-pointer [@media(hover:hover)]:hover:bg-[--theme(--color-foreground/4%)]",
+              ? "cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:text-[GrayText]"
+              : "cursor-(--glowyx-cursor-action,pointer) [@media(hover:hover)]:hover:bg-[--theme(--color-foreground/4%)]",
           )}
         >
           <Checkbox
@@ -1158,8 +1158,8 @@ function Photos({
         data-slot="returns-picker-add-photo"
         className={cn(
           "relative inline-flex min-h-16 min-w-0 items-center gap-2 rounded-md border border-input border-dashed bg-background px-4 py-2 text-foreground transition-colors duration-150 motion-reduce:transition-none",
-          "[@media(hover:hover)]:hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring",
-          "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25 has-aria-invalid:has-focus-visible:ring-destructive",
+          "[@media(hover:hover)]:hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-(length:--glowyx-ring-width,3px) has-focus-visible:ring-ring",
+          "has-aria-invalid:border-destructive has-aria-invalid:ring-(length:--glowyx-ring-width,3px) has-aria-invalid:ring-destructive/25 has-aria-invalid:has-focus-visible:ring-destructive",
           "has-disabled:opacity-50 forced-colors:has-disabled:border-[GrayText] forced-colors:has-disabled:text-[GrayText] forced-colors:has-disabled:opacity-100",
           "forced-colors:has-aria-invalid:border-2 forced-colors:has-focus-visible:outline-2",
         )}
@@ -1186,7 +1186,7 @@ function Photos({
           disabled={disabled}
           onChange={add}
           data-slot="returns-picker-photo-input"
-          className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+          className="absolute inset-0 size-full cursor-(--glowyx-cursor-action,pointer) opacity-0 disabled:cursor-(--glowyx-cursor-disabled,not-allowed)"
         />
       </span>
     </div>
@@ -1219,7 +1219,7 @@ function Photo({
         disabled={disabled}
         onClick={(event) => onRemove(event.nativeEvent)}
         data-slot="returns-picker-photo-remove"
-        className="absolute -end-2 -top-2 flex size-6 cursor-pointer items-center justify-center rounded-full border border-border bg-background p-0 text-foreground shadow-xs hover:bg-muted focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed"
+        className="absolute -end-2 -top-2 flex size-6 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full border border-border bg-background p-0 text-foreground shadow-xs hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring disabled:cursor-(--glowyx-cursor-disabled,not-allowed)"
       >
         <XIcon
           aria-hidden="true"

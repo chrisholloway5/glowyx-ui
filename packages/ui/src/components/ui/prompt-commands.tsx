@@ -571,7 +571,7 @@ function PromptCommandsRoot(
                 data-slot="prompt-commands-list"
                 // Browsers let Tab stop at whatever scrolls. While there is a row, Tab chooses it.
                 tabIndex={0}
-                className="max-h-[min(23rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain rounded-[inherit] p-1 [scrollbar-color:var(--input)_transparent] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+                className="max-h-[min(23rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain rounded-[inherit] p-1 [scrollbar-color:var(--input)_transparent] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring"
               >
                 {found.map(draw)}
               </div>
@@ -705,7 +705,7 @@ export const PromptCommandsItem = forwardRef<HTMLElement, PromptCommandsItemProp
       "prompt-commands-item",
       cn(
         popupClasses.item,
-        "cursor-pointer gap-3 px-2 py-1 data-disabled:cursor-default pointer-coarse:min-h-11",
+        "cursor-(--glowyx-cursor-action,pointer) gap-3 px-2 py-1 data-disabled:cursor-default pointer-coarse:min-h-11",
         rowSizes[size],
       ),
       {

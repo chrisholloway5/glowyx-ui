@@ -249,7 +249,7 @@ const frames = {
     "w-full min-w-0 rounded-md text-foreground",
     fieldClasses.frameStates,
     // No box, so a click puts no ring around the panel. The keys do.
-    "focus-within:ring-0 has-[[role=listbox]:focus-visible]:ring-[3px]",
+    "focus-within:ring-0 has-[[role=listbox]:focus-visible]:ring-(length:--glowyx-ring-width,3px)",
   ],
 };
 

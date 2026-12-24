@@ -226,7 +226,7 @@ export const NumberScrub = forwardRef<HTMLElement, NumberScrubProps>(function Nu
       direction === "vertical"
         ? "cursor-ns-resize [touch-action:pan-x_pinch-zoom]"
         : "cursor-ew-resize [touch-action:pan-y_pinch-zoom]",
-      "[[data-disabled]_&]:cursor-not-allowed [[data-readonly]_&]:cursor-default",
+      "[[data-disabled]_&]:cursor-(--glowyx-cursor-disabled,not-allowed) [[data-readonly]_&]:cursor-default",
       "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
     ].join(" "),
     { ...props, children, onPointerDown: start, onClick: click },
@@ -343,10 +343,10 @@ const compactSizes = {
 };
 
 const stepperClasses = [
-  "inline-flex size-6 max-h-full shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex size-6 max-h-full shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "transition-colors duration-150 focus-visible:outline-hidden motion-reduce:transition-none",
-  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring",
-  "disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible forced-colors:data-disabled:opacity-100",
+  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-readonly:invisible forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
 ];
 
@@ -585,7 +585,7 @@ export const NumberFieldCompact = forwardRef<HTMLDivElement, NumberFieldCompactP
             }}
             className={cn(
               fieldClasses.typing,
-              "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent pe-2 text-[length:inherit] text-inherit tabular-nums outline-none disabled:cursor-not-allowed",
+              "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent pe-2 text-[length:inherit] text-inherit tabular-nums outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
               handle === undefined || handle === null ? "ps-2" : "ps-0.5",
               // The word stands in place of a number and is no hint.
               isMixed && "placeholder:text-foreground",

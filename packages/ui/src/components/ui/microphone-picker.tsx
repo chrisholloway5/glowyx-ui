@@ -599,7 +599,7 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
               data-slot="microphone-picker-trigger"
               className={
                 quiet
-                  ? "rounded-[calc(var(--radius)*4)] font-medium not-data-disabled:hover:[--field-bg:var(--muted)]"
+                  ? "rounded-(--glowyx-radius-control,calc(var(--radius)*4)) font-medium not-data-disabled:hover:[--field-bg:var(--muted)]"
                   : undefined
               }
             >

@@ -372,7 +372,7 @@ export const CheckoutSectionTitle = forwardRef<HTMLHeadingElement, CheckoutSecti
       cn(
         "relative flex min-w-0 items-start gap-3 rounded-sm font-semibold text-base/7",
         "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] scroll-mb-4",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
         status === "waiting" && "text-muted-foreground",
       ),
       {

@@ -196,7 +196,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
     cn(
       "@container/video-embed relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-xl bg-muted [print-color-adjust:exact]",
       // The outline is for forced colours, which take the ring away. The button's own is cut off by the box.
-      "has-[>[data-slot=video-embed-button]:focus-visible]:outline-hidden has-[>[data-slot=video-embed-button]:focus-visible]:ring-[3px] has-[>[data-slot=video-embed-button]:focus-visible]:ring-ring has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-2 has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-background",
+      "has-[>[data-slot=video-embed-button]:focus-visible]:outline-hidden has-[>[data-slot=video-embed-button]:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>[data-slot=video-embed-button]:focus-visible]:ring-ring has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-background",
       "forced-colors:border",
       onPicture ? "text-white" : "text-foreground",
     ),
@@ -217,7 +217,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
                 event.preventDefault();
                 if (!event.repeat) event.currentTarget.click();
               }}
-              className="peer/press absolute inset-0 z-1 cursor-pointer rounded-[inherit] focus-visible:outline-hidden"
+              className="peer/press absolute inset-0 z-1 cursor-(--glowyx-cursor-action,pointer) rounded-[inherit] focus-visible:outline-hidden"
             >
               <span data-slot="video-embed-name" className="sr-only">
                 {words.button(title, kind, hasLength ? spokenTime(duration, spoken) : undefined)}

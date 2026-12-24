@@ -1041,9 +1041,9 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
                 onClick={isSwitching ? undefined : onShutter}
                 data-slot="camera-capture-shutter"
                 className={cn(
-                  "group flex size-14 cursor-pointer items-center justify-center rounded-full border-4 border-foreground p-1 text-background",
-                  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                  "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-progress aria-disabled:opacity-50",
+                  "group flex size-14 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full border-4 border-foreground p-1 text-background",
+                  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+                  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 aria-disabled:cursor-progress aria-disabled:opacity-50",
                 )}
               >
                 <span

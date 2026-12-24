@@ -312,12 +312,12 @@ const sizeClasses: Record<FieldSize, string> = {
 
 const tileClasses = [
   "relative col-start-1 row-start-1 flex h-full min-h-(--glowyx-month-tile) w-full flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5",
-  "cursor-pointer select-none border-0 bg-transparent text-center text-inherit [font:inherit] leading-tight wrap-anywhere",
+  "cursor-(--glowyx-cursor-action,pointer) select-none border-0 bg-transparent text-center text-inherit [font:inherit] leading-tight wrap-anywhere",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+  "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
   // The keys and the focus still reach it.
-  "aria-disabled:cursor-not-allowed aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:opacity-100",
+  "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:opacity-100",
 ].join(" ");
 
 const chosenTile = [

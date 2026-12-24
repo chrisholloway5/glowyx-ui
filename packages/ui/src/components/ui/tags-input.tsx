@@ -316,7 +316,7 @@ export const TagsInputTag = forwardRef<HTMLSpanElement, TagsInputTagProps>(funct
       chipClasses.size[size],
       error !== null && chipClasses.invalid,
       "transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none",
-      "data-flashing:border-ring data-flashing:border-solid data-flashing:ring-[3px] data-flashing:ring-ring/50 data-flashing:duration-0",
+      "data-flashing:border-ring data-flashing:border-solid data-flashing:ring-(length:--glowyx-ring-width,3px) data-flashing:ring-ring/50 data-flashing:duration-0",
       // The one that Delete would take. Not only for the keyboard: a press marks it too.
       "has-[[data-tag-stop]:focus]:border-primary has-[[data-tag-stop]:focus]:border-solid has-[[data-tag-stop]:focus]:bg-primary has-[[data-tag-stop]:focus]:text-primary-foreground",
       "forced-colors:has-[[data-tag-stop]:focus]:outline-2 forced-colors:has-[[data-tag-stop]:focus]:outline-[Highlight]",
@@ -768,7 +768,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       },
       className: cn(
         "min-w-12 flex-1 border-0 bg-transparent text-foreground outline-none",
-        "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+        "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
         fieldClasses.typing,
         fieldClasses.text[size],
         inputHeights[size],
@@ -795,7 +795,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
           fieldVariants[variant ?? inherited],
           chipClasses.row[size],
           showClear && canTouch && tags.length > 0 && "pe-9",
-          isOut && "cursor-not-allowed",
+          isOut && "cursor-(--glowyx-cursor-disabled,not-allowed)",
           className,
         )}
         onFocus={(event) => {
@@ -893,10 +893,10 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
             tabIndex={isListOpen ? -1 : undefined}
             aria-label={labels.clear}
             className={cn(
-              "absolute inline-flex cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+              "absolute inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
               "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
               "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-              "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
               clearSizes[size],
             )}
             onClick={(event) => {

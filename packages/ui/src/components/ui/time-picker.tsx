@@ -370,13 +370,13 @@ function useCentred(list: RefObject<HTMLDivElement | null>, place: string | null
 }
 
 const optionClasses = [
-  "group/option relative flex shrink-0 cursor-pointer select-none items-center rounded-sm tabular-nums whitespace-nowrap focus:outline-hidden",
+  "group/option relative flex shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center rounded-sm tabular-nums whitespace-nowrap focus:outline-hidden",
   "transition-[color,background-color] duration-150 motion-reduce:transition-none",
   // The fill alone is too faint to say where the keys are.
   "hover:bg-muted focus:bg-muted focus:inset-ring focus:inset-ring-input",
   "data-selected:bg-primary data-selected:text-primary-foreground data-selected:[print-color-adjust:exact]",
   "data-selected:focus:z-10 data-selected:focus:inset-ring-0 data-selected:focus:ring-2 data-selected:focus:ring-ring data-selected:focus:ring-offset-1 data-selected:focus:ring-offset-popover",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:focus:inset-ring-foreground",
+  "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-disabled:focus:inset-ring-foreground",
   "forced-colors:hover:outline forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid",
   "forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText] forced-colors:data-selected:forced-color-adjust-none forced-colors:data-selected:focus:outline-[HighlightText]",
   "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",

@@ -632,14 +632,14 @@ export const NumberPadKey = forwardRef<HTMLButtonElement, NumberPadKeyProps>(fun
     "button",
     "number-pad-key",
     cn(
-      "relative box-border inline-flex min-w-0 cursor-pointer select-none items-center justify-center rounded-[calc(var(--radius)*4)] border p-0 font-medium text-2xl text-foreground tabular-nums",
+      "relative box-border inline-flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border p-0 font-medium text-2xl text-foreground tabular-nums",
       // Two quick taps are two digits, and no zoom. A long press opens no menu.
       "touch-manipulation [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
       // At once when it is pressed, and slowly back.
       "transition-[background-color,box-shadow] duration-150 active:duration-0 motion-reduce:transition-none",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       "not-disabled:hover:bg-[--theme(--color-foreground/6%)] not-disabled:active:bg-[--theme(--color-foreground/16%)] data-pending:bg-primary/15",
-      "disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+      "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
       "forced-colors:not-disabled:active:bg-[Highlight] forced-colors:data-pending:border-[Highlight]",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-6",
       isDecimal && "text-3xl",

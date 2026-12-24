@@ -415,12 +415,12 @@ const looks = {
 };
 
 const chipClasses = [
-  "relative isolate inline-flex min-w-0 max-w-full cursor-pointer select-none items-center border font-medium text-foreground leading-tight",
+  "relative isolate inline-flex min-w-0 max-w-full cursor-(--glowyx-cursor-action,pointer) select-none items-center border font-medium text-foreground leading-tight",
   "[--glowyx-choice-chips-on:0] data-checked:[--glowyx-choice-chips-on:1]",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   "data-checked:[print-color-adjust:exact] data-readonly:cursor-default",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
   // Forced colours paint over the fill, so the chosen one is drawn as a selection.
   "data-checked:forced-color-adjust-none forced-colors:data-checked:border-[Highlight] forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:[--glowyx-choice-chips-count:currentColor] forced-colors:data-checked:focus-visible:outline-[CanvasText]",
   "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",

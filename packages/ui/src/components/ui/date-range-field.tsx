@@ -206,9 +206,9 @@ const keyOf = ({ start, end }: DateRange) => `${start ?? ""}/${end ?? ""}`;
 
 // As Date Field's: with two dates the parts may need a second line.
 const heights: Record<FieldSize, string> = {
-  sm: "min-h-8 gap-1.5",
-  md: "min-h-10 gap-2 py-1",
-  lg: "min-h-11 gap-2 py-1",
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-1.5",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-1",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-1",
 };
 
 const partClasses = [
@@ -224,10 +224,10 @@ const slotClasses =
   "flex shrink-0 items-center text-muted-foreground empty:hidden [&_svg]:size-4 [&_svg]:shrink-0";
 
 const clearClasses = [
-  "-me-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground",
+  "-me-1 inline-flex size-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
 

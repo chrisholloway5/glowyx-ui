@@ -232,7 +232,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
     animate: paths ? "change" : "none",
     duration: 150,
   });
-  const handOver = (id: number) => canPick && id !== OTHER_SHARE && "cursor-pointer";
+  const handOver = (id: number) =>
+    canPick && id !== OTHER_SHARE && "cursor-(--glowyx-cursor-action,pointer)";
   const markOf = (id: number) => ({
     "data-slot": "donut-chart-segment",
     "data-dimmed": active && active.id !== id ? "" : undefined,

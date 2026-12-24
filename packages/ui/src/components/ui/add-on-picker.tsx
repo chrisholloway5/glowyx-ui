@@ -728,7 +728,7 @@ const Refusal = ({ children }: { children: ReactNode }) => (
 
 const rowClasses = {
   base: [
-    "relative flex min-w-0 cursor-pointer items-start gap-x-3 text-start not-first:border-t border-border transition-colors duration-150 motion-reduce:transition-none",
+    "relative flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-x-3 text-start not-first:border-t border-border transition-colors duration-150 motion-reduce:transition-none",
     "first:rounded-t-[calc(var(--radius)-1px)] last:rounded-b-[calc(var(--radius)-1px)]",
     // The last one, with a closed group after it.
     "has-[+[hidden]:last-child]:rounded-b-[calc(var(--radius)-1px)]",
@@ -763,7 +763,8 @@ const cardLook = {
 
 const cardText = { sm: "gap-1 p-2.5", md: "gap-1 p-3" };
 
-const quiet = "data-disabled:cursor-not-allowed forced-colors:data-disabled:text-[GrayText]";
+const quiet =
+  "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:data-disabled:text-[GrayText]";
 
 /** The row that takes the choice back: a radio button can't be unpressed. */
 function NoneRow({ disabled }: { disabled: boolean }) {

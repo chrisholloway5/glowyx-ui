@@ -251,7 +251,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
                       data-slot={`${slot}-name`}
                       aria-pressed={id === picked}
                       // The whole step can be pressed.
-                      className="wrap-anywhere -mx-1 min-h-6 min-w-6 cursor-pointer rounded-sm px-1 text-start font-medium text-foreground underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring aria-pressed:underline"
+                      className="wrap-anywhere -mx-1 min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm px-1 text-start font-medium text-foreground underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring aria-pressed:underline"
                       onClick={() => setPicked(id === picked ? null : id)}
                     >
                       {step.name}

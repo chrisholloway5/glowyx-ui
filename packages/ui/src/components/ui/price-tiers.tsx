@@ -377,7 +377,7 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
                     <RadioGroupItem
                       value={row.from}
                       aria-label={choiceOf(row)}
-                      className="after:absolute after:inset-0 after:cursor-pointer after:content-[''] [&:focus-visible]:ring-0 [&:focus-visible]:ring-offset-0"
+                      className="after:absolute after:inset-0 after:cursor-(--glowyx-cursor-action,pointer) after:content-[''] [&:focus-visible]:ring-0 [&:focus-visible]:ring-offset-0"
                     />
                   )}
                   <span>

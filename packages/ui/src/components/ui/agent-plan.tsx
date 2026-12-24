@@ -726,7 +726,7 @@ function Tasks() {
                   {...{ ref, onPointerDown, onMouseDown, style }}
                   aria-hidden="true"
                   data-slot="agent-plan-grip"
-                  className="hidden h-8 w-6 shrink-0 cursor-grab @3xs/plan:flex touch-none items-center justify-center text-muted-foreground"
+                  className="hidden h-8 w-6 shrink-0 cursor-(--glowyx-cursor-drag,grab) @3xs/plan:flex touch-none items-center justify-center text-muted-foreground"
                 >
                   <GripVerticalIcon data-slot="agent-plan-grip-icon" className="size-4" />
                 </span>

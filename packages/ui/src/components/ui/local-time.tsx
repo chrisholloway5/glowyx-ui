@@ -465,7 +465,7 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
           sizeClasses[size],
           hasTooltip && [
             "-mx-0.5 cursor-default rounded-sm px-0.5 underline decoration-muted-foreground decoration-dotted underline-offset-4",
-            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           ],
         ),
     { ...props, children: list ?? text },

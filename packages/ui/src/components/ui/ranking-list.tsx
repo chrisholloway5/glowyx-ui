@@ -681,7 +681,7 @@ function Lists({
               className={cn(
                 numberBox,
                 numberTone(place, answered),
-                "pointer-coarse:text-[1rem] cursor-text selection:bg-transparent hover:border-ring focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "pointer-coarse:text-[1rem] cursor-text selection:bg-transparent hover:border-ring focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
               )}
             />
           ))}
@@ -728,7 +728,10 @@ function Lists({
                     <Button
                       variant="ghost"
                       size={small}
-                      className={cn(quiet, "cursor-grab active:cursor-grabbing")}
+                      className={cn(
+                        quiet,
+                        "cursor-(--glowyx-cursor-drag,grab) active:cursor-grabbing",
+                      )}
                     />
                   }
                   {...handleProps(value)}
@@ -796,8 +799,8 @@ function Lists({
             className={cn(
               rowClasses,
               "transition-colors duration-150 motion-reduce:transition-none",
-              "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-              "not-aria-disabled:cursor-pointer not-aria-disabled:hover:bg-muted aria-disabled:cursor-default",
+              "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+              "not-aria-disabled:cursor-(--glowyx-cursor-action,pointer) not-aria-disabled:hover:bg-muted aria-disabled:cursor-default",
             )}
           >
             <span
@@ -841,7 +844,7 @@ function Lists({
       onFocus={field.onFocus}
       onBlur={field.onBlur}
       onPointerDownCapture={startPress}
-      className="flex flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100"
+      className="flex flex-col gap-2 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100"
     >
       {choosing && (
         <div data-slot="ranking-list-heading" className={heading}>

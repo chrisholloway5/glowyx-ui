@@ -153,7 +153,7 @@ function Row({ item: { href, render }, size, children, lit, pressed, onPress }: 
       "group/row relative col-span-full grid w-full min-w-0 items-center rounded-md text-start [grid-template-columns:inherit] supports-[grid-template-columns:subgrid]:grid-cols-subgrid",
       rowClasses[size],
       tag !== "div" &&
-        "cursor-pointer outline-ring focus-visible:outline-[3px] forced-colors:border forced-colors:border-[Canvas]",
+        "cursor-(--glowyx-cursor-action,pointer) outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) forced-colors:border forced-colors:border-[Canvas]",
       tag === "button" &&
         "aria-pressed:bg-primary/8 aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-primary forced-colors:aria-pressed:border-[Highlight]",
     ),
@@ -426,7 +426,7 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
           data-slot={`${slot}-more`}
           aria-expanded={open}
           aria-controls={listId}
-          className="min-h-7 cursor-pointer self-start rounded-md px-2.5 text-muted-foreground underline decoration-foreground/30 underline-offset-4 outline-ring transition-colors duration-150 hover:text-foreground focus-visible:outline-[3px] motion-reduce:transition-none"
+          className="min-h-7 cursor-(--glowyx-cursor-action,pointer) self-start rounded-md px-2.5 text-muted-foreground underline decoration-foreground/30 underline-offset-4 outline-ring transition-colors duration-150 hover:text-foreground focus-visible:outline-(length:--glowyx-ring-width,3px) motion-reduce:transition-none"
           onClick={(event) => {
             const button = event.currentTarget;
             setOpen(!open);

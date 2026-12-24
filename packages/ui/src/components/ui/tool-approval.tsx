@@ -1121,7 +1121,7 @@ const Receipt = forwardRef<HTMLElement, ToolApprovalReceiptProps & { approval: A
       cn(
         quiet,
         "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-sm ps-6.5",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       ),
       {
         ...props,

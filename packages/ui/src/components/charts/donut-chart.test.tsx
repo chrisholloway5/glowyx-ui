@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { chartColors } from "../../lib/chart-utils.js";
 import { DonutChart, type DonutChartProps } from "./donut-chart.js";
 
@@ -784,7 +785,7 @@ describe("DonutChart's shapes and picking", () => {
 
   it("shows a hand over the segments that can be picked", () => {
     const hands = () =>
-      all("donut-chart-segment").map((mark) => mark.classList.contains("cursor-pointer"));
+      all("donut-chart-segment").map((mark) => defaultClasses(mark).includes("cursor-pointer"));
     const { rerender } = render(<Sources data={eight} />);
     expect(hands()).toEqual([false, false, false, false, false, false]);
     rerender(<Sources data={eight} onValueChange={() => {}} />);

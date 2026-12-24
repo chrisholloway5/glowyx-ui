@@ -193,11 +193,11 @@ export function PickerOpener({ slot, label, size, disabled, children }: PickerOp
       aria-label={label}
       disabled={disabled || isFieldOff}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground",
+        "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground",
         "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
         "hover:not-disabled:bg-(--field-hover,var(--muted)) hover:not-disabled:text-foreground data-popup-open:text-foreground",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-        "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+        "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
         openerSize[size],
       )}
     >

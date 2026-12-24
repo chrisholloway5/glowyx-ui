@@ -538,13 +538,13 @@ export const InlineEditPreview = forwardRef<HTMLElement, InlineEditPreviewProps>
             aria-disabled={sending || undefined}
             className={cn(
               // On the first line, whatever its height.
-              "absolute end-1 top-[calc(0.25rem+(1lh-1.5rem)/2)] flex size-6 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground [font:inherit]",
+              "absolute end-1 top-[calc(0.25rem+(1lh-1.5rem)/2)] flex size-6 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground [font:inherit]",
               "transition-[color,opacity] duration-150 motion-reduce:transition-none [&>svg]:size-3.5",
-              "hover:text-foreground focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+              "hover:text-foreground focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
               // Where nothing can hover it always shows, and in place of it the spinner.
               !spins &&
                 "opacity-0 pointer-coarse:opacity-100 group-hover/inline-edit:opacity-100 forced-colors:opacity-100",
-              "disabled:cursor-not-allowed aria-disabled:cursor-progress print:hidden",
+              "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:cursor-progress print:hidden",
             )}
             onClick={begin}
             onKeyDown={(event) => {
@@ -609,8 +609,8 @@ export const InlineEditInput = forwardRef<HTMLTextAreaElement, InlineEditInputPr
         lineClasses,
         // The frame is drawn outside, where it takes no room from the letters.
         "outline-1 outline-input",
-        "focus-visible:outline-ring focus-visible:ring-[3px] focus-visible:ring-ring",
-        "aria-invalid:outline-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25 aria-invalid:focus-visible:ring-destructive",
+        "focus-visible:outline-ring focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+        "aria-invalid:outline-destructive aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25 aria-invalid:focus-visible:ring-destructive",
         "forced-colors:aria-invalid:outline-2 forced-colors:aria-invalid:outline-dashed",
         fieldClasses.typing,
       ),

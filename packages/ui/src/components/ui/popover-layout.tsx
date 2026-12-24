@@ -186,7 +186,7 @@ const bodyClasses = [
   "border-y border-transparent transition-[border-color] duration-150 ease-out motion-reduce:transition-none",
   "data-more-above:border-t-border data-more-below:border-b-border",
   // It is a Tab stop while it scrolls with nothing focusable in it. Drawn inside, or it would be cut off.
-  "focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring",
+  "focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
   // As on a phone on its side: head and foot would leave nothing between them, so all of it scrolls.
   "[@media(max-height:24rem)]:shrink-0 [@media(max-height:24rem)]:overflow-visible",
 ].join(" ");

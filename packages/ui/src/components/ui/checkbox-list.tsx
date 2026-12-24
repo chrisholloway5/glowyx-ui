@@ -554,9 +554,9 @@ function Row({
           htmlFor={`${id}-input`}
           data-slot="checkbox-list-label"
           className={cn(
-            "block cursor-pointer select-none py-(--glowyx-checkbox-list-pad) ps-2 wrap-anywhere",
+            "block cursor-(--glowyx-cursor-action,pointer) select-none py-(--glowyx-checkbox-list-pad) ps-2 wrap-anywhere",
             // Not the description, which may be what says why.
-            "[:has([data-disabled])>*>&]:cursor-not-allowed [:has([data-disabled])>*>&]:opacity-50",
+            "[:has([data-disabled])>*>&]:cursor-(--glowyx-cursor-disabled,not-allowed) [:has([data-disabled])>*>&]:opacity-50",
             "forced-colors:[:has([data-disabled])>*>&]:text-[GrayText] forced-colors:[:has([data-disabled])>*>&]:opacity-100",
             "[:has([data-readonly])>*>&]:cursor-default",
           )}

@@ -181,7 +181,7 @@ export const FigureCredit = forwardRef<HTMLElement, FigureCreditProps>(function 
         <a
           data-slot="figure-credit-link"
           href={href}
-          className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+          className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
         >
           {children}
         </a>

@@ -379,7 +379,7 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
   const link = usePart(
     href === undefined ? "button" : "a",
     "video-thumbnail-link",
-    "absolute inset-0 z-1 block cursor-pointer rounded-[inherit] focus-visible:outline-hidden",
+    "absolute inset-0 z-1 block cursor-(--glowyx-cursor-action,pointer) rounded-[inherit] focus-visible:outline-hidden",
     {
       ...props,
       href,
@@ -413,7 +413,7 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
       className={cn(
         "group/thumbnail @container/thumbnail relative isolate block w-full min-w-0 rounded-xl",
         // The link by its place and not by its data-slot: the trigger of a dialog puts its own there.
-        "has-[>:focus-visible]:ring-[3px] has-[>:focus-visible]:ring-ring has-[>:focus-visible]:ring-offset-2 has-[>:focus-visible]:ring-offset-background",
+        "has-[>:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>:focus-visible]:ring-ring has-[>:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[>:focus-visible]:ring-offset-background",
         className,
       )}
       style={style}
