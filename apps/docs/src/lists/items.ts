@@ -404,6 +404,7 @@ import treeDataItem from "../content/items/tree-data.ts";
 import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
+import typewriterItem from "../content/items/typewriter.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
@@ -594,6 +595,7 @@ export const items: readonly Item[] = [
   rotatingTextItem,
   shimmerTextItem,
   splitTextItem,
+  typewriterItem,
   auroraItem,
   beamsItem,
   gridPatternItem,

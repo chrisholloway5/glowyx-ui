@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, picture, testEffectPage } from "./page.js";
+import { itemPage, picture, testEffectPage } from "./page.js";
 
-const { open } = effectPage("typewriter");
+const { open } = itemPage("typewriter");
 testEffectPage("typewriter", open, { scene: "Cycle", continuous: true });
 
 const running = (root: Locator) =>
@@ -124,7 +124,7 @@ const seek = (root: Locator, seconds: number) =>
     }
   }, seconds);
 
-test("types in order, with one caret at any moment", async ({ page }) => {
+test("types in order, with one caret at any moment", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   // 8 ticks of 1/24 s for the caret alone, 1 for each letter, 5 more after the comma.
   for (const [seconds, text] of [
@@ -145,9 +145,9 @@ for (const [scene, side] of [
   ["Headline", "left"],
   ["Arabic", "right"],
 ] as const) {
-  test(`draws its caret beside the ${side} edge, as tall as the letters: ${scene}`, async ({
-    page,
-  }) => {
+  test(`draws its caret beside the ${side} edge, as tall as the letters: ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, scene, { hydrate: "never" });
     // Nothing but the caret is there yet.
     await seek(root, 0.2);
@@ -181,7 +181,9 @@ for (const [scene, side] of [
   });
 }
 
-test("a letter lands in coral, turns cobalt in one step, and cools to ink", async ({ page }) => {
+test("a letter lands in coral, turns cobalt in one step, and cools to ink", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   // As pixels: engines write the same colour in different ways.
   const rgb = (colour: string) =>
@@ -213,7 +215,7 @@ test("a letter lands in coral, turns cobalt in one step, and cools to ink", asyn
   }
 });
 
-test("types without script, stays, and is copied once", async ({ page }) => {
+test("types without script, stays, and is copied once", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   await expect.poll(() => running(root)).toBe(0);
   expect(await seen(root)).toBe(sentence);
@@ -221,7 +223,7 @@ test("types without script, stays, and is copied once", async ({ page }) => {
   expect(await copied(page.locator("h1"))).toBe(sentence);
 });
 
-test("nothing beside it moves while it goes round", async ({ page }) => {
+test("nothing beside it moves while it goes round", { tag: "@engines" }, async ({ page }) => {
   await watch(page, "[data-beside], [data-glowyx-typewriter]");
   const cycle = await open(page, "Cycle", { hydrate: 300 });
   await reaches(cycle, "you");
@@ -234,7 +236,9 @@ test("nothing beside it moves while it goes round", async ({ page }) => {
   expect(await places(page)).toBe(1);
 });
 
-test("waits below the fold, then types, with the closing blink last", async ({ page }) => {
+test("waits below the fold, then types, with the closing blink last", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Below");
   await expect(root).toHaveAttribute("data-reveal", "armed");
   expect(await seen(root)).toBe("");
@@ -259,7 +263,9 @@ test("waits below the fold, then types, with the closing blink last", async ({ p
   await expect(root).toHaveAttribute("data-reveal", "done");
 });
 
-test("paused at any moment leaves the whole text, still and without a caret", async ({ page }) => {
+test("paused at any moment leaves the whole text, still and without a caret", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Cycle");
   for (let i = 0; i < 9; i++) {
     await page.waitForTimeout(130 + i * 20);
@@ -271,9 +277,9 @@ test("paused at any moment leaves the whole text, still and without a caret", as
   }
 });
 
-test("where nothing moves, a cycle shows its first text and an ending one its last", async ({
-  page,
-}) => {
+test("where nothing moves, a cycle shows its first text and an ending one its last", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Cycle");
   expect(await copied(page.locator("[data-line]"))).toBe("Built for teams today");
@@ -281,14 +287,16 @@ test("where nothing moves, a cycle shows its first text and an ending one its la
   expect(await copied(page.locator("[data-line]"))).toBe("Built for you");
 });
 
-test("prints the text a cycle is on, whole", async ({ page }) => {
+test("prints the text a cycle is on, whole", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Cycle");
   await reaches(root, "side projects", "erase");
   await page.emulateMedia({ media: "print" });
   expect(await seen(root)).toBe(await phase(root).textContent());
 });
 
-test("goes on when the page wakes up after the first text", async ({ page }) => {
+test("goes on when the page wakes up after the first text", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Cycle", { hydrate: 1200 });
   await expect(phase(root)).toHaveText("side projects");
   // Below the fold nobody has seen the first text yet, so it is typed when it is seen.
@@ -301,7 +309,7 @@ test("goes on when the page wakes up after the first text", async ({ page }) => 
 });
 
 for (const dir of ["ltr", "rtl"] as const) {
-  test(`types its last text where it will stand, ${dir}`, async ({ page }) => {
+  test(`types its last text where it will stand, ${dir}`, { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Ends", { dir });
     await reaches(root, "you", "whole");
     const box = (piece: string) =>
@@ -320,7 +328,7 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
-test("leaves the quotation marks after it as they are", async ({ page }) => {
+test("leaves the quotation marks after it as they are", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Quotes");
   const [before, after] = await page
     .locator("q")
@@ -328,7 +336,9 @@ test("leaves the quotation marks after it as they are", async ({ page }) => {
   expect(after).toBe(before);
 });
 
-test("breaks its lines where plain text does, between letters too", async ({ page }) => {
+test("breaks its lines where plain text does, between letters too", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Lines");
   /** Every text as its lines, without the spaces at their ends. */
@@ -363,7 +373,9 @@ test("breaks its lines where plain text does, between letters too", async ({ pag
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("a cycle follows the sentence, in centred and indented text too", async ({ page }) => {
+test("a cycle follows the sentence, in centred and indented text too", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Centred");
   const gap = await root.evaluate((el) => {
     const range = document.createRange();
@@ -373,15 +385,16 @@ test("a cycle follows the sentence, in centred and indented text too", async ({ 
   expect(Math.abs(gap)).toBeLessThan(1);
 });
 
-test("Arabic words stay joined and in order, with a number between them", async ({ page }) => {
+test("Arabic words stay joined and in order, with a number between them", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Arabic", { hydrate: "never" });
   await expectPlainOrder(page, "[data-phase]");
 });
 
-test("counts as painted from the start, though its letters still wait", async ({
-  page,
-  browserName,
-}) => {
+test("counts as painted from the start, though its letters still wait", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit doesn't count text this faint");
   const root = await open(page, "Headline", { hydrate: "never" });
   await expect.poll(() => running(root)).toBe(0);
@@ -393,7 +406,7 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "WebKit has no forced colours");
 
-  test("shows whole text and no caret", async ({ page }) => {
+  test("shows whole text and no caret", { tag: "@engines" }, async ({ page }) => {
     const one = await open(page, "Headline");
     expect([await seen(one), await carets(one), await running(one)]).toEqual([sentence, 0, 0]);
     const several = await open(page, "Cycle");

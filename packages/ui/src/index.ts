@@ -97,6 +97,11 @@ export {
   type TiltCardOwnProps,
   type TiltCardProps,
 } from "./components/effects/tilt-card.js";
+export {
+  Typewriter,
+  type TypewriterOwnProps,
+  type TypewriterProps,
+} from "./components/effects/typewriter.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
   AnimatedIcon,

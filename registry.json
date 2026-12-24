@@ -1280,6 +1280,18 @@
       ]
     },
     {
+      "name": "typewriter",
+      "type": "registry:ui",
+      "title": "Typewriter",
+      "description": "Text that types itself, each letter still lit as it lands.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/typewriter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora",
       "type": "registry:ui",
       "title": "Aurora",

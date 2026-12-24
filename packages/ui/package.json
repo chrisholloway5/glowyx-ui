@@ -833,6 +833,10 @@
       "types": "./dist/lib/type-scale.d.ts",
       "default": "./dist/lib/type-scale.js"
     },
+    "./typewriter": {
+      "types": "./dist/components/effects/typewriter.d.ts",
+      "default": "./dist/components/effects/typewriter.js"
+    },
     "./use-address-state": {
       "types": "./dist/hooks/use-address-state.d.ts",
       "default": "./dist/hooks/use-address-state.js"

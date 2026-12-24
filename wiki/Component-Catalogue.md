@@ -161,6 +161,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Rotating Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/rotating-text/) | One word at a time in the same place, for the end of a headline. |
 | [Shimmer Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
 | [Split Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
+| [Typewriter](https://chrisholloway5.github.io/glowyx-ui/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |
 
 ## Background effects
 
