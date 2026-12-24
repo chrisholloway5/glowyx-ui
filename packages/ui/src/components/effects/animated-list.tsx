@@ -33,6 +33,29 @@ const ENTER = "glowyx-animated-list-enter";
 /** The last item of a list of any length starts within this many staggers. */
 const maxOrder = 8;
 
+const light =
+  "filter:drop-shadow(0 .25rem 1rem color-mix(in oklab,var(--glowyx-animated-list-color) 45%,transparent))";
+
+// Every rule that hides or moves an item is inside the first @media: on paper, and for people who ask
+// for less motion, there is only the list. An item added later doesn't wait for the list's own delay.
+const styles = [
+  `@keyframes glowyx-animated-list-enter{from{opacity:.003;transform:translateY(.75rem);${light}}40%{opacity:1;${light}}}`,
+  "@media screen and (prefers-reduced-motion: no-preference){",
+  "[data-glowyx-animated-list] [data-animated-list-item]{animation:glowyx-animated-list-enter ",
+  "var(--glowyx-animated-list-duration) cubic-bezier(.2,.7,.2,1) ",
+  "calc(var(--glowyx-animated-list-delay) + var(--glowyx-animated-list-hold, 0s) + ",
+  "var(--glowyx-animated-list-order) * var(--glowyx-animated-list-stagger)) backwards}",
+  "[data-glowyx-animated-list] [data-animated-list-item][data-animated-list-late]",
+  "{animation-delay:calc(var(--glowyx-animated-list-order) * var(--glowyx-animated-list-stagger))}",
+  "[data-glowyx-animated-list][data-reveal=playing]{--glowyx-animated-list-hold:.15s}",
+  "[data-glowyx-animated-list] [data-animated-list-item][data-animated-list-entered],",
+  "[data-glowyx-animated-list][data-reveal=armed] [data-animated-list-item]{animation:none}",
+  "[data-glowyx-animated-list][data-reveal=armed] [data-animated-list-item]:not([data-animated-list-entered])",
+  "{opacity:0}}",
+  "@media (forced-colors: active){",
+  "[data-glowyx-animated-list]{--glowyx-animated-list-color:transparent!important}}",
+].join("");
+
 type ItemProps = { style?: CSSProperties | undefined; children?: ReactNode };
 
 /** When the item at `index` starts, in staggers: 0, 1, 1.875, 2.641… and never past `maxOrder`. */
@@ -278,7 +301,13 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
       "--glowyx-animated-list-delay": seconds(delay),
       ...style,
     } as CSSProperties,
-    children: markItems(children, { index: 0 }),
+    children: (
+      <>
+        {/* First, so that last: on an item finds the last one. Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-animated-list", precedence: "default" }}>{styles}</style>
+        {markItems(children, { index: 0 })}
+      </>
+    ),
     onAnimationEnd: (event: AnimationEvent<HTMLElement>) => {
       const target = event.target as HTMLElement;
       if (event.animationName === ENTER && target.parentElement === event.currentTarget) {
