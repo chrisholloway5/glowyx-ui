@@ -137,9 +137,9 @@ const containerRow = (what: string): PropRow => ({
 });
 /** The Positioner's `side`, for the popup `popup` that opens beside `anchor`. */
 const sideRow = (popup: string, anchor: string, defaultSide = '"bottom"'): PropRow => ({
-  type: '"top" | "bottom" | "left" | "right"',
+  type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
   default: defaultSide,
-  description: `Which side of ${anchor} ${popup} opens on.`,
+  description: `Which side of ${anchor} ${popup} opens on. "inline-end" is the right, or the left in a right-to-left page with DirectionProvider, and "inline-start" the other side.`,
 });
 /** The Positioner's `sideOffset`. */
 const sideOffsetRow = (popup: string, anchor: string): PropRow => ({
@@ -1554,15 +1554,21 @@ const menuTriggerProps: PropDocs<Pick<MenuTriggerProps, "openOnHover" | "delay">
   },
 };
 
+/** A row of MenuContent whose default is another one inside a MenuSub. */
+const inSubmenu = (row: PropRow, defaultValue: string): PropRow => ({
+  ...row,
+  description: `${row.description} In a submenu the default is ${defaultValue}.`,
+});
+
 const menuContentProps: PropDocs<
   Pick<
     MenuContentProps,
     "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "container"
   >
 > = {
-  side: sideRow("the menu", "the trigger"),
+  side: inSubmenu(sideRow("the menu", "the trigger"), '"inline-end"'),
   sideOffset: sideOffsetRow("the menu", "the trigger"),
-  align: alignRow("the menu", "the trigger"),
+  align: inSubmenu(alignRow("the menu", "the trigger"), '"start"'),
   alignOffset: alignOffsetRow("the menu"),
   collisionPadding: collisionPaddingRow("the menu"),
   container: containerRow("the menu"),
