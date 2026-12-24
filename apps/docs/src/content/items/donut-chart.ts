@@ -169,6 +169,10 @@ export default {
         why: "Without data there is no ring.",
       },
       { when: { state: ["empty"], corner: ["round"] }, why: "Without data there is no ring." },
+      {
+        when: { state: ["empty"], shape: ["half"], size: ["lg"] },
+        why: "Without data, half of a large ring is as high as a whole small one.",
+      },
     ],
   },
   notes: [
