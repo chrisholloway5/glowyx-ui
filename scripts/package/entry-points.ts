@@ -11,7 +11,8 @@ export type Exports = Record<string, string | Record<string, string>>;
  * none: types add nothing to a page. Each stylesheet that is for an app to import has a path too, with
  * types beside it, because TypeScript 7 rejects an import it knows nothing about: the first two always,
  * the theme without the scan and the other themes when they were built. The icons have an index of
- * their own and a path for each drawing, so that none of them is in the barrel. `files` holds the
+ * their own and a path for each drawing, so that none of them is in the barrel. The two files of tokens
+ * are for design tools. `files` holds the
  * package's files, each starting with "./".
  */
 export function entryPointProblems(
@@ -23,6 +24,8 @@ export function entryPointProblems(
   const expected = new Map([
     [".", JSON.stringify({ types: "./dist/index.d.ts", default: "./dist/index.js" })],
     ["./package.json", JSON.stringify("./package.json")],
+    ["./tokens.json", JSON.stringify("./dist/tokens.json")],
+    ["./tokens.resolver.json", JSON.stringify("./dist/tokens.resolver.json")],
   ]);
   const themes = Array.from(
     files,

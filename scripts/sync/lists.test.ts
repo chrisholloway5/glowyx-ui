@@ -110,22 +110,17 @@ export type { Side } from "./lib/types.js";
       [".", { types: "./dist/index.d.ts", default: "./dist/index.js" }],
       ["./styles.css", style("styles.css")],
       ["./theme.css", style("theme.css")],
+      ["./theme-only.css", style("theme-only.css")],
       ["./bar-chart", module("components/charts/bar-chart")],
       ["./direction", module("lib/direction")],
       ["./look", module("lib/look")],
       ["./switch", module("components/ui/switch")],
       ["./use-open", module("hooks/use-open")],
       ["./themes/ocean.css", style("themes/ocean.css")],
+      ["./tokens.json", "./dist/tokens.json"],
+      ["./tokens.resolver.json", "./dist/tokens.resolver.json"],
       ["./package.json", "./package.json"],
     ]);
-  });
-
-  it("have a path for the theme without the scan once it is there", async () => {
-    const tree = folderOf({ ...madeUp, [`${src}/styles/theme-only.css`]: "" });
-    const { outOfDate } = await lists(tree);
-    const { exports } = JSON.parse(outOfDate.get("packages/ui/package.json") ?? "");
-    expect(Object.keys(exports)[3]).toBe("./theme-only.css");
-    expect(exports["./theme-only.css"]).toEqual(style("theme-only.css"));
   });
 
   it("have a registry item for each piece, but for what only the package passes on", () => {
@@ -178,9 +173,60 @@ export type { Side } from "./lib/types.js";
         shared("hooks/use-open.ts", "registry:hook"),
         shared("components/charts/chart-parts.tsx", "registry:component", "registry:ui"),
         shared("lib/look.ts", "registry:lib"),
+        shared("lib/token-source.ts", "registry:lib"),
         shared("lib/types.ts", "registry:lib"),
         shared("hooks/use-part.ts", "registry:hook"),
       ]),
+    );
+  });
+
+  it("have the names, the CSS and the docs' rows of every variable, from the groups and the entries", async () => {
+    const more = {
+      title: "Sizes",
+      description: "What an app may set.",
+      tokens: {
+        "glowyx-tone": {
+          type: "color",
+          description: "A mix of two.",
+          derives: "color-mix(in oklab, var(--foreground) 10%, var(--background))",
+        },
+      },
+      utilities: { "radius-sm": "0.5rem" },
+    };
+    const own = {
+      name: "--glowyx-dial-size",
+      default: "2rem",
+      description: "How wide it is.",
+    };
+    const tree = folderOf({
+      ...madeUp,
+      [`${src}/tokens/more.json`]: JSON.stringify(more),
+      ...entry("component", "dial", { variables: [own] }),
+      ...example("dial-basic"),
+      [`${src}/components/ui/dial.tsx`]: "export const Dial = 1;",
+    });
+    const { outOfDate } = await lists(tree);
+    const text = (path: string) => (outOfDate.get(path) ?? "").replace(/\s+/g, " ");
+    expect(text(`${src}/lib/token-source.ts`)).toContain(
+      'tokenNames = [ "--background", "--foreground", "--glowyx-tone", "--glowyx-dial-size", ] as const',
+    );
+    expect(text(`${src}/lib/token-source.ts`)).toContain(
+      '{ text: "--foreground", surface: "--background", use: "text" }',
+    );
+    expect(text(`${src}/styles/tokens.css`)).toContain(
+      "--background: var(--glowyx-light-background, oklch(1 0 0));",
+    );
+    expect(text(`${src}/styles/tokens.css`)).not.toContain("--glowyx-tone");
+    expect(text(`${src}/styles/theme-only.css`)).toContain(
+      "--color-glowyx-tone: var( --glowyx-tone, color-mix(in oklab, var(--foreground) 10%, var(--background)) );",
+    );
+    expect(text(`${src}/styles/theme-only.css`)).toContain("--radius-sm: 0.5rem;");
+    expect(text("apps/docs/src/lists/tokens.ts")).toContain('name: "--glowyx-dial-size"');
+    expect(text("apps/docs/src/lists/counts.ts")).toContain("variables: 4,");
+
+    const wrong = folderOf({ ...madeUp, [`${src}/tokens/more.json`]: '{ "tokens": {} }' });
+    await expect(lists(wrong)).rejects.toThrow(
+      "packages/ui/src/tokens/more.json: has no title or no description",
     );
   });
 
@@ -221,9 +267,12 @@ export type { Side } from "./lib/types.js";
     const counts = read("apps/docs/src/lists/counts.ts");
     expect(counts).toContain("components: 2,");
     expect(counts).toContain("looks: 5,");
-    expect(counts).toContain("lib: 5,");
+    expect(counts).toContain("lib: 6,");
     expect(counts).toContain("forms: 1,");
     expect(counts).toContain("dates: 0,");
+    // Two colours, by day and by night, in the default theme and in the wireframe mode.
+    expect(counts).toContain("variables: 2,");
+    expect(counts).toContain("styles: 8,");
   });
 
   it("aren't made at all while a piece is wrong", async () => {

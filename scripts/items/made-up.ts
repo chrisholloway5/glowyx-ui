@@ -50,8 +50,31 @@ export function example(name: string): Record<string, string> {
   };
 }
 
-/** The files that lists are written into, as small as they can be. */
+/** The files that lists are written into, as small as they can be, and the two variables of the theme. */
 export const shell: Readonly<Record<string, string>> = {
+  ...entry("lib", "token-source"),
+  "packages/ui/src/lib/token-source.ts": "export const tokenNames = 1;\n",
+  "packages/ui/src/tokens/core.json": JSON.stringify({
+    title: "Core",
+    description: "What every theme states.",
+    tokens: {
+      background: {
+        type: "color",
+        description: "The page.",
+        light: "oklch(1 0 0)",
+        dark: "oklch(0 0 0)",
+        wireframe: ["oklch(1 0 0)", "oklch(0.2 0 0)"],
+      },
+      foreground: {
+        type: "color",
+        description: "Its text.",
+        light: "oklch(0 0 0)",
+        dark: "oklch(1 0 0)",
+        wireframe: ["oklch(0 0 0)", "oklch(1 0 0)"],
+        text: ["background"],
+      },
+    },
+  }),
   "registry.json": '{ "name": "glowyx", "items": [] }',
   "packages/ui/package.json": '{ "name": "glowyx-ui", "exports": {}, "files": ["dist"] }',
   "README.md":

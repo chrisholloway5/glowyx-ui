@@ -84,6 +84,21 @@ interface WithUsage {
   exampleTitles?: Readonly<Record<string, string>>;
 }
 
+/**
+ * A CSS variable that an app may set to change the piece. The piece reads it with the default behind the
+ * comma, `var(--glowyx-button-height, 2.5rem)`, and declares it nowhere.
+ */
+export interface ItemVariable {
+  /** "--glowyx-<id>-<what>". */
+  name: `--glowyx-${string}`;
+  /** What it holds. Default: "size". */
+  type?: "color" | "size" | "radius" | "shadow" | "time" | "ease" | "font" | "number" | "keyword";
+  /** What stands behind the comma: a value, or an expression that reads other variables. */
+  default: string;
+  /** One sentence: what it changes. */
+  description: string;
+}
+
 interface Drawn extends WithPage, WithUsage {
   props: Filled<PropsTable>;
   /** What its props can make of it, drawn by src/variants/<id>.tsx. `null` when it has one look. */
@@ -92,6 +107,8 @@ interface Drawn extends WithPage, WithUsage {
   accessibility: string;
   /** What moves, what happens to it with reduced motion, and what it costs. */
   motion?: string;
+  /** Its own variables. `npm run sync` puts them into the list of all. */
+  variables?: readonly ItemVariable[];
   exceptions?: readonly CheckException[];
   /** For a piece over the limit of its kind: the most its own code may weigh, in gzipped bytes. */
   size?: { limit: number; why: string };
@@ -167,7 +184,10 @@ export interface BlockItem extends WithPage {
   exceptions?: readonly CheckException[];
 }
 
-/** Its file: themes/<id>.css, in the form of styles/tokens.css. */
+/**
+ * Its file: themes/<id>.css. Its colours are on a class, `.theme-<name>`, each twice: one source for day
+ * and one for night. scripts/theme/write-css.ts writes that rule from two lists of values.
+ */
 export interface ThemeItem extends WithPage {
   kind: "theme";
   category: "themes";

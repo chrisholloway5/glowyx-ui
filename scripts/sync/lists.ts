@@ -6,6 +6,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
+import { componentGroups, loadGroups, tokenProblems } from "../theme/tokens.ts";
+import { themeOnlyCss, tokensCss } from "../theme/write-css.ts";
+import { tokenSource, tokensList } from "../theme/write-lists.ts";
 import {
   blocksList,
   countsList,
@@ -36,11 +39,20 @@ const whole: Readonly<Record<string, (library: Library) => string>> = {
   "apps/docs/src/lists/blocks.ts": blocksList,
   "apps/docs/src/lists/files.ts": filesList,
   "apps/docs/src/lists/counts.ts": countsList,
+  "apps/docs/src/lists/tokens.ts": tokensList,
+  "packages/ui/src/lib/token-source.ts": tokenSource,
+};
+
+/** The same for CSS, where a comment of its own says who writes it: from the lists of variables alone. */
+const sheets: Readonly<Record<string, (library: Library) => string>> = {
+  "packages/ui/src/styles/tokens.css": ({ root }) => tokensCss(loadGroups(root)),
+  "packages/ui/src/styles/theme-only.css": ({ root }) => themeOnlyCss(loadGroups(root)),
 };
 
 /** Every file that sync writes, all of it or a part. */
 export const written = [
   ...Object.keys(whole),
+  ...Object.keys(sheets),
   MANIFEST,
   REGISTRY,
   ...Object.keys(pageParts({ items: [] })),
@@ -76,7 +88,10 @@ export async function lists(root = repo): Promise<Lists> {
     // Its message has a line for each file that isn't an entry.
     throw new Problems(error instanceof Error ? error.message : String(error));
   }
-  const problems = problemsOf(library);
+  const problems = [
+    ...problemsOf(library),
+    ...tokenProblems(loadGroups(root), componentGroups(library.items)),
+  ];
   const pages = Object.entries(pageParts(library)).map(([path, parts]) => {
     const page = fill(library.read(path), parts);
     problems.push(...page.problems.map((problem) => `${path}: ${problem}`));
@@ -88,6 +103,7 @@ export async function lists(root = repo): Promise<Lists> {
     ...Object.entries(whole).map(
       ([path, make]) => [path, `${FIRST_LINE}\n\n${make(library)}\n`] as const,
     ),
+    ...Object.entries(sheets).map(([path, make]) => [path, make(library)] as const),
     [MANIFEST, withKey(library, MANIFEST, "exports", packageExports(library))] as const,
     [REGISTRY, withKey(library, REGISTRY, "items", registryItems(library))] as const,
   ];

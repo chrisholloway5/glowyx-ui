@@ -10,3 +10,5 @@
 @source "./";
 /* The icons are path data and nothing else: their one class is in lib. */
 @source not "./icons";
+/* The tokens for design tools: names and numbers. */
+@source not "./*.json";

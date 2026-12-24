@@ -39,14 +39,13 @@ export function packageExports(library: Library): Exports {
     .map((module) => ({ module, name: posix.basename(module) }))
     .sort((a, b) => byPath(a.name, b.name));
   const themes = library.files(`${SOURCES}/themes`).filter((path) => path.endsWith(".css"));
-  const light = existsSync(join(library.root, SOURCES, "styles/theme-only.css"));
   // Thousands of names: they have an index of their own, and the barrel has none of them.
   const icons = existsSync(join(library.root, "packages/ui/icons"));
   return {
     ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
     "./styles.css": styles("styles.css"),
     "./theme.css": styles("theme.css"),
-    ...(light && { "./theme-only.css": styles("theme-only.css") }),
+    "./theme-only.css": styles("theme-only.css"),
     ...Object.fromEntries(
       modules.map(({ module, name }) => [
         `./${name}`,
@@ -63,6 +62,8 @@ export function packageExports(library: Library): Exports {
         return [`./${name}`, styles(name)];
       }),
     ),
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.resolver.json": "./dist/tokens.resolver.json",
     "./package.json": "./package.json",
   };
 }

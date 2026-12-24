@@ -15,6 +15,8 @@ const good = {
   "./icons/*": entry("icons/*"),
   "./styles.css": { types: "./dist/styles.css.d.ts", default: "./dist/styles.css" },
   "./theme.css": { types: "./dist/theme.css.d.ts", default: "./dist/theme.css" },
+  "./tokens.json": "./dist/tokens.json",
+  "./tokens.resolver.json": "./dist/tokens.resolver.json",
   "./package.json": "./package.json",
 };
 const files = new Set(

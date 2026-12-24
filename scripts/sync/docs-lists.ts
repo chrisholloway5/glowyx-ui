@@ -3,6 +3,7 @@ import type { Item, Kind } from "../../apps/docs/src/content/item.ts";
 import { categories, kinds } from "../../apps/docs/src/content/kinds.ts";
 import { countLooks } from "../../apps/docs/src/content/variants.ts";
 import { byPath, type Library, neededFiles } from "../items/library.ts";
+import { themeCounts } from "../theme/write-lists.ts";
 
 /** "alert-dialog" as "AlertDialog". */
 export const pascal = (id: string) =>
@@ -113,6 +114,7 @@ export function countsOf({ items }: Pick<Library, "items">): Counts {
 
 export function countsList(library: Library): string {
   const { components, looks, ...more } = countsOf(library);
+  const { variables, styles } = themeCounts(library);
   return `/** What the library holds. */
 export const counts = {
   /** Components, charts, effects and animated icons. */
@@ -121,5 +123,9 @@ export const counts = {
   looks: ${looks},
   kinds: ${JSON.stringify(more.kinds)},
   categories: ${JSON.stringify(more.categories)},
+  /** CSS variables that an app may set. */
+  variables: ${variables},
+  /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
+  styles: ${styles},
 } as const;`;
 }

@@ -18,7 +18,7 @@ The id is small letters, numbers and dashes, such as `date-picker`. No other pie
 
 | File | What it holds |
 |---|---|
-| `src/components/ui/<id>.tsx` | The component. A chart stands in `charts/`, an effect in `effects/`, an animated icon in `icons/`, a hook in `src/hooks/<id>.ts`, a theme in `src/themes/<id>.css` |
+| `src/components/ui/<id>.tsx` | The component. A chart stands in `charts/`, an effect in `effects/`, an animated icon in `icons/`, a hook in `src/hooks/<id>.ts`, a theme in `src/themes/<id>.css` ([more](#variables-and-themes)) |
 | the same name with `.test.tsx` | Its unit tests |
 | `e2e/items/<id>.spec.ts` | Browser tests, if it does something that only a browser shows |
 
@@ -71,9 +71,20 @@ Every example, every template and every table of variants goes through the same 
 
 If a piece can't pass a check for a good reason, its entry says so under `exceptions`, or under `size` for its weight. Both need a `why` that a stranger accepts.
 
+## Variables and themes
+
+Every CSS variable stands in one list: a file for each group in `packages/ui/src/tokens/`, and the `variables` of a component's entry for its own. `npm run sync` writes `tokens.css`, `theme-only.css`, `tokenNames`, the docs' table and the counts from them, and a mistake stops it. The comment in [scripts/theme/tokens.ts](../scripts/theme/tokens.ts) says what each field means.
+
+- **A group** is `src/tokens/<group>.json` with a `title`, a `description` and `tokens`. Each token has a `type`, a sentence that says what it is for, and one of three: `light` and `dark`, a `value` that is the same in both, or `derives`.
+- **`derives` is the usual one.** It is a default, such as `color-mix(in oklab, var(--primary) 12%, transparent)`, that stands behind the comma where the variable is read: `var(--primary-soft, color-mix(…))`. Declare it nowhere. At the root it would be worked out there, and stay light in a dark part of the page.
+- **A colour names its partners**: `text` lists the surfaces it is read on, at 4.5:1 or more, and `edge` those it has to stand out from, at 3:1. A test measures them in every theme and mode.
+- **Names:** what a theme paints has a plain name, as in shadcn/ui. Every other begins with `--glowyx-`, and a component's own with `--glowyx-<id>-`.
+- **A theme** is `src/themes/theme-<name>.css` with the class `.theme-<name>`: `npm run new -- theme theme-<name>` writes it with the default theme's values, and you choose others. Each colour has a line for day and one for night, and a third that takes the right one. Leave the third alone.
+- **A test that needs a theme's values** takes them from `packages/ui/test/themes.ts`, not from `tokens.css`.
+
 ## The lists
 
-`npm run sync` writes the barrel (`packages/ui/src/index.ts`), the package's `exports`, `registry.json`, the docs' lists in `apps/docs/src/lists`, and the counts and lists on the front pages, between `<!-- sync:… -->` marks. It stops with a line for each mistake in a piece. `npm run sync -- --check` writes nothing, and fails when a list is out of date. So does `npm test`: run sync before it.
+`npm run sync` writes the barrel (`packages/ui/src/index.ts`), the package's `exports`, `registry.json`, the docs' lists in `apps/docs/src/lists`, the theme's CSS and `src/lib/token-source.ts`, and the counts and lists on the front pages, between `<!-- sync:… -->` marks. It stops with a line for each mistake in a piece. `npm run sync -- --check` writes nothing, and fails when a list is out of date. So does `npm test`: run sync before it.
 
 **Whoever merges pieces** runs it once more and commits what it wrote:
 
