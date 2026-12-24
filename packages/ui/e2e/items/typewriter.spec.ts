@@ -1,0 +1,311 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { effectPage, testEffectPage } from "./page.js";
+
+const { open } = effectPage("typewriter");
+testEffectPage("typewriter", open, { scene: "Cycle", continuous: true });
+
+const running = (root: Locator) =>
+  root.evaluate(
+    (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+  );
+
+/** What somebody gets who selects a line and copies it. */
+const copied = (line: Locator) =>
+  line.evaluate((el) => {
+    getSelection()?.selectAllChildren(el);
+    return String(getSelection()).replace(/\s+/g, " ").trim();
+  });
+
+/** Notes where these elements are in every frame, from the first one on. Call it before `open`. */
+const watch = (page: Page, selector: string) =>
+  page.addInitScript((selector) => {
+    const places = new Set<string>();
+    Object.assign(window, { places });
+    const look = () => {
+      if (document.readyState !== "loading") {
+        const boxes = [...document.querySelectorAll(selector)].map((el) => {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return [x, y, width, height];
+        });
+        places.add(JSON.stringify(boxes));
+      }
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  }, selector);
+
+/** In how many different places they have been. */
+const places = (page: Page) =>
+  page.evaluate(() => (window as unknown as { places: Set<string> }).places.size);
+
+/** How far each character of an element is from the right edge of its paragraph. */
+const characters = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((line) => {
+    const right = line.closest("p")?.getBoundingClientRect().right ?? Number.NaN;
+    const texts = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+    const found: number[] = [];
+    while (texts.nextNode()) {
+      const { length } = texts.currentNode as Text;
+      for (let i = 0; i < length; i++) {
+        const range = document.createRange();
+        range.setStart(texts.currentNode, i);
+        range.setEnd(texts.currentNode, i + 1);
+        found.push(right - range.getBoundingClientRect().right);
+      }
+    }
+    return found;
+  });
+
+/** Expects an effect's characters where plain text has them, within 2 px. */
+async function expectPlainOrder(page: Page, selector: string): Promise<void> {
+  const [ours, plain] = [await characters(page, selector), await characters(page, "[data-plain]")];
+  expect(ours).toHaveLength(plain.length);
+  ours.forEach((place, i) => {
+    expect(Math.abs(place - (plain[i] ?? Number.NaN)), `character ${i}`).toBeLessThanOrEqual(2);
+  });
+}
+
+/** When the page first showed something, and when it showed its largest text, in ms. */
+const paints = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<{ first: number; largest: number }>((resolve) => {
+        new PerformanceObserver((list) =>
+          resolve({
+            first: performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0,
+            largest: list.getEntries().at(-1)?.startTime ?? Number.NaN,
+          }),
+        ).observe({ type: "largest-contentful-paint", buffered: true });
+      }),
+  );
+
+const sentence = "Light that moves, then holds still.";
+const phase = (root: Locator) => root.locator("[data-phase]");
+
+/** Waits for a text of a cycle, frame by frame in the page: an assertion looks only every .5 s, and can miss it. */
+const reaches = (root: Locator, text: string, phase = "") =>
+  root.evaluate(
+    async (el, { text, phase }) => {
+      const now = () => el.querySelector<HTMLElement>("[data-phase]");
+      while (now()?.textContent !== text || (phase && now()?.dataset.phase !== phase)) {
+        await new Promise(requestAnimationFrame);
+      }
+    },
+    { text, phase },
+  );
+
+/** The letters that can be seen now, joined up. */
+const seen = (root: Locator) =>
+  root.evaluate((el) =>
+    [...el.querySelectorAll("[data-phase] [data-typewriter-letter]")]
+      .filter((letter) => !/ 0\.00\d*\)$/.test(getComputedStyle(letter).color))
+      .map((letter) => letter.textContent)
+      .join(""),
+  );
+
+/** How many carets can be seen. */
+const carets = (root: Locator) =>
+  root.evaluate(
+    (el) =>
+      [...el.querySelectorAll("[data-phase] [data-typewriter-letter]")].filter(
+        (letter) => Number(getComputedStyle(letter, "::after").opacity) > 0,
+      ).length,
+  );
+
+/** Starts every animation again and stops it at `seconds`. */
+const seek = (root: Locator, seconds: number) =>
+  root.evaluate((el, at) => {
+    (el as HTMLElement).style.display = "none";
+    el.getBoundingClientRect();
+    (el as HTMLElement).style.display = "";
+    for (const animation of el.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = at * 1000;
+    }
+  }, seconds);
+
+test("types in order, with one caret at any moment", async ({ page }) => {
+  const root = await open(page, "Headline", { hydrate: "never" });
+  // 8 ticks of 1/24 s for the caret alone, 1 for each letter, 5 more after the comma.
+  for (const [seconds, text] of [
+    [0.2, ""],
+    [0.35, "L"],
+    [1.03, "Light that moves,"],
+    [1.2, "Light that moves,"],
+    [1.28, "Light that moves, "],
+    [1.97, sentence],
+  ] as const) {
+    await seek(root, seconds);
+    expect(await seen(root), `${seconds} s`).toBe(text);
+    expect(await carets(root), `${seconds} s`).toBe(1);
+  }
+});
+
+test("a letter lands in coral, turns cobalt in one step, and cools to ink", async ({ page }) => {
+  const root = await open(page, "Headline", { hydrate: "never" });
+  // As pixels: engines write the same colour in different ways.
+  const rgb = (colour: string) =>
+    root.evaluate((el, colour) => {
+      const probe = document.createElement("i");
+      probe.style.color = colour;
+      el.append(probe);
+      const context = document
+        .createElement("canvas")
+        .getContext("2d", { willReadFrequently: true });
+      if (!context) throw new Error("No 2D context");
+      context.fillStyle = getComputedStyle(probe).color;
+      probe.remove();
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data];
+    }, colour);
+  const letter = root.locator("[data-typewriter-letter]").nth(1);
+  for (const [after, colour] of [
+    [0.02, "var(--glowyx-typewriter-front)"],
+    [0.07, "var(--glowyx-typewriter-front)"],
+    [0.085, "var(--glowyx-typewriter-light)"],
+    [0.7, "currentColor"],
+  ] as const) {
+    await seek(root, 8 / 24 + after);
+    const found = await rgb(await letter.evaluate((el) => getComputedStyle(el).color));
+    (await rgb(colour)).forEach((channel, i) => {
+      expect(Math.abs(channel - (found[i] ?? Number.NaN)), `${after} s`).toBeLessThanOrEqual(8);
+    });
+  }
+});
+
+test("types without script, stays, and is copied once", async ({ page }) => {
+  const root = await open(page, "Headline", { hydrate: "never" });
+  await expect.poll(() => running(root)).toBe(0);
+  expect(await seen(root)).toBe(sentence);
+  expect(await carets(root)).toBe(0);
+  expect(await copied(page.locator("h1"))).toBe(sentence);
+});
+
+test("nothing beside it moves while it goes round", async ({ page }) => {
+  await watch(page, "[data-beside], [data-glowyx-typewriter]");
+  const cycle = await open(page, "Cycle", { hydrate: 300 });
+  await reaches(cycle, "you");
+  await reaches(cycle, "teams");
+  expect(await places(page)).toBe(1);
+  // One text that wraps: its later lines are in place from the first frame.
+  await page.setViewportSize({ width: 320, height: 640 });
+  const one = await open(page, "Headline", { hydrate: 300 });
+  await expect.poll(() => seen(one)).toBe(sentence);
+  expect(await places(page)).toBe(1);
+});
+
+test("waits below the fold, then types, with the closing blink last", async ({ page }) => {
+  const root = await open(page, "Below");
+  await expect(root).toHaveAttribute("data-reveal", "armed");
+  expect(await seen(root)).toBe("");
+  expect(await root.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await root.scrollIntoViewIfNeeded();
+  await expect(root).toHaveAttribute("data-reveal", "playing");
+  const blink = await root.evaluate(
+    (el) =>
+      el
+        .getAnimations({ subtree: true })
+        .find((a) => (a as CSSAnimation).animationName === "glowyx-typewriter-rest")
+        ?.effect?.getComputedTiming().progress,
+  );
+  expect(blink, "the blink has not begun").toBeNull();
+  await expect(root).toHaveAttribute("data-reveal", "done", { timeout: 6000 });
+  expect(await seen(root)).toBe(sentence);
+  // Seen once is enough.
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  await expect(root).toHaveAttribute("data-reveal", "done");
+});
+
+test("paused at any moment leaves the whole text, still and without a caret", async ({ page }) => {
+  const root = await open(page, "Cycle");
+  for (let i = 0; i < 9; i++) {
+    await page.waitForTimeout(130 + i * 20);
+    await page.getByRole("button", { name: "Pause motion" }).click();
+    await expect(root).toHaveAttribute("data-paused", "asked");
+    expect(await seen(root), `pause ${i}`).toBe(await phase(root).textContent());
+    expect([await running(root), await carets(root)], `pause ${i}`).toEqual([0, 0]);
+    await page.getByRole("button", { name: "Resume motion" }).click();
+  }
+});
+
+test("where nothing moves, a cycle shows its first text and an ending one its last", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "Cycle");
+  expect(await copied(page.locator("[data-line]"))).toBe("Built for teams today");
+  await open(page, "Ends");
+  expect(await copied(page.locator("[data-line]"))).toBe("Built for you");
+});
+
+test("prints the text a cycle is on, whole", async ({ page }) => {
+  const root = await open(page, "Cycle");
+  await reaches(root, "side projects", "erase");
+  await page.emulateMedia({ media: "print" });
+  expect(await seen(root)).toBe(await phase(root).textContent());
+});
+
+test("goes on when the page wakes up after the first text", async ({ page }) => {
+  const root = await open(page, "Cycle", { hydrate: 1200 });
+  await expect(phase(root)).toHaveText("side projects");
+  // Below the fold nobody has seen the first text yet, so it is typed when it is seen.
+  const below = await open(page, "CycleBelow", { hydrate: 1200 });
+  await expect(below).toHaveAttribute("data-reveal", "armed");
+  await expect(phase(below)).toHaveText("teams");
+  await below.scrollIntoViewIfNeeded();
+  await expect(below).toHaveAttribute("data-reveal", "playing");
+  await expect(phase(below)).toHaveText("side projects");
+});
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`types its last text where it will stand, ${dir}`, async ({ page }) => {
+    const root = await open(page, "Ends", { dir });
+    await expect(phase(root)).toHaveAttribute("data-phase", "whole", { timeout: 6000 });
+    const box = (piece: string) =>
+      root.locator(piece).evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const { left, right, top } = range.getBoundingClientRect();
+        return [left, right, top];
+      });
+    const typed = await box("[data-phase] > span");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const final = await box("[data-typewriter-final] > span");
+    typed.forEach((side, i) => {
+      expect(Math.abs(side - (final[i] ?? Number.NaN))).toBeLessThan(1);
+    });
+  });
+}
+
+test("Arabic words stay joined and in order, with a number between them", async ({ page }) => {
+  await open(page, "Arabic", { hydrate: "never" });
+  await expectPlainOrder(page, "[data-phase]");
+});
+
+test("counts as painted from the start, though its letters still wait", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === "webkit", "WebKit doesn't count text this faint");
+  const root = await open(page, "Headline", { hydrate: "never" });
+  await expect.poll(() => running(root)).toBe(0);
+  const { first, largest } = await paints(page);
+  expect(largest).toBeLessThanOrEqual(first + 50);
+});
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+  test.skip(({ browserName }) => browserName === "webkit", "WebKit has no forced colours");
+
+  test("shows whole text and no caret", async ({ page }) => {
+    const one = await open(page, "Headline");
+    expect([await seen(one), await carets(one), await running(one)]).toEqual([sentence, 0, 0]);
+    const several = await open(page, "Cycle");
+    expect([await seen(several), await carets(several), await running(several)]).toEqual([
+      "teams",
+      0,
+      0,
+    ]);
+  });
+});
