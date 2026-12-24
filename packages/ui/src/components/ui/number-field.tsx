@@ -3,7 +3,14 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef, useContext, useEffect, useRef } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
@@ -115,8 +122,16 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
+  // An owner who has given a number is in charge from then on: undefined is then an empty field, not
+  // the last number typed.
+  const [owned, setOwned] = useState(value !== undefined);
+  if (value !== undefined && !owned) setOwned(true);
   // Held here and not by Base UI, so that a Number Scrub in the field's label can change it.
-  const [current, setCurrent] = useResetValue(key, value, defaultValue);
+  const [current, setCurrent] = useResetValue(
+    key,
+    owned ? (value ?? null) : undefined,
+    defaultValue,
+  );
   const change: NonNullable<NumberFieldProps["onValueChange"]> = (next, details) => {
     onValueChange?.(next, details);
     if (!details.isCanceled) setCurrent(next);

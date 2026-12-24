@@ -400,7 +400,11 @@ const COLOURED = [
 
 /** Whether a source names the token, as a variable, as Tailwind's colour or in a class that takes a colour. */
 export function usesToken(source: string, token: string): boolean {
-  return new RegExp(`(?<![\\w-])(?:--(?:color-)?|(?:${COLOURED})-)${token}(?![\\w-])`).test(source);
+  // Most sources name none, and a plain search says so in a tenth of the time.
+  return (
+    source.includes(token) &&
+    new RegExp(`(?<![\\w-])(?:--(?:color-)?|(?:${COLOURED})-)${token}(?![\\w-])`).test(source)
+  );
 }
 
 const numbered = (name: string, from: number, to: number) =>
@@ -447,8 +451,10 @@ export function cssVarsFor(
  * a role, so the class itself has to know what stands in for it. `roles` holds that for each.
  */
 export function roleColorsFor(source: string, roles: TokenMap): TokenMap | undefined {
-  const used = Object.entries(roles).filter(([name]) =>
-    new RegExp(`(?<![\\w-])(?:--color|${COLOURED})-${name}(?![\\w-])`).test(source),
+  const used = Object.entries(roles).filter(
+    ([name]) =>
+      source.includes(name) &&
+      new RegExp(`(?<![\\w-])(?:--color|${COLOURED})-${name}(?![\\w-])`).test(source),
   );
   if (used.length === 0) return undefined;
   return Object.fromEntries(
