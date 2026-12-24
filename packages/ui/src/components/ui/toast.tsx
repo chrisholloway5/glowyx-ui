@@ -495,7 +495,9 @@ function ToastAlert({ item }: { item: ToastItem }) {
     );
     // innerText keeps lines apart, where textContent runs them together. jsdom has only the second.
     // biome-ignore lint/performance/useDomNodeTextContent: see above
-    setWords(Array.from(parts ?? [], (part) => part.innerText ?? part.textContent));
+    const read = Array.from(parts ?? [], (part) => part.innerText ?? part.textContent);
+    // After the alert itself is in the page. Set at once, it would also fail the lint rules of React.
+    queueMicrotask(() => setWords(read));
   }, [item.ref, item.title, item.description]);
   return (
     <div role="alert" aria-atomic="true" data-slot="toast-alert" className="sr-only">
