@@ -244,6 +244,37 @@ test("an error is not read again when the limit hides it or shows it", async ({ 
   expect(await announced(page)).toEqual(["polite: Three", "polite: Two", "polite: One"]);
 });
 
+for (const by of ["its own action", "the app"] as const) {
+  test(`a toast replaced by ${by} keeps the focus its button had`, async ({ page }) => {
+    await open(page);
+    const trigger = page.getByRole("button", { name: /Pressed/ });
+    await trigger.focus();
+    await page.evaluate(() => {
+      const restore = () => window.show("Restored", { id: "mail", timeout: 500 });
+      window.show("Archived", { id: "mail", action: { label: "Undo", onClick: restore } });
+    });
+    await expect(toasts(page)).toHaveCount(1);
+    await page.keyboard.press("F6");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(toasts(page).getByRole("button", { name: "Undo" })).toBeFocused();
+    if (by === "the app") {
+      await page.evaluate(() => window.show("Restored", { id: "mail", timeout: 500 }));
+    } else {
+      await page.keyboard.press("Enter");
+    }
+    const restored = toasts(page).filter({ hasText: "Restored" });
+    await expect(restored).toBeFocused();
+    expect(await restored.evaluate((el) => el.matches(":focus-visible"))).toBe(true);
+    // It waits while focus is in it, and goes once focus has left.
+    await page.waitForTimeout(800);
+    await expect(restored).toBeVisible();
+    await page.keyboard.press("F6");
+    await expect(trigger).toBeFocused();
+    await expect(toasts(page)).toHaveCount(0);
+  });
+}
+
 for (const [name, left] of [
   ["Undo", [3]],
   ["Close", []],

@@ -4,6 +4,7 @@ import { Toast as BaseToast, type ToastManagerAddOptions } from "@base-ui/react/
 import { cn } from "cn";
 import { LoaderCircleIcon, XIcon } from "lucide-react";
 import {
+  type FocusEvent,
   forwardRef,
   type KeyboardEvent,
   type ReactNode,
@@ -408,9 +409,34 @@ function useTouchScroll(sideways: boolean) {
   };
 }
 
+/**
+ * Keeps focus in a toast that is replaced while its button, or a link in it, has focus and goes. Focus
+ * would fall to the page without a blur, and Base UI, which takes it to be still in the toasts, would
+ * keep every one of them from timing out.
+ */
+function useKeptFocus(toasts: ToastItem[]) {
+  const focused = useRef<HTMLElement | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a toast's content only goes when they change
+  useEffect(() => {
+    const toast = focused.current;
+    if (!toast || toast.ownerDocument.activeElement !== toast.ownerDocument.body) return;
+    focused.current = null;
+    toast.focus();
+  }, [toasts]);
+  return {
+    onFocus(event: FocusEvent<HTMLElement>) {
+      focused.current = event.currentTarget;
+    },
+    onBlur() {
+      focused.current = null;
+    },
+  };
+}
+
 function ToastList({ position, closeLabel }: { position: ToastPosition; closeLabel: string }) {
   const { toasts } = BaseToast.useToastManager<ToastData>();
   const touchScroll = useTouchScroll(swipeDirections[position].length > 1);
+  const keptFocus = useKeptFocus(toasts);
   return toasts.map((item) => (
     <BaseToast.Root
       key={item.id}
@@ -420,6 +446,7 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
       // a second time.
       {...(item.data?.high && { role: "alertdialog", "aria-live": "off" })}
       {...touchScroll}
+      {...keptFocus}
       data-slot="toast"
       className={`${toastClasses.root} ${enterClasses[position]}`}
     >
