@@ -149,6 +149,45 @@ describe("useListPlace", () => {
     expect(asked).not.toHaveBeenCalled();
   });
 
+  it.each(["pointerDown", "wheel", "keyDown", "click"] as const)(
+    "forgets the product when somebody has gone on in the list with a %s",
+    (event) => {
+      leaveFrom(60);
+      // A new visit, which they leave by another link than a product's.
+      render(<List load={loadNow} />);
+      fireEvent[event](document.body);
+      cleanup();
+      goBack();
+      render(<List load={loadNow} />);
+      expect(asked).not.toHaveBeenCalled();
+      expect(page().scrollTop).toBe(0);
+    },
+  );
+
+  it("keeps the product when somebody scrolls on while its page is on its way", () => {
+    render(<List />);
+    fireEvent.pointerDown(coat(20));
+    fireEvent.click(coat(20));
+    fireEvent.wheel(document.body);
+    cleanup();
+    goBack();
+    render(<List />);
+    expect(coat(20).getBoundingClientRect().top).toBeLessThan(HEIGHT);
+  });
+
+  it("knows the product still after Forward and Back again", () => {
+    leaveFrom(60);
+    for (let i = 0; i < 2; i += 1) {
+      goBack();
+      render(<List load={loadNow} />);
+      expect(coat(60).getBoundingClientRect().top).toBe(250);
+      // The keys of a browser for Forward.
+      fireEvent.keyDown(document.body, { key: "Alt", altKey: true });
+      fireEvent.keyDown(document.body, { key: "ArrowRight", altKey: true });
+      cleanup();
+    }
+  });
+
   it("believes a router's flag, either way", () => {
     leaveFrom(60);
     render(<List load={loadNow} returning />);

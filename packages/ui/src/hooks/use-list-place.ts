@@ -17,7 +17,7 @@ export interface UseListPlaceOptions {
   onNeed?: ((count: number) => unknown) | undefined;
   /**
    * Whether people come back to the list, from a router that knows it. Default: found out from the
-   * browser's Back and Forward.
+   * browser's Back and Forward, which it hears once a list has been on the page.
    */
   returning?: boolean | undefined;
 }
@@ -65,10 +65,12 @@ function readPlaces(): [key: string, place: Place][] {
   }
 }
 
-function writePlace(key: string, place: Place) {
-  const others = readPlaces().filter(([other]) => other !== key);
+/** Keeps the place of a list, or forgets it when there is none any more. */
+function writePlace(key: string, place?: Place) {
+  const places = readPlaces().filter(([other]) => other !== key);
+  if (place) places.push([key, place]);
   try {
-    sessionStorage.setItem(STORE, JSON.stringify([...others, [key, place]].slice(-MOST_LISTS)));
+    sessionStorage.setItem(STORE, JSON.stringify(places.slice(-MOST_LISTS)));
   } catch {
     // Full, or turned off.
   }
@@ -246,7 +248,8 @@ interface Visit {
  * Brings people who come back to a list to the product they had pressed, as high in the window as it
  * was. A browser remembers pixels: with "Load more" the list is short again, and they land anywhere.
  *
- * It does nothing on a first visit, after a reload, and once somebody scrolls or presses a key.
+ * It does nothing on a first visit, after a reload, and once somebody scrolls or presses a key. From
+ * then on the product is forgotten too, until the next one is pressed.
  *
  * @example
  * const { restore, remember } = useListPlace({
@@ -281,6 +284,16 @@ export function useListPlace({
 
   useEffect(() => {
     if (!list) return;
+    let isSettled = false;
+    // Somebody has gone on in the list. If they leave it by another link than a product's, Back must
+    // not take them to the product of last time. Once only: many scroll on a little while the page of
+    // the product they pressed is on its way. The browser's own Forward isn't heard here.
+    const forget = (event: Event) => {
+      const { altKey, metaKey, ctrlKey } = event as KeyboardEvent;
+      if (isSettled || altKey || metaKey || ctrlKey) return;
+      isSettled = true;
+      writePlace(key);
+    };
     const onClick = (event: MouseEvent) => {
       // Another tab: this one stays where it is.
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -290,9 +303,14 @@ export function useListPlace({
       const keyboard = link.matches(":focus-visible");
       writePlace(key, placeOf(list, link, keyboard, shown.current.count));
     };
-    // Captured: a router leaves the page in the link's own handler.
-    list.addEventListener("click", onClick, true);
-    return () => list.removeEventListener("click", onClick, true);
+    const listening = new AbortController();
+    const { signal } = listening;
+    for (const act of ["pointerdown", "keydown", "click", "wheel", "touchmove"]) {
+      addEventListener(act, forget, { capture: true, passive: true, signal });
+    }
+    // Captured: a router leaves the page in the link's own handler. The window has been asked before.
+    list.addEventListener("click", onClick, { capture: true, signal });
+    return () => listening.abort();
   }, [list, key]);
 
   // Before the paint, so that nobody sees the top first.
