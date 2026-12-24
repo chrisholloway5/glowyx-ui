@@ -71,6 +71,39 @@ describe("Avatar", () => {
     expect(avatar).toHaveClass(box);
   });
 
+  it.each([
+    ["xs", "size-6"],
+    ["xl", "size-16"],
+    ["2xl", "size-24"],
+  ] as const)("takes the %s size too", (size, box) => {
+    render(<Avatar size={size} data-testid="avatar" />);
+    expect(screen.getByTestId("avatar")).toHaveClass(box);
+  });
+
+  it("is a circle, or a square with corners of a quarter of its size", () => {
+    const { rerender } = render(<Avatar data-testid="avatar" />);
+    expect(screen.getByTestId("avatar")).toHaveAttribute("data-shape", "circle");
+    rerender(<Avatar shape="square" data-testid="avatar" />);
+    expect(screen.getByTestId("avatar")).toHaveAttribute("data-shape", "square");
+    expect(screen.getByTestId("avatar")).toHaveClass("rounded-[25%]");
+    expect(screen.getByTestId("avatar")).not.toHaveClass("rounded-full");
+  });
+
+  it("draws a person for initials that are empty, and leaves a fallback without any alone", () => {
+    const { container, rerender } = render(
+      <Avatar>
+        <AvatarFallback>{""}</AvatarFallback>
+      </Avatar>,
+    );
+    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    rerender(
+      <Avatar>
+        <AvatarFallback />
+      </Avatar>,
+    );
+    expect(container.querySelector("svg")).toBeNull();
+  });
+
   it("is the md size when none is given", () => {
     render(
       <Avatar data-testid="avatar">
