@@ -49,7 +49,10 @@ export function useElapsed(
   const now = useNow({ every, paused: !goesOn });
 
   const [seen, setSeen] = useState<Seen | null>(null);
-  if (goesOn && (seen?.start !== start || seen.stop !== null)) setSeen({ start, stop: null });
+  // Not while the page is hydrated: React 18 would read the clock in the render that follows.
+  if (goesOn && now !== null && (seen?.start !== start || seen.stop !== null)) {
+    setSeen({ start, stop: null });
+  }
   useEffect(() => {
     if (!goesOn) return;
     // The last tick may be long ago, in a hidden tab.
