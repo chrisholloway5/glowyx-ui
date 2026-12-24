@@ -249,7 +249,9 @@ test("waits below the fold, then types, with the closing blink last", async ({ p
         ?.effect?.getComputedTiming().progress,
   );
   expect(blink, "the blink has not begun").toBeNull();
-  await expect(root).toHaveAttribute("data-reveal", "done", { timeout: 6000 });
+  await root.evaluate(async (el) => {
+    while (el.dataset.reveal !== "done") await new Promise(requestAnimationFrame);
+  });
   expect(await seen(root)).toBe(sentence);
   // Seen once is enough.
   await page.evaluate(() => scrollTo(0, 0));
@@ -301,7 +303,7 @@ test("goes on when the page wakes up after the first text", async ({ page }) => 
 for (const dir of ["ltr", "rtl"] as const) {
   test(`types its last text where it will stand, ${dir}`, async ({ page }) => {
     const root = await open(page, "Ends", { dir });
-    await expect(phase(root)).toHaveAttribute("data-phase", "whole", { timeout: 6000 });
+    await reaches(root, "you", "whole");
     const box = (piece: string) =>
       root.locator(piece).evaluate((el) => {
         const range = document.createRange();
