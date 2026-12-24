@@ -280,6 +280,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Bar List](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
 | [Box Plot](https://chrisholloway5.github.io/glowyx-ui/docs/components/box-plot/) | Compares how groups are spread: middle, middle half, whiskers and outliers. |
 | [Bump Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bump-chart/) | Follows how places in a ranking change over time, with lines or with ribbons. |
+| [Calendar Heatmap](https://chrisholloway5.github.io/glowyx-ui/docs/components/calendar-heatmap/) | One shade for each day over weeks and months, for habits and activity. |
 | [Candlestick Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/candlestick-chart/) | Shows the open, high, low and close of each period, with volume and averages. |
 | [Cause Diagram](https://chrisholloway5.github.io/glowyx-ui/docs/components/cause-diagram/) | A problem and its causes by group, along one spine. |
 | [Chart Annotations](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
@@ -298,6 +299,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Dumbbell Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
 | [Editable Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
+| [Heatmap](https://chrisholloway5.github.io/glowyx-ui/docs/components/heatmap/) | A table of numbers as shades, to find busy and quiet spots at a glance. |
 | [Horizon Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/horizon-chart/) | Dozens of time series in thin rows, by folding high values into stronger layers. |
 | [Journey Map](https://chrisholloway5.github.io/glowyx-ui/docs/components/journey-map/) | What someone does, thinks and feels on the way through your service, stage by stage. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends. |

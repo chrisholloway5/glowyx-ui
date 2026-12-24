@@ -33,6 +33,13 @@ export {
   type BumpChartSeries,
 } from "./components/charts/bump-chart.js";
 export {
+  CalendarHeatmap,
+  type CalendarHeatmapCategory,
+  type CalendarHeatmapDay,
+  type CalendarHeatmapOwnProps,
+  type CalendarHeatmapProps,
+} from "./components/charts/calendar-heatmap.js";
+export {
   CandlestickChart,
   type CandlestickChartOwnProps,
   type CandlestickChartProps,
@@ -201,6 +208,14 @@ export {
   type FunnelChartOwnProps,
   type FunnelChartProps,
 } from "./components/charts/funnel-chart.js";
+export {
+  Heatmap,
+  type HeatmapCategory,
+  type HeatmapCell,
+  type HeatmapColumn,
+  type HeatmapOwnProps,
+  type HeatmapProps,
+} from "./components/charts/heatmap.js";
 export {
   HorizonChart,
   type HorizonChartAnnotation,

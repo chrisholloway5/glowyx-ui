@@ -2771,6 +2771,18 @@
       ]
     },
     {
+      "name": "calendar-heatmap",
+      "type": "registry:ui",
+      "title": "Calendar Heatmap",
+      "description": "One shade for each day over weeks and months, for habits and activity.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/calendar-heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "candlestick-chart",
       "type": "registry:ui",
       "title": "Candlestick Chart",
@@ -2982,6 +2994,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "A table of numbers as shades, to find busy and quiet spots at a glance.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/heatmap.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8408,6 +8432,30 @@
       ]
     },
     {
+      "name": "calendar-heatmap-days",
+      "type": "registry:lib",
+      "title": "Calendar Heatmap Days",
+      "description": "The days of a calendar heatmap, their weeks and months, and where each key leads.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/calendar-heatmap-days.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "calendar-heatmap-grid",
+      "type": "registry:component",
+      "title": "Calendar Heatmap Grid",
+      "description": "The cells of a calendar heatmap, in weeks or in months, with their names.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/calendar-heatmap-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "call-grid-seats",
       "type": "registry:lib",
       "title": "Call Grid Seats",
@@ -9591,6 +9639,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/graph-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-values",
+      "type": "registry:lib",
+      "title": "Heatmap Values",
+      "description": "Reads the rows of a heatmap: its steps of colour, its texts and its sums.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/heatmap-values.ts",
           "type": "registry:lib"
         }
       ]
@@ -11260,6 +11320,18 @@
         {
           "path": "packages/ui/src/lib/type-scale.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-heatmap-place",
+      "type": "registry:hook",
+      "title": "Use Heatmap Place",
+      "description": "Where the active cell of a heatmap is in its plot, for the tooltip.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-heatmap-place.ts",
+          "type": "registry:hook"
         }
       ]
     },

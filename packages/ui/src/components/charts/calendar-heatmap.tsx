@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "cn";
 import { type ForwardedRef, forwardRef, useCallback, useEffect, useMemo, useRef } from "react";
 import { useOwnState } from "../../hooks/chart-context.js";
 import { type ChartCursor, useChartCursor } from "../../hooks/use-chart-cursor.js";
@@ -18,16 +17,14 @@ import {
 import { type ColorScaleOptions, colorSteps } from "../../lib/chart-color-scale.js";
 import { seriesStyle } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
-import { colorOf } from "../../lib/chart-utils.js";
 import { formatDate } from "../../lib/date-format.js";
 import { type Weekday, weekStartOf } from "../../lib/date-utils.js";
 import { type ValueLabel, valueWriter } from "../../lib/heatmap-values.js";
 import {
   CalendarHeatmapGrid,
   type CalendarHeatmapGridProps,
+  CalendarHeatmapKinds,
   calendarSizes,
-  cellClass,
-  missingClass,
   slot,
 } from "./calendar-heatmap-grid.js";
 import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
@@ -255,45 +252,6 @@ function CalendarPlot({
   );
 }
 
-/** The kinds of day with their colours and patterns. */
-function Kinds({
-  categories,
-  noValueLabel,
-}: {
-  categories: readonly CalendarHeatmapCategory[];
-  noValueLabel: string | null;
-}) {
-  const kinds = categories.map(({ key, label, color }, i) => {
-    const look = seriesStyle(i, color);
-    return { key, label, fill: look.fill, style: colorOf(look.color) };
-  });
-  if (noValueLabel !== null) {
-    kinds.push({ key: "\u0000", label: noValueLabel, fill: missingClass, style: {} });
-  }
-  return (
-    <ul
-      // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list without markers
-      role="list"
-      data-slot={`${slot}-legend`}
-      className="flex min-w-0 list-none flex-wrap gap-x-4 gap-y-2 text-muted-foreground"
-    >
-      {kinds.map(({ key, label, fill, style }) => (
-        <li key={key} data-slot={`${slot}-category`} className="flex min-w-0 items-center gap-1.5">
-          <span
-            aria-hidden="true"
-            data-slot={`${slot}-swatch`}
-            className={cn("size-3 shrink-0", cellClass, fill)}
-            style={style}
-          />
-          <span data-slot={`${slot}-category-label`} className="wrap-anywhere min-w-0">
-            {label}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** One shade for each day over weeks and months, for habits and activity. */
 export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
   function CalendarHeatmap(
@@ -457,7 +415,7 @@ export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
         />
         {legend ? (
           categories ? (
-            <Kinds categories={categories} noValueLabel={missing} />
+            <CalendarHeatmapKinds categories={categories} noValueLabel={missing} />
           ) : (
             <ChartScaleLegend
               slot={`${slot}-legend`}

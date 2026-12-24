@@ -20,7 +20,8 @@ import { seriesStyle, shadeOf } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { exactFormat, type LabelKey, type NumericKey, round } from "../../lib/chart-utils.js";
 import {
-  type HeatmapSum,
+  drawnSums,
+  extremesOf,
   type HeatmapView,
   readHeatmap,
   type ValueLabel,
@@ -126,12 +127,6 @@ const slot = "heatmap";
 const cellSizes = { sm: 1.75, md: 2.5, lg: 3.5 } as const;
 /** The room for a text of so many letters, in rem. */
 const roomFor = (letters: number) => letters * 0.47 + 0.5;
-/** Each text goes its own way: in a right-to-left page "-16%" would otherwise be written "16%-". */
-const ownWay =
-  "[&_[data-slot=heatmap-total]]:[unicode-bidi:plaintext] [&_[data-slot=heatmap-value]]:[unicode-bidi:plaintext]";
-/** The sums as they are drawn. */
-const drawn = (sums: readonly HeatmapSum[]) =>
-  sums.map(({ text, share }) => ({ text: text ?? "–", share }));
 
 interface PlotProps extends Pick<ErasedProps, "cellRatio" | "columnGroups"> {
   label: string;
@@ -249,7 +244,8 @@ function HeatmapPlot({
       active={at}
       picked={pickedAt < 0 ? null : placeOf(pickedAt)}
       follow={cursor.inUse && !cursor.byPointer}
-      className={ownWay}
+      // Each value and sum goes its own way: in a right-to-left page "-16%" would otherwise be written "16%-".
+      className="[&_.tabular-nums]:[unicode-bidi:plaintext]"
     />
   );
   return (
@@ -416,21 +412,17 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
         .map(({ label }, i) => `${label}: ${all.filter((kind) => kind === i).length}`)
         .join(", ");
     }
-    let [high, low] = [
-      { value: Number.NEGATIVE_INFINITY, at: "" },
-      { value: Number.POSITIVE_INFINITY, at: "" },
-    ];
-    let [highest, lowest] = ["", ""];
-    values.forEach((list, row) => {
-      list.forEach((value, column) => {
-        if (value === null) return;
-        const at = `${rows[row]?.label}, ${series[column]?.label}`;
-        const text = view.textAt(row, column) ?? "";
-        if (value > high.value) [high, highest] = [{ value, at }, text];
-        if (value < low.value) [low, lowest] = [{ value, at }, text];
-      });
+    const [high, low] = extremesOf(values).map(({ row, column }) => ({
+      text: view.textAt(row, column) ?? "",
+      at: `${rows[row]?.label}, ${series[column]?.label}`,
+    }));
+    if (!high || !low) return undefined;
+    return fillTemplate(extremesLabel, {
+      highest: high.text,
+      highestAt: high.at,
+      lowest: low.text,
+      lowestAt: low.at,
     });
-    return fillTemplate(extremesLabel, { highest, highestAt: high.at, lowest, lowestAt: low.at });
   }, [view, series, categories, kinds, values, rows, extremesLabel]);
 
   // A kind has no sum.
@@ -514,8 +506,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Heatmap(
           ends || foot
             ? {
                 label: totalLabel,
-                rows: ends ? drawn(sums.rows) : undefined,
-                columns: foot ? drawn(sums.columns) : undefined,
+                rows: ends ? drawnSums(sums.rows) : undefined,
+                columns: foot ? drawnSums(sums.columns) : undefined,
               }
             : undefined
         }

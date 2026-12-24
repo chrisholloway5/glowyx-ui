@@ -32,13 +32,13 @@ export const calendarSizes = {
 type View = keyof typeof calendarSizes;
 
 /** The corners of a cell, also of one in the legend. */
-export const cellClass = "rounded-[calc(var(--radius)*0.3)] [print-color-adjust:exact]";
+const cellClass = "rounded-[calc(var(--radius)*0.3)] [print-color-adjust:exact]";
 /** Forced colours take the shades away. There a square grows in the cell instead, step by step. */
 const stepClass =
   "forced-colors:forced-color-adjust-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]! forced-colors:bg-[linear-gradient(CanvasText_0_0)] forced-colors:bg-center forced-colors:bg-no-repeat forced-colors:[background-size:var(--glowyx-calendar-heatmap-step)_var(--glowyx-calendar-heatmap-step)]";
 const nothingClass = "bg-muted forced-colors:border forced-colors:border-[GrayText]";
 /** A day whose value is missing. */
-export const missingClass = `${noValueFill} border border-border forced-colors:border-[GrayText]`;
+const missingClass = `${noValueFill} border border-border forced-colors:border-[GrayText]`;
 
 const rem = (value: number) => `${round(value)}rem`;
 
@@ -271,5 +271,44 @@ export function CalendarHeatmapGrid({
         </div>
       </div>
     </div>
+  );
+}
+
+/** The kinds of day with their colours and patterns. */
+export function CalendarHeatmapKinds({
+  categories,
+  noValueLabel,
+}: {
+  categories: readonly DayKind[];
+  noValueLabel: string | null;
+}) {
+  const kinds = categories.map(({ key, label, color }, i) => {
+    const look = seriesStyle(i, color);
+    return { key, label, fill: look.fill, style: colorOf(look.color) };
+  });
+  if (noValueLabel !== null) {
+    kinds.push({ key: "\u0000", label: noValueLabel, fill: missingClass, style: {} });
+  }
+  return (
+    <ul
+      // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list without markers
+      role="list"
+      data-slot={`${slot}-legend`}
+      className="flex min-w-0 list-none flex-wrap gap-x-4 gap-y-2 text-muted-foreground"
+    >
+      {kinds.map(({ key, label, fill, style }) => (
+        <li key={key} data-slot={`${slot}-category`} className="flex min-w-0 items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            data-slot={`${slot}-swatch`}
+            className={cn("size-3 shrink-0", cellClass, fill)}
+            style={style}
+          />
+          <span data-slot={`${slot}-category-label`} className="wrap-anywhere min-w-0">
+            {label}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

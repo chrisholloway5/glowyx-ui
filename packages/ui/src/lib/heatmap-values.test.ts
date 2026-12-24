@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readHeatmap, valueWriter } from "./heatmap-values.js";
+import { drawnSums, extremesOf, readHeatmap, valueWriter } from "./heatmap-values.js";
 
 const read = (data: readonly object[], options: Partial<Parameters<typeof readHeatmap>[1]> = {}) =>
   readHeatmap(data, { index: "day", idKey: "day", keys: ["a", "b"], locale: "en-US", ...options });
@@ -60,6 +60,7 @@ describe("readHeatmap", () => {
       { text: "40", share: 1 },
       { text: null, share: 0 },
     ]);
+    expect(drawnSums(sums.rows)[2]).toEqual({ text: "–", share: 0 });
     expect(sums.columns.map(({ text }) => text)).toEqual(["20", "30"]);
     expect(sums.all).toBe("50");
   });
@@ -99,5 +100,19 @@ describe("readHeatmap", () => {
   it("knows when there is nothing", () => {
     expect(read([]).empty).toBe(true);
     expect(read([{ day: "Mon", a: null }]).empty).toBe(true);
+  });
+});
+
+describe("extremesOf", () => {
+  it("finds the first of the highest and of the lowest values", () => {
+    const places = extremesOf([
+      [null, 4, 9],
+      [9, -2, -2],
+    ]);
+    expect(places).toMatchObject([
+      { row: 0, column: 2 },
+      { row: 1, column: 1 },
+    ]);
+    expect(extremesOf([[null], []])).toEqual([]);
   });
 });

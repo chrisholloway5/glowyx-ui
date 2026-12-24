@@ -197,6 +197,10 @@
       "types": "./dist/components/ui/calendar.d.ts",
       "default": "./dist/components/ui/calendar.js"
     },
+    "./calendar-heatmap": {
+      "types": "./dist/components/charts/calendar-heatmap.d.ts",
+      "default": "./dist/components/charts/calendar-heatmap.js"
+    },
     "./calendar-parts": {
       "types": "./dist/components/ui/calendar-parts.d.ts",
       "default": "./dist/components/ui/calendar-parts.js"
@@ -776,6 +780,10 @@
     "./grid-pattern": {
       "types": "./dist/components/effects/grid-pattern.d.ts",
       "default": "./dist/components/effects/grid-pattern.js"
+    },
+    "./heatmap": {
+      "types": "./dist/components/charts/heatmap.d.ts",
+      "default": "./dist/components/charts/heatmap.js"
     },
     "./hierarchy-data": {
       "types": "./dist/lib/hierarchy-data.d.ts",

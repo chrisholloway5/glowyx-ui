@@ -58,6 +58,10 @@ export interface HeatmapSum {
   share: number;
 }
 
+/** The sums as they are drawn: a dash where there is none. */
+export const drawnSums = (sums: readonly HeatmapSum[]) =>
+  sums.map(({ text, share }) => ({ text: text ?? "–", share }));
+
 export interface HeatmapView {
   /** The rows by an id that no other has, and by name. */
   rows: { id: string; label: string }[];
@@ -82,6 +86,23 @@ export interface HeatmapView {
   textAt: (row: number, column: number) => string | null;
   /** The sums of the rows and of the columns without missing values, and of all. */
   sums: { rows: HeatmapSum[]; columns: HeatmapSum[]; all: string | null };
+}
+
+/** Where the highest value is and where the lowest, the first of several alike. Nothing without values. */
+export function extremesOf(
+  values: readonly (readonly (number | null)[])[],
+): { row: number; column: number }[] {
+  const places = values.flatMap((list, row) =>
+    list.flatMap((value, column) => (value === null ? [] : [{ value, row, column }])),
+  );
+  const [first] = places;
+  if (!first) return [];
+  let [high, low] = [first, first];
+  for (const place of places) {
+    if (place.value > high.value) high = place;
+    if (place.value < low.value) low = place;
+  }
+  return [high, low];
 }
 
 const add = (list: readonly (number | null)[]) =>

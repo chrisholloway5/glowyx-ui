@@ -58,6 +58,9 @@ import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
 import calendarItem from "../content/items/calendar.ts";
 import calendarControlItem from "../content/items/calendar-control.ts";
+import calendarHeatmapItem from "../content/items/calendar-heatmap.ts";
+import calendarHeatmapDaysItem from "../content/items/calendar-heatmap-days.ts";
+import calendarHeatmapGridItem from "../content/items/calendar-heatmap-grid.ts";
 import calendarPartsItem from "../content/items/calendar-parts.ts";
 import callGridItem from "../content/items/call-grid.ts";
 import callGridSeatsItem from "../content/items/call-grid-seats.ts";
@@ -410,6 +413,8 @@ import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
+import heatmapItem from "../content/items/heatmap.ts";
+import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
@@ -818,6 +823,7 @@ import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useGridCellsItem from "../content/items/use-grid-cells.ts";
 import useHashItem from "../content/items/use-hash.ts";
+import useHeatmapPlaceItem from "../content/items/use-heatmap-place.ts";
 import useHeldKeyItem from "../content/items/use-held-key.ts";
 import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
@@ -1156,6 +1162,7 @@ export const items: readonly Item[] = [
   barListItem,
   boxPlotItem,
   bumpChartItem,
+  calendarHeatmapItem,
   candlestickChartItem,
   causeDiagramItem,
   chartAnnotationsItem,
@@ -1174,6 +1181,7 @@ export const items: readonly Item[] = [
   dumbbellChartItem,
   editableChartItem,
   funnelChartItem,
+  heatmapItem,
   horizonChartItem,
   journeyMapItem,
   lineChartItem,
@@ -1574,6 +1582,8 @@ export const items: readonly Item[] = [
   bumpChartRanksItem,
   buttonVariantsItem,
   calendarControlItem,
+  calendarHeatmapDaysItem,
+  calendarHeatmapGridItem,
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
@@ -1674,6 +1684,7 @@ export const items: readonly Item[] = [
   globeLandItem,
   glowItem,
   graphDataItem,
+  heatmapValuesItem,
   heroPartsItem,
   hierarchyDataItem,
   highlightCodeItem,
@@ -1813,6 +1824,7 @@ export const items: readonly Item[] = [
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
+  useHeatmapPlaceItem,
   useAttachItem,
   useBrowserDictationItem,
   useChartCursorItem,
