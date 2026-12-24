@@ -300,6 +300,14 @@ describe("the front pages", () => {
     },
   );
 
+  it("the FAQ says that shadcn/ui has only what the library still lacks", () => {
+    const [, list] =
+      read("wiki/FAQ.md").match(/shadcn\/ui has (.+), which Glowyx UI doesn't/) ?? [];
+    expect(list).toBeDefined();
+    const there = new Set(pieces.map(({ title }) => title.toLowerCase()));
+    expect(names(list).filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
+  });
+
   // A new Next.js app has Tailwind CSS set up for Turbopack only.
   it.each(["packages/ui/README.md", "apps/docs/src/guides/nextjs.tsx", "wiki/FAQ.md"])(
     "%s says what Tailwind CSS needs with webpack",
