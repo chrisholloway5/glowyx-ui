@@ -133,6 +133,17 @@ describe("Auto Height", () => {
     expect(last().keyframes).toEqual([{ height: "160px" }, { height: "300px" }]);
   });
 
+  it("ends its move when the page gets narrower on the way, and says so", async () => {
+    const onSettled = vi.fn();
+    render(<Form onSettled={onSettled} />);
+    await change(180);
+    natural = { width: 220, height: 240 };
+    act(() => triggerResize(content(), 220, 240));
+    expect(moves).toHaveLength(1);
+    expect(box()).not.toHaveAttribute("data-moving");
+    expect(onSettled).toHaveBeenCalledTimes(1);
+  });
+
   it("follows both sides, and holds the width that the words will have", async () => {
     render(<Form axis="both" />);
     await change(40, 420);

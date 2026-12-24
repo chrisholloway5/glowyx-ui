@@ -18,7 +18,7 @@ const autoHeightProps: PropDocs<AutoHeightOwnProps> = {
   onSettled: {
     type: "() => void",
     description:
-      "Runs when the box has the size of its new content, also when it took it at once, as with reduced motion.",
+      "Runs when the box has the size of its new content, also when it took it at once, as with reduced motion. Not for a panel inside that opens at its own pace.",
   },
 };
 

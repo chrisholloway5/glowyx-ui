@@ -17,7 +17,10 @@ export interface AutoHeightOwnProps {
    * content, as in a toolbar, and follows the width too. Default `"y"`.
    */
   axis?: "y" | "both" | undefined;
-  /** Runs when the box has the size of its new content, also when it took it at once. */
+  /**
+   * Runs when the box has the size of its new content, also when it took it at once. Not for a panel
+   * inside that opens at its own pace.
+   */
   onSettled?: (() => void) | undefined;
 }
 
@@ -124,8 +127,12 @@ export const AutoHeight = forwardRef<HTMLElement, AutoHeightProps>(function Auto
           if (going) start(going.from, rest, at);
           return;
         }
-        // Hidden before or now, or only the page around it is wider or narrower: no move, and no news.
-        if (!room || !roomBefore || (!changed && !near(room, roomBefore))) return;
+        // Hidden before or now, or only the page around it is wider or narrower: no move, and no news
+        // but the end of one that was on its way.
+        if (!room || !roomBefore || (!changed && !near(room, roomBefore))) {
+          if (going) settled();
+          return;
+        }
         if (!time || document.visibilityState === "hidden") settled();
         else if (growsByItself(content)) along = performance.now();
         // The last step of a panel comes when its own move is over.
