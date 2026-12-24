@@ -158,7 +158,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                 what="the npm command"
               />
               <CodeBlock lang="tsx" code={statement} />
-              <ThemeNote />
+              {item.kind === "hook" ? null : <ThemeNote />}
               {item.kind === "hook" ? null : <LightWay item={item} />}
             </div>
           ),
@@ -172,11 +172,6 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                 what="the CLI command"
               />
               <CliNeeds />
-              <P>
-                The CLI copies the source, and anything it builds on, into your project and installs
-                its packages. Then import it from where the CLI put it:
-              </P>
-              <CodeBlock lang="tsx" code={copied(statement)} />
               {others.length > 0 || otherPackages.length > 0 ? (
                 <>
                   <P>
@@ -197,6 +192,11 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                   ) : null}
                 </>
               ) : null}
+              <P>
+                The CLI copies the source, and anything it builds on, into your project and installs
+                its packages. Then import it from where the CLI put it:
+              </P>
+              <CodeBlock lang="tsx" code={copied(statement)} />
               <P>
                 It takes your project&apos;s colours. For ours, add the theme as well, and answer{" "}
                 <InlineCode>y</InlineCode> when it asks:
@@ -237,7 +237,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                   {withPage.length === 1 ? "it from its" : "each from its"} own page.
                 </P>
               ) : null}
-              <ThemeNote />
+              {item.kind === "hook" ? null : <ThemeNote />}
             </div>
           ),
         },

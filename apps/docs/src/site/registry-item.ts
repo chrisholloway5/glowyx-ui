@@ -9,6 +9,14 @@ const pathOf = (name: string) => join(process.cwd(), "public", "r", `${name}.jso
 
 export const hasItem = (name: string): boolean => existsSync(pathOf(name));
 
+const read = new Map<string, RegistryItem>();
+
+/** An item of the registry. It is read once: every page asks for all that its piece needs. */
 export function readItem(name: string): RegistryItem {
-  return JSON.parse(readFileSync(pathOf(name), "utf8"));
+  let item = read.get(name);
+  if (!item) {
+    item = JSON.parse(readFileSync(pathOf(name), "utf8")) as RegistryItem;
+    read.set(name, item);
+  }
+  return item;
 }

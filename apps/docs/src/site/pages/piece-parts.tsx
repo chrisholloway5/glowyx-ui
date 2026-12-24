@@ -82,12 +82,12 @@ export function PieceFacts({ item }: { item: DrawnItem | HookItem }) {
       {facts.map((fact, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list, never reordered
         <li key={index}>
-          {index > 0 ? (
-            <span aria-hidden="true" className="pe-2">
+          {fact}
+          {index < facts.length - 1 ? (
+            <span aria-hidden="true" className="ps-2">
               ·
             </span>
           ) : null}
-          {fact}
         </li>
       ))}
     </ul>
@@ -122,7 +122,9 @@ function Related({
   after?: string | undefined;
 }) {
   if (pieces.length === 0 && !after) return null;
-  const rest = pieces.slice(SHOWN);
+  // One or two more aren't worth a press.
+  const shown = pieces.length > SHOWN + 2 ? SHOWN : pieces.length;
+  const rest = pieces.slice(shown);
   return (
     <section
       aria-labelledby={id}
@@ -133,7 +135,7 @@ function Related({
       </h2>
       <div className="min-w-0">
         <ul className={linkList}>
-          <Links pieces={pieces.slice(0, SHOWN)} />
+          <Links pieces={pieces.slice(0, shown)} />
           {after ? <li className="py-1 text-muted-foreground">{after}</li> : null}
         </ul>
         {rest.length > 0 ? (
