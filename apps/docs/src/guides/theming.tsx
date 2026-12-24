@@ -100,6 +100,18 @@ export const guide: Guide = {
             <A href="/docs/components/theme-provider/#settings">Theme Provider</A>, which remembers
             what they chose.
           </P>
+          <List>
+            <li>
+              Without Tailwind, import the same files after <InlineCode>styles.css</InlineCode>.
+              With a Tailwind prefix, <NeedsLayer>they need a layer</NeedsLayer>.
+            </li>
+            <li>What you set by hand, as above, wins over a preset.</li>
+            <li>
+              For a part, <Names ids={["theme-scope"]} /> sets the classes, on the menus and dialogs
+              that open from it too:{" "}
+              <InlineCode>{'<ThemeScope brand="teal" density="compact">'}</InlineCode>.
+            </li>
+          </List>
         </>
       ),
     },

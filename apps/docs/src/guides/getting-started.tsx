@@ -31,8 +31,8 @@ function versionsAfter(version: string) {
 }
 const next = versionsAfter(npmVersion());
 
-/** A theme that an app adds to the one that it starts with. */
-const theme = items.find(({ id, kind }) => kind === "theme" && id.startsWith("theme-"));
+/** What an app adds to the theme that it starts with: another one of ours, or a preset. */
+const theme = items.find(({ id, kind }) => kind === "theme" && /^(?:theme|preset)-/.test(id));
 
 /** Ours whose file has the name of one of shadcn/ui's. A piece's file is named after its id. */
 const sameFile = items.filter(({ id }) => shadcnFiles.includes(id)).map(({ id }) => id);
@@ -250,7 +250,7 @@ ${sourceLine(files.button ?? [])}`}
           </P>
           {theme ? (
             <>
-              <P>One of the package's other themes goes in the same layer, below the import:</P>
+              <P>A preset or another of our themes goes in the same layer, below the import:</P>
               <CodeBlock
                 lang="css"
                 code={`@import "glowyx-ui/themes/${theme.id}.css"\n  layer(glowyx);`}
