@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { componentName } from "../../../../scripts/icons/build";
 import { drawingIds, readDrawing } from "../../../../scripts/icons/drawing";
 import { SOFT, styles, TONE } from "../../../../scripts/icons/styles";
+import { outputPathFor } from "../../../../scripts/registry/lib";
 import { readRepo } from "../content/repo";
 import { drawnGuide } from "../site/drawn-guide.test-util";
 
@@ -49,11 +50,13 @@ describe("Using templates", () => {
     const codes = [...page.querySelectorAll("code")].map((code) => code.textContent);
     const [, id = ""] = /@glowyx\/([\w-]+)/.exec(codes.join("\n")) ?? [];
     const { items } = JSON.parse(readRepo("registry.json")) as {
-      items: { name: string; files: { target?: string }[] }[];
+      items: { name: string; files: { path: string }[] }[];
     };
-    const targets = items.find(({ name }) => name === id)?.files.map(({ target }) => target);
-    expect(targets).toContain(`components/${id}/${id}.tsx`);
-    expect(targets).toContain(`components/${id}/${id}-data.ts`);
+    // The CLI keeps what comes after "components" in a file's path.
+    const files = items
+      .find(({ name }) => name === id)
+      ?.files.map(({ path }) => outputPathFor(path).split("/components/")[1]);
+    expect(files).toEqual([`${id}/${id}.tsx`, `${id}/${id}-data.ts`]);
     expect(snippetWith("<main")).toContain(`from "@/components/${id}/${id}"`);
   });
 });
