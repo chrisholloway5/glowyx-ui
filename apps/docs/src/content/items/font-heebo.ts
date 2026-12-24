@@ -30,7 +30,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 29,
+    latinKb: 30,
     suits: "apps and sites in Hebrew and English",
     goesWith: [
       {

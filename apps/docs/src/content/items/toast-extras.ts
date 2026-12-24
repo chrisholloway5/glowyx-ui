@@ -112,6 +112,7 @@ export default {
       code: 'toast("Signing you out", {\n  timeout: 10_000,\n  icon: <ToastTimer shape="ring"><LogOutIcon /></ToastTimer>,\n});',
     },
   ],
+  picture: { press: "Upload a film", after: 900 },
   props: [
     {
       component: "toastProgress()",

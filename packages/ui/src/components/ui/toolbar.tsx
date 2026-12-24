@@ -33,6 +33,7 @@ import { fieldClasses } from "../../lib/field-styles.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import {
   Menu,
   MenuCheckboxItem,
@@ -255,7 +256,8 @@ function flatten(children: ReactNode, around = ""): { key: string; child: ReactN
 }
 
 /** Whether there are words in it. An icon has none, and what a component draws isn't known here. */
-function holdsWords(node: ReactNode): boolean {
+function holdsWords(given: ReactNode): boolean {
+  const node = unwrapElement(given);
   if (typeof node === "string") return node.trim() !== "";
   if (Array.isArray(node)) return node.some(holdsWords);
   return (

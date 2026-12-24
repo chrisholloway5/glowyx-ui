@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 50,
+    latinKb: 51,
     suits: "technology brands, events and short titles",
     goesWith: [
       {

@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 29,
+    latinKb: 30,
     suits: "brand pages and editorial product sites",
     goesWith: [
       {

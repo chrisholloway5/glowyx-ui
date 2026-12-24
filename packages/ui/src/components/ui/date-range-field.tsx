@@ -24,6 +24,7 @@ import { type DateLabels, useDateSettings } from "../../hooks/use-date-settings.
 import { FieldGroupInput, useFieldGroup } from "../../hooks/use-field-group.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { DateFieldDisabledContext } from "../../lib/date-field-context.js";
 import {
   type DateFieldPart,
   dateFieldOrder,
@@ -207,8 +208,8 @@ const keyOf = ({ start, end }: DateRange) => `${start ?? ""}/${end ?? ""}`;
 // As Date Field's: with two dates the parts may need a second line.
 const heights: Record<FieldSize, string> = {
   sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-1.5",
-  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-1",
-  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-1",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-[min(--spacing(1),(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)]",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-[min(--spacing(1),(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)]",
 };
 
 const partClasses = [
@@ -669,7 +670,9 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
         )}
         {suffix != null && (
           <span data-slot="date-range-field-suffix" className={slotClasses}>
-            {suffix}
+            <DateFieldDisabledContext.Provider value={group.disabled}>
+              {suffix}
+            </DateFieldDisabledContext.Provider>
           </span>
         )}
         <FieldGroupInput {...group.inputProps} />

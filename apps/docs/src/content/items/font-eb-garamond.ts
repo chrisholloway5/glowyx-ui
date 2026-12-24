@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 43,
+    latinKb: 44,
     suits: "books, poems and academic texts, also in Greek",
     goesWith: [
       {

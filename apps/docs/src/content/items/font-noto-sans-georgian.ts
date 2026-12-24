@@ -37,7 +37,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 24,
+    latinKb: 25,
     suits: "interfaces in Georgian",
     goesWith: [
       {

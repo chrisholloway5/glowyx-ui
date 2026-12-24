@@ -30,7 +30,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 37,
+    latinKb: 38,
     suits: "jewellery, hotels, weddings and large quotations",
     goesWith: [
       {

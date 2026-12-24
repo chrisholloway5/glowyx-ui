@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 35,
+    latinKb: 36,
     suits: "sites in many languages",
     goesWith: [
       {

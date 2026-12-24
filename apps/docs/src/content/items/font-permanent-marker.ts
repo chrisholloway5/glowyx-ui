@@ -24,7 +24,7 @@ export default {
   about: {
     class: "handwriting",
     scripts: ["Latin"],
-    latinKb: 29,
+    latinKb: 30,
     suits: "labels, sale signs and protest posters",
     goesWith: [
       {

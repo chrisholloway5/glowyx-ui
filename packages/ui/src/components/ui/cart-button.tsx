@@ -8,14 +8,7 @@ import {
   ShoppingBasketIcon,
   ShoppingCartIcon,
 } from "lucide-react";
-import {
-  forwardRef,
-  isValidElement,
-  type ReactElement,
-  type ReactNode,
-  useEffect,
-  useRef,
-} from "react";
+import { forwardRef, type ReactNode, useEffect, useRef } from "react";
 import { type MoneySettings, useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
@@ -23,6 +16,7 @@ import { useSteadyPending } from "../../hooks/use-steady-pending.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import type { MoneyAmount } from "../../lib/money.js";
+import { isLink } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 
 export interface CartButtonLabels {
@@ -98,12 +92,6 @@ const badgeColors = {
   page: "bg-primary text-primary-foreground ring-background",
   filled: "bg-background text-foreground ring-primary",
 };
-
-/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
-function isLink(render: CartButtonProps["render"]): render is ReactElement {
-  if (!isValidElement<Record<string, unknown>>(render)) return false;
-  return render.type === "a" || "href" in render.props || "to" in render.props;
-}
 
 /** A link that looks like the button. It stays a link: a Button would give it the role of a button. */
 const CartLink = forwardRef<HTMLElement, PartProps<"a">>(function CartLink(props, ref) {

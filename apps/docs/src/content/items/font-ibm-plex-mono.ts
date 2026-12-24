@@ -23,7 +23,7 @@ export default {
     class: "mono",
     scripts: ["Latin", "Cyrillic", "Vietnamese"],
     italic: true,
-    latinKb: 14,
+    latinKb: 15,
     suits: "code, quotes from data and labels",
     goesWith: [
       {

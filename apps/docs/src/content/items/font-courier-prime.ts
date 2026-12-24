@@ -23,7 +23,7 @@ export default {
     class: "mono",
     scripts: ["Latin"],
     italic: true,
-    latinKb: 18,
+    latinKb: 19,
     suits: "screenplays, letters and forms that look typed",
     goesWith: [
       {

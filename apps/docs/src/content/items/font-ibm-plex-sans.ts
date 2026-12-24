@@ -37,7 +37,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 45,
+    latinKb: 46,
     suits: "enterprise tools and technical writing",
     goesWith: [
       {

@@ -26,6 +26,7 @@ import {
 import { type DateLabels, useDateSettings } from "../../hooks/use-date-settings.js";
 import { FieldGroupInput, useFieldGroup } from "../../hooks/use-field-group.js";
 import { useNow } from "../../hooks/use-now.js";
+import { DateFieldDisabledContext } from "../../lib/date-field-context.js";
 import type { DateFieldPart, DateFieldToken, HourCycle } from "../../lib/date-format.js";
 import type { DateSegmentProblem } from "../../lib/date-segments.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
@@ -120,8 +121,8 @@ export function incompleteText(missing: readonly DateFieldPart[]): string {
 // Not a fixed height as Input's: with a date and a time the parts may need a second line.
 const heights: Record<FieldSize, string> = {
   sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-1.5",
-  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-1",
-  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-1",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-[min(--spacing(1),(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)]",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-[min(--spacing(1),(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)]",
 };
 
 const partClasses = [
@@ -342,7 +343,9 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
       )}
       {suffix != null && (
         <span data-slot={`${slot}-suffix`} className={slotClasses}>
-          {suffix}
+          <DateFieldDisabledContext.Provider value={group.disabled}>
+            {suffix}
+          </DateFieldDisabledContext.Provider>
         </span>
       )}
       <FieldGroupInput {...group.inputProps} />

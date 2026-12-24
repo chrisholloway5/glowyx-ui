@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 49,
+    latinKb: 50,
     suits: "body text at 14 to 48 px and portfolios",
     goesWith: [
       {

@@ -5,7 +5,6 @@ import {
   cloneElement,
   type ForwardedRef,
   forwardRef,
-  isValidElement,
   type ReactElement,
   type ReactNode,
   type RefAttributes,
@@ -17,6 +16,7 @@ import { buttonVariants } from "../../lib/button-variants.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { ToggleStyleContext } from "../../lib/toggle-style.js";
+import { isLink } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Toggle, type ToggleProps } from "./toggle.js";
 import { Tooltip, TooltipContent, type TooltipContentProps, TooltipTrigger } from "./tooltip.js";
@@ -237,12 +237,6 @@ const WithTooltip = forwardRef<HTMLButtonElement, WithTooltipProps>(function Wit
     </Tooltip>
   );
 });
-
-/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
-function isLink(render: IconButtonProps["render"]): render is ReactElement {
-  if (!isValidElement<Record<string, unknown>>(render)) return false;
-  return render.type === "a" || "href" in render.props || "to" in render.props;
-}
 
 /** A link that looks like the button. It stays a link: a Button would give it the role of a button. */
 const IconLink = forwardRef<HTMLElement, PartProps<"a">>(function IconLink(props, ref) {

@@ -251,6 +251,11 @@ export const guide: Guide = {
             classes on the <InlineCode>html</InlineCode> element. They take fonts that devices have
             already: <Codes names={Object.keys(systemFonts).map((name) => `font-stack-${name}`)} />.
           </P>
+          <P>
+            Both ways, a <InlineCode>font-family</InlineCode> in your own{" "}
+            <InlineCode>body</InlineCode> rule wins. Write{" "}
+            <InlineCode>font-family: var(--font-sans)</InlineCode> there, or take the line out.
+          </P>
         </>
       ),
     },

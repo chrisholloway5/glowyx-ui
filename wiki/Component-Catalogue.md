@@ -271,12 +271,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Hover Card](https://glowyx-ui.com/docs/components/hover-card/) | Details of a person or thing, on hover, by keyboard and by touch. |
 | [Menu](https://glowyx-ui.com/docs/components/menu/) | A list of actions that opens from a button. |
 | [Popover](https://glowyx-ui.com/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
-| [Popover: arrow, sizes and scrolling](https://glowyx-ui.com/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
+| [Popover Layout](https://glowyx-ui.com/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://glowyx-ui.com/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
 | [Responsive Dialog](https://glowyx-ui.com/docs/components/responsive-dialog/) | A dialog on wide screens that is a bottom sheet on phones. |
 | [Speed Dial](https://glowyx-ui.com/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://glowyx-ui.com/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
-| [Tooltip: arrow, shortcut and reasons](https://glowyx-ui.com/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
+| [Tooltip Extras](https://glowyx-ui.com/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
 
 ## Feedback
 

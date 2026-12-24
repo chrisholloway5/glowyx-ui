@@ -42,7 +42,7 @@ export default {
     ],
     axesCss: "standard.css",
     italic: true,
-    latinKb: 95,
+    latinKb: 98,
     suits: "long articles, books and learning",
     goesWith: [
       {

@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { Children, forwardRef, isValidElement, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface FigureOwnProps {
   /**
@@ -99,7 +100,8 @@ export const Figure = forwardRef<HTMLElement, FigureProps>(function Figure(
 });
 
 /** What is written in a node, as far as a server can see: not what a component inside it will write. */
-function textOf(node: ReactNode): string {
+function textOf(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
   if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);

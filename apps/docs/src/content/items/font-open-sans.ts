@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 47,
+    latinKb: 48,
     suits: "body text, public services and emails",
     goesWith: [
       {

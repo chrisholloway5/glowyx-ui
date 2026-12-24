@@ -24,7 +24,7 @@ export default {
   about: {
     class: "display",
     scripts: ["Latin"],
-    latinKb: 13,
+    latinKb: 14,
     suits: "posters, sport and film titles",
     goesWith: [
       {

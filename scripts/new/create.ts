@@ -6,7 +6,7 @@ import { kinds } from "../../apps/docs/src/content/kinds.ts";
 import { type Library, sourcesOf } from "../items/library.ts";
 import { camel, pascal } from "../sync/docs-lists.ts";
 import { formatted } from "../sync/files.ts";
-import { idProblem, Problems } from "../sync/problems.ts";
+import { aKind, idProblem, Problems } from "../sync/problems.ts";
 import { loadGroups, startOfTheme } from "../theme/tokens.ts";
 import { choices, skeletons } from "./skeletons.ts";
 
@@ -60,7 +60,7 @@ export function newPiece(
     throw new Problems(`the id of a theme starts with "theme-": "theme-${id}"`);
   }
   const taken = library.byId.get(id);
-  if (taken) throw new Problems(`"${id}" is taken: it is a ${taken.kind}, "${taken.title}"`);
+  if (taken) throw new Problems(`"${id}" is taken: it is ${aKind(taken.kind)}, "${taken.title}"`);
   const near = library.items.find((item) => camel(item.id) === camel(id));
   if (near) {
     throw new Problems(`"${id}" is too near to "${near.id}": in code both are ${camel(id)}`);
@@ -68,7 +68,7 @@ export function newPiece(
   const name = nameInCode(kind, id);
   if (name && isOfTheLanguage(name)) {
     throw new Problems(
-      `"${id}" can't be the id of a ${kind}: in code it is ${name}, and JavaScript has that already`,
+      `"${id}" can't be the id of ${aKind(kind)}: in code it is ${name}, and JavaScript has that already`,
     );
   }
   const [source] = sourcesOf(library, id);
@@ -77,9 +77,9 @@ export function newPiece(
   const known: readonly string[] | undefined =
     kind in choices ? choices[kind as keyof typeof choices] : undefined;
   if (known && !known.includes(given.category ?? "")) {
-    throw new Problems(`a ${kind} needs --category, one of ${known.join(", ")}`);
+    throw new Problems(`${aKind(kind)} needs --category, one of ${known.join(", ")}`);
   }
-  if (!known && given.category) throw new Problems(`a ${kind} has one category: leave it out`);
+  if (!known && given.category) throw new Problems(`${aKind(kind)} has one category: leave it out`);
 
   const title = given.title ?? titleOf(kind, id);
   if (/["\\`\n]/.test(title)) throw new Problems("a title has no quotes and no backslash");

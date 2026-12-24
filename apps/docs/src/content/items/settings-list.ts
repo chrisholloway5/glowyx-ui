@@ -178,5 +178,5 @@ export default {
   ],
   accessibility:
     "The label names the control and works it when it is pressed; the description is read after it. In a row that is a link, the value and the description are read after the label. A group is a region named by its heading. Icons are hidden from screen readers. When details open, a screen reader hears that there is more below, since the focus stays on the switch.",
-  motion: "Details open and close in 150ms, or at once with reduced motion.",
+  motion: "Details open and close in 150 ms, or at once with reduced motion.",
 } as const satisfies Item;

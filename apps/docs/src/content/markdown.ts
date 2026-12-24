@@ -8,6 +8,13 @@ import { join } from "node:path";
 import { files } from "../lists/files.ts";
 import { iconGroups } from "../lists/groups.ts";
 import { items } from "../lists/items.ts";
+import {
+  cssSnippet,
+  fontUses,
+  nextSnippet,
+  npmSnippet,
+  rulesSnippet,
+} from "../site/fonts/install.ts";
 import { copiedFrom } from "./copied.ts";
 import type {
   BlockItem,
@@ -366,20 +373,14 @@ const licences: Readonly<Record<FontItem["font"]["licence"], string>> = {
   "UFL-1.0": "Ubuntu Font Licence 1.0",
 };
 
+const fontsById = new Map(
+  items.flatMap((item) => (item.kind === "font" ? [[item.id, item as FontItem] as const] : [])),
+);
+
 const font = (item: FontItem): Parts => {
   const { font, about, pairing } = item;
-  const quoted = (values: Parts) => values.map((value) => `"${value}"`).join(", ");
-  const variable = font.dependency.startsWith("@fontsource-variable/");
-  const sheets = font.weights?.map((each) => `${font.dependency}/${each}.css`) ?? [font.dependency];
-  const settings = [
-    // Google doesn't cut every font into subsets, and next/font takes no list for those.
-    ...(font.subsets.length > 0 ? [`  subsets: [${quoted(font.subsets)}],\n`] : []),
-    ...(font.weights ? [`  weight: [${quoted(font.weights)}],\n`] : []),
-  ].join("");
-  const rule = `:root {\n  ${font.variable}: "${font.family}${variable ? " Variable" : ""}", ${font.fallback};\n}`;
-  const setIn = font.selector
-    ? `\n\n${font.selector} {\n  font-family: var(${font.variable});\n}`
-    : "";
+  const uses = fontUses(item, fontsById);
+  const them = uses.length > 1 ? "them" : "it";
   return [
     ...(pairing
       ? [
@@ -397,19 +398,17 @@ const font = (item: FontItem): Parts => {
       : []),
     "## Installation",
     "### With the shadcn CLI",
-    pairing
-      ? "One command loads all of its fonts and sets their variables:"
-      : "It loads the font and sets its variable:",
+    `The CLI loads ${them} with \`next/font\` in Next.js and from npm elsewhere, and sets the text in ${them}:`,
     fence("bash", add([item.id])),
-    ...(pairing ? ["By hand, load each font as its own page says. The font of the headings:"] : []),
     "### In Next.js",
-    fence(
-      "tsx",
-      `import { ${font.import} } from "next/font/google";\n\nconst font = ${font.import}({\n${settings}  variable: "${font.variable}",\n});\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en" className={font.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}`,
-    ),
+    "In the root layout:",
+    fence("tsx", nextSnippet(uses)),
+    "In its stylesheet:",
+    fence("css", rulesSnippet(uses)),
     "### From npm",
-    fence("bash", `npm install ${font.dependency}`),
-    fence("css", `${sheets.map((sheet) => `@import "${sheet}";`).join("\n")}\n\n${rule}${setIn}`),
+    fence("bash", npmSnippet(uses)),
+    "In the main stylesheet:",
+    fence("css", cssSnippet(uses)),
     // A pairing's list of fonts is above already.
     ...notes(item.notes?.filter(({ id }) => !pairing || id !== "fonts")),
     ...(about

@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { WaffleChart, type WaffleChartProps } from "./waffle-chart.js";
 
 interface Source {
@@ -136,6 +137,11 @@ describe("WaffleChart", () => {
     expect(screen.getAllByTestId("person")).toHaveLength(1);
     expect(all("shape")).toHaveLength(0);
     expect(counts()).toEqual([4, 3, 3]);
+  });
+
+  it.runIf(hasServerComponents)("draws an icon from a server component", async () => {
+    render(<Energy mark={await fromServer(<svg data-testid="person" />)} cells={10} />);
+    expect(screen.getByTestId("person")).toHaveAttribute("width", "100%");
   });
 
   it("merges the smallest of more than eight parts", () => {

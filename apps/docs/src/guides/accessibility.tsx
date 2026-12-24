@@ -1,4 +1,4 @@
-import { A, GuideLink, List } from "../site/guide-parts";
+import { A, GuideLink, List, Names } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
 import type { Guide } from "./types";
 
@@ -27,9 +27,10 @@ export const guide: Guide = {
               from the keyboard, and check where focus goes when something opens and closes.
             </li>
             <li>
-              <strong className="font-semibold">Contrast.</strong> Text in the default theme is at
-              4.5:1 or more, and control edges, the focus ring and chart colours at 3:1 or more, in
-              light and dark. The tests work it out from the colours themselves.
+              <strong className="font-semibold">Contrast.</strong> Text in the default theme, and
+              with each of our colour presets, is at 4.5:1 or more, and control edges, the focus
+              ring and chart colours at 3:1 or more, in light and dark. The tests work it out from
+              the colours themselves.
             </li>
             <li>
               <strong className="font-semibold">Motion.</strong> With reduced motion on, effects
@@ -63,8 +64,8 @@ export const guide: Guide = {
               tried either.
             </li>
             <li>
-              <strong className="font-semibold">Your colours.</strong> The contrast above is our
-              theme's.{" "}
+              <strong className="font-semibold">Your colours.</strong> The contrast above is that of
+              ours.{" "}
               <GuideLink to="theming" hash="contrast">
                 Theming by hand
               </GuideLink>{" "}
@@ -90,6 +91,36 @@ export const guide: Guide = {
               it loads may not be read out. If the wait matters, say it in text.
             </li>
           </List>
+        </>
+      ),
+    },
+    {
+      id: "who-needs-more",
+      title: "For people who need more",
+      content: (
+        <>
+          <P>
+            Some of our stylesheets help where the default theme isn't enough. Import those you
+            want:
+          </P>
+          <List>
+            <li>
+              <Names ids={["mode-contrast"]} />: text at 7:1 and clear edges, by itself for whoever
+              has asked their system for more contrast.
+            </li>
+            <li>
+              <Names ids={["mode-signals"]} />: status colours that people who confuse red and green
+              can tell apart.
+            </li>
+            <li>
+              <Names ids={["preset-text"]} />: larger text, on top of what the browser is set to.
+            </li>
+          </List>
+          <P>
+            Make them settings of your app. The{" "}
+            <A href="/docs/components/theme-provider/#settings">Theme Provider</A> remembers what
+            each visitor chose.
+          </P>
         </>
       ),
     },

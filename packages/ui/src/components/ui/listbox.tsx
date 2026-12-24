@@ -33,6 +33,7 @@ import { choiceClasses } from "../../lib/choice-styles.js";
 import { fieldClasses } from "../../lib/field-styles.js";
 import { findText } from "../../lib/find-text.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { FormValue } from "./form-value.js";
 import { SearchField, type SearchFieldProps } from "./search-field.js";
 
@@ -195,7 +196,8 @@ function useListbox(): ListboxState {
 }
 
 /** The words in what an item shows. Those a component of yours draws can't be seen from here. */
-function textOf(node: ReactNode): string {
+function textOf(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
   return isValidElement<{ children?: ReactNode }>(node) ? textOf(node.props.children) : "";

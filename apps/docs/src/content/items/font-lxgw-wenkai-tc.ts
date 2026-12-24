@@ -24,7 +24,7 @@ export default {
     class: "handwriting",
     scripts: ["Traditional Chinese", "Cyrillic", "Greek", "Latin", "Vietnamese"],
     languages: ["zh-Hant", "zh-TW", "zh-HK", "zh-MO"],
-    latinKb: 17,
+    latinKb: 18,
     sliced: true,
     suits: "poems, learning and quiet long texts",
     goesWith: [

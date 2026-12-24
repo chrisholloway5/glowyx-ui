@@ -22,7 +22,7 @@ export default {
     class: "sans",
     scripts: ["Latin"],
     italic: true,
-    latinKb: 23,
+    latinKb: 24,
     suits: "company sites, presentations and body text",
     goesWith: [
       {

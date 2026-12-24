@@ -36,7 +36,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 31,
+    latinKb: 32,
     suits: "code and tables in Greek, Cyrillic and Vietnamese",
     goesWith: [
       {

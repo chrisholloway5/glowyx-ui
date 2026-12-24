@@ -2,7 +2,7 @@ import { Badge, Button, Input, Progress, ThemeScope, themeSettings } from "glowy
 
 export default function PresetNightAll() {
   return (
-    <div className="grid w-full gap-4 sm:grid-cols-3">
+    <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-4">
       {themeSettings.night.map((night) => (
         <ThemeScope
           key={night}
@@ -10,7 +10,7 @@ export default function PresetNightAll() {
           night={night}
           className="flex flex-col gap-4 rounded-xl border border-border p-4"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-medium capitalize">{night}</p>
             <Badge variant="secondary">23:40</Badge>
           </div>

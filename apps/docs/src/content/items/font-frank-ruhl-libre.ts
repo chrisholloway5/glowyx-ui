@@ -30,7 +30,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 43,
+    latinKb: 44,
     suits: "reading and news in Hebrew",
     goesWith: [
       {

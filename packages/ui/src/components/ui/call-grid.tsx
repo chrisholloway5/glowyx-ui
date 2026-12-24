@@ -47,6 +47,7 @@ import {
   type SeatOptions,
   screenKey,
 } from "../../lib/call-grid-seats.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "./avatar.js";
 import { Button } from "./button.js";
 import { IconButton, type IconButtonProps } from "./icon-button.js";
@@ -140,7 +141,7 @@ const defaultLabels: CallGridLabels = {
 };
 
 const isStream = (picture: CallPicture | null | undefined): picture is MediaStream =>
-  Boolean(picture) && !isValidElement(picture);
+  Boolean(picture) && !isValidElement(unwrapElement(picture));
 
 const tracksOf = (stream: MediaStream | null) =>
   stream ? [...stream.getTracks()].map(({ kind, id }) => `${kind} ${id}`).join() : "";

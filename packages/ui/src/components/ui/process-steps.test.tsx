@@ -4,6 +4,7 @@ import { createRef, Fragment } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import {
   ProcessStep,
   ProcessStepContent,
@@ -91,6 +92,21 @@ describe("ProcessSteps", () => {
       </ProcessSteps>,
     );
     expect(items()).toEqual(["Fetch, Done", "Build, Failed", "Test, Skipped", "Publish, Skipped"]);
+  });
+
+  it.runIf(hasServerComponents)("names a step that a server component hands over", async () => {
+    const step = await fromServer(
+      <ProcessStep status="running">
+        <ProcessStepTitle>Build</ProcessStepTitle>
+      </ProcessStep>,
+    );
+    render(
+      <ProcessSteps>
+        <ProcessStepsSummary data-testid="summary" />
+        {step}
+      </ProcessSteps>,
+    );
+    expect(screen.getByTestId("summary")).toHaveTextContent("Build");
   });
 
   it("doesn't call a job done that has no steps yet", async () => {

@@ -30,7 +30,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 25,
+    latinKb: 26,
     sliced: true,
     suits: "interfaces and texts in Korean",
     goesWith: [

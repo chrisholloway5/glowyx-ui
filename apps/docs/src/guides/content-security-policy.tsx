@@ -71,8 +71,8 @@ export const guide: Guide = {
             nonce: <InlineCode>{"<ThemeScript nonce={nonce} />"}</InlineCode>.
           </P>
           <P>
-            <Names ids={pageData()} /> and <InlineCode>StructuredData</InlineCode> write data for
-            search engines in a script element. It never runs, so no policy blocks it.
+            <Names ids={pageData()} /> can write data for search engines in a script element. It
+            never runs, so no policy blocks it.
           </P>
           <SubHeading>Frames</SubHeading>
           <P>

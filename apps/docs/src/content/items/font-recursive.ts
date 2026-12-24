@@ -62,7 +62,7 @@ export default {
       },
     ],
     axesCss: "full.css",
-    latinKb: 55,
+    latinKb: 56,
     suits: "developer sites that want one family for text and code",
     goesWith: [
       {

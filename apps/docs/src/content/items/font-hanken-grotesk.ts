@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 34,
+    latinKb: 35,
     suits: "portfolios, agencies and body text",
     goesWith: [
       {

@@ -848,6 +848,7 @@ import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
 import typewriterItem from "../content/items/typewriter.ts";
 import undoToastItem from "../content/items/undo-toast.ts";
+import unwrapElementItem from "../content/items/unwrap-element.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
@@ -1986,6 +1987,7 @@ export const items = listOf(
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
+  unwrapElementItem,
   useHeatmapPlaceItem,
   useAttachItem,
   useBrowserDictationItem,

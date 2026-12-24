@@ -30,7 +30,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 24,
+    latinKb: 25,
     sliced: true,
     suits: "interfaces and texts in Japanese",
     goesWith: [

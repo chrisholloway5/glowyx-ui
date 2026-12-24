@@ -24,7 +24,7 @@ export default {
   about: {
     class: "handwriting",
     scripts: ["Latin", "Cyrillic", "Vietnamese"],
-    latinKb: 42,
+    latinKb: 43,
     suits: "weddings, certificates and signatures",
     goesWith: [
       {

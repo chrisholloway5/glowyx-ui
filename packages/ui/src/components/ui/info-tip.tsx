@@ -20,6 +20,7 @@ import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { ScrollBox } from "./scroll-box.js";
 
 interface InfoTipBaseProps
@@ -115,7 +116,8 @@ const arrowSides = {
 };
 
 /** The words of an explanation. It is short, so a component of the app's own in it is a rare thing. */
-function wordsOf(node: ReactNode): string {
+function wordsOf(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(wordsOf).join("");
   if (!isValidElement<{ children?: ReactNode }>(node)) return "";
