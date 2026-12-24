@@ -2,7 +2,7 @@ import { Aurora, buttonVariants, GradientText } from "glowyx-ui";
 import Link from "next/link";
 import { CodeBlock } from "../site/code-block";
 import { REGISTRY_URL } from "../site/install-tabs";
-import { SubHeading } from "../site/prose";
+import { SubHeading, TextLink } from "../site/prose";
 
 export default function Home() {
   return (
@@ -39,12 +39,9 @@ export default function Home() {
           Two ways to install
         </h2>
         <p className="mt-4 text-muted-foreground">
-          <Link
-            href="/docs/getting-started/"
-            className="rounded-sm text-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-          >
+          <TextLink href="/docs/getting-started/" className="text-foreground">
             Getting started
-          </Link>{" "}
+          </TextLink>{" "}
           has the rest: the styles to import, dark mode and a first component.
         </p>
         <div className="mt-10 grid gap-10 md:grid-cols-2">

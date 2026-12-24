@@ -46,15 +46,19 @@ export function InlineCode({ children }: { children: ReactNode }) {
   );
 }
 
+const textLinkClasses =
+  "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+
 /** A link in running text. */
 export function TextLink({ className, ...props }: ComponentPropsWithoutRef<typeof Link>) {
+  return <Link className={cn(textLinkClasses, className)} {...props} />;
+}
+
+/** A link to a part of the same page. The browser follows it, so Tab goes on from that part. */
+export function PartLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link
-      className={cn(
-        "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-        className,
-      )}
-      {...props}
-    />
+    <a href={`#${to}`} className={textLinkClasses}>
+      {children}
+    </a>
   );
 }

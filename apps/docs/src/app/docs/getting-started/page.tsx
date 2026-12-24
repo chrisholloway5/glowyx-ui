@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "../../../site/code-block";
 import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
-import { InlineCode, P, PageHeader, Section, SubHeading } from "../../../site/prose";
+import {
+  InlineCode,
+  P,
+  PageHeader,
+  PartLink,
+  Section,
+  SubHeading,
+  TextLink,
+} from "../../../site/prose";
 import { ShadcnNames } from "./shadcn-names";
 
 export const metadata: Metadata = { title: "Getting started" };
@@ -98,11 +106,8 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;`;
 
-const linkClasses =
-  "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
-
 /** Every section below, in its order on the page. */
-const contents = [
+const contents: [id: string, title: string][] = [
   ["install-the-package", "Install the package"],
   ["copy-with-the-shadcn-cli", "Copy with the shadcn CLI"],
   ["dark-mode", "Dark mode"],
@@ -119,8 +124,7 @@ const contents = [
 
 export default function GettingStarted() {
   return (
-    // A link lands on the h2, which has to stop below the site's sticky header.
-    <div className="flex flex-col gap-14 [&_h2]:scroll-mt-24">
+    <div className="flex flex-col gap-14">
       <PageHeader title="Getting started">
         Glowyx UI works two ways. Install the package and import components, or copy their source
         into your project with the shadcn CLI. Both give you the same components.
@@ -130,9 +134,7 @@ export default function GettingStarted() {
         <ul className="flex max-w-3xl flex-wrap gap-x-5 gap-y-2 text-sm">
           {contents.map(([id, title]) => (
             <li key={id}>
-              <a href={`#${id}`} className={linkClasses}>
-                {title}
-              </a>
+              <PartLink to={id}>{title}</PartLink>
             </li>
           ))}
         </ul>
@@ -147,10 +149,7 @@ export default function GettingStarted() {
           Add the theme to your main stylesheet. Tailwind then generates the classes the components
           use, and your own classes can use the theme too, such as{" "}
           <InlineCode>bg-primary</InlineCode>. If your Tailwind has a prefix, or is v3,{" "}
-          <a href="#prefix-or-v3" className={linkClasses}>
-            use the prebuilt stylesheet
-          </a>{" "}
-          instead.
+          <PartLink to="prefix-or-v3">use the prebuilt stylesheet</PartLink> instead.
         </P>
         <CodeBlock lang="css" code={tailwindStyles} />
         <P>
@@ -195,7 +194,7 @@ export default function GettingStarted() {
           }
         />
 
-        <div id="prefix-or-v3" className="flex scroll-mt-24 flex-col gap-4">
+        <div id="prefix-or-v3" className="flex flex-col gap-4">
           <SubHeading>With a Tailwind prefix, or Tailwind CSS v3</SubHeading>
           <P>
             <InlineCode>theme.css</InlineCode> works in neither. With a prefix, import the prebuilt
@@ -225,10 +224,7 @@ export default function GettingStarted() {
         <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY}/button.json`} />
         <P>
           Then import it from your own folder. Some names{" "}
-          <a href="#coming-from-shadcn-ui" className={linkClasses}>
-            differ from shadcn/ui&apos;s
-          </a>
-          .
+          <PartLink to="coming-from-shadcn-ui">differ from shadcn/ui&apos;s</PartLink>.
         </P>
         <CodeBlock lang="tsx" code={'import {\n  Button,\n} from "@/components/ui/button";'} />
         <P>
@@ -265,10 +261,7 @@ export default function GettingStarted() {
         <P>
           Copied components don&apos;t work there. The CLI leaves most of our classes without your
           prefix, and v3 doesn&apos;t know all of them.{" "}
-          <a href="#prefix-or-v3" className={linkClasses}>
-            Install the package
-          </a>{" "}
-          instead.
+          <PartLink to="prefix-or-v3">Install the package</PartLink> instead.
         </P>
       </Section>
 
@@ -404,12 +397,9 @@ export default function GettingStarted() {
       <Section id="versions" title="Versions">
         <P>
           Until 1.0, names and props may change in a minor version, such as 0.2.0. The{" "}
-          <a
-            href="https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md"
-            className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-          >
+          <TextLink href="https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md">
             changelog
-          </a>{" "}
+          </TextLink>{" "}
           lists every change and what to do about it. Patch versions, such as 0.1.1, never break
           anything.
         </P>
