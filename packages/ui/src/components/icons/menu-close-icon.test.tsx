@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -18,35 +18,37 @@ describe("MenuCloseIcon", () => {
   });
 
   // What the icon follows. That it does is proved in a browser: e2e/items/menu-close-icon.spec.ts.
-  it("finds aria-expanded on the triggers of a Drawer and a Menu", async () => {
-    const user = userEvent.setup();
-    render(
-      <>
-        <Drawer>
-          <DrawerTrigger aria-label="Drawer">
-            <MenuCloseIcon />
-          </DrawerTrigger>
-          <DrawerContent>
-            <DrawerTitle>Pages</DrawerTitle>
-          </DrawerContent>
-        </Drawer>
-        <Menu>
-          <MenuTrigger aria-label="Menu">
-            <MenuCloseIcon />
-          </MenuTrigger>
-          <MenuContent>
-            <MenuItem>Orders</MenuItem>
-          </MenuContent>
-        </Menu>
-      </>,
-    );
-    for (const name of ["Menu", "Drawer"]) {
-      const trigger = screen.getByRole("button", { name });
-      expect(trigger).toHaveAttribute("aria-expanded", "false");
-      await user.click(trigger);
-      expect(trigger).toHaveAttribute("aria-expanded", "true");
-      await user.keyboard("{Escape}");
-    }
+  it.each([
+    [
+      "Drawer",
+      <Drawer key="drawer">
+        <DrawerTrigger aria-label="Pages">
+          <MenuCloseIcon />
+        </DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Pages</DrawerTitle>
+        </DrawerContent>
+      </Drawer>,
+    ],
+    [
+      "Menu",
+      <Menu key="menu">
+        <MenuTrigger aria-label="Pages">
+          <MenuCloseIcon />
+        </MenuTrigger>
+        <MenuContent>
+          <MenuItem>Orders</MenuItem>
+        </MenuContent>
+      </Menu>,
+    ],
+  ])("finds aria-expanded on the trigger of a %s", async (_, piece) => {
+    render(piece);
+    const trigger = screen.getByRole("button", { name: "Pages" });
+    expect(trigger).toContainElement(icon());
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    // A Menu opens a moment after the press.
+    await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "true"));
   });
 
   it("has as many lines as asked, and a shaft for an arrow made of two", () => {
