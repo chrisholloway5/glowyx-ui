@@ -12,7 +12,11 @@ export default function TimeRangeFieldVariant({
   state,
 }: CombinationOf<typeof item>) {
   return (
-    <Field invalid={state === "invalid"} disabled={state === "disabled"} className="w-80 max-w-full">
+    <Field
+      invalid={state === "invalid"}
+      disabled={state === "disabled"}
+      className="w-80 max-w-full"
+    >
       <FieldLabel>Working hours</FieldLabel>
       <TimeRangeField
         size={size}

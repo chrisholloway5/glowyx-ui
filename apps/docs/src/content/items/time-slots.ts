@@ -31,7 +31,6 @@ const selection = {
 const rows: PropDocs<TimeSlotsOwnProps> = {
   date: {
     type: "string",
-    required: true,
     description:
       'The day that the times are for, such as "2026-12-24". A time that falls on another day gets its weekday.',
   },
@@ -140,7 +139,6 @@ const groupRows: PropDocs<TimeSlotGroupOwnProps> = {
 const slotRows: PropDocs<TimeSlotOwnProps> = {
   value: {
     type: "string",
-    required: true,
     description: "The moment it starts. onValueChange gives it as it stands here.",
   },
   end: { type: "string", description: "The moment it ends, written behind the start." },
@@ -214,6 +212,10 @@ export default {
       {
         when: { layout: ["list", "row"], state: ["loading", "empty"] },
         why: "These states are drawn as a grid here. In a list and a row they have the same tiles and the same message.",
+      },
+      {
+        when: { selection: ["multiple"], state: ["loading", "empty"] },
+        why: "Without times there is nothing to choose, so one and several look the same.",
       },
       {
         when: { layout: ["row"], selection: ["multiple"] },
