@@ -50,14 +50,14 @@ export type BackToTopProps = BackToTopOwnProps & Omit<PartProps<"button">, "chil
 const aligns = { start: "justify-start", center: "justify-center", end: "justify-end" };
 
 const squares = {
-  sm: "size-8 [&_svg]:size-4",
-  md: "size-10 [&_svg]:size-4.5",
-  lg: "size-11 [&_svg]:size-5",
+  sm: "size-(--glowyx-control-sm,--spacing(8)) [&_svg]:size-4",
+  md: "size-(--glowyx-control-md,--spacing(10)) [&_svg]:size-4.5",
+  lg: "size-(--glowyx-control-lg,--spacing(11)) [&_svg]:size-5",
 };
 const pills = {
-  sm: "min-h-8 px-3 text-[0.8125rem] [&_svg]:size-4",
-  md: "min-h-10 px-4 text-sm [&_svg]:size-4",
-  lg: "min-h-11 px-5 text-base [&_svg]:size-4.5",
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) px-3 text-[0.8125rem] [&_svg]:size-4",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) px-4 text-sm [&_svg]:size-4",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) px-5 text-base [&_svg]:size-4.5",
 };
 
 /** Where the focus goes when nobody says so. */
@@ -109,7 +109,7 @@ export const BackToTop = forwardRef<HTMLElement, BackToTopProps>(function BackTo
     "button",
     "back-to-top",
     cn(
-      "pointer-events-auto relative box-border inline-flex cursor-pointer items-center justify-center gap-2 rounded-[calc(var(--radius)*4)] border border-border bg-popover font-medium text-muted-foreground no-underline",
+      "pointer-events-auto relative box-border inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-2 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-popover font-medium text-muted-foreground no-underline",
       popupClasses.shadow,
       variant === "label"
         ? cn("min-w-0 py-1 wrap-anywhere", pills[size], "pointer-coarse:min-h-11")
@@ -117,7 +117,7 @@ export const BackToTop = forwardRef<HTMLElement, BackToTopProps>(function BackTo
       // Hidden, it is out of the Tab order too. With the focus on it, it stays.
       "invisible translate-y-2 opacity-0 transition-[opacity,translate,visibility,color,box-shadow] duration-150 data-open:visible data-open:translate-y-0 data-open:opacity-100 focus-visible:visible focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none",
       "hover:text-primary hover:inset-shadow-[0_-0.5rem_0.75rem_-0.5rem_color-mix(in_oklab,var(--glow-1,transparent)_35%,transparent)]",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       "print:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0",
     ),
     {

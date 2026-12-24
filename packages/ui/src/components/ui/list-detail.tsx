@@ -290,7 +290,7 @@ export const ListDetail = forwardRef<HTMLElement, ListDetailProps>(function List
               className={cn(
                 "hidden w-72 shrink-0 @min-[72rem]/list-detail:block",
                 variant === "cards"
-                  ? "ms-2 rounded-xl border border-border bg-card text-card-foreground"
+                  ? "ms-2 rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground"
                   : "border-border border-s",
               )}
             >
@@ -319,8 +319,9 @@ export const ListDetail = forwardRef<HTMLElement, ListDetailProps>(function List
 const paneClasses: Record<Variant, { list: string; content: string }> = {
   line: { list: "bg-background", content: "bg-card text-card-foreground" },
   cards: {
-    list: "rounded-xl border border-border bg-card text-card-foreground",
-    content: "rounded-xl border border-border bg-card text-card-foreground",
+    list: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
+    content:
+      "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
   },
 };
 

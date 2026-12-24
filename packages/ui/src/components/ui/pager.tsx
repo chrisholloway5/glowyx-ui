@@ -165,22 +165,22 @@ const whole = (value: number, least: number) =>
 
 // As wide as the widest number, so that the arrows stay where they are.
 const cells = {
-  sm: "h-8 min-w-[max(2rem,calc(var(--glowyx-pager-digits)*1ch+0.75rem))] px-1 text-[0.8125rem] sm:h-8 sm:min-w-[max(2rem,calc(var(--glowyx-pager-digits)*1ch+0.75rem))] sm:px-1",
-  md: "h-10 min-w-[max(2.5rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] px-1 sm:h-10 sm:min-w-[max(2.5rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] sm:px-1",
-  lg: "h-11 min-w-[max(2.75rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] px-1 text-base sm:h-11 sm:min-w-[max(2.75rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] sm:px-1",
+  sm: "h-(--glowyx-control-sm,--spacing(8)) min-w-[max(2rem,calc(var(--glowyx-pager-digits)*1ch+0.75rem))] px-1 text-[0.8125rem] sm:h-(--glowyx-control-sm,--spacing(8)) sm:min-w-[max(2rem,calc(var(--glowyx-pager-digits)*1ch+0.75rem))] sm:px-1",
+  md: "h-(--glowyx-control-md,--spacing(10)) min-w-[max(2.5rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] px-1 sm:h-(--glowyx-control-md,--spacing(10)) sm:min-w-[max(2.5rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] sm:px-1",
+  lg: "h-(--glowyx-control-lg,--spacing(11)) min-w-[max(2.75rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] px-1 text-base sm:h-(--glowyx-control-lg,--spacing(11)) sm:min-w-[max(2.75rem,calc(var(--glowyx-pager-digits)*1ch+1rem))] sm:px-1",
 };
 const steps = {
-  sm: "h-8 min-w-8 px-1 text-[0.8125rem] sm:h-8 sm:min-w-8 sm:px-1",
-  md: "h-10 min-w-10 px-1 sm:h-10 sm:min-w-10 sm:px-1",
-  lg: "h-11 min-w-11 px-1 text-base sm:h-11 sm:min-w-11 sm:px-1",
+  sm: "h-(--glowyx-control-sm,--spacing(8)) min-w-(--glowyx-control-sm,--spacing(8)) px-1 text-[0.8125rem] sm:h-(--glowyx-control-sm,--spacing(8)) sm:min-w-(--glowyx-control-sm,--spacing(8)) sm:px-1",
+  md: "h-(--glowyx-control-md,--spacing(10)) min-w-(--glowyx-control-md,--spacing(10)) px-1 sm:h-(--glowyx-control-md,--spacing(10)) sm:min-w-(--glowyx-control-md,--spacing(10)) sm:px-1",
+  lg: "h-(--glowyx-control-lg,--spacing(11)) min-w-(--glowyx-control-lg,--spacing(11)) px-1 text-base sm:h-(--glowyx-control-lg,--spacing(11)) sm:min-w-(--glowyx-control-lg,--spacing(11)) sm:px-1",
 };
 const finger = "pointer-coarse:h-11 pointer-coarse:min-w-11";
 
 /** One pill round the arrows and the text. An outline takes no room, and forced colours keep it. */
 const pill =
-  "gap-0 rounded-[calc(var(--radius)*4)] outline-1 outline-border -outline-offset-1 forced-colors:outline-[CanvasText]";
+  "gap-0 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) outline-1 outline-border -outline-offset-1 forced-colors:outline-[CanvasText]";
 const narrowPill =
-  "@max-[40rem]:gap-0 @max-[40rem]:rounded-[calc(var(--radius)*4)] @max-[40rem]:outline-1 @max-[40rem]:outline-border @max-[40rem]:-outline-offset-1 forced-colors:@max-[40rem]:outline-[CanvasText]";
+  "@max-[40rem]:gap-0 @max-[40rem]:rounded-(--glowyx-radius-control,calc(var(--radius)*4)) @max-[40rem]:outline-1 @max-[40rem]:outline-border @max-[40rem]:-outline-offset-1 forced-colors:@max-[40rem]:outline-[CanvasText]";
 
 /** The line under what was pressed, until the page is there. */
 const busyMark =

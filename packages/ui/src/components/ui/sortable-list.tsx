@@ -639,7 +639,7 @@ export const SortableItem = forwardRef<HTMLLIElement, SortableItemProps>(functio
       variant === "separated" && "rounded-md",
       variant === "lines" && itemClasses.lines[orientation],
       orientation === "horizontal" && "max-w-full shrink-0",
-      held && "cursor-grab data-dragging:cursor-grabbing",
+      held && "cursor-(--glowyx-cursor-drag,grab) data-dragging:cursor-grabbing",
     ),
     {
       ...props,
@@ -684,10 +684,10 @@ const handleClasses = {
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
   button: [
-    "cursor-grab select-none border-0 bg-transparent p-0",
+    "cursor-(--glowyx-cursor-drag,grab) select-none border-0 bg-transparent p-0",
     "transition-[color,background-color,opacity,box-shadow] duration-150 motion-reduce:transition-none",
     "group-hover/sortable-item:text-foreground hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground",
-    "focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "disabled:cursor-default disabled:bg-transparent disabled:opacity-50 aria-disabled:cursor-default aria-disabled:bg-transparent",
     // Only the grip is dimmed: the handle keeps the focus, and its ring has to be seen.
     "aria-disabled:[&_svg]:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:aria-disabled:text-[GrayText]",

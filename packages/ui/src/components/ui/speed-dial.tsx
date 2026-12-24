@@ -405,7 +405,7 @@ const steps = {
 
 const itemClasses = {
   base: [
-    "group/speed-dial-item flex max-w-full shrink-0 cursor-pointer select-none items-center gap-2.5 text-sm no-underline outline-none data-disabled:cursor-not-allowed",
+    "group/speed-dial-item flex max-w-full shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center gap-2.5 text-sm no-underline outline-none data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
     "transition-[opacity,scale,translate] duration-150 ease-out group-data-starting-style/speed-dial:scale-75 group-data-starting-style/speed-dial:opacity-0 motion-reduce:transition-none",
   ].join(" "),
   circle: [

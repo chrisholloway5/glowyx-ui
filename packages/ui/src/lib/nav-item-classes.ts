@@ -23,15 +23,15 @@ export const navItemClasses = cva(
   [
     // Marks a row of the caller's own, which has no data-slot, for styles.css, as in Button.
     "glowyx",
-    "relative box-border flex min-w-0 cursor-pointer items-center text-start text-muted-foreground no-underline wrap-anywhere",
+    "relative box-border flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center text-start text-muted-foreground no-underline wrap-anywhere",
     "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
     // Inside the row: the next one is too near for a ring outside it, and a list that scrolls cuts it off.
-    "focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+    "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
     // No specificity of its own, so that the caller's hover: wins, as in Button.
     "[:where(&:not(:disabled,[data-disabled]))]:hover:text-foreground",
     "[&[aria-current]:not([aria-current=false])]:text-foreground",
     // disabled: is for a disabled fieldset, which sets no data-disabled on the buttons in it.
-    "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
     // Forced colours drop the fill and the ring, so the current row is drawn as a selection, and
     // what is in it takes its colours.
     "forced-colors:[&[aria-current]:not([aria-current=false])]:bg-[Highlight] forced-colors:[&[aria-current]:not([aria-current=false])]:text-[HighlightText] forced-colors:[&[aria-current]:not([aria-current=false])]:forced-color-adjust-none",

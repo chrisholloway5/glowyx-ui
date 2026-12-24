@@ -39,7 +39,7 @@ const heights = { sm: "", md: "min-h-48", lg: "min-h-80" };
 
 const variants = {
   plain: "",
-  card: "rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+  card: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
   dashed: "rounded-lg border border-input border-dashed",
 };
 

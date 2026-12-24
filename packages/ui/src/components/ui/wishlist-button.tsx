@@ -500,7 +500,7 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
       data-variant={variant}
       data-size={size}
       className={cn(
-        "relative inline-flex w-fit items-center rounded-[calc(var(--radius)*4)]",
+        "relative inline-flex w-fit items-center rounded-(--glowyx-radius-control,calc(var(--radius)*4))",
         frames[variant],
         className,
       )}
@@ -656,7 +656,7 @@ function Lists({ lists, inside, words, title, titleId, failed, ...rest }: ListsP
               <label
                 key={id}
                 data-slot="wishlist-menu-list"
-                className="relative flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-3 py-1.5 text-sm hover:bg-muted"
+                className="relative flex min-h-10 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-md px-3 py-1.5 text-sm hover:bg-muted"
               >
                 {image && (
                   <img

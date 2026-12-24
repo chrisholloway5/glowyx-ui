@@ -149,7 +149,7 @@ export const ScrollBox = forwardRef<HTMLElement, ScrollBoxProps>(function Scroll
       "relative min-w-0 max-w-full [scrollbar-color:var(--input)_transparent] [scrollbar-width:thin]",
       axisClasses[axis],
       // An outline and not a ring: a ring inside the edge lies below what the box holds.
-      "outline-ring focus-visible:outline-[3px] focus-visible:-outline-offset-[3px]",
+      "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px]",
       // On paper nothing scrolls. What was cut off runs over the page's end, and code breaks its lines.
       "print:max-h-none print:overflow-visible print:[&:is(pre)]:whitespace-pre-wrap print:[&_pre]:whitespace-pre-wrap print:[&_pre]:wrap-anywhere",
     ),

@@ -293,14 +293,14 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
       className={mergeClassName(
         cn(
           // Holds hidden text, which would otherwise escape a box that scrolls.
-          "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
-          "rounded-[calc(var(--radius)*4)] border font-medium text-muted-foreground data-pressed:text-foreground",
+          "relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center whitespace-nowrap",
+          "rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border font-medium text-muted-foreground data-pressed:text-foreground",
           "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-          "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
           // Still while it is out of use, in a disabled fieldset too, as in Toggle.
           "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted [:where(&:not(:disabled,[data-disabled]))]:hover:text-foreground",
           "[:where(&:not(:disabled,[data-disabled]))]:active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
-          "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
           "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
           "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
           "[&_svg]:pointer-events-none",

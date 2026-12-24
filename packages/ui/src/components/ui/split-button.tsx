@@ -189,7 +189,11 @@ function Labels({ items, value }: Pick<SplitButtonState, "items" | "value">) {
   );
 }
 
-const actionHeights: Record<Size, string> = { sm: "min-h-8", md: "min-h-10", lg: "min-h-11" };
+const actionHeights: Record<Size, string> = {
+  sm: "min-h-(--glowyx-control-sm,--spacing(8))",
+  md: "min-h-(--glowyx-control-md,--spacing(10))",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11))",
+};
 
 /** Every prop of Button but `variant`, `size` and `loading`, which SplitButton has. */
 export type SplitButtonActionProps = Omit<ButtonProps, "variant" | "size" | "loading">;
@@ -224,9 +228,9 @@ export const SplitButtonAction = forwardRef<HTMLElement, SplitButtonActionProps>
 );
 
 const triggerSizes = {
-  sm: { size: "icon-sm", height: "min-h-8" },
-  md: { size: "icon", height: "min-h-10" },
-  lg: { size: "icon-lg", height: "min-h-11" },
+  sm: { size: "icon-sm", height: "min-h-(--glowyx-control-sm,--spacing(8))" },
+  md: { size: "icon", height: "min-h-(--glowyx-control-md,--spacing(10))" },
+  lg: { size: "icon-lg", height: "min-h-(--glowyx-control-lg,--spacing(11))" },
 } as const;
 
 export type SplitButtonTriggerProps = MenuTriggerProps;

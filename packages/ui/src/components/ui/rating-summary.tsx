@@ -237,7 +237,7 @@ function Words({ seen, read }: { seen: ReactNode; read: string }) {
 }
 
 const pressable =
-  "inline-flex min-h-6 min-w-6 cursor-pointer items-center rounded-sm underline decoration-current/40 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none";
+  "inline-flex min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) items-center rounded-sm underline decoration-current/40 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-current focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none";
 
 function Count() {
   const { count, max, layout, language, words, countHref, onCountClick } =
@@ -492,13 +492,13 @@ export const RatingSummaryBars = forwardRef<HTMLElement, RatingSummaryBarsProps>
 const trackSizes = { sm: "h-1.5", md: "h-2", lg: "h-2.5" };
 
 const trackClasses = [
-  "relative block w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
+  "relative block w-full overflow-hidden rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-muted",
   "[print-color-adjust:exact] print:border print:border-input print:bg-transparent",
   "forced-colors:border forced-colors:border-[CanvasText]",
 ].join(" ");
 
 const fillClasses =
-  "block h-full rounded-[calc(var(--radius)*4)] bg-(--glowyx-tone) shadow-[0_0_8px_color-mix(in_oklab,var(--glowyx-tone)_calc(var(--glow-dark,0)*60%),transparent)] forced-colors:bg-[Highlight]";
+  "block h-full rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-(--glowyx-tone) shadow-[0_0_8px_color-mix(in_oklab,var(--glowyx-tone)_calc(var(--glow-dark,0)*60%),transparent)] forced-colors:bg-[Highlight]";
 
 const growClasses = [
   "rtl:[--glowyx-rating-summary-dir:-1]",
@@ -511,10 +511,10 @@ const rowClasses =
   "relative col-span-full grid w-full grid-cols-subgrid items-center rounded-md text-start";
 
 const filterClasses = [
-  "min-h-7 cursor-pointer border border-transparent px-2 py-0.5",
+  "min-h-7 cursor-(--glowyx-cursor-action,pointer) border border-transparent px-2 py-0.5",
   "transition-[color,background-color,border-color] duration-150 motion-reduce:transition-none",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-  "not-disabled:hover:bg-muted disabled:cursor-not-allowed disabled:text-muted-foreground forced-colors:disabled:text-[GrayText]",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+  "not-disabled:hover:bg-muted disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:text-muted-foreground forced-colors:disabled:text-[GrayText]",
   // A track of the same grey as the row under the pointer would vanish.
   "not-disabled:hover:[&_[data-slot=rating-summary-track]]:bg-foreground/15",
 ].join(" ");

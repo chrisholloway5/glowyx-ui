@@ -406,7 +406,7 @@ export const CouponField = forwardRef<HTMLDivElement, CouponFieldProps>(function
   return usePart(
     "div",
     "coupon-field",
-    "relative flex w-full min-w-0 flex-col items-start gap-3 rounded-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "relative flex w-full min-w-0 flex-col items-start gap-3 rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     {
       role: "group",
       "aria-label": typeof label === "string" ? label : undefined,

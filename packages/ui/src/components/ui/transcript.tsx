@@ -334,7 +334,7 @@ const CueText = memo(function CueText({ cue }: { cue: MediaCue }) {
       aria-current={current ? "true" : undefined}
       className={cn(
         "box-decoration-clone rounded-[3px]",
-        seekable && "cursor-pointer hover:bg-muted",
+        seekable && "cursor-(--glowyx-cursor-action,pointer) hover:bg-muted",
         // A line of its own is marked as a whole.
         "group-data-[cues=many]/line:aria-[current=true]:bg-primary/15 forced-colors:aria-[current=true]:underline",
       )}
@@ -384,7 +384,7 @@ const Line = forwardRef<HTMLElement, LineProps>(function Line({ cues, speaker, .
               aria-label={goTo(spokenTime(start, locale), clock)}
               className={cn(
                 timeClasses,
-                "cursor-pointer self-start rounded-sm hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                "cursor-(--glowyx-cursor-action,pointer) self-start rounded-sm hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                 // Without a column of times the keyboard still needs a way to a place in the text.
                 !showTimes &&
                   "sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:start-4 focus-visible:z-10 focus-visible:bg-background focus-visible:px-1",
@@ -784,9 +784,9 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
           "section",
           "transcript",
           cn(
-            "relative flex min-w-0 flex-col text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "relative flex min-w-0 flex-col text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
             outline &&
-              "overflow-hidden rounded-xl border border-border bg-card text-card-foreground",
+              "overflow-hidden rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
           ),
           {
             ...props,

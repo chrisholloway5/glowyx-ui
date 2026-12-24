@@ -168,7 +168,7 @@ export const ResultTitle = forwardRef<HTMLElement, ResultTitleProps>(function Re
     [
       // relative holds the hidden word, or it would escape a scrolling container.
       "wrap-break-word relative max-w-full rounded-md px-1 text-balance font-semibold text-foreground tracking-tight first:mt-0",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       size === "lg" ? "mt-8 text-3xl leading-tight" : "mt-5 text-lg leading-snug",
     ].join(" "),
     {

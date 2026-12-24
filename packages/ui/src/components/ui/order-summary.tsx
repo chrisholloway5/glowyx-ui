@@ -406,7 +406,7 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                   aria-expanded={open}
                   onClick={toggle}
                   // As large as the finger wants it, and no higher in the card for it.
-                  className="relative -mx-2 -my-2.5 flex min-h-11 w-[calc(100%+1rem)] cursor-pointer items-center gap-x-2 rounded-md px-2 text-start focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                  className="relative -mx-2 -my-2.5 flex min-h-11 w-[calc(100%+1rem)] cursor-(--glowyx-cursor-action,pointer) items-center gap-x-2 rounded-md px-2 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                 >
                   <span
                     id={collapsible === "always" ? titleId : undefined}
@@ -579,7 +579,7 @@ export const OrderSummaryRow = forwardRef<HTMLElement, OrderSummaryRowProps>(
                   data-slot="order-summary-row-toggle"
                   aria-expanded={open}
                   onClick={() => setOpen(!open)}
-                  className="relative -mx-1 inline-flex min-h-6 max-w-full cursor-pointer items-center gap-1 rounded-sm px-1 text-start -my-0.5 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                  className="relative -mx-1 inline-flex min-h-6 max-w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-1 rounded-sm px-1 text-start -my-0.5 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                 >
                   <span data-slot="order-summary-row-text" className="min-w-0">
                     {labelText}

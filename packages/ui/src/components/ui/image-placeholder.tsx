@@ -95,7 +95,7 @@ export const ImagePlaceholder = forwardRef<HTMLDivElement, ImagePlaceholderProps
       "div",
       "image-placeholder",
       cn(
-        "@container flex min-w-0 flex-col items-center justify-center rounded-xl text-muted-foreground",
+        "@container flex min-w-0 flex-col items-center justify-center rounded-(--glowyx-radius-media,--theme(--radius-xl)) text-muted-foreground",
         // A fill is lost in forced colours and on paper: a line shows the box there.
         "forced-colors:border print:border print:border-border print:bg-none print:bg-transparent",
         classes.box,

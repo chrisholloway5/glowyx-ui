@@ -325,8 +325,8 @@ export type MediaPlayerProps = MediaPlayerOwnProps &
   Omit<PartProps<"div">, keyof MediaPlayerOwnProps>;
 
 const surfaceClasses = {
-  "over-video": "rounded-xl",
-  card: "rounded-xl border border-border bg-card text-card-foreground",
+  "over-video": "rounded-(--glowyx-radius-media,--theme(--radius-xl))",
+  card: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
 } as const;
 
 /** Whether Space presses, ticks or opens what has the focus. A slider does nothing with it. */
@@ -442,7 +442,7 @@ export const MediaPlayer = forwardRef<HTMLDivElement, MediaPlayerProps>(function
         "div",
         "media-player",
         cn(
-          "group/media relative w-full min-w-0 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "group/media relative w-full min-w-0 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           surfaceClasses[surface],
           // Black as the picture's own ground: in full screen it is all there is round it.
           "data-fullscreen:flex data-fullscreen:size-full data-fullscreen:flex-col data-fullscreen:justify-center data-fullscreen:rounded-none data-fullscreen:border-0 data-[surface=over-video]:data-fullscreen:bg-black",
@@ -833,7 +833,7 @@ export const MediaSeekBy = forwardRef<HTMLElement, MediaSeekByProps>(function Me
 /** The two thin sliders. The room a finger needs is around the line, and in the thumb. */
 const sliderClasses = {
   control:
-    "group/slider relative flex h-6 w-full touch-none select-none items-center data-disabled:cursor-default not-data-disabled:cursor-pointer",
+    "group/slider relative flex h-6 w-full touch-none select-none items-center data-disabled:cursor-default not-data-disabled:cursor-(--glowyx-cursor-action,pointer)",
   track: "relative w-full",
   rail: "relative h-1 overflow-hidden rounded-full bg-input/60 transition-[height] duration-150 [print-color-adjust:exact] group-hover/slider:h-1.5 group-has-[:focus-visible]/slider:h-1.5 group-data-dragging/slider:h-1.5 motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]",
   fill: "absolute inset-y-0 start-0 bg-primary forced-colors:bg-[Highlight]",
@@ -841,8 +841,8 @@ const sliderClasses = {
     "size-6 rounded-full before:absolute before:inset-1.5 before:rounded-full before:bg-primary before:shadow-xs before:transition-[scale] before:duration-150 motion-reduce:before:transition-none forced-colors:before:bg-[ButtonText]",
     // Only where it can be shown: a finger has no hover.
     "[@media(hover:hover)]:not-has-[:focus]:not-group-hover/slider:not-group-data-dragging/slider:before:scale-0",
-    "has-[:focus-visible]:before:ring-[3px] has-[:focus-visible]:before:ring-ring has-[:focus-visible]:before:ring-offset-2 has-[:focus-visible]:before:ring-offset-background",
-    "data-keyed:before:ring-[3px] data-keyed:before:ring-ring data-keyed:before:ring-offset-2 data-keyed:before:ring-offset-background",
+    "has-[:focus-visible]:before:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:before:ring-ring has-[:focus-visible]:before:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[:focus-visible]:before:ring-offset-background",
+    "data-keyed:before:ring-(length:--glowyx-ring-width,3px) data-keyed:before:ring-ring data-keyed:before:ring-offset-[length:var(--glowyx-ring-offset,2px)] data-keyed:before:ring-offset-background",
     "forced-colors:has-[:focus-visible]:outline-2 forced-colors:has-[:focus-visible]:outline-[Highlight] forced-colors:has-[:focus-visible]:outline-solid",
     "data-disabled:hidden",
   ].join(" "),

@@ -142,4 +142,8 @@ export default {
     "A toggle button, which screen readers announce as pressed or not. Its name is the label and the number as it is shown, such as Like 12K, and the full number is its description. Keep the label the same in both states: Unlike and pressed together say the opposite of what is meant. In a list, name what is liked. The changed number isn't announced, since the person made it. Chosen is a filled shape as well as a colour.",
   motion:
     "The icon dips and fills in 260 ms, a ring and six specks fly out for half a second, and the digits that change roll up or down. The burst starts at most once in 300 ms and stays inside the button's height. With reduced motion everything changes at once, without a burst.",
+  size: {
+    limit: 3050,
+    why: "The burst, the count that rolls and the words for a screen reader are one button.",
+  },
 } as const satisfies Item;

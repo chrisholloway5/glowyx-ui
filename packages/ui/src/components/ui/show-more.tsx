@@ -96,7 +96,7 @@ const SLIVER = 12;
 
 const contentClasses = [
   // Folded, it cuts off what sticks out. The margin leaves room for a focus ring at its edges.
-  "-mx-1 -mt-1 box-border px-1 pt-1 not-data-folded:flow-root focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring rounded-sm",
+  "-mx-1 -mt-1 box-border px-1 pt-1 not-data-folded:flow-root focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring rounded-sm",
   "data-by-lines:data-folded:line-clamp-(--glowyx-show-more-lines) data-by-height:data-folded:max-h-(--glowyx-show-more-height) data-by-height:data-folded:overflow-hidden",
   // Nobody could open it on paper, or without a script.
   "noscript:line-clamp-none! noscript:max-h-none! print:line-clamp-none! print:max-h-none! print:overflow-visible! print:[mask-image:none]!",

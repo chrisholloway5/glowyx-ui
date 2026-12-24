@@ -171,7 +171,7 @@ export function RegionCode({ hidden, children }: { hidden: boolean; children: st
     <span
       aria-hidden={hidden || undefined}
       data-slot="region-code"
-      className="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-[min(calc(var(--radius)/3),0.375rem)] border border-border bg-muted px-1 font-medium font-mono text-[0.6875rem] text-muted-foreground leading-none"
+      className="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem)) border border-border bg-muted px-1 font-medium font-mono text-[0.6875rem] text-muted-foreground leading-none"
     >
       {children}
     </span>

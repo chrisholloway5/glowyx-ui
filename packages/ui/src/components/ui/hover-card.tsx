@@ -315,8 +315,8 @@ export const HoverCardTrigger = forwardRef<HTMLButtonElement, HoverCardTriggerPr
           props.render
             ? ""
             : [
-                "cursor-pointer rounded-xs text-start font-medium underline decoration-dotted underline-offset-4 hover:decoration-solid",
-                "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                "cursor-(--glowyx-cursor-action,pointer) rounded-xs text-start font-medium underline decoration-dotted underline-offset-4 hover:decoration-solid",
+                "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                 // Around a picture there is no word to underline, and the ring follows its shape.
                 "has-data-[slot=avatar]:rounded-full has-data-[slot=avatar]:no-underline",
               ],
@@ -356,7 +356,7 @@ function CardName({ className, ...props }: { className?: string; children: React
       data-slot="hover-card-name"
       className={cn(
         "font-semibold text-sm leading-snug",
-        "[&>a]:rounded-xs [&>a]:underline-offset-4 [&>a]:hover:underline [&>a]:focus-visible:outline-hidden [&>a]:focus-visible:ring-[3px] [&>a]:focus-visible:ring-ring",
+        "[&>a]:rounded-xs [&>a]:underline-offset-4 [&>a]:hover:underline [&>a]:focus-visible:outline-hidden [&>a]:focus-visible:ring-(length:--glowyx-ring-width,3px) [&>a]:focus-visible:ring-ring",
         className,
       )}
       {...props}

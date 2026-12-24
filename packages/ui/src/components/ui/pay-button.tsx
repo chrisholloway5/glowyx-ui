@@ -128,7 +128,11 @@ export type PayButtonProps = PayButtonOwnProps &
 /** A press so soon after the sum has changed was meant for the old one. In milliseconds. */
 const TOO_SOON = 500;
 
-const heights = { sm: "min-h-8 py-1", md: "min-h-10 py-2", lg: "min-h-11 py-2" };
+const heights = {
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) py-1",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) py-2",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) py-2",
+};
 
 /** Whether the browser would send the form. It asks quietly, without the messages of `checkValidity`. */
 function isRight(form: HTMLFormElement): boolean {

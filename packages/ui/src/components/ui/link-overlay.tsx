@@ -48,7 +48,7 @@ export const LinkArea = forwardRef<HTMLElement, LinkAreaProps>(function LinkArea
     "div",
     "link-area",
     cn(
-      "relative isolate outline-ring has-[[data-slot=link-overlay]:focus-visible]:outline-[3px] has-[[data-slot=link-overlay]:focus-visible]:outline-offset-2",
+      "relative isolate outline-ring has-[[data-slot=link-overlay]:focus-visible]:outline-(length:--glowyx-ring-width,3px) has-[[data-slot=link-overlay]:focus-visible]:outline-offset-2",
       lifted,
       selectable && [
         // Not the paragraph with the link itself: the surface would shrink to it.

@@ -90,7 +90,8 @@ const boxClasses =
   "relative inline-flex min-w-0 max-w-full items-center rounded-sm py-px align-middle font-medium";
 
 /** Goes round the whole of a link or a button. An outline: forced colours draw it too. */
-const focusClasses = "outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-1";
+const focusClasses =
+  "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-1";
 
 const linkClasses: Record<Variant, string> = {
   // A veil of the text's colour over the fill, which every tone can take.
@@ -137,7 +138,7 @@ export const TagRemove = forwardRef<HTMLButtonElement, TagRemoveProps>(function 
     "button",
     "tag-remove",
     cn(
-      "relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-inherit outline-ring",
+      "relative inline-flex size-4 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full text-inherit outline-ring",
       "after:absolute after:-inset-1 after:content-['']",
       // Faint until it is wanted. A finger can't point at it first, so there it is as strong as the text.
       "[&_svg]:pointer-events-none [&_svg]:size-3 [&_svg]:opacity-70 hover:[&_svg]:opacity-100 focus-visible:[&_svg]:opacity-100 pointer-coarse:[&_svg]:opacity-100",
@@ -227,7 +228,7 @@ export const Tag = forwardRef<HTMLElement, TagProps>(function Tag(
         ],
       onRemove && "pe-1",
       disabled &&
-        "cursor-not-allowed opacity-65 forced-colors:border-[GrayText] forced-colors:text-[GrayText] forced-colors:opacity-100",
+        "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-65 forced-colors:border-[GrayText] forced-colors:text-[GrayText] forced-colors:opacity-100",
     ),
     {
       ...props,
@@ -408,7 +409,7 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
     "div",
     "tag-group",
     cn(
-      "relative min-w-0 rounded-sm outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-4",
+      "relative min-w-0 rounded-sm outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-4",
     ),
     {
       ...props,
@@ -421,7 +422,7 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
                 <li
                   key={isValidElement(tag) && tag.key !== null ? tag.key : index}
                   data-slot="tag-item"
-                  className="flex min-w-0 max-w-full rounded-sm outline-ring focus-visible:outline-[3px]"
+                  className="flex min-w-0 max-w-full rounded-sm outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px)"
                 >
                   {tag}
                 </li>
@@ -439,7 +440,7 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGr
                       focusClasses,
                       linkClasses.outline,
                       // 24px to press, whatever the size.
-                      "cursor-pointer tabular-nums after:absolute after:-inset-y-0.75 after:inset-x-0 after:content-['']",
+                      "cursor-(--glowyx-cursor-action,pointer) tabular-nums after:absolute after:-inset-y-0.75 after:inset-x-0 after:content-['']",
                     )}
                     onClick={() => {
                       firstNew.current = most;

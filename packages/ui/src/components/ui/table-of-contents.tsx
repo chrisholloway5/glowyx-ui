@@ -482,7 +482,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
                 aria-controls={contents.listId}
                 onClick={() => setAsked(!open)}
                 className={cn(
-                  "flex min-h-11 w-full cursor-pointer items-center gap-2 border-border border-b bg-background px-3 py-2 text-start text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+                  "flex min-h-11 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-2 border-border border-b bg-background px-3 py-2 text-start text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
                   wide[wideFrom].hides,
                 )}
               >
@@ -709,7 +709,7 @@ const linkClasses = cn(
   "group/toc-link relative flex min-w-0 items-center rounded-sm pe-2 text-start text-muted-foreground no-underline wrap-anywhere pointer-coarse:min-h-11",
   "transition-colors duration-150 hover:text-foreground motion-reduce:transition-none",
   // Inside the row: a list that scrolls would cut off a ring outside it.
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
   "aria-[current=location]:text-foreground",
 );
 

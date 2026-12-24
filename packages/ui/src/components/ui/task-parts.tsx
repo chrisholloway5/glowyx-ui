@@ -359,7 +359,7 @@ function TaskPick<Value extends string>({
           : { "aria-labelledby": nameId })}
         className={cn(
           !isField && [
-            "relative h-auto w-fit shrink-0 cursor-pointer justify-center rounded-full p-0",
+            "relative h-auto w-fit shrink-0 cursor-(--glowyx-cursor-action,pointer) justify-center rounded-full p-0",
             "hover:[--field-bg:var(--muted)] data-popup-open:[--field-bg:var(--muted)]",
             "data-readonly:cursor-default data-readonly:[--field-bg:transparent] [&>[data-slot=select-icon]]:hidden",
             quietButton[size],
@@ -622,7 +622,7 @@ export const AssigneePicker = forwardRef<HTMLButtonElement, AssigneePickerProps>
           data-slot="assignee-picker"
           aria-label={words.trigger(names, taskKey)}
           className={cn(
-            "inline-flex shrink-0 cursor-pointer items-center text-start",
+            "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center text-start",
             isField
               ? [
                   "gap-2 py-1",
@@ -633,9 +633,9 @@ export const AssigneePicker = forwardRef<HTMLButtonElement, AssigneePickerProps>
                   fieldClasses.text[size],
                 ]
               : [
-                  "justify-center rounded-full bg-transparent transition-shadow duration-150 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
+                  "justify-center rounded-full bg-transparent transition-shadow duration-150 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none",
                   "hover:ring-2 hover:ring-input data-popup-open:ring-2 data-popup-open:ring-input",
-                  "disabled:cursor-not-allowed disabled:opacity-50 data-readonly:cursor-default data-readonly:hover:ring-0",
+                  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-readonly:cursor-default data-readonly:hover:ring-0",
                   quietButton[size],
                 ],
             className,
@@ -986,7 +986,7 @@ export const TaskQuickAdd = forwardRef<HTMLInputElement, TaskQuickAddProps>(func
           onKeyDown={keyDown}
           onPaste={paste}
           className={cn(
-            "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-ellipsis text-foreground outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+            "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-ellipsis text-foreground outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
             fieldClasses.text[size],
             fieldClasses.typing,
           )}

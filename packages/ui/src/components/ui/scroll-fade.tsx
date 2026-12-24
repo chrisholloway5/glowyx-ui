@@ -241,7 +241,7 @@ export const ScrollFade = forwardRef<HTMLElement, ScrollFadeProps>(function Scro
     "scroll-fade",
     cn(
       // relative holds hidden text, or it would escape the box that scrolls.
-      "relative focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "relative focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       axes[axis],
       variant !== "line" && clearance[axis],
       depths,

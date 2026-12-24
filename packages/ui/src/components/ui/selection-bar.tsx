@@ -126,7 +126,7 @@ const LATE = 100;
 /** While boxes are being ticked the count is said once a second at most. */
 const PAUSE = 1000;
 
-const pill = "rounded-[calc(var(--radius)*4)]";
+const pill = "rounded-(--glowyx-radius-control,calc(var(--radius)*4))";
 
 const barClasses = {
   floating: [

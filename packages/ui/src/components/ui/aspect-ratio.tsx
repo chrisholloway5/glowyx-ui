@@ -49,7 +49,7 @@ const boxClasses = cn(
   // Safari alone knows this property, and alone keeps a grid from growing out of its shape.
   "supports-[hanging-punctuation:first]:min-h-fit",
   // Around the box and not in it, for when it is rendered as a link or a button.
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   // In dark mode a hairline, or a dark picture has no edge. --glow-dark is 0 in light mode.
   "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_calc(var(--glow-dark,0)*14%),transparent)]",
 );

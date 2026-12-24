@@ -267,7 +267,7 @@ function LockedCell({
         tabIndex={0}
         data-slot="preference-matrix-lock"
         className={cn(
-          "inline-flex h-8 min-w-8 shrink-0 cursor-default items-center justify-center gap-1 rounded-md px-1.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "inline-flex h-8 min-w-8 shrink-0 cursor-default items-center justify-center gap-1 rounded-md px-1.5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           className,
         )}
       >
@@ -530,7 +530,7 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
           className={cn(
             line,
             "before:absolute before:inset-0",
-            !off && !saving && "cursor-pointer",
+            !off && !saving && "cursor-(--glowyx-cursor-action,pointer)",
           )}
         >
           {title}

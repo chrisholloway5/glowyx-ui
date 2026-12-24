@@ -216,7 +216,7 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
     // What takes the focus needs a name, which a plain span can't have.
     ...(stops && { tabIndex: 0, role: "group", "aria-label": text }),
     className: cn(
-      "inline-block min-w-0 max-w-full rounded-sm [text-decoration:inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "inline-block min-w-0 max-w-full rounded-sm [text-decoration:inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       className,
     ),
     children: (

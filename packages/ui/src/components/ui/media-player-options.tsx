@@ -919,8 +919,8 @@ const ChapterList = forwardRef<HTMLOListElement, MediaChaptersProps & { store: M
                 aria-current={i === now ? "true" : undefined}
                 onClick={() => store.actions.seek(chapter.start)}
                 className={cn(
-                  "group/chapter relative flex min-w-0 flex-1 cursor-pointer gap-3 rounded-md p-2 text-start text-sm transition-colors duration-150 hover:bg-muted motion-reduce:transition-none",
-                  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
+                  "group/chapter relative flex min-w-0 flex-1 cursor-(--glowyx-cursor-action,pointer) gap-3 rounded-md p-2 text-start text-sm transition-colors duration-150 hover:bg-muted motion-reduce:transition-none",
+                  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
                   "aria-[current=true]:bg-primary/10 forced-colors:aria-[current=true]:outline-1 forced-colors:aria-[current=true]:outline-[Highlight] forced-colors:aria-[current=true]:outline-solid",
                   // The wash alone is too faint to tell which one it is.
                   "before:absolute before:rounded-full aria-[current=true]:before:bg-primary forced-colors:aria-[current=true]:before:bg-[Highlight]",

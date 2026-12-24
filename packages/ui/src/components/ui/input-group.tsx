@@ -30,7 +30,7 @@ const frameClasses = [
   fieldClasses.box,
   fieldClasses.frameStates,
   // The shared states ask for an input, which a textarea isn't.
-  "has-[>textarea:disabled]:cursor-not-allowed has-[>textarea:disabled]:opacity-50",
+  "has-[>textarea:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[>textarea:disabled]:opacity-50",
   "has-[>textarea:disabled]:[--field-edge:transparent] has-[>textarea:disabled]:[&_[data-slot][data-disabled]]:opacity-100",
   "forced-colors:has-[>textarea:disabled]:border-[GrayText] forced-colors:has-[>textarea:disabled]:text-[GrayText] forced-colors:has-[>textarea:disabled]:opacity-100",
   // The browser colours only the input when it fills it in. The frame takes a colour of its own then.
@@ -48,7 +48,7 @@ const frameSizes: Record<FieldSize, string> = {
 // the row wraps and they stand above or below it, and it is never two letters wide.
 const controlClasses = [
   "min-w-[max(6rem,33%)] flex-[1_1_max(6rem,33%)] border-0 bg-transparent p-0 text-[length:inherit] text-inherit leading-[inherit] outline-none",
-  "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   // Leaves the browser's own colour behind the letters only, where their fill covers it.
   "autofill:bg-clip-text autofill:[-webkit-text-fill-color:var(--foreground)]",
   fieldClasses.typing,
@@ -248,7 +248,7 @@ export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupText
 
 const addonClasses = [
   "flex min-w-0 shrink-0 cursor-text select-none items-center gap-1.5 text-muted-foreground wrap-anywhere",
-  "[[data-disabled]>&]:cursor-not-allowed forced-colors:[[data-disabled]>&]:text-[GrayText]",
+  "[[data-disabled]>&]:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:[[data-disabled]>&]:text-[GrayText]",
   "[&>svg:not([class*='size-'])]:size-4 [&>svg]:shrink-0",
   // An addon reaches to the frame's edge. What stands first and last in it says how far it stays away.
   // Base UI puts hidden elements beside the button of an open menu, which don't count.

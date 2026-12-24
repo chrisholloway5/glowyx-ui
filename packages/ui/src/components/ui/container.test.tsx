@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Container, ContainerBleed, type ContainerProps } from "./container.js";
 import { Stack } from "./stack.js";
 
@@ -13,7 +14,9 @@ describe("Container", () => {
   it("is a plain div of 72rem in the middle, without a role or a style", () => {
     render(<Container data-testid="box" />);
     expect(box().tagName).toBe("DIV");
-    expect(box()).toHaveClass("mx-auto", "[--glowyx-container-width:72rem]");
+    expect(defaultClasses(box())).toEqual(
+      expect.arrayContaining(["mx-auto", "[--glowyx-container-width:72rem]"]),
+    );
     expect(box()).toHaveAttribute("data-size", "lg");
     expect(box()).not.toHaveAttribute("role");
     expect(box()).not.toHaveAttribute("style");
@@ -74,7 +77,9 @@ describe("Container", () => {
     );
     const main = screen.getByRole("main");
     expect(ref.current).toBe(main);
-    expect(main).toHaveClass("flex", "flex-col", "[--glowyx-container-width:72rem]");
+    expect(defaultClasses(main)).toEqual(
+      expect.arrayContaining(["flex", "flex-col", "[--glowyx-container-width:72rem]"]),
+    );
     expect(main).toHaveAttribute("data-slot", "container");
   });
 

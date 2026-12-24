@@ -511,7 +511,7 @@ export const BottomSheetHandle = forwardRef<HTMLElement, BottomSheetHandleProps>
     // Before it is measured nobody can press it, but the button should be the one that stays.
     const several = points.length > 1 && heights.length !== 1;
     const classes =
-      "pointer-events-none flex h-6 w-11 items-center justify-center rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset";
+      "pointer-events-none flex h-6 w-11 items-center justify-center rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset";
     let control: ReactNode = grip;
     if (several) {
       control = (
@@ -552,7 +552,7 @@ export const BottomSheetHandle = forwardRef<HTMLElement, BottomSheetHandleProps>
     return usePart(
       "div",
       "bottom-sheet-handle",
-      "relative flex h-6 w-full shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing",
+      "relative flex h-6 w-full shrink-0 cursor-(--glowyx-cursor-drag,grab) touch-none items-center justify-center active:cursor-grabbing",
       {
         ...props,
         children: (

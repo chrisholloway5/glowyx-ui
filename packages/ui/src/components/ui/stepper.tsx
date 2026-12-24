@@ -420,8 +420,13 @@ export const StepperTrigger = forwardRef<HTMLElement, StepperTriggerProps>(funct
       "relative m-0 min-w-0 max-w-full rounded-md border-0 bg-transparent p-0 text-inherit no-underline [font:inherit]",
       triggerLayout[layout][bars ? "bar" : "circle"],
       !readOnly &&
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      !readOnly && (off ? "cursor-not-allowed" : current ? "cursor-default" : "cursor-pointer"),
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+      !readOnly &&
+        (off
+          ? "cursor-(--glowyx-cursor-disabled,not-allowed)"
+          : current
+            ? "cursor-default"
+            : "cursor-(--glowyx-cursor-action,pointer)"),
       !readOnly &&
         !off &&
         !current &&

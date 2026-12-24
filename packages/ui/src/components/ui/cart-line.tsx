@@ -211,7 +211,7 @@ export const CartLine = forwardRef<HTMLElement, CartLineProps>(function CartLine
               data-slot="cart-line-gone"
               // Takes the focus of the button that was pressed when there is no other to take it.
               tabIndex={onRestore ? undefined : -1}
-              className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-muted py-1 ps-3 pe-1 text-muted-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring forced-colors:border"
+              className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-muted py-1 ps-3 pe-1 text-muted-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring forced-colors:border"
             >
               <span data-slot="cart-line-removed" className="min-w-0 wrap-anywhere">
                 {words.removed(name)}
@@ -351,7 +351,7 @@ export const CartLineTitle = forwardRef<HTMLElement, CartLineTitleProps>(functio
       textPlace[density],
       "rounded-sm font-medium leading-5 wrap-anywhere",
       status === "unavailable" ? "text-muted-foreground" : "text-foreground",
-      "[&:any-link]:underline-offset-4 [&:any-link]:hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "[&:any-link]:underline-offset-4 [&:any-link]:hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     ),
     { ...props, children: children ?? name },
     ref,

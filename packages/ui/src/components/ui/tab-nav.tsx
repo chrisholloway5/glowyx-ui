@@ -102,7 +102,7 @@ const PlaceContext = createContext<Place>({ as: "row" });
 const rowClasses = {
   // It lies on the line under the row, and the mark of the current link covers that.
   line: "-mb-px gap-1",
-  pill: "gap-1 rounded-[calc(var(--radius)*4)] bg-muted p-1 forced-colors:border forced-colors:border-[CanvasText]",
+  pill: "gap-1 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-muted p-1 forced-colors:border forced-colors:border-[CanvasText]",
   ghost: "gap-1",
 };
 
@@ -362,21 +362,29 @@ const sizes = {
 };
 
 const heights = {
-  line: { sm: "min-h-8 px-2.5", md: "min-h-10 px-3", lg: "min-h-11 px-4" },
+  line: {
+    sm: "min-h-(--glowyx-control-sm,--spacing(8)) px-2.5",
+    md: "min-h-(--glowyx-control-md,--spacing(10)) px-3",
+    lg: "min-h-(--glowyx-control-lg,--spacing(11)) px-4",
+  },
   // The track adds 8px of its own.
   pill: { sm: "min-h-6 px-2.5", md: "min-h-8 px-3.5", lg: "min-h-9 px-4" },
-  ghost: { sm: "min-h-8 px-2.5", md: "min-h-10 px-3.5", lg: "min-h-11 px-4" },
+  ghost: {
+    sm: "min-h-(--glowyx-control-sm,--spacing(8)) px-2.5",
+    md: "min-h-(--glowyx-control-md,--spacing(10)) px-3.5",
+    lg: "min-h-(--glowyx-control-lg,--spacing(11)) px-4",
+  },
 };
 
 const linkClasses = ({ variant, size }: Nav) =>
   cn(
-    "relative box-border flex w-full min-w-0 max-w-full cursor-pointer items-center justify-center whitespace-nowrap font-medium text-muted-foreground no-underline pointer-coarse:min-h-11",
+    "relative box-border flex w-full min-w-0 max-w-full cursor-(--glowyx-cursor-action,pointer) items-center justify-center whitespace-nowrap font-medium text-muted-foreground no-underline pointer-coarse:min-h-11",
     "transition-colors duration-150 motion-reduce:transition-none [:where(&:not([data-disabled]))]:hover:text-foreground aria-[current]:text-foreground",
     // Inside the link, as the row cuts off what is outside of it.
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
+    "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-    variant === "line" ? "rounded-t-sm" : "rounded-[calc(var(--radius)*4)]",
+    variant === "line" ? "rounded-t-sm" : "rounded-(--glowyx-radius-control,calc(var(--radius)*4))",
     variant === "ghost" &&
       "[:where(&:not([data-disabled],[aria-current]))]:hover:bg-muted data-popup-open:bg-muted",
     sizes[size],

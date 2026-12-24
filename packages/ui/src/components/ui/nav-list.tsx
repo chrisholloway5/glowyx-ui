@@ -397,7 +397,7 @@ export const NavListLabel = forwardRef<HTMLElement, NavListLabelProps>(function 
         aria-expanded={panel.open}
         aria-controls={panel.id}
         onClick={() => panel.setOpen(!panel.open)}
-        className="-mx-1 flex min-h-7 min-w-0 cursor-pointer items-center gap-1 rounded-[calc(var(--radius)*0.5)] px-1 text-start wrap-anywhere focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+        className="-mx-1 flex min-h-7 min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-1 rounded-[calc(var(--radius)*0.5)] px-1 text-start wrap-anywhere focus-visible:outline-hidden hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring"
       >
         {children}
         <Chevron open={panel.open} className="size-3.5" />
@@ -906,7 +906,7 @@ export const NavListBadge = forwardRef<HTMLElement, NavListBadgeProps>(function 
 });
 
 const controlClasses =
-  "absolute end-1 top-[calc((var(--glowyx-nav-list-row)_-_var(--glowyx-nav-list-control))/2)] flex size-(--glowyx-nav-list-control) shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*0.5)] text-muted-foreground focus-visible:outline-hidden transition-[color,background-color,opacity] duration-150 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "absolute end-1 top-[calc((var(--glowyx-nav-list-row)_-_var(--glowyx-nav-list-control))/2)] flex size-(--glowyx-nav-list-control) shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-[calc(var(--radius)*0.5)] text-muted-foreground focus-visible:outline-hidden transition-[color,background-color,opacity] duration-150 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 export interface NavListActionOwnProps {
   /**

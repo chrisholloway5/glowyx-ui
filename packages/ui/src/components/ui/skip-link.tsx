@@ -38,7 +38,7 @@ const place =
   "fixed start-2 top-2 z-70 max-w-[calc(100%-1rem)] not-focus-within:not-active:[clip-path:inset(50%)] print:hidden";
 
 const pill = cn(
-  "box-border inline-flex min-h-10 items-center rounded-[calc(var(--radius)*4)] border border-border bg-popover px-4 py-2 font-medium text-popover-foreground text-sm no-underline wrap-anywhere hover:bg-muted focus-visible:outline-hidden focus:ring-[3px] focus:ring-ring",
+  "box-border inline-flex min-h-10 items-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-popover px-4 py-2 font-medium text-popover-foreground text-sm no-underline wrap-anywhere hover:bg-muted focus-visible:outline-hidden focus:ring-(length:--glowyx-ring-width,3px) focus:ring-ring",
   popupClasses.shadow,
 );
 

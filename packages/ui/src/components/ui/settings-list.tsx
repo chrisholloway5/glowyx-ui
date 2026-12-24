@@ -34,13 +34,13 @@ const ListContext = createContext<{ variant: Variant; size: Size }>({
 /** What stands around rows, whether they are in a group or straight in the list. */
 const frames: Record<Variant, string> = {
   plain: "",
-  card: "rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+  card: "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
   separated: "",
 };
 
 const listFrames: Record<Variant, string> = {
   plain: "has-[>[data-slot=settings-row]]:gap-0",
-  card: "has-[>[data-slot=settings-row]]:gap-0 has-[>[data-slot=settings-row]]:rounded-xl has-[>[data-slot=settings-row]]:border has-[>[data-slot=settings-row]]:border-border has-[>[data-slot=settings-row]]:bg-card has-[>[data-slot=settings-row]]:text-card-foreground has-[>[data-slot=settings-row]]:shadow-foreground/6 has-[>[data-slot=settings-row]]:shadow-xs",
+  card: "has-[>[data-slot=settings-row]]:gap-0 has-[>[data-slot=settings-row]]:rounded-(--glowyx-radius-card,--theme(--radius-xl)) has-[>[data-slot=settings-row]]:border-(length:--glowyx-line,1px) has-[>[data-slot=settings-row]]:border-border has-[>[data-slot=settings-row]]:bg-card has-[>[data-slot=settings-row]]:text-card-foreground has-[>[data-slot=settings-row]]:shadow-foreground/6 has-[>[data-slot=settings-row]]:shadow-xs",
   separated: "has-[>[data-slot=settings-row]]:gap-0",
 };
 
@@ -373,11 +373,11 @@ const RowLink = forwardRef<HTMLElement, RowLinkProps>(function RowLink(
       // Without a card, the fill is a little wider than the text. A shadow draws that part, because
       // a wider box would make a parent without padding scroll sideways.
       variant === "card"
-        ? "after:inset-1 after:rounded-lg focus-visible:after:ring-[3px] focus-visible:after:ring-ring"
-        : "after:inset-x-0 after:inset-y-2.5 after:rounded-xs focus-visible:after:outline-[3px] focus-visible:after:outline-ring focus-visible:after:outline-offset-8 focus-visible:after:outline-solid",
+        ? "after:inset-1 after:rounded-lg focus-visible:after:ring-(length:--glowyx-ring-width,3px) focus-visible:after:ring-ring"
+        : "after:inset-x-0 after:inset-y-2.5 after:rounded-xs focus-visible:after:outline-(length:--glowyx-ring-width,3px) focus-visible:after:outline-ring focus-visible:after:outline-offset-8 focus-visible:after:outline-solid",
       disabled
-        ? "cursor-not-allowed text-muted-foreground forced-colors:text-[GrayText]"
-        : "cursor-pointer hover:after:bg-foreground/5 active:after:bg-foreground/10",
+        ? "cursor-(--glowyx-cursor-disabled,not-allowed) text-muted-foreground forced-colors:text-[GrayText]"
+        : "cursor-(--glowyx-cursor-action,pointer) hover:after:bg-foreground/5 active:after:bg-foreground/10",
       !disabled &&
         variant !== "card" &&
         "after:shadow-foreground/5 hover:after:shadow-[0_0_0_0.5rem] active:after:shadow-foreground/10",

@@ -282,10 +282,10 @@ const inLine =
   "[@media(orientation:landscape)_and_(max-height:28rem)]:min-h-12 [@media(orientation:landscape)_and_(max-height:28rem)]:flex-row [@media(orientation:landscape)_and_(max-height:28rem)]:gap-1.5";
 
 const itemClasses = cn(
-  "relative box-border flex min-h-14 w-full min-w-0 cursor-pointer select-none flex-col items-center justify-center gap-0.5 px-1 py-1 text-center font-medium text-muted-foreground text-xs/4 no-underline [-webkit-tap-highlight-color:transparent]",
+  "relative box-border flex min-h-14 w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none flex-col items-center justify-center gap-0.5 px-1 py-1 text-center font-medium text-muted-foreground text-xs/4 no-underline [-webkit-tap-highlight-color:transparent]",
   inLine,
   "transition-colors duration-150 motion-reduce:transition-none hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground",
-  "rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+  "rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
   "[&_svg:not([class*='size-'])]:size-5.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 );
 
@@ -372,7 +372,7 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(functio
               ref={mark}
               aria-hidden="true"
               data-slot="bottom-nav-mark"
-              className="pointer-events-none absolute inset-0 -z-1 rounded-[calc(var(--radius)*4)] bg-primary/14 opacity-0 forced-colors:border-2 forced-colors:border-[Highlight] [[aria-current]_&]:opacity-100"
+              className="pointer-events-none absolute inset-0 -z-1 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-primary/14 opacity-0 forced-colors:border-2 forced-colors:border-[Highlight] [[aria-current]_&]:opacity-100"
             />
             <span aria-hidden="true" data-slot="bottom-nav-glyph" className="inline-flex">
               {isCurrent ? (currentIcon ?? icon) : icon}
@@ -437,11 +437,11 @@ export const BottomNavAction = forwardRef<HTMLElement, BottomNavActionProps>(
       "button",
       "bottom-nav-action",
       cn(
-        "relative -mt-4 box-content flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full border-4 border-background bg-primary bg-clip-padding text-primary-foreground no-underline",
+        "relative -mt-4 box-content flex size-12 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center self-center rounded-full border-4 border-background bg-primary bg-clip-padding text-primary-foreground no-underline",
         "in-data-[variant=floating]:border-popover [@media(orientation:landscape)_and_(max-height:28rem)]:mt-0 [@media(orientation:landscape)_and_(max-height:28rem)]:size-10",
         "drop-shadow-[0_4px_10px_color-mix(in_oklab,var(--glow-1,transparent)_35%,transparent)]",
-        "transition-[filter] duration-150 motion-reduce:transition-none hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText]",
-        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "transition-[filter] duration-150 motion-reduce:transition-none hover:brightness-110 disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 forced-colors:disabled:text-[GrayText]",
+        "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         "[&_svg:not([class*='size-'])]:size-6 [&_svg]:pointer-events-none [&_svg]:shrink-0",
       ),
       {

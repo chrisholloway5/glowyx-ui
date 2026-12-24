@@ -112,12 +112,16 @@ const variantClasses = {
   ghost: "border-transparent focus-within:border-input hover:border-input",
 };
 const across = {
-  horizontal: { sm: "h-8", md: "h-10", lg: "h-11" },
+  horizontal: {
+    sm: "h-(--glowyx-control-sm,--spacing(8))",
+    md: "h-(--glowyx-control-md,--spacing(10))",
+    lg: "h-(--glowyx-control-lg,--spacing(11))",
+  },
   vertical: { sm: "min-w-8", md: "min-w-10", lg: "min-w-11" },
 };
 // 3px clear of the edge on each side: 24, 32 and 36px.
 const buttonSize = { sm: "size-6", md: "size-8", lg: "size-9" };
-const numberHeight = { sm: "h-6", md: "h-8", lg: "h-9" };
+const numberHeight = { sm: "h-6", md: "h-(--glowyx-control-sm,--spacing(8))", lg: "h-9" };
 // iOS zooms into a field whose text is under 16px.
 const textSize = {
   sm: "text-[1rem] sm:text-[0.8125rem] pointer-coarse:text-[1rem]",
@@ -171,11 +175,11 @@ const StepButton = forwardRef<HTMLButtonElement, StepButtonProps>(function StepB
       type="button"
       aria-disabled={blocked || undefined}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer touch-manipulation select-none items-center justify-center rounded-[calc(var(--radius)*4)] border-0 bg-transparent p-0 text-muted-foreground [-webkit-touch-callout:none]",
+        "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) touch-manipulation select-none items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-0 bg-transparent p-0 text-muted-foreground [-webkit-touch-callout:none]",
         "transition-[color,background-color,box-shadow] duration-150 focus-visible:outline-hidden motion-reduce:transition-none",
-        "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
         "not-aria-disabled:not-disabled:active:inset-shadow-[0_0_0_999px_--theme(--color-foreground/10%)] not-aria-disabled:not-disabled:hover:bg-[--theme(--color-foreground/8%)] not-aria-disabled:not-disabled:hover:text-foreground",
-        "disabled:cursor-not-allowed aria-disabled:cursor-not-allowed forced-colors:aria-disabled:text-[GrayText]",
+        "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:aria-disabled:text-[GrayText]",
         "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         // Only the icon is dimmed: the button keeps the focus at the most, and its ring has to be seen.
         blocked && "[&_svg]:opacity-50 forced-colors:[&_svg]:opacity-100",
@@ -390,7 +394,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
         className={cn(
           "relative inline-flex w-fit flex-col gap-1 align-middle",
           // By the input that a form reads, which a native `<fieldset disabled>` disables too.
-          "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 forced-colors:has-[input:disabled]:text-[GrayText] forced-colors:has-[input:disabled]:opacity-100",
+          "has-[input:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[input:disabled]:opacity-50 forced-colors:has-[input:disabled]:text-[GrayText] forced-colors:has-[input:disabled]:opacity-100",
           className,
         )}
         {...props}
@@ -434,7 +438,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
               </StepButton>
             );
             const numberClasses = cn(
-              "m-0 box-border min-w-0 rounded-[calc(var(--radius)*4)] border-0 bg-transparent px-1 py-0 text-center font-medium text-inherit tabular-nums",
+              "m-0 box-border min-w-0 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-0 bg-transparent px-1 py-0 text-center font-medium text-inherit tabular-nums",
               vertical ? "h-7" : numberHeight[size],
               textSize[size],
             );
@@ -468,7 +472,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                     style={numberStyle}
                     className={cn(
                       numberClasses,
-                      "transition-shadow duration-150 selection:bg-primary selection:text-primary-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed motion-reduce:transition-none",
+                      "transition-shadow duration-150 selection:bg-primary selection:text-primary-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring disabled:cursor-(--glowyx-cursor-disabled,not-allowed) motion-reduce:transition-none",
                       field.invalid && "focus-visible:ring-destructive",
                     )}
                     onChange={(event) => setTyped(event.currentTarget.value)}
@@ -531,7 +535,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                   <span
                     aria-hidden="true"
                     data-slot="quantity-stepper-pending"
-                    className="pointer-events-none absolute inset-0 animate-pulse rounded-[calc(var(--radius)*4)] border-2 border-primary/70 motion-reduce:animate-none"
+                    className="pointer-events-none absolute inset-0 animate-pulse rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-2 border-primary/70 motion-reduce:animate-none"
                   />
                 )}
               </span>
@@ -567,7 +571,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                 onFocus={field.onFocus}
                 onBlur={field.onBlur}
                 className={cn(
-                  "box-border inline-flex w-fit items-center rounded-[calc(var(--radius)*4)] border text-foreground transition-[border-color] duration-150 motion-reduce:transition-none",
+                  "box-border inline-flex w-fit items-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border text-foreground transition-[border-color] duration-150 motion-reduce:transition-none",
                   vertical ? "flex-col py-[3px]" : "px-[3px]",
                   across[orientation][size],
                   variantClasses[variant],

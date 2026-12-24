@@ -499,7 +499,7 @@ export const PollOptions = forwardRef<HTMLDivElement, PollOptionsProps>(function
               tabIndex={-1}
               className={cn(
                 rowsClasses,
-                "rounded-lg outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-4",
+                "rounded-lg outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-4",
               )}
             >
               {rows}
@@ -742,7 +742,7 @@ export const PollOption = forwardRef<HTMLElement, PollOptionProps>(function Poll
         choiceClasses.selected,
         choiceClasses.states,
         "isolate items-center",
-        disabled && "cursor-not-allowed",
+        disabled && "cursor-(--glowyx-cursor-disabled,not-allowed)",
         rowSizes[size],
         className,
       )}

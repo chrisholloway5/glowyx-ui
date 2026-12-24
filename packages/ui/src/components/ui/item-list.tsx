@@ -113,7 +113,7 @@ export const ItemList = forwardRef<HTMLElement, ItemListProps>(function ItemList
     cn(
       stackClasses(list),
       variant === "card" &&
-        "rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+        "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
       // Groups that are all empty leave no frame behind.
       "not-has-[li:not([data-slot=item-list-group])]:hidden",
     ),
@@ -292,7 +292,7 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
       press && [
         // The row shows the focus, inside itself: a card would cut it off. The line under the title says that
         // it is the title's and no action's.
-        "-outline-offset-3 outline-ring has-[[data-slot=item-title]:focus-visible]:outline-[3px]",
+        "-outline-offset-3 outline-ring has-[[data-slot=item-title]:focus-visible]:outline-(length:--glowyx-ring-width,3px)",
         "[:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=checkbox],[role=switch],[role=radio]):not([data-slot=item-title]))]:relative [:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=checkbox],[role=switch],[role=radio]):not([data-slot=item-title]))]:z-1",
       ],
       press &&
@@ -413,9 +413,9 @@ export const ItemTitle = forwardRef<HTMLElement, ItemTitleProps>(function ItemTi
       size === "lg" ? "text-base leading-6" : "text-sm leading-5",
       cut[lines],
       press &&
-        "static cursor-pointer border-0 bg-transparent p-0 no-underline before:absolute before:inset-0 before:content-[''] focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-hidden",
+        "static cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 no-underline before:absolute before:inset-0 before:content-[''] focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-hidden",
       disabled && "text-muted-foreground forced-colors:text-[GrayText]",
-      disabled && press && "cursor-not-allowed",
+      disabled && press && "cursor-(--glowyx-cursor-disabled,not-allowed)",
     ),
     { ...props, render: isDeadLink ? undefined : render },
     ref as ForwardedRef<HTMLElement>,
@@ -472,7 +472,7 @@ export const ItemDescription = forwardRef<HTMLElement, ItemDescriptionProps>(
         "wrap-anywhere m-0 min-w-0 max-w-full text-muted-foreground",
         size === "sm" ? "text-xs leading-4" : "text-sm leading-5",
         cut[lines],
-        pressed && "relative z-1 cursor-pointer self-start",
+        pressed && "relative z-1 cursor-(--glowyx-cursor-action,pointer) self-start",
       ),
       props,
       ref,

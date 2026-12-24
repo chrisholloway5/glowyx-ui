@@ -849,10 +849,13 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       "div",
       "image-cropper-area",
       cn(
-        "relative isolate aspect-4/3 max-h-[70svh] w-full select-none overflow-clip rounded-xl bg-muted",
+        "relative isolate aspect-4/3 max-h-[70svh] w-full select-none overflow-clip rounded-(--glowyx-radius-media,--theme(--radius-xl)) bg-muted",
         "forced-colors:border forced-colors:border-[CanvasText]",
-        disabled && "cursor-not-allowed opacity-50",
-        isFrame && size && !disabled && "cursor-grab data-dragging:cursor-grabbing",
+        disabled && "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50",
+        isFrame &&
+          size &&
+          !disabled &&
+          "cursor-(--glowyx-cursor-drag,grab) data-dragging:cursor-grabbing",
       ),
       {
         ...props,
@@ -918,7 +921,7 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
                     {...(isFrame ? undefined : drag)}
                     data-slot="image-cropper-box"
                     className={cn(
-                      "absolute outline-ring outline-offset-3 has-[input:focus-visible]:outline-[3px]",
+                      "absolute outline-ring outline-offset-3 has-[input:focus-visible]:outline-(length:--glowyx-ring-width,3px)",
                       round,
                       !isFrame && !disabled && "cursor-move",
                     )}

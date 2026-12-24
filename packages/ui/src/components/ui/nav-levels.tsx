@@ -426,8 +426,8 @@ export const NavLevelsBack = forwardRef<HTMLElement, NavLevelsBackProps>(functio
     "button",
     "nav-levels-back",
     cn(
-      "relative box-border flex min-h-8 w-full shrink-0 cursor-pointer items-center gap-1.5 rounded-sm text-start text-muted-foreground text-xs/5 wrap-anywhere pointer-coarse:min-h-11",
-      "transition-[color,background-color] duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2 motion-reduce:transition-none",
+      "relative box-border flex min-h-8 w-full shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 rounded-sm text-start text-muted-foreground text-xs/5 wrap-anywhere pointer-coarse:min-h-11",
+      "transition-[color,background-color] duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2 motion-reduce:transition-none",
       paddings[size],
     ),
     {
@@ -484,7 +484,7 @@ export const NavLevelsTitle = forwardRef<HTMLElement, NavLevelsTitleProps>(funct
       size === "sm" ? "text-[0.8125rem]/5" : size === "md" ? "text-sm/5" : "text-base/6",
       paddings[size],
       isLink &&
-        "underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2 pointer-coarse:min-h-11 pointer-coarse:py-3",
+        "underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2 pointer-coarse:min-h-11 pointer-coarse:py-3",
     ),
     { ...props, children },
     ref,

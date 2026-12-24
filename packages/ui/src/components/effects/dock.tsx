@@ -405,7 +405,7 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
   const own: Record<string, unknown> = {
     "data-dock-item": "",
     className: cn(
-      "glowyx group/dock-item relative m-0 box-border flex min-w-11 cursor-pointer flex-col items-center border-0 bg-transparent px-0.5 py-0 [font:inherit] text-muted-foreground no-underline outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground disabled:cursor-not-allowed data-active:text-foreground motion-reduce:transition-none [&[aria-current]:not([aria-current=false])]:text-foreground",
+      "glowyx group/dock-item relative m-0 box-border flex min-w-11 cursor-(--glowyx-cursor-action,pointer) flex-col items-center border-0 bg-transparent px-0.5 py-0 [font:inherit] text-muted-foreground no-underline outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-active:text-foreground motion-reduce:transition-none [&[aria-current]:not([aria-current=false])]:text-foreground",
       className,
     ),
     children: (

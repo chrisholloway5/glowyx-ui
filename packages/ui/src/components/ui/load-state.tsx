@@ -480,7 +480,7 @@ export const LoadState = forwardRef<HTMLElement, LoadStateProps>(function LoadSt
   return usePart(
     "div",
     "load-state",
-    "relative min-w-0 rounded-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+    "relative min-w-0 rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
     {
       ...props,
       children: (

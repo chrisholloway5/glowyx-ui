@@ -124,7 +124,11 @@ export type AddToCartButtonProps = AddToCartButtonOwnProps &
   Pick<ComponentPropsWithoutRef<"div">, "style"> &
   Omit<ButtonProps, keyof AddToCartButtonOwnProps | "children" | "style" | "loading">;
 
-const heights = { sm: "min-h-8 py-1", md: "min-h-10 py-2", lg: "min-h-11 py-2" };
+const heights = {
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) py-1",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) py-2",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) py-2",
+};
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 
 const availabilityIcons: Record<AddToCartAvailability, LucideIcon> = {

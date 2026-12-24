@@ -141,7 +141,7 @@ const slash = (ink: string) =>
 
 const faceClasses =
   "relative flex shrink-0 items-center justify-center inset-ring inset-ring-(color:--swatch-line) [print-color-adjust:exact] forced-color-adjust-none";
-const square = "rounded-[min(calc(var(--radius)/3),0.375rem)]";
+const square = "rounded-(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem))";
 const heights = { sm: "h-6", md: "h-8", lg: "h-10" };
 const widths = { sm: "w-6", md: "w-8", lg: "w-10" };
 const widest = { sm: "max-w-6", md: "max-w-8", lg: "max-w-10" };
@@ -364,10 +364,10 @@ function Face({
         heights[size],
         shape !== "bar" && widest[size],
         corners,
-        "ring-offset-background [@media(hover:hover)]:group-[&:hover:not([data-disabled],[data-readonly])]/swatch:ring-1 [@media(hover:hover)]:group-[&:hover:not([data-disabled],[data-readonly])]/swatch:ring-offset-2 ring-foreground/60",
+        "ring-offset-background [@media(hover:hover)]:group-[&:hover:not([data-disabled],[data-readonly])]/swatch:ring-1 [@media(hover:hover)]:group-[&:hover:not([data-disabled],[data-readonly])]/swatch:ring-offset-[length:var(--glowyx-ring-offset,2px)] ring-foreground/60",
         chosen && "ring-2! ring-primary ring-offset-2! forced-colors:ring-[Highlight]",
         // Around the ring of the chosen one, which stays: the two would look alike in one place.
-        "group-focus-visible/swatch:outline-[3px] group-focus-visible/swatch:outline-ring group-focus-visible/swatch:outline-solid forced-colors:group-focus-visible/swatch:outline-[CanvasText]",
+        "group-focus-visible/swatch:outline-(length:--glowyx-ring-width,3px) group-focus-visible/swatch:outline-ring group-focus-visible/swatch:outline-solid forced-colors:group-focus-visible/swatch:outline-[CanvasText]",
         chosen ? "outline-offset-[5px]" : "outline-offset-2",
       )}
     >
@@ -453,11 +453,11 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
       "data-slot": "color-swatch-picker-item",
       disabled: cell.disabled,
       className: cn(
-        "group/swatch relative flex min-w-0 cursor-pointer flex-col items-center gap-1.5 focus-visible:z-20 focus-visible:outline-hidden data-checked:z-10",
+        "group/swatch relative flex min-w-0 cursor-(--glowyx-cursor-action,pointer) flex-col items-center gap-1.5 focus-visible:z-20 focus-visible:outline-hidden data-checked:z-10",
         // Forced colours draw the outline round the colour instead.
         "forced-colors:focus-visible:outline-none",
         columns || isBar ? "w-full" : showName ? namedWidths[size] : widths[size],
-        "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
       ),
       onPointerEnter: (event: { pointerType: string }) => {
         if (event.pointerType !== "touch") setPointed(cell.name);

@@ -906,12 +906,12 @@ const bandClasses = [
 
 const dayClasses = [
   "relative mx-auto flex h-(--glowyx-calendar-height) w-full max-w-(--glowyx-calendar-day) flex-col items-center justify-center rounded-md",
-  "cursor-pointer select-none border-0 bg-transparent p-0 text-inherit tabular-nums leading-none [font:inherit]",
+  "cursor-(--glowyx-cursor-action,pointer) select-none border-0 bg-transparent p-0 text-inherit tabular-nums leading-none [font:inherit]",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+  "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
   // The keys and the focus still reach it.
-  "aria-disabled:cursor-not-allowed aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:opacity-100",
+  "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:opacity-50 forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:opacity-100",
 ].join(" ");
 
 const chosenDay = [

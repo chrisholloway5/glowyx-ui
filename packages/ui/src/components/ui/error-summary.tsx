@@ -558,7 +558,7 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
     isShown
       ? cn(
           "flex min-w-0 scroll-my-24 items-start rounded-lg text-foreground text-sm leading-6",
-          "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           sizes[size],
           variants[variant],
           variant === "plain" ? "p-0" : "forced-colors:border-2",
@@ -626,7 +626,7 @@ export const ErrorSummaryList = forwardRef<HTMLElement, ErrorSummaryListProps>(
         <a
           {...link}
           data-slot="error-summary-link"
-          className="rounded-sm underline decoration-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none"
+          className="rounded-sm underline decoration-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none"
         >
           {renderMessage(entry)}
         </a>

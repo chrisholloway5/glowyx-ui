@@ -149,10 +149,10 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
       "[:where(&:has(.sr-only))]:relative wrap-break-word rounded-sm underline-offset-[0.2em]",
       // An outline and not a ring: it goes round both parts of a link that breaks over two lines, leaves
       // the lines above and below in sight, and is drawn in forced colours too.
-      "outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-2",
+      "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
       leads
         ? [
-            "cursor-pointer decoration-1 transition-[text-decoration-color] duration-150 motion-reduce:transition-none",
+            "cursor-(--glowyx-cursor-action,pointer) decoration-1 transition-[text-decoration-color] duration-150 motion-reduce:transition-none",
             variantClasses[variant],
             textClasses({ tone }),
             visited &&

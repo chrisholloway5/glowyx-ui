@@ -71,9 +71,9 @@ export const BreadcrumbsMenu = forwardRef<HTMLButtonElement, BreadcrumbsMenuProp
           data-slot="breadcrumbs-menu"
           className={mergeClassName(
             [
-              "relative inline-flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm bg-muted px-1 text-inherit",
+              "relative inline-flex h-6 min-w-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-1 rounded-sm bg-muted px-1 text-inherit",
               "hover:text-foreground data-popup-open:text-foreground forced-colors:border",
-              "focus-visible:outline-hidden transition-[color,box-shadow] duration-150 focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
+              "focus-visible:outline-hidden transition-[color,box-shadow] duration-150 focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none",
               "[&>svg]:size-4 [&>svg]:shrink-0",
             ],
             className,

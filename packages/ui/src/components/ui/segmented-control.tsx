@@ -127,10 +127,11 @@ const Group = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segment
             // Up to four are as wide as the widest. More would take too much room that way.
             !vertical && !fullWidth && "has-[>:nth-of-type(5)]:auto-cols-auto",
             variant === "track" && "border border-transparent bg-muted p-[3px]",
-            variant === "track" && (vertical ? "rounded-xl" : "rounded-[calc(var(--radius)*4)]"),
+            variant === "track" &&
+              (vertical ? "rounded-xl" : "rounded-(--glowyx-radius-control,calc(var(--radius)*4))"),
             variant !== "track" && "rounded-md",
-            "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-            "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+            "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",
+            "aria-invalid:border-destructive aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25",
             // Forced colours paint over the red and draw no ring.
             "forced-colors:aria-invalid:outline-2 forced-colors:aria-invalid:outline-dashed",
           ),
@@ -168,8 +169,16 @@ const itemClasses = {
   // The track adds 8px of its own. A finger gets 44px of the large one.
   height: {
     track: { sm: "min-h-6", md: "min-h-8", lg: "min-h-9 pointer-coarse:min-h-11" },
-    outline: { sm: "min-h-8", md: "min-h-10", lg: "min-h-11" },
-    line: { sm: "min-h-8", md: "min-h-10", lg: "min-h-11" },
+    outline: {
+      sm: "min-h-(--glowyx-control-sm,--spacing(8))",
+      md: "min-h-(--glowyx-control-md,--spacing(10))",
+      lg: "min-h-(--glowyx-control-lg,--spacing(11))",
+    },
+    line: {
+      sm: "min-h-(--glowyx-control-sm,--spacing(8))",
+      md: "min-h-(--glowyx-control-md,--spacing(10))",
+      lg: "min-h-(--glowyx-control-lg,--spacing(11))",
+    },
   },
 };
 
@@ -198,14 +207,17 @@ export const SegmentedControlItem = forwardRef<HTMLElement, SegmentedControlItem
           data-slot="segmented-control-item"
           className={mergeClassName(
             cn(
-              "relative inline-flex cursor-pointer select-none items-center py-0.5 font-medium text-muted-foreground leading-tight",
+              "relative inline-flex cursor-(--glowyx-cursor-action,pointer) select-none items-center py-0.5 font-medium text-muted-foreground leading-tight",
               vertical ? "justify-start" : "justify-center text-center",
               "focus-visible:outline-hidden transition-[color,box-shadow] duration-150 motion-reduce:transition-none",
               "hover:text-foreground data-checked:text-foreground",
-              "focus-visible:ring-[3px] focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2",
+              "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2",
               itemClasses.size[size],
               itemClasses.height[variant][size],
-              variant === "track" && (vertical ? "rounded-lg" : "rounded-[calc(var(--radius)*4)]"),
+              variant === "track" &&
+                (vertical
+                  ? "rounded-lg"
+                  : "rounded-(--glowyx-radius-control,calc(var(--radius)*4))"),
               // The row cuts off what sticks out, so the ring is inside.
               variant === "line" && "rounded-md focus-visible:ring-inset",
               variant === "outline" &&
@@ -214,7 +226,7 @@ export const SegmentedControlItem = forwardRef<HTMLElement, SegmentedControlItem
                 (vertical
                   ? "not-first-of-type:-mt-px first-of-type:rounded-t-md last-of-type:rounded-b-md"
                   : "not-first-of-type:-ms-px first-of-type:rounded-s-md last-of-type:rounded-e-md"),
-              "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
+              "data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
               "not-forced-colors:data-disabled:not-data-checked:hover:text-muted-foreground",
               // Forced colours drop the fills and the ring, so the chosen one is drawn as a selection.
               "data-checked:forced-color-adjust-none forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:focus-visible:outline-[CanvasText]",

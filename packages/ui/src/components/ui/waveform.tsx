@@ -333,7 +333,7 @@ export const Waveform = forwardRef<HTMLDivElement, WaveformProps>(function Wavef
                 data-slot="waveform-control"
                 data-base-ui-swipe-ignore="x"
                 className={cn(
-                  "relative flex min-h-0 w-full flex-1 touch-pan-y select-none rounded-sm not-data-disabled:cursor-pointer has-[:focus-visible,[data-keyed]]:ring-[3px] has-[:focus-visible,[data-keyed]]:ring-ring has-[:focus-visible,[data-keyed]]:ring-offset-2 has-[:focus-visible,[data-keyed]]:ring-offset-background",
+                  "relative flex min-h-0 w-full flex-1 touch-pan-y select-none rounded-sm not-data-disabled:cursor-(--glowyx-cursor-action,pointer) has-[:focus-visible,[data-keyed]]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible,[data-keyed]]:ring-ring has-[:focus-visible,[data-keyed]]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[:focus-visible,[data-keyed]]:ring-offset-background",
                   "forced-colors:has-[:focus-visible,[data-keyed]]:outline-2 forced-colors:has-[:focus-visible,[data-keyed]]:outline-[Highlight] forced-colors:has-[:focus-visible,[data-keyed]]:outline-offset-2",
                 )}
                 onPointerMove={onPointerMove}

@@ -430,7 +430,7 @@ export const AutocompleteInput = forwardRef<HTMLInputElement, AutocompleteInputP
           data-slot="autocomplete-input"
           className={cn(
             "h-full min-w-0 flex-1 text-ellipsis rounded-[inherit] border-0 bg-transparent py-1 text-foreground",
-            "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+            "outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
             fieldClasses.typing,
             fieldClasses.padding[size],
             icon && "ps-2",
@@ -466,11 +466,11 @@ export const AutocompleteInput = forwardRef<HTMLInputElement, AutocompleteInputP
             aria-label={clearLabel}
             onClick={context.onClear}
             className={cn(
-              "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+              "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
               "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
               "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-              "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-              "disabled:cursor-not-allowed [[data-readonly]>&]:hidden forced-colors:disabled:text-[GrayText]",
+              "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+              "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) [[data-readonly]>&]:hidden forced-colors:disabled:text-[GrayText]",
               "[&_svg]:pointer-events-none [&_svg]:shrink-0",
               clearSizes[size],
             )}

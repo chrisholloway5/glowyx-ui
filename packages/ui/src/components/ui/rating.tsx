@@ -219,12 +219,12 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
           icons && "gap-1",
           toneClasses[tone],
           // A finger that slides along the stars is ours, one that scrolls the page is the page's.
-          fixed ? "cursor-default" : "cursor-pointer touch-pan-y",
+          fixed ? "cursor-default" : "cursor-(--glowyx-cursor-action,pointer) touch-pan-y",
           // The stars show which one has the focus, as it is the chosen one.
-          "has-focus-visible:outline-hidden has-focus-visible:ring-[3px] has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background",
+          "has-focus-visible:outline-hidden has-focus-visible:ring-(length:--glowyx-ring-width,3px) has-focus-visible:ring-ring has-focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-focus-visible:ring-offset-background",
           "aria-invalid:[--rating-empty:var(--destructive)] data-invalid:[--rating-empty:var(--destructive)]",
           "forced-colors:aria-invalid:outline-2 forced-colors:aria-invalid:outline-dashed",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
         ),
         className,
       )}

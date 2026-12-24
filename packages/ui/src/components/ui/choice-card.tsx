@@ -91,8 +91,8 @@ const stateClasses = [
   "after:pointer-events-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)-1px)] has-[>[data-checked]]:after:inset-ring has-[>[data-checked]]:after:inset-ring-(color:--choice-edge)",
   "forced-colors:has-[>[data-checked]]:border-[Highlight]",
   // The control's ring goes around the card.
-  "has-[>[data-slot=choice-card-control]:focus-visible]:ring-[3px] has-[>[data-slot=choice-card-control]:focus-visible]:ring-ring",
-  "has-[>[data-slot=choice-card-control]:focus-visible]:ring-offset-2 has-[>[data-slot=choice-card-control]:focus-visible]:ring-offset-background",
+  "has-[>[data-slot=choice-card-control]:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>[data-slot=choice-card-control]:focus-visible]:ring-ring",
+  "has-[>[data-slot=choice-card-control]:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[>[data-slot=choice-card-control]:focus-visible]:ring-offset-background",
   "has-[>[data-slot=choice-card-control]:focus-visible]:outline-hidden",
   // An error of a group is said once, below it. Only what stands alone turns red as a whole.
   "[&:not([role=group]_*,[role=radiogroup]_*):has(>:is([data-invalid],[aria-invalid=true]))]:[--choice-edge:var(--destructive)]",
@@ -100,7 +100,7 @@ const stateClasses = [
   // Read-only keeps its contrast and loses what invites a press.
   "[&:has(>[data-readonly])]:cursor-default [&:has(>[data-readonly])]:[--choice-bg:var(--muted)]",
   // What describes a disabled card may say why it is, so that isn't dimmed with the rest.
-  "has-[>[data-disabled]]:cursor-not-allowed has-[>[data-disabled]]:[&>:not([data-slot=choice-card-description],[data-slot=choice-card-meta])]:opacity-50!",
+  "has-[>[data-disabled]]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[>[data-disabled]]:[&>:not([data-slot=choice-card-description],[data-slot=choice-card-meta])]:opacity-50!",
   "forced-colors:[&:has(>[data-disabled])]:border-[GrayText] forced-colors:[&:has(>[data-disabled])]:text-[GrayText]",
   "forced-colors:has-[>[data-disabled]]:[&>*]:opacity-100!",
 ].join(" ");

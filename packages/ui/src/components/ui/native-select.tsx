@@ -15,12 +15,12 @@ const frameClasses = [
   fieldClasses.box,
   fieldClasses.frameStates,
   // The shared states ask for an input, which a select isn't.
-  "has-[>select:disabled]:cursor-not-allowed has-[>select:disabled]:opacity-50 has-[>select:disabled]:[--field-edge:transparent]",
+  "has-[>select:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[>select:disabled]:opacity-50 has-[>select:disabled]:[--field-edge:transparent]",
   "forced-colors:has-[>select:disabled]:border-[GrayText] forced-colors:has-[>select:disabled]:text-[GrayText] forced-colors:has-[>select:disabled]:opacity-100",
 ];
 
 const selectClasses = [
-  "w-full min-w-0 appearance-none rounded-[inherit] border-0 bg-transparent text-[length:inherit] text-inherit leading-[inherit] outline-none disabled:cursor-not-allowed",
+  "w-full min-w-0 appearance-none rounded-[inherit] border-0 bg-transparent text-[length:inherit] text-inherit leading-[inherit] outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
   // The browser fades a disabled select by itself, and the frame does it already.
   "disabled:opacity-100",
 ];

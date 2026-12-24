@@ -95,7 +95,7 @@ function warnAboutJump(src: string): void {
 const ratios = { square: 1, video: 16 / 9, portrait: 3 / 4, wide: 21 / 9 } as const;
 
 const shapeClasses = {
-  rounded: "rounded-xl",
+  rounded: "rounded-(--glowyx-radius-media,--theme(--radius-xl))",
   square: "rounded-none",
   circle: "rounded-full",
 } as const;

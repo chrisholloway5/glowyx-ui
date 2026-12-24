@@ -155,7 +155,7 @@ export const AvatarMark = forwardRef<HTMLSpanElement, AvatarMarkProps>(function 
     cn(
       // As large as the avatar in every parent, a stretching one too: the corners are its own.
       "relative flex size-fit shrink-0 rounded-full has-[>[data-slot=avatar-mark-content]_[data-shape=square]]:rounded-[25%]",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       shown && [geometry, element ? pictureSize : textSize, middles[form], box],
     ),
     {
@@ -247,7 +247,7 @@ export const AvatarName = forwardRef<HTMLElement, AvatarNameProps>(function Avat
     link ? "a" : "span",
     "avatar-name",
     cn(
-      "relative flex w-fit min-w-0 max-w-full items-center rounded-md text-start focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "relative flex w-fit min-w-0 max-w-full items-center rounded-md text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
       text.gap,
       link &&
         "text-inherit no-underline hover:[&_[data-slot=avatar-name-text]]:underline hover:[&_[data-slot=avatar-name-text]]:underline-offset-2",

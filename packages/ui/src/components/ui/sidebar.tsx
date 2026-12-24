@@ -961,7 +961,7 @@ export interface SidebarRailOwnProps {
 export type SidebarRailProps = SidebarRailOwnProps & Omit<PartProps<"div">, "children">;
 
 const railClasses = [
-  "visible absolute inset-y-0 z-10 w-[9px] cursor-pointer pointer-coarse:w-[25px]",
+  "visible absolute inset-y-0 z-10 w-[9px] cursor-(--glowyx-cursor-action,pointer) pointer-coarse:w-[25px]",
   "group-data-[drawer-below=md]/sidebar:max-md:hidden group-data-[drawer-below=lg]/sidebar:max-lg:hidden",
   "before:absolute before:inset-y-0 before:inset-x-0 before:mx-auto before:w-[3px] before:rounded-full before:transition-colors before:duration-150 motion-reduce:before:transition-none",
   "focus-visible:outline-hidden hover:before:bg-primary/60 focus-visible:before:w-1 focus-visible:before:bg-ring focus-visible:before:shadow-[0_0_10px_color-mix(in_oklch,var(--ring)_60%,transparent)] data-dragging:before:bg-primary data-dragging:before:shadow-[0_0_10px_color-mix(in_oklch,var(--primary)_60%,transparent)]",

@@ -202,8 +202,8 @@ const pillClasses = {
     "transition-[color,background-color,border-color,opacity,box-shadow] duration-150 motion-reduce:transition-none",
   ].join(" "),
   button: [
-    "cursor-pointer focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-    "disabled:cursor-not-allowed data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:border-[ButtonBorder] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+    "cursor-(--glowyx-cursor-action,pointer) focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+    "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 forced-colors:border-[ButtonBorder] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
   ].join(" "),
   variant: { pill: "bg-muted", plain: "bg-transparent" },
   hover: "not-data-disabled:hover:border-input not-data-disabled:hover:text-foreground",

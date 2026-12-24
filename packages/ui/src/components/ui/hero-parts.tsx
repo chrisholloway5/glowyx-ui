@@ -137,7 +137,7 @@ export const HeroEyebrow = forwardRef<HTMLElement, HeroEyebrowProps>(
     return usePart(
       "p",
       "hero-eyebrow",
-      `wrap-anywhere inline-flex min-h-6 max-w-full items-center gap-2 rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&:is(a)]:hover:underline ${textClasses(
+      `wrap-anywhere inline-flex min-h-6 max-w-full items-center gap-2 rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring [&:is(a)]:hover:underline ${textClasses(
         { size: "label", weight: "semibold", tone: "primary" },
       )} ${onMedia}`,
       props,

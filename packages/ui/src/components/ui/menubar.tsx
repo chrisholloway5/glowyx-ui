@@ -226,7 +226,7 @@ const triggerClasses = [
   "relative isolate flex shrink-0 cursor-default select-none items-center whitespace-nowrap bg-transparent font-medium text-foreground",
   "before:absolute before:-z-1 before:rounded-sm",
   "hover:before:bg-muted data-popup-open:before:bg-muted",
-  "focus-visible:outline-hidden focus-visible:before:ring-[3px] focus-visible:before:ring-ring",
+  "focus-visible:outline-hidden focus-visible:before:ring-(length:--glowyx-ring-width,3px) focus-visible:before:ring-ring",
   "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
   "[&>svg]:size-4 [&>svg]:shrink-0 gap-1.5",
   // Forced colours: the open word is a selection.

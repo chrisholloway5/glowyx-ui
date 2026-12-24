@@ -207,12 +207,12 @@ const frameClasses = {
     "group/prompt-input relative flex w-full min-w-0 cursor-text flex-col border text-foreground",
     "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     "data-[status=error]:border-destructive",
-    "has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring",
-    "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
+    "has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[textarea:focus-visible]:ring-ring",
+    "has-aria-invalid:border-destructive has-aria-invalid:ring-(length:--glowyx-ring-width,3px) has-aria-invalid:ring-destructive/25",
     "has-[textarea[aria-invalid=true]:focus-visible]:ring-destructive",
     "data-dragging:border-primary data-dragging:border-dashed data-dragging:bg-[color-mix(in_oklab,var(--primary)_8%,var(--card))]",
     // By its text box, which a `<fieldset disabled>` takes out of use too.
-    "has-[textarea:disabled]:cursor-not-allowed has-[textarea:disabled]:opacity-50",
+    "has-[textarea:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[textarea:disabled]:opacity-50",
     // What is dimmed as a whole isn't dimmed again in its parts.
     "has-[textarea:disabled]:[&_[data-slot][data-disabled]]:opacity-100",
     "forced-colors:has-[textarea:disabled]:border-[GrayText] forced-colors:has-[textarea:disabled]:opacity-100",
@@ -699,7 +699,7 @@ export const PromptInputTextarea = forwardRef<HTMLTextAreaElement, PromptInputTe
         "min-h-[calc(var(--glowyx-prompt-input-min)*1lh+2*var(--glowyx-prompt-input-pad))] max-h-[calc(var(--glowyx-prompt-input-max)*1lh+2*var(--glowyx-prompt-input-pad))]",
         // Each line goes the way of its own language: Arabic on an English page, and the other way round.
         "[unicode-bidi:plaintext]",
-        "focus-visible:outline-hidden disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+        "focus-visible:outline-hidden disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
         fieldClasses.typing,
         fieldClasses.text[size],
         textSizes[size],

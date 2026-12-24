@@ -105,11 +105,11 @@ const CUSTOM = "\u0000custom";
 const classes = {
   size: { sm: "min-h-7 text-[0.8125rem]", md: "min-h-8 text-sm" },
   item: [
-    "relative flex cursor-pointer select-none items-center wrap-break-word py-1 leading-snug",
+    "relative flex cursor-(--glowyx-cursor-action,pointer) select-none items-center wrap-break-word py-1 leading-snug",
     "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     // Inside, as a row of chips that scrolls would cut it off.
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
-    "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
+    "data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
     // Forced colours drop the fill, so the chosen one is drawn as a selection.
     "forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:forced-color-adjust-none",
     "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-4 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-current",

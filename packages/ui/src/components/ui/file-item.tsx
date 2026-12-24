@@ -383,7 +383,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
       data-selected={selected ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "min-w-0 text-start text-foreground transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-offset-2 motion-reduce:transition-none",
+        "min-w-0 text-start text-foreground transition-colors duration-150 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2 motion-reduce:transition-none",
         layouts[layout].base,
         layouts[layout][size],
         variant === "outline" && "border border-border bg-card text-card-foreground",
@@ -396,7 +396,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
         selected &&
           "border-primary bg-[color-mix(in_oklab,--theme(--color-primary)_8%,--theme(--color-card))] inset-ring inset-ring-primary forced-colors:outline-2 forced-colors:outline-[Highlight]",
         disabled &&
-          "cursor-not-allowed opacity-60 forced-colors:text-[GrayText] forced-colors:opacity-100",
+          "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-60 forced-colors:text-[GrayText] forced-colors:opacity-100",
         className,
       )}
       {...props}

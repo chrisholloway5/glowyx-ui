@@ -577,7 +577,7 @@ export const ResizablePanel = forwardRef<HTMLElement, ResizablePanelProps>(funct
     "div",
     "resizable-panel",
     cn(
-      "relative min-h-0 min-w-0 overflow-auto focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
+      "relative min-h-0 min-w-0 overflow-auto focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
       // Its links and buttons go out of the Tab order with it.
       hidden && "invisible overflow-hidden",
       stackBelow && panelStack[stackBelow],

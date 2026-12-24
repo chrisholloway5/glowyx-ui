@@ -44,11 +44,11 @@ const containerClasses = cn(
 );
 
 const sizes = {
-  prose: "[--glowyx-container-width:65ch]",
+  prose: "[--glowyx-container-width:var(--glowyx-width-prose,65ch)]",
   sm: "[--glowyx-container-width:40rem]",
   md: "[--glowyx-container-width:56rem]",
-  lg: "[--glowyx-container-width:72rem]",
-  xl: "[--glowyx-container-width:90rem]",
+  lg: "[--glowyx-container-width:var(--glowyx-width-page,72rem)]",
+  xl: "[--glowyx-container-width:var(--glowyx-width-wide,90rem)]",
   full: "[--glowyx-container-width:100%]",
 };
 
@@ -79,7 +79,7 @@ export const Container = forwardRef<HTMLElement, ContainerProps>(function Contai
       sizes[size],
       aligns[align],
       !own &&
-        "[--glowyx-container-gutter:1rem] sm:[--glowyx-container-gutter:1.5rem] lg:[--glowyx-container-gutter:2rem]",
+        "[--glowyx-container-gutter:var(--glowyx-pad-page,1rem)] sm:[--glowyx-container-gutter:var(--glowyx-pad-page,1.5rem)] lg:[--glowyx-container-gutter:var(--glowyx-pad-page,2rem)]",
       measured && "@container",
       classes,
     ),

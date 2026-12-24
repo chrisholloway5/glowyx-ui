@@ -102,12 +102,12 @@ export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
     "div",
     "stat",
     cn(
-      "group/stat relative flex min-w-0 flex-col gap-1 rounded-xl",
+      "group/stat relative flex min-w-0 flex-col gap-1 rounded-(--glowyx-radius-card,--theme(--radius-xl))",
       aligns[align],
       sizeClasses[size],
       surfaceClasses[surface],
       surface !== "plain" && paddings[size],
-      "outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-2",
+      "outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
       surface === "plain"
         ? "[&:is(a,button):hover_[data-slot=stat-label]]:underline"
         : "transition-shadow duration-150 motion-reduce:transition-none [&:is(a,button)]:hover:inset-shadow-[0_0_0_20rem_color-mix(in_oklab,currentColor_4%,transparent)]",
@@ -174,7 +174,7 @@ export const StatLabel = forwardRef<HTMLDivElement, StatLabelProps>(function Sta
             <Popover>
               <PopoverTrigger
                 aria-label={helpLabel}
-                className="relative inline-flex h-[1lh] w-4 shrink-0 cursor-pointer items-center justify-center rounded-full outline-ring after:absolute after:-inset-x-1 after:-inset-y-0.5 hover:text-foreground focus-visible:text-foreground focus-visible:outline-[3px]"
+                className="relative inline-flex h-[1lh] w-4 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full outline-ring after:absolute after:-inset-x-1 after:-inset-y-0.5 hover:text-foreground focus-visible:text-foreground focus-visible:outline-(length:--glowyx-ring-width,3px)"
               >
                 <CircleHelpIcon
                   aria-hidden="true"

@@ -588,7 +588,7 @@ const List = forwardRef<HTMLElement, VirtualListProps>(function VirtualList(
       // isolate: the headings lie over the items and over nothing else.
       "relative isolate min-w-0 text-foreground",
       !page &&
-        "flex min-h-0 flex-col has-[>:focus-visible]:ring-[3px] has-[>:focus-visible]:ring-ring print:h-auto! print:max-h-none!",
+        "flex min-h-0 flex-col has-[>:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>:focus-visible]:ring-ring print:h-auto! print:max-h-none!",
     ),
     {
       ...props,
