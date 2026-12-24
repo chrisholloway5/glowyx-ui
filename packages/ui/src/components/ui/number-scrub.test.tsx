@@ -251,6 +251,30 @@ describe("NumberFieldCompact", () => {
     expect(input()).toHaveValue("4,5");
   });
 
+  it.each([
+    ["px", "120px", "120"],
+    ["px", "120 PX", "120"],
+    ["px", "100px+20px", "120"],
+    ["%", "50%", "50"],
+    ["x", "2x", "2"],
+    ["x", "2x3", "6"],
+  ])("takes the unit %s along: %s is %s", async (unit, typed, shown) => {
+    compact({ expression: true, unit, defaultValue: 10 });
+    await userEvent.clear(input());
+    await userEvent.type(input(), typed);
+    expect(input()).toHaveValue(typed);
+    await userEvent.tab();
+    expect(input()).toHaveValue(shown);
+  });
+
+  it("takes a paste with its unit, also without sums", async () => {
+    compact({ unit: "%", defaultValue: 10 });
+    await userEvent.clear(input());
+    await userEvent.paste("50%");
+    await userEvent.tab();
+    expect(input()).toHaveValue("50");
+  });
+
   it("takes no sums unless asked", async () => {
     compact({ defaultValue: 1 });
     await userEvent.type(input(), "/2");

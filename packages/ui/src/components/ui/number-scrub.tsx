@@ -247,10 +247,29 @@ const operators: Readonly<Record<string, string>> = {
 /** Whether a text is more than one number. A minus in front belongs to the number. */
 const isExpression = (text: string) => /[+*/()×÷:xX ]|(?!^)[-−–]/.test(text.trimStart());
 
-/** Works out "120/2+8": numbers, brackets and + - * /. `null` when it makes no sense. It runs no code. */
-function workOut(text: string, locale: Intl.LocalesArgument | undefined): number | null {
+/** A unit as an expression, whatever signs are in it. */
+const unitPattern = (unit: string) =>
+  [...unit].map((char) => `\\u{${char.codePointAt(0)?.toString(16)}}`).join("");
+
+/** Whether something of the unit is in a text, which people type along. */
+const hasUnit = (text: string, unit: string | undefined) =>
+  [...(unit?.toLowerCase() ?? "")].some(
+    (char) => !/[\d.,\s]/.test(char) && text.toLowerCase().includes(char),
+  );
+
+/**
+ * Works out "120/2+8": numbers, brackets and + - * /, and the unit after a number. `null` when it makes
+ * no sense. It runs no code.
+ */
+function workOut(
+  text: string,
+  locale: Intl.LocalesArgument | undefined,
+  unit: string | undefined,
+): number | null {
   const pieces =
     asciiDigits(text)
+      // An "x" between two numbers is a sign, even where it is the unit as well.
+      .replace(new RegExp(`(\\d\\s*)${unitPattern(unit ?? "")}(?!\\s*[\\d(])`, "giu"), "$1")
       .replace(/[−–×xX÷:]/g, (sign) => operators[sign] ?? sign)
       // "1 000" is one number.
       .replace(/(\d) (?=\d{3}(?!\d))/g, "$1")
@@ -418,6 +437,8 @@ export const NumberFieldCompact = forwardRef<HTMLDivElement, NumberFieldCompactP
     const [sum, setSum] = useState<string | null>(null);
     /** The number from before anybody typed. */
     const start = useRef<number | null>(null);
+    /** Whether Base UI wouldn't read a text, or would make 0.5 of "50%". */
+    const isOurs = (text: string) => (expression && isExpression(text)) || hasUnit(text, unit);
     /** Set while the field is left with a sum: what Base UI makes of the text before it is no answer. */
     const hush = useRef(false);
 
@@ -429,7 +450,7 @@ export const NumberFieldCompact = forwardRef<HTMLDivElement, NumberFieldCompactP
       });
       setSum(null);
       const { nativeEvent } = event;
-      const result = workOut(sum, locale);
+      const result = workOut(sum, locale, unit);
       const next = result === null ? start.current : stepped(target.current, result, 1, 0);
       if (next !== value) change(next, scrubDetails(nativeEvent));
       if (next !== start.current) target.current.commit(next, nativeEvent);
@@ -457,7 +478,7 @@ export const NumberFieldCompact = forwardRef<HTMLDivElement, NumberFieldCompactP
         target.current.commit(next, nativeEvent);
         return;
       }
-      if (!expression) return;
+      if (!expression && sum === null) return;
       if (sum !== null) {
         if (pressed === "Enter") workOutNow(currentTarget);
         else if (pressed === "Escape") {
@@ -470,7 +491,8 @@ export const NumberFieldCompact = forwardRef<HTMLDivElement, NumberFieldCompactP
         }
       }
       // Base UI holds back every key that is in no number.
-      if (sum !== null || /^[-−–+*/()×÷:xX ]$/.test(pressed)) {
+      const isTyped = pressed.length === 1 && hasUnit(pressed, unit);
+      if (sum !== null || isTyped || /^[-−–+*/()×÷:xX ]$/.test(pressed)) {
         (event as unknown as { preventBaseUIHandler: () => void }).preventBaseUIHandler();
       }
     };
@@ -551,14 +573,13 @@ export const NumberFieldCompact = forwardRef<HTMLDivElement, NumberFieldCompactP
             onBlur={settle}
             onKeyDown={onKeyDown}
             onPaste={(event) => {
-              if (!expression) return;
-              if (sum === null && !isExpression(event.clipboardData.getData("text/plain"))) return;
+              if (sum === null && !isOurs(event.clipboardData.getData("text/plain"))) return;
               // The browser puts it in, and onChange has the whole text then.
               event.preventBaseUIHandler();
             }}
             onChange={(event) => {
               const { value: text } = event.currentTarget;
-              if (!expression || (sum === null && !isExpression(text))) return;
+              if (sum === null && !isOurs(text)) return;
               event.preventBaseUIHandler();
               setSum(text);
             }}

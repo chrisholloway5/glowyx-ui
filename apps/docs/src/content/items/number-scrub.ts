@@ -21,7 +21,7 @@ const compactOwnProps: PropDocs<NumberFieldCompactOwnProps> = {
   unit: {
     type: "string",
     description:
-      'A small unit after the number, such as "px". It isn\'t part of the text one edits.',
+      'A small unit after the number, such as "px". It isn\'t part of the text one edits. A number that is pasted with it is read without it, and so is a typed one with expression.',
   },
   pixelsPerStep: {
     type: "number",
