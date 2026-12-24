@@ -6,7 +6,7 @@ import { SiteLink, type SiteLinkProps } from "./site-link";
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
     <header className="flex max-w-3xl flex-col gap-3">
-      <h1 className="wrap-break-word font-extrabold font-stretch-expanded text-[min(2.25rem,11.5vw)] leading-[1.11] tracking-tight">
+      <h1 className="wrap-anywhere font-extrabold font-stretch-expanded text-[min(2.25rem,11.5vw)] leading-[1.11] tracking-tight">
         {/* The name of a hook is one long word: on a phone it breaks before a capital. */}
         {title.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
