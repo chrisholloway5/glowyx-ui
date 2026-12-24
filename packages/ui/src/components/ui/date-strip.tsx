@@ -673,7 +673,8 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
             // A box that scrolls would need something in it that takes the focus.
             disabled ? "overflow-x-hidden" : "overflow-x-auto",
             "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-            "[mask-image:linear-gradient(to_right,transparent_0.25rem,#000_0.5rem,#000_calc(100%-0.5rem),transparent_calc(100%-0.25rem))]",
+            // Room for the ring of the first and the last day, and none for half a word of their neighbours.
+            "[mask-image:linear-gradient(to_right,transparent_0.375rem,#000_0.4375rem,#000_calc(100%-0.4375rem),transparent_calc(100%-0.375rem))]",
           )}
         >
           {/* biome-ignore lint/a11y/useSemanticElements: one row of days that scrolls is no table */}
