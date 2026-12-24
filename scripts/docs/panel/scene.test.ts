@@ -15,3 +15,17 @@ it("draws no scene with a file that the site hasn't got", async () => {
   // Draw the picture in apps/docs/src/playgrounds/<id>.tsx, which the panel then shows.
   expect(asking).toEqual([]);
 });
+
+it("offers to play again only what plays by itself", () => {
+  const movesOf = (id: string) => findPanel(id)?.moves?.how;
+  expect(["split-text", "count-up", "animated-list"].map(movesOf)).toEqual([
+    "once",
+    "once",
+    "once",
+  ]);
+  expect(["flip-card", "hover-fill", "expanding-card"].map(movesOf)).toEqual([
+    undefined,
+    undefined,
+    undefined,
+  ]);
+});
