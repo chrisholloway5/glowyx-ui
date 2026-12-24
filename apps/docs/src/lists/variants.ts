@@ -276,6 +276,7 @@ export const drawings = {
   "setup-checklist": () => import("../variants/setup-checklist.tsx"),
   "show-more": () => import("../variants/show-more.tsx"),
   sidebar: () => import("../variants/sidebar.tsx"),
+  sidenote: () => import("../variants/sidenote.tsx"),
   "site-footer": () => import("../variants/site-footer.tsx"),
   "skeleton-layouts": () => import("../variants/skeleton-layouts.tsx"),
   "skip-link": () => import("../variants/skip-link.tsx"),

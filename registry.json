@@ -6790,6 +6790,18 @@
       }
     },
     {
+      "name": "sidenote",
+      "type": "registry:ui",
+      "title": "Sidenote",
+      "description": "Notes, pictures and asides in the margin beside the line they belong to.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sidenote.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-source-code-pro",
       "type": "registry:font",
       "title": "Source Code Pro",

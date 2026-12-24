@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->384 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->385 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -148,12 +148,12 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Commerce** (22): Add to Cart Button, Add-on Picker, Address Display, Cart Button, Cart Line, Checkout Section, Coupon Field, Delivery Tracker, Order Summary, Pay Button, Payment Field Frame, Payment Mark [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#commerce)
 - **App templates** (1): Analytics dashboard
 - **Themes** (5): Frosted surfaces, Glowyx theme, Gradients, Lines and edges, Shadows
-- **Typography** (160): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/#typography), 10 under [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/#typography)
+- **Typography** (161): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/#typography), 11 under [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/#typography)
 - **Hooks** (101): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useAutoAdvance, useBreakpoint, useClickOutside, useConfirmPress, useConnection, useControllableState, useCopy [and 89 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->18,449 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->18,461 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

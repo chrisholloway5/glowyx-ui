@@ -71,17 +71,17 @@ export default {
     {
       id: "room",
       title: "When there is a margin",
-      text: "The box around the text decides, not the window. From 42rem on a margin of 14rem is kept free, and the text has the rest. In a narrower box there is none, and each note stands under its line. Give the area the width of the whole article: `max-w-prose` on it would leave no room for a margin.",
+      text: "The box around the text decides, not the window. From 42rem on a margin of 14rem is kept free, and the text has the rest. In a narrower box there is none, and each note stands under its line. Give the area the width of the whole article: `max-w-prose` on it would leave no room for a margin. The same goes for a parent that is only as wide as what is in it, such as an item of a flex row: give that one a width.",
     },
     {
       id: "in-a-paragraph",
       title: "What a note may hold",
-      text: "A note is a `span`, so that it can stand in a paragraph. In there it may hold words, links and an `img`, but no paragraph, list or `figure`: a browser would end the paragraph before them. For those put the note between two paragraphs and make it a `div` with `render={<div />}`.",
+      text: "A note is a `span`, so that it can stand in a paragraph. In there it may hold words, links and an `img`, but no paragraph, list or `figure`: a browser would end the paragraph before them. For those put the note between two paragraphs and make it a `div` with `render={<div />}`. Take the number away too, with `mark` set to `none`, since there is no word for a number to stand at.",
     },
     {
       id: "nested",
-      title: "Lists, quotes and containers",
-      text: "A note is placed from the edge of the paragraph it is in. In a list or a quote that is indented on the notes' side, it moves in by as much. With `alternate` the direct children of the area take turns, so the paragraphs should be its children. A part with `@container` counts its notes for itself.",
+      title: "Lists, quotes and tables",
+      text: "A note is placed from the edge of the paragraph it is in. In a list or a quote that is indented on the notes' side, it moves in by as much. In a table cell or in one of several columns it would lie over what is beside it, so put it before or after the whole. A paragraph that keeps its floats inside, as `DropCap` does, gets as tall as its note. With `alternate` the direct children of the area take turns, so the paragraphs should be its children. A part with `@container` counts its notes for itself.",
     },
     {
       id: "own-size",

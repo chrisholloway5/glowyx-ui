@@ -2683,4 +2683,23 @@ export const tokenGroups: readonly TokenRows[] = [
       },
     ],
   },
+  {
+    id: "sidenote",
+    title: "Sidenote",
+    description: "Set by Sidenote.",
+    tokens: [
+      {
+        name: "--glowyx-sidenote-width",
+        type: "size",
+        description: "The width of a note in the margin.",
+        derives: "14rem",
+      },
+      {
+        name: "--glowyx-sidenote-gap",
+        type: "size",
+        description: "The least space between two notes in the margin.",
+        derives: "1rem",
+      },
+    ],
+  },
 ];

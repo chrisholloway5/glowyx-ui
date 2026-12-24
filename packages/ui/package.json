@@ -1593,6 +1593,10 @@
       "types": "./dist/components/ui/sidebar.d.ts",
       "default": "./dist/components/ui/sidebar.js"
     },
+    "./sidenote": {
+      "types": "./dist/components/ui/sidenote.d.ts",
+      "default": "./dist/components/ui/sidenote.js"
+    },
     "./site-footer": {
       "types": "./dist/components/ui/site-footer.d.ts",
       "default": "./dist/components/ui/site-footer.js"

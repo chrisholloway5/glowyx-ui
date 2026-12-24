@@ -683,6 +683,7 @@ import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
+import sidenoteItem from "../content/items/sidenote.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
@@ -1467,6 +1468,7 @@ export const items: readonly Item[] = [
   fontSarabunItem,
   searchHighlightItem,
   fontShantellSansItem,
+  sidenoteItem,
   fontSourceCodeProItem,
   fontSourceSans3Item,
   fontSourceSerif4Item,

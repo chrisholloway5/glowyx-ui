@@ -3510,6 +3510,14 @@ export {
   useSidebar,
 } from "./components/ui/sidebar.js";
 export {
+  Sidenote,
+  SidenoteArea,
+  type SidenoteAreaOwnProps,
+  type SidenoteAreaProps,
+  type SidenoteOwnProps,
+  type SidenoteProps,
+} from "./components/ui/sidenote.js";
+export {
   SiteFooter,
   SiteFooterBar,
   type SiteFooterBarProps,

@@ -5800,6 +5800,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
   ],
+  sidenote: [
+    "components/ui/sidenote",
+    "hooks/use-controllable-state",
+    "hooks/use-part",
+    "hooks/use-stable-callback",
+    "lib/type-classes",
+    "lib/type-scale",
+  ],
   "site-footer": [
     "components/ui/site-footer",
     "components/ui/badge",

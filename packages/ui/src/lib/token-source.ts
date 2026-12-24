@@ -411,6 +411,8 @@ export const tokenNames = [
   "--glowyx-heading-tracking",
   "--glowyx-type-scale",
   "--glowyx-type-base",
+  "--glowyx-sidenote-width",
+  "--glowyx-sidenote-gap",
 ] as const;
 
 /** The name of a variable, with its dashes: "--primary". */

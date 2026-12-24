@@ -615,6 +615,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Sarabun](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-sarabun/) | A Thai face in the manner of official documents, for forms and letters. |
 | [Search Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |
 | [Shantell Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-shantell-sans/) | A marker hand whose bounce and looseness you can set. |
+| [Sidenote](https://chrisholloway5.github.io/glowyx-ui/docs/components/sidenote/) | Notes, pictures and asides in the margin beside the line they belong to. |
 | [Source Code Pro](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-source-code-pro/) | A quiet code font that keeps signs such as 0 and O, or 1 and l, well apart. |
 | [Source Sans 3](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-source-sans-3/) | A plain working sans for forms, reports and long documentation. |
 | [Source Serif 4](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-source-serif-4/) | A sober reading serif with shapes for captions, text and headlines. |
