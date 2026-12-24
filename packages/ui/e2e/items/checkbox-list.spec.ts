@@ -65,3 +65,13 @@ test("the keys reach the text of Other, and the first option that more brings", 
   const some = page.getByRole("group", { name: "Some" });
   await expect(some.getByRole("checkbox", { name: "Option 5" })).toBeFocused();
 });
+
+test("a plain form finds its way back from a search without a match", async ({ page }) => {
+  await open(page);
+  const list = page.getByRole("group", { name: "Plain form" });
+  await list.getByRole("searchbox").fill("xyz");
+  await expect(list.getByRole("checkbox")).toHaveCount(0);
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(list.getByRole("searchbox")).toHaveValue("");
+  await expect(list.getByRole("checkbox", { name: "Option 1" })).toBeFocused();
+});

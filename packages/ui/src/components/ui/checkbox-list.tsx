@@ -17,6 +17,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -126,6 +127,8 @@ interface List {
   /** Also when the Field around the list is disabled. */
   disabled: boolean;
   invalid: boolean;
+  /** Whether a search has left no option that could be ticked. */
+  blind: boolean;
   /** Whether no other may be ticked. */
   full: boolean;
   /** The label of All during a search. */
@@ -145,6 +148,7 @@ const ListContext = createContext<List>({
   readOnly: false,
   disabled: false,
   invalid: false,
+  blind: false,
   full: false,
   reach: [],
   setAll: nothing,
@@ -197,6 +201,7 @@ const across = "[column-span:all]";
  * inside the group, as its effect has to run before the group checks its new value.
  */
 function Shortfall({ id, message, children }: { id: string; message: string; children: string }) {
+  const { blind } = useContext(ListContext);
   const ref = useRef<HTMLParagraphElement>(null);
   // Each time: a search or a disabled option makes another box the first.
   useIsomorphicLayoutEffect(() => {
@@ -206,7 +211,8 @@ function Shortfall({ id, message, children }: { id: string; message: string; chi
         ?.querySelectorAll<HTMLInputElement>("input[type=checkbox]") ?? [];
     let isFirst = true;
     for (const box of boxes) {
-      const takes = isFirst && !box.disabled && !!box.closest("[data-counts]:not([hidden])");
+      const row = box.closest("[data-counts]");
+      const takes = isFirst && !box.disabled && !!row && (blind || !row.matches("[hidden]"));
       box.setCustomValidity(takes ? message : "");
       if (takes) isFirst = false;
     }
@@ -323,12 +329,31 @@ export const CheckboxList = forwardRef<HTMLDivElement, CheckboxListProps>(functi
     next.current = undefined;
   }, [open]);
 
-  // During a search All stands for what was found.
-  const inView = new Set(matches.map(({ value }) => value));
+  // Then no box could take the focus when the form is sent without an answer. The boxes hold it back
+  // nevertheless, and the search is emptied, before the browser or the Form looks for the first one.
+  const blind = query !== "" && matches.every((option) => option.disabled);
+  useEffect(() => {
+    if (!blind) return;
+    const page = root.current?.getRootNode();
+    const show = ({ target }: Event) => {
+      const box = root.current?.querySelector<HTMLInputElement>("[data-counts] input:invalid");
+      if (box && (target === box || target === box.form)) flushSync(() => setText(""));
+    };
+    // A form that checks itself is sent at once, and any other tells the box.
+    page?.addEventListener("submit", show, true);
+    page?.addEventListener("invalid", show, true);
+    return () => {
+      page?.removeEventListener("submit", show, true);
+      page?.removeEventListener("invalid", show, true);
+    };
+  }, [blind]);
+
+  // During a search All stands for what was found. In the order of the options, whenever they came.
   const own = new Set(options?.map(({ value }) => value));
-  const reach = [...entries].filter(
-    ([value, { kind }]) => kind === "item" && (!own.has(value) || inView.has(value)),
-  );
+  const reach = [
+    ...matches.map(({ value }) => [value, entries.get(value)] as const),
+    ...[...entries].filter(([value, { kind }]) => kind === "item" && !own.has(value)),
+  ].filter((pair): pair is readonly [string, Entry] => pair[1] !== undefined);
   const enabled = reach.filter(([, entry]) => !entry.disabled).map(([value]) => value);
   const setAll = (ticked: boolean, details: CheckboxListChangeDetails) => {
     const others = current.filter((each) => !enabled.includes(each));
@@ -353,11 +378,13 @@ export const CheckboxList = forwardRef<HTMLDivElement, CheckboxListProps>(functi
     readOnly,
     disabled,
     invalid: ariaInvalid === true || ariaInvalid === "true",
+    blind,
     full: chosen >= max,
     allLabel: query ? words.allShown(enabled.length) : undefined,
     reach,
     setAll,
-    canTickAll: new Set([...current, ...enabled]).size <= max,
+    // None of these goes when others are ticked.
+    canTickAll: count([...new Set([...current, ...enabled])]) <= max,
     register,
   };
 
@@ -509,7 +536,7 @@ function Row({
         disabled={value === undefined ? disabled : isShut}
         value={value}
         name={list.name}
-        required={list.required && !hidden && value !== undefined}
+        required={list.required && (list.blind || !hidden) && value !== undefined}
         readOnly={list.readOnly}
         aria-invalid={list.invalid || undefined}
         onCheckedChange={onTick}

@@ -13,5 +13,9 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       <CheckboxListNone />
     </CheckboxList>
     <CheckboxList aria-label="Some" limit={4} columns={2} options={options} />
+    <form>
+      <CheckboxList aria-label="Plain form" name="plain" min={2} search options={options} />
+      <button type="submit">Send</button>
+    </form>
   </main>,
 );

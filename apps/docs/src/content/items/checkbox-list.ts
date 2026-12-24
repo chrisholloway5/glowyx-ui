@@ -166,12 +166,12 @@ export default {
     {
       id: "form",
       title: "In a form",
-      text: "Each ticked value is sent under the name, and `onFormSubmit` of Form gives a list. An option that a search or `limit` hides is still sent once it is ticked. None of these arrives as its own value, `none`, and never beside another. The text of Other has a name of its own, `inputName`, and is sent only while Other is ticked.",
+      text: "Each ticked value is sent under the name, and `onFormSubmit` of Form gives a list. An option that a search or `limit` hides is still sent once it is ticked. One that is disabled isn't, ticked or not, as in any form: add it on the server. None of these arrives as its own value, `none`, and never beside another. The text of Other has a name of its own, `inputName`, and is sent only while Other is ticked.",
     },
     {
       id: "errors",
       title: "Too few",
-      text: "`min` and `required` need a Form or a plain form around them, and are checked when it is sent. Put an empty FieldError in the Field: it shows the message for `min`, which `labels.tooFew` writes, and the browser's own for `required`.",
+      text: "`min` and `required` need a Form or a plain form around them, and are checked when it is sent. Put an empty FieldError in the Field: it shows the message for `min`, which `labels.tooFew` writes, and the browser's own for `required`. When a search has left nothing to tick, it is emptied then, so that the options are back.",
     },
     {
       id: "which",
@@ -195,7 +195,7 @@ export default {
     { component: "CheckboxListOther", rows: otherProps },
   ],
   size: {
-    limit: 4_100,
+    limit: 4_200,
     why: "Five parts, with All, none of these and Other that know each other, the search, the limits and the check for too few.",
   },
   variants: {

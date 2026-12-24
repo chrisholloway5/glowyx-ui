@@ -268,6 +268,60 @@ describe("CheckboxList", () => {
     expect(onFormSubmit.mock.lastCall?.[0]).toEqual({ city: ["Lund"] });
   });
 
+  it.each([
+    ["required", { required: true }],
+    ["min", { min: 2 }],
+  ] as const)(
+    "isn't sent without an answer behind a search that finds nothing: %s",
+    async (_, props) => {
+      const onFormSubmit = vi.fn();
+      render(
+        <Form onFormSubmit={onFormSubmit}>
+          <Field name="city">
+            <CheckboxList aria-label="City" search options={cities} {...props} />
+          </Field>
+          <button type="submit">Send</button>
+        </Form>,
+      );
+      await userEvent.type(screen.getByRole("searchbox"), "xyz");
+      expect(screen.queryByRole("checkbox")).toBeNull();
+      await userEvent.click(screen.getByRole("button", { name: "Send" }));
+      expect(onFormSubmit).not.toHaveBeenCalled();
+      // The options are back, and the first has the focus.
+      expect(screen.getByRole("searchbox")).toHaveValue("");
+      expect(box("Oslo")).toHaveFocus();
+    },
+  );
+
+  it("leaves a search alone when the form can be sent", async () => {
+    render(
+      <Form>
+        <CheckboxList aria-label="City" required search options={cities} defaultValue={["Lund"]} />
+        <button type="submit">Send</button>
+      </Form>,
+    );
+    await userEvent.type(screen.getByRole("searchbox"), "xyz");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByRole("searchbox")).toHaveValue("xyz");
+  });
+
+  it("lets All take the place of none of these, up to a limit that it just reaches", async () => {
+    draw({ all: "All cities", max: 6, defaultValue: ["none"], children: <CheckboxListNone /> });
+    await userEvent.click(box("All cities"));
+    expect(ticked()).toEqual(cities.map(({ value }) => value));
+  });
+
+  it("gives the values of All in the order of the options, also after they have changed", async () => {
+    const onValueChange = vi.fn();
+    const list = (options: typeof cities) => (
+      <CheckboxList aria-label="City" all="All" options={options} onValueChange={onValueChange} />
+    );
+    const { rerender } = render(list(cities.slice(1, 3)));
+    rerender(list(cities.slice(0, 3)));
+    await userEvent.click(box("All"));
+    expect(onValueChange.mock.lastCall?.[0]).toEqual(["Oslo", "Bergen", "Malmö"]);
+  });
+
   it("shows the first and the ticked, and moves the focus to what the button brings", async () => {
     draw({ limit: 2, defaultValue: ["Turku"] });
     expect(names()).toEqual(["Oslo", "Bergen", "Turku"]);
