@@ -14,15 +14,16 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [Get started](#get-started) ·
-[Components](#whats-in-it) ·
+[What's in it](#whats-in-it) ·
 [Docs](https://glowyx-ui.com/) ·
+[Theme maker](https://glowyx-ui.com/theme/) ·
 [Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
 [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
 [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects, built on [Base UI](https://base-ui.com). Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, <!-- sync:hooks -->102 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->130 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -37,7 +38,7 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, that makes <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->. These are its groups:
 
 <!-- sync:groups -->
 
@@ -66,19 +67,21 @@ Counted in every variant, size and state you can ask for with props, that makes 
 
 <!-- /sync:groups -->
 
-Each name links to its page in the docs. A component's page has a live preview, the code, the props and accessibility notes.
+The icons aren't in the table: there are <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, each in five styles. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for.
 
-Templates are whole pages and sections built from these components, such as the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/). They aren't in the package: copy one with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
+**To find a piece,** press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility. The wiki's [catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) has everything in the table on one page, each with a line about what it is.
+
+**Templates** are whole pages and sections made of these components. The first is the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/). It isn't in the package: copy it with `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
 
 ## What makes it different
 
-- **Accessibility is tested.** WCAG 2.2 AA is what we test for. [Base UI](https://base-ui.com) gives the interactive components their keyboard, focus and screen reader behaviour. Every core component and chart is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode.
+- **Accessibility is tested.** We build to WCAG 2.2, level AA. The parts with hard keyboard and focus rules, such as Dialog, Menu, Select and Tabs, are built on [Base UI](https://base-ui.com). Every component, chart and effect is checked with axe, and tests hold the theme's text to 4.5:1 contrast in light and dark mode. The docs say [what we test, what we don't and where the gaps are](https://glowyx-ui.com/docs/accessibility/).
 - **One source, two routes.** The package and the copied files are the same components. CI copies every one into a new app with the shadcn CLI, then type-checks and builds it.
-- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in. [Set your own](https://glowyx-ui.com/docs/theming/) in your stylesheet.
-- **Charts without a chart library.** They are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
-- **Effects respect reduced motion.** They hold still when the system asks for less motion, and pause when they are off-screen.
+- **It uses shadcn/ui's theme names.** Colours and corners are CSS variables such as `--primary` and `--radius`, so copied components match the project they land in.
+- **Charts without a chart library.** All <!-- sync:charts -->56 charts<!-- /sync:charts --> are plain SVG and HTML. In a line or bar chart, the arrow keys move from point to point and screen readers get every value.
+- **Effects respect reduced motion.** They hold still, or only fade, when the system asks for less motion. Those that keep moving pause when they are off-screen.
 - **Server rendering works.** Interactive components carry `"use client"`, so a Next.js server component can import them directly. The ones that are only markup, such as Card and Badge, render on the server.
-- **You ship what you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](https://glowyx-ui.com/docs/nextjs/#with-webpack) for that.)
+- **You ship the code you import.** A page with only a Button gets no JavaScript for dialogs, charts or effects. (Next.js with webpack needs [one setting](https://glowyx-ui.com/docs/nextjs/#with-webpack) for that.) With Tailwind CSS, the styles can be [only what you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) too.
 
 ## Get started
 
@@ -155,6 +158,8 @@ export default function App() {
 }
 ```
 
+Both stylesheets hold the classes of every component, those you never use too. With Tailwind CSS you can [leave them out](https://glowyx-ui.com/docs/getting-started/#only-what-you-use).
+
 With shadcn/ui, a Tailwind prefix, Tailwind CSS v3 or Next.js with webpack, some steps differ: see [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package).
 
 ### Or copy the source
@@ -190,6 +195,32 @@ import {
 
 Copied components take the colours your project already has. For the Glowyx colours, add `https://glowyx-ui.com/r/theme.json` the same way. The CLI warns that it overwrites variables and components. Answer `y`: only your stylesheet changes.
 
+### Icons
+
+Each drawing has a path of its own, with a component for each of its five styles:
+
+```tsx
+import { CalendarIcon, CalendarSolidIcon } from "glowyx-ui/icons/calendar";
+
+export function Booking() {
+  return (
+    <p>
+      <CalendarIcon /> 24 December <CalendarSolidIcon size={24} title="Booked" />
+    </p>
+  );
+}
+```
+
+The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, until you say otherwise. The shadcn CLI has none of them: copy one from [the docs](https://glowyx-ui.com/docs/icons/), as a component or as SVG. [Using icons](https://glowyx-ui.com/docs/using-icons/) has the rest.
+
+### Colours and fonts
+
+Every colour and corner is a CSS variable: change one, and every component follows. The [Theme maker](https://glowyx-ui.com/theme/) works out a whole theme from one colour, checks its contrast and gives you the CSS. You can also [set the variables by hand](https://glowyx-ui.com/docs/theming/).
+
+The components use the font of your page. The docs have <!-- sync:fonts -->130 fonts<!-- /sync:fonts --> and <!-- sync:pairings -->20 pairings<!-- /sync:pairings --> to [choose from](https://glowyx-ui.com/docs/fonts/), each with the lines that load it. They aren't in the package.
+
+To settle what goes where before anyone talks about colours, add the class `wireframe` to `<html>`: it [turns every component grey](https://glowyx-ui.com/docs/theming/#wireframe-mode).
+
 ### Dark mode
 
 Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. With the Glowyx theme, the scrollbars, date icons and other parts that the browser draws turn dark too. The docs show [how to follow the system setting](https://glowyx-ui.com/docs/dark-mode/).
@@ -203,7 +234,7 @@ The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) has the 
 
 ## Versions
 
-Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything, and `npm update` takes only those.
+Until 1.0, names and props may change in a minor version, such as 0.3.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.2.1, never break anything, and `npm update` takes only those. To move to a new minor version, run `npm install glowyx-ui@latest`.
 
 ## Contributing
 
