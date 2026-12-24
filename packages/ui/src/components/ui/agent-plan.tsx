@@ -625,6 +625,10 @@ function Tasks() {
     itemLabel: nameOf,
     labels: { moved: ({ item, position, count }) => labels.moved(item, position, count) },
     onMove: ({ from, to }) => {
+      // It may go behind the part that shows, and the focus with it.
+      const place = shown.findIndex(({ id }) => id === movable[to.index]?.id);
+      if (place >= end) setLater(true);
+      if (place < start) setEarlier(true);
       const moved = moveItem(movable, from.index, to.index);
       setItems(items.map((task) => (movable.includes(task) ? (moved.shift() ?? task) : task)));
     },
@@ -635,12 +639,20 @@ function Tasks() {
   const wanted = useRef<{ id: string | undefined; part: "title" | "remove" } | null>(null);
   useIsomorphicLayoutEffect(() => {
     const target = wanted.current;
-    if (!target) return;
+    // An owner may take a new task later, or never.
+    if (!target || (target.id !== undefined && items.every(({ id }) => id !== target.id))) return;
     wanted.current = null;
+    // By then people may be at work in another place.
+    const { activeElement, body: page } = body.current?.ownerDocument ?? {};
+    if (activeElement !== page && !body.current?.contains(activeElement ?? null)) return;
     const rows = Array.from(body.current?.querySelectorAll<HTMLElement>("[data-task]") ?? []);
     const row = rows.find((element) => element.dataset.task === target.id);
     const found = row?.querySelector<HTMLElement>(`[data-agent-plan-${target.part}]`);
     (found ?? body.current?.querySelector<HTMLElement>("[data-agent-plan-add]"))?.focus();
+    // A browser would begin before the first letter.
+    if (found instanceof HTMLTextAreaElement) {
+      found.setSelectionRange(found.value.length, found.value.length);
+    }
   });
 
   const add = (after?: string) => {
@@ -653,7 +665,8 @@ function Tasks() {
   };
   const takeOut = (id: string, part: "title" | "remove") => {
     const place = movable.findIndex((task) => task.id === id);
-    const near = part === "title" ? movable[place - 1] : (movable[place + 1] ?? movable[place - 1]);
+    const [before, after] = [movable[place - 1], movable[place + 1]];
+    const near = part === "title" ? (before ?? after) : (after ?? before);
     remove(id);
     wanted.current = { id: near?.id, part };
   };
@@ -687,7 +700,8 @@ function Tasks() {
               if (value.trim()) add(id);
             } else if (event.key === "Backspace" && !value && movable.length > 1) {
               event.preventDefault();
-              takeOut(id, "title");
+              // Held down to empty the field, it stops there.
+              if (!event.repeat) takeOut(id, "title");
             }
           };
           return (
@@ -697,7 +711,10 @@ function Tasks() {
               data-task={id}
               data-slot="agent-plan-item"
               data-status={task.status}
-              className="min-w-0 rounded-md bg-(--glowyx-agent-plan-row) py-0.5 data-dragging:shadow-lg"
+              className={cn(
+                "min-w-0 rounded-md py-0.5 data-dragging:shadow-lg",
+                variant === "bar" ? "data-dragging:bg-muted" : "data-dragging:bg-card",
+              )}
             >
               <div
                 data-slot="agent-plan-edit"
@@ -758,8 +775,21 @@ function Tasks() {
                   <XIcon />
                 </Button>
               </div>
-              {parts && parts.length > 0 && (
-                <div data-slot="agent-plan-edit-parts" className="ps-7">
+              {(task.again || task.note != null || !!parts?.length) && (
+                <div data-slot="agent-plan-edit-more" className="ps-2.5 @3xs/plan:ps-9">
+                  {task.again && (
+                    <div data-slot="agent-plan-item-state" className={noteClasses}>
+                      {labels.again}
+                    </div>
+                  )}
+                  {task.note != null && (
+                    <div
+                      data-slot="agent-plan-item-note"
+                      className={cn(noteClasses, "wrap-anywhere")}
+                    >
+                      {task.note}
+                    </div>
+                  )}
                   <Parts items={parts} />
                 </div>
               )}

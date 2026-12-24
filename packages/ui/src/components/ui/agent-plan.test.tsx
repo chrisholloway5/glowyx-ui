@@ -221,6 +221,51 @@ describe("AgentPlan", () => {
       expect(down).toHaveFocus();
     });
 
+    it("shows the note of a task, and that it begins again, beside its field", () => {
+      const noted = { ...task("Read"), note: "Two files" };
+      const { rerender } = render(<AgentPlan editable items={[task("Read", "done")]} />);
+      rerender(<AgentPlan editable items={[noted]} />);
+      expect(titles()).toEqual(["Read"]);
+      expect(rows()[0]).toHaveTextContent("Again");
+      expect(rows()[0]).toHaveTextContent("Two files");
+    });
+
+    it("doesn't lose tasks to a Backspace that is held down", async () => {
+      render(<Owner status="draft" editable items={[task("Read"), task("ab")]} />);
+      await userEvent.click(screen.getByRole("textbox", { name: "Task 2" }));
+      await userEvent.keyboard("{Backspace>5/}");
+      expect(titles()).toEqual(["Read", ""]);
+      // Pressed again, it takes the empty one away, and goes to the end of the one before.
+      await userEvent.keyboard("{Backspace}!");
+      expect(titles()).toEqual(["Read!"]);
+    });
+
+    it("goes to the next task when the first one is taken away", async () => {
+      render(<Owner status="draft" editable items={[task(""), task("Write")]} />);
+      await userEvent.click(screen.getByRole("textbox", { name: "Task 1" }));
+      await userEvent.keyboard("{Backspace}");
+      expect(screen.getByRole("textbox", { name: "Task 1" })).toHaveFocus();
+    });
+
+    it.each([
+      ["goes to a new task that its owner takes later", ""],
+      ["but not when people are in another place by then", "Message"],
+    ])("%s", async (_, elsewhere) => {
+      const onItemsChange = vi.fn();
+      const page = (items: readonly AgentPlanTask[]) => (
+        <>
+          <AgentPlan status="draft" editable items={items} onItemsChange={onItemsChange} />
+          <input aria-label="Message" />
+        </>
+      );
+      const { rerender } = render(page(draft));
+      await userEvent.type(screen.getByRole("textbox", { name: "Task 1" }), "{Enter}");
+      expect(screen.getByRole("textbox", { name: "Task 1" })).toHaveFocus();
+      if (elsewhere) screen.getByRole("textbox", { name: elsewhere }).focus();
+      rerender(page(onItemsChange.mock.lastCall?.[0]));
+      expect(screen.getByRole("textbox", { name: elsewhere || "Task 2" })).toHaveFocus();
+    });
+
     it("has no history: a task that goes is gone", () => {
       const { rerender } = render(<AgentPlan status="draft" items={draft} />);
       rerender(<AgentPlan status="draft" items={draft.slice(1)} />);
@@ -241,6 +286,14 @@ describe("AgentPlan", () => {
     // Taken out by hand, it doesn't stay as skipped.
     await userEvent.click(button("Remove B"));
     expect(rows()).toHaveLength(3);
+  });
+
+  it("opens the rest when a task is moved there, and keeps the focus on it", async () => {
+    render(<Owner editable items={many(0)} />);
+    const down = button("Move Task 7 down");
+    await userEvent.click(down);
+    expect(titles()[6]).toBe("Task 7");
+    expect(down).toHaveFocus();
   });
 
   describe("a bar", () => {

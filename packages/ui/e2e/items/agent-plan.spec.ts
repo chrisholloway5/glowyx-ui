@@ -32,6 +32,8 @@ test("moves a task by dragging its grip", async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(x, y + 10, { steps: 2 });
   await page.mouse.move(x, y + 85, { steps: 4 });
+  // It is over the others, which don't show through it.
+  await expect(page.locator("[data-dragging]")).not.toHaveCSS("background-color", /, 0\)$/);
   await page.mouse.up();
   await expect.poll(() => titles(page)).toBe("Write Test Read");
 });
@@ -45,6 +47,16 @@ test("a field grows with a long title, and Enter begins the next task", async ({
   expect(await height()).toBeGreaterThan(45);
   await field.press("Enter");
   await expect(page.getByRole("textbox", { name: "Task 2" })).toBeFocused();
+});
+
+test("an empty field goes with Backspace, and one writes on at the end of the last", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("textbox", { name: "Task 2" }).fill("");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.type("!");
+  await expect.poll(() => titles(page)).toBe("Read! Test");
 });
 
 test.describe("the bar", () => {
