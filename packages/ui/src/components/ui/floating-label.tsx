@@ -92,8 +92,8 @@ const controlClasses = [
   "[&_[data-slot=input-group-input]]:h-6! [&_[data-slot=input-group-addon]]:-my-1 [&_[data-slot=input-group-addon]]:min-h-6!",
   // Light from below while it has the focus, on the row or on the control's own frame. Forced colours
   // have no such light and draw a line.
-  "after:pointer-events-none after:absolute after:inset-0 after:-z-1 after:rounded-b-[calc(var(--radius-md)-1px)] after:border-[Highlight] after:bg-linear-to-t after:to-transparent has-[>:is(input,textarea,button):focus]:after:from-primary/8 has-[>:is(input,textarea,button):focus]:after:content-[''] forced-colors:has-[>:is(input,textarea,button):focus]:after:border-b-2",
-  "[&>div]:after:pointer-events-none [&>div]:after:absolute [&>div]:after:inset-0 [&>div]:after:-z-1 [&>div]:after:rounded-b-[calc(var(--radius-md)-1px)] [&>div]:after:border-[Highlight] [&>div]:after:bg-linear-to-t [&>div]:after:to-transparent [&>div]:focus-within:after:from-primary/8 [&>div]:focus-within:after:content-[''] forced-colors:[&>div]:focus-within:after:border-b-2",
+  "after:pointer-events-none after:absolute after:inset-0 after:-z-1 after:rounded-b-[calc(var(--radius)*0.875-1px)] after:border-[Highlight] after:bg-linear-to-t after:to-transparent has-[>:is(input,textarea,button):focus]:after:from-primary/8 has-[>:is(input,textarea,button):focus]:after:content-[''] forced-colors:has-[>:is(input,textarea,button):focus]:after:border-b-2",
+  "[&>div]:after:pointer-events-none [&>div]:after:absolute [&>div]:after:inset-0 [&>div]:after:-z-1 [&>div]:after:rounded-b-[calc(var(--radius)*0.875-1px)] [&>div]:after:border-[Highlight] [&>div]:after:bg-linear-to-t [&>div]:after:to-transparent [&>div]:focus-within:after:from-primary/8 [&>div]:focus-within:after:content-[''] forced-colors:[&>div]:focus-within:after:border-b-2",
   // A placeholder shows only when the label has left its place.
   "[&_:is(input,textarea)]:placeholder:opacity-[calc(1-var(--floating-rest,0))] [&_:is([data-slot=select-value],[data-slot=native-select-control])]:opacity-[calc(1-var(--floating-rest,0))]",
   // An arrow or a button at the end stands in the middle of the frame, and not beside the lower line.
