@@ -21,7 +21,10 @@ function App() {
             <OrderCardHeader />
             <OrderCardItems items={names.map((name) => ({ name }))} />
             <OrderCardActions
-              actions={[{ label: "Track parcel", href: "#track" }, { label: "Buy again" }]}
+              actions={[
+                { label: "Track parcel", href: "#track" },
+                { label: "Order all of these things once more, as they were" },
+              ]}
             />
           </OrderCard>
         </div>

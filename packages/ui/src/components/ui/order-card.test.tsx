@@ -79,7 +79,7 @@ describe("OrderCard", () => {
   it("writes a total of nothing as an amount, and draws none without one", () => {
     const { rerender } = render(<OrderCard {...order} total={0} />);
     expect(screen.getByText("€0.00")).toBeInTheDocument();
-    rerender(<OrderCard number="A1" status={{ label: "Being packed" }} />);
+    rerender(<OrderCard number="A1" status={{ label: "Being packed" }} placedAt={null} />);
     expect(document.querySelector("[data-slot=order-card-total]")).toBeNull();
     expect(document.querySelector("time")).toBeNull();
   });
@@ -132,6 +132,15 @@ describe("OrderCardItems", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
     expect(screen.getByText("+3")).toBeInTheDocument();
     expect(screen.getByText("3 more items")).toBeInTheDocument();
+  });
+
+  it("keeps the drawing for a missing picture in the middle", () => {
+    render(
+      <OrderCard {...order}>
+        <OrderCardItems items={[{ name: "Mug" }]} />
+      </OrderCard>,
+    );
+    expect(document.querySelector("[data-slot=image-placeholder]")).toHaveClass("flex");
   });
 
   it("writes the name of a single thing beside its picture, once", () => {

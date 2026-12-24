@@ -90,7 +90,7 @@ export interface OrderCardOwnProps extends Pick<MoneySettings, "currency" | "loc
   /** How it stands. The words are yours, as every shop has its own states. */
   status: OrderCardState;
   /** When it was placed: a moment, or a day such as "2026-03-06". */
-  placedAt?: InstantLike | undefined;
+  placedAt?: InstantLike | null | undefined;
   /**
    * The shop's time zone, such as "Europe/Berlin", in which the day is worked out. Default: the
    * DateSettingsProvider's, else the reader's.
@@ -355,13 +355,13 @@ export type OrderCardHeaderProps = PartProps<"div">;
 /** The state, with the number and the day below it and the total at the end. */
 export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
   function OrderCardHeader({ children = <OrderCardStatus />, ...props }, ref) {
-    const { number, placedAt, timeZone, total, currency, locale, isRow, words } =
+    const { number, placedAt, timeZone, total, currency, locale, isRow, isSmall, words } =
       useOrderCard("OrderCardHeader");
     const money = useMoney({ locale }, "OrderCard");
     const dates = useDateSettings({ locale: money.locale, timeZone });
 
     let time: { machine: string; text: string } | undefined;
-    if (placedAt !== undefined) {
+    if (placedAt != null) {
       const isDay = isPlainDate(placedAt);
       const day = isDay ? placedAt : toWallTime(placedAt, dates.timeZone).slice(0, 10);
       time = {
@@ -420,7 +420,7 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                 locale={locale}
                 free={false}
                 size="sm"
-                className="shrink-0 font-semibold leading-6"
+                className={cn("shrink-0 font-semibold", isSmall ? "leading-5" : "leading-6")}
               />
             )}
           </>
@@ -464,7 +464,7 @@ export const OrderCardItems = forwardRef<HTMLElement, OrderCardItemsProps>(funct
         const count = quantityOf(item);
         // Its name stands beside it then, and would be read twice.
         const alt = single ? "" : nameOf(item);
-        const look = cn("block aspect-square w-full", box, cancelled && "opacity-50 grayscale");
+        const picture = cn("aspect-square w-full", box, cancelled && "opacity-50 grayscale");
         return (
           <li
             key={item.place}
@@ -475,13 +475,13 @@ export const OrderCardItems = forwardRef<HTMLElement, OrderCardItemsProps>(funct
             )}
           >
             {typeof image === "string" ? (
-              <Image src={image} alt={alt} ratio={1} frame="line" className={look} />
+              <Image src={image} alt={alt} ratio={1} frame="line" className={picture} />
             ) : image ? (
               <>
                 <span
                   aria-hidden="true"
                   data-slot="order-card-picture"
-                  className={cn(look, "overflow-hidden *:size-full")}
+                  className={cn("block overflow-hidden *:size-full", picture)}
                 >
                   {image}
                 </span>
@@ -500,7 +500,7 @@ export const OrderCardItems = forwardRef<HTMLElement, OrderCardItemsProps>(funct
                 kind="product"
                 size="sm"
                 label={alt || undefined}
-                className={look}
+                className={picture}
               />
             )}
             {!single && count > 1 && (
@@ -576,6 +576,9 @@ export interface OrderCardActionsOwnProps {
 
 export type OrderCardActionsProps = OrderCardActionsOwnProps & Omit<PartProps<"div">, "children">;
 
+/** Long words wrap in it, where a button of its own accord would stick out of a narrow card. */
+const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1";
+
 /** An action that leads somewhere, as a link that looks like a button. */
 function ActionLink({
   action: { href, render, label, icon, variant = "outline", onClick },
@@ -587,7 +590,7 @@ function ActionLink({
   return usePart(
     "a",
     "order-card-action",
-    buttonVariants({ variant, size: "sm" }),
+    cn(buttonVariants({ variant, size: "sm" }), actionClasses),
     {
       render,
       onClick,
@@ -641,6 +644,7 @@ export const OrderCardActions = forwardRef<HTMLElement, OrderCardActionsProps>(
                   data-slot="order-card-action"
                   size="sm"
                   variant={variant}
+                  className={actionClasses}
                   aria-label={name}
                   disabled={disabled}
                   loading={pending.includes(label)}

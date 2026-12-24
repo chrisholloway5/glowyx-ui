@@ -21,7 +21,7 @@ const props: PropDocs<OrderCardOwnProps> = {
     description: "How it stands: label, tone, detail and icon. The words are yours.",
   },
   placedAt: {
-    type: "string | number | Date",
+    type: "string | number | Date | null",
     description: 'When it was placed: a moment, or a day such as "2026-03-06".',
   },
   timeZone: {
