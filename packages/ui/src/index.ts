@@ -12,6 +12,13 @@ export {
   type BarChartProps,
 } from "./components/charts/bar-chart.js";
 export {
+  BarList,
+  type BarListChange,
+  type BarListItem,
+  type BarListOwnProps,
+  type BarListProps,
+} from "./components/charts/bar-list.js";
+export {
   AnnotationList,
   annotationReach,
   annotationTexts,
@@ -133,6 +140,12 @@ export {
   type LineChartSeries,
 } from "./components/charts/line-chart.js";
 export {
+  MirrorBarChart,
+  type MirrorBarChartOwnProps,
+  type MirrorBarChartProps,
+  type MirrorBarChartSide,
+} from "./components/charts/mirror-bar-chart.js";
+export {
   PieChart,
   type PieChartOwnProps,
   type PieChartProps,
@@ -142,6 +155,12 @@ export {
   type SparklineOwnProps,
   type SparklineProps,
 } from "./components/charts/sparkline.js";
+export {
+  StackedBarChart,
+  type StackedBarChartOwnProps,
+  type StackedBarChartProps,
+  type StackedBarChartSeries,
+} from "./components/charts/stacked-bar-chart.js";
 export {
   AnimatedList,
   type AnimatedListOwnProps,

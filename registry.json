@@ -1869,6 +1869,18 @@
       ]
     },
     {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar List",
+      "description": "A ranked list with a bar behind each name, for top pages, sources or countries.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bar-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-annotations",
       "type": "registry:ui",
       "title": "Chart Annotations",
@@ -2001,6 +2013,18 @@
       ]
     },
     {
+      "name": "mirror-bar-chart",
+      "type": "registry:ui",
+      "title": "Mirror Bar Chart",
+      "description": "Two sides growing out from a shared middle, such as age groups or money in and out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/mirror-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pie-chart",
       "type": "registry:ui",
       "title": "Pie Chart",
@@ -2020,6 +2044,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stacked-bar-chart",
+      "type": "registry:ui",
+      "title": "Stacked Bar Chart",
+      "description": "Bars built from parts: totals, shares, answers on a scale, stacks side by side.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/stacked-bar-chart.tsx",
           "type": "registry:ui"
         }
       ]

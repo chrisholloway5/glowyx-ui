@@ -113,6 +113,10 @@
       "types": "./dist/components/charts/bar-chart.d.ts",
       "default": "./dist/components/charts/bar-chart.js"
     },
+    "./bar-list": {
+      "types": "./dist/components/charts/bar-list.d.ts",
+      "default": "./dist/components/charts/bar-list.js"
+    },
     "./beams": {
       "types": "./dist/components/effects/beams.d.ts",
       "default": "./dist/components/effects/beams.js"
@@ -713,6 +717,10 @@
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
     },
+    "./mirror-bar-chart": {
+      "types": "./dist/components/charts/mirror-bar-chart.d.ts",
+      "default": "./dist/components/charts/mirror-bar-chart.js"
+    },
     "./mobile-nav": {
       "types": "./dist/components/ui/mobile-nav.d.ts",
       "default": "./dist/components/ui/mobile-nav.js"
@@ -1096,6 +1104,10 @@
     "./stack": {
       "types": "./dist/components/ui/stack.d.ts",
       "default": "./dist/components/ui/stack.js"
+    },
+    "./stacked-bar-chart": {
+      "types": "./dist/components/charts/stacked-bar-chart.d.ts",
+      "default": "./dist/components/charts/stacked-bar-chart.js"
     },
     "./stat": {
       "types": "./dist/components/ui/stat.d.ts",

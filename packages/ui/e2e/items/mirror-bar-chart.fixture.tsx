@@ -11,7 +11,7 @@ const sides = [
   { key: "women", label: "Women" },
   { key: "men", label: "Men" },
 ] as const;
-const shared = { data, index: "age", sides, labels: "values", animate: false } as const;
+const shared = { data, index: "age", sides, labels: "values", animate: "none" } as const;
 
 const root = document.getElementById("root");
 if (root)

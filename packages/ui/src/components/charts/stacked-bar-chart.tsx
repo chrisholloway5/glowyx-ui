@@ -6,15 +6,19 @@ import {
   forwardRef,
   type ReactElement,
   type RefAttributes,
+  useContext,
   useEffect,
 } from "react";
 import {
   ChartContext,
   type ChartFrameView,
   type ChartGivenDetail,
+  ChartGroupContext,
+  ChartPanelContext,
   type ChartSeriesView,
   useChartActive,
   useChartFrame,
+  useOwnState,
 } from "../../hooks/chart-context.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
@@ -350,6 +354,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
     valueAxis,
     annotations,
     tooltip = true,
+    hiddenSeries,
+    defaultHiddenSeries = [],
+    onHiddenSeriesChange,
     className,
     children,
     ...props
@@ -357,6 +364,16 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
   ref: ForwardedRef<HTMLElement>,
 ) {
   const resolved = useFormatLocale(locale);
+  // Held here and not in the frame, because the room for the sums goes by the parts that show.
+  const panel = useContext(ChartPanelContext);
+  const group = useContext(ChartGroupContext);
+  const [hidden, setHidden] = useOwnState(
+    hiddenSeries ??
+      panel?.hiddenSeries ??
+      (props.group === false ? undefined : group?.hiddenSeries),
+    defaultHiddenSeries,
+    onHiddenSeriesChange,
+  );
   const upright = orientation === "vertical";
   const diverging = layout === "diverging";
   const inParts = layout !== "stacked";
@@ -504,19 +521,20 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
     return lines;
   };
 
-  /** Room for the sums beyond the longest bars, of the parts that show. */
-  const roomOf = (shown: readonly number[]) =>
-    data.flatMap((_, row) =>
-      stacks.map(({ parts: own }) => {
-        const present = own.flatMap((s) => (shown.includes(s) ? (values[s]?.[row] ?? []) : []));
-        const up = sumOf(present.filter((value) => value > 0));
-        const down = sumOf(present.filter((value) => value < 0));
-        const more = upright ? 1 + 18 / nominal[size] : 1.16;
-        return (up + down < 0 ? down : up) * more;
-      }),
-    );
-  // Only the frame knows which parts show. It asks for their spans each time before it reads this list.
-  const reach: number[] = [];
+  // Room for the sums beyond the longest bars, of the parts that show.
+  const reach = showsTotals
+    ? data.flatMap((_, row) =>
+        stacks.map(({ parts: own }) => {
+          const present = own.flatMap((s) =>
+            hidden.includes(parts[s]?.key ?? "") ? [] : (values[s]?.[row] ?? []),
+          );
+          const up = sumOf(present.filter((value) => value > 0));
+          const down = sumOf(present.filter((value) => value < 0));
+          const more = upright ? 1 + 18 / nominal[size] : 1.16;
+          return (up + down < 0 ? down : up) * more;
+        }),
+      )
+    : undefined;
 
   return (
     <ChartFrame
@@ -527,11 +545,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
       index={index as never}
       series={parts.map(({ key, label, color }) => ({ key: key as never, label, color }))}
       values={values}
-      spans={(shown) => {
-        reach.length = 0;
-        if (showsTotals) for (const end of roomOf(shown)) reach.push(end);
-        return spansOf(shown);
-      }}
+      spans={spansOf}
       stacked
       mode="band"
       orientation={orientation}
@@ -549,6 +563,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
       // Two sides take twice the stretches, or a long one would leave half of the plot empty.
       valueAxis={diverging ? { ticks: { sm: 4, md: 6, lg: 8 }[size], ...valueAxis } : valueAxis}
       emphasis={highlight}
+      hiddenSeries={hidden}
+      onHiddenSeriesChange={setHidden}
       rowHeight={
         !upright && several
           ? Math.max({ sm: 1.5, md: 2.25, lg: 3 }[size], stacks.length * 1.125 + 0.5)

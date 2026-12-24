@@ -29,6 +29,7 @@ import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
 import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
+import barListItem from "../content/items/bar-list.ts";
 import beamsItem from "../content/items/beams.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
@@ -381,6 +382,7 @@ import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
+import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
 import moneyItem from "../content/items/money.ts";
@@ -507,6 +509,7 @@ import splitButtonItem from "../content/items/split-button.ts";
 import splitTextItem from "../content/items/split-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
 import stackItem from "../content/items/stack.ts";
+import stackedBarChartItem from "../content/items/stacked-bar-chart.ts";
 import statItem from "../content/items/stat.ts";
 import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
@@ -830,6 +833,7 @@ export const items: readonly Item[] = [
   toastItem,
   areaChartItem,
   barChartItem,
+  barListItem,
   chartAnnotationsItem,
   chartAxisItem,
   chartFrameItem,
@@ -841,8 +845,10 @@ export const items: readonly Item[] = [
   donutChartItem,
   funnelChartItem,
   lineChartItem,
+  mirrorBarChartItem,
   pieChartItem,
   sparklineItem,
+  stackedBarChartItem,
   blurTextItem,
   countUpItem,
   gradientTextItem,

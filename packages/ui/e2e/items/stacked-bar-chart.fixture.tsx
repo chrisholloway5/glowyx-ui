@@ -11,7 +11,7 @@ const series = [
   { key: "mid", label: "Mid" },
   { key: "high", label: "High" },
 ] as const;
-const shared = { data, index: "name", series, locale: "en-US", animate: false } as const;
+const shared = { data, index: "name", series, locale: "en-US", animate: "none" } as const;
 
 const root = document.getElementById("root");
 if (root)
