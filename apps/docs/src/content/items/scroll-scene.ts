@@ -76,7 +76,7 @@ export default {
     {
       id: "rest",
       title: "What stands there when nothing moves",
-      text: "With reduced motion, without a script, on paper, and when the content is higher than the screen, there is no long way to scroll: the section shows `rest` and has `data-flat`. So everything people need has to be readable at that one moment. Things that take turns in the same place aren't. Show them together and let `data-phase` say which one stands out, as in the second example.",
+      text: "With reduced motion, without a script, on paper, and when the content is higher than the screen, there is no long way to scroll: the section shows `rest`. It also has `data-flat`, for styles of your own, except where no script can set it. So everything people need has to be readable at that one moment. Things that take turns in the same place aren't. Show them together and let `data-phase` say which one stands out, as in the second example.",
     },
     {
       id: "nothing-sticks",

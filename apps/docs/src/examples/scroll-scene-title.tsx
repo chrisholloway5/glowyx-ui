@@ -18,6 +18,7 @@ export default function ScrollSceneTitle() {
             </span>
             <svg
               viewBox="0 0 320 176"
+              preserveAspectRatio="xMidYMid slice"
               role="img"
               aria-label="A ferry on a calm sea, with the sun going down behind it"
               className="mx-auto my-3 block h-44 w-80 max-w-full rounded-lg [clip-path:inset(calc((1-var(--scene))*50%)_0_round_0.5rem)]"

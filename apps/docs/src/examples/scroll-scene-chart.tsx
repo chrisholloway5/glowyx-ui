@@ -31,11 +31,12 @@ export default function ScrollSceneChart() {
             </span>
           </p>
           <div className="border-border border-b">
+            {/* A sparkline runs from left to right in every language, and so does this. */}
             <Sparkline
               data={visitors}
               area
               label="Visitors in a year: 410 in January, 2,710 at the most in August, 620 in December"
-              className="h-32 w-full [clip-path:inset(0_calc((1-var(--scene))*100%)_0_0)] rtl:[clip-path:inset(0_0_0_calc((1-var(--scene))*100%))]"
+              className="h-32 w-full [clip-path:inset(0_calc((1-var(--scene))*100%)_0_0)]"
             />
           </div>
         </ScrollSceneStage>
