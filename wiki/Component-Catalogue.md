@@ -67,15 +67,19 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
+| [File Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
 | [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
 | [Illustration](https://chrisholloway5.github.io/glowyx-ui/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
+| [Indicator](https://chrisholloway5.github.io/glowyx-ui/docs/components/indicator/) | A number or dot on the corner of an icon, a button or an avatar. |
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
+| [Poll](https://chrisholloway5.github.io/glowyx-ui/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Show More](https://chrisholloway5.github.io/glowyx-ui/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Stat](https://chrisholloway5.github.io/glowyx-ui/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | A semantic table with a caption, header, body, footer and sortable columns. |
 | [Tag](https://chrisholloway5.github.io/glowyx-ui/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
+| [Timeline](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline/) | Events in order along a line: an order's journey, a history, a plan. |
 | [Virtual List](https://chrisholloway5.github.io/glowyx-ui/docs/components/virtual-list/) | Shows thousands of rows smoothly by drawing only those near the view. |
 
 ## Media

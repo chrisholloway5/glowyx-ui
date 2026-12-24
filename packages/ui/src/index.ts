@@ -475,6 +475,11 @@ export {
   type CircularProgressValueProps,
 } from "./components/ui/circular-progress.js";
 export {
+  CodeFrame,
+  type CodeFrameOwnProps,
+  type CodeFrameProps,
+} from "./components/ui/code-frame.js";
+export {
   Collapsible,
   CollapsibleContent,
   type CollapsibleContentProps,
@@ -698,6 +703,15 @@ export {
   type FieldTriggerValueProps,
 } from "./components/ui/field-trigger.js";
 export {
+  FileItem,
+  type FileItemLabels,
+  type FileItemOwnProps,
+  type FileItemProps,
+  FileThumb,
+  type FileThumbOwnProps,
+  type FileThumbProps,
+} from "./components/ui/file-item.js";
+export {
   FileTypeIcon,
   type FileTypeIconOwnProps,
   type FileTypeIconProps,
@@ -795,6 +809,11 @@ export {
   type ImagePlaceholderOwnProps,
   type ImagePlaceholderProps,
 } from "./components/ui/image-placeholder.js";
+export {
+  Indicator,
+  type IndicatorOwnProps,
+  type IndicatorProps,
+} from "./components/ui/indicator.js";
 export {
   InlineMessage,
   type InlineMessageOwnProps,
@@ -1085,6 +1104,23 @@ export {
   type PayCheck,
   type PayStatus,
 } from "./components/ui/pay-button.js";
+export {
+  Poll,
+  type PollChoice,
+  PollFooter,
+  type PollFooterProps,
+  type PollLabels,
+  PollOption,
+  type PollOptionOwnProps,
+  type PollOptionProps,
+  PollOptions,
+  type PollOptionsProps,
+  type PollOwnProps,
+  type PollProps,
+  PollQuestion,
+  type PollQuestionProps,
+  type PollResult,
+} from "./components/ui/poll.js";
 export {
   Popover,
   PopoverClose,
@@ -1532,6 +1568,26 @@ export {
   type TimeZoneSelectProps,
   timeZoneGroups,
 } from "./components/ui/time-zone-select.js";
+export {
+  Timeline,
+  TimelineContent,
+  type TimelineContentProps,
+  TimelineDescription,
+  type TimelineDescriptionProps,
+  type TimelineEntry,
+  TimelineItem,
+  type TimelineItemOwnProps,
+  type TimelineItemProps,
+  type TimelineLabels,
+  TimelineMarker,
+  type TimelineMarkerProps,
+  type TimelineOwnProps,
+  type TimelineProps,
+  TimelineTime,
+  type TimelineTimeProps,
+  TimelineTitle,
+  type TimelineTitleProps,
+} from "./components/ui/timeline.js";
 export {
   Timer,
   TimerDisplay,

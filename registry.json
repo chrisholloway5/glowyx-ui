@@ -569,6 +569,18 @@
       ]
     },
     {
+      "name": "file-item",
+      "type": "registry:ui",
+      "title": "File Item",
+      "description": "A file with its kind, name, size and state, as a row, a tile or a chip.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/file-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-type-icon",
       "type": "registry:ui",
       "title": "File Type Icon",
@@ -605,6 +617,18 @@
       ]
     },
     {
+      "name": "indicator",
+      "type": "registry:ui",
+      "title": "Indicator",
+      "description": "A number or dot on the corner of an icon, a button or an avatar.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/indicator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -612,6 +636,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:ui",
+      "title": "Poll",
+      "description": "A question with a few answers to choose from and what others chose.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/poll.tsx",
           "type": "registry:ui"
         }
       ]
@@ -672,6 +708,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order along a line: an order's journey, a history, a plan.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/timeline.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5335,6 +5383,18 @@
         {
           "path": "packages/ui/src/lib/clip-while-moving.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "code-frame",
+      "type": "registry:component",
+      "title": "Code Frame",
+      "description": "The part of a code block that needs script: scrolling, wrapping and folding its lines.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/code-frame.tsx",
+          "type": "registry:ui"
         }
       ]
     },

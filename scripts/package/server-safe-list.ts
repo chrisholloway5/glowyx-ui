@@ -53,6 +53,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/stat.js",
   "dist/components/ui/status.js",
   "dist/components/ui/structured-data.js",
+  "dist/components/ui/timeline.js",
   "dist/hooks/use-loader.js",
   "dist/hooks/use-part.js",
 ];

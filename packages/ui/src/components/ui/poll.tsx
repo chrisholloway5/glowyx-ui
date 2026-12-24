@@ -490,7 +490,7 @@ export const PollOptions = forwardRef<HTMLDivElement, PollOptionsProps>(function
           )}
           {!choosing ? (
             <ul
-              ref={poll.list}
+              ref={poll.list as RefObject<HTMLUListElement>}
               // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without bullets for none.
               role="list"
               data-slot="poll-results"

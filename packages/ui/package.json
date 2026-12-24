@@ -181,6 +181,10 @@
       "types": "./dist/components/effects/click-burst.d.ts",
       "default": "./dist/components/effects/click-burst.js"
     },
+    "./code-frame": {
+      "types": "./dist/components/ui/code-frame.d.ts",
+      "default": "./dist/components/ui/code-frame.js"
+    },
     "./collapsible": {
       "types": "./dist/components/ui/collapsible.d.ts",
       "default": "./dist/components/ui/collapsible.js"
@@ -329,6 +333,10 @@
       "types": "./dist/lib/field-variants.d.ts",
       "default": "./dist/lib/field-variants.js"
     },
+    "./file-item": {
+      "types": "./dist/components/ui/file-item.d.ts",
+      "default": "./dist/components/ui/file-item.js"
+    },
     "./file-kind": {
       "types": "./dist/lib/file-kind.d.ts",
       "default": "./dist/lib/file-kind.js"
@@ -428,6 +436,10 @@
     "./image-placeholder": {
       "types": "./dist/components/ui/image-placeholder.d.ts",
       "default": "./dist/components/ui/image-placeholder.js"
+    },
+    "./indicator": {
+      "types": "./dist/components/ui/indicator.d.ts",
+      "default": "./dist/components/ui/indicator.js"
     },
     "./inline-message": {
       "types": "./dist/components/ui/inline-message.d.ts",
@@ -608,6 +620,10 @@
     "./plus-toggle-icon": {
       "types": "./dist/components/icons/plus-toggle-icon.d.ts",
       "default": "./dist/components/icons/plus-toggle-icon.js"
+    },
+    "./poll": {
+      "types": "./dist/components/ui/poll.d.ts",
+      "default": "./dist/components/ui/poll.js"
     },
     "./popover": {
       "types": "./dist/components/ui/popover.d.ts",
@@ -916,6 +932,10 @@
     "./time-zone-select": {
       "types": "./dist/components/ui/time-zone-select.d.ts",
       "default": "./dist/components/ui/time-zone-select.js"
+    },
+    "./timeline": {
+      "types": "./dist/components/ui/timeline.d.ts",
+      "default": "./dist/components/ui/timeline.js"
     },
     "./timer": {
       "types": "./dist/components/ui/timer.d.ts",

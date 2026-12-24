@@ -49,6 +49,7 @@ import choiceStylesItem from "../content/items/choice-styles.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
+import codeFrameItem from "../content/items/code-frame.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
 import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
@@ -100,6 +101,7 @@ import fieldTriggerItem from "../content/items/field-trigger.ts";
 import fieldTriggerStylesItem from "../content/items/field-trigger-styles.ts";
 import fieldVariantProviderItem from "../content/items/field-variant-provider.ts";
 import fieldVariantsItem from "../content/items/field-variants.ts";
+import fileItemItem from "../content/items/file-item.ts";
 import fileKindItem from "../content/items/file-kind.ts";
 import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
@@ -279,6 +281,7 @@ import imageColorsItem from "../content/items/image-colors.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
+import indicatorItem from "../content/items/indicator.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
@@ -334,6 +337,7 @@ import payButtonItem from "../content/items/pay-button.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
+import pollItem from "../content/items/poll.ts";
 import popoverItem from "../content/items/popover.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
@@ -433,6 +437,7 @@ import timeFieldItem from "../content/items/time-field.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import timeZoneSelectItem from "../content/items/time-zone-select.ts";
 import timeZoneSelectDataItem from "../content/items/time-zone-select-data.ts";
+import timelineItem from "../content/items/timeline.ts";
 import timerItem from "../content/items/timer.ts";
 import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
@@ -585,15 +590,19 @@ export const items: readonly Item[] = [
   avatarItem,
   badgeItem,
   cardItem,
+  fileItemItem,
   fileTypeIconItem,
   iconTileItem,
   illustrationItem,
+  indicatorItem,
   kbdItem,
+  pollItem,
   showMoreItem,
   statItem,
   statusItem,
   tableItem,
   tagItem,
+  timelineItem,
   virtualListItem,
   avatarExtrasItem,
   deviceFrameItem,
@@ -940,6 +949,7 @@ export const items: readonly Item[] = [
   chipStylesItem,
   choiceStylesItem,
   clipWhileMovingItem,
+  codeFrameItem,
   colorMathItem,
   columnMatchItem,
   completeMarkdownItem,
