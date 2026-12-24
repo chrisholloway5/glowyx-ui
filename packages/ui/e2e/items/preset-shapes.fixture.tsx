@@ -31,6 +31,7 @@ import {
   Field,
   FieldLabel,
   Input,
+  Link,
   Menu,
   MenuContent,
   MenuItem,
@@ -97,6 +98,9 @@ function Parts() {
         Delete
       </Button>
       <Toggle data-testid="toggle">Bold</Toggle>
+      <Link href="#help" data-testid="link">
+        Help
+      </Link>
       <Field>
         <FieldLabel data-testid="label">Name</FieldLabel>
         <Input data-testid="input" />

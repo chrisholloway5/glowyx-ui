@@ -7,8 +7,9 @@ import { repo } from "../../items/load.ts";
 import { plainCss, readsIn } from "../reads.ts";
 import { componentGroups, loadGroups } from "../tokens.ts";
 import { densities, density, TARGET } from "./shape-density.ts";
+import { DARK, LIGHT, states, YELLOW } from "./shape-focus.ts";
 import { corners } from "./shape-radius.ts";
-import { variablesOf } from "./shape-sheet.ts";
+import { type ShapeSheet, variablesOf } from "./shape-sheet.ts";
 import { shapeFiles, shapeSheets } from "./shape-write.ts";
 
 const library = await loadLibrary();
@@ -24,6 +25,10 @@ const read = new Set(
     .map(({ name }) => name),
 );
 
+/** What only the rules of the file itself read, which are not for an app to set. */
+const readInside = ({ layered = "", rules = "" }: ShapeSheet, name: string) =>
+  `${layered}${rules}`.includes(`var(--${name}`);
+
 describe("the files of the settings of shape and feel", () => {
   it("are as the tables beside them say", { timeout: 60_000 }, () => {
     for (const [path, text] of shapeFiles())
@@ -31,9 +36,11 @@ describe("the files of the settings of shape and feel", () => {
   });
 
   it.each(shapeSheets.map((sheet) => [sheet.id, sheet] as const))(
-    "%s sets only variables that a component reads",
+    "%s sets only variables that a component or the file itself reads",
     (_id, sheet) => {
-      const names = variablesOf(sheet).filter((name) => name !== "radius");
+      const names = variablesOf(sheet).filter(
+        (name) => name !== "radius" && !readInside(sheet, name),
+      );
       expect(names.filter((name) => !read.has(name))).toEqual([]);
       expect(names.filter((name) => !listed.has(name))).toEqual([]);
     },
@@ -122,6 +129,44 @@ describe("preset-density", () => {
     const line = 20;
     for (const { cell, controls } of Object.values(densities))
       expect(line + 2 * cell[1]).toBe(controls[1]);
+  });
+});
+
+describe("preset-focus", () => {
+  const light = (hex: string) => {
+    const digits = hex.slice(1).length === 3 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1);
+    const [r = 0, g = 0, b = 0] = [0, 2, 4].map((at) => {
+      const share = Number.parseInt(digits.slice(at, at + 2), 16) / 255;
+      return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+  };
+
+  it("has a light and a dark line, one of which stands out from any colour", () => {
+    const [dark, bright] = [light(DARK), light(LIGHT)];
+    const weakest = Math.min(
+      ...Array.from({ length: 101 }, (_, share) => 0.05 + share / 100).map((other) =>
+        Math.max(bright / other, other / dark),
+      ),
+    );
+    expect(weakest).toBeGreaterThan(4.4);
+    expect(light(YELLOW) / dark).toBeGreaterThan(14);
+  });
+
+  it("knows every way in which a component shows its ring around itself", () => {
+    const words = new Set(
+      library.sources
+        .filter((path) => /\.tsx?$/.test(path))
+        .flatMap((path) => [
+          ...library.read(path).matchAll(/([^\s"'`]+):ring-\(length:--glowyx-ring-width/g),
+        ])
+        .map(([, before = ""]) => before),
+    );
+    const itself = [...words].filter((word) =>
+      /^(peer-|has-|has-\[>?\w*:?)?(focus|data-focused)[\w-]*\]?$/.test(word),
+    );
+    expect(itself.filter((word) => !states[word])).toEqual([]);
+    expect(Object.keys(states).filter((word) => !words.has(word))).toEqual([]);
   });
 });
 

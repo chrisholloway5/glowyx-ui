@@ -2,10 +2,11 @@
 import { formatted, writeFiles } from "../../sync/files.ts";
 import { density } from "./shape-density.ts";
 import { field } from "./shape-field.ts";
+import { focus } from "./shape-focus.ts";
 import { radius } from "./shape-radius.ts";
 import { cssOf, type ShapeSheet } from "./shape-sheet.ts";
 
-export const shapeSheets: readonly ShapeSheet[] = [density, radius, field];
+export const shapeSheets: readonly ShapeSheet[] = [density, radius, field, focus];
 
 /** Each file as it has to be, by its path from the root of the repository. */
 export const shapeFiles = (): [string, string][] =>
