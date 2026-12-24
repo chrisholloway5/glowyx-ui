@@ -31,7 +31,12 @@ interface CodeBlockProps {
 /** Highlighted code, coloured from the theme, with a Copy button. Highlighting happens at build time. */
 export async function CodeBlock({ code, lang, title }: CodeBlockProps) {
   const source = code.trimEnd();
-  const html = (await getHighlighter()).codeToHtml(source, { lang, theme: "glowyx" });
+  const html = (await getHighlighter()).codeToHtml(source, {
+    lang,
+    theme: "glowyx",
+    // Without a limit: on a busy machine a line that took too long would lose its colours.
+    tokenizeTimeLimit: 0,
+  });
   return (
     <figure className="flex min-w-0 flex-col gap-2" style={codeColorVars}>
       {title ? (
