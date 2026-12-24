@@ -3,7 +3,8 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useMemo, useRef } from "react";
+import { type CSSProperties, forwardRef, useEffect, useMemo, useRef } from "react";
+import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
 import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
@@ -63,10 +64,21 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
     typeof part === "string" ? { index: count, gap: part } : { index: count++, text: part.text },
   );
   const last = count - 1;
+  // Whether there is a text: one that arrives late plays, and a changed one appears at once.
+  const [state, settle] = useReveal(ref, { replay, subject: text ? 1 : 0 });
+
+  // A text that got shorter can end on a word that has arrived: no event will come from it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new text is what to look after
+  useEffect(() => {
+    const words = ref.current?.querySelectorAll("[data-blur-text-word]");
+    if (words?.[words.length - 1]?.getAnimations?.().length === 0) settle();
+  }, [text, settle]);
+
   const step = stagger ?? Math.min(defaultStagger, maxSpread / Math.max(last, 1));
 
   const own: Record<string, unknown> = {
     "data-glowyx-blur-text": "",
+    "data-reveal": state === "auto" ? undefined : state,
     // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
     className: cn("glowyx relative [text-decoration:inherit]", className),
     style: {
@@ -110,6 +122,7 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
                   !inline && "inline-block max-w-full indent-0",
                 )}
                 style={place}
+                onAnimationEnd={piece.index === last ? settle : undefined}
               >
                 {piece.text}
               </span>

@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
-import { setAnimations } from "../../../test/observers.js";
+import { setAnimations, triggerIntersection } from "../../../test/observers.js";
 import { cobalt, coral, deepen } from "../../lib/glow.js";
 import { BlurText, type BlurTextProps } from "./blur-text.js";
 
@@ -17,6 +18,10 @@ const all = (piece: "word" | "gap") => [
 ];
 const value = (name: string, el = root()) =>
   el.style.getPropertyValue(`--glowyx-blur-text-${name}`);
+const state = () => root().getAttribute("data-reveal");
+const see = (on: boolean) => act(() => triggerIntersection(root(), on));
+const end = (el: Element | undefined) =>
+  fireEvent.animationEnd(el as Element, { animationName: "glowyx-blur-text-focus" });
 
 describe("BlurText", () => {
   // jsdom answers "none", which the hook takes for a reveal that has ended.
@@ -108,5 +113,110 @@ describe("BlurText", () => {
     rerender(<BlurText colors={["red"]}>Light</BlurText>);
     expect(value("left")).toBe("red");
     expect(value("right")).toBe("red");
+  });
+
+  it("is held off screen, plays when it is seen, and is done after its last word", () => {
+    render(<BlurText>a b</BlurText>);
+    expect(state()).toBeNull();
+    see(false);
+    expect(state()).toBe("armed");
+    see(true);
+    expect(state()).toBe("playing");
+    end(all("word")[0]);
+    expect(state()).toBe("playing");
+    end(all("word")[1]);
+    expect(state()).toBe("done");
+  });
+
+  it("is done at once when it ended before hydration", () => {
+    setAnimations([]);
+    render(<BlurText>Light</BlurText>);
+    expect(state()).toBe("done");
+  });
+
+  it("plays a text that arrives late, and shows another one at once", () => {
+    setAnimations([]);
+    const { rerender } = render(<BlurText>{""}</BlurText>);
+    expect(state()).toBe("done");
+    setAnimations([{ animationName: "any" }]);
+    rerender(<BlurText>Light</BlurText>);
+    expect(state()).toBeNull();
+    end(all("word").at(-1));
+    expect(state()).toBe("done");
+    rerender(<BlurText>Another light</BlurText>);
+    expect(state()).toBe("done");
+  });
+
+  it("keeps the words on their way when the text gets longer", () => {
+    const { rerender } = render(<BlurText>One two</BlurText>);
+    const [one, two] = all("word");
+    rerender(<BlurText>One two three</BlurText>);
+    expect(all("word")[0]).toBe(one);
+    expect(all("word")[1]).toBe(two);
+    end(two);
+    expect(state()).toBeNull();
+    end(all("word")[2]);
+    expect(state()).toBe("done");
+  });
+
+  it("is done when a shorter text ends on a word that has arrived", () => {
+    const { rerender } = render(<BlurText>One two three</BlurText>);
+    expect(state()).toBeNull();
+    setAnimations([]);
+    rerender(<BlurText>One</BlurText>);
+    expect(state()).toBe("done");
+  });
+
+  it("plays again with a new key", () => {
+    const { rerender } = render(<BlurText key="1">Light</BlurText>);
+    end(all("word")[0]);
+    expect(state()).toBe("done");
+    rerender(<BlurText key="2">Light</BlurText>);
+    expect(state()).toBeNull();
+  });
+
+  it("is held again each time it leaves the screen with replay, and keeps the prop to itself", () => {
+    render(<BlurText replay>Light</BlurText>);
+    expect(root()).not.toHaveAttribute("replay");
+    see(true);
+    end(all("word")[0]);
+    expect(state()).toBe("done");
+    see(false);
+    expect(state()).toBe("armed");
+    see(true);
+    expect(state()).toBe("playing");
+  });
+
+  it("stays held on another element, and plays there", () => {
+    const { rerender } = render(<BlurText render={<h1 />}>Light</BlurText>);
+    see(false);
+    rerender(<BlurText render={<h2 />}>Light</BlurText>);
+    expect(root().tagName).toBe("H2");
+    expect(state()).toBe("armed");
+    see(true);
+    expect(state()).toBe("playing");
+  });
+
+  it("shows all of its text when the link that holds it takes keyboard focus", () => {
+    render(
+      <a href="#x">
+        <BlurText>Light</BlurText>
+      </a>,
+    );
+    const link = screen.getByRole("link");
+    // jsdom's own :focus-visible is no guide.
+    vi.spyOn(link, "matches").mockImplementation(
+      (s) => s === ":focus-visible" || Element.prototype.matches.call(link, s),
+    );
+    see(false);
+    expect(state()).toBe("armed");
+    act(() => link.focus());
+    expect(state()).toBe("done");
+    see(false);
+    expect(state()).toBe("done");
+  });
+
+  it("has no data-reveal on the server", () => {
+    expect(renderToString(<BlurText>Light</BlurText>)).not.toMatch(/data-reveal="/);
   });
 });
