@@ -184,7 +184,7 @@ export default {
     {
       keys: "Arrow Left or Arrow Right",
       action:
-        "Moves to the box of the same series in the next group. In a horizontal chart between the boxes of a group.",
+        "Moves to the box of the same series in the next group, or to the one nearest to it. In a horizontal chart between the boxes of a group.",
     },
     {
       keys: "Arrow Up or Arrow Down",

@@ -88,6 +88,15 @@ describe("BoxPlot", () => {
     expect(new Set(heights(slots("box")[0]))).toEqual(new Set([middle]));
   });
 
+  it("writes medians far apart without losing the digits of a small box", () => {
+    const data = [
+      ...rowsOf("North", [0.0011, 0.0012, 0.0013, 0.0014, 0.0015]),
+      ...rowsOf("South", south),
+    ];
+    render(chart({ data }));
+    expect(slider().getAttribute("aria-valuetext")).toContain("Middle half 0.0012 to 0.0014");
+  });
+
   it("counts the outliers that it doesn't show, and leaves the axis to the whiskers", () => {
     const { rerender } = render(chart());
     const top = () => Number(slots("tick").at(-1)?.textContent);
@@ -178,6 +187,15 @@ describe("BoxPlot", () => {
       expect(slider().getAttribute("aria-valuetext")).toMatch(/^South, After/);
       fireEvent.keyDown(slider(), { key: "ArrowUp" });
       expect(slider().getAttribute("aria-valuetext")).toMatch(/^South, Before: Median 12/);
+    });
+
+    it("reaches a group that has no box of the series one is on", () => {
+      const some = [...rowsOf("North", north, "before"), ...rowsOf("South", south, "after")];
+      render(chart({ data: some, split }));
+      fireEvent.keyDown(slider(), { key: "ArrowRight" });
+      expect(slider().getAttribute("aria-valuetext")).toMatch(/^South, After/);
+      fireEvent.keyDown(slider(), { key: "ArrowLeft" });
+      expect(slider().getAttribute("aria-valuetext")).toMatch(/^North, Before/);
     });
 
     it("centres the box that is left when the other is switched off", async () => {

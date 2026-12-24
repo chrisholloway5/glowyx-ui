@@ -236,8 +236,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BoxPlot(
     [boxes, outliers],
   );
 
+  // The digits that the smallest box needs: its quartiles would read alike with those that tell the medians apart.
+  const [smallest] = all
+    .filter(({ q1, q3 }) => q3 > q1)
+    .sort((a, b) => a.q3 - a.q1 - (b.q3 - b.q1));
   const number = exactFormat(
-    all.map(({ median }) => median),
+    smallest ? [smallest.q1, smallest.q3] : all.map(({ median }) => median),
     locale,
     props.format,
   );
@@ -349,16 +353,23 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BoxPlot(
           });
           return nearest;
         },
-        // From group to group the reader stays with one series.
+        // From group to group the reader stays with one series, or comes to the box nearest to it where that has none.
         step: (from, key) => {
           const by = key === "ArrowRight" || key === "ArrowDown" ? 1 : -1;
           const along = (key === "ArrowLeft" || key === "ArrowRight") === upright;
           const here = stops[from];
           if (!key.startsWith("Arrow") || !here) return null;
+          if (!along) return stops[from + by]?.row === here.row ? from + by : from;
+          const aside = ({ series }: ChartFrameMark) =>
+            Math.abs((series ?? 0) - (here.series ?? 0));
+          let best = here;
           for (let i = from + by; stops[i]; i += by) {
-            if (along ? stops[i]?.series === here.series : stops[i]?.row === here.row) return i;
+            const stop = stops[i] as ChartFrameMark;
+            if (stop.row === here.row) continue;
+            if (best !== here && stop.row !== best.row) break;
+            if (best === here || aside(stop) < aside(best)) best = stop;
           }
-          return from;
+          return stops.indexOf(best);
         },
       }}
       text={text}
