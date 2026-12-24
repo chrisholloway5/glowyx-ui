@@ -92,17 +92,18 @@ export function Command({
   return (
     <div
       className={cn(
-        "code flex min-w-0 items-center gap-2 rounded-lg border border-border bg-muted p-1.5 ps-4",
+        "code flex min-w-0 flex-wrap items-center justify-end gap-2 rounded-lg border border-border bg-muted p-1.5 ps-4",
         className,
       )}
     >
-      {/* On a phone it wraps, so that nothing is hidden. Wider windows scroll it, and only a line that
+      {/* With large text the button goes under the command, which would be a few letters wide beside it.
+          On a phone it wraps, so that nothing is hidden. Wider windows scroll it, and only a line that
           does so takes the focus. */}
       <code
         ref={line}
         dir="ltr"
         {...(scrolls && { tabIndex: 0, role: "group", "aria-label": what })}
-        className="min-w-0 flex-1 rounded-sm font-mono text-code leading-8 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring max-sm:py-1 max-sm:leading-5 max-sm:wrap-anywhere sm:overflow-x-auto sm:whitespace-nowrap"
+        className="min-w-0 flex-1 basis-40 rounded-sm font-mono text-code leading-8 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring max-sm:py-1 max-sm:leading-5 max-sm:wrap-anywhere sm:overflow-x-auto sm:whitespace-nowrap"
       >
         {program}
         {rest.length > 0 ? <span className="s"> {rest.join(" ")}</span> : null}

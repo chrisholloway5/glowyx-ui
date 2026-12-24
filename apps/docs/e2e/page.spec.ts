@@ -84,6 +84,26 @@ test("while motion is paused for the site, an example that moves waits for a pre
   await expect(example.getByText("Slow and calm")).toBeVisible();
 });
 
+test("a page fits a 320px phone at twice the text size, with its commands in words", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/docs/components/select/");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const manual = await openManual(page);
+  await manual.locator("summary").first().scrollIntoViewIfNeeded();
+  await expect(manual.locator("pre").first()).toContainText('"use client";');
+  const wider = await page
+    .locator("main section")
+    .evaluateAll((sections) =>
+      sections.filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.id || el.innerHTML),
+    );
+  expect(wider).toEqual([]);
+  // The Copy button stands under the command, which has the width to itself.
+  const command = await manual.locator(".code > code").first().boundingBox();
+  expect(command?.width).toBeGreaterThan(200);
+});
+
 test("a page leads on to what the piece is made of and to the next ones", async ({ page }) => {
   await page.goto("/docs/components/icon-button/");
   const path = page.getByRole("navigation", { name: "Path" });
