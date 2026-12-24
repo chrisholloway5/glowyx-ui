@@ -79,7 +79,9 @@ export interface UsePasskeyOptions {
 
 /** What TypeScript 5 doesn't know of a browser. */
 interface Signals {
-  signalUnknownCredential?: (options: { rpId: string; credentialId: string }) => Promise<void>;
+  signalUnknownCredential?:
+    | ((options: { rpId: string; credentialId: string }) => Promise<void>)
+    | undefined;
 }
 
 export interface UsePasskeyReturn {
