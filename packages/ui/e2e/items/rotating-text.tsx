@@ -66,3 +66,15 @@ export function Phrases() {
     ),
   );
 }
+
+/** One slide over another, which is hidden. */
+export function Slides() {
+  return (
+    <div style={{ position: "relative", height: 60 }}>
+      <h2 style={{ position: "absolute", margin: 0 }}>Ship today</h2>
+      <h2 style={{ position: "absolute", margin: 0, visibility: "hidden" }}>
+        Grow <RotatingText words={["slowly", "steadily"]} interval={0.3} />
+      </h2>
+    </div>
+  );
+}

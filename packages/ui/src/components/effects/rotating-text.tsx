@@ -33,7 +33,8 @@ const styles = [
   `@media (prefers-reduced-motion: reduce),print{${root} [data-rotating-text-final]{display:block}${root} [data-rotating-text-final] ~ [data-rotating-text-slot]{display:none}}`,
   "@media screen and (prefers-reduced-motion: no-preference){",
   `${root} [data-rotating-text-pair]:not([data-ended]){animation:glowyx-rotating-text-clock var(--glowyx-rotating-text-total) linear}`,
-  `${root} [data-state=out]{visibility:visible;animation:glowyx-rotating-text-close ${wipe} forwards}`,
+  // Inherited, not visible: a word must not show in a slide or a panel that is hidden.
+  `${root} [data-state=out]{visibility:inherit;animation:glowyx-rotating-text-close ${wipe} forwards}`,
   `${root} [data-state=out] [data-rotating-text-hold]{animation:glowyx-rotating-text-close-hold ${wipe} forwards}`,
   `${root} [data-state=in]{animation:glowyx-rotating-text-open ${wipe}}`,
   `${root} [data-state=in] [data-rotating-text-hold]{animation:glowyx-rotating-text-open-hold ${wipe}}`,

@@ -274,3 +274,21 @@ test("the widest phrase stays on one line at any size", async ({ page }) => {
   expect(lines).toBe(300);
   expect(broken).toEqual([]);
 });
+
+/** Holds a change at so many ms, and gives what is painted of each word. Call it during a change. */
+const heldAt = (root: Locator, at: number) =>
+  root.evaluate((el, at) => {
+    for (const animation of el.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = at;
+    }
+    return [...el.querySelectorAll("[data-state] [data-rotating-text-ink]")].map(
+      (ink) => getComputedStyle(ink).visibility,
+    );
+  }, at);
+
+test("in a hidden slide, no word shows while it changes", async ({ page }) => {
+  const root = await open(page, "Slides");
+  await expect(root.locator("[data-state=out]")).toBeAttached();
+  expect(await heldAt(root, 200)).toEqual(["hidden", "hidden"]);
+});
