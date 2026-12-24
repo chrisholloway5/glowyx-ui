@@ -1,0 +1,83 @@
+import { Marquee, type MarqueeProps } from "glowyx-ui";
+import { type ReactNode, useState } from "react";
+
+const names = ["Halden", "Fernmoor", "Quillet", "Ostrava", "Pikework", "Lumenry", "Tarnholt"];
+const links = names.map((name) => (
+  <a key={name} href={`#${name}`} style={{ padding: 4 }}>
+    {name}
+  </a>
+));
+const words = names.map((name) => <span key={name}>{name} ships with us</span>);
+
+function Row({ children, ...props }: MarqueeProps & { children: ReactNode }) {
+  const [paused, setPaused] = useState(false);
+  const [reverse, setReverse] = useState(false);
+  return (
+    <main>
+      <button type="button" onClick={() => setPaused(!paused)}>
+        {paused ? "Resume motion" : "Pause motion"}
+      </button>
+      <Marquee {...props} paused={paused} reverse={reverse}>
+        {children}
+      </Marquee>
+      <button type="button" onClick={() => setReverse(!reverse)}>
+        Turn
+      </button>
+    </main>
+  );
+}
+
+export const Links = () => <Row>{links}</Row>;
+export const Words = () => <Row>{words}</Row>;
+/** One press stops the row, turns it round, or starts it again the other way. */
+export function Both() {
+  const [turned, setTurned] = useState(false);
+  return (
+    <main>
+      <button type="button" onClick={() => setTurned(!turned)}>
+        {turned ? "Go on" : "Stop and turn"}
+      </button>
+      <Marquee paused={turned} reverse={turned}>
+        {words}
+      </Marquee>
+      <p>Below</p>
+    </main>
+  );
+}
+/** The caller's own border and padding must not shift the row. */
+export const Bordered = () => <Row style={{ border: "4px solid", paddingInline: 16 }}>{words}</Row>;
+/** Buttons, because Safari's Tab key skips links. */
+export const Buttons = () => (
+  <Row>
+    {names.map((name) => (
+      <button key={name} type="button">
+        {name}
+      </button>
+    ))}
+  </Row>
+);
+/** One item wider than the window, with something to reach at its far end. */
+export const Wide = () => (
+  <Row>
+    <div style={{ display: "flex", justifyContent: "space-between", width: 700 }}>
+      <button type="button">First</button>
+      <button type="button">Last</button>
+    </div>
+  </Row>
+);
+/** The row starts below the fold, in a parent that would grow with it. */
+export const Below = () => (
+  <main>
+    <button type="button">Start</button>
+    <div style={{ height: "150vh" }} />
+    <div style={{ display: "grid" }}>
+      <Marquee>
+        {names.map((name) => (
+          <button key={name} type="button">
+            {name}
+          </button>
+        ))}
+      </Marquee>
+    </div>
+  </main>
+);
