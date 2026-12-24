@@ -494,7 +494,7 @@ for (const width of [320, 500, 800, 1200]) {
       return {
         box: edges(el),
         labels: labels
-          .filter(({ label }) => !label.hasAttribute("data-hidden"))
+          .filter(({ label }) => getComputedStyle(label).visibility === "visible")
           .map(({ label, ...place }) => place),
       };
     });

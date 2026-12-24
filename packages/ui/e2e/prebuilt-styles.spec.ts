@@ -1491,8 +1491,12 @@ for (const [condition, host] of [
         width: number;
       };
       const labels = await root
-        .locator("[data-slot=line-chart-x-label]:not([data-hidden])")
-        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
+        .locator("[data-slot=line-chart-x-label]")
+        .evaluateAll((els) =>
+          els
+            .filter((el) => getComputedStyle(el).visibility === "visible")
+            .map((el) => el.getBoundingClientRect()),
+        );
       expect(labels.length).toBeGreaterThan(1);
       for (const label of labels) {
         expect(label.left).toBeGreaterThanOrEqual(axis.x - 0.5);
@@ -1513,20 +1517,20 @@ for (const [condition, host] of [
             const axis = root.locator(`[data-slot=${chart}-x-axis]`);
             if (resizeObserver === "live") await expect(axis).toHaveAttribute("data-measured", "");
             const axisBox = (await axis.boundingBox()) as { x: number; width: number };
-            const labels = await root
-              .locator(`[data-slot=${chart}-x-label]:not([data-hidden])`)
-              .evaluateAll((els) =>
-                els
-                  .map((el) => {
-                    const box = el.getBoundingClientRect();
-                    return {
-                      left: box.left,
-                      right: box.right,
-                      cut: el.scrollWidth > el.clientWidth + 1,
-                    };
-                  })
-                  .sort((a, b) => a.left - b.left),
-              );
+            const labels = await root.locator(`[data-slot=${chart}-x-label]`).evaluateAll((els) =>
+              els
+                // What a person sees, whatever its attributes say.
+                .filter((el) => getComputedStyle(el).visibility === "visible")
+                .map((el) => {
+                  const box = el.getBoundingClientRect();
+                  return {
+                    left: box.left,
+                    right: box.right,
+                    cut: el.scrollWidth > el.clientWidth + 1,
+                  };
+                })
+                .sort((a, b) => a.left - b.left),
+            );
             expect(labels.length, `${id} at ${width}px`).toBeGreaterThan(1);
             for (const [i, label] of labels.entries()) {
               const next = labels[i + 1];

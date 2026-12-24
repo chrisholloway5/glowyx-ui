@@ -530,9 +530,9 @@ for (const [width, columns, tiles] of [
       await expect
         .poll(() =>
           axis.evaluate((el) => {
-            const boxes = [...el.querySelectorAll("[data-slot$=-x-label]:not([data-hidden])")].map(
-              (label) => label.getBoundingClientRect(),
-            );
+            const boxes = [...el.querySelectorAll("[data-slot$=-x-label]")]
+              .filter((label) => getComputedStyle(label).visibility === "visible")
+              .map((label) => label.getBoundingClientRect());
             const overlaps = boxes.filter((box, i) => box.left < (boxes[i - 1]?.right ?? 0));
             return { some: boxes.length > 0, overlaps: overlaps.length };
           }),
