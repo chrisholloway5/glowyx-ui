@@ -105,4 +105,8 @@ export default {
     "Dock is a named navigation landmark with a list of links. Each label is the item's real name: it shows on hover and on keyboard focus, and is always visible on phones, on tablets without a mouse, and in narrow windows. Every target is at least 44 pixels. Mark the page you are on with `aria-current`.",
   motion:
     "Icons grow with transforms only, so nothing around the dock moves. With reduced motion nothing grows: the label and the lamp still show.",
+  size: {
+    limit: 3_700,
+    why: "It is two parts in one file, with the lens that moves them, the rules that place one or two labels, and the CSS for labels above, below and under the icons.",
+  },
 } as const satisfies Item;

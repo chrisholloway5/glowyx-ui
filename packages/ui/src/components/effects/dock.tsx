@@ -140,7 +140,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
 ) {
   const ref = useRef<HTMLElement>(null);
   const bar = useRef<{
-    box?: PointerFrame["box"];
+    box?: PointerFrame["box"] | undefined;
     cells: Cell[];
     /** The labels float, and there is one row. */
     lens: boolean;
