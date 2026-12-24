@@ -282,7 +282,7 @@ export default function GettingStarted() {
       </Section>
 
       <Section id="coming-from-shadcn-ui" title="Coming from shadcn/ui">
-        <P>Most parts have the names you know. These differ:</P>
+        <P>Most parts have the names you know. These names, props and values differ:</P>
         <ShadcnNames />
       </Section>
 
@@ -315,7 +315,8 @@ export default function GettingStarted() {
         <P>
           Every part has a <InlineCode>data-slot</InlineCode> for your CSS to select, such as{" "}
           <InlineCode>[data-slot=&quot;dialog-title&quot;]</InlineCode>, and the names are stable.
-          The effects have the class <InlineCode>glowyx</InlineCode> instead.
+          The effects have <InlineCode>[data-glowyx-aurora]</InlineCode> and{" "}
+          <InlineCode>[data-glowyx-gradient-text]</InlineCode> instead.
         </P>
       </Section>
 

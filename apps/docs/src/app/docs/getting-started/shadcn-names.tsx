@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "glowyx-ui";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { InlineCode } from "../../../site/prose";
 
 interface NameRow {
@@ -7,54 +7,134 @@ interface NameRow {
   shadcn: string[];
   /** What to write instead. */
   glowyx: string[];
-  note?: string;
+  note?: ReactNode;
 }
 
-/** Where a name of shadcn/ui's differs from ours. The other parts have the same names in both. */
+/**
+ * Where shadcn/ui's names and ours differ. The first three rows are in most code that comes from
+ * there; the other parts have the same names in both.
+ */
 export const shadcnNames: NameRow[] = [
+  {
+    shadcn: ["asChild"],
+    glowyx: ["render={<Button />}"],
+    note: "The text stays in the trigger, not in the Button.",
+  },
+  {
+    shadcn: ["onSelect"],
+    glowyx: ["onClick"],
+    note: (
+      <>
+        On a menu item. <InlineCode>onSelect</InlineCode> gives no error there, and never runs.
+      </>
+    ),
+  },
+  {
+    shadcn: ["<Select>"],
+    glowyx: ["<Select items={…}>"],
+    note: (
+      <>
+        Such as <InlineCode>{'{ pro: "Pro plan" }'}</InlineCode>. Without it, a closed Select shows
+        the value, not its label.
+      </>
+    ),
+  },
   {
     shadcn: ["DropdownMenu", "DropdownMenuItem"],
     glowyx: ["Menu", "MenuItem"],
     note: "The other parts lose Dropdown in the same way.",
   },
-  { shadcn: ["DropdownMenuSubContent"], glowyx: ["MenuContent"], note: "Inside MenuSub." },
+  {
+    shadcn: ["DropdownMenuSubContent"],
+    glowyx: ["MenuContent"],
+    note: (
+      <>
+        Inside <InlineCode>MenuSub</InlineCode>.
+      </>
+    ),
+  },
   {
     shadcn: ["ContextMenuItem", "ContextMenuSeparator"],
     glowyx: ["MenuItem", "MenuSeparator"],
-    note: "ContextMenuContent holds the same parts as MenuContent.",
+    note: (
+      <>
+        <InlineCode>ContextMenuContent</InlineCode> holds the same parts as{" "}
+        <InlineCode>MenuContent</InlineCode>.
+      </>
+    ),
   },
   {
     shadcn: ["DropdownMenuLabel", "ComboboxLabel", "SelectLabel"],
     glowyx: ["MenuGroupLabel", "ComboboxGroupLabel", "SelectGroupLabel"],
-    note: "To label the Select itself, use SelectFieldLabel.",
+    note: (
+      <>
+        Only inside a <InlineCode>MenuGroup</InlineCode>, <InlineCode>ComboboxGroup</InlineCode> or{" "}
+        <InlineCode>SelectGroup</InlineCode>: anywhere else, the popup throws when it opens. To
+        label the Select itself, use <InlineCode>SelectFieldLabel</InlineCode>.
+      </>
+    ),
   },
   { shadcn: ["HoverCard"], glowyx: ["PreviewCard"] },
   {
     shadcn: ["Sheet"],
     glowyx: ["Drawer"],
-    note: "side goes on Drawer, not on its content.",
+    note: (
+      <>
+        Put <InlineCode>side</InlineCode> on Drawer, not on its content.
+      </>
+    ),
   },
   {
     shadcn: ["AlertDialogAction", "AlertDialogCancel"],
     glowyx: ["AlertDialogClose"],
-    note: "For both. Pass your Button to its render prop.",
+    note: (
+      <>
+        For both. Pass your Button to <InlineCode>render</InlineCode>.
+      </>
+    ),
   },
   { shadcn: ["Breadcrumb", "BreadcrumbItem"], glowyx: ["Breadcrumbs", "BreadcrumbsItem"] },
   { shadcn: ["PaginationContent"], glowyx: ["PaginationList"] },
-  { shadcn: ["isActive"], glowyx: ["current"], note: "On PaginationLink." },
+  {
+    shadcn: ["isActive"],
+    glowyx: ["current"],
+    note: (
+      <>
+        On <InlineCode>PaginationLink</InlineCode>.
+      </>
+    ),
+  },
   { shadcn: ["ToggleGroupItem"], glowyx: ["Toggle"] },
   { shadcn: ["FieldSet", "FieldLegend"], glowyx: ["Fieldset", "FieldsetLegend"] },
   {
     shadcn: ['variant="destructive"'],
     glowyx: ['variant="error"'],
-    note: "On Badge and Alert. Button and MenuItem keep destructive.",
+    note: (
+      <>
+        On Badge and Alert. Button and <InlineCode>MenuItem</InlineCode> keep{" "}
+        <InlineCode>destructive</InlineCode>.
+      </>
+    ),
   },
   {
     shadcn: ['size="default"'],
     glowyx: ['size="md"'],
-    note: "Button takes both, and icon-xs, icon-sm and icon-lg as well.",
+    note: (
+      <>
+        Button takes both, and <InlineCode>icon-xs</InlineCode>, <InlineCode>icon-sm</InlineCode>{" "}
+        and <InlineCode>icon-lg</InlineCode> as well.
+      </>
+    ),
   },
-  { shadcn: ["dialog-overlay"], glowyx: ["dialog-backdrop"], note: "The data-slot in Dialog." },
+  {
+    shadcn: ["dialog-overlay"],
+    glowyx: ["dialog-backdrop"],
+    note: (
+      <>
+        The <InlineCode>data-slot</InlineCode> in Dialog.
+      </>
+    ),
+  },
 ];
 
 function Codes({ codes }: { codes: string[] }) {
@@ -83,7 +163,7 @@ export function ShadcnNames() {
             </TableCell>
             <TableCell className="align-top leading-7">
               <Codes codes={row.glowyx} />
-              {row.note ? <p className="text-muted-foreground">{row.note}</p> : null}
+              {row.note ? <p className="mt-1 text-muted-foreground leading-5">{row.note}</p> : null}
             </TableCell>
           </TableRow>
         ))}

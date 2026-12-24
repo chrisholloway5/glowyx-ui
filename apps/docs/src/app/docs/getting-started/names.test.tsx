@@ -1,0 +1,218 @@
+// @vitest-environment jsdom
+
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  Alert,
+  Aurora,
+  Badge,
+  Button,
+  Combobox,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DrawerContent,
+  DrawerTitle,
+  GradientText,
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuTrigger,
+  PaginationLink,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "glowyx-ui";
+import { Component, type ReactElement, type ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+/** What "Coming from shadcn/ui" and "Style a part" say of props, values and slots. tsc checks the values. */
+
+let errors: string[];
+
+class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: Error) {
+    errors.push(error.message);
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+const show = (element: ReactElement) =>
+  act(async () => void render(<Boundary>{element}</Boundary>));
+
+beforeEach(() => {
+  errors = [];
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe("the names table", () => {
+  it.each([
+    [
+      "MenuGroupLabel",
+      MenuGroup,
+      (label: ReactNode) => (
+        <Menu defaultOpen>
+          <MenuContent>{label}</MenuContent>
+        </Menu>
+      ),
+      MenuGroupLabel,
+    ],
+    [
+      "ComboboxGroupLabel",
+      ComboboxGroup,
+      (label: ReactNode) => (
+        <Combobox defaultOpen items={["Pro"]}>
+          <ComboboxInput aria-label="Plan" />
+          <ComboboxContent>{label}</ComboboxContent>
+        </Combobox>
+      ),
+      ComboboxGroupLabel,
+    ],
+    [
+      "SelectGroupLabel",
+      SelectGroup,
+      (label: ReactNode) => (
+        <Select defaultOpen>
+          <SelectTrigger aria-label="Plan" />
+          <SelectContent>{label}</SelectContent>
+        </Select>
+      ),
+      SelectGroupLabel,
+    ],
+  ] as const)(
+    "%s throws outside its group, and works inside it",
+    async (_, Group, popup, GroupLabel) => {
+      await show(popup(<GroupLabel>Plans</GroupLabel>));
+      expect(errors.join()).toMatch(/GroupContext is missing|#\d+/);
+      cleanup();
+      errors = [];
+      await show(
+        popup(
+          <Group>
+            <GroupLabel>Plans</GroupLabel>
+          </Group>,
+        ),
+      );
+      expect(errors).toEqual([]);
+      expect(screen.getByText("Plans")).toBeTruthy();
+    },
+  );
+
+  it("takes render where Radix takes asChild", async () => {
+    await show(
+      <Dialog>
+        <DialogTrigger render={<Button />}>Open</DialogTrigger>
+      </Dialog>,
+    );
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.getByRole("button").className).toContain("glowyx");
+  });
+
+  it("calls onClick on a menu item, and never onSelect", async () => {
+    const onClick = vi.fn();
+    const onSelect = vi.fn();
+    await show(
+      <Menu defaultOpen>
+        <MenuTrigger>Open</MenuTrigger>
+        <MenuContent>
+          <MenuItem onClick={onClick} onSelect={onSelect}>
+            Profile
+          </MenuItem>
+        </MenuContent>
+      </Menu>,
+    );
+    await act(async () => void fireEvent.click(screen.getByText("Profile")));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("shows a closed Select's label only with items", async () => {
+    const plan = (items?: Record<string, string>) => (
+      <Select items={items} defaultValue="pro">
+        <SelectTrigger aria-label="Plan">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="pro">Pro plan</SelectItem>
+        </SelectContent>
+      </Select>
+    );
+    await show(plan());
+    expect(screen.getByRole("combobox").textContent).toBe("pro");
+    cleanup();
+    await show(plan({ pro: "Pro plan" }));
+    expect(screen.getByRole("combobox").textContent).toBe("Pro plan");
+  });
+
+  it("names props and values that do something", async () => {
+    await show(
+      <>
+        <PaginationLink href="/" current>
+          1
+        </PaginationLink>
+        <Badge variant="error">Failed</Badge>
+        <Badge>Draft</Badge>
+        <Alert variant="error">Not saved</Alert>
+        <Button variant="destructive" size="md">
+          Delete
+        </Button>
+        <Button size="default">Save</Button>
+        <Button size="icon-xs" aria-label="xs" />
+        <Button size="icon-sm" aria-label="sm" />
+        <Button size="icon-lg" aria-label="lg" />
+        <Drawer defaultOpen side="left">
+          <DrawerContent>
+            <DrawerTitle>Filters</DrawerTitle>
+          </DrawerContent>
+        </Drawer>
+      </>,
+    );
+    expect(errors).toEqual([]);
+    expect(screen.getByText("1").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByText("Failed").className).not.toBe(screen.getByText("Draft").className);
+  });
+});
+
+describe("the hooks for your own CSS", () => {
+  it("are on a Dialog's title and backdrop, and on the effects", async () => {
+    await show(
+      <>
+        <Aurora />
+        <GradientText>Hello</GradientText>
+        <Button>Save</Button>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Delete?</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </>,
+    );
+    const count = (selector: string) => document.querySelectorAll(selector).length;
+    expect(count('[data-slot="dialog-title"]')).toBe(1);
+    // The frames lane renames the slot: take the old name out once it is in.
+    expect(count('[data-slot="dialog-backdrop"], [data-slot="dialog-overlay"]')).toBe(1);
+    expect(count("[data-glowyx-aurora]")).toBe(1);
+    expect(count("[data-glowyx-gradient-text]")).toBe(1);
+  });
+});
