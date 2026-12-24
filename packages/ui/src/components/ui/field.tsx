@@ -2,7 +2,8 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
-import { createContext, forwardRef, useContext } from "react";
+import { createContext, forwardRef, useContext, useEffect, useState } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -23,15 +24,21 @@ const labelText =
  * plain form never checks a Field's constraints on submit.
  */
 export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { className, invalid, ...props },
-  ref,
+  { className, invalid, validationMode, ...props },
+  forwardedRef,
 ) {
+  // After a submit Base UI checks a control again whenever its value changes. When a group goes back
+  // to its default because its form reset, nobody has answered: the Field lets that change pass.
+  const { key: resets, ref } = useFormReset(forwardedRef);
+  const [settled, setSettled] = useState(resets);
+  useEffect(() => setSettled(resets), [resets]);
   return (
     <FieldInvalidContext.Provider value={invalid === true}>
       <BaseField.Root
         ref={ref}
         data-slot="field"
         invalid={invalid}
+        validationMode={settled === resets ? validationMode : "onBlur"}
         className={mergeClassName([holdHiddenInputs, "flex flex-col gap-1.5"], className)}
         {...props}
       />

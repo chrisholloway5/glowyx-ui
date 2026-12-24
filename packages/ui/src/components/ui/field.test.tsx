@@ -1,10 +1,12 @@
-import { render, screen } from "@testing-library/react";
+import { Form } from "@base-ui/react/form";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type ReactElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
+import { Checkbox, CheckboxGroup } from "./checkbox.js";
 import {
   Field,
   FieldDescription,
@@ -15,6 +17,7 @@ import {
   FieldsetLegend,
 } from "./field.js";
 import { Input } from "./input.js";
+import { RadioGroup, RadioGroupItem } from "./radio-group.js";
 import { Switch } from "./switch.js";
 
 describe("Field", () => {
@@ -70,6 +73,65 @@ describe("Field", () => {
     await userEvent.clear(input);
     await userEvent.tab();
     expect(await screen.findByText("Enter your name.")).toBeVisible();
+  });
+
+  const given = (value: unknown) => (String(value ?? "") ? null : "Answer this.");
+  it.each<[string, ReactElement]>([
+    [
+      "a CheckboxGroup, checked by validate",
+      <Field key="1" name="topics" validate={given}>
+        <CheckboxGroup aria-label="Topics">
+          <Checkbox aria-label="News" value="news" />
+        </CheckboxGroup>
+        <FieldError />
+      </Field>,
+    ],
+    [
+      "a RadioGroup, checked by validate at each change",
+      <Field key="2" name="plan" validate={given} validationMode="onChange">
+        <RadioGroup aria-label="Plan">
+          <RadioGroupItem aria-label="Pro" value="pro" />
+        </RadioGroup>
+        <FieldError />
+      </Field>,
+    ],
+    [
+      "a CheckboxGroup with a required option",
+      <Field key="3" name="terms">
+        <CheckboxGroup aria-label="Terms">
+          <Checkbox aria-label="Agree" value="agree" required />
+        </CheckboxGroup>
+        <FieldError>Answer this.</FieldError>
+      </Field>,
+    ],
+    [
+      "a RadioGroup with a required option",
+      <Field key="4" name="plan">
+        <RadioGroup aria-label="Plan">
+          <RadioGroupItem aria-label="Pro" value="pro" required />
+        </RadioGroup>
+        <FieldError>Answer this.</FieldError>
+      </Field>,
+    ],
+  ])("shows no error on %s, when its form resets after a save", async (_, field) => {
+    const { container } = render(
+      <Form>
+        {field}
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const save = () => userEvent.click(screen.getByRole("button", { name: "Save" }));
+    const option = () => screen.getByLabelText(/News|Pro|Agree/, { selector: "[role]" });
+    await userEvent.click(option());
+    await save();
+    await act(async () => form.reset());
+    expect(option()).not.toBeChecked();
+    expect(screen.queryByText("Answer this.")).toBeNull();
+    // An answer that is needed is still asked for.
+    await save();
+    expect(screen.getByText("Answer this.")).toBeInTheDocument();
   });
 
   it("disables its control and marks its label when disabled", () => {

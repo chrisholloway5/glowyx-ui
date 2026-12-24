@@ -8,6 +8,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useState,
 } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
@@ -25,7 +26,7 @@ const focusedBeside = (node: Element) =>
  * by the `name` of their Field, and only when its reply comes.
  */
 export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
-  { className, children, errors, onSubmitCapture, ...props },
+  { className, children, errors, onSubmitCapture, onResetCapture, ...props },
   ref,
 ) {
   // Moving the focus is what makes a screen reader read an error. After Enter in the first wrong
@@ -66,12 +67,32 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
   }, [errors, speakIfFocusStayed]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // React 19 resets a form after its action, also when the reply holds errors. A Radio Group or
+  // Checkbox Group goes back to its default then, which Base UI takes for an answer and drops the
+  // error that has just come. So errors that come with a reset are handed over twice, the second
+  // time as a copy in the render that changes the groups.
+  const [given, setGiven] = useState({ of: errors, errors });
+  if (given.of !== errors) setGiven({ of: errors, errors });
+  const settledErrors = useRef(errors);
+  useEffect(() => {
+    settledErrors.current = errors;
+  }, [errors]);
+
   return (
     <BaseForm
       ref={ref}
       data-slot="form"
       className={mergeClassName("relative flex flex-col gap-6", className)}
-      errors={errors}
+      errors={given.errors}
+      onResetCapture={(event) => {
+        onResetCapture?.(event);
+        const before = settledErrors.current;
+        queueMicrotask(() =>
+          setGiven((last) =>
+            last.of === before ? last : { of: last.of, errors: last.of && { ...last.of } },
+          ),
+        );
+      }}
       onSubmitCapture={(event) => {
         onSubmitCapture?.(event);
         submittedFrom.current = focusedBeside(event.currentTarget);

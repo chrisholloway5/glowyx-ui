@@ -230,21 +230,66 @@ test("a page that moves the focus in the same step as the reset keeps it there",
   }
 });
 
-test("a server's errors stay on controls that nobody touched when the action's reset follows them", async ({
+/** Answers everything `form` asks, and leaves the focus in the last answer. */
+async function answerAll(form: Locator) {
+  await form.getByRole("textbox").fill("ada@example.com");
+  await form.getByRole("switch").click();
+  for (const box of await form.getByRole("checkbox").all()) await box.click();
+  for (const radio of await form.getByRole("radio").all()) await radio.click();
+}
+
+const errorsOf = (form: Locator) => form.locator("[data-slot=field-error]").allTextContents();
+/** Long enough for a control that starts again to have done so. */
+const settle = (page: Page) => page.evaluate(() => new Promise((done) => setTimeout(done, 200)));
+
+for (const answered of [true, false]) {
+  test(`a server's errors stay on controls that ${answered ? "had an answer" : "nobody touched"} when the action's reset follows them`, async ({
+    page,
+  }) => {
+    await open(page);
+    const form = page.getByTestId("rejected");
+    if (answered) await answerAll(form);
+    await form.getByRole("button", { name: "Send" }).click();
+    await expect(form.getByText("Email is taken")).toBeVisible();
+    await settle(page);
+    const all = ["Plan is sold out", "Topics are closed", "Weekly is over", "Email is taken"];
+    expect(await errorsOf(form)).toEqual(all);
+    expect(await shown(form)).toEqual([]);
+    await expect(form.getByRole("radio")).toBeFocused();
+
+    // An answer takes the error with it, and a reset that brings none doesn't bring it back.
+    await form.getByRole("radio").click();
+    await form.getByRole("checkbox").click();
+    await expect.poll(() => errorsOf(form)).toEqual(all.slice(2));
+    await form.evaluate((element) => (element as HTMLFormElement).reset());
+    await settle(page);
+    expect(await shown(form)).toEqual([]);
+    expect(await errorsOf(form)).toEqual(all.slice(2));
+  });
+}
+
+test("a form that is saved and starts again shows no error until it is sent empty", async ({
   page,
 }) => {
   await open(page);
-  const form = page.getByTestId("rejected");
+  const form = page.getByTestId("accepted");
+  for (const saves of ["1", "2"]) {
+    await answerAll(form);
+    await form.getByRole("button", { name: "Send" }).click();
+    await expect(form).toHaveAttribute("data-saves", saves);
+    await settle(page);
+    expect(await shown(form)).toEqual([]);
+    expect(await errorsOf(form)).toEqual([]);
+  }
+  await answerAll(form);
+  await form.getByRole("button", { name: "Reset" }).click();
+  await settle(page);
+  expect(await shown(form)).toEqual([]);
+  expect(await errorsOf(form)).toEqual([]);
+
   await form.getByRole("button", { name: "Send" }).click();
-  await expect(form.getByText("Email is taken")).toBeVisible();
-  // Long enough for a control that starts again to have done so.
-  await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
-  expect(await form.locator("[data-slot=field-error]").allTextContents()).toEqual([
-    "Plan is sold out",
-    "Topics are closed",
-    "Weekly is over",
-    "Email is taken",
-  ]);
+  await expect.poll(() => errorsOf(form)).toHaveLength(7);
+  await expect(form).toHaveAttribute("data-saves", "2");
 });
 
 /** The control in one of the fixture's states, such as "checkbox-on-disabled". */

@@ -1,5 +1,4 @@
 // Checkbox, Radio Group and Switch in forms that reset, and in every state: choices.spec.ts.
-import { Form } from "@base-ui/react/form";
 import {
   Button,
   Checkbox,
@@ -7,6 +6,7 @@ import {
   Field,
   FieldError,
   FieldLabel,
+  Form,
   Input,
   RadioGroup,
   RadioGroupItem,
@@ -224,6 +224,55 @@ function Next() {
   );
 }
 
+/** Asks for an answer in every way there is, and saves with a form action. */
+function Accepted() {
+  const [saves, setSaves] = useState(0);
+  return (
+    <Form data-testid="accepted" data-saves={saves} action={async () => setSaves((n) => n + 1)}>
+      <Field name="plan" validate={(value) => (value ? null : "Choose a plan")}>
+        <RadioGroup aria-label="Plan">
+          <RadioGroupItem aria-label="Pro" value="pro" />
+        </RadioGroup>
+        <FieldError />
+      </Field>
+      <Field name="topics" validate={(value) => ((value as string[]).length ? null : "Choose one")}>
+        <CheckboxGroup aria-label="Topics">
+          <Checkbox aria-label="News" value="news" />
+        </CheckboxGroup>
+        <FieldError />
+      </Field>
+      <Field name="terms">
+        <CheckboxGroup aria-label="Terms">
+          <Checkbox aria-label="Agree" value="agree" required />
+        </CheckboxGroup>
+        <FieldError>Agree first</FieldError>
+      </Field>
+      <Field name="size">
+        <RadioGroup aria-label="Size">
+          <RadioGroupItem aria-label="Large" value="l" required />
+        </RadioGroup>
+        <FieldError>Choose a size</FieldError>
+      </Field>
+      <Field name="colour">
+        <RadioGroup aria-label="Colour" required>
+          <RadioGroupItem aria-label="Red" value="red" />
+        </RadioGroup>
+        <FieldError>Choose a colour</FieldError>
+      </Field>
+      <Field name="weekly">
+        <Switch aria-label="Weekly" required />
+        <FieldError>Turn it on</FieldError>
+      </Field>
+      <Field name="email">
+        <Input aria-label="Email" required />
+        <FieldError>Enter an address</FieldError>
+      </Field>
+      <Button type="submit">Send</Button>
+      <Button type="reset">Reset</Button>
+    </Form>
+  );
+}
+
 const modes = {
   plain: {},
   disabled: { disabled: true },
@@ -299,6 +348,7 @@ function App() {
       <Settings />
       <Saved />
       <Rejected />
+      <Accepted />
       <Next />
 
       <div onReset={(event) => event.stopPropagation()}>

@@ -2177,7 +2177,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "shadcn-form",
         title: "If you have shadcn/ui's Form",
-        text: "Its form.tsx wraps react-hook-form and shares this one's file name, so the CLI asks before it replaces yours. To keep yours, say no and import Form from @base-ui/react/form where you need this one: Field works in it the same way. What is missing is the spacing between the Fields, and the live region that says an error when the focus is in the wrong control already.",
+        text: "Its form.tsx wraps react-hook-form and shares this one's file name, so the CLI asks before it replaces yours. To keep yours, say no and import Form from @base-ui/react/form where you need this one: Field works in it the same way. What is missing is the spacing between the Fields, and the live region that says an error when the focus is in the wrong control already. With a React action, a server's error on a Radio Group or Checkbox Group that had an answer is lost too.",
       },
     ],
     props: [{ component: "Form", rows: formProps, inherits: everyPropOf("form", "Base UI Form") }],
