@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { readSnippet } from "../content/recipes";
 import { readRepo } from "../content/repo";
 import { type DrawnGuide, drawnGuide } from "../site/drawn-guide.test-util";
+
+/** next/link keeps the slash at the end of an address, as next.config.ts asks for. */
+vi.hoisted(() => {
+  process.env.__NEXT_TRAILING_SLASH = "true";
+});
 
 const tokens = readRepo("packages/ui/src/styles/tokens.css");
 

@@ -197,6 +197,8 @@ export function Gallery() {
       },
     },
   ],
+  // Open, it would take the focus from the panel.
+  panel: { controls: { Lightbox: { defaultOpen: false } } },
   variants: {
     axes: {
       backdrop: ["dark", "theme"],

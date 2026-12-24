@@ -268,6 +268,8 @@ export default {
     },
     { component: "DatePickerFooter", rows: footerRows },
   ],
+  // The field of the scene holds one day.
+  panel: { controls: { DatePicker: { multiple: false, maxSelected: false } } },
   variants: {
     axes: {
       anatomy: ["field", "button"],

@@ -181,6 +181,8 @@ export default {
     { component: "VoicePickerContent", rows: content },
     { component: "VoicePickerItem", rows: item },
   ],
+  // Open, it would take the focus from the panel.
+  panel: { controls: { VoicePicker: { defaultOpen: false } } },
   variants: {
     axes: {
       layout: ["popup", "grid"],

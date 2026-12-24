@@ -73,6 +73,12 @@ export const guide: Guide = {
               <strong className="font-semibold">These answer the visitor</strong>, and rest when the
               pointer does: <Names ids={effectLists.answering} />.
             </li>
+            {effectLists.still.length > 0 ? (
+              <li>
+                <strong className="font-semibold">These never move</strong>:{" "}
+                <Names ids={effectLists.still} />.
+              </li>
+            ) : null}
           </List>
         </>
       ),
