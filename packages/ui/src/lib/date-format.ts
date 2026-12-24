@@ -29,7 +29,7 @@ export type DateFieldToken = { type: DateFieldPart } | { type: "literal"; text: 
 /** Which parts to write, and how: `{ month: "long", year: "numeric" }`. */
 export type DateParts = Omit<
   Intl.DateTimeFormatOptions,
-  "calendar" | "dateStyle" | "timeStyle" | "timeZone" | "hour12" | "hourCycle"
+  "calendar" | "dateStyle" | "timeStyle" | "timeZone" | "timeZoneName" | "hour12" | "hourCycle"
 >;
 
 export interface FormatDateOptions {
@@ -75,9 +75,9 @@ function formatter(locale: Locale, options: Intl.DateTimeFormatOptions): Intl.Da
 
 /** The value as a moment in UTC, which is the zone of every formatter here. */
 function momentOf(value: PlainDate | PlainDateTime | PlainMonth): number {
-  const [date = "", clock] = value.split("T");
-  const day = date.length === 7 ? `${date}-01` : date;
-  const time = parseTime(clock ?? "00:00");
+  const at = value.indexOf("T");
+  const day = value.length === 7 ? `${value}-01` : at < 0 ? value : value.slice(0, at);
+  const time = parseTime(at < 0 ? "00:00" : value.slice(at + 1));
   if (!isPlainDate(day) || !time) {
     throw new RangeError(
       `${JSON.stringify(value)} is not a date such as "2026-12-24" or "2026-12-24T14:30"`,
@@ -152,7 +152,11 @@ export function formatTimeOfDay(
 ): string {
   const { locale, hourCycle, seconds } = options;
   const wanted = { timeStyle: seconds ? "medium" : "short", ...clock(hourCycle) } as const;
-  const moment = momentOf(value.includes("T") ? value : `1970-01-01T${value}`);
+  const hasDate = value.includes("T");
+  if (!hasDate && !parseTime(value)) {
+    throw new RangeError(`${JSON.stringify(value)} is not a time such as "14:30"`);
+  }
+  const moment = momentOf(hasDate ? value : `1970-01-01T${value}`);
   return join(formatter(locale, wanted).formatToParts(moment));
 }
 
@@ -207,26 +211,30 @@ const fieldParts: readonly string[] = [
 export interface DateFieldOrderOptions {
   /** Default: the locale's. With 12 there is a part "dayPeriod" for AM and PM. */
   hourCycle?: HourCycle | undefined;
-  /** Leaves the date out. Default `false`. */
+  /** Leaves the date out, and `granularity` is "minute" by default. Default `false`. */
   timeOnly?: boolean | undefined;
 }
 
 /** The parts of a date in the order the locale writes them, with the texts between and around them. */
 export function dateFieldOrder(
   locale: Locale,
-  granularity: DateGranularity = "day",
+  granularity?: DateGranularity,
   options: DateFieldOrderOptions = {},
 ): DateFieldToken[] {
+  const last = granularity ?? (options.timeOnly ? "minute" : "day");
+  const hasTime = last !== "month" && last !== "day";
+  // Intl writes a date when it is asked for nothing.
+  if (options.timeOnly && !hasTime) return [];
   const wanted: Intl.DateTimeFormatOptions = {};
   if (!options.timeOnly) {
     wanted.year = "numeric";
     wanted.month = "2-digit";
-    if (granularity !== "month") wanted.day = "2-digit";
+    if (last !== "month") wanted.day = "2-digit";
   }
-  if (granularity !== "month" && granularity !== "day") {
+  if (hasTime) {
     wanted.hour = "2-digit";
-    if (granularity !== "hour") wanted.minute = "2-digit";
-    if (granularity === "second") wanted.second = "2-digit";
+    if (last !== "hour") wanted.minute = "2-digit";
+    if (last === "second") wanted.second = "2-digit";
     Object.assign(wanted, clock(options.hourCycle));
   }
   const tokens: DateFieldToken[] = [];
@@ -234,8 +242,8 @@ export function dateFieldOrder(
     if (fieldParts.includes(type)) tokens.push({ type: type as DateFieldPart });
     else if (type === "literal") {
       const text = value.replace(directionMarks, "").replace(/\s+/g, " ");
-      const last = tokens.at(-1);
-      if (last?.type === "literal") last.text += text;
+      const before = tokens.at(-1);
+      if (before?.type === "literal") before.text += text;
       else if (text) tokens.push({ type, text });
     }
   }
@@ -305,12 +313,12 @@ export function weekdayNames(
 
 /** Writes digits of any script as 0 to 9: "٢٤" is "24". */
 export function normalizeDigits(text: string): string {
-  // Unicode has each script's ten digits in a row, which begins at …0 or at …6.
+  // Unicode has the ten digits of a script in a row, sometimes several such rows one after another.
   return text.replace(/(?![0-9])\p{Nd}/gu, (digit) => {
     const code = digit.codePointAt(0) ?? 0;
-    const place = code % 16;
-    const fromSix = place > 9 || (place > 5 && !/\p{Nd}/u.test(String.fromCodePoint(code - 6)));
-    return String(fromSix ? place - 6 : place);
+    let before = 0;
+    while (/\p{Nd}/u.test(String.fromCodePoint(code - before - 1))) before++;
+    return String(before % 10);
   });
 }
 
@@ -644,8 +652,9 @@ function halvesOf(locale: Locale): Map<string, "am" | "pm"> {
   return made;
 }
 
-/** Words beside the numbers of a time that change nothing: "21 h 30", "kl. 21.30", "21 Uhr". */
-const timeWord = /^(?:hrs?|hours?|h|uhr|at|um|klo?|ч|mins?|m|secs?|s|時|时|点|點|分|秒|시|분|초)/;
+/** Words beside the numbers of a time that change nothing: "21 h 30", "kl. 21.30", "a las 21:30". */
+const timeWord =
+  /^(?:hrs?|hours?|h|uhr|at|alas|as|um|klo?|ч|mins?|m|secs?|s|時|时|点|點|分|秒|시|분|초)/;
 
 /** Reads a time that a person typed or pasted: "930", "9.30", "9:30 pm", "21h30", "0:05". */
 export function parseTypedTime(text: string, options: ParseTimeOptions = {}): TypedTime {
@@ -656,8 +665,10 @@ export function parseTypedTime(text: string, options: ParseTimeOptions = {}): Ty
 
   const known = halvesOf(locale);
   let half: "am" | "pm" | undefined;
-  for (const run of typed.split(/\d+/)) {
+  for (const [i, run] of typed.split(/\d+/).entries()) {
     const word = lettersOf(run);
+    // "à 21h": in front of the number it is "at". Behind it, "9a" is 9 AM.
+    if (i === 0 && word === "a") continue;
     const rest = known.has(word) ? word : word.replace(timeWord, "");
     if (!rest) continue;
     const said = known.get(rest);

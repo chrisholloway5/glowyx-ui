@@ -56,7 +56,9 @@ describe("formatDate", () => {
   it("refuses a day that doesn't exist", () => {
     expect(() => formatDate("2026-02-30")).toThrow('"2026-02-30" is not a date');
     expect(() => formatDate("2026-12-24T00:00:00Z")).toThrow(RangeError);
-    expect(() => formatTimeOfDay("25:00")).toThrow(RangeError);
+    expect(() => formatDate("2026-12-24T14:30T")).toThrow(RangeError);
+    expect(() => formatDate("2026-12T14:30")).toThrow(RangeError);
+    expect(() => formatTimeOfDay("25:00")).toThrow(/^"25:00" is not a time/);
   });
 });
 
@@ -126,6 +128,8 @@ describe("the parts of a field", () => {
     expect(order("en-GB", "month")).toBe("{month}/{year}");
     expect(order("en-GB", "minute")).toBe("{day}/{month}/{year}, {hour}:{minute}");
     expect(order("en-GB", "second", { timeOnly: true })).toBe("{hour}:{minute}:{second}");
+    expect(order("en-GB", undefined, { timeOnly: true })).toBe("{hour}:{minute}");
+    expect(order("en-GB", "day", { timeOnly: true })).toBe("");
     expect(order("en-US", "minute", { timeOnly: true })).toBe("{hour}:{minute} {dayPeriod}");
     expect(order("en-US", "minute", { timeOnly: true, hourCycle: 24 })).toBe("{hour}:{minute}");
     expect(order("ko-KR", "minute", { timeOnly: true })).toBe("{dayPeriod} {hour}:{minute}");
@@ -159,14 +163,15 @@ describe("normalizeDigits", () => {
   it("reads the digits of every script", () => {
     expect(normalizeDigits("٢٤/١٢/٢٠٢٦")).toBe("24/12/2026");
     expect(normalizeDigits("۲۴ २४ ২৪ ๒๔ ２４ a24")).toBe("24 24 24 24 24 a24");
-    // Each run of digits in the first plane is some scripts' 0 to 9, one after another.
+    expect(normalizeDigits("𝟐𝟒 𝟚𝟜")).toBe("24 24");
+    // Each run of digits in Unicode is some scripts' 0 to 9, one after another.
     let all = "";
-    for (let code = 0x80; code < 0xffff; code++) {
-      const char = String.fromCharCode(code);
+    for (let code = 0x80; code < 0x20000; code++) {
+      const char = String.fromCodePoint(code);
       if (/\p{Nd}/u.test(char)) all += char;
     }
     expect(all.length).toBeGreaterThan(300);
-    expect(normalizeDigits(all)).toBe("0123456789".repeat(all.length / 10));
+    expect(normalizeDigits(all)).toBe("0123456789".repeat([...all].length / 10));
   });
 });
 
@@ -336,6 +341,13 @@ describe("parseTypedTime", () => {
     }
     expect(read("21.30 Uhr", "de-DE")).toBe("21:30");
     expect(read("午後9時30分", "ja-JP")).toBe("21:30");
+    // Its "a" is "at", not AM.
+    expect(read("à 21h", "fr-FR")).toBe("21:00");
+    expect(read("a las 21:30", "es-ES")).toBe("21:30");
+    expect(read("às 21h30", "pt-BR")).toBe("21:30");
+    expect(read("9a")).toBe("09:00");
+    // Left behind while typing, a colon says no more than the hour.
+    expect(read("9:")).toBe("09:00");
   });
 
   it.each([
@@ -372,7 +384,7 @@ describe("parseTypedTime", () => {
 
   it("says why it can't read a text", () => {
     expect(read(" ")).toBe("empty");
-    for (const text of ["pm", "9:3", "9:"].slice(0, 2)) expect(read(text), text).toBe("incomplete");
+    for (const text of ["pm", "9:3"]) expect(read(text), text).toBe("incomplete");
     for (const text of ["24:00", "25", "9:75", "960", "14 am"]) {
       expect(read(text), text).toBe("impossible");
     }
