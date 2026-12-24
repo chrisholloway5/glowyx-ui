@@ -5,6 +5,14 @@ import { useRef } from "react";
 import type { CombinationOf } from "../content/item.ts";
 import type infoTip from "../content/items/info-tip.ts";
 
+/** Room for the popup where it opens. */
+const rooms = {
+  top: "justify-center pt-14 pb-2",
+  right: "justify-start px-4 py-4",
+  bottom: "justify-center pt-2 pb-14",
+  left: "justify-end px-4 py-4",
+};
+
 export default function InfoTipVariant({
   trigger,
   size,
@@ -32,13 +40,13 @@ export default function InfoTipVariant({
         </InfoTip>
       </InfoTipLabel>
     );
-  // An open one stands in the drawing itself, with room for it on every side. It is a picture only:
+  // An open one stands in the drawing itself, with room for it on its side. It is a picture only:
   // held open for ever, it would close and take the focus back whenever Tab came by.
   return (
     <div
       ref={cell}
       inert={isOpen || undefined}
-      className={isOpen ? "relative flex w-60 justify-center py-14" : "relative"}
+      className={isOpen ? `relative flex w-60 ${rooms[side]}` : "relative"}
     >
       {tip}
     </div>

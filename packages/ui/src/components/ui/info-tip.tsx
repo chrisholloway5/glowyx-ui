@@ -36,7 +36,7 @@ interface InfoTipBaseProps
 interface InfoTipIconProps {
   /** What the button explains, such as `"About the tax number"`: its name, and the popup's. */
   label: string;
-  text?: undefined;
+  text?: undefined | undefined;
   /** Another icon in place of the i in a circle. */
   icon?: ReactNode | undefined;
   /** The colour of the icon. Default `"muted"`. */
@@ -50,9 +50,9 @@ interface InfoTipWordProps {
   text: string;
   /** Names the popup for screen readers. Default: the word. */
   label?: string | undefined;
-  icon?: undefined;
-  tone?: undefined;
-  size?: undefined;
+  icon?: undefined | undefined;
+  tone?: undefined | undefined;
+  size?: undefined | undefined;
 }
 
 export type InfoTipOwnProps = InfoTipBaseProps & (InfoTipIconProps | InfoTipWordProps);

@@ -1,6 +1,6 @@
 import type { InfoTipOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { everyPropOf, renderNote } from "../shared/parts.ts";
+import { classNameRow, everyPropOf, renderNote, renderRow } from "../shared/parts.ts";
 import { alignRow, collisionPaddingRow, containerRow, sideRow } from "../shared/popups.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -85,7 +85,11 @@ export default {
   ],
   props: [
     { component: "InfoTip", rows, inherits: everyPropOf("popover", "Base UI Popover Trigger") },
-    { component: "InfoTipLabel", rows: {}, inherits: renderNote("div") },
+    {
+      component: "InfoTipLabel",
+      rows: { render: renderRow, className: classNameRow },
+      inherits: renderNote("div"),
+    },
   ],
   variants: {
     axes: {

@@ -47,13 +47,13 @@ interface ConditionalFieldsBaseProps {
 interface ConditionalFieldsByStateProps {
   /** Whether the questions are asked. */
   when: boolean;
-  name?: undefined;
-  is?: undefined;
-  defaultShown?: undefined;
+  name?: undefined | undefined;
+  is?: undefined | undefined;
+  defaultShown?: undefined | undefined;
 }
 
 interface ConditionalFieldsByNameProps {
-  when?: undefined;
+  when?: undefined | undefined;
   /** The name of the control in the same form that decides, in place of `when`. */
   name: string;
   /**
