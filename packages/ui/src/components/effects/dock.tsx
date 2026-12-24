@@ -42,8 +42,9 @@ const styles = [
   "[data-glowyx-dock] [data-dock-label]{position:absolute;bottom:calc(100% + 6px);left:50%;",
   "border-radius:calc(var(--radius,1rem)*.875);background:var(--foreground,oklch(0.18 0.02 265));color:var(--background,oklch(0.99 0.003 260));",
   "padding:.25rem .625rem;font-size:.75rem;line-height:1rem;opacity:0;pointer-events:none;scale:.01;transform-origin:0 50%;",
-  "transition:opacity .12s ease-out,scale 0s .12s;",
   "transform:translate3d(calc(-50% + var(--glowyx-dock-nudge,0px)),calc((1 - var(--glowyx-dock-scale,1))*2.75rem),0)}",
+  // Only a label that people have seen fades. Without this, all of them would in a window that grows.
+  "[data-glowyx-dock] [data-dock-item][data-visited] [data-dock-label]{transition:opacity .12s ease-out,scale 0s .12s}",
   "[data-glowyx-dock] [data-dock-item]:is([data-active],[data-beside]) [data-dock-label],",
   "[data-glowyx-dock]:not([data-following]) [data-dock-item]:is(:hover,:focus-visible) [data-dock-label]",
   "{opacity:1;pointer-events:auto;scale:1;transition:opacity .12s ease-out}",
@@ -160,6 +161,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
     from?.removeAttribute(`data-${name}`);
     if (from && !from.matches(":focus-visible")) from.removeAttribute("data-dismissed");
     to?.setAttribute(`data-${name}`, "");
+    to?.setAttribute("data-visited", "");
   };
 
   usePointerFollow(

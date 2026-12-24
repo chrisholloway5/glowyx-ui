@@ -215,6 +215,30 @@ test("grows with the reader's text size", async ({ page }) => {
   expect(Math.abs(icon.y - label.y - label.height - 6)).toBeLessThan(1);
 });
 
+test("a window that grows doesn't flash every label", async ({ page }) => {
+  const root = await open(page, "Few");
+  await page.setViewportSize({ width: 600, height: 720 });
+  await expect.poll(() => showing(root)).toHaveLength(5);
+  await root.evaluate((el) => {
+    el.addEventListener("transitionrun", ({ target }) => {
+      const label = target instanceof Element ? target.closest("[data-dock-label]") : null;
+      if (label) document.title += ` ${label.textContent}`;
+    });
+  });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect.poll(() => showing(root)).toEqual([]);
+  await expect(page).toHaveTitle("Few");
+  // One that people have seen still fades.
+  const { x, y } = await middleOf(items(root).nth(2));
+  await page.mouse.move(x, y);
+  await expect.poll(() => showing(root)).toEqual(["Projects"]);
+  await page.evaluate(() => {
+    document.title = "Few";
+  });
+  await page.mouse.move(5, 600);
+  await expect(page).toHaveTitle(/Projects/);
+});
+
 test("only the current page has a line, wherever the pointer is", async ({ page }) => {
   const root = await open(page, "Few");
   const lines = () =>
