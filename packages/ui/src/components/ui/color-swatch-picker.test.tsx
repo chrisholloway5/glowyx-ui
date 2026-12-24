@@ -328,6 +328,31 @@ describe("ColorSwatchPicker", () => {
     expect(form.checkValidity()).toBe(false);
     fireEvent.click(box("Red"));
     expect(form.checkValidity()).toBe(true);
+    const groups = [
+      { label: "Dark", colors: colors.slice(0, 2) },
+      { label: "Light", colors: colors.slice(2) },
+    ];
+    rerender(
+      <form data-testid="form">
+        <ColorSwatchPicker key="3" name="c" required multiple colors={groups} />
+      </form>,
+    );
+    // One asks for all of them, not one in each group.
+    expect(form.querySelectorAll("input:invalid")).toHaveLength(1);
+  });
+
+  it("gives inputRef an input that can be chosen, one or several", () => {
+    const some = colors.map((one) => ({ ...one, disabled: one.name === "Blue" }));
+    for (const multiple of [false, true] as const) {
+      const inputRef = createRef<HTMLInputElement>();
+      const look = { colors: some, inputRef };
+      const { unmount } = render(
+        multiple ? <ColorSwatchPicker {...look} multiple /> : <ColorSwatchPicker {...look} />,
+      );
+      expect(inputRef.current).toBeInstanceOf(HTMLInputElement);
+      expect(inputRef.current).toBeEnabled();
+      unmount();
+    }
   });
 
   it("takes its name and its error from a Field, and gives its value to the Form", async () => {

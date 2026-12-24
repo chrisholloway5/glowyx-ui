@@ -48,6 +48,19 @@ test("the segments of a bar touch", async ({ page }) => {
   }
 });
 
+test("a chosen swatch stays under a bar of the page", async ({ page }) => {
+  await open(page);
+  await swatch(page, "Rows", 3).click();
+  const covered = await swatch(page, "Rows", 3).evaluate((node) => {
+    const bar = document.createElement("div");
+    bar.style.cssText = "position:fixed;inset:0;z-index:1";
+    document.body.append(bar);
+    const { x, y } = node.getBoundingClientRect();
+    return document.elementFromPoint(x + 12, y + 12) === bar;
+  });
+  expect(covered).toBe(true);
+});
+
 test.describe("on a small phone", () => {
   test.use({ viewport: { width: 320, height: 600 } });
 

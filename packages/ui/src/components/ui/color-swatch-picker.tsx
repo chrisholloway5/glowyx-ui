@@ -439,6 +439,7 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
       ? current.includes(cell.value)
       : current === cell.value && (cell.value !== null || none !== null);
   const chosen = cells.filter(isChosen);
+  const first = cells.find((cell) => !cell.disabled);
 
   const change = (next: Value, details: BaseRadioGroup.ChangeEventDetails) => {
     (onValueChange as ((value: Value, details: unknown) => void) | undefined)?.(next, details);
@@ -494,7 +495,8 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
     const place = cell.value ?? "\0none";
     if (cell.value !== null && multiple) {
       // One chosen colour is enough, so only the first asks for it, and only while there is none.
-      const asks = required && chosen.length === 0 && cell === cells.find((one) => !one.disabled);
+      const isFirst = cell === first;
+      const asks = required && chosen.length === 0 && isFirst;
       return (
         <BaseCheckbox.Root
           key={place}
@@ -505,6 +507,7 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
           readOnly={readOnly}
           required={asks}
           aria-required={false}
+          inputRef={isFirst ? inputRef : undefined}
         />
       );
     }
@@ -524,8 +527,8 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
     "data-slot": "color-swatch-picker",
     className: mergeClassName(
       cn(
-        // It holds the hidden inputs of its swatches.
-        "relative flex min-w-0 flex-col gap-2 rounded-md",
+        // It holds the hidden inputs of its swatches, and the order in which they lie over each other.
+        "relative isolate flex min-w-0 flex-col gap-2 rounded-md",
         "outline-offset-8 outline-destructive data-invalid:outline-2 aria-invalid:outline-2 forced-colors:data-invalid:outline-dashed forced-colors:aria-invalid:outline-dashed",
       ),
       className,
