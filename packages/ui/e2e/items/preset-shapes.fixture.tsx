@@ -234,8 +234,10 @@ export const Popups = () => (
         ))}
       </SelectContent>
     </Select>
-    <Tooltip delay={0}>
-      <TooltipTrigger render={<Button variant="outline" />}>Tooltip</TooltipTrigger>
+    <Tooltip>
+      <TooltipTrigger delay={0} render={<Button variant="outline" />}>
+        Tooltip
+      </TooltipTrigger>
       <TooltipContent data-testid="tooltip">A hint</TooltipContent>
     </Tooltip>
     <Dialog>

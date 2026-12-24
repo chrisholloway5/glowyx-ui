@@ -1,10 +1,11 @@
 /** Writes packages/ui/src/themes/preset-<name>.css of the settings of shape and feel. */
 import { formatted, writeFiles } from "../../sync/files.ts";
 import { density } from "./shape-density.ts";
+import { field } from "./shape-field.ts";
 import { radius } from "./shape-radius.ts";
 import { cssOf, type ShapeSheet } from "./shape-sheet.ts";
 
-export const shapeSheets: readonly ShapeSheet[] = [density, radius];
+export const shapeSheets: readonly ShapeSheet[] = [density, radius, field];
 
 /** Each file as it has to be, by its path from the root of the repository. */
 export const shapeFiles = (): [string, string][] =>

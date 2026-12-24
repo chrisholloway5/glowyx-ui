@@ -12,7 +12,11 @@ export interface ShapeOptions extends OpenOptions {
   outer?: string;
   /** Classes of the part inside it. */
   inner?: string;
+  /** Lets things move as they do. By itself nothing does, so that a style can be read at once. */
+  moving?: boolean;
 }
+
+const still = "*,*::before,*::after{transition:none!important;animation:none!important}";
 
 /**
  * The fixture that the settings of shape and feel share, with the file of one of them after styles.css, as an
@@ -43,7 +47,7 @@ export function shapePage(id: string) {
     wear,
     open: async (page: Page, scene: "Nested" | "Popups", options: ShapeOptions = {}) => {
       await open(page, scene, options);
-      await page.addStyleTag({ content: css });
+      await page.addStyleTag({ content: options.moving ? css : `${css}${still}` });
       await wear(page, options);
     },
   };
@@ -66,3 +70,40 @@ export const styles = (element: Locator, ...names: string[]): Promise<string[]> 
 
 export const height = async (element: Locator): Promise<number> =>
   Math.round(((await element.boundingBox())?.height ?? 0) * 100) / 100;
+
+/**
+ * The contrast of the element's own line, on one of its sides, from what is outside of it and from its own
+ * fill: worked out from the colours as the browser has them, with what shines through mixed in.
+ */
+export const lineContrast = (element: Locator, side: "top" | "bottom") =>
+  element.evaluate((el, side) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) throw new Error("No 2D context");
+    const paint = (colour: string) => {
+      context.fillStyle = colour;
+      context.fillRect(0, 0, 1, 1);
+    };
+    /** How light what has been painted is, as WCAG counts it. */
+    const light = () => {
+      const [r = 0, g = 0, b = 0] = [...context.getImageData(0, 0, 1, 1).data].map((value) => {
+        const share = value / 255;
+        return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const around: string[] = [];
+    for (let at = el.parentElement; at; at = at.parentElement)
+      around.unshift(getComputedStyle(at).backgroundColor);
+    paint("#fff");
+    for (const colour of around) paint(colour);
+    const outside = light();
+    const own = getComputedStyle(el);
+    paint(own.backgroundColor);
+    const fill = light();
+    paint(own.getPropertyValue(`border-${side}-color`));
+    const line = light();
+    const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    return { outside: ratio(line, outside), inside: ratio(line, fill), fill: ratio(fill, outside) };
+  }, side);
