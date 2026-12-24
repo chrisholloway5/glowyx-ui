@@ -181,14 +181,23 @@ test("no speck is stronger than its ink, however many meet", { tag: "@engines" }
       paper.height = height;
       const copy = paper.getContext("2d", { willReadFrequently: true });
       copy?.drawImage(el as HTMLCanvasElement, 0, 0);
-      let most = 0;
+      let [most, at] = [0, 0];
       copy?.getImageData(0, 0, width, height).data.forEach((value, i) => {
-        if (i % 4 === 3) most = Math.max(most, value);
+        if (i % 4 === 3 && value > most) [most, at] = [value, (i - 3) / 4];
       });
-      return most / 255;
+      // What is around it, and the inks as the page has them, to see how it came to be too strong.
+      const [x, y] = [at % width, Math.floor(at / width)];
+      const near = copy?.getImageData(x - 4, y - 4, 9, 9).data.filter((_, i) => i % 4 === 3) ?? [];
+      const rows = Array.from({ length: 9 }, (_, row) => [...near.slice(row * 9, row * 9 + 9)]);
+      const colour = [...(copy?.getImageData(x, y, 1, 1).data ?? [])];
+      const inks = [...document.querySelectorAll("[data-particles-ink]")].map(
+        (ink) => getComputedStyle(ink).opacity,
+      );
+      const around = `${colour} at ${x},${y} of ${width} × ${height}, inks ${inks}\n${rows.join("\n")}`;
+      return { most: most / 255, around };
     });
-    expect(found).toBeGreaterThan(strongest - 0.1);
-    expect(found).toBeLessThan(strongest + 0.07);
+    expect(found.most, found.around).toBeGreaterThan(strongest - 0.1);
+    expect(found.most, found.around).toBeLessThan(strongest + 0.07);
   }
 });
 

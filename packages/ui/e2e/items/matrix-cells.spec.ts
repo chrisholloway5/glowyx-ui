@@ -185,7 +185,8 @@ test("leaves names out before it turns them, and shows none cut", async ({ page 
     (all) => all.filter((name) => name.scrollWidth > name.clientWidth + 1).length,
   );
   expect(cut).toBe(0);
-  // Of 60 names in narrow columns all stand upright.
+  // Of 60 names in narrow columns all stand upright. In a narrow font every third would fit as it is.
+  await open(page, { host: "body{font-family:Arial!important}" });
   const upright = part(page, "Services", "column-name").first();
   expect(await upright.evaluate((name) => getComputedStyle(name).writingMode)).toBe("vertical-rl");
 });

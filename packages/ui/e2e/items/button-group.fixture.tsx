@@ -28,7 +28,10 @@ const PopoverButton = ({ name }: { name: string }) => (
 
 function App() {
   return (
-    <div data-testid="box" style={{ display: "grid", gap: 24 }}>
+    <div
+      data-testid="box"
+      style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 24 }}
+    >
       <ButtonGroup aria-label="Plain">
         {null}
         <Button variant="outline">One</Button>

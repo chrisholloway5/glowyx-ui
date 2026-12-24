@@ -466,7 +466,7 @@ describe("useFieldGroup", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
     await waitFor(() => expect(data()).toEqual([["start", "14:30"]]));
     expect(hours()).toHaveValue("14");
-    expect(error()).toBeUndefined();
+    await waitFor(() => expect(error()).toBeUndefined());
   });
 
   it("keeps a value that its owner holds", async () => {

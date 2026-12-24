@@ -21,7 +21,8 @@ test("a form without the end leads to it and says so", { tag: "@engines" }, asyn
   await open(page);
   await page.getByText("Stay", { exact: true }).click();
   await page.keyboard.type("24122026");
-  await page.getByRole("button", { name: "Save" }).click();
+  // With the keyboard: the Field's message moves the button down once the focus leaves, and a slow click misses it.
+  await page.getByRole("button", { name: "Save" }).press("Enter");
   await expect(date(page, "stay", "end").locator("[data-type=day] input")).toBeFocused();
   // The browser's own message is the first to say so. The Field's comes once the focus leaves.
   await page.getByRole("button", { name: "Save" }).focus();

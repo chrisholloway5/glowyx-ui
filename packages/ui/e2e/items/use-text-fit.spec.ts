@@ -37,11 +37,11 @@ test("comes to rest when its own size brings the page's scrollbar", async ({
   // Scrollbars that take room, and a page that only just needs one.
   await page.setViewportSize({ width: 700, height: 330 });
   await open(page, {
-    host: "body{margin:0;font-family:Arial}html{overflow-y:auto}::-webkit-scrollbar{width:40px}::-webkit-scrollbar-thumb{background:gray}",
+    host: "body{margin:0;font-family:Arial!important}html{overflow-y:auto}::-webkit-scrollbar{width:40px}::-webkit-scrollbar-thumb{background:gray}",
   });
   // On the way are heights at which the text brings a scrollbar, and without its room loses it again.
-  const bars = new Set<boolean>();
-  for (let height = 330; height <= 480; height += 10) {
+  const bars = new Map<number, boolean>();
+  for (let height = 330; height <= 510; height += 10) {
     await page.setViewportSize({ width: 700, height });
     await page.waitForTimeout(250);
     const drawn = await page.evaluate(() => window.sizes.length);
@@ -50,9 +50,12 @@ test("comes to rest when its own size brings the page's scrollbar", async ({
     // Never wider than the room, and never much narrower than the scrollbar leaves it.
     expect(await part(page, "loop"), `at ${height}px`).toBeLessThanOrEqual(1);
     expect(await part(page, "loop"), `at ${height}px`).toBeGreaterThan(0.93);
-    bars.add(await page.evaluate(() => document.documentElement.clientWidth < window.innerWidth));
+    bars.set(
+      height,
+      await page.evaluate(() => document.documentElement.clientWidth < window.innerWidth),
+    );
   }
-  expect(bars.size).toBe(2);
+  expect(new Set(bars.values()).size, JSON.stringify([...bars])).toBe(2);
   // Two or three for each time the scrollbar comes or goes.
   expect(await page.evaluate(() => window.sizes.length)).toBeLessThan(20);
 });

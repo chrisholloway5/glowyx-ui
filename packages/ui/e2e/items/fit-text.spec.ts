@@ -80,7 +80,8 @@ for (const [name, start] of [
 }
 
 test("only shrinks without grow", everywhere, async ({ page }) => {
-  await open(page);
+  // In a narrow font the name would fit as it is.
+  await open(page, { host: "body{font-family:Arial!important}" });
   const [shrunk] = await lines(page, "shrunk");
   expect(shrunk?.part).toBeGreaterThan(0.98);
   expect(shrunk?.height).toBeLessThan(24);

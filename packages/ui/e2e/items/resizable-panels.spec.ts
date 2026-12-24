@@ -32,8 +32,38 @@ test("the line stays under the pointer, and pushes the next one on", { tag: "@en
   await drag(page, 100);
   await expect.poll(() => widths(page)).toEqual([300, 200, 300]);
   await expect(files(page)).toHaveAttribute("aria-valuenow", "300");
+  // What the line hears, for when it stays behind.
+  await page.evaluate(() => {
+    const heard: string[] = [];
+    Object.assign(window, { heard });
+    for (const type of [
+      "pointerdown",
+      "pointermove",
+      "pointerup",
+      "pointercancel",
+      "gotpointercapture",
+      "lostpointercapture",
+    ]) {
+      window.addEventListener(
+        type,
+        (event) => {
+          const { clientX, target } = event as PointerEvent;
+          heard.push(
+            `${type} ${Math.round(clientX)} ${(target as Element).getAttribute("data-slot")}`,
+          );
+        },
+        true,
+      );
+    }
+  });
   await drag(page, 150);
-  await expect.poll(() => widths(page)).toEqual([450, 150, 200]);
+  await expect
+    .poll(async () => {
+      const now = await widths(page);
+      if (now[0] === 450) return now;
+      return [...now, await page.evaluate(() => (window as unknown as { heard: string[] }).heard)];
+    })
+    .toEqual([450, 150, 200]);
 });
 
 test("keeps a width in px while the group grows", { tag: "@engines" }, async ({ page }) => {

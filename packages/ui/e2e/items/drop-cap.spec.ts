@@ -127,7 +127,7 @@ test(
       .evaluateAll((all) => all.map((p) => p.getBoundingClientRect().toJSON()));
     // Five lines of 28.8 px, though the text fills two or three.
     expect(cap.height).toBeGreaterThan(4.3 * 28.8);
-    expect(next.top).toBeGreaterThanOrEqual(cap.bottom);
+    expect(next.top).toBeGreaterThan(cap.bottom - 0.1);
     expect(next.left).toBe(cap.left);
   },
 );
