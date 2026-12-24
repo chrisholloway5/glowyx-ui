@@ -66,6 +66,18 @@ describe("useUndo", () => {
     expect(now().value).toBe("hey you");
   });
 
+  it("leaves no step behind when a group ends where it began", () => {
+    const { now, run } = start("a");
+    run(({ set }) => set("ab", { group: "title" }));
+    run(({ set }) => set("a", { group: "title" }));
+    expect(now()).toMatchObject({ value: "a", canUndo: false });
+    // What follows is a step again.
+    run(({ set }) => set("ac", { group: "title" }));
+    expect(now().undoSteps).toBe(1);
+    run(({ undo }) => undo());
+    expect(now()).toMatchObject({ value: "a", canUndo: false });
+  });
+
   it("counts several changes in one handler as one only with a group", () => {
     const { now, run } = start(0);
     run(({ set }) => {

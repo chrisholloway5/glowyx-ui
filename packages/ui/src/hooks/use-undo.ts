@@ -136,6 +136,10 @@ export function useUndo<T>(
       return Object.is(value, now) ? state : { ...state, now: value };
     }
     const together = group !== undefined && group === state.group && at - state.at <= groupWithin;
+    // Typed and deleted again: a step back would show nothing.
+    if (together && past.length > 0 && Object.is(value, past[past.length - 1])) {
+      return { ...begin(value), past: past.slice(0, -1) };
+    }
     const steps = together ? past : [...past, kept];
     return {
       past: steps.slice(Math.max(0, steps.length - limit)),
