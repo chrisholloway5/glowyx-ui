@@ -1,0 +1,20 @@
+{
+  "id": "blood-drop",
+  "title": "Blood drop",
+  "category": "health",
+  "tags": ["blood type", "donation", "blood test", "glucose"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11 3a1.25 1.25 0 0 1 2 0c3 3.5 6.5 7 6.5 11.25a7.5 7.5 0 0 1-15 0C4.5 10 8 6.5 11 3z"
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 17.25]
+    },
+    {
+      "role": "cut",
+      "line": [9, 14.25, 15, 14.25]
+    }
+  ]
+}
