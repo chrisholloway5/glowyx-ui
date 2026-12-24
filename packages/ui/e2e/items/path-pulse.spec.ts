@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { computedColor, fixture } from "../support.js";
 
 const open = fixture("../items/path-pulse.fixture", "body{margin:0;background:#fff}");
 test.use({ viewport: { width: 1300, height: 1200 } });
@@ -76,6 +76,14 @@ test("draws a line as thin as asked in a stretched box, and nothing without a pa
   expect(await ink(page, "none")).toBeNull();
 });
 
+test("shows nothing before the lines are known, as on the server", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  await hold(page, 0.5);
+  expect(await ink(page, "unmeasured")).toBeNull();
+});
+
 test("a light runs along its line, front first, and is outside at both ends", {
   tag: "@engines",
 }, async ({ page }) => {
@@ -118,6 +126,16 @@ test("runs without layout or styles worked out anew", async ({ page }) => {
   expect(after.layouts - before.layouts).toBe(0);
   // One or two may be Playwright's own. A light moved by script would be 40.
   expect(after.styles - before.styles).toBeLessThan(5);
+});
+
+test.describe("in forced colours", () => {
+  test.use({ contextOptions: { forcedColors: "active" } });
+
+  test("the drawing at rest stays, in the colour of text", async ({ page }) => {
+    await open(page);
+    const rest = page.getByTestId("rest").locator("[data-pulse-rest]");
+    await expect(rest).toHaveCSS("background-color", await computedColor(page, "CanvasText"));
+  });
 });
 
 test.describe("with reduced motion", () => {

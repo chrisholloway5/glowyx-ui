@@ -73,7 +73,8 @@ function light(angle: number, lean: string): string {
  * (6s), `delay` (0s), `length` (120px, measured along the lane), `1` and `2` (the colours of the front
  * and the tail) and `line` (the colour at rest, the border's). With reduced motion the light waits
  * outside its lane, and the drawing at rest is the picture; `at`, a share of the way from 0 to 1,
- * shows it there instead.
+ * shows it there instead. A part whose lines aren't known yet, as before they are measured, shows
+ * nothing. In forced colours the drawing at rest has the colour of text.
  */
 export function pulseCss(root: string): string {
   const lane = `${root} [data-pulse-lane]`;
@@ -81,13 +82,17 @@ export function pulseCss(root: string): string {
   const [across, down] = [`${root} [data-pulse-lane=x]`, `${root} [data-pulse-lane=y]`];
   const size = (lean: string) => `calc(var(--glowyx-path-pulse-length,120px) + ${lean}*.364)`;
   const at = "var(--glowyx-path-pulse-at,0)";
+  // Without the variable `mask` would be none, and the whole light would show.
+  const lines = "var(--glowyx-path-pulse-lines,linear-gradient(transparent,transparent))";
   /** From just outside one edge to just outside the other. */
   const way = (share: string, edge: string) => `calc((100% + ${edge})*${share} - 100%)`;
   return [
     `${lane},${root} [data-pulse-rest]{position:absolute;inset:0;overflow:hidden;`,
-    "-webkit-mask:var(--glowyx-path-pulse-lines) 0 0/100% 100% no-repeat;",
-    "mask:var(--glowyx-path-pulse-lines) 0 0/100% 100% no-repeat}",
+    `-webkit-mask:${lines} 0 0/100% 100% no-repeat;`,
+    `mask:${lines} 0 0/100% 100% no-repeat}`,
     `${root} [data-pulse-rest]{background:var(--glowyx-path-pulse-line,var(--border,oklch(0.9 0.008 265)))}`,
+    // There every other background takes the page's own colour, and the drawing would be gone.
+    `@media (forced-colors: active){${root} [data-pulse-rest]{background:CanvasText}}`,
     `${lane}{container-type:size}`,
     `${lit}{position:absolute;top:0;left:0;will-change:transform}`,
     `${across} [data-pulse-light]{width:${size("100cqh")};height:100%;background:${light(290, "100cqh")};`,

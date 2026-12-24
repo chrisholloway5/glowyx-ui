@@ -64,6 +64,16 @@ function App() {
           })}
         />
       </div>
+      <div
+        data-glowyx-test=""
+        data-testid="unmeasured"
+        style={{ ...box, width: 600, height: 100 } as CSSProperties}
+      >
+        <div data-pulse-rest="" style={shown({ "--glowyx-path-pulse-line": "#000" })} />
+        <div data-pulse-lane="x">
+          <div data-pulse-light="" />
+        </div>
+      </div>
     </>
   );
 }

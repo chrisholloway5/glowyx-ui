@@ -78,7 +78,7 @@ describe("pulseCss", () => {
   it("keeps every rule to the component's own root", () => {
     const selectors = css
       .replace(/@keyframes [\w-]+\{.*?\}\}/g, "")
-      .replace(/@media [^{]+\{/, "")
+      .replace(/@media [^{]+\{/g, "")
       .matchAll(/([^{}]+)\{/g);
     for (const [, selector] of selectors) {
       for (const one of selector?.split(",") ?? []) expect(one).toMatch(/^\[data-glowyx-test\]/);
