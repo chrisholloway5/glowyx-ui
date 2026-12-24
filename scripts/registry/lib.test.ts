@@ -371,6 +371,11 @@ export const title = cn("text-lg");
     }
   });
 
+  it("leaves the library's name alone where the page shows it", () => {
+    const shown = 'const add = <CommandSnippet packages="glowyx-ui" />;\n';
+    expect(split(shown).content).toBe(shown);
+  });
+
   it("fails on a glowyx-ui import it can't split", () => {
     for (const statement of [
       'import * as G from "glowyx-ui";',

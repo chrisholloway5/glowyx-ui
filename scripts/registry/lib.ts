@@ -290,6 +290,8 @@ export function splitBarrelImports(
   let copied = 0;
   for (const { 0: string, index } of code.matchAll(STRING_OR_COMMENT)) {
     if (!LIBRARY.test(string)) continue;
+    // Words on the page, such as `packages="glowyx-ui"`. Biome puts a space before any other `=`.
+    if (!starts.has(index) && /\s[a-z][\w-]*=$/i.test(code.slice(0, index))) continue;
     const start = starts.get(index) ?? index;
     const found = BARREL_IMPORT.exec(code.slice(start));
     if (!found) {
