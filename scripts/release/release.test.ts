@@ -213,4 +213,14 @@ describe("release.yml", () => {
     expect(workflow).toMatch(/integrity: \$\{\{ steps\.package\.outputs\.integrity \}\}/);
     expect(workflow).toMatch(/INTEGRITY: \$\{\{ needs\.pack\.outputs\.integrity \}\}/);
   });
+
+  it("stages only for a published release, once the check, all of CI and the packing have passed", () => {
+    const job = (name: string) =>
+      workflow.split(/^ {2}(?=[\w-]+:$)/m).find((text) => text.startsWith(`${name}:`));
+    expect(job("gate")).toContain("\n    uses: ./.github/workflows/ci.yml\n");
+    expect(job("stage")).toContain("\n    needs: [check, gate, pack]\n");
+    expect(job("stage")).toContain(
+      "\n    if: github.event_name == 'release' && needs.check.outputs.stage == 'true'\n",
+    );
+  });
 });

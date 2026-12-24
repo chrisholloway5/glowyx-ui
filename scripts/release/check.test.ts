@@ -46,8 +46,8 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
-/** Runs check.ts for v0.1.0, with a registry that always gives this status. */
-function check(npmStatus = 404) {
+/** Runs check.ts for v0.1.0, with a registry that always gives this status. No tag is a rehearsal. */
+function check(npmStatus = 404, tag = "v0.1.0") {
   const registry = `globalThis.fetch = async () => ({ status: ${npmStatus} });`;
   const [output, summary] = [join(repo, "output"), join(repo, "summary")];
   const { status } = spawnSync(
@@ -55,7 +55,7 @@ function check(npmStatus = 404) {
     [
       `--import=data:text/javascript,${encodeURIComponent(registry)}`,
       join(repo, "scripts/release/check.ts"),
-      "--tag=v0.1.0",
+      `--tag=${tag}`,
     ],
     { env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary } },
   );
@@ -71,6 +71,16 @@ describe("check.ts", () => {
   it("does nothing for a version that npm has", () => {
     expect(check(200)).toMatchObject({ status: 0, output: "build=false\nstage=false\n" });
   });
+
+  it.each([404, 200])(
+    "builds in a rehearsal but never stages, when npm answers %i",
+    (npmStatus) => {
+      expect(check(npmStatus, "")).toMatchObject({
+        status: 0,
+        output: "build=true\nstage=false\n",
+      });
+    },
+  );
 
   it("refuses a commit that isn't on main, even beside a tag named origin/main", () => {
     commit();
