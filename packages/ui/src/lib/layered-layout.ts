@@ -42,7 +42,8 @@ export interface LayeredLayoutOptions<
   lanes?: readonly string[] | undefined;
   /**
    * Where on its side of the node a link starts and ends, measured from the node's top, or from its left when the
-   * layout goes down. Without it the links share the side evenly.
+   * layout goes down. Links with the same port share it, and each may stand 3 px beside it, to run straight or clear of
+   * another. Without it the links share the side evenly.
    */
   ports?:
     | ((link: L, index: number) => { source?: number | undefined; target?: number | undefined })
@@ -99,8 +100,10 @@ interface Hop {
 const TRACK = 12;
 /** The room an arrow head needs between a node and the first turn. */
 const HEAD = 18;
-/** How far a loop reaches out in front of a node: less than the first track. */
+/** How far the first loop reaches out in front of a node: less than the first track. */
 const LOOP = 14;
+/** How far a link may end beside its port: still on the row the port stands for. */
+const PORT = 3;
 
 const size = (value: number) => (value > 0 && value < Number.POSITIVE_INFINITY ? value : 0);
 
@@ -341,7 +344,7 @@ function straighten(hops: readonly Hop[], layers: readonly (readonly Item[])[], 
   let want = startOf(first);
   const close = () => {
     // Right under where it comes from if it can, or as near to that as there is room.
-    const x = Math.min(high, Math.max(low, want));
+    const x = low > high ? (low + high) / 2 : Math.min(high, Math.max(low, want));
     for (const item of run) item.x = x;
   };
   for (const { lower: item } of hops.slice(0, -1)) {
@@ -350,7 +353,8 @@ function straighten(hops: readonly Hop[], layers: readonly (readonly Item[])[], 
     const right = items[item.order + 1];
     const least = left?.lane === item.lane ? left.x + apart(left, item, gap) : -Infinity;
     const most = right?.lane === item.lane ? right.x - apart(item, right, gap) : Infinity;
-    if (run.length > 0 && Math.max(low, least) > Math.min(high, most)) {
+    // Two or three pixels nearer to a neighbour are nothing, but a turn that small looks like a mistake.
+    if (run.length > 0 && Math.max(low, least) > Math.min(high, most) + 3) {
       close();
       want = run[0]?.x ?? want;
       run = [];
@@ -366,6 +370,23 @@ function straighten(hops: readonly Hop[], layers: readonly (readonly Item[])[], 
   close();
 }
 
+/** Moves two ports a little apart, with all links that share them, where one link arrives under the start of another. */
+function dodge(hops: readonly Hop[], hop: Hop, under: Hop, moved: Set<Hop>) {
+  const { lower, end } = hop;
+  const { upper, start } = under;
+  const arriving = hops.filter((one) => one.lower === lower && one.end === end);
+  const leaving = upper.node
+    ? hops.filter((one) => one.upper === upper && one.start === start)
+    : [];
+  const all = [...arriving, ...leaving];
+  // One that goes straight down would get a turn of a few pixels, and one moved twice would leave its row.
+  if (all.some((one) => moved.has(one) || startOf(one) === endOf(one))) return;
+  for (const one of all) moved.add(one);
+  const by = startOf(under) > endOf(hop) ? -PORT : PORT;
+  for (const one of arriving) one.end = portOn(lower, lower.before + end + by);
+  for (const one of leaving) one.start = portOn(upper, upper.before + start - by);
+}
+
 /** Gives the links in one gap a track each, so that none lies on another. Returns how many tracks it takes. */
 function track(hops: readonly Hop[]): number {
   for (const hop of hops) {
@@ -373,11 +394,12 @@ function track(hops: readonly Hop[]): number {
     const off = endOf(hop) - startOf(hop);
     if (off === 0) continue;
     const fits = (item: Item, own: readonly Hop[], given: boolean) => {
-      const most = given ? 3 : own.length === 1 ? Math.min(12, item.before / 2) : 5;
+      const most = given ? PORT : own.length === 1 ? Math.min(12, item.before / 2) : 5;
       return item.node && Math.abs(off) <= most;
     };
-    if (fits(hop.upper, hop.upper.below, hop.startGiven)) hop.start += off;
-    else if (fits(hop.lower, hop.lower.above, hop.endGiven)) hop.end -= off;
+    // From the rounded place, not by the distance, which can round to a hundredth beside it.
+    if (fits(hop.upper, hop.upper.below, hop.startGiven)) hop.start = endOf(hop) - hop.upper.x;
+    else if (fits(hop.lower, hop.lower.above, hop.endGiven)) hop.end = startOf(hop) - hop.lower.x;
   }
   const right = hops.filter((hop) => endOf(hop) > startOf(hop));
   const left = hops.filter((hop) => endOf(hop) < startOf(hop));
@@ -385,11 +407,16 @@ function track(hops: readonly Hop[]): number {
   // down cross as few of the others as they can.
   right.sort((a, b) => startOf(b) - startOf(a) || endOf(b) - endOf(a));
   left.sort((a, b) => startOf(a) - startOf(b) || endOf(a) - endOf(b));
+  const moved = new Set<Hop>();
   for (const hop of right) {
     // Where one arrives right under the start of another that turns below it, the two would lie on each other.
-    if (hop.endGiven && hop.lower.node) continue;
-    if (!left.some((other) => Math.abs(startOf(other) - endOf(hop)) < 5)) continue;
+    const under = left.find((other) => Math.abs(startOf(other) - endOf(hop)) < 5);
+    if (!under) continue;
     const { lower } = hop;
+    if (hop.endGiven && lower.node) {
+      dodge(hops, hop, under, moved);
+      continue;
+    }
     const at = endOf(hop);
     // The first place beside it that is on the node still, and not on a third link.
     const by = [5, -5, 8, -8].find(
@@ -525,13 +552,22 @@ export function layeredLayout<N extends LayeredNode, L extends LayeredLink>(
 
   // Loops take room at the side of their node.
   const loops: { link: number; item: Item; half: number; out: number }[] = [];
-  const ported: { link: number; item: Item; start: number; end: number }[] = [];
+  const ported = new Map<Item, { link: number; start: number; end: number }[]>();
   ends.forEach((pair, link) => {
     if (!pair || pair[0] !== pair[1]) return;
     const item = items[pair[0]] as Item;
     const { source, target } = ports?.(links[link] as L, link) ?? {};
     if (source !== undefined || target !== undefined) {
-      ported.push({ link, item, start: portOn(item, source), end: portOn(item, target) });
+      let start = portOn(item, source);
+      let end = portOn(item, target);
+      if (Math.abs(end - start) < 2 * PORT) {
+        // There and back on one line would be no loop.
+        const middle = (start + end) / 2;
+        const half = end < start ? -PORT : PORT;
+        start = portOn(item, item.before + middle - half);
+        end = portOn(item, item.before + middle + half);
+      }
+      ported.set(item, [...(ported.get(item) ?? []), { link, start, end }]);
       return;
     }
     item.after += TRACK * 1.5;
@@ -617,10 +653,12 @@ export function layeredLayout<N extends LayeredNode, L extends LayeredLink>(
   layers.forEach((all, i) => {
     const height = all.reduce((most, item) => Math.max(most, item.height), 0);
     const tracks = track(all.flatMap((item) => item.below));
-    const gap = Math.max(gapAlong, 2 * HEAD + (tracks - 1) * TRACK);
+    const looped = all.reduce((most, item) => Math.max(most, ported.get(item)?.length ?? 0), 1) - 1;
+    const turns = Math.max(0, tracks - 1) * TRACK;
+    const gap = Math.max(gapAlong, 2 * HEAD + turns + looped * TRACK);
     tops[i] = y;
     heights[i] = height;
-    firstTracks[i] = y + height + (gap - (tracks - 1) * TRACK) / 2;
+    firstTracks[i] = y + height + Math.max((gap - turns) / 2, HEAD + looped * TRACK);
     y += height + (i < layers.length - 1 ? gap : 0);
   });
   const topOf = (item: Item) =>
@@ -650,8 +688,8 @@ export function layeredLayout<N extends LayeredNode, L extends LayeredLink>(
   });
   for (const { link, item, half, out } of loops) {
     const middle = topOf(item) + item.height / 2;
-    // One loop round the other.
-    const reach = item.height * (0.15 + 0.3 * ((out - half) / (item.after - half)));
+    // One loop round the other, all of them clear of a box's round corners.
+    const reach = item.height * (0.12 + 0.23 * ((out - half) / (item.after - half)));
     const side = item.x + half;
     routes[link] = [
       { x: side, y: middle - reach },
@@ -661,17 +699,21 @@ export function layeredLayout<N extends LayeredNode, L extends LayeredLink>(
     ];
   }
 
-  // One with ports leaves and comes back on the side where links leave, in front of the first track.
-  for (const { link, item, start, end } of ported) {
+  // Those with ports leave and come back on the side where links leave, in front of the first track, the narrower one
+  // inside the wider one.
+  for (const [item, own] of ported) {
     const side = topOf(item) + item.height;
-    const out = side + LOOP;
-    routes[link] = [
-      { x: item.x + start, y: side },
-      { x: item.x + start, y: out },
-      { x: item.x + end, y: out },
-      { x: item.x + end, y: side },
-    ];
-    y = Math.max(y, out);
+    own.sort((a, b) => Math.abs(a.end - a.start) - Math.abs(b.end - b.start));
+    own.forEach(({ link, start, end }, i) => {
+      const out = side + LOOP + i * TRACK;
+      routes[link] = [
+        { x: item.x + start, y: side },
+        { x: item.x + start, y: out },
+        { x: item.x + end, y: out },
+        { x: item.x + end, y: side },
+      ];
+      y = Math.max(y, out);
+    });
   }
 
   // Links beside the outermost nodes may reach out further than these.

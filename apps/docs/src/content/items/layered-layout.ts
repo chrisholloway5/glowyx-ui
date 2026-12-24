@@ -16,7 +16,7 @@ export default {
     "layeredLayout",
   ],
   size: {
-    limit: 4100,
+    limit: 4200,
     why: "Layers, order, places and routes each need the one before, and nobody can use a part of them. A package for the same job is many times as large.",
   },
 } as const satisfies Item;

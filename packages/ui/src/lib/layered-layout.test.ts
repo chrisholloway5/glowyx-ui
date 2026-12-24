@@ -70,6 +70,8 @@ function faults(layout: LayeredLayout) {
   const inside = (value: number, most: number) => value >= -0.01 && value <= most + 0.01;
   return {
     slanted: steps.filter((step) => step.left !== step.right && step.top !== step.bottom).length,
+    // A line that jumps by a pixel is one that should be straight.
+    jumps: steps.filter((step) => step.right - step.left + step.bottom - step.top < 1).length,
     crossedNodes: steps.filter((step) =>
       layout.nodes.some(
         (node) =>
@@ -101,7 +103,7 @@ function faults(layout: LayeredLayout) {
   };
 }
 
-const none = { slanted: 0, crossedNodes: 0, overlaps: 0, outside: 0 };
+const none = { slanted: 0, jumps: 0, crossedNodes: 0, overlaps: 0, outside: 0 };
 
 /** How many steps of different links lie on each other for more than a pixel. */
 function shared(layout: LayeredLayout) {
@@ -238,6 +240,8 @@ describe("layeredLayout", () => {
     }
     expect(outer[1]?.x).toBeGreaterThan((inner[1]?.x ?? 0) + 6);
     expect(outer[0]?.y).toBeLessThan(inner[0]?.y ?? 0);
+    // Below the round corner of a card.
+    expect((outer[0]?.y ?? 0) - a.y).toBeGreaterThanOrEqual(6);
     expect(faults(layout)).toEqual(none);
   });
 
@@ -308,6 +312,50 @@ describe("layeredLayout", () => {
       expect(Math.abs(from - (row[i] as number)), `start of ${i}`).toBeLessThanOrEqual(3.01);
       expect(Math.abs(to - 30), `end of ${i}`).toBeLessThanOrEqual(3.01);
     });
+    expect(faults(layout)).toEqual(none);
+  });
+
+  it("keeps links between the same rows apart, there and back", () => {
+    // Both ways turn between the same two heights, so one arrives right where the other leaves.
+    const heights = [292, 268];
+    const layout = layeredLayout(read("orders>items items>orders"), {
+      nodeSize: (node) => ({ width: 200, height: heights[node.id === "orders" ? 0 : 1] as number }),
+      direction: "right",
+      ports: () => ({ source: 232, target: 40 }),
+    });
+    expect(shared(layout)).toBe(0);
+    for (const [source, target] of [
+      ["orders", "items"],
+      ["items", "orders"],
+    ] as const) {
+      const route = layout.routes[source === "orders" ? 0 : 1] ?? [];
+      const start = (route[0]?.y ?? 0) - boxOf(layout, source).y;
+      const end = (route.at(-1)?.y ?? 0) - boxOf(layout, target).y;
+      expect(Math.abs(start - 232)).toBeLessThanOrEqual(3.01);
+      expect(Math.abs(end - 40)).toBeLessThanOrEqual(3.01);
+    }
+  });
+
+  it("draws loops between rows one round the other, also from a row to itself", () => {
+    const ports = [
+      { source: 90, target: 30 },
+      { source: 60, target: 30 },
+      { source: 110, target: 110 },
+      { source: 60, target: undefined },
+    ];
+    const layout = layeredLayout(read("people>people people>people people>people people>teams"), {
+      nodeSize: { width: 160, height: 130 },
+      direction: "right",
+      ports: (_, i) => ports[i] ?? {},
+    });
+    const [wide = [], narrow = [], own = []] = layout.routes;
+    const out = (route: readonly { x: number }[]) => route[1]?.x ?? 0;
+    expect(out(wide)).toBeGreaterThan(out(narrow) + 6);
+    expect(out(narrow)).toBeGreaterThan(out(own) + 6);
+    // Two lines beside each other, not one there and back.
+    expect(Math.abs((own[0]?.y ?? 0) - (own[3]?.y ?? 0))).toBeGreaterThanOrEqual(5);
+    // Nor on the way of the link that leaves.
+    expect(out(wide)).toBeLessThan(boxOf(layout, "teams").x);
     expect(faults(layout)).toEqual(none);
   });
 
