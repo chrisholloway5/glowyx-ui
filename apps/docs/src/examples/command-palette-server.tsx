@@ -43,10 +43,10 @@ export default function CommandPaletteServer() {
 
   return (
     <CommandPalette open={open} onOpenChange={setOpen}>
-      <CommandPaletteTrigger>Search the documents</CommandPaletteTrigger>
+      <CommandPaletteTrigger>Find a document</CommandPaletteTrigger>
       <CommandPaletteContent
         title="Documents"
-        placeholder="Search the documents"
+        placeholder="Find a document"
         items={found}
         filter={null}
         loading={loading}
