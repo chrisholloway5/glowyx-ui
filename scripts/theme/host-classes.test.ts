@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { JSDOM } from "jsdom";
 import { compile } from "tailwindcss";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseCorners } from "../registry/lib.ts";
@@ -82,12 +83,17 @@ describe("an app's own text sizes", () => {
     expect(rule).toContain("--text-sm: max(min(0.75rem, 13px), calc(13px *");
   });
 
-  it("are left alone by a class of the app's own", async () => {
+  // Tailwind lets an app give its sizes in plain CSS too, as `:root { --text-sm: 0.8rem }`, and classes such
+  // as `theme-container` are common. A rule of ours for such a class would take the app's sizes back.
+  it("hold in a part whose class only looks like one of ours", async () => {
     const [selectors = ""] = (await anew("")).split("{");
-    expect(selectors).toContain(".letters-large");
-    // `theme-toggle`, `theme-container` and `newsletters-list` are names that apps use.
-    expect(selectors).not.toMatch(/(?:^|,)\s*\[class/);
-    expect(selectors).not.toContain('letters-"]');
+    const app = new JSDOM(
+      `<body class="theme-default newsletters-list"><i class="theme-container"></i>
+      <main class="p-4 letters-large"><b class="theme-forest"></b><u class="my-text"></u></main></body>`,
+    ).window.document;
+    const page = selectors.replace(/:host\((?:[^()]|\([^()]*\))*\)[^,]*,/g, "");
+    const changed = Array.from(app.querySelectorAll(page), ({ localName }) => localName);
+    expect(changed.sort()).toEqual(["b", "main"]);
   });
 });
 

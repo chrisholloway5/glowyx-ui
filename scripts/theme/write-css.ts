@@ -274,6 +274,7 @@ const textLines = Object.entries(TEXT_STEPS).map(([step, rem]) => {
 const letters = Object.keys(scales).map((size) => `.letters-${size}`);
 const textParts = [
   `:host(:is(${letters.join(", ")}))`,
+  `:host(:is(${letters.join(", ")})) [class*="theme-"]`,
   ...letters,
   `:where(${letters.join(", ")}) [class*="theme-"]`,
 ];

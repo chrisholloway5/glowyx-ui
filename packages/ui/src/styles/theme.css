@@ -378,6 +378,7 @@
  */
 @layer theme {
   :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)),
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) [class*="theme-"],
   .letters-small,
   .letters-normal,
   .letters-large,

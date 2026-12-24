@@ -34,7 +34,7 @@ export default {
     {
       id: "between",
       title: "Any size in between",
-      text: "Set `--glowyx-type-scale` in the `style` of the element that has the class, for a setting with finer steps. A theme may have a factor of its own, `--glowyx-type-base`, and the two are multiplied. With Tailwind it needs one of the four classes on the same element, `letters-normal` at the least.",
+      text: "Set `--glowyx-type-scale` in the `style` of the element that has the class, for a setting with finer steps. A theme may have a factor of its own, `--glowyx-type-base`, and the two are multiplied. With Tailwind it counts inside one of the four classes, so give the page `letters-normal`.",
       code: '<html className="letters-normal" style={{ "--glowyx-type-scale": 1.0625 }}>',
     },
     {
