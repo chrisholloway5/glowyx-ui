@@ -75,6 +75,11 @@ export interface UseChartCursorOptions {
   followed?: number | null | undefined;
   /** The mark this chart is on by itself, for the others of its group. `null` when it is left or unmounts. */
   onActiveChange?: ((index: number | null) => void) | undefined;
+  /**
+   * Where the id of the reader's mark is kept, for a chart that takes its plot out of the page for a while. A plot that
+   * comes back with the same ref goes on from there.
+   */
+  place?: RefObject<string | null> | undefined;
 }
 
 export interface ChartCursor {
@@ -84,6 +89,8 @@ export interface ChartCursor {
   active: number | null;
   /** Whether `active` comes from this chart, and not from its group. */
   inUse: boolean;
+  /** Whether a mouse or a finger is on `active`, and not the slider. */
+  byPointer: boolean;
   /**
    * Whether the tooltip is pinned and may hold links. Give it `pointer-events-auto` then, and stop its clicks
    * (`stopPropagation`), or a press on it is one on the plot behind it.
@@ -93,6 +100,12 @@ export interface ChartCursor {
   show: (index: number) => void;
   /** Hides it, and lets go of a pinned one. The function never changes. */
   hide: () => void;
+  /**
+   * Puts the reader on the mark with this id, also one that only comes with the next `items`: the first child of a branch
+   * that opens, or the branch itself on the way back. Until then nothing moves, and a step by the reader calls it off.
+   * In `step`, answer `null` after it. The function never changes.
+   */
+  goTo: (id: string) => void;
   /** Spread onto the element in `plotRef`. */
   plot: {
     onPointerDown: (event: PointerEvent<Element>) => void;
@@ -190,12 +203,16 @@ export function useChartCursor({
   pinnable = false,
   followed = null,
   onActiveChange,
+  place: givenPlace,
 }: UseChartCursorOptions): ChartCursor {
   const count = items.length;
   // The array is often a new one with the same ids in it.
   const itemsKey = useMemo(() => [items.length, ...items].join("\u0000"), [items]);
   /** The mark the slider is on. It outlasts the focus, so a keyboard reader comes back to their place. */
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(() => {
+    const at = givenPlace?.current ? items.indexOf(givenPlace.current) : -1;
+    return at < 0 ? null : at;
+  });
   /** The mark a pointer is on, until it leaves. It counts before the slider's. */
   const [pointed, setPointed] = useState<number | null>(null);
   const [shown, setShown] = useState(false);
@@ -204,7 +221,11 @@ export function useChartCursor({
   const mouseOver = useRef(false);
   const focused = useRef(false);
   /** The id of the mark the slider is on, to find it again among other marks. */
-  const place = useRef<string | null>(null);
+  const ownPlace = useRef<string | null>(null);
+  const place = givenPlace ?? ownPlace;
+  /** The id that `goTo` asked for and `items` don't hold yet. */
+  const wanted = useRef<string | null>(null);
+  const latest = useRef(items);
   /** Whether it was the window that lost the focus. The page may have been scrolled since, and must stay there. */
   const windowLeft = useRef(false);
   /** Whether this visit to the chart has already kept an Escape. */
@@ -245,6 +266,14 @@ export function useChartCursor({
   // changes nothing. The ids come out of the key, which changes when one of them does.
   useBrowserLayoutEffect(() => {
     const ids = itemsKey.split("\u0000").slice(1);
+    const next = wanted.current === null ? -1 : ids.indexOf(wanted.current);
+    if (next >= 0) {
+      wanted.current = null;
+      setSelected(next);
+      // Among other marks a pointer that rests is on none until it moves.
+      setPointed(null);
+      return;
+    }
     if (place.current === null || itemsKey.startsWith("0")) return;
     const at = ids.indexOf(place.current);
     if (at >= 0 && ids.lastIndexOf(place.current) === at) {
@@ -260,6 +289,7 @@ export function useChartCursor({
 
   // After the effect above, which needs the id from before the marks changed.
   useBrowserLayoutEffect(() => {
+    latest.current = items;
     if (count === 0) return;
     place.current = selected === null ? null : (items[Math.min(selected, count - 1)] ?? null);
   });
@@ -344,6 +374,7 @@ export function useChartCursor({
 
   const show = useCallback((next: number) => {
     if (!Number.isInteger(next) || next < 0) return;
+    wanted.current = null;
     setSelected(next);
     setPointed(null);
     setShown(true);
@@ -352,6 +383,13 @@ export function useChartCursor({
     escaped.current = false;
     leave();
   }, [leave]);
+  const goTo = useCallback((id: string) => {
+    const at = latest.current.indexOf(id);
+    wanted.current = at < 0 ? id : null;
+    if (at < 0) return;
+    setSelected(at);
+    setPointed(null);
+  }, []);
 
   /** The mark under a pointer, `null` for none, and `undefined` while the plot has no size. */
   const markAt = ({ clientX, clientY, target }: PointerEvent | MouseEvent) => {
@@ -401,9 +439,11 @@ export function useChartCursor({
     index,
     active: own ?? others,
     inUse: showing,
+    byPointer: showing && pointed !== null,
     pinned,
     show,
     hide,
+    goTo,
     plot: {
       onPointerDown: (event) => {
         const isTouch = event.pointerType === "touch";

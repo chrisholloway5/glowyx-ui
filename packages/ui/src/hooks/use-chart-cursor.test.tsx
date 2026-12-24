@@ -108,6 +108,37 @@ export function Mistakes() {
   return key;
 }
 
+/** A drawing with one level open at a time. */
+const branches: Record<string, string[]> = {
+  House: ["Kitchen", "Garden", "Attic"],
+  Kitchen: ["Lamp", "Oven", "Strip"],
+};
+function Branch() {
+  const [open, setOpen] = useState("House");
+  const cursor = useRef<ChartCursor | null>(null);
+  return (
+    <Plot
+      items={branches[open] as string[]}
+      start={0}
+      onCursor={(next) => {
+        cursor.current = next;
+      }}
+      onPick={(index) => {
+        const name = branches[open]?.[index] as string;
+        if (!branches[name]) return;
+        setOpen(name);
+        cursor.current?.goTo("Oven");
+      }}
+      step={(_, key) => {
+        if (key !== "Backspace") return null;
+        setOpen("House");
+        cursor.current?.goTo(open);
+        return null;
+      }}
+    />
+  );
+}
+
 describe("useChartCursor", () => {
   it("makes the input a slider over the marks, that speaks in words and starts at the latest", () => {
     render(<Plot />);
@@ -508,6 +539,44 @@ describe("useChartCursor", () => {
       rerender(<Plot items={[...days]} />);
       expect(slider()).toHaveValue("1");
     });
+  });
+
+  describe("sent to a mark by its id", () => {
+    it("goes there when the marks have it, and back", () => {
+      render(<Branch />);
+      act(() => slider().focus());
+      press("Enter");
+      expect(tooltip()).toHaveTextContent("Oven");
+      fireEvent.change(slider(), { target: { value: "2" } });
+      expect(tooltip()).toHaveTextContent("Strip");
+      press("Backspace");
+      expect(tooltip()).toHaveTextContent("Kitchen");
+    });
+
+    it("goes at once to one that is there, and forgets one that never came when the reader moves", () => {
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      const { rerender } = render(<Plot onCursor={onCursor} />);
+      act(() => slider().focus());
+      act(() => cursor?.goTo("Tue"));
+      expect(tooltip()).toHaveTextContent("Tue");
+      act(() => cursor?.goTo("Sun"));
+      expect(tooltip()).toHaveTextContent("Tue");
+      fireEvent.change(slider(), { target: { value: "3" } });
+      rerender(<Plot items={[...days, "Sat", "Sun"]} onCursor={onCursor} />);
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+  });
+
+  it("goes on from the mark whose id was kept while the plot was away", () => {
+    const place = { current: null as string | null };
+    const { rerender } = render(<Plot key="a" place={place} />);
+    fireEvent.change(slider(), { target: { value: "1" } });
+    rerender(<Plot key="b" place={place} />);
+    expect(slider()).toHaveValue("1");
+    expect(tooltip()).toBeNull();
   });
 
   describe("shown by something else on the page", () => {
