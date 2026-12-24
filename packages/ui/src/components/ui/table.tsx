@@ -28,7 +28,8 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(props, r
     const measure = () => {
       const wide = box.scrollWidth > box.clientWidth;
       setOverflows(wide);
-      if (wide) setCaptionId(box.querySelector("table")?.caption?.id || undefined);
+      if (wide)
+        setCaptionId((box.firstElementChild as HTMLTableElement | null)?.caption?.id || undefined);
     };
     measure();
     // Not every environment has ResizeObserver (jsdom, for one): the first measure still stands.

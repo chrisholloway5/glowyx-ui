@@ -1217,6 +1217,8 @@ for (const [condition, host] of [
       await page.keyboard.press("Escape");
       const container = page.getByTestId("table-wide").locator("[data-slot=table-container]");
       await expect(container).toHaveAttribute("tabindex", "0");
+      await expect(container).toHaveRole("group");
+      await expect(container).toHaveAccessibleName("Orders");
       await tabTo(page, container);
       expect((await ring(container)).ringAlpha).toBe(1);
       for (let presses = 0; presses < 4; presses += 1) await page.keyboard.press("ArrowRight");
