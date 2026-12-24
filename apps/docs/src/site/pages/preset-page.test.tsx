@@ -23,6 +23,8 @@ const ofSort = (sort: "style" | "preset") =>
 const styles = ofSort("style");
 const ui = join(import.meta.dirname, "../../../../../packages/ui");
 const { exports } = JSON.parse(readFileSync(join(ui, "package.json"), "utf8"));
+const sectionOf = (page: Element, id: string) =>
+  page.querySelector(`section[aria-labelledby=${id}]`);
 
 describe.each(styles.map((item) => [item.id, item] as const))("the page of %s", (id, item) => {
   const examples = Object.fromEntries(
@@ -53,8 +55,8 @@ describe.each(styles.map((item) => [item.id, item] as const))("the page of %s", 
   });
 
   it("says how it reads, and what screen readers get", () => {
-    expect(page.querySelector("[aria-labelledby=usage]")?.textContent).toContain(item.usage);
-    expect(page.querySelector("#accessibility")).not.toBeNull();
+    expect(sectionOf(page, "usage")?.textContent).toContain(item.usage);
+    expect(sectionOf(page, "accessibility")?.querySelector("li, p")).not.toBeNull();
   });
 });
 
@@ -86,8 +88,8 @@ describe.each(ofSort("preset").map((item) => [item.id, item] as const))(
     });
 
     it("says how it reads, and what screen readers get", () => {
-      expect(page.querySelector("[aria-labelledby=usage]")?.textContent).toContain(item.usage);
-      expect(page.querySelector("#accessibility")).not.toBeNull();
+      expect(sectionOf(page, "usage")?.textContent).toContain(item.usage);
+      expect(sectionOf(page, "accessibility")?.querySelector("li, p")).not.toBeNull();
     });
   },
 );

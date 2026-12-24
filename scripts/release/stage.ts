@@ -32,7 +32,12 @@ const { values, positionals } = parseArgs({
 const folder = resolve(positionals[0] ?? ".");
 
 function npm(...args: string[]) {
-  return spawnSync("npm", args, { encoding: "utf8", shell: process.platform === "win32" });
+  return spawnSync("npm", args, {
+    encoding: "utf8",
+    shell: process.platform === "win32",
+    // npm prints a line for each file. Node stops a program that prints more than this.
+    maxBuffer: 2 ** 26,
+  });
 }
 
 const described: Packed = JSON.parse(readFileSync(join(folder, "pack.json"), "utf8"));

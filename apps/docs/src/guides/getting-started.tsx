@@ -113,7 +113,8 @@ export const guide: Guide = {
           <P>
             Add the theme to your main stylesheet, below Tailwind's own import. Tailwind then makes
             the classes the components use, and your own classes can use the theme too, such as{" "}
-            <InlineCode>bg-primary</InlineCode>.
+            <InlineCode>bg-primary</InlineCode>. Take Tailwind 4.1 or later if you can: 4.0 leaves
+            out the larger targets for fingers.
           </P>
           <CodeBlock
             lang="css"
@@ -145,7 +146,7 @@ export const guide: Guide = {
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
             never use too. To keep them out, take <InlineCode>theme-only.css</InlineCode>, which has
-            the same theme, and add one line for each component:
+            the same theme and needs Tailwind 4.1, and add one line for each component:
           </P>
           <CodeBlock
             lang="css"

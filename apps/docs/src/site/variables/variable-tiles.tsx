@@ -15,35 +15,42 @@ const ring =
 
 /** A fill with the colour of the text on it, which has no tile of its own. */
 function pairsOf(rows: readonly VariableRow[]) {
-  const names = new Set(rows.map(([name]) => name));
+  const byName = new Map(rows.map((row) => [row[0], row]));
   const inkOf = (name: string) => (name === "background" ? "foreground" : `${name}-foreground`);
-  const inks = new Set([...names].map(inkOf));
+  const inks = new Set(rows.map(([name]) => inkOf(name)));
   return rows
     .filter(([name]) => !inks.has(name))
-    .map((row) => ({ row, ink: names.has(inkOf(row[0])) ? inkOf(row[0]) : undefined }));
+    .map((row) => ({ row, ink: byName.get(inkOf(row[0])) }));
 }
+
+/** A variable's colour, with its value for when nobody sets it: many are only there to be set. */
+const colourOf = ([name, , , light]: VariableRow) => `var(--${name}, ${light})`;
 
 function Colours({ rows, to }: { rows: readonly VariableRow[]; to: string }) {
   const named = rows.length <= NAMED;
   return (
     <ul className="var-tiles" data-named={named}>
-      {pairsOf(rows).map(({ row: [name, , , light], ink }) => (
-        <li key={name}>
-          <SiteLink href={`${to}#${name}`} className={ring} {...(!named && { "aria-label": name })}>
-            <span
-              aria-hidden="true"
-              className="var-tile"
-              style={{
-                background: `var(--${name}, ${light})`,
-                ...(ink && { color: `var(--${ink})` }),
-              }}
+      {pairsOf(rows).map(({ row, ink }) => {
+        const [name] = row;
+        return (
+          <li key={name}>
+            <SiteLink
+              href={`${to}#${name}`}
+              className={ring}
+              {...(!named && { "aria-label": name })}
             >
-              {ink ? "Aa" : null}
-            </span>
-            {named ? <span className="var-tile-name">{name}</span> : null}
-          </SiteLink>
-        </li>
-      ))}
+              <span
+                aria-hidden="true"
+                className="var-tile"
+                style={{ background: colourOf(row), ...(ink && { color: colourOf(ink) }) }}
+              >
+                {ink ? "Aa" : null}
+              </span>
+              {named ? <span className="var-tile-name">{name}</span> : null}
+            </SiteLink>
+          </li>
+        );
+      })}
     </ul>
   );
 }

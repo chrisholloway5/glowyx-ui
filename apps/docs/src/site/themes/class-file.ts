@@ -118,18 +118,48 @@ export interface SetVariable {
   dark?: string;
 }
 
+/**
+ * A value that takes one colour by day and another by night, as it is in one of the two, over our own theme:
+ * `mix(var(--glowyx-if-light, a) var(--glowyx-if-dark, b), c)` is `mix(a, c)` by day.
+ */
+function inOneMode(value: string, mode: "light" | "dark"): string {
+  let text = value;
+  for (;;) {
+    const [start, which] = /var\(--glowyx-if-(light|dark),/.exec(text) ?? [];
+    if (start === undefined) break;
+    const from = text.indexOf(start);
+    let end = from + start.length;
+    for (let depth = 1; depth > 0 && end < text.length; end += 1) {
+      if (text[end] === "(") depth += 1;
+      if (text[end] === ")") depth -= 1;
+    }
+    const chosen = which === mode ? text.slice(from + start.length, end - 1).trim() : "";
+    text = `${text.slice(0, from)}${chosen}${text.slice(end)}`;
+  }
+  return text
+    .replace(/var\(--glowyx-(?:light|dark)-[\w-]+, ((?:[^()]|\([^()]*\))+)\)/g, "$1")
+    .replace(/ +(?=[ ,)])/g, "");
+}
+
 /** Every variable that some rules set, with its value by day and by night. */
 function valuesIn(rules: readonly Rule[]): SetVariable[] {
   const found = new Map<string, { light?: string; dark?: string }>();
   const visit = (rule: Rule, night: boolean) => {
-    const dark = night || (/\.dark\b|^@variant dark/.test(rule.head) && !/:root/.test(rule.head));
-    for (const [, said = "", value = ""] of rule.body.matchAll(/(--[\w-]+)\s*:\s*([^;]*);/g)) {
+    // One that names both says the same of both.
+    const dark =
+      night || (/\.dark\b|^@variant dark/.test(rule.head) && !/:root|\.light\b/.test(rule.head));
+    for (const [, said = "", text = ""] of rule.body.matchAll(/(--[\w-]+)\s*:\s*([^;]*);/g)) {
+      const value = text.replace(/(?<=\() | (?=\))/g, "");
       const [, source, plain] = /^--glowyx-(light|dark)-([\w-]+)$/.exec(said) ?? [];
       const name = plain ? `--${plain}` : said;
-      // What only chooses between the two says nothing new.
-      if (/^--glowyx-(?:if|base)-/.test(name) || value.includes("--glowyx-if-")) continue;
+      // What only chooses between the two says nothing new, and how much a night mixes is no colour.
+      if (/^--glowyx-(?:if|base|dark-night)-/.test(said) || /^var\(--glowyx-if-/.test(value))
+        continue;
       const values = found.get(name) ?? {};
-      if (source ? source === "dark" : dark) values.dark ??= value;
+      if (value.includes("--glowyx-if-")) {
+        values.light ??= inOneMode(value, "light");
+        values.dark ??= inOneMode(value, "dark");
+      } else if (source ? source === "dark" : dark) values.dark ??= value;
       else values.light ??= value;
       found.set(name, values);
     }

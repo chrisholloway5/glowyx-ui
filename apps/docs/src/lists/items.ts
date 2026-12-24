@@ -545,6 +545,8 @@ import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
+import modeContrastItem from "../content/items/mode-contrast.ts";
+import modeSignalsItem from "../content/items/mode-signals.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
 import modelSettingsItem from "../content/items/model-settings.ts";
 import moneyItem from "../content/items/money.ts";
@@ -620,6 +622,9 @@ import popoverLayoutContextItem from "../content/items/popover-layout-context.ts
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import presenceItem from "../content/items/presence.ts";
+import presetBrandItem from "../content/items/preset-brand.ts";
+import presetGrayItem from "../content/items/preset-gray.ts";
+import presetNightItem from "../content/items/preset-night.ts";
 import pressRippleItem from "../content/items/press-ripple.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import previousNextItem from "../content/items/previous-next.ts";
@@ -1408,10 +1413,15 @@ export const items = listOf(
   variantPickerItem,
   wishlistButtonItem,
   analyticsDashboardItem,
+  presetBrandItem,
+  modeSignalsItem,
   effectGlassItem,
   themeItem,
   effectGradientsItem,
+  presetGrayItem,
   effectLinesItem,
+  modeContrastItem,
+  presetNightItem,
   effectShadowsItem,
   fontAbrilFatfaceItem,
   fontPairingAcademicItem,

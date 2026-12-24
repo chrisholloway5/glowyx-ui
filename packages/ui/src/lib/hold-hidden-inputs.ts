@@ -7,9 +7,11 @@
  * scrolls, move what a caller pins inside it, and win over the caller's `sr-only`. This one does so
  * only while it has an input to hold, and loses to any position class of the caller's.
  *
- * The input's style is what counts, because a multiple Select puts its `name` on other inputs.
- * `[name]` is there for Safari, which doesn't notice when a style changes later.
+ * `data-unseen` is on our own inputs, and beside that of a multiple Select, which has no name. The
+ * class must not read the input's style: with `[style]` in a `:has()`, Chrome looks at everything
+ * around a part again whenever any inline style on the page changes. On a phone that took so long
+ * that what was dragged or counted up moved in jerks.
  * Kept free of "use client" so any module can import it.
  */
 export const holdHiddenInputs =
-  "[:where(&:has(input[aria-hidden]:is([name],[style*=absolute])))]:relative";
+  "[:where(&:has(input[aria-hidden][name],input[data-unseen]))]:relative";

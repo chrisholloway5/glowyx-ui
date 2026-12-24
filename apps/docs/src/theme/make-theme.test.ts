@@ -10,6 +10,9 @@ import {
   wcagContrast,
 } from "culori";
 import { describe, expect, it } from "vitest";
+import { looksOf } from "../../../../scripts/theme/resolve.ts";
+import { loadGroups } from "../../../../scripts/theme/tokens.ts";
+import { weakPairs } from "../../../../scripts/theme/weak-pairs.ts";
 import { readThemeCss, type ThemeValues } from "../content/theme-css.ts";
 import { ownTheme } from "../generated/theme-starts";
 import { oklchCss, readOklch } from "./color.ts";
@@ -26,7 +29,7 @@ import {
   themeOf,
   valuesOf,
 } from "./make-theme.ts";
-import { edgePairs, linkPairs, shares, textPairs } from "./pairs.ts";
+import { chartTextPairs, edgePairs, linkPairs, shares, textPairs } from "./pairs.ts";
 import { defaultSettings } from "./settings.ts";
 import { starters } from "./starters.ts";
 
@@ -84,7 +87,8 @@ function measure(palette: Palette, mode: Mode): Measured[] {
   /** A browser mixes the colours as they are written, and rounds after that. */
   const inked = (name: string, share: number) => mix(exact(name), share, exact("foreground"));
 
-  for (const [a, b] of [...textPairs, ...linkPairs]) ask(`${a} on ${b}`, at(a), at(b), 4.5);
+  for (const [a, b] of [...textPairs, ...linkPairs, ...chartTextPairs])
+    ask(`${a} on ${b}`, at(a), at(b), 4.5);
   for (const [a, b] of edgePairs) ask(`${a} on ${b}`, at(a), at(b), 3);
   const [ink, muted, primary] = [at("foreground"), at("muted"), at("primary")];
   for (const name of ["background", "card", "popover"]) {
@@ -106,7 +110,7 @@ function measure(palette: Palette, mode: Mode): Measured[] {
       ask(`${text} in a selected row on ${name}`, at(text), row, 4.5);
     }
     const band = over(ink, shares.chartBand, surface);
-    for (const n of [1, 2, 3, 4, 5]) ask(`chart-${n} on ${name}'s band`, at(`chart-${n}`), band, 3);
+    for (let n = 1; n <= 12; n += 1) ask(`chart-${n} on ${name}'s band`, at(`chart-${n}`), band, 3);
   }
   const still = over(primary, shares.stillProgress, muted);
   for (const name of ["muted", "background", "card", "popover"]) {
@@ -182,6 +186,27 @@ describe("a theme from one colour", () => {
     }
     expect(broken).toEqual([]);
   }, 60_000);
+
+  // The library mixes the colour of a hovered or pressed control from the theme's.
+  it("holds what the library mixes from it as the library's own themes do", () => {
+    const groups = loadGroups();
+    const block = (values: Readonly<Record<string, string>>) =>
+      `{${Object.entries(values)
+        .map(([name, value]) => `--${name}: ${value};`)
+        .join("")}}`;
+    const sheets = Object.fromEntries(
+      inputs
+        .filter((_, i) => i % 15 === 0)
+        .map((brand) => {
+          const { light, dark } = valuesOf({ ...defaultSettings, brand });
+          return [brand, `:root ${block(light)} .dark ${block(dark)}`];
+        }),
+    );
+    const weak = looksOf(groups, sheets)
+      .filter(({ name }) => name.startsWith("#"))
+      .flatMap(({ name, values }) => weakPairs(groups, values).map((line) => `${name}: ${line}`));
+    expect(weak).toEqual([]);
+  });
 
   it("gives our own theme back for its own colour", () => {
     const theme = makeTheme(defaultSettings.brand);
@@ -314,7 +339,7 @@ describe("a theme on the surfaces of another", () => {
     const { light, dark } = valuesOf(settings, rose);
     const changed = (now: Record<string, string>, before: Record<string, string>) =>
       Object.keys(now).filter((name) => now[name] !== before[name]);
-    const brand = /^(?:primary|ring|glow-1|chart-\d)/;
+    const brand = /^(?:primary|ring|glow-1|chart-(?:on-)?\d)/;
     expect(changed(light, rose.light).filter((name) => !brand.test(name))).toEqual([]);
     expect(changed(dark, rose.dark).filter((name) => !brand.test(name))).toEqual([]);
     expect(light.radius).toBe("0.5rem");

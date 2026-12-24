@@ -34,7 +34,7 @@ export function SiteHeader({
         <div className="ms-auto flex flex-wrap items-center gap-1 print:hidden">
           {/* Its dot and its sign alone where the words would break the line. */}
           <YourTheme
-            className={`max-sm:hidden sm:max-md:[&_[data-words]]:sr-only ${tools ? "md:[&_[data-words]]:sr-only" : "lg:max-xl:[&_[data-words]]:sr-only xl:[&_a_[data-words]]:max-w-32"}`}
+            className={`max-sm:hidden sm:max-md:[&_[data-words]]:sr-only ${tools ? "md:[&_[data-words]]:sr-only" : "lg:max-xl:[&_[data-words]]:sr-only xl:[&_a_[data-words]]:max-w-24"}`}
           />
           <SearchButton />
           {tools}
@@ -42,15 +42,17 @@ export function SiteHeader({
           <div data-needs-script="" className="max-sm:hidden">
             <ThemeToggle />
           </div>
+          {/* Below 1280 px these give way, as far as they must, to a control of the page's own and to
+              a theme of the visitor's. */}
           <a
             href={WIKI_URL}
-            className="rounded-md px-2 py-2.5 text-muted-foreground text-sm focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring max-lg:hidden"
+            className={`rounded-md px-2 py-2.5 text-muted-foreground text-sm focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring ${tools ? "max-xl:hidden" : "max-lg:hidden max-xl:in-[header:has([data-words])]:hidden"}`}
           >
             Wiki
           </a>
           <a
             href={GITHUB_URL}
-            className="rounded-md px-2 py-2.5 text-muted-foreground text-sm focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring max-lg:hidden"
+            className={`rounded-md px-2 py-2.5 text-muted-foreground text-sm focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring max-lg:hidden ${tools ? "max-xl:in-[header:has([data-words])]:hidden" : ""}`}
           >
             GitHub
           </a>

@@ -95,8 +95,14 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
         {...props}
       />
       {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
-          and a second text field stops Enter from submitting a form that has no submit button. */}
-      <input ref={ref} type="hidden" form={props.form} />
+          and a second text field stops Enter from submitting a form that has no submit button.
+          With several values that input has no name, so this one says that it is there to hold. */}
+      <input
+        ref={ref}
+        type="hidden"
+        form={props.form}
+        data-unseen={props.multiple ? "" : undefined}
+      />
     </RestartedContext.Provider>
   );
 }

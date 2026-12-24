@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { componentGroups, loadGroups, tokenProblems } from "../theme/tokens.ts";
-import { themeOnlyCss, tokensCss } from "../theme/write-css.ts";
+import { themeCss, themeOnlyCss, tokensCss } from "../theme/write-css.ts";
 import { tokenSource } from "../theme/write-lists.ts";
 import {
   blocksList,
@@ -24,6 +24,7 @@ import { fill, pageParts } from "./front-pages.ts";
 import { barrel, packageExports, serverSafeList } from "./package-lists.ts";
 import { Problems, problemsOf } from "./problems.ts";
 import { registryItems } from "./registry-items.ts";
+import { ROADMAP, roadmapParts } from "./roadmap.ts";
 
 const FIRST_LINE = "// Written by `npm run sync` from the pieces' own files. Don't edit it.";
 
@@ -47,6 +48,7 @@ const whole: Readonly<Record<string, (library: Library) => string>> = {
 /** The same for CSS, where a comment of its own says who writes it: from the lists of variables alone. */
 const sheets: Readonly<Record<string, (library: Library) => string>> = {
   "packages/ui/src/styles/tokens.css": ({ root }) => tokensCss(loadGroups(root)),
+  "packages/ui/src/styles/theme.css": ({ root }) => themeCss(loadGroups(root)),
   "packages/ui/src/styles/theme-only.css": ({ root }) => themeOnlyCss(loadGroups(root)),
 };
 
@@ -56,7 +58,8 @@ export const written = [
   ...Object.keys(sheets),
   MANIFEST,
   REGISTRY,
-  ...Object.keys(pageParts({ items: [] })),
+  ...Object.keys(pageParts({ items: [], files: () => [] })),
+  ROADMAP,
 ];
 
 /** The text of a JSON file with another value for a key, in its place. */
@@ -93,7 +96,10 @@ export async function lists(root = repo): Promise<Lists> {
     ...problemsOf(library),
     ...tokenProblems(loadGroups(root), componentGroups(library.items)),
   ];
-  const pages = Object.entries(pageParts(library)).map(([path, parts]) => {
+  const pages = Object.entries({
+    ...pageParts(library),
+    [ROADMAP]: roadmapParts(library),
+  }).map(([path, parts]) => {
     const page = fill(library.read(path), parts);
     problems.push(...page.problems.map((problem) => `${path}: ${problem}`));
     return [path, page.text] as const;

@@ -721,6 +721,7 @@ export const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function File
             tabIndex={-1}
             aria-hidden="true"
             autoComplete="off"
+            data-unseen=""
             style={unseen}
             disabled={disabled}
             required={required && files.length === 0}

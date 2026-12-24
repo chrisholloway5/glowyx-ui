@@ -24,7 +24,7 @@ const shadow = (role: string) =>
   `var(--glowyx-shadow-${role}, var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2)))`;
 /**
  * Where a variable has another default in some places than the one in the list: at a small and a large
- * size, on a phone, or because the app's --popup-shadow comes first.
+ * size, on a phone, under the pointer, or because the app's --popup-shadow comes first.
  */
 const elsewhere: Record<string, readonly string[]> = {
   "glowyx-alert-gap": ["0.625rem"],
@@ -32,6 +32,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-avatar-overlap": ["0.25rem", "0.375rem", "0.75rem", "1.25rem"],
   "glowyx-breadcrumbs-gap": ["0.25rem"],
   "glowyx-breadcrumbs-text": ["0.75rem"],
+  "glowyx-button-danger-fill": ["var(--destructive-hover, var(--destructive))"],
   "glowyx-button-gap": [
     "var(--glowyx-control-gap-xs, 0.25rem)",
     "var(--glowyx-control-gap-sm, 0.375rem)",

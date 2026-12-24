@@ -175,7 +175,7 @@ const download: PropDocs<MediaDownloadOwnProps> = {
 const buttonProps = {
   text: "It takes children for another icon, tooltip={false}, and the props of",
   label: "Button",
-  href: "/components/button",
+  href: "/docs/components/button/",
 };
 
 export default {
@@ -280,7 +280,11 @@ export default {
     {
       component: "MediaLive",
       rows: live,
-      inherits: { text: "It also takes the props of", label: "Button", href: "/components/button" },
+      inherits: {
+        text: "It also takes the props of",
+        label: "Button",
+        href: "/docs/components/button/",
+      },
     },
     {
       component: "MediaPictureInPicture, MediaRemote and MediaLoop",

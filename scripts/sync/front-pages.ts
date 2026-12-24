@@ -2,78 +2,113 @@
 import type { Item, PageItem } from "../../apps/docs/src/content/item.ts";
 import {
   categories,
-  type ItemCategory,
+  hasPage,
+  isDrawn,
   itemHref,
   kinds,
 } from "../../apps/docs/src/content/kinds.ts";
 import type { Library } from "../items/library.ts";
-import { countsOf } from "./docs-lists.ts";
+import { countsOf, drawingFiles } from "./docs-lists.ts";
+import { picks } from "./front-picks.ts";
 
-const site = "https://glowyx-ui.com";
+export const site = "https://glowyx-ui.com";
 
-/** How many pieces of a category a README names before it says how many more there are. */
-const NAMED = 12;
+/** How many pieces of a group a README names. The group's own link leads to all of them. */
+const NAMED = 8;
 
 /** What stands between a pair of marks: a few words of a sentence, or lines of their own. */
 export type Part = { words: string } | { lines: string };
 
-/** Every category that has pieces, in order, with them. */
-function groups(items: readonly Item[]) {
-  return Object.entries(categories).flatMap(([category, title]) => {
-    const own = items.filter(
-      (item): item is PageItem => item.kind !== "lib" && item.category === category,
+const { hooks, ...others } = categories;
+
+/**
+ * The heading of each group, in order: the categories, with the fonts by themselves. Among so many of
+ * them nobody would find the rest of Typography.
+ */
+const titles: Readonly<Record<string, string>> = {
+  ...others,
+  // Most of these are files of classes, such as shadows.
+  themes: "Themes and styles",
+  fonts: "Fonts and pairings",
+  hooks,
+};
+
+interface Group {
+  id: string;
+  title: string;
+  /** The page of the site that shows all of it. */
+  href: string;
+  own: readonly PageItem[];
+}
+
+/** Every group that has pieces, in order, with them. */
+export function groups(items: readonly Item[]): Group[] {
+  const pieces = items.filter(hasPage);
+  return Object.entries(titles).flatMap(([id, title]) => {
+    const own = pieces.filter(
+      ({ kind, category }) => (kind === "font" ? "fonts" : category) === id,
     );
-    return own.length > 0 ? [{ category: category as ItemCategory, title, own }] : [];
+    const [first] = own;
+    if (!first) return [];
+    const page = isDrawn(first) ? `categories/${id}` : kinds[first.kind].page;
+    return [{ id, title, href: `${site}/docs/${page}/`, own }];
   });
 }
 
-const link = (item: PageItem) => `[${item.title}](${site}${itemHref(item)})`;
+export const link = (item: PageItem) => `[${item.title}](${site}${itemHref(item)})`;
 
-/** A category's pieces in one line. */
-function named(
-  { category, own }: ReturnType<typeof groups>[number],
-  say: (item: PageItem) => string,
-): string {
-  const line = own.slice(0, NAMED).map(say).join(", ");
-  if (own.length <= NAMED) return line;
-  // Each folder of the docs has a page that lists its pieces, by category.
-  const pages = new Map<string, { title: string; more: number }>();
-  for (const { kind } of own.slice(NAMED)) {
-    const { page = "", title } = kinds[kind];
-    const known = pages.get(page) ?? { title, more: 0 };
-    pages.set(page, { ...known, more: known.more + 1 });
-  }
-  const rest = Array.from(pages, ([page, { title, more }]) => {
-    const address = `${site}/docs/${page}/#${category}`;
-    return {
-      alone: `[and ${more} more](${address})`,
-      among: `${more} under [${title}](${address})`,
-    };
-  });
-  const [only] = rest;
-  if (only && rest.length === 1) return `${line} ${only.alone}`;
-  return `${line}, and more: ${rest.map(({ among }) => among).join(", ")}`;
+/** The pieces of a group that a README names: its picks, then the first of the list. */
+function named({ id, own }: Group): readonly PageItem[] {
+  const picked = (picks[id] ?? []).flatMap((pick) => own.find((item) => item.id === pick) ?? []);
+  const inOrder = [...picked, ...own.filter((item) => !picked.includes(item))];
+  // One left over takes less room than a word about it.
+  return own.length > NAMED + 1 ? inOrder.slice(0, NAMED) : inOrder;
 }
 
 /** Keeps a sentence inside its cell of a table, and what looks like a tag in sight. */
 const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("<", "&lt;");
 
+/** The address that GitHub gives a heading, on its own page. */
+const anchor = (title: string) =>
+  `#${title
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s/g, "-")}`;
+
 /** The parts of each front page, by the page's path and the part's name. */
-export function pageParts({ items }: Pick<Library, "items">): Record<string, Record<string, Part>> {
-  const { components, looks } = countsOf({ items });
-  const number = (value: number) => value.toLocaleString("en-US");
+export function pageParts({
+  items,
+  files,
+}: Pick<Library, "items" | "files">): Record<string, Record<string, Part>> {
+  const { components, looks, kinds: ofKind, pairings } = countsOf({ items });
+  const count = (value: number, what: string) => ({
+    words: `${value.toLocaleString("en-US")} ${what}`,
+  });
   const counts = {
-    components: { words: `${number(components)} components` },
-    looks: { words: `${number(looks)} components and variants` },
+    components: count(components, "components"),
+    looks: count(looks, "components and variants"),
+    charts: count(ofKind.chart, "charts"),
+    effects: count(ofKind.effect, "effects"),
+    "animated-icons": count(ofKind.icon, "animated icons"),
+    icons: count(drawingFiles({ files }).length, "icons"),
+    fonts: count(ofKind.font - pairings, "fonts"),
+    pairings: count(pairings, "pairings"),
+    hooks: count(ofKind.hook, "hooks"),
   };
-  const rows = groups(items);
-  const table = rows.map(
-    (group) => `| ${group.title}&nbsp;(${group.own.length}) | ${named(group, link)} |`,
-  );
-  const list = rows.map(
-    (group) => `- **${group.title}** (${group.own.length}): ${named(group, ({ title }) => title)}`,
-  );
-  const sections = rows.map(({ title, own }) =>
+  const all = groups(items);
+  const table = all.map((group) => {
+    const { title, href, own } = group;
+    // On one line, or it makes a row of one line higher.
+    const heading = `${title} (${own.length})`.replaceAll(" ", "&nbsp;");
+    return `| [${heading}](${href}) | ${named(group).map(link).join(", ")} |`;
+  });
+  const list = all.map((group) => {
+    const { title, href, own } = group;
+    const names = named(group).map((item) => item.title);
+    return `- [**${title}** (${own.length})](${href}): ${names.join(", ")}`;
+  });
+  const contents = all.map(({ title, own }) => `[${title}](${anchor(title)}) (${own.length})`);
+  const sections = all.map(({ title, own }) =>
     [
       `## ${title}`,
       "",
@@ -85,11 +120,15 @@ export function pageParts({ items }: Pick<Library, "items">): Record<string, Rec
   return {
     "README.md": {
       ...counts,
-      groups: { lines: ["| Group | What is in it |", "|:---|:---|", ...table].join("\n") },
+      groups: { lines: ["| Group | For example |", "|:---|:---|", ...table].join("\n") },
     },
     "packages/ui/README.md": { ...counts, groups: { lines: list.join("\n") } },
     "wiki/Home.md": counts,
-    "wiki/Component-Catalogue.md": { catalogue: { lines: sections.join("\n\n") } },
+    "wiki/Component-Catalogue.md": {
+      ...counts,
+      contents: { lines: contents.join(" ·\n") },
+      catalogue: { lines: sections.join("\n\n") },
+    },
   };
 }
 
@@ -136,7 +175,8 @@ export function fill(
       }
     }
     filled += text.slice(copied, start);
-    filled += "words" in part ? part.words : `\n\n${part.lines}\n\n`;
+    if ("words" in part) filled += part.words;
+    else filled += part.lines ? `\n\n${part.lines}\n\n` : "\n";
     copied = next.index;
   }
   return { text: filled + text.slice(copied), problems };

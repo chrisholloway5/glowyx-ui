@@ -3,7 +3,7 @@ import type { DrawnItem, Variants } from "../../content/item.ts";
 import { DocsPage } from "../docs-page";
 import { InstallTabs } from "../install-tabs";
 import { PageFoot } from "../page-foot";
-import { PropsTable } from "../props-table";
+import { PropsTable, propsTableId } from "../props-table";
 import { PieceFacts, PieceNeighbours, PiecePath } from "./piece-parts";
 import {
   accessibilitySection,
@@ -60,6 +60,7 @@ export function DrawnPage({
           content: item.props.map((table) => (
             <PropsTable
               key={table.component}
+              id={propsTableId(table.component)}
               table={table}
               tryIt={panel?.controls[table.component]}
             />

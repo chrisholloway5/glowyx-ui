@@ -1,7 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { readCreationOptions, readRequestOptions, writeCredential } from "../lib/passkey-json.js";
+import {
+  type AuthenticationResponseJSON,
+  type PublicKeyCredentialCreationOptionsJSON,
+  type PublicKeyCredentialRequestOptionsJSON,
+  type RegistrationResponseJSON,
+  readCreationOptions,
+  readRequestOptions,
+  writeCredential,
+} from "../lib/passkey-json.js";
 import type { FormResult } from "./use-form-submit.js";
 import { useStableCallback } from "./use-stable-callback.js";
 

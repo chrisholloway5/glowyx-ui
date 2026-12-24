@@ -86,8 +86,9 @@ const thinScrollbar = "[scrollbar-color:var(--input)_transparent] [scrollbar-wid
 const toastClasses = {
   viewport: [
     // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
+    // The width holds its own limit: as a max-w- behind sm: it would win over the caller's.
     // Presses go through it, so that the page beside the toasts stays in use.
-    "pointer-events-none fixed inset-y-(--glowyx-toast-edge,--spacing(4)) z-60 flex w-[calc(100vw-2*var(--glowyx-toast-edge,1rem))] gap-(--glowyx-toast-gap,--spacing(2)) overflow-y-auto overflow-x-hidden outline-none sm:inset-y-(--glowyx-toast-edge,--spacing(6)) sm:w-(--glowyx-toast-width,--spacing(90)) sm:max-w-[calc(100vw-2*var(--glowyx-toast-edge,1.5rem))]",
+    "pointer-events-none fixed inset-y-(--glowyx-toast-edge,--spacing(4)) z-60 flex w-[calc(100vw-2*var(--glowyx-toast-edge,1rem))] gap-(--glowyx-toast-gap,--spacing(2)) overflow-y-auto overflow-x-hidden outline-none sm:inset-y-(--glowyx-toast-edge,--spacing(6)) sm:w-[min(var(--glowyx-toast-width,--spacing(90)),calc(100vw-2*var(--glowyx-toast-edge,1.5rem)))]",
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",

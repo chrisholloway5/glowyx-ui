@@ -247,6 +247,8 @@ const overHeader = [
   "relative h-(--glowyx-data-table-bulk-bar-height) min-h-0 rounded-none border-border border-b bg-background bg-linear-to-r from-primary/12 to-primary/12 py-0 @max-xs/selection-bar:py-0",
   // The box that selects the page stays uncovered beside it, and has the same tint.
   "before:pointer-events-none before:absolute before:inset-y-0 before:end-full before:w-(--glowyx-data-table-bulk-bar-tick) before:bg-primary/12",
+  // A link in the main colour alone is hard to read on a tint of it, with many a colour.
+  "[&_[data-slot=selection-bar-select-all]]:text-[color-mix(in_oklab,--theme(--color-primary)_75%,--theme(--color-foreground))]",
   // On a phone there is hardly room for the number, the offer and two buttons. The actions give way first.
   "@max-xs/selection-bar:gap-0 @max-xs/selection-bar:ps-1 @max-xs/selection-bar:pe-0 @max-xs/selection-bar:[&_[data-slot=selection-bar-text]]:min-w-0 @max-xs/selection-bar:[&_[data-slot=selection-bar-text]]:shrink-[0.01] @max-xs/selection-bar:[&_[data-slot=selection-bar-select-all]]:block @max-xs/selection-bar:[&_[data-slot=selection-bar-select-all]]:h-5 @max-xs/selection-bar:[&_[data-slot=selection-bar-select-all]]:max-w-full @max-xs/selection-bar:[&_[data-slot=selection-bar-select-all]]:truncate @max-xs/selection-bar:[&_[data-slot=selection-bar-select-all]]:text-xs",
 ].join(" ");

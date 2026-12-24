@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import type * as ours from "./passkey-json.js";
 import { readCreationOptions, readRequestOptions, writeCredential } from "./passkey-json.js";
 
 const bytes = (...values: number[]) => new Uint8Array(values).buffer;
@@ -83,4 +84,16 @@ it("leaves the work to the browser where it can do it", () => {
   expect(readRequestOptions({ challenge: "-__-" })).toEqual({ challenge: odd });
   const toJSON = () => ({ id: "own" });
   expect(writeCredential({ toJSON } as unknown as PublicKeyCredential)).toEqual({ id: "own" });
+});
+
+// The type check reads this. Both ways, so that what a server's library calls by these names fits.
+it("has the shapes that TypeScript has for the same names", () => {
+  expectTypeOf<ours.PublicKeyCredentialRequestOptionsJSON>().toExtend<PublicKeyCredentialRequestOptionsJSON>();
+  expectTypeOf<PublicKeyCredentialRequestOptionsJSON>().toExtend<ours.PublicKeyCredentialRequestOptionsJSON>();
+  expectTypeOf<ours.PublicKeyCredentialCreationOptionsJSON>().toExtend<PublicKeyCredentialCreationOptionsJSON>();
+  expectTypeOf<PublicKeyCredentialCreationOptionsJSON>().toExtend<ours.PublicKeyCredentialCreationOptionsJSON>();
+  expectTypeOf<ours.AuthenticationResponseJSON>().toExtend<AuthenticationResponseJSON>();
+  expectTypeOf<AuthenticationResponseJSON>().toExtend<ours.AuthenticationResponseJSON>();
+  expectTypeOf<ours.RegistrationResponseJSON>().toExtend<RegistrationResponseJSON>();
+  expectTypeOf<RegistrationResponseJSON>().toExtend<ours.RegistrationResponseJSON>();
 });

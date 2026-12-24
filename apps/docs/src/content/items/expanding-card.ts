@@ -130,6 +130,8 @@ export default {
     { component: "ExpandingCardShared", rows: sharedProps, inherits: renderNote("div") },
   ],
   // Open or closed is no axis: only one view can be open at a time.
+  // Open, it would take the focus from the panel.
+  panel: { controls: { ExpandingCard: { defaultOpen: false } } },
   variants: { axes: { size: ["md", "lg", "full"] } },
   keyboard: [
     { keys: "Enter, Space", action: "On the title of the card: opens the view." },

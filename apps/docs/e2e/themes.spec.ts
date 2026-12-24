@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 import { itemHref, themeSort } from "../src/content/kinds";
 import { items } from "../src/lists/items";
 import { axeProblems } from "./axe-problems";
@@ -69,12 +70,15 @@ test("a theme's page draws it in both modes, whatever the page wears", async ({ 
   expect([await ground("Light"), await ground("Dark")]).toEqual(before);
 });
 
-test("a click on a variable's name copies it as CSS reads it", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/docs/themes/theme/");
-  await page.getByRole("button", { name: "Copy --primary", exact: true }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("var(--primary)");
-});
+withClipboard(
+  "a click on a variable's name copies it as CSS reads it",
+  async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/docs/themes/theme/");
+    await page.getByRole("button", { name: "Copy --primary", exact: true }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("var(--primary)");
+  },
+);
 
 /** One page of each sort that there is. */
 const some = [...new Map(themes.map((item) => [themeSort(item.id), itemHref(item)])).values()];

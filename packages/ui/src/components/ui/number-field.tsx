@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { type ComponentPropsWithoutRef, forwardRef, useContext, useEffect, useRef } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
-import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
+import { useFormReset, useOwnerValue, useResetValue } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -116,7 +116,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
 ) {
   const { key, ref } = useFormReset(forwardedRef);
   // Held here and not by Base UI, so that a Number Scrub in the field's label can change it.
-  const [current, setCurrent] = useResetValue(key, value, defaultValue);
+  const [current, setCurrent] = useResetValue(key, useOwnerValue(value, null), defaultValue);
   const change: NonNullable<NumberFieldProps["onValueChange"]> = (next, details) => {
     onValueChange?.(next, details);
     if (!details.isCanceled) setCurrent(next);

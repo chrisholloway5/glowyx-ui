@@ -4,7 +4,7 @@ import { DocsPage } from "../docs-page";
 import { InstallTabs } from "../install-tabs";
 import { PageFoot } from "../page-foot";
 import { PropsTable } from "../props-table";
-import { P, SubHeading } from "../prose";
+import { P, SubHeading, TextWithCode } from "../prose";
 import { PieceFacts, PieceNeighbours, PiecePath } from "./piece-parts";
 import {
   accessibilitySection,
@@ -30,7 +30,8 @@ function Reference({ title, signature, parameters, returns }: HookItem) {
       ) : null}
       <SubHeading>What it returns</SubHeading>
       <P>
-        <code className="font-mono text-code">{returns.type}</code>: {returns.description}
+        <code className="font-mono text-code">{returns.type}</code>:{" "}
+        <TextWithCode>{returns.description}</TextWithCode>
       </P>
       {returns.rows ? (
         <PropsTable

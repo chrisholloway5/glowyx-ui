@@ -1,11 +1,12 @@
 /** The lists that the docs site reads, apps/docs/src/lists. */
+import { posix } from "node:path";
 import type { Item, Kind } from "../../apps/docs/src/content/item.ts";
 import { categories, kinds, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { countLooks } from "../../apps/docs/src/content/variants.ts";
 import { categories as iconCategories } from "../icons/drawing.ts";
 import { styles as iconStyles } from "../icons/styles.ts";
 import { byPath, type Library, neededFiles } from "../items/library.ts";
-import { variableGroups, variableRows } from "../items/variables.ts";
+import { groupWords, variableRows } from "../items/variables.ts";
 import { themeCounts } from "../theme/write-lists.ts";
 
 /** "alert-dialog" as "AlertDialog". */
@@ -103,12 +104,15 @@ export const files: Readonly<Record<string, readonly string[]>> = ${object(rows)
 
 const ICONS = "packages/ui/icons";
 
+/** The file of each icon. The folder parts/ holds shapes that several of them share. */
+export const drawingFiles = ({ files }: Pick<Library, "files">) =>
+  files(ICONS).filter((path) => path.endsWith(".json") && posix.dirname(path) === ICONS);
+
 /** How many drawings each category of icons has, for those that have some. */
 function iconsByCategory({ files, read }: Pick<Library, "files" | "read">) {
-  const found = files(ICONS)
-    // The folder parts/ holds shapes that several drawings share.
-    .filter((path) => path.endsWith(".json") && !path.slice(ICONS.length + 1).includes("/"))
-    .map((path) => (JSON.parse(read(path)) as { category: string }).category);
+  const found = drawingFiles({ files }).map(
+    (path) => (JSON.parse(read(path)) as { category: string }).category,
+  );
   return iconCategories
     .map((id) => [id, found.filter((category) => category === id).length] as const)
     .filter(([, count]) => count > 0);
@@ -116,8 +120,8 @@ function iconsByCategory({ files, read }: Pick<Library, "files" | "read">) {
 
 const variablesByGroup = ({ items, root }: Pick<Library, "items" | "root">) => {
   const rows = variableRows(items, root);
-  return Object.entries(variableGroups)
-    .map(([id, title]) => [id, title, rows.filter(({ group }) => group === id).length] as const)
+  return Object.entries(groupWords(root))
+    .map(([id, { title }]) => [id, title, rows.filter(({ group }) => group === id).length] as const)
     .filter(([, , count]) => count > 0);
 };
 
