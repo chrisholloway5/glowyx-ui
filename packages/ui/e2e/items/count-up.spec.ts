@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, picture, testEffectPage } from "./page.js";
+import { itemPage, picture, testEffectPage } from "./page.js";
 
-const { open } = effectPage("count-up");
+const { open } = itemPage("count-up");
 testEffectPage("count-up", open, { scene: "Big" });
 
 const running = (root: Locator) =>
@@ -108,9 +108,9 @@ const look = (root: Locator, moments: readonly number[]) =>
     });
   }, moments);
 
-test("at any refresh rate, every place shows one whole glyph, and the number only grows", async ({
-  page,
-}) => {
+test("at any refresh rate, every place shows one whole glyph, and the number only grows", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Big", { hydrate: "never" });
   const moments = [60, 90, 120, 144]
     .flatMap((rate) => Array.from({ length: Math.ceil(2.2 * rate) }, (_, i) => i / rate))
@@ -132,7 +132,10 @@ test("at any refresh rate, every place shows one whole glyph, and the number onl
   expect(last).toBe(12480);
 });
 
-test("the frames people get show whole rows, in order", async ({ page, browserName }) => {
+test("the frames people get show whole rows, in order", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   test.skip(browserName !== "chromium", "only Chromium hands out its frames");
   await page.setViewportSize({ width: 640, height: 80 });
   const root = await open(page, "Big", { hydrate: "never" });
@@ -253,7 +256,9 @@ for (const { locale, scene, first, second } of [
 
     for (const when of [300, "ended"] as const) {
       const moment = when === "ended" ? "after the count" : "in mid-count";
-      test(`switches the language ${moment}, and doesn't start again`, async ({ page }) => {
+      test(`switches the language ${moment}, and doesn't start again`, { tag: "@engines" }, async ({
+        page,
+      }) => {
         const { texts, clocks } = await switchLanguage(page, scene, when);
         expect(texts).toEqual([first, second]);
         expect(clocks.length).toBeGreaterThan(5);
@@ -267,13 +272,17 @@ for (const { locale, scene, first, second } of [
   });
 }
 
-test("the server and the browser count the largest number in the same rows", async ({ page }) => {
+test("the server and the browser count the largest number in the same rows", {
+  tag: "@engines",
+}, async ({ page }) => {
   // A row that differs is a hydration warning, which fails any test here.
   const root = await open(page, "Largest");
   await expect(root.locator("[aria-hidden]")).toHaveText("9,007,199,254,740,991");
 });
 
-test("a digit doesn't move sideways when its reel gives way to the text", async ({ page }) => {
+test("a digit doesn't move sideways when its reel gives way to the text", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Spaced", { hydrate: "never" });
   const box = await root.boundingBox();
   if (!box) throw new Error("The number has no box");
@@ -315,7 +324,9 @@ test("a digit doesn't move sideways when its reel gives way to the text", async 
   expect(Math.abs(text - reel)).toBeLessThan(0.75);
 });
 
-test("a new value goes on from the number on screen, up and down", async ({ page }) => {
+test("a new value goes on from the number on screen, up and down", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Changing");
   for (let i = 0; i < 5; i++) {
     const { shown, first } = await root.evaluate(async (el) => {
@@ -355,7 +366,7 @@ test("a new value goes on from the number on screen, up and down", async ({ page
   }
 });
 
-test("nothing beside it moves, and it is copied once", async ({ page }) => {
+test("nothing beside it moves, and it is copied once", { tag: "@engines" }, async ({ page }) => {
   await watch(page, "[data-beside], [data-glowyx-count-up]");
   const root = await open(page, "Big", { hydrate: 300 });
   await expect(root).toHaveAttribute("data-reveal", "done");
@@ -363,7 +374,9 @@ test("nothing beside it moves, and it is copied once", async ({ page }) => {
   expect(await copied(page.locator("h1"))).toBe("$12,480.00 this month");
 });
 
-test("waits below the fold, counts when it is seen, and again with replay", async ({ page }) => {
+test("waits below the fold, counts when it is seen, and again with replay", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Below");
   await expect(root).toHaveAttribute("data-reveal", "armed");
   expect(await running(root)).toBe(0);
@@ -400,7 +413,9 @@ async function expectPlain(root: Locator): Promise<void> {
   for (const place of shown) expect(place).toEqual({ faint: false, over: false });
 }
 
-test("the number is simply there under reduced motion and in print", async ({ page }) => {
+test("the number is simply there under reduced motion and in print", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expectPlain(await open(page, "Big"));
   await page.emulateMedia({ reducedMotion: "no-preference", media: "print" });
@@ -411,26 +426,29 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "WebKit has no forced colours");
 
-  test("the number is simply there", async ({ page }) => {
+  test("the number is simply there", { tag: "@engines" }, async ({ page }) => {
     await expectPlain(await open(page, "Big"));
   });
 });
 
-test("Arabic digits, sign and currency stand where the language puts them", async ({ page }) => {
+test("Arabic digits, sign and currency stand where the language puts them", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Arabic", { hydrate: "never" });
   await expectPlainOrder(page, "[data-glowyx-count-up] [aria-hidden]");
 });
 
-test("large type at a phone's margin makes no sideways scroll", async ({ page }) => {
+test("large type at a phone's margin makes no sideways scroll", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Edge");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("at 140 px, no step changes enough of the screen to count as a flash", async ({
-  page,
-  browserName,
-}) => {
+test("at 140 px, no step changes enough of the screen to count as a flash", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "the same glyphs in every engine");
   await page.setViewportSize({ width: 960, height: 300 });
   const root = await open(page, "Large", { hydrate: "never" });
@@ -475,7 +493,7 @@ test("at 140 px, no step changes enough of the screen to count as a flash", asyn
   expect(most).toBeLessThan(21_824);
 });
 
-test("counts as painted from the start, though its digits still wait", async ({
+test("counts as painted from the start, though its digits still wait", { tag: "@engines" }, async ({
   page,
   browserName,
 }) => {
