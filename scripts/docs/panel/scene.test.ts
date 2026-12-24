@@ -20,6 +20,12 @@ it("draws no scene with a file that the site hasn't got", async () => {
   expect(asking).toEqual([]);
 });
 
+it("has no Pause of its own beside the one that the piece shows, or where `paused` isn't about motion", () => {
+  expect(findPanel("aurora")?.moves).toEqual({ part: "Aurora", how: "always" });
+  expect(findPanel("live-chart")?.moves).toEqual({ how: "always" });
+  expect(findPanel("prompt-queue")?.moves).toBeUndefined();
+});
+
 it("offers to play again only what plays by itself", () => {
   const movesOf = (id: string) => findPanel(id)?.moves?.how;
   expect(["split-text", "count-up", "animated-list"].map(movesOf)).toEqual([
