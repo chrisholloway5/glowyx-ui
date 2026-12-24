@@ -123,10 +123,15 @@ describe("Getting started", () => {
   // Next.js apps refuses > " ' and } (react/no-unescaped-entities), and Biome's refuses
   // dangerouslySetInnerHTML. So its strings are in backticks.
   it("gives a dark-mode script that runs as HTML and as JSX, and passes the lint there", async () => {
+    /** The code between the two tags, which hold nothing else. */
+    const inScript = (html: string) => {
+      expect(html.startsWith("<script>") && html.endsWith("</script>")).toBe(true);
+      return html.slice("<script>".length, -"</script>".length);
+    };
     const snippet = snippetWith("prefers-color-scheme");
-    const script = /^<script>([^<]*)<\/script>$/.exec(snippet)?.[1] ?? "";
+    const script = inScript(snippet);
     expect(script).toContain("matchMedia");
-    expect(script).not.toMatch(/[>"'{}]/);
+    expect(script).not.toMatch(/[<>"'{}]/);
 
     const { code } = await transformWithOxc(`const element = ${snippet}`, "layout.jsx", {
       jsx: { runtime: "classic" },
@@ -134,7 +139,7 @@ describe("Getting started", () => {
     const element: ReactElement = new Function("React", `${code}\nreturn element;`)({
       createElement,
     });
-    const rendered = /^<script>([^<]*)<\/script>$/.exec(renderToStaticMarkup(element))?.[1] ?? "";
+    const rendered = inScript(renderToStaticMarkup(element));
 
     for (const source of [script, rendered]) {
       const turnsDark = (saved: string | null, systemIsDark: boolean) => {
