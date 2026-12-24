@@ -1,9 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { type FindTextOptions, findText } from "./find-text.js";
 
 /** The words that are found, cut out of the text. */
 const found = (text: string, query: string | readonly string[], options?: FindTextOptions) =>
   findText(text, query, options).map(({ start, end }) => text.slice(start, end));
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("findText", () => {
   it("finds a word in any case, and says where and for what", () => {
@@ -111,6 +113,13 @@ describe("findText", () => {
     expect(found("aaaa", "aa")).toEqual(["aa", "aa"]);
   });
 
+  it("still finds words in a browser that can't take a text apart", () => {
+    vi.stubGlobal("Intl", { ...Intl, Segmenter: undefined });
+    expect(found("The Café and the cafe\u0301", "cafe")).toEqual(["Café", "cafe\u0301"]);
+    expect(found("été étés art, party", "ete art", { wholeWords: true })).toEqual(["été", "art"]);
+    expect(found("кот которая", "кот", { wholeWords: true })).toEqual(["кот"]);
+  });
+
   it("gives the first places of all terms when there is a limit", () => {
     const text = "a b ".repeat(10);
     expect(findText(text, "b a", { limit: 3 }).map(({ start }) => start)).toEqual([0, 2, 4]);
@@ -118,11 +127,13 @@ describe("findText", () => {
     expect(findText(text, "a")).toHaveLength(10);
   });
 
-  it("stops after a thousand places in a very long text, and is quick about it", () => {
+  it("stops after a thousand places unless it is told otherwise, and is quick about it", () => {
     const text = "Café and thé. ".repeat(15_000);
     const start = performance.now();
     expect(findText(text, "the")).toHaveLength(1000);
     expect(performance.now() - start).toBeLessThan(3000);
-    expect(findText("the ".repeat(2000), "the")).toHaveLength(2000);
+    expect(findText("the ".repeat(2000), "the", { limit: Number.POSITIVE_INFINITY })).toHaveLength(
+      2000,
+    );
   });
 });

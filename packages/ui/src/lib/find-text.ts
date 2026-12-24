@@ -20,7 +20,7 @@ export interface FindTextOptions {
    * is a phrase. Default `"any"`.
    */
   terms?: "any" | "phrase" | undefined;
-  /** Stops after so many places. Default: no limit, but 1,000 in a text of over 200,000 characters. */
+  /** Stops after so many places. Default 1000, so that one letter searched in a whole book doesn't hold up the page. */
   limit?: number | undefined;
 }
 
@@ -119,11 +119,17 @@ function fold(text: string, rules: Rules): Folded {
   return { text: folded, places: { starts, ends } };
 }
 
+/** Firefox before 125 has none. There the places are right but for signs of several parts, which may be cut. */
+const segmentsOf = (text: string, locale: string | undefined, granularity: "grapheme" | "word") =>
+  typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter(locale, { granularity }).segment(text)
+    : undefined;
+
 /** Moves a place outwards until it cuts nothing that people see as one sign: é, a flag, a family. */
 function toWholeSigns(text: string, locale: string | undefined) {
   // In plain letters every one stands alone, and there is nothing to ask.
-  if (plain.test(text)) return (start: number, end: number) => [start, end] as const;
-  const signs = new Intl.Segmenter(locale, { granularity: "grapheme" }).segment(text);
+  const signs = plain.test(text) ? undefined : segmentsOf(text, locale, "grapheme");
+  if (!signs) return (start: number, end: number) => [start, end] as const;
   return (start: number, end: number) => {
     const last = signs.containing(end - 1);
     return [
@@ -135,8 +141,11 @@ function toWholeSigns(text: string, locale: string | undefined) {
 
 /** Says whether a place begins and ends where a word does. `\b` knows Latin letters only. */
 function atWords(text: string, locale: string | undefined) {
-  const words = new Intl.Segmenter(locale, { granularity: "word" }).segment(text);
-  const isEdge = (at: number) => at === text.length || words.containing(at)?.index === at;
+  const words = segmentsOf(text, locale, "word");
+  const inWord = /[\p{L}\p{M}\p{N}_]{2}/u;
+  const isEdge = (at: number) =>
+    at === text.length ||
+    (words ? words.containing(at)?.index === at : !inWord.test(text.slice(at - 1, at + 1)));
   return (start: number, end: number) => isEdge(start) && isEdge(end);
 }
 
@@ -160,7 +169,7 @@ export function findText(
     matchCase = false,
     matchAccents = false,
     terms = "any",
-    limit = text.length > 200_000 ? 1000 : Number.POSITIVE_INFINITY,
+    limit = 1000,
   }: FindTextOptions = {},
 ): TextRange[] {
   const rules = { locale, matchCase, matchAccents };
