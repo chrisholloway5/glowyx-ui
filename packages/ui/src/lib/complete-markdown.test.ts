@@ -84,6 +84,9 @@ describe("completeMarkdown", () => {
     ["**a `b", "**a `b`**"],
     ["# A **b", "# A **b**"],
     ["- a\n- **b", "- a\n- **b**"],
+    // A footnote has words, and so has a line that only looks like an address.
+    ["[^1]: **b", "[^1]: **b**"],
+    ["[Note]: **b", "[Note]: **b**"],
     ["> *a\n> b", "> *a\n> b*"],
     ["> *a\n>", "> *a*\n"],
     // Chinese has no spaces around bold words.
@@ -191,6 +194,8 @@ describe("completeMarkdown", () => {
     "| **a | b",
     "    **code",
     "$$\na_{1} * *b",
+    "[a]: https://a.example/?b=[*]",
+    '[a]: /b_*c\n[d]: <https://a.example/*> "A *b"',
     "<!-- **a",
     "<pre>\n\n**a",
     "",

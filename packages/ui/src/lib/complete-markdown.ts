@@ -10,6 +10,8 @@ const fence = /^(`{3,}(?=[^`]*$)|~{3,})/;
 const heading = /^#{1,6}(?:[ \t]+|$)/;
 /** The address of a link or a footnote, which any other part of the text may need. */
 const definition = /^\[[^\]]+\]:/;
+/** Nothing but an address for a link: a star in it is a part of it. Not a footnote, which has words. */
+const target = /^\[(?!\^)[^\]]+\]:[ \t]*(?![*_~`])\S*(?:[ \t]+["'(].*)?[ \t]*$/;
 /** A tag that opens a line. Not one that holds nothing or is mostly left open, such as `<br>` or `<p>`. */
 const tag =
   /^ {0,3}<(?!(?:br|col|hr|img|input|li|link|meta|p|source|td|th|tr|wbr)[\s/>])([a-z][\w-]*)(?=[\s/>]|$)/i;
@@ -416,7 +418,8 @@ export function completeMarkdown(text: string): string {
     const rest = words.slice(before.length);
     const isRow = rest.startsWith("|");
     const isHeading = heading.exec(rest);
-    if (literal || blank || !rest) from = end;
+    const isTarget = (fresh || line.apart) && target.test(rest);
+    if (literal || blank || !rest || isTarget) from = end;
     else if (isRow) {
       // A cell of a table. A pipe counts in code too, unless it is escaped.
       from = start;
@@ -430,7 +433,7 @@ export function completeMarkdown(text: string): string {
       from = start + before.length;
     }
     quoted = before.includes(">");
-    fresh = literal || blank || !rest || isRow || isHeading !== null;
+    fresh = literal || blank || !rest || isRow || isTarget || isHeading !== null;
   });
   if (!last) return text;
 
