@@ -203,7 +203,8 @@ describe("SearchField", () => {
   it("passes a field by that nobody can reach", async () => {
     render(
       <>
-        <div inert>
+        {/* React 18 knows no `inert`. */}
+        <div ref={(element) => element?.setAttribute("inert", "")}>
           <SearchField aria-label="Phone search" shortcut="mod+k" />
         </div>
         <SearchField aria-label="Search orders" shortcut="mod+k" />

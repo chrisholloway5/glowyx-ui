@@ -1,5 +1,11 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { type ComponentProps, createRef, StrictMode } from "react";
+import {
+  type ComponentProps,
+  type ComponentPropsWithoutRef,
+  createRef,
+  forwardRef,
+  StrictMode,
+} from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -21,10 +27,14 @@ const steps = [
 ];
 
 /** In English, for a reader in London, whatever machine this is. */
-const Tracker = (props: ComponentProps<typeof DeliveryTracker>) => (
-  <DateSettingsProvider timeZone="Europe/London" hourCycle={24}>
-    <DeliveryTracker locale="en-GB" steps={steps} {...props} />
-  </DateSettingsProvider>
+const Tracker = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof DeliveryTracker>>(
+  function Tracker(props, ref) {
+    return (
+      <DateSettingsProvider timeZone="Europe/London" hourCycle={24}>
+        <DeliveryTracker ref={ref} locale="en-GB" steps={steps} {...props} />
+      </DateSettingsProvider>
+    );
+  },
 );
 const items = () => screen.getAllByRole("listitem");
 const said = () => items().map((item) => item.dataset.status);

@@ -317,7 +317,8 @@ describe("freshness", () => {
     await pass(MINUTE);
     expect(screen.getByText("Updated 3 minutes ago")).toBeInTheDocument();
     expect(said()).toEqual([]);
-    await pass(2 * MINUTE + 600);
+    await pass(2 * MINUTE);
+    await settle();
     expect(said()).toEqual(["Out of date: updated 5 minutes ago"]);
     await pass(10_000);
     expect(said()).toEqual([]);

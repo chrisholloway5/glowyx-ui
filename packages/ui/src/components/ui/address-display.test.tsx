@@ -98,7 +98,7 @@ describe("AddressDisplay", () => {
   it("renders on a server, and takes a ref and classes", () => {
     expect(renderToString(<AddressDisplay address={berlin} />)).toContain("Germany");
     const ref = createRef<HTMLSpanElement>();
-    render(<Show ref={ref} address={berlin} className="text-lg" />);
+    render(<AddressDisplay ref={ref} data-testid="it" address={berlin} className="text-lg" />);
     expect(ref.current).toBe(root());
     expect(root()).toHaveClass("text-lg");
   });

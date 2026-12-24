@@ -163,7 +163,17 @@ describe("LikeButton", () => {
 
   it("passes props, classes and a ref to the button", () => {
     const ref = createRef<HTMLButtonElement>();
-    render(<Like ref={ref} id="mine" className="px-1" icon="star" size="sm" variant="outline" />);
+    render(
+      <LikeButton
+        ref={ref}
+        locale="en-US"
+        id="mine"
+        className="px-1"
+        icon="star"
+        size="sm"
+        variant="outline"
+      />,
+    );
     expect(ref.current).toBe(button());
     expect(button()).toHaveAttribute("id", "mine");
     expect(button()).toHaveAttribute("type", "button");

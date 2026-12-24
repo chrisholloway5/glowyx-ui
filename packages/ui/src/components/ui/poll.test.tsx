@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type Ref, useState } from "react";
+import { createRef, forwardRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -12,9 +12,11 @@ const days = [
   { id: "fri", label: "Friday", votes: 1 },
 ];
 
-const Days = (props: Partial<PollProps> & { ref?: Ref<HTMLDivElement> }) => (
-  <Poll question="Which day suits you?" options={days} locale="en-US" {...props} />
-);
+const Days = forwardRef<HTMLDivElement, Partial<PollProps>>(function Days(props, ref) {
+  return (
+    <Poll ref={ref} question="Which day suits you?" options={days} locale="en-US" {...props} />
+  );
+});
 
 const vote = (name = "Vote") => screen.getByRole("button", { name });
 const answer = (name: string, role: "radio" | "checkbox" = "radio") =>

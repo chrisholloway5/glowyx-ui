@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentProps, createRef, StrictMode, useState } from "react";
+import { type ComponentPropsWithoutRef, createRef, forwardRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -170,16 +170,16 @@ const two = [
 type Change = (id: string, has: boolean) => unknown;
 
 /** Holds the lists as an app does. */
-function Shop({
-  start = two,
-  onChange,
-  ...props
-}: { start?: WishlistMenuProps["lists"]; onChange?: Change } & Partial<
-  ComponentProps<typeof WishlistMenu>
->) {
+const Shop = forwardRef<
+  HTMLDivElement,
+  { start?: WishlistMenuProps["lists"]; onChange?: Change } & Partial<
+    ComponentPropsWithoutRef<typeof WishlistMenu>
+  >
+>(function Shop({ start = two, onChange, ...props }, ref) {
   const [lists, setLists] = useState(start);
   return (
     <WishlistMenu
+      ref={ref}
       itemName="Linen shirt"
       lists={lists}
       onListChange={(id, has) => {
@@ -207,7 +207,7 @@ function Shop({
       {...props}
     />
   );
-}
+});
 
 const chooser = () => screen.getByRole("button", { name: "Choose lists for Linen shirt" });
 const box = (name: RegExp) => screen.getByRole("checkbox", { name });

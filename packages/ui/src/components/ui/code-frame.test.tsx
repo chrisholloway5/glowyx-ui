@@ -1,21 +1,23 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type Ref } from "react";
+import { createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { CodeFrame, type CodeFrameProps } from "./code-frame.js";
 
-const Frame = ({
-  lines = 84,
-  ...props
-}: Partial<CodeFrameProps> & { ref?: Ref<HTMLDivElement> }) => (
-  <CodeFrame label="date.ts" lines={lines} {...props}>
-    <pre>
-      <code>{Array.from({ length: lines }, (_, index) => `line ${index + 1}`).join("\n")}</code>
-    </pre>
-  </CodeFrame>
-);
+const Frame = forwardRef<HTMLDivElement, Partial<CodeFrameProps>>(function Frame(
+  { lines = 84, ...props },
+  ref,
+) {
+  return (
+    <CodeFrame ref={ref} label="date.ts" lines={lines} {...props}>
+      <pre>
+        <code>{Array.from({ length: lines }, (_, index) => `line ${index + 1}`).join("\n")}</code>
+      </pre>
+    </CodeFrame>
+  );
+});
 
 const frame = () => document.querySelector("[data-slot=code-frame]") as HTMLElement;
 const box = () => document.querySelector("[data-slot=code-frame-box]") as HTMLElement;
