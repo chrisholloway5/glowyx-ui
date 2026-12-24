@@ -182,6 +182,7 @@ describe("useReveal", () => {
 
   it("is held again when replay is turned on after it has played", () => {
     const { rerender } = render(<Reveal />);
+    seen(true);
     end();
     rerender(<Reveal replay />);
     seen(false);

@@ -639,14 +639,20 @@ describe("usePointerFollow", () => {
         </Probe>,
       );
       screen.getByTestId("panel").scrollTop = 15;
+      screen.getByTestId("panel").scrollLeft = 5;
       stubFocusable(button());
       button().focus();
       settle();
-      expect(last(apply)).toMatchObject({ x: 30, y: 20, presence: 1 });
+      expect(last(apply)).toMatchObject({ x: 25, y: 20, presence: 1 });
       button().style.position = "absolute";
       window.dispatchEvent(new Event("scroll"));
       settle();
       expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+      // Placed from the panel itself, it scrolls with it.
+      Object.defineProperty(button(), "offsetParent", { value: screen.getByTestId("panel") });
+      window.dispatchEvent(new Event("scroll"));
+      settle();
+      expect(last(apply)).toMatchObject({ x: 25, y: 20, presence: 1 });
     });
 
     // Firefox and Safari send no focusout when they take the focused element away.
@@ -662,14 +668,26 @@ describe("usePointerFollow", () => {
     it("follows what has the focus when something above it appears", async () => {
       const { apply, field } = renderField();
       Object.defineProperty(field, "offsetTop", { value: 60, configurable: true });
-      probe().prepend("Enter a full address");
+      const error = document.createTextNode("Enter an address");
+      probe().prepend(error);
       await Promise.resolve();
       settle();
       expect(last(apply)).toMatchObject({ x: 30, y: 75, presence: 1 });
+      Object.defineProperty(field, "offsetTop", { value: 80, configurable: true });
+      error.data = "Enter a full address, with a street and a town";
+      await Promise.resolve();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 95, presence: 1 });
       Object.defineProperty(field, "offsetTop", { value: 90, configurable: true });
       triggerResize(probe());
       settle();
       expect(last(apply)).toMatchObject({ x: 30, y: 105, presence: 1 });
+      // One that was there all the time, and is shown by a class.
+      Object.defineProperty(field, "offsetTop", { value: 120, configurable: true });
+      field.className = "invalid";
+      await Promise.resolve();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 135, presence: 1 });
     });
 
     it("watches nothing once the focus has gone, or the component", () => {
@@ -692,6 +710,8 @@ describe("usePointerFollow", () => {
       render(<Probe apply={apply} focus />);
       const el = probe();
       el.tabIndex = 0;
+      // The middle of the border box, so its own border doesn't count.
+      Object.defineProperties(el, { clientLeft: { value: 2 }, clientTop: { value: 3 } });
       stubFocusable(el, { offsetLeft: 7, offsetTop: 9, offsetWidth: 200, offsetHeight: 100 });
       el.focus();
       settle();
