@@ -341,6 +341,23 @@ export default function GettingStarted() {
       <Section id="coming-from-shadcn-ui" title="Coming from shadcn/ui">
         <P>Most parts have the names you know. These names, props and values differ:</P>
         <ShadcnNames />
+
+        <SubHeading>If you replace them one at a time</SubHeading>
+        <P>
+          Replace a Dialog, Sheet or Alert Dialog together with everything that opens inside it, and
+          a menu together with the dialog it opens. In a shadcn/ui dialog that is built on Radix,
+          our Select, Combobox, Menu and Popover don&apos;t work: a press on an option does nothing.
+        </P>
+        <P>
+          If that dialog has to stay for now, give its <InlineCode>DialogContent</InlineCode> a ref,
+          and pass the same ref to our <InlineCode>SelectContent</InlineCode>,{" "}
+          <InlineCode>ComboboxContent</InlineCode>, <InlineCode>MenuContent</InlineCode> or{" "}
+          <InlineCode>PopoverContent</InlineCode> as <InlineCode>container</InlineCode>.{" "}
+          <InlineCode>SelectContent</InlineCode> also needs{" "}
+          <InlineCode>{"alignItemWithTrigger={false}"}</InlineCode>, or its list opens in the wrong
+          place. Two things it doesn&apos;t cure: Escape in an open list closes the dialog too, and
+          so does a press on one of our toasts.
+        </P>
       </Section>
 
       <Section id="two-rules" title="Two rules worth knowing">
