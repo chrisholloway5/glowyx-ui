@@ -47,6 +47,12 @@ describe("CodeFrame", () => {
     expect(screen.getByRole("button", { name: "Show all 23 lines" })).toBeInTheDocument();
   });
 
+  it("shows one line at least while it is folded", () => {
+    render(<Frame lines={10} maxLines={0} />);
+    expect(frame()).toHaveAttribute("data-folded");
+    expect(frame().style.getPropertyValue("--glowyx-code-frame-lines")).toBe("1");
+  });
+
   it("opens when the browser goes to something in the hidden lines", () => {
     render(<Frame maxLines={20} />);
     box().scrollTop = 400;

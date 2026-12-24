@@ -142,7 +142,8 @@ export const CodeFrame = forwardRef<HTMLDivElement, CodeFrameProps>(function Cod
     onValueChange: onWrapChange,
     name: "wrap",
   });
-  const folds = lines - Math.max(1, maxLines) >= WORTH;
+  const shown = Math.max(1, maxLines);
+  const folds = lines - shown >= WORTH;
   const folded = folds && !open;
 
   /** What has to stay where it is on the screen while the lines change, and where that is. */
@@ -171,7 +172,7 @@ export const CodeFrame = forwardRef<HTMLDivElement, CodeFrameProps>(function Cod
     "group/code-frame relative min-w-0 font-mono text-[0.8125rem]/6 [direction:ltr]",
     {
       ...props,
-      style: { ...style, "--glowyx-code-frame-lines": maxLines } as CSSProperties,
+      style: { ...style, "--glowyx-code-frame-lines": shown } as CSSProperties,
       children: (
         <>
           <ScrollBox
