@@ -100,6 +100,27 @@ it("offers the other kinds when only they have the words", async () => {
   await waitFor(() => expect(cards().map((card) => card.dataset.card)).toEqual(["plans-2"]));
 });
 
+it("shows pictures alone while motion is paused", async () => {
+  // Everything counts as near the window.
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(private readonly tell: (entries: object[]) => void) {}
+      observe(target: Element) {
+        this.tell([{ target, isIntersecting: true }]);
+      }
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  show();
+  await waitFor(() => expect(document.querySelector("iframe")).toBeTruthy());
+  fireEvent.click(screen.getByRole("button", { name: "Pause motion" }));
+  await waitFor(() => expect(document.querySelector("iframe")).toBeNull());
+  fireEvent.click(screen.getByRole("button", { name: "Play motion" }));
+  await waitFor(() => expect(document.querySelector("iframe")).toBeTruthy());
+});
+
 it("goes on with the keyboard at the first of the cards that a press adds", async () => {
   show();
   fireEvent.click(screen.getByRole("button", { name: "Show 6 more of 30" }));
@@ -123,8 +144,25 @@ it("says so when the list can't be fetched, and tries again", async () => {
   await waitFor(() => expect(cards()).toHaveLength(2));
 });
 
-it("finds the best title first, among those that fit", () => {
-  expect(matching(rows, "plans", {}).map(({ id }) => id)).toEqual(["plans-2", "plans-1"]);
-  expect(matching(rows, "plans", { kind: "dashboards" })).toEqual([]);
-  expect(matching(rows, " ", { kind: "pricing" })).toHaveLength(2);
+it("finds the best title first, and everything without words", () => {
+  expect(matching(rows, "plans").map(({ id }) => id)).toEqual(["plans-2", "plans-1"]);
+  expect(matching(rows, " ")).toHaveLength(rows.length);
+});
+
+it("counts in each kind what a press on it would show", async () => {
+  show("/docs/blocks/?q=gym");
+  await waitFor(() => expect(status()).toBe("1 of 30 templates"));
+  expect(screen.getByRole("button", { name: /^Pricing 1$/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /^Dashboards 0$/ }));
+  await waitFor(() => expect(status()).toBe("0 of 30 templates"));
+  fireEvent.click(screen.getByRole("button", { name: "Show the 1 of other kinds" }));
+  await waitFor(() => expect(cards()).toHaveLength(1));
+});
+
+it("leads on to a template on the screen that was chosen here", async () => {
+  show();
+  const hrefs = () => new Set(cards().map((card) => card.querySelector("a")?.search));
+  expect(hrefs()).toEqual(new Set([""]));
+  fireEvent.click(screen.getByRole("button", { name: "Phone" }));
+  await waitFor(() => expect(hrefs()).toEqual(new Set(["?size=phone"])));
 });

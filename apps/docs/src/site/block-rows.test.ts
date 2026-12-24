@@ -8,6 +8,7 @@ import {
   inGalleryOrder,
   inTurn,
   nameRow,
+  recount,
   rowOf,
 } from "./block-rows";
 import { findPieces } from "./find-pieces";
@@ -90,4 +91,16 @@ it("a row says what the search needs, and only the pictures there are", () => {
   for (const words of ["three", "tiers", "pricing"])
     expect(findPieces([nameRow(row)], words), words).toHaveLength(1);
   expect(findPieces([nameRow(row)], "calendar")).toHaveLength(0);
+});
+
+it("counts other rows under the same kinds and families", () => {
+  const counts = countKinds([
+    { family: "pricing-plans" },
+    { family: "pricing-plans" },
+    { family: "dashboards-growth" },
+  ]);
+  expect(recount(counts, [{ family: "pricing-plans" }])).toEqual([
+    ["pricing", 1, [["pricing-plans", 1]]],
+    ["dashboards", 0, [["dashboards-growth", 0]]],
+  ]);
 });

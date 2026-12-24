@@ -141,3 +141,16 @@ export function countKinds(rows: readonly Pick<TemplateRow, "family">[]): KindCo
     return sum > 0 ? [[kind, sum, families] as const] : [];
   });
 }
+
+/** The same kinds and families with the numbers of other rows: 0 where nothing is left. */
+export function recount(
+  counts: KindCounts,
+  rows: readonly Pick<TemplateRow, "family">[],
+): KindCounts {
+  const now = new Map(countKinds(rows).map((kind) => [kind[0], kind] as const));
+  return counts.map(([id, , families]) => {
+    const [, count = 0, left = []] = now.get(id) ?? [];
+    const each = new Map(left);
+    return [id, count, families.map(([family]) => [family, each.get(family) ?? 0] as const)];
+  });
+}

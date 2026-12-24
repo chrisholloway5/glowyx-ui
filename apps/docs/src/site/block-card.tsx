@@ -53,10 +53,13 @@ function Pictures({
 export function TemplateCard({
   row,
   screen,
+  opensOn,
   still,
 }: {
   row: TemplateRow;
   screen: Screen | "auto";
+  /** The screen that its page begins with, where that isn't the usual one. */
+  opensOn?: Screen;
   /** Always the picture alone. */
   still?: boolean;
 }) {
@@ -73,7 +76,7 @@ export function TemplateCard({
         <Pictures row={row} screen={screen} />
       </BlockThumbnail>
       <SiteLink
-        href={`/docs/blocks/${row.id}/`}
+        href={`/docs/blocks/${row.id}/${opensOn ? `?size=${opensOn}` : ""}`}
         className="mt-3 font-medium leading-snug underline-offset-4 after:absolute after:inset-0 after:rounded-lg focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-ring group-hover/card:underline"
       >
         {row.title}

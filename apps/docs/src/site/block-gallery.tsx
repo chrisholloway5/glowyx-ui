@@ -31,21 +31,22 @@ import { withBasePath } from "./base-path";
 import { cardGrid, TemplateCard } from "./block-card";
 import { changeShape } from "./block-morph";
 import {
-  type Chosen,
   chosenKind,
   fits,
   type KindCounts,
   nameRow,
   PAGE,
   ROWS,
+  recount,
   type TemplateRow,
 } from "./block-rows";
 import { isScreen, type Screen, screenNames, screens } from "./block-screens";
+import { PauseMotion } from "./block-tools";
 import { chipClass } from "./chosen";
 import { findPieces } from "./find-pieces";
 import { useListQuery } from "./list-query";
 import { LoadFailed } from "./load-failed";
-import { useStill } from "./motion";
+import { useMotionPaused, useStill } from "./motion";
 import { TextLink } from "./prose";
 import { useVisitTheme } from "./theme/apply";
 
@@ -83,16 +84,11 @@ function useRows() {
   return { rows, failed, load };
 }
 
-/** The templates that fit the words and what is chosen, the best first. */
-export function matching(
-  rows: readonly TemplateRow[],
-  q: string,
-  chosen: Chosen,
-): readonly TemplateRow[] {
-  const left = rows.filter((row) => fits(row, chosen));
-  if (!q.trim()) return left;
-  const byId = new Map(left.map((row) => [row.id, row]));
-  return findPieces(left.map(nameRow), q).flatMap(([id]) => byId.get(id) ?? []);
+/** The templates that fit the words, the best first. */
+export function matching(rows: readonly TemplateRow[], q: string): readonly TemplateRow[] {
+  if (!q.trim()) return rows;
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return findPieces(rows.map(nameRow), q).flatMap(([id]) => byId.get(id) ?? []);
 }
 
 const Count = ({ children }: { children: number }) => (
@@ -101,13 +97,19 @@ const Count = ({ children }: { children: number }) => (
   </span>
 );
 
+/** While words or a trade narrow the list: what still has something in it. */
+const litChip = "text-foreground";
+
 /** All kinds with their numbers, in a row for each area, and under them the families of the chosen one. */
 function Kinds({
   counts,
+  lit,
   value,
   onChoose,
 }: {
   counts: KindCounts;
+  /** Marks those that aren't empty. */
+  lit: boolean;
   value: BlockKind | BlockFamily | undefined;
   onChoose: (value: string) => void;
 }) {
@@ -129,7 +131,7 @@ function Kinds({
             {counts
               .filter(([id]) => areaOf(id) === area)
               .map(([id, count]) => (
-                <Toggle key={id} value={id} className={quietChip}>
+                <Toggle key={id} value={id} className={cn(quietChip, lit && count > 0 && litChip)}>
                   {kindTitle(id)} <Count>{count}</Count>
                 </Toggle>
               ))}
@@ -228,7 +230,7 @@ function Screens({
       value={value ? [value] : []}
       // Pressing the chosen screen again sends no value, and changes nothing.
       onValueChange={([next]) => isScreen(next) && onChoose(next)}
-      className="flex-nowrap gap-1"
+      className="gap-1"
     >
       {screenNames.map((name) => {
         const Icon = icons[name];
@@ -268,6 +270,8 @@ export function BlockGallery({
   const wide = useMediaQuery("(min-width: 48rem)");
   const large = useMediaQuery("(min-width: 64rem)");
   const still = useStill();
+  // Paused, the cards are pictures again: that stops whatever a template may do.
+  const paused = useMotionPaused();
   const theme = useVisitTheme();
   const list = useRef<HTMLUListElement>(null);
   const focusOn = useRef<number>(undefined);
@@ -287,10 +291,29 @@ export function BlockGallery({
     if (choosing || wanted > PAGE) load();
   }, [choosing, wanted, load]);
 
+  const worded = useMemo(() => rows && matching(rows, q), [rows, q]);
   const found = useMemo(
-    () => rows && matching(rows, q, { ...(kind && { kind }), ...(trade && { trade }) }),
-    [rows, q, kind, trade],
+    () => worded?.filter((row) => fits(row, { ...(kind && { kind }), ...(trade && { trade }) })),
+    [worded, kind, trade],
   );
+  // Each number is what a press on it would show, beside whatever else is chosen.
+  const kindCounts = useMemo(
+    () =>
+      worded
+        ? recount(
+            counts,
+            worded.filter((row) => fits(row, trade ? { trade } : {})),
+          )
+        : counts,
+    [counts, worded, trade],
+  );
+  const tradeItems = useMemo(() => {
+    const ofKind = worded?.filter((row) => fits(row, kind ? { kind } : {}));
+    return trades.map((id) => {
+      const count = ofKind?.filter((row) => fits(row, { trade: id })).length;
+      return { value: id, label: tradeTitle(id) + (count === undefined ? "" : ` (${count})`) };
+    });
+  }, [worded, kind, trades]);
   const cards = (choosing || wanted > PAGE ? found : undefined)?.slice(0, wanted) ?? first;
   const count = choosing ? found?.length : total;
   const waiting = choosing && !found;
@@ -322,14 +345,21 @@ export function BlockGallery({
     list.current?.children[at]?.querySelector("a")?.focus();
   }, [cards.length]);
 
-  const others = rows && choosing && q.trim() && (kind || trade) ? matching(rows, q, {}) : [];
+  const others = q.trim() && (kind || trade) ? (worded?.length ?? 0) : 0;
   const areas = [...new Set(counts.map(([id]) => areaOf(id)))];
   // Under what chooses the kind: the row of kinds, or in a narrower window the field for it.
-  const families = <Families counts={counts} value={kind} onChoose={chooseKind} />;
+  const families = <Families counts={kindCounts} value={kind} onChoose={chooseKind} />;
 
   return (
     <div className="@container flex flex-col gap-4">
-      {total >= CHOOSE_FROM ? <Kinds counts={counts} value={kind} onChoose={chooseKind} /> : null}
+      {total >= CHOOSE_FROM ? (
+        <Kinds
+          counts={kindCounts}
+          lit={Boolean(q.trim() || trade)}
+          value={kind}
+          onChoose={chooseKind}
+        />
+      ) : null}
       {large ? families : null}
       <div
         data-needs-script=""
@@ -341,7 +371,7 @@ export function BlockGallery({
           <div
             onFocus={load}
             onPointerEnter={load}
-            className="grid min-w-0 flex-1 basis-72 grid-cols-2 gap-2 lg:flex"
+            className="grid min-w-0 flex-1 basis-[min(18rem,100%)] grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 lg:flex"
           >
             <Input
               type="search"
@@ -351,7 +381,7 @@ export function BlockGallery({
               placeholder="A page or a job, such as booking"
               value={q}
               onValueChange={(next) => choose({ q: next })}
-              className="max-lg:col-span-2 lg:max-w-72 lg:flex-1"
+              className="max-lg:col-span-full lg:max-w-72 lg:flex-1"
             />
             <Choice
               label="Kind"
@@ -361,7 +391,7 @@ export function BlockGallery({
               className="lg:hidden"
               groups={areas.map((title) => ({
                 title,
-                items: counts
+                items: kindCounts
                   .filter(([id]) => areaOf(id) === title)
                   .map(([id, each]) => ({ value: id, label: `${kindTitle(id)} (${each})` })),
               }))}
@@ -371,11 +401,12 @@ export function BlockGallery({
               every="Every trade"
               value={trade ?? ""}
               onChoose={(next) => choose({ values: { trade: next } })}
-              className="lg:w-48"
-              groups={[{ items: trades.map((id) => ({ value: id, label: tradeTitle(id) })) }]}
+              className="lg:w-56"
+              groups={[{ items: tradeItems }]}
             />
           </div>
         ) : null}
+        <PauseMotion className="max-md:hidden" />
         <Screens value={here ? screen : undefined} onChoose={chooseScreen} />
       </div>
       {large ? null : families}
@@ -403,7 +434,7 @@ export function BlockGallery({
       {found && choosing && found.length === 0 ? (
         <NothingFound
           q={q.trim()}
-          others={others.length}
+          others={others}
           onOthers={() => choose({ values: { kind: "", trade: "" } })}
         />
       ) : null}
@@ -413,7 +444,14 @@ export function BlockGallery({
         className={`${cardGrid(here ? screen : "auto")} scroll-mt-40 aria-busy:opacity-50`}
       >
         {cards.map((row) => (
-          <TemplateCard key={row.id} row={row} screen={here ? screen : "auto"} />
+          <TemplateCard
+            key={row.id}
+            row={row}
+            screen={here ? screen : "auto"}
+            still={paused}
+            // Whoever looks at phones here goes on with a phone there.
+            {...(here && screen !== usual && { opensOn: screen })}
+          />
         ))}
       </ul>
       {more > 0 && !waiting ? (
@@ -423,7 +461,7 @@ export function BlockGallery({
           onClick={showMore}
           onPointerEnter={load}
           onFocus={load}
-          className="mt-4 self-center"
+          className="mt-4 h-auto min-h-10 max-w-full self-center whitespace-normal py-2"
         >
           Show {more} more of {count}
         </Button>
