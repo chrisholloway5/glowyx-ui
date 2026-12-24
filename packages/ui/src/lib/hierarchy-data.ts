@@ -91,6 +91,9 @@ function shortened(id: string): string {
   return `~${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}`;
 }
 
+/** The end of the ids that the layouts give to merged marks, which no id made here has: a path may be named "/rest". */
+const MERGED = /\/\/rest\d*$/;
+
 /** Gives every record its id. `walk` has parents before their children, in the order of the data. */
 function nameRecords<T extends HierarchyNode>(walk: readonly Draft<T>[]): void {
   const taken = new Set<string>();
@@ -98,7 +101,7 @@ function nameRecords<T extends HierarchyNode>(walk: readonly Draft<T>[]): void {
   const take = (wanted: string): string => {
     let id = wanted;
     let count = tries.get(wanted) ?? 1;
-    while (taken.has(id)) {
+    while (taken.has(id) || MERGED.test(id)) {
       count += 1;
       id = `${wanted}~${count}`;
     }
@@ -108,7 +111,14 @@ function nameRecords<T extends HierarchyNode>(walk: readonly Draft<T>[]): void {
   };
   // The given ones first, so that none made here is in the way of one that somebody chose.
   for (const record of walk) {
-    if (record.node.id) record.id = take(String(record.node.id));
+    const given = record.node.id && String(record.node.id);
+    if (!given || taken.has(given)) continue;
+    record.id = given;
+    taken.add(given);
+  }
+  for (const record of walk) {
+    // Here it has none because another node has the same.
+    if (!record.id && record.node.id) record.id = take(String(record.node.id));
   }
   for (const record of walk) {
     if (record.id) continue;

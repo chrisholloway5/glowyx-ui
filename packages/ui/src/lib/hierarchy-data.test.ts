@@ -185,6 +185,31 @@ describe("hierarchy", () => {
     expect(ids(records)).toEqual(["/", "/eu~2", "eu", "eu/France", "/eu", "eu~2"]);
   });
 
+  it("keeps an id that only one node has, whatever a doubled one becomes", () => {
+    const records = hierarchy(
+      branch(
+        "All",
+        { id: "x", name: "a" },
+        { id: "x", name: "b" },
+        { id: "x~2", name: "c" },
+        { id: "x~3", name: "d" },
+      ),
+      { sort: "none" },
+    );
+    expect(ids(records)).toEqual(["/", "x", "x~4", "x~2", "x~3"]);
+  });
+
+  it("makes no id that a layout gives to merged marks", () => {
+    const paths = branch("Site", branch("/api", leaf("/rest", 1), leaf("", 1), leaf("/rest2", 1)));
+    expect(ids(hierarchy(paths, { sort: "none" }))).toEqual([
+      "/",
+      "//api",
+      "//api//rest~2",
+      "//api/",
+      "//api//rest2~2",
+    ]);
+  });
+
   it("cuts a circle where it closes, and draws a shared branch twice", () => {
     const a: HierarchyNode & { children: HierarchyNode[] } = { name: "a", children: [] };
     const b = branch("b", a, leaf("c", 2));
