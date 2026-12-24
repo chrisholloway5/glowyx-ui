@@ -131,7 +131,8 @@ export function chordLayout(
   let scale = room / sum(ends);
   for (let raised = 0; ; ) {
     const large = ends.filter(({ value }) => value * scale >= floor);
-    if (ends.length - large.length === raised) break;
+    // Also when there are fewer than before: rounding can put one that takes exactly the least on either side in turn.
+    if (ends.length - large.length <= raised) break;
     raised = ends.length - large.length;
     scale = (room - raised * floor) / sum(large);
   }

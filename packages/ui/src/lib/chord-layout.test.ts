@@ -217,6 +217,20 @@ describe("the ribbons", () => {
     expect(widths.filter((width) => width < 1.6)).toHaveLength(40);
   });
 
+  it("come to an end when one takes exactly the least width", () => {
+    // Six ends share 350 degrees, and 3 of 36 is half of what each could have: rounding puts it now above, now below.
+    const { layout } = lay(
+      [
+        { source: "a", target: "b", value: 5 },
+        { source: "c", target: "d", value: 10 },
+        { source: "a", target: "e", value: 3 },
+      ],
+      { least: 60 },
+    );
+    const [least] = layout.ribbons.slice(-1);
+    expect((least?.source.end ?? 0) - (least?.source.start ?? 0)).toBeCloseTo(350 / 12, 6);
+  });
+
   it("still fit when there are more than the least width allows", () => {
     const { layout } = lay(
       Array.from({ length: 900 }, (_, i) => ({ source: "a", target: `${i % 30}`, value: i + 1 })),
