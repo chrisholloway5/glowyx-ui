@@ -1,7 +1,7 @@
 "use client";
 
 import { InfoTip, InfoTipLabel, Label } from "glowyx-ui";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { CombinationOf } from "../content/item.ts";
 import type infoTip from "../content/items/info-tip.ts";
 
@@ -22,6 +22,8 @@ export default function InfoTipVariant({
 }: CombinationOf<typeof infoTip>) {
   const cell = useRef<HTMLDivElement>(null);
   const isOpen = state === "open";
+  // By hand, because React 18 has no `inert` that is true.
+  useEffect(() => void cell.current?.toggleAttribute("inert", isOpen), [isOpen]);
   const placed = { side, container: cell, ...(isOpen && { open: true }) };
   const words = "Eleven digits.";
   const tip =
@@ -43,11 +45,7 @@ export default function InfoTipVariant({
   // An open one stands in the drawing itself, with room for it on its side. It is a picture only:
   // held open for ever, it would close and take the focus back whenever Tab came by.
   return (
-    <div
-      ref={cell}
-      inert={isOpen || undefined}
-      className={isOpen ? `relative flex w-60 ${rooms[side]}` : "relative"}
-    >
+    <div ref={cell} className={isOpen ? `relative flex w-60 ${rooms[side]}` : "relative"}>
       {tip}
     </div>
   );

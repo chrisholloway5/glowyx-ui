@@ -4,6 +4,7 @@ import {
   Button,
   Field,
   FieldLabel,
+  Image,
   Textarea,
   useAnnounce,
   useFileDrop,
@@ -14,12 +15,7 @@ import { useRef, useState } from "react";
 
 function Picture({ file }: { file: File }) {
   return (
-    // biome-ignore lint/performance/noImgElement: the file is on this device already.
-    <img
-      src={useObjectUrl(file)}
-      alt={file.name}
-      className="h-20 max-w-full rounded-md border border-border object-cover"
-    />
+    <Image src={useObjectUrl(file)} alt={file.name} ratio="wide" frame="line" className="w-40" />
   );
 }
 

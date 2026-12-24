@@ -1,3 +1,5 @@
+"use client";
+
 import { CopyField } from "glowyx-ui";
 
 // Stands for a request to your server, which checks who asks.
