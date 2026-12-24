@@ -92,8 +92,14 @@ export function useCurrentLinks(
     // It holds on to the side where the text starts, and grows towards the other.
     const rtl = getComputedStyle(mark).direction === "rtl";
     const way = rtl ? from.right - to.right : from.left - to.left;
-    // The empty frame is the place it has in the end.
-    mark.animate?.([{ translate: `${way}px`, width: `${from.width}px` }, {}], SLIDE);
+    // Both widths in px: from there to "auto" it would jump.
+    mark.animate?.(
+      [
+        { translate: `${way}px`, width: `${from.width}px` },
+        { translate: "0px", width: `${to.width}px` },
+      ],
+      SLIDE,
+    );
   }, []);
 
   const guess = winner === null ? guessFrom(children, path) : undefined;
@@ -123,8 +129,10 @@ export function useCurrentLink(
     (winner === null
       ? guess === undefined || guess === place.href
       : place.current || winner === id);
+  // Until one has won, several may be marked: none of them is where the mark comes from.
+  const hasWon = isCurrent && winner !== null;
   useIsomorphicLayoutEffect(() => {
-    if (isCurrent && mark.current) moveTo(mark.current, still);
-  }, [isCurrent, moveTo, still]);
+    if (hasWon && mark.current) moveTo(mark.current, still);
+  }, [hasWon, moveTo, still]);
   return { isCurrent, mark };
 }

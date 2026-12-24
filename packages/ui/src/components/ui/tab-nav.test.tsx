@@ -25,6 +25,8 @@ const nav = (props: Partial<TabNavProps> = {}) => (
 );
 /** One of the caller's own, whose link can't be seen from outside. */
 const Entry = ({ href }: { href: string }) => <TabNavLink href={href}>{href}</TabNavLink>;
+/** Another one, which doesn't even call it an address. */
+const Page = ({ to }: { to: string }) => <TabNavLink href={to}>{to}</TabNavLink>;
 const Router = (props: ComponentProps<"a">) => <a data-router="" {...props} />;
 
 const current = () => screen.getAllByRole("link", { current: "page" }).map((el) => el.textContent);
@@ -62,6 +64,18 @@ describe("TabNav", () => {
       </TabNav>,
     );
     expect(current()).toEqual(["/a/b"]);
+  });
+
+  it("doesn't slide the mark at first when it can't see the addresses from outside", () => {
+    const animations = recordAnimate();
+    render(
+      <TabNav label="Project" path="/a/b">
+        <Page to="/a" />
+        <Page to="/a/b" />
+      </TabNav>,
+    );
+    expect(current()).toEqual(["/a/b"]);
+    expect(animations).toHaveLength(0);
   });
 
   it("lets a link say for itself that it is the current one, or isn't", () => {
@@ -121,12 +135,25 @@ describe("TabNav", () => {
     rerender(nav({ path: "/project/files" }));
     expect(animations).toHaveLength(1);
     expect(link("Files")).toContainElement(animations[0]?.target as HTMLElement);
+    // To "auto" the width would jump halfway.
+    const frames = animations[0]?.keyframes as { width: string }[];
+    expect(frames.map(({ width }) => width)).toEqual(["0px", "0px"]);
     setReducedMotion(true);
     rerender(nav({ path: "/project" }));
     expect(animations).toHaveLength(1);
   });
 
-  it("marks the section that is read as a location, with spy", async () => {
+  it("marks the section that is read as a location, with spy", () => {
+    vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([
+      new DOMRect(),
+    ] as unknown as DOMRectList);
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      return new DOMRect(0, this.id === "tools" ? 5000 : 0, 300, 400);
+    });
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(500);
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(9000);
     render(
       <>
         <TabNav label="Studio" spy={["light", "tools"]}>
@@ -134,11 +161,11 @@ describe("TabNav", () => {
           <TabNavLink href="#tools">Tools</TabNavLink>
         </TabNav>
         <section id="light">Light</section>
+        <section id="tools">Tools</section>
       </>,
     );
-    // jsdom lays nothing out, so no section is in view.
-    expect(screen.queryAllByRole("link", { current: "location" })).toEqual([]);
-    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.getAllByRole("link", { current: "location" })).toEqual([link("Light")]);
+    vi.restoreAllMocks();
   });
 
   it("throws for a link outside of it, in words that help", () => {
