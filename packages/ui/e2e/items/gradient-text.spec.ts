@@ -1,29 +1,31 @@
 import { expect, test } from "@playwright/test";
 import {
   animations,
-  effectPage,
   expectGoesOnFromPause,
+  itemPage,
   picture,
   states,
   testEffectPage,
 } from "./page.js";
 
-const { open } = effectPage("gradient-text");
+const { open } = itemPage("gradient-text");
 testEffectPage("gradient-text", open, { scene: "Headline", continuous: true });
 
-test("Gradient Text takes duration seconds for one pass", async ({ page }) => {
+test("Gradient Text takes duration seconds for one pass", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline");
   await expect.poll(() => states(root)).toEqual(["running"]);
   expect((await animations(root)).map((animation) => animation.seconds)).toEqual([8]);
 });
 
-test("paused holds the frame Gradient Text is on, and it goes on from there", async ({ page }) => {
+test("paused holds the frame Gradient Text is on, and it goes on from there", {
+  tag: "@engines",
+}, async ({ page }) => {
   await expectGoesOnFromPause(page, await open(page, "Headline"));
 });
 
-test("Gradient Text paints the whole of a slanted word and moves nothing beside it", async ({
-  page,
-}) => {
+test("Gradient Text paints the whole of a slanted word and moves nothing beside it", {
+  tag: "@engines",
+}, async ({ page }) => {
   const measure = async (scene: "Slanted" | "Solid") => {
     await open(page, scene);
     await page.addStyleTag({ content: "body{background:white}" });
@@ -46,7 +48,7 @@ test("Gradient Text paints the whole of a slanted word and moves nothing beside 
 });
 
 // Browsers leave backgrounds out of a printed page, and on screen these words are nothing else.
-test("Gradient Text prints in the colour of its heading", async ({ page }) => {
+test("Gradient Text prints in the colour of its heading", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   const root = await open(page, "Headline");
   const [image, color, heading] = await root.evaluate((el) => {

@@ -1,21 +1,25 @@
 import { expect, type Page, test } from "@playwright/test";
-import { effectPage, expectGoesOnFromPause, picture, states, testEffectPage } from "./page.js";
+import { expectGoesOnFromPause, itemPage, picture, states, testEffectPage } from "./page.js";
 
-const { open } = effectPage("aurora");
+const { open } = itemPage("aurora");
 testEffectPage("aurora", open, { scene: "Hero", continuous: true });
 
-test("paused holds the frame Aurora is on, and it goes on from there", async ({ page }) => {
+test("paused holds the frame Aurora is on, and it goes on from there", { tag: "@engines" }, async ({
+  page,
+}) => {
   await expectGoesOnFromPause(page, await open(page, "Hero"));
 });
 
-test("Aurora holds still at speed 0", async ({ page }) => {
+test("Aurora holds still at speed 0", { tag: "@engines" }, async ({ page }) => {
   const still = await open(page, "Still");
   const moving = page.getByTestId("moving");
   await expect.poll(() => states(moving)).toEqual(["running", "running", "running"]);
   expect(await states(still)).toEqual(["paused", "paused", "paused"]);
 });
 
-test("Aurora stops where it is at speed 0, and goes on from there", async ({ page }) => {
+test("Aurora stops where it is at speed 0, and goes on from there", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Paced");
   await expect.poll(() => states(root)).toEqual(["running", "running", "running"]);
   // Well into the drift, where another duration means another place.
@@ -89,9 +93,9 @@ test.describe("on a desktop", () => {
   test.use({ viewport: { width: 1440, height: 1000 } });
 
   for (const mode of ["light", "dark"] as const) {
-    test(`muted text keeps 4.5:1 over Aurora as its layers meet, in ${mode} mode`, async ({
-      page,
-    }) => {
+    test(`muted text keeps 4.5:1 over Aurora as its layers meet, in ${mode} mode`, {
+      tag: "@engines",
+    }, async ({ page }) => {
       test.slow(); // Twenty-one pictures of a large screen.
       const aurora = await open(page, "Hero", { dark: mode === "dark" });
       await page.addStyleTag({
@@ -121,7 +125,9 @@ test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   // Chromium lets the light past a rounded parent's corners unless Aurora has them too.
-  test("Aurora keeps to the rounded corners of its parent", async ({ page }) => {
+  test("Aurora keeps to the rounded corners of its parent", { tag: "@engines" }, async ({
+    page,
+  }) => {
     await open(page, "Rounded", { dark: true });
     await page.addStyleTag({ content: "body{background:black}" });
     const box = page.getByTestId("rounded");
@@ -141,9 +147,9 @@ test.describe("on a phone", () => {
   });
 });
 
-test("Aurora stays inside a parent with the three declarations its page names", async ({
-  page,
-}) => {
+test("Aurora stays inside a parent with the three declarations its page names", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Hero");
   const hero = await page.getByTestId("hero").boundingBox();
   expect(hero?.height).toBeGreaterThan(0);

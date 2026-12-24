@@ -5,6 +5,16 @@ const chromium = devices["Desktop Chrome"];
 /** One device pixel for each CSS pixel: at Safari's two, a picture takes WebKit four times as long. */
 const engine = (device: string) => ({ ...devices[device], deviceScaleFactor: 1 });
 
+/** Only the docs' tests open an address, so a run of other projects needs no server and no port. */
+const asked = process.argv.flatMap((arg, at) => {
+  if (arg.startsWith("--project=")) return [arg.slice("--project=".length)];
+  return arg === "--project" ? [process.argv[at + 1] ?? ""] : [];
+});
+const opensDocs = asked.length === 0 || asked.some((name) => name === "docs" || name.includes("*"));
+
+/** These show the pieces' app, which is built once for each run. */
+const withApp = { dependencies: ["pieces-app"] };
+
 /**
  * docs: the static docs export in apps/docs/out (built with an empty base path).
  * package: the built package in an app without Tailwind (needs npm run build).
@@ -17,6 +27,9 @@ export default defineConfig({
   // Every test opens its own page, so the tests of one file can run on several workers.
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  // At home other work may share the machine, and a test then takes several times as long.
+  timeout: process.env.CI ? 60_000 : 120_000,
+  expect: { timeout: process.env.CI ? 5_000 : 20_000 },
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: { baseURL: "http://127.0.0.1:4320", trace: "retain-on-failure" },
@@ -25,21 +38,30 @@ export default defineConfig({
     {
       name: "package",
       testDir: "packages/ui/e2e",
-      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**", "**/e2e/effects/**"],
+      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**"],
       use: chromium,
     },
-    // Builds the app that shows the pieces, once for each run.
     { name: "pieces-app", testDir: "packages/ui/e2e/pieces", testMatch: "app.setup.ts" },
     {
       name: "pieces",
       testDir: "packages/ui/e2e/pieces",
-      dependencies: ["pieces-app"],
+      ...withApp,
       use: engine("Desktop Chrome"),
     },
+    { name: "items", testDir: "packages/ui/e2e/items", ...withApp, use: engine("Desktop Chrome") },
+    ...(["firefox", "webkit"] as const).map((name) => ({
+      name: `items-${name}`,
+      testDir: "packages/ui/e2e/items",
+      grep: /@engines/,
+      ...withApp,
+      use: engine(name === "firefox" ? "Desktop Firefox" : "Desktop Safari"),
+    })),
   ],
-  webServer: {
-    command: "node scripts/docs/serve-out.ts",
-    port: 4320,
-    reuseExistingServer: !process.env.CI,
-  },
+  ...(opensDocs && {
+    webServer: {
+      command: "node scripts/docs/serve-out.ts",
+      port: 4320,
+      reuseExistingServer: !process.env.CI,
+    },
+  }),
 });
