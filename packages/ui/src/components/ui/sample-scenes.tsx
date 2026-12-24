@@ -109,10 +109,10 @@ interface Scene {
   parts: { standard: [number, number]; wide: [number, number]; phone?: [number, number] };
   /**
    * Where the quarters lie that `crop` shows, as a transform's origin: from the start and from the
-   * top. 0% is the first half of the picture, 100% the second.
+   * top. 0% is the first half of the picture, 100% the second. A wide picture may need another top.
    */
-  start: [x: string, y: string];
-  end: [x: string, y: string];
+  start: [x: string, y: string, wideY?: string];
+  end: [x: string, y: string, wideY?: string];
   draw(look: Look): ReactNode;
 }
 
@@ -173,7 +173,7 @@ function useScene(scene: Scene, props: PhoneSceneProps, ref: ForwardedRef<HTMLEl
       ? highlight
       : -1;
   const name = label ?? (lit < 0 ? scene.name : `${scene.name} ${scene.litName}`);
-  const [x, y] = crop === "end" ? scene.end : scene.start;
+  const [x, standardY, wideY = standardY] = crop === "end" ? scene.end : scene.start;
 
   return usePart(
     "div",
@@ -200,7 +200,7 @@ function useScene(scene: Scene, props: PhoneSceneProps, ref: ForwardedRef<HTMLEl
           style={
             {
               "--glowyx-sample-scenes-x": x,
-              "--glowyx-sample-scenes-y": y,
+              "--glowyx-sample-scenes-y": ratio === "wide" ? wideY : standardY,
             } as CSSProperties
           }
         >
@@ -723,8 +723,8 @@ const chart: Scene = {
   litName: "with one day marked",
   highlight: 3,
   parts: { standard: [7, 7], wide: [7, 7], phone: [7, 7] },
-  start: ["36%", "50%"],
-  end: ["100%", "50%"],
+  start: ["36%", "50%", "94%"],
+  end: ["100%", "50%", "94%"],
   draw({ ratio, full, part }) {
     if (ratio === "phone") {
       return (
@@ -808,8 +808,8 @@ const calendar: Scene = {
   litName: "with one meeting marked",
   highlight: 1,
   parts: { standard: [12, 6], wide: [9, 5], phone: [7, 5] },
-  start: ["38%", "0%"],
-  end: ["100%", "0%"],
+  start: ["38%", "0%", "4%"],
+  end: ["100%", "0%", "4%"],
   draw({ ratio, full, count, part }) {
     const drawn = meetings.slice(0, count);
     if (ratio === "phone") {
@@ -1237,7 +1237,7 @@ const map: Scene = {
   litName: "and one of them marked",
   highlight: 1,
   parts: { standard: [5, 5], wide: [5, 5] },
-  start: ["50%", "30%"],
+  start: ["56%", "30%"],
   end: ["100%", "30%"],
   draw({ full, lit, part }) {
     const place = stops[lit];
@@ -1347,7 +1347,7 @@ const profile: Scene = {
   litName: "with one piece of work marked",
   highlight: 1,
   parts: { standard: [6, 3], wide: [3, 3] },
-  start: ["36%", "20%"],
+  start: ["36%", "20%", "0%"],
   end: ["100%", "60%"],
   draw({ ratio, full, count, part }) {
     return (
@@ -1450,8 +1450,8 @@ const flow: Scene = {
   litName: "with one step marked",
   highlight: 1,
   parts: { standard: [5, 5], wide: [5, 5] },
-  start: ["25%", "30%"],
-  end: ["100%", "30%"],
+  start: ["26%", "30%"],
+  end: ["88%", "30%"],
   draw({ full, part }) {
     return (
       <>
@@ -1492,9 +1492,9 @@ const flow: Scene = {
                 key={name}
                 className={cn(
                   "absolute flex -translate-y-1/2 justify-center",
-                  full ? "w-[12em]" : "w-[8.5em]",
+                  full ? "w-[10em]" : "w-[8.5em]",
                 )}
-                style={{ insetInlineStart: `calc(${x}% - ${full ? 6 : 4.25}em)`, top: `${y}%` }}
+                style={{ insetInlineStart: `calc(${x}% - ${full ? 5 : 4.25}em)`, top: `${y}%` }}
               >
                 <Box
                   {...part(i)}

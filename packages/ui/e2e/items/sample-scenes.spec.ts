@@ -96,6 +96,51 @@ test("words stay words for somebody with large text, since the letters don't gro
   await expect(words).toHaveCSS("background-size", "100% 0%");
 });
 
+test("a quarter shows the lit part whole, but where parts are wider than it", async ({ page }) => {
+  await open(page);
+  const whole = await page.getByTestId("quarter").evaluateAll((scenes) =>
+    scenes
+      .filter((scene) => {
+        const frame = scene.getBoundingClientRect();
+        const lit = scene.querySelector("[data-lit]") as Element;
+        // On the map, the name below the place belongs to it.
+        const name =
+          scene.getAttribute("data-scene") === "map"
+            ? [...scene.querySelectorAll(".rounded-lg")].slice(-1)
+            : [];
+        return [lit, ...name].every((el) => {
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return (
+            left >= frame.left && right <= frame.right && top >= frame.top && bottom <= frame.bottom
+          );
+        });
+      })
+      .map((scene) => scene.getAttribute("data-shown")),
+  );
+  const both = (name: string) => [`${name} standard`, `${name} wide`];
+  // In a wide profile a piece of work is higher than the quarter.
+  expect(whole.sort()).toEqual(
+    [
+      ...["inbox", "board", "chart", "calendar", "map", "flow"].map((name) => `${name} start`),
+      ...["chart", "calendar", "chat", "map", "flow"].map((name) => `${name} end`),
+    ]
+      .flatMap(both)
+      .concat("profile end standard")
+      .sort(),
+  );
+});
+
+test("the start of a profile has the whole face", async ({ page }) => {
+  await open(page);
+  for (const ratio of ["standard", "wide"]) {
+    const above = await page.locator(`[data-shown="profile start ${ratio}"]`).evaluate((scene) => {
+      const face = scene.querySelector(".-mt-\\[3em\\]") as Element;
+      return scene.getBoundingClientRect().top - face.getBoundingClientRect().top;
+    });
+    expect(above).toBeLessThanOrEqual(0);
+  }
+});
+
 test("a phone keeps the top 6% free for its camera", async ({ page }) => {
   await open(page);
   const tops = await page.getByTestId("phone").evaluateAll((scenes) =>

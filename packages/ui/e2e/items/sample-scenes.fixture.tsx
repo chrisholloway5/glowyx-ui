@@ -66,6 +66,21 @@ function Fixture() {
           )),
         )}
       </div>
+      <div style={{ width: 640 }}>
+        {Object.entries(screens).flatMap(([name, Scene]) =>
+          (["start", "end"] as const).flatMap((crop) =>
+            (["standard", "wide"] as const).map((ratio) => (
+              <Scene
+                key={`${name} ${crop} ${ratio}`}
+                data-testid="quarter"
+                data-shown={`${name} ${crop} ${ratio}`}
+                ratio={ratio}
+                crop={crop}
+              />
+            )),
+          ),
+        )}
+      </div>
       <div data-testid="box" style={{ containerType: "inline-size", width: 700 }}>
         <SceneBoard data-testid="cropped" crop="start" />
       </div>
