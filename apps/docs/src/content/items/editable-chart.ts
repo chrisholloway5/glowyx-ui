@@ -53,7 +53,12 @@ const editableChartProps = {
     default: "1",
     description: "What an arrow key adds, and where a dragged value lands, counted from min.",
   },
-  min: { type: "number", default: "0", description: "The lowest value one can set." },
+  min: {
+    type: "number",
+    default: "0",
+    description:
+      "The lowest value one can set. A line's axis begins there, while bars always stand on zero.",
+  },
   max: {
     type: "number",
     description:
@@ -177,7 +182,7 @@ export default {
     {
       id: "saving",
       title: "Saving",
-      text: "`onValueChange` runs many times during a drag, so use it for what is on the page, and `onValueCommitted` for what goes to a server. A drag ended with Escape calls `onValueChange` with the old values, and `onValueCommitted` not at all. In a form, `name` sends one entry for each row.",
+      text: "`onValueChange` runs many times during a drag, so use it for what is on the page, and `onValueCommitted` for what goes to a server. A drag ended with Escape calls `onValueChange` with the old values, and `onValueCommitted` not at all. In a form, `name` sends one entry for each row. Once somebody has changed a value the chart keeps its own list, so give it another `key` when `data` becomes that of another plan, or hold `value` yourself.",
     },
     layoutNote(
       "An Editable Chart is 16rem tall, or 10 and 24rem with `size`; pass `className` to change that, such as `h-80`. Handles need about 2rem of width each to be hit with a finger: for many rows on a phone, pass `rowWidth`, and the plot scrolls sideways.",

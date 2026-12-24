@@ -57,6 +57,20 @@ test("the handle stays under the pointer", async ({ page }) => {
   await expect(saved(page)).toHaveText("nothing");
 });
 
+test("a click on a handle opens a field, which one Escape closes under the pointer", async ({
+  page,
+}) => {
+  await open(page);
+  const { x, y } = await spot(page, "Bars", "Feb");
+  await page.mouse.click(x, y);
+  const field = chart(page, "Bars").getByRole("textbox", { name: "Feb" });
+  await expect(field).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(field).toBeHidden();
+  await expect(slider(page, "Bars", "Feb")).toBeFocused();
+  await expect(saved(page)).toHaveText("nothing");
+});
+
 test("a finger scrolls the page over the chart, and drags a handle", async ({ browser }) => {
   const page = await browser.newPage({ hasTouch: true, viewport: { width: 400, height: 700 } });
   await open(page);

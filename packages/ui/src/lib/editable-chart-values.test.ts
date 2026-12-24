@@ -76,6 +76,14 @@ describe("changedValues", () => {
   });
 });
 
+describe("changedValues for a row without a value", () => {
+  it("leaves it empty where the others can't give as much as min", () => {
+    const keep = rules({ keepTotal: true, min: 10 });
+    expect(changedValues([null, 13], 0, 11, keep)).toEqual([null, 13]);
+    expect(changedValues([null, 30], 0, 11, keep)).toEqual([11, 19]);
+  });
+});
+
 describe("addExactly", () => {
   it("has no noise", () => {
     expect(addExactly(0.1, 0.2)).toBe(0.3);

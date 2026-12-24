@@ -110,7 +110,8 @@ export function changedValues(
     asked,
     most.reduce((all, one) => all + one, 0),
   );
-  if (units === 0) return values;
+  // Nor does an empty row get a value below `min`, where the others have too little to give.
+  if (units === 0 || (before === null && more && units * step < min)) return values;
   const shares = shareOut(
     units,
     others.map(({ value }) => Math.max(0, value - min)),

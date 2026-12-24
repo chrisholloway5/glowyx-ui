@@ -118,6 +118,61 @@ describe("EditableChart", () => {
     expect(Number(ticks().at(-1))).toBeGreaterThan(Number(before.at(-1)));
   });
 
+  it("begins a line's axis at min, so that small steps can be seen, and that of bars at zero", () => {
+    const pressure = {
+      data: [
+        { month: "Jan", plan: 1000, last: null },
+        { month: "Feb", plan: 1010, last: null },
+      ],
+      min: 1000,
+      max: 1020,
+    };
+    const { rerender } = render(chart(pressure));
+    expect([grab(0).style.top, grab(1).style.top]).toEqual(["100%", "50%"]);
+    const ticks = Array.from(
+      document.querySelectorAll('[data-slot="editable-chart-tick"]'),
+      (tick) => tick.textContent,
+    );
+    expect(ticks).toContain("1,010");
+    expect(new Set(ticks).size).toBe(ticks.length);
+    rerender(chart({ ...pressure, variant: "bar" }));
+    expect(Number.parseFloat(grab(0).style.top)).toBeLessThan(5);
+  });
+
+  it("has room above zero to drag to when all values are below it", () => {
+    render(chart({ data: [{ month: "Jan", plan: -50, last: null }], min: -100, max: undefined }));
+    press({ clientX: 200, clientY: 0 });
+    lift({ clientX: 200, clientY: 0 });
+    expect(Number(values()[0])).toBeGreaterThan(0);
+  });
+
+  it("closes the field with one Escape, also while the pointer is over the plot", async () => {
+    const outside = vi.fn();
+    render(chart());
+    const plot = area().parentElement as HTMLElement;
+    fireEvent.pointerMove(plot, { clientX: 50, clientY: 120, pointerType: "mouse" });
+    expect(document.querySelector('[data-slot="chart-tooltip"]')).not.toBeNull();
+    fireEvent.keyDown(slider("Jan"), { key: "Enter" });
+    document.addEventListener("keydown", outside);
+    await userEvent.keyboard("{Escape}");
+    document.removeEventListener("keydown", outside);
+    expect(field()).toBeNull();
+    expect(outside).not.toHaveBeenCalled();
+    expect(slider("Jan")).toHaveFocus();
+  });
+
+  it("closes the field and keeps the value when it becomes read-only meanwhile", () => {
+    const change = vi.fn();
+    const { rerender } = render(chart({ onValueChange: change }));
+    fireEvent.keyDown(slider("Jan"), { key: "Enter" });
+    fireEvent.change(field() as HTMLInputElement, { target: { value: "7" } });
+    rerender(chart({ readOnly: true, onValueChange: change }));
+    expect(field()).toBeNull();
+    expect(change).not.toHaveBeenCalled();
+    rerender(chart({ onValueChange: change }));
+    expect(field()).toBeNull();
+  });
+
   it("lets a finger scroll, takes a handle at once and the column after a while", () => {
     vi.useFakeTimers();
     render(chart());

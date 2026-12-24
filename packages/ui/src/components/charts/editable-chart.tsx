@@ -545,6 +545,24 @@ function Typed({
     done.current = true;
     onDone(next, back);
   };
+  const latest = useRef(finish);
+  useEffect(() => {
+    latest.current = finish;
+  });
+  // On the window: with the pointer over the plot the frame's cursor takes the first Escape there, to hide its tooltip,
+  // and it wouldn't get as far as the field. One listener for good: that hiding renders before the next listener's turn,
+  // and a new one would come too late.
+  useEffect(() => {
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape" || event.isComposing) return;
+      // It ends the typing, not the dialog around it.
+      event.stopPropagation();
+      event.preventDefault();
+      latest.current(null, true);
+    };
+    window.addEventListener("keydown", onEscape, true);
+    return () => window.removeEventListener("keydown", onEscape, true);
+  }, []);
   const read = () => {
     const own = parseDecimal(percent ? text.replace("%", "") : text, locale);
     if (own === null) return null;
@@ -567,17 +585,11 @@ function Typed({
       }}
       onKeyDown={(event) => {
         if (event.nativeEvent.isComposing) return;
-        if (event.key === "Escape") {
-          // It ends the typing, not the dialog around it.
-          event.stopPropagation();
-          event.preventDefault();
-          finish(null, true);
-        } else if (event.key === "Enter") {
-          event.preventDefault();
-          const next = read();
-          if (next === null && text.trim() !== "") setWrong(true);
-          else finish(next, true);
-        }
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        const next = read();
+        if (next === null && text.trim() !== "") setWrong(true);
+        else finish(next, true);
       }}
       onBlur={() => finish(read(), false)}
       className={cn(
@@ -645,6 +657,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function EditableChart(
     tooltip = true,
     animate = "change",
     format,
+    axisFormat,
     locale: givenLocale,
     className,
     children,
@@ -677,11 +690,16 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function EditableChart(
   };
 
   const all = [...list, ...(others ?? [])].flatMap((number) => number ?? []);
-  const [low, high] = [Math.min(...all, 0), Math.max(...all, 0)];
+  // Bars stand on zero. The axis of a line begins at `min`, or a step from 1,010 to 1,011 couldn't be dragged.
+  const [low, high] = [Math.min(...all, variant === "bar" ? 0 : min), Math.max(...all, 0)];
   const editable = !disabled && !readOnly;
+  if (typing !== null && !(editable && typing < data.length && !rules.isLocked(typing))) {
+    setTyping(null);
+  }
   // The axis ends where the values do. Without an end there is room to drag the largest one up.
   const top = max !== undefined && high <= max ? max : undefined;
-  const reach = max === undefined && editable ? [high > 0 ? high * 1.15 : min + 10 * step] : [];
+  const reach =
+    max === undefined && editable ? [high > 0 ? high * 1.15 : Math.max(min, 0) + 10 * step] : [];
   const { color } = seriesStyle(0, givenColor);
   const numbers = exactFormat(list, locale, format);
   const signed = valueFormat(locale, {
@@ -743,6 +761,13 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function EditableChart(
         return [line, { key: compare.key, label: compare.label, value: before, text, series: 1 }];
       }}
       format={format}
+      // Compact, as the frame writes them, 1,000, 1,010 and 1,020 would all be 1K on an axis that begins there.
+      axisFormat={
+        axisFormat ??
+        (variant === "line" && min >= 1000 && format?.style !== "percent"
+          ? { ...format }
+          : undefined)
+      }
       locale={givenLocale}
       className={cn(
         // Each handle is a slider that says its row, so the frame's own would say everything twice.
