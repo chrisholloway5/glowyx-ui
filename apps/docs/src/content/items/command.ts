@@ -178,7 +178,7 @@ export default {
     {
       id: "server-search",
       title: "A server that searches",
-      text: "Set `filter={null}`, ask your server in `onQueryChange` and pass `loading`. Results of the last query stay until the new ones are here, and the first new one is highlighted, unless somebody has gone to another that is still there. Let an answer to an older query go: the example aborts its request.",
+      text: "Set `filter={null}`, ask your server in `onQueryChange` and pass `loading`. Results of the last query stay until the new ones are here, and the first new one is highlighted, unless somebody has gone to another that is still there. While `loading`, Enter takes only an item that somebody has gone to, as the first one still belongs to the query before. Let an answer to an older query go: the example aborts its request.",
     },
     {
       id: "typed-items",

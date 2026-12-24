@@ -137,10 +137,10 @@ interface Section {
   rows: Row[];
 }
 
-/** Which row people have gone to, and for which query. It doesn't hold for the next one. */
+/** Which row people have gone to. It holds until the query changes, also when that comes back. */
 interface Choice {
   key: string;
-  query: string;
+  search: object;
 }
 
 /** Outside React's state, so that moving the pointer draws two rows again and not all of them. */
@@ -150,7 +150,7 @@ function makeChoiceStore() {
   return {
     get: () => choice,
     set(next: Choice) {
-      if (choice?.key === next.key && choice.query === next.query) return;
+      if (choice?.key === next.key && choice.search === next.search) return;
       choice = next;
       for (const listener of listeners) listener();
     },
@@ -168,6 +168,8 @@ interface CommandState {
   listId: string;
   query: string;
   setQuery: (query: string) => void;
+  /** Another object with every change of the query. */
+  search: object;
   sections: Section[];
   /** The rows that can be chosen, by key and in the order they are drawn. */
   usable: ReadonlyMap<string, Row>;
@@ -179,6 +181,8 @@ interface CommandState {
   error: ReactNode;
   /** The row that is highlighted, for a choice. */
   activeKey: (choice: Choice | null) => string | undefined;
+  /** Whether Enter may take the highlighted row. */
+  ready: () => boolean;
   choice: ReturnType<typeof makeChoiceStore>;
   click: (item: unknown, event: MouseEvent<HTMLElement>) => void;
 }
@@ -283,6 +287,7 @@ function CommandRoot(
   const [ownQuery, setOwnQuery] = useState(defaultQuery);
   const [choice] = useState(makeChoiceStore);
   const query = queryProp ?? ownQuery;
+  const search = useMemo(() => ({ query }), [query]);
   const busy = useSteadyPending(loading, { delay: 150, minimum: 300 });
   const failed = error !== undefined && error !== null && error !== false;
 
@@ -360,6 +365,8 @@ function CommandRoot(
     if (many) warnOfMany();
   }, [many]);
 
+  const goneTo = (made: Choice | null) =>
+    made?.search === search && found.usable.has(made.key) ? made.key : undefined;
   const words = { ...defaultLabels, ...labels };
   const command: CommandState = {
     label,
@@ -372,15 +379,16 @@ function CommandRoot(
       if (queryProp === undefined) setOwnQuery(next);
       onQueryChange?.(next);
     },
+    search,
     ...found,
     shown,
     busy,
     finished: !loading && !busy && !failed,
     error: failed ? error : undefined,
-    activeKey: (made) => {
-      if (made && made.query === query && found.usable.has(made.key)) return made.key;
-      return highlight === "first" ? found.usable.keys().next().value : undefined;
-    },
+    activeKey: (made) =>
+      goneTo(made) ?? (highlight === "first" ? found.usable.keys().next().value : undefined),
+    // Until a server has answered, the first row belongs to the query before.
+    ready: () => !loading || filter !== null || goneTo(choice.get()) !== undefined,
     choice,
     click: (item, event) => onItemClick?.(item, event),
   };
@@ -482,7 +490,7 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(func
   ref,
 ) {
   const command = useCommand();
-  const { query, setQuery, usable, choice, size } = command;
+  const { query, setQuery, search, usable, choice, size } = command;
   const active = useActiveRow(command);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -501,7 +509,7 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(func
       const at = active ? rows.indexOf(active) : -1;
       const down = event.key === "ArrowDown";
       const next = rows.at(down ? (at + 1) % rows.length : at < 0 ? -1 : at - 1) as Row;
-      choice.set({ key: next.key, query });
+      choice.set({ key: next.key, search });
       if (next === rows[0]) {
         // Up to the heading, and not only to the row under it.
         const list = page.getElementById(command.listId);
@@ -510,6 +518,8 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(func
       page.getElementById(next.id)?.scrollIntoView?.({ block: "nearest" });
     } else if (event.key === "Enter" && active) {
       event.preventDefault();
+      // Held down it chooses once, and not at all when it began on the button that opened a popover.
+      if (event.repeat || !command.ready()) return;
       // With the keys that are held, so that a link opens in a new tab as it does for the mouse.
       page.getElementById(active.id)?.dispatchEvent(
         new window.MouseEvent("click", {
@@ -599,9 +609,9 @@ export interface CommandListOwnProps<Item> {
 }
 // biome-ignore lint/suspicious/noExplicitAny: the items are Command's, whose type no context carries here.
 export type CommandListProps<Item = any> = CommandListOwnProps<Item> &
-  Omit<PartProps<"div">, "children">;
+  Omit<PartProps<"div">, "children" | "id">;
 
-/** The items that match. It scrolls when it is higher than 20rem, or what `max-h-*` you give it. */
+/** The items that match. It scrolls when it is higher than 21.5rem, or what `max-h-*` you give it. */
 export const CommandList = forwardRef<HTMLElement, CommandListProps>(function CommandList(
   { children, renderGroup, ...props },
   ref,
@@ -668,7 +678,8 @@ export const CommandList = forwardRef<HTMLElement, CommandListProps>(function Co
         "div",
         "command-list",
         cn(
-          "max-h-80 min-h-0 flex-auto scroll-py-1 overflow-y-auto overscroll-contain p-1 empty:p-0",
+          // Ends in the middle of a row, which shows that there are more.
+          "max-h-86 min-h-0 flex-auto scroll-py-1 overflow-y-auto overscroll-contain p-1 empty:p-0",
           // Not faded: the smaller words of a row would be too faint to read.
           "data-loading:text-muted-foreground",
         ),
@@ -732,7 +743,8 @@ const ShortcutContext = createContext<{ id: string; tell: (there: boolean) => vo
 /** Where the pointer was last, over any Command: a list that scrolls under it moves nothing. */
 let lastPoint = "";
 
-export type CommandItemProps = PartProps<"div">;
+/** Without an `id`: it has one, by which the field names the highlighted item. */
+export type CommandItemProps = Omit<PartProps<"div">, "id">;
 
 /**
  * One item. Give it an `onClick`, or `onItemClick` to Command. For a page, draw it as a link:
@@ -743,7 +755,7 @@ export const CommandItem = forwardRef<HTMLElement, CommandItemProps>(
     const command = useCommand();
     const row = useContext(RowContext);
     if (!row) throw new Error("A CommandItem goes in the function that CommandList takes.");
-    const { choice, activeKey, size, query } = command;
+    const { choice, activeKey, size, search } = command;
     const isActive = () => activeKey(choice.get()) === row.key;
     const active = useSyncExternalStore(choice.subscribe, isActive, isActive);
     const [hasShortcut, setHasShortcut] = useState(false);
@@ -780,7 +792,7 @@ export const CommandItem = forwardRef<HTMLElement, CommandItemProps>(
               const point = `${event.screenX} ${event.screenY}`;
               if (disabled || event.pointerType === "touch" || point === lastPoint) return;
               lastPoint = point;
-              choice.set({ key: row.key, query });
+              choice.set({ key: row.key, search });
             },
             onClick: disabled
               ? undefined

@@ -134,6 +134,16 @@ describe("Command", () => {
     expect(active()).toBe("Home");
   });
 
+  it("forgets where one had gone once the query has been another", async () => {
+    const user = userEvent.setup();
+    render(<Pages />);
+    await user.type(field(), "{ArrowDown}{ArrowDown}");
+    expect(active()).toBe("Settings");
+    await user.type(field(), "s{Backspace}");
+    expect(field()).toHaveValue("");
+    expect(active()).toBe("Home");
+  });
+
   it("goes round with the arrows, and passes what is disabled", async () => {
     const user = userEvent.setup();
     const chosen = vi.fn();
@@ -185,6 +195,17 @@ describe("Command", () => {
     fireEvent.keyDown(field(), { key: "Enter", keyCode: 229 });
     expect(chosen).not.toHaveBeenCalled();
     fireEvent.keyDown(field(), { key: "Enter" });
+    expect(chosen).toHaveBeenCalledTimes(1);
+  });
+
+  it("chooses once while Enter is held, and nothing when it was held already", () => {
+    const chosen = vi.fn();
+    render(<Pages onItemClick={chosen} />);
+    // The Enter that opened a popover around it repeats in the field.
+    expect(fireEvent.keyDown(field(), { key: "Enter", repeat: true })).toBe(false);
+    expect(chosen).not.toHaveBeenCalled();
+    fireEvent.keyDown(field(), { key: "Enter" });
+    fireEvent.keyDown(field(), { key: "Enter", repeat: true });
     expect(chosen).toHaveBeenCalledTimes(1);
   });
 
@@ -379,6 +400,23 @@ describe("Command with a server", () => {
     await user.type(field(), "s");
     rerender(search({ items: [page("Sales"), page("Settings")] }));
     expect(active()).toBe("Sales");
+  });
+
+  it("doesn't take a result of the query before with Enter, unless one has gone to it", async () => {
+    const user = userEvent.setup();
+    const chosen = vi.fn();
+    const props = { onItemClick: (item: Page) => chosen(item.id) };
+    const { rerender } = render(search(props));
+    await user.type(field(), "s");
+    rerender(search({ ...props, loading: true }));
+    await user.type(field(), "{Enter}");
+    expect(chosen).not.toHaveBeenCalled();
+    await user.type(field(), "{ArrowDown}{Enter}");
+    expect(chosen.mock.calls).toEqual([["Invoices"]]);
+    await user.type(field(), "a");
+    rerender(search({ ...props, items: [page("Sales")] }));
+    await user.type(field(), "{Enter}");
+    expect(chosen).toHaveBeenLastCalledWith("Sales");
   });
 
   it("keeps the highlight on the item one has gone to, also when it is sent again", async () => {
