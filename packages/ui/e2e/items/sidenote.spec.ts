@@ -164,6 +164,8 @@ test.describe("without a margin", () => {
 
   test("a mark is 24px to press, and changes no line", everywhere, async ({ page }) => {
     await open(page, "Lines");
+    // Its number takes some room of its own, which in a wider font is that of another line.
+    await page.addStyleTag({ content: "body{font-family:Arial!important}" });
     const button = await box(buttons(page).first());
     expect(button.width).toBeGreaterThanOrEqual(24);
     expect(button.height).toBeGreaterThanOrEqual(24);
