@@ -173,6 +173,18 @@ describe("CohortChart", () => {
     expect(onValueChange).toHaveBeenLastCalledWith("b");
   });
 
+  it("draws two cohorts of one label without ids", () => {
+    const complain = vi.spyOn(console, "error").mockImplementation(() => {});
+    const [first, second] = [
+      { label: "May", size: 1, values: [1] },
+      { label: "May", size: 2, values: [2] },
+    ];
+    render(<CohortChart {...base} data={[first, second]} />);
+    expect(screen.getAllByRole("rowheader", { name: "May" })).toHaveLength(2);
+    expect(complain).not.toHaveBeenCalled();
+    complain.mockRestore();
+  });
+
   it("says that it has no data", () => {
     render(<CohortChart {...base} data={[]} emptyLabel="Nobody yet" />);
     expect(screen.getByText("Nobody yet")).toBeInTheDocument();

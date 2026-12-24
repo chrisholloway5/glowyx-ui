@@ -124,6 +124,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
   );
   const least = round(longest * 0.5 * (size === "lg" ? 1.17 : 1) + 0.8);
   const names = data.map(({ label }) => label);
+  const ids = data.map(({ id, label }) => id ?? label);
   const nameWidth = round(
     Math.min(10, Math.max(...[indexLabel, ...names].map(({ length }) => length)) * 0.5 + 1),
   );
@@ -250,8 +251,9 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
         size="sm"
         lines="none"
         className={texts[size]}
-        // Room for the edge of the columns that stay, or the box would scroll by that pixel.
-        containerClassName="pb-px"
+        // Room for the edge of the columns that stay, or the box would scroll by that pixel. Its corners are as round as
+        // a cell's, or they would cut one off.
+        containerClassName="rounded-[calc(var(--radius)*0.3+1px)] pb-px"
       >
         <TableHeader>
           <TableRow>
@@ -324,10 +326,13 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
         ) : null}
         <TableBody className={average ? "[&>tr:first-child>*]:pt-2" : undefined}>
           {data.map((cohort, row) => {
-            const id = cohort.id ?? cohort.label;
+            const id = ids[row] as string;
             const isPicked = picked === id;
             return (
-              <TableRow key={id} data-selected={isPicked}>
+              <TableRow
+                key={ids.indexOf(id) === row ? id : `${id} ${row}`}
+                data-selected={isPicked}
+              >
                 <TableHead
                   scope="row"
                   pin="start"

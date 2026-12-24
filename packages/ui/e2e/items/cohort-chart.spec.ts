@@ -33,6 +33,15 @@ test("fills its rows with cells of one height, and picks a cohort", async ({ pag
     .locator("[data-slot=cohort-chart-cell]")
     .evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().height)));
   expect(new Set(heights).size).toBe(1);
+  // The box around the table cuts nothing off a cell in its corner.
+  const radius = (slot: string) =>
+    page
+      .locator(`[data-slot=${slot}]`)
+      .first()
+      .evaluate((element) => Number.parseFloat(getComputedStyle(element).borderBottomRightRadius));
+  expect(await radius("table-container")).toBeLessThanOrEqual(
+    (await radius("cohort-chart-cell")) + 1,
+  );
   const pick = page.getByRole("button", { name: "Week 3", exact: true });
   expect((await pick.boundingBox())?.height).toBeGreaterThanOrEqual(24);
   await pick.click();
