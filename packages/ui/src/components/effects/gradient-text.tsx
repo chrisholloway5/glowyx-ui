@@ -16,9 +16,9 @@ const defaultColors = [
 ];
 
 const keyframes = [
-  "@keyframes glowyx-gradient-pan{from{background-position:0% 50%}to{background-position:200% 50%}}",
-  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient]{animation:glowyx-gradient-pan var(--glowyx-gradient-duration) linear infinite}}",
-  "[data-glowyx-gradient][data-paused]{animation-play-state:paused}",
+  "@keyframes glowyx-gradient-text-pan{from{background-position:0% 50%}to{background-position:200% 50%}}",
+  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient-text]{animation:glowyx-gradient-text-pan var(--glowyx-gradient-text-duration) linear infinite}}",
+  "[data-glowyx-gradient-text][data-paused]{animation-play-state:paused}",
 ].join("");
 
 export interface GradientTextOwnProps {
@@ -47,12 +47,12 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
 
   const stops = colors && colors.length > 0 ? colors : defaultColors;
   const own: Record<string, unknown> = {
-    "data-glowyx-gradient": "",
+    "data-glowyx-gradient-text": "",
     "data-paused": !paused && inView && pageVisible ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours. A data-slot would too, but styles.css
     // takes the size and weight off a heading that has one.
     className: cn(
-      "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-colors))] bg-clip-text text-transparent",
+      "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-text-colors))] bg-clip-text text-transparent",
       // Room for a slanted letter that leans out: the gradient is only painted inside the box. Any
       // more, and a 72px heading would make a page with 16px at its sides scroll sideways.
       "-mx-[0.22em] px-[0.22em]",
@@ -63,8 +63,8 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
       className,
     ),
     style: {
-      "--glowyx-gradient-colors": [...stops, stops[0]].join(", "),
-      "--glowyx-gradient-duration": `${duration}s`,
+      "--glowyx-gradient-text-colors": [...stops, stops[0]].join(", "),
+      "--glowyx-gradient-text-duration": `${duration}s`,
       ...style,
     } as CSSProperties,
     children: (

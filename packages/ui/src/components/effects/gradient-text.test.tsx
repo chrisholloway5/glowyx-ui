@@ -24,7 +24,7 @@ function themeTokens(selector: string): Record<string, string> {
 }
 
 function colorsOf(el: HTMLElement): string {
-  return el.style.getPropertyValue("--glowyx-gradient-colors");
+  return el.style.getPropertyValue("--glowyx-gradient-text-colors");
 }
 
 describe("GradientText", () => {
@@ -111,7 +111,7 @@ describe("GradientText", () => {
       </>,
     );
     const seconds = (id: string) =>
-      screen.getByTestId(id).style.getPropertyValue("--glowyx-gradient-duration");
+      screen.getByTestId(id).style.getPropertyValue("--glowyx-gradient-text-duration");
     expect(seconds("default")).toBe("6s");
     expect(seconds("slow")).toBe("8s");
   });
@@ -165,7 +165,7 @@ describe("GradientText", () => {
     render(<GradientText data-testid="g">x</GradientText>);
     expect(screen.getByTestId("g").className).toContain("motion-reduce:animate-none");
     const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
-    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).toContain("@keyframes glowyx-gradient-text-pan");
     expect(css).toContain("prefers-reduced-motion: no-preference");
   });
 
@@ -174,7 +174,7 @@ describe("GradientText", () => {
   it("keeps its CSS free of characters React 18 escapes", () => {
     render(<GradientText>x</GradientText>);
     const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
-    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).toContain("@keyframes glowyx-gradient-text-pan");
     expect(css).not.toMatch(/[&<>"']/);
   });
 
