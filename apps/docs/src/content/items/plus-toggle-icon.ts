@@ -44,7 +44,7 @@ export default {
     {
       id: "accordion",
       title: "In an Accordion",
-      text: "An Accordion's trigger brings a chevron of its own. Hide that one with a class on the trigger, as the first example does.",
+      text: "An Accordion's trigger brings a chevron of its own. Hide that one with a class on the trigger, as the first example does. The trigger also turns the icons in it half round when it opens. A minus and a cross look the same afterwards, but a tick would stand on its head.",
       code: '<AccordionTrigger className="[&>[data-slot=accordion-icon]]:hidden">\n  Can I change my order? <PlusToggleIcon size="sm" />\n</AccordionTrigger>',
     },
   ],

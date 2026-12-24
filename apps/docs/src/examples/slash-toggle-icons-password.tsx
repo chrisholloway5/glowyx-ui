@@ -10,7 +10,7 @@ export default function SlashToggleIconsPassword() {
         <Input
           type={shown ? "text" : "password"}
           defaultValue="seven green kettles"
-          autoComplete="off"
+          autoComplete="current-password"
           className="pe-11"
         />
         <Toggle

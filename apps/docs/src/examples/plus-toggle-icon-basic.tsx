@@ -23,7 +23,7 @@ const questions = [
 
 export default function PlusToggleIconBasic() {
   return (
-    <Accordion defaultValue={[questions[0]?.question]} className="max-w-md">
+    <Accordion defaultValue={["Can I change my order?"]} className="max-w-md">
       {questions.map(({ question, answer }) => (
         <AccordionItem key={question} value={question}>
           {/* The trigger has a chevron of its own, which gives way to the plus. */}

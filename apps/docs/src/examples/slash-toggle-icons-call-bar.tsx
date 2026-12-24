@@ -17,7 +17,7 @@ const controls = [
 export default function SlashToggleIconsCallBar() {
   const [pressed, setPressed] = useState(["Mute"]);
   return (
-    <fieldset className="flex gap-2 rounded-full border border-border bg-card p-2">
+    <fieldset className="relative flex gap-2 rounded-full border border-border bg-card p-2">
       <legend className="sr-only">Call</legend>
       {controls.map(({ name, Icon }) => {
         const off = pressed.includes(name);
