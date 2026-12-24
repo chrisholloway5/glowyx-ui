@@ -23,7 +23,7 @@ export default function IllustrationBasic() {
       <div className="flex flex-col gap-1">
         <h3 className="font-semibold">No invoices yet</h3>
         <p className="text-muted-foreground text-sm">
-          Write your first one, and it stands here with the day it is due.
+          Create your first one, and it shows up here with its due date.
         </p>
       </div>
       <Button>New invoice</Button>

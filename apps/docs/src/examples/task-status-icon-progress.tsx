@@ -29,7 +29,7 @@ export default function TaskStatusIconProgress() {
           setUploading(done || !uploading);
         }}
       >
-        {done ? "Upload again" : uploading ? "Pause" : "Go on"}
+        {done ? "Upload again" : uploading ? "Pause" : "Resume"}
       </Button>
     </div>
   );
