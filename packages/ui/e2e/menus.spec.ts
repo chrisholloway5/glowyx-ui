@@ -307,7 +307,7 @@ test.describe("one long word on a 320px screen", () => {
     const widths = await page
       .getByTestId("dot")
       .evaluateAll((dots) => dots.map((el) => el.getBoundingClientRect().width));
-    expect(widths).toEqual([10, 10, 10, 10, 10]);
+    expect(widths).toEqual([10, 10, 10, 10, 10, 10, 10]);
     const key = page.locator("[data-slot=combobox-list] [data-slot=kbd]");
     expect(await key.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
     const list = page.locator("[data-slot=combobox-list]");

@@ -151,6 +151,12 @@ const status = "Waiting for an answer from the customer";
 const dot = (
   <span data-testid="dot" style={{ width: 10, height: 10, borderRadius: 5, background: "teal" }} />
 );
+/** The same dot, with words for screen readers inside. */
+const namedDot = (
+  <span data-testid="dot" style={{ width: 10, height: 10, borderRadius: 5, background: "teal" }}>
+    <span className="sr-only">Unread</span>
+  </span>
+);
 const statuses = [
   <>
     {dot} {status}
@@ -166,6 +172,12 @@ const statuses = [
   </>,
   <>
     <FileIcon aria-hidden="true" /> {status} {dot}
+  </>,
+  <>
+    {namedDot} {status}
+  </>,
+  <>
+    {status} {namedDot}
   </>,
   <>
     {status} <Kbd>Ctrl</Kbd>

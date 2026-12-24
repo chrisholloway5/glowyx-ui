@@ -32,9 +32,11 @@ export const popupClasses = {
     "[:where(&>svg)]:size-4",
     // What has no text to wrap keeps its size: an icon, a colour dot, a picture, a key.
     "[:where(&>:is(svg,:empty,[data-slot=kbd]))]:shrink-0",
+    // So does a last part that holds only text for screen readers, as a dot with a name does.
+    "[:where(&>:not(:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))):has(>.sr-only:only-child))]:shrink-0",
     // Text may break in mid-word to make room, but not the last part of an item (a count, a code):
     // it keeps its words, and wraps between them before anything else gives way.
-    "[:where(&>:not(svg,:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:wrap-break-word [:where(&>:not(svg,:empty,[data-slot=kbd],:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:shrink-999",
+    "[:where(&>:not(svg,:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:wrap-break-word [:where(&>:not(svg,:empty,[data-slot=kbd],:has(>.sr-only:only-child),:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:shrink-999",
     // A word that is longer than the row still breaks: at the row's width, less an icon and its gap,
     // or less what else stands before it, up to a large Avatar.
     "[:where(&:not(:has(>svg))>:not(:not(svg)+:not([data-slot])))]:max-w-full [:where(&:has(>svg)>:not(:not(svg)+:not([data-slot])))]:max-w-[calc(100%-1.5rem)]",
