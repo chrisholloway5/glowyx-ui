@@ -119,6 +119,8 @@ describe("toWallTime", () => {
       "2026-02-30T00:00Z",
       Number.NaN,
       new Date("no date"),
+      // An empty field of a database, which Number() makes the start of 1970.
+      null as unknown as string,
     ]) {
       expect(() => toWallTime(instant, "UTC"), String(instant)).toThrow("is not a moment");
     }

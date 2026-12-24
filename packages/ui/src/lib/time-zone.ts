@@ -86,14 +86,13 @@ const isoPattern = /^(\d{4}-\d\d-\d\d)T\d\d:\d\d(:\d\d([.,]\d+)?)?(Z|[+-]\d\d:\d
  */
 export function epochOf(instant: InstantLike): number {
   const day = typeof instant === "string" ? isoPattern.exec(instant)?.[1] : undefined;
-  const ms =
-    typeof instant !== "string"
-      ? Number(instant)
-      : isPlainDate(day)
-        ? Date.parse(instant.toUpperCase().replace(",", "."))
-        : Number.NaN;
+  let ms = Number.NaN;
+  if (typeof instant !== "string") {
+    // Number(null) is 0: an empty field of a database would be the start of 1970.
+    if (instant !== null) ms = Number(instant);
+  } else if (isPlainDate(day)) ms = Date.parse(instant.toUpperCase().replace(",", "."));
   if (!Number.isFinite(ms) || Math.abs(ms) > DAY * 1e8) {
-    const text = instant instanceof Date ? "An invalid Date" : JSON.stringify(instant);
+    const text = typeof instant === "string" ? JSON.stringify(instant) : String(instant);
     throw new RangeError(
       `${text} is not a moment such as "2026-12-24T14:30:00Z", with its zone, or a number of milliseconds`,
     );
