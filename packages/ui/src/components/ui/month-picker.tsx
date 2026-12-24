@@ -802,6 +802,7 @@ function MonthView({
           )}
         </div>
         <div data-slot="month-grid-steps" className="flex shrink-0">
+          {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
           {steps.map(({ label, disabled: isLast, go }, index) => (
             <Button
               key={index === 0 ? "previous" : "next"}
@@ -873,6 +874,7 @@ function MonthView({
 function splitProps(props: MonthGridProps) {
   const { unit, range, min, max, isDisabled, fiscalYearStart, size, labels, ...rest } = props;
   const { locale, timeZone, now, readOnly, disabled, ...others } = rest;
+  /* eslint-disable @typescript-eslint/no-unused-vars -- they are only kept out of the rest */
   const {
     value: _,
     defaultValue,
@@ -884,6 +886,7 @@ function splitProps(props: MonthGridProps) {
     form,
     ...view
   } = others;
+  /* eslint-enable @typescript-eslint/no-unused-vars */
   return {
     options: {
       ...{ unit, range, min, max, isDisabled, fiscalYearStart, size, labels },
@@ -1005,6 +1008,7 @@ export const MonthPickerField = forwardRef<HTMLDivElement, MonthPickerFieldProps
         {...props}
         {...{ locale, size, disabled, readOnly, required, invalid, form }}
         name={name as string | undefined}
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         ref={field.ref}
         granularity="month"
         value={value as string | null}

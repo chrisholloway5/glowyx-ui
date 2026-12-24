@@ -133,10 +133,12 @@ export function usePickerField(forwardedRef: ForwardedRef<HTMLDivElement>) {
   const parts = useParts();
   const { frame, anchor, restart } = parts;
   const { key: resets, ref: resetRef } = useFormReset<HTMLDivElement>();
-  const ref = useMergedRefs(forwardedRef, resetRef, (node: HTMLDivElement | null) => {
-    frame.current = node;
-    anchor.current = node;
-  });
+  const ref = useMergedRefs(
+    forwardedRef,
+    resetRef,
+    frame as RefObject<HTMLDivElement>,
+    anchor as RefObject<HTMLDivElement>,
+  );
   useRestart(resets, restart);
   return {
     ref,
@@ -154,6 +156,7 @@ function useRestart(resets: number, restart: () => void) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: only another reset starts it again
   useEffect(() => {
     if (resets > 0) restart();
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [resets]);
 }
 
@@ -258,9 +261,7 @@ export const PickerFieldTrigger = forwardRef<HTMLButtonElement, PickerFieldTrigg
   ) {
     const parts = useParts();
     const { frame, anchor, restart, close } = parts;
-    const ref = useMergedRefs(forwardedRef, (node: HTMLButtonElement | null) => {
-      anchor.current = node;
-    });
+    const ref = useMergedRefs(forwardedRef, anchor as RefObject<HTMLButtonElement>);
     const group = useFieldGroup({
       ...(control as UseFieldGroupOptions),
       value: value as string | null,
@@ -268,6 +269,7 @@ export const PickerFieldTrigger = forwardRef<HTMLButtonElement, PickerFieldTrigg
     useRestart(group.resets, restart);
     // The button has the name and the hint: a group of one would only be read twice.
     const {
+      // eslint-disable-next-line -- it is only kept out of the rest
       role: _,
       "aria-labelledby": labelledBy,
       "aria-describedby": describedBy,

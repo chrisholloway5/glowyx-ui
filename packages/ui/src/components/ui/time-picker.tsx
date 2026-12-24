@@ -248,6 +248,7 @@ export const TimePickerField = forwardRef<HTMLDivElement, TimePickerFieldProps>(
         {...props}
         {...controlOf(options)}
         {...{ locale, value, min, max, step, size }}
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         ref={field.ref}
         slot="time-field"
         tokens={dateFieldOrder(locale, granularity, { hourCycle, timeOnly: true })}
@@ -362,6 +363,7 @@ function useCentred(list: RefObject<HTMLDivElement | null>, place: string | null
     if (list.current.contains((target.getRootNode() as Document | ShadowRoot).activeElement))
       return;
     // Not scrollIntoView, which moves the page too.
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     list.current.scrollTop =
       target.offsetTop - (list.current.clientHeight - target.offsetHeight) / 2;
   }, [place]);

@@ -400,6 +400,7 @@ import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
 import moneyItem from "../content/items/money.ts";
+import monthPickerItem from "../content/items/month-picker.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
 import navItemClassesItem from "../content/items/nav-item-classes.ts";
@@ -434,6 +435,7 @@ import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import photoCollageItem from "../content/items/photo-collage.ts";
+import pickerPartsItem from "../content/items/picker-parts.ts";
 import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
@@ -560,6 +562,7 @@ import themeSettingsItem from "../content/items/theme-settings.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
 import timeFieldItem from "../content/items/time-field.ts";
+import timePickerItem from "../content/items/time-picker.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import timeZoneSelectItem from "../content/items/time-zone-select.ts";
 import timeZoneSelectDataItem from "../content/items/time-zone-select-data.ts";
@@ -754,10 +757,12 @@ export const items: readonly Item[] = [
   dateFieldItem,
   datePresetsItem,
   dateRangeFieldItem,
+  monthPickerItem,
   openingHoursItem,
   rangeCalendarItem,
   relativeTimeItem,
   timeFieldItem,
+  timePickerItem,
   timeZoneSelectItem,
   timerItem,
   avatarItem,
@@ -1319,6 +1324,7 @@ export const items: readonly Item[] = [
   pathPulseItem,
   phoneEntryItem,
   phoneNumberItem,
+  pickerPartsItem,
   pieChartLayoutItem,
   placeFactsItem,
   polarGridItem,

@@ -581,6 +581,18 @@
       ]
     },
     {
+      "name": "month-picker",
+      "type": "registry:ui",
+      "title": "Month Picker",
+      "description": "A month, a quarter or a year, or a span of them, from one small grid.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/month-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "opening-hours",
       "type": "registry:ui",
       "title": "Opening Hours",
@@ -624,6 +636,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "A time to type or to pick, from a list of steps or from columns.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7970,6 +7994,18 @@
         {
           "path": "packages/ui/src/lib/phone-number.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "picker-parts",
+      "type": "registry:component",
+      "title": "Picker Parts",
+      "description": "What the field, the trigger and the popup of a picker know of each other.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/picker-parts.tsx",
+          "type": "registry:ui"
         }
       ]
     },
