@@ -33,7 +33,7 @@ export default function UseTargetRectLate() {
       >
         {report === "none" ? "Load report" : "Load again"}
       </Button>
-      <div className="flex min-h-14 items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 text-card-foreground text-sm">
+      <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 rounded-lg border border-border bg-card px-4 py-2 text-card-foreground text-sm">
         <span>Sales in March</span>
         {report === "ready" ? (
           <span data-tour="total" className="font-medium tabular-nums">

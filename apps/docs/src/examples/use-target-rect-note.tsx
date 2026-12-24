@@ -28,7 +28,7 @@ export default function UseTargetRectNote() {
         createPortal(
           <p
             id={id}
-            className="fixed z-10 w-64 rounded-md border border-border bg-popover px-3 py-2 text-popover-foreground text-sm shadow-md"
+            className="fixed z-10 w-64 max-w-[calc(100vw-1rem)] rounded-md border border-border bg-popover px-3 py-2 text-popover-foreground text-sm shadow-md"
             // Under the button, and never past either edge of the window.
             style={{
               top: rect.bottom + 8,
