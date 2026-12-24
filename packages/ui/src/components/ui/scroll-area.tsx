@@ -47,6 +47,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       <BaseScrollArea.Scrollbar
         orientation="vertical"
         data-slot="scroll-area-scrollbar"
+        // A finger that drags the thumb scrolls, and doesn't move a drawer around the area.
+        data-base-ui-swipe-ignore="y"
         className={scrollbarClasses}
       >
         <BaseScrollArea.Thumb data-slot="scroll-area-thumb" className={thumbClasses} />
@@ -54,6 +56,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       <BaseScrollArea.Scrollbar
         orientation="horizontal"
         data-slot="scroll-area-scrollbar"
+        data-base-ui-swipe-ignore="x"
         className={scrollbarClasses}
       >
         <BaseScrollArea.Thumb data-slot="scroll-area-thumb" className={thumbClasses} />

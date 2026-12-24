@@ -106,6 +106,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       ) : null}
       <BaseSlider.Control
         data-slot="slider-control"
+        // A finger that drags along it moves the thumb, and not a drawer around it.
+        data-base-ui-swipe-ignore={props.orientation === "vertical" ? "y" : "x"}
         className="flex w-full touch-none select-none items-center py-2 data-[orientation=vertical]:h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:justify-center data-[orientation=vertical]:px-2 data-[orientation=vertical]:py-0"
       >
         <BaseSlider.Track data-slot="slider-track" className={trackClasses}>

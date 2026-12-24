@@ -451,6 +451,8 @@ function DrawnChart({
       <div
         ref={plotRef}
         data-slot={`${chart}-plot`}
+        // A finger that slides sideways moves the cursor, and not a drawer around the chart.
+        data-base-ui-swipe-ignore="x"
         className="@container relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring"
         style={{ "--chart-gutter": gutter } as CSSProperties}
         {...cursor.plot}
