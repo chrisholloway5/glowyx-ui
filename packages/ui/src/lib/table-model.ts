@@ -315,7 +315,7 @@ export function sortRows<Row>(
     .sort((a, b) => {
       for (const { own, keys, sign } of steps) {
         const [one, other] = [keys[a], keys[b]];
-        let order = 0;
+        let order: number;
         if (one === undefined || other === undefined) {
           if (one !== other) return one === undefined ? 1 : -1;
           // Nothing to read in either: an order of its own may look at the rows in another way.

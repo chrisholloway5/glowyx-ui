@@ -1489,6 +1489,18 @@ export type ShopPictureProps = Omit<
 > &
   ShopPictureOwnProps;
 
+/** What only a photograph has. */
+const ofImages = [
+  "crossOrigin",
+  "decoding",
+  "fetchPriority",
+  "loading",
+  "referrerPolicy",
+  "sizes",
+  "srcSet",
+  "useMap",
+];
+
 /**
  * Draws whichever picture the data has, in the same box: 4 by 5 where nothing gives it a height, and
  * all of a box that has one, so in a card with text it wants a box of its own. When your photographs
@@ -1515,17 +1527,8 @@ export const ShopPicture = forwardRef<HTMLImageElement | SVGSVGElement, ShopPict
         />
       );
     }
-    const {
-      crossOrigin,
-      decoding,
-      fetchPriority,
-      loading,
-      referrerPolicy,
-      sizes,
-      srcSet,
-      useMap,
-      ...shared
-    } = props;
+    const shared: Record<string, unknown> = { ...props };
+    for (const name of ofImages) delete shared[name];
     const drawn = {
       ref: ref as ForwardedRef<SVGSVGElement>,
       "data-slot": "shop-picture",

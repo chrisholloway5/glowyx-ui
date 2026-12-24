@@ -241,7 +241,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         if (rating === 0 || reducedMotion) return;
         root.current
           ?.querySelectorAll("[data-slot=rating-item]")
-          [Math.ceil(rating) - 1]?.firstElementChild?.animate?.(
+          .item(Math.ceil(rating) - 1)
+          ?.firstElementChild?.animate?.(
             [{ scale: 1 }, { scale: 1.15, offset: 0.4 }, { scale: 1 }],
             { duration: 250, easing: "ease-out" },
           );

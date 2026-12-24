@@ -57,9 +57,12 @@ function warnOfNoAddress() {
 }
 
 /** Browsers skip spaces and control characters in front of an address, and line breaks and tabs within. */
-const runsScript = (href: string) =>
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: they are what a browser skips.
-  /^[\u0000-\u0020]*javascript:/i.test(href.replace(/[\t\n\r]/g, ""));
+function runsScript(href: string): boolean {
+  const address = href.replace(/[\t\n\r]/g, "");
+  let start = 0;
+  while (start < address.length && address.charAt(start) <= " ") start++;
+  return /^javascript:/i.test(address.slice(start));
+}
 
 /**
  * Whether an address leads to another site. It asks for a list of hosts and not for the page's, which a

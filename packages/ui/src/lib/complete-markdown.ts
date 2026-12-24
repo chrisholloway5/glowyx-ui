@@ -369,7 +369,7 @@ function closeWords(words: string): string {
     ticks = 0;
   }
   // What was opened last and has nothing in it goes: its words may still come.
-  let trimmed = end;
+  let trimmed: number;
   for (;;) {
     trimmed = words.slice(0, end).trimEnd().length;
     const mark = marks.at(-1);

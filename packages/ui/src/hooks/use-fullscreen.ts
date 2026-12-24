@@ -53,7 +53,9 @@ function isFull(element: Element): boolean {
 function attempt(call: () => unknown): void {
   try {
     Promise.resolve(call()).catch(() => {});
-  } catch {}
+  } catch {
+    // As said above.
+  }
 }
 
 function endFullscreen(element: HTMLElement | null, film: SafariVideo | null): void {
