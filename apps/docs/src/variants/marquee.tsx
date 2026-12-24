@@ -20,7 +20,7 @@ export default function MarqueeVariant({ fade, reverse }: CombinationOf<typeof m
       >
         {paused ? "Resume motion" : "Pause motion"}
       </Button>
-      <Marquee fade={fade} reverse={reverse} paused={paused}>
+      <Marquee role="group" aria-label="Teams" fade={fade} reverse={reverse} paused={paused}>
         {teams.map((team) => (
           <span key={team} className="font-bold text-lg">
             {team}
