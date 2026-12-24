@@ -5,10 +5,10 @@
 The first release: 46 free, MIT-licensed React components. (0.0.0 was a placeholder.)
 
 - **Two ways to use them.** Install the package, or copy a component's source into your project with the shadcn CLI. Both come from the same code.
-- **With or without Tailwind CSS.** Import `glowyx-ui/theme.css` into a Tailwind CSS v4 app, or the ready-made `glowyx-ui/styles.css` into any other.
+- **With or without Tailwind CSS.** Import `glowyx-ui/theme.css` into a Tailwind CSS v4 app, or the ready-made `glowyx-ui/styles.css` into an app without Tailwind.
 - **Yours to theme.** Colours and corners are CSS variables, for light and dark mode. They keep shadcn/ui's names, so a shadcn/ui theme works as it is.
 - **Accessible.** The interactive parts are built on [Base UI](https://base-ui.com). The components and charts are tested with axe, and most controls with a keyboard too.
-- **Ready for server rendering.** Works in the Next.js App Router without extra setup.
+- **Ready for server rendering.** Works in the Next.js App Router. If you build with webpack, one setting keeps the components you don't use out of the page: Getting started has it.
 
 It needs React 18.2 or later, and it ships as ES modules with TypeScript types. Every component has a live preview and its props in the [docs](https://chrisholloway5.github.io/glowyx-ui/).
 
