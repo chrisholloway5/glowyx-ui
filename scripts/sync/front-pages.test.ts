@@ -73,7 +73,7 @@ describe("pageParts", () => {
       }),
     );
     const parts = pageParts({ items });
-    const site = "https://chrisholloway5.github.io/glowyx-ui/docs";
+    const site = "https://glowyx-ui.com/docs";
     expect(parts["README.md"]).toEqual({
       components: { words: "2 components" },
       looks: { words: "5 components and variants" },
@@ -114,7 +114,7 @@ describe("pageParts", () => {
       lines: `- **Forms and inputs** (12): ${twelve}`,
     });
     expect(await group(pieces)).toEqual({
-      lines: `- **Forms and inputs** (13): ${twelve} [and 1 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)`,
+      lines: `- **Forms and inputs** (13): ${twelve} [and 1 more](https://glowyx-ui.com/docs/components/#forms)`,
     });
   });
 
@@ -126,7 +126,7 @@ describe("pageParts", () => {
     const library = await loadLibrary(
       folderOf(Object.assign({}, ...made("component", 14), ...made("font", 3), ...made("hook", 1))),
     );
-    const site = "https://chrisholloway5.github.io/glowyx-ui/docs";
+    const site = "https://glowyx-ui.com/docs";
     const { groups } = pageParts(library)["packages/ui/README.md"] ?? {};
     expect(groups).toEqual({
       lines: expect.stringMatching(

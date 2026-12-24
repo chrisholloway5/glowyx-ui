@@ -21,7 +21,7 @@ const pages = [
     .map((file) => `wiki/${file}`),
 ];
 
-const site = "https://chrisholloway5.github.io/glowyx-ui";
+const site = "https://glowyx-ui.com";
 const github = "https://github.com/chrisholloway5/glowyx-ui";
 
 const registry = (JSON.parse(read("registry.json")) as { items: { name: string }[] }).items;

@@ -15,7 +15,7 @@ import { importedNames, pieceWith } from "./public-names";
 import { readItem } from "./registry-item";
 import { Tabs } from "./tabs";
 
-export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
+export const REGISTRY_URL = "https://glowyx-ui.com/r";
 
 /** What a page's own code, its usage and its examples, imports: our pieces, and npm packages. */
 function importedOn(item: DrawnItem | HookItem) {

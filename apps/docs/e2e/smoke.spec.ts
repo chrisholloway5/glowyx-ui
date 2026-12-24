@@ -232,7 +232,7 @@ test("install tabs switch with the arrow keys", async ({ page }) => {
   await expect(cli).toBeFocused();
   await expect(cli).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tabpanel", { name: "CLI" })).toContainText(
-    "npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json",
+    "npx shadcn@latest add https://glowyx-ui.com/r/button.json",
   );
   await page.keyboard.press("End");
   await expect(tablist.getByRole("tab", { name: "Manual" })).toBeFocused();

@@ -16,6 +16,14 @@ describe("siteSettings", () => {
     ).toEqual({ basePath: "/glowyx-ui", registryBaseUrl });
   });
 
+  it("takes an address of its own, without a base path", () => {
+    const registryBaseUrl = "https://example.com";
+    expect(siteSettings({ REGISTRY_BASE_URL: registryBaseUrl })).toEqual({
+      basePath: "",
+      registryBaseUrl,
+    });
+  });
+
   it.each([undefined, ""])("refuses a base path when the registry address is %j", (address) => {
     const env = { DOCS_BASE_PATH: "/glowyx-ui", REGISTRY_BASE_URL: address };
     expect(() => siteSettings(env)).toThrow("REGISTRY_BASE_URL");
@@ -31,6 +39,7 @@ describe("siteSettings", () => {
 });
 
 describe("siteProblems", () => {
+  const underPath = { basePath: "/glowyx-ui", registryBaseUrl: "https://example.com/glowyx-ui" };
   let out: string;
 
   beforeEach(async () => {
@@ -53,7 +62,7 @@ describe("siteProblems", () => {
   }
 
   it("finds nothing wrong with a site that keeps to its base path", async () => {
-    expect(await siteProblems(out, "/glowyx-ui")).toEqual([]);
+    expect(await siteProblems(out, underPath)).toEqual([]);
   });
 
   it("finds a link and a file outside the base path, on any page", async () => {
@@ -61,7 +70,7 @@ describe("siteProblems", () => {
       "docs/a/index.html",
       '<a class="b" href="/blocks/">B</a><img src="/glowyx-ui-2/b.png">',
     );
-    expect(await siteProblems(out, "/glowyx-ui")).toEqual([
+    expect(await siteProblems(out, underPath)).toEqual([
       "docs/a/index.html points to /blocks/, outside /glowyx-ui",
       "docs/a/index.html points to /glowyx-ui-2/b.png, outside /glowyx-ui",
     ]);
@@ -69,7 +78,7 @@ describe("siteProblems", () => {
 
   it("leaves alone what reads like a link in the code of a file", async () => {
     await put("code/examples/link.tsx.html", '<pre>const html = `<a href="/pricing">`</pre>');
-    expect(await siteProblems(out, "/glowyx-ui")).toEqual([]);
+    expect(await siteProblems(out, underPath)).toEqual([]);
   });
 
   it.each(["", "/glowyx-ui"])("finds code that a page shows and nobody wrote, %j", async (base) => {
@@ -88,18 +97,24 @@ describe("siteProblems", () => {
         '<div data-example="" class="a"><div><a href="/team">Team</a></div><a href="/team">T</a></div>' +
         '<a href="/after/">After</a>',
     );
-    expect(await siteProblems(out, "/glowyx-ui")).toEqual([
+    expect(await siteProblems(out, underPath)).toEqual([
       "docs/b/index.html points to /after/, outside /glowyx-ui",
     ]);
   });
 
   it("finds a registry item that points to this machine", async () => {
     await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
-    expect(await siteProblems(out, "/glowyx-ui")).toEqual(["r/card.json points to localhost"]);
+    expect(await siteProblems(out, underPath)).toEqual(["r/card.json points to localhost"]);
+  });
+
+  it("finds it on a site with an address of its own too", async () => {
+    await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
+    const ownAddress = siteSettings({ REGISTRY_BASE_URL: "https://example.com" });
+    expect(await siteProblems(out, ownAddress)).toEqual(["r/card.json points to localhost"]);
   });
 
   it("lets the plain site point anywhere on this machine", async () => {
     await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
-    expect(await siteProblems(out, "")).toEqual([]);
+    expect(await siteProblems(out, siteSettings({}))).toEqual([]);
   });
 });

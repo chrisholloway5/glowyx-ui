@@ -10,7 +10,7 @@
 
 **Links**
 
-- [Docs](https://chrisholloway5.github.io/glowyx-ui/)
+- [Docs](https://glowyx-ui.com/)
 - [npm package](https://www.npmjs.com/package/glowyx-ui)
 - [Repository](https://github.com/chrisholloway5/glowyx-ui)
 - [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)

@@ -315,8 +315,7 @@ jobs:
       # As docs.yml builds it, which looks for links that would leave the site.
       - run: npm run docs:build
         env:
-          DOCS_BASE_PATH: /glowyx-ui
-          REGISTRY_BASE_URL: https://chrisholloway5.github.io/glowyx-ui
+          REGISTRY_BASE_URL: https://glowyx-ui.com
 
   # The one check to ask for in the rules of a branch: its name stays, whatever the jobs above become.
   passed:
