@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { type MouseEvent as Click, StrictMode } from "react";
+import * as React from "react";
+import { type MouseEvent as Click, type ComponentType, type ReactNode, StrictMode } from "react";
 import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -17,6 +18,11 @@ testEffectContract({
     </ClickBurst>
   ),
 });
+
+/** Hides a tree and keeps its state. React 18 has none. */
+const Activity = (
+  React as { Activity?: ComponentType<{ mode: "visible" | "hidden"; children: ReactNode }> }
+).Activity;
 
 /** A click whose time is that of the fake clock, which also ends the burst. React swaps a time of 0 for its own. */
 function click(target: Element, init: MouseEventInit = {}): MouseEvent {
@@ -148,6 +154,28 @@ describe("ClickBurst", () => {
     expect(vi.getTimerCount()).toBe(1);
     unmount();
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it.skipIf(!Activity)("keeps no burst when it is put aside in mid-burst and comes back", () => {
+    if (!Activity) return;
+    const view = (mode: "visible" | "hidden") => (
+      <Activity mode={mode}>
+        <ClickBurst>
+          <button type="button">Go</button>
+        </ClickBurst>
+      </Activity>
+    );
+    const { container, rerender } = render(view("visible"));
+    const button = container.querySelector("button") as HTMLElement;
+    click(button);
+    expect(layers()).toHaveLength(1);
+    rerender(view("hidden"));
+    expect(vi.getTimerCount()).toBe(0);
+    rerender(view("visible"));
+    expect(layers()).toHaveLength(0);
+    pass(100);
+    click(button);
+    expect(layers()).toHaveLength(1);
   });
 
   it("has no accessibility violations in mid-burst", async () => {
