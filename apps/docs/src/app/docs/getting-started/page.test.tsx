@@ -84,8 +84,10 @@ describe("Getting started", () => {
       }),
     });
     const css = build(["tw:p-2"]);
-    expect(css).toMatch(/@layer theme, base, components, utilities;/);
-    expect(css).toMatch(/@layer components \{\s*\.ours \{/);
+    // Unlayered, ours would take padding and borders off shadcn/ui's parts. The layer is one of our
+    // own, so that what an app puts in `components` wins over ours too.
+    expect(css).toMatch(/@layer theme, base, glowyx,\s+components, utilities;/);
+    expect(css).toMatch(/@layer glowyx \{\s*\.ours \{/);
     expect(css).toMatch(/@layer utilities \{\s*\.tw\\:p-2 \{/);
   });
 

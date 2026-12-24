@@ -45,9 +45,11 @@ const tailwindStyles = `@import "tailwindcss";
 @custom-variant dark
   (&:where(.dark, .dark *));`;
 
-const prefixStyles = `@import "tailwindcss" prefix(tw);
+const prefixStyles = `@layer theme, base, glowyx,
+  components, utilities;
+@import "tailwindcss" prefix(tw);
 @import "glowyx-ui/styles.css"
-  layer(components);`;
+  layer(glowyx);`;
 
 const aliases = `{
   "aliases": {
@@ -170,6 +172,11 @@ export default function GettingStarted() {
           Put it above your own stylesheet. Then a class you pass with{" "}
           <InlineCode>className</InlineCode> wins over ours.
         </P>
+        <P>
+          If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it
+          as it is beside shadcn/ui: it takes shadcn/ui&apos;s own components for ours and restyles
+          them.
+        </P>
 
         <SubHeading>In a new app</SubHeading>
         <P>
@@ -196,14 +203,14 @@ export default function GettingStarted() {
           </P>
           <CodeBlock lang="css" code={prefixStyles} />
           <P>
-            In that layer, your own classes win over ours, and so do the colours of a shadcn/ui
-            theme you already have.
+            In that layer, your own classes win over ours. So do shadcn/ui&apos;s components and the
+            colours of its theme, if you have them.
           </P>
           <P>
             With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> as in a project without
-            Tailwind. If yours has shadcn/ui&apos;s theme, move it to Tailwind CSS v4 first. Its v3
-            theme and ours use the same token names for values in different formats, so either your
-            colours or ours stop working.
+            Tailwind. If yours has shadcn/ui, move it to Tailwind CSS v4 first. The stylesheet would
+            restyle its components, and its v3 theme and ours use the same token names for values in
+            different formats, so either your colours or ours would stop working.
           </P>
         </div>
       </Section>
