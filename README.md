@@ -200,18 +200,19 @@ Copied components take the colours your project already has. For the Glowyx colo
 Each drawing has a path of its own, with a component for each of its five styles:
 
 ```tsx
-import { CalendarIcon, CalendarSolidIcon } from "glowyx-ui/icons/calendar";
+import { Button } from "glowyx-ui";
+import { CalendarIcon } from "glowyx-ui/icons/calendar";
 
-export function Booking() {
+export function ChooseDay() {
   return (
-    <p>
-      <CalendarIcon /> 24 December <CalendarSolidIcon size={24} title="Booked" />
-    </p>
+    <Button>
+      <CalendarIcon /> Choose a day
+    </Button>
   );
 }
 ```
 
-The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, until you say otherwise. The shadcn CLI has none of them: copy one from [the docs](https://glowyx-ui.com/docs/icons/), as a component or as SVG. [Using icons](https://glowyx-ui.com/docs/using-icons/) has the rest.
+The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, unless you give it a `size` or a class. The shadcn CLI has none of them: copy one from [the docs](https://glowyx-ui.com/docs/icons/), as a component or as SVG. [Using icons](https://glowyx-ui.com/docs/using-icons/) has the rest.
 
 ### Colours and fonts
 
