@@ -74,13 +74,13 @@ export interface PairContrast {
   name: string;
   mark: string;
   surface: string;
-  /** 1 to 21. */
+  /** From 1 to 21. */
   ratio: number;
   least: 4.5 | 3;
 }
 
 /**
- * The contrast of each pair in one mode, from its values as `inMode(tokensOf(css), mode)` gives them.
+ * The contrast of each pair in one mode, from its values by name: `{ "--primary": "oklch(…)" }`.
  * A pair whose colours aren't both written as `oklch(…)` is left out.
  */
 export function pairsOf(tokens: Readonly<Record<string, string>>): PairContrast[] {
@@ -93,6 +93,12 @@ export function pairsOf(tokens: Readonly<Record<string, string>>): PairContrast[
   };
   return [...textPairs.flatMap(measure(4.5)), ...edgePairs.flatMap(measure(3))];
 }
+
+/** A mode's variables, each with the value it has there. */
+export const inMode = (
+  { light, dark }: Readonly<Record<"light" | "dark", Readonly<Record<string, string>>>>,
+  mode: "light" | "dark",
+) => (mode === "dark" ? { ...light, ...dark } : light);
 
 /** A ratio as it may be printed next to "or better": cut, never rounded up. */
 export const ratioText = (ratio: number) => (Math.floor(ratio * 100) / 100).toFixed(2);
