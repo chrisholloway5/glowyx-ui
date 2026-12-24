@@ -108,8 +108,8 @@ function readPart(text: string, field: CronPart): number[] | null | ParsedCron {
       const isNumber = /^\d/.test(one);
       let number = isNumber ? Number(one) : (names[field]?.indexOf(one.toLowerCase()) ?? -1);
       if (number < 0) return wrong(one);
-      // Friday to Sunday: a name at the end is the 7.
-      if (!isNumber && number === 0 && numbers.length > 0) number = 7;
+      // Friday to Sunday: a name at the end is the 7. Sunday to Sunday is one day, and not eight.
+      if (!isNumber && number === 0 && numbers[0]) number = 7;
       if (number < min || number > top) return { error: "range", field, text: one, min, max };
       numbers.push(number);
     }

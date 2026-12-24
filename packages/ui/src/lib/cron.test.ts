@@ -34,6 +34,7 @@ describe("parseCron", () => {
     expect(read("0 0 * * 5-7").weekday).toEqual([0, 5, 6]);
     expect(read("0 0 * * fri-sun").weekday).toEqual([0, 5, 6]);
     expect(read("0 0 * * sun-tue").weekday).toEqual([0, 1, 2]);
+    expect(read("0 0 * * sun-sun").weekday).toEqual([0]);
   });
 
   it("reads the short words", () => {
