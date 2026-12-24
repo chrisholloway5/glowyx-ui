@@ -129,7 +129,7 @@ describe("the time left", () => {
 
   it("refuses a plain date, which is another moment in each zone", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    onTestFinished(() => vi.restoreAllMocks());
+    onTestFinished(() => void vi.restoreAllMocks());
     expect(() => render(<Countdown to="2026-12-31" />)).toThrow(/with its zone/);
   });
 });
@@ -313,7 +313,7 @@ it("passes the ref, classes and handlers on, and stands in a paragraph", () => {
   const ref = createRef<HTMLElement>();
   render(
     <p>
-      Ends in <Test ref={ref} id="own" className="text-lg" />
+      Ends in <Countdown ref={ref} to={NOON + HOUR} id="own" className="text-lg" />
     </p>,
   );
   expect(ref.current?.tagName).toBe("SPAN");
@@ -323,6 +323,6 @@ it("passes the ref, classes and handlers on, and stands in a paragraph", () => {
 
 it("says where its parts belong", () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
-  onTestFinished(() => vi.restoreAllMocks());
+  onTestFinished(() => void vi.restoreAllMocks());
   expect(() => render(<CountdownEnd />)).toThrow("CountdownEnd must be inside a Countdown");
 });

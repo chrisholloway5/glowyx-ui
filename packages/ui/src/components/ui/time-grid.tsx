@@ -448,7 +448,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
     const page = slotUnder.ownerDocument;
     held.current.column = Number(slotUnder.dataset.gridCell?.split(":")[1]);
     setIsDragging(true);
-    grid.gridProps.onMouseDown(event);
+    grid.gridProps.onMouseDown?.(event);
     const stop = () => {
       page.removeEventListener("mouseup", onUp);
       page.removeEventListener("mousemove", onMove);
@@ -485,7 +485,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
     pick(event, isIn ? last : { start: { row, column }, end: { row, column } });
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    grid.gridProps.onKeyDown(event);
+    grid.gridProps.onKeyDown?.(event);
     const cell = event.target as HTMLElement;
     if (event.defaultPrevented || cell.dataset.slot !== "time-grid-slot") return;
     if ((event.key !== "Enter" && event.key !== " ") || event.nativeEvent.isComposing) return;
@@ -1010,7 +1010,7 @@ export const TimeGridColumn = forwardRef(function TimeGridColumn<Item extends Ti
     ];
 
   const inside = items.map((item, i) => {
-    const outside =
+    const outside: TimeGridItemPlace["outside"] =
       item.top + item.height <= start && item.top < start
         ? "before"
         : item.top >= end
