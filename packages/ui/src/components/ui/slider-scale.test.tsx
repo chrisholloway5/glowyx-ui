@@ -153,6 +153,27 @@ describe("SliderMarks", () => {
     expect(storage).toHaveValue("512");
   });
 
+  it("keeps to its marks with snap when the thumbs have to stay apart", () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <Slider
+        defaultValue={[10, 40]}
+        minStepsBetweenValues={5}
+        thumbLabels={["From", "To"]}
+        onValueChange={(value) => onValueChange(value)}
+      >
+        <SliderMarks values={[0, 10, 12, 25, 40]} snap />
+      </Slider>,
+    );
+    const to = container.querySelectorAll<HTMLInputElement>("input[type=range]")[1];
+    if (!to) throw new Error("no second thumb");
+    act(() => to.focus());
+    fireEvent.keyDown(to, { key: "ArrowLeft" });
+    // 12 is too near, and 15 is no mark.
+    fireEvent.keyDown(to, { key: "ArrowLeft" });
+    expect(onValueChange.mock.calls).toEqual([[[10, 25]]]);
+  });
+
   it("moves the nearest thumb when a label is pressed, and not a disabled one", async () => {
     const onValueCommitted = vi.fn();
     const slider = (disabled: boolean) => (

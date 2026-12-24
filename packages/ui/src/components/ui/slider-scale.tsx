@@ -7,6 +7,7 @@ import {
   Children,
   type ComponentPropsWithoutRef,
   createContext,
+  type ForwardedRef,
   forwardRef,
   type KeyboardEvent,
   type MouseEvent,
@@ -491,7 +492,7 @@ function ExactValue({
   ...props
 }: SliderInputProps & {
   state: SliderRoot.State;
-  forwardedRef: React.ForwardedRef<HTMLDivElement>;
+  forwardedRef: ForwardedRef<HTMLDivElement>;
 }): ReactElement {
   const slider = useSlider("SliderInput");
   const { min, max, values } = slider;

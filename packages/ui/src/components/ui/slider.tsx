@@ -234,7 +234,18 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   };
   const move = (index: number, to: number, push: boolean, details: SliderDetails) => {
     const gap = step * minStepsBetweenValues;
-    const next = moveThumb(values, index, to, { min, max, gap, push });
+    let target = to;
+    // A gap from the neighbour may end between two marks. So only a mark beyond it will do, and
+    // there is no pushing.
+    const isTight = gap > 0 && stops.length > 0;
+    if (isTight) {
+      const [before = -Infinity, after = Infinity] = [values[index - 1], values[index + 1]];
+      const free = stops.filter((stop) => Math.min(stop - before, after - stop) > gap - 1e-9);
+      const [nearest] = free.sort((a, b) => Math.abs(a - to) - Math.abs(b - to));
+      if (nearest === undefined) return false;
+      target = nearest;
+    }
+    const next = moveThumb(values, index, target, { min, max, gap, push: push && !isTight });
     return apply(Array.isArray(current) ? next : (next[0] as number), details);
   };
   /** What a value from Base UI means, which counts evenly from `min` to `max`. */
