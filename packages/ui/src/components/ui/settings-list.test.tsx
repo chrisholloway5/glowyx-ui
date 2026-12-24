@@ -111,11 +111,11 @@ describe("a row that is a link", () => {
     </SettingsRow>
   );
 
-  it("has one link, named by the label and described by the text", async () => {
+  it("has one link, named by the label and described by the value and the text", async () => {
     const { container } = render(members({ href: "/members" }));
     const link = screen.getByRole("link", { name: "Members" });
     expect(link).toHaveAttribute("href", "/members");
-    expect(link).toHaveAccessibleDescription("Who can see this");
+    expect(link).toHaveAccessibleDescription("12 Who can see this");
     await expectNoA11yViolations(container);
   });
 
@@ -139,6 +139,15 @@ describe("a row that is a link", () => {
     expect(screen.getByRole("button")).toBeDisabled();
     await userEvent.click(screen.getByRole("button"));
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("leads nowhere while it is disabled, with a router's link either", async () => {
+    render(
+      <SettingsRow href="/members" disabled>
+        <SettingsRowLabel render={<a href="/members" data-router="" />}>Members</SettingsRowLabel>
+      </SettingsRow>,
+    );
+    expect(screen.getByRole("link", { name: "Members" })).not.toHaveAttribute("href");
   });
 
   it("points at no description that isn't there", () => {

@@ -49,7 +49,7 @@ const controls = (disabled: boolean): Record<Look["control"], ReactNode> => ({
     </Select>
   ),
   "toggle-group": (
-    <ToggleGroup defaultValue={["daily"]}>
+    <ToggleGroup aria-label="Reminders" defaultValue={["daily"]} disabled={disabled}>
       {often.map(({ value, label }) => (
         <Toggle key={value} value={value}>
           {label}
@@ -57,7 +57,7 @@ const controls = (disabled: boolean): Record<Look["control"], ReactNode> => ({
       ))}
     </ToggleGroup>
   ),
-  // A Field disables controls, and a button isn't one.
+  // Neither a button nor a toggle group is a control that a Field disables.
   button: (
     <Button variant="outline" disabled={disabled}>
       Change

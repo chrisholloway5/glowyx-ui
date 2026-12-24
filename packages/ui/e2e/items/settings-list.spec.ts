@@ -71,3 +71,20 @@ test("a row that is a button can be pressed anywhere", async ({ page }) => {
   await page.getByRole("button", { name: "Members" }).press("Enter");
   await expect(page.locator("output")).toHaveText("3");
 });
+
+test("a long word breaks, and nothing makes a box without padding scroll", async ({ page }) => {
+  await open(page);
+  const widths = await page
+    .locator("#narrow")
+    .evaluate((element) => [element.scrollWidth, element.clientWidth]);
+  expect(widths[0]).toBe(widths[1]);
+});
+
+test("a control with a long value leaves the label its half of the row", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 600 });
+  await open(page);
+  const label = await box(page.getByText("Country", { exact: true }));
+  const country = await box(page.getByRole("combobox", { name: "Country" }));
+  expect(country.x).toBeGreaterThan(label.x + label.width);
+  expect(country.width).toBeLessThan(400);
+});

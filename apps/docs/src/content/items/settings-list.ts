@@ -57,7 +57,7 @@ const rowProps = {
     type: "boolean",
     default: "false",
     description:
-      "Disables the control, or the link. A Button in the row needs its own disabled. Say in the description who can change it.",
+      "Disables the control, or the link. A Button or a ToggleGroup, and the controls in SettingsRowDetails, need their own disabled. Say in the description who can change it.",
   },
   invalid: {
     type: "boolean",
@@ -173,6 +173,6 @@ export default {
     { keys: "Enter", action: "Follows a row that is a link, or presses one that is a button." },
   ],
   accessibility:
-    "The label names the control and works it when it is pressed; the description is read after it. A group is a region named by its heading. Icons are hidden from screen readers. When details open, a screen reader hears that there is more below, since the focus stays on the switch.",
+    "The label names the control and works it when it is pressed; the description is read after it. In a row that is a link, the value and the description are read after the label. A group is a region named by its heading. Icons are hidden from screen readers. When details open, a screen reader hears that there is more below, since the focus stays on the switch.",
   motion: "Details open and close in 150ms, or at once with reduced motion.",
 } as const satisfies Item;

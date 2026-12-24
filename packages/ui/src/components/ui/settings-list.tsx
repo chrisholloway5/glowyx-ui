@@ -9,6 +9,7 @@ import {
   type MouseEventHandler,
   type ReactNode,
   type Ref,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -133,9 +134,12 @@ export const SettingsGroup = forwardRef<HTMLElement, SettingsGroupProps>(functio
 interface Row {
   /** Where the row leads, or what it does, if the whole row is one link. */
   link: { href: string | undefined; onClick: Handler | undefined; disabled: boolean } | null;
+  /** The ids of the value and of the description, while they are there. A Field does this by itself. */
+  valueId: string;
   descriptionId: string;
-  hasDescription: boolean;
-  setHasDescription: (has: boolean) => void;
+  /** Tells the row of the value or of the description, for as long as it is there. */
+  tell: (id: string) => () => void;
+  saying: readonly string[];
 }
 
 type Handler = MouseEventHandler<HTMLElement>;
@@ -191,6 +195,14 @@ const cells = cn(
   "[&>[data-slot=field-error]]:col-start-2 [&>[data-slot=field-error]]:row-start-4 [&>[data-slot=field-error]]:mt-1",
 );
 
+/** Tells a row that is a link of what `id` says, which is read after its label. */
+function useSayingFor(row: Row | null, id: string | undefined) {
+  const tell = row?.link ? row.tell : undefined;
+  useEffect(() => {
+    if (id) return tell?.(id);
+  }, [tell, id]);
+}
+
 /**
  * One setting: a Field with its label and description at one side and its control at the other. With
  * `href` or `onClick` the whole row is a link to more.
@@ -216,17 +228,22 @@ export const SettingsRow = forwardRef<HTMLDivElement, SettingsRowProps>(function
   ref,
 ) {
   const { variant, size } = useContext(ListContext);
-  const descriptionId = `${useId()}-description`;
-  const [hasDescription, setHasDescription] = useState(false);
+  const id = useId();
+  const [saying, setSaying] = useState<readonly string[]>([]);
+  const tell = useCallback((each: string) => {
+    setSaying((before) => [...before, each]);
+    return () => setSaying((before) => before.filter((other) => other !== each));
+  }, []);
   const isLink = href !== undefined || onClick !== undefined;
   const row = useMemo<Row>(
     () => ({
       link: isLink ? { href, onClick, disabled: disabled === true } : null,
-      descriptionId,
-      hasDescription,
-      setHasDescription,
+      valueId: `${id}-value`,
+      descriptionId: `${id}-description`,
+      tell,
+      saying,
     }),
-    [isLink, href, onClick, disabled, descriptionId, hasDescription],
+    [isLink, href, onClick, disabled, id, tell, saying],
   );
   const inner = <RowContext.Provider value={row}>{children}</RowContext.Provider>;
   return (
@@ -255,7 +272,10 @@ export const SettingsRow = forwardRef<HTMLDivElement, SettingsRowProps>(function
           <ChevronRightIcon
             aria-hidden="true"
             data-slot="settings-row-arrow"
-            className="col-start-4 row-span-5 row-start-1 ms-2 -me-1 size-4 self-center text-muted-foreground group-data-disabled/settings-row:opacity-50 rtl:rotate-180"
+            className={cn(
+              "col-start-4 row-span-5 row-start-1 ms-2 size-4 self-center text-muted-foreground group-data-disabled/settings-row:opacity-50 rtl:rotate-180",
+              variant === "card" && "-me-1",
+            )}
           />
         </div>
       ) : (
@@ -296,7 +316,7 @@ export const SettingsRowIcon = forwardRef<HTMLElement, SettingsRowIconProps>(
 
 // As wide as its text: a thumb that scrolls the page beside it changes nothing.
 const labelPlace =
-  "col-start-2 row-start-2 min-w-0 justify-self-start group-data-[size=lg]/settings-row:text-base wrap-break-word";
+  "col-start-2 row-start-2 min-w-0 max-w-full justify-self-start group-data-[size=lg]/settings-row:text-base wrap-break-word";
 
 export type SettingsRowLabelProps = Omit<PartProps<"label">, "onClick">;
 
@@ -313,7 +333,12 @@ export const SettingsRowLabel = forwardRef<HTMLElement, SettingsRowLabelProps>(
     return (
       <FieldLabel
         ref={ref as Ref<HTMLLabelElement>}
-        className={cn(labelPlace, className)}
+        className={cn(
+          labelPlace,
+          // Quiet and not faded: people still read which setting they can't change.
+          "data-disabled:text-muted-foreground data-disabled:opacity-100",
+          className,
+        )}
         {...props}
       />
     );
@@ -324,7 +349,7 @@ type RowLinkProps = PartProps<"label"> & { row: Row; link: NonNullable<Row["link
 
 /** The label of a row that is one link. Its press area covers the row. */
 const RowLink = forwardRef<HTMLElement, RowLinkProps>(function RowLink(
-  { row, link: { href, onClick, disabled }, ...props },
+  { row, link: { href, onClick, disabled }, render, ...props },
   ref,
 ) {
   const { variant } = useContext(ListContext);
@@ -334,6 +359,8 @@ const RowLink = forwardRef<HTMLElement, RowLinkProps>(function RowLink(
       ? { role: "link", "aria-disabled": true }
       : { href, onClick }
     : { type: "button", disabled, onClick };
+  // First the value that is set now, such as "12", then what the setting is for.
+  const said = [row.valueId, row.descriptionId].filter((id) => row.saying.includes(id)).join(" ");
   return usePart(
     (isAnchor ? "a" : "button") as "label",
     "settings-row-label",
@@ -341,19 +368,24 @@ const RowLink = forwardRef<HTMLElement, RowLinkProps>(function RowLink(
       labelClasses,
       labelPlace,
       // Not positioned, whatever is in it: the press area is as large as the row.
-      "static text-start after:absolute after:inset-0 after:transition-[background-color,box-shadow] after:duration-150 motion-reduce:after:transition-none",
-      // Without a card, the area is a little wider than the text and has corners of its own.
+      "static wrap-anywhere text-start before:absolute before:inset-0 focus-visible:outline-hidden",
+      "after:absolute after:transition-[background-color,box-shadow] after:duration-150 motion-reduce:after:transition-none",
+      // Without a card, the fill is a little wider than the text. A shadow draws that part, because
+      // a wider box would make a parent without padding scroll sideways.
       variant === "card"
-        ? "after:inset-1 after:rounded-lg"
-        : "after:-inset-x-3 after:inset-y-0.5 after:rounded-lg",
+        ? "after:inset-1 after:rounded-lg focus-visible:after:ring-[3px] focus-visible:after:ring-ring"
+        : "after:inset-x-0 after:inset-y-2.5 after:rounded-xs focus-visible:after:outline-[3px] focus-visible:after:outline-ring focus-visible:after:outline-offset-8 focus-visible:after:outline-solid",
       disabled
-        ? "cursor-not-allowed opacity-50 forced-colors:text-[GrayText] forced-colors:opacity-100"
+        ? "cursor-not-allowed text-muted-foreground forced-colors:text-[GrayText]"
         : "cursor-pointer hover:after:bg-foreground/5 active:after:bg-foreground/10",
-      "focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-ring",
+      !disabled &&
+        variant !== "card" &&
+        "after:shadow-foreground/5 hover:after:shadow-[0_0_0_0.5rem] active:after:shadow-foreground/10",
     ),
-    props,
+    // A router's link would still lead somewhere.
+    { ...props, render: disabled && isAnchor ? undefined : render },
     ref,
-    { ...behaviour, "aria-describedby": row.hasDescription ? row.descriptionId : undefined },
+    { ...behaviour, "aria-describedby": said || undefined },
   );
 });
 
@@ -364,12 +396,7 @@ export const SettingsRowDescription = forwardRef<HTMLElement, SettingsRowDescrip
   function SettingsRowDescription({ className, ...props }, ref) {
     const row = useContext(RowContext);
     const isLink = Boolean(row?.link);
-    const tell = row?.setHasDescription;
-    useEffect(() => {
-      if (!isLink) return;
-      tell?.(true);
-      return () => tell?.(false);
-    }, [isLink, tell]);
+    useSayingFor(row, row?.descriptionId);
     const place = "col-start-2 row-start-3 mt-0.5 min-w-0";
     if (isLink) {
       return (
@@ -398,7 +425,7 @@ const RowText = forwardRef<HTMLElement, PartProps<"p">>(function RowText(props, 
 
 // Beside the text, over the rows of the text; or below it, in a row of its own at full width.
 const controlPlace =
-  "min-w-0 self-center [justify-self:var(--glowyx-settings-side)] [grid-area:var(--glowyx-settings-place)] ms-(--glowyx-settings-before) mt-(--glowyx-settings-above) [--glowyx-settings-above:0px] [--glowyx-settings-before:--spacing(4)] [--glowyx-settings-place:1/3/6/4] [--glowyx-settings-side:end] group-data-[align=start]/settings-row:self-start";
+  "min-w-0 max-w-[calc(100%-var(--glowyx-settings-before))] self-center [justify-self:var(--glowyx-settings-side)] [grid-area:var(--glowyx-settings-place)] ms-(--glowyx-settings-before) mt-(--glowyx-settings-above) [--glowyx-settings-above:0px] [--glowyx-settings-before:--spacing(4)] [--glowyx-settings-place:1/3/6/4] [--glowyx-settings-side:end] group-data-[align=start]/settings-row:self-start";
 
 const controlSides = {
   end: "",
@@ -426,7 +453,9 @@ export type SettingsRowControlProps = SettingsRowControlOwnProps & PartProps<"di
 /** Holds the control, or in a row that is a link, the value that is set now. */
 export const SettingsRowControl = forwardRef<HTMLElement, SettingsRowControlProps>(
   function SettingsRowControl({ side = "auto", ...props }, ref) {
-    const isLink = Boolean(useContext(RowContext)?.link);
+    const row = useContext(RowContext);
+    const isLink = Boolean(row?.link);
+    useSayingFor(row, row?.valueId);
     return usePart(
       "div",
       "settings-row-control",
@@ -435,9 +464,9 @@ export const SettingsRowControl = forwardRef<HTMLElement, SettingsRowControlProp
         controlSides[isLink && side === "auto" ? "end" : side],
         // These two are as wide as they are allowed to be. In :where, so that a class of theirs wins.
         "[:where(&>[data-slot=number-field])]:max-w-36 @min-[24rem]/settings-row:[:where(&>[data-slot=slider])]:min-w-40",
-        isLink && "wrap-break-word text-end text-muted-foreground text-sm",
+        isLink && "wrap-anywhere text-end text-muted-foreground text-sm",
       ),
-      props,
+      isLink ? { ...props, id: row?.valueId } : props,
       ref,
       { "data-side": side },
     );
