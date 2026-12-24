@@ -10,6 +10,7 @@
  * default back from the part around it that way. `initial` is a variable without a value, and whoever
  * reads it takes what stands behind its own comma.
  */
+import { whole } from "./colour-css.ts";
 
 /** Variables by their names without the dashes, and what each is. */
 export type Values = Readonly<Record<string, string>>;
@@ -93,8 +94,8 @@ function themeRule({ classes }: ShapeSheet, names: readonly string[]): string {
 
 export function cssOf(sheet: ShapeSheet): string {
   const names = variablesOf(sheet);
-  const classes = Object.entries(sheet.classes).map(
-    ([name, values]) => `${on(name)} {\n${lines(complete(names, values))}\n}`,
+  const classes = Object.entries(sheet.classes).map(([name, values]) =>
+    whole(`${on(name)} {\n${lines(complete(names, values))}\n}`),
   );
   const about = sheet.about
     .split("\n")
@@ -105,11 +106,11 @@ export function cssOf(sheet: ShapeSheet): string {
     `@layer theme {\n${[
       sheet.endsAtThemes ? themeRule(sheet, names) : "",
       ...classes,
-      sheet.layered ?? "",
+      whole(sheet.layered ?? ""),
     ]
       .filter(Boolean)
       .join("\n\n")}\n}\n`,
-    sheet.rules ?? "",
+    whole(sheet.rules ?? ""),
   ]
     .filter(Boolean)
     .join("\n");

@@ -29,8 +29,16 @@ export const onAny = (beginning: string, names: readonly string[]): string[] => 
 export const ofKind = (...kinds: readonly string[]): string =>
   kinds.flatMap((kind) => [`[class^="${kind}-"]`, `[class*=" ${kind}-"]`]).join(", ");
 
+/**
+ * Keeps a rule whole that mixes colours. Tailwind gives every `color-mix()` two rules of its own, one of
+ * them for older browsers than it supports itself, unless this stands around it. The fifty colours of a
+ * night became two hundred rules, and each of them is tried on every element of a page.
+ */
+export const whole = (css: string): string =>
+  css.includes("color-mix(") ? `@supports (color: color-mix(in lab, red, red)) {\n${css}\n}` : css;
+
 export const rule = (selectors: readonly string[], lines: readonly string[]) =>
-  `${selectors.join(",\n")} {\n${lines.join("\n")}\n}`;
+  whole(`${selectors.join(",\n")} {\n${lines.join("\n")}\n}`);
 
 /** A file: what it is for, and its rules in the layer of the themes. */
 export const sheet = (about: string, rules: readonly string[]) =>
