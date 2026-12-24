@@ -73,7 +73,7 @@ export interface TimelineChartText extends ChartFrameText {
   /** Several that are drawn as one. Default "{count} spans" and "{count} moments". */
   spans: string;
   moments: string;
-  /** The summary. Default "{count} entries in {lanes} lanes, from {from} to {to}." */
+  /** The summary. Default "Lanes: {lanes}. Entries: {count}, from {from} to {to}." */
   overview: string;
   /** Default "Now: {time}." */
   now: string;
@@ -91,7 +91,7 @@ const english = {
   ongoing: "Still going",
   spans: "{count} spans",
   moments: "{count} moments",
-  overview: "{count} entries in {lanes} lanes, from {from} to {to}.",
+  overview: "Lanes: {lanes}. Entries: {count}, from {from} to {to}.",
   now: "Now: {time}.",
   backwards: "Ends before it starts",
 };
@@ -532,7 +532,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function TimelineChart(
         label: state.label,
         color: state.color ?? (state.tone && toneColors[state.tone]),
       }))}
-      values={states.map(() => lanes.map(() => null))}
+      // Not what is drawn, which are the marks. Without any value the frame would call a stretch between two spans, or one
+      // whose states are switched off, a chart without data, and take away its axes and its legend.
+      values={states.map(() => lanes.map(({ first }) => (Number.isFinite(first) ? first : null)))}
       reach={times.length > 0 ? inSight : []}
       min={ends.length > 1 ? low : undefined}
       max={ends.length > 1 ? high : undefined}

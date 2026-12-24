@@ -176,6 +176,21 @@ describe("TimelineChart", () => {
     expect(said()).toContain("6:00 AM");
   });
 
+  it("keeps its lanes and its axis where a stretch has no spans", () => {
+    render(chart({ range: [at("17:00"), at("18:00")] }));
+    expect(slots("track")).toHaveLength(2);
+    expect(slots("span")).toHaveLength(0);
+    expect(slots("empty")).toHaveLength(0);
+  });
+
+  it("keeps the legend when the only state in sight is switched off", async () => {
+    render(chart({ legend: "toggle", range: [at("06:30"), at("08:00")] }));
+    await userEvent.click(screen.getByRole("button", { name: /Running/ }));
+    expect(slots("span")).toHaveLength(0);
+    await userEvent.click(screen.getByRole("button", { name: /Running/ }));
+    expect(slots("span")).toHaveLength(2);
+  });
+
   it("orders the lanes by their first start or by their time", () => {
     const data = [
       row("Late", "running", "09:00", "10:00"),
