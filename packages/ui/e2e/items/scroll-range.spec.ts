@@ -33,6 +33,19 @@ test("an element's own transform doesn't change its place", { tag: "@engines" },
   expect((await placeOf(page, "moved-in-box")).progress).toBeCloseTo(inBox, 2);
 });
 
+test("a box that is drawn smaller gives the numbers of its full size", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  await page.evaluate(() => {
+    for (const id of ["box", "small"]) document.getElementById(id)?.scrollTo(0, 200);
+  });
+  const { progress } = await placeOf(page, "still-in-box");
+  for (const name of ["still-in-small", "moved-in-small"]) {
+    expect((await placeOf(page, name)).progress, name).toBeCloseTo(progress, 2);
+  }
+});
+
 for (const dir of ["ltr", "rtl"] as const) {
   test(`sideways, ${dir}`, { tag: "@engines" }, async ({ page }) => {
     await open(page, { dir });

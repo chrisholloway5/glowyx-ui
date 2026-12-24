@@ -92,14 +92,23 @@ export function findScroller(element: Element, axis: Axis): Element | null {
   return waiting && !overflows(pageOf(element), axis) ? waiting : null;
 }
 
+/** What the transforms of an element and of those around it have made of one of its pixels. */
+function scaleOf(element: Element, { width, height }: DOMRect): { x: number; y: number } {
+  const { offsetWidth, offsetHeight } = element as HTMLElement;
+  // The offsets are whole numbers: less than a pixel says nothing.
+  const share = (drawn: number, laidOut: number) =>
+    drawn > 0 && laidOut > 0 && Math.abs(drawn - laidOut) >= 1 ? drawn / laidOut : 1;
+  return { x: share(width, offsetWidth), y: share(height, offsetHeight) };
+}
+
 /**
  * The element's box without its own transform, or what moves along with the scrolling would move the
  * numbers that move it.
  */
 function boxOf(element: Element): Pick<DOMRect, "left" | "top" | "width" | "height"> {
   const rect = element.getBoundingClientRect();
-  const { transform, translate, scale, rotate } = getComputedStyle(element);
-  if ([transform, translate, scale, rotate].every((value) => !value || value === "none")) {
+  const { transform, translate, scale: own, rotate } = getComputedStyle(element);
+  if ([transform, translate, own, rotate].every((value) => !value || value === "none")) {
     return rect;
   }
   const { offsetParent, offsetLeft, offsetTop, offsetWidth, offsetHeight } = element as HTMLElement;
@@ -108,37 +117,43 @@ function boxOf(element: Element): Pick<DOMRect, "left" | "top" | "width" | "heig
   if (!offsetParent || !parent) return rect;
 
   const { body, documentElement } = element.ownerDocument;
-  const size = { width: offsetWidth, height: offsetHeight };
   if (parent === body) {
     const still = getComputedStyle(body).position === "static";
     const from = (still ? documentElement : body).getBoundingClientRect();
     return {
       left: from.left + (still ? 0 : body.clientLeft) + offsetLeft,
       top: from.top + (still ? 0 : body.clientTop) + offsetTop,
-      ...size,
+      width: offsetWidth,
+      height: offsetHeight,
     };
   }
   const from = parent.getBoundingClientRect();
+  const scale = scaleOf(parent, from);
+  const placed = (left: number, top: number) => ({
+    left: from.left + left * scale.x,
+    top: from.top + top * scale.y,
+    width: offsetWidth * scale.x,
+    height: offsetHeight * scale.y,
+  });
   if (offsetParent === parent) {
-    return {
-      left: from.left + parent.clientLeft - parent.scrollLeft + offsetLeft,
-      top: from.top + parent.clientTop - parent.scrollTop + offsetTop,
-      ...size,
-    };
+    return placed(
+      parent.clientLeft - parent.scrollLeft + offsetLeft,
+      parent.clientTop - parent.scrollTop + offsetTop,
+    );
   }
   if (offsetParent !== parent.offsetParent) return rect;
-  return {
-    left: from.left - parent.scrollLeft + offsetLeft - parent.offsetLeft,
-    top: from.top - parent.scrollTop + offsetTop - parent.offsetTop,
-    ...size,
-  };
+  return placed(
+    offsetLeft - parent.offsetLeft - parent.scrollLeft,
+    offsetTop - parent.offsetTop - parent.scrollTop,
+  );
 }
 
 /**
  * Where an element and its view stand along `axis`, for `rangeProgress`, and how far the scroller is
  * from its start. `scroller` is what `findScroller` says. From right to left everything is counted
- * from the right, so that the numbers are the same as from left to right. `null` when the element
- * isn't drawn.
+ * from the right, so that the numbers are the same as from left to right. In a box that is drawn
+ * smaller, such as a dialog that is still growing, they are those of its full size. `null` when the
+ * element isn't drawn.
  */
 export function placeInView(
   element: Element,
@@ -149,29 +164,32 @@ export function placeInView(
   const box = boxOf(element);
   const from = scroller ?? pageOf(element);
   // The page's view begins at 0, wherever the html element has been scrolled to.
-  const frame = scroller?.getBoundingClientRect() ?? { left: 0, top: 0 };
+  const frame = scroller?.getBoundingClientRect() ?? new DOMRect();
+  const scale = scroller ? scaleOf(scroller, frame) : { x: 1, y: 1 };
   const edge = scroller ? { left: scroller.clientLeft, top: scroller.clientTop } : frame;
   // Beyond the start of the page iOS counts on, until it springs back.
   const held = (offset: number) => (scroller ? offset : Math.max(0, offset));
 
   if (axis === "y") {
     return {
-      box: { start: box.top, size: box.height },
-      view: { start: frame.top + edge.top, size: from.clientHeight },
+      box: { start: box.top / scale.y, size: box.height / scale.y },
+      view: { start: frame.top / scale.y + edge.top, size: from.clientHeight },
       offset: held(from.scrollTop),
     };
   }
-  const start = frame.left + edge.left;
+  const start = frame.left / scale.x + edge.left;
+  const left = box.left / scale.x;
+  const width = box.width / scale.x;
   const size = from.clientWidth;
   if (getComputedStyle(from).direction !== "rtl") {
     return {
-      box: { start: box.left, size: box.width },
+      box: { start: left, size: width },
       view: { start, size },
       offset: held(from.scrollLeft),
     };
   }
   return {
-    box: { start: -box.left - box.width, size: box.width },
+    box: { start: -left - width, size: width },
     view: { start: -start - size, size },
     // Counted down from 0 there. Not a minus sign alone, which would make -0 of 0.
     offset: held(0 - from.scrollLeft),

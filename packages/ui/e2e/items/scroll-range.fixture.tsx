@@ -48,6 +48,14 @@ function App() {
         <p data-testid="moved-in-box" style={{ height: 50, margin: "-50px 0 0", ...moved }} />
         <div style={{ height: 300 }} />
       </div>
+      <div style={{ transform: "scale(0.5)" }}>
+        <div id="small" style={{ height: 200, overflow: "auto", border: "3px solid" }}>
+          <div style={{ height: 300 }} />
+          <p data-testid="still-in-small" style={{ height: 50, margin: 0 }} />
+          <p data-testid="moved-in-small" style={{ height: 50, margin: "-50px 0 0", ...moved }} />
+          <div style={{ height: 300 }} />
+        </div>
+      </div>
       <div style={{ height: 2000 }} />
     </>
   );
