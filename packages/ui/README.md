@@ -149,7 +149,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **App templates** (1): Analytics dashboard
 - **Themes** (5): Frosted surfaces, Glowyx theme, Gradients, Lines and edges, Shadows
 - **Typography** (160): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/#typography), 10 under [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/#typography)
-- **Hooks** (98): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useAutoAdvance, useBreakpoint, useClickOutside, useConfirmPress, useConnection, useControllableState, useCopy [and 86 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
+- **Hooks** (100): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useAutoAdvance, useBreakpoint, useClickOutside, useConfirmPress, useConnection, useControllableState, useCopy [and 88 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
 
 <!-- /sync:groups -->
 

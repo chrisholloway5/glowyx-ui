@@ -7724,6 +7724,18 @@
       ]
     },
     {
+      "name": "use-passkey",
+      "type": "registry:hook",
+      "title": "usePasskey",
+      "description": "Signs in with a passkey or makes one, and turns failures into plain reasons.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-passkey.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-pointer-drag",
       "type": "registry:hook",
       "title": "usePointerDrag",
@@ -7791,6 +7803,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-remembered.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-resend",
+      "type": "registry:hook",
+      "title": "useResend",
+      "description": "Lets people ask for a mail or code again, with a wait that survives a reload.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-resend.ts",
           "type": "registry:hook"
         }
       ]
@@ -10107,6 +10131,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/partition-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "passkey-json",
+      "type": "registry:lib",
+      "title": "Passkey JSON",
+      "description": "Turns passkey options and answers from JSON to buffers and back, for usePasskey.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/passkey-json.ts",
           "type": "registry:lib"
         }
       ]

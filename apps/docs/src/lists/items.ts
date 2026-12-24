@@ -537,6 +537,7 @@ import partContextItem from "../content/items/part-context.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
 import partitionLayoutItem from "../content/items/partition-layout.ts";
+import passkeyJsonItem from "../content/items/passkey-json.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
@@ -845,6 +846,7 @@ import useOverlayBodyItem from "../content/items/use-overlay-body.ts";
 import usePageVisibleItem from "../content/items/use-page-visible.ts";
 import usePanZoomItem from "../content/items/use-pan-zoom.ts";
 import usePartItem from "../content/items/use-part.ts";
+import usePasskeyItem from "../content/items/use-passkey.ts";
 import usePointerDragItem from "../content/items/use-pointer-drag.ts";
 import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
 import usePreviousItem from "../content/items/use-previous.ts";
@@ -853,6 +855,7 @@ import useRateLimitedItem from "../content/items/use-rate-limited.ts";
 import useRecordsItem from "../content/items/use-records.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRememberedItem from "../content/items/use-remembered.ts";
+import useResendItem from "../content/items/use-resend.ts";
 import useResizeHandleItem from "../content/items/use-resize-handle.ts";
 import useResizeObserverItem from "../content/items/use-resize-observer.ts";
 import useRevealItem from "../content/items/use-reveal.ts";
@@ -1509,12 +1512,14 @@ export const items: readonly Item[] = [
   useOverflowItemsItem,
   usePageVisibleItem,
   usePanZoomItem,
+  usePasskeyItem,
   usePointerDragItem,
   usePreviousItem,
   usePrintItem,
   useRecordsItem,
   useReducedMotionItem,
   useRememberedItem,
+  useResendItem,
   useResizeHandleItem,
   useResizeObserverItem,
   useRovingFocusItem,
@@ -1709,6 +1714,7 @@ export const items: readonly Item[] = [
   panelSizesItem,
   particleFieldItem,
   partitionLayoutItem,
+  passkeyJsonItem,
   pathPulseItem,
   pdfSourceItem,
   phoneEntryItem,

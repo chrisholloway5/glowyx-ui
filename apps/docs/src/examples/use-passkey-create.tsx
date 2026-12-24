@@ -2,10 +2,13 @@
 
 import { Button, InlineMessage, usePasskey } from "glowyx-ui";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function UsePasskeyCreate() {
-  const [keys, setKeys] = useState<string[]>([]);
+  const [keys, setKeys] = useState<{ id: string; name: string }[]>([]);
+  const [done, setDone] = useState("");
+  const made = useRef(0);
+  const add = useRef<HTMLButtonElement>(null);
 
   /** Stands in for your server. The passkeys it knows are left out, so that no device makes two. */
   async function getCreateOptions(): Promise<PublicKeyCredentialCreationOptionsJSON> {
@@ -18,7 +21,7 @@ export default function UsePasskeyCreate() {
         { type: "public-key", alg: -257 },
       ],
       authenticatorSelection: { residentKey: "required", userVerification: "preferred" },
-      excludeCredentials: keys.map((id) => ({ type: "public-key", id })),
+      excludeCredentials: keys.map(({ id }) => ({ type: "public-key", id })),
     };
   }
 
@@ -26,13 +29,19 @@ export default function UsePasskeyCreate() {
     getCreateOptions,
     onCredential: async ({ id }) => {
       // Your server checks the answer here, and keeps the public key.
-      setKeys((last) => [...last, id]);
+      made.current += 1;
+      const name = `Passkey ${made.current}`;
+      setKeys((last) => [...last, { id, name }]);
+      setDone(`${name} was added.`);
     },
   });
   const calm = failure?.kind === "canceled" || failure?.kind === "timeout";
 
-  function remove(id: string) {
-    setKeys((last) => last.filter((key) => key !== id));
+  function remove(id: string, name: string) {
+    setKeys((last) => last.filter((key) => key.id !== id));
+    setDone(`${name} was removed.`);
+    // The button that was pressed goes with its row.
+    add.current?.focus();
     // Many browsers then take it out of their own list too.
     void forget(id);
   }
@@ -49,15 +58,15 @@ export default function UsePasskeyCreate() {
         </p>
       </div>
       {keys.length > 0 && (
-        <ul className="divide-y rounded-lg border">
-          {keys.map((id, index) => (
+        <ul className="divide-y divide-border rounded-lg border border-border">
+          {keys.map(({ id, name }) => (
             <li key={id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
-              Passkey {index + 1}
+              {name}
               <Button
                 size="sm"
                 variant="ghost"
-                aria-label={`Remove passkey ${index + 1}`}
-                onClick={() => remove(id)}
+                aria-label={`Remove ${name}`}
+                onClick={() => remove(id, name)}
               >
                 Remove
               </Button>
@@ -66,17 +75,21 @@ export default function UsePasskeyCreate() {
         </ul>
       )}
       <Button
+        ref={add}
         variant="outline"
         className="self-start"
         loading={pending}
         disabled={support === "none"}
-        onClick={create}
+        onClick={() => {
+          setDone("");
+          create();
+        }}
       >
         <Plus aria-hidden="true" />
         Add a passkey
       </Button>
-      <InlineMessage live="polite" tone={failure ? (calm ? "info" : "error") : "default"}>
-        {failure?.message ?? (support === "none" && "This browser can't make passkeys.")}
+      <InlineMessage live="polite" tone={done ? "success" : failure && !calm ? "error" : "info"}>
+        {done || failure?.message || (support === "none" && "This browser can't make passkeys.")}
       </InlineMessage>
     </section>
   );

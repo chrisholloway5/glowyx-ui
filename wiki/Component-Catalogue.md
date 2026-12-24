@@ -691,12 +691,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useOverflowItems](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-overflow-items/) | Finds out how many items of a row fit, so that the rest can go into a menu. |
 | [usePageVisible](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-page-visible/) | Whether the browser tab is visible. |
 | [usePanZoom](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-pan-zoom/) | Moves and enlarges what is in a frame by pointer, wheel, pinch and keys. |
+| [usePasskey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-passkey/) | Signs in with a passkey or makes one, and turns failures into plain reasons. |
 | [usePointerDrag](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-pointer-drag/) | Follows a finger, pen or mouse over an area, as fractions of its size. |
 | [usePrevious](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-previous/) | The value a prop or state had before its last change. |
 | [usePrint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-print/) | Prints one part of the page as it looks, without the rest. |
 | [useRecords](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-records/) | Changes a list at once, sends each change, and puts it back when that fails. |
 | [useReducedMotion](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-reduced-motion/) | Whether the user has asked their system for reduced motion. |
 | [useRemembered](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-remembered/) | Remembers a small choice, such as a panel's width, over visits and tabs. |
+| [useResend](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resend/) | Lets people ask for a mail or code again, with a wait that survives a reload. |
 | [useResizeHandle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resize-handle/) | Makes a separator that people drag, or move with the keys, to change a size. |
 | [useResizeObserver](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
 | [useRovingFocus](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-roving-focus/) | One tab stop for a group of controls, and arrow keys to move inside it. |

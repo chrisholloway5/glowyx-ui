@@ -4312,6 +4312,16 @@ export {
   usePanZoom,
 } from "./hooks/use-pan-zoom.js";
 export {
+  type PasskeyAction,
+  type PasskeyFailure,
+  type PasskeyLabels,
+  type PasskeySupport,
+  passkeySupport,
+  type UsePasskeyOptions,
+  type UsePasskeyReturn,
+  usePasskey,
+} from "./hooks/use-passkey.js";
+export {
   type PointerDragEnd,
   type PointerDragPoint,
   type UsePointerDragOptions,
@@ -4334,6 +4344,12 @@ export {
   type UseRememberedReturn,
   useRemembered,
 } from "./hooks/use-remembered.js";
+export {
+  type ResendResult,
+  type UseResendOptions,
+  type UseResendReturn,
+  useResend,
+} from "./hooks/use-resend.js";
 export {
   type UseResizeHandleOptions,
   type UseResizeHandleReturn,
