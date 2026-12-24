@@ -170,6 +170,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadarChart(
     plotRef,
     start: 0,
     locate,
+    // A circle has no end: after the last spoke comes the first.
+    step: (from, key) => {
+      const on = /^Arrow(Right|Up)$/.test(key) ? 1 : /^Arrow/.test(key) ? -1 : 0;
+      return on ? (from + on + names.length) % names.length : null;
+    },
     textAt: (row) =>
       `${names[row]}: ${series.map(({ label }, s) => `${label} ${textOf(values[s]?.[row])}`).join(", ")}`,
   });

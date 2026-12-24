@@ -66,6 +66,16 @@ describe("RadarChart", () => {
     expect(slots("grid-spoke")[1]).toHaveAttribute("data-active");
   });
 
+  it("goes round with the arrow keys, from the last spoke to the first", () => {
+    render(chart());
+    fireEvent.keyDown(slider(), { key: "ArrowRight" });
+    expect(slider()).toHaveValue("1");
+    for (const key of ["ArrowLeft", "ArrowDown"]) fireEvent.keyDown(slider(), { key });
+    expect(slider()).toHaveValue("3");
+    fireEvent.keyDown(slider(), { key: "ArrowUp" });
+    expect(slider()).toHaveValue("0");
+  });
+
   it("has a table of all values, and says what is highest and lowest", () => {
     render(chart());
     expect(cells().slice(0, 2)).toEqual([

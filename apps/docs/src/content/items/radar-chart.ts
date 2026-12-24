@@ -180,8 +180,14 @@ export default {
   ],
   keyboard: [
     { keys: "Tab", action: "Moves to the plot, at the first quality, or at the one you left." },
-    { keys: "Arrow Right or Arrow Up", action: "Moves to the next quality, clockwise." },
-    { keys: "Arrow Left or Arrow Down", action: "Moves to the previous quality." },
+    {
+      keys: "Arrow Right or Arrow Up",
+      action: "Moves to the next quality, clockwise, and from the last to the first.",
+    },
+    {
+      keys: "Arrow Left or Arrow Down",
+      action: "Moves to the previous quality, and from the first to the last.",
+    },
     { keys: "Home or End", action: "Moves to the first or the last quality." },
     { keys: "Escape", action: "Hides the tooltip." },
   ],
