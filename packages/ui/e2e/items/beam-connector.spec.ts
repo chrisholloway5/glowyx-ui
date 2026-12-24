@@ -63,6 +63,11 @@ test("joins the edges of its nodes, and follows them", async ({ page }) => {
     .toBeLessThan(1.1);
 });
 
+test("calls a node by what can be read in it", async ({ page }) => {
+  await open(page, "Tools");
+  await expect(page.getByRole("listitem")).toHaveText(["Mail to Hub", "Files to Hub"]);
+});
+
 test("goes on from its pause", async ({ page }) => {
   const root = await open(page, "Tools");
   await expectGoesOnFromPause(page, root);

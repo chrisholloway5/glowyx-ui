@@ -105,6 +105,14 @@ describe("beamPath", () => {
     expect(lane.d).toBe("M4 4C104 4 104 104 204 104");
   });
 
+  it.each(["straight", "curve", "step"] as const)("draws no slant of one pixel, %s", (shape) => {
+    // Middles are whole pixels, so nodes that stand in line can be one apart.
+    expect(numbers(line(box(0, 0), box(300, 1), { shape }).d).filter((_, i) => i % 2)).toEqual(
+      expect.not.arrayContaining([21]),
+    );
+    expect(line(box(0, 0), box(-1, 200), { shape: "straight" }).d).toBe("M50 40L50 200");
+  });
+
   it("moves aside for a second line", () => {
     expect(line(box(0, 0), box(300, 0), { shift: 8 }).d).toBe("M100 28L300 28");
     expect(line(box(0, 0), box(0, 200), { shift: 8 }).d).toBe("M58 40L58 200");

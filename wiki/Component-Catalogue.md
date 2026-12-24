@@ -258,9 +258,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Animated List](https://chrisholloway5.github.io/glowyx-ui/docs/components/animated-list/) | A list whose items arrive one by one, each lit from behind. |
+| [Auto Height](https://chrisholloway5.github.io/glowyx-ui/docs/components/auto-height/) | A box that grows and shrinks smoothly when what is in it changes. |
+| [Beam Connector](https://chrisholloway5.github.io/glowyx-ui/docs/components/beam-connector/) | Lines between any elements, with light that runs along them. |
 | [Border Beam](https://chrisholloway5.github.io/glowyx-ui/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://chrisholloway5.github.io/glowyx-ui/docs/components/click-burst/) | A small burst of light from the point you click. |
 | [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
+| [Hover Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-highlight/) | A soft pane that glides to the item under the pointer or the focus. |
 | [Magnetic](https://chrisholloway5.github.io/glowyx-ui/docs/components/magnetic/) | Makes a button lean towards the pointer, with a little light on that side. |
 | [Marquee](https://chrisholloway5.github.io/glowyx-ui/docs/components/marquee/) | A row of logos, quotes or links that scrolls without end. |
 | [Spotlight Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |

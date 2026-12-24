@@ -2325,6 +2325,30 @@
       ]
     },
     {
+      "name": "auto-height",
+      "type": "registry:ui",
+      "title": "Auto Height",
+      "description": "A box that grows and shrinks smoothly when what is in it changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/auto-height.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "beam-connector",
+      "type": "registry:ui",
+      "title": "Beam Connector",
+      "description": "Lines between any elements, with light that runs along them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/beam-connector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "border-beam",
       "type": "registry:ui",
       "title": "Border Beam",
@@ -2356,6 +2380,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-highlight",
+      "type": "registry:ui",
+      "title": "Hover Highlight",
+      "description": "A soft pane that glides to the item under the pointer or the focus.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/hover-highlight.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6534,6 +6570,18 @@
       ]
     },
     {
+      "name": "beam-connector-path",
+      "type": "registry:lib",
+      "title": "Beam Connector Path",
+      "description": "The lines of Beam Connector: where they leave a box and how they go.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/beam-connector-path.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "box-geometry",
       "type": "registry:lib",
       "title": "Box Geometry",
@@ -7494,6 +7542,18 @@
       ]
     },
     {
+      "name": "globe-land",
+      "type": "registry:lib",
+      "title": "Globe Land",
+      "description": "Which dots of an even spiral over the globe lie on land, in some 2 KB.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/globe-land.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "glow",
       "type": "registry:lib",
       "title": "Glow",
@@ -7861,6 +7921,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/observe-size.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "offset-box",
+      "type": "registry:lib",
+      "title": "Offset Box",
+      "description": "Where an element lies in another one, whatever is tilted or scrolled.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/offset-box.ts",
           "type": "registry:lib"
         }
       ]

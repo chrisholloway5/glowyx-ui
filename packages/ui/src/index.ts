@@ -192,6 +192,21 @@ export {
   type AnimatedListProps,
 } from "./components/effects/animated-list.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
+export {
+  AutoHeight,
+  type AutoHeightOwnProps,
+  type AutoHeightProps,
+} from "./components/effects/auto-height.js";
+export {
+  BeamConnector,
+  BeamConnectorLine,
+  type BeamConnectorLineProps,
+  BeamConnectorNode,
+  type BeamConnectorNodeOwnProps,
+  type BeamConnectorNodeProps,
+  type BeamConnectorOwnProps,
+  type BeamConnectorProps,
+} from "./components/effects/beam-connector.js";
 export { Beams, type BeamsOwnProps, type BeamsProps } from "./components/effects/beams.js";
 export {
   BlurText,
@@ -227,6 +242,14 @@ export {
   type GridPatternOwnProps,
   type GridPatternProps,
 } from "./components/effects/grid-pattern.js";
+export {
+  HoverHighlight,
+  HoverHighlightItem,
+  type HoverHighlightItemOwnProps,
+  type HoverHighlightItemProps,
+  type HoverHighlightOwnProps,
+  type HoverHighlightProps,
+} from "./components/effects/hover-highlight.js";
 export {
   Magnetic,
   type MagneticOwnProps,

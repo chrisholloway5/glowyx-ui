@@ -31,6 +31,7 @@ export function Tools() {
         </BeamConnectorNode>
         <BeamConnectorNode id="hub" style={box} render={<a href="#hub">Hub</a>} />
         <BeamConnectorNode id="files" style={{ ...box, marginTop: 80 }}>
+          <style>{".sheet { color: inherit }"}</style>
           Files
         </BeamConnectorNode>
         <BeamConnectorLine from="mail" to="hub" shape="straight" />

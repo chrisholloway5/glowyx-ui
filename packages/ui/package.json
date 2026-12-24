@@ -77,6 +77,10 @@
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
     },
+    "./auto-height": {
+      "types": "./dist/components/effects/auto-height.d.ts",
+      "default": "./dist/components/effects/auto-height.js"
+    },
     "./autocomplete": {
       "types": "./dist/components/ui/autocomplete.d.ts",
       "default": "./dist/components/ui/autocomplete.js"
@@ -116,6 +120,10 @@
     "./bar-list": {
       "types": "./dist/components/charts/bar-list.d.ts",
       "default": "./dist/components/charts/bar-list.js"
+    },
+    "./beam-connector": {
+      "types": "./dist/components/effects/beam-connector.d.ts",
+      "default": "./dist/components/effects/beam-connector.js"
     },
     "./beams": {
       "types": "./dist/components/effects/beams.d.ts",
@@ -576,6 +584,10 @@
     "./hover-card": {
       "types": "./dist/components/ui/hover-card.d.ts",
       "default": "./dist/components/ui/hover-card.js"
+    },
+    "./hover-highlight": {
+      "types": "./dist/components/effects/hover-highlight.d.ts",
+      "default": "./dist/components/effects/hover-highlight.js"
     },
     "./icon-button": {
       "types": "./dist/components/ui/icon-button.d.ts",

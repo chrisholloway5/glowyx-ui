@@ -177,10 +177,19 @@ export const BeamConnector = forwardRef<HTMLElement, BeamConnectorProps>(functio
     for (const [element, { id }] of nodes) if (!found.has(id)) found.set(id, element);
     const nameOf = (id: string) => {
       const element = found.get(id) as HTMLElement;
-      return nodes.get(element)?.label ?? (element.textContent?.replace(/\s+/g, " ").trim() || id);
+      // What can be read, and not what a style element in it holds.
+      // biome-ignore lint/performance/useDomNodeTextContent: textContent has the style too
+      const text = element.innerText ?? element.textContent;
+      return nodes.get(element)?.label ?? (text.replace(/\s+/g, " ").trim() || id);
     };
     /** Which line it is between its two nodes, whichever way it runs. */
     const pairOf = ({ from, to }: BeamConnectorLineProps) => JSON.stringify([from, to].sort());
+    const pairs = new Map<string, string[]>();
+    for (const [key, line] of lines) {
+      const twins = pairs.get(pairOf(line));
+      if (twins) twins.push(key);
+      else pairs.set(pairOf(line), [key]);
+    }
     const next: Drawn[] = [];
     for (const [key, line] of lines) {
       const [first, second] = [found.get(line.from), found.get(line.to)];
@@ -190,8 +199,8 @@ export const BeamConnector = forwardRef<HTMLElement, BeamConnectorProps>(functio
       const [near, far] = nearestSides(from, to);
       const fromSide = physical(line.fromSide, rtl) ?? near;
       const toSide = physical(line.toSide, rtl) ?? far;
-      const twins = [...lines].filter(([, other]) => pairOf(other) === pairOf(line));
-      const place = twins.findIndex(([other]) => other === key) - (twins.length - 1) / 2;
+      const twins = pairs.get(pairOf(line)) as string[];
+      const place = twins.indexOf(key) - (twins.length - 1) / 2;
       const room = Math.min(sideLength(from, fromSide), sideLength(to, toSide));
       const { flow = "forward", arrow = "none" } = line;
       // Without the light that says it, an arrow shows which way the line goes.

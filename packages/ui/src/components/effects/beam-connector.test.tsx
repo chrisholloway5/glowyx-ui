@@ -231,6 +231,16 @@ describe("Beam Connector", () => {
     expect(paths()).toEqual([["M100 20L297 20", "M292 24L297 20L292 16"]]);
   });
 
+  it("does no more work for each line when there are many", async () => {
+    const lines = Array.from({ length: 60 }, () => ({ from: "mail", to: "hub" }));
+    const { update } = await show({ lines });
+    const stringify = vi.spyOn(JSON, "stringify");
+    await update({ lines });
+    expect(stringify.mock.calls.length).toBeGreaterThan(0);
+    expect(stringify.mock.calls.length).toBeLessThan(300);
+    expect(paths()).toHaveLength(60);
+  });
+
   it("writes no id into the page, so two pictures share none", async () => {
     render(
       <>

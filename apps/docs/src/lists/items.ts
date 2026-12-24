@@ -19,6 +19,7 @@ import articleDataItem from "../content/items/article-data.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
+import autoHeightItem from "../content/items/auto-height.ts";
 import autocompleteItem from "../content/items/autocomplete.ts";
 import availabilityUtilsItem from "../content/items/availability-utils.ts";
 import avatarItem from "../content/items/avatar.ts";
@@ -31,6 +32,8 @@ import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
 import barListItem from "../content/items/bar-list.ts";
+import beamConnectorItem from "../content/items/beam-connector.ts";
+import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
@@ -330,6 +333,7 @@ import formatUsageItem from "../content/items/format-usage.ts";
 import funnelChartItem from "../content/items/funnel-chart.ts";
 import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
+import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
@@ -341,6 +345,7 @@ import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
+import hoverHighlightItem from "../content/items/hover-highlight.ts";
 import iconButtonItem from "../content/items/icon-button.ts";
 import iconPartsItem from "../content/items/icon-parts.ts";
 import iconSwapItem from "../content/items/icon-swap.ts";
@@ -410,6 +415,7 @@ import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
+import offsetBoxItem from "../content/items/offset-box.ts";
 import openCloseIconsItem from "../content/items/open-close-icons.ts";
 import openingHoursItem from "../content/items/opening-hours.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
@@ -902,9 +908,12 @@ export const items: readonly Item[] = [
   seededArtItem,
   wavesItem,
   animatedListItem,
+  autoHeightItem,
+  beamConnectorItem,
   borderBeamItem,
   clickBurstItem,
   dockItem,
+  hoverHighlightItem,
   magneticItem,
   marqueeItem,
   spotlightCardItem,
@@ -1201,6 +1210,7 @@ export const items: readonly Item[] = [
   avatarInitialsItem,
   backgroundFrameItem,
   barChartAdditionsItem,
+  beamConnectorPathItem,
   boxGeometryItem,
   buttonVariantsItem,
   calendarControlItem,
@@ -1282,6 +1292,7 @@ export const items: readonly Item[] = [
   formatUsageItem,
   funnelChartStepsItem,
   geoProjectionItem,
+  globeLandItem,
   glowItem,
   graphDataItem,
   heroPartsItem,
@@ -1313,6 +1324,7 @@ export const items: readonly Item[] = [
   navItemClassesItem,
   nearControlItem,
   observeSizeItem,
+  offsetBoxItem,
   useOverlayBodyItem,
   overlayFrameItem,
   packingLayoutItem,

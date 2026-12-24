@@ -147,8 +147,7 @@ function steps(from: Point, to: Point, out: Point, into: Point, bend: number): P
       to,
     ];
   }
-  // Places are whole pixels. A step of one would look like a mistake.
-  if (out.x !== into.x && Math.abs(from.y - to.y) < 2) return [from, { x: to.x, y: from.y }];
+  if (out.x !== into.x && from.y === to.y) return [from, to];
   const x =
     bend +
     (out.x !== into.x
@@ -240,6 +239,11 @@ export function beamPath(from: OffsetBox, to: OffsetBox, options: BeamPathOption
   const [out, into] = [normals[leaves], normals[enters]];
   const start = add(pointOn(from, leaves, shift), out, heads.from ? GAP : 0);
   const end = add(pointOn(to, enters, shift), into, heads.to ? GAP : 0);
+  // Places are whole pixels. A slant or a step of one would look like a mistake.
+  const across = out.x ? "y" : "x";
+  if (!into[across] && Math.abs(end[across] - start[across]) < 2) {
+    end[across] = start[across];
+  }
   const pen = draw(start, end, out, into, options);
   const { points } = pen;
   const first = points[0] as Point;
