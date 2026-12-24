@@ -504,18 +504,19 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
     return lines;
   };
 
-  // Room for the sums beyond the longest bars.
-  const reach = showsTotals
-    ? data.flatMap((_, row) =>
-        stacks.flatMap(({ parts: own }) => {
-          const present = own.flatMap((s) => values[s]?.[row] ?? []);
-          const up = sumOf(present.filter((value) => value > 0));
-          const down = sumOf(present.filter((value) => value < 0));
-          const more = upright ? 1 + 18 / nominal[size] : 1.16;
-          return up + down < 0 ? [down * more] : [up * more];
-        }),
-      )
-    : undefined;
+  /** Room for the sums beyond the longest bars, of the parts that show. */
+  const roomOf = (shown: readonly number[]) =>
+    data.flatMap((_, row) =>
+      stacks.map(({ parts: own }) => {
+        const present = own.flatMap((s) => (shown.includes(s) ? (values[s]?.[row] ?? []) : []));
+        const up = sumOf(present.filter((value) => value > 0));
+        const down = sumOf(present.filter((value) => value < 0));
+        const more = upright ? 1 + 18 / nominal[size] : 1.16;
+        return (up + down < 0 ? down : up) * more;
+      }),
+    );
+  // Only the frame knows which parts show. It asks for their spans each time before it reads this list.
+  const reach: number[] = [];
 
   return (
     <ChartFrame
@@ -526,7 +527,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function StackedBarChart(
       index={index as never}
       series={parts.map(({ key, label, color }) => ({ key: key as never, label, color }))}
       values={values}
-      spans={spansOf}
+      spans={(shown) => {
+        reach.length = 0;
+        if (showsTotals) for (const end of roomOf(shown)) reach.push(end);
+        return spansOf(shown);
+      }}
       stacked
       mode="band"
       orientation={orientation}

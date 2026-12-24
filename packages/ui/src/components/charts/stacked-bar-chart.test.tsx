@@ -239,6 +239,19 @@ describe("StackedBarChart", () => {
     box.mockRestore();
   });
 
+  it("leaves room for the sums of the parts that show, and not of the hidden ones", async () => {
+    const data = [{ shop: "A", fresh: 900, back: 20, refunds: 10 }];
+    render(chart({ data, labels: "total", legend: "toggle" }));
+    const highest = () =>
+      Math.max(...slots("tick-text").map((tick) => Number(tick.textContent?.replace("K", "000"))));
+    expect(highest()).toBeGreaterThan(900);
+    await userEvent.click(screen.getByRole("button", { name: "New" }));
+    expect(highest()).toBeLessThan(100);
+    expect(highest()).toBeGreaterThan(30);
+    await userEvent.click(screen.getByRole("button", { name: "New" }));
+    expect(highest()).toBeGreaterThan(900);
+  });
+
   it("lets one part stand out", () => {
     render(chart({ highlight: "back" }));
     const faded = slots("bar").filter((bar) => bar.className.includes("opacity-20"));

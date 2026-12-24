@@ -135,7 +135,7 @@ export default {
     {
       id: "stacks-side-by-side",
       title: "Stacks side by side",
-      text: 'Give each of the `series` a `stack`, and those with the same name make one bar. Each bar is then a stop of its own: Left and Right go to the same one of the next row, Up and Down to the others of its row. A picked bar is called by its row and its stack, so `value` is `"May Income"` and not `"May"`.',
+      text: 'Give each of the `series` a `stack`, and those with the same name make one bar. Each bar is then a stop of its own: Left and Right go to the same one of the next row, Up and Down to the others of its row; in a horizontal chart it is the other way round. A picked bar is called by its row and its stack, so `value` is `"May Income"` and not `"May"`.',
     },
     {
       id: "small-parts",
