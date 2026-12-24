@@ -1619,7 +1619,7 @@ function PlotShell({ children }: { children: ReactNode }) {
 
   return (
     <div
-      ref={plotRef}
+      ref={plotRef as RefObject<HTMLDivElement>}
       data-slot={`${slot}-view`}
       // A finger that slides sideways moves the cursor, and not a drawer around the chart.
       data-base-ui-swipe-ignore="x"
@@ -1640,7 +1640,7 @@ function PlotShell({ children }: { children: ReactNode }) {
     >
       {upright ? (inside ? null : axes) : names}
       <div
-        ref={scrollRef}
+        ref={scrollRef as RefObject<HTMLDivElement>}
         data-slot={`${slot}-scroll`}
         className={cn(
           "absolute inset-0 grid",
@@ -1673,7 +1673,7 @@ function PlotShell({ children }: { children: ReactNode }) {
           style={rowWidth ? { width: `max(100%, ${count} * ${rowWidth})` } : undefined}
         >
           <div
-            ref={innerRef}
+            ref={innerRef as RefObject<HTMLDivElement>}
             data-slot={`${slot}-plot`}
             className="absolute inset-x-0 top-0 bottom-(--chart-foot)"
             style={{ "--chart-width": "100cqi" } as CSSProperties}

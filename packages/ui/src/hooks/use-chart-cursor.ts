@@ -79,7 +79,7 @@ export interface UseChartCursorOptions {
    * Where the id of the reader's mark is kept, for a chart that takes its plot out of the page for a while. A plot that
    * comes back with the same ref goes on from there.
    */
-  place?: RefObject<string | null> | undefined;
+  place?: { current: string | null } | undefined;
 }
 
 export interface ChartCursor {
@@ -116,7 +116,7 @@ export interface ChartCursor {
   };
   /** Spread onto an `<input>` inside the plot, unseen but as large. Give it the chart's name. */
   input: {
-    ref: RefObject<HTMLInputElement | null>;
+    ref: RefObject<HTMLInputElement>;
     type: "range";
     /** The arrows go the way the plot is drawn, which doesn't mirror. */
     dir: "ltr";
@@ -492,7 +492,7 @@ export function useChartCursor({
       },
     },
     input: {
-      ref: inputRef,
+      ref: inputRef as RefObject<HTMLInputElement>,
       type: "range",
       dir: "ltr",
       min: 0,

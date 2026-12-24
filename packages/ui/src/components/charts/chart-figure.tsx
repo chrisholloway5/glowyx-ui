@@ -332,7 +332,7 @@ export function ChartFigurePlot({
   const descriptionId = useContext(DescriptionContext);
   return (
     <div
-      ref={plotRef}
+      ref={plotRef as RefObject<HTMLDivElement>}
       data-slot={`${slot}-plot`}
       // A finger that slides sideways moves the cursor, and not a drawer around the chart.
       data-base-ui-swipe-ignore="x"
