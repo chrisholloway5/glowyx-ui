@@ -149,9 +149,10 @@ function read(
     // A zoomed page stops a fraction of a pixel short.
     if (top - margin <= line + 1) active = id;
     // A heading stands for the text below it, which goes on to the next one, or to its parent's end.
-    const next = sections[i + 1];
-    const parent = /^H[1-6]$/.test(element.tagName) ? element.parentElement : null;
-    const until = next?.top ?? (parent ? parent.getBoundingClientRect().bottom - view.origin : 0);
+    const parent = /^H[1-6]$/.test(element.tagName) && element.parentElement;
+    const until = parent
+      ? (sections[i + 1]?.top ?? parent.getBoundingClientRect().bottom - view.origin)
+      : bottom;
     if (top < view.height - 1 && Math.max(bottom, until) > clear + 1) visible.push(id);
   });
   return { active, visible };

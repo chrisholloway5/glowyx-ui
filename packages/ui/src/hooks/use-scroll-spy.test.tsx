@@ -91,13 +91,18 @@ function Links(props: Partial<UseScrollSpyOptions>) {
   return <output>{String(spy.active)}</output>;
 }
 
-function Page({ shown = ids, ...props }: Partial<UseScrollSpyOptions> & { shown?: string[] }) {
+interface PageProps extends Partial<UseScrollSpyOptions> {
+  shown?: string[];
+  as?: "section" | "h2";
+}
+
+function Page({ shown = ids, as: Tag = "section", ...props }: PageProps) {
   return (
     <>
       <Links {...props} />
       <a href="#e">Section e</a>
       {shown.map((id) => (
-        <section key={id} id={id} aria-label={id} />
+        <Tag key={id} id={id} aria-label={id} />
       ))}
     </>
   );
@@ -178,19 +183,28 @@ describe("useScrollSpy", () => {
     expect(active()).toBe("c");
   });
 
-  it("lists what is in view, a heading with the text below it", () => {
+  it("lists what is in view", () => {
     render(<Page />);
     expect(spy.visible).toEqual(["a"]);
     scroll(650);
     expect(spy.visible).toEqual(["a", "b"]);
     scroll(1580);
     expect(spy.visible).toEqual(["c", "d", "e", "f"]);
-    // Headings: 30 px each, long scrolled away while their text is read.
+    // Between the two stands something that isn't in the list.
     act(() => {
-      sections = { a: [100, 30], b: [1300, 30] };
+      sections = { a: [100, 200], b: [1300, 200] };
     });
     scroll(400);
+    expect(spy.visible).toEqual([]);
+  });
+
+  it("counts a heading as in view with the text below it", () => {
+    sections = { a: [100, 30], b: [1300, 30] };
+    render(<Page as="h2" />);
+    scroll(400);
     expect(spy.visible).toEqual(["a"]);
+    scroll(1500);
+    expect(spy.visible).toEqual(["b"]);
   });
 
   it("keeps the section of goTo while the page scrolls there and after", () => {
