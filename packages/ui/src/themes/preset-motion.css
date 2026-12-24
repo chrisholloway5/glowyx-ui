@@ -91,19 +91,19 @@
     [class*="transition-all"],
     [class~="transition"]
   )[class][class]:where(
-    :is(.motion-none, .motion-calm, .motion-quick),
-    :is(.motion-none, .motion-calm, .motion-quick) *,
-    :host(:is(.motion-none, .motion-calm, .motion-quick)) *
+    :is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy),
+    :is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy) *,
+    :host(:is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy)) *
   ),
   [class*="before:transition"][class][class]:where(
-    :is(.motion-none, .motion-calm, .motion-quick),
-    :is(.motion-none, .motion-calm, .motion-quick) *,
-    :host(:is(.motion-none, .motion-calm, .motion-quick)) *
+    :is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy),
+    :is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy) *,
+    :host(:is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy)) *
   )::before,
   [class*="after:transition"][class][class]:where(
-    :is(.motion-none, .motion-calm, .motion-quick),
-    :is(.motion-none, .motion-calm, .motion-quick) *,
-    :host(:is(.motion-none, .motion-calm, .motion-quick)) *
+    :is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy),
+    :is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy) *,
+    :host(:is(.motion-none, .motion-calm, .motion-normal, .motion-quick, .motion-springy)) *
   )::after {
     transition-duration: calc(
       var(--tw-duration, var(--default-transition-duration, 150ms)) *
