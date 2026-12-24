@@ -14,6 +14,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { tabbableIn } from "../../lib/tabbable.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface InlineListChangeDetails {
   reason: "trigger-press";
@@ -52,7 +53,8 @@ export type InlineListProps = InlineListOwnProps &
   Omit<PartProps<"span">, keyof InlineListOwnProps>;
 
 /** The words of an item, as far as they can be read from here. "o" becomes "u" before some of them. */
-function wordsOf(node: ReactNode): string {
+function wordsOf(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(wordsOf).join("");
   return isValidElement<{ children?: ReactNode }>(node) ? wordsOf(node.props.children) : "";
@@ -159,7 +161,8 @@ export const InlineList = forwardRef<HTMLElement, InlineListProps>(function Inli
     element.addEventListener("blur", () => element.removeAttribute("tabindex"), { once: true });
   });
 
-  const target = isValidElement(render) ? render.type : undefined;
+  const element = unwrapElement(render);
+  const target = isValidElement(element) ? element.type : undefined;
   const isList = target === "ul" || target === "ol";
   const Item = isList ? "li" : "span";
   const sentence = type === "and" || type === "or" || type === "comma";

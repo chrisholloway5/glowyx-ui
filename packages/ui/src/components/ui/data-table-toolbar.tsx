@@ -26,6 +26,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import type { InstantLike } from "../../lib/time-zone.js";
+import { isLink } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 import { IconButton, type IconButtonProps } from "./icon-button.js";
 import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "./menu.js";
@@ -334,12 +335,6 @@ type ActionProps = Partial<Omit<ButtonProps, "size"> & Omit<IconButtonProps, "si
 type Action = ReactElement<ActionProps>;
 
 const isButton = (child: Action) => child.type === Button || child.type === IconButton;
-
-/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
-function isLink(render: unknown): render is ReactElement {
-  if (!isValidElement<Record<string, unknown>>(render)) return false;
-  return render.type === "a" || "href" in render.props || "to" in render.props;
-}
 
 /** What names it in a menu. A button with only an icon has its name in a prop. */
 function nameOf({ props }: Action): string | undefined {

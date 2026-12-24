@@ -17,6 +17,7 @@ import {
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Kbd, type KbdProps } from "./kbd.js";
 import { Tooltip, TooltipContent, type TooltipContentProps } from "./tooltip.js";
 
@@ -176,15 +177,16 @@ export function DisabledReason({
     onOpenChange?.(next);
   }
 
-  const own: ControlProps = isValidElement<ControlProps>(children) ? children.props : {};
+  const child = unwrapElement(children);
+  const own: ControlProps = isValidElement<ControlProps>(child) ? child.props : {};
   const control =
-    blocked && isValidElement<ControlProps>(children)
-      ? cloneElement(children, {
+    blocked && isValidElement<ControlProps>(child)
+      ? cloneElement(child, {
           "aria-describedby": [own["aria-describedby"], id].filter(Boolean).join(" "),
           // The browser would take a button with this out of the Tab order.
           ...(own.disabled ? { disabled: false } : undefined),
         })
-      : children;
+      : child;
 
   return (
     <Tooltip open={open} onOpenChange={setOpen} disabled={!blocked}>

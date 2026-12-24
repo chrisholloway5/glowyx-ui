@@ -33,6 +33,7 @@ import {
   readValue,
   round,
 } from "../../lib/chart-utils.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { cellAt, cellPlace, shareCells, sharePercents } from "../../lib/waffle-cells.js";
 import { ChartFigure, type ChartFigureProps } from "./chart-figure.js";
 import { PatternDefs, patternMark } from "./chart-patterns.js";
@@ -237,7 +238,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaffleChart(
   const icon =
     typeof mark === "string"
       ? null
-      : cloneElement(mark as ReactElement<{ width?: string; height?: string }>, {
+      : cloneElement(unwrapElement(mark) as ReactElement<{ width?: string; height?: string }>, {
           width: "100%",
           height: "100%",
         });

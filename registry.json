@@ -12285,6 +12285,18 @@
       ]
     },
     {
+      "name": "unwrap-element",
+      "type": "registry:lib",
+      "title": "Unwrap Element",
+      "description": "Gives an element from a server component without the wrapper it can arrive in.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/unwrap-element.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-heatmap-place",
       "type": "registry:hook",
       "title": "Use Heatmap Place",

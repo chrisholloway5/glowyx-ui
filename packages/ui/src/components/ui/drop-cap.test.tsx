@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { DropCap } from "./drop-cap.js";
 
 const long =
@@ -43,6 +44,12 @@ describe("DropCap", () => {
     expect(cap()?.textContent).toBe(long);
     rerender(<DropCap render={<blockquote />}>{long}</DropCap>);
     expect(cap()?.localName).toBe("blockquote");
+  });
+
+  it.runIf(hasServerComponents)("does so with one from a server component", async () => {
+    render(<DropCap>{await fromServer(<p lang="en">{long}</p>)}</DropCap>);
+    expect(document.querySelectorAll("p")).toHaveLength(1);
+    expect(cap()).toHaveAttribute("lang", "en");
   });
 
   it("does nothing for a text of a few words, unless it can't know them all", () => {

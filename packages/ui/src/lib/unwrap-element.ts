@@ -1,0 +1,31 @@
+/**
+ * Looks at an element that may come from a server component.
+ * Kept free of "use client" so any module can import it.
+ */
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+
+/** React's own mark for what it still has to fetch. None of its public types has it. */
+const LAZY = Symbol.for("react.lazy");
+
+/**
+ * An element that a server component hands over can arrive in a wrapper, on one render and not on the
+ * next. React draws it like the element, but it shows neither a type nor props, so whoever looks at
+ * them has to take the wrapper off first. Everything else is given back as it is.
+ * https://github.com/react/react/issues/32392
+ */
+export function unwrapElement<Node>(node: Node): Node {
+  if ((node as { $$typeof?: unknown } | null | undefined)?.$$typeof !== LAZY) return node;
+  const inside: ReactNode[] = [];
+  // Unlike `toArray` it leaves the key alone: another key would draw the element anew.
+  Children.forEach(node as ReactNode, (child) => {
+    inside.push(child);
+  });
+  return inside.length === 1 ? (inside[0] as Node) : node;
+}
+
+/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
+export function isLink(render: unknown): render is ReactElement {
+  const element = unwrapElement(render);
+  if (!isValidElement<Record<string, unknown>>(element)) return false;
+  return element.type === "a" || "href" in element.props || "to" in element.props;
+}

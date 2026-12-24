@@ -32,6 +32,7 @@ import { formatDuration } from "../../lib/duration-format.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type RunStatus, runStatusLabels, toRunStatus } from "../../lib/run-status.js";
 import type { InstantLike } from "../../lib/time-zone.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { CircularProgress } from "./circular-progress.js";
 import {
   Collapsible,
@@ -147,7 +148,8 @@ interface Child {
 
 /** The children without the fragments around them, each with a key of its own. */
 function flat(children: ReactNode, path = ""): Child[] {
-  return (Array.isArray(children) ? children : [children]).flatMap((node: ReactNode, at) => {
+  return (Array.isArray(children) ? children : [children]).flatMap((given: ReactNode, at) => {
+    const node = unwrapElement(given);
     if (node == null || typeof node === "boolean") return [];
     const key = `${path}/${isValidElement(node) && node.key !== null ? `$${node.key}` : at}`;
     if (Array.isArray(node)) return flat(node, key);
@@ -162,7 +164,8 @@ const isPart = (node: ReactNode, part: unknown): node is ReactElement<{ children
   isValidElement(node) && node.type === part;
 
 /** The text of a node, as far as it can be read without drawing it. */
-function textOf(node: ReactNode): string {
+function textOf(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
   return isValidElement<{ children?: ReactNode }>(node) ? textOf(node.props.children) : "";

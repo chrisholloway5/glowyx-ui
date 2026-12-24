@@ -19,6 +19,7 @@ import {
 import { type ImageStatus, useImageStatus } from "../../hooks/use-image-status.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { ImagePlaceholder } from "./image-placeholder.js";
 
 type ImgProps = ComponentPropsWithoutRef<"img">;
@@ -227,9 +228,10 @@ function Picture({
   const place = hasRoom ? "absolute inset-0 size-full" : "relative size-full";
   const modeClass = mode && modeClasses[mode];
 
+  const own = unwrapElement(render);
   const img = useRender({
     // The address is ours alone, or an element's own would come back when it has failed.
-    render: isValidElement(render) ? cloneElement(render, { src: address, alt } as object) : render,
+    render: isValidElement(own) ? cloneElement(own, { src: address, alt } as object) : own,
     defaultTagName: "img",
     ref: mergedRef,
     enabled: !broken,

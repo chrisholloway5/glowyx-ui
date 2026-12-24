@@ -3,6 +3,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, isValidElement, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { textClasses } from "../../lib/type-classes.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface LinkOwnProps {
   /**
@@ -131,7 +132,8 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
   },
   ref,
 ) {
-  const inner = isValidElement<{ href?: unknown }>(render) ? render.props.href : undefined;
+  const own = unwrapElement(render);
+  const inner = isValidElement<{ href?: unknown }>(own) ? own.props.href : undefined;
   const address = href ?? (typeof inner === "string" ? inner : undefined);
   // React 18 lets such an address through, and one that somebody typed would run in the page.
   const safe = !href || !runsScript(href) ? (href ?? undefined) : undefined;

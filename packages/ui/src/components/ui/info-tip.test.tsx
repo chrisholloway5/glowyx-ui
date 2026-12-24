@@ -4,6 +4,7 @@ import { createRef, forwardRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { Checkbox } from "./checkbox.js";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./dialog.js";
 import { Field, FieldLabel } from "./field.js";
@@ -203,6 +204,15 @@ describe("InfoTip", () => {
     expect(container.querySelector("[data-slot=info-tip]")).toHaveAttribute(
       "data-print",
       " (One of: a passport an identity card)",
+    );
+  });
+
+  it.runIf(hasServerComponents)("has words from a server component for the printer", async () => {
+    const words = await fromServer(<p>Value added tax.</p>);
+    const { container } = render(<Tip>{words}</Tip>);
+    expect(container.querySelector("[data-slot=info-tip]")).toHaveAttribute(
+      "data-print",
+      " (Value added tax.)",
     );
   });
 
