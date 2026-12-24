@@ -1,4 +1,11 @@
-import { Marquee, type MarqueeProps } from "glowyx-ui";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  Marquee,
+  type MarqueeProps,
+} from "glowyx-ui";
 import { type ReactNode, useState } from "react";
 
 const names = ["Halden", "Fernmoor", "Quillet", "Ostrava", "Pikework", "Lumenry", "Tarnholt"];
@@ -53,6 +60,19 @@ export const Buttons = () => (
       <button key={name} type="button">
         {name}
       </button>
+    ))}
+  </Row>
+);
+/** What a dialog holds is inside the row for React, and outside it for the pointer. */
+export const Dialogs = () => (
+  <Row>
+    {names.map((name) => (
+      <Dialog key={name}>
+        <DialogTrigger>{name}</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>About {name}</DialogTitle>
+        </DialogContent>
+      </Dialog>
     ))}
   </Row>
 );

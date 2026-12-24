@@ -7,7 +7,6 @@ import {
   type CSSProperties,
   type FocusEvent,
   forwardRef,
-  type PointerEvent,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -328,6 +327,14 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
         if (holds.current.focus && !group.matches(":focus-within")) hold({ focus: false });
       };
       hush();
+      // Not React's own: to them a dialog that an item opens is part of the row, wherever it stands,
+      // and a pointer that goes from the row to the dialog never leaves.
+      const enter = (event: PointerEvent) => {
+        if (event.pointerType !== "touch") hold({ pointer: true });
+      };
+      const leave = () => hold({ pointer: false });
+      root.addEventListener("pointerenter", enter);
+      root.addEventListener("pointerleave", leave);
       // Somebody who tabbed into the row before the script came keeps it still.
       if (group.querySelector(":focus-visible")) hold({ focus: true });
       const changes = new MutationObserver(hush);
@@ -342,6 +349,8 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
       return () => {
         changes.disconnect();
         sizes?.disconnect();
+        root.removeEventListener("pointerenter", enter);
+        root.removeEventListener("pointerleave", leave);
         // The element goes with the pointer still over it, and nothing says that it left.
         hold({ pointer: false, focus: false });
       };
@@ -375,10 +384,6 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
     "data-still": row.still ? (row.live ? "hand" : "") : undefined,
     // -1, because Firefox makes every scroller a Tab stop.
     ...(row.live && row.still && !reduced && { tabIndex: row.stop ? 0 : -1 }),
-    onPointerEnter: (event: PointerEvent) => {
-      if (event.pointerType !== "touch") hold({ pointer: true });
-    },
-    onPointerLeave: () => hold({ pointer: false }),
     onFocus: ({ target }: FocusEvent<HTMLElement>) => {
       const group = first.current;
       if (!group) return;

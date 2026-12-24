@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement, type ReactNode, StrictMode } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
@@ -309,6 +310,23 @@ describe("Marquee", () => {
       set({ reverse: true });
       expect(variable(root(), "direction")).toBe("reverse");
       expect(loops()).toBeCloseTo(3.75, 4);
+    });
+
+    it("takes no notice of a pointer over what an item draws elsewhere on the page", () => {
+      const { root, see } = show(
+        {},
+        <span>
+          One
+          {createPortal(<p>Elsewhere</p>, document.body)}
+        </span>,
+      );
+      see();
+      pass(800);
+      fireEvent.pointerEnter(screen.getAllByText("Elsewhere")[0] as HTMLElement, {
+        pointerType: "mouse",
+      });
+      pass(600);
+      expect(root()).not.toHaveAttribute("data-paused");
     });
 
     it("forgets a pointer that was over an element React has replaced", () => {

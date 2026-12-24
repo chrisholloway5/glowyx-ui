@@ -185,6 +185,26 @@ test("glides to a stop under the pointer, without a jump, and picks up again", a
   await expect.poll(() => running(root)).toBe(1);
 });
 
+for (const way of ["its button", "the page behind it"]) {
+  test(`runs again after a dialog from one of its items is closed with ${way}`, async ({
+    page,
+  }) => {
+    const root = await open(page, "Dialogs");
+    const box = await root.boundingBox();
+    if (!box) throw new Error("The row has no box");
+    await page.mouse.move(box.x + 300, box.y + box.height / 2);
+    await expect(root).toHaveAttribute("data-paused", "");
+    await root.locator("[data-marquee-group]:not([aria-hidden]) button").nth(2).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    if (way === "its button") await dialog.getByRole("button").click();
+    else await page.mouse.click(20, 600);
+    await expect(dialog).toHaveCount(0);
+    await page.mouse.move(40, 620, { steps: 4 });
+    await expect.poll(() => running(root)).toBe(1);
+  });
+}
+
 test("turns on the spot", async ({ page }) => {
   const root = await open(page, "Words");
   await expect.poll(async () => (await moved(root)).by).toBeGreaterThan(30);
