@@ -65,9 +65,10 @@ interface LocalFace {
 
 /** Measured as the web fonts were, each in its own file. */
 const localFaces: Record<LocalFont, LocalFace> = {
+  // Linux has Liberation Sans in its place, whose letters are as wide.
   Arial: {
-    names: ["Arial", "ArialMT"],
-    bold: ["Arial Bold", "Arial-BoldMT"],
+    names: ["Arial", "ArialMT", "Liberation Sans", "LiberationSans"],
+    bold: ["Arial Bold", "Arial-BoldMT", "Liberation Sans Bold", "LiberationSans-Bold"],
     width: 913 / 2048,
     boldWidth: 983 / 2048,
   },

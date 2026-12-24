@@ -38,7 +38,7 @@ describe("fontFallbackCss", () => {
     const [regular, bold] = rules(css);
     expect(regular).toEqual({
       "font-family": '"Acme Sans Fallback"',
-      src: 'local("Arial"), local("ArialMT")',
+      src: 'local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans")',
       "font-weight": "100 500",
       // 0.5 em against Arial's 913 / 2048.
       "size-adjust": "112.16%",
@@ -47,7 +47,7 @@ describe("fontFallbackCss", () => {
       "line-gap-override": "0%",
     });
     expect(bold).toMatchObject({
-      src: 'local("Arial Bold"), local("Arial-BoldMT")',
+      src: 'local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold")',
       "font-weight": "600 900",
       "size-adjust": "108.34%",
     });
