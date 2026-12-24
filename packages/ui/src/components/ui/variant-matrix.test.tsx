@@ -263,6 +263,17 @@ describe("typing", () => {
     expect(part("problem")).toEqual([]);
   });
 
+  it("tells of no number that its owner has cut", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Matrix value={{}} />);
+    type(at("Red", "M"), "20");
+    rerender(<Matrix value={{ "Red-M": 9 }} />);
+    fireEvent.blur(at("Red", "M"));
+    expect(at("Red", "M")).toHaveValue("9");
+    act(() => vi.advanceTimersByTime(600));
+    expect(document.querySelector("[data-slot=announcer]")).toBeEmptyDOMElement();
+  });
+
   it("tells of a few that are too many, and counts the others", () => {
     render(
       <Matrix
@@ -287,6 +298,15 @@ describe("typing", () => {
     expect(spoken().join("")).toBe("");
     act(() => vi.advanceTimersByTime(600));
     expect(spoken()).toContain("Total: 12 pieces, €120.00");
+  });
+
+  it("says no total when the page only hands on the same numbers again", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Matrix value={{ "Blue-S": 3 }} />);
+    rerender(<Matrix value={{ "Blue-S": 3 }} />);
+    act(() => vi.advanceTimersByTime(2000));
+    for (const each of document.querySelectorAll("[data-slot=announcer]"))
+      expect(each).toBeEmptyDOMElement();
   });
 });
 
@@ -334,6 +354,13 @@ describe("the keys", () => {
       seen.push(input.value);
     }
     expect(seen).toEqual(["12", "18", "18", "12", ""]);
+  });
+
+  it("hand on nothing when there is nothing to take away", () => {
+    const onValueCommitted = vi.fn();
+    render(<Matrix onValueCommitted={onValueCommitted} />);
+    fireEvent.keyDown(at("Blue", "S"), { key: "ArrowDown", altKey: true });
+    expect(onValueCommitted).not.toHaveBeenCalled();
   });
 
   it("are left to an input method", () => {
@@ -388,6 +415,16 @@ describe("pasting", () => {
     expect(at("Blue", "S")).toHaveValue("5");
   });
 
+  it("says which numbers are above the stock", () => {
+    vi.useFakeTimers();
+    render(<Matrix />);
+    paste(at("Red", "S"), "1\t20");
+    act(() => vi.advanceTimersByTime(600));
+    expect(document.querySelector("[data-slot=announcer]")).toHaveTextContent(
+      "2 numbers pasted. Red, M: 20 asked for, 9 in stock.",
+    );
+  });
+
   it("raises to whole packs, and says how many", () => {
     render(<Matrix variants={variants.map((each) => ({ ...each, step: 6 }))} />);
     paste(cell("Blue, S, quantity, 2,000 in stock, packs of 6"), "5\t6");
@@ -410,6 +447,19 @@ describe("in a form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
     await vi.waitFor(() => expect(at("Red", "S")).toHaveValue(""));
     expect(new FormData(form).getAll("lines")).toEqual(["Blue-S:1200"]);
+  });
+
+  it("takes the line about a rounded number away with a reset", async () => {
+    render(
+      <form>
+        <Matrix variants={variants.map((each) => ({ ...each, step: 6 }))} />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    enter(cell("Blue, S, quantity, 2,000 in stock, packs of 6"), "13");
+    expect(part("notice")).toHaveLength(1);
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await vi.waitFor(() => expect(part("notice")).toEqual([]));
   });
 
   it("isn't sent while a number is above the stock", () => {

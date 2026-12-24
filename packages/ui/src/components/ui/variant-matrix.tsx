@@ -151,7 +151,7 @@ export interface VariantMatrixOwnProps extends Pick<MoneySettings, "currency" | 
   defaultValue?: VariantMatrixValue | undefined;
   /** Runs with each number that is typed or pasted. Variants with 0 aren't in the value. */
   onValueChange?: ((value: VariantMatrixValue, details: VariantMatrixChange) => void) | undefined;
-  /** Runs when a changed cell is left, and after pasting: the moment to save. */
+  /** Runs when a changed cell is left, and after pasting or a step by Alt and an arrow: the moment to save. */
   onValueCommitted?: ((value: VariantMatrixValue) => void) | undefined;
   /**
    * Gets the cells copied from a spreadsheet, row by row, before they are filled in. Return others, such
@@ -372,7 +372,7 @@ function Quantity({ cell, quantity, disabled, look }: QuantityProps) {
     // Above it one can type, to split it later. A key that goes on by itself stops there.
     if (by > 0 && next > limit) return;
     setTyped(null);
-    look.change(variant.id, next, "step", event);
+    if (next !== quantity) look.change(variant.id, next, "step", event);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -666,7 +666,7 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
   const id = useId();
   const { key: resets, ref } = useFormReset(forwardedRef as ForwardedRef<HTMLDivElement>);
   const [value, setValue] = useResetValue(resets, valueProp, defaultValue);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useResetValue(resets, undefined, "");
   const money = useMoney({ currency: ownCurrency, locale: ownLocale }, "VariantMatrix");
   const notes = useAnnounce();
   const sums = useAnnounce({ delay: 1500 });
@@ -735,6 +735,17 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
     });
   };
 
+  /** What stands under the table: the first few of them, and how many more there are. */
+  const linesOf = (value: VariantMatrixValue) => {
+    const problems = cells.flatMap((cell) =>
+      problemOf(cell, (cell.variant && value[cell.variant.id]) || 0),
+    );
+    return [
+      ...problems.slice(0, PROBLEMS),
+      ...(problems.length > PROBLEMS ? [words.aboveMore(problems.length - PROBLEMS)] : []),
+    ];
+  };
+
   const settle = useStableCallback((cell: Cell, typed: number, event: Event) => {
     const { variant } = cell;
     if (!variant) return;
@@ -742,7 +753,7 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
     // The number itself has been handed on already, and an owner may have refused it.
     const next = quantity === typed ? value : change({ [variant.id]: quantity }, "round", event);
     onValueCommitted?.(next);
-    const [problem] = [problemOf(cell, quantity)].flat();
+    const [problem] = [problemOf(cell, next[variant.id] ?? 0)].flat();
     if (problem) notes.announce(problem);
     else if (quantity !== typed) {
       const step = stepOf(variant);
@@ -792,7 +803,10 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
     });
     const next = change(changes, "paste", event);
     if (Object.keys(changes).length > 0) onValueCommitted?.(next);
-    say(words.pasted({ count: pasted, leftOut, rounded }));
+    const outcome = words.pasted({ count: pasted, leftOut, rounded });
+    setNotice(outcome);
+    // What is above the stock has lines of its own to look at.
+    notes.announce([outcome, ...linesOf(next)].join(" "));
   });
 
   const move = useStableCallback((from: HTMLInputElement, by: 1 | -1) => {
@@ -880,26 +894,19 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
 
   const pieces = piecesOf(made, value);
   const sum = look.sumOf(made, value);
-  const problems = readOnly
-    ? []
-    : cells.flatMap((cell) => problemOf(cell, (cell.variant && value[cell.variant.id]) || 0));
-
-  // For another number only: what is there when the page opens is read in its place.
-  const told = useRef(value);
+  // For another sum only: what is there when the page opens is read in its place.
   const { announce } = sums;
   const spoken = words.sum({ count: pieces, quantity: count(pieces), money: sum });
+  const told = useRef(spoken);
   useEffect(() => {
-    if (told.current === value) return;
-    told.current = value;
+    if (told.current === spoken) return;
+    told.current = spoken;
     if (totals) announce(spoken);
-  }, [value, totals, spoken, announce]);
+  }, [totals, spoken, announce]);
 
   const { list } = look;
   const cellSize = "px-2 tabular-nums";
-  const lines = [
-    ...problems.slice(0, PROBLEMS),
-    ...(problems.length > PROBLEMS ? [words.aboveMore(problems.length - PROBLEMS)] : []),
-  ];
+  const lines = readOnly ? [] : linesOf(value);
 
   return (
     <div

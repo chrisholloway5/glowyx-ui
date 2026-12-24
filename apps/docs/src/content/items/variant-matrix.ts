@@ -29,7 +29,8 @@ const props: PropDocs<VariantMatrixOwnProps> = {
   },
   onValueCommitted: {
     type: "(value: VariantMatrixValue) => void",
-    description: "Runs when a changed cell is left, and after pasting: the moment to save.",
+    description:
+      "Runs when a changed cell is left, and after pasting or a step by Alt and an arrow: the moment to save.",
   },
   onPasteCells: {
     type: "(cells: readonly (readonly string[])[]) => readonly (readonly string[])[] | null",
