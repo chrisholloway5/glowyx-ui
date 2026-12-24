@@ -6,6 +6,7 @@ import { cn } from "cn";
 import {
   type AnimationEvent,
   Children,
+  Component,
   type CSSProperties,
   cloneElement,
   type FocusEvent,
@@ -81,11 +82,11 @@ function markItems(children: ReactNode, counter: { index: number }): ReactNode {
 // The server has no layout, and React 18 warns about useLayoutEffect there.
 const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
+/** Where an item is in the window, without what animations do to it. */
 interface Place {
   left: number;
   top: number;
-  /** The order the item entered with. React writes a new one when another is put above it. */
-  order: string;
+  height: number;
 }
 
 function itemsOf(list: HTMLElement): HTMLElement[] {
@@ -110,35 +111,53 @@ function visibleTop(list: HTMLElement): number {
   return top;
 }
 
-/** Slides the items that are not where they were, unless the browser holds the rows in place itself. */
-function makeRoom(
-  list: HTMLElement,
-  items: HTMLElement[],
-  old: Map<HTMLElement, Place>,
-  now: Map<HTMLElement, Place>,
-): void {
+function placesOf(list: HTMLElement): Map<HTMLElement, Place> {
+  const sizes = itemsOf(list).map(
+    (el) => [el, el.offsetTop, el.offsetLeft, el.offsetHeight] as const,
+  );
   // Read after the items' offsets: by then the browser has adjusted the scroll.
   const origin = list.getBoundingClientRect().top + list.clientTop - list.scrollTop;
-  const edge = visibleTop(list);
-  // When the first difference is above what people are reading, scroll anchoring keeps the rows on
-  // screen where they are. A slide would shake them.
-  const before = [...old.keys()];
-  const first = items.findIndex((el, i) => el !== before[i]);
-  const above = items[(first < 0 ? items.length : first) - 1];
-  if (above ? origin + above.offsetTop + above.offsetHeight <= edge : origin < edge) return;
+  return new Map(
+    sizes.map(([el, top, left, height]) => [el, { left, top: origin + top, height }] as const),
+  );
+}
 
+interface BeforeProps {
+  list: { readonly current: HTMLElement | null };
+  places: { current: Map<HTMLElement, Place> | null };
+}
+
+/**
+ * Draws nothing, and notes where the items are just before React changes the page: only a class is
+ * told of that moment. Afterwards the browser may have scrolled, to keep in place what people read.
+ */
+class Before extends Component<BeforeProps> {
+  override getSnapshotBeforeUpdate(): null {
+    const { list, places } = this.props;
+    // Without a box, as in a closed tab panel, there is nowhere to slide from.
+    places.current = list.current?.getClientRects().length ? placesOf(list.current) : null;
+    return null;
+  }
+  // React asks for this beside the other.
+  override componentDidUpdate(): void {}
+  override render(): null {
+    return null;
+  }
+}
+
+/** Slides the items that are now somewhere else on screen. */
+function makeRoom(list: HTMLElement, old: Map<HTMLElement, Place>): void {
   // Every size is read before the first animation starts: a start makes the next one measure anew.
-  const moves: { el: HTMLElement; x: number; y: number }[] = [];
+  const now = placesOf(list);
+  const edge = visibleTop(list);
+  const seen = ({ top, height }: Place) => top < window.innerHeight && top + height > edge;
   for (const [el, to] of now) {
     const from = old.get(el);
-    if (!from || (from.top === to.top && from.left === to.left)) continue;
-    const height = el.offsetHeight;
-    const seen = (top: number) => origin + top < window.innerHeight && origin + top + height > edge;
-    if (seen(from.top) || seen(to.top)) {
-      moves.push({ el, x: from.left - to.left, y: from.top - to.top });
-    }
-  }
-  for (const { el, x, y } of moves) {
+    if (!from || !(seen(from) || seen(to))) continue;
+    const x = from.left - to.left;
+    const y = from.top - to.top;
+    // Offsets are whole pixels, so up to one may be rounding.
+    if (Math.abs(x) <= 1 && Math.abs(y) <= 1) continue;
     // "add", so that a second insertion carries on from wherever the first one has got to.
     el.animate?.([{ translate: `${x}px ${y}px` }, { translate: "0px 0px" }], {
       duration: 450,
@@ -197,9 +216,12 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
   const ref = useRef<HTMLElement>(null);
   /** The element of the last commit, to know when `render` has brought another. */
   const root = useRef<HTMLElement | null>(null);
-  /** Where each item was after the last commit, in their order. */
+  /**
+   * The items of the last commit, in their order, each with the order it entered with. React writes a
+   * new one when another is put above it.
+   */
+  const known = useRef<Map<HTMLElement, string> | null>(null);
   const places = useRef<Map<HTMLElement, Place> | null>(null);
-  const observer = useRef<ResizeObserver | null>(null);
   const reducedMotion = useReducedMotion();
   const [state] = useReveal(ref, { replay });
   const held = state === "armed";
@@ -225,42 +247,33 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
     const items = itemsOf(list);
     // Another `render` makes new copies of items that were here already.
     if (root.current !== null && root.current !== list) {
-      places.current = null;
+      known.current = null;
       if (!held) finish(items);
     }
     root.current = list;
 
-    const old = places.current;
+    const old = known.current;
     let added = 0;
     const orders = items.map((el, i) => {
       if (held) return orderOf(i);
       if (!old) return el.style.getPropertyValue(ORDER);
-      const from = old.get(el);
-      if (from) return from.order;
+      const order = old.get(el);
+      if (order !== undefined) return order;
       el.setAttribute(LATE, "");
       return orderOf(added++);
     });
     items.forEach((el, i) => {
       el.style.setProperty(ORDER, orders[i] as string);
     });
+    known.current = new Map(items.map((el, i) => [el, orders[i] as string]));
 
-    // The same items in the same order: nothing has moved, and no layout is read.
-    const before = old && [...old.keys()];
-    if (old && before?.length === items.length && items.every((el, i) => el === before[i])) {
-      items.forEach((el, i) => {
-        (old.get(el) as Place).order = orders[i] as string;
-      });
-      return;
-    }
-
-    const now = new Map<HTMLElement, Place>();
-    items.forEach((el, i) => {
-      now.set(el, { left: el.offsetLeft, top: el.offsetTop, order: orders[i] as string });
-      if (!old?.has(el)) observer.current?.observe(el);
-    });
-    for (const el of before ?? []) if (!now.has(el)) observer.current?.unobserve(el);
-    places.current = now;
-    if (old && !held && !reducedMotion) makeRoom(list, items, old, now);
+    const from = places.current;
+    places.current = null;
+    if (!old || !from || held || reducedMotion) return;
+    // The same items in the same order: what moved did so because one of them grew.
+    const before = [...old.keys()];
+    if (before.length === items.length && items.every((el, i) => el === before[i])) return;
+    makeRoom(list, from);
   });
 
   const attach = useCallback((list: HTMLElement) => {
@@ -270,29 +283,14 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
         itemsOf(list).filter((el) => el.getAnimations && !el.getAnimations().some(isEntering)),
       );
     }
-    if (typeof ResizeObserver === "undefined") return undefined;
-    // A resize, or an item that grows, moves the others: note it, so that they don't slide from there.
-    const sizes = new ResizeObserver(() => {
-      for (const [el, place] of places.current ?? []) {
-        place.left = el.offsetLeft;
-        place.top = el.offsetTop;
-      }
-    });
-    // The items too: a list of a fixed height keeps its size when one of them grows.
-    for (const el of [list, ...itemsOf(list)]) sizes.observe(el);
-    observer.current = sizes;
-    return () => {
-      sizes.disconnect();
-      observer.current = null;
-    };
+    return undefined;
   }, []);
   useAttach(ref, attach);
 
   const own: Record<string, unknown> = {
     "data-glowyx-animated-list": "",
     "data-reveal": state === "auto" ? undefined : state,
-    // relative makes the list what its items' offsets are measured from. Without it, something above
-    // the list that changes height would make every item slide.
+    // relative makes the list what its items' offsets are measured from.
     className: cn("glowyx relative", className),
     style: {
       "--glowyx-animated-list-color": color,
@@ -307,6 +305,7 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
         {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
         <style {...{ href: "glowyx-animated-list", precedence: "default" }}>{styles}</style>
         {markItems(children, { index: 0 })}
+        <Before list={ref} places={places} />
       </>
     ),
     onAnimationEnd: (event: AnimationEvent<HTMLElement>) => {

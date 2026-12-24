@@ -1,5 +1,6 @@
 import { AnimatedList, Card } from "glowyx-ui";
 import { type CSSProperties, type ReactNode, useState } from "react";
+import { flushSync } from "react-dom";
 
 const plain: CSSProperties = { margin: 0, padding: 0, listStyle: "none" };
 const row: CSSProperties = {
@@ -44,9 +45,10 @@ export function Slow() {
   );
 }
 
+/** The delay keeps the first of them from ending before a test has looked. */
 export function Hundreds() {
   return (
-    <AnimatedList style={plain}>
+    <AnimatedList delay={10} style={plain}>
       {Array.from({ length: 300 }, (_, i) => `Row ${i + 1}`).map((name) => (
         <li key={name}>{name}</li>
       ))}
@@ -72,12 +74,13 @@ export function Below() {
   );
 }
 
-/** Forty rows, and a button that puts `row-0` on top of them. */
+/** Forty rows, a button that puts `row-0` on top of them, and two that take one away. */
 function Long({ before, around, ...props }: LongProps) {
-  const [first, setFirst] = useState(1);
+  const [shown, setShown] = useState(() => Array.from({ length: 40 }, (_, i) => i + 1));
+  const dismiss = (row: number) => setShown(shown.filter((n) => n !== row));
   const list = (
     <AnimatedList {...props} style={{ ...plain, ...props.style }}>
-      {Array.from({ length: 41 - first }, (_, i) => first + i).map((n) => (
+      {shown.map((n) => (
         <li key={n} data-testid={`row-${n}`} style={row}>
           {`Row ${n}`}
         </li>
@@ -86,9 +89,17 @@ function Long({ before, around, ...props }: LongProps) {
   );
   return (
     <>
-      <button type="button" style={{ position: "fixed", zIndex: 1 }} onClick={() => setFirst(0)}>
-        Add
-      </button>
+      <div style={{ position: "fixed", zIndex: 1 }}>
+        <button type="button" onClick={() => setShown([0, ...shown])}>
+          Add
+        </button>
+        <button type="button" onClick={() => dismiss(3)}>
+          Dismiss 3
+        </button>
+        <button type="button" onClick={() => dismiss(5)}>
+          Dismiss 5
+        </button>
+      </div>
       <div style={{ height: before }} />
       {around ? around(list) : list}
     </>
@@ -122,6 +133,45 @@ export function LongInPanel() {
         </div>
       )}
     />
+  );
+}
+
+/** A panel that keeps its list while it is hidden, and has news when it opens. */
+export function Hidden() {
+  const [open, setOpen] = useState(true);
+  const [shown, setShown] = useState([3, 2, 1]);
+  const add = () => setShown([shown.length + 1, ...shown]);
+  return (
+    <main>
+      <button type="button" onClick={() => setOpen(false)}>
+        Hide
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          setOpen(true);
+          add();
+        }}
+      >
+        Show with news
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          flushSync(() => setOpen(true));
+          add();
+        }}
+      >
+        Show, then get news
+      </button>
+      <div hidden={!open}>
+        <AnimatedList style={plain}>
+          {shown.map((n) => (
+            <li key={n} style={row}>{`Row ${n}`}</li>
+          ))}
+        </AnimatedList>
+      </div>
+    </main>
   );
 }
 

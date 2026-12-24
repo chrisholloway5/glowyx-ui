@@ -3,12 +3,10 @@ import { Fragment, StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import {
-  MockResizeObserver,
   recordAnimate,
   setAnimations,
   setReducedMotion,
   triggerIntersection,
-  triggerResize,
 } from "../../../test/observers.js";
 import { AnimatedList, type AnimatedListProps } from "./animated-list.js";
 
@@ -70,18 +68,28 @@ const list = (names: string, props: AnimatedListProps = {}) => (
   </AnimatedList>
 );
 
-/** Lays every list out as rows of 50 px, from `top` px below the top of the window. jsdom has no layout. */
-function layOut(top: number) {
+/**
+ * Lays every list out as rows of 50 px, from `top()` px below the top of the window. jsdom has no
+ * layout, and no scroll anchoring: a `top` that changes with the list stands in for that.
+ */
+function layOut(top: () => number) {
   vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (
     this: HTMLElement,
   ) {
     return items().indexOf(this) * 50;
   });
   vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(50);
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, top, 300, 500),
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+    () => new DOMRect(0, top(), 300, 500),
   );
+  vi.spyOn(HTMLElement.prototype, "getClientRects").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return (this.closest("[hidden]") ? [] : [new DOMRect()]) as unknown as DOMRectList;
+  });
 }
+/** Where a list of `length` items begins, of which the browser holds the last ones where they are. */
+const anchored = (top: number, length: number) => () => top - (items().length - length) * 50;
 /** Which items were moved, and from where. */
 const moves = (made: ReturnType<typeof recordAnimate>) =>
   made.map((m) => [m.target.textContent, (m.keyframes as Keyframe[])[0]?.translate]);
@@ -331,7 +339,7 @@ describe("AnimatedList", () => {
   });
 
   it("slides the others from where they were", () => {
-    layOut(100);
+    layOut(() => 100);
     const made = recordAnimate();
     const { rerender } = render(list("abc"));
     rerender(list("abc"));
@@ -350,27 +358,39 @@ describe("AnimatedList", () => {
     });
   });
 
-  it("moves nothing for an item added above what is on screen", () => {
-    layOut(-20);
+  it("moves nothing that the browser holds in place when an item is added above it", () => {
+    // Offsets are whole pixels and a scroll need not be, so the two can differ by a part of one.
+    layOut(() => (items().length > 3 ? -69.6 : -20));
     const made = recordAnimate();
     const { rerender } = render(list("abc"));
     rerender(list("zabc"));
     expect(made).toHaveLength(0);
-    // Now the first difference comes after "a", which ends at 80: that is on screen.
-    rerender(list("zaybc"));
-    expect(made.map((m) => m.target.textContent)).toEqual(["b", "c"]);
   });
 
-  it("moves nothing for one added in the middle, above what is on screen", () => {
-    layOut(-200);
+  it("moves nothing that the browser holds in place when the top item in view goes", () => {
+    layOut(anchored(-120, 6));
     const made = recordAnimate();
     const { rerender } = render(list("abcdef"));
-    rerender(list("azbcdef"));
-    expect(made).toHaveLength(0);
+    rerender(list("abdef"));
+    // The one before it comes into view from above. The others stay.
+    expect(moves(made)).toEqual([["b", "0px -50px"]]);
+  });
+
+  it("slides what the browser has moved on screen, and by no more than that", () => {
+    // It could scroll back by 20 px only.
+    layOut(() => (items().length > 3 ? 80 : 100));
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    rerender(list("zabc"));
+    expect(moves(made)).toEqual([
+      ["a", "0px -30px"],
+      ["b", "0px -30px"],
+      ["c", "0px -30px"],
+    ]);
   });
 
   it("slides items that change places", () => {
-    layOut(100);
+    layOut(() => 100);
     const made = recordAnimate();
     const { rerender } = render(list("ab"));
     rerender(list("ba"));
@@ -382,7 +402,7 @@ describe("AnimatedList", () => {
   });
 
   it("closes the gap when an item goes", () => {
-    layOut(100);
+    layOut(() => 100);
     const made = recordAnimate();
     const { rerender } = render(list("abc"));
     rerender(list("bc"));
@@ -393,7 +413,7 @@ describe("AnimatedList", () => {
   });
 
   it("slides only the items on screen", () => {
-    layOut(0);
+    layOut(() => 0);
     const made = recordAnimate();
     const rows = Array.from({ length: 300 }, (_, i) => `Row ${i}`);
     const draw = (names: string[]) => (
@@ -410,7 +430,7 @@ describe("AnimatedList", () => {
 
   it("slides nothing under reduced motion", () => {
     setReducedMotion(true);
-    layOut(100);
+    layOut(() => 100);
     const made = recordAnimate();
     const { rerender } = render(list("abc"));
     rerender(list("zabc"));
@@ -419,7 +439,7 @@ describe("AnimatedList", () => {
   });
 
   it("slides nothing while it is held", () => {
-    layOut(100);
+    layOut(() => 100);
     const made = recordAnimate();
     const { rerender } = render(list("abc"));
     see(false);
@@ -428,14 +448,38 @@ describe("AnimatedList", () => {
   });
 
   it("works without Element.animate", () => {
-    layOut(100);
+    layOut(() => 100);
     const { rerender } = render(list("abc"));
     rerender(list("zabc"));
     expect(items()).toHaveLength(4);
   });
 
+  it("slides nothing when the list was hidden", () => {
+    layOut(() => 100);
+    const made = recordAnimate();
+    const draw = (names: string, hidden: boolean) => <div hidden={hidden}>{list(names)}</div>;
+    const { rerender } = render(draw("abc", true));
+    rerender(draw("zabc", false));
+    expect(made).toHaveLength(0);
+    rerender(draw("yzabc", false));
+    expect(made).toHaveLength(4);
+  });
+
+  it("slides nothing when one of its items grows", () => {
+    layOut(() => 100);
+    vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return items().indexOf(this) * (root().title === "large" ? 80 : 50);
+    });
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    rerender(list("abc", { title: "large" }));
+    expect(made).toHaveLength(0);
+  });
+
   it("starts from where a grown item has put the others", () => {
-    layOut(100);
+    layOut(() => 100);
     const made = recordAnimate();
     const { rerender } = render(list("ab"));
     vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (
@@ -443,20 +487,10 @@ describe("AnimatedList", () => {
     ) {
       return items().indexOf(this) * 50 + (this.textContent === "b" ? 80 : 0);
     });
-    act(() => triggerResize(items()[0] as Element, 300, 130));
     rerender(list("zab"));
     expect(moves(made)).toEqual([
       ["a", "0px -50px"],
       ["b", "0px -50px"],
     ]);
-  });
-
-  it("watches the size of each item while it is there", () => {
-    const watched = () => [...MockResizeObserver.instances].flatMap((o) => [...o.elements]);
-    const { rerender } = render(list("ab"));
-    const [a, b] = items();
-    expect(watched()).toEqual([root(), a, b]);
-    rerender(list("zb"));
-    expect(watched()).toEqual([root(), b, items()[0]]);
   });
 });

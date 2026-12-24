@@ -48,12 +48,23 @@ const atRest = (page: Page) =>
     )
     .toBe(0);
 
-/** Clicks "Add", and waits until React has drawn the new list: after a click from script it does so in a later task. */
-const add = (page: Page) =>
-  page.evaluate(async () => {
-    [...document.querySelectorAll("button")].find((b) => b.textContent === "Add")?.click();
-    await new Promise((resolve) => setTimeout(resolve));
-  });
+/**
+ * Clicks `button`, which adds an item, waits until React has drawn it, and stops every animation there:
+ * on a busy machine one could end before the test's next look. Gives how each item starts to slide.
+ */
+const add = (page: Page, button = "Add") =>
+  page.evaluate(async (button) => {
+    const items = () => [...document.querySelectorAll("li")];
+    const { length } = items();
+    [...document.querySelectorAll("button")].find((b) => b.textContent === button)?.click();
+    while (items().length === length) await new Promise((resolve) => setTimeout(resolve));
+    return items().map((el) => {
+      const all = el.getAnimations();
+      for (const animation of all) animation.pause();
+      const frames = all.flatMap((a) => (a.effect as KeyframeEffect).getKeyframes()[0] ?? []);
+      return frames.flatMap(({ translate }) => (translate ? [String(translate)] : []));
+    });
+  }, button);
 
 test("an item rises over its light, and keeps nothing of it", async ({ page }) => {
   const root = await open(page, "Slow");
@@ -88,7 +99,8 @@ test("three hundred items have settled within 1.35 seconds", async ({ page }) =>
       .map((animation) => Number(animation.effect?.getComputedTiming().endTime)),
   );
   expect(ends).toHaveLength(300);
-  expect(Math.max(...ends)).toBeLessThanOrEqual(1350);
+  // The scene waits ten seconds first.
+  expect(Math.max(...ends)).toBeLessThanOrEqual(11_350);
 });
 
 test("shows every item without script, and at once under reduced motion", async ({ page }) => {
@@ -145,13 +157,9 @@ test("something above the list that grows doesn't count as a move", async ({ pag
     banner.style.height = "100px";
     el.before(banner);
   });
-  await add(page);
-  const from = await root.locator("li", { hasText: "Row 1" }).evaluate((el) => {
-    const [animation] = el.getAnimations();
-    return (animation?.effect as KeyframeEffect | undefined)?.getKeyframes()[0]?.translate;
-  });
   // One row and a gap.
-  expect(from).toBe("0px -72px");
+  const slide = ["0px -72px"];
+  expect(await add(page)).toEqual([[], slide, slide, slide, slide]);
 });
 
 test("under reduced motion an item is simply there, and nothing slides", async ({ page }) => {
@@ -220,7 +228,53 @@ for (const [scene, scroller, top] of [
     expect(before).toBeGreaterThan(0);
     expect(tops.filter((top) => Math.abs(top - before) > 1)).toEqual([]);
   });
+
+  test(`${scene}: the rows below stay put when the top one in view goes`, async ({ page }) => {
+    await open(page, scene);
+    await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
+    await atRest(page);
+    const { before, tops } = await follow(page.getByTestId("row-6"), "Dismiss 3");
+    await expect(page.getByTestId("row-3")).toHaveCount(0);
+    expect(before).toBeGreaterThan(0);
+    expect(tops.filter((top) => Math.abs(top - before) > 1)).toEqual([]);
+  });
+
+  test(`${scene}: the rows below close the gap when one further down goes`, async ({ page }) => {
+    await open(page, scene);
+    await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
+    await atRest(page);
+    const above = page.getByTestId("row-4");
+    const start = await above.evaluate((el) => el.getBoundingClientRect().top);
+    const { before, tops } = await follow(page.getByTestId("row-6"), "Dismiss 5", 2);
+    // Within two frames it has set out, and is not there yet.
+    expect(tops[1]).toBeLessThanOrEqual(before + 1);
+    expect(tops[1]).toBeGreaterThan(before - 60);
+    expect(await above.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(start, 0);
+    await atRest(page);
+    const end = await page.getByTestId("row-6").evaluate((el) => el.getBoundingClientRect().top);
+    expect(end).toBeCloseTo(before - 60, 0);
+  });
 }
+
+test("a list that is shown with a new item in it has nothing to slide from", async ({ page }) => {
+  await open(page, "Hidden");
+  await atRest(page);
+  await page.getByRole("button", { name: "Hide" }).click();
+  await expect(page.locator("li").first()).toBeHidden();
+  // Long enough for whatever watches the sizes of the items to have run.
+  await page.waitForTimeout(200);
+  expect(await add(page, "Show with news")).toEqual([[], [], [], []]);
+});
+
+test("a list that gets a new item just after it is shown slides by one row", async ({ page }) => {
+  await open(page, "Hidden");
+  await atRest(page);
+  await page.getByRole("button", { name: "Hide" }).click();
+  await expect(page.locator("li").first()).toBeHidden();
+  await page.waitForTimeout(200);
+  const slide = ["0px -60px"];
+  expect(await add(page, "Show, then get news")).toEqual([[], slide, slide, slide]);
+});
 
 test("an item that grew is where the next one starts from", async ({ page }) => {
   await open(page, "Fixed");
