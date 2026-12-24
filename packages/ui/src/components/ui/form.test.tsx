@@ -159,7 +159,9 @@ describe("Form", () => {
     const { container } = render(<SignUp />);
     const spoken = container.querySelector("[aria-live=polite]");
     await userEvent.type(field("Email"), "ada@example.com{Enter}");
-    expect(await screen.findByText("This email has an account already.")).toBeVisible();
+    // Not by its text alone: on a busy machine the live region has said it by now.
+    const error = { selector: "[data-slot=field-error]" };
+    expect(await screen.findByText("This email has an account already.", error)).toBeVisible();
     expect(field("Email")).toHaveFocus();
     await waitFor(() => expect(spoken).toHaveTextContent("This email has an account already."));
     // The server's error still stands in the way, and is said again.
