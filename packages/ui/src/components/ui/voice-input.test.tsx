@@ -62,6 +62,17 @@ function Demo({
   );
 }
 
+/** Without a form and a text, as for a message that is spoken. */
+function Bare() {
+  const [state, setState] = useState<VoiceInputState>("idle");
+  return (
+    <VoiceInput state={state} onStart={() => setState("recording")} onStop={() => setState("idle")}>
+      <VoiceInputBar />
+      <VoiceInputButton />
+    </VoiceInput>
+  );
+}
+
 const button = (name = "Dictate") => screen.getByRole("button", { name });
 const bar = () => screen.queryByRole("group", { name: "Voice input" });
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
@@ -128,8 +139,31 @@ describe("VoiceInput", () => {
     await userEvent.keyboard("{Escape}");
     expect(calls.onCancel).toHaveBeenCalledOnce();
     expect(outside).not.toHaveBeenCalled();
-    await userEvent.keyboard("{Escape}");
+    // The next one is for the tooltip of the button, as on every icon button, and then for the dialog.
+    await userEvent.keyboard("{Escape}{Escape}");
     expect(outside).toHaveBeenCalledOnce();
+    expect(calls.onCancel).toHaveBeenCalledOnce();
+  });
+
+  it("cancels with Escape on the button while the words are written down", async () => {
+    const outside = vi.fn();
+    render(
+      // biome-ignore lint/a11y/noStaticElementInteractions: stands for a dialog
+      <div onKeyDown={outside}>
+        <Demo begin="transcribing" />
+      </div>,
+    );
+    act(() => button("Writing it down").focus());
+    await userEvent.keyboard("{Escape}");
+    expect(calls.onCancel).toHaveBeenCalledOnce();
+    expect(outside).not.toHaveBeenCalled();
+  });
+
+  it("goes from a bar without a text to the button", async () => {
+    render(<Bare />);
+    await userEvent.click(button());
+    await userEvent.click(button("Done"));
+    expect(button()).toHaveFocus();
   });
 
   it("shows the words, those that may change apart", () => {
@@ -151,9 +185,9 @@ describe("VoiceInput", () => {
     await userEvent.click(button("Pause"));
     expect(calls.onPause).toHaveBeenCalledOnce();
     rerender(<Demo state="paused" startedAt={1000} pausedAt={66_000} {...both} />);
-    expect(button("Go on")).toHaveFocus();
+    expect(button("Continue")).toHaveFocus();
     expect(bar()).toHaveTextContent("1:05");
-    await userEvent.click(button("Go on"));
+    await userEvent.click(button("Continue"));
     expect(calls.onResume).toHaveBeenCalledOnce();
   });
 

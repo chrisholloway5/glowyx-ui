@@ -63,7 +63,7 @@ export interface VoiceInputLabels {
   done: string;
   /** Default `"Pause"`. */
   pause: string;
-  /** Default `"Go on"`. */
+  /** Default `"Continue"`. */
   resume: string;
   /** The cross beside an error. Default `"Dismiss"`. */
   dismiss: string;
@@ -103,7 +103,7 @@ const englishLabels: VoiceInputLabels = {
   cancel: "Cancel",
   done: "Done",
   pause: "Pause",
-  resume: "Go on",
+  resume: "Continue",
   dismiss: "Dismiss",
   asking: "Allow the microphone to begin.",
   listening: "Listening",
@@ -167,6 +167,8 @@ interface Voice {
   /** Pauses or goes on. */
   rest: (() => void) | undefined;
   region: ReactNode;
+  /** The microphone, for a bar that has no text to give the focus to. */
+  button: RefObject<HTMLElement | null>;
   labels: VoiceInputLabels;
 }
 
@@ -240,6 +242,7 @@ export function VoiceInput({
   const labels = { ...englishLabels, ...ownLabels };
   const problem = state === "error" ? labels.error(error ?? "failed") : undefined;
   const [armed, setArmed] = useState(false);
+  const button = useRef<HTMLElement>(null);
 
   const cancelled = useRef(false);
   const start = useStableCallback(onStart);
@@ -285,7 +288,7 @@ export function VoiceInput({
 
   const voice: Voice = {
     ...{ state, meter, startedAt, pausedAt, problem, transcript, interim, silent },
-    ...{ start, stop, armed, region, labels },
+    ...{ start, stop, armed, region, button, labels },
     hasStream: stream !== null,
     arm: setArmed,
     cancel: onCancel && cancelNow,
@@ -365,9 +368,10 @@ export const VoiceInputButton = forwardRef<HTMLElement, VoiceInputButtonProps>(
       onContextMenu,
       ...props
     },
-    ref,
+    forwardedRef,
   ) {
     const voice = useVoice("VoiceInputButton");
+    const ref = useMergedRefs<HTMLElement>(voice.button, forwardedRef);
     const { state, labels, problem, armed, arm, start, stop, cancel } = voice;
     const live = isLive(state);
     const busy = live || state === "asking";
@@ -430,7 +434,19 @@ export const VoiceInputButton = forwardRef<HTMLElement, VoiceInputButtonProps>(
     );
 
     return (
-      <span data-slot="voice-input-button-frame" className="relative isolate inline-flex shrink-0">
+      <span
+        data-slot="voice-input-button-frame"
+        className="relative isolate inline-flex shrink-0"
+        // Here and on its way down: the button hears no key while it waits, and its tooltip would keep it.
+        onKeyDownCapture={(event) => {
+          if (event.key !== "Escape" || state === "idle" || state === "error" || !cancel) return;
+          // Not also the dialog that the prompt may stand in.
+          event.preventDefault();
+          event.stopPropagation();
+          letBe();
+          cancel();
+        }}
+      >
         {state === "recording" && !armed && <Loudness />}
         <IconButton
           ref={ref}
@@ -479,20 +495,12 @@ export const VoiceInputButton = forwardRef<HTMLElement, VoiceInputButtonProps>(
           }}
           onKeyDown={(event) => {
             onKeyDown?.(event);
-            if (event.defaultPrevented) return;
-            if (event.key === "Escape" && busy && cancel) {
-              // Not also the dialog that the prompt may stand in.
+            if (event.defaultPrevented || !isPress(event)) return;
+            // A key that is held would begin, and end what it began.
+            if (event.repeat) event.preventDefault();
+            else if (holds && !busy) {
               event.preventDefault();
-              event.stopPropagation();
-              letBe();
-              cancel();
-            } else if (isPress(event)) {
-              // A key that is held would begin, and end what it began.
-              if (event.repeat) event.preventDefault();
-              else if (holds && !busy) {
-                event.preventDefault();
-                hold(event.key, event.currentTarget);
-              }
+              hold(event.key, event.currentTarget);
             }
           }}
           onKeyUp={(event) => {
@@ -527,8 +535,8 @@ export const VoiceInputButton = forwardRef<HTMLElement, VoiceInputButtonProps>(
 
 export interface VoiceInputBarOwnProps {
   /**
-   * What takes the focus when the bar goes while it had it. Default: the text in the bar, or else the
-   * text of the form it stands in.
+   * What takes the focus when the bar goes while it had it. Default: the text in the bar, that of the
+   * form it stands in, or else the VoiceInputButton.
    */
   finalFocus?: RefObject<HTMLElement | null> | undefined;
   /**
@@ -597,7 +605,8 @@ function Heard() {
         data-slot="voice-input-words"
         // By the direction of the words, not of the page: their end is what has to stay.
         dir="auto"
-        className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap text-sm"
+        // They fade out where they are cut off. A short text begins after the faded edge.
+        className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap ps-3 text-sm ltr:mask-[linear-gradient(to_right,transparent,black_0.75rem)] rtl:mask-[linear-gradient(to_left,transparent,black_0.75rem)]"
       >
         <span data-slot="voice-input-line" className="me-auto shrink-0">
           {transcript}
@@ -629,7 +638,7 @@ export const VoiceInputBar = forwardRef<HTMLElement, VoiceInputBarProps>(functio
   { finalFocus, children, ...props },
   forwardedRef: ForwardedRef<HTMLElement>,
 ) {
-  const { state, problem, labels, cancel, stop, rest } = useVoice("VoiceInputBar");
+  const { state, problem, labels, cancel, stop, rest, button } = useVoice("VoiceInputBar");
   const root = useRef<HTMLElement>(null);
   const text = useRef<HTMLDivElement>(null);
   const done = useRef<HTMLElement>(null);
@@ -643,7 +652,8 @@ export const VoiceInputBar = forwardRef<HTMLElement, VoiceInputBarProps>(functio
       ? done.current
       : (finalFocus?.current ??
         text.current?.querySelector<HTMLElement>("textarea, input, [contenteditable]") ??
-        root.current?.closest("form")?.querySelector("textarea")),
+        root.current?.closest("form")?.querySelector("textarea") ??
+        button.current),
   );
   // What can't be seen loses the focus, and the keyboard would begin again at the top of the page.
   useIsomorphicLayoutEffect(() => {
@@ -695,27 +705,32 @@ export const VoiceInputBar = forwardRef<HTMLElement, VoiceInputBarProps>(functio
     },
     children: (
       <>
-        {overText && (
-          <div
-            ref={text}
-            data-slot="voice-input-text"
-            className={cn("min-w-0", covered && "invisible")}
-          >
-            {children}
-          </div>
-        )}
-        {covered && (
-          // biome-ignore lint/a11y/useSemanticElements: a fieldset brings a line and a least width.
-          <div
-            role="group"
-            aria-label={labels.bar}
-            data-slot="voice-input-controls"
-            className={cn(
-              "flex items-center gap-1 px-2",
-              overText ? "absolute inset-0" : "min-h-12",
+        {(overText || covered) && (
+          // Both in one cell: as high as the text, and higher only where a sentence needs more lines.
+          <div data-slot="voice-input-place" className="grid grid-cols-[minmax(0,1fr)]">
+            {overText && (
+              <div
+                ref={text}
+                data-slot="voice-input-text"
+                className={cn("col-start-1 row-start-1 min-w-0", covered && "invisible")}
+              >
+                {children}
+              </div>
             )}
-          >
-            {controls}
+            {covered && (
+              // biome-ignore lint/a11y/useSemanticElements: a fieldset brings a line and a least width.
+              <div
+                role="group"
+                aria-label={labels.bar}
+                data-slot="voice-input-controls"
+                className={cn(
+                  "col-start-1 row-start-1 flex min-w-0 items-center gap-1 px-2",
+                  !overText && "min-h-12",
+                )}
+              >
+                {controls}
+              </div>
+            )}
           </div>
         )}
         {problem && (

@@ -63,3 +63,18 @@ test("a hold that is slid off is thrown away, and a short press goes on", async 
   await page.keyboard.press("Escape");
   await expect(page.locator("output")).toHaveText("thrown away");
 });
+
+test("the prompt grows where a sentence needs more lines than the text has", async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 600 });
+  await open(page);
+  await page.getByRole("button", { name: "Dictate" }).click();
+  const bar = page.locator("form [data-slot=voice-input-controls]");
+  await page.locator("form [data-slot=voice-input-sentence]").evaluate((el) => {
+    el.textContent = "We can't hear you. Is the microphone on?";
+  });
+  const inside = await page.locator("form [data-slot=voice-input-sentence]").boundingBox();
+  const box = await bar.boundingBox();
+  if (!inside || !box) throw new Error("not drawn");
+  expect(inside.y).toBeGreaterThanOrEqual(box.y);
+  expect(inside.y + inside.height).toBeLessThanOrEqual(box.y + box.height);
+});

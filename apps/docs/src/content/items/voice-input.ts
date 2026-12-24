@@ -82,7 +82,7 @@ const barProps: PropDocs<Omit<VoiceInputBarOwnProps, "children">> = {
   finalFocus: {
     type: "RefObject<HTMLElement | null>",
     description:
-      "What takes the focus when the bar goes while it had it. Default: the text in the bar, or else that of the form.",
+      "What takes the focus when the bar goes while it had it. Default: the text in the bar, that of the form, or else the button.",
   },
 };
 
@@ -185,7 +185,7 @@ export default {
       id: "service",
       title: "While your service writes it down",
       text: 'Pass `state="transcribing"` from the moment you have the sound until the words are there. The button then waits, and the cross still cancels: leave the answer alone if it comes after that.',
-      code: 'const [writing, setWriting] = useState(false);\nconst voice = useVoiceRecorder({\n  onComplete: async (sound) => {\n    setWriting(true);\n    insertText(await transcribe(sound), { spaced: true });\n    setWriting(false);\n  },\n});\n\n<VoiceInput {...voice} state={writing ? "transcribing" : voice.state} />',
+      code: 'const [writing, setWriting] = useState(false);\nconst voice = useVoiceRecorder({\n  onComplete: async (sound) => {\n    setWriting(true);\n    try {\n      insertText(await transcribe(sound), { spaced: true });\n    } finally {\n      setWriting(false);\n    }\n  },\n});\n\n<VoiceInput {...voice} state={writing ? "transcribing" : voice.state} />',
     },
     {
       id: "hold",
@@ -195,7 +195,7 @@ export default {
     {
       id: "bar",
       title: "The bar over the text",
-      text: "Put the text into VoiceInputBar and the bar takes its place at the same height, while the text keeps its words and its caret, so that `insertText` puts the new words where people were. Without a text in it, the bar is a row that is there only while it listens.",
+      text: "Put the text into VoiceInputBar and the bar takes its place at the same height, or a little higher where a sentence needs more lines, while the text keeps its words and its caret, so that `insertText` puts the new words where people were. Without a text in it, the bar is a row that is there only while it listens.",
     },
   ],
   props: [
@@ -236,7 +236,7 @@ export default {
     { keys: "Tab", action: "To Cancel, Pause and Done in the bar." },
   ],
   accessibility:
-    "The button changes its name, from “Dictate” to “Stop dictating”, and has no pressed state besides. That it listens, pauses, stops, can't hear anything or fails is announced; the words that run by and the time are not. The picture of the voice is hidden from screen readers. The bar is a group with a name. When it goes and had the focus, the focus goes to the text. An error stands in words under the text, which can be used all the while.",
+    "The button changes its name, from “Dictate” to “Stop dictating”, and has no pressed state besides. That it listens, pauses, stops, can't hear anything or fails is announced; the words that run by and the time are not. The picture of the voice is hidden from screen readers. The bar is a group with a name. When it goes and had the focus, the focus goes to the text, or to the button where there is none. An error stands in words under the text, which can be used all the while.",
   motion:
     "The ring round the button and the waves follow the voice, without rendering. With reduced motion the ring stands still and the waves change four times a second.",
   size: {
