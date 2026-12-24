@@ -22,7 +22,7 @@ export default function Home() {
               Get started
             </Link>
             <Link
-              href="/docs/components/button/"
+              href="/docs/components/"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               Browse components

@@ -16,6 +16,7 @@ async function tabTo(page: Page, target: Locator) {
 for (const path of [
   "/",
   "/docs/getting-started/",
+  "/docs/components/",
   ...componentSlugs.map((slug) => `/docs/components/${slug}/`),
   ...blockDocs.flatMap(({ slug }) => [`/docs/blocks/${slug}/`, `/blocks/${slug}/`]),
 ]) {
@@ -51,6 +52,30 @@ test("theme toggle switches and remembers dark mode", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
 });
+
+test("Browse components leads to a list of every component, with what each one is", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Browse components" }).click();
+  await expect(page).toHaveURL(/\/docs\/components\/$/);
+  const items = page.locator("main li");
+  await expect(items).toHaveCount(componentDocs.length + blockDocs.length);
+  for (const { title, description } of [...componentDocs, ...blockDocs])
+    await expect(
+      items.filter({ has: page.getByRole("link", { name: title, exact: true }) }),
+    ).toContainText(description);
+});
+
+for (const [from, title] of [
+  ["/docs/", "Getting started"],
+  ["/docs/blocks/", "Components"],
+] as const) {
+  test(`${from} leads to ${title}`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page.locator("main h1")).toHaveText(title);
+  });
+}
 
 for (const width of [390, 1440]) {
   test(`a long command stops short of its Copy button at ${width}px`, async ({ page }) => {
