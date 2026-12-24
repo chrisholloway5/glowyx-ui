@@ -17,6 +17,7 @@ import type {
   Key,
   Note,
   PageItem,
+  StylesItem,
   ThemeItem,
 } from "./item.ts";
 import { categories, hasPage, isDrawn, itemHref } from "./kinds.ts";
@@ -107,8 +108,10 @@ const OUR_THEME = [
   fence("bash", add(["theme"])),
 ];
 
+type WithExamples = DrawnItem | HookItem | StylesItem;
+
 /** "button-loading" on Button's page → "Loading". The same heading as on the page. */
-export function exampleTitle(key: string, { id, exampleTitles }: DrawnItem | HookItem): string {
+export function exampleTitle(key: string, { id, exampleTitles }: WithExamples): string {
   const titles: Readonly<Record<string, string>> | undefined = exampleTitles;
   const named = titles?.[key];
   if (named) return named;
@@ -138,12 +141,20 @@ export function neededFor(id: string, snippets: Parts) {
 
 const example = (key: string) => readRepo(`apps/docs/src/examples/${key}.tsx`);
 
-function installation(item: DrawnItem | HookItem, snippets: Parts): Parts {
-  const { pieces, packages } = neededFor(item.id, snippets);
+/** The commands for what the code on a page needs beside the piece. */
+function alsoNeeds({ pieces, packages }: ReturnType<typeof neededFor>): Parts {
   const others = [
     ...(pieces.length > 0 ? [add(pieces)] : []),
     ...(packages.length > 0 ? [`npm install ${packages.join(" ")}`] : []),
   ];
+  return others.length > 0
+    ? ["The usage and the examples below also need:", fence("bash", others.join("\n"))]
+    : [];
+}
+
+function installation(item: DrawnItem | HookItem, snippets: Parts): Parts {
+  const needed = neededFor(item.id, snippets);
+  const { packages } = needed;
   return [
     "## Installation",
     "### Install the package",
@@ -160,9 +171,7 @@ function installation(item: DrawnItem | HookItem, snippets: Parts): Parts {
     "### Copy the source",
     fence("bash", add([item.id])),
     COPY_NEEDS,
-    ...(others.length > 0
-      ? ["The usage and the examples below also need:", fence("bash", others.join("\n"))]
-      : []),
+    ...alsoNeeds(needed),
     ...(item.kind === "hook" ? [] : OUR_THEME),
     GETTING_STARTED,
   ];
@@ -180,7 +189,7 @@ function usage(item: DrawnItem | HookItem): Parts {
   ];
 }
 
-const examples = (item: DrawnItem | HookItem): Parts => [
+const examples = (item: WithExamples): Parts => [
   "## Examples",
   ...item.examples.flatMap((key) => [`### ${exampleTitle(key, item)}`, fence("tsx", example(key))]),
 ];
@@ -273,10 +282,47 @@ const block = (item: BlockItem): Parts => {
   ];
 };
 
+/** The CSS of a theme, a preset, a mode or a style. What stands over it is for whoever changes it in the repository. */
+const themeFile = (item: ThemeItem | StylesItem) =>
+  readRepo(sourceOf(item) ?? "").replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "");
+
+/** Classes to use one by one: the CLI copies their file, where a theme's variables go into the app's stylesheet. */
+const styles = (item: StylesItem): Parts => {
+  const needed = neededFor(item.id, [item.usage, ...item.examples.map(example)]);
+  return [
+    "## Installation",
+    "### Install the package",
+    fence("bash", ["npm install glowyx-ui", ...needed.packages].join(" ")),
+    "With Tailwind CSS v4, in the main stylesheet. Tailwind then writes only the classes that the project uses:",
+    fence(
+      "css",
+      `@import "tailwindcss";\n@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/${item.id}.css";`,
+    ),
+    "Without Tailwind, in the root layout or entry file. This file has every class, and none with `hover:` or `dark:` before it:",
+    fence("tsx", `import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/plain/${item.id}.css";`),
+    "### Copy the source",
+    fence("bash", add([item.id])),
+    "The CLI puts the file into the folder `styles` beside `package.json`. Import it in the main stylesheet, after Tailwind:",
+    fence("css", `@import "../styles/${item.id}.css";`),
+    COPY_NEEDS,
+    ...alsoNeeds(needed),
+    GETTING_STARTED,
+    "## Usage",
+    fence("tsx", item.usage),
+    ...notes(item.notes),
+    ...examples(item),
+    ...accessibility(item.accessibility),
+    "## Its file",
+    fence("css", themeFile(item)),
+  ];
+};
+
 const theme = (item: ThemeItem): Parts => {
   // The default theme comes with the stylesheets themselves.
   const own = item.id !== "theme";
   const line = `"glowyx-ui/themes/${item.id}.css"`;
+  const css = themeFile(item);
+  const [, name] = /\.(theme-[\w-]+)\s*\{/.exec(css) ?? [];
   return [
     "## Installation",
     "### Install the package",
@@ -290,13 +336,18 @@ const theme = (item: ThemeItem): Parts => {
     ),
     "Without Tailwind, in the root layout or entry file:",
     fence("tsx", `import "glowyx-ui/styles.css";${own ? `\nimport ${line};` : ""}`),
+    ...(own && name
+      ? [
+          "Then name it on the `html` element, or on any part of a page that should wear it:",
+          fence("html", `<html class="${name}">`),
+        ]
+      : []),
     "### Copy the source",
     "The CLI writes the variables into the project's stylesheet:",
     fence("bash", add([item.id])),
     ...notes(item.notes),
     "## Its file",
-    // What stands over it is for whoever changes the file in the repository.
-    fence("css", readRepo(sourceOf(item) ?? "").replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "")),
+    fence("css", css),
   ];
 };
 
@@ -311,6 +362,11 @@ const font = (item: FontItem): Parts => {
   const quoted = (values: Parts) => values.map((value) => `"${value}"`).join(", ");
   const variable = font.dependency.startsWith("@fontsource-variable/");
   const sheets = font.weights?.map((each) => `${font.dependency}/${each}.css`) ?? [font.dependency];
+  const settings = [
+    // Google doesn't cut every font into subsets, and next/font takes no list for those.
+    ...(font.subsets.length > 0 ? [`  subsets: [${quoted(font.subsets)}],\n`] : []),
+    ...(font.weights ? [`  weight: [${quoted(font.weights)}],\n`] : []),
+  ].join("");
   const rule = `:root {\n  ${font.variable}: "${font.family}${variable ? " Variable" : ""}", ${font.fallback};\n}`;
   const setIn = font.selector
     ? `\n\n${font.selector} {\n  font-family: var(${font.variable});\n}`
@@ -340,7 +396,7 @@ const font = (item: FontItem): Parts => {
     "### In Next.js",
     fence(
       "tsx",
-      `import { ${font.import} } from "next/font/google";\n\nconst font = ${font.import}({\n  subsets: [${quoted(font.subsets)}],${font.weights ? `\n  weight: [${quoted(font.weights)}],` : ""}\n  variable: "${font.variable}",\n});\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en" className={font.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}`,
+      `import { ${font.import} } from "next/font/google";\n\nconst font = ${font.import}({\n${settings}  variable: "${font.variable}",\n});\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en" className={font.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}`,
     ),
     "### From npm",
     fence("bash", `npm install ${font.dependency}`),
@@ -372,7 +428,8 @@ function partsOf(item: PageItem): Parts {
   if (isDrawn(item)) return drawn(item);
   if (item.kind === "hook") return hook(item);
   if (item.kind === "block") return block(item);
-  return item.kind === "theme" ? theme(item) : font(item);
+  if (item.kind === "font") return font(item);
+  return "examples" in item ? styles(item) : theme(item);
 }
 
 const textOf = (parts: Parts) => `${parts.join("\n\n")}\n`;

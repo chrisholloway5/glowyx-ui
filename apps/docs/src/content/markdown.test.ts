@@ -119,6 +119,34 @@ describe("a piece's page as Markdown", () => {
     expect(there.filter((title) => order.includes(title))).toEqual(order);
   });
 
+  it("says how ready styles come into an app, with Tailwind, without it and as a copy", () => {
+    const text = textOf("effect-shadows");
+    for (const line of [
+      '@import "glowyx-ui/themes/effect-shadows.css";',
+      'import "glowyx-ui/themes/plain/effect-shadows.css";',
+      '@import "../styles/effect-shadows.css";',
+    ])
+      expect(text).toContain(`\n${line}\n`);
+    const there = headingsOf(text).map(([, , title = ""]) => title);
+    const order = ["Installation", "Usage", "Examples", "Keyboard and accessibility", "Its file"];
+    expect(there.filter((title) => order.includes(title))).toEqual(order);
+  });
+
+  it("names the class of each theme that has one", () => {
+    expect(
+      wrong((text, { kind }) => {
+        const [, name] = (kind === "theme" && /^ *\.(theme-[\w-]+) \{/m.exec(text)) || [];
+        return name !== undefined && !text.includes(`<html class="${name}">`);
+      }),
+    ).toEqual([]);
+  });
+
+  it("gives next/font no list of subsets for a font that Google doesn't cut", () => {
+    expect(textOf("font-inter")).toContain('\n  subsets: ["latin"],\n');
+    expect(textOf("font-stix-two-math")).toContain('STIX_Two_Math({\n  weight: ["400"],\n');
+    expect(wrong((text) => text.includes("subsets: []"))).toEqual([]);
+  });
+
   it("writes an address that starts from the page as a whole one", () => {
     expect(textOf("context-menu")).toContain(`(${SITE_URL}/docs/components/menu/)`);
   });
