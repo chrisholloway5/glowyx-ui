@@ -517,6 +517,10 @@
       "types": "./dist/components/ui/fit-text.d.ts",
       "default": "./dist/components/ui/fit-text.js"
     },
+    "./floating-card": {
+      "types": "./dist/components/ui/floating-card.d.ts",
+      "default": "./dist/components/ui/floating-card.js"
+    },
     "./font-fallbacks": {
       "types": "./dist/lib/font-fallbacks.d.ts",
       "default": "./dist/lib/font-fallbacks.js"
@@ -873,6 +877,10 @@
       "types": "./dist/components/ui/payment-mark.d.ts",
       "default": "./dist/components/ui/payment-mark.js"
     },
+    "./permission-prompt": {
+      "types": "./dist/components/ui/permission-prompt.d.ts",
+      "default": "./dist/components/ui/permission-prompt.js"
+    },
     "./phone-input": {
       "types": "./dist/components/ui/phone-input.d.ts",
       "default": "./dist/components/ui/phone-input.js"
@@ -916,6 +924,10 @@
     "./price": {
       "types": "./dist/components/ui/price.d.ts",
       "default": "./dist/components/ui/price.js"
+    },
+    "./process-steps": {
+      "types": "./dist/components/ui/process-steps.d.ts",
+      "default": "./dist/components/ui/process-steps.js"
     },
     "./progress": {
       "types": "./dist/components/ui/progress.d.ts",
@@ -1092,6 +1104,10 @@
     "./settings-list": {
       "types": "./dist/components/ui/settings-list.d.ts",
       "default": "./dist/components/ui/settings-list.js"
+    },
+    "./setup-checklist": {
+      "types": "./dist/components/ui/setup-checklist.d.ts",
+      "default": "./dist/components/ui/setup-checklist.js"
     },
     "./shimmer-text": {
       "types": "./dist/components/effects/shimmer-text.d.ts",

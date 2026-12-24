@@ -1142,6 +1142,24 @@ export {
   type FileTypeIconProps,
 } from "./components/ui/file-type-icon.js";
 export { FitText, type FitTextOwnProps, type FitTextProps } from "./components/ui/fit-text.js";
+export {
+  FloatingCard,
+  FloatingCardActions,
+  type FloatingCardActionsProps,
+  FloatingCardClose,
+  type FloatingCardCloseOwnProps,
+  type FloatingCardCloseProps,
+  FloatingCardDescription,
+  type FloatingCardDescriptionProps,
+  type FloatingCardDetails,
+  FloatingCardMedia,
+  type FloatingCardMediaProps,
+  type FloatingCardMoment,
+  type FloatingCardOwnProps,
+  type FloatingCardProps,
+  FloatingCardTitle,
+  type FloatingCardTitleProps,
+} from "./components/ui/floating-card.js";
 export { Form, type FormProps } from "./components/ui/form.js";
 export {
   FieldMark,
@@ -1801,6 +1819,23 @@ export {
   type PaymentMarksProps,
 } from "./components/ui/payment-mark.js";
 export {
+  type PermissionAnswer,
+  type PermissionBrowser,
+  type PermissionName,
+  type PermissionObstacle,
+  PermissionPrompt,
+  type PermissionPromptContext,
+  type PermissionPromptDetails,
+  type PermissionPromptLabels,
+  type PermissionPromptOwnProps,
+  type PermissionPromptProps,
+  type PermissionResults,
+  type PermissionStatusName,
+  type UsePermissionOptions,
+  type UsePermissionReturn,
+  usePermission,
+} from "./components/ui/permission-prompt.js";
+export {
   PhoneInput,
   type PhoneInputDetails,
   type PhoneInputLabels,
@@ -1888,6 +1923,26 @@ export {
   type PriceUnitOwnProps,
   type PriceUnitProps,
 } from "./components/ui/price.js";
+export {
+  ProcessStep,
+  ProcessStepContent,
+  type ProcessStepContentProps,
+  ProcessStepMeta,
+  type ProcessStepMetaOwnProps,
+  type ProcessStepMetaProps,
+  type ProcessStepOwnProps,
+  type ProcessStepProps,
+  type ProcessStepStatus,
+  ProcessSteps,
+  type ProcessStepsLabels,
+  type ProcessStepsOwnProps,
+  type ProcessStepsPlace,
+  type ProcessStepsProps,
+  ProcessStepsSummary,
+  type ProcessStepsSummaryProps,
+  ProcessStepTitle,
+  type ProcessStepTitleProps,
+} from "./components/ui/process-steps.js";
 export {
   Progress,
   ProgressLabel,
@@ -2144,6 +2199,29 @@ export {
   type SettingsRowOwnProps,
   type SettingsRowProps,
 } from "./components/ui/settings-list.js";
+export {
+  SetupChecklist,
+  SetupChecklistAction,
+  type SetupChecklistActionOwnProps,
+  type SetupChecklistActionProps,
+  SetupChecklistContent,
+  type SetupChecklistContentOwnProps,
+  type SetupChecklistContentProps,
+  SetupChecklistDone,
+  type SetupChecklistDoneProps,
+  type SetupChecklistExpandedDetails,
+  SetupChecklistHeader,
+  type SetupChecklistHeaderOwnProps,
+  type SetupChecklistHeaderProps,
+  SetupChecklistItem,
+  type SetupChecklistItemDetails,
+  type SetupChecklistItemOwnProps,
+  type SetupChecklistItemProps,
+  type SetupChecklistLabels,
+  type SetupChecklistOpenDetails,
+  type SetupChecklistOwnProps,
+  type SetupChecklistProps,
+} from "./components/ui/setup-checklist.js";
 export {
   ShowMore,
   type ShowMoreChangeDetails,

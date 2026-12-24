@@ -190,13 +190,17 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Empty State](https://chrisholloway5.github.io/glowyx-ui/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
+| [Floating Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/floating-card/) | A small card in a corner for news or a question, that leaves the page in use. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Load State](https://chrisholloway5.github.io/glowyx-ui/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://chrisholloway5.github.io/glowyx-ui/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
+| [Permission Prompt](https://chrisholloway5.github.io/glowyx-ui/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
+| [Process Steps](https://chrisholloway5.github.io/glowyx-ui/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
 | [Result](https://chrisholloway5.github.io/glowyx-ui/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
 | [Selection Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/selection-bar/) | Appears when things are selected, says how many and offers what to do with them. |
+| [Setup Checklist](https://chrisholloway5.github.io/glowyx-ui/docs/components/setup-checklist/) | The first things to do in a new account, with how far one has got. |
 | [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
 | [Skeleton Layouts](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
 | [Spinner](https://chrisholloway5.github.io/glowyx-ui/docs/components/spinner/) | A spinning mark that says something is loading. |

@@ -75,7 +75,10 @@ const words: SetupChecklistLabels = {
 };
 
 export interface SetupChecklistItemDetails {
-  /** `item-done`: the open one got done. `trigger-press`: somebody did it. `none`: find in page did. */
+  /**
+   * `item-done`: the open one got done. `trigger-press`: somebody did it. `none`: find in page did, or
+   * the items came only now.
+   */
   reason: "trigger-press" | "item-done" | "none";
   /** The browser's event, when there was one. */
   event: Event | undefined;
@@ -348,14 +351,21 @@ export const SetupChecklist = forwardRef<HTMLElement, SetupChecklistProps>(funct
 
   const { announce, region } = useAnnounce();
   const list = useRef<HTMLDivElement>(null);
-  const doneIds = items.filter(({ isDone }) => isDone).map(({ id }) => id);
-  const before = useRef<string[] | undefined>(undefined);
+  const before = useRef<Item[]>(items);
   // No dependencies: it compares by itself, and the lists are new at each render.
   useEffect(() => {
     const last = before.current;
-    before.current = doneIds;
-    const news = last && items.filter(({ id, isDone }) => isDone && !last.includes(id));
-    if (!news?.length) return;
+    before.current = items;
+    if (last.length === 0 && items.length > 0 && item === null && defaultItem === undefined) {
+      // At first there was none to open. An owner of `item` has said null, and means it.
+      if (itemProp === undefined) setItem(nextOf(items), { reason: "none", event: undefined });
+      return;
+    }
+    // One that comes into the list and is done already is no news.
+    const news = items.filter(
+      ({ id, isDone }) => isDone && last.some((each) => each.id === id && !each.isDone),
+    );
+    if (news.length === 0) return;
     const [one] = news;
     if (isAllDone && news.some((each) => counted.includes(each))) announce(say.allDone);
     else if (news.length === 1 && one) announce(say.itemDone(one.title, done, total));

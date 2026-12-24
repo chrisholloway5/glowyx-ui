@@ -177,6 +177,26 @@ describe("SetupChecklist", () => {
     }
   });
 
+  it("opens the first of items that come later, and says nothing of what was done before", async () => {
+    vi.useFakeTimers();
+    try {
+      const list = (loaded: typeof steps) => (
+        <SetupChecklist value={["profile"]}>
+          {loaded.map((step) => (
+            <Step key={step.id} {...step} />
+          ))}
+        </SetupChecklist>
+      );
+      const { rerender } = render(list([]));
+      rerender(list(steps));
+      expect(isOpen(/Invite/)).toBe(true);
+      await speak();
+      expect(said()).toBe("");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("locks later items of a sequential one, and says why", () => {
     const { rerender } = render(<List sequential />);
     expect(button(/logo/)).toBeInTheDocument();

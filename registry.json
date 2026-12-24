@@ -1749,6 +1749,18 @@
       ]
     },
     {
+      "name": "floating-card",
+      "type": "registry:ui",
+      "title": "Floating Card",
+      "description": "A small card in a corner for news or a question, that leaves the page in use.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/floating-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-message",
       "type": "registry:ui",
       "title": "Inline Message",
@@ -1780,6 +1792,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/loading-overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "permission-prompt",
+      "type": "registry:ui",
+      "title": "Permission Prompt",
+      "description": "Explains why before the browser asks for camera, place or notifications.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/permission-prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "process-steps",
+      "type": "registry:ui",
+      "title": "Process Steps",
+      "description": "Follows a job that runs in steps: what is done, what runs, what failed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/process-steps.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1828,6 +1864,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/selection-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "setup-checklist",
+      "type": "registry:ui",
+      "title": "Setup Checklist",
+      "description": "The first things to do in a new account, with how far one has got.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/setup-checklist.tsx",
           "type": "registry:ui"
         }
       ]

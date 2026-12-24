@@ -172,6 +172,7 @@ import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
 import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
+import floatingCardItem from "../content/items/floating-card.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
 import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
 import fontAmiriItem from "../content/items/font-amiri.ts";
@@ -437,6 +438,7 @@ import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
+import permissionPromptItem from "../content/items/permission-prompt.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
@@ -455,6 +457,7 @@ import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import priceItem from "../content/items/price.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
+import processStepsItem from "../content/items/process-steps.ts";
 import progressItem from "../content/items/progress.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
@@ -512,6 +515,7 @@ import selectionBarItem from "../content/items/selection-bar.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
+import setupChecklistItem from "../content/items/setup-checklist.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
@@ -860,13 +864,17 @@ export const items: readonly Item[] = [
   calloutItem,
   circularProgressItem,
   emptyStateItem,
+  floatingCardItem,
   inlineMessageItem,
   loadStateItem,
   loadingOverlayItem,
+  permissionPromptItem,
+  processStepsItem,
   progressItem,
   resultItem,
   resultMarkItem,
   selectionBarItem,
+  setupChecklistItem,
   skeletonItem,
   skeletonLayoutsItem,
   spinnerItem,
