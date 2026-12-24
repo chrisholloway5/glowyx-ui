@@ -54,6 +54,7 @@ const soundPages = [
   "sound-folded",
   "sound-loading",
   "sound-marquee",
+  "sound-squeezed",
   "sound-ticker",
 ];
 

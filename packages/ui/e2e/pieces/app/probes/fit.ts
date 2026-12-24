@@ -88,6 +88,8 @@ function waits(text: Element, by: Element): boolean {
     box.left >= clip.right - 1 ||
     box.bottom <= clip.top + 1 ||
     box.top >= clip.bottom - 1;
+  // A label that has no room is squeezed to nothing by its own box: a chart's, say, whose table has the number.
+  if ((clip.width <= 1.5 || clip.height <= 1.5) && text.closest("[aria-hidden=true]")) return true;
   // Letters that an effect hides from screen readers are still there to be read, so not when half shows.
   if (outside && text.closest("[aria-hidden=true]")) return true;
   let part = text;
