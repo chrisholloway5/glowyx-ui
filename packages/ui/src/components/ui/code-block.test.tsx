@@ -171,6 +171,18 @@ describe("CodeBlock", () => {
     expect(screen.getByRole("tab", { selected: true })).toHaveTextContent(/^npm$/);
   });
 
+  it("shows the first file when the one that showed has gone", async () => {
+    const user = userEvent.setup();
+    const files = ["a.ts", "b.ts", "c.ts"].map((title) => ({ title, code: `// ${title}` }));
+    const { rerender } = render(<CodeBlock files={files} />);
+    await user.click(screen.getByRole("tab", { name: "c.ts" }));
+    rerender(<CodeBlock files={files.slice(0, 2)} />);
+    await waitFor(() =>
+      expect(screen.getByRole("tabpanel", { name: "a.ts" })).toHaveTextContent("// a.ts"),
+    );
+    expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("a.ts");
+  });
+
   it("folds and wraps, in the words it is given", async () => {
     const user = userEvent.setup();
     const text = Array.from({ length: 30 }, (_, i) => `    line ${i + 1}`).join("\n");
