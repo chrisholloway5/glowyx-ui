@@ -57,7 +57,7 @@ const priceProps: PropDocs<PriceOwnProps> = {
   free: {
     type: "string | false",
     default: '"Free"',
-    description: "What is shown for 0. false shows €0.00.",
+    description: "What is shown for 0, but not after From. false shows €0.00.",
   },
   size: {
     type: '"sm" | "md" | "lg"',

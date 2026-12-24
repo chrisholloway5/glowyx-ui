@@ -36,7 +36,7 @@ export default function PriceTax() {
   return (
     <MoneyProvider currency="GBP" locale="en-GB" tax={withTax ? "included" : "excluded"}>
       <div className="w-full max-w-sm">
-        <Label className="justify-between border-border border-b pb-3">
+        <Label className="w-full justify-between border-border border-b pb-3">
           Prices with VAT
           <Switch checked={withTax} onCheckedChange={setWithTax} />
         </Label>

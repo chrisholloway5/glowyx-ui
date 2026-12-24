@@ -46,7 +46,7 @@ export interface PriceOwnProps extends PriceSettings {
   from?: boolean | undefined;
   /** What the price is for, in one word: `"month"` writes "€12.00/month". */
   period?: string | undefined;
-  /** What is shown for 0. `false` shows the amount. Default `"Free"`. */
+  /** What is shown for 0, but not after "From". `false` shows the amount. Default `"Free"`. */
   free?: string | false | undefined;
   /** Text of 14, 16 or 28px. Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
@@ -119,8 +119,8 @@ export const Price = forwardRef<HTMLElement, PriceProps>(function Price(
     const [low, high] = Number(other) < Number(value) ? [other, value] : [value, other];
     const lowest = format(low);
     const single = lowest === format(high);
-    const isFree = single && free !== false && Number(low) === 0 && Number(high) === 0;
     const isFrom = from && (single ? !isAmount(to) : true);
+    const isFree = single && !isFrom && free !== false && Number(low) === 0 && Number(high) === 0;
     const amount = isFree ? free : isFrom || single ? lowest : formatRange(low, high);
 
     let [seen, read] = [amount, amount];
@@ -338,10 +338,14 @@ export const PriceUnit = forwardRef<HTMLElement, PriceUnitProps>(function PriceU
     {
       ...props,
       children: price && (
-        <Words
-          seen={words.perShort(price, writeMeasure(per, unit, money.locale, "short"))}
-          read={words.per(price, writeMeasure(per, unit, money.locale, "long"))}
-        />
+        // On a page from right to left "€2.40/100 g" would be drawn as "g €2.40/100". In an element of
+        // its own, since the line itself is aligned as the page is.
+        <span data-slot="price-unit-text" dir="auto">
+          <Words
+            seen={words.perShort(price, writeMeasure(per, unit, money.locale, "short"))}
+            read={words.per(price, writeMeasure(per, unit, money.locale, "long"))}
+          />
+        </span>
       ),
     },
     ref,

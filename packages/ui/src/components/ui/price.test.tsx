@@ -91,6 +91,9 @@ describe("Price", () => {
     expect(price({ value: 0, was: 5 }).read).toBe("Now Free Was €5.00");
     expect(price({ value: 0, to: 5 }).seen).toBe("€0.00 – €5.00");
     expect(price({ value: 0, period: "month" }).seen).toBe("Free");
+    // "From Free" is no price.
+    expect(price({ value: 0, from: true }).seen).toBe("From €0.00");
+    expect(price({ value: 0, to: 5, from: true }).seen).toBe("From €0.00");
   });
 
   it("draws nothing for a price that is missing", () => {
