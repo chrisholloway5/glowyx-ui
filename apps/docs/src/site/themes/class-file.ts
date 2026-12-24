@@ -7,7 +7,7 @@
  */
 
 /** What shows best what a class does. */
-export type Sample = "box" | "fill" | "shape" | "text" | "motion" | "chart";
+export type Sample = "box" | "fill" | "glass" | "shape" | "text" | "motion" | "chart";
 
 export interface ThemeClass {
   name: string;
@@ -96,11 +96,16 @@ function namesIn({ head }: Rule): string[] {
 /** All declarations of a rule and of what stands in it. */
 const allOf = (rule: Rule): string => rule.body + rule.inner.map(allOf).join("");
 
+/** What a rule says of the element itself, and not of what it draws before or after itself. */
+const onItself = (rule: Rule): string =>
+  /::?(?:before|after)\b/.test(rule.head) ? "" : rule.body + rule.inner.map(onItself).join("");
+
 const samples: readonly (readonly [Sample, RegExp])[] = [
   ["chart", /--chart-/],
   ["motion", /(?:^|;)(?:animation|transition)(?:-\w+)*:/],
   ["shape", /(?:^|;)(?:clip-path|(?:-webkit-)?mask(?:-\w+)*):/],
   ["text", /(?:^|;)(?:text-shadow|-webkit-text-[\w-]+|(?:-webkit-)?background-clip:\s*text)/],
+  ["glass", /(?:^|;)(?:-webkit-)?backdrop-filter:/],
   ["fill", /(?:^|;)background(?:-image|-color)?:/],
 ];
 const sampleOf = (declared: string): Sample =>
@@ -177,7 +182,7 @@ export function classesOf(css: string): ThemeClass[] {
   return all.map(([name, { rules, note: text, dark }]) => ({
     name,
     group: headed ? heading(text) : sorted ? inWords(middleWord(name)) : "",
-    sample: sampleOf(rules.map(allOf).join("")),
+    sample: sampleOf(rules.map(onItself).join("")),
     darkOnly: dark,
     sets: valuesIn(rules).flatMap((set): [string, string][] => {
       const value = set.light ?? set.dark;

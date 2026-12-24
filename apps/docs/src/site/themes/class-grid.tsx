@@ -54,7 +54,10 @@ export function ClassGrid({
                         key={mine ? pressed.times : 0}
                         name={name}
                         sample={sample}
-                        className={cn("size-full", sample === "fill" && "fills")}
+                        className={cn(
+                          "size-full",
+                          (sample === "fill" || sample === "glass") && "fills",
+                        )}
                       />
                     </span>
                     <span className="wrap-anywhere font-mono text-code">

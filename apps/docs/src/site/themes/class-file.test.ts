@@ -48,6 +48,9 @@ describe("classesOf", () => {
     expect(sample("background-image: none; background-clip: text;")).toBe("text");
     expect(sample("animation: enter 1s;")).toBe("motion");
     expect(sample("--chart-1: red;")).toBe("chart");
+    expect(sample("background-color: red; backdrop-filter: blur(8px);")).toBe("glass");
+    // What it draws before itself says nothing of the element: a line round a box needs a box.
+    expect(sample("&::before { mask: none; background: red; }")).toBe("box");
   });
 
   it("says when a class does nothing by day", () => {
