@@ -5,23 +5,22 @@ import {
   withAllItNeeds,
   withDefaultAliases,
 } from "../../../apps/docs/src/content/copied-file.ts";
+import type { Item } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
 import { codeFile } from "../../../apps/docs/src/site/code/code-file.ts";
 import { colorCode, langOf } from "../../../apps/docs/src/site/code/color.ts";
 import { pack } from "../../../apps/docs/src/site/code/runs.ts";
 import { blockFiles, loadLibrary } from "../../items/library.ts";
 import { repo } from "../../items/load.ts";
-import { keptIn } from "../kept.ts";
+import { CACHE, keptIn } from "../kept.ts";
 import type { AssetWriter } from "../pages/types.ts";
 import { ownSizes } from "../sizes.ts";
-
-const REGISTRY = join(repo, "apps", "docs", "public", "r");
 
 /** Give this a new number when the colours or the form of the files change. */
 const HOW = "code 1";
 
-function readItem(id: string): RegistryItem {
-  const path = join(REGISTRY, `${id}.json`);
+function readItem(registry: string, id: string): RegistryItem {
+  const path = join(registry, `${id}.json`);
   if (!existsSync(path)) {
     throw new Error(`${path} isn't there: scripts/registry/build.ts --out apps/docs/public first`);
   }
@@ -33,9 +32,13 @@ function readItem(id: string): RegistryItem {
  * examples and the files of templates, by their path in the repository. Copied are the files of all
  * pieces, as the CLI writes them. And code/sizes.json: what each piece's own file weighs.
  */
-export const codeFiles: AssetWriter = async (all, only) => {
+export async function codeOf(
+  all: readonly Item[],
+  only?: ReadonlySet<string>,
+  { registry = join(repo, "apps", "docs", "public", "r"), cache = CACHE } = {},
+): Promise<ReadonlyMap<string, string>> {
   const library = await loadLibrary();
-  const kept = keptIn();
+  const kept = keptIn(cache);
   const written = new Map<string, string>();
   const add = async (path: string, form: "ours" | "copied", text: string) => {
     const lang = langOf(path);
@@ -63,7 +66,7 @@ export const codeFiles: AssetWriter = async (all, only) => {
   const copyable = new Set(items.map(({ name }) => name));
   const { files } = withAllItNeeds(
     wanted.map(({ id }) => id).filter((id) => copyable.has(id)),
-    readItem,
+    (id) => readItem(registry, id),
   );
   for (const [path, text] of files) await add(path, "copied", withDefaultAliases(text));
 
@@ -75,4 +78,6 @@ export const codeFiles: AssetWriter = async (all, only) => {
   written.set("code/sizes.json", JSON.stringify(sizes));
   if (!only) kept.prune();
   return written;
-};
+}
+
+export const codeFiles: AssetWriter = (all, only) => codeOf(all, only);
