@@ -2,11 +2,10 @@ import { cn } from "cn";
 import { buttonVariants } from "glowyx-ui";
 import { Fragment } from "react";
 import { counts } from "../lists/counts.ts";
-import { Command } from "../site/command";
 import { FontsDoor, IconsDoor, iconsAreThere, TemplatesDoor, ThemesDoor } from "../site/home/doors";
 import { facts, inDigits, isThere, npm } from "../site/home/facts";
 import { HomeScript } from "../site/home/home-script";
-import { Footer, Install, npmCommand } from "../site/home/install";
+import { Footer, firstRelease, Install, npmCommand } from "../site/home/install";
 import { Lamp } from "../site/home/lamp";
 import { stripColors } from "../site/home/lamp-color";
 import { Later } from "../site/home/later";
@@ -14,6 +13,7 @@ import { To } from "../site/home/links";
 import { MotionToggle } from "../site/home/motion-toggle";
 import { numberWord, onShow } from "../site/home/on-show";
 import { Wall } from "../site/home/wall";
+import { InstallCommand } from "../site/install-command";
 import { pageMetadata } from "../site/page-metadata";
 import { SiteHeader } from "../site/site-header";
 import { SiteLink } from "../site/site-link";
@@ -41,8 +41,9 @@ function Words() {
         >
           Browse components
         </SiteLink>
-        <Command command={npmCommand} what="the npm command" className="home-npm" />
+        <InstallCommand command={npmCommand} what="the npm command" />
       </div>
+      {npm.released ? null : <p className="home-small">{firstRelease}</p>}
       {npm.newest > 0 ? (
         <p className="home-small">
           {inDigits(npm.published)} on npm today, all {inDigits(counts.components)} to copy.

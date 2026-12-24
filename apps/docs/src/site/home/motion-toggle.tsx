@@ -12,12 +12,12 @@ export function MotionToggle() {
     <Button
       variant="ghost"
       // With less motion asked for in the system nothing moves, and there is nothing to pause.
-      className="motion-reduce:hidden max-md:size-10 max-md:p-0"
+      className="motion-reduce:hidden max-xl:size-10 max-xl:p-0"
       data-needs-script=""
       onClick={() => setMotionPaused(!paused)}
     >
       <Sign aria-hidden="true" />
-      <span className="max-md:sr-only">{paused ? "Play motion" : "Pause motion"}</span>
+      <span className="max-xl:sr-only">{paused ? "Play motion" : "Pause motion"}</span>
     </Button>
   );
 }

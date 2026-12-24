@@ -69,8 +69,11 @@ export const facts: readonly Fact[] = [
 const drawn = items.filter(isDrawn);
 const published = drawn.filter(({ id }) => onNpm(id)).length;
 
+/** npm holds the package's name with an empty 0.0.0 until its first release. */
+const released = process.env.NPM_VERSION !== "0.0.0";
+
 /** How many of the components npm has today, and how many can only be copied yet. */
-export const npm = { published, newest: drawn.length - published };
+export const npm = { released, published, newest: released ? drawn.length - published : 0 };
 
 /** Six pieces of each category that say most at a glance. Those not built yet are passed over. */
 const picks: Readonly<Record<string, readonly string[]>> = {

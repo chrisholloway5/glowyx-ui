@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 import { counts } from "../../lists/counts.ts";
 import { withBasePath } from "../base-path";
 import { type Screen, screens } from "../block-screens";
-import { BlockThumbnail, LiveFrames } from "../block-thumbnail";
+import { LiveFrames } from "../block-thumbnail";
 import { Picture } from "../picture";
 import { SiteLink } from "../site-link";
 import { fontCount, inDigits, isThere, pick, templates } from "./facts";
 import { firstIcons, firstSample } from "./icon-picks";
 import { Later } from "./later";
 import { AllOf, allOf } from "./links";
+import { LiveScreen } from "./live-screen";
 import { MakerLink } from "./maker-link";
 import { hasFinished, themeTiles } from "./theme-tiles";
 import { typefaces } from "./typefaces";
@@ -91,9 +92,9 @@ export function TemplatesDoor() {
                 item ? (
                   <li key={screen} data-screen={screen}>
                     <SiteLink href={`/docs/blocks/${item.id}/`}>
-                      <BlockThumbnail id={item.id} screen={screen} className="home-screen">
+                      <LiveScreen id={item.id} screen={screen} className="home-screen">
                         <Picture id={item.id} width={screens[screen].width} />
-                      </BlockThumbnail>
+                      </LiveScreen>
                       <span>
                         <span className={alone ? "sr-only" : undefined}>{item.title}</span>
                         {alone ? ` ${screens[screen].title}` : null}

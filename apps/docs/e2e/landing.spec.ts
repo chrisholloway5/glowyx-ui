@@ -1,7 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import axe from "axe-core";
+import { themeVersion } from "../src/generated/theme-version";
 import { counts } from "../src/lists/counts";
 import { HOME_THEME_KEY } from "../src/site/home/home-script";
+import { THEME_KEY } from "../src/site/theme/keys";
 
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
 async function tabTo(page: Page, target: Locator) {
@@ -123,6 +125,13 @@ test.describe("first view", () => {
     await expect(page.getByRole("button", { name: "Copied the npm command" })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npm install glowyx-ui");
   });
+});
+
+test("speaks the package manager that somebody uses", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "pnpm", exact: true }).click();
+  await expect(page.locator(".home-acts code")).toHaveText("pnpm add glowyx-ui");
+  await expect(page.getByText(/^pnpm dlx shadcn@latest add /)).toHaveCount(2);
 });
 
 test.describe("the form", () => {
@@ -251,10 +260,12 @@ test.describe("the lamp", () => {
   });
 
   test("starts from the theme that the visitor has kept, and goes back to it", async ({ page }) => {
-    await page.addInitScript(() => {
-      const theme = { id: "custom:c=0f766e", title: "Your theme", css: "html:root{--ring:teal}" };
-      localStorage.setItem("glowyx-custom-theme", JSON.stringify(theme));
-    });
+    const css = "html:root{--ring:teal}";
+    const own = { id: "custom:c=0f766e", title: "Your theme", css, v: themeVersion };
+    await page.addInitScript(([key, theme]) => localStorage.setItem(key, theme), [
+      THEME_KEY,
+      JSON.stringify(own),
+    ] as const);
     await page.goto("/");
     await expect(lamp(page)).toHaveAttribute("aria-valuetext", /teal$/);
     expect(await token(page, "--ring")).toBe("teal");

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { hasPage, isDrawn, itemHref, kinds, themeSort } from "../../content/kinds.ts";
 import { allPages } from "../../content/pages.ts";
 import { items } from "../../lists/items.ts";
@@ -30,6 +30,20 @@ describe("the front page's numbers", () => {
       (item) => hasPage(item) && kinds[item.kind].page === "components",
     );
     expect(npm.published + npm.newest).toBe(components.length);
+  });
+
+  it("speaks of no version and no newest ones before npm has the first release", async () => {
+    vi.stubEnv("NPM_VERSION", "0.0.0");
+    vi.stubEnv("NPM_EXPORTS", ".");
+    vi.resetModules();
+    const before = await import("./facts.ts");
+    expect(before.npm).toMatchObject({ released: false, newest: 0 });
+    vi.stubEnv("NPM_VERSION", "0.1.0");
+    vi.stubEnv("NPM_EXPORTS", "./button ./dialog");
+    vi.resetModules();
+    const after = await import("./facts.ts");
+    expect(after.npm).toMatchObject({ released: true, published: 2, newest: drawn.length - 2 });
+    vi.unstubAllEnvs();
   });
 
   it("writes thousands with a comma", () => {

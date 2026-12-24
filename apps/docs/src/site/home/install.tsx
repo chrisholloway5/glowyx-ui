@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { npmVersion } from "../../content/on-npm.ts";
 import { GITHUB_URL, REGISTRY_URL } from "../../content/site.ts";
 import { counts } from "../../lists/counts.ts";
-import { Command } from "../command";
+import { InstallCommand } from "../install-command";
 import { TextLink } from "../prose";
 import { inDigits, npm } from "./facts";
 import { To } from "./links";
@@ -11,6 +11,8 @@ import { MakerLink } from "./maker-link";
 const all = inDigits(counts.components);
 
 export const npmCommand = "npm install glowyx-ui";
+/** Said instead of numbers and a version as long as npm has none. */
+export const firstRelease = `The package comes to npm with its first release. All ${all} can be copied today.`;
 const add = (id: string) => `npx shadcn@latest add ${REGISTRY_URL}/${id}.json`;
 
 function Route({ title, children }: { title: string; children: ReactNode }) {
@@ -51,19 +53,21 @@ export function Install() {
       <div className="home-do">
         <Route title="Install the package">
           <p>
-            {inDigits(npm.published)} from one import, updated by npm. Today that is version{" "}
-            {npmVersion()}. With Tailwind CSS you add our theme to your stylesheet. Without it you
-            import a ready-made one.{" "}
-            <TextLink href="/docs/getting-started/">Getting started</TextLink> has both.
+            {npm.released
+              ? `${inDigits(npm.published)} from one import, updated by npm. Today that is version ${npmVersion()}.`
+              : firstRelease}{" "}
+            With Tailwind CSS you add our theme to your stylesheet. Without it you import a
+            ready-made one. <TextLink href="/docs/getting-started/">Getting started</TextLink> has
+            both.
           </p>
-          <Command command={npmCommand} what="the npm command" />
+          <InstallCommand command={npmCommand} what="the npm command" choice />
         </Route>
         <Route title="Copy the source">
           <p>
             All {all}, and every template. The shadcn CLI puts the component in your project, with
             anything it builds on. Edit every line.
           </p>
-          <Command command={add("dialog")} what="the Dialog command" />
+          <InstallCommand command={add("dialog")} what="the Dialog command" />
           <p>
             Needs Tailwind CSS 4 and a <code className="font-mono">components.json</code>. Set up
             for <To href="/docs/nextjs/">Next.js</To> or <To href="/docs/vite/">Vite</To>.
@@ -72,7 +76,7 @@ export function Install() {
             It takes your project's colours. For ours, add the theme as well. It changes your own
             corners too.
           </p>
-          <Command command={add("theme")} what="the theme command" />
+          <InstallCommand command={add("theme")} what="the theme command" />
         </Route>
         <dl className="home-facts">
           {needs.map(([name, words]) => (

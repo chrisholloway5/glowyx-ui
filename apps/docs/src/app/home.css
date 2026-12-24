@@ -83,7 +83,7 @@
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
-.home-npm {
+.home-acts > div {
   width: auto;
   & > code {
     flex-basis: auto; /* the box is as wide as the command and its button */
@@ -712,7 +712,7 @@ html:not(.dark) .home-plate img:last-of-type {
       0.122
     ); /* the longest word fits, whatever the size of the text */
   }
-  .home-npm {
+  .home-acts > div {
     width: 100%;
     & > code {
       flex-basis: 10rem;
