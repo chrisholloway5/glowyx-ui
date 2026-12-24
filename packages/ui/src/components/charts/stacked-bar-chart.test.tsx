@@ -83,7 +83,7 @@ describe("StackedBarChart", () => {
   it("rounds the outer end alone, also when the last part is zero or hidden", async () => {
     render(chart({ data: rows.slice(0, 1), legend: "toggle" }));
     const round = () =>
-      slots("bar").map((bar) => [bar.dataset.series, bar.style.borderRadius.startsWith("calc")]);
+      slots("bar").map((bar) => [bar.dataset.series, bar.style.borderRadius.startsWith("var(")]);
     expect(round()).toEqual([
       ["fresh", false],
       ["back", true],

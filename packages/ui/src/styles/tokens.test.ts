@@ -218,7 +218,11 @@ describe.each(looks)("$name", ({ light, dark }) => {
       /:hover:bg-\[color-mix\(in_oklab,--theme\(--color-([\w-]+)\)_(\d+)%,--theme\(--color-foreground\)\)\]/.exec(
         classes,
       );
-    const plain = /:hover:bg-([a-z]+)(?:\/(\d+))?(?: |$)/.exec(classes);
+    // A name, or a variable that begins as one: bg-(--…-fill,--theme(--color-destructive)).
+    const plain =
+      /:hover:bg-(?:\(--[\w-]+,--theme\(--color-)?([a-z]+)(?:\)\))?(?:\/(\d+))?(?: |$)/.exec(
+        classes,
+      );
     // A link with a label is underlined instead.
     if (!mix && !plain) expect([variant, size]).toEqual(["link", undefined]);
     for (const [mode, tokens] of Object.entries(modes)) {
