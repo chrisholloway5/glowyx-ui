@@ -43,6 +43,15 @@ npm run verify      # what CI runs, except the tests on React 18 and the docs bu
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
+The docs show a picture of every component, chart, effect, animated icon and template in their lists. On your machine there are none, and an empty plate stands in for each. That's no mistake: the pictures are taken when the site goes online. To see them, or the one of your own piece:
+
+```bash
+npx playwright install chromium       # once
+npm run docs:pictures -- button       # this one; without a name, all that are missing or out of date
+```
+
+After `npm run docs:build`, `node scripts/docs/limits.ts apps/docs/out` says what each kind of page weighs. CI refuses a page that is over its limit.
+
 `npm run verify` also tests in browsers. Install them once with `npx playwright install chromium firefox webkit`.
 
 Requirements: Node.js 22.18 or newer and npm 10 or newer.

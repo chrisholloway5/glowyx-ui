@@ -1,222 +1,205 @@
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Progress,
-  ProgressLabel,
-  ProgressValue,
-} from "glowyx-ui";
-import type { CSSProperties } from "react";
 import type { ThemeItem } from "../../content/item.ts";
-import { plainThemeCss, readThemeCss } from "../../content/theme-css";
+import { ownPages } from "../../content/pages.ts";
+import { items } from "../../lists/items.ts";
+import { pairsOf } from "../../theme/pairs.ts";
+import { inMode } from "../../theme/theme-file.ts";
 import { CodeBlock } from "../code-block";
-import { REGISTRY_URL } from "../install-tabs";
-import { InlineCode, P, PageHeader, Section, TextLink } from "../prose";
-import { cell, codeText, headCell, scroller } from "../table-classes";
+import { DocsPage } from "../docs-page";
+import { PageFoot } from "../page-foot";
+import { InlineCode, P, TextLink } from "../prose";
 import { Tabs } from "../tabs";
 import { readTheme, type ThemeTokens, tokensOf } from "../theme-tokens";
-import { Notes } from "./sections";
+import { ContrastList } from "../themes/contrast-list";
+import { cut, type MeasuredMode, markRows } from "../themes/contrast-rows.ts";
+import { hardest } from "../themes/facts.ts";
+import { PlainTheme } from "../themes/plain-code";
+import { NpmNote, ThemeCommand } from "../themes/theme-install";
+import { near, wheelOf } from "../themes/theme-list.ts";
+import { ThemePlate } from "../themes/theme-plate";
+import { ThemeShow, type ValueRow } from "../themes/theme-show";
+import { UseTheme } from "../themes/use-theme";
+import { ValueTable } from "../themes/value-table";
+import { noteSections } from "./sections";
 
-const charts = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5"];
+/** Whether the maker has its page yet. */
+const maker = !ownPages.find(({ path }) => path === "/theme/")?.soon;
 
-/** A few components in the theme's colours, whatever the page's own are. */
-function Sample({ mode, tokens }: { mode: "light" | "dark"; tokens: ThemeTokens }) {
-  const values = mode === "dark" ? { ...tokens.light, ...tokens.dark } : tokens.light;
+const wheel = wheelOf(items, readTheme);
+
+/** Each variable once, with its values. The page draws, tables and prints them from this one list. */
+const rowsOf = ({ light, dark }: ThemeTokens): ValueRow[] =>
+  [...new Set([...Object.keys(light), ...Object.keys(dark)])].map((name) => {
+    const [day, night] = [light[name], dark[name]];
+    const plain = name.slice(2);
+    if (day === undefined) return [plain, "", night ?? ""];
+    return night === undefined || night === day ? [plain, day] : [plain, day, night];
+  });
+
+/** The class that a theme's file hangs its colours on, if it has one: "theme-forest". */
+const classIn = (css: string) => /\.(theme-[\w-]+)\s*\{/.exec(css)?.[1];
+
+function Installation({ item, css, rows }: { item: ThemeItem; css: string; rows: ValueRow[] }) {
+  // Our own theme comes with the stylesheets themselves.
+  const own = item.id !== "theme";
+  const name = classIn(css);
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls
-    <div
-      role="group"
-      aria-label={mode === "dark" ? "Dark" : "Light"}
-      className={`${mode === "dark" ? "dark " : ""}min-w-0 flex-1 basis-72 rounded-xl border border-border bg-background p-5 text-foreground`}
-      style={{ ...values, colorScheme: mode } as CSSProperties}
-    >
-      <Card>
-        <CardHeader>
-          <CardTitle>Spring catalogue</CardTitle>
-          <CardDescription>Eleven of eighteen pages are ready.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-5">
-          <Progress value={61}>
-            <ProgressLabel>Written</ProgressLabel>
-            <ProgressValue />
-          </Progress>
-          <div className="flex flex-wrap gap-2">
-            <Badge>New</Badge>
-            <Badge variant="success">Ready</Badge>
-            <Badge variant="warning">Waiting</Badge>
-            <Badge variant="error">Late</Badge>
-          </div>
-          <div aria-hidden="true" className="flex h-3 gap-1">
-            {charts.map((name) => (
-              <span
-                key={name}
-                className="flex-1 rounded-full"
-                style={{ background: `var(${name})` }}
+    <Tabs
+      label="Installation"
+      items={[
+        {
+          title: "Package",
+          content: (
+            <div className="flex flex-col gap-3">
+              <NpmNote item={item} />
+              {own ? (
+                <P>
+                  In a project with Tailwind, import it in your stylesheet after{" "}
+                  <InlineCode>theme.css</InlineCode>:
+                </P>
+              ) : (
+                <P>
+                  It comes with <InlineCode>theme.css</InlineCode> and with{" "}
+                  <InlineCode>styles.css</InlineCode>, so there is nothing to add.{" "}
+                  <TextLink href="/docs/getting-started/">Getting started</TextLink> shows both.
+                </P>
+              )}
+              <CodeBlock
+                lang="css"
+                code={`@import "tailwindcss";\n@import "glowyx-ui/theme.css";${own ? `\n@import "glowyx-ui/themes/${item.id}.css";` : ""}`}
               />
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button size="sm">Publish</Button>
-            <Button size="sm" variant="outline">
-              Preview
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+              {own ? (
+                <>
+                  <P>
+                    Without Tailwind, import it after <InlineCode>styles.css</InlineCode>:
+                  </P>
+                  <CodeBlock
+                    lang="tsx"
+                    code={`import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/${item.id}.css";`}
+                  />
+                </>
+              ) : null}
+              {own && name ? (
+                <>
+                  <P>
+                    Then name it on the <InlineCode>html</InlineCode> element, or on any part of a
+                    page that should wear it:
+                  </P>
+                  <CodeBlock lang="html" code={`<html class="${name}">`} />
+                </>
+              ) : null}
+            </div>
+          ),
+        },
+        {
+          title: "CLI",
+          content: (
+            <div className="flex flex-col gap-3">
+              <ThemeCommand item={item} />
+              <P>The CLI writes the variables into your project&apos;s stylesheet.</P>
+            </div>
+          ),
+        },
+        {
+          title: "Manual",
+          content: (
+            <div className="flex flex-col gap-3">
+              <P>Copy the variables into your stylesheet, after its imports.</P>
+              <PlainTheme rows={rows} />
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 }
 
-const isColour = (value: string) => /^(?:oklch|#|rgb|hsl|color)/.test(value);
-
-function Value({ value }: { value: string }) {
-  return (
-    <span className="flex items-center gap-2">
-      {isColour(value) ? (
-        <span
-          aria-hidden="true"
-          className="size-5 shrink-0 rounded-sm border border-border"
-          style={{ background: value }}
-        />
-      ) : null}
-      <code className={codeText}>{value}</code>
-    </span>
-  );
-}
-
-function TokensTable({ tokens }: { tokens: ThemeTokens }) {
-  return (
-    // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll a wide table
-    <div tabIndex={0} className={scroller}>
-      <table className="w-full min-w-[40rem] border-collapse text-sm">
-        <caption className="px-4 pt-3 pb-2 text-start font-semibold">Variables</caption>
-        <thead>
-          <tr>
-            {["Variable", "Light", "Dark"].map((heading) => (
-              <th key={heading} scope="col" className={headCell}>
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {Object.entries(tokens.light).map(([name, light]) => (
-            <tr key={name}>
-              <th scope="row" className={`${cell} font-normal`}>
-                <code className={`${codeText} font-medium`}>{name}</code>
-              </th>
-              <td className={cell}>
-                <Value value={light} />
-              </td>
-              <td className={cell}>
-                <Value value={tokens.dark[name] ?? light} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** The page of a theme: how it looks, how to add it, and its variables, all read from its file. */
+/** The page of a colour theme: how it looks by day and by night, how to add it, and all it holds, read from its file. */
 export function ThemePage({ item }: { item: ThemeItem }) {
   const css = readTheme(item.id);
   const tokens = tokensOf(css);
-  const [, themeClass] = /\.(theme-[\w-]+)\s*\{/.exec(css) ?? [];
-  // The default theme comes with the stylesheets themselves.
-  const own = item.id !== "theme";
+  const rows = rowsOf(tokens);
+  const measured = (mode: "light" | "dark"): MeasuredMode => {
+    const values = inMode(tokens, mode);
+    return { values, pairs: pairsOf(values) };
+  };
+  const [light, dark] = [measured("light"), measured("dark")];
+  const [day, night] = [hardest(light.pairs), hardest(dark.pairs)];
+  const radius = tokens.light["--radius"];
+  const others = near(wheel, item.id);
   return (
-    <div className="flex flex-col gap-14">
-      <div className="flex flex-col gap-8">
-        <PageHeader title={item.title}>{item.description}</PageHeader>
-        <div className="flex flex-wrap gap-4">
-          <Sample mode="light" tokens={tokens} />
-          <Sample mode="dark" tokens={tokens} />
+    <DocsPage
+      title={item.title}
+      lead={item.description}
+      path={<TextLink href="/docs/themes/">Themes</TextLink>}
+      facts={
+        <>
+          {rows.length} variables{radius ? `, corners of ${radius}` : ""}
+          {day && night
+            ? `, words at a contrast of ${cut(day.ratio)} or more by day and ${cut(night.ratio)} by night`
+            : ""}
+        </>
+      }
+      wide={
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <UseTheme id={item.id} title={item.title} />
+            {maker ? (
+              <TextLink href={`/theme/?t=${item.id}`} className="text-sm">
+                Open in the theme maker
+              </TextLink>
+            ) : null}
+          </div>
+          <ThemeShow rows={rows} />
         </div>
-      </div>
-
-      <Section id="installation" title="Installation">
-        <Tabs
-          label="Installation"
-          items={[
-            {
-              title: "Package",
-              content: (
-                <div className="flex flex-col gap-3">
-                  {own ? (
-                    <P>
-                      In a project with Tailwind, import it in your stylesheet after{" "}
-                      <InlineCode>theme.css</InlineCode>:
-                    </P>
-                  ) : (
-                    <P>
-                      It comes with <InlineCode>theme.css</InlineCode> and with{" "}
-                      <InlineCode>styles.css</InlineCode>, so there is nothing to add.{" "}
-                      <TextLink href="/docs/getting-started/">Getting started</TextLink> shows both.
-                    </P>
-                  )}
-                  <CodeBlock
-                    lang="css"
-                    code={`@import "tailwindcss";\n@import "glowyx-ui/theme.css";${own ? `\n@import "glowyx-ui/themes/${item.id}.css";` : ""}`}
-                  />
-                  {own ? (
-                    <>
-                      <P>
-                        Without Tailwind, import it after <InlineCode>styles.css</InlineCode>:
-                      </P>
-                      <CodeBlock
-                        lang="tsx"
-                        code={`import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/${item.id}.css";`}
-                      />
-                      {themeClass ? (
-                        <>
-                          <P>
-                            Then name it on the <InlineCode>html</InlineCode> element, or on any
-                            part of a page that should have its colours:
-                          </P>
-                          <CodeBlock lang="html" code={`<html class="${themeClass}">`} />
-                        </>
-                      ) : null}
-                    </>
-                  ) : null}
-                </div>
-              ),
-            },
-            {
-              title: "CLI",
-              content: (
-                <div className="flex flex-col gap-3">
-                  <CodeBlock
-                    lang="bash"
-                    code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
-                  />
-                  <P>The CLI writes the variables into your project&apos;s stylesheet.</P>
-                </div>
-              ),
-            },
-            {
-              title: "Manual",
-              content: (
-                <div className="flex flex-col gap-3 [&_pre]:max-h-96">
-                  <P>Copy the variables into your stylesheet.</P>
-                  <CodeBlock lang="css" code={plainThemeCss(readThemeCss(css))} />
-                </div>
-              ),
-            },
-          ]}
-        />
-      </Section>
-
-      <Notes notes={item.notes} />
-
-      <Section id="variables" title="Variables">
-        <TokensTable tokens={tokens} />
-      </Section>
-    </div>
+      }
+      sections={[
+        {
+          id: "installation",
+          title: "Installation",
+          content: <Installation item={item} css={css} rows={rows} />,
+        },
+        ...noteSections(item.notes),
+        {
+          id: "contrast",
+          title: "Contrast",
+          content: (
+            <>
+              <P>
+                Measured as WCAG does, each colour on the ground where it is hardest to see. Level
+                AA asks for the least that stands over each list, AAA for 7 in words.
+              </P>
+              <ContrastList texts={markRows(light, dark, 4.5)} edges={markRows(light, dark, 3)} />
+            </>
+          ),
+        },
+        {
+          id: "variables",
+          title: "Variables",
+          content: <ValueTable rows={rows} caption={`The variables of ${item.title}`} />,
+        },
+      ]}
+      foot={
+        <>
+          {others.length > 0 ? (
+            <section aria-labelledby="near" className="flex flex-col gap-5 print:hidden">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h2 id="near" className="font-bold text-2xl tracking-tight">
+                  Themes close to it
+                </h2>
+                <TextLink href="/docs/themes/" className="text-sm">
+                  All {wheel.length} themes
+                </TextLink>
+              </div>
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-5 xl:grid-cols-3">
+                {others.map(({ id, title, description }) => (
+                  <ThemePlate key={id} theme={{ id, title, description }} />
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <PageFoot item={item} />
+        </>
+      }
+    />
   );
 }

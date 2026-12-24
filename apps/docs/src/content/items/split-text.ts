@@ -75,6 +75,7 @@ export default {
     },
   ],
   examples: ["split-text-headline", "split-text-on-scroll"],
+  picture: { during: 560 },
   props: [{ component: "SplitText", rows: splitTextProps, inherits: renderNote("span") }],
   variants: { axes: { by: ["letter", "word"] } },
   accessibility:

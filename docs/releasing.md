@@ -106,6 +106,22 @@ npm view glowyx-ui version   # 0.1.0
 
 - Look at [the npm page](https://www.npmjs.com/package/glowyx-ui): the version, the README and a **Provenance** section that names this repository.
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
+- The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
+
+## The site is broken
+
+Find the pull request that did it and press **Revert** on it, then merge the new one. The site goes back when **Actions → Docs site** is green again. The packages on npm aren't touched.
+
+If that run is red, nothing new went online, and the site is the one from before:
+
+| The step that failed | What to do |
+|---|---|
+| `npm view glowyx-ui …` | npm didn't answer. Choose **Re-run failed jobs** in a few minutes. |
+| `npm run docs:build` | The last lines of its log name the page and the link, title or file that is wrong. |
+| `node scripts/docs/limits.ts …` | A page has become too heavy. The table on the run's page says which. |
+| **Check the live site** | GitHub Pages still shows the old site, or a part of it. Look at the site: if it is the new one, all is well. If not, choose **Re-run all jobs**. |
+
+A warning "no picture" on that page holds nothing back: the site shows an empty plate there, and the next run tries again.
 
 ## When something goes wrong
 

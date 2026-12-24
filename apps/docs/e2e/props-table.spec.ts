@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { panelOf } from "../../../scripts/docs/panel/scene";
 import { isDrawn } from "../src/content/kinds";
 import { items } from "../src/lists/items";
 
@@ -16,13 +17,13 @@ function readTables(page: Page) {
         return {
           name: table.caption?.textContent,
           scrolls: box.scrollWidth > box.clientWidth,
-          tabStop: box.tabIndex === 0,
           cells: cells.map((cell) => cell.textContent),
           outOfSight: cells
             .filter((cell) => {
               const range = document.createRange();
               range.selectNodeContents(cell);
               const lines = [...range.getClientRects()].filter(({ width }) => width > 0);
+              if (!cell.textContent) return false;
               return !lines.length || lines.some((line) => line.left < left || line.right > right);
             })
             .map((cell) => cell.textContent),
@@ -31,20 +32,26 @@ function readTables(page: Page) {
     });
 }
 
-for (const { id, props } of items.filter(isDrawn)) {
+for (const item of items.filter(isDrawn)) {
+  const { id, props } = item;
   test(`${id}: a phone shows all of every prop, without scrolling sideways`, async ({ page }) => {
     await page.goto(`/docs/components/${id}/`);
+    // The words for screen readers alone have no room of their own.
+    await page.addStyleTag({ content: "table .sr-only { display: none }" });
+    const controls = new Set(panelOf(item)?.controls.map(({ part, prop }) => `${part}.${prop}`));
     const whole = props.map(({ component, rows }) => ({
       name: `${component} props`,
       scrolls: false,
-      tabStop: false,
-      cells: Object.entries(rows).flatMap(([name, row]) => [
-        name,
-        row.type,
-        // The dash is for the eye, the word for a screen reader.
-        row.default ?? "–None",
-        row.description,
-      ]),
+      cells: Object.entries(rows)
+        .sort(([, a], [, b]) => Number(b.required ?? 0) - Number(a.required ?? 0))
+        .flatMap(([name, row]) => [
+          name,
+          row.type,
+          row.required ? "Required" : (row.default ?? ""),
+          controls.has(`${component}.${name}`)
+            ? `${row.description}Try it: ${name}`
+            : row.description,
+        ]),
       outOfSight: [],
     }));
     for (const text of ["100%", "200%"]) {
@@ -85,31 +92,24 @@ test("a phone's props table is the same table to a screen reader", async ({ page
   expect(await readTree(page, "Button props")).toEqual(wide);
 });
 
-test("a props table is a Tab stop, with its name, only while it scrolls", async ({ page }) => {
-  // The sidebar leaves the table less than its smallest width here.
-  await page.setViewportSize({ width: 800, height: 800 });
-  await page.goto("/docs/components/button/");
-  const box = page.getByRole("group", { name: "Button props" });
-  await expect(box).toHaveAttribute("tabindex", "0");
-  await box.press("ArrowRight");
-  await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await expect(box).toHaveCount(0);
-  await expect(page.getByRole("table", { name: "Button props" }).locator("..")).not.toHaveAttribute(
-    "tabindex",
-  );
-});
-
-test("a keyboard table too wide for a phone with large text scrolls, as a Tab stop with its name", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/docs/components/combobox/");
-  const box = page.getByRole("group", { name: "Keys" });
-  await expect(page.getByRole("table", { name: "Keys" })).toBeVisible();
-  await expect(box).toHaveCount(0);
-  await page.addStyleTag({ content: "html { font-size: 200% }" });
-  await expect(box).toHaveAttribute("tabindex", "0");
-  await box.press("ArrowRight");
-  await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-});
+for (const width of [320, 640, 800, 1280]) {
+  test(`the tables of a page never scroll sideways at ${width}px, so none is a Tab stop`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/docs/components/combobox/");
+    for (const text of ["100%", "200%"]) {
+      await page.addStyleTag({ content: `html { font-size: ${text} }` });
+      const boxes = page.locator("main .props-table");
+      await expect(boxes.first()).toBeVisible();
+      const read = await boxes.evaluateAll((all) =>
+        all.map((box) => ({
+          over: box.scrollWidth - box.clientWidth,
+          stops: box.querySelectorAll("[tabindex]").length + Number(box.matches("[tabindex]")),
+        })),
+      );
+      expect(read.length).toBeGreaterThan(1);
+      expect(read, `with ${text} text`).toEqual(read.map(() => ({ over: 0, stops: 0 })));
+    }
+  });
+}

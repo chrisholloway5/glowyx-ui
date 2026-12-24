@@ -1,0 +1,33 @@
+/** Everything that writes routes or generated/. A new writer is a file here and a line in this list. */
+import { blockPages } from "./block.ts";
+import { drawnPages } from "./drawn.ts";
+import { fontPages } from "./font.ts";
+import { guidePages } from "./guides.ts";
+import { hookPages } from "./hook.ts";
+import { iconPages } from "./icons.ts";
+import { navList } from "./nav.ts";
+import { overviewPages } from "./overview.ts";
+import { panels } from "./panels.ts";
+import { pictureList } from "./pictures.ts";
+import { searchStart } from "./search.ts";
+import { themePages } from "./theme.ts";
+import { themeData } from "./theme-data.ts";
+import type { PageWriter } from "./types.ts";
+import { variablePages } from "./variables.ts";
+
+export const pageWriters = {
+  drawn: drawnPages,
+  hook: hookPages,
+  panels,
+  overview: overviewPages,
+  nav: navList,
+  search: searchStart,
+  block: blockPages,
+  theme: themePages,
+  "theme-data": themeData,
+  variables: variablePages,
+  font: fontPages,
+  icons: iconPages,
+  guides: guidePages,
+  pictures: pictureList,
+} as const satisfies Readonly<Record<string, PageWriter>>;

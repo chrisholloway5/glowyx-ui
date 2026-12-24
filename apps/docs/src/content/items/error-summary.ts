@@ -118,6 +118,7 @@ export default {
     limit: 4300,
     why: "It finds the fields in error, their labels and their messages in any form, opens what hides one, and moves the focus there: all of that is one job.",
   },
+  picture: { press: "Send order" },
   variants: {
     axes: {
       variant: ["soft", "outline", "plain"],

@@ -81,6 +81,7 @@ export default {
   imports: ["Accordion", "AccordionContent", "AccordionItem", "AccordionTrigger"],
   usage:
     'export function Faq() {\n  return (\n    <Accordion>\n      <AccordionItem value="free">\n        <AccordionTrigger>Is there a free plan?</AccordionTrigger>\n        <AccordionContent>The free plan covers one project.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="cancel">\n        <AccordionTrigger>Can I cancel at any time?</AccordionTrigger>\n        <AccordionContent>You keep access until the end of the billing period.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
+  picture: { press: "Is there a free plan?" },
   examples: ["accordion-basic", "accordion-multiple"],
   props: [
     {

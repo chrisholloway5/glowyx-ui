@@ -1,6 +1,7 @@
 /**
  * The one list of every variable, from packages/ui/src/tokens/<group>.json and, for a component's own
- * variables, from its entry. `npm run sync` writes the CSS, the names and the docs' table from it.
+ * variables, from its entry. `npm run sync` writes the CSS and the names from it, and the docs' pages of
+ * variables read it.
  *
  * A group is a file, `{ title, description, tokens, utilities? }`, and each token has:
  *

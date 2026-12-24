@@ -1,20 +1,63 @@
-import { CodeFile } from "./code-file";
-import { blockCode, blockFiles } from "./code-files";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { sourceUrl } from "../content/site.ts";
+import { type CodeForm, codeFile } from "./code/code-file";
+import { CodeFiles } from "./code/code-files";
 
-/** Files, each in a box that scrolls: a block's run to hundreds of lines. */
-export function FileList({ files }: { files: readonly { path: string; title: string }[] }) {
-  return (
-    <div className="flex flex-col gap-3 [&_pre]:max-h-96">
-      {files.map((file) => (
-        <CodeFile key={file.path} {...file} />
-      ))}
-    </div>
-  );
+export interface BlockFile {
+  name: string;
+  code: string;
 }
 
-/** A block's files exactly as they are in the repo, with the names they have there. */
-export function BlockFiles({ id }: { id: string }) {
+const linesOf = (code: string) => code.trimEnd().split("\n").length;
+
+/**
+ * A block's files exactly as they are in the repo, with the names they have there: its component,
+ * then the others by name.
+ */
+export function readBlockFiles(id: string): BlockFile[] {
+  const folder = join(process.cwd(), "src", "blocks", id);
+  const main = `${id}.tsx`;
+  const others = readdirSync(folder).filter(
+    (name) => name !== main && !/\.test\.tsx?$/.test(name) && /\.(?:tsx?|css|json)$/.test(name),
+  );
+  return [main, ...others.sort()].map((name) => ({
+    name,
+    code: readFileSync(join(folder, name), "utf8"),
+  }));
+}
+
+/** How much there is to copy: "2 files, 728 lines". */
+export function sizeOf(files: readonly BlockFile[]): string {
+  const lines = files.reduce((sum, { code }) => sum + linesOf(code), 0);
+  return `${files.length} ${files.length === 1 ? "file" : "files"}, ${lines.toLocaleString("en")} lines`;
+}
+
+/**
+ * A block's files by name, each to open or to copy: they run to hundreds of lines. `ours` is a file as
+ * it stands in the repository, `copied` as the CLI writes it into an app.
+ */
+export function BlockFiles({
+  id,
+  form,
+  files,
+}: {
+  id: string;
+  form: CodeForm;
+  files: readonly BlockFile[];
+}) {
   return (
-    <FileList files={blockFiles(id).map((name) => ({ path: blockCode(id, name), title: name }))} />
+    <CodeFiles
+      files={files.map(({ name, code }) => {
+        const path = `apps/docs/src/blocks/${id}/${name}`;
+        const title = form === "copied" ? `components/${id}/${name}` : name;
+        return {
+          file: codeFile(form === "copied" ? title : path, form),
+          title,
+          source: sourceUrl(path),
+          lines: linesOf(code),
+        };
+      })}
+    />
   );
 }

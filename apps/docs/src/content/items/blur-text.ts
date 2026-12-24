@@ -66,6 +66,7 @@ export default {
     },
   ],
   examples: ["blur-text-hero-line", "blur-text-all-at-once"],
+  picture: { during: 620 },
   props: [{ component: "BlurText", rows: blurTextProps, inherits: renderNote("span") }],
   // Its props set colours, softness and pace while it arrives. Once it has, it is plain text.
   variants: null,

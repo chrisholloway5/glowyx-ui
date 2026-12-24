@@ -2,7 +2,7 @@
 
 Everything in Glowyx UI, by what it is for. The names link to the docs, where each component has a live preview, its code, its props and accessibility notes. The [Roadmap](Roadmap) says what comes next.
 
-Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`.
+Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
 
 <!-- sync:catalogue -->
 

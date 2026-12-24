@@ -170,6 +170,7 @@ export default {
     limit: 3_400,
     why: "Links and buttons, badges, the raised button, and the scrolling and the keyboard that it gives way to.",
   },
+  picture: { end: true },
   variants: {
     axes: { variant: ["bar", "floating"], showLabels: ["always", "current", "none"] },
   },

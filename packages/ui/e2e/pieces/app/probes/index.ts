@@ -6,3 +6,4 @@ export { enter, focusStops, leave } from "./focus.ts";
 export { strays } from "./marked.ts";
 export { type Box, look, restless, running, watch, whose } from "./motion.ts";
 export { type Graphic, graphics, hide } from "./paint.ts";
+export { type Drawn, drawn, opener } from "./picture.ts";

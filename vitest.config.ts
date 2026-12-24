@@ -42,6 +42,8 @@ export default defineConfig({
           root: "apps/docs",
           environment: "node",
           include: ["src/**/*.test.{ts,tsx}"],
+          // Some of the site's files read lists that this writes.
+          globalSetup: "../../scripts/docs/write-pages.ts",
         },
       },
     ],

@@ -13,6 +13,17 @@ function subscribe(onChange: () => void): () => void {
 const has = (name: string) => () => document.documentElement.classList.contains(name);
 const useRootClass = (name: string) => useSyncExternalStore(subscribe, has(name), () => false);
 
+/** Whether the site is in dark mode, wherever that was chosen. */
+export const useDark = (): boolean => useRootClass("dark");
+
+/** Puts the whole site, its frames and its other tabs into dark or light mode, and keeps it. */
+export function setMode(dark: boolean): void {
+  const root = document.documentElement;
+  root.classList.toggle("dark", dark);
+  root.style.colorScheme = dark ? "dark" : "light";
+  save("glowyx-theme", dark ? "dark" : "light");
+}
+
 function save(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
@@ -23,15 +34,8 @@ function save(key: string, value: string) {
 
 /** Switches the whole site, and with it every example: light or dark, and either as a wireframe. */
 export function ThemeToggle() {
-  const dark = useRootClass("dark");
+  const dark = useDark();
   const wireframe = useRootClass("wireframe");
-
-  function toggleDark() {
-    const root = document.documentElement;
-    root.classList.toggle("dark", !dark);
-    root.style.colorScheme = dark ? "light" : "dark";
-    save("glowyx-theme", dark ? "light" : "dark");
-  }
 
   function setWireframe(on: boolean) {
     document.documentElement.classList.toggle("wireframe", on);
@@ -47,7 +51,7 @@ export function ThemeToggle() {
         variant="ghost"
         size="icon"
         aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-        onClick={toggleDark}
+        onClick={() => setMode(!dark)}
       >
         {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
       </Button>

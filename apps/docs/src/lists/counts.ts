@@ -6,6 +6,17 @@ export const counts = {
   components: 416,
   /** Each of them in each combination of its variants. */
   looks: 20184,
+  /** Icons, and the same in each of their styles. */
+  drawings: 1245,
+  drawnIcons: 6225,
+  /** CSS variables that an app may set. */
+  variables: 626,
+  /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
+  styles: 1619,
+  /** Fonts that go together. `kinds.font` counts them too. */
+  pairings: 20,
+  /** By sort. What people call a theme is `theme`: colours for everything. */
+  themes: { theme: 1, preset: 0, mode: 0, style: 4 },
   kinds: {
     component: 302,
     chart: 56,
@@ -40,8 +51,4 @@ export const counts = {
     typography: 161,
     hooks: 102,
   },
-  /** CSS variables that an app may set. */
-  variables: 626,
-  /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
-  styles: 1619,
 } as const;

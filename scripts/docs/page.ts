@@ -15,6 +15,7 @@ import type { PageItem } from "../../apps/docs/src/content/item.ts";
 import { hasPage } from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
 import { pageProblems, pagesOf } from "./check-page.ts";
+import { writeAssets } from "./write-assets.ts";
 import { writePages } from "./write-pages.ts";
 
 /** The part of Next.js that is used here. */
@@ -53,8 +54,8 @@ function run(command: string, args: string[]) {
   if (result.status !== 0) fail(`${command} ${args.join(" ")}\n${result.stdout}${result.stderr}`);
 }
 
-/** What the pages read: the built package, and the registry's files. */
-function prepare(items: Awaited<ReturnType<typeof loadItems>>) {
+/** What the pages read: the built package, the registry's files, and what these pages fetch. */
+async function prepare(items: Awaited<ReturnType<typeof loadItems>>, only: ReadonlySet<string>) {
   const ui = join(repo, "packages", "ui");
   const built = join(ui, "dist", "index.js");
   if (!existsSync(built) || statSync(built).mtimeMs < newest(join(ui, "src"))) {
@@ -63,6 +64,7 @@ function prepare(items: Awaited<ReturnType<typeof loadItems>>) {
   }
   run(process.execPath, ["scripts/registry/build.ts", "--out", "apps/docs/public"]);
   writePages(items);
+  await writeAssets(items, { only });
 }
 
 const { positionals: ids, values } = parseArgs({
@@ -81,7 +83,7 @@ for (const id of ids) {
 }
 if (pieces.length === 0) process.exit(0);
 
-prepare(items);
+await prepare(items, new Set(pieces.map(({ id }) => id)));
 
 // The site reads its files from where it runs.
 process.chdir(join(repo, "apps", "docs"));

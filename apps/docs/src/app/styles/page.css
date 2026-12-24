@@ -1,0 +1,200 @@
+/* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+
+/*
+ * Code. The colours come from the theme, so they follow it: keywords take the primary colour, values a
+ * coral deepened toward the text, and comments and punctuation recede. Each keeps 4.5:1 on --muted, the
+ * ground of every code box (site/code/ink-colors.test.ts). The letters are the inks of site/code/runs.ts.
+ */
+.code {
+  color: var(--foreground);
+}
+.code .k {
+  color: var(--primary);
+}
+.code .s,
+.code .c {
+  color: color-mix(in oklab, var(--glow-2) 60%, var(--foreground));
+}
+.code .p,
+.code .m {
+  color: var(--muted-foreground);
+}
+
+/*
+ * The link that stands where code is about to appear. A quick answer comes before anybody sees it, and
+ * a page without script shows it at once.
+ */
+@media (scripting: enabled) {
+  .late-link {
+    animation: late-link 200ms 500ms both;
+  }
+}
+@keyframes late-link {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Room for as many lines as the code will have, so that nothing below it moves when it arrives. */
+.late-room {
+  min-height: calc(var(--lines, 4) * 1lh + 1.5rem + 2px);
+}
+
+/* An example that moves stands still from the first paint, until site/held.tsx puts its button there. */
+html[data-motion] [data-held] *,
+html[data-motion] [data-held] *::before,
+html[data-motion] [data-held] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it holds back the styles of any example */
+  animation: none !important;
+}
+
+/*
+ * The tables of props and of keys (site/props-table.tsx). They follow the width of their own box: from
+ * 36rem four columns, below it each prop is a block of its own.
+ */
+.props-table {
+  position: relative;
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.props-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.375rem;
+  overflow-wrap: anywhere;
+}
+.props-table caption {
+  padding: 0.75rem 1rem 0.25rem;
+  text-align: start;
+  font-weight: 600;
+}
+.props-table :is(th, td) {
+  /* On the cells themselves: browsers centre a th whatever its table says. */
+  text-align: start;
+  vertical-align: top;
+  padding: 0.5rem 1rem;
+}
+.props-table thead th {
+  padding-block: 0.375rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+.props-table tbody tr {
+  border-top: 1px solid var(--border);
+}
+.props-table tbody th {
+  font-weight: 400;
+}
+.props-table code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-code);
+}
+.props-table th code {
+  font-weight: 600;
+}
+.props-table td:nth-child(2) code {
+  color: var(--muted-foreground);
+}
+.props-table .required {
+  font-weight: 500;
+}
+.props-table td a {
+  margin-inline-start: 0.375rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+.props-table td a:hover {
+  text-decoration-color: currentcolor;
+}
+.props-table td a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+@container (min-width: 36rem) {
+  .props-table table:has([role]) {
+    table-layout: fixed;
+  }
+  .props-table thead [role]:nth-child(1) {
+    width: 23%;
+  }
+  .props-table thead [role]:nth-child(2) {
+    width: 27%;
+  }
+  .props-table thead [role]:nth-child(3) {
+    width: 15%;
+  }
+  .props-table.keys thead th:first-child {
+    width: 40%;
+  }
+}
+
+@container (max-width: 35.99rem) {
+  .props-table :is(table, caption, tbody, tr, th, td) {
+    display: block;
+  }
+  .props-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .props-table [role="row"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    break-inside: avoid;
+  }
+  .props-table tbody [role]:is(th, td) {
+    padding: 0;
+  }
+  .props-table [role="cell"]:empty {
+    display: none;
+  }
+  /*
+   * The heads of the columns are out of sight, so the type and the default say what they are. A screen
+   * reader still has the heads: the empty text after the slash keeps it from reading these as well.
+   */
+  .props-table [data-label] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+  .props-table [data-label]::before {
+    content: attr(data-label);
+    min-width: 3.5rem;
+    color: var(--muted-foreground);
+  }
+  @supports (content: "x" / "x") {
+    .props-table [data-label]::before {
+      content: attr(data-label) / "";
+    }
+  }
+  /* Beside its label, or under it when large text leaves too little room. */
+  .props-table [data-label] code {
+    flex: 1 1 9rem;
+    max-width: max-content;
+    color: var(--foreground);
+  }
+  .props-table [role="cell"]:last-child {
+    padding-top: 0.25rem;
+  }
+
+  .props-table.keys :is(th, td) {
+    padding: 0;
+  }
+  .props-table.keys tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+}

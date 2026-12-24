@@ -15,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { BlockItem, FontItem, Item } from "../../apps/docs/src/content/item.ts";
 import { kinds } from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
+import { panelOf } from "./panel/scene.ts";
 import { generatedFiles, writePages } from "./write-pages.ts";
 
 const all = await loadItems();
@@ -61,9 +62,29 @@ describe("generatedFiles", () => {
       const imported = [...text.matchAll(/from "@\/examples\/([\w-]+)\.tsx"/g)].map(
         ([, name]) => name,
       );
-      expect(imported, item.id).toEqual([...item.examples]);
+      const { scene } = panelOf(item) ?? {};
+      expect(imported, item.id).toEqual(item.examples.filter((example) => example !== scene));
       expect(text).toContain(`from "@/content/items/${item.id}.ts"`);
       expect(text).not.toContain("@/lists/");
+    }
+  });
+
+  it("opens a piece on its live panel, and names the control of each prop for the table", () => {
+    const files = generatedFiles(all);
+    const button = files.get(page("components/button")) ?? "";
+    expect(button).toContain('import Panel from "@/generated/panels/button.tsx";');
+    expect(button).toContain('"variant":"control-Button-variant"');
+    expect(button).not.toContain("-children");
+    // Its table has a row for the words.
+    const skipLink = files.get(page("components/skip-link")) ?? "";
+    expect(skipLink).toContain('"children":"control-SkipLink-children"');
+    for (const item of all) {
+      if (!("examples" in item)) continue;
+      const folder = kinds[item.kind].page;
+      const text = files.get(page(`${folder}/${item.id}`)) ?? "";
+      const panel = panelOf(item);
+      expect(text.includes("panel={{"), item.id).toBe(panel !== undefined);
+      if (panel) expect(files.has(`generated/panels/${item.id}.tsx`), item.id).toBe(true);
     }
   });
 
@@ -86,36 +107,59 @@ describe("generatedFiles", () => {
     expect(files.get("app/blocks/(pieces)/pricing-3/page.tsx")).toContain(
       'import { Pricing3 } from "@/blocks/pricing-3/pricing-3.tsx";',
     );
-  });
-
-  it("loads a font by a call that Next.js can read", () => {
-    expect(generatedFiles([font]).get(page("fonts/jetbrains-mono"))).toContain(
-      'const font = JetBrains_Mono({ subsets: ["latin"], weight: ["400","700"], display: "swap" });',
+    // From there a link leads back to its page.
+    expect(files.get("app/blocks/(pieces)/pricing-3/page.tsx")).toContain(
+      '<FullPage id="pricing-3">',
     );
   });
 
-  // Next.js knows no parts of a font such as STIX Two Math, and its types refuse an empty list.
-  it("names no subsets of a font that Next.js has whole", () => {
-    const whole: FontItem = { ...font, font: { ...font.font, subsets: [] } };
-    expect(generatedFiles([whole]).get(page("fonts/jetbrains-mono"))).toContain(
-      'const font = JetBrains_Mono({ weight: ["400","700"], display: "swap" });',
-    );
+  it("gives a font a page that asks no other host for it", () => {
+    const text = generatedFiles([font]).get(page("fonts/jetbrains-mono"));
+    expect(text).toContain("<FontPage item={item} />");
+    expect(text).not.toContain("next/font/google");
   });
 
-  it("lists the pieces of each folder on a page of their own, and all of them in the sidebar", () => {
+  it("lists blocks and fonts on a page of their own, which the sidebar has a link to", () => {
     const files = generatedFiles([block, font]);
-    expect(files.get(page("blocks"))).toContain('<Overview page="blocks" />');
-    expect(files.get(page("fonts"))).toContain('<Overview page="fonts" />');
+    expect(files.get(page("blocks"))).toContain("<BlocksPage />");
+    expect(files.get(page("fonts"))).toContain("<FontsPage />");
     expect(files.has(page("hooks"))).toBe(false);
+    expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";
-    expect(nav).toContain('"title":"Website templates","pages":[["blocks/pricing-3/","Pricing"]]');
-    expect(nav).toContain('[["blocks/","Templates"], ["fonts/","Fonts"]]');
+    expect(nav).toContain('["blocks/","Templates",1]');
+    expect(nav).toContain('["fonts/","Fonts",1]');
+    // Nobody finds one of hundreds in a column.
+    expect(nav).not.toContain("blocks/pricing-3/");
+    expect(nav).toContain('[["getting-started/","Getting started"]');
     expect(nav).not.toContain("Three plans");
   });
 
+  it("gives each category of drawn pieces a page, and the sidebar a group that begins with it", () => {
+    const files = generatedFiles(all);
+    const nav = files.get("generated/nav.ts") ?? "";
+    const charts = all.filter((item) => "category" in item && item.category === "charts");
+    expect(files.get(page("components"))).toContain("<AllComponents />");
+    expect(files.get(page("hooks"))).toContain('<CategoryPage category="hooks" />');
+    expect(files.get(page("categories/charts"))).toContain('<CategoryPage category="charts" />');
+    expect(files.has(page("categories/hooks"))).toBe(false);
+    expect(files.has(page("categories/website-templates"))).toBe(false);
+    expect(nav).toContain(
+      `["charts","Charts",["categories/charts/","All ${charts.length} charts"],"components",["`,
+    );
+  });
+
+  it("stops when two writers give the same file, and when one writes what Git would take in", () => {
+    const one = () => new Map([["generated/a.ts", ""]]);
+    expect(() => generatedFiles([], { one, two: one })).toThrow(
+      "pages/one.ts and pages/two.ts both write generated/a.ts",
+    );
+    for (const path of ["generated/nav.d.ts", "site/nav.ts", "app/docs/page.tsx"])
+      expect(() => generatedFiles([], { one: () => new Map([[path, ""]]) }), path).toThrow(path);
+  });
+
   it("gives shared code no page", () => {
-    const lib: Item = { kind: "lib", id: "glow", title: "Glow", description: "Light." };
-    expect([...generatedFiles([lib]).keys()].filter((path) => path.includes("glow"))).toEqual([]);
+    const lib: Item = { kind: "lib", id: "tint", title: "Tint", description: "Light." };
+    expect([...generatedFiles([lib]).keys()].filter((path) => path.includes("tint"))).toEqual([]);
   });
 });
 
@@ -138,6 +182,15 @@ describe("writePages", () => {
     expect(existsSync(join(pages, "blocks", "pricing-3", "old.tsx"))).toBe(false);
     expect(existsSync(join(pages, "fonts", "jetbrains-mono"))).toBe(false);
     expect(writePages([block], src)).toMatchObject({ written: 0, removed: 0 });
+  });
+
+  it("removes a list that nobody writes any more, and leaves what stands in for one", () => {
+    mkdirSync(join(src, "generated", "panels"), { recursive: true });
+    writeFileSync(join(src, "generated", "panels", "old.tsx"), "");
+    writeFileSync(join(src, "generated", "nav.d.ts"), "");
+    writePages([block], src);
+    expect(existsSync(join(src, "generated", "panels"))).toBe(false);
+    expect(existsSync(join(src, "generated", "nav.d.ts"))).toBe(true);
   });
 
   it("leaves the site's own pages alone", () => {

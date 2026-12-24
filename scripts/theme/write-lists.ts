@@ -1,4 +1,4 @@
-/** What `npm run sync` writes in TypeScript from the list of variables: the package's names, the docs' table. */
+/** What `npm run sync` writes in TypeScript from the list of variables: the package's names, and how many there are. */
 import { byPath, type Library, SOURCES } from "../items/library.ts";
 import {
   componentGroups,
@@ -51,49 +51,6 @@ export interface ThemePair {
 
 /** Every pair that has to stand out in a theme, and in each of its modes. */
 export const themePairs: readonly ThemePair[] = ${JSON.stringify(pairsOf(groups))};`;
-}
-
-/** apps/docs/src/lists/tokens.ts: a row for each variable, in its group. */
-export function tokensList(library: Library): string {
-  const groups = groupsOf(library).map(({ id, title, description, tokens }) => ({
-    id,
-    title,
-    description,
-    tokens: tokens
-      .filter((token) => !token.switch)
-      .map(({ name, type, description: what, light, dark, value, derives }) => ({
-        name: `--${name}`,
-        type,
-        description: what,
-        light,
-        dark,
-        value,
-        derives,
-      })),
-  }));
-  return `export interface TokenRow {
-  name: string;
-  type: "color" | "size" | "radius" | "shadow" | "time" | "ease" | "font" | "number" | "gradient" | "keyword";
-  description: string;
-  /** The default theme's, for one that changes with the mode. */
-  light?: string;
-  dark?: string;
-  /** The default theme's, for one that doesn't. */
-  value?: string;
-  /** What stands in for it where it is read, for one that nobody declares until an app does. */
-  derives?: string;
-}
-
-export interface TokenRows {
-  /** The name of its file in packages/ui/src/tokens, or the id of a component. */
-  id: string;
-  title: string;
-  description: string;
-  tokens: readonly TokenRow[];
-}
-
-/** Every variable that an app may set, by group. */
-export const tokenGroups: readonly TokenRows[] = ${JSON.stringify(groups)};`;
 }
 
 /** A theme's source for a mode, a step of a colour scale or the text on it, and a named style. */

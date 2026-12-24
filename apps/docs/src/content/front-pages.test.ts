@@ -3,7 +3,10 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { counts } from "../lists/counts.ts";
 import { items } from "../lists/items.ts";
+import { guideHref, guideList } from "./guides.ts";
 import { categories, itemHref } from "./kinds.ts";
+import { movedSections } from "./moved.ts";
+import { readSnippet } from "./recipes.ts";
 
 /** What people read before they reach the docs: the two READMEs, the guides for contributors and the wiki. */
 
@@ -43,8 +46,8 @@ function ownTarget(page: string, target: string): { file: string; section?: stri
   const [path = "", section] = target.split("#");
   if (path === "") return { file: page, section };
   if (path === github) return { file: "README.md", section };
-  if (path === `${site}/docs/getting-started/`)
-    return { file: "apps/docs/src/app/docs/getting-started/page.tsx", section };
+  const guide = guideList.find(({ slug }) => path === `${site}${guideHref(slug)}`);
+  if (guide) return { file: `apps/docs/src/guides/${guide.slug}.tsx`, section };
   if (path.startsWith(`${github}/wiki/`))
     return { file: `wiki/${path.slice(`${github}/wiki/`.length)}.md`, section };
   const file = path.match(`^${github}/(?:blob|tree)/main/(.+)$`)?.[1];
@@ -61,7 +64,7 @@ const sections = (text: string) => [
       .replace(/[^\w\s-]/g, "")
       .replace(/\s/g, "-"),
   ),
-  ...[...text.matchAll(/\bid="([\w-]+)"/g)].map(([, id = ""]) => id),
+  ...[...text.matchAll(/\bid(?:=|: )"([\w-]+)"/g)].map(([, id = ""]) => id),
 ];
 
 describe("the front pages", () => {
@@ -141,6 +144,28 @@ describe("the front pages", () => {
     expect(broken).toEqual([]);
   });
 
+  // The page takes such a link on to the new place, but by a detour.
+  it.each([...pages, "docs/releasing.md"])("%s links to a guide, not to where it was", (page) => {
+    const old = Object.keys(movedSections).map((id) => `${site}/docs/getting-started/#${id}`);
+    expect(targets(read(page)).filter((to) => old.includes(to))).toEqual([]);
+  });
+
+  it.each(["README.md", "wiki/Component-Catalogue.md"])(
+    "%s warns beside the dashboard's command",
+    (page) => {
+      const lines = read(page).split("\n");
+      const command = lines.find((line) => line.includes("/r/analytics-dashboard.json"));
+      expect(command).toContain(
+        "asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.",
+      );
+    },
+  );
+
+  it.each(["README.md", "packages/ui/README.md", "wiki/Design-Principles.md"])(
+    "%s says to style the states too",
+    (page) => expect(read(page)).toContain("`.mine:hover`"),
+  );
+
   it.each(pages)("%s names registry items that exist", (page) => {
     const named = [...read(page).matchAll(/\/r\/([\w-]+)\.json|\/docs\/blocks\/([\w-]+)\//g)].map(
       ([, item, block]) => item ?? block ?? "",
@@ -172,33 +197,32 @@ describe("the front pages", () => {
     expect(given).toHaveLength(2);
     expect(given[1]).toContain("@custom-variant dark");
     expect(stylesheets(read("packages/ui/README.md"))).toEqual(given);
-    const guide = read("apps/docs/src/app/docs/getting-started/page.tsx").replaceAll("\\n", "\n");
+    const guide = read("apps/docs/src/guides/getting-started.tsx").replaceAll("\\n", "\n");
     expect(given.filter((css) => !guide.includes(css))).toEqual([]);
   });
 
-  it("the package README and Getting started give the same Next.js config", () => {
+  it("the package README and the guide to Next.js give the same config", () => {
     const [config = ""] = read("packages/ui/README.md").split("```ts\n").slice(1);
     const lines = config.split("\n```")[0] ?? "";
     expect(lines).toContain('"glowyx-ui"');
-    expect(read("apps/docs/src/app/docs/getting-started/page.tsx")).toContain(lines);
+    expect(readSnippet("next-config.ts").trim()).toBe(lines);
   });
 
   it("README.md gives the install command before its first heading", () => {
     expect(read("README.md").split(/^## /m)[0]).toContain("```bash\nnpm install glowyx-ui\n```");
   });
 
-  it.each([
-    "README.md",
-    "packages/ui/README.md",
-    "apps/docs/src/app/docs/getting-started/page.tsx",
-  ])("%s says to import styles.css above the reader's own stylesheet", (page) => {
-    expect(read(page).replace(/\s+/g, " ")).toContain("above your own stylesheet");
-  });
+  it.each(["README.md", "packages/ui/README.md", "apps/docs/src/guides/getting-started.tsx"])(
+    "%s says to import styles.css above the reader's own stylesheet",
+    (page) => {
+      expect(read(page).replace(/\s+/g, " ")).toContain("above your own stylesheet");
+    },
+  );
 
   it.each([
     "README.md",
     "packages/ui/README.md",
-    "apps/docs/src/app/docs/getting-started/page.tsx",
+    "apps/docs/src/guides/getting-started.tsx",
     ".changeset/first-release.md",
   ])("%s names the oldest browsers", (page) => {
     // Tailwind CSS v4's own, whose CSS ours is. What Base UI supports is no newer.
@@ -208,26 +232,24 @@ describe("the front pages", () => {
     );
   });
 
-  it.each([
-    "packages/ui/README.md",
-    "apps/docs/src/app/docs/getting-started/page.tsx",
-    "wiki/FAQ.md",
-  ])("%s says the same of Next.js with webpack", (page) => {
-    expect(read(page).replace(/\s+/g, " ")).toContain(
-      "a server component that imports an interactive component, such as Button, sends every component to the browser",
-    );
-  });
+  it.each(["packages/ui/README.md", "apps/docs/src/guides/nextjs.tsx", "wiki/FAQ.md"])(
+    "%s says the same of Next.js with webpack",
+    (page) => {
+      expect(read(page).replace(/\s+/g, " ")).toContain(
+        "a server component that imports an interactive component, such as Button, sends every component to the browser",
+      );
+    },
+  );
 
   // A new Next.js app has Tailwind CSS set up for Turbopack only.
-  it.each([
-    "packages/ui/README.md",
-    "apps/docs/src/app/docs/getting-started/page.tsx",
-    "wiki/FAQ.md",
-  ])("%s says what Tailwind CSS needs with webpack", (page) => {
-    const text = read(page);
-    expect(text).toContain("@tailwindcss/postcss");
-    expect(text).toContain("postcss.config.mjs");
-  });
+  it.each(["packages/ui/README.md", "apps/docs/src/guides/nextjs.tsx", "wiki/FAQ.md"])(
+    "%s says what Tailwind CSS needs with webpack",
+    (page) => {
+      const text = read(page);
+      expect(text).toContain("@tailwindcss/postcss");
+      expect(text).toContain("postcss.config.mjs");
+    },
+  );
 
   it.each(pages)("%s names npm scripts that exist", (page) => {
     const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };

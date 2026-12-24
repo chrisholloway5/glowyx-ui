@@ -1,47 +1,43 @@
 import { describe, expect, it } from "vitest";
-import { type Entry, findPieces } from "./find-pieces";
+import { findPieces, type NameRow } from "./find-pieces";
 
-const entry = (title: string, description: string, ...keywords: string[]): Entry => ({
-  id: title,
+const row = (title: string, ...words: string[]): NameRow => [
   title,
-  href: "/",
-  description,
-  keywords,
-});
-const groups = [
-  {
-    id: "forms",
-    title: "Forms and inputs",
-    entries: [
-      entry("Checkbox", "A box to tick.", "tick box"),
-      entry("Select", "Pick one option from a list.", "dropdown list"),
-    ],
-  },
-  {
-    id: "overlays",
-    title: "Overlays",
-    entries: [entry("Dialog", "A window over the page.", "modal", "colour picker window")],
-  },
+  title,
+  words.join(", "),
+  "",
+  "",
 ];
-const found = (query: string) =>
-  findPieces(groups, query).flatMap(({ entries }) => entries.map(({ title }) => title));
+const rows = [
+  row("Checkbox", "tick box"),
+  row("Select", "dropdown list", "option picker"),
+  row("Dialog", "modal", "colour picker window"),
+  row("Date Picker", "calendar field"),
+  row("Alert Dialog", "confirm"),
+];
+const found = (query: string) => findPieces(rows, query).map(([, title]) => title);
 
 describe("findPieces", () => {
-  it("shows everything until something is typed", () => {
-    expect(findPieces(groups, "  ")).toBe(groups);
+  it("gives everything as it is until something is typed", () => {
+    expect(findPieces(rows, "  ")).toBe(rows);
   });
 
-  it("finds a piece by its title, another name for it or what it is for", () => {
-    expect(found("dia")).toEqual(["Dialog"]);
+  it("finds a piece by its title or another name for it", () => {
+    expect(found("sel")).toEqual(["Select"]);
     expect(found("Modal")).toEqual(["Dialog"]);
-    expect(found("option")).toEqual(["Select"]);
     expect(found("color")).toEqual(["Dialog"]);
   });
 
   it("asks that every word fits, each at the start of a word", () => {
     expect(found("drop list")).toEqual(["Select"]);
     expect(found("drop window")).toEqual([]);
-    expect(found("ialog")).toEqual([]);
+    expect(found("log")).toEqual([]);
+  });
+
+  it("forgives one slip when nothing is called that", () => {
+    expect(found("dailog")).toEqual(["Dialog", "Alert Dialog"]);
+    expect(found("chekbox")).toEqual(["Checkbox"]);
+    expect(found("dail")).toEqual([]);
   });
 
   it("finds a name written as one word or as two", () => {
@@ -49,7 +45,8 @@ describe("findPieces", () => {
     expect(found("check box")).toEqual(["Checkbox"]);
   });
 
-  it("leaves out the groups with nothing in them", () => {
-    expect(findPieces(groups, "modal").map(({ id }) => id)).toEqual(["overlays"]);
+  it("puts the best first: the name itself, its beginning, a word in it, then other names", () => {
+    expect(found("dialog")).toEqual(["Dialog", "Alert Dialog"]);
+    expect(found("picker")).toEqual(["Date Picker", "Select", "Dialog"]);
   });
 });
