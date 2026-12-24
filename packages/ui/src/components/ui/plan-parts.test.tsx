@@ -164,6 +164,13 @@ describe("BillingPeriodSwitch", () => {
     expect(radio("Yearly")).toHaveAccessibleDescription("Save 20%");
   });
 
+  it("doesn't say up to for a plan whose prices are 0 or that is paid once", () => {
+    const zero: Plan = { ...base, id: "zero", name: "Zero", prices: { month: 0, year: 0 } };
+    const once: Plan = { ...base, id: "once", name: "Once", prices: { once: 900 } };
+    render(<Prices plans={[studio, zero, once]} />);
+    expect(radio("Yearly")).toHaveAccessibleDescription("Save 20%");
+  });
+
   it("says nothing of a saving when there is none", () => {
     render(<Prices plans={[monthlyOnly]} />);
     expect(screen.queryByText(/save/i)).toBeNull();
@@ -276,6 +283,12 @@ describe("PlanAction", () => {
     ],
     ["no period for a free plan", to("/a?b=1", free), undefined, "/a?b=1"],
     ["no quantity while its field is empty", to("/a", free), Number.NaN, "/a"],
+    [
+      "to a query with names that every object has",
+      to("/a?constructor=x&toString=1", monthlyOnly),
+      undefined,
+      "/a?constructor=x&toString=1&period=month",
+    ],
     ["nothing to a mail address", to("mailto:sales@example.com"), 3, "mailto:sales@example.com"],
     ["nothing to a place on the page", to("#contact"), 3, "#contact"],
   ])("adds %s", (_, plan, quantity, href) => {

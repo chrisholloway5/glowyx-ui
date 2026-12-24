@@ -10700,6 +10700,18 @@
       ]
     },
     {
+      "name": "plan-parts",
+      "type": "registry:component",
+      "title": "Plan Parts",
+      "description": "The price, features, button and period switch every pricing section is made of.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/plan-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "polar-grid",
       "type": "registry:component",
       "title": "Polar Grid",

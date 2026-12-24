@@ -129,7 +129,7 @@ export interface BillingPeriodSwitchOwnProps {
    */
   savingLabel?: ((percent: string, upTo: boolean) => string) | undefined;
   /** The height, as Button's. Default `"md"`. */
-  size?: SegmentedControlProps["size"];
+  size?: SegmentedControlProps["size"] | undefined;
   /** Default `false`. */
   disabled?: boolean | undefined;
 }
@@ -158,9 +158,9 @@ export const BillingPeriodSwitch = forwardRef<HTMLDivElement, BillingPeriodSwitc
     }
     const { locale } = useMoney();
     const savingId = useId();
-    // A plan without a price has nothing to save, so it doesn't make the others' "up to".
+    // Without a price by the month there is nothing to save, and no reason for the others' "up to".
     const savings = plans
-      .filter((plan) => plan.prices)
+      .filter((plan) => Number(priceFor(plan, "month")?.total ?? 0) > 0)
       .map((plan) => savingFor(plan)?.percent ?? 0);
     const most = Math.max(0, ...savings);
     const percent = new Intl.NumberFormat(locale, { style: "percent" }).format(most / 100);
@@ -465,7 +465,9 @@ function withQuery(href: string, query: Record<string, string>): string {
   // A mail address or a place on this page has no checkout behind it.
   if (/^\s*(#|(?!https?:)[a-z][a-z\d+.-]*:)/i.test(href)) return href;
   const [, path = "", search = "", hash = ""] = /^([^?#]*)(?:\?([^#]*))?(#.*)?$/s.exec(href) ?? [];
-  const kept = search.split("&").filter((pair) => pair && !((pair.split("=")[0] ?? "") in query));
+  const kept = search
+    .split("&")
+    .filter((pair) => pair && !Object.hasOwn(query, pair.split("=")[0] ?? ""));
   const added = Object.entries(query).map(([name, value]) => `${name}=${value}`);
   const all = [...kept, ...added].join("&");
   return `${path}${all && `?${all}`}${hash}`;
@@ -476,7 +478,7 @@ export interface PlanActionOwnProps {
   /** How many of the plan's unit. It goes into the address as `quantity`. */
   quantity?: number | undefined;
   /** Default: `"default"` for the recommended plan, `"outline"` for the others. */
-  variant?: ButtonOwnProps["variant"];
+  variant?: ButtonOwnProps["variant"] | undefined;
   /** The height. Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
   /**

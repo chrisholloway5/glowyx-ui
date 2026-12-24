@@ -584,6 +584,7 @@ import pickupPickerItem from "../content/items/pickup-picker.ts";
 import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
+import planPartsItem from "../content/items/plan-parts.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import polarGridItem from "../content/items/polar-grid.ts";
@@ -1804,6 +1805,7 @@ export const items: readonly Item[] = [
   pickerPartsItem,
   pieChartLayoutItem,
   placeFactsItem,
+  planPartsItem,
   polarGridItem,
   popoverLayoutContextItem,
   popupStylesItem,
