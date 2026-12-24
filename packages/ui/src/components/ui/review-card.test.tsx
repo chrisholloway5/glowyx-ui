@@ -114,8 +114,17 @@ describe("ReviewCardBody", () => {
   });
 
   it("draws nothing without words", () => {
-    render(card(<ReviewCardBody>{""}</ReviewCardBody>));
+    const { rerender } = render(card(<ReviewCardBody>{""}</ReviewCardBody>));
     expect(text()).toBeNull();
+    rerender(card(<ReviewCardBody>{" \n "}</ReviewCardBody>));
+    expect(text()).toBeNull();
+    rerender(card(<ReviewCardBody>{false}</ReviewCardBody>));
+    expect(text()).toBeNull();
+  });
+
+  it("offers no translation when it was given an empty one", () => {
+    render(card(<ReviewCardBody translation="">Warm.</ReviewCardBody>));
+    expect(screen.queryByRole("button", { name: /^Translate/ })).toBeNull();
   });
 
   it("goes to the translation and back", async () => {
@@ -155,6 +164,8 @@ describe("ReviewCardPhotos", () => {
     expect(buttons[1]).toHaveAccessibleName("Photo 2 of 7 by Mara K.: The seam");
     expect(buttons[3]).toHaveAccessibleName("Photo 4 of 7 by Mara K., and 3 more");
     expect(buttons[3]).toHaveTextContent("+3");
+    // Or a page from right to left writes "3+".
+    expect(screen.getByText("+3")).toHaveAttribute("dir", "auto");
     await user.click(buttons[3] as HTMLElement);
     expect(onPhotoClick.mock.calls[0]?.[0]).toBe(3);
   });

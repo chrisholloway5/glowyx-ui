@@ -31,3 +31,14 @@ test("only a text that is cut can be opened, and its button stays under the poin
   await expect.poll(async () => (await long.boundingBox())?.height).toBe(folded);
   await expect(button).toBeInViewport();
 });
+
+test("a long word in a fact wraps", async ({ page }) => {
+  await openPage(page);
+  const card = page.getByRole("article", { name: /Short/ });
+  const room = await card.boundingBox();
+  for (const part of [page.getByRole("term"), page.getByRole("definition")]) {
+    const box = await part.boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual((room?.x ?? 0) + 341);
+    expect(box?.height).toBeLessThan(100);
+  }
+});

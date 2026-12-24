@@ -385,7 +385,9 @@ export const ReviewCardBody = forwardRef<HTMLElement, ReviewCardBodyProps>(funct
   const fetching = useAsyncAction(async () => onTranslate?.(), {
     onSuccess: () => setWanted(true),
   });
-  const shown = wanted && translation !== undefined;
+  // An empty one is what many services send for none.
+  const hasTranslation = Boolean(translation);
+  const shown = wanted && hasTranslation;
   const element = usePart(
     "div",
     "review-card-body",
@@ -408,7 +410,7 @@ export const ReviewCardBody = forwardRef<HTMLElement, ReviewCardBodyProps>(funct
             {/* The translation is in the language of the page. */}
             {shown ? <Words>{translation}</Words> : <Words lang={lang}>{children}</Words>}
           </ShowMore>
-          {(translation !== undefined || onTranslate) && (
+          {(hasTranslation || onTranslate) && (
             <Button
               variant="link"
               size="sm"
@@ -416,7 +418,7 @@ export const ReviewCardBody = forwardRef<HTMLElement, ReviewCardBodyProps>(funct
               className={cn(linkClasses, "mt-1")}
               loading={fetching.pending}
               onClick={() => {
-                if (shown || translation !== undefined) setWanted(!shown);
+                if (hasTranslation) setWanted(!shown);
                 else void fetching.run();
               }}
             >
@@ -434,7 +436,9 @@ export const ReviewCardBody = forwardRef<HTMLElement, ReviewCardBodyProps>(funct
     },
     ref as ForwardedRef<HTMLElement>,
   );
-  return Children.count(children) === 0 || children === "" ? null : element;
+  const isEmpty =
+    typeof children === "string" ? !children.trim() : Children.toArray(children).length === 0;
+  return isEmpty ? null : element;
 });
 
 function Failed({ children }: { children: ReactNode }) {
@@ -527,6 +531,8 @@ export const ReviewCardPhotos = forwardRef<HTMLElement, ReviewCardPhotosProps>(
                   <Photo src={src} alt="" />
                   {more > 0 && (
                     <span
+                      // Or a page from right to left writes "3+".
+                      dir="auto"
                       data-slot="review-card-photo-more"
                       className="absolute inset-0 flex items-center justify-center bg-black/60 font-medium text-base text-white tabular-nums forced-colors:bg-[Canvas] forced-colors:text-[CanvasText]"
                     >
@@ -569,8 +575,15 @@ export const ReviewCardFacts = forwardRef<HTMLElement, ReviewCardFactsProps>(
       {
         ...props,
         children: facts.map(({ label, value }) => (
-          <div key={label} data-slot="review-card-fact" className="flex min-w-0 gap-1.5">
-            <dt data-slot="review-card-fact-label" className="text-muted-foreground">
+          <div
+            key={label}
+            data-slot="review-card-fact"
+            className="flex min-w-0 flex-wrap gap-x-1.5"
+          >
+            <dt
+              data-slot="review-card-fact-label"
+              className="min-w-0 text-muted-foreground wrap-anywhere"
+            >
               {label}
             </dt>
             <dd
