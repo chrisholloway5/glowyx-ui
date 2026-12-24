@@ -3,7 +3,12 @@ import { createRoot } from "react-dom/client";
 import { BarList } from "../../src/components/charts/bar-list.js";
 
 const data = [
-  { name: "How to install it on a computer without the internet", value: 900 },
+  {
+    name: "How to install it on a computer without the internet",
+    description: "For schools and ships",
+    value: 900,
+    href: "#install",
+  },
   {
     name: "https://example.com/a/path/without/any/space/that/goes/on/and/on/until/the/very/end.html",
     value: 450,

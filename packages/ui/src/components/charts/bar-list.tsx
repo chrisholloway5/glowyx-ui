@@ -229,7 +229,8 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
     const name = data[i]?.name ?? "";
     const times = seen.get(name) ?? 0;
     seen.set(name, times + 1);
-    return times ? `${name} ${times}` : name;
+    // With a character that no name has, or the second "Home" would be a "Home 1" that is there, too.
+    return times ? `${name}\u0000${times}` : name;
   });
   const still = useReducedMotion() || animate === "none";
   useGlide(listRef, keys, still);
@@ -348,7 +349,8 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                     {item.description ? (
                       <span
                         data-slot={`${slot}-description`}
-                        className="wrap-anywhere block text-muted-foreground text-xs"
+                        // Under the pointer the bar is stronger, and grey on it would be too weak.
+                        className="wrap-anywhere block text-muted-foreground text-xs in-[a:hover]:text-foreground in-[button:hover]:text-foreground group-data-active/row:text-foreground"
                       >
                         {item.description}
                       </span>

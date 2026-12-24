@@ -2,10 +2,34 @@ import { BarList } from "glowyx-ui";
 import { BookOpenIcon, CircleHelpIcon, NewspaperIcon, WrenchIcon } from "lucide-react";
 
 const guides = [
-  { name: "Getting started", value: 1820, href: "#getting-started", icon: <BookOpenIcon /> },
-  { name: "Common questions", value: 1240, href: "#questions", icon: <CircleHelpIcon /> },
-  { name: "Repairs", value: 760, href: "#repairs", icon: <WrenchIcon /> },
-  { name: "News", value: 430, href: "#news", icon: <NewspaperIcon /> },
+  {
+    name: "Getting started",
+    description: "The first hour, step by step",
+    value: 1820,
+    href: "#getting-started",
+    icon: <BookOpenIcon />,
+  },
+  {
+    name: "Common questions",
+    description: "Orders, returns and invoices",
+    value: 1240,
+    href: "#questions",
+    icon: <CircleHelpIcon />,
+  },
+  {
+    name: "Repairs",
+    description: "What you can mend yourself",
+    value: 760,
+    href: "#repairs",
+    icon: <WrenchIcon />,
+  },
+  {
+    name: "News",
+    description: "What has changed",
+    value: 430,
+    href: "#news",
+    icon: <NewspaperIcon />,
+  },
 ];
 
 export default function BarListLinks() {

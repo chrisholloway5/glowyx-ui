@@ -161,12 +161,13 @@ describe("BarList", () => {
     render(
       list({
         data: [
-          { name: "Home", value: 2 },
+          { name: "Home", value: 3 },
+          { name: "Home 1", value: 2 },
           { name: "Home", value: 1 },
         ],
       }),
     );
-    expect(slots("value").map((value) => value.textContent)).toEqual([", 2", ", 1"]);
+    expect(slots("value").map((value) => value.textContent)).toEqual([", 3", ", 2", ", 1"]);
     expect(error).not.toHaveBeenCalled();
     error.mockRestore();
   });

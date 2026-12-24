@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { computedColor, fixture } from "../support.js";
 
 const open = fixture("../items/bar-list.fixture");
 
@@ -32,4 +32,14 @@ test("the button keeps the focus and its place in sight", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(rows).toHaveCount(4);
   await expect(page.getByRole("button", { name: "Show all 12" })).toBeInViewport();
+});
+
+test("a description is no longer grey under the pointer, where the bar is stronger", async ({
+  page,
+}) => {
+  await open(page);
+  const text = page.locator("[data-slot=bar-list-description]");
+  await expect(text).toHaveCSS("color", await computedColor(page, "var(--muted-foreground)"));
+  await page.getByRole("link").hover();
+  await expect(text).toHaveCSS("color", await computedColor(page, "var(--foreground)"));
 });
