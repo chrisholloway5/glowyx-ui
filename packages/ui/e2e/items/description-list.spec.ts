@@ -51,3 +51,12 @@ test("a span takes no more columns than there are", async ({ page }) => {
   await setWidth(300);
   expect(await widths()).toEqual([300, 300, 300, 300]);
 });
+
+test("a pair with two values is as high as they are", async ({ page }) => {
+  await open(page);
+  for (const id of ["two-side", "two-between", "two-table"]) {
+    const item = await box(pair(page, id, 0));
+    const last = await box(pair(page, id, 0).locator("dd").last());
+    expect(item.y + item.height - last.y - last.height, id).toBeLessThan(2);
+  }
+});

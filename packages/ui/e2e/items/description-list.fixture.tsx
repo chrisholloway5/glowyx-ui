@@ -1,5 +1,11 @@
 // The same list in boxes of several widths, in one wide window.
-import { DescriptionList, type DescriptionListProps } from "glowyx-ui";
+import {
+  DescriptionItem,
+  DescriptionList,
+  type DescriptionListProps,
+  DescriptionTerm,
+  DescriptionValue,
+} from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const word = "Donaudampfschifffahrtsgesellschaftskapitänswitwenversorgungskassenvorstandssitzung";
@@ -28,5 +34,16 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     <div id="columns" style={{ width: 1000 }}>
       <DescriptionList columns={3} items={spans} />
     </div>
+    {(["side", "between", "table"] as const).map((layout) => (
+      <div key={layout} id={`two-${layout}`} style={{ width: 640 }}>
+        <DescriptionList layout={layout}>
+          <DescriptionItem>
+            <DescriptionTerm>Phone numbers</DescriptionTerm>
+            <DescriptionValue>+44 20 7946 0182</DescriptionValue>
+            <DescriptionValue>+44 20 7946 0417</DescriptionValue>
+          </DescriptionItem>
+        </DescriptionList>
+      </div>
+    ))}
   </>,
 );

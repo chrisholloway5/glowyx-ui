@@ -71,11 +71,13 @@ const layoutClasses: Record<Layout, string> = {
     "[:where(&>*)]:grid [:where(&>*)]:content-start [:where(&>*)]:gap-y-0.5",
     "@min-[24rem]/description-list:[:where(&>*)]:grid-cols-[minmax(0,min(var(--glowyx-description-list-term),40%))_minmax(0,1fr)] @min-[24rem]/description-list:[:where(&>*)]:gap-x-4",
     "@min-[24rem]/description-list:[:where(&>*>dd)]:col-start-2",
-    // Beside all of its values, or a long term would push the second one down.
+    // Beside all of its values, or a long term would push the second one down. No gap between the rows,
+    // since each of the twelve would have one, also those without a value.
+    "@min-[24rem]/description-list:[:where(&>*)]:gap-y-0 @min-[24rem]/description-list:[:where(&>*>dd~dd)]:mt-0.5",
     "@min-[24rem]/description-list:[:where(&>*:has(>dd~dd)>dt)]:row-span-12",
   ),
   between: cn(
-    "[:where(&>*)]:grid [:where(&>*)]:items-baseline [:where(&>*)]:grid-cols-[minmax(0,1fr)_fit-content(60%)] [:where(&>*)]:gap-x-4 [:where(&>*)]:gap-y-0.5",
+    "[:where(&>*)]:grid [:where(&>*)]:items-baseline [:where(&>*)]:grid-cols-[minmax(0,1fr)_fit-content(60%)] [:where(&>*)]:gap-x-4 [:where(&>*>dd~dd)]:mt-0.5",
     "[:where(&>*>dd)]:col-start-2 [:where(&>*>dd)]:justify-end [:where(&>*>dd)]:text-end [:where(&>*>dd)]:tabular-nums",
     "[:where(&>*:has(>dd~dd)>dt)]:row-span-12",
   ),
@@ -178,12 +180,9 @@ function textOf(children: ReactNode): string {
   return text.trim();
 }
 
-/** What React draws nothing for. 0 is a value. */
+/** What React draws nothing for, or only spaces. 0 is a value. */
 const isNothing = (value: ReactNode) =>
-  value === null ||
-  value === undefined ||
-  typeof value === "boolean" ||
-  (typeof value === "string" && value.trim() === "");
+  Children.toArray(value).every((part) => typeof part === "string" && part.trim() === "");
 
 /**
  * Names and values of one thing, as a real `dl`. Give it `items`, or `DescriptionItem`s with a term and one

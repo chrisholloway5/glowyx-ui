@@ -55,6 +55,23 @@ describe("DescriptionList", () => {
     expect(values()[1]?.querySelector("[aria-hidden]")?.textContent).toBe("–");
   });
 
+  it("sees that several parts are nothing together", () => {
+    const phone: string | null = null;
+    render(
+      <DescriptionList>
+        <DescriptionValue>
+          {phone} {undefined}
+        </DescriptionValue>
+        <DescriptionValue>{[]}</DescriptionValue>
+        <DescriptionValue>
+          {phone}
+          {0}
+        </DescriptionValue>
+      </DescriptionList>,
+    );
+    expect(values().map((value) => value.textContent)).toEqual(["–No value", "–No value", "0"]);
+  });
+
   it("takes words of your own for what is missing", () => {
     render(
       <DescriptionList emptyLabel="Kein Wert" items={[{ term: "Notiz" }]}>
