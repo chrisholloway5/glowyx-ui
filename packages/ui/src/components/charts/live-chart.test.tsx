@@ -1,0 +1,273 @@
+import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { Profiler, StrictMode } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { setReducedMotion, triggerIntersection } from "../../../test/observers.js";
+import { LiveChart, type LiveChartProps, useLiveRows } from "./live-chart.js";
+
+interface Row {
+  time: number;
+  load: number | null;
+}
+const start = Date.UTC(2026, 11, 9, 14);
+const row = (second: number, load: number | null = 40 + ((second * 37) % 23)): Row => ({
+  time: start + second * 1000,
+  load,
+});
+const rowsTo = (second: number, from = second - 65) =>
+  Array.from({ length: second - from + 1 }, (_, i) => row(from + i));
+
+const chart = (props: Partial<LiveChartProps<Row>> = {}) => (
+  <LiveChart
+    data={rowsTo(0)}
+    index="time"
+    series={[{ key: "load", label: "Load" }]}
+    min={0}
+    max={100}
+    label="Server load"
+    locale="en-US"
+    {...props}
+  />
+);
+const slot = (name: string) =>
+  document.querySelector<HTMLElement>(`[data-slot="live-chart-${name}"]`);
+const texts = (name: string) =>
+  [...document.querySelectorAll(`[data-slot="live-chart-${name}"]`)].map((one) => one.textContent);
+/** In pieces, since React draws at the end of each. */
+const pass = async (ms: number) => {
+  for (let left = ms; left > 0; left -= 100) {
+    await act(() => vi.advanceTimersByTimeAsync(Math.min(100, left)));
+  }
+};
+const shift = () => Number.parseFloat(slot("layer")?.style.translate || "0");
+const path = () => slot("path")?.getAttribute("d") ?? "";
+/** The ends of the line's pieces, and where each is by now, with the layer's own shift. */
+const points = () =>
+  [...path().matchAll(/(?:M|L| )(-?[\d.]+) (-?[\d.]+)(?=[CML]|$)/g)].map(([, x, y]) => ({
+    x: Number(x) + shift(),
+    y: Number(y),
+  }));
+const hidePage = (hidden: boolean) =>
+  act(() => {
+    Object.defineProperty(document, "visibilityState", {
+      value: hidden ? "hidden" : "visible",
+      configurable: true,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: Date.UTC(2026, 11, 24) });
+});
+afterEach(() => {
+  vi.useRealTimers();
+  setReducedMotion(false);
+  Reflect.deleteProperty(document, "visibilityState");
+});
+
+describe("useLiveRows", () => {
+  it("draws 500 messages of one second at most five times, and forgets the oldest", async () => {
+    let renders = 0;
+    const { result } = renderHook(() => {
+      renders++;
+      return useLiveRows<Row>({ maxRows: 300 });
+    });
+    const { push } = result.current;
+    renders = 0;
+    for (let i = 0; i < 500; i++) {
+      act(() => push(row(i)));
+      await pass(2);
+    }
+    expect(renders).toBeLessThanOrEqual(5);
+    await pass(250);
+    expect(result.current.rows).toHaveLength(300);
+    expect(result.current.rows[299]).toEqual(row(499));
+    expect(result.current.push).toBe(push);
+  });
+
+  it("takes a list, shows the first at once, and empties", async () => {
+    const { result } = renderHook(() => useLiveRows<Row>({ initialRows: [row(0)] }), {
+      wrapper: StrictMode,
+    });
+    act(() => result.current.push([row(1), row(2)]));
+    expect(result.current.rows).toHaveLength(3);
+    act(() => {
+      result.current.push(row(3));
+      result.current.clear();
+    });
+    await pass(500);
+    expect(result.current.rows).toEqual([]);
+  });
+});
+
+describe("LiveChart", () => {
+  it("glides on between rows without a jump", async () => {
+    // One row that no other is as high as, to follow from picture to picture.
+    const marked = (to: number) =>
+      rowsTo(to, -65).map((one) => (one.time === start - 20_000 ? { ...one, load: 77.7 } : one));
+    const target = () => points().find(({ y }) => Math.abs(y - 22.3) < 0.01)?.x;
+    const { rerender } = render(chart({ data: marked(0) }));
+    const seen: number[] = [];
+    let second = 0;
+    for (let i = 0; i < 100; i++) {
+      await pass(100);
+      if (i % 10 === 9) rerender(chart({ data: marked(++second) }));
+      seen.push(target() ?? Number.NaN);
+    }
+    const steps = seen.slice(1).map((x, i) => (seen[i] as number) - x);
+    // A tenth of a second is a sixth of a percent of a minute.
+    for (const step of steps) {
+      expect(step).toBeGreaterThan(0.05);
+      expect(step).toBeLessThan(0.3);
+    }
+    expect((seen[0] as number) - (seen[99] as number)).toBeCloseTo((9.9 / 60) * 100, 0);
+  });
+
+  it("never moves what is drawn when a row comes", () => {
+    const { rerender } = render(chart({ animate: "change" }));
+    const visible = (d: string) =>
+      d.split("C").filter((piece) => Number(piece.trim().split(" ").at(-2)) <= 100);
+    const before = visible(path());
+    rerender(chart({ data: rowsTo(1, -65) }));
+    expect(before.length).toBeGreaterThan(50);
+    expect(visible(path())).toEqual(before);
+  });
+
+  it("holds the window, counts what comes, and goes on", async () => {
+    const onPausedChange = vi.fn();
+    const { rerender } = render(chart({ onPausedChange }));
+    await pass(1000);
+    fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+    expect(onPausedChange).toHaveBeenCalledWith(true);
+    const held = points();
+    rerender(chart({ data: rowsTo(12, -10) }));
+    await pass(3000);
+    expect(points()).toEqual(held);
+    expect(texts("missed")).toEqual(["12 new"]);
+    expect(texts("status")).toEqual(["Paused"]);
+    // Every row is in the table, to look closer.
+    expect(screen.getAllByRole("row").length).toBeGreaterThan(50);
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    expect(texts("missed")).toEqual([]);
+    expect(texts("status")).toEqual(["Live"]);
+    expect(points()).not.toEqual(held);
+  });
+
+  it("says that nothing comes any more, and that it goes on", async () => {
+    const { rerender } = render(chart());
+    await pass(9000);
+    expect(slot("status")).toHaveTextContent("Live");
+    await pass(4000);
+    expect(slot("status")).toHaveTextContent("No new data · 13s ago");
+    expect(document.querySelector("figure")).toHaveAttribute("data-state", "stale");
+    expect(
+      screen.getByText("No new data", { selector: "[role=status], [aria-live]" }),
+    ).toBeTruthy();
+    const stopped = points();
+    await pass(2000);
+    expect(points()).toEqual(stopped);
+    expect(slot("status")).toHaveTextContent("15s ago");
+    rerender(chart({ data: rowsTo(15) }));
+    expect(slot("status")).toHaveTextContent(/^Live$/);
+  });
+
+  it("is stale from the start for a feed that is known to be down", () => {
+    const html = renderToString(chart({ staleAfter: 0 }));
+    expect(html).toContain("No new data");
+    expect(html).not.toContain('live-chart-pulse"');
+  });
+
+  it("draws nothing in a hidden tab or out of view, and catches up at once", async () => {
+    const drawn = vi.fn();
+    const tree = (to: number) => (
+      <Profiler id="chart" onRender={drawn}>
+        {chart({ data: rowsTo(to, -65), staleAfter: 60_000 })}
+      </Profiler>
+    );
+    const { rerender } = render(tree(0));
+    await pass(500);
+    hidePage(true);
+    const before = document.body.innerHTML;
+    for (let second = 1; second <= 20; second++) {
+      await pass(1000);
+      rerender(tree(second));
+    }
+    expect(document.body.innerHTML).toBe(before);
+    hidePage(false);
+    // The newest rows wait behind the edge, as they do while one looks.
+    expect(points().at(-1)?.x).toBeGreaterThan(100);
+    expect(points().at(-1)?.x).toBeLessThan(105);
+
+    act(() => triggerIntersection(document.querySelector("figure") as Element, false));
+    drawn.mockClear();
+    await pass(5000);
+    expect(drawn).not.toHaveBeenCalled();
+  });
+
+  it("moves in steps with reduced motion", async () => {
+    setReducedMotion(true);
+    const { rerender } = render(chart());
+    const before = path();
+    await pass(900);
+    expect(path()).toBe(before);
+    expect(shift()).toBe(0);
+    rerender(chart({ data: rowsTo(1) }));
+    expect(path()).not.toBe(before);
+    expect(points().at(-1)?.x).toBe(100);
+  });
+
+  it("leaves a gap where rows are missing, and bridges a single missing value", () => {
+    const data = [...rowsTo(-30, -60), ...rowsTo(0, -20)];
+    const { rerender } = render(chart({ data }));
+    expect(path().match(/M/g)).toHaveLength(2);
+    rerender(chart({ data: rowsTo(0).map((one, i) => (i === 40 ? { ...one, load: null } : one)) }));
+    expect(path().match(/M/g)).toHaveLength(1);
+    rerender(chart({ data, maxGap: 60_000 }));
+    expect(path().match(/M/g)).toHaveLength(1);
+  });
+
+  it("puts late rows in their place", () => {
+    render(chart({ data: rowsTo(0) }));
+    const before = path();
+    document.body.innerHTML = "";
+    render(chart({ data: [...rowsTo(0)].reverse() }));
+    expect(path()).toBe(before);
+  });
+
+  it("walks the rows with the keyboard, which stay on their row", async () => {
+    const { rerender } = render(chart());
+    const slider = screen.getByRole("slider", { name: "Server load" });
+    act(() => slider.focus());
+    fireEvent.keyDown(slider, { key: "ArrowLeft" });
+    fireEvent.change(slider, { target: { value: "20" } });
+    const said = slider.getAttribute("aria-valuetext");
+    expect(said).toMatch(/PM: Load \d+$/);
+    rerender(chart({ data: rowsTo(5) }));
+    await pass(3000);
+    expect(slider).toHaveAttribute("aria-valuetext", said);
+    expect(slot("guide")).toBeInTheDocument();
+  });
+
+  it("waits for data, and starts with the first row", async () => {
+    const { rerender } = render(chart({ data: [], paused: false }));
+    expect(screen.getByText("Waiting for data")).toBeInTheDocument();
+    rerender(chart({ data: [row(0)] }));
+    await pass(1500);
+    expect(slot("head")?.style.visibility).toBe("");
+    expect(texts("value-text")).toEqual([`${row(0).load}`]);
+  });
+
+  it("has its latest values in words, and only the button moves the focus before the plot", () => {
+    render(chart({ data: [row(-2, 90), row(-1, 10), row(0, 50)], animate: "none" }));
+    expect(slot("description")).toHaveTextContent("Load 50");
+    expect(screen.getByRole("row", { name: "Load 50 10 90" })).toBeInTheDocument();
+    const stops = [...document.querySelectorAll("button, input")];
+    expect(stops[0]).toHaveTextContent("Pause");
+  });
+
+  it("renders on a server", () => {
+    const html = renderToString(chart());
+    expect(html).toContain("live-chart-path");
+    expect(html).toContain("60s ago");
+  });
+});
