@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { transformWithOxc } from "vite";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readSnippet } from "../content/recipes";
+import { drawnGuide } from "../site/drawn-guide.test-util";
 import { ThemeToggle } from "../snippets/theme-toggle";
 
 const snippet = readSnippet("theme-script.html");
@@ -59,6 +60,24 @@ describe("The script", () => {
   });
 });
 
+describe("The picture", () => {
+  it("is one card in both modes, whatever the page around it is in", async () => {
+    const { page } = await drawnGuide("dark-mode");
+    const halves = [...page.querySelectorAll<HTMLElement>("[inert] [data-mode]")];
+    expect(halves.map(({ dataset }) => dataset.mode)).toEqual(["light", "dark"]);
+    const [light, dark] = halves;
+    expect(light?.querySelector("[data-slot=card]")?.textContent).toBe(
+      dark?.querySelector("[data-slot=card]")?.textContent,
+    );
+    const values = (half?: HTMLElement) =>
+      ["color-scheme", "--background", "--primary", "--glow-dark"].map((name) =>
+        half?.style.getPropertyValue(name),
+      );
+    expect(values(light)).toEqual(["light", "oklch(0.99 0.003 260)", "oklch(0.5 0.22 265)", "0"]);
+    expect(values(dark)).toEqual(["dark", "oklch(0.15 0.01 265)", "oklch(0.7 0.16 265)", "1"]);
+  });
+});
+
 describe("The button", () => {
   afterEach(() => {
     cleanup();
@@ -72,12 +91,12 @@ describe("The button", () => {
       setItem: (key: string, value: string) => kept.set(key, value),
     });
     render(<ThemeToggle />);
-    const button = screen.getByRole("button", { name: "Switch between light and dark" });
+    const button = screen.getByRole("button", { name: "Switch between light and dark mode" });
     for (const dark of [true, false]) {
       fireEvent.click(button);
       expect(document.documentElement.classList.contains("dark")).toBe(dark);
       expect(turnsDark(inScript(snippet), kept.get("theme") ?? null, !dark)).toBe(dark);
-      expect(button.getAttribute("aria-label")).toBe("Switch between light and dark");
+      expect(button.getAttribute("aria-label")).toBe("Switch between light and dark mode");
     }
   });
 });

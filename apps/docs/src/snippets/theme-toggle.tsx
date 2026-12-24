@@ -9,7 +9,12 @@ export function ThemeToggle() {
     localStorage.setItem("theme", dark ? "dark" : "light");
   }
   return (
-    <Button variant="ghost" size="icon" aria-label="Switch between light and dark" onClick={toggle}>
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label="Switch between light and dark mode"
+      onClick={toggle}
+    >
       <Moon aria-hidden="true" className="dark:hidden" />
       <Sun aria-hidden="true" className="hidden dark:block" />
     </Button>

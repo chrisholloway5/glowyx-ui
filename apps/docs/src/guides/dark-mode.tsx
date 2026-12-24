@@ -2,6 +2,7 @@ import { darkClasses } from "../content/recipes.ts";
 import { CodeBlock } from "../site/code-block";
 import { GuideLink, List, Snippet } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
+import { BothModes } from "./both-modes";
 import type { Guide } from "./types";
 
 export const guide: Guide = {
@@ -12,6 +13,19 @@ export const guide: Guide = {
     </>
   ),
   sections: [
+    {
+      id: "one-class",
+      title: "One class",
+      content: (
+        <>
+          <P>
+            This is one card, twice. Its code is the same on both sides, and only the class around
+            it differs:
+          </P>
+          <BothModes />
+        </>
+      ),
+    },
     {
       id: "choose-before-the-first-paint",
       title: "Choose before the first paint",
