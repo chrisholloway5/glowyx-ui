@@ -112,10 +112,10 @@ export default {
     "saved view",
     "filter chip",
   ],
-  imports: ["DateFilter", "DateFilterValue"],
+  imports: ["DateFilter"],
   usage:
-    'export function CreatedFilter() {\n  const [created, setCreated] = useState<DateFilterValue | null>(null);\n  return <DateFilter label="Created" value={created} onValueChange={setCreated} />;\n}',
-  usageImports: [{ from: "react", names: ["useState"] }],
+    'export function CreatedFilter() {\n  return <DateFilter label="Created" onValueChange={(created) => loadOrders({ created })} />;\n}',
+  usageImports: [{ from: "./api", names: ["loadOrders"] }],
   clientUsage: true,
   examples: ["date-filter-table", "date-filter-inline", "date-filter-saved"],
   exampleTitles: {
