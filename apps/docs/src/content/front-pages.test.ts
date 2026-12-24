@@ -40,11 +40,36 @@ const groups: [string, { title: string; slug: string }[]][] = [
   ["Effects", effects],
 ];
 
-/** The names in the catalogue's planned tables: the first cell of each row. */
-const planned = (read("wiki/Component-Catalogue.md").split(/^## Planned/m)[1] ?? "")
-  .split("\n")
-  .filter((line) => /^\| (?!Effect |-)/.test(line))
-  .map((line) => line.split("|")[1]?.trim() ?? "");
+/** The numbers in a text: "1,245 drawings, each in 5 styles" has two. */
+const numbers = (text = "") =>
+  (text.match(/\d[\d,]*/g) ?? []).map((digits) => Number(digits.replaceAll(",", "")));
+
+/** What the catalogue names under the next release, by group. None of it has a docs page yet. */
+const coming = [
+  ...(read("wiki/Component-Catalogue.md").split(/^## Coming in /m)[1] ?? "").matchAll(
+    /^- \*\*([\w ]+)\*\* \((\d+)\): (.+)$/gm,
+  ),
+].map(([, group = "", count, list = ""]) => ({
+  group,
+  count: Number(count),
+  names: list.split(" · "),
+}));
+const newHooks = coming.find(({ group }) => group === "Hooks")?.names ?? [];
+const newGroups = coming.filter(({ group }) => group !== "Hooks");
+const newNames = newGroups.flatMap(({ names }) => names);
+
+/** The roadmap's sections on the two releases. */
+const [, firstRelease = "", rest = ""] = read("wiki/Roadmap.md").split(/^## (?=0\.)/m);
+const nextRelease = rest.split(/^## /m)[0] ?? "";
+
+/** The roadmap's table of what the next release holds: how many, and the numbers in the words beside it. */
+const holds = new Map(
+  [...nextRelease.matchAll(/^\| ([^|]+) \| ([\d,]+) \| ([^|]+) \|$/gm)].map(
+    ([, what = "", count, words]) => [what, { count: numbers(count)[0], parts: numbers(words) }],
+  ),
+);
+const [drawings] = holds.get("Icons")?.parts ?? [];
+const [typefaces] = holds.get("Fonts")?.parts ?? [];
 
 const pageLink = ({ title, slug }: { title: string; slug: string }) =>
   `[${title}](${site}/docs/components/${slug}/)`;
@@ -109,32 +134,64 @@ describe("the front pages", () => {
     expect((line?.[1] ?? "").split(", ").sort()).toEqual(own.map(({ title }) => title).sort());
   });
 
-  it("the catalogue plans only effects that have no docs page yet", () => {
-    expect(planned.length).toBeGreaterThan(0);
-    const released = components.map(({ title }) => title);
-    expect(planned.filter((name) => released.includes(name))).toEqual([]);
+  it("the catalogue names what is new in the next release once, counts it, and has nothing that is out", () => {
+    expect(newNames.length).toBeGreaterThan(0);
+    expect(newHooks.length).toBeGreaterThan(0);
+    for (const { group, count, names } of coming) expect(names.length, group).toBe(count);
+    const all = [...newNames, ...newHooks];
+    expect(all.filter((name, place) => all.indexOf(name) !== place)).toEqual([]);
+    const out = [
+      ...components.map(({ title }) => title),
+      ...(read("packages/ui/src/index.ts").match(/\buse[A-Z]\w+/g) ?? []),
+    ];
+    expect(all.filter((name) => out.includes(name))).toEqual([]);
   });
 
   // The roadmap says what each release held, which stays true when the library grows. So its numbers
   // are checked against its own lists, not against today's components.
-  it("the roadmap's numbers fit what it lists", () => {
-    const [, first = "", second = ""] = read("wiki/Roadmap.md").split(/^## (?=0\.)/m);
-    const parts = [...first.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
+  it("the roadmap's numbers for the first release fit what it lists", () => {
+    const parts = [...firstRelease.matchAll(/^- \*\*(\d+) ([\w ]+):\*\* (.+)$/gm)];
     const total = parts.reduce((sum, [, count]) => sum + Number(count), 0);
-    expect(total).toBe(Number(first.match(/(\d+) components\b/)?.[1]));
+    expect(total).toBe(Number(firstRelease.match(/(\d+) components\b/)?.[1]));
     const released = components.map(({ title }) => title);
     for (const kind of ["charts", "animated effects"]) {
       const [, count, , list] = parts.find((part) => part[2] === kind) ?? [];
       expect(names(list).length, kind).toBe(Number(count));
       expect(names(list).filter((name) => !released.includes(name))).toEqual([]);
     }
+  });
 
-    const next = second.split(/^## /m)[0] ?? "";
-    const effectNames = [...next.matchAll(/^- \*\*[\w ]+:\*\* (.+)$/gm)].flatMap(([, list]) =>
-      names(list),
-    );
-    expect(effectNames.length).toBe(Number(next.match(/(\d+) more effects/)?.[1]));
-    expect(planned.filter((name) => !effectNames.includes(name))).toEqual([]);
+  // What the next release adds isn't here yet. So its numbers are checked against each other, against
+  // the names in the catalogue, and against what is out.
+  it("the roadmap counts the next release group by group, as the catalogue names it", () => {
+    const rows = [...nextRelease.matchAll(/^\| ([^|]+) \| (\d+) \| (\d+) \| ([^|]+) \|$/gm)];
+    expect(rows.map(([, group]) => group)).toEqual(newGroups.map(({ group }) => group));
+    rows.forEach(([, group, , added, some = ""], place) => {
+      const named = newGroups[place]?.names ?? [];
+      expect(Number(added), group).toBe(named.length);
+      expect(some.split(", ").filter((name) => !named.includes(name))).toEqual([]);
+    });
+    const total = rows.reduce((sum, [, , all]) => sum + Number(all), 0);
+    expect(total - newNames.length).toBe(components.length);
+    expect(numbers(nextRelease.match(/ from (.+)/)?.[1])).toEqual([components.length, total]);
+    expect(nextRelease).toContain(`The ${total} by group:`);
+    expect(holds.get("Components, charts, effects and animated icons")).toEqual({
+      count: total,
+      parts: [newNames.length, components.length],
+    });
+  });
+
+  it("the roadmap's other numbers for the next release add up", () => {
+    const sum = (parts: number[]) => parts.reduce((total, part) => total + part, 0);
+    for (const what of ["Hooks", "Fonts", "Ready-made styles"]) {
+      const { count, parts = [] } = holds.get(what) ?? {};
+      expect(parts.length, what).toBeGreaterThan(1);
+      expect(sum(parts), what).toBe(count);
+    }
+    expect(holds.get("Hooks")?.parts[0]).toBe(newHooks.length);
+    const { count, parts: [, styles = 0] = [] } = holds.get("Icons") ?? {};
+    expect(names(nextRelease.match(/ styles: ([^|]+) \|/)?.[1]).length).toBe(styles);
+    expect((drawings ?? 0) * styles).toBe(count);
   });
 
   it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(
@@ -145,20 +202,23 @@ describe("the front pages", () => {
     },
   );
 
-  it.each(pages.filter((page) => page !== "wiki/Roadmap.md"))(
+  it.each([...pages.filter((page) => page !== "wiki/Roadmap.md"), "docs/visibility-plan.md"])(
     "%s states no other count",
     (page) => {
       const text = read(page);
-      const facts: [RegExp, number][] = [
+      const facts: [RegExp, number | undefined][] = [
         [/(\d+) (?:React )?components\b/g, components.length],
         [/(\d+) core components\b/g, core],
         [/(\d+) charts\b/g, charts.length],
         [/(\d+) (?:animated )?effects\b/g, effects.length],
-        [/(\d+) more (?:animated )?effects\b/g, planned.length],
+        [/(\d+) more components\b/g, newNames.length],
+        [/(\d+) more hooks\b/g, newHooks.length],
+        [/([\d,]+) icons\b/g, drawings],
+        [/([\d,]+) typefaces\b/g, typefaces],
       ];
       for (const [claim, count] of facts)
-        for (const [words, number] of text.matchAll(claim))
-          expect(Number(number), words).toBe(count);
+        for (const [words, digits] of text.matchAll(claim))
+          expect(numbers(digits), words).toEqual([count]);
     },
   );
 

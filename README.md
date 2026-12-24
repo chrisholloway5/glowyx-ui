@@ -176,10 +176,10 @@ Add the class `dark` to `<html>`, and every component switches to its dark colou
 
 ## What comes next
 
-- **0.2.0:** 19 more effects, among them text reveals, particle and grid backgrounds, tilt and spotlight cards, a marquee and a dock.
-- **After that:** prop playgrounds, a theme customiser and search in the docs.
+- **0.2.0:** 370 more components, charts, effects and animated icons, from date pickers and file uploads to chat and checkout. With them come 1,245 icons in five styles, 99 more hooks, 130 typefaces, and docs with playgrounds, a theme maker and search. It is built and in final testing.
+- **After that:** page templates to copy, more themes, and more components and charts.
 
-The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) has the full list. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
+The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) shows what is in each group, and the [Component Catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) has every name. If something is missing, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
 
 ## Versions
 

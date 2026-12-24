@@ -16,12 +16,12 @@ Every component can be used **two ways**:
 
 The [README](https://github.com/chrisholloway5/glowyx-ui#get-started) has the steps for both, with an example to paste into a new app.
 
-0.1.0 is the first release. Until 1.0, names and props may change between minor versions, and the [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) says what to do about each change.
+0.1.0 is the first release. 0.2.0, with 370 more components, charts, effects and animated icons, is built and in final testing: the [Roadmap](Roadmap) shows what is in it. Until 1.0, names and props may change between minor versions, and the [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) says what to do about each change.
 
 ## Start here
 
 - [Docs](https://glowyx-ui.com/): a live preview, the props and accessibility notes for every component
-- [Component Catalogue](Component-Catalogue): every component, and the effects that are planned
+- [Component Catalogue](Component-Catalogue): every component, and the names of all that 0.2.0 adds
 - [Roadmap](Roadmap): what each release holds, and what comes next
 - [FAQ](FAQ): how Glowyx UI compares with shadcn/ui and MUI, and other questions
 - [Design Principles](Design-Principles): the rules every component follows
