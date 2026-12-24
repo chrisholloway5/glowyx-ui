@@ -178,7 +178,7 @@ export function formatArticleDate(
 const characters = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
 
 /** The start and the end of code in Markdown and in HTML. */
-const codeEdge = /^[ \t]*(?:```|~~~).*$|<\/?pre\b[^<>]*>/gim;
+const codeEdge = /^[ \t]*(?:\x60{3}|~{3}).*$|<\/?pre\b[^<>]*>/gim;
 
 /** How long a piece of text takes, in minutes. */
 function minutesOf(text: string, lang: Intl.LocalesArgument): number {

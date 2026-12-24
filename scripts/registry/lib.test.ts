@@ -694,6 +694,21 @@ export const title = cn("text-lg");
     expect(() => buildBlock({ "sales.tsx": quoted })).not.toThrow();
   });
 
+  it("reads a regular expression whole, and takes no division or end of a tag for one", () => {
+    const source = [
+      "const fence = /^`{3}|[/`'\"]/m;",
+      "const isTick = (text: string) => /`/.test(text);",
+      "const half = (a + b) / 2; // `",
+      'const Line = () => <a href="/">/ <br /></a>;',
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: it is source code
+      'const end = `${"`".repeat(3)} of ${half > 1 ? `${half} lines` : "one"}`;',
+      'import pad from "left-pad";',
+      "const ratio = a / b;",
+    ].join("\n");
+    const built = buildBlock({ "sales.tsx": source }, { "left-pad": "^1.3.0" });
+    expect(built.dependencies).toEqual(["left-pad@^1.3.0"]);
+  });
+
   it("takes no // or /* in a block's strings for a comment", () => {
     for (const string of [
       '"https://x.test"',

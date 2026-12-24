@@ -106,9 +106,24 @@ function aliasFor(srcRelPath: string): string {
   return `@/registry/${NAMESPACE}/${folderFor(srcRelPath)}/${stem(srcRelPath)}`;
 }
 
-/** A string, or a comment. Each is read whole, so a string may hold a `//`, and a comment a quote. */
-const STRING_OR_COMMENT =
-  /(["'])(?:\\.|(?!\1)[^\\\n])*\1|`(?:\\[\s\S]|[^\\`])*`|\/\*[\s\S]*?\*\/|\/\/.*/g;
+/** What stands in a template between `${` and `}`, when it has no braces and no template of its own. */
+const HOLE = /\$\{(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|[^{}"'`])*\}/.source;
+
+/**
+ * A string, a comment, or a regular expression. Each is read whole, so a string may hold a `//`, a
+ * comment a quote, and a regular expression or a string in a template a backtick. A `/` starts a
+ * regular expression where a value may start, and divides, or ends a tag, anywhere else.
+ */
+const STRING_OR_COMMENT = new RegExp(
+  [
+    /(["'])(?:\\.|(?!\1)[^\\\n])*\1/.source,
+    `\`(?:\\\\[\\s\\S]|${HOLE}|(?!${HOLE})[^\\\\\`])*\``,
+    /\/\*[\s\S]*?\*\/|\/\/.*/.source,
+    /(?<=(?:[(,=:[!&|?{]|=>|\breturn)\s*)\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\/[a-z]*/
+      .source,
+  ].join("|"),
+  "g",
+);
 
 /**
  * The source with spaces for its comments, which may name a module without importing it. What's
@@ -116,7 +131,7 @@ const STRING_OR_COMMENT =
  */
 function withoutComments(source: string): string {
   return source.replace(STRING_OR_COMMENT, (match) =>
-    match.startsWith("/") ? match.replace(/\S/g, " ") : match,
+    /^\/[/*]/.test(match) ? match.replace(/\S/g, " ") : match,
   );
 }
 
