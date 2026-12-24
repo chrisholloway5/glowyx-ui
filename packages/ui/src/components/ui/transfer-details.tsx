@@ -161,14 +161,19 @@ export const TransferDetailsRow = forwardRef<HTMLDivElement, TransferDetailsRowP
           <>
             <dt
               data-slot="transfer-details-label"
-              className="col-start-1 min-w-0 self-baseline text-muted-foreground text-xs leading-5 wrap-anywhere @min-[24rem]/transfer-rows:text-[0.8125rem]"
+              className={cn(
+                "col-start-1 min-w-0 text-muted-foreground text-xs leading-5 wrap-anywhere @min-[24rem]/transfer-rows:text-[0.8125rem]",
+                hint && "self-baseline",
+              )}
             >
               {label}
             </dt>
             <dd
               data-slot="transfer-details-value"
               className={cn(
-                "col-start-1 m-0 min-w-0 self-baseline font-medium tabular-nums wrap-anywhere @min-[24rem]/transfer-rows:col-start-2 @min-[24rem]/transfer-rows:row-start-1",
+                "col-start-1 m-0 min-w-0 font-medium tabular-nums wrap-anywhere @min-[24rem]/transfer-rows:col-start-2 @min-[24rem]/transfer-rows:row-start-1",
+                // Two lines: the label stands beside the first.
+                hint && "self-baseline",
                 size === "sm" ? "text-[0.8125rem] leading-5" : "text-sm leading-6",
               )}
             >
