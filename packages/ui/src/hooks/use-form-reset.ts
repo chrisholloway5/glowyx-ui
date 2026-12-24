@@ -46,7 +46,8 @@ function focusableOf(element: Element | null, part: string | undefined): Element
  */
 function isInPopupOf(opener: Element, active: Element): boolean {
   const root = opener.getRootNode() as Document | ShadowRoot;
-  const controlled = root.getElementById(opener.getAttribute("aria-controls") ?? "");
+  const id = opener.getAttribute("aria-controls");
+  const controlled = id ? root.getElementById(id) : null;
   if (!controlled) return false;
   return controlled.contains(active) || (active.contains(controlled) && !active.contains(opener));
 }
