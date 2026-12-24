@@ -945,6 +945,10 @@
       "types": "./dist/components/ui/searchable-select.d.ts",
       "default": "./dist/components/ui/searchable-select.js"
     },
+    "./seeded-art": {
+      "types": "./dist/components/effects/seeded-art.d.ts",
+      "default": "./dist/components/effects/seeded-art.js"
+    },
     "./segmented-control": {
       "types": "./dist/components/ui/segmented-control.d.ts",
       "default": "./dist/components/ui/segmented-control.js"

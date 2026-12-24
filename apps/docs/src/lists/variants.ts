@@ -139,6 +139,7 @@ export const drawings = {
   "search-field": () => import("../variants/search-field.tsx"),
   "search-highlight": () => import("../variants/search-highlight.tsx"),
   "searchable-select": () => import("../variants/searchable-select.tsx"),
+  "seeded-art": () => import("../variants/seeded-art.tsx"),
   "segmented-control": () => import("../variants/segmented-control.tsx"),
   select: () => import("../variants/select.tsx"),
   "selection-bar": () => import("../variants/selection-bar.tsx"),

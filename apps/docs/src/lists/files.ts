@@ -1958,6 +1958,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/tabbable",
   ],
+  "seeded-art": ["components/effects/seeded-art", "lib/glow", "lib/seeded-random"],
   "segmented-control": [
     "components/ui/segmented-control",
     "hooks/use-form-reset",

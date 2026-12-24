@@ -195,6 +195,11 @@ export {
   type ScrambleTextProps,
 } from "./components/effects/scramble-text.js";
 export {
+  SeededArt,
+  type SeededArtOwnProps,
+  type SeededArtProps,
+} from "./components/effects/seeded-art.js";
+export {
   ShimmerText,
   type ShimmerTextOwnProps,
   type ShimmerTextProps,

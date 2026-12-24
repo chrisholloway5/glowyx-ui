@@ -229,6 +229,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Beams](https://chrisholloway5.github.io/glowyx-ui/docs/components/beams/) | Three beams of light that hang above a section and swing slowly across it. |
 | [Grid Pattern](https://chrisholloway5.github.io/glowyx-ui/docs/components/grid-pattern/) | A sheet of dots or lines, lit from behind by a passing light. |
 | [Particles](https://chrisholloway5.github.io/glowyx-ui/docs/components/particles/) | Dust in a beam of light: specks glow as the light passes over them, then cool. |
+| [Seeded Art](https://chrisholloway5.github.io/glowyx-ui/docs/components/seeded-art/) | A small picture made from a name, for covers and avatars that have none. |
 | [Waves](https://chrisholloway5.github.io/glowyx-ui/docs/components/waves/) | Slow swells of light along the bottom of a section. |
 
 ## Interactive effects

@@ -460,6 +460,7 @@ import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchFieldItem from "../content/items/search-field.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
+import seededArtItem from "../content/items/seeded-art.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
 import selectItem from "../content/items/select.ts";
@@ -817,6 +818,7 @@ export const items: readonly Item[] = [
   beamsItem,
   gridPatternItem,
   particlesItem,
+  seededArtItem,
   wavesItem,
   animatedListItem,
   borderBeamItem,

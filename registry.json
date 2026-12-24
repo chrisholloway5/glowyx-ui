@@ -2037,6 +2037,18 @@
       ]
     },
     {
+      "name": "seeded-art",
+      "type": "registry:ui",
+      "title": "Seeded Art",
+      "description": "A small picture made from a name, for covers and avatars that have none.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/seeded-art.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "waves",
       "type": "registry:ui",
       "title": "Waves",

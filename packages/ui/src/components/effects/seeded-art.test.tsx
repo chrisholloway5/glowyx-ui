@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { themes } from "../../../test/themes.js";
 import { contrastRatio, convertColor, parseColor, type RgbColor } from "../../lib/color-math.js";
 import { seedOf } from "../../lib/seeded-random.js";
 import { SeededArt, type SeededArtOwnProps } from "./seeded-art.js";
@@ -172,15 +171,10 @@ describe("SeededArt", () => {
     }
   });
 
-  it("keeps initials readable over any colour, in both modes", () => {
-    const css = readFileSync(join(import.meta.dirname, "../../styles/tokens.css"), "utf8");
-    const tokens = (name: string) =>
-      [...css.matchAll(new RegExp(`--${name}: (oklch[^;]+);`, "g"))]
-        .slice(0, 2)
-        .map(([, value]) => convertColor(parseColor(value as string) as never, "rgb") as RgbColor);
-    const [paper, ink] = [tokens("background"), tokens("foreground")];
-    for (const mode of [0, 1]) {
-      const [disc, text] = [paper[mode], ink[mode]] as [RgbColor, RgbColor];
+  it.each(themes)("keeps initials readable over any colour in $name", ({ light, dark }) => {
+    const rgb = (value = "") => convertColor(parseColor(value) as never, "rgb") as RgbColor;
+    for (const mode of [light, dark]) {
+      const [disc, text] = [rgb(mode.background), rgb(mode.foreground)];
       // Every colour lies between these two.
       for (const behind of [0, 255]) {
         const seen = (part: number) => part * 0.85 + behind * 0.15;
