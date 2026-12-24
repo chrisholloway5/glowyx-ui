@@ -72,7 +72,7 @@ export default {
     {
       id: "room-around-it",
       title: "Room around it",
-      text: "The labels need about 40 pixels above the bar, and an ancestor with `overflow: hidden` cuts them off. Full growth needs 32 pixels on each side. With less, the icons grow less. The bar needs a solid background.",
+      text: "The labels need about 40 pixels above the bar, and an ancestor with `overflow: hidden` cuts them off. Full growth needs 32 pixels on each side, up to the edge of the page or of a box that scrolls. With less, the icons grow less. The bar needs a solid background.",
     },
     {
       id: "how-many-items",
@@ -106,7 +106,7 @@ export default {
   motion:
     "Icons grow with transforms only, so nothing around the dock moves. With reduced motion nothing grows: the label and the lamp still show.",
   size: {
-    limit: 3_700,
-    why: "It is two parts in one file, with the lens that moves them, the rules that place one or two labels, and the CSS for labels above, below and under the icons.",
+    limit: 3_900,
+    why: "It is two parts in one file, with the lens that moves them, the rules that place one or two labels on the page or in a box that scrolls, and the CSS for labels above, below and under the icons.",
   },
 } as const satisfies Item;
