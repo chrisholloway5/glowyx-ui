@@ -45,8 +45,17 @@
 @source "../lib";
 @source not "../**/*.test.{ts,tsx}";
 
-/* Read in `--theme()`, which writes the value into the class: on the root they would be the page's own. */
+/*
+ * Read in `--theme()`, which writes the value into the class: on the root they would be the page's own.
+ * --color-foreground and --color-secondary have been there since 0.1.0, and stay for a page that reads them.
+ */
 @source not inline("--radius-sm --radius-md --radius-lg --radius-xl");
+@source not inline("--color-background --color-card --color-card-foreground --color-popover");
+@source not inline("--color-primary --color-primary-foreground --color-muted --color-muted-foreground");
+@source not inline("--color-border --color-input --color-destructive --color-destructive-foreground");
+@source not inline("--color-success --color-success-foreground --color-warning --color-warning-foreground");
+@source not inline("--color-info --color-chart-1 --color-chart-2 --color-chart-3 --color-chart-4");
+@source not inline("--color-chart-5 --color-chart-6 --color-chart-7 --color-chart-8");
 
 /*
  * Words from comments, props and slot names that no component has as a class. Take a word off when
