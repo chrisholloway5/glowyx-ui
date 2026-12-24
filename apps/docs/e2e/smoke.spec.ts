@@ -254,6 +254,26 @@ for (const width of [390, 1440]) {
   });
 }
 
+// GitHub Pages answers a wrong address with 404.html.
+for (const path of ["/", "/docs/components/button/", "/404.html"]) {
+  test(`${path} has the site's icon, and one for the home screen of a phone`, async ({
+    page,
+    request,
+  }) => {
+    await page.goto(path);
+    for (const [rel, sizes, type] of [
+      ["icon", "any", "image/svg+xml"],
+      ["apple-touch-icon", "180x180", "image/png"],
+    ] as const) {
+      const link = page.locator(`link[rel="${rel}"]`);
+      await expect(link).toHaveAttribute("sizes", sizes);
+      const answer = await request.get(`${await link.getAttribute("href")}`);
+      expect(answer.status()).toBe(200);
+      expect(answer.headers()["content-type"]).toBe(type);
+    }
+  });
+}
+
 test("skip link moves focus to the main content", async ({ page }) => {
   await page.goto("/docs/getting-started/");
   await page.keyboard.press("Tab");
