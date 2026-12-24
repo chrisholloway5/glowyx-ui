@@ -56,6 +56,9 @@ describe("parseHotkey", () => {
       expect(() => parseHotkey(keys)).toThrow(`the shortcut "${keys}"`);
       vi.stubEnv("NODE_ENV", "production");
       expect(() => parseHotkey(keys)).not.toThrow();
+      for (const key of ["", "k", "h"]) {
+        expect(matchesHotkey(press(key, ""), keys), key).toBe(false);
+      }
     },
   );
 
@@ -95,6 +98,14 @@ describe("matchesHotkey", () => {
     ["the 1 of a French keyboard", "windows", press("&", "Digit1", ctrl), "mod+1", true],
     ["the 1 of the number pad", "windows", press("1", "Numpad1", ctrl), "mod+1", true],
     ["Shift+comma", "windows", press("<", "Comma", { ...ctrl, ...shift }), "mod+shift+,", true],
+    ["a comma for Shift+comma", "windows", press(",", "Comma", ctrl), "mod+shift+,", false],
+    [
+      "the / of a German keyboard",
+      "windows",
+      press("/", "Digit7", { ...ctrl, ...shift }),
+      "mod+/",
+      true,
+    ],
     ["an arrow", "windows", press("ArrowUp", "ArrowUp", shift), "shift+up", true],
     [
       "an arrow with Shift for one without",

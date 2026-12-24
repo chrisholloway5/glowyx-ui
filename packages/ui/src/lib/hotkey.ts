@@ -153,6 +153,8 @@ export function parseHotkey(keys: string): Hotkey {
   const name = last.toLowerCase();
   if (name.startsWith(PLACE)) hotkey.key = PLACE + last.slice(PLACE.length);
   else hotkey.key = Object.hasOwn(shortNames, name) ? (shortNames[name] ?? name) : name;
+  // Kept in the key, or "super+k" would match a plain K in production.
+  if (unknown.length > 0) hotkey.key = [...unknown, last].join("+").toLowerCase();
   if (!isKnown(hotkey.key)) unknown.push(last);
   if (unknown.length > 0 && inDevelopment()) {
     const what = Object.hasOwn(modifiers, name)
@@ -204,7 +206,7 @@ function isSameKey(event: KeyPress, { key, shift, alt }: Hotkey, apple: boolean)
 export function matchesHotkey(event: KeyPress, keys: string | Hotkey): boolean {
   const hotkey = read(keys);
   // A browser that fills in a form sends a keydown without a key.
-  if (typeof event.key !== "string" || typeof event.code !== "string") return false;
+  if (!event.key || typeof event.code !== "string") return false;
   // Safari ends the composing before it sends the last key, which only 229 tells.
   if (event.isComposing || event.nativeEvent?.isComposing || event.keyCode === 229) return false;
 
@@ -225,9 +227,11 @@ export function matchesHotkey(event: KeyPress, keys: string | Hotkey): boolean {
   if (event.metaKey !== (hotkey.meta || (hotkey.mod && apple))) return false;
   if (event.altKey !== hotkey.alt) return false;
   if (!isSameKey(event, hotkey, apple)) return false;
-  // Which signs need Shift differs from keyboard to keyboard.
+  if (event.shiftKey === hotkey.shift) return true;
+  // Which signs need Shift differs from keyboard to keyboard, so one too many is no fault. One that
+  // was asked for must be there: "mod+," and "mod+shift+," may be two shortcuts.
   const isSign = isCharacter(typed) && typed === hotkey.key && !/[\p{L}\p{N} ]/u.test(typed);
-  return isSign || event.shiftKey === hotkey.shift;
+  return isSign && event.shiftKey;
 }
 
 function upper(key: string): string {
