@@ -105,7 +105,7 @@ describe("ImageMarks", () => {
     const text = (text: string, width: number) =>
       lines(svg([mark("text", { text, width })])).join("|");
     // The letters are 26 pixels high, so there is room for some twelve of them.
-    expect(text("The date on this ticket is wrong", 200)).toBe("The date on|this ticket is|wrong");
+    expect(text("The date on this ticket is wrong", 200)).toBe("The date on|this ticket|is wrong");
     expect(text("One\n\nTwo", 300)).toBe("One|Two");
     expect(text("Donaudampfschifffahrt", 200).replaceAll("|", "")).toBe("Donaudampfschifffahrt");
     expect(text("Donaudampfschifffahrt", 200)).toContain("|");

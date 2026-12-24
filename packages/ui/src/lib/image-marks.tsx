@@ -75,13 +75,14 @@ const WIDE =
  * and it has to break a text where the browser does.
  */
 function widthOf(letter: string): number {
-  if (/^[ .,:;'’|!iIjl()[\]]/.test(letter)) return 0.36;
-  if (/^[frt\-"/\\]/.test(letter)) return 0.46;
-  if (/^[mwMW@%]/.test(letter)) return 1;
+  // Linux has the widest of the system's fonts, DejaVu Sans, and these are its letters.
+  if (/^[ .,:;'’|iIjl]/.test(letter)) return 0.4;
+  if (/^[frt\-"/\\!()[\]]/.test(letter)) return 0.52;
+  if (/^[mwMW@%]/.test(letter)) return 1.11;
   if (WIDE.test(letter)) return 1.05;
-  if (/^\p{Lu}/u.test(letter)) return 0.78;
+  if (/^\p{Lu}/u.test(letter)) return 0.86;
   if (/^\p{Extended_Pictographic}|^\p{RI}/u.test(letter)) return 1.4;
-  return 0.64;
+  return 0.72;
 }
 
 /** The lines of a text that has so much room, counted in heights of its letters. */
