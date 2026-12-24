@@ -1046,10 +1046,10 @@ function Strip({ wayOutId, onKeyboard }: { wayOutId: string; onKeyboard: () => v
       className={cn(
         "flex flex-wrap items-center gap-y-1.5",
         sizes.row,
-        variant === "plain" && "rounded-lg px-0",
+        variant === "plain" && "mt-2 rounded-lg px-0",
         isPerson && [
           "bg-[color-mix(in_oklab,--theme(--color-warning)_calc(18%_-_4%_*_var(--glow-dark,0)),--theme(--color-card))] text-card-foreground",
-          variant === "plain" && "mt-2 px-3",
+          variant === "plain" && "px-3",
         ],
       )}
     >
