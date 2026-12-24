@@ -111,9 +111,9 @@ export const guide: Guide = {
           </P>
           <SubHeading id="with-tailwind">With Tailwind CSS v4</SubHeading>
           <P>
-            Add the theme to your main stylesheet, below Tailwind's own import. Tailwind then makes
-            the classes the components use, and your own classes can use the theme too, such as{" "}
-            <InlineCode>bg-primary</InlineCode>.
+            It has to be Tailwind CSS 4.1 or later. Add the theme to your main stylesheet, below
+            Tailwind's own import. Tailwind then makes the classes the components use, and your own
+            classes can use the theme too, such as <InlineCode>bg-primary</InlineCode>.
           </P>
           <CodeBlock
             lang="css"
