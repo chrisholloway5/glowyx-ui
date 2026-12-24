@@ -56,7 +56,7 @@ export const written = [
   ...Object.keys(sheets),
   MANIFEST,
   REGISTRY,
-  ...Object.keys(pageParts({ items: [] })),
+  ...Object.keys(pageParts({ items: [], files: () => [] })),
 ];
 
 /** The text of a JSON file with another value for a key, in its place. */
