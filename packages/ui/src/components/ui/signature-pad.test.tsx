@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type ReactNode, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as pictures from "../../lib/signature-picture.js";
 import { Button } from "./button.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
@@ -200,6 +201,41 @@ describe("drawing", () => {
     expect(value()?.svg).not.toBe(svg);
     vi.unstubAllGlobals();
   });
+
+  it("can be drawn on again after it was locked in the middle of a stroke", async () => {
+    const { rerender, onValueChange, value } = await setup();
+    const finger = (id: number) => ({ id, type: "touch" });
+    fireEvent.pointerDown(paper(), at(50, 100, finger(1)));
+    fireEvent.pointerMove(paper(), at(120, 60, finger(1)));
+    rerender(<SignaturePad disabled onValueChange={onValueChange} />);
+    expect(live()).toBe("");
+    fireEvent.pointerUp(paper(), at(120, 60, finger(1)));
+    rerender(<SignaturePad onValueChange={onValueChange} />);
+    expect(screen.getByText("Sign here")).toBeVisible();
+    stroke(
+      [
+        [50, 100],
+        [120, 60],
+      ],
+      finger(2),
+    );
+    expect(value()?.type).toBe("draw");
+  });
+
+  it("gives the picture anew when the pen gets another colour, in the other mode too", async () => {
+    const { rerender, onValueChange, value } = await setup({ penColor: "#111111" });
+    const recolour = (penColor: string) =>
+      rerender(<SignaturePad penColor={penColor} onValueChange={onValueChange} />);
+    sign();
+    recolour("#1d4ed8");
+    expect(value()?.svg).toContain("#1d4ed8");
+    await userEvent.click(screen.getByRole("radio", { name: "Type" }));
+    await userEvent.type(screen.getByRole("textbox"), "Ada");
+    recolour("#166534");
+    expect(value()).toMatchObject({ name: "Ada", svg: expect.stringContaining("#166534") });
+    await userEvent.click(screen.getByRole("radio", { name: "Draw" }));
+    expect(value()).toMatchObject({ type: "draw", svg: expect.stringContaining("#166534") });
+  });
 });
 
 describe("typing", () => {
@@ -221,6 +257,26 @@ describe("typing", () => {
     expect(value()?.svg).toContain("Caveat");
     await userEvent.click(button("Another handwriting"));
     expect(value()?.svg).toContain("Kalam");
+  });
+
+  it("paints the name again once its font is here, unless the pad has gone", async () => {
+    const arrived: (() => void)[] = [];
+    const load = () => new Promise<void>((resolve) => arrived.push(resolve));
+    Object.defineProperty(document, "fonts", {
+      configurable: true,
+      value: { check: () => false, load },
+    });
+    const picture = vi.spyOn(pictures, "writtenPicture");
+    const { unmount } = await setup({ modes: ["type"] });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Ada" } });
+    expect(picture).toHaveBeenCalledTimes(1);
+    await act(async () => arrived[0]?.());
+    expect(picture).toHaveBeenCalledTimes(2);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Ada H" } });
+    unmount();
+    await act(async () => arrived[1]?.());
+    expect(picture).toHaveBeenCalledTimes(3);
+    Reflect.deleteProperty(document, "fonts");
   });
 
   it("keeps what is in the other mode, and gives what one sees", async () => {
@@ -248,7 +304,85 @@ describe("a picture from a file", () => {
   });
 });
 
+describe("a picture that takes its time", () => {
+  let finish = (_: string | null) => {};
+  const choose = async (props?: SignaturePadProps) => {
+    vi.spyOn(pictures, "photoPicture").mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    const view = await setup({ modes: ["upload", "draw"], ...props });
+    const file = view.container.querySelector("input[type=file]") as HTMLInputElement;
+    await userEvent.click(button("Choose a picture"));
+    await userEvent.upload(file, new File(["a"], "a.png", { type: "image/png" }));
+    expect(button("Choose a picture")).toHaveAttribute("aria-busy", "true");
+    return view;
+  };
+
+  it("keeps the focus in the pad when its button goes, and when it is cleared", async () => {
+    const { value } = await choose();
+    await act(async () => finish(drawn.svg));
+    expect(value()).toMatchObject({ type: "upload" });
+    expect(screen.getByRole("group")).toHaveFocus();
+    await userEvent.click(button("Clear"));
+    expect(screen.getByRole("group")).toHaveFocus();
+  });
+
+  it("doesn't sign for somebody who has gone on to draw", async () => {
+    const { onValueChange } = await choose();
+    await userEvent.click(screen.getByRole("radio", { name: "Draw" }));
+    await act(async () => finish(drawn.svg));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("radio", { name: "Upload" }));
+    expect(button("Choose a picture")).not.toHaveAttribute("aria-busy");
+  });
+
+  it("is dropped by a reset, and when the pad has gone", async () => {
+    const onValueChange = vi.fn();
+    vi.spyOn(pictures, "photoPicture").mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const { container, unmount } = render(
+      <form>
+        <SignaturePad modes={["upload"]} onValueChange={onValueChange} />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    const file = container.querySelector("input[type=file]") as HTMLInputElement;
+    const image = new File(["a"], "a.png", { type: "image/png" });
+    await userEvent.upload(file, image);
+    await userEvent.click(button("Reset"));
+    await waitFor(() => expect(button("Choose a picture")).not.toHaveAttribute("aria-busy"));
+    await act(async () => finish(drawn.svg));
+    await userEvent.upload(file, image);
+    unmount();
+    await act(async () => finish(drawn.svg));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});
+
 describe("the value", () => {
+  it("is only shown when it has an owner who listens to nothing", async () => {
+    const { rerender } = render(<SignaturePad value={null} />);
+    await act(async () => {});
+    sign();
+    expect(ink()).toBe("");
+    rerender(<SignaturePad value={drawn} />);
+    expect(paper().localName).toBe("span");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("goes to a way to sign that is still offered when the modes change", async () => {
+    const { rerender } = await setup();
+    await userEvent.click(screen.getByRole("radio", { name: "Type" }));
+    rerender(<SignaturePad modes={["draw"]} />);
+    expect(paper()).toHaveAccessibleName("Signature, empty");
+  });
+
   it("shows a given signature as a picture that has to be cleared first", async () => {
     const { value } = await setup({ defaultValue: { ...drawn, name: "Ada" } });
     expect(paper()).toHaveAccessibleName("Signature of Ada");

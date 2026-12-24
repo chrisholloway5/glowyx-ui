@@ -7,7 +7,8 @@ import type { PropDocs } from "../types.ts";
 const rows: PropDocs<SignaturePadOwnProps> & PropDocs<{ className: string }> = {
   value: {
     type: "{ type, svg, name? } | null",
-    description: "The signature, when you keep it yourself. null is none.",
+    description:
+      "The signature, when you keep it yourself. null is none. Without onValueChange the pad only shows it.",
   },
   defaultValue: {
     type: "{ type, svg, name? } | null",

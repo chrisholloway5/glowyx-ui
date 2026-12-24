@@ -14,6 +14,7 @@ import {
   type RefObject,
   useCallback,
   useContext,
+  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -22,6 +23,7 @@ import {
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useAttach } from "../../hooks/use-attach.js";
+import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -153,6 +155,8 @@ const SHORTEST = 24;
 const PALM = 2000;
 /** Where the line stands, as a share of the height. */
 const LINE = 0.72;
+/** No name is longer. A page of text pasted here would need a picture no browser can paint. */
+const LONGEST_NAME = 200;
 
 /** What there is in each mode, so that a look at another one costs nothing. */
 interface Drafts {
@@ -209,7 +213,10 @@ function usePad(part: string): Pad {
 }
 
 export interface SignaturePadOwnProps {
-  /** The signature, when you keep it yourself. `null` is none. */
+  /**
+   * The signature, when you keep it yourself. `null` is none. Without `onValueChange` the pad only
+   * shows it, as `readOnly` does.
+   */
   value?: Signature | null | undefined;
   /** The signature at the start, and after a reset of the form. */
   defaultValue?: Signature | null | undefined;
@@ -285,7 +292,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
     variant,
     required = false,
     disabled = false,
-    readOnly = false,
+    readOnly: ownReadOnly = false,
     form,
     actionsRef,
     labels: ownLabels,
@@ -301,11 +308,16 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
   const [current, setCurrent] = useResetValue(key, value, defaultValue);
   const [drafts, setDrafts] = useState(() => draftsOf(current));
   const firstMode = modes[0] ?? "draw";
-  const [mode, setOwnMode] = useState<SignatureMode>(current?.type ?? firstMode);
+  const [ownMode, setOwnMode] = useState<SignatureMode>(current?.type ?? firstMode);
+  // A signature may have come in a way that isn't offered here. It stays until it is cleared.
+  const mode = modes.includes(ownMode) || drafts.pictures[ownMode] ? ownMode : firstMode;
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const inherited = useContext(FieldVariantContext);
   const hydrated = useHydrated();
+  // Ink that its owner never hears of would be on the pad and not in the value.
+  const isFixed = value !== undefined && !onValueChange;
+  const readOnly = ownReadOnly || isFixed;
   const labels = { ...english, ...ownLabels };
   const { announce, region } = useAnnounce({ delay: 100 });
   const input = useRef<HTMLInputElement>(null);
@@ -322,6 +334,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
   }
 
   const give = (next: Drafts, way: SignatureMode, picture: Signature | null) => {
+    if (isFixed) return;
     const pictures = { ...next.pictures, [way]: picture ?? undefined };
     setDrafts({ ...next, pictures, given: picture?.svg });
     setProblem(null);
@@ -352,6 +365,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
   };
   /** Paints the name again if nothing has happened since. */
   const paintAgain = useStableCallback((typed: string, font: number) => {
+    if (!input.current) return;
     if (drafts.name === typed && drafts.font === font && mode === "type") paint(typed, font);
   });
   const write = (typed: string, font: number) => {
@@ -366,8 +380,23 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
     );
   };
 
-  /** Only the last file counts, and none once the pad has been cleared. */
+  // What is on the screen has another colour now, and the picture has to say the same.
+  const repaint = useStableCallback(() => {
+    if (mode === "draw" && drafts.strokes.length > 0) redraw(drafts.strokes);
+    if (mode === "type" && drafts.name) paint(drafts.name, drafts.font);
+  });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the other way to sign waits for its turn
+  useEffect(() => repaint(), [penColor, mode, repaint]);
+
+  /** Only the last file counts, and none once somebody has cleared the pad or gone elsewhere. */
   const reading = useRef(0);
+  const stopReading = useCallback(() => {
+    reading.current++;
+    setBusy(false);
+  }, []);
+  // A reset, a signature from the owner, or the pad has gone.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `seen` says that there is another one
+  useEffect(() => stopReading, [seen, stopReading]);
   const keepPhoto = useStableCallback((turn: number, svg: string | null, sorry: string) => {
     if (turn !== reading.current) return;
     setBusy(false);
@@ -396,14 +425,12 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
     announce(labels.undone);
   };
   const clear = () => {
-    reading.current++;
-    setBusy(false);
+    stopReading();
     give({ ...drafts, ...(mode === "draw" ? { strokes: [] } : { name: "" }) }, mode, null);
-    // A signature may have come in a way that isn't offered here.
-    if (!modes.includes(mode)) setOwnMode(firstMode);
     announce(labels.cleared);
   };
   const setMode = (next: SignatureMode) => {
+    stopReading();
     setOwnMode(next);
     give(drafts, next, drafts.pictures[next] ?? null);
   };
@@ -423,6 +450,8 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
     }),
     [],
   );
+  // The button for a file goes when there is a picture, and the one that clears it goes with it.
+  useFocusHandover(root, drafts, () => focus.current);
 
   // With a canvas, which a server doesn't have.
   const png = useMemo(
@@ -561,6 +590,7 @@ function Frame({
 }) {
   const { variant, size, height, readOnly, field, picture, labels, penColor } = usePad("Its area");
   const natural = pictureSize(picture?.svg ?? "");
+  const mask = picture && `url("${svgAddress(picture.svg)}")`;
   return (
     <div
       ref={forwardedRef}
@@ -607,8 +637,8 @@ function Frame({
             // As large as it was made, or as there is room for.
             maxWidth: natural.width,
             height: `min(${natural.height}px, 82% - 1rem)`,
-            maskImage: `url("${svgAddress(picture.svg)}")`,
-            WebkitMaskImage: `url("${svgAddress(picture.svg)}")`,
+            maskImage: mask,
+            WebkitMaskImage: mask,
           }}
         />
       )}
@@ -758,6 +788,13 @@ function DrawingArea({
   };
 
   const locked = readOnly || field.disabled || picture !== undefined;
+  // Locked in the middle of a stroke, the pad hears of no end, and would wait for it for ever.
+  useEffect(() => {
+    if (!locked || !hand.current) return;
+    hand.current = null;
+    live.current?.setAttribute("d", "");
+    setDrawing(false);
+  }, [locked]);
   const isEmpty = strokes.length === 0 && !drawing;
   return (
     <Frame area="signature-pad-canvas" forwardedRef={forwardedRef} {...props}>
@@ -852,6 +889,7 @@ function WritingArea({
           aria-required={required || undefined}
           autoComplete="name"
           spellCheck={false}
+          maxLength={LONGEST_NAME}
           disabled={field.disabled}
           readOnly={readOnly}
           value={drafts.name}
@@ -887,7 +925,9 @@ export const SignaturePadUpload = forwardRef<HTMLDivElement, SignaturePadUploadP
             event.preventDefault();
             setOver(true);
           },
-          onDragLeave: () => setOver(false),
+          onDragLeave: ({ currentTarget, relatedTarget }) => {
+            if (!currentTarget.contains(relatedTarget as Node | null)) setOver(false);
+          },
           onDrop: (event) => {
             event.preventDefault();
             setOver(false);
