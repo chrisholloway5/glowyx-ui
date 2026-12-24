@@ -251,6 +251,19 @@ describe("with a quantity", () => {
     expect(screen.getByRole("textbox")).toHaveValue("2");
   });
 
+  it("has a stepper that speaks another language too", () => {
+    render(
+      element({
+        quantity: 1200,
+        onQuantityChange: () => {},
+        locale: "de-DE",
+        stepperLabels: { increase: (item) => `Mehr ${item}` },
+      }),
+    );
+    expect(screen.getByRole("textbox")).toHaveValue("1.200");
+    expect(screen.getByRole("button", { name: "Mehr Linen shirt" })).toBeEnabled();
+  });
+
   it("goes up to max", async () => {
     render(element({ quantity: 3, max: 3, onQuantityChange: () => {} }));
     expect(screen.getByRole("button", { name: /^Increase/ })).toHaveAttribute(

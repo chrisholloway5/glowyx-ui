@@ -78,6 +78,15 @@ const props: PropDocs<AddToCartButtonOwnProps> = {
     description:
       "The words. add, preOrder, backOrder, choose, soldOut, notify, added and error stand on the button. item, addedMessage and errorMessage take the itemName and are read by screen readers.",
   },
+  stepperLabels: {
+    type: "Partial<QuantityStepperLabels>",
+    description:
+      "The words of the Quantity Stepper: quantity, increase, decrease, remove and more.",
+  },
+  locale: {
+    type: "Intl.LocalesArgument",
+    description: "The language of the number in the stepper. Without it, the visitor's.",
+  },
   className: {
     type: "string",
     description: "Goes to the element around the button, as style does.",

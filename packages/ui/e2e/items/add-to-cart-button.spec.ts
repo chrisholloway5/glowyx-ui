@@ -40,3 +40,16 @@ test("with fullWidth the stepper is as wide as the button was", async ({ page })
   await button(page, /^Add to cart ?, Bowl$/).click();
   expect(await widthOf(page.getByRole("group", { name: "Quantity, Bowl" }))).toBe(300);
 });
+
+test("a word that is too long for the button wraps in it", async ({ page }) => {
+  await openPage(page);
+  const text = button(page, /, Hat$/)
+    .locator("[data-slot=add-to-cart-button-text]")
+    .first();
+  expect(await text.evaluate((span) => span.scrollWidth - span.clientWidth)).toBeLessThanOrEqual(0);
+  // It isn't broken before it has to be.
+  const short = button(page, /, Cup$/)
+    .locator("[data-slot=add-to-cart-button-text]")
+    .first();
+  expect((await short.boundingBox())?.height).toBeLessThan(30);
+});

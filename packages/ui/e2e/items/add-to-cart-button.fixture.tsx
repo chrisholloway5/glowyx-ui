@@ -36,6 +36,10 @@ function App() {
       <Counted />
       <Stepping itemName="Plate" />
       <Stepping itemName="Bowl" fullWidth />
+      <AddToCartButton
+        itemName="Hat"
+        labels={{ add: "Donaudampfschifffahrtsgesellschaftskapitaen" }}
+      />
     </div>
   );
 }

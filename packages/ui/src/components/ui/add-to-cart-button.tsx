@@ -26,7 +26,7 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useSteadyPending } from "../../hooks/use-steady-pending.js";
 import { Button, type ButtonProps } from "./button.js";
-import { QuantityStepper } from "./quantity-stepper.js";
+import { QuantityStepper, type QuantityStepperLabels } from "./quantity-stepper.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
 
 export type AddToCartStatus = "idle" | "pending" | "added" | "error";
@@ -112,6 +112,10 @@ export interface AddToCartButtonOwnProps {
   fullWidth?: boolean | undefined;
   /** The words, for another language. */
   labels?: Partial<AddToCartButtonLabels> | undefined;
+  /** The words of the Quantity Stepper, for another language. */
+  stepperLabels?: Partial<QuantityStepperLabels> | undefined;
+  /** The language of the number in the stepper. Default: the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
   /** Goes to the element around the button, as `style` does. */
   className?: string | undefined;
 }
@@ -177,6 +181,8 @@ export const AddToCartButton = forwardRef<HTMLElement, AddToCartButtonProps>(
       size = "md",
       fullWidth = false,
       labels,
+      stepperLabels,
+      locale,
       className,
       style,
       disabled,
@@ -333,7 +339,10 @@ export const AddToCartButton = forwardRef<HTMLElement, AddToCartButtonProps>(
                   />
                 )}
               </span>
-              <span data-slot="add-to-cart-button-text" className={isIcon ? "sr-only" : "min-w-0"}>
+              <span
+                data-slot="add-to-cart-button-text"
+                className={isIcon ? "sr-only" : "min-w-0 wrap-anywhere"}
+              >
                 {text}
               </span>
             </span>
@@ -364,6 +373,8 @@ export const AddToCartButton = forwardRef<HTMLElement, AddToCartButtonProps>(
           onRemove={onQuantityChange && (() => onQuantityChange(0))}
           max={max}
           itemName={itemName}
+          labels={stepperLabels}
+          locale={locale}
           size={size}
           disabled={disabled}
           pending={status === "pending"}
