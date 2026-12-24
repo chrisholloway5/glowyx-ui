@@ -1,8 +1,17 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/use-input-kind.fixture");
 const tag = "@engines";
+
+/** The window hears nothing of these. A listener that stops them wouldn't outlive `open`. */
+const deafTo = (page: Page, types: string[]) =>
+  page.evaluate((types) => {
+    const add = window.addEventListener.bind(window) as (type: string, ...rest: unknown[]) => void;
+    window.addEventListener = (type: string, ...rest: unknown[]) => {
+      if (!types.includes(type)) add(type, ...rest);
+    };
+  }, types);
 
 test.use({ hasTouch: true });
 
@@ -28,15 +37,22 @@ test("follows the hand from a finger to the mouse to the keyboard", { tag }, asy
   await expect(kind).toHaveText("keyboard");
 });
 
-test("takes a click without a pointer for the keyboard", async ({ page }) => {
-  // As a screen reader sends it: the page hears of no key. This listener is there before the hook's.
+test("doesn't take a mouse for the keyboard when the browser doesn't name it", async ({ page }) => {
+  // As the first click that an older Safari tells of: nothing was heard before, and it has no kind.
+  await deafTo(page, ["pointerdown", "pointerup", "pointermove"]);
   await page.evaluate(() =>
-    window.addEventListener("keydown", (event) => event.stopImmediatePropagation(), true),
+    Object.defineProperty(PointerEvent.prototype, "pointerType", { get: () => undefined }),
   );
   await open(page);
+  await page.getByRole("button").click();
+  await expect(page.getByTestId("asked")).toHaveText("nothing");
+});
+
+test("takes a click without a pointer for the keyboard", async ({ page }) => {
+  // As a screen reader sends it: the page hears of no key.
+  await deafTo(page, ["keydown"]);
+  await open(page);
   await page.getByRole("button").focus();
-  await page.keyboard.press("Shift");
-  await expect(page.getByTestId("kind")).toHaveText("nothing");
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("asked")).toHaveText("keyboard");
   await expect(page.getByTestId("kind")).toHaveText("keyboard");

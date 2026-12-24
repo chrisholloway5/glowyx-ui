@@ -56,9 +56,14 @@ function read(event: Event): InputKind | undefined {
     case "click": {
       const pointer = ofPointer(event as PointerEvent);
       if (pointer) return pointer;
-      // A screen reader or somebody's voice presses without a pointer. So does a script, which isn't
-      // trusted.
-      return event.isTrusted && event.timeStamp - pressedAt > SAME_PRESS ? "keyboard" : undefined;
+      // A screen reader or somebody's voice presses without a pointer, and that is no first or second
+      // click: its count is 0. So is a script's, which isn't trusted. An older Safari counts a mouse's
+      // but doesn't name it.
+      return event.isTrusted &&
+        (event as MouseEvent).detail === 0 &&
+        event.timeStamp - pressedAt > SAME_PRESS
+        ? "keyboard"
+        : undefined;
     }
     default:
       return undefined;
