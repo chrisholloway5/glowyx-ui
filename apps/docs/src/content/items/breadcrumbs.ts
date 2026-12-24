@@ -1,5 +1,6 @@
 import type {
   BreadcrumbsEllipsisOwnProps,
+  BreadcrumbsListOwnProps,
   BreadcrumbsOwnProps,
   BreadcrumbsSeparatorProps,
 } from "glowyx-ui";
@@ -15,11 +16,19 @@ const breadcrumbsOwnProps: PropDocs<BreadcrumbsOwnProps> = {
   },
 };
 
+const breadcrumbsListOwnProps: PropDocs<BreadcrumbsListOwnProps> = {
+  size: { type: '"sm" | "md"', default: '"md"', description: "Text of 12 or 14px." },
+};
+
 const breadcrumbsSeparatorProps = {
+  variant: {
+    type: '"arrow" | "slash" | "dot"',
+    default: '"arrow"',
+    description: "The mark, unless you pass children.",
+  },
   children: {
     type: "ReactNode",
-    default: "an arrow",
-    description: "The mark between two items.",
+    description: "A mark of your own between two items.",
   },
 } satisfies Partial<PropDocs<BreadcrumbsSeparatorProps>>;
 
@@ -51,10 +60,11 @@ export default {
   examples: ["breadcrumbs-basic", "breadcrumbs-collapsed"],
   props: [
     { component: "Breadcrumbs", rows: breadcrumbsOwnProps, inherits: partsNote },
+    { component: "BreadcrumbsList", rows: breadcrumbsListOwnProps },
     { component: "BreadcrumbsSeparator", rows: breadcrumbsSeparatorProps },
     { component: "BreadcrumbsEllipsis", rows: breadcrumbsEllipsisOwnProps },
   ],
-  // It has one look, whatever the number of pages.
+  // Breadcrumbs: folding and menus shows its sizes and marks.
   variants: null,
   keyboard: [{ keys: "Tab", action: "Moves between the links in the trail." }],
   accessibility:
