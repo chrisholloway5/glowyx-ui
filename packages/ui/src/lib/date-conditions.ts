@@ -143,7 +143,7 @@ function dayOf(cell: DateFilterCell, timeZone: string | undefined): PlainDate | 
   if (cell === null || cell === undefined || cell === "") return null;
   if (typeof cell === "string") {
     if (isPlainDate(cell)) return cell;
-    const [day, time] = cell.split("T");
+    const [day, time] = String(cell).split("T");
     // Without a zone it is what some clock showed, and that clock's day is the right one.
     if (isPlainDate(day) && parseTime(time)) return day;
   }
@@ -249,17 +249,18 @@ export function describeDateFilter(
   const { locale, dateStyle = "long", labels } = options;
   const { operator, amount, unit = "day" } = value;
   // Its name may come from an address, and be "constructor".
-  if (!Object.hasOwn(english, operator)) return String(operator);
+  if (!Object.hasOwn(english, operator)) return operator;
   if (!isWholeDateFilter(value)) return "";
+  const known = operator as DateFilterOperator;
   const say = <Name extends keyof DateFilterSentences>(name: Name) =>
     (labels?.[name] ?? english[name]) as DateFilterSentences[Name];
   const write = (date: PlainDate | null | undefined) =>
     date ? formatDate(date, { locale, dateStyle }) : "";
-  switch (operator) {
+  switch (known) {
     case "is":
     case "before":
     case "after":
-      return say(operator)(write(value.date));
+      return say(known)(write(value.date));
     case "between": {
       const { start, end } = orderDateRange({ start: value.start ?? null, end: value.end ?? null });
       return say("between")(write(start), write(end));
@@ -269,9 +270,9 @@ export function describeDateFilter(
     case "older": {
       const count = Number(amount);
       const style = { style: "unit", unit, unitDisplay: "long" } as const;
-      return say(operator)(new Intl.NumberFormat(locale, style).format(count), count, unit);
+      return say(known)(new Intl.NumberFormat(locale, style).format(count), count, unit);
     }
     default:
-      return say(operator as "empty" | "not-empty");
+      return say(known);
   }
 }

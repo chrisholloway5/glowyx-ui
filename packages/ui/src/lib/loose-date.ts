@@ -299,9 +299,10 @@ function readDay(text: string, options: ParseLooseDateOptions, context: Context)
 
 /** The times a text can mean. "at 3" on a clock to 12 is the one by day first. */
 function readTimes(text: string, { locale, hourCycle }: ParseLooseDateOptions): PlainTime[] {
-  const { value, halfMissing } = parseTypedTime(text, { locale, hourCycle });
-  if (!value) return [];
-  if (!halfMissing) return [value];
+  const read = parseTypedTime(text, { locale, hourCycle });
+  if (read.value === undefined) return [];
+  const { value } = read;
+  if (!read.halfMissing) return [value];
   const hour = Number(value.slice(0, 2));
   const other = `${String((hour + 12) % 24).padStart(2, "0")}${value.slice(2)}`;
   return hour > 6 ? [value, other] : [other, value];
