@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import axe from "axe-core";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 import { pageProblems } from "../../../scripts/docs/check-page";
 import { counts } from "../src/lists/counts";
 import { iconGroups } from "../src/lists/groups";
@@ -102,88 +103,91 @@ test("the category is a choice, and nothing found offers what is", async ({ page
   await expect(page.locator("[data-icon]")).toHaveCount(iconGroups.time?.count ?? 0);
 });
 
-test("the arrow keys move from icon to icon, and Enter opens and copies one", async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await open(page);
-  await words(page).press("ArrowDown");
-  const first = await focused(page);
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowUp");
-  await page.keyboard.press("ArrowLeft");
-  expect(await focused(page)).toBe(first);
-  // Down through the rows of the first category into the next one.
-  for (let row = 0; row < 3; row += 1) await page.keyboard.press("ArrowDown");
-  expect(await focused(page)).toBe("arrow-down");
-  await expect(icon(page, "Arrow down")).toBeInViewport();
-  await page.keyboard.press("Control+End");
-  await expect(page.locator("[data-icon]").last()).toBeFocused();
+withClipboard(
+  "the arrow keys move from icon to icon, and Enter opens and copies one",
+  async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await open(page);
+    await words(page).press("ArrowDown");
+    const first = await focused(page);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowLeft");
+    expect(await focused(page)).toBe(first);
+    // Down through the rows of the first category into the next one.
+    for (let row = 0; row < 3; row += 1) await page.keyboard.press("ArrowDown");
+    expect(await focused(page)).toBe("arrow-down");
+    await expect(icon(page, "Arrow down")).toBeInViewport();
+    await page.keyboard.press("Control+End");
+    await expect(page.locator("[data-icon]").last()).toBeFocused();
 
-  // One Tab stop: the next one is after all icons.
-  await page.keyboard.press("Tab");
-  expect(await focused(page)).toBeUndefined();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Control+Home");
+    // One Tab stop: the next one is after all icons.
+    await page.keyboard.press("Tab");
+    expect(await focused(page)).toBeUndefined();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Control+Home");
 
-  await words(page).fill("calendar");
-  await words(page).press("Enter");
-  const sheet = page.getByRole("dialog", { name: "Calendar" });
-  await expect(sheet.getByRole("button", { name: "Copy component" })).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(sheet.getByRole("status")).toHaveText("Copied: component");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "<CalendarIcon size={24} />",
-  );
-  await page.keyboard.press("Escape");
-  await expect(sheet).toBeHidden();
-  await expect(icon(page, "Calendar")).toBeFocused();
-});
+    await words(page).fill("calendar");
+    await words(page).press("Enter");
+    const sheet = page.getByRole("dialog", { name: "Calendar" });
+    await expect(sheet.getByRole("button", { name: "Copy component" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(sheet.getByRole("status")).toHaveText("Copied: component");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "<CalendarIcon size={24} />",
+    );
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(icon(page, "Calendar")).toBeFocused();
+  },
+);
 
-test("an icon opened from an address is copied and downloaded as it looks", async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await open(page, `${PAGE}?icon=arrow-right&style=bold&size=32&color=e0457b`);
-  const sheet = page.getByRole("dialog", { name: "Arrow right" });
-  await expect(sheet.getByRole("button", { name: "Bold" })).toHaveAttribute("aria-pressed", "true");
-  await expect(sheet.getByText("In right-to-left text")).toBeVisible();
-  // A drawing without a pixel would leave its canvas empty.
-  await expect
-    .poll(() =>
-      sheet.locator("canvas").evaluate((canvas: HTMLCanvasElement) =>
-        canvas
-          .getContext("2d")
-          ?.getImageData(0, 0, 16, 16)
-          .data.some((value) => value > 0),
-      ),
-    )
-    .toBe(true);
+withClipboard(
+  "an icon opened from an address is copied and downloaded as it looks",
+  async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await open(page, `${PAGE}?icon=arrow-right&style=bold&size=32&color=e0457b`);
+    const sheet = page.getByRole("dialog", { name: "Arrow right" });
+    await expect(sheet.getByRole("button", { name: "Bold" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(sheet.getByText("In right-to-left text")).toBeVisible();
+    // A drawing without a pixel would leave its canvas empty.
+    await expect
+      .poll(() =>
+        sheet.locator("canvas").evaluate((canvas: HTMLCanvasElement) =>
+          canvas
+            .getContext("2d")
+            ?.getImageData(0, 0, 16, 16)
+            .data.some((value) => value > 0),
+        ),
+      )
+      .toBe(true);
 
-  await sheet.getByRole("button", { name: "Copy SVG" }).click();
-  await expect(sheet.getByRole("status")).toHaveText("Copied: SVG");
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain('width="32" height="32"');
-  expect(copied).toContain('stroke="#e0457b" stroke-width="2.25"');
+    await sheet.getByRole("button", { name: "Copy SVG" }).click();
+    await expect(sheet.getByRole("status")).toHaveText("Copied: SVG");
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain('width="32" height="32"');
+    expect(copied).toContain('stroke="#e0457b" stroke-width="2.25"');
 
-  await sheet.getByRole("button", { name: "Duotone" }).click();
-  await expect(
-    sheet.getByText('<ArrowRightDuotoneIcon size={32} style={{ color: "#e0457b" }} />'),
-  ).toBeVisible();
-  const [file] = await Promise.all([
-    page.waitForEvent("download"),
-    sheet.getByRole("button", { name: "Download SVG" }).click(),
-  ]);
-  expect(file.suggestedFilename()).toBe("arrow-right-duotone.svg");
-  expect(readFileSync(await file.path(), "utf8")).toContain('opacity="0.25"');
+    await sheet.getByRole("button", { name: "Duotone" }).click();
+    await expect(
+      sheet.getByText('<ArrowRightDuotoneIcon size={32} style={{ color: "#e0457b" }} />'),
+    ).toBeVisible();
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      sheet.getByRole("button", { name: "Download SVG" }).click(),
+    ]);
+    expect(file.suggestedFilename()).toBe("arrow-right-duotone.svg");
+    expect(readFileSync(await file.path(), "utf8")).toContain('opacity="0.25"');
 
-  await sheet.getByRole("button", { name: "forward" }).click();
-  await expect(sheet).toBeHidden();
-  await expect(words(page)).toHaveValue("forward");
-});
+    await sheet.getByRole("button", { name: "forward" }).click();
+    await expect(sheet).toBeHidden();
+    await expect(words(page)).toHaveValue("forward");
+  },
+);
 
 test("the Back button closes an icon and keeps what was typed and chosen", async ({ page }) => {
   await open(page);

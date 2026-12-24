@@ -1,6 +1,8 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { globSync, readFileSync } from "node:fs";
 import { createServer } from "node:net";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { takeClipboard } from "../packages/ui/e2e/clipboard.ts";
 
@@ -38,5 +40,19 @@ describe("the lock of the browser tests that use the clipboard", () => {
     expect(await Promise.race([next, soon()])).toBe("waiting");
     holder.kill("SIGKILL");
     await (await next)();
+  });
+
+  it("is taken by each of them", () => {
+    const cwd = join(import.meta.dirname, "..");
+    const free = globSync("{apps/docs,packages/ui}/e2e/**/*.spec.ts", { cwd }).flatMap((path) => {
+      const text = readFileSync(join(cwd, path), "utf8");
+      // Such a file has no other test.
+      if (/^import \{ test \} from ".*\/clipboard\.js"/m.test(text)) return [];
+      return text
+        .split(/^\s*(?=(?:test|withClipboard)\()/m)
+        .filter((part) => part.startsWith("test(") && part.includes('"clipboard-read"'))
+        .map((part) => `${path}: ${part.split("\n", 1)}`);
+    });
+    expect(free).toEqual([]);
   });
 });
