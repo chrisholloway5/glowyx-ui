@@ -218,6 +218,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Task Status Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/task-status-icon/) | One icon from waiting to working to done or failed. |
 | [Theme Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/theme-icon/) | A sun that turns into a moon with the theme, without a flash on loading. |
 
+## Chat and AI
+
+| Name | What it is |
+|---|---|
+| [Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |
+| [Prompt Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
+
 ## Commerce
 
 | Name | What it is |
@@ -422,6 +429,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useDismissed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-dismissed/) | Remembers that somebody closed a thing, and when it may come back. |
 | [useDraft](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
+| [useElapsed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-elapsed/) | Counts the time since a moment, once a second, and stops when the work does. |
 | [useEventListener](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-event-listener/) | Adds an event listener to the window, the document or an element, and removes it. |
 | [useFieldGroup](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-field-group/) | Lets a control made of several inputs act as one inside Field and Form. |
 | [useFitScale](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fit-scale/) | Gives the factor that fits a screen of a fixed width into the room it has. |

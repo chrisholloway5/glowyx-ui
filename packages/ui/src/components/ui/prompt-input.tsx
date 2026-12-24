@@ -195,6 +195,10 @@ function foldersIn(data: DataTransfer): Set<File | null> {
   return new Set(folders.map((item) => item.getAsFile()));
 }
 
+/** Send, where its owner has taken it out of use, as while a file goes up. Enter then doesn't send either. */
+const sendIsOff =
+  "[data-slot=prompt-input-submit]:is(:disabled,[aria-disabled=true],[data-disabled])";
+
 const interactive =
   "a,button,input,select,textarea,label,summary,img,video,audio,[tabindex],[role],[contenteditable]";
 
@@ -277,22 +281,27 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
   const pickerAccept = useRef<string | undefined>(undefined);
   /** A paste that became a file and can still be taken back. */
   const pasted = useRef<{ file: File; text: string } | null>(null);
-  /** Where the caret belongs once the text is in the box. */
-  const caret = useRef<number | null>(null);
+  /** A text that was put in and isn't in the box yet, and where the caret belongs in it. */
+  const placed = useRef<{ text: string; caret: number } | null>(null);
   const [dragging, setDragging] = useState(false);
 
   const draft = useDraftText(draftKey, text, textarea, (next) => change(next, { reason: "draft" }));
 
   useIsomorphicLayoutEffect(() => {
-    if (caret.current === null) return;
-    textarea.current?.setSelectionRange(caret.current, caret.current);
-    caret.current = null;
+    const last = placed.current;
+    placed.current = null;
+    // An owner may have kept another text, whose caret is where it was.
+    if (last?.text === text) textarea.current?.setSelectionRange(last.caret, last.caret);
   });
 
-  const setText = useStableCallback((next: string) => {
-    if (next === text) return;
-    caret.current = next.length;
+  const place = (next: string, caret: number) => {
+    pasted.current = null;
+    placed.current = { text: next, caret };
     change(next, { reason: "insert" });
+  };
+
+  const setText = useStableCallback((next: string) => {
+    if (next !== (placed.current?.text ?? text)) place(next, next.length);
   });
 
   const insertText = useStableCallback<
@@ -300,19 +309,20 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
     void
   >((piece, { spaced = false } = {}) => {
     const box = textarea.current;
-    const from = box?.selectionStart ?? text.length;
-    const before = text.slice(0, from);
-    const after = text.slice(box?.selectionEnd ?? text.length);
+    const waiting = placed.current?.text === text ? null : placed.current;
+    // The box counts a line end of Windows as one letter, and has what was typed a moment ago.
+    const now = waiting?.text ?? box?.value ?? text;
+    const before = now.slice(0, waiting?.caret ?? box?.selectionStart);
+    const after = now.slice(waiting?.caret ?? box?.selectionEnd ?? now.length);
     let added = piece;
     if (spaced && wouldTouch(before, piece)) added = ` ${added}`;
     if (spaced && wouldTouch(piece, after)) added = `${added} `;
-    if (added === "" && before + after === text) return;
+    if (added === "" && before + after === now) return;
     // As if it were typed, so that Undo takes it out again. It needs the focus, and only this old
     // call can do it.
     const command = added === "" ? "delete" : "insertText";
-    if (box?.matches(":focus") && document.execCommand?.(command, false, added)) return;
-    caret.current = before.length + added.length;
-    change(before + added + after, { reason: "insert" });
+    if (!waiting && box?.matches(":focus") && document.execCommand?.(command, false, added)) return;
+    place(before + added + after, before.length + added.length);
   });
 
   const take = (
@@ -364,6 +374,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
 
   const type = useStableCallback((next: string) => {
     pasted.current = null;
+    placed.current = null;
     change(next, { reason: "input" });
   });
 
@@ -454,7 +465,8 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
       "data-disabled": disabled ? "" : undefined,
       onSubmit: submit,
       onReset: (event: FormEvent<HTMLFormElement>) => {
-        if (event.target === event.currentTarget) change(defaultValue, { reason: "reset" });
+        if (event.target === event.currentTarget && !event.defaultPrevented)
+          change(defaultValue, { reason: "reset" });
       },
       // A press on the empty frame is meant for the text, and leaves the focus there.
       onMouseDown: (event: MouseEvent<HTMLFormElement>) => {
@@ -685,6 +697,8 @@ export const PromptInputTextarea = forwardRef<HTMLTextAreaElement, PromptInputTe
       cn(
         "field-sizing-content block w-full min-w-0 shrink-0 resize-none overflow-y-auto border-0 bg-transparent py-(--glowyx-prompt-input-pad)",
         "min-h-[calc(var(--glowyx-prompt-input-min)*1lh+2*var(--glowyx-prompt-input-pad))] max-h-[calc(var(--glowyx-prompt-input-max)*1lh+2*var(--glowyx-prompt-input-pad))]",
+        // Each line goes the way of its own language: Arabic on an English page, and the other way round.
+        "[unicode-bidi:plaintext]",
         "focus-visible:outline-hidden disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
         fieldClasses.typing,
         fieldClasses.text[size],
@@ -709,7 +723,8 @@ export const PromptInputTextarea = forwardRef<HTMLTextAreaElement, PromptInputTe
           if (isSubmitKey(event, submitOn)) {
             event.preventDefault();
             held.current = true;
-            event.currentTarget.form?.requestSubmit();
+            const { form } = event.currentTarget;
+            if (!form?.querySelector(sendIsOff)) form?.requestSubmit();
           } else if (event.key === "Enter" && event.repeat && held.current) {
             // The box is empty by now, and would fill with lines.
             event.preventDefault();

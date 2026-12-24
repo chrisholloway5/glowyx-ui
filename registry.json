@@ -1773,6 +1773,30 @@
       ]
     },
     {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One turn of a chat: who said it, what they said, and what can be done with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "The box people write to an assistant in, with room for files, tools and Send.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart-button",
       "type": "registry:ui",
       "title": "Cart Button",
@@ -4439,6 +4463,18 @@
       ]
     },
     {
+      "name": "use-elapsed",
+      "type": "registry:hook",
+      "title": "useElapsed",
+      "description": "Counts the time since a moment, once a second, and stops when the work does.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-elapsed.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-event-listener",
       "type": "registry:hook",
       "title": "useEventListener",
@@ -5575,6 +5611,18 @@
         {
           "path": "packages/ui/src/components/ui/form-value.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "format-usage",
+      "type": "registry:lib",
+      "title": "Format Usage",
+      "description": "Writes token counts, durations and small amounts of money short and readable.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/format-usage.ts",
+          "type": "registry:lib"
         }
       ]
     },

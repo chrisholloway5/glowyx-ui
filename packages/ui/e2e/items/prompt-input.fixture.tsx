@@ -9,15 +9,17 @@ import {
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
-function Insert() {
+function Insert({ name, words }: { name: string; words: string[] }) {
   const { insertText } = usePromptInput();
   return (
     <button
       type="button"
       onMouseDown={(event) => event.preventDefault()}
-      onClick={() => insertText("two", { spaced: true })}
+      onClick={() => {
+        for (const word of words) insertText(word, { spaced: true });
+      }}
     >
-      Insert
+      {name}
     </button>
   );
 }
@@ -43,7 +45,8 @@ function Page() {
         <PromptInputTextarea maxRows={4} />
         <PromptInputToolbar data-testid="toolbar">
           <PromptInputAttach />
-          <Insert />
+          <Insert name="Insert" words={["two"]} />
+          <Insert name="Dictate" words={["two", "and"]} />
           <PromptInputSubmit />
         </PromptInputToolbar>
       </PromptInput>

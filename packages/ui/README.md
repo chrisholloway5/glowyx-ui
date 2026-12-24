@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->157 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->159 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -144,15 +144,16 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Background effects** (5): Aurora, Beams, Grid Pattern, Particles, Waves
 - **Interactive effects** (8): Animated List, Border Beam, Click Burst, Dock, Magnetic, Marquee, Spotlight Card, Tilt Card
 - **Animated icons** (12): Animated Icon, Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Menu Close Icon, Play Pause Icon, Plus Toggle Icon, Send Stop Icon, Slash Toggle Icons, Task Status Icon, Theme Icon
+- **Chat and AI** (2): Message, Prompt Input
 - **Commerce** (4): Cart Button, Pay Button, Price, Quantity Stepper
 - **App templates** (1): Analytics dashboard
 - **Themes** (1): Glowyx theme
 - **Typography** (156): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/#typography), 6 under [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/#typography)
-- **Hooks** (65): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useBreakpoint, useClickOutside, useConnection, useControllableState, useCopy, useDateSegments, useDateSettings [and 53 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
+- **Hooks** (66): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useBreakpoint, useClickOutside, useConnection, useControllableState, useCopy, useDateSegments, useDateSettings [and 54 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->7,258 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->7,384 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

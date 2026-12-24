@@ -357,6 +357,10 @@
       "types": "./dist/components/ui/form-value.d.ts",
       "default": "./dist/components/ui/form-value.js"
     },
+    "./format-usage": {
+      "types": "./dist/lib/format-usage.d.ts",
+      "default": "./dist/lib/format-usage.js"
+    },
     "./gradient-text": {
       "types": "./dist/components/effects/gradient-text.d.ts",
       "default": "./dist/components/effects/gradient-text.js"
@@ -501,6 +505,10 @@
       "types": "./dist/components/ui/menubar.d.ts",
       "default": "./dist/components/ui/menubar.js"
     },
+    "./message": {
+      "types": "./dist/components/ui/message.d.ts",
+      "default": "./dist/components/ui/message.js"
+    },
     "./money": {
       "types": "./dist/lib/money.d.ts",
       "default": "./dist/lib/money.js"
@@ -600,6 +608,10 @@
     "./progress": {
       "types": "./dist/components/ui/progress.d.ts",
       "default": "./dist/components/ui/progress.js"
+    },
+    "./prompt-input": {
+      "types": "./dist/components/ui/prompt-input.d.ts",
+      "default": "./dist/components/ui/prompt-input.js"
     },
     "./qr-encode": {
       "types": "./dist/lib/qr-encode.d.ts",
@@ -988,6 +1000,10 @@
     "./use-edge-inset": {
       "types": "./dist/hooks/use-edge-inset.d.ts",
       "default": "./dist/hooks/use-edge-inset.js"
+    },
+    "./use-elapsed": {
+      "types": "./dist/hooks/use-elapsed.d.ts",
+      "default": "./dist/hooks/use-elapsed.js"
     },
     "./use-event-listener": {
       "types": "./dist/hooks/use-event-listener.d.ts",

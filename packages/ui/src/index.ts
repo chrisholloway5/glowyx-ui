@@ -898,6 +898,25 @@ export {
   type MenubarTriggerProps,
 } from "./components/ui/menubar.js";
 export {
+  Message,
+  MessageAuthor,
+  type MessageAuthorProps,
+  MessageAvatar,
+  type MessageAvatarProps,
+  MessageContent,
+  type MessageContentOwnProps,
+  type MessageContentProps,
+  MessageFooter,
+  type MessageFooterProps,
+  MessageHeader,
+  type MessageHeaderProps,
+  type MessageOwnProps,
+  type MessageProps,
+  MessageTime,
+  type MessageTimeOwnProps,
+  type MessageTimeProps,
+} from "./components/ui/message.js";
+export {
   NativeSelect,
   NativeSelectGroup,
   type NativeSelectGroupProps,
@@ -1083,6 +1102,29 @@ export {
   ProgressValue,
   type ProgressValueProps,
 } from "./components/ui/progress.js";
+export {
+  PromptInput,
+  PromptInputAttach,
+  type PromptInputAttachOwnProps,
+  type PromptInputAttachProps,
+  type PromptInputChangeDetails,
+  type PromptInputFilesDetails,
+  PromptInputHeader,
+  type PromptInputHeaderProps,
+  type PromptInputMessage,
+  type PromptInputOwnProps,
+  type PromptInputProps,
+  PromptInputSubmit,
+  type PromptInputSubmitOwnProps,
+  type PromptInputSubmitProps,
+  PromptInputTextarea,
+  type PromptInputTextareaOwnProps,
+  type PromptInputTextareaProps,
+  PromptInputToolbar,
+  type PromptInputToolbarProps,
+  type UsePromptInputReturn,
+  usePromptInput,
+} from "./components/ui/prompt-input.js";
 export {
   QuantityStepper,
   type QuantityStepperChangeDetails,
@@ -1567,6 +1609,7 @@ export {
   useDraft,
 } from "./hooks/use-draft.js";
 export { type UseEdgeInsetOptions, useEdgeInset } from "./hooks/use-edge-inset.js";
+export { type UseElapsedOptions, useElapsed } from "./hooks/use-elapsed.js";
 export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";
 export {
   FieldGroupInput,
@@ -1934,6 +1977,13 @@ export {
   fieldName,
   readFormData,
 } from "./lib/form-data.js";
+export {
+  type FormatLimitOptions,
+  type FormatUsageOptions,
+  formatCost,
+  formatElapsed,
+  formatTokens,
+} from "./lib/format-usage.js";
 export {
   type CodeLanguage,
   type CodeToken,

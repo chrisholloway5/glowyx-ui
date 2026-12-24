@@ -257,6 +257,7 @@ import formItem from "../content/items/form.ts";
 import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
+import formatUsageItem from "../content/items/format-usage.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
@@ -302,6 +303,7 @@ import menuItem from "../content/items/menu.ts";
 import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
+import messageItem from "../content/items/message.ts";
 import moneyItem from "../content/items/money.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
@@ -334,6 +336,7 @@ import previewCardItem from "../content/items/preview-card.ts";
 import priceItem from "../content/items/price.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import progressItem from "../content/items/progress.ts";
+import promptInputItem from "../content/items/prompt-input.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
@@ -453,6 +456,7 @@ import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
+import useElapsedItem from "../content/items/use-elapsed.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
@@ -669,6 +673,8 @@ export const items: readonly Item[] = [
   slashToggleIconsItem,
   taskStatusIconItem,
   themeIconItem,
+  messageItem,
+  promptInputItem,
   cartButtonItem,
   payButtonItem,
   priceItem,
@@ -849,6 +855,7 @@ export const items: readonly Item[] = [
   useDismissedItem,
   useDraftItem,
   useEdgeInsetItem,
+  useElapsedItem,
   useEventListenerItem,
   useFieldGroupItem,
   useFitScaleItem,
@@ -945,6 +952,7 @@ export const items: readonly Item[] = [
   findTextItem,
   formDataItem,
   formValueItem,
+  formatUsageItem,
   glowItem,
   heroPartsItem,
   highlightCodeItem,

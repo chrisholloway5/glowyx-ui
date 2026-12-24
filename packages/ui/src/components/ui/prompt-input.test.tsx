@@ -146,6 +146,23 @@ describe("sending", () => {
     expect(texts(onSubmit)).toEqual([" Hi"]);
   });
 
+  it("sends with neither Enter nor Send while its button is taken out of use", async () => {
+    const onSubmit = vi.fn();
+    const uploading = (disabled: boolean) => (
+      <PromptInput onSubmit={onSubmit} defaultValue="Look at this">
+        <PromptInputTextarea />
+        <PromptInputSubmit disabled={disabled} />
+      </PromptInput>
+    );
+    const { rerender } = render(uploading(true));
+    await userEvent.type(box(), "{Enter}");
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(box()).toHaveValue("Look at this");
+    rerender(uploading(false));
+    await userEvent.type(box(), "{Enter}");
+    expect(texts(onSubmit)).toEqual(["Look at this"]);
+  });
+
   it("sends without a text when it may", async () => {
     const onSubmit = vi.fn();
     render(<Prompt onSubmit={onSubmit} allowEmpty />);
@@ -275,6 +292,13 @@ describe("its value", () => {
     fireEvent.reset(container.querySelector("form") as HTMLFormElement);
     expect(box()).toHaveValue("Dear ");
   });
+
+  it("stays when the owner prevents the reset", async () => {
+    const { container } = render(<Prompt onReset={(event) => event.preventDefault()} />);
+    await userEvent.type(box(), "Ana");
+    fireEvent.reset(container.querySelector("form") as HTMLFormElement);
+    expect(box()).toHaveValue("Ana");
+  });
 });
 
 describe("usePromptInput", () => {
@@ -309,6 +333,30 @@ describe("usePromptInput", () => {
     expect(box()).toHaveFocus();
     expect(prompt.text).toBe("Summarise this");
     expect(box().selectionStart).toBe(14);
+  });
+
+  it("puts in several texts in one go, each behind the last", () => {
+    render(<Prompt defaultValue="Hi" extra={<Spy />} />);
+    act(() => {
+      prompt.setText("Translate:");
+      prompt.insertText("good", { spaced: true });
+      prompt.insertText("morning", { spaced: true });
+    });
+    expect(box()).toHaveValue("Translate: good morning");
+    expect(box().selectionStart).toBe(23);
+    act(() => {
+      prompt.setText("No");
+      prompt.setText("Translate: good morning");
+    });
+    expect(box()).toHaveValue("Translate: good morning");
+  });
+
+  it("goes on from what an owner kept, who refused a text", () => {
+    render(<Prompt value="Hi" extra={<Spy />} />);
+    act(() => prompt.setText("Something else"));
+    act(() => prompt.insertText("!"));
+    expect(box()).toHaveValue("Hi");
+    expect(prompt.text).toBe("Hi");
   });
 
   it("says where it belongs", () => {
@@ -379,6 +427,16 @@ describe("files", () => {
     expect(onPasteUndo).toHaveBeenCalledWith(made);
     expect(box()).toHaveValue("See: ten letters");
     expect(fireEvent.keyDown(box(), undo)).toBe(true);
+  });
+
+  it("leaves Undo to the browser once another text was put in after such a paste", () => {
+    const onPasteUndo = vi.fn();
+    const props = { onFiles: () => {}, onPasteUndo, pasteAsFileFrom: 3, extra: <Spy /> };
+    render(<Prompt {...props} />);
+    paste({ text: "ten letters" });
+    act(() => prompt.setText("Summarise this"));
+    expect(fireEvent.keyDown(box(), { key: "z", ctrlKey: true })).toBe(true);
+    expect(onPasteUndo).not.toHaveBeenCalled();
   });
 
   it("leaves a long paste a text where text files aren't allowed", () => {

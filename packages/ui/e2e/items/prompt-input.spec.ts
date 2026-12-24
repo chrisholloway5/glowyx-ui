@@ -8,9 +8,9 @@ const height = async (page: Page) => (await box(page).boundingBox())?.height ?? 
 const lines = (count: number) => Array.from({ length: count }, (_, i) => `Line ${i}`).join("\n");
 
 for (const measured of [false, true]) {
-  test(`grows line by line, then scrolls${measured ? ", where it has to be measured" : ""}`, async ({
-    page,
-  }) => {
+  test(`grows line by line, then scrolls${measured ? ", where it has to be measured" : ""}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     if (measured)
       await page.evaluate(() => {
         CSS.supports = () => false;
@@ -41,7 +41,9 @@ for (const measured of [false, true]) {
   });
 }
 
-test("the focus stays in the text when it is sent and stopped with the mouse", async ({ page }) => {
+test("the focus stays in the text when it is sent and stopped with the mouse", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page);
   await box(page).fill("Hello");
   await page.getByRole("button", { name: "Send" }).dblclick();
@@ -71,7 +73,7 @@ test("a click on the empty frame goes to the text, and the ring is round the who
   await expect(box(page)).toHaveCSS("outline-style", "none");
 });
 
-test("Undo takes out what was put in at the caret", async ({ page }) => {
+test("Undo takes out what was put in at the caret", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   await box(page).pressSequentially("one three");
   await box(page).evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(3, 4));
@@ -79,6 +81,16 @@ test("Undo takes out what was put in at the caret", async ({ page }) => {
   await expect(box(page)).toHaveValue("one two three");
   await page.keyboard.press("ControlOrMeta+z");
   await expect(box(page)).toHaveValue("one three");
+});
+
+test("two texts that are put in at once stand behind each other", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  await box(page).pressSequentially("one three");
+  await box(page).evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(3, 4));
+  await page.getByRole("button", { name: "Dictate" }).click();
+  await expect(box(page)).toHaveValue("one two and three");
 });
 
 test("the same file can be chosen twice in a row", async ({ page }) => {

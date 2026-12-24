@@ -190,7 +190,7 @@ export default {
     {
       id: "files",
       title: "Files",
-      text: "The box hands files to `onFiles` and keeps none: show them in a PromptInputHeader, and set `allowEmpty` while there are some. Say which were `rejected`, since the box doesn't. Cells from a spreadsheet are pasted as text, though they bring a picture of themselves.",
+      text: "The box hands files to `onFiles` and keeps none: show them in a PromptInputHeader, and set `allowEmpty` while there are some. Say which were `rejected`, since the box doesn't. While they are uploaded, set `disabled` on PromptInputSubmit: Enter doesn't send then either. Cells from a spreadsheet are pasted as text, though they bring a picture of themselves.",
     },
     {
       id: "drafts",
