@@ -1,4 +1,11 @@
-import { Avatar, AvatarFallback, AvatarGroup, AvatarMark, AvatarName } from "glowyx-ui";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarMark,
+  AvatarName,
+  PresenceDot,
+} from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const dot = <span style={{ background: "rgb(0, 128, 0)" }} />;
@@ -55,6 +62,27 @@ export function Ringed() {
   );
 }
 
+/** What can stand in the corner of an avatar of 40px, but for a number. */
+export function Fillings() {
+  const fillings = {
+    dot,
+    text: <b>A</b>,
+    picture: <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" />,
+    icon: <svg aria-hidden="true" viewBox="0 0 4 4" />,
+    avatar: <Avatar />,
+    presence: <PresenceDot status="online" />,
+  };
+  return (
+    <div data-testid="fillings">
+      {Object.entries(fillings).map(([name, mark]) => (
+        <AvatarMark key={name} title={name} mark={mark} label="Online">
+          <Avatar />
+        </AvatarMark>
+      ))}
+    </div>
+  );
+}
+
 export function Names() {
   return (
     <div style={{ width: 200 }}>
@@ -80,6 +108,7 @@ if (root) {
       <Group />
       <Ringed />
       <Names />
+      <Fillings />
     </main>,
   );
 }

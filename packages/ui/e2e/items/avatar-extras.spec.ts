@@ -87,6 +87,28 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("a dot is smaller than whatever has something to show", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const widths = await page
+    .getByTestId("fillings")
+    .evaluate((row) =>
+      Array.from(row.children, (mark) => [
+        mark.getAttribute("title"),
+        mark.querySelector("[data-slot=avatar-mark-badge]")?.getBoundingClientRect().width,
+      ]),
+    );
+  expect(Object.fromEntries(widths)).toEqual({
+    dot: 10,
+    text: 15,
+    picture: 15,
+    icon: 15,
+    avatar: 15,
+    presence: 15,
+  });
+});
+
 test("an avatar keeps the ring it has around it", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   const beside = await page.getByTestId("ringed").evaluateAll((roots) =>
