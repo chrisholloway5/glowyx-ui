@@ -13,7 +13,8 @@ export default function ConnectionNoticeBasic() {
   const connection = useConnection({ ping });
 
   return (
-    <>
+    // Stands for a page: contain-layout keeps the notice in here instead of in the window.
+    <div className="flex h-64 w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border border-border contain-layout">
       <Label>
         <Switch
           defaultChecked
@@ -25,7 +26,10 @@ export default function ConnectionNoticeBasic() {
         />
         The server answers
       </Label>
+      <p className="text-center text-muted-foreground text-sm">
+        Switch it off: the notice comes after two seconds.
+      </p>
       <ConnectionNotice connection={connection} />
-    </>
+    </div>
   );
 }

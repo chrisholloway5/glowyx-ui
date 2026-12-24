@@ -25,7 +25,8 @@ export default function ConnectionNoticeSocket() {
   }
 
   return (
-    <>
+    // Stands for a page: contain-layout keeps the notice in here instead of in the window.
+    <div className="flex h-64 w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-lg border border-border contain-layout">
       <Button
         variant="outline"
         onClick={onClose}
@@ -35,6 +36,6 @@ export default function ConnectionNoticeSocket() {
         Cut the socket
       </Button>
       <ConnectionNotice status={status} retryAt={retryAt} onRetry={connect} graceMs={500} />
-    </>
+    </div>
   );
 }
