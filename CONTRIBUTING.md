@@ -52,7 +52,8 @@ Requirements: Node.js 22 or newer and npm 10 or newer.
 3. Make your change with tests. New components need:
    - the component in `packages/ui/src/components/`: `ui/` (core), `charts/` or `effects/`
    - tests covering rendering, variants, keyboard use and an automated accessibility check
-   - a docs page with a live preview, examples and a props table, and a link to it in the README and the [component catalogue](wiki/Component-Catalogue.md)
+   - a docs page with a live preview, examples and a props table, a link to it in the README and the [component catalogue](wiki/Component-Catalogue.md), and its name in the [package README](packages/ui/README.md)
+   - its exports in `packages/ui/src/index.ts`, and a path of its own in `packages/ui/package.json`: `npm run build` prints the line for a path that is missing
    - a registry entry so the copy route works
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green.
