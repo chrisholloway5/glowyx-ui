@@ -17,7 +17,12 @@ import {
   timeZoneOffset,
   timeZones,
 } from "../../lib/time-zone.js";
-import { renamedZones, zoneCountries, zoneShortNames } from "../../lib/time-zone-select-data.js";
+import {
+  otherNames,
+  renamedZones,
+  zoneCountries,
+  zoneShortNames,
+} from "../../lib/time-zone-select-data.js";
 import {
   Combobox,
   ComboboxContent,
@@ -337,6 +342,8 @@ function indexOf(
         name,
         value.replaceAll("_", " "),
         ...short,
+        ...(otherNames.get(value) ?? []),
+        ...(countryOf(value) === "US" ? ["USA"] : []),
         ...(getSearchTerms?.(value) ?? []),
       ],
       rank: rank < 0 ? leaders.length : rank,
@@ -345,7 +352,9 @@ function indexOf(
 }
 
 /** What fits best comes first, and of two that fit alike the one that more people mean. */
-function search(index: readonly Entry[], query: string, locale: Intl.LocalesArgument) {
+function search(index: readonly Entry[], typed: string, locale: Intl.LocalesArgument) {
+  // Of "Tokyo (GMT+9)" with its end deleted, the city counts.
+  const query = typed.replace(/(\S)\s*\(.*$/, "$1");
   const range = offsetsOf(query);
   if (range) {
     const [from, to] = range;

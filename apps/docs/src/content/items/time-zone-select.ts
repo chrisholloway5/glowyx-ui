@@ -138,7 +138,7 @@ export default {
     {
       id: "finding",
       title: "What people type",
-      text: "New York is found by its name, by “United States”, “Eastern”, “EST” and “-5”. Accents and capitals don't matter. The short names work all year: EST finds New York in July too. Where one means several places, the best known comes first, so “IST” gives India before Dublin and Jerusalem. Add words of your own with `getSearchTerms`.",
+      text: "New York is found by its name, by “United States”, “Eastern”, “EST” and “-5”. So is a large city that no zone is named after, such as Beijing, Mumbai or San Francisco, and “UK” or “USA”. Accents and capitals don't matter. The short names work all year: EST finds New York in July too. Where one means several places, the best known comes first, so “IST” gives India before Dublin and Jerusalem. Add words of your own with `getSearchTerms`.",
     },
     {
       id: "meeting",

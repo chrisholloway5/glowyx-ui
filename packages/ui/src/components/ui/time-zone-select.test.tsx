@@ -41,7 +41,7 @@ function Controlled() {
   return (
     <>
       <Demo value={zone} onValueChange={setZone} />
-      <output>{zone}</output>
+      <output data-testid="value">{zone}</output>
     </>
   );
 }
@@ -142,6 +142,35 @@ describe("TimeZoneSelect", () => {
     expect(names()[0]).toBe(city);
   });
 
+  it.each([
+    ["USA", "New York"],
+    ["UK", "London"],
+    ["UAE", "Dubai"],
+    ["Beijing", "Shanghai"],
+    ["mumb", "Kolkata"],
+    ["LA", "Los Angeles"],
+    ["munich", "Berlin"],
+  ])("finds by %s, which no zone is named after, %s", async (text, city) => {
+    const more = [
+      "America/Los_Angeles",
+      "Asia/Dubai",
+      "Asia/Shanghai",
+      "Asia/Jerusalem",
+      "Europe/Kyiv",
+    ];
+    render(<Demo zones={[...zones, ...more]} />);
+    await searchFor(text);
+    expect(names()[0]).toBe(city);
+  });
+
+  it("finds the zone whose text somebody has begun to delete", async () => {
+    render(<Demo defaultValue="Asia/Tokyo" />);
+    await userEvent.click(field());
+    await userEvent.keyboard("{End}{Backspace}{Backspace}");
+    expect(field()).toHaveValue("Tokyo (GMT+");
+    expect(names()).toEqual(["Tokyo"]);
+  });
+
   it("finds New York by EST in summer too, and by the offset of that moment", async () => {
     render(<Demo at={summer} />);
     await searchFor("EST");
@@ -223,7 +252,7 @@ describe("TimeZoneSelect", () => {
     render(<Controlled />);
     await searchFor("berlin");
     await userEvent.keyboard("{Enter}");
-    expect(screen.getByRole("status")).toHaveTextContent("Europe/Berlin");
+    expect(screen.getByTestId("value")).toHaveTextContent("Europe/Berlin");
   });
 
   it("goes back to its first zone when the form is reset", async () => {

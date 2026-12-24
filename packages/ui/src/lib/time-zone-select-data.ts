@@ -152,6 +152,33 @@ Australia/Darwin ACST
 Australia/Perth AWST
 Pacific/Auckland NZST NZDT`;
 
+/** Large cities and countries that people look for, and that no zone is named after. */
+const others = `
+America/New_York NYC,Boston,Washington,Philadelphia,Miami,Atlanta
+America/Los_Angeles LA,San Francisco,Seattle,San Diego,Las Vegas,Portland
+America/Chicago Houston,Dallas,Austin,Minneapolis
+America/Toronto Montreal,Ottawa
+America/Edmonton Calgary
+America/Sao_Paulo Rio de Janeiro,Brasilia
+Europe/London UK,Great Britain,England,Scotland,Wales
+Europe/Berlin Munich,Hamburg,Frankfurt,Cologne
+Europe/Madrid Barcelona
+Europe/Rome Milan,Naples
+Europe/Zurich Geneva,Basel
+Europe/Istanbul Ankara
+Africa/Johannesburg Cape Town,Pretoria
+Africa/Lagos Abuja
+Asia/Dubai UAE,Abu Dhabi
+Asia/Riyadh Jeddah
+Asia/Jerusalem Tel Aviv
+Asia/Karachi Islamabad,Lahore
+Asia/Kolkata Mumbai,Delhi,Bangalore,Bengaluru,Chennai,Hyderabad
+Asia/Shanghai Beijing,Shenzhen,Guangzhou
+Asia/Tokyo Osaka
+Asia/Ho_Chi_Minh Hanoi
+Australia/Sydney Canberra
+Pacific/Auckland Wellington`;
+
 /** Ids that some browsers still list under an old name, and today's. */
 const renamed = `
 Africa/Asmera Africa/Asmara
@@ -200,6 +227,17 @@ export const zoneCountries: ReadonlyMap<string, string> = readPlaces();
 /** The short names of the leading zones, in the order in which people mean them. */
 export const zoneShortNames: ReadonlyMap<string, readonly string[]> = new Map(
   rowsOf(leaders).map(([zone = "", ...names]) => [zone, names]),
+);
+
+/** Other places in a zone, by which people look for it: "Beijing" for "Asia/Shanghai". */
+export const otherNames: ReadonlyMap<string, readonly string[]> = new Map(
+  others
+    .trim()
+    .split("\n")
+    .map((row) => {
+      const end = row.indexOf(" ");
+      return [row.slice(0, end), row.slice(end + 1).split(",")];
+    }),
 );
 
 /** Today's id for an old one: "Asia/Kolkata" for "Asia/Calcutta". */
