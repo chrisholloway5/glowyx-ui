@@ -219,6 +219,21 @@ describe("MaskedInput", () => {
     expect(onFormSubmit.mock.calls[0]?.[0]).toEqual({ code: "12" });
   });
 
+  it("lets the form through once the owner has emptied it while it was disabled", () => {
+    const form = (props: Partial<MaskedInputProps>) => (
+      <form aria-label="Vehicle">
+        <MaskedInput aria-label="Code" mask="aa-00" onValueChange={() => {}} {...props} />
+      </form>
+    );
+    const { rerender } = render(form({ value: "ab1" }));
+    const isValid = () => screen.getByRole<HTMLFormElement>("form").checkValidity();
+    expect(isValid()).toBe(false);
+    // "I don't have one", and then they do.
+    rerender(form({ value: "", disabled: true }));
+    rerender(form({ value: "ab12" }));
+    expect(isValid()).toBe(true);
+  });
+
   it("says what fits after three characters in a row that don't", () => {
     vi.useFakeTimers();
     setup({ mask: "00/aa" });

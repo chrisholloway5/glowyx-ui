@@ -228,8 +228,10 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
   const given = useRef("");
   const report = (problem: string) => {
     const checked = frame.current?.nextElementSibling as HTMLInputElement | null | undefined;
-    // A Field puts the messages of its own `validate` there as well.
-    if (checked && (problem || checked.validationMessage === given.current)) {
+    // A Field puts the messages of its own `validate` there as well. An input that is disabled or
+    // read-only has a message and doesn't say so.
+    const said = checked?.validationMessage;
+    if (checked && (problem || !said || said === given.current)) {
       checked.setCustomValidity(problem);
     }
     given.current = problem;
@@ -400,7 +402,8 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
               aria-hidden="true"
               data-slot="masked-input-guide"
               dir="ltr"
-              className="pointer-events-none col-start-2 select-none overflow-hidden whitespace-pre text-muted-foreground tabular-nums"
+              // Forced colours would put a plate behind this text, hidden or not, and so over the input's.
+              className="pointer-events-none col-start-2 select-none overflow-hidden whitespace-pre text-muted-foreground tabular-nums forced-color-adjust-none forced-colors:text-[GrayText]"
             >
               <span className="glowyx invisible">{text}</span>
               {/* Lines without a gap would run into one, and nobody could count them. */}

@@ -59,6 +59,24 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  test("the guide doesn't cover what is typed", async ({ page }) => {
+    await open(page);
+    await field(page).focus();
+    await page.keyboard.type("DE89370");
+    const typed = page.locator("[data-slot=masked-input-guide] > span").first();
+    const box = await typed.boundingBox();
+    if (!box) throw new Error("no guide");
+    // Without the line that begins right after it.
+    const clip = { ...box, width: box.width - 3 };
+    const beside = await page.screenshot({ clip });
+    await page.addStyleTag({ content: "[data-slot=masked-input-guide]{display:none}" });
+    expect(beside.equals(await page.screenshot({ clip }))).toBe(true);
+  });
+});
+
 test("the browser holds back a number that isn't whole and takes people to it", async ({
   page,
 }) => {

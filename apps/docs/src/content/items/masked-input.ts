@@ -7,7 +7,7 @@ const ownProps: PropDocs<MaskedInputOwnProps> = {
   mask: {
     type: "Mask",
     description:
-      'The shape. In a pattern, 0 takes a digit, a a letter and * either; square brackets hold an end that may be missing: "aa00 0000[ 0000]". A function gets what was typed so far and returns the pattern for it. { pattern, allow } also asks each character to match an expression. masks has iban, isbn, macAddress, creditCardSpacing and hexColor. Required.',
+      'The shape. In a pattern, "0" takes a digit, "a" a letter and "*" either; square brackets hold an end that may be missing: "aa00 0000[ 0000]". A function gets what was typed so far and returns the pattern for it. { pattern, allow } also asks each character to match an expression. masks has iban, isbn, macAddress, creditCardSpacing and hexColor. Required.',
   },
   value: {
     type: "string",
