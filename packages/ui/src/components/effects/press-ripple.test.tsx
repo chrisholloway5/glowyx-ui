@@ -119,6 +119,25 @@ describe("PressRipple", () => {
     expect(waves()).toEqual([]);
   });
 
+  it("is held while the press takes the focus from a field, and let go when the window loses it", () => {
+    render(
+      <>
+        <input aria-label="Name" />
+        <Button>
+          Save
+          <PressRipple />
+        </Button>
+      </>,
+    );
+    const field = screen.getByRole("textbox");
+    act(() => field.focus());
+    pointer("down");
+    act(() => screen.getByRole("button").focus());
+    expect(released()).toEqual([false]);
+    fireEvent.blur(window);
+    expect(released()).toEqual([true]);
+  });
+
   it("answers a tap, and a finger that rests", () => {
     show();
     pointer("down", undefined, touch);

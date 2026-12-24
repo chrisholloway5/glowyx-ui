@@ -164,6 +164,8 @@ export const PressRipple = forwardRef<HTMLElement, PressRippleProps>(function Pr
         !parent.matches(outOfUse);
 
       const end = (event: Event) => {
+        // The press takes the focus from a field, which is no end of it.
+        if (event.type === "blur" && event.target instanceof view.Element) return;
         const held = waiting;
         forget();
         // A tap is shorter than the wait.

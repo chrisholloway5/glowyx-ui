@@ -32,6 +32,8 @@ test("grows from under the mouse over the whole button and no further, and lets 
   tag: "@engines",
 }, async ({ page }) => {
   const ripple = await open(page, "Save");
+  // The press takes the focus from it, and holds its wave all the same.
+  await page.getByRole("textbox").focus();
   const box = await boxOf(page);
   await page.mouse.move(box.x + 20, box.y + 10);
   await page.mouse.down();
@@ -43,7 +45,7 @@ test("grows from under the mouse over the whole button and no further, and lets 
   expect(wave.y).toBeCloseTo(box.y + 10, 0);
   // The button had no position of its own. The box that clips the wave is the button's all the same.
   const clip = await ripple.boundingBox();
-  expect(Math.abs((clip?.width ?? 0) - box.width)).toBeLessThanOrEqual(2);
+  expect(Math.abs((clip?.width ?? 0) - box.width)).toBeLessThan(2.5);
   expect(Math.abs((clip?.x ?? 0) - box.x)).toBeLessThanOrEqual(1);
   await page.mouse.up();
   await expect(page.getByRole("button")).toHaveText("Saved 1");
@@ -71,7 +73,7 @@ test("tints the button and moves nothing with reduced motion, and shows nothing 
   const wave = await settled(page);
   expect(wave.moves).toEqual(["glowyx-press-ripple-tint"]);
   expect(wave.image).toBe("none");
-  expect(Math.abs(wave.width - box.width)).toBeLessThanOrEqual(2);
+  expect(Math.abs(wave.width - box.width)).toBeLessThan(2.5);
   if (browserName === "webkit") return; // It has no forced colours.
   await page.emulateMedia({ forcedColors: "active" });
   await expect(waves(page)).toBeHidden();

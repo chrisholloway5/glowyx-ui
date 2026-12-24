@@ -13,6 +13,7 @@ function Counting() {
 
 export const Save = () => (
   <main style={{ padding: 60 }}>
+    <input aria-label="Name" style={{ display: "block" }} />
     <Counting />
   </main>
 );
