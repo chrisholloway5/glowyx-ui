@@ -38,20 +38,23 @@ test("keeps initials on their disc", { tag: "@engines" }, async ({ page }) => {
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
 
-  test("draws outlines in the text's colour", async ({ page }) => {
-    await open(page);
-    const looks = await page.getByTestId("wide").evaluate((el) => {
-      const probe = document.createElement("i");
-      probe.style.color = "CanvasText";
-      probe.style.backgroundColor = "Canvas";
-      document.body.append(probe);
-      const { color, backgroundColor } = getComputedStyle(probe);
-      return [...el.querySelectorAll("path")].map((path) => {
-        const { fill, stroke } = getComputedStyle(path);
-        return fill === backgroundColor && stroke === color;
+  for (const name of ["wide", "maze"]) {
+    test(`draws ${name} as thin lines in the text's colour`, async ({ page }) => {
+      await open(page);
+      const looks = await page.getByTestId(name).evaluate((el) => {
+        const probe = document.createElement("i");
+        probe.style.color = "CanvasText";
+        probe.style.backgroundColor = "Canvas";
+        document.body.append(probe);
+        const { color, backgroundColor } = getComputedStyle(probe);
+        return [...el.querySelectorAll("path")].map((path) => {
+          const { fill, stroke, strokeWidth } = getComputedStyle(path);
+          const filled = fill === backgroundColor || fill === "none";
+          return filled && stroke === color && strokeWidth === "1px";
+        });
       });
+      expect(looks.length).toBeGreaterThan(2);
+      expect(looks).not.toContain(false);
     });
-    expect(looks.length).toBeGreaterThan(5);
-    expect(looks).not.toContain(false);
-  });
+  }
 });

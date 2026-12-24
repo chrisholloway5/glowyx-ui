@@ -86,7 +86,7 @@ type Roll = (i: number, kind: number) => number;
  * faint in light mode is faint in dark mode too.
  */
 function paletteOf(bases: readonly string[], roll: Roll): readonly string[] {
-  const left = [...bases];
+  const left = [...new Set(bases)];
   const [first = card, second, third] = [0, 1, 2].map(
     (i) => left.splice(Math.floor(roll(i, 0) * left.length), 1)[0],
   );
@@ -105,7 +105,7 @@ function paletteOf(bases: readonly string[], roll: Roll): readonly string[] {
 
 type Shape = Pick<
   SVGAttributes<SVGPathElement>,
-  "d" | "fill" | "stroke" | "strokeWidth" | "strokeLinecap" | "fillOpacity"
+  "d" | "fill" | "stroke" | "strokeWidth" | "strokeLinecap" | "vectorEffect" | "fillOpacity"
 >;
 
 interface Canvas {
@@ -132,8 +132,12 @@ function sheet() {
   };
 }
 
-/** With a line of its own colour, which closes the seam to its neighbour. */
-const closed = (fill: string) => ({ fill, stroke: fill, strokeWidth: 0.8 });
+/** With a line of its own colour, which closes the seam to its neighbour: one pixel at every size. */
+const closed = (fill: string): Shape => ({
+  fill,
+  stroke: fill,
+  vectorEffect: "non-scaling-stroke",
+});
 const lines = (strokeWidth: number) => (stroke: string) => ({ fill: "none", stroke, strokeWidth });
 
 const oval = (x: number, y: number, rx: number, ry = rx, turn = 0, dx = 1, dy = 0) => {
@@ -381,7 +385,8 @@ const drawings: Record<
   blobs: ({ w, low, seed, roll, other }) => {
     const shapes: Shape[] = [];
     const scale = Math.sqrt((w * H) / 40000);
-    let last = 1;
+    // They can touch, so no two have one colour.
+    const taken = [1];
     for (let i = 0; i < (low ? 2 : 4); i++) {
       const [u, v] = spread(i, seed);
       const radius = (low ? 62 : 44 + roll(i, 1) * 22) * scale;
@@ -400,9 +405,12 @@ const drawings: Record<
         };
         return `M${half(7)}${corners.map(([x, y], k) => `Q${at(x, y)} ${half(k)}`).join("")}z`;
       };
-      const outer = other([last, 1], i, 3);
-      last = other([outer], i, 4);
-      shapes.push({ fill: color(outer), d: blob(1) }, { fill: color(last), d: blob(0.5) });
+      const outer = other(taken, i, 3);
+      taken.push(outer);
+      shapes.push(
+        { fill: color(outer), d: blob(1) },
+        { fill: color(other([outer], i, 4)), d: blob(0.5) },
+      );
     }
     const drops = sheet();
     for (let i = 4; i < (low ? 0 : 10); i++) {
@@ -413,10 +421,11 @@ const drawings: Record<
   },
 };
 
-/** The page's own colours in forced colours: lines on a plain ground, without the shading. */
+/** The page's own colours in forced colours: thin lines on a plain ground in a frame, without the shading. */
 const forced = [
-  "forced-colors:[&_path]:stroke-[CanvasText]",
-  "forced-colors:[&_path:not([fill=none])]:fill-[Canvas] forced-colors:[&_path:not([fill=none])]:[stroke-width:1px] forced-colors:[&_path:not([fill=none])]:[vector-effect:non-scaling-stroke]",
+  "forced-colors:outline-1 forced-colors:-outline-offset-1",
+  "forced-colors:[&_path]:stroke-[CanvasText] forced-colors:[&_path]:[stroke-width:1px] forced-colors:[&_path]:[vector-effect:non-scaling-stroke]",
+  "forced-colors:[&_path:not([fill=none])]:fill-[Canvas]",
   "forced-colors:[&_path[fill-opacity]]:hidden",
 ].join(" ");
 
@@ -459,8 +468,9 @@ export const SeededArt = forwardRef<SVGSVGElement, SeededArtProps>(function Seed
       return free[Math.floor(roll(i, kind) * free.length)] as number;
     },
   });
+  const words = initials?.trim() ?? "";
   // Accents and the sign that keeps two Arabic letters apart take no room.
-  const letters = Array.from((initials ?? "").replace(/[\p{M}\u200c]/gu, "")).length;
+  const letters = Array.from(words.replace(/[\p{M}\u200c]/gu, "")).length;
   const disc = low ? 58 : 52;
 
   return (
@@ -523,7 +533,7 @@ export const SeededArt = forwardRef<SVGSVGElement, SeededArtProps>(function Seed
             fill={ink}
             className="glowyx forced-colors:fill-[CanvasText]"
           >
-            {initials}
+            {words}
           </text>
         </>
       )}

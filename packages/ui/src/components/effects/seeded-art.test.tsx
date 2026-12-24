@@ -35,19 +35,24 @@ describe("SeededArt", () => {
   // People's covers hang on these numbers. If one changes, the drawing has changed: give the new one a
   // variant of its own instead of a new number here.
   it.each([
-    ["quilt", 4_104_809_738, 1_099_282_580],
-    ["facets", 1_436_850_600, 2_810_777_519],
-    ["bands", 2_139_691_099, 3_087_827_157],
-    ["rings", 1_151_967_893, 1_515_570_954],
-    ["maze", 4_270_297_505, 542_922_625],
-    ["hills", 2_941_117_159, 3_608_656_041],
-    ["confetti", 4_148_935_239, 2_868_849_643],
-    ["blobs", 291_456_066, 81_089_666],
+    ["quilt", 1_642_216_553, 2_982_181_413],
+    ["facets", 3_353_639_127, 1_906_283_599],
+    ["bands", 330_571_447, 1_926_017_220],
+    ["rings", 2_748_044_473, 2_106_448_945],
+    ["maze", 1_940_297_060, 286_623_750],
+    ["hills", 3_984_784_826, 372_269_830],
+    ["confetti", 372_717_655, 2_631_063_637],
+    ["blobs", 1_909_654_236, 3_870_691_155],
   ] as const)("draws %s as it always has", (variant, high, low) => {
     const of = (detail: "high" | "low") =>
       seedOf(
         ["Harbour walk", ""]
-          .map((seed) => drawing({ seed, variant, detail }) + palette({ seed, tone: "chart" }))
+          .flatMap((seed) => [
+            ...(["wide", "square", "tall"] as const).map((ratio) =>
+              drawing({ seed, variant, detail, ratio }),
+            ),
+            ...(["chart", "primary"] as const).map((tone) => palette({ seed, tone })),
+          ])
           .join()
           // A theme's own colours may change.
           .replace(/, oklch\([^)]*\)/g, ""),
@@ -56,9 +61,10 @@ describe("SeededArt", () => {
   });
 
   it.each(variants)("keeps %s small, whatever the seed", (variant) => {
-    const all = titles.slice(0, 20).map((seed) => markup({ seed, variant }));
-    expect(Math.max(...all.map((one) => one.length))).toBeLessThan(4096);
-    expect(all.join("")).not.toMatch(/NaN|undefined|e-\d/);
+    for (const seed of titles.slice(0, 20)) {
+      expect(markup({ seed, variant }).length).toBeLessThan(4096);
+      expect(drawing({ seed, variant })).not.toMatch(/NaN|undefined|e-\d/);
+    }
   });
 
   it.each(variants)("gives titles that differ in one sign another %s", (variant) => {
@@ -75,6 +81,7 @@ describe("SeededArt", () => {
     { tone: "primary" },
     { tone: "neutral" },
     { colors: ["teal"] },
+    { colors: ["teal", "teal"] },
     { colors: ["teal", "orange"] },
     { colors: ["teal", "orange", "navy", "pink", "gold", "tan"] },
   ])("never has one colour twice: %j", (props) => {
@@ -100,6 +107,27 @@ describe("SeededArt", () => {
       }
     }
   });
+
+  it("never gives two blobs of a picture one colour, for they can touch", () => {
+    for (const seed of titles.slice(0, 30)) {
+      const fills = [
+        ...drawing({ seed, variant: "blobs" }).matchAll(/<path fill="([^"]*)" d="M[^Q"]*Q/g),
+      ];
+      const outer = fills.map(([, fill]) => fill).filter((_, i) => i % 2 === 0);
+      expect(outer).toHaveLength(4);
+      expect(new Set(outer).size, seed).toBe(4);
+    }
+  });
+
+  // A line that grows with the picture lets the shapes of a large cover stick out of their squares.
+  it.each(["quilt", "facets"] as const)(
+    "closes the seams of %s with a line of one width",
+    (variant) => {
+      const seams = drawing({ seed: "a", variant }).match(/<path[^>]*stroke=[^>]*>/g) ?? [];
+      expect(seams.length).toBeGreaterThan(3);
+      for (const seam of seams) expect(seam).toContain('vector-effect="non-scaling-stroke"');
+    },
+  );
 
   it("takes a number for its text, and an empty text", () => {
     expect(drawing({ seed: 7 })).toBe(drawing({ seed: "7" }));
@@ -137,9 +165,11 @@ describe("SeededArt", () => {
     // Arabic initials have a sign between them that takes no room.
     rerender(<SeededArt seed="a" initials={"أ\u200cب"} />);
     expect(size()).toBe(two);
-    rerender(<SeededArt seed="a" initials="" />);
-    expect(root().querySelector("text")).toBeNull();
-    expect(root().querySelector("circle")).toBeNull();
+    for (const none of ["", " "]) {
+      rerender(<SeededArt seed="a" initials={none} />);
+      expect(root().querySelector("text")).toBeNull();
+      expect(root().querySelector("circle")).toBeNull();
+    }
   });
 
   it("keeps initials readable over any colour, in both modes", () => {

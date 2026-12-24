@@ -10,6 +10,7 @@ function Page() {
         <SeededArt data-testid="square" seed="a" ratio="square" />
         <SeededArt data-testid="tall" seed="a" ratio="tall" />
         <SeededArt data-testid="own" seed="a" className="size-10" />
+        <SeededArt data-testid="maze" seed="a" variant="maze" />
       </div>
       {["WW", "MWM", "Ag"].map((initials) => (
         <SeededArt
