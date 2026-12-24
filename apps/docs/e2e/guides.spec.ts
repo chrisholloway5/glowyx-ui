@@ -22,6 +22,9 @@ async function axeProblems(page: Page) {
   });
 }
 
+/** What scrolls takes the focus as soon as the page has measured it, so ask until then. */
+const passesAxe = (page: Page) => expect.poll(() => axeProblems(page)).toEqual([]);
+
 /** What moves in the page's own content now. */
 const running = (page: Page) =>
   page.evaluate(
@@ -75,12 +78,12 @@ for (const path of guides) {
     }) => {
       await page.setViewportSize({ width: NARROW, height: 800 });
       await page.goto(path);
-      expect(await axeProblems(page)).toEqual([]);
+      await passesAxe(page);
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.evaluate(() => localStorage.setItem("theme", "dark"));
+      await page.evaluate(() => localStorage.setItem("glowyx-theme", "dark"));
       await page.reload();
       await expect(page.locator("html")).toHaveClass(/dark/);
-      expect(await axeProblems(page)).toEqual([]);
+      await passesAxe(page);
     });
 
     test("says every word without script, and has no button that does nothing", async ({
