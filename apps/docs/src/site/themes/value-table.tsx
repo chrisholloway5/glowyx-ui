@@ -16,7 +16,7 @@ export function Value({ value }: { value: string }) {
           style={{ background: value }}
         />
       ) : null}
-      <code>{value}</code>
+      <code dir="ltr">{value}</code>
     </span>
   );
 }
@@ -49,7 +49,7 @@ export function ValueTable({
           {rows.map(([name, light, dark = light]) => (
             <tr key={name} role="row">
               <th role="rowheader" scope="row">
-                <CopyName code={`var(--${name})`}>--{name}</CopyName>
+                <CopyName code={`var(--${name})`}>{`--${name}`}</CopyName>
               </th>
               <td role="cell" data-head={heads[1]}>
                 <Value value={light} />

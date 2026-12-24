@@ -109,7 +109,6 @@ export const ownPages: readonly SitePage[] = [
       "Every CSS variable that an app may set, with its value in light, dark and wireframe mode and what it changes.",
     names: ["variables", "css variables", "tokens", "design tokens"],
     group: "browse",
-    soon: true,
   },
   {
     path: "/docs/hooks/",
@@ -277,7 +276,6 @@ const variablePages = (): SitePage[] =>
     description: `The CSS variables of the group “${title}”, with their values in light, dark and wireframe mode and what each one changes.`,
     names: [`${title.toLowerCase()} variables`],
     group: null,
-    soon: true,
   }));
 
 /** Every page: the site's own, one for each category, icon category and group of variables, and one for each piece. */

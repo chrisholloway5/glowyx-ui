@@ -134,8 +134,8 @@ describe("generatedFiles", () => {
   });
 
   it("gives shared code no page", () => {
-    const lib: Item = { kind: "lib", id: "glow", title: "Glow", description: "Light." };
-    expect([...generatedFiles([lib]).keys()].filter((path) => path.includes("glow"))).toEqual([]);
+    const lib: Item = { kind: "lib", id: "tint", title: "Tint", description: "Light." };
+    expect([...generatedFiles([lib]).keys()].filter((path) => path.includes("tint"))).toEqual([]);
   });
 });
 

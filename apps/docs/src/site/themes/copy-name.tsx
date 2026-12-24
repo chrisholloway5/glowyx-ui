@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * A name in code that copies itself, or `code` in its place. What it did is said where it stands, in
@@ -14,7 +14,7 @@ export function CopyName({
 }: {
   code: string;
   /** What is seen of it: the name alone. */
-  children: ReactNode;
+  children: string;
   className?: string;
 }) {
   const [said, setSaid] = useState("");
@@ -36,8 +36,9 @@ export function CopyName({
     <span className={cn("relative inline-flex max-w-full", className)}>
       <button
         type="button"
+        dir="ltr"
         onClick={copy}
-        aria-label={`Copy ${code}`}
+        aria-label={`Copy ${children}`}
         className="wrap-anywhere cursor-copy rounded-sm text-start font-medium font-mono text-code underline decoration-transparent underline-offset-4 focus-visible:outline-hidden hover:decoration-current focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         {children}
