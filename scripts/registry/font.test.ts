@@ -53,6 +53,10 @@ it("says which text gets a font that isn't the app's own", () => {
     "code, kbd, pre, samp",
     "h1, h2, h3, h4, h5, h6",
   ]);
+  // A font for one language says so in its entry.
+  const math = { ...inter, variable: "--font-math", selector: "math" } as const;
+  expect(fontForCli(math).selector).toBe("math");
+  expect(fontForCli({ ...inter, variable: "--font-thai" }).selector).toBe(".font-thai");
 });
 
 // An app has one font for each variable, and the next one takes its place.

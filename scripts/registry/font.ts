@@ -19,16 +19,16 @@ export interface CliFont {
 }
 
 /**
- * The text that a font of each variable is for. Without a selector the CLI gives a font to `html`: right
- * for the app's own font, and wrong for one that it uses here and there. A serif is for what has
- * Tailwind's class, as nothing says which of the app's text it should be.
+ * The text of a font whose entry names none, by its variable. Without a selector the CLI gives a font to `html`: right
+ * for the app's own font, and wrong for one that it uses here and there. A serif and a font for one
+ * script are for what has Tailwind's class, as nothing says which of the app's text it should be.
  */
-const selectors: Record<FontItem["font"]["variable"], string | undefined> = {
-  "--font-sans": undefined,
-  "--font-serif": ".font-serif",
-  "--font-mono": "code, kbd, pre, samp",
-  "--font-heading": "h1, h2, h3, h4, h5, h6",
-};
+function selectorFor(variable: FontItem["font"]["variable"]): string | undefined {
+  if (variable === "--font-sans") return undefined;
+  if (variable === "--font-mono") return "code, kbd, pre, samp";
+  if (variable === "--font-heading") return "h1, h2, h3, h4, h5, h6";
+  return `.${variable.slice(2)}`;
+}
 
 /** An entry's font as the CLI takes it. */
 export function fontForCli(font: FontItem["font"]): CliFont {
@@ -36,7 +36,7 @@ export function fontForCli(font: FontItem["font"]): CliFont {
   const name = font.dependency.startsWith("@fontsource-variable/")
     ? `${font.family} Variable`
     : font.family;
-  const selector = selectors[font.variable];
+  const selector = font.selector ?? selectorFor(font.variable);
   return {
     family: `'${name}', ${font.fallback}`,
     provider: "google",
