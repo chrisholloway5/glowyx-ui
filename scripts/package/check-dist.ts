@@ -43,8 +43,9 @@ function rel(path: string): string {
   return `dist/${relative(dist, path).split(sep).join("/")}`;
 }
 
-for (const required of ["index.js", "index.d.ts", "styles.css", "theme.css", "tokens.css"]) {
-  if (!existsSync(join(dist, required))) problems.push(`missing dist/${required}`);
+const required = ["index.js", "index.d.ts"];
+for (const name of [...required, "styles.css", "theme.css", "theme-only.css", "tokens.css"]) {
+  if (!existsSync(join(dist, name))) problems.push(`missing dist/${name}`);
 }
 // Blocks import this package, so only the registry ships them.
 if (existsSync(join(dist, "blocks"))) problems.push("dist/blocks must not exist");
