@@ -51,6 +51,12 @@ export const loadRows = (folder: Folder) => load(folder) as Promise<readonly Nam
 export const loadTexts = () => load("texts") as Promise<Texts>;
 export const loadParts = () => load("parts") as Promise<Parts>;
 
+/** The outlines of the drawings in one category, by id: what is stroked, and what is filled. */
+export type Drawings = Readonly<Record<string, readonly [lines: string, filled: string]>>;
+/** By the title of the category, which is a drawing's tag. */
+export const loadDrawings = (category: string) =>
+  load(`drawings/${category.toLowerCase()}`) as Promise<Drawings>;
+
 /** The address of what a row stands for. */
 export function hrefOf(folder: Folder, id: string): string {
   if (folder === "pages") return id;

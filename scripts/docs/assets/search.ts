@@ -17,6 +17,8 @@ import { sectionsOf } from "../../../apps/docs/src/content/sections.ts";
 import { iconGroups } from "../../../apps/docs/src/lists/groups.ts";
 import type { NameRow } from "../../../apps/docs/src/site/find-pieces.ts";
 import type { PartsRow } from "../../../apps/docs/src/site/search/rows.ts";
+import { drawingIds, readDrawing } from "../../icons/drawing.ts";
+import { art } from "../../icons/styles.ts";
 import { repo } from "../../items/load.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
@@ -42,6 +44,8 @@ function tagOf(item: PageItem): string {
   return categories[item.category];
 }
 
+const sheet = (value: unknown) => JSON.stringify(value);
+
 const listed = (id: string, names: readonly string[]) =>
   [...new Set([...names, ...(otherNames[id] ?? [])])].join(", ");
 
@@ -61,6 +65,23 @@ interface Drawing {
   title: string;
   category: string;
   tags: readonly string[];
+}
+
+/**
+ * search/drawings/<category>.json: the outline of every drawing in one category, as its lines and its
+ * filled parts, by id. Search asks for the categories of the drawings it shows, two or three kilobytes
+ * each.
+ */
+export function drawingFiles(): Map<string, string> {
+  const files = new Map<string, Record<string, readonly [lines: string, filled: string]>>();
+  for (const id of drawingIds()) {
+    const drawing = readDrawing(id);
+    const { stroke, fill } = art(drawing, "outline");
+    const file = files.get(drawing.category) ?? {};
+    file[id] = [stroke?.d ?? "", fill ?? ""];
+    files.set(drawing.category, file);
+  }
+  return new Map([...files].map(([name, file]) => [`search/drawings/${name}.json`, sheet(file)]));
 }
 
 /** Every drawn icon, by its name and what it is good for. */
@@ -117,8 +138,6 @@ function partsOf(item: DrawnItem | HookItem): PartsRow {
   ];
 }
 
-const sheet = (value: unknown) => JSON.stringify(value);
-
 /**
  * search/<folder>.json, one list of names for each folder, which its gallery filters with too;
  * search/icons.json and search/pages.json for the drawings and all other pages; then what search asks
@@ -141,6 +160,7 @@ export const searchFiles: AssetWriter = async (all: readonly Item[]) => {
   // No drawing without a page to lead to.
   const hasIcons = own.some(({ path }) => path === "/docs/icons/");
   files.set("search/icons.json", sheet(hasIcons ? drawingRows() : []));
+  if (hasIcons) for (const [path, content] of drawingFiles()) files.set(path, content);
   files.set("search/pages.json", sheet(own.map(pageRow)));
   const texts = [
     ...pieces.map(({ id, description }) => [id, description]),
