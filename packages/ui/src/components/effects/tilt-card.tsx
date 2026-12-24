@@ -11,6 +11,11 @@ import { cobalt, coral, pickColors, sun } from "../../lib/glow.js";
 
 const defaultColors = [cobalt, coral, sun] as const;
 
+// At the same angle, a corner travels with the card's longer side times both sides together. Up to
+// this product, that of a card of 340 by 220 px, a card turns all the way. A larger one turns less, so
+// that its ends go no further and a small button there stays under the pointer.
+const fullTurn = 340 * 560;
+
 // Half as strong in dark mode, where both colours are far lighter than the card.
 const edgeColour = (n: 2 | 3) =>
   `color-mix(in oklab,var(--glowyx-tilt-card-color-${n}) calc(100% - 50%*var(--glow-dark,0)),transparent)`;
@@ -43,7 +48,10 @@ const styles = [
 ].join("");
 
 export interface TiltCardOwnProps {
-  /** The furthest it turns, in degrees, from 0 to 20. Default `6`. */
+  /**
+   * The furthest it turns, in degrees, from 0 to 20. A card larger than about 340 by 220 pixels turns
+   * less, so that its ends move no further. Default `6`.
+   */
   tilt?: number | undefined;
   /** Shows the light. Default `true`. */
   glare?: boolean | undefined;
@@ -75,7 +83,8 @@ export const TiltCard = forwardRef<HTMLElement, TiltCardProps>(function TiltCard
       const along = (at: number, size: number) => within((at / (size || 1)) * 2 - 1, -1, 1, 0);
       const sx = along(x, box.width);
       const sy = along(y, box.height);
-      const turn = within(tilt, 0, 20, 6) * presence;
+      const size = Math.max(box.width, box.height) * (box.width + box.height);
+      const turn = within(tilt, 0, 20, 6) * Math.min(1, fullTurn / (size || 1)) * presence;
       // The side nearest the pointer rises, so the edge never slips out from under it.
       set("x", `${(sy * turn).toFixed(3)}deg`);
       set("y", `${(-sx * turn).toFixed(3)}deg`);
@@ -87,7 +96,20 @@ export const TiltCard = forwardRef<HTMLElement, TiltCardProps>(function TiltCard
       // At rest the blade is where the CSS has it, not where the pointer left it: reduced motion shows it there.
       if (presence === 0) card.style.removeProperty("--glowyx-tilt-card-slide");
     },
-    { damping: 0.55 },
+    {
+      damping: 0.55,
+      // The box at rest decides whether the pointer is here. So a dialog that lies over the card would
+      // turn it too: what the pointer is on is then neither in the card nor around it.
+      answer: ({ target }) => {
+        const card = ref.current;
+        const over =
+          target instanceof Node &&
+          card?.getRootNode() === target.getRootNode() &&
+          !card.contains(target) &&
+          !target.contains(card);
+        return over ? "release" : "follow";
+      },
+    },
   );
 
   const own: Record<string, unknown> = {

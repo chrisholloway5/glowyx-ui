@@ -15,11 +15,13 @@ testEffectContract({
 });
 
 describe("Tilt Card", () => {
+  const sized = (width: number, height: number) =>
+    vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue(new DOMRect(100, 100, width, height));
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(100, 100, 200, 100),
-    );
+    sized(200, 100);
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -128,6 +130,45 @@ describe("Tilt Card", () => {
     move(card(), 300, 150);
     settle();
     expect(read("y")).toBeCloseTo(-used, 3);
+  });
+
+  it.each([
+    [340, 220],
+    [560, 260],
+    [1400, 300],
+    [300, 2000],
+  ])("moves the corner of a card of %s by %s no more than 6 px", (width, height) => {
+    sized(width, height);
+    render(<TiltCard data-testid="card">Text</TiltCard>);
+    move(card(), 100 + width, 100 + height);
+    settle();
+    const [down, across] = [read("x"), -read("y")].map((degrees) => (degrees * Math.PI) / 180);
+    if (!down || !across) throw new Error("It has not turned");
+    // The corner as perspective(900px) rotateX() rotateY() draws it, from the middle of the card.
+    const [x, y] = [width / 2, height / 2];
+    const nearer = 1 - (x * Math.sin(across) * Math.cos(down) + y * Math.sin(down)) / 900;
+    expect((x * Math.cos(across)) / nearer - x).toBeLessThan(6);
+    expect((y * Math.cos(down) - x * Math.sin(across) * Math.sin(down)) / nearer - y).toBeLessThan(
+      6,
+    );
+  });
+
+  it("lets go of a pointer that is on something over the card, and not of one beside its edge", () => {
+    render(
+      <>
+        <TiltCard data-testid="card">Text</TiltCard>
+        <div data-testid="dialog" />
+      </>,
+    );
+    move(card(), 300, 200);
+    settle();
+    // Where a turned edge leans away, the page behind the card is what the pointer is on.
+    move(document.body, 299, 199);
+    settle();
+    expect(card()).toHaveAttribute("data-tilting");
+    move(screen.getByTestId("dialog"), 250, 150);
+    settle();
+    expect(card()).not.toHaveAttribute("data-tilting");
   });
 
   it("ignores a finger, and everybody under reduced motion", () => {
