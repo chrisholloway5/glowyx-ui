@@ -103,8 +103,11 @@ describe.each(ofSort("preset").map((item) => [item.id, item] as const))(
 describe.each(ofSort("mode").map((item) => [item.id, item] as const))(
   "the page of %s",
   (_, item) => {
+    const examples = Object.fromEntries(
+      item.examples.map((name) => [name, () => <i data-example={name} />]),
+    );
     const page = document.createElement("div");
-    page.innerHTML = renderToStaticMarkup(<ModePage item={item} />);
+    page.innerHTML = renderToStaticMarkup(<ModePage item={item} examples={examples} />);
 
     it("lists the variables of a theme that it changes, and none of Tailwind's own", () => {
       const names = Array.from(
