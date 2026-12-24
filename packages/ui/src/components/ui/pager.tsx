@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import {
+  Children,
   type CSSProperties,
   createContext,
   forwardRef,
@@ -103,7 +104,10 @@ export interface PagerOwnProps {
   onPageSizeChange?: ((pageSize: number) => void) | undefined;
   /** How many pages there are, when you know that and not the `total`. */
   pageCount?: number | undefined;
-  /** Whether there is a next page, for a list whose end isn't known. Default `true`. */
+  /**
+   * Whether there is a next page, for a list whose end isn't known. Default `true`. Next waits while the
+   * page after is `loading`, since nobody knows yet what follows it.
+   */
   hasNext?: boolean | undefined;
   /** How many numbers stand on each side of the current one. Default `1`. */
   siblings?: number | undefined;
@@ -226,6 +230,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
   const [ownSize, setOwnSize] = useState(defaultPageSize);
   /** The page that was asked for and isn't there yet. */
   const [asked, setAsked] = useState<number>();
+  /** Which way the last press went, until its page is there. */
   const [isBack, setIsBack] = useState<boolean>();
 
   const pageSize = whole(pageSizeProp ?? ownSize, 1);
@@ -254,6 +259,8 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
   useEffect(() => {
     if (!loading) setAsked(undefined);
   }, [loading, asked]);
+  // Or the arrow would be marked again when the list loads anew by itself.
+  useEffect(() => (loading ? () => setIsBack(undefined) : undefined), [loading]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the app's new page is what matters, not what it is
   useEffect(() => setAsked(undefined), [pageProp]);
 
@@ -326,6 +333,8 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
         if (isOff) event.preventDefault();
         else if (href === undefined || !opensElsewhere(event)) {
           change(target, { reason: "press", event: event.nativeEvent });
+          // A router's link asks React's event, which doesn't hear of it by itself.
+          if (event.nativeEvent.defaultPrevented) event.preventDefault();
         }
       },
     };
@@ -336,7 +345,9 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
   const hasNumbers = variant === "numbers" && pageCount !== undefined;
   const step = (name: "previous" | "next") => {
     const isNext = name === "next";
-    const isThere = isNext ? (pageCount === undefined ? hasNext : page < pageCount) : page > 1;
+    const isAhead = loading && isBack === false;
+    const mayFollow = pageCount === undefined ? hasNext && !isAhead : page < pageCount;
+    const isThere = isNext ? mayFollow : page > 1;
     const Icon = isNext ? ChevronRightIcon : ChevronLeftIcon;
     const icon = <Icon aria-hidden="true" data-slot="pager-step-icon" className="rtl:rotate-180" />;
     return (
@@ -362,6 +373,8 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
     );
   };
 
+  // `total > 50 && <PagerSize />` leaves a false behind.
+  const hasParts = Children.toArray(children).length > 0;
   const isHidden = hideSingle && pageCount !== undefined && pageCount <= 1;
   const row = !isHidden && (
     <PaginationList
@@ -369,7 +382,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
       className={cn(
         "flex-nowrap",
         hasNumbers ? narrowPill : !isSimple && pill,
-        children !== undefined && "@min-[40rem]:ms-auto",
+        hasParts && "@min-[40rem]:ms-auto",
       )}
       style={
         {
@@ -444,10 +457,10 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
             data-slot="pager-row"
             className="flex flex-col flex-wrap items-center justify-center gap-x-6 gap-y-3 @min-[40rem]:flex-row"
           >
-            {children !== undefined && (
+            {hasParts && (
               <div
                 data-slot="pager-parts"
-                className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 text-muted-foreground text-sm"
+                className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 text-muted-foreground text-sm empty:hidden"
               >
                 {children}
               </div>
@@ -467,7 +480,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
       "data-disabled": disabled ? "" : undefined,
     },
   );
-  if (isHidden && children === undefined) return null;
+  if (isHidden && !hasParts) return null;
   return <PagerContext.Provider value={shared}>{nav}</PagerContext.Provider>;
 });
 
@@ -535,7 +548,7 @@ export const PagerSize = forwardRef<HTMLElement, PagerSizeProps>(function PagerS
             changeSize(next);
           }}
         >
-          <SelectFieldLabel className="whitespace-nowrap font-normal">
+          <SelectFieldLabel className="whitespace-nowrap font-normal text-inherit">
             {words.pageSize}
           </SelectFieldLabel>
           <SelectTrigger size={size} className="w-auto tabular-nums">

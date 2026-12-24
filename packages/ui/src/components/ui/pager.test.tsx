@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ReactNode, useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Pager, PagerJump, type PagerProps, PagerRange, PagerSize } from "./pager.js";
 
@@ -8,11 +8,17 @@ const current = () => document.querySelector('[aria-current="page"]')?.textConte
 const button = (name: string) => screen.getByRole("button", { name });
 
 /** A list whose page is on its way until it fails. */
-function List() {
+function List(props: PagerProps) {
   const [asked, setAsked] = useState<number>();
   return (
     <>
-      <Pager total={200} page={1} loading={asked !== undefined} onPageChange={setAsked} />
+      <Pager
+        total={200}
+        page={1}
+        loading={asked !== undefined}
+        onPageChange={setAsked}
+        {...props}
+      />
       <output>{asked}</output>
       <button type="button" onClick={() => setAsked(undefined)}>
         Fail
@@ -27,6 +33,25 @@ function RouterLink({ to, children, ...props }: { to: string; children?: ReactNo
     <a {...props} href={to} data-router="">
       {children}
     </a>
+  );
+}
+
+/** Goes there like the links of Next.js and React Router: unless the press was prevented. */
+function GoingLink({
+  to,
+  onGo,
+  onClick,
+  ...props
+}: ComponentProps<"a"> & { to: string; onGo: (to: string) => void }) {
+  return (
+    <a
+      {...props}
+      href={to}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) onGo(to);
+      }}
+    />
   );
 }
 
@@ -141,6 +166,44 @@ describe("Pager", () => {
     expect(current()).toBe("1");
   });
 
+  it("doesn't run past an end that nobody knows while the next page is on its way", async () => {
+    render(<List total={undefined} />);
+    const asked = () => document.querySelector("output")?.textContent;
+    await userEvent.click(button("Next"));
+    await userEvent.click(button("Next"));
+    expect(asked()).toBe("2");
+    expect(document.activeElement).toBe(button("Next"));
+    await userEvent.click(button("Previous"));
+    expect(asked()).toBe("1");
+  });
+
+  it("marks no arrow when the list loads again by itself", async () => {
+    const pager = (page: number, loading: boolean) => (
+      <Pager variant="simple" page={page} loading={loading} />
+    );
+    const { rerender } = render(pager(1, false));
+    const next = button("Next");
+    const before = next.className;
+    await userEvent.click(next);
+    rerender(pager(1, true));
+    expect(next.className).not.toBe(before);
+    rerender(pager(2, false));
+    rerender(pager(2, true));
+    expect(next.className).toBe(before);
+    expect(next.getAttribute("aria-disabled")).toBeNull();
+  });
+
+  it("draws no empty box for parts that aren't there", () => {
+    const { container, rerender } = render(<Pager total={60}>{false}</Pager>);
+    expect(container.querySelector("[data-slot=pager-parts]")).toBeNull();
+    rerender(
+      <Pager total={6} hideSingle>
+        {null}
+      </Pager>,
+    );
+    expect(container.childElementCount).toBe(0);
+  });
+
   it("says the new page, but not the first", async () => {
     vi.useFakeTimers();
     try {
@@ -225,6 +288,26 @@ describe("Pager with links", () => {
     expect(link.hasAttribute("data-router")).toBe(true);
     expect(link.getAttribute("aria-current")).toBeNull();
     expect(link.textContent).toBe("3");
+  });
+});
+
+describe("Pager with a router", () => {
+  it("stays on the page when the app prevents it, as the router's link looks at that too", () => {
+    const went = vi.fn();
+    const pager = (onPageChange?: PagerProps["onPageChange"]) => (
+      <Pager
+        total={60}
+        hrefFor={(page) => `#page-${page}`}
+        renderLink={({ href }) => <GoingLink to={href} onGo={went} />}
+        onPageChange={onPageChange}
+      />
+    );
+    const { rerender } = render(pager((_, { event }) => event?.preventDefault()));
+    fireEvent.click(screen.getByRole("link", { name: "Page 3" }));
+    expect(went).not.toHaveBeenCalled();
+    rerender(pager());
+    fireEvent.click(screen.getByRole("link", { name: "Page 2" }));
+    expect(went).toHaveBeenCalledWith("#page-2");
   });
 });
 

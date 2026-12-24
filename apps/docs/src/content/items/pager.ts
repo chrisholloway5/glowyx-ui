@@ -36,7 +36,8 @@ const pagerProps: PropDocs<PagerOwnProps> = {
   hasNext: {
     type: "boolean",
     default: "true",
-    description: "Whether there is a next page, for a list without a total.",
+    description:
+      "Whether there is a next page, for a list without a total. While the page after is loading, Next waits: nobody knows yet what follows it.",
   },
   variant: {
     type: '"numbers" | "compact" | "simple"',
