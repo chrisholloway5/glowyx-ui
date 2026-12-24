@@ -99,6 +99,9 @@ import ToggleOutline from "./toggle-outline";
 import TooltipBasic from "./tooltip-basic";
 import TooltipDisabled from "./tooltip-disabled";
 import TooltipToolbar from "./tooltip-toolbar";
+import UseInViewBasic from "./use-in-view-basic";
+import UsePageVisibleTimer from "./use-page-visible-timer";
+import UseReducedMotionScroll from "./use-reduced-motion-scroll";
 
 /** Every example, by file name. The docs page shows each one live, with its file as the code. */
 export const examples: Record<string, ComponentType> = {
@@ -202,4 +205,7 @@ export const examples: Record<string, ComponentType> = {
   "tooltip-basic": TooltipBasic,
   "tooltip-disabled": TooltipDisabled,
   "tooltip-toolbar": TooltipToolbar,
+  "use-in-view-basic": UseInViewBasic,
+  "use-page-visible-timer": UsePageVisibleTimer,
+  "use-reduced-motion-scroll": UseReducedMotionScroll,
 };

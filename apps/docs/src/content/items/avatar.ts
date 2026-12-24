@@ -1,0 +1,76 @@
+import type {
+  AvatarFallbackProps,
+  AvatarGroupProps,
+  AvatarImageProps,
+  AvatarProps,
+} from "glowyx-ui";
+import type { Item } from "../item.ts";
+import { classNameRow, everyPropOf, renderNote, renderRow } from "../shared/parts.ts";
+import type { PropDocs } from "../types.ts";
+
+const avatarProps = {
+  size: {
+    type: '"sm" | "md" | "lg"',
+    default: '"md"',
+    description: "The avatar's size: 32, 40 or 48 px.",
+  },
+} satisfies Partial<PropDocs<AvatarProps>>;
+
+const avatarImageProps = {
+  src: {
+    type: "string",
+    description: "The picture's address. The picture is drawn only once it has loaded.",
+  },
+  alt: {
+    type: "string",
+    description: "The person's name, or an empty string when the name is next to the avatar.",
+  },
+} satisfies Partial<PropDocs<AvatarImageProps>>;
+
+const avatarFallbackProps = {
+  delay: {
+    type: "number",
+    default: "0",
+    description:
+      "How long to wait before showing the fallback, in milliseconds. A delay stops the initials flashing before a picture that loads fast.",
+  },
+} satisfies Partial<PropDocs<AvatarFallbackProps>>;
+
+const avatarGroupProps = {
+  render: renderRow,
+  className: {
+    ...classNameRow,
+    description:
+      "Classes added after the component's own, so yours win. On a card, pass [&>*]:ring-card so the gaps match it.",
+  },
+} satisfies Partial<PropDocs<AvatarGroupProps>>;
+
+export default {
+  kind: "component",
+  id: "avatar",
+  title: "Avatar",
+  description:
+    "A person's picture, with their initials when there is no picture, alone or in a group.",
+  category: "data-display",
+  keywords: ["profile picture", "user image", "initials", "avatar group", "avatar stack"],
+  imports: ["Avatar", "AvatarFallback", "AvatarImage"],
+  usage:
+    "export function UserAvatar({ user }: { user: { name: string; initials: string; picture?: string } }) {\n  return (\n    <Avatar>\n      <AvatarImage src={user.picture} alt={user.name} />\n      <AvatarFallback>{user.initials}</AvatarFallback>\n    </Avatar>\n  );\n}",
+  examples: ["avatar-basic", "avatar-group"],
+  props: [
+    { component: "Avatar", rows: avatarProps, inherits: everyPropOf("avatar", "Base UI Avatar") },
+    { component: "AvatarImage", rows: avatarImageProps },
+    { component: "AvatarFallback", rows: avatarFallbackProps },
+    {
+      component: "AvatarGroup",
+      rows: avatarGroupProps,
+      inherits: {
+        ...renderNote("div"),
+        text: 'Put words such as "+5 others" after the group, not in it. Also takes any div attribute. More on render in',
+      },
+    },
+  ],
+  variants: null,
+  accessibility:
+    "Give AvatarImage an alt with the person's name. Until the picture loads, or if it fails, the fallback's initials show instead. When the name is written next to the avatar, pass alt=\"\" and aria-hidden on Avatar so the name isn't read twice.",
+} as const satisfies Item;
