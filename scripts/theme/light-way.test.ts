@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
-  existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -48,11 +48,18 @@ let folder: string;
 let light: Set<string>;
 let copied: string;
 
-/** An app with glowyx-ui in its node_modules, where npm copies it to and pnpm links it from. */
-function install(how: "copied" | "linked"): string {
+/** Where the package lies: npm copies it to node_modules, pnpm links it from there, and some keep it as a folder. */
+const homes = {
+  copied: "node_modules/glowyx-ui",
+  linked: "node_modules/.pnpm/glowyx-ui",
+  kept: "vendor/glowyx-ui",
+};
+
+/** An app with glowyx-ui in it. */
+function install(how: keyof typeof homes): string {
   const app = mkdtempSync(join(folder, `${how}-`));
-  const installed = join(app, "node_modules", "glowyx-ui");
-  const home = how === "copied" ? installed : join(app, "node_modules", ".pnpm", "glowyx-ui");
+  const installed = join(app, homes.copied);
+  const home = join(app, homes[how]);
   // Tailwind only looks for words, so the sources stand in for the build.
   for (const part of ["components", "hooks", "lib"]) {
     cpSync(join(src, part), join(home, "dist", part), {
@@ -60,9 +67,9 @@ function install(how: "copied" | "linked"): string {
       filter: (path) => !/\.test\.tsx?$/.test(path),
     });
   }
-  for (const id of new Set(pieces.flatMap(filesOf))) {
-    const from = ["tsx", "ts"].map((ending) => join(home, "dist", `${id}.${ending}`));
-    renameSync(from.find(existsSync) ?? id, join(home, "dist", `${id}.js`));
+  for (const file of readdirSync(join(home, "dist"), { recursive: true, encoding: "utf8" })) {
+    if (!/\.tsx?$/.test(file)) continue;
+    renameSync(join(home, "dist", file), join(home, "dist", file.replace(/\.tsx?$/, ".js")));
   }
   for (const name of ["tokens.css", "theme-only.css", "theme.css"]) {
     cpSync(join(src, "styles", name), join(home, "dist", name));
@@ -71,7 +78,10 @@ function install(how: "copied" | "linked"): string {
     join(home, "package.json"),
     JSON.stringify({ name: "glowyx-ui", exports: { "./*.css": "./dist/*.css" } }),
   );
-  if (home !== installed) symlinkSync(home, installed, "junction");
+  if (how !== "copied") {
+    mkdirSync(join(app, "node_modules"), { recursive: true });
+    symlinkSync(home, installed, "junction");
+  }
   mkdirSync(join(app, ".git"));
   writeFileSync(join(app, ".gitignore"), "node_modules\n");
   mkdirSync(join(app, "src"));
@@ -104,6 +114,7 @@ function utilities(css: string): Set<string> {
   );
 }
 
+const themeAndClasses = '@import "glowyx-ui/theme.css";';
 const themeOnly = '@import "glowyx-ui/theme-only.css";';
 /** Needed where the package is linked, as pnpm and workspaces do, and no harm where it isn't. */
 const rest = '@source not "../node_modules/glowyx-ui";';
@@ -118,7 +129,7 @@ afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
 describe("an app that uses three pieces", { timeout: 180_000 }, () => {
   it("gets every class they draw with, and none of the others'", () => {
-    const whole = utilities(compiled(copied, '@import "glowyx-ui/theme.css";'));
+    const whole = utilities(compiled(copied, themeAndClasses));
 
     const html = drawn.map((element) => renderToStaticMarkup(element)).join("");
     const used = new Set(
@@ -152,5 +163,25 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
     // Without it, it gets more than it needs, and nothing is missing.
     const more = utilities(compiled(linked, themeOnly, ...lines()));
     expect([...light].filter((name) => !more.has(name))).toEqual([]);
+  });
+});
+
+describe("an app that takes the classes of every piece", { timeout: 180_000 }, () => {
+  it("gets them from a folder of its own too, which Tailwind would read without being told", () => {
+    const whole = utilities(compiled(copied, themeAndClasses));
+    expect(whole.size).toBeGreaterThan(5000);
+    const kept = install("kept");
+    expect(utilities(compiled(kept, themeAndClasses))).toEqual(whole);
+    expect(utilities(compiled(kept, '@import "../vendor/glowyx-ui/dist/theme.css";'))).toEqual(
+      whole,
+    );
+  });
+
+  it("has a line for every folder with classes", () => {
+    const theme = readFileSync(join(src, "styles", "theme.css"), "utf8");
+    const folders = readdirSync(join(src, "components")).map((name) => `components/${name}`);
+    expect(
+      Array.from(theme.matchAll(/^@source "\.\/(.+)\/\*\.js";$/gm), ([, name]) => name),
+    ).toEqual([...folders, "hooks", "lib"]);
   });
 });
