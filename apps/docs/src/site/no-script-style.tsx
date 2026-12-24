@@ -19,6 +19,11 @@ body > header { position: static !important }
   body > header > div { padding-block: .75rem .25rem !important }
   [data-main-nav] { gap: 0 !important; margin-inline: -.625rem !important }
 }
+@media (width < 30rem) {
+  [data-main-nav] { margin-inline: -.375rem !important }
+  [data-main-nav] a { padding-inline: .375rem !important }
+  [data-main-nav] a::after { inset-inline: .375rem !important }
+}
 @media (min-width: 64rem) { [data-docs-aside] { order: 0 !important } }
 }`;
 
