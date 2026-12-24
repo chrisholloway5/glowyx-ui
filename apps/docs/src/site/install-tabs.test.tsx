@@ -98,6 +98,7 @@ function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual"
   return {
     files,
     installed: argumentsOf("npm install"),
+    sources: argumentsOf("@source"),
     added: argumentsOf("npx shadcn@latest add"),
     linked: [...panel.querySelectorAll("a")].flatMap(
       (link) => /\/docs\/(?:components|hooks)\/([\w-]+)\/?$/.exec(link.href)?.[1] ?? [],
@@ -121,6 +122,12 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
     expect(readTab(item, "Package").installed).toEqual(
       expect.arrayContaining(["glowyx-ui", ...needed().packages]),
     );
+  });
+
+  it("names its own file in the line for a stylesheet without the rest", () => {
+    const { sources } = readTab(item, "Package");
+    if (item.kind === "hook") expect(sources).toEqual([]);
+    else expect(sources.join()).toMatch(new RegExp(`[/{]components/\\w+/${item.id}[,.]`));
   });
 
   it("adds what its page imports with the CLI", () => {
