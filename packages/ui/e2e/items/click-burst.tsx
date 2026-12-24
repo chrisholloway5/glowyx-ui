@@ -1,5 +1,5 @@
 import { Button, ClickBurst, Toggle } from "glowyx-ui";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
 /** One width, so that a new label moves neither the button nor the burst. */
 function Counting() {
@@ -33,6 +33,71 @@ export const Corners = () => (
     </div>
     <div style={corner} data-testid="page">
       <Counting />
+    </div>
+  </main>
+);
+
+const clip: CSSProperties = { overflow: "hidden", width: 40, height: 40 };
+const Clipped = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
+  <main style={{ padding: 120 }}>
+    <div style={{ ...clip, ...style }}>{children}</div>
+  </main>
+);
+
+/** A modal dialog whose place in the markup is a small card that clips. */
+export function NativeDialog() {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => ref.current?.showModal(), []);
+  return (
+    <Clipped>
+      <dialog ref={ref}>
+        <Counting />
+      </dialog>
+    </Clipped>
+  );
+}
+
+export const Fixed = () => (
+  <Clipped>
+    <div style={{ position: "fixed", right: 200, bottom: 200 }}>
+      <Counting />
+    </div>
+  </Clipped>
+);
+
+/** Placed from the page and not from the card, which has no position. */
+export const Absolute = () => (
+  <Clipped>
+    <div style={{ position: "absolute", left: 400, top: 300 }}>
+      <Counting />
+    </div>
+  </Clipped>
+);
+
+export const Inline = () => (
+  <main style={{ padding: 120 }}>
+    <span style={{ overflow: "hidden" }}>
+      <Counting />
+    </span>
+  </main>
+);
+
+export const Contents = () => (
+  <Clipped style={{ display: "contents" }}>
+    <Counting />
+  </Clipped>
+);
+
+/** A fixed panel that scrolls, with the button in its corner. */
+export const FixedPanel = () => (
+  <main>
+    <div
+      data-testid="panel"
+      style={{ position: "fixed", left: 200, top: 200, width: 300, height: 150, overflow: "auto" }}
+    >
+      <div style={corner}>
+        <Counting />
+      </div>
     </div>
   </main>
 );

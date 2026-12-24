@@ -66,6 +66,16 @@ interface Burst {
 const random = (low: number, high: number) => low + Math.random() * (high - low);
 
 /**
+ * The next element out that can clip this one: a dialog, or a box that is placed from further out,
+ * isn't clipped by what lies between. `null` for a fixed one, which only the window clips.
+ */
+function nextOut(el: Element): Element | null {
+  const { position } = getComputedStyle(el);
+  const placed = position === "absolute" || position === "fixed";
+  return placed && el instanceof HTMLElement ? el.offsetParent : el.parentElement;
+}
+
+/**
  * The part of a square round (x, y) that can be seen, in the window's pixels, or `undefined` where
  * there is none. What sticks out would show nothing, and could give the page or a panel a scrollbar
  * while the burst lasts.
@@ -76,8 +86,10 @@ function visibleBox(root: Element, x: number, y: number, reach: number) {
   let top = Math.max(0, y - reach);
   let right = Math.min(documentElement.clientWidth, x + reach);
   let bottom = Math.min(documentElement.clientHeight, y + reach);
-  for (let el = root.parentElement; el && el !== body; el = el.parentElement) {
-    if (getComputedStyle(el).overflowX === "visible") continue;
+  for (let el = nextOut(root); el && el !== body; el = nextOut(el)) {
+    const { display, overflowX } = getComputedStyle(el);
+    // Without a box of its own, or with one per line, it doesn't clip.
+    if (overflowX === "visible" || display === "inline" || display === "contents") continue;
     // Its inner box: a border and a scrollbar are outside.
     const box = el.getBoundingClientRect();
     left = Math.max(left, box.left + el.clientLeft);
