@@ -96,13 +96,16 @@ function LightWay({ item }: { item: DrawnItem }) {
 
 /** Package / CLI / Manual install instructions for one piece that is a file of its own. */
 export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
-  const { packages, items: copied } = collect(item.id);
+  const { items: copied } = collect(item.id);
   const used = importedOn(item);
   // What the page's own code needs beside the piece and what comes with it.
   const others = used.pieces.filter((slug) => !copied.has(slug)).sort();
   // Shared code has no page to be copied from, so its files stand with the piece's own.
   const withPage = others.filter((slug) => items.some((each) => each.id === slug && hasPage(each)));
-  const { files } = collect(item.id, ...others.filter((slug) => !withPage.includes(slug)));
+  const { files, packages } = collect(
+    item.id,
+    ...others.filter((slug) => !withPage.includes(slug)),
+  );
   const brought = new Set([item.id, ...others].flatMap((name) => collect(name).packages));
   const toInstall = [...new Set([...packages, ...used.packages])];
   const folder = item.kind === "hook" ? "hooks" : "components/ui";

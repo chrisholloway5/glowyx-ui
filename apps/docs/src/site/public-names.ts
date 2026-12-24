@@ -2,7 +2,7 @@ import type { Item } from "../content/item.ts";
 import { items } from "../lists/items.ts";
 import { hasItem, readItem } from "./registry-item";
 
-const EXPORT = /^export (?:(?:function|const|type|interface) (\w+)|\{([^}]*)\})/gm;
+const EXPORT = /^export (?:(?:(?:async )?function|const|type|interface) (\w+)|\{([^}]*)\})/gm;
 
 /** The pieces a name is looked for in: first those with a page, so that `buttonVariants` leads to Button. */
 const places = (["component", "chart", "effect", "icon", "hook", "lib"] as const).flatMap((kind) =>
