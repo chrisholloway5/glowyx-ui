@@ -163,6 +163,19 @@ describe("convertColor", () => {
   });
 });
 
+describe("numbers outside their range", () => {
+  it("turns a hue around, and holds the channels of a hex", () => {
+    const at = (h: number) => formatColor({ space: "hsv", h, s: 1, v: 1, alpha: 1 });
+    expect([at(-240), at(-120), at(360), at(480)]).toEqual([
+      "#00ff00",
+      "#0000ff",
+      "#ff0000",
+      "#00ff00",
+    ]);
+    expect(formatColor({ space: "rgb", r: 300, g: -4, b: 0, alpha: 1 })).toBe("#ff0000");
+  });
+});
+
 describe("a colour that the screen can't show", () => {
   it("is known beforehand", () => {
     expect(isInGamut("oklch(0.7 0.4 150)")).toBe(false);

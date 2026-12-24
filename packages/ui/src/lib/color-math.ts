@@ -92,7 +92,7 @@ function rgbToHsv([r, g, b]: Triple): Triple {
 
 function hsvToRgb(h: number, s: number, v: number): Triple {
   const channel = (offset: number) => {
-    const k = (offset + h / 60) % 6;
+    const k = (offset + turn(h) / 60) % 6;
     return v - v * s * clamp(Math.min(k, 4 - k));
   };
   return [channel(5), channel(3), channel(1)];
@@ -296,7 +296,7 @@ export function formatColor(color: AnyColor, format: ColorFormat = "hex"): strin
   const { r, g, b, alpha } = convertColor(color, "rgb");
   if (format === "hex") {
     const channels = [r, g, b, ...(Math.round(alpha * 255) < 255 ? [alpha * 255] : [])];
-    return `#${channels.map((x) => Math.round(x).toString(16).padStart(2, "0")).join("")}`;
+    return `#${channels.map((x) => Math.round(clamp(x, 255)).toString(16).padStart(2, "0")).join("")}`;
   }
   const seen = shortAlpha(alpha);
   const write = (channels: string) => `${format}(${channels}${seen === "1" ? "" : ` / ${seen}`})`;
