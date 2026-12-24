@@ -38,7 +38,7 @@ export default function AvatarExtrasInATable() {
                 size="sm"
                 mark={member.online && <span className="bg-success" />}
                 markLabel="Online"
-                className="max-w-44"
+                className="max-w-44 sm:max-w-96"
               />
             </TableCell>
             <TableCell>{member.role}</TableCell>
