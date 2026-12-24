@@ -36,9 +36,11 @@ export function asciiDigits(text: string): string {
 
 /** The pieces of "-1234.50", or null when `value` isn't a decimal number with a point. */
 export function decimalParts(value: string): DecimalParts | null {
-  const match = /^(-?)0*(\d+)(?:\.(\d+))?$/.exec(value);
+  const match = /^(-?)(\d+)(?:\.(\d+))?$/.exec(value);
   if (!match) return null;
-  const [, sign, integer = "", fraction = ""] = match;
+  const [, sign, digits = "", fraction = ""] = match;
+  // Not in the expression above, which would try every zero anew in a long text that doesn't fit.
+  const integer = digits.replace(/^0+(?=\d)/, "");
   return { negative: sign === "-" && /[1-9]/.test(integer + fraction), integer, fraction };
 }
 
@@ -84,9 +86,9 @@ export function roundDecimal(value: string, digits: number): string {
 }
 
 /**
- * Writes a decimal such as "1234.50" the way a locale does, however many digits it has. "" when
- * `value` isn't one. Without `maximumFractionDigits` all its digits are shown, and a currency has at
- * least its usual ones.
+ * Writes a decimal such as "1234.50" the way a locale does, without going through a float. "" when
+ * `value` isn't one. Without `maximumFractionDigits` all its digits are shown, up to the 100 after
+ * the point that Intl takes, and a currency has at least its usual ones.
  */
 export function formatDecimal(value: string, options: FormatDecimalOptions = {}): string {
   const parts = decimalParts(value);
@@ -98,10 +100,11 @@ export function formatDecimal(value: string, options: FormatDecimalOptions = {})
   if (useGrouping !== undefined) format.useGrouping = useGrouping;
   if (signDisplay) format.signDisplay = signDisplay;
 
-  let own = parts.fraction.length;
+  const fraction = parts.fraction.slice(0, 100);
+  let own = fraction.length;
   if (currency) {
     const usual = new Intl.NumberFormat("en", format).resolvedOptions().maximumFractionDigits ?? 2;
-    const needed = parts.fraction.replace(/0+$/, "").length;
+    const needed = fraction.replace(/0+$/, "").length;
     // Nobody writes one digit of money: 12.5 forints are 12.50.
     own = needed > usual ? Math.max(needed, 2) : usual;
   }
@@ -132,18 +135,25 @@ const currencies = () =>
 
 const symbols = new Map<string, Set<string>>();
 
-/** What the locale writes for each currency: "kr", "zł", "S/". */
+/**
+ * What the locale writes for each currency, in full and narrow: "kr", "zł", "S/", "Ft". Narrow signs
+ * that mean something else beside a number are left out: K, L, KM. The R of the rand stays.
+ */
 function symbolsOf(locale: Intl.LocalesArgument | undefined): Set<string> {
   const key = String(locale);
   let known = symbols.get(key);
   if (!known) {
     known = new Set(
-      currencies().map((currency) =>
-        bare(
-          new Intl.NumberFormat(locale, { style: "currency", currency })
-            .formatToParts(1)
-            .find(({ type }) => type === "currency")?.value ?? currency,
-        ),
+      (["symbol", "narrowSymbol"] as const).flatMap((currencyDisplay) =>
+        currencies()
+          .map((currency) =>
+            bare(
+              new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay })
+                .formatToParts(1)
+                .find(({ type }) => type === "currency")?.value ?? currency,
+            ),
+          )
+          .filter((sign) => currencyDisplay === "symbol" || !/^(?:[A-QS-Z]|KM)$/.test(sign)),
       ),
     );
     symbols.set(key, known);
@@ -158,6 +168,8 @@ function symbolsOf(locale: Intl.LocalesArgument | undefined): Set<string> {
 function isCurrency(word: string, locale: Intl.LocalesArgument | undefined): boolean {
   const name = bare(word);
   if (/^(?:[ACRS]|(?!MM)[A-Z]{2})?\p{Sc}$/u.test(name) || /^(?:kr|fr|rs)$/i.test(name)) return true;
+  // Typed every day, though Intl writes ￥, ¥, ₩, ₫ and ₺.
+  if (/^(?:[円元圆圓원đ]|TL)$/.test(name)) return true;
   if (/^[a-z]{3}$/i.test(name)) {
     const codes = currencies();
     if (codes.length === 0 ? /^[A-Z]+$/.test(name) : codes.includes(name.toUpperCase())) {

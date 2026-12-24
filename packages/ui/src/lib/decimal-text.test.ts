@@ -60,6 +60,12 @@ describe("parseDecimal", () => {
     ["Fr.5", "de-CH", "5"],
     ["12,50 zł", "pl-PL", "12.50"],
     ["S/ 1,234.50", "es-PE", "1234.50"],
+    // What people type, though Intl writes another sign.
+    ["1,234円", "ja-JP", "1234"],
+    ["1234元", "zh-CN", "1234"],
+    ["5,000원", "ko-KR", "5000"],
+    ["5.000 đ", "vi-VN", "5000"],
+    ["5 TL", "tr-TR", "5"],
     // Loose ends.
     ["$.50", "en-US", "0.50"],
     ["US$.50", "en-US", "0.50"],
@@ -93,6 +99,9 @@ describe("parseDecimal", () => {
     "5 M$",
     "5 MM$",
     "3 kg",
+    "5 L",
+    "5 km",
+    "5 KM",
     "5²",
     "1½",
     "--5",
@@ -141,6 +150,12 @@ describe("formatDecimal", () => {
     expect(formatDecimal("12.5", { locale: "en-US", currency: "HUF" })).toMatch(/12\.50$/);
   });
 
+  it("writes a value with more digits than Intl takes", () => {
+    const long = `0.${"1".repeat(150)}`;
+    expect(formatDecimal(long, { locale: "en-US" })).toBe(`0.${"1".repeat(100)}`);
+    expect(formatDecimal(long, { locale: "en-US", currency: "USD" })).toBe(`$0.${"1".repeat(100)}`);
+  });
+
   it("follows the options", () => {
     const write = (value: string, options: object) =>
       formatDecimal(value, { locale: "en-US", ...options });
@@ -165,8 +180,20 @@ describe("formatDecimal", () => {
     for (const locale of [...locales, ...more]) {
       for (const value of values) {
         expect(parseDecimal(formatDecimal(value, { locale }), locale), locale).toBe(value);
-        for (const currency of ["EUR", "USD", "CHF", "EGP", "SEK", "DKK", "PLN", "AED", "BRL"]) {
-          for (const currencyDisplay of ["symbol", "code"] as const) {
+        for (const currency of [
+          "EUR",
+          "USD",
+          "CHF",
+          "EGP",
+          "SEK",
+          "DKK",
+          "PLN",
+          "AED",
+          "BRL",
+          "ZAR",
+          "HUF",
+        ]) {
+          for (const currencyDisplay of ["symbol", "narrowSymbol", "code"] as const) {
             const text = formatDecimal(value, { locale, currency, currencyDisplay });
             const back = parseDecimal(text, locale);
             expect(back && compareDecimals(back, value), `${locale} ${text}`).toBe(0);
@@ -218,6 +245,14 @@ describe("decimalParts", () => {
     expect(decimalParts("-1234.50")).toEqual({ negative: true, integer: "1234", fraction: "50" });
     expect(decimalParts("-0.0")).toEqual({ negative: false, integer: "0", fraction: "0" });
     for (const value of ["", ".5", "5.", "+5", "1,5"]) expect(decimalParts(value)).toBeNull();
+    expect(decimalParts("007")?.integer).toBe("7");
+    expect(decimalParts("000")?.integer).toBe("0");
+  });
+
+  it("refuses a very long text at once", () => {
+    const start = performance.now();
+    expect(decimalParts(`${"0".repeat(100_000)}x`)).toBeNull();
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 });
 
