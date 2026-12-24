@@ -12,14 +12,15 @@ import { WallNote } from "./wall-note";
 /** These two are drawn on the page itself, in the visitor's colour, once they are near. */
 const live = { "line-chart": "chart", aurora: "light" } as const;
 
-/** "All 95 charts". */
-function all({ id, count }: WallRow): string {
+/** "All 95 charts", of which a phone shows "All 95": the name of the category stands beside it. */
+function All({ id, count }: WallRow) {
   const { one, several } = categoryWords[id];
-  return count === 1
-    ? `The one ${one}`
-    : count === 2
-      ? `Both ${several}`
-      : `All ${inDigits(count)} ${several}`;
+  return (
+    <>
+      {count === 1 ? "The one" : count === 2 ? "Both" : `All ${inDigits(count)}`}
+      <span className="home-noun"> {count === 1 ? one : several}</span>
+    </>
+  );
 }
 
 function Piece({ item }: { item: DrawnItem }) {
@@ -51,7 +52,9 @@ export function Wall() {
           <div>
             <h3 id={`wall-${row.id}`}>{row.title}</h3>
             <p>
-              <AllOf href={row.href}>{all(row)}</AllOf>
+              <AllOf href={row.href}>
+                <All {...row} />
+              </AllOf>
             </p>
           </div>
           {/* Safari drops a list's role with its bullets. */}

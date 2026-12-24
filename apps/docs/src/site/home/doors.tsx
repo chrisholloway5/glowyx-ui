@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { counts } from "../../lists/counts.ts";
+import { withBasePath } from "../base-path";
 import { type Screen, screens } from "../block-screens";
 import { BlockThumbnail, LiveFrames } from "../block-thumbnail";
 import { Picture } from "../picture";
@@ -93,7 +94,10 @@ export function TemplatesDoor() {
                       <BlockThumbnail id={item.id} screen={screen} className="home-screen">
                         <Picture id={item.id} width={screens[screen].width} />
                       </BlockThumbnail>
-                      <span>{item.title}</span>
+                      <span>
+                        <span className={alone ? "sr-only" : undefined}>{item.title}</span>
+                        {alone ? ` ${screens[screen].title}` : null}
+                      </span>
                     </SiteLink>
                   </li>
                 ) : null,
@@ -111,7 +115,12 @@ export function IconsDoor() {
     <Door
       id="icons"
       title="What icon do you need?"
-      words={`${inDigits(counts.drawings)} drawings, each in five styles. Type a thing or a job.`}
+      words={
+        <>
+          {inDigits(counts.drawings)} drawings, each in five styles.
+          <span data-needs-script=""> Type a thing or a job.</span>
+        </>
+      }
       all={<AllOf href="/docs/icons/">All {inDigits(counts.drawings)} icons</AllOf>}
     >
       <Later part="icons" props={{ first: firstIcons(), sample: firstSample() }} />
@@ -127,6 +136,11 @@ export function FontsDoor() {
       words="Open fonts, served from this site."
       all={<AllOf href="/docs/fonts/">All {inDigits(fontCount)} fonts</AllOf>}
     >
+      <noscript>
+        {typefaces.map(({ id }) => (
+          <link key={id} rel="stylesheet" href={withBasePath(`/fonts/${id}.css`)} />
+        ))}
+      </noscript>
       <Later part="words" props={{ fonts: typefaces }} />
     </Door>
   );
@@ -139,9 +153,12 @@ export function ThemesDoor() {
       id="themes"
       title="Or take a finished theme"
       words={
-        hasFinished
-          ? `${inDigits(count)} themes, each in light and dark. Click one and this page wears it.`
-          : "Eight colours, each worked out into a whole theme, in light and dark. Click one and this page wears it."
+        <>
+          {hasFinished
+            ? `${inDigits(count)} themes, each in light and dark.`
+            : "Eight colours, each worked out into a whole theme, in light and dark."}
+          <span data-needs-script=""> Click one and this page wears it.</span>
+        </>
       }
       all={
         <>

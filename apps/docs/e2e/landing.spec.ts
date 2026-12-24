@@ -514,6 +514,20 @@ test.describe("without script", () => {
     // What the doors show is drawn, and leads on.
     await expect(page.locator(".home-icons a")).toHaveCount(12);
     await expect(page.locator(".home-said")).toHaveCount(4);
+    // In the typefaces it speaks of: their files come without script too.
+    await page.locator(".home-said").first().scrollIntoViewIfNeeded();
+    for (const face of ["Fraunces", "Unbounded", "Caveat", "Doto"])
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (name) =>
+              [...document.fonts].some(
+                ({ family, status }) => status === "loaded" && family.includes(name),
+              ),
+            face,
+          ),
+        )
+        .toBe(true);
   });
 });
 
@@ -534,6 +548,15 @@ test.describe("forced colours", () => {
     expect(await look("Round")).not.toBe(await look("Square"));
     expect(await sideways(page)).toBe(0);
   });
+});
+
+test("is grey in Wireframe, where a lamp of colours has nothing to light", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /wireframe/i }).click();
+  await expect(page.locator(".home-lamp")).toBeHidden();
+  await expect(page.locator(".home-pool")).toBeHidden();
+  const themes = await reach(page, "themes");
+  await expect(themes.getByText("Wireframe is on")).toBeVisible();
 });
 
 test("prints the words and the links, without the lamp and the controls", async ({ page }) => {

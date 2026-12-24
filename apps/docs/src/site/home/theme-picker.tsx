@@ -61,7 +61,7 @@ export function ThemePicker({ tiles }: { tiles: readonly ThemeTile[] }) {
                 aria-pressed={worn}
                 onClick={() => choose(tile, worn)}
               >
-                <span aria-hidden="true" className="home-tile">
+                <span aria-hidden="true" dir="ltr" className="home-tile">
                   <Scene colors={tile.colors} mode="light" />
                   <Scene colors={tile.colors} mode="dark" />
                 </span>
@@ -71,6 +71,9 @@ export function ThemePicker({ tiles }: { tiles: readonly ThemeTile[] }) {
           );
         })}
       </ul>
+      <p className="home-grey home-small">
+        Wireframe is on, so this page stays grey until you turn it off.
+      </p>
       <div data-needs-script="" className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <Corners />
         <BackToStart onBack={() => setSaid(BACK)} />

@@ -5,9 +5,13 @@ import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import { useStill } from "../motion";
 import { useWidth } from "../use-width";
 
-/** The size at which a live piece is laid out. The plate then draws it larger or smaller, as a picture. */
-const WIDTH = 320;
-const HEIGHT = 200;
+/**
+ * The size at which a live piece is laid out, in rem: the plate then draws it larger or smaller, as a
+ * picture, which doesn't change with the size of the text around it.
+ */
+const WIDTH = 20;
+const HEIGHT = 12.5;
+const rem = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 
 const pieces = {
   chart: () => import("./live-chart").then((file) => file.LiveChart),
@@ -47,8 +51,12 @@ export function LivePiece({ runs, children }: { runs: keyof typeof pieces; child
           aria-hidden="true"
           inert
           data-live-piece={runs}
-          className="absolute start-0 top-0 origin-top-left bg-background"
-          style={{ width: WIDTH, height: HEIGHT, transform: `scale(${width / WIDTH})` }}
+          className="absolute top-0 left-0 origin-top-left bg-background"
+          style={{
+            width: `${WIDTH}rem`,
+            height: `${HEIGHT}rem`,
+            transform: `scale(${width / (WIDTH * rem())})`,
+          }}
         >
           <Piece still={still || !near} />
         </div>

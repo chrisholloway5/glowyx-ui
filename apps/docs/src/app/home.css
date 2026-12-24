@@ -691,6 +691,14 @@
   .home-row ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .home-noun {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .home-pool {
     top: -1.75rem;
   }
@@ -711,6 +719,20 @@
   }
   .home-screens li[data-screen="desktop"] {
     flex-basis: 100%;
+  }
+}
+
+/* Wireframe has no colours to choose, and no light. The themes can still be tried on, and say so. */
+.home-grey {
+  display: none;
+}
+.wireframe {
+  & .home-lamp,
+  & .home-pool {
+    display: none;
+  }
+  & .home-grey {
+    display: block;
   }
 }
 
