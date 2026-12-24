@@ -14,11 +14,16 @@
     :where(
       .dark,
       .light,
-      [class*="theme-"],
-      [class*="brand-"],
-      [class*="grays-"],
-      [class*="night-"],
-      [class*="signals-"]
+      [class^="theme-"],
+      [class*=" theme-"],
+      [class^="brand-"],
+      [class*=" brand-"],
+      [class^="grays-"],
+      [class*=" grays-"],
+      [class^="night-"],
+      [class*=" night-"],
+      [class^="signals-"],
+      [class*=" signals-"]
     ):where(
       :not(
         .contrast-normal,
@@ -30,11 +35,16 @@
     :where(
       .dark,
       .light,
-      [class*="theme-"],
-      [class*="brand-"],
-      [class*="grays-"],
-      [class*="night-"],
-      [class*="signals-"]
+      [class^="theme-"],
+      [class*=" theme-"],
+      [class^="brand-"],
+      [class*=" brand-"],
+      [class^="grays-"],
+      [class*=" grays-"],
+      [class^="night-"],
+      [class*=" night-"],
+      [class^="signals-"],
+      [class*=" signals-"]
     ):where(
       :not(
         .contrast-normal,
@@ -254,21 +264,31 @@
       :where(
         .dark,
         .light,
-        [class*="theme-"],
-        [class*="brand-"],
-        [class*="grays-"],
-        [class*="night-"],
-        [class*="signals-"]
+        [class^="theme-"],
+        [class*=" theme-"],
+        [class^="brand-"],
+        [class*=" brand-"],
+        [class^="grays-"],
+        [class*=" grays-"],
+        [class^="night-"],
+        [class*=" night-"],
+        [class^="signals-"],
+        [class*=" signals-"]
       ):where(:not(.contrast-normal, .contrast-normal *)),
     :root:not(.contrast-normal):not(.contrast-normal):not(.contrast-normal)
       :where(
         .dark,
         .light,
-        [class*="theme-"],
-        [class*="brand-"],
-        [class*="grays-"],
-        [class*="night-"],
-        [class*="signals-"]
+        [class^="theme-"],
+        [class*=" theme-"],
+        [class^="brand-"],
+        [class*=" brand-"],
+        [class^="grays-"],
+        [class*=" grays-"],
+        [class^="night-"],
+        [class*=" night-"],
+        [class^="signals-"],
+        [class*=" signals-"]
       ):where(:not(.contrast-normal, .contrast-normal *)) {
       --card-foreground: var(--foreground);
       --popover-foreground: var(--foreground);

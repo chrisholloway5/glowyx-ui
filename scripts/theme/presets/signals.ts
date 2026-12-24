@@ -6,7 +6,7 @@
  * tritanopia is simulated. These stay 13 apart or more in all three, so one class serves everybody.
  */
 import { ladder, themed } from "../write-css.ts";
-import { onElement, rule, sheet, sources } from "./colour-css.ts";
+import { ofKind, onElement, rule, sheet, sources } from "./colour-css.ts";
 import { LEAST_DANGER } from "./night.ts";
 
 /** Lightness, chroma and hue, by day and by night. */
@@ -50,7 +50,7 @@ export function signalsCss(): string {
   return sheet(about, [
     rule(
       // A theme inside brings its own four, so they are said there again.
-      [...itself, ...itself.map((selector) => `${selector} :where([class*="theme-"])`)],
+      [...itself, ...itself.map((selector) => `${selector} :where(${ofKind("theme")})`)],
       [
         ...tokens.flatMap((token) => sources(token, light[token] ?? "", dark[token] ?? "")),
         `${LEAST_DANGER}: ${leastDanger}%;`,

@@ -22,6 +22,13 @@ export const onAny = (beginning: string, names: readonly string[]): string[] => 
   return [`:host(${any})`, any];
 };
 
+/**
+ * What has a class of one of these kinds, `theme-<name>` or `brand-<name>`. Only a name that begins so: in an
+ * app with Tailwind, `bg-brand-500` and `backdrop-contrast-125` have the word in them too.
+ */
+export const ofKind = (...kinds: readonly string[]): string =>
+  kinds.flatMap((kind) => [`[class^="${kind}-"]`, `[class*=" ${kind}-"]`]).join(", ");
+
 export const rule = (selectors: readonly string[], lines: readonly string[]) =>
   `${selectors.join(",\n")} {\n${lines.join("\n")}\n}`;
 
