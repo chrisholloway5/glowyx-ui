@@ -128,6 +128,18 @@ describe("ProgressRing", () => {
     expect(cells()).toHaveLength(2);
   });
 
+  it("counts like people do, where the sum is a hair off", () => {
+    const { rerender } = render(
+      ring({ legend: "none", rings: [{ ...steps, value: 29, goal: 100 }] }),
+    );
+    const meter = screen.getByRole("meter");
+    expect(meter).toHaveAttribute("aria-valuenow", "29");
+    expect(meter).toHaveAttribute("aria-valuetext", "29 of 100 steps, 29%");
+    const tenTenths = Array.from({ length: 10 }, () => 0.1).reduce((sum, part) => sum + part, 0);
+    rerender(ring({ legend: "none", rings: [{ ...steps, value: tenTenths, goal: 1 }] }));
+    expect(only("ring")).toHaveAttribute("data-closed");
+  });
+
   it("draws four rings from the outside in, and lists all of them", () => {
     const rings = ["a", "b", "c", "d", "e"].map((id) => ({ ...move, id, label: id }));
     render(ring({ rings, thickness: "thick" }));

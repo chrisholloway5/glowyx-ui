@@ -181,7 +181,9 @@ export const ProgressRing = forwardRef<HTMLElement, ProgressRingProps>(function 
     const value = ring.value !== null && Number.isFinite(ring.value) ? ring.value : null;
     const goal = ring.goal > 0 && Number.isFinite(ring.goal) ? ring.goal : null;
     const number = exactFormat([value, goal], locale, ring.format ?? format);
-    const share = value === null || goal === null ? null : value / goal;
+    const part = value === null || goal === null ? null : value / goal;
+    // Ten times 0.1 is a hair less than 1, and closes the ring all the same.
+    const share = part !== null && Math.abs(part - 1) < 1e-9 ? 1 : part;
     const unit = ring.unit ?? "";
     // Without the value's place, what goes under the number in the middle.
     const say = (template: string) =>
@@ -198,6 +200,7 @@ export const ProgressRing = forwardRef<HTMLElement, ProgressRingProps>(function 
       value,
       goal,
       share,
+      whole,
       color: seriesStyle(index, ring.color).color,
       number: value === null ? noValueLabel : number.format(value),
       note: value === null ? "" : say(template.replace("{value}", "")),
@@ -305,7 +308,7 @@ export const ProgressRing = forwardRef<HTMLElement, ProgressRingProps>(function 
                 "aria-label": single.label,
                 "aria-valuemin": 0,
                 "aria-valuemax": 100,
-                "aria-valuenow": Math.min(100, Math.max(0, Math.trunc((share as number) * 100))),
+                "aria-valuenow": Math.min(100, Math.max(0, Math.round(single.whole * 100))),
                 "aria-valuetext": `${single.valueText}, ${single.shareText}`,
               }
             : {})}
