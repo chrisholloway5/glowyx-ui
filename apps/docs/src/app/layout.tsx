@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SITE_URL } from "../content/site.ts";
+import { FocusOnNavigate } from "../site/focus-on-navigate";
+import { NoScriptStyle } from "../site/no-script-style";
 import { SiteToaster } from "../site/site-toaster";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
@@ -28,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
+        <NoScriptStyle />
       </head>
       <body className="min-h-dvh font-sans antialiased">
         <a
@@ -36,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <FocusOnNavigate />
         {children}
         <SiteToaster />
       </body>

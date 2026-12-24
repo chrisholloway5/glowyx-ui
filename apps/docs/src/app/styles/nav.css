@@ -1,1 +1,165 @@
-/* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+/*
+ * The header's links, the sidebar and the lists of pieces. These classes stand in the stylesheet and
+ * not on each link, because a page may have hundreds of them.
+ */
+@layer components {
+  .main-nav {
+    @apply items-center gap-1 text-sm;
+
+    & a {
+      @apply relative rounded-md px-3 py-2.5 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+    }
+
+    /* On the header's own line. */
+    & a[aria-current] {
+      @apply text-foreground after:absolute after:inset-x-3 after:-bottom-[0.8125rem] after:h-0.5 max-lg:after:bottom-0.5 after:bg-foreground forced-colors:after:bg-[CanvasText];
+    }
+  }
+
+  .docs-nav {
+    @apply flex flex-col text-sm;
+
+    & a,
+    & [data-slot="collapsible-trigger"] {
+      @apply flex w-full items-baseline gap-2 rounded-md px-3 py-1.5 text-start hover:bg-muted focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring pointer-coarse:py-2.5;
+    }
+
+    & [data-slot="collapsible-trigger"] {
+      @apply items-center font-semibold;
+    }
+
+    /* The number of pieces. */
+    & span {
+      @apply ms-auto font-normal text-muted-foreground tabular-nums;
+    }
+
+    & svg {
+      @apply size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none;
+    }
+    & [data-slot="collapsible-trigger"]:not(:has(span)) svg {
+      @apply ms-auto;
+    }
+    & [data-panel-open] svg {
+      @apply rotate-180;
+    }
+
+    /* The links for a kind each stand between the guides and the categories. */
+    & > ul {
+      @apply my-3 border-border border-y py-3 font-semibold;
+    }
+
+    & [data-slot="collapsible-body"] > ul {
+      @apply ms-3 mt-0.5 mb-3 border-border border-s ps-1.5;
+    }
+    & [data-slot="collapsible-body"] a {
+      @apply text-muted-foreground hover:text-foreground;
+    }
+
+    & a[aria-current="page"] {
+      @apply bg-muted font-medium text-foreground forced-colors:underline;
+    }
+  }
+}
+
+/* Lists of pieces: with pictures, with a sentence beside each, or by name alone. */
+@layer components {
+  .piece-grid {
+    @apply grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-6;
+
+    & li {
+      @apply relative flex min-w-0 flex-col gap-2;
+    }
+    & .plate {
+      @apply overflow-hidden rounded-lg border border-border bg-muted transition-colors motion-reduce:transition-none;
+    }
+    & li:hover .plate {
+      @apply border-foreground/40;
+    }
+    & p {
+      @apply text-muted-foreground text-sm;
+    }
+  }
+
+  /* On a phone the words stand beside the picture, or under it where large text leaves no room. */
+  .piece-grid-told {
+    @apply grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-y-9 xl:grid-cols-3;
+
+    & li {
+      @apply max-sm:grid max-sm:grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] max-sm:grid-rows-[auto_1fr] max-sm:gap-x-4 max-sm:gap-y-1;
+    }
+    & .plate {
+      @apply max-sm:row-span-2 max-sm:self-start;
+    }
+  }
+
+  .piece-list {
+    @apply grid gap-x-10 gap-y-6 sm:grid-cols-2;
+
+    & li {
+      @apply relative flex min-w-0 flex-col gap-1;
+    }
+    & p {
+      @apply text-muted-foreground text-sm;
+    }
+  }
+
+  :is(.piece-grid, .piece-list) {
+    & .name {
+      @apply flex flex-wrap items-baseline gap-x-2 text-sm;
+    }
+    & a {
+      @apply wrap-break-word min-w-0 font-medium focus-visible:outline-hidden;
+    }
+    /* The whole tile leads to the page. */
+    & a::after {
+      @apply absolute -inset-1.5 rounded-xl content-[''];
+    }
+    & a:focus-visible::after {
+      @apply ring-[3px] ring-ring;
+    }
+    & li:hover a {
+      @apply underline underline-offset-4;
+    }
+    & small {
+      @apply rounded-sm border border-border px-1 font-medium text-muted-foreground text-xs;
+    }
+  }
+
+  .piece-index {
+    @apply columns-[9.5rem] gap-x-6 text-sm;
+
+    & h3 {
+      @apply break-after-avoid px-1 pt-1 pb-0.5 text-muted-foreground;
+    }
+    & ul {
+      @apply pb-3;
+    }
+    & li {
+      @apply break-inside-avoid;
+    }
+    & a {
+      @apply block rounded-sm px-1 py-1 underline decoration-transparent underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring;
+    }
+  }
+
+  .filter-bar {
+    @apply sticky top-(--head) z-10 -mx-4 flex min-h-14 items-center gap-2 border-border border-b bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:px-0 print:hidden;
+  }
+
+  /* The categories, in one line that follows the page. What is chosen is neutral here (site/chosen.ts). */
+  .finder-strip {
+    & small {
+      @apply font-normal text-muted-foreground text-xs tabular-nums;
+    }
+  }
+}
+
+/* Clear of the filter, which stays under the header. */
+html:has(.filter-bar) {
+  scroll-padding-top: calc(var(--head) + 5.5rem);
+}
+
+/* The pictures were taken in the site's own colours. */
+.wireframe :is(.piece-grid, .plate) img {
+  filter: grayscale(1);
+}

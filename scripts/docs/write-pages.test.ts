@@ -115,17 +115,32 @@ describe("generatedFiles", () => {
     expect(text).not.toContain("next/font/google");
   });
 
-  it("lists the pieces of each folder on a page of their own, and all of them in the sidebar", () => {
+  it("lists blocks and fonts on a page of their own, which the sidebar has a link to", () => {
     const files = generatedFiles([block, font]);
     expect(files.get(page("blocks"))).toContain("<BlocksPage />");
     expect(files.get(page("fonts"))).toContain("<FontsPage />");
     expect(files.has(page("hooks"))).toBe(false);
     expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";
-    expect(nav).toContain('"title":"Website templates","pages":[["blocks/pricing-3/","Pricing"]]');
-    expect(nav).toContain('[["blocks/","Templates"], ["fonts/","Fonts"]]');
+    expect(nav).toContain('[["blocks/","Templates",1], ["fonts/","Fonts",1]]');
+    // Nobody finds one of hundreds in a column.
+    expect(nav).not.toContain("blocks/pricing-3/");
     expect(nav).toContain('[["getting-started/","Getting started"]');
     expect(nav).not.toContain("Three plans");
+  });
+
+  it("gives each category of drawn pieces a page, and the sidebar a group that begins with it", () => {
+    const files = generatedFiles(all);
+    const nav = files.get("generated/nav.ts") ?? "";
+    const charts = all.filter((item) => "category" in item && item.category === "charts");
+    expect(files.get(page("components"))).toContain("<AllComponents />");
+    expect(files.get(page("hooks"))).toContain('<CategoryPage category="hooks" />');
+    expect(files.get(page("categories/charts"))).toContain('<CategoryPage category="charts" />');
+    expect(files.has(page("categories/hooks"))).toBe(false);
+    expect(files.has(page("categories/website-templates"))).toBe(false);
+    expect(nav).toContain(
+      `"title":"Charts","all":["categories/charts/","All ${charts.length} charts"],"pages":[["components/`,
+    );
   });
 
   it("stops when two writers give the same file, and when one writes what Git would take in", () => {

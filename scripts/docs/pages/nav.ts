@@ -1,36 +1,82 @@
-import { categories, hasPage, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
+import {
+  allOf,
+  hasWords,
+  type ListedCategory,
+} from "../../../apps/docs/src/content/category-words.ts";
+import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
+import {
+  categories,
+  hasPage,
+  isDrawn,
+  itemHref,
+  kinds,
+  themeSort,
+} from "../../../apps/docs/src/content/kinds.ts";
 import { ownPages } from "../../../apps/docs/src/content/pages.ts";
+import { counts } from "../../../apps/docs/src/lists/counts.ts";
 import { HEAD } from "./route.ts";
 import type { PageWriter } from "./types.ts";
 
-/** The address of a page after /docs/, and its name. */
-const row = ({ path, title }: { path: string; title: string }) =>
-  JSON.stringify([path.replace("/docs/", ""), title]);
+const afterDocs = (path: string) => path.replace("/docs/", "");
 
-/** What the sidebar lists: the guides, the pages with all pieces of a kind, and each category with its pages. */
+/** The pieces that the sidebar names one by one: what is drawn, and the hooks. */
+const isListed = (item: Item): item is PageItem & { category: ListedCategory } =>
+  hasPage(item) && (isDrawn(item) || item.kind === "hook") && hasWords(item.category);
+
+/** The page with every piece of a category. The hooks have one of their own already. */
+export const categoryPath = (id: ListedCategory) =>
+  id === "hooks" ? "/docs/hooks/" : (`/docs/categories/${id}/` as const);
+
+/** The pages that hold all of a kind, each with the number of what is on it. */
+function doorsOf(items: readonly PageItem[]) {
+  const many = (page: string) => items.filter(({ kind }) => kinds[kind].page === page).length;
+  // A pairing is made of fonts that are counted already, and a preset isn't what people call a theme.
+  const fonts = items.filter((item) => item.kind === "font" && !item.pairing).length;
+  const themes = items.filter(({ kind, id }) => kind === "theme" && themeSort(id) === "theme");
+  const numbers: Readonly<Record<string, number>> = {
+    "/docs/components/": many("components"),
+    "/docs/blocks/": many("blocks"),
+    "/docs/icons/": counts.drawings,
+    "/docs/themes/": themes.length,
+    "/docs/fonts/": fonts,
+    "/docs/variables/": counts.variables,
+  };
+  return ownPages.flatMap(({ path, title, soon }) => {
+    const number = numbers[path];
+    return number && !soon ? [[afterDocs(path), title, number] as const] : [];
+  });
+}
+
+/**
+ * What the sidebar and the menu list: the guides, the pages with all pieces of a kind, and each
+ * category of drawn pieces with its pages. Templates, themes, fonts and icons are a page each:
+ * nobody finds one of hundreds in a column.
+ */
 export const navList: PageWriter = (all) => {
   const items = all.filter(hasPage);
+  const listed = all.filter(isListed);
   const groups = Object.entries(categories).flatMap(([id, title]) => {
-    const pages = items
-      .filter((item) => item.category === id)
-      .map((item) => [itemHref(item).replace("/docs/", ""), item.title]);
-    return pages.length > 0 ? [JSON.stringify({ id, title, pages })] : [];
+    if (!hasWords(id)) return [];
+    const pages = listed
+      .filter(({ category }) => category === id)
+      .map((item) => [afterDocs(itemHref(item)), item.title]);
+    const first = [afterDocs(categoryPath(id)), allOf(id, pages.length)];
+    return pages.length > 0 ? [JSON.stringify({ id, title, all: first, pages })] : [];
   });
-  const folders = new Set(items.map(({ kind }) => `/docs/${kinds[kind].page}/`));
-  const there = ownPages.filter(({ soon }) => !soon);
-  const guides = there.filter(({ group }) => group === "guides").map(row);
-  const overviews = there.filter(({ path }) => folders.has(path)).map(row);
+  const guides = ownPages
+    .filter(({ group, soon }) => group === "guides" && !soon)
+    .map(({ path, title }) => JSON.stringify([afterDocs(path), title]));
+  const doors = doorsOf(items).map((door) => JSON.stringify(door));
   return new Map([
     [
       "generated/nav.ts",
-      `${HEAD}import type { NavCategory, NavPage } from "../site/nav";
+      `${HEAD}import type { NavCategory, NavDoor, NavPage } from "../site/nav";
 
 export const guides: readonly NavPage[] = [${guides.join(", ")}];
 
-export const overviews: readonly NavPage[] = [${overviews.join(", ")}];
+export const doors: readonly NavDoor[] = [${doors.join(", ")}];
 
-export const nav: readonly NavCategory[] = [
-  ${groups.join(",\n  ")},
+export const nav: readonly NavCategory[] = [${groups.map((group) => `\n  ${group},`).join("")}
 ];
 `,
     ],

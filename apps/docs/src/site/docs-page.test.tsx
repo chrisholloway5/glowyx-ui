@@ -69,12 +69,18 @@ describe("Previous and Next", () => {
     {
       id: "charts",
       title: "Charts",
+      all: ["categories/charts/", "All 2 charts"],
       pages: [
         ["components/line/", "Line"],
         ["components/pie/", "Pie"],
       ],
     },
-    { id: "ai", title: "Chat and AI", pages: [["components/chat/", "Chat"]] },
+    {
+      id: "ai",
+      title: "Chat and AI",
+      all: ["categories/ai/", "Chat"],
+      pages: [["components/chat/", "Chat"]],
+    },
   ];
   const at = (pathname: string) => {
     const links = drawn(

@@ -6,36 +6,25 @@ import { PageHeader } from "../prose";
 interface Facts {
   title: string;
   noun: string;
-  lead: (count: number) => string;
+  lead: string;
 }
 
 /** What the list of each folder of /docs/ says over it. */
 const facts: Readonly<Record<string, Facts>> = {
-  components: {
-    title: "All components",
-    noun: "components",
-    lead: (count) =>
-      `All ${count} components, with the charts and the effects. Every component's page has a live preview, the code, the props and accessibility notes.`,
-  },
   blocks: {
     title: "Templates",
     noun: "templates",
-    lead: () => "Sections and whole pages made of the components, to copy and make your own.",
-  },
-  hooks: {
-    title: "Hooks",
-    noun: "hooks",
-    lead: () => "What the components use themselves, for components of your own.",
+    lead: "Sections and whole pages made of the components, to copy and make your own.",
   },
   themes: {
     title: "Themes",
     noun: "themes",
-    lead: () => "Colours and corners for light and dark mode, to import or to copy.",
+    lead: "Colours and corners for light and dark mode, to import or to copy.",
   },
   fonts: {
     title: "Fonts",
     noun: "fonts",
-    lead: () => "Openly licensed typefaces that go with the components.",
+    lead: "Openly licensed typefaces that go with the components.",
   },
 };
 
@@ -48,7 +37,7 @@ function factsOf(page: string): Facts {
   return found;
 }
 
-/** The page with all pieces whose pages stand in one folder of /docs/. */
+/** The page with all pieces of a folder of /docs/ that has no gallery of its own yet. */
 export function Overview({ page }: { page: string }) {
   const { title, noun, lead } = factsOf(page);
   const pieces = piecesOf(page);
@@ -66,7 +55,7 @@ export function Overview({ page }: { page: string }) {
   });
   return (
     <div className="flex flex-col gap-10">
-      <PageHeader title={title}>{lead(pieces.length)}</PageHeader>
+      <PageHeader title={title}>{lead}</PageHeader>
       <OverviewList groups={groups} noun={noun} previews={page === "blocks"} />
     </div>
   );
