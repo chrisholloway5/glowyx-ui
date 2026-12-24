@@ -162,6 +162,8 @@ export const GlowBorder = forwardRef<HTMLElement, GlowBorderProps>(function Glow
       const edge = getComputedStyle(host);
       const clips = edge.overflowX !== "visible";
       element.style.inset = clips ? "" : edge.borderWidth.replace(/[\d.]+/g, "-$&");
+      // Those it inherits, until it knows better.
+      element.style.borderRadius = "";
       if (!clips) return;
       // Inside the border the corners are smaller by its width.
       const [t = "0px", r = t, b = t, l = r] = edge.borderWidth.split(" ");

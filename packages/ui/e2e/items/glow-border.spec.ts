@@ -29,6 +29,15 @@ test("lies on the element's border, and inside it where the element cuts off", a
   await expect(clipped).toHaveCSS("border-top-left-radius", "16px");
 });
 
+test("has the corners of the border again when the element no longer cuts off", async ({
+  page,
+}) => {
+  const root = await open(page, "Opening");
+  await expect(root).toHaveCSS("border-top-left-radius", "16px");
+  await page.getByRole("button", { name: "Open" }).click();
+  await expect(root).toHaveCSS("border-top-left-radius", "20px");
+});
+
 test("takes no room, and a sheet of light never makes the page scroll", async ({ page }) => {
   await page.setViewportSize({ width: 324, height: 400 });
   await open(page, "Words");

@@ -40,6 +40,20 @@ export function Shapes() {
   );
 }
 
+/** Cuts off what is outside until it is pressed, as a panel does while it opens. */
+export function Opening() {
+  const [clips, setClips] = useState(true);
+  const more = clips ? { overflow: "hidden" } : { height: 160 };
+  return (
+    <div data-testid="host" style={box({ border: "4px solid gray", ...more })}>
+      <button type="button" onClick={() => setClips(false)}>
+        Open
+      </button>
+      <GlowBorder />
+    </div>
+  );
+}
+
 export function Pointed() {
   return (
     <div data-testid="host" style={box({ width: 300, margin: 200 })}>
