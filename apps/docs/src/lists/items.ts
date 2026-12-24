@@ -556,6 +556,8 @@ import navCollapsedItem from "../content/items/nav-collapsed.ts";
 import navItemClassesItem from "../content/items/nav-item-classes.ts";
 import navLevelsItem from "../content/items/nav-levels.ts";
 import navListItem from "../content/items/nav-list.ts";
+import navRailItem from "../content/items/nav-rail.ts";
+import navbarItem from "../content/items/navbar.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
@@ -576,6 +578,7 @@ import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
 import packingLayoutItem from "../content/items/packing-layout.ts";
+import pageDotsItem from "../content/items/page-dots.ts";
 import pageHeaderItem from "../content/items/page-header.ts";
 import pageLookItem from "../content/items/page-look.ts";
 import pagerItem from "../content/items/pager.ts";
@@ -1156,6 +1159,9 @@ export const items: readonly Item[] = [
   mobileNavItem,
   navLevelsItem,
   navListItem,
+  navRailItem,
+  navbarItem,
+  pageDotsItem,
   pageHeaderItem,
   pagerItem,
   paginationItem,

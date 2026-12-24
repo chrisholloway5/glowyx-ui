@@ -9,7 +9,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "glowyx-ui";
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const many = Array.from({ length: 20 }, (_, index) => index + 1);
@@ -50,16 +50,25 @@ const scenes: Record<string, NavRailProps & { long?: boolean }> = {
   bottom: { phone: "bottom", path: "/" },
 };
 
+/** Its links lead into the other area, and as with a router the page comes a moment later. */
+function Routed() {
+  const [value, setValue] = useState("mail");
+  const follow = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as Element).closest("a")) setTimeout(() => setValue("files"), 50);
+  };
+  return <Rail value={value} onClick={follow} />;
+}
+
 function Scene() {
   const [name, setName] = useState("start");
   const props = scenes[name];
-  const rail = <Rail key={name} {...props} />;
+  const rail = name === "routed" ? <Routed /> : <Rail key={name} {...props} />;
   return (
     <SidebarProvider>
       {props?.side !== "end" && rail}
       <main style={{ flex: 1, minWidth: 0 }}>
         <SidebarTrigger />
-        {Object.keys(scenes).map((each) => (
+        {[...Object.keys(scenes), "routed"].map((each) => (
           <button key={each} type="button" onClick={() => setName(each)}>
             {`Scene ${each}`}
           </button>

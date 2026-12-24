@@ -70,6 +70,16 @@ test.describe("beside a page", () => {
     await expect(page.getByRole("link", { name: "A file" })).toBeFocused();
   });
 
+  test("a link in a panel that leads to another area leaves the focus at its item", {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, "routed");
+    await page.getByRole("link", { name: "Letter 1", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(panel(page, "Files")).toBeVisible();
+    await expect(item(page, "Mail")).toBeFocused();
+  });
+
   test("a long rail scrolls, and its header and footer stay", { tag: "@engines" }, async ({
     page,
   }) => {

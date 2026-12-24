@@ -187,6 +187,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Mobile Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/mobile-nav/) | A website's navigation on a phone: a menu button and a panel with every link. |
 | [Nav Levels](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-levels/) | Goes through a deep navigation one level at a time, with a way back. |
 | [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
+| [Nav Rail](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-rail/) | A slim column of icons with short names, with a second column for the chosen area. |
+| [Navbar](https://chrisholloway5.github.io/glowyx-ui/docs/components/navbar/) | The bar on top of a website or app: brand, links, search and actions. |
+| [Page Dots](https://chrisholloway5.github.io/glowyx-ui/docs/components/page-dots/) | Small dots that show which of a few slides or steps one is on. |
 | [Page Header](https://chrisholloway5.github.io/glowyx-ui/docs/components/page-header/) | The top of a page: where you are, its title, a line about it, actions and tabs. |
 | [Pager](https://chrisholloway5.github.io/glowyx-ui/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |

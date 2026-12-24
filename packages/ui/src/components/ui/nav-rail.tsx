@@ -14,7 +14,6 @@ import {
   type RefObject,
   useCallback,
   useContext,
-  useEffect,
   useId,
   useMemo,
   useRef,
@@ -675,7 +674,9 @@ export const NavRailPanel = forwardRef<HTMLElement, NavRailPanelProps>(function 
   // Folded with nothing in its place, it is seen until the column is gone.
   const isFolding = rail.shown === null && rail.area === value && !rail.rows;
   const id = rail.panelId(value);
-  useEffect(() => {
+  // Before the browser draws: it takes the focus from what can't be seen any more, and nobody knows then
+  // where it was.
+  useIsomorphicLayoutEffect(() => {
     // What was in use in it goes with it, so the focus goes to what brings it back.
     if (isShown || !root.current?.matches(":focus-within")) return;
     root.current.parentElement

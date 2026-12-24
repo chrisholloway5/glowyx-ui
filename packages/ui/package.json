@@ -1201,6 +1201,14 @@
       "types": "./dist/components/ui/nav-list.d.ts",
       "default": "./dist/components/ui/nav-list.js"
     },
+    "./nav-rail": {
+      "types": "./dist/components/ui/nav-rail.d.ts",
+      "default": "./dist/components/ui/nav-rail.js"
+    },
+    "./navbar": {
+      "types": "./dist/components/ui/navbar.d.ts",
+      "default": "./dist/components/ui/navbar.js"
+    },
     "./near-control": {
       "types": "./dist/lib/near-control.d.ts",
       "default": "./dist/lib/near-control.js"
@@ -1260,6 +1268,10 @@
     "./overflow-list": {
       "types": "./dist/components/ui/overflow-list.d.ts",
       "default": "./dist/components/ui/overflow-list.js"
+    },
+    "./page-dots": {
+      "types": "./dist/components/ui/page-dots.d.ts",
+      "default": "./dist/components/ui/page-dots.js"
     },
     "./page-header": {
       "types": "./dist/components/ui/page-header.d.ts",

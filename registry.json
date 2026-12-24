@@ -1890,6 +1890,42 @@
       ]
     },
     {
+      "name": "nav-rail",
+      "type": "registry:ui",
+      "title": "Nav Rail",
+      "description": "A slim column of icons with short names, with a second column for the chosen area.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/nav-rail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "The bar on top of a website or app: brand, links, search and actions.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-dots",
+      "type": "registry:ui",
+      "title": "Page Dots",
+      "description": "Small dots that show which of a few slides or steps one is on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/page-dots.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "page-header",
       "type": "registry:ui",
       "title": "Page Header",

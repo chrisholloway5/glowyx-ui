@@ -2833,6 +2833,39 @@ export {
   type NavListSubTriggerProps,
 } from "./components/ui/nav-list.js";
 export {
+  NavRail,
+  NavRailContent,
+  type NavRailContentProps,
+  NavRailFooter,
+  type NavRailFooterProps,
+  NavRailHeader,
+  type NavRailHeaderProps,
+  NavRailItem,
+  type NavRailItemOwnProps,
+  type NavRailItemProps,
+  type NavRailOwnProps,
+  NavRailPanel,
+  type NavRailPanelOwnProps,
+  type NavRailPanelProps,
+  type NavRailProps,
+} from "./components/ui/nav-rail.js";
+export {
+  Navbar,
+  NavbarActions,
+  type NavbarActionsProps,
+  NavbarBrand,
+  type NavbarBrandOwnProps,
+  type NavbarBrandProps,
+  NavbarContent,
+  type NavbarContentOwnProps,
+  type NavbarContentProps,
+  NavbarLink,
+  type NavbarLinkOwnProps,
+  type NavbarLinkProps,
+  type NavbarOwnProps,
+  type NavbarProps,
+} from "./components/ui/navbar.js";
+export {
   NumberField,
   type NumberFieldOwnProps,
   type NumberFieldProps,
@@ -2940,6 +2973,13 @@ export {
   type OverflowListOwnProps,
   type OverflowListProps,
 } from "./components/ui/overflow-list.js";
+export {
+  PageDots,
+  type PageDotsLabels,
+  type PageDotsOwnProps,
+  type PageDotsProps,
+  type PageDotsTimer,
+} from "./components/ui/page-dots.js";
 export {
   PageHeader,
   PageHeaderAction,
