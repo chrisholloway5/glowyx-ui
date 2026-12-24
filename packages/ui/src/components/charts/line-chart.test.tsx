@@ -279,6 +279,8 @@ describe("LineChart", () => {
     for (const point of points) {
       expect(point).toHaveAttribute("aria-hidden", "true");
       expect(point).toHaveAttribute("data-series", "value");
+      // New rows can take it from under a mouse.
+      expect(point).toHaveClass("pointer-events-none");
     }
   });
 
