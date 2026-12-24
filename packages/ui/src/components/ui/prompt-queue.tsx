@@ -525,6 +525,13 @@ export const PromptQueue = forwardRef<HTMLElement, PromptQueueProps>(function Pr
   const forget = useStableCallback((id: string) =>
     setGone((all) => all.filter(({ item }) => item.id !== id)),
   );
+  // One that the owner keeps wasn't removed. When it goes later it was sent, and mustn't be offered again.
+  const kept = gone.find(({ item }) => items.some(({ id }) => id === item.id))?.item.id;
+  useEffect(() => {
+    if (kept === undefined) return;
+    const timer = setTimeout(() => forget(kept), undoTimeout);
+    return () => clearTimeout(timer);
+  }, [kept, undoTimeout, forget]);
   const undo = (item: PromptQueueEntry) => {
     const at = rows.findIndex((row) => row.item.id === item.id);
     const next = [...items];

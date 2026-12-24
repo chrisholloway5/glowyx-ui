@@ -174,6 +174,17 @@ describe("PromptQueue", () => {
     expect(document.querySelector("[data-slot=prompt-queue]")).toBeNull();
   });
 
+  it("offers no Undo for a prompt that the owner kept, and sent later", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<PromptQueue items={three} onItemsChange={() => {}} />);
+    fireEvent.click(button("Remove: Add a test"));
+    expect(lines()).toHaveLength(3);
+    act(() => void vi.advanceTimersByTime(5100));
+    rerender(<PromptQueue items={three.slice(1)} onItemsChange={() => {}} />);
+    expect(screen.queryByText("Removed")).toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
   it("moves by button, keeps the focus on the moved prompt and says where it went", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const onChange = vi.fn();
