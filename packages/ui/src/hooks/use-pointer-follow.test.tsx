@@ -1,0 +1,488 @@
+import { act, render, screen } from "@testing-library/react";
+import { type ReactNode, StrictMode, useRef } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import { setReducedMotion } from "../../test/observers.js";
+import {
+  type PointerFollowOptions,
+  type PointerFrame,
+  type PointerRivals,
+  usePointerFollow,
+} from "./use-pointer-follow.js";
+
+type Apply = Mock<(frame: PointerFrame) => void>;
+
+function Probe({
+  apply,
+  name = "probe",
+  children,
+  ...options
+}: PointerFollowOptions & { apply: Apply; name?: string; children?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  usePointerFollow(ref, apply, options);
+  return (
+    <div ref={ref} data-testid={name}>
+      {children}
+    </div>
+  );
+}
+
+/** Where every element is, unless a test says otherwise: 200 by 100 px, from (100, 100). */
+const box = new DOMRect(100, 100, 200, 100);
+
+const probe = () => screen.getByTestId("probe");
+const button = () => screen.getByRole("button");
+
+/** A mouse move that starts at `target` and bubbles, as the browser sends it. */
+const move = (target: EventTarget, clientX: number, clientY: number, pointerType = "mouse") =>
+  target.dispatchEvent(
+    new PointerEvent("pointermove", { bubbles: true, clientX, clientY, pointerType }),
+  );
+
+/** One frame, at the 16 ms after which Vitest's own come. */
+const frame = () => vi.advanceTimersByTime(16);
+
+/** Runs frames until the hook asks for no more, and says how many there were. */
+function settle(): number {
+  let frames = 0;
+  while (vi.getTimerCount() > 0 && frames < 300) {
+    frame();
+    frames++;
+  }
+  return frames;
+}
+
+/** Frames at times the test chooses: Vitest's own come every 16 ms and at no other time. */
+function handFrames() {
+  let next: FrameRequestCallback | undefined;
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+    next = callback;
+    return 1;
+  });
+  vi.stubGlobal("cancelAnimationFrame", () => {
+    next = undefined;
+  });
+  return (now: number) => {
+    const callback = next;
+    next = undefined;
+    callback?.(now);
+  };
+}
+
+/** The last frame `apply` was given. */
+function last(apply: Apply): PointerFrame {
+  const call = apply.mock.lastCall;
+  if (!call) throw new Error("apply was never called");
+  return call[0];
+}
+
+/** Which of an object's listeners for `type` are on now, by what was added and taken off. */
+function watchListeners(target: Window | Document | Element, type: string) {
+  const add = vi.spyOn(target, "addEventListener");
+  const remove = vi.spyOn(target, "removeEventListener");
+  const heard = (spy: typeof add | typeof remove) =>
+    spy.mock.calls.filter(([name]) => name === type).map(([, listener]) => listener);
+  return {
+    get added() {
+      return heard(add).length;
+    },
+    get left() {
+      const gone = heard(remove);
+      return new Set(heard(add).filter((listener) => !gone.includes(listener))).size;
+    },
+  };
+}
+
+/** Puts an element at a place inside its parent, and says whether it shows focus. */
+function stubFocusable(
+  el: HTMLElement,
+  at = { offsetLeft: 10, offsetTop: 20, offsetWidth: 40, offsetHeight: 30 },
+) {
+  for (const [name, value] of Object.entries(at)) {
+    Object.defineProperty(el, name, { value, configurable: true });
+  }
+  vi.spyOn(el, "matches").mockImplementation((selector) =>
+    selector === ":focus-visible" ? true : Element.prototype.matches.call(el, selector),
+  );
+}
+
+let rect: Mock<() => DOMRect>;
+beforeEach(() => {
+  vi.useFakeTimers();
+  rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(box);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("usePointerFollow", () => {
+  it("asks for nothing at rest", () => {
+    const apply: Apply = vi.fn();
+    expect(renderToString(<Probe apply={apply} />)).not.toContain("data-following");
+    render(<Probe apply={apply} />);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(rect).not.toHaveBeenCalled();
+    expect(probe()).toHaveAttribute("data-following");
+    expect(apply).not.toHaveBeenCalled();
+  });
+
+  // A pointer that was there before the hook sends no pointerenter.
+  it("starts from a move alone, where the pointer is", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    frame();
+    expect(last(apply)).toMatchObject({ x: 50, y: 25 });
+    expect(last(apply).presence).toBeGreaterThan(0);
+    expect(last(apply).presence).toBeLessThan(1);
+    expect(last(apply).box).toEqual({ left: 100, top: 100, width: 200, height: 100 });
+  });
+
+  it("settles on the pointer and stops", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    expect(settle()).toBeLessThan(60);
+    move(probe(), 260, 180);
+    expect(settle()).toBeLessThan(60);
+    expect(last(apply)).toMatchObject({ x: 160, y: 80, presence: 1 });
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("moves the same in steps of 16 and of 7 ms", () => {
+    const frameAt = handFrames();
+    /** Where the light is, this many ms after the pointer went 100 px to the right. */
+    const after = (ms: number, step: number) => {
+      const apply: Apply = vi.fn();
+      const { unmount } = render(<Probe apply={apply} />);
+      let now = 1000;
+      const run = (length: number) => {
+        for (const end = now + length; now <= end; now += step) act(() => frameAt(now));
+      };
+      move(probe(), 150, 150);
+      run(1120);
+      move(probe(), 250, 150);
+      run(ms);
+      const { x } = last(apply);
+      unmount();
+      return x;
+    };
+    for (const ms of [112, 224]) {
+      const slow = after(ms, 16);
+      expect(slow).toBeGreaterThan(60);
+      expect(slow).toBeLessThan(149.9);
+      expect(Math.abs(slow - after(ms, 7))).toBeLessThan(1);
+    }
+  });
+
+  it("lets go when the pointer leaves the box", () => {
+    const moves = watchListeners(window, "pointermove");
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    expect(moves.left).toBe(0);
+    move(probe(), 150, 125);
+    expect(moves.left).toBe(1);
+    settle();
+    move(window, 500, 500);
+    settle();
+    expect(last(apply)).toMatchObject({ x: 50, y: 25, presence: 0 });
+    expect(moves.left).toBe(0);
+  });
+
+  it("lets go when the pointer leaves the window", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    settle();
+    const out = (relatedTarget: EventTarget | null) =>
+      document.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, relatedTarget }));
+    out(document.body);
+    expect(vi.getTimerCount()).toBe(0);
+    out(null);
+    settle();
+    expect(last(apply).presence).toBe(0);
+  });
+
+  it("keeps following over something inside that sticks out", () => {
+    const apply: Apply = vi.fn();
+    render(
+      <Probe apply={apply}>
+        <button type="button">Send</button>
+      </Probe>,
+    );
+    move(probe(), 150, 125);
+    move(button(), 320, 125);
+    settle();
+    expect(last(apply)).toMatchObject({ x: 220, y: 25, presence: 1 });
+  });
+
+  it("lets go when the page scrolls it away from under the pointer", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    settle();
+    rect.mockReturnValue(new DOMRect(100, 900, 200, 100));
+    window.dispatchEvent(new Event("scroll"));
+    settle();
+    expect(last(apply).presence).toBe(0);
+  });
+
+  it("goes on under a still pointer when the page scrolls a little", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    settle();
+    rect.mockReturnValue(new DOMRect(100, 80, 200, 100));
+    window.dispatchEvent(new Event("scroll"));
+    settle();
+    expect(last(apply)).toMatchObject({ x: 50, y: 45, presence: 1 });
+  });
+
+  it("answers within reach, and not beyond", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} reach={32} />);
+    move(window, 340, 150);
+    expect(vi.getTimerCount()).toBe(0);
+    move(window, 330, 150);
+    settle();
+    expect(last(apply)).toMatchObject({ x: 230, y: 50, presence: 1 });
+    move(window, 340, 150);
+    settle();
+    expect(last(apply).presence).toBe(0);
+  });
+
+  it("looks four times a second at most where it is, while the pointer moves out of reach", () => {
+    render(<Probe apply={vi.fn()} reach={32} />);
+    move(window, 500, 500);
+    expect(rect).toHaveBeenCalledTimes(1);
+    for (let i = 0; i < 10; i++) {
+      vi.advanceTimersByTime(20);
+      move(window, 500 + i, 500);
+    }
+    expect(rect).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(60);
+    move(window, 520, 500);
+    expect(rect).toHaveBeenCalledTimes(2);
+  });
+
+  it("ignores touch, and follows a pen", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125, "touch");
+    expect(vi.getTimerCount()).toBe(0);
+    move(probe(), 150, 125, "pen");
+    settle();
+    expect(last(apply).presence).toBe(1);
+  });
+
+  describe("with rivals", () => {
+    /** Two elements that share a light, 40 px apart: 100 to 300 px, and 340 to 540. */
+    function renderTwo() {
+      const rivals: PointerRivals = new Map();
+      const first: Apply = vi.fn();
+      const second: Apply = vi.fn();
+      rect.mockImplementation(function (this: HTMLElement) {
+        return new DOMRect(this.dataset.testid === "second" ? 340 : 100, 100, 200, 100);
+      } as () => DOMRect);
+      const { unmount } = render(
+        <>
+          <Probe name="first" apply={first} reach={32} rivals={rivals} />
+          <Probe name="second" apply={second} reach={32} rivals={rivals} />
+        </>,
+      );
+      /** The presence of both, once a move to `x` has settled. */
+      const at = (x: number) => {
+        move(window, x, 150);
+        settle();
+        return [first, second].map((apply) => apply.mock.lastCall?.[0].presence ?? 0);
+      };
+      return { at, rivals, unmount };
+    }
+
+    it("only the nearest follows, and in a tie the one that has the light keeps it", () => {
+      const { at, rivals, unmount } = renderTwo();
+      expect(at(310)).toEqual([1, 0]);
+      expect(at(320)).toEqual([1, 0]);
+      expect(at(330)).toEqual([0, 1]);
+      expect(at(320)).toEqual([0, 1]);
+      expect(at(900)).toEqual([0, 0]);
+      unmount();
+      expect(rivals.size).toBe(0);
+    });
+
+    // The first element hears the move before the second has been measured.
+    it("knows the nearest from the first move on", () => {
+      expect(renderTwo().at(330)).toEqual([0, 1]);
+    });
+  });
+
+  it('stays where it is on "hold", and lets go on "release"', () => {
+    const apply: Apply = vi.fn();
+    const answer = vi.fn<() => "follow" | "hold" | "release">(() => "follow");
+    render(<Probe apply={apply} answer={answer} />);
+    move(probe(), 150, 125);
+    settle();
+    answer.mockReturnValue("hold");
+    move(probe(), 250, 175);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(last(apply)).toMatchObject({ x: 50, y: 25, presence: 1 });
+    answer.mockReturnValue("release");
+    move(probe(), 250, 175);
+    settle();
+    expect(last(apply)).toMatchObject({ x: 50, y: 25, presence: 0 });
+  });
+
+  it("has no lag with direct", () => {
+    const apply: Apply = vi.fn();
+    const { rerender } = render(<Probe apply={apply} direct />);
+    const second = () => {
+      move(probe(), 150, 125);
+      settle();
+      move(probe(), 250, 175);
+      frame();
+      return last(apply);
+    };
+    expect(second()).toMatchObject({ x: 150, y: 75 });
+    settle();
+    rerender(<Probe apply={apply} />);
+    expect(second().x).toBeLessThan(149);
+  });
+
+  it("goes past both ends with less damping, and not without", () => {
+    const highest = (damping?: number) => {
+      const apply: Apply = vi.fn();
+      const { unmount } = render(<Probe apply={apply} damping={damping} />);
+      move(probe(), 150, 125);
+      settle();
+      unmount();
+      return Math.max(...apply.mock.calls.map(([{ presence }]) => presence));
+    };
+    expect(highest()).toBeLessThanOrEqual(1);
+    expect(highest(0.45)).toBeGreaterThan(1.1);
+  });
+
+  describe("with focus", () => {
+    const renderButton = (options: PointerFollowOptions = { focus: true }) => {
+      const apply: Apply = vi.fn();
+      render(
+        <>
+          <Probe apply={apply} {...options}>
+            <button type="button">Send</button>
+          </Probe>
+          <a href="#next">Next</a>
+        </>,
+      );
+      stubFocusable(button());
+      // A border, which the button's own offsets leave out.
+      Object.defineProperties(probe(), { clientLeft: { value: 2 }, clientTop: { value: 3 } });
+      return apply;
+    };
+
+    it("goes to what has the focus, and out with it", () => {
+      const apply = renderButton();
+      button().focus();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 32, y: 38, presence: 1 });
+      screen.getByRole("link").focus();
+      settle();
+      expect(last(apply).presence).toBe(0);
+    });
+
+    it("takes no notice of focus unless it is asked to", () => {
+      const apply = renderButton({});
+      button().focus();
+      settle();
+      expect(apply).not.toHaveBeenCalled();
+    });
+
+    it("finds focus from before it was attached", () => {
+      const apply: Apply = vi.fn();
+      const focusFirst = (el: HTMLButtonElement | null) => {
+        if (!el) return;
+        stubFocusable(el);
+        el.focus();
+      };
+      render(
+        <Probe apply={apply} focus>
+          <button type="button" ref={focusFirst}>
+            Send
+          </button>
+        </Probe>,
+      );
+      settle();
+      expect(last(apply)).toMatchObject({ x: 30, y: 35, presence: 1 });
+    });
+
+    it("goes back to the focus when the pointer leaves", () => {
+      const apply = renderButton();
+      button().focus();
+      settle();
+      move(probe(), 250, 175);
+      settle();
+      expect(last(apply)).toMatchObject({ x: 150, y: 75, presence: 1 });
+      apply.mockClear();
+      move(window, 500, 500);
+      settle();
+      expect(last(apply)).toMatchObject({ x: 32, y: 38 });
+      for (const [{ presence }] of apply.mock.calls) expect(presence).toBe(1);
+    });
+  });
+
+  it("does nothing under reduced motion", () => {
+    setReducedMotion(true);
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    expect(probe()).not.toHaveAttribute("data-following");
+    move(probe(), 150, 125);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(apply).not.toHaveBeenCalled();
+  });
+
+  it("lets go at once when reduced motion is turned on", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    settle();
+    apply.mockClear();
+    act(() => setReducedMotion(true));
+    expect(apply.mock.calls.map(([{ presence }]) => presence)).toEqual([0]);
+    expect(probe()).not.toHaveAttribute("data-following");
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("leaves nothing", () => {
+    const types = ["pointermove", "pointerenter", "pointerout", "scroll", "resize"];
+    const kept = [window, document].flatMap((on) => types.map((type) => watchListeners(on, type)));
+    const apply: Apply = vi.fn();
+    const { unmount } = render(<Probe apply={apply} />, { wrapper: StrictMode });
+    move(probe(), 150, 125);
+    frame();
+    const el = probe();
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    expect(last(apply).presence).toBe(0);
+    expect(el).not.toHaveAttribute("data-following");
+    expect(kept.map(({ left }) => left)).toEqual(kept.map(() => 0));
+    apply.mockClear();
+    move(el, 150, 125);
+    window.dispatchEvent(new Event("scroll"));
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("uses a changed apply on the next frame, without attaching again", () => {
+    const resize = watchListeners(window, "resize");
+    const first: Apply = vi.fn();
+    const second: Apply = vi.fn();
+    const { rerender } = render(<Probe apply={first} />);
+    move(probe(), 150, 125);
+    frame();
+    rerender(<Probe apply={second} />);
+    expect(first).toHaveBeenCalledTimes(1);
+    frame();
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(second).toHaveBeenCalledTimes(1);
+    expect(resize.added).toBe(1);
+  });
+});

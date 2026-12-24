@@ -1,0 +1,302 @@
+"use client";
+
+import { type RefObject, useCallback, useEffect, useRef } from "react";
+import { useAttach } from "./use-attach.js";
+import { useReducedMotion } from "./use-reduced-motion.js";
+
+export interface PointerFrame {
+  /** Where the light is, in px from the top left corner of the element's border box. */
+  x: number;
+  y: number;
+  /** 0 at rest, 1 while followed. With `damping` below 1 it overshoots both ends a little. */
+  presence: number;
+  /** The element's box in the viewport. A new object each time it is measured. */
+  box: { left: number; top: number; width: number; height: number };
+}
+
+/**
+ * Elements that share one light. Each entry says how far a viewport point is from that element at
+ * rest: 0 inside it, `Infinity` beyond its reach.
+ */
+export type PointerRivals = Map<Element, (x: number, y: number) => number>;
+
+export interface PointerFollowOptions {
+  /** How far outside the element following begins, in px. Default `0`. */
+  reach?: number | undefined;
+  /** Damping ratio of `presence`: 1 settles without overshoot, less springs past. Default `1`. */
+  damping?: number | undefined;
+  /** Use the pointer's position as it is, without a spring. Default `false`. */
+  direct?: boolean | undefined;
+  /**
+   * Also follow the element inside that has visible keyboard focus. The one that is followed has to
+   * be positioned, because places are counted from it. Default `false`.
+   */
+  focus?: boolean | undefined;
+  /** Only the nearest of the elements that share this map follows. Keep it at module level. */
+  rivals?: PointerRivals | undefined;
+  /** Asked on every move that is near enough. `"hold"` ignores the move, `"release"` lets go. */
+  answer?: ((event: PointerEvent) => "follow" | "hold" | "release") | undefined;
+}
+
+interface Spring {
+  x: number;
+  v: number;
+}
+
+/** One damped spring. Steps of at most 1/240 s, so it moves the same at 60 Hz and 144 Hz. */
+function step(s: Spring, target: number, rate: number, damping: number, dt: number): void {
+  const n = Math.max(1, Math.ceil(dt * 240));
+  const h = dt / n;
+  for (let i = 0; i < n; i++) {
+    s.v += (rate * rate * (target - s.x) - 2 * damping * rate * s.v) * h;
+    s.x += s.v * h;
+  }
+}
+
+/**
+ * Follows a mouse or pen over (or near) an element and calls `apply` once a frame until it has
+ * settled. `apply` writes custom properties itself, so nothing renders while the pointer moves.
+ * Attaches nothing under reduced motion; `data-following` marks the element while it does.
+ */
+export function usePointerFollow(
+  ref: RefObject<HTMLElement | null>,
+  apply: (frame: PointerFrame) => void,
+  {
+    reach = 0,
+    damping = 1,
+    direct = false,
+    focus = false,
+    rivals,
+    answer,
+  }: PointerFollowOptions = {},
+): void {
+  const reduced = useReducedMotion();
+  const latest = useRef({ apply, answer });
+  useEffect(() => {
+    latest.current = { apply, answer };
+  });
+
+  const attach = useCallback(
+    (el: HTMLElement) => {
+      if (reduced) return undefined;
+
+      const x: Spring = { x: 0, v: 0 };
+      const y: Spring = { x: 0, v: 0 };
+      const p: Spring = { x: 0, v: 0 };
+      let tx = 0; // Where the light should be, and whether it should show.
+      let ty = 0;
+      let tp = 0;
+      let cx = 0; // The pointer, in viewport pixels.
+      let cy = 0;
+      let source: "pointer" | "focus" = "pointer";
+      let gliding = false;
+      let box: PointerFrame["box"] | undefined;
+      let readAt = 0;
+      let dirty = true;
+      let frame = 0;
+      let last = 0;
+
+      const measure = () => {
+        const r = el.getBoundingClientRect();
+        readAt = performance.now();
+        dirty = false;
+        box = { left: r.left, top: r.top, width: r.width, height: r.height };
+        return box;
+      };
+      /** How far a viewport point is from the box at rest: 0 inside it, Infinity beyond its reach. */
+      const gap = (px: number, py: number) => {
+        if (!box?.width) return Infinity;
+        const dx = Math.max(box.left - px, 0, px - box.left - box.width);
+        const dy = Math.max(box.top - py, 0, py - box.top - box.height);
+        return dx > reach || dy > reach ? Infinity : Math.hypot(dx, dy);
+      };
+      const holds = (target: EventTarget | null | undefined) =>
+        target instanceof Node && el.contains(target);
+      /** Another element that shares the light is nearer. In a tie, the one that has it keeps it. */
+      const beaten = (own: number) => {
+        for (const [other, its] of rivals ?? []) {
+          const far = other === el ? Infinity : its(cx, cy);
+          if (far < own || (far === own && far < Infinity && !tp)) return true;
+        }
+        return false;
+      };
+      const focused = (): HTMLElement | undefined => {
+        const target = focus ? document.activeElement : null;
+        return target instanceof HTMLElement &&
+          el.contains(target) &&
+          target.matches(":focus-visible")
+          ? target
+          : undefined;
+      };
+      /** Turns the pointer or the focused element into a target inside the box. */
+      const locate = (from: PointerFrame["box"]) => {
+        if (source === "pointer") {
+          tx = cx - from.left;
+          ty = cy - from.top;
+          return;
+        }
+        const target = focused();
+        if (!target) return;
+        // Offsets leave transforms out, so an effect that moves the target can't chase itself.
+        tx = target.offsetWidth / 2;
+        ty = target.offsetHeight / 2;
+        if (target === el) return;
+        tx += el.clientLeft;
+        ty += el.clientTop;
+        for (
+          let n: Element | null = target;
+          n instanceof HTMLElement && n !== el;
+          n = n.offsetParent
+        ) {
+          tx += n.offsetLeft;
+          ty += n.offsetTop;
+        }
+      };
+      const tick = (now: number) => {
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+        last = now;
+        let current = box;
+        if (dirty || !current) {
+          current = measure();
+          // Scrolled out from under a still pointer: no pointermove will say so.
+          const left = tp && source === "pointer" && gap(cx, cy) === Infinity;
+          if (left && !holds(document.elementFromPoint?.(cx, cy))) drop();
+          else locate(current);
+        }
+        if (gliding) {
+          step(x, tx, 26, 1, dt);
+          step(y, ty, 26, 1, dt);
+        } else {
+          x.x = tx;
+          y.x = ty;
+          x.v = y.v = 0;
+        }
+        step(p, tp, tp ? 20 : 16, damping, dt);
+        const still =
+          Math.abs(x.x - tx) < 0.1 &&
+          Math.abs(y.x - ty) < 0.1 &&
+          Math.abs(x.v) + Math.abs(y.v) < 2 &&
+          Math.abs(p.x - tp) < 0.002 &&
+          Math.abs(p.v) < 0.02;
+        if (still) {
+          x.x = tx;
+          y.x = ty;
+          p.x = tp;
+          x.v = y.v = p.v = 0;
+        }
+        latest.current.apply({ x: x.x, y: y.x, presence: p.x, box: current });
+        frame = still ? 0 : requestAnimationFrame(tick);
+      };
+      const wake = () => {
+        if (frame) return;
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      };
+      const aim = (from: PointerFrame["box"], glide: boolean) => {
+        // Nothing showing yet: begin at the target, so the light never flies in from its last place.
+        const fresh = tp === 0 && p.x < 0.05;
+        locate(from);
+        tp = 1;
+        gliding = glide && !fresh;
+        if (fresh) {
+          x.x = tx;
+          y.x = ty;
+          x.v = y.v = 0;
+        }
+        wake();
+      };
+      const toFocus = () => {
+        if (!focused()) return false;
+        source = "focus";
+        aim(measure(), true);
+        return true;
+      };
+      const release = () => {
+        if (!tp) return;
+        tp = 0;
+        wake();
+      };
+
+      const move = (event: PointerEvent) => {
+        if (event.pointerType === "touch") return;
+        let current = box;
+        const arriving = event.type === "pointerenter" || performance.now() - readAt > 250;
+        if (dirty || !current || (tp === 0 && arriving)) current = measure();
+        cx = event.clientX;
+        cy = event.clientY;
+        const own = gap(cx, cy);
+        // The box at rest decides, not the browser's hit test alone: an edge that tilts away from
+        // under the pointer is not a leave.
+        const here = own < Infinity || holds(event.target);
+        const reply =
+          here && !beaten(own) ? (latest.current.answer?.(event) ?? "follow") : "release";
+        if (reply === "hold") return;
+        if (reply === "release") {
+          drop();
+          return;
+        }
+        source = "pointer";
+        aim(current, !direct);
+        // Adding the same listener again changes nothing.
+        if (!reach) window.addEventListener("pointermove", move, { passive: true });
+      };
+      // No pointerenter comes for a pointer that was already inside, so a move there starts it too.
+      const start = (event: PointerEvent) => {
+        if (!tp || source === "focus") move(event);
+      };
+      /** The pointer is gone. The light goes out, or to what has the focus. */
+      const drop = () => {
+        if (!reach) window.removeEventListener("pointermove", move);
+        if (source === "pointer" && !toFocus()) release();
+      };
+      const out = (event: PointerEvent) => {
+        // No related target: the pointer left the window.
+        if (!event.relatedTarget && event.pointerType !== "touch") drop();
+      };
+      const focusOut = (event: FocusEvent) => {
+        if (source === "focus" && !holds(event.relatedTarget)) release();
+      };
+      const stale = () => {
+        dirty = true;
+        if (tp) wake();
+      };
+
+      rivals?.set(el, (px, py) => {
+        // A rival may ask before this element has heard the same move itself.
+        if (dirty || !box) measure();
+        return gap(px, py);
+      });
+      if (reach) window.addEventListener("pointermove", move, { passive: true });
+      else {
+        el.addEventListener("pointerenter", move);
+        el.addEventListener("pointermove", start, { passive: true });
+      }
+      document.addEventListener("pointerout", out);
+      if (focus) {
+        el.addEventListener("focusin", toFocus);
+        el.addEventListener("focusout", focusOut);
+      }
+      window.addEventListener("scroll", stale, { passive: true, capture: true });
+      window.addEventListener("resize", stale);
+      el.setAttribute("data-following", "");
+      if (focus) toFocus(); // Something inside may have had the focus before this ran.
+
+      return () => {
+        window.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerenter", move);
+        el.removeEventListener("pointermove", start);
+        document.removeEventListener("pointerout", out);
+        el.removeEventListener("focusin", toFocus);
+        el.removeEventListener("focusout", focusOut);
+        window.removeEventListener("scroll", stale, { capture: true });
+        window.removeEventListener("resize", stale);
+        rivals?.delete(el);
+        cancelAnimationFrame(frame);
+        if (box) latest.current.apply({ x: tx, y: ty, presence: 0, box });
+        el.removeAttribute("data-following");
+      };
+    },
+    [reach, damping, direct, focus, rivals, reduced],
+  );
+  useAttach(ref, attach);
+}
