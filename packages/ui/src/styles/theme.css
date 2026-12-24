@@ -6,7 +6,8 @@
  */
 @import "./tokens.css";
 
-@theme inline {
+/* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
+@theme default inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

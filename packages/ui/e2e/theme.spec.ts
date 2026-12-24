@@ -85,6 +85,26 @@ for (const foreground of ["oklch(0.985 0 0)", "0 0% 98%"]) {
   });
 }
 
+const own = ":root { --primary: rgb(0, 100, 0) } .dark { --primary: rgb(0, 200, 0) }";
+for (const [where, css, order] of [
+  ["above ours", own, "first"],
+  ["in a layer", `@layer base { ${own} }`, "last"],
+] as const) {
+  test(`an app's own colours win from a stylesheet ${where}`, async ({ page }) => {
+    for (const dark of [false, true]) {
+      await open(page, { host: css, dark });
+      if (order === "first")
+        await page.evaluate(() =>
+          document.head.prepend(document.styleSheets[1]?.ownerNode as Node),
+        );
+      const primary = page
+        .locator("html")
+        .evaluate((html) => getComputedStyle(html).getPropertyValue("--primary"));
+      expect((await primary).trim()).toBe(dark ? "rgb(0, 200, 0)" : "rgb(0, 100, 0)");
+    }
+  });
+}
+
 /** The corners of a card, a dialog, a popover and an input. */
 async function corners(page: Page) {
   const corner = (slot: string) =>

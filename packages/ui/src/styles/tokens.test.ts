@@ -349,7 +349,14 @@ describe("theme tokens", () => {
 
   // `:root` matches nothing in a shadow tree. There the host element carries the tokens.
   it("sets both modes on a shadow root's host too", () => {
-    expect(css).toMatch(/^:host,\s+:root \{/m);
-    expect(css).toMatch(/^:host\(\.dark\),\s+\.dark \{/m);
+    expect(css).toMatch(/^ {2}:host,\s+:root \{/m);
+    expect(css).toMatch(/^ {2}:host\(\.dark\),\s+\.dark \{/m);
+  });
+
+  // An app may have its own values in `@layer base`. One of ours outside a layer would beat them.
+  it("sets every value in Tailwind's lowest layer", () => {
+    const outside = css.replace(/^@layer theme \{[\s\S]*?^\}/m, "");
+    expect(outside).toContain("color-scheme: dark;");
+    expect(outside).not.toMatch(/^\s*--/m);
   });
 });
