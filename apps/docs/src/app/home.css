@@ -135,6 +135,10 @@
   height: 0;
   --x: calc(22px + var(--t) * (100% - 44px));
 }
+/* It goes under the header like the rest of the page, and not over the buttons in it. */
+.home-lamp[data-leaving] {
+  z-index: 19;
+}
 .home-strip {
   /* All of its colours at the top of the page, where it is to be found, and a light round the thumb after. */
   --home-reach: 400vw;
