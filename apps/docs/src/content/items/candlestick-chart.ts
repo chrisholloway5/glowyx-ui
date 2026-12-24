@@ -129,7 +129,7 @@ export default {
     {
       id: "many-rows",
       title: "Many rows",
-      text: "Where more than 400 rows show, two, three or more of them become one candle, with the first open, the highest high, the lowest low, the last close and the sum of the volume. Its name says so, such as Mar 1, 2023 to Mar 3, 2023, 3 rows. Zoom in with `range`, and each row has its own candle again.",
+      text: "Where more than 400 rows show, two, three or more of them become one candle, with the first open, the highest high, the lowest low, the last close and the sum of the volume. Its name says so, such as Mar 1, 2023 to Mar 3, 2023, 3 rows. Zoom in with `range` or a `ChartZoom`, and each row has its own candle again.",
     },
     {
       id: "wrong-rows",
