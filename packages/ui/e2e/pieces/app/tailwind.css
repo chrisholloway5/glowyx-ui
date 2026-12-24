@@ -1,0 +1,11 @@
+/* As the docs site writes it: an app with Tailwind that has the whole library. */
+@import "tailwindcss" source(none);
+@import "glowyx-ui/theme.css";
+
+@source "../../../../../apps/docs/src/examples";
+@source "../../../../../apps/docs/src/variants";
+@source "../../../../../apps/docs/src/blocks";
+@source "../faults";
+
+/* The examples' own `dark:` classes follow the class, too. */
+@custom-variant dark (&:where(.dark, .dark *));

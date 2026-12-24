@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
-// What a broken effect may do, for the tests of the helpers in e2e/effects/page.ts.
+// What a broken effect may do, for the tests of the helpers in page.ts.
 
 const Broken = ({ css = "", children }: { css?: string; children?: ReactNode }) => (
   <div data-glowyx-helpers="" className="glowyx">

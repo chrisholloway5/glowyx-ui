@@ -1,4 +1,4 @@
-// One of everything, in the states that draw the most: scope.spec.ts looks for an element with a
+// Most of the components, in the states that draw the most: scope.spec.ts looks for an element with a
 // class of ours that nothing marks as ours, and contrast.spec.ts for text that can't be read. The
 // page's own elements have no classes.
 import * as ui from "glowyx-ui";
@@ -396,9 +396,6 @@ function App() {
     </>
   );
 }
-
-// For the spec: every component there is, so that a new one can't be left out of this page.
-Object.assign(window, { components: Object.keys(ui).filter((name) => /^[A-Z]/.test(name)) });
 
 const root = document.getElementById("root");
 if (root) createRoot(root).render(<App />);

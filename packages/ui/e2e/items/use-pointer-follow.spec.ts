@@ -2,7 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
 // What jsdom can't show, because it has no layout and sends focusout where Firefox and Safari don't.
-const open = fixture("pointer-follow");
+const open = fixture("../items/use-pointer-follow.fixture");
 
 const presence = (page: Page, card: string) =>
   expect.poll(async () => Number(await page.getByTestId(card).getAttribute("data-presence")));
@@ -18,9 +18,9 @@ async function offFrom(page: Page, card: string, target: Locator): Promise<numbe
   return box ? off(page, card, box.x + box.width / 2, box.y + box.height / 2) : Number.NaN;
 }
 
-test("the light stays under the pointer when the page shifts, and goes out beside the card", async ({
-  page,
-}) => {
+test("the light stays under the pointer when the page shifts, and goes out beside the card", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page);
   const before = await page.getByTestId("card").boundingBox();
   if (!before) throw new Error("The card has no box");
@@ -41,7 +41,9 @@ test("the light stays under the pointer when the page shifts, and goes out besid
   await presence(page, "card").toBe(0);
 });
 
-test("a card that turns itself doesn't let go of a pointer at its edge", async ({ page }) => {
+test("a card that turns itself doesn't let go of a pointer at its edge", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page);
   const card = page.getByTestId("tilted");
   const box = await card.boundingBox();
@@ -63,7 +65,9 @@ test("a card that turns itself doesn't let go of a pointer at its edge", async (
   expect(await card.getAttribute("data-least")).toBe("1");
 });
 
-test("the light goes to what has the focus in a panel that has scrolled", async ({ page }) => {
+test("the light goes to what has the focus in a panel that has scrolled", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page);
   for (const name of ["One", "Four", "Eight", "Two"]) {
     const item = page.getByRole("button", { name });
@@ -74,7 +78,9 @@ test("the light goes to what has the focus in a panel that has scrolled", async 
   }
 });
 
-test("the light goes out with a focused button that is taken away", async ({ page }) => {
+test("the light goes out with a focused button that is taken away", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page);
   await page.getByRole("button", { name: "Dismiss" }).focus();
   await presence(page, "offer").toBe(1);
@@ -83,7 +89,9 @@ test("the light goes out with a focused button that is taken away", async ({ pag
   await presence(page, "offer").toBe(0);
 });
 
-test("the light follows a focused field that an error line moves down", async ({ page }) => {
+test("the light follows a focused field that an error line moves down", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page);
   const field = page.getByRole("textbox", { name: "Email" });
   await field.focus();

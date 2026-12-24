@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "./support.js";
 
@@ -39,17 +37,10 @@ function strays(page: Page) {
 
 // styles.css can keep its utilities off the rest of the page only if each of our elements is marked:
 // with a data-slot, or with the class glowyx, as the effects, buttonVariants() and toggleVariants() do.
+// The check "marked" of e2e/pieces asks this of each piece as its page opens. Here it is asked with every
+// popup open, a chart's tooltip shown and the toasts up. A new piece needs no line in the fixture.
 test("everything drawn with a class of ours is marked as ours", async ({ page }) => {
   await open(page);
-  const source = readFileSync(join(import.meta.dirname, "fixture", "scope.tsx"), "utf8");
-  const components = await page.evaluate(
-    () => (window as unknown as { components: string[] }).components,
-  );
-  expect(
-    components.filter((name) => !new RegExp(`<ui\\.${name}\\b`).test(source)),
-    "components the fixture leaves out",
-  ).toEqual([]);
-
   await expect(page.locator("[data-slot=avatar-image]")).toBeVisible();
   await expect(page.locator("[data-slot=scroll-area-thumb]")).toHaveCount(2);
   expect.soft(await strays(page), "the page").toEqual([]);

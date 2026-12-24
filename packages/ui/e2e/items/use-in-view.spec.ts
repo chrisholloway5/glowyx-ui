@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { effectPage } from "./page.js";
+import { itemPage } from "./page.js";
 
-const { open } = effectPage("use-in-view");
+const { open } = itemPage("use-in-view");
 
-test("useInView notices an element that mounts late, and that it goes away", async ({ page }) => {
+test("useInView notices an element that mounts late, and that it goes away", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "LateSection");
   const answer = page.getByTestId("late");
   const load = page.getByRole("button", { name: "Load" });

@@ -4,8 +4,10 @@ import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
 
+/** For a spec that is content with one of the piece's examples: openPiece(page, { id, show }). */
+export { openPiece } from "../pieces/page.js";
+
 const here = import.meta.dirname;
-const fixtures = join(here, "..", "fixture", "effects");
 
 /** An app's ordinary reset, in no layer. The body keeps no margin with either host, so that both give a scene the same room. */
 const reset =
@@ -26,7 +28,7 @@ async function bundle(slug: string, code: string, server: boolean): Promise<stri
   const result = await build({
     configFile: false,
     logLevel: "error",
-    root: fixtures,
+    root: here,
     define: { "process.env.NODE_ENV": JSON.stringify("development") },
     oxc: { jsx: { runtime: "automatic" } },
     plugins: [
@@ -35,7 +37,7 @@ async function bundle(slug: string, code: string, server: boolean): Promise<stri
         resolveId: (id) => (id === entry ? id : undefined),
         load: (id) =>
           id === entry
-            ? `import * as scenes from ${JSON.stringify(join(fixtures, `${slug}.tsx`))};\n${code}`
+            ? `import * as scenes from ${JSON.stringify(join(here, `${slug}.fixture.tsx`))};\n${code}`
             : undefined,
       },
     ],
@@ -103,12 +105,12 @@ export interface PageChecks {
 }
 
 /**
- * fixture/effects/<slug>.tsx, whose exported components are its scenes: rendered to HTML in Node, and
+ * items/<slug>.fixture.tsx, whose exported components are its scenes: rendered to HTML in Node, and
  * hydrated in the page from the built package, with styles.css and no Tailwind. Call this once at the
  * top of a spec file. It also fails every test of that file that leaves an error or a warning in the
  * console, a hydration mismatch included.
  */
-export function effectPage(slug: string) {
+export function itemPage(slug: string) {
   let built: Built;
   let styles = "";
   const errors: string[] = [];
@@ -138,7 +140,7 @@ export function effectPage(slug: string) {
       { hydrate = "now", host = "none", dark = false, dir = "ltr" }: OpenOptions = {},
     ): Promise<Locator> {
       // A real address, so that the page has a first paint of its own and init scripts run.
-      const url = `http://127.0.0.1:4320/effects-fixture/${slug}/${scene}`;
+      const url = `http://127.0.0.1:4320/items-fixture/${slug}/${scene}`;
       const load =
         hydrate === "never"
           ? ""
@@ -167,6 +169,9 @@ export function effectPage(slug: string) {
     },
   };
 }
+
+/** The same under the name that the effects' specs use. */
+export const effectPage = itemPage;
 
 const running = (root: Locator) =>
   root.evaluate(
@@ -612,14 +617,14 @@ export function printProblems(root: Locator): Promise<string[]> {
   });
 }
 
-/** The checks that are the same for every effect. What stays readable without script is for each effect's own spec. */
+/** The checks that are the same for every effect, in every engine. What stays readable without script is for each effect's own spec. */
 export function testEffectPage(
   slug: string,
-  open: ReturnType<typeof effectPage>["open"],
+  open: ReturnType<typeof itemPage>["open"],
   { scene, continuous = false, settle }: PageChecks,
 ): void {
   // The group says in a report which effect failed.
-  test.describe(slug, () => {
+  test.describe(slug, { tag: "@engines" }, () => {
     test("nothing runs under reduced motion, with script or without", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       for (const hydrate of ["never", "now"] as const) {

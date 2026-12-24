@@ -66,6 +66,20 @@
           }
         }
       }
+    },
+    {
+      "includes": [
+        "apps/docs/src/examples/**",
+        "apps/docs/src/variants/**",
+        "apps/docs/src/blocks/**"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off"
+          }
+        }
+      }
     }
   ]
 }

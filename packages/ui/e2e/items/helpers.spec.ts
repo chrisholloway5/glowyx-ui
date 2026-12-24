@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import {
   contrastNextToText,
-  effectPage,
   expectNothingMoves,
   expectPausedStill,
+  itemPage,
   pieces,
   printProblems,
   states,
@@ -11,15 +11,17 @@ import {
 } from "./page.js";
 
 // The helpers judge every effect, so what they let through goes unseen. These are effects that they must refuse.
-const { open } = effectPage("helpers");
+const { open } = itemPage("helpers");
 
-test("the browser has a mouse, whatever the machine has", async ({ page }) => {
+test("the browser has a mouse, whatever the machine has", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Texts");
   const mouse = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
   expect(await page.evaluate(mouse)).toBe(true);
 });
 
-test("contrast is that of the colour an element has itself", async ({ page }) => {
+test("contrast is that of the colour an element has itself", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Texts");
   const text = page.getByTestId("own");
   const [found = 0] = await contrastNextToText(page, text, [0]);
@@ -28,28 +30,34 @@ test("contrast is that of the colour an element has itself", async ({ page }) =>
   expect(await worstContrast(page, text, "var(--ink)", [0])).toBeCloseTo(found, 5);
 });
 
-test("contrast is that of the paint, in the faintest word", async ({ page }) => {
+test("contrast is that of the paint, in the faintest word", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Texts");
   const read = (id: string) => contrastNextToText(page, page.getByTestId(id), [0]);
   expect(await read("plain")).toEqual([21]);
   for (const id of ["fill", "inner"]) expect((await read(id))[0], id).toBeLessThan(1.2);
 });
 
-test("contrast is not given for words that are faint or not there", async ({ page }) => {
+test("contrast is not given for words that are faint or not there", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Texts");
   const read = (id: string) => contrastNextToText(page, page.getByTestId(id), [0]);
   for (const id of ["faint", "faint-parent"]) await expect(read(id), id).rejects.toThrow("opacity");
   await expect(contrastNextToText(page, page.locator("p"), [0])).rejects.toThrow("No words");
 });
 
-test("words painted by their background are not taken for the paper", async ({ page }) => {
+test("words painted by their background are not taken for the paper", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Texts");
   const heading = page.getByTestId("light");
   expect(await contrastNextToText(page, heading, [0])).toEqual([21]);
   expect(await worstContrast(page, heading, "black", [0])).toBe(21);
 });
 
-test("a contrast reading leaves the page as it was", async ({ page }) => {
+test("a contrast reading leaves the page as it was", { tag: "@engines" }, async ({ page }) => {
   const pause = () => page.getByRole("button", { name: "Pause motion" }).click();
   for (const scene of ["Pauses", "NeverPauses"]) {
     const root = await open(page, scene);
@@ -68,7 +76,7 @@ test("a contrast reading leaves the page as it was", async ({ page }) => {
   }
 });
 
-test("words that nobody can see on paper are a problem", async ({ page }) => {
+test("words that nobody can see on paper are a problem", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   for (const scene of ["PrintsWords", "PrintsOneOfTwo"]) {
     expect(await printProblems(await open(page, scene)), scene).toEqual([]);
@@ -84,7 +92,9 @@ test("words that nobody can see on paper are a problem", async ({ page }) => {
   }
 });
 
-test("a short animation counts as motion, and so does what script moves", async ({ page }) => {
+test("a short animation counts as motion, and so does what script moves", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expectNothingMoves(page, () => open(page, "Still"));
   for (const scene of ["Short", "Script"]) {
@@ -93,7 +103,7 @@ test("a short animation counts as motion, and so does what script moves", async 
   }
 });
 
-test("a reset that changes ::before is noticed", async ({ page }) => {
+test("a reset that changes ::before is noticed", { tag: "@engines" }, async ({ page }) => {
   const plain = await pieces(await open(page, "Padded"), "helpers");
   const reset = await pieces(await open(page, "Padded", { host: "reset" }), "helpers");
   expect(reset).not.toEqual(plain);
