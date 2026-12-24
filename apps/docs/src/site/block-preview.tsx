@@ -7,14 +7,11 @@ export function BlockPreview({
   id,
   label,
   code,
-  children,
 }: {
   id: string;
   label: string;
   /** The block's files. */
   code: ReactNode;
-  /** The block itself. */
-  children: ReactNode;
 }) {
   return (
     <Tabs
@@ -22,11 +19,7 @@ export function BlockPreview({
       items={[
         {
           title: "Preview",
-          content: (
-            <BlockFrame fullPage={`/blocks/${id}/`} label={label}>
-              {children}
-            </BlockFrame>
-          ),
+          content: <BlockFrame fullPage={`/blocks/${id}/`} label={label} />,
         },
         { title: "Code", content: code },
       ]}

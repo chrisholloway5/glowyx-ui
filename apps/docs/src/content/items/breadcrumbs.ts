@@ -54,6 +54,7 @@ export default {
     { component: "BreadcrumbsSeparator", rows: breadcrumbsSeparatorProps },
     { component: "BreadcrumbsEllipsis", rows: breadcrumbsEllipsisOwnProps },
   ],
+  // It has one look, whatever the number of pages.
   variants: null,
   keyboard: [{ keys: "Tab", action: "Moves between the links in the trail." }],
   accessibility:

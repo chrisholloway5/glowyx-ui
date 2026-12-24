@@ -96,7 +96,12 @@ export default {
       inherits: everyPropOf("checkbox-group", "Base UI Checkbox Group"),
     },
   ],
-  variants: null,
+  variants: {
+    axes: {
+      checked: ["unchecked", "checked", "in part"],
+      state: ["default", "invalid", "disabled"],
+    },
+  },
   keyboard: [{ keys: "Space", action: "Checks or unchecks the box." }],
   accessibility:
     "Name it with an enclosing Label or FieldLabel. When its text holds links, put the whole sentence in one span, or it breaks into columns. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",

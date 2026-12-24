@@ -38,7 +38,7 @@ export default {
     "export function WeeklySales() {\n  const sales = [1480, 1620, 1550, 1790, 1860, 2040, 2140];\n\n  return (\n    <p>\n      $12,480 <Sparkline data={sales} /> up 8% on last week\n    </p>\n  );\n}",
   examples: ["sparkline-basic", "sparkline-area"],
   props: [{ component: "Sparkline", rows: sparklineProps, inherits: renderNote("span") }],
-  variants: null,
+  variants: { axes: { area: [false, true] } },
   notes: [
     {
       id: "layout",

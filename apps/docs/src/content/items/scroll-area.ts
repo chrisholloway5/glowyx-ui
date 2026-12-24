@@ -38,6 +38,7 @@ export default {
       inherits: everyPropOf("scroll-area", "Base UI Scroll Area"),
     },
   ],
+  // Its bars follow what it holds.
   variants: null,
   notes: [
     {

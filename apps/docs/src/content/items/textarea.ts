@@ -46,7 +46,7 @@ export default {
       inherits: everyPropOf("input", "Base UI Input"),
     },
   ],
-  variants: null,
+  variants: { axes: { state: ["default", "invalid", "disabled"] } },
   accessibility:
     "Label it like Input. autoGrow uses CSS field-sizing; in browsers without it, the field keeps its height and scrolls. Give it a max height so it cannot push the page down without limit.",
   motion:

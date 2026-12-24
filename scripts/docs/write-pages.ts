@@ -1,6 +1,7 @@
 /**
- * Writes a route for every piece into apps/docs/src/app. `npm run dev` and `npm run build` in
- * apps/docs run it first, and Git ignores what it writes.
+ * Writes a route for every piece into apps/docs/src/app, and the sidebar's list into
+ * apps/docs/src/generated. `npm run dev` and `npm run build` in apps/docs run it first, and Git
+ * ignores what it writes.
  *
  * One route with a parameter would do for all of them, but Next.js puts whatever a route can show
  * into the script of each page made from it. With a route of its own, a page holds its own examples.
@@ -17,7 +18,13 @@ import {
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Item, PageItem } from "../../apps/docs/src/content/item.ts";
-import { hasPage, kinds } from "../../apps/docs/src/content/kinds.ts";
+import {
+  categories,
+  hasPage,
+  isDrawn,
+  itemHref,
+  kinds,
+} from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
 
 const HEAD = "// Written by scripts/docs/write-pages.ts. Don't edit it.\n";
@@ -58,9 +65,9 @@ function pagesOf(item: PageItem): [path: string, text: string][] {
       [
         main,
         route(
-          [block, entry, template("BlockPage", "block-page"), tools],
+          [entry, template("BlockPage", "block-page"), tools],
           "metadataOf(item)",
-          `<BlockPage item={item}>\n      <${pascal(id)} />\n    </BlockPage>`,
+          "<BlockPage item={item} />",
         ),
       ],
       [
@@ -115,22 +122,89 @@ function pagesOf(item: PageItem): [path: string, text: string][] {
     (example) => `import ${pascal(example)} from "@/examples/${example}.tsx";`,
   );
   const drawn = item.examples.map((example) => `${quote(example)}: ${pascal(example)}`).join(", ");
+  const variants = isDrawn(item) && item.variants !== null;
+  const table: [string, string][] = [
+    [
+      `${folder}/variants.tsx`,
+      // A client file, so that the drawings are loaded when somebody opens the table.
+      `${HEAD}"use client";
+
+import { VariantsTable, type VariantsTableProps } from "@/site/variants-table";
+
+const load = () => import("@/variants/${id}.tsx");
+
+export function Variants(props: Omit<VariantsTableProps, "load">) {
+  return <VariantsTable load={load} {...props} />;
+}
+`,
+    ],
+  ];
   return [
     [
       main,
       route(
-        [entry, ...examples, template(name, file), tools],
+        [
+          entry,
+          ...examples,
+          template(name, file),
+          tools,
+          ...(variants ? [`import { Variants } from "./variants";`] : []),
+        ],
         "metadataOf(item)",
-        `<${name} item={item} examples={{ ${drawn} }} />`,
+        `<${name} item={item} examples={{ ${drawn} }}${variants ? " variants={Variants}" : ""} />`,
       ),
     ],
+    ...(variants ? table : []),
   ];
+}
+
+/** The folders of /docs/ that hold these pieces' pages. */
+const foldersOf = (items: readonly PageItem[]) => [
+  ...new Set(items.flatMap(({ kind }) => kinds[kind].page ?? [])),
+];
+
+/** The page that lists all pieces whose pages stand in one folder, such as /docs/hooks/. */
+function overviewOf(folder: string): [path: string, text: string] {
+  return [
+    `app/docs/(pieces)/${folder}/page.tsx`,
+    route(
+      [`import { Overview, overviewMetadata } from "@/site/pages/overview";`],
+      `overviewMetadata(${quote(folder)})`,
+      `<Overview page=${quote(folder)} />`,
+    ),
+  ];
+}
+
+/** What the sidebar lists: each category with its pages, and the pages with all pieces of a kind. */
+function navOf(items: readonly PageItem[]): string {
+  const groups = Object.entries(categories).flatMap(([id, title]) => {
+    const pages = items
+      .filter((item) => item.category === id)
+      .map((item) => [itemHref(item).replace("/docs/", ""), item.title]);
+    return pages.length > 0 ? [JSON.stringify({ id, title, pages })] : [];
+  });
+  const overviews = foldersOf(items).map((folder) => {
+    const kind = Object.values(kinds).find(({ page }) => page === folder);
+    return JSON.stringify([`${folder}/`, kind?.title]);
+  });
+  return `${HEAD}import type { NavCategory, NavPage } from "../site/nav";
+
+export const nav: readonly NavCategory[] = [
+  ${groups.join(",\n  ")},
+];
+
+export const overviews: readonly NavPage[] = [${overviews.join(", ")}];
+`;
 }
 
 /** Every file to write, by its path in apps/docs/src. */
 export function generatedFiles(all: readonly Item[]): Map<string, string> {
   const items = all.filter(hasPage);
-  return new Map([...items.flatMap(pagesOf)]);
+  return new Map([
+    ...items.flatMap(pagesOf),
+    ...foldersOf(items).map(overviewOf),
+    ["generated/nav.ts", navOf(items)] as const,
+  ]);
 }
 
 function filesIn(folder: string): string[] {

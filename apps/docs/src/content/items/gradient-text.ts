@@ -50,6 +50,7 @@ export default {
   examples: ["gradient-text-basic", "gradient-text-custom"],
   exampleTitles: { "gradient-text-custom": "Custom colours" },
   props: [{ component: "GradientText", rows: gradientTextProps, inherits: renderNote("span") }],
+  // Its props take any colours and pace, so there are no looks to list.
   variants: null,
   accessibility:
     "Screen readers read the words as usual, and people can select and copy them. The default colours keep 4.5:1 contrast in light and dark mode.",

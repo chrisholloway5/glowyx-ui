@@ -2,7 +2,6 @@
 
 import type { ComponentType } from "react";
 
-/** Every example that a piece names. */
 export const examples = {
   "accordion-basic": () => import("../examples/accordion-basic.tsx"),
   "accordion-multiple": () => import("../examples/accordion-multiple.tsx"),

@@ -92,7 +92,7 @@ export default {
     { component: "AccordionTrigger", rows: accordionTriggerProps },
     { component: "AccordionContent", rows: accordionContentProps },
   ],
-  variants: null,
+  variants: { axes: { open: ["closed", "one open", "all open"], state: ["default", "disabled"] } },
   keyboard: [
     { keys: "Enter or Space", action: "Opens or closes the focused section." },
     { keys: "Tab", action: "Moves to the next trigger, or into an open section." },

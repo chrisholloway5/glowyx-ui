@@ -66,9 +66,22 @@ describe("generatedFiles", () => {
     }
   });
 
+  it("loads the drawings of its variants from a file beside it, for the pieces that have some", () => {
+    const files = generatedFiles(all);
+    for (const item of all) {
+      if (!("variants" in item)) continue;
+      const beside = files.get(page(`components/${item.id}`).replace("page.tsx", "variants.tsx"));
+      if (item.variants) expect(beside).toContain(`import("@/variants/${item.id}.tsx")`);
+      else expect(beside, item.id).toBeUndefined();
+      expect(files.get(page(`components/${item.id}`))).not.toContain("@/variants/");
+    }
+  });
+
   it("gives a block its page, and one where it stands alone", () => {
     const files = generatedFiles([block]);
-    expect(files.get(page("blocks/pricing-3"))).toContain("<BlockPage item={item}>");
+    expect(files.get(page("blocks/pricing-3"))).toContain("<BlockPage item={item} />");
+    // Its page shows the other one in a frame, so it doesn't carry the block's code.
+    expect(files.get(page("blocks/pricing-3"))).not.toContain("@/blocks/");
     expect(files.get("app/blocks/(pieces)/pricing-3/page.tsx")).toContain(
       'import { Pricing3 } from "@/blocks/pricing-3/pricing-3.tsx";',
     );
@@ -78,6 +91,17 @@ describe("generatedFiles", () => {
     expect(generatedFiles([font]).get(page("fonts/jetbrains-mono"))).toContain(
       'const font = JetBrains_Mono({ subsets: ["latin"], weight: ["400","700"], display: "swap" });',
     );
+  });
+
+  it("lists the pieces of each folder on a page of their own, and all of them in the sidebar", () => {
+    const files = generatedFiles([block, font]);
+    expect(files.get(page("blocks"))).toContain('<Overview page="blocks" />');
+    expect(files.get(page("fonts"))).toContain('<Overview page="fonts" />');
+    expect(files.has(page("hooks"))).toBe(false);
+    const nav = files.get("generated/nav.ts") ?? "";
+    expect(nav).toContain('"title":"Website templates","pages":[["blocks/pricing-3/","Pricing"]]');
+    expect(nav).toContain('[["blocks/","Templates"], ["fonts/","Fonts"]]');
+    expect(nav).not.toContain("Three plans");
   });
 
   it("gives shared code no page", () => {

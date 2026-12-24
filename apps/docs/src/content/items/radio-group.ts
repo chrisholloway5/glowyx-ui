@@ -78,7 +78,7 @@ export default {
       inherits: everyPropOf("radio-group", "Base UI Radio"),
     },
   ],
-  variants: null,
+  variants: { axes: { value: ["empty", "chosen"], state: ["default", "invalid", "disabled"] } },
   keyboard: [
     { keys: "Tab", action: "Moves into the group, to the checked option." },
     { keys: "Arrow keys", action: "Move to the next or previous option and check it." },

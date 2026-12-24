@@ -2,7 +2,6 @@
 
 import type { ComponentType } from "react";
 
-/** The component of each block. */
 export const blocks = {
   "analytics-dashboard": () =>
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({

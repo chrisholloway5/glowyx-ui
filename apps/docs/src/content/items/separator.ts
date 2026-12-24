@@ -29,7 +29,7 @@ export default {
       inherits: everyPropOf("separator", "Base UI Separator"),
     },
   ],
-  variants: null,
+  variants: { axes: { orientation: ["horizontal", "vertical"] } },
   accessibility:
     "It has role separator and its orientation. When it only decorates, aria-hidden takes it out of what screen readers read.",
 } as const satisfies Item;

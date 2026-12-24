@@ -49,7 +49,7 @@ export default {
       inherits: everyPropOf("switch", "Base UI Switch"),
     },
   ],
-  variants: null,
+  variants: { axes: { checked: ["off", "on"], state: ["default", "invalid", "disabled"] } },
   keyboard: [{ keys: "Space", action: "Turns it on or off." }],
   accessibility:
     "A switch changes a setting at once. For a choice saved with a form's submit button, use a Checkbox.",

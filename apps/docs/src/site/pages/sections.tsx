@@ -84,7 +84,9 @@ export function Accessibility({
   return (
     <Section id="accessibility" title="Keyboard and accessibility">
       {keyboard ? <KeyboardTable keys={keyboard} /> : null}
-      <P>{text}</P>
+      <P>
+        <TextWithCode>{text}</TextWithCode>
+      </P>
     </Section>
   );
 }
@@ -93,7 +95,9 @@ export function Motion({ text }: { text: string | undefined }) {
   if (!text) return null;
   return (
     <Section id="motion" title="Motion and performance">
-      <P>{text}</P>
+      <P>
+        <TextWithCode>{text}</TextWithCode>
+      </P>
     </Section>
   );
 }

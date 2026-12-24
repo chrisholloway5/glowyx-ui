@@ -2,33 +2,26 @@
 
 import { buttonVariants, Toggle, ToggleGroup } from "glowyx-ui";
 import Link from "next/link";
-import { type ReactNode, useRef, useState } from "react";
+import { type CSSProperties, useState } from "react";
+import { withBasePath } from "./base-path";
+import { useWidth } from "./use-width";
 
-const widths = { full: "100%", tablet: "768px", phone: "360px" };
-type Width = keyof typeof widths;
+const screens = {
+  desktop: { title: "Desktop 1280", width: 1280, height: 800 },
+  tablet: { title: "Tablet 768", width: 768, height: 1024 },
+  phone: { title: "Phone 360", width: 360, height: 740 },
+} as const;
+type Screen = keyof typeof screens;
 
 /**
- * A block running in a frame whose width you choose, or drag by its corner. A block lays itself
- * out by its own width, so the frame needs no iframe.
+ * A block on a screen whose width you choose. It is the page that shows the block alone, in a frame:
+ * so what follows the window's size does so here too, and this page doesn't carry the block's code.
+ * A screen wider than the column is drawn smaller, as a whole.
  */
-export function BlockFrame({
-  fullPage,
-  label,
-  children,
-}: {
-  /** The path of the page that shows the block alone. */
-  fullPage: string;
-  label: string;
-  children: ReactNode;
-}) {
-  const frame = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState<Width>("full");
-
-  function choose(next: Width) {
-    setWidth(next);
-    // Dragging the corner writes a width that React doesn't know of.
-    if (frame.current) frame.current.style.width = widths[next];
-  }
+export function BlockFrame({ fullPage, label }: { fullPage: string; label: string }) {
+  const [screen, setScreen] = useState<Screen>("desktop");
+  const [box, boxWidth] = useWidth<HTMLDivElement>();
+  const { width, height } = screens[screen];
 
   return (
     <div className="@container flex flex-col gap-3">
@@ -36,32 +29,45 @@ export function BlockFrame({
         <ToggleGroup
           aria-label="Preview width"
           size="sm"
-          // Only the widths that fit: the frame is never wider than the page's column.
           className="@max-sm:hidden"
-          value={[width]}
-          // Pressing the chosen width again sends no value: the frame goes back to that width.
-          onValueChange={([next]) => choose(next ?? width)}
+          value={[screen]}
+          // Pressing the chosen screen again sends no value, and changes nothing.
+          onValueChange={([next]) => setScreen((before) => next ?? before)}
         >
-          <Toggle value="full">Full</Toggle>
-          {/* It stays while it is chosen or is the switch's one tab stop, or Tab would skip the switch. */}
-          <Toggle value="tablet" className="@max-3xl:not-data-pressed:not-[[tabindex='0']]:hidden">
-            Tablet 768
-          </Toggle>
-          <Toggle value="phone">Phone 360</Toggle>
+          {(Object.keys(screens) as Screen[]).map((name) => (
+            <Toggle key={name} value={name}>
+              {screens[name].title}
+            </Toggle>
+          ))}
         </ToggleGroup>
         <Link href={fullPage} className={buttonVariants({ variant: "outline", size: "sm" })}>
           Open full page
         </Link>
       </div>
-      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls */}
+      {/* The stylesheet sizes it, so nothing below moves once the script has measured it. A column as
+          narrow as a phone gets no screen to shrink, but the block at the column's own width. */}
       <div
-        ref={frame}
-        role="group"
-        aria-label={label}
-        className="relative min-w-[min(20rem,100%)] max-w-full resize-x overflow-auto rounded-lg border border-border bg-background"
-        style={{ width: widths[width] }}
+        ref={box}
+        className="relative h-[46rem] overflow-hidden rounded-lg border border-border bg-background @sm:aspect-(--screen) @sm:h-auto"
+        style={
+          { maxWidth: width, "--screen": `${width} / ${height}` } as CSSProperties & {
+            "--screen": string;
+          }
+        }
       >
-        {children}
+        <iframe
+          src={withBasePath(fullPage)}
+          title={label}
+          loading="lazy"
+          className="absolute start-0 top-0 h-full w-full origin-top-left @sm:h-(--height) @sm:w-(--width) @sm:scale-(--scale)"
+          style={
+            {
+              "--width": `${width}px`,
+              "--height": `${height}px`,
+              "--scale": boxWidth ? Math.min(1, boxWidth / width) : 1,
+            } as CSSProperties & Record<"--width" | "--height" | "--scale", string | number>
+          }
+        />
       </div>
     </div>
   );

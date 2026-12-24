@@ -68,7 +68,7 @@ export default {
     { component: "BarChart", rows: barChartProps, inherits: renderNote("figure") },
     { component: "BarChart series", rows: barChartSeriesProps },
   ],
-  variants: null,
+  variants: { axes: { orientation: ["vertical", "horizontal"], series: [1, 2, 3, 4, 5] } },
   notes: [
     layoutNote(
       'A vertical Bar Chart is 16rem tall. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead. A horizontal one grows with its rows.',

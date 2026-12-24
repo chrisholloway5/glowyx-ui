@@ -55,6 +55,7 @@ export default {
     { component: "TableHead", rows: tableHeadProps },
     { component: "TableSortButton", rows: tableSortButtonProps, inherits: renderNote("button") },
   ],
+  // What it holds makes its look: the examples show the parts.
   variants: null,
   keyboard: [
     { keys: "Enter or Space", action: "On a sort button, sorts its column." },

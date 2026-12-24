@@ -1,5 +1,7 @@
 import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
+import { sourceLine } from "../content/source-line.ts";
+import { files as filesByPiece } from "../lists/files.ts";
 import { BlockFiles, readBlockFiles } from "./block-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
@@ -75,6 +77,20 @@ function ThemeNote() {
   );
 }
 
+/** For apps that would rather name what they use than have a class for everything in the package. */
+function LightWay({ item }: { item: DrawnItem }) {
+  return (
+    <>
+      <P>
+        With <InlineCode>glowyx-ui/theme-only.css</InlineCode> in place of{" "}
+        <InlineCode>theme.css</InlineCode>, your stylesheet holds only the classes of the components
+        it names. The line for {item.title}:
+      </P>
+      <CodeBlock lang="css" code={sourceLine(filesByPiece[item.id] ?? [])} />
+    </>
+  );
+}
+
 /** Package / CLI / Manual install instructions for one piece that is a file of its own. */
 export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
   const { files, packages, items } = collect(item.id);
@@ -101,6 +117,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
               <ThemeNote />
               <CodeBlock lang="bash" code={["npm install glowyx-ui", ...used.packages].join(" ")} />
               <CodeBlock lang="tsx" code={importStatement(item.imports, "glowyx-ui")} />
+              {item.kind === "hook" ? null : <LightWay item={item} />}
             </div>
           ),
         },

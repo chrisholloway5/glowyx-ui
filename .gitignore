@@ -16,5 +16,6 @@ test-results/
 apps/docs/public/r/
 next-env.d.ts
 
-# Written by scripts/docs/write-pages.ts: a route for every piece
+# Written by scripts/docs/write-pages.ts: a route for every piece, and the sidebar's list
 apps/docs/src/app/**/(pieces)/
+apps/docs/src/generated/nav.ts

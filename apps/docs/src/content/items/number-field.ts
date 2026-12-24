@@ -117,7 +117,12 @@ export default {
       },
     },
   ],
-  variants: null,
+  variants: {
+    axes: {
+      size: ["sm", "md", "lg"],
+      state: ["default", "invalid", "disabled"],
+    },
+  },
   keyboard: [
     { keys: "Arrow Up or Arrow Down", action: "Adds or subtracts one step." },
     {

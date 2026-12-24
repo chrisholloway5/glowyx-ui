@@ -1,0 +1,63 @@
+/** What every page of the docs site must do. The browser tests and `page.ts` ask the same. */
+import type { Page } from "@playwright/test";
+import type { PageItem } from "../../apps/docs/src/content/item.ts";
+import { isDrawn, itemHref } from "../../apps/docs/src/content/kinds.ts";
+
+/** The narrowest phone that everything has to fit. */
+export const NARROW = 320;
+
+export interface Expected {
+  path: string;
+  /** Shows a preview, ways to install it and its props. */
+  drawn?: boolean;
+  /** Has a table of variants to open. */
+  variants?: boolean;
+}
+
+/** The pages of a piece. A template also has one where it stands alone. */
+export function pagesOf(item: PageItem): Expected[] {
+  const drawn = isDrawn(item);
+  const own = { path: itemHref(item), drawn, variants: drawn && item.variants !== null };
+  return item.kind === "block" ? [own, { path: `/blocks/${item.id}/` }] : [own];
+}
+
+/** Opens a page as wide as a narrow phone and says what is wrong with it. */
+export async function pageProblems(page: Page, expected: Expected): Promise<string[]> {
+  const { path, drawn, variants } = expected;
+  const problems: string[] = [];
+  const missing = async (what: string, there: Promise<unknown>) => {
+    await there.catch(() => problems.push(`has no ${what}`));
+  };
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(`says in the console: ${message.text()}`);
+  });
+  page.on("pageerror", (error) => problems.push(`throws: ${error.message}`));
+  await page.setViewportSize({ width: NARROW, height: 800 });
+  const response = await page.goto(path);
+  if (!response?.ok()) return [`answers ${response?.status() ?? "nothing"}`];
+
+  // A template's page may have two: its own, and the template's.
+  await missing("heading", page.locator("main h1").first().waitFor());
+  if (drawn) {
+    const preview = page.getByRole("tab", { name: "Preview", selected: true });
+    await missing("preview", preview.first().waitFor());
+    await missing("way to install it", page.getByRole("tab", { name: "CLI" }).waitFor());
+    await missing("table of props", page.getByRole("table", { name: /props/i }).first().waitFor());
+  }
+  if (variants) {
+    const opened = page.getByRole("button", { name: "Hide the variants" });
+    await missing(
+      "table of variants",
+      page
+        .getByRole("button", { name: /^Show all \d+ variants$/ })
+        .click()
+        .then(() => opened.waitFor()),
+    );
+  }
+  const width = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return document.documentElement.scrollWidth;
+  });
+  if (width > NARROW) problems.push(`is ${width}px wide in a window of ${NARROW}px`);
+  return problems;
+}
