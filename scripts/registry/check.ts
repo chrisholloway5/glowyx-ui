@@ -327,7 +327,6 @@ const ADDED_BESIDE_SHADCN = [
   "toast",
   "pagination",
   "field",
-  "input-group",
   "select",
   "slider",
   "toggle-group",

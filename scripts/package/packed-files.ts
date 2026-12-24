@@ -9,7 +9,7 @@ export interface Manifest {
 }
 
 const DOCUMENTS = ["package.json", "README.md", "LICENSE", "CHANGELOG.md"];
-const BUILT = /^dist\/.+(\.js|\.d\.ts|\.css)$/;
+const BUILT = /^dist\/(.+(\.js|\.d\.ts|\.css)|tokens(\.resolver)?\.json)$/;
 const TEST = /\.(test|spec)\./;
 
 /** One line per problem with the packed files, which map each path to its text. */
