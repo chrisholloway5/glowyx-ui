@@ -23,8 +23,11 @@ test("the mouse wheel rolls it to a row, and tells once", { tag: "@engines" }, a
   expect(await inTheMiddle(page, "Letter")).toBe(await told(page).textContent());
 });
 
-// In Chromium only: the wheel that Playwright turns in WebKit goes round overscroll-behavior.
-test("the page stays where it is when the wheel is at its end", async ({ page }) => {
+test("the page stays where it is when the wheel is at its end", async ({ page, browserName }) => {
+  test.skip(
+    browserName === "webkit",
+    "the page scrolls under the wheel that Playwright turns there",
+  );
   await open(page, "OnAPage");
   await column(page, "Letter").hover();
   for (let i = 0; i < 4; i += 1) await page.mouse.wheel(0, 600);
