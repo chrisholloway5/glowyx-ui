@@ -9,13 +9,7 @@ import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
-const frameClasses = [
-  "relative flex items-center",
-  fieldClasses.box,
-  fieldClasses.frameStates,
-  // Forced colours paint over the dimming, so a disabled frame says it in the system's own grey.
-  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",
-];
+const frameClasses = ["relative flex items-center", fieldClasses.box, fieldClasses.frameStates];
 
 const inputClasses = [
   "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent py-1 text-foreground",
@@ -31,7 +25,8 @@ const iconButtonClasses = [
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText]",
+  // The frame dims them. `disabled:` is for a native disabled fieldset, which sets no data-disabled.
+  "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
 

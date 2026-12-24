@@ -133,6 +133,20 @@ test("a read-only one is shaded and can't be cleared, keeps its width and still 
   await expect(page.getByTestId("read-only")).toHaveValue("Lisbon");
 });
 
+test("a disabled one is dimmed once and has no hand cursor, in a disabled fieldset too", async ({
+  page,
+}) => {
+  await open(page);
+  for (const id of ["disabled", "in-fieldset"]) {
+    expect(await css(frameOf(page, id), "opacity", "cursor"), id).toEqual(["0.5", "not-allowed"]);
+    expect(await css(page.getByTestId(id), "opacity", "cursor"), id).toEqual(["1", "not-allowed"]);
+    for (const slot of ["clear", "trigger"]) {
+      const button = part(page, id, slot);
+      expect(await css(button, "opacity", "cursor"), `${id} ${slot}`).toEqual(["1", "not-allowed"]);
+    }
+  }
+});
+
 test.describe("on a phone turned sideways", () => {
   test.use({ viewport: { width: 750, height: 340 }, hasTouch: true, isMobile: true });
 
@@ -182,10 +196,15 @@ for (const colorScheme of ["light", "dark"] as const) {
     test("a disabled one is GrayText, edge, text and arrow", async ({ page }) => {
       await open(page);
       const gray = await system(page, "GrayText");
-      const frame = frameOf(page, "disabled");
-      expect(await css(frame, "border-top-color", "opacity")).toEqual([gray, "1"]);
-      expect(await css(page.getByTestId("disabled"), "color")).toEqual([gray]);
-      expect(await css(part(page, "disabled", "trigger").locator("svg"), "stroke")).toEqual([gray]);
+      for (const id of ["disabled", "in-fieldset"]) {
+        expect(await css(frameOf(page, id), "border-top-color", "opacity"), id).toEqual([
+          gray,
+          "1",
+        ]);
+        expect(await css(page.getByTestId(id), "color"), id).toEqual([gray]);
+        const arrow = part(page, id, "trigger").locator("svg");
+        expect(await css(arrow, "stroke"), id).toEqual([gray]);
+      }
       expect(await css(frameOf(page, "default"), "border-top-color")).not.toEqual([gray]);
     });
 

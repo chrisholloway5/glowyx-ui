@@ -57,6 +57,9 @@ function App() {
       <City input={{ "data-testid": "read-only" }} readOnly />
       <City input={{ "data-testid": "invalid", "aria-invalid": true }} />
       <City input={{ "data-testid": "disabled" }} disabled />
+      <fieldset disabled style={{ border: 0, margin: 0, padding: 0 }}>
+        <City input={{ "data-testid": "in-fieldset" }} />
+      </fieldset>
     </div>
   );
 }
