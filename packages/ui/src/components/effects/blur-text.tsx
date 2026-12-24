@@ -1,0 +1,130 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { cn } from "cn";
+import { type CSSProperties, forwardRef, useMemo, useRef } from "react";
+import { seconds, within } from "../../lib/effect-numbers.js";
+import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
+import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
+
+/** Seconds from the first word's start to the last one's, however long the text is. */
+const maxSpread = 0.5;
+const defaultStagger = 0.08;
+
+export interface BlurTextOwnProps {
+  /** The text to reveal: a string, a number, or a mix such as `Hello {name}`. No elements. */
+  children?: TextChildren | undefined;
+  /** The colours the light splits into while it is out of focus: left, then right. Default: the theme's coral glow and its cobalt one, slightly deepened. */
+  colors?: readonly string[] | undefined;
+  /** How far out of focus a word starts, as a share of the font size, from 0 to 0.5. Default `0.1`. */
+  softness?: number | undefined;
+  /** Seconds each word takes to come into focus. Default `0.8`. */
+  duration?: number | undefined;
+  /** Seconds between one word and the next. `0` brings the whole text into focus at once. Default `0.08`, less in long text so the last word starts within half a second. */
+  stagger?: number | undefined;
+  /** Seconds to wait before the first word. Default `0`. */
+  delay?: number | undefined;
+  /** Play again each time the text comes back into view. Default `false`: once. */
+  replay?: boolean | undefined;
+}
+
+export type BlurTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+  BlurTextOwnProps;
+
+/**
+ * Text that comes into focus word by word, as its colours of light draw together. It plays once, when
+ * it is first seen. Put it inside the heading, or make it the heading with `render={<h1 />}`.
+ */
+export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText(
+  {
+    children,
+    colors,
+    softness = 0.1,
+    duration = 0.8,
+    stagger,
+    delay = 0,
+    replay = false,
+    render,
+    className,
+    style,
+    ...props
+  },
+  forwardedRef,
+) {
+  const ref = useRef<HTMLElement>(null);
+  const text = textOf(children);
+  const { inline, parts } = useMemo(() => textPieces(text), [text]);
+  const [left, right] = pickColors(colors, [coral, deepen(cobalt, 90)]);
+
+  // A space takes the number of the word after it.
+  let count = 0;
+  const pieces = parts.map((part) =>
+    typeof part === "string" ? { index: count, gap: part } : { index: count++, text: part.text },
+  );
+  const last = count - 1;
+  const step = stagger ?? Math.min(defaultStagger, maxSpread / Math.max(last, 1));
+
+  const own: Record<string, unknown> = {
+    "data-glowyx-blur-text": "",
+    // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
+    className: cn("glowyx relative [text-decoration:inherit]", className),
+    style: {
+      "--glowyx-blur-text-left": left,
+      "--glowyx-blur-text-right": right,
+      "--glowyx-blur-text-softness": within(softness, 0, 0.5, 0.1),
+      "--glowyx-blur-text-duration": seconds(duration),
+      "--glowyx-blur-text-stagger": seconds(step),
+      "--glowyx-blur-text-delay": seconds(delay),
+      ...style,
+    } as CSSProperties,
+    children: (
+      <>
+        {/* Assistive tech reads this copy, and people see and select the other. */}
+        <span className="glowyx sr-only select-none">{text}</span>
+        <span
+          data-blur-text-copy=""
+          aria-hidden="true"
+          // Without it, the words of an English line come out reversed on a right-to-left page.
+          dir={inline ? undefined : "ltr"}
+          className="glowyx [text-decoration:inherit]"
+        >
+          {pieces.map((piece, i) => {
+            const place = { "--glowyx-blur-text-index": piece.index } as CSSProperties;
+            return piece.text === undefined ? (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: a word on its way carries on when the text changes
+                key={i}
+                data-blur-text-gap=""
+                style={place}
+              >
+                {piece.gap}
+              </span>
+            ) : (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: a word on its way carries on when the text changes
+                key={i}
+                data-blur-text-word=""
+                className={cn(
+                  "glowyx [text-decoration:inherit]",
+                  !inline && "inline-block max-w-full indent-0",
+                )}
+                style={place}
+              >
+                {piece.text}
+              </span>
+            );
+          })}
+        </span>
+      </>
+    ),
+  };
+
+  return useRender({
+    defaultTagName: "span",
+    render,
+    ref: [forwardedRef, ref],
+    // Own props last, so nothing can take the place of the two copies.
+    props: mergeProps<"span">(props, own),
+  });
+});
