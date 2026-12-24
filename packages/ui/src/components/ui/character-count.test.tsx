@@ -170,5 +170,9 @@ describe("CharacterCount", () => {
     expect(document.querySelector("[data-slot=character-count-fill]")).toHaveStyle({
       width: "50%",
     });
+    // Two system colours beside each other can look alike, so the line has an edge.
+    expect(document.querySelector("[data-slot=character-count-bar]")).toHaveClass(
+      "forced-colors:border",
+    );
   });
 });

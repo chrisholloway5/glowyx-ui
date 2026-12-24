@@ -41,7 +41,10 @@ export interface CharacterCountOwnProps {
   format?: ((value: CharacterCountValue) => string) | undefined;
   /** The limit, read with the field, and shown until the text is known. Default "Up to 200 characters". */
   limitLabel?: string | undefined;
-  /** The language whose words are counted and whose numbers are written. Default the visitor's. */
+  /**
+   * The language of the numbers, by default the visitor's, and of the words that are counted, by
+   * default English as in `countText`.
+   */
   locale?: Intl.LocalesArgument | undefined;
 }
 
@@ -193,7 +196,9 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
       "relative shrink-0 text-muted-foreground text-sm tabular-nums",
       near && "text-foreground",
       over && "font-medium text-destructive forced-colors:font-bold",
-      variant === "bar" ? "flex h-1 w-full items-center" : "ms-auto block w-fit text-end",
+      variant === "bar"
+        ? "flex h-1 w-full items-center forced-colors:h-2"
+        : "ms-auto block w-fit text-end",
     ),
     {
       ...props,
@@ -205,9 +210,9 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
             className={cn(
               variant === "ring" && "relative flex size-7 items-center justify-center",
               variant === "bar" &&
-                "h-0.5 w-full overflow-hidden rounded-full bg-border transition-[height] duration-150 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:bg-[GrayText] forced-colors:forced-color-adjust-none",
+                "h-0.5 w-full overflow-hidden rounded-full bg-border transition-[height] duration-150 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:h-1.5 forced-colors:border forced-colors:border-[CanvasText]",
               // Thicker, since a line has no words to say it.
-              variant === "bar" && over && "h-1",
+              variant === "bar" && over && "h-1 forced-colors:h-2",
               !shown && "invisible",
             )}
           >
@@ -264,7 +269,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                 data-slot="character-count-fill"
                 style={{ width: `${part * 100}%` }}
                 className={cn(
-                  "block h-full rounded-full [print-color-adjust:exact] forced-colors:bg-[Highlight] forced-colors:forced-color-adjust-none",
+                  "block h-full rounded-full [print-color-adjust:exact] forced-colors:bg-[Highlight]",
                   over ? "bg-destructive" : "bg-primary",
                 )}
               />
