@@ -1,0 +1,213 @@
+/*
+ * Thirteen font stacks from what devices have already, as classes: `@import "glowyx-ui/system-fonts.css";`
+ * after theme.css or styles.css. No font is loaded.
+ *
+ *   <html class="font-stack-humanist font-stack-code font-stack-heading-bookish">
+ *
+ * On html or on any part of a page:
+ *   font-stack-<name>          the text, and --font-sans, --font-serif or --font-mono, whichever it is a kind of
+ *   font-stack-heading-<name>  the headings alone, and --glowyx-font-heading
+ * With two of them on one element the text takes the sans one. Those for code set code alone.
+ *
+ * The values are systemFonts's, from lib/system-fonts.ts, which also says what each system shows: change
+ * both together.
+ */
+
+/* In Tailwind's lowest layer, like the tokens, so that an app's own values win wherever they stand. */
+@layer theme {
+  .font-stack-bookish {
+    --font-serif: Charter, Cambria, "Noto Serif", serif;
+  }
+
+  .font-stack-old-style {
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, serif;
+  }
+
+  .font-stack-sturdy {
+    --font-serif: Georgia, Gelasio, "Noto Serif", "DejaVu Serif", serif;
+  }
+
+  .font-stack-high-contrast {
+    --font-serif: Didot, "Bodoni 72", Constantia, "Noto Serif Display", serif;
+  }
+
+  .font-stack-slab {
+    --font-serif: Rockwell, "Rockwell Nova", "Roboto Slab", "Sitka Text", "DejaVu Serif", serif;
+  }
+
+  .font-stack-interface {
+    --font-sans: system-ui, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+
+  .font-stack-neutral {
+    --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif;
+  }
+
+  .font-stack-humanist {
+    --font-sans: "Gill Sans", Candara, "Noto Sans", "DejaVu Sans", sans-serif;
+  }
+
+  .font-stack-geometric {
+    --font-sans: "Avenir Next", Avenir, Corbel, "URW Gothic", sans-serif;
+  }
+
+  .font-stack-rounded {
+    --font-sans: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Nunito, sans-serif;
+  }
+
+  .font-stack-narrow {
+    --font-sans:
+      "Avenir Next Condensed", "Bahnschrift SemiCondensed", "Arial Narrow", "Roboto Condensed",
+      sans-serif-condensed, "Liberation Sans Narrow", sans-serif;
+  }
+
+  .font-stack-code {
+    --font-mono:
+      ui-monospace, "Cascadia Code", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono",
+      "Liberation Mono", monospace;
+  }
+
+  .font-stack-typewriter {
+    --font-mono: "Courier New", Courier, "Nimbus Mono PS", "Cutive Mono", monospace;
+  }
+
+  /*
+   * On Windows system-ui is the font of the computer's language, not of the text, so Chinese, Japanese and
+   * Korean name their own fonts first: on the element with the class, and on each part in one of them.
+   */
+  .font-stack-interface:lang(ja),
+  :where(.font-stack-interface) :where([lang|="ja"]) {
+    --font-sans:
+      "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui,
+      "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+
+  .font-stack-interface:lang(ko),
+  :where(.font-stack-interface) :where([lang|="ko"]) {
+    --font-sans:
+      "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui,
+      "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+
+  .font-stack-interface:lang(zh),
+  :where(.font-stack-interface) :where([lang|="zh"]) {
+    --font-sans:
+      "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
+      system-ui, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+
+  .font-stack-interface:lang(zh-Hant),
+  .font-stack-interface:lang(zh-TW),
+  .font-stack-interface:lang(zh-HK),
+  .font-stack-interface:lang(zh-MO),
+  .font-stack-interface:lang(yue),
+  :where(.font-stack-interface)
+    :where([lang|="zh-Hant"], [lang|="zh-TW"], [lang|="zh-HK"], [lang|="zh-MO"], [lang|="yue"]) {
+    --font-sans:
+      "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC",
+      "Noto Sans CJK TC", system-ui, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+
+  .font-stack-heading-interface {
+    --glowyx-font-heading: system-ui, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  }
+
+  .font-stack-heading-neutral {
+    --glowyx-font-heading:
+      "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif;
+  }
+
+  .font-stack-heading-humanist {
+    --glowyx-font-heading: "Gill Sans", Candara, "Noto Sans", "DejaVu Sans", sans-serif;
+  }
+
+  .font-stack-heading-geometric {
+    --glowyx-font-heading: "Avenir Next", Avenir, Corbel, "URW Gothic", sans-serif;
+  }
+
+  .font-stack-heading-rounded {
+    --glowyx-font-heading: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Nunito, sans-serif;
+  }
+
+  .font-stack-heading-narrow {
+    --glowyx-font-heading:
+      "Avenir Next Condensed", "Bahnschrift SemiCondensed", "Arial Narrow", "Roboto Condensed",
+      sans-serif-condensed, "Liberation Sans Narrow", sans-serif;
+  }
+
+  .font-stack-heading-bookish {
+    --glowyx-font-heading: Charter, Cambria, "Noto Serif", serif;
+  }
+
+  .font-stack-heading-old-style {
+    --glowyx-font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, P052, serif;
+  }
+
+  .font-stack-heading-sturdy {
+    --glowyx-font-heading: Georgia, Gelasio, "Noto Serif", "DejaVu Serif", serif;
+  }
+
+  .font-stack-heading-high-contrast {
+    --glowyx-font-heading: Didot, "Bodoni 72", Constantia, "Noto Serif Display", serif;
+  }
+
+  .font-stack-heading-slab {
+    --glowyx-font-heading:
+      Rockwell, "Rockwell Nova", "Roboto Slab", "Sitka Text", "DejaVu Serif", serif;
+  }
+
+  .font-stack-heading-code {
+    --glowyx-font-heading:
+      ui-monospace, "Cascadia Code", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono",
+      "Liberation Mono", monospace;
+  }
+
+  .font-stack-heading-typewriter {
+    --glowyx-font-heading: "Courier New", Courier, "Nimbus Mono PS", "Cutive Mono", monospace;
+  }
+}
+
+/* The page's own font is set in this layer too. The classes come later, and utilities such as font-mono win. */
+@layer base {
+  :where(.font-stack-interface)
+    :where(
+      [lang|="ja"],
+      [lang|="ko"],
+      [lang|="zh"],
+      [lang|="zh-Hant"],
+      [lang|="zh-TW"],
+      [lang|="zh-HK"],
+      [lang|="zh-MO"],
+      [lang|="yue"]
+    ) {
+    font-family: var(--font-sans);
+  }
+
+  .font-stack-bookish,
+  .font-stack-old-style,
+  .font-stack-sturdy,
+  .font-stack-high-contrast,
+  .font-stack-slab {
+    font-family: var(--font-serif);
+  }
+
+  /* After the serif ones: beside one of these, they only say what `font-serif` is. */
+  .font-stack-interface,
+  .font-stack-neutral,
+  .font-stack-humanist,
+  .font-stack-geometric,
+  .font-stack-rounded,
+  .font-stack-narrow {
+    font-family: var(--font-sans);
+  }
+
+  :is(.font-stack-code, .font-stack-typewriter):is(code, kbd, pre, samp),
+  :is(.font-stack-code, .font-stack-typewriter) :where(code, kbd, pre, samp) {
+    font-family: var(--font-mono);
+  }
+
+  [class*="font-stack-heading-"]:is(h1, h2, h3, h4, h5, h6),
+  [class*="font-stack-heading-"] :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--glowyx-font-heading);
+  }
+}
