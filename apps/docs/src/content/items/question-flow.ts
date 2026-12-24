@@ -172,7 +172,6 @@ export default {
   keywords: [
     "survey",
     "quiz",
-    "typeform",
     "onboarding",
     "one question per page",
     "conditional questions",
@@ -225,7 +224,7 @@ export default {
     {
       id: "store",
       title: "Leaving and coming back",
-      text: "The answers and the step are plain JSON. Store both when they change and give them back as `defaultAnswers` and `defaultStep`.",
+      text: "The answers and the step are plain JSON. Store both when they change and give them back as `defaultAnswers` and `defaultStep`. To begin again, also after the end, give the QuestionFlow another `key`.",
     },
     {
       id: "own-control",

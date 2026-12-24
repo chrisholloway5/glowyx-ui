@@ -285,6 +285,8 @@ export const QuestionFlow = forwardRef<HTMLFormElement, QuestionFlowProps>(funct
   const questions = useRef(new Map<string, Question>());
   /** The questions people have gone on from. */
   const passed = useRef(new Set<string>());
+  /** The step that people came to by themselves, or that the last render showed. */
+  const reached = useRef("");
   const latest = useRef(answers);
   const [, lookAgain] = useReducer((count: number) => count + 1, 0);
   const [known, setPlan] = useState<Plan>({ names: [], path: [], forks: [], maybe: [] });
@@ -310,6 +312,16 @@ export const QuestionFlow = forwardRef<HTMLFormElement, QuestionFlowProps>(funct
   // by then what they are.
   useIsomorphicLayoutEffect(() => {
     latest.current = answers;
+    // An owner who has taken back the answers and the step: this is another walk.
+    if (
+      at <= 0 &&
+      step !== reached.current &&
+      Object.values(answers).every((a) => a === undefined)
+    ) {
+      passed.current.clear();
+      setFurthest(0);
+    }
+    reached.current = step;
     const plan = planOf(questions.current, answers, passed.current);
     if (!same(plan, known)) setPlan(plan);
   });
@@ -340,6 +352,7 @@ export const QuestionFlow = forwardRef<HTMLFormElement, QuestionFlowProps>(funct
 
   const move = (to: string, way: "on" | "back") => {
     clearTimeout(timer.current);
+    reached.current = to;
     wanted.current = { step: to, what: "question" };
     setProblem(null);
     setStatus("question");

@@ -280,6 +280,18 @@ describe("QuestionFlow's path", () => {
     await userEvent.type(within(current()).getByRole("textbox"), "!");
     expect(screen.getByTestId("state")).toHaveTextContent('{"a":"one","b":"two!"}');
   });
+
+  it("begins the line anew when its owner begins anew", async () => {
+    render(<Owned />);
+    await userEvent.click(button("Fill in"));
+    expect(line()).toBe(50);
+    await press("Back");
+    expect(line()).toBe(50);
+    await userEvent.click(button("Fill in"));
+    await userEvent.click(button("Start again"));
+    expect(title()).toBe("A");
+    expect(line()).toBe(0);
+  });
 });
 
 const Owned = () => {
@@ -293,9 +305,20 @@ const Owned = () => {
         answers={answers}
         onAnswersChange={setAnswers}
       >
+        <FlowProgress />
         <Text name="a" title="A" />
         <Text name="b" title="B" />
+        <FlowActions />
       </QuestionFlow>
+      <button
+        type="button"
+        onClick={() => {
+          setAnswers({});
+          setStep("a");
+        }}
+      >
+        Start again
+      </button>
       <button
         type="button"
         onClick={() => {
