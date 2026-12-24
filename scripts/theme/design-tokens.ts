@@ -54,6 +54,13 @@ function shadow(value: string, values: Values): Json | Json[] | undefined {
   return rest.length > 0 ? (all as Json[]) : first;
 }
 
+/** "1.5", or a line height as Tailwind writes it: "calc(1.25 / 0.875)". */
+function number(value: string): number | undefined {
+  const [, over, under = "1"] =
+    /^(-?[\d.]+)$/.exec(value) ?? /^calc\((-?[\d.]+) \/ ([\d.]+)\)$/.exec(value) ?? [];
+  return over === undefined ? undefined : rounded(Number(over) / Number(under));
+}
+
 /** How the format calls each type, and what it makes of a value. What it can't say is left out. */
 const forms: Partial<
   Record<TokenType, readonly [type: string, make: (value: string, values: Values) => unknown]>
@@ -73,11 +80,11 @@ const forms: Partial<
     "cubicBezier",
     (value) => /^cubic-bezier\(([-\d.\s,]+)\)$/.exec(value)?.[1]?.split(",").map(Number),
   ],
-  number: ["number", (value) => (/^-?[\d.]+$/.test(value) ? Number(value) : undefined)],
+  number: ["number", number],
   font: [
     "fontFamily",
     (value) =>
-      value.includes("(")
+      value.includes("(") || value === "inherit"
         ? undefined
         : value.split(",").map((name) => name.trim().replace(/^["']|["']$/g, "")),
   ],

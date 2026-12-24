@@ -1,0 +1,246 @@
+{
+  "title": "Type",
+  "description": "Faces, sizes, line heights and weights. Every size is multiplied by the two factors.",
+  "tokens": {
+    "glowyx-font-sans": {
+      "type": "font",
+      "description": "The face of text and controls. Without one they take the page's.",
+      "derives": "inherit"
+    },
+    "glowyx-font-heading": {
+      "type": "font",
+      "description": "The face of titles. An app that has a --font-heading gets that one.",
+      "derives": "var(--font-heading, inherit)"
+    },
+    "glowyx-font-serif": {
+      "type": "font",
+      "description": "The face of quotes and long texts, where a piece asks for a serif.",
+      "derives": "var(--font-serif, ui-serif, Georgia, serif)"
+    },
+    "glowyx-font-mono": {
+      "type": "font",
+      "description": "The face of code, keys and figures that stand in columns.",
+      "derives": "var(--font-mono, ui-monospace, monospace)"
+    },
+    "glowyx-size-2xs": {
+      "type": "size",
+      "description": "The smallest text: a count on a badge.",
+      "derives": "0.6875rem"
+    },
+    "glowyx-size-xs": {
+      "type": "size",
+      "description": "Small text: captions, hints and table heads.",
+      "derives": "0.75rem"
+    },
+    "glowyx-size-sm": {
+      "type": "size",
+      "description": "Text of dense lists and small controls.",
+      "derives": "0.8125rem"
+    },
+    "glowyx-size-md": {
+      "type": "size",
+      "description": "The text of controls, labels, menus and tables.",
+      "derives": "0.875rem"
+    },
+    "glowyx-size-lg": {
+      "type": "size",
+      "description": "Body text, and large controls.",
+      "derives": "1rem"
+    },
+    "glowyx-size-xl": {
+      "type": "size",
+      "description": "Titles of cards, and large body text.",
+      "derives": "1.125rem"
+    },
+    "glowyx-size-2xl": {
+      "type": "size",
+      "description": "Titles of dialogs and parts of a page.",
+      "derives": "1.25rem"
+    },
+    "glowyx-size-3xl": {
+      "type": "size",
+      "description": "Titles of a page's sections.",
+      "derives": "1.5rem"
+    },
+    "glowyx-size-4xl": {
+      "type": "size",
+      "description": "Titles of pages.",
+      "derives": "1.875rem"
+    },
+    "glowyx-size-5xl": {
+      "type": "size",
+      "description": "Small displays, and large figures.",
+      "derives": "2.25rem"
+    },
+    "glowyx-size-6xl": {
+      "type": "size",
+      "description": "Displays.",
+      "derives": "3rem"
+    },
+    "glowyx-size-7xl": {
+      "type": "size",
+      "description": "The largest display.",
+      "derives": "3.75rem"
+    },
+    "glowyx-leading-2xs": {
+      "type": "number",
+      "description": "The line height of the size 2xs, as a multiple of it.",
+      "derives": "calc(1 / 0.6875)"
+    },
+    "glowyx-leading-xs": {
+      "type": "number",
+      "description": "The line height of the size xs, as a multiple of it.",
+      "derives": "calc(1 / 0.75)"
+    },
+    "glowyx-leading-sm": {
+      "type": "number",
+      "description": "The line height of the size sm, as a multiple of it.",
+      "derives": "calc(1.25 / 0.8125)"
+    },
+    "glowyx-leading-md": {
+      "type": "number",
+      "description": "The line height of the size md, as a multiple of it.",
+      "derives": "calc(1.25 / 0.875)"
+    },
+    "glowyx-leading-lg": {
+      "type": "number",
+      "description": "The line height of the size lg, as a multiple of it.",
+      "derives": "1.5"
+    },
+    "glowyx-leading-xl": {
+      "type": "number",
+      "description": "The line height of the size xl, as a multiple of it.",
+      "derives": "calc(1.75 / 1.125)"
+    },
+    "glowyx-leading-2xl": {
+      "type": "number",
+      "description": "The line height of the size 2xl, as a multiple of it.",
+      "derives": "calc(1.75 / 1.25)"
+    },
+    "glowyx-leading-3xl": {
+      "type": "number",
+      "description": "The line height of the size 3xl, as a multiple of it.",
+      "derives": "calc(2 / 1.5)"
+    },
+    "glowyx-leading-4xl": {
+      "type": "number",
+      "description": "The line height of the size 4xl, as a multiple of it.",
+      "derives": "calc(2.25 / 1.875)"
+    },
+    "glowyx-leading-5xl": {
+      "type": "number",
+      "description": "The line height of the size 5xl, as a multiple of it.",
+      "derives": "calc(2.5 / 2.25)"
+    },
+    "glowyx-leading-6xl": {
+      "type": "number",
+      "description": "The line height of the size 6xl, as a multiple of it.",
+      "derives": "1"
+    },
+    "glowyx-leading-7xl": {
+      "type": "number",
+      "description": "The line height of the size 7xl, as a multiple of it.",
+      "derives": "1"
+    },
+    "glowyx-tracking-2xs": {
+      "type": "size",
+      "description": "What is added between the letters of the size 2xs.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-xs": {
+      "type": "size",
+      "description": "What is added between the letters of the size xs.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-sm": {
+      "type": "size",
+      "description": "What is added between the letters of the size sm.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-md": {
+      "type": "size",
+      "description": "What is added between the letters of the size md.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-lg": {
+      "type": "size",
+      "description": "What is added between the letters of the size lg.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size xl.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-2xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size 2xl.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-3xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size 3xl.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-4xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size 4xl.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-5xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size 5xl.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-6xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size 6xl.",
+      "derives": "0em"
+    },
+    "glowyx-tracking-7xl": {
+      "type": "size",
+      "description": "What is added between the letters of the size 7xl.",
+      "derives": "0em"
+    },
+    "glowyx-weight-regular": {
+      "type": "number",
+      "description": "Running text.",
+      "derives": "400"
+    },
+    "glowyx-weight-medium": {
+      "type": "number",
+      "description": "Labels, and the words on controls.",
+      "derives": "500"
+    },
+    "glowyx-weight-semibold": {
+      "type": "number",
+      "description": "Small titles, and what is chosen.",
+      "derives": "600"
+    },
+    "glowyx-weight-bold": {
+      "type": "number",
+      "description": "Words that stand out from semibold ones.",
+      "derives": "700"
+    },
+    "glowyx-heading-weight": {
+      "type": "number",
+      "description": "The weight of every title. Where it isn't set, large displays are a little heavier.",
+      "derives": "600"
+    },
+    "glowyx-heading-tracking": {
+      "type": "size",
+      "description": "What is added between the letters of a title.",
+      "derives": "-0.025em"
+    },
+    "glowyx-type-scale": {
+      "type": "number",
+      "description": "A person's factor on all sizes: 1.125 makes the text of a part an eighth larger.",
+      "derives": "1"
+    },
+    "glowyx-type-base": {
+      "type": "number",
+      "description": "A theme's own factor on all sizes, beside the person's.",
+      "derives": "1"
+    }
+  }
+}

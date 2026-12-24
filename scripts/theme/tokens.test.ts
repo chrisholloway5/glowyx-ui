@@ -165,11 +165,11 @@ const beginnings = [
 ];
 
 /**
- * For apps to set, and not in the list yet: the type styles', a chart's further colours and the code
- * colours each come with their own group. Take a name out here when its group is there.
+ * For apps to set, and not in the list yet: a chart's further colours and the code colours each come with
+ * their own group. Take a name out here when its group is there.
  */
 const awaited =
-  /^--(?:chart-(?:[6-9]|1[0-2]|(?:scale|diverging)-(?:on-)?\d|up|down|neutral)|code-[a-z]+)$|^--glowyx-(?:text-(?:[a-z]+-)+(?:size|line|spacing|weight)|text-(?:tracking|leading-extra)|size-\w+|type-(?:base|scale)|heading-weight|space)$/;
+  /^--(?:chart-(?:[6-9]|1[0-2]|(?:scale|diverging)-(?:on-)?\d|up|down|neutral)|code-[a-z]+)$|^--glowyx-(?:text-(?:tracking|leading-extra)|space)$/;
 
 /** Names that nobody has, so that what stands around them is as if it weren't there. */
 const nobodys = new Set(["--glowyx-none"]);

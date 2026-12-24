@@ -1,0 +1,306 @@
+{
+  "title": "Text styles",
+  "description": "The fifteen styles of the text parts, as the standard scale has them. type-scale.css sets them all at once.",
+  "tokens": {
+    "glowyx-text-display-lg-size": {
+      "type": "size",
+      "description": "The size of the largest display.",
+      "derives": "clamp(2.3125rem, 2.3125rem + 4.8cqi - 15.36px, var(--glowyx-size-7xl, 3.75rem))"
+    },
+    "glowyx-text-display-lg-line": {
+      "type": "number",
+      "description": "The line height of the largest display, as a multiple of its size.",
+      "derives": "1.05"
+    },
+    "glowyx-text-display-lg-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of the largest display.",
+      "derives": "-0.025em"
+    },
+    "glowyx-text-display-lg-weight": {
+      "type": "number",
+      "description": "The weight of the largest display.",
+      "derives": "650"
+    },
+    "glowyx-text-display-md-size": {
+      "type": "size",
+      "description": "The size of a display.",
+      "derives": "clamp(2rem, 2rem + 3.34cqi - 10.688px, var(--glowyx-size-6xl, 3rem))"
+    },
+    "glowyx-text-display-md-line": {
+      "type": "number",
+      "description": "The line height of a display, as a multiple of its size.",
+      "derives": "1.08"
+    },
+    "glowyx-text-display-md-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a display.",
+      "derives": "-0.022em"
+    },
+    "glowyx-text-display-md-weight": {
+      "type": "number",
+      "description": "The weight of a display.",
+      "derives": "650"
+    },
+    "glowyx-text-display-sm-size": {
+      "type": "size",
+      "description": "The size of a small display.",
+      "derives": "clamp(1.75rem, 1.75rem + 1.67cqi - 5.344px, var(--glowyx-size-5xl, 2.25rem))"
+    },
+    "glowyx-text-display-sm-line": {
+      "type": "number",
+      "description": "The line height of a small display, as a multiple of its size.",
+      "derives": "1.12"
+    },
+    "glowyx-text-display-sm-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a small display.",
+      "derives": "-0.02em"
+    },
+    "glowyx-text-display-sm-weight": {
+      "type": "number",
+      "description": "The weight of a small display.",
+      "derives": "650"
+    },
+    "glowyx-text-title-xl-size": {
+      "type": "size",
+      "description": "The size of a page's title.",
+      "derives": "clamp(1.625rem, 1.625rem + 0.84cqi - 2.688px, var(--glowyx-size-4xl, 1.875rem))"
+    },
+    "glowyx-text-title-xl-line": {
+      "type": "number",
+      "description": "The line height of a page's title, as a multiple of its size.",
+      "derives": "1.2"
+    },
+    "glowyx-text-title-xl-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a page's title.",
+      "derives": "-0.018em"
+    },
+    "glowyx-text-title-xl-weight": {
+      "type": "number",
+      "description": "The weight of a page's title.",
+      "derives": "600"
+    },
+    "glowyx-text-title-lg-size": {
+      "type": "size",
+      "description": "The size of a section's title.",
+      "derives": "clamp(1.375rem, 1.375rem + 0.42cqi - 1.344px, var(--glowyx-size-3xl, 1.5rem))"
+    },
+    "glowyx-text-title-lg-line": {
+      "type": "number",
+      "description": "The line height of a section's title, as a multiple of its size.",
+      "derives": "1.25"
+    },
+    "glowyx-text-title-lg-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a section's title.",
+      "derives": "-0.014em"
+    },
+    "glowyx-text-title-lg-weight": {
+      "type": "number",
+      "description": "The weight of a section's title.",
+      "derives": "600"
+    },
+    "glowyx-text-title-md-size": {
+      "type": "size",
+      "description": "The size of a part's title.",
+      "derives": "clamp(1.1875rem, 1.1875rem + 0.21cqi - 0.672px, var(--glowyx-size-2xl, 1.25rem))"
+    },
+    "glowyx-text-title-md-line": {
+      "type": "number",
+      "description": "The line height of a part's title, as a multiple of its size.",
+      "derives": "1.35"
+    },
+    "glowyx-text-title-md-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a part's title.",
+      "derives": "-0.01em"
+    },
+    "glowyx-text-title-md-weight": {
+      "type": "number",
+      "description": "The weight of a part's title.",
+      "derives": "600"
+    },
+    "glowyx-text-title-sm-size": {
+      "type": "size",
+      "description": "The size of a small title.",
+      "derives": "var(--glowyx-size-xl, 1.125rem)"
+    },
+    "glowyx-text-title-sm-line": {
+      "type": "number",
+      "description": "The line height of a small title, as a multiple of its size.",
+      "derives": "1.4"
+    },
+    "glowyx-text-title-sm-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a small title.",
+      "derives": "-0.006em"
+    },
+    "glowyx-text-title-sm-weight": {
+      "type": "number",
+      "description": "The weight of a small title.",
+      "derives": "600"
+    },
+    "glowyx-text-lead-size": {
+      "type": "size",
+      "description": "The size of the paragraph under a title.",
+      "derives": "clamp(1.125rem, 1.125rem + 0.42cqi - 1.344px, var(--glowyx-size-2xl, 1.25rem))"
+    },
+    "glowyx-text-lead-line": {
+      "type": "number",
+      "description": "The line height of the paragraph under a title, as a multiple of its size.",
+      "derives": "1.5"
+    },
+    "glowyx-text-lead-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of the paragraph under a title.",
+      "derives": "0em"
+    },
+    "glowyx-text-lead-weight": {
+      "type": "number",
+      "description": "The weight of the paragraph under a title.",
+      "derives": "400"
+    },
+    "glowyx-text-body-lg-size": {
+      "type": "size",
+      "description": "The size of large body text.",
+      "derives": "var(--glowyx-size-xl, 1.125rem)"
+    },
+    "glowyx-text-body-lg-line": {
+      "type": "number",
+      "description": "The line height of large body text, as a multiple of its size.",
+      "derives": "1.6"
+    },
+    "glowyx-text-body-lg-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of large body text.",
+      "derives": "0em"
+    },
+    "glowyx-text-body-lg-weight": {
+      "type": "number",
+      "description": "The weight of large body text.",
+      "derives": "400"
+    },
+    "glowyx-text-body-size": {
+      "type": "size",
+      "description": "The size of body text.",
+      "derives": "var(--glowyx-size-lg, 1rem)"
+    },
+    "glowyx-text-body-line": {
+      "type": "number",
+      "description": "The line height of body text, as a multiple of its size.",
+      "derives": "1.6"
+    },
+    "glowyx-text-body-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of body text.",
+      "derives": "0em"
+    },
+    "glowyx-text-body-weight": {
+      "type": "number",
+      "description": "The weight of body text.",
+      "derives": "400"
+    },
+    "glowyx-text-body-sm-size": {
+      "type": "size",
+      "description": "The size of small body text.",
+      "derives": "var(--glowyx-size-md, 0.875rem)"
+    },
+    "glowyx-text-body-sm-line": {
+      "type": "number",
+      "description": "The line height of small body text, as a multiple of its size.",
+      "derives": "1.5"
+    },
+    "glowyx-text-body-sm-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of small body text.",
+      "derives": "0em"
+    },
+    "glowyx-text-body-sm-weight": {
+      "type": "number",
+      "description": "The weight of small body text.",
+      "derives": "400"
+    },
+    "glowyx-text-label-size": {
+      "type": "size",
+      "description": "The size of a label.",
+      "derives": "var(--glowyx-size-md, 0.875rem)"
+    },
+    "glowyx-text-label-line": {
+      "type": "number",
+      "description": "The line height of a label, as a multiple of its size.",
+      "derives": "1.4"
+    },
+    "glowyx-text-label-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a label.",
+      "derives": "0em"
+    },
+    "glowyx-text-label-weight": {
+      "type": "number",
+      "description": "The weight of a label.",
+      "derives": "500"
+    },
+    "glowyx-text-caption-size": {
+      "type": "size",
+      "description": "The size of a caption.",
+      "derives": "var(--glowyx-size-xs, 0.75rem)"
+    },
+    "glowyx-text-caption-line": {
+      "type": "number",
+      "description": "The line height of a caption, as a multiple of its size.",
+      "derives": "1.45"
+    },
+    "glowyx-text-caption-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of a caption.",
+      "derives": "0.005em"
+    },
+    "glowyx-text-caption-weight": {
+      "type": "number",
+      "description": "The weight of a caption.",
+      "derives": "400"
+    },
+    "glowyx-text-eyebrow-size": {
+      "type": "size",
+      "description": "The size of the words over a title.",
+      "derives": "var(--glowyx-size-xs, 0.75rem)"
+    },
+    "glowyx-text-eyebrow-line": {
+      "type": "number",
+      "description": "The line height of the words over a title, as a multiple of its size.",
+      "derives": "1.4"
+    },
+    "glowyx-text-eyebrow-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of the words over a title.",
+      "derives": "0.08em"
+    },
+    "glowyx-text-eyebrow-weight": {
+      "type": "number",
+      "description": "The weight of the words over a title.",
+      "derives": "600"
+    },
+    "glowyx-text-code-size": {
+      "type": "size",
+      "description": "The size of code in a line.",
+      "derives": "0.875em"
+    },
+    "glowyx-text-code-line": {
+      "type": "number",
+      "description": "The line height of code in a line, as a multiple of its size.",
+      "derives": "1.5"
+    },
+    "glowyx-text-code-spacing": {
+      "type": "size",
+      "description": "What is added between the letters of code in a line.",
+      "derives": "0em"
+    },
+    "glowyx-text-code-weight": {
+      "type": "number",
+      "description": "The weight of code in a line.",
+      "derives": "400"
+    }
+  }
+}
