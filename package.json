@@ -12,6 +12,9 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "sync": "node scripts/sync/run.ts",
+    "new": "node scripts/new/run.ts",
+    "item": "node scripts/item/run.ts",
     "build": "npm run build -w glowyx-ui",
     "package:check": "node scripts/package/check-package.ts",
     "registry:build": "node scripts/registry/build.ts",
