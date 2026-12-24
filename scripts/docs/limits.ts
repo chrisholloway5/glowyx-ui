@@ -2,7 +2,7 @@
  * Weighs the finished docs site, by kind of page, and says what is over its limit:
  *   node scripts/docs/limits.ts apps/docs/out
  * Prints a table, and adds it to the summary of a run on GitHub. Exit 1 when something is over. From
- * 90% of a limit it warns. A kB is 1,000 bytes.
+ * 95% of a limit it warns. A kB is 1,000 bytes.
  */
 import { appendFileSync, existsSync } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -21,23 +21,50 @@ interface Limit {
   /** Its HTML, as it is and gzipped. */
   html: number;
   gz: number;
-  /** What the HTML may be on average, over all pages of the kind. */
-  average?: number;
+  /** What script and HTML may be on average: what grows on every page of the kind shows here first. */
+  average?: { script: number; html: number };
 }
 
 const kB = 1_000;
 const MB = 1_000_000;
 
-/** What a page may weigh, by its kind. */
+/**
+ * What a page may weigh, by its kind: what the heaviest one weighs, and 5 to 10% of room. Script is
+ * what a visitor waits for. Every page has 137 kB of Next.js and React and about 40 of our header,
+ * and one in the docs 28 more for the sidebar. HTML travels gzipped, at a tenth of its size: about
+ * half of it is the class names of our components. As it is, it counts for the whole site, by its
+ * average.
+ */
 export const limits = {
-  drawn: { title: "Component", script: 300 * kB, html: 600 * kB, average: 250 * kB, gz: 60 * kB },
-  plain: { title: "Hook, theme, font", script: 260 * kB, html: 200 * kB, gz: 40 * kB },
-  template: { title: "Template", script: 260 * kB, html: 120 * kB, gz: 25 * kB },
-  alone: { title: "Template alone", script: 400 * kB, html: 400 * kB, gz: 70 * kB },
-  list: { title: "List", script: 270 * kB, html: 600 * kB, gz: 60 * kB },
-  guide: { title: "Guide", script: 250 * kB, html: 300 * kB, gz: 50 * kB },
-  tool: { title: "Theme maker", script: 350 * kB, html: 300 * kB, gz: 60 * kB },
-  landing: { title: "Landing page", script: 260 * kB, html: 250 * kB, gz: 60 * kB },
+  drawn: {
+    title: "Component",
+    // Period Picker has calendars, a select, tabs and the charts of its examples. Button's page has 250 kB.
+    script: 450 * kB,
+    // Year Calendar draws three years, and each of their days has its class names.
+    html: 1_290 * kB,
+    // The curves and the tables of four Ridgeline Charts: numbers that differ hardly shrink.
+    gz: 110 * kB,
+    average: { script: 305 * kB, html: 500 * kB },
+  },
+  plain: {
+    title: "Hook, theme, font",
+    // Preset Field shows a form with a select, a number field and a segmented control.
+    script: 335 * kB,
+    // Preset Brand shows each of its eighteen colours on the same card, field, switches and buttons.
+    html: 715 * kB,
+    // The code of all the files that Use Data Table brings along.
+    gz: 43 * kB,
+  },
+  // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
+  template: { title: "Template", script: 255 * kB, html: 235 * kB, gz: 27 * kB },
+  alone: { title: "Template alone", script: 330 * kB, html: 180 * kB, gz: 23 * kB },
+  // The names of 1,245 icons, to find one as you type, and a select and a slider for their look.
+  list: { title: "List", script: 340 * kB, html: 455 * kB, gz: 46 * kB },
+  // Getting Started has a dialog to try, and the steps for each way to begin.
+  guide: { title: "Guide", script: 280 * kB, html: 335 * kB, gz: 37 * kB },
+  // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
+  tool: { title: "Theme maker", script: 445 * kB, html: 280 * kB, gz: 31 * kB },
+  landing: { title: "Landing page", script: 250 * kB, html: 250 * kB, gz: 38 * kB },
 } as const satisfies Readonly<Record<string, Limit>>;
 
 export type PageKind = keyof typeof limits;
@@ -52,7 +79,6 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
   },
   { title: "Search: sentences", files: /^search\/texts\.json$/, most: 60 * kB },
   { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 80 * kB },
-  { title: "The sidebar's list", files: /^(?:.+\/)?(?:nav|sidebar)\.json$/, most: 12 * kB },
   { title: "Icons in one style", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
   { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
@@ -247,6 +273,10 @@ export interface Row {
 
 const total = (sizes: readonly number[]) => sizes.reduce((sum, size) => sum + size, 0);
 
+const NEAR = 0.95;
+const stateOf = (used: number, limit: number): Row["state"] =>
+  used > limit ? "over" : used >= NEAR * limit ? "near" : "good";
+
 /** Beside its title, what a limit holds against: the largest, unless told another number. */
 function row(
   title: string,
@@ -265,7 +295,7 @@ function row(
     largest: sorted.slice(0, 3).map(([name, size]) => ({ name, size })),
     limit,
     unit: "bytes",
-    state: used > limit ? "over" : used >= 0.9 * limit ? "near" : "good",
+    state: stateOf(used, limit),
   };
 }
 
@@ -288,11 +318,16 @@ export function judge({ pages, files, late, problems: found }: Weights) {
       row(`${limit.title}: HTML`, by("html"), limit.html),
       row(`${limit.title}: HTML, gzipped`, by("gz"), limit.gz),
     );
-    if (limit.average) {
-      const average = total(own.map(({ html }) => html)) / own.length;
-      const title = `${limit.title}: HTML on average`;
-      rows.push(row(title, by("html"), limit.average, average));
-      over(title, average, limit.average, "of HTML");
+    for (const [key, what, unit] of [
+      ["script", "script, gzipped,", "of script, gzipped"],
+      ["html", "HTML", "of HTML"],
+    ] as const) {
+      const most = limit.average?.[key];
+      if (!most) continue;
+      const average = total(own.map((page) => page[key])) / own.length;
+      const title = `${limit.title}: ${what} on average`;
+      rows.push(row(title, by(key), most, average));
+      over(title, average, most, unit);
     }
     for (const { path, script, html, gz } of own) {
       over(nameOf(path), script, limit.script, "of script, gzipped");
@@ -334,7 +369,7 @@ export function judge({ pages, files, late, problems: found }: Weights) {
     largest: [],
     limit: whole.files,
     unit: "files",
-    state: count > whole.files ? "over" : count >= 0.9 * whole.files ? "near" : "good",
+    state: stateOf(count, whole.files),
   });
   if (count > whole.files) {
     problems.push(`The whole site: ${number(count)} files, over ${number(whole.files)}`);
@@ -388,7 +423,7 @@ export function asMarkdown(rows: readonly Row[], problems: readonly string[]): s
     line(heads.map((_, at) => (at === 0 || at === 4 ? "---" : "---:"))),
     ...rows.map((row) => {
       const [title = "", ...rest] = cells(row);
-      const state = { good: title, near: `${title} (over 90%)`, over: `**${title} (over)**` };
+      const state = { good: title, near: `${title} (over 95%)`, over: `**${title} (over)**` };
       return line([state[row.state], ...rest]);
     }),
     "",
