@@ -27,7 +27,8 @@ export function mergeSlices(rows: readonly Slice[], max: number, name: string): 
   const rest = drawn.sort((a, b) => b.value - a.value).slice(Math.max(0, max));
   const value = rest.reduce((sum, slice) => sum + slice.value, 0);
   const last = rest.length === 1 ? rest : [{ row: OTHER, id: name, name, value }];
-  return [...rows.filter((slice) => !rest.some(({ row }) => row === slice.row)), ...last];
+  const merged = new Set<Slice>(rest);
+  return [...rows.filter((slice) => !merged.has(slice)), ...last];
 }
 
 export interface SliceFields {
@@ -61,16 +62,18 @@ export function readSlices(data: readonly object[], fields: SliceFields) {
   return { given, rows, slices, values, sum: values.reduce((total, each) => total + each, 0) };
 }
 
+const ownColors = Array.from({ length: 8 }, (_, i) => seriesStyle(i).color);
+
 /** The colour of each slice that is drawn, of `count` rows. */
 export function sliceColors(
   slices: readonly Slice[],
   count: number,
-  colors: readonly string[] | undefined,
+  given: readonly string[] | undefined,
 ): string[] {
+  const colors = given?.length ? given : ownColors;
   return slices.map(({ row }, i) => {
     if (row === OTHER) return "var(--muted-foreground)";
     // With a colour for every row, a slice keeps its own whichever others are drawn.
-    if (!colors?.length) return seriesStyle(count <= 8 ? row : i).color;
     if (colors.length >= count) return colors[row] as string;
     // The last slice touches the first.
     const meets = i > 0 && i === slices.length - 1 && i % colors.length === 0;
@@ -80,6 +83,8 @@ export function sliceColors(
 
 /** The height of a line of text. */
 const LINE = 16;
+/** The space between two names, where there is room for it. */
+const AIR = 4;
 /** The most lines a name takes beside a pie. */
 const MOST_LINES = 3;
 
@@ -263,9 +268,10 @@ export function placeNames<T extends PieName>(
       .slice(1)
       .reduce((sum, each, i) => sum + (each.height + (heights[i] as number)) / 2, 0);
     if (needed > room) return null;
+    const air = Math.min(AIR, (room - needed) / Math.max(1, own.length - 1));
     const middles = spreadLabels(
       own.map(({ y }) => y * (radius + 8) - top - edge),
-      heights,
+      heights.map((each) => each + air),
       room,
     );
     own.forEach(({ mark, y, lines }, n) => {
@@ -276,12 +282,20 @@ export function placeNames<T extends PieName>(
       const reach = radius + 5 + Math.min(2.5, 6 / own.length) * inner;
       const at = (middles[n] as number) + edge;
       const { middle, out } = mark;
+      const rim = radius + out;
       placed.push({
         ...mark,
         side,
         top: at,
         lines,
-        leader: leaderPath(middle, radius + out, reach + out / 2, side * (width / 2 - 4), at + top),
+        leader: leaderPath(
+          middle,
+          rim,
+          // Always out of a slice that is pulled far out, too.
+          Math.max(reach + out / 2, rim + 2),
+          side * (width / 2 - 4),
+          at + top,
+        ),
       });
     });
   }

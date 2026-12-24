@@ -121,6 +121,9 @@ describe("sliceColors", () => {
 
   it("starts a short list again, but not beside the same colour", () => {
     expect(sliceColors(slices(1, 1, 1, 1), 4, ["red", "green", "blue"]).at(-1)).toBe("green");
+    // Nor do nine slices in the eight chart colours.
+    const nine = sliceColors(slices(1, 1, 1, 1, 1, 1, 1, 1, 1), 9, undefined);
+    expect(nine[8]).not.toBe(nine[0]);
   });
 });
 
@@ -149,6 +152,25 @@ describe("placeNames", () => {
       expect(each.top - (placed[i]?.top ?? 0)).toBeGreaterThanOrEqual(32);
       expect(reachOf(each)).toBeLessThan(reachOf(placed[i]));
     });
+  });
+
+  it("leaves a little space between names where there is room", () => {
+    const [first, second] = placeNames([name(90), name(91)], room, 0) ?? [];
+    expect((second?.top ?? 0) - (first?.top ?? 0)).toBe(36);
+    // Six names of 32 fill 192 of 200.
+    const six = placeNames(
+      [30, 60, 80, 100, 120, 150].map((at) => name(at)),
+      room,
+      0,
+    );
+    expect(six).toHaveLength(6);
+    expect(six?.at(-1)?.top).toBeLessThanOrEqual(room.height - 16);
+  });
+
+  it("leads the line out of a slice that is pulled far out", () => {
+    const large = pieBox("lg", true);
+    const [place] = placeNames([{ ...name(0), out: 14.4 }], large, 0) ?? [];
+    expect(reachOf(place)).toBeGreaterThan(large.radius + 14.4);
   });
 
   it("answers null when a side has more names than room", () => {
