@@ -129,6 +129,10 @@
       "types": "./dist/components/ui/card.d.ts",
       "default": "./dist/components/ui/card.js"
     },
+    "./cart-button": {
+      "types": "./dist/components/ui/cart-button.d.ts",
+      "default": "./dist/components/ui/cart-button.js"
+    },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
       "default": "./dist/components/ui/character-count.js"
@@ -525,6 +529,10 @@
       "types": "./dist/lib/path-pulse.d.ts",
       "default": "./dist/lib/path-pulse.js"
     },
+    "./pay-button": {
+      "types": "./dist/components/ui/pay-button.d.ts",
+      "default": "./dist/components/ui/pay-button.js"
+    },
     "./phone-number": {
       "types": "./dist/lib/phone-number.d.ts",
       "default": "./dist/lib/phone-number.js"
@@ -549,6 +557,10 @@
       "types": "./dist/components/ui/preview-card.d.ts",
       "default": "./dist/components/ui/preview-card.js"
     },
+    "./price": {
+      "types": "./dist/components/ui/price.d.ts",
+      "default": "./dist/components/ui/price.js"
+    },
     "./progress": {
       "types": "./dist/components/ui/progress.d.ts",
       "default": "./dist/components/ui/progress.js"
@@ -556,6 +568,10 @@
     "./qr-encode": {
       "types": "./dist/lib/qr-encode.d.ts",
       "default": "./dist/lib/qr-encode.js"
+    },
+    "./quantity-stepper": {
+      "types": "./dist/components/ui/quantity-stepper.d.ts",
+      "default": "./dist/components/ui/quantity-stepper.js"
     },
     "./query-conditions": {
       "types": "./dist/lib/query-conditions.d.ts",

@@ -39,9 +39,9 @@ export interface PriceOwnProps extends PriceSettings {
   /** The price, as a number or as a text with a point: `19.99`, `"19.99"`. Null draws nothing. */
   value: MaybeAmount;
   /** The price before. It is shown only when it is higher than `value`. */
-  was?: MaybeAmount;
+  was?: MaybeAmount | undefined;
   /** The upper end of a range. When it equals `value`, one price is shown. */
-  to?: MaybeAmount;
+  to?: MaybeAmount | undefined;
   /** Says that this is the lowest of several: "From €20.00". With a `to` that is equal it says nothing. Default `false`. */
   from?: boolean | undefined;
   /** What the price is for, in one word: `"month"` writes "€12.00/month". */
@@ -400,7 +400,7 @@ export interface PriceNoteLabels {
 
 export interface PriceNoteOwnProps {
   /** Words such as "plus delivery". Without any it says what the MoneyProvider says of the tax. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /** The words for the tax. */
   labels?: Partial<PriceNoteLabels> | undefined;
 }

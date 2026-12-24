@@ -207,6 +207,15 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Task Status Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/task-status-icon/) | One icon from waiting to working to done or failed. |
 | [Theme Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/theme-icon/) | A sun that turns into a moon with the theme, without a flash on loading. |
 
+## Commerce
+
+| Name | What it is |
+|---|---|
+| [Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
+| [Pay Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
+| [Price](https://chrisholloway5.github.io/glowyx-ui/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
+| [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
+
 ## App templates
 
 | Name | What it is |

@@ -1640,6 +1640,54 @@
       ]
     },
     {
+      "name": "cart-button",
+      "type": "registry:ui",
+      "title": "Cart Button",
+      "description": "Opens the cart from anywhere and shows how much is in it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cart-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pay-button",
+      "type": "registry:ui",
+      "title": "Pay Button",
+      "description": "The last button of a checkout: says the sum, pays once, and never leaves it unclear.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pay-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "price",
+      "type": "registry:ui",
+      "title": "Price",
+      "description": "A price in any currency: on sale, from, a range, per month or per kilogram.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/price.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quantity-stepper",
+      "type": "registry:ui",
+      "title": "Quantity Stepper",
+      "description": "Changes how many of something are wanted, down to none, with a bin at one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/quantity-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",

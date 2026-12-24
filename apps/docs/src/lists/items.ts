@@ -33,6 +33,7 @@ import buttonVariantsItem from "../content/items/button-variants.ts";
 import calloutItem from "../content/items/callout.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
+import cartButtonItem from "../content/items/cart-button.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
@@ -311,6 +312,7 @@ import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
+import payButtonItem from "../content/items/pay-button.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
@@ -318,9 +320,11 @@ import popoverItem from "../content/items/popover.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
+import priceItem from "../content/items/price.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import progressItem from "../content/items/progress.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
+import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
@@ -635,6 +639,10 @@ export const items: readonly Item[] = [
   slashToggleIconsItem,
   taskStatusIconItem,
   themeIconItem,
+  cartButtonItem,
+  payButtonItem,
+  priceItem,
+  quantityStepperItem,
   analyticsDashboardItem,
   themeItem,
   fontAbrilFatfaceItem,
