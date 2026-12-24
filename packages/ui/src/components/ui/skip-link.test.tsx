@@ -100,6 +100,18 @@ describe("SkipLink", () => {
     expect(screen.getByTestId("list")).toHaveFocus();
   });
 
+  it("finds a target beside it in a shadow root before one in the page", () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const container = root.appendChild(document.createElement("div"));
+    const { unmount } = render(<Page />, { container, baseElement: document.body });
+    render(<main id="main">The page around it</main>);
+    fireEvent.click(root.querySelector("[data-slot=skip-link]") as Element);
+    expect(root.activeElement).toBe(root.querySelector("main"));
+    unmount();
+    host.remove();
+  });
+
   it("warns once about a target that isn't there or can't take the focus", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(
