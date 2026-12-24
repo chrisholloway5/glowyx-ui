@@ -64,6 +64,7 @@ describe("safeReturnPath", () => {
     "/en/sign-in",
     "/pt-br/account/logout",
     "/auth/sign-in/verify",
+    "/api/auth/logout",
     "/sign%2Din",
     "/a/../sign-out",
   ])("doesn't go round in circles: %s", (path) => {

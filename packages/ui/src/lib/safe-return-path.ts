@@ -8,11 +8,11 @@ const LONGEST = 2000;
 const LAYERS = 5;
 
 /**
- * A page that ends or begins a session, at the start of a path or after a language or "account".
+ * A page that ends or begins a session, at the start of a path or after a language, "api" or "account".
  * Not further down: /settings/login is a page to go back to.
  */
 const sessionPage =
-  /^(?:\/(?:[a-z]{2}(?:-[a-z]{2,4})?|auth|accounts?|users?))*\/(?:(?:sign|log)[-_]?(?:in|up|out|off)|register)(?:[/.]|$)/i;
+  /^(?:\/(?:[a-z]{2}(?:-[a-z]{2,4})?|api|auth|accounts?|users?))*\/(?:(?:sign|log)[-_]?(?:in|up|out|off)|register)(?:[/.]|$)/i;
 
 function read(text: string): URL | undefined {
   try {
