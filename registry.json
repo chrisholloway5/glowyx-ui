@@ -688,6 +688,18 @@
       ]
     },
     {
+      "name": "use-pointer-follow",
+      "type": "registry:hook",
+      "title": "usePointerFollow",
+      "description": "Follows a mouse, a pen or the keyboard's focus over an element with a spring, without rendering.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-pointer-follow.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-form-reset",
       "type": "registry:hook",
       "title": "useFormReset",

@@ -9,6 +9,7 @@ import { useFrame } from "@/hooks/use-frame";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
+import { type PointerFrame, usePointerFollow } from "@/hooks/use-pointer-follow";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useReveal } from "@/hooks/use-reveal";
 import { useRevealInvalid } from "@/hooks/use-reveal-invalid";
@@ -142,6 +143,18 @@ import "./index.css";
 const Note = forwardRef<HTMLElement, PartProps<"p">>(function Note(props, ref) {
   return usePart("p", "note", "text-muted-foreground text-sm", props, ref);
 });
+
+function Followed() {
+  const ref = useRef<HTMLElement>(null);
+  usePointerFollow(ref, ({ x, y, presence }: PointerFrame) => {
+    ref.current?.style.setProperty("--light", `${x}px ${y}px / ${presence}`);
+  });
+  return (
+    <Note ref={ref} className="relative">
+      Near
+    </Note>
+  );
+}
 
 function ChartLocale() {
   return (
@@ -436,6 +449,7 @@ function App() {
           </ScrollArea>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
+          <Followed />
           <ChartLocale />
           <Moving />
           <Revealed />
