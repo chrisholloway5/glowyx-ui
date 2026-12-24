@@ -1,5 +1,5 @@
 // Toggle, Toggle Group and Kbd in the states and places that toggles.spec.ts measures.
-import { Input, Kbd, Toggle, ToggleGroup } from "glowyx-ui";
+import { Badge, Input, Kbd, Toggle, ToggleGroup } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const icon = (
@@ -21,6 +21,12 @@ function App() {
       </Toggle>
       <Toggle variant="outline">Outline</Toggle>
       <Toggle className="active:bg-muted">Own press</Toggle>
+      <Toggle defaultPressed data-testid="extras">
+        <span>plain</span>
+        <span style={{ color: "gray", border: "1px solid gray" }}>12</span>
+        <Badge>3</Badge>
+        <Badge variant="outline">4</Badge>
+      </Toggle>
 
       <Toggle size="sm">sm</Toggle>
       <Toggle size="md">md</Toggle>

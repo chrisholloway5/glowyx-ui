@@ -25,6 +25,8 @@ export const toggleVariants = cva(
     // fills are important because the hover and active ones above are more specific.
     "forced-colors:data-pressed:border-[Highlight] forced-colors:data-pressed:bg-[Highlight]! forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
     "forced-colors:data-pressed:outline-[CanvasText] forced-colors:data-pressed:[box-shadow:none]",
+    // What is inside takes the toggle's colours: a count or a Badge would keep its own on the Highlight.
+    "forced-colors:data-pressed:**:border-current! forced-colors:data-pressed:**:bg-transparent! forced-colors:data-pressed:**:text-inherit!",
     "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
     "forced-colors:data-disabled:data-pressed:border-[GrayText] forced-colors:data-disabled:data-pressed:bg-[GrayText]! forced-colors:data-disabled:data-pressed:text-[Canvas]",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",

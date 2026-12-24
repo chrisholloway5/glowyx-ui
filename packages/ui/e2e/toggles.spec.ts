@@ -302,6 +302,20 @@ test.describe("in forced colours", () => {
     }
   });
 
+  test("what is inside a pressed toggle takes its colours", async ({ page }) => {
+    await open(page);
+    const parts = await page.getByTestId("extras").evaluate((el) =>
+      Array.from(el.children, (child) => {
+        const s = getComputedStyle(child);
+        return [child.textContent, s.color, s.backgroundColor, s.borderTopColor];
+      }),
+    );
+    const text = await colour(page, "HighlightText");
+    expect(parts).toEqual(
+      ["plain", "12", "3", "4"].map((name) => [name, text, "rgba(0, 0, 0, 0)", text]),
+    );
+  });
+
   test("focus shows on a pressed toggle by an outline", async ({ page }) => {
     await open(page);
     const toggle = button(page, "On");
