@@ -12,8 +12,8 @@ import {
 } from "glowyx-ui";
 import type { CSSProperties } from "react";
 import type { ThemeItem } from "../../content/item.ts";
+import { REGISTRY_URL } from "../../content/site.ts";
 import { CodeBlock } from "../code-block";
-import { REGISTRY_URL } from "../install-tabs";
 import { InlineCode, P, PageHeader, Section, TextLink } from "../prose";
 import { cell, codeText, headCell, scroller } from "../table-classes";
 import { Tabs } from "../tabs";

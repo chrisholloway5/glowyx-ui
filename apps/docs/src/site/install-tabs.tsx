@@ -1,5 +1,6 @@
 import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
 import { hasPage } from "../content/kinds.ts";
+import { REGISTRY_URL } from "../content/site.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
@@ -12,8 +13,6 @@ import { InlineCode, P, TextLink } from "./prose";
 import { importedNames, pieceWith } from "./public-names";
 import { readItem } from "./registry-item";
 import { Tabs } from "./tabs";
-
-export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
 
 /** Where shadcn's default aliases put a registry file, e.g. registry/glowyx/ui/x.tsx → components/ui/x.tsx. */
 function targetPath(path: string): string {

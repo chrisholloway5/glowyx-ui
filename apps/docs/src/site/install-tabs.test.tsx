@@ -8,9 +8,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseBarrel } from "../../../../scripts/registry/lib";
 import type { DrawnItem, HookItem } from "../content/item";
 import { isDrawn } from "../content/kinds";
+import { REGISTRY_URL } from "../content/site.ts";
 import { usageSnippet } from "../content/snippets";
 import { items } from "../lists/items";
-import { InstallTabs, REGISTRY_URL } from "./install-tabs";
+import { InstallTabs } from "./install-tabs";
 import { type RegistryItem, readItem } from "./registry-item";
 
 const docsRoot = join(import.meta.dirname, "..", "..");

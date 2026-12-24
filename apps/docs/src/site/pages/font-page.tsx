@@ -1,6 +1,6 @@
 import type { FontItem } from "../../content/item.ts";
+import { REGISTRY_URL } from "../../content/site.ts";
 import { CodeBlock } from "../code-block";
-import { REGISTRY_URL } from "../install-tabs";
 import { InlineCode, P, PageHeader, Section, TextLink } from "../prose";
 import { Tabs } from "../tabs";
 import { Notes } from "./sections";
