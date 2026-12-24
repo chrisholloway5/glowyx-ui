@@ -235,6 +235,16 @@ describe("SplitText", () => {
     expect(state()).toBe("done");
   });
 
+  it("keeps its own marks and pieces, whatever is passed to it", () => {
+    const theirs = { "data-reveal": "done", "data-glowyx-split-text": "theirs" };
+    render(<SplitText {...theirs}>Light</SplitText>);
+    expect(root()).toHaveAttribute("data-glowyx-split-text", "");
+    expect(state()).toBeNull();
+    see(false);
+    expect(state()).toBe("armed");
+    expect(copy()).toHaveTextContent("Light");
+  });
+
   it("has no data-reveal on the server", () => {
     expect(renderToString(<SplitText>Light</SplitText>)).not.toMatch(/data-reveal="/);
   });
