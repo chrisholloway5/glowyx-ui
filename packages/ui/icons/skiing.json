@@ -1,0 +1,26 @@
+{
+  "id": "skiing",
+  "title": "Skiing",
+  "category": "sports",
+  "tags": ["ski", "winter sport", "slope", "snow"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [15.75, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[18.75, 12], [13.25, 9.25], [9, 12], [13, 14.5], [11.25, 18]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "path": "M2.25 14.25l15.75 6.75a2.75 2.75 0 0 0 3.75-1.5"
+    },
+    {
+      "role": "line",
+      "line": [20.25, 8.25, 17.25, 15.75]
+    }
+  ]
+}

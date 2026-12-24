@@ -1,0 +1,27 @@
+{
+  "id": "soccer-ball",
+  "title": "Soccer ball",
+  "category": "sports",
+  "tags": ["football", "match", "team sport", "goal"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "dot",
+      "polygon": [12, 12, 3.25, 5],
+      "r": 0.5
+    },
+    {
+      "role": "dot",
+      "path": "M9 2.75a9.75 9.75 0 0 1 6 0l-3 2.75z",
+      "repeat": [5, 12, 12]
+    },
+    {
+      "role": "cut",
+      "line": [12, 9, 12, 5],
+      "repeat": [5, 12, 12]
+    }
+  ]
+}

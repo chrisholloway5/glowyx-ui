@@ -1,0 +1,24 @@
+{
+  "id": "american-football",
+  "title": "American football",
+  "category": "sports",
+  "tags": ["rugby", "touchdown", "team sport", "ball"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M20.25 5.25a1.5 1.5 0 0 0-1.5-1.5C8 3 3 8 3.75 18.75a1.5 1.5 0 0 0 1.5 1.5C16 21 21 16 20.25 5.25z"
+    },
+    {
+      "role": "cut",
+      "line": [8.75, 15.25, 15.25, 8.75]
+    },
+    {
+      "role": "cut",
+      "line": [9, 12, 12, 15]
+    },
+    {
+      "role": "cut",
+      "line": [12, 9, 15, 12]
+    }
+  ]
+}
