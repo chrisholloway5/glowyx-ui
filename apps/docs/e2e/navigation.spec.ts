@@ -1,28 +1,62 @@
-import { expect, type Page, test } from "@playwright/test";
-import { categories, hasPage, itemHref, kinds } from "../src/content/kinds";
+import { createRequire } from "node:module";
+import { type Browser, expect, type Page, test } from "@playwright/test";
+import { allOf, categoryHeading, hasWords } from "../src/content/category-words";
+import { categories, hasPage, isDrawn, itemHref } from "../src/content/kinds";
 import { counts } from "../src/lists/counts";
 import { items } from "../src/lists/items";
 
-const pieces = items.filter(hasPage);
+const listed = items.filter(hasPage).filter((item) => isDrawn(item) || item.kind === "hook");
+/** Each category with something in it, as the sidebar has them. */
+const groups = Object.entries(categories).flatMap(([id, title]) => {
+  const pieces = listed.filter(({ category }) => category === id);
+  return hasWords(id) && pieces.length > 0 ? [{ id, title, pieces }] : [];
+});
+
+const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+/** Each fault that axe finds, with where it is. */
+async function axeProblems(page: Page): Promise<string[]> {
+  await page.addScriptTag({ path: axePath });
+  return page.evaluate(async () => {
+    const { axe } = window as unknown as { axe: typeof import("axe-core") };
+    const { violations } = await axe.run();
+    return violations.flatMap(({ id, nodes }) => nodes.map(({ target }) => `${id}: ${target}`));
+  });
+}
+
 const sidebarOf = (page: Page) => page.getByRole("navigation", { name: "Docs" });
-/** A category's button. Its name is the title and the number of pages. */
+/** A category's button. Its name is the title and the number of pieces. */
 const group = (page: Page, title: string) =>
   sidebarOf(page).getByRole("button", { name: new RegExp(`^${title}\\s*\\d+$`) });
+const heading = (page: Page) => page.locator("main h1").first();
+const tiles = (page: Page) => page.locator("main [data-piece]").filter({ visible: true });
+const status = (page: Page) => page.locator("main").getByRole("status");
+const sideways = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-test("the sidebar holds every piece's page in the group of its category", async ({ page }) => {
+async function withoutScript(browser: Browser, path: string, look: (page: Page) => Promise<void>) {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(path);
+  await look(page);
+  await context.close();
+}
+
+test("the sidebar has a group for each category, which begins with the page of all its pieces", async ({
+  page,
+}) => {
   await page.goto("/docs/getting-started/");
-  for (const [id, title] of Object.entries(categories)) {
-    const inside = pieces.filter(({ category }) => category === id);
-    if (inside.length === 0) {
-      await expect(group(page, title)).toHaveCount(0);
-      continue;
-    }
+  for (const { id, title, pieces } of groups) {
     const button = group(page, title);
     await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(button).toContainText(String(inside.length));
+    await expect(button).toContainText(String(pieces.length));
     await button.click();
-    const links = page.getByRole("region").or(sidebarOf(page)).locator("li a");
-    for (const item of inside.slice(0, 3)) {
+    const links = sidebarOf(page).locator("[data-slot=collapsible-body] li a");
+    const all = links.filter({ hasText: allOf(id, pieces.length) });
+    await expect(all).toHaveAttribute(
+      "href",
+      id === "hooks" ? "/docs/hooks/" : `/docs/categories/${id}/`,
+    );
+    for (const item of pieces.slice(0, 3)) {
       await expect(links.and(page.locator(`[href="${itemHref(item)}"]`))).toHaveText(item.title);
     }
     await button.click();
@@ -41,7 +75,7 @@ test("the sidebar opens the group you are in and marks the page", async ({ page 
   // A group stays as somebody left it when they go to a page elsewhere.
   await group(page, "Charts").click();
   await sidebar.getByRole("link", { name: "Drawer", exact: true }).click();
-  await expect(page.locator("main h1")).toHaveText("Drawer");
+  await expect(heading(page)).toHaveText("Drawer");
   await expect(sidebar.getByRole("link", { name: "Line Chart" })).toBeVisible();
   await expect(dialog).not.toHaveAttribute("aria-current", "page");
 });
@@ -60,20 +94,9 @@ test("a link fetches nothing before it is followed, and then its page alone", as
   expect(fetched).toEqual([]);
 
   await drawer.click();
-  await expect(page.locator("main h1")).toHaveText("Drawer");
+  await expect(heading(page)).toHaveText("Drawer");
   // The build removes the files for anything else (scripts/docs/remove-segments.ts).
   expect(fetched).toEqual(["200 /docs/components/drawer/index.txt"]);
-});
-
-test("the sidebar works with JavaScript still to come", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto("/docs/components/dialog/");
-  await expect(sidebarOf(page).getByRole("link", { name: "Dialog", exact: true })).toHaveAttribute(
-    "aria-current",
-    "page",
-  );
-  await context.close();
 });
 
 test("Tab goes through the whole sidebar without leaving the window or moving the page", async ({
@@ -83,7 +106,7 @@ test("Tab goes through the whole sidebar without leaving the window or moving th
   await page.goto("/docs/components/button/");
   const stops = sidebarOf(page).locator("a, button").filter({ visible: true });
   const count = await stops.count();
-  expect(count).toBeGreaterThan(pieces.filter(({ category }) => category === "forms").length);
+  expect(count).toBeGreaterThan(listed.filter(({ category }) => category === "forms").length);
   await stops.first().focus();
   const lost: string[] = [];
   for (let i = 0; i < count; i += 1) {
@@ -102,78 +125,280 @@ test("Tab goes through the whole sidebar without leaving the window or moving th
 
 test("the sidebar opens at the page you are on, however far down its list", async ({ page }) => {
   // So low that the group's own links don't all fit.
-  await page.setViewportSize({ width: 1280, height: 420 });
+  await page.setViewportSize({ width: 1280, height: 430 });
   await page.goto("/docs/components/toggle-group/");
   const nav = sidebarOf(page);
   await expect(nav.getByRole("link", { name: "Toggle Group" })).toBeInViewport({ ratio: 1 });
   expect(await nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
-  await page.getByRole("link", { name: "Glowyx UI" }).first().click();
-  await page.getByRole("link", { name: "Browse components" }).click();
-  await expect(nav.getByRole("link", { name: "All components", exact: true })).toBeInViewport({
-    ratio: 1,
-  });
-  await page.locator("main").getByRole("link", { name: "Sparkline" }).click();
-  await expect(page.locator("main h1")).toHaveText("Sparkline");
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Components" })
+    .click();
+  await expect(nav.getByRole("link", { name: /^All components/ })).toBeInViewport({ ratio: 1 });
+  await page.locator("main").getByRole("link", { name: "Sparkline" }).first().click();
+  await expect(heading(page)).toHaveText("Sparkline");
   await expect(nav.getByRole("link", { name: "Sparkline" })).toBeInViewport({ ratio: 1 });
 });
 
-test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/docs/components/button/");
-  const sidebar = sidebarOf(page);
-  const toggle = sidebar.getByRole("button", { name: "Browse docs" });
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(group(page, "Overlays")).toBeHidden();
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await group(page, "Overlays").click();
-  await sidebar.getByRole("link", { name: "Dialog", exact: true }).click();
-  await expect(page.locator("main h1")).toHaveText("Dialog");
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+test("the header says which part of the site you are in", async ({ page }) => {
+  const here = page.getByRole("navigation", { name: "Main" }).locator("[aria-current=true]");
+  for (const [path, title] of [
+    ["/docs/components/dialog/", "Components"],
+    ["/docs/categories/charts/", "Components"],
+    ["/docs/blocks/", "Templates"],
+    ["/docs/fonts/", "Themes"],
+    ["/docs/getting-started/", "Guides"],
+  ] as const) {
+    await page.goto(path);
+    await expect(here).toHaveText([title]);
+  }
+  await page.goto("/");
+  await expect(here).toHaveCount(0);
 });
 
-test("Browse components leads to a list of every component, with what each one is", async ({
+test("the focus goes along to the next page, and back to the link that led away", async ({
+  page,
+}) => {
+  await page.goto("/docs/categories/overlays/");
+  await page.locator("main").getByRole("link", { name: "Drawer", exact: true }).press("Enter");
+  await expect(heading(page)).toHaveText("Drawer");
+  await expect(page.locator("#content")).toBeFocused();
+  // Tab goes on in the page, not in the header again.
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => document.activeElement?.closest("main") !== null)).toBe(true);
+  await page.goBack();
+  await expect(heading(page)).toContainText("overlays");
+  await expect(
+    page.locator("main").getByRole("link", { name: "Drawer", exact: true }),
+  ).toBeFocused();
+});
+
+test.describe("in a small window", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the menu opens at the page you are on, and leads to another with the focus in it", async ({
+    page,
+  }) => {
+    await page.goto("/docs/components/dialog/");
+    const button = page.getByRole("button", { name: "Menu" });
+    await button.click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    const current = menu.getByRole("link", { name: "Dialog", exact: true });
+    await expect(current).toBeFocused();
+    await expect(current).toBeInViewport({ ratio: 1 });
+    await menu.getByRole("link", { name: "Drawer", exact: true }).click();
+    await expect(heading(page)).toHaveText("Drawer");
+    await expect(menu).toBeHidden();
+    await expect(page.locator("#content")).toBeFocused();
+    // It opens where you are now.
+    await button.click();
+    await expect(menu.getByRole("link", { name: "Drawer", exact: true })).toBeFocused();
+  });
+
+  test("Escape closes the menu and gives the focus back to its button", async ({ page }) => {
+    await page.goto("/docs/components/");
+    const button = page.getByRole("button", { name: "Menu" });
+    await button.press("Enter");
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await expect(menu).toBeVisible();
+    // What the header has no room for.
+    await expect(menu.getByRole("link", { name: "GitHub" })).toBeAttached();
+    await expect(menu.getByRole("button", { name: "Wireframe" })).toBeAttached();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
+  test("a menu that can't be fetched leads to the list of components", async ({ page }) => {
+    await page.goto("/docs/components/dialog/");
+    await page.waitForLoadState("networkidle");
+    await page.route(/\.js(\?|$)/, (route) => route.abort());
+    await page.getByRole("button", { name: "Menu" }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/$/);
+  });
+});
+
+test("the menu comes from the other side in right-to-left text", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/components/");
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect.poll(async () => (await menu.boundingBox())?.x).toBe(0);
+});
+
+test("all components: the first of each category as pictures, and then every one by its name", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Browse components" }).click();
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Components" })
+    .click();
   await expect(page).toHaveURL(/\/docs\/components\/$/);
-  const entries = page.locator("main section li");
-  await expect(entries).toHaveCount(counts.components);
-  const listed = pieces.filter(({ kind }) => kinds[kind].page === "components");
-  const text = (await entries.allInnerTexts()).join("\n");
-  for (const { title, description } of listed) expect(text).toContain(`${title}\n\n${description}`);
+  for (const { id, pieces } of groups.filter(({ id }) => id !== "hooks")) {
+    const section = page.locator(`section[aria-labelledby="${id}"]`);
+    await expect(section.locator("[data-piece]")).toHaveCount(Math.min(8, pieces.length));
+    await expect(section.getByRole("link", { name: allOf(id, pieces.length) })).toHaveAttribute(
+      "href",
+      `/docs/categories/${id}/`,
+    );
+  }
+  await expect(page.locator(".piece-index a")).toHaveCount(counts.components);
 });
 
 test("the list of components leads to each category, by a link or by its address", async ({
   page,
 }) => {
-  await page.goto("/docs/components/#charts");
+  const strip = page.getByRole("navigation", { name: "Categories" });
   const charts = page.getByRole("heading", { name: "Charts", exact: true });
-  await expect(charts).toBeInViewport();
+  const bar = page.locator(".filter-bar");
+  const clear = async () => {
+    await expect(charts).toBeInViewport();
+    const [top, under] = [await charts.boundingBox(), await bar.boundingBox()];
+    expect(top?.y).toBeGreaterThanOrEqual((under?.y ?? 0) + (under?.height ?? 0));
+  };
+  await page.goto("/docs/components/#charts");
+  await clear();
   await page.goto("/docs/components/");
   await expect(charts).not.toBeInViewport();
-  await page.getByRole("navigation", { name: "Categories" }).getByText("Charts").click();
-  await expect(charts).toBeInViewport();
+  await strip.getByRole("link", { name: /^Charts/ }).click();
+  await clear();
+  await expect(strip.getByRole("link", { name: /^Charts/ })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
 });
 
 test("the filter finds a component by its name or by its job, and says when nothing fits", async ({
   page,
 }) => {
   await page.goto("/docs/components/");
-  const entries = page.locator("main section li");
-  const status = page.locator("main").getByRole("status");
-  const filter = page.getByRole("searchbox", { name: "Filter" });
+  const filter = page.getByRole("searchbox", { name: "Filter by name or job" });
   await filter.fill("modal");
-  await expect(entries.first()).toContainText("Dialog");
-  await expect(status).toHaveText(new RegExp(`^\\d+ of ${counts.components} components$`));
+  await expect(tiles(page).first()).toContainText("Dialog");
+  await expect(status(page)).toHaveText(new RegExp(`^\\d+ of ${counts.components} components$`));
+  await expect(page).toHaveURL(/\?q=modal$/);
+  // Whoever goes on and comes back finds what they had.
+  await tiles(page).first().getByRole("link").click();
+  await expect(heading(page)).toHaveText("Dialog");
+  await page.goBack();
+  await expect(filter).toHaveValue("modal");
+  await expect(tiles(page).first()).toContainText("Dialog");
+
   await filter.fill("zzz");
-  await expect(entries).toHaveCount(0);
+  await expect(tiles(page)).toHaveCount(0);
   await expect(page.locator("main")).toContainText("Nothing here fits “zzz”.");
-  await expect(status).toHaveText(`0 of ${counts.components} components`);
+  await expect(status(page)).toHaveText(`0 of ${counts.components} components`);
   await filter.fill("");
-  await expect(entries).toHaveCount(counts.components);
-  await expect(status).toHaveText("");
+  await expect(page.getByRole("heading", { name: "Charts", exact: true })).toBeVisible();
+  await expect(status(page)).toHaveText("");
+});
+
+test("a small window has the categories in a select", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/components/");
+  await page.getByRole("combobox", { name: "Category" }).click();
+  await page.getByRole("option", { name: "Charts" }).click();
+  await expect(page).toHaveURL(/\?category=charts$/);
+  await expect(tiles(page)).toHaveCount(counts.categories.charts);
+});
+
+test("a list whose names can't be fetched says so, and tries again", async ({ page }) => {
+  await page.route("**/search/components.json", (route) => route.abort());
+  await page.goto("/docs/components/?q=dialog");
+  const main = page.locator("main");
+  await expect(main.getByRole("button", { name: /again/ })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Charts", exact: true })).toBeAttached();
+  await page.unroute("**/search/components.json");
+  await main.getByRole("button", { name: /again/ }).click();
+  await expect(tiles(page).first()).toContainText("Dialog");
+});
+
+test("a category's page shows all of its pieces, and its filter hides what doesn't fit", async ({
+  page,
+}) => {
+  const forms = groups.find(({ id }) => id === "forms");
+  if (!forms) throw new Error("No forms");
+  await page.goto("/docs/categories/forms/");
+  await expect(heading(page)).toHaveText(categoryHeading("forms", forms.pieces.length));
+  await expect(tiles(page)).toHaveCount(forms.pieces.length);
+  await page.getByRole("searchbox", { name: "Filter form components" }).fill("checkbox");
+  await expect(tiles(page).first()).toContainText("Checkbox");
+  const count = await tiles(page).count();
+  expect(count).toBeLessThan(forms.pieces.length);
+  await expect(status(page)).toHaveText(`${count} of ${forms.pieces.length}`);
+});
+
+for (const path of ["/docs/components/", "/docs/categories/forms/", "/docs/hooks/"]) {
+  test(`${path} passes axe by day and by night, and with the menu open`, async ({ page }) => {
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      expect(await axeProblems(page)).toEqual([]);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: "Menu" }).click();
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
+    expect(await axeProblems(page)).toEqual([]);
+  });
+
+  test(`${path} fits a window of 320 px, with text of twice the size too, and either way round`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const dir of ["ltr", "rtl"]) {
+      await page.goto(path);
+      await page.evaluate((dir) => {
+        document.documentElement.dir = dir;
+      }, dir);
+      expect(await sideways(page), dir).toBeLessThanOrEqual(0);
+      await page.addStyleTag({ content: "html { font-size: 200% }" });
+      expect(await sideways(page), `${dir}, large text`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test("without script every page is a link away, and nothing is there that would do nothing", async ({
+  browser,
+}) => {
+  await withoutScript(browser, "/docs/components/dialog/", async (page) => {
+    const sidebar = sidebarOf(page);
+    await expect(sidebar.getByRole("link", { name: "Dialog", exact: true })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    for (const { id } of groups) {
+      const path = id === "hooks" ? "/docs/hooks/" : `/docs/categories/${id}/`;
+      await expect(sidebar.locator(`a[href="${path}"]`).first(), path).toBeVisible();
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+    for (const name of ["Menu", "Wireframe"])
+      await expect(page.getByRole("button", { name })).toHaveCount(0);
+  });
+  await withoutScript(browser, "/docs/components/", async (page) => {
+    await expect(page.locator(".piece-index a")).toHaveCount(counts.components);
+    await expect(page.getByRole("searchbox")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Categories" })).toBeVisible();
+  });
+});
+
+test("forced colours still show where you are", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/docs/components/dialog/");
+  await expect(sidebarOf(page).getByRole("link", { name: "Dialog", exact: true })).toHaveCSS(
+    "text-decoration-line",
+    "underline",
+  );
+});
+
+test("on paper a page has its content, without the ways to others", async ({ page }) => {
+  await page.goto("/docs/components/dialog/");
+  await page.emulateMedia({ media: "print" });
+  await expect(heading(page)).toBeVisible();
+  await expect(sidebarOf(page)).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
 });
