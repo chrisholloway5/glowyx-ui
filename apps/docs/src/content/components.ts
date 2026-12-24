@@ -2462,7 +2462,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "own-toggle",
         title: "A toggle of your own",
-        text: "`toggleVariants` gives the classes of a Toggle to one you build yourself. It takes `variant` and `size`, and the element looks pressed while it has `data-pressed`, which Base UI's Toggle sets. Call it in a client component: its file is one.",
+        text: "`toggleVariants` gives the classes of a Toggle to one you build yourself. It takes `variant` and `size`, and the element looks pressed while it has `data-pressed`, which Base UI's Toggle sets. Its class `glowyx` is what lets `styles.css` style yours, so keep it. Call it in a client component: its file is one.",
       },
     ],
     keyboard: [{ keys: "Enter or Space", action: "Presses or releases it." }],
