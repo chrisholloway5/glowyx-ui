@@ -415,12 +415,22 @@ try {
   });
 
   // 5b. The theme goes in last, so the check above sees what the effects bring on their own.
-  // Its radius must land in :root, where it overrides the value shadcn init wrote.
+  // Its radius must land in :root, where it overrides the value shadcn init wrote, and the corners
+  // that follow from it in @theme inline. The rest is what the theme sets for both modes.
   const themeUrls = themes.map((item) => `${BASE_URL}/r/${item.name}.json`);
   await run("npx", ["shadcn", "add", ...themeUrls, "--yes", "--overwrite"], app);
-  expectFile(app, "src/index.css", (text) =>
-    /:root\s*\{[^}]*--radius:\s*1rem;/.test(text) ? undefined : "has no --radius: 1rem in :root",
-  );
+  expectFile(app, "src/index.css", (text) => {
+    if (!/:root\s*\{[^}]*--radius:\s*1rem;/.test(text)) return "has no --radius: 1rem in :root";
+    if (!/@theme inline\s*\{[^}]*--radius-xl:\s*calc\(var\(--radius\) \* 1\.25\);/.test(text))
+      return "has no --radius-xl of 1.25 times --radius in @theme inline";
+    for (const name of ["--sidebar", "--overlay", "--popup-shadow", "color-scheme"]) {
+      for (const block of [":root", "\\.dark"]) {
+        if (!new RegExp(`${block}\\s*\\{[^}]*\\s${name}:`).test(text))
+          return `lacks ${name} in ${block.replace("\\", "")}`;
+      }
+    }
+    return undefined;
+  });
 
   // 5c. The fixture's main.tsx imports every installed file, so step 6 compiles all of them.
   const main = readFileSync(join(app, "src/main.tsx"), "utf8");
