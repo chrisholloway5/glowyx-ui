@@ -117,13 +117,17 @@ const ADDED_BESIDE_SHADCN = [
   "toggle-group",
 ];
 
-/** The files the CLI writes for these items and everything they need, mapped to the item each is from. */
+/**
+ * The files the CLI writes for these items and everything they need. Each is mapped to the item it is
+ * from and, if that item wasn't asked for, the one that needs it.
+ */
 function filesOf(names: string[]): Map<string, string> {
   const folders: Record<string, string> = { ui: "components/ui", hooks: "hooks", lib: "lib" };
   const files = new Map<string, string>();
   const seen = new Set<string>();
-  const queue = [...names];
-  for (let name = queue.pop(); name !== undefined; name = queue.pop()) {
+  const queue = names.map((name) => ({ name, from: `the item "${name}"` }));
+  for (let next = queue.pop(); next !== undefined; next = queue.pop()) {
+    const { name, from } = next;
     if (seen.has(name)) continue;
     seen.add(name);
     const item = JSON.parse(readFileSync(join(registryOut, "r", `${name}.json`), "utf8")) as {
@@ -133,9 +137,12 @@ function filesOf(names: string[]): Map<string, string> {
     for (const { path } of item.files) {
       const folder = folders[basename(dirname(path))];
       if (!folder) throw new Error(`${name}: no folder for ${path}`);
-      files.set(`src/${folder}/${basename(path)}`, name);
+      files.set(`src/${folder}/${basename(path)}`, from);
     }
-    queue.push(...item.registryDependencies.map((url) => basename(url, ".json")));
+    for (const url of item.registryDependencies) {
+      const needed = basename(url, ".json");
+      queue.push({ name: needed, from: `the item "${needed}", which "${name}" needs` });
+    }
   }
   return files;
 }
@@ -157,9 +164,9 @@ async function addBesideShadcn(app: string, fresh: string): Promise<void> {
     .map((path) => `src/${path.replaceAll("\\", "/")}`);
   const before = new Map(sources.map((path) => [path, readFileSync(join(app, path), "utf8")]));
   const added = filesOf(ADDED_BESIDE_SHADCN);
-  for (const [path, item] of added) {
+  for (const [path, from] of added) {
     if (before.has(path))
-      throw new Error(`the CLI would ask to overwrite ${path}, which the item "${item}" brings`);
+      throw new Error(`the CLI would ask to overwrite ${path}. It is from ${from}`);
   }
 
   // No --yes and no --overwrite. At a question the CLI finds no stdin, and stops there with exit 0.
