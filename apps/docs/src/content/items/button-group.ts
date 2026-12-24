@@ -83,6 +83,10 @@ export default {
         why: "Below each other, an input and its button are a form and not one control.",
       },
       {
+        when: { content: ["menu"], orientation: ["vertical"] },
+        why: "The arrow of a menu belongs beside its button, and is narrower than the button above it.",
+      },
+      {
         when: { variant: ["ghost"], attached: [true] },
         why: "Ghost buttons have no edge that could be joined.",
       },
