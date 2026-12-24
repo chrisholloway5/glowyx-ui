@@ -68,7 +68,10 @@ export function InlineCode({ children }: { children: ReactNode }) {
     <code
       className={cn(
         "wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]",
-        isShort(children) ? "inline-block max-w-full leading-snug" : "box-decoration-clone",
+        isShort(children)
+          ? // As a box of its own it would part from the full stop behind it, which only a phone needs.
+            "leading-snug max-sm:inline-block max-sm:max-w-full sm:whitespace-nowrap"
+          : "box-decoration-clone",
       )}
     >
       {children}

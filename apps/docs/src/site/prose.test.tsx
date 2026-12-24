@@ -23,7 +23,7 @@ describe("InlineCode", () => {
     renderToStaticMarkup(createElement(InlineCode, null, ...children));
 
   it("moves short code to the next line whole, and draws its box round each piece of long code", () => {
-    expect(classes("--primary")).toMatch(/inline-block max-w-full/);
+    expect(classes("--primary")).toMatch(/inline-block max-sm:max-w-full/);
     expect(classes("x".repeat(24))).toContain("inline-block");
     expect(classes("x".repeat(25))).toContain("box-decoration-clone");
     expect(classes("x".repeat(25))).not.toContain("inline-block");
