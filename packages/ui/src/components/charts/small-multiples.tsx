@@ -153,8 +153,8 @@ interface PanelsProps {
   >;
   write: (value: number | null) => string;
   text: Partial<ChartSummaryText> | undefined;
-  /** What the cursor asks for places. */
-  view: { current: ChartFrameView | null };
+  /** Hands over what the cursor asks for places. */
+  onView: (view: ChartFrameView) => void;
 }
 
 /** The value of a panel at the row one is on, or else at the last one, in place of a tooltip in each. */
@@ -293,7 +293,7 @@ function Panels({
   options,
   write,
   text,
-  view,
+  onView,
 }: PanelsProps) {
   const id = useId();
   const frame = useChartFrame("SmallMultiples");
@@ -301,7 +301,7 @@ function Panels({
   const { visible, rows, plotRef } = frame;
   const { valueAxis = {}, indexAxis, annotations = [], grid, guide } = options;
   useIsomorphicLayoutEffect(() => {
-    view.current = frame;
+    onView(frame);
   });
 
   // The keyboard's panel comes into view. A pointer is on one that is.
@@ -634,7 +634,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
     latest.current = i;
     setPlace({ name: nameAt(i), row });
   };
-  const view = useRef<ChartFrameView | null>(null) as PanelsProps["view"];
+  const view = useRef<ChartFrameView | null>(null) as { current: ChartFrameView | null };
 
   const options = {
     annotations,
@@ -777,7 +777,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
         options={options}
         write={write}
         text={text}
-        view={view}
+        onView={(frame) => {
+          view.current = frame;
+        }}
       />
       {panels.length > step ? (
         <Button
