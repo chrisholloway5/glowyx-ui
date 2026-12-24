@@ -1,13 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { copied } from "../content/copied.ts";
-import {
-  itemName,
-  packageName,
-  targetPath,
-  withAllItNeeds,
-  withDefaultAliases,
-} from "../content/copied-file.ts";
+import { withAllItNeeds } from "../content/copied-file.ts";
 import { type GuideSlug, guideHref } from "../content/guides.ts";
 import type { DrawnItem, HookItem } from "../content/item.ts";
 import { hasPage } from "../content/kinds.ts";

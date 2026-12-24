@@ -49,7 +49,7 @@ function Path({ family, category }: Pick<BlockItem, "family" | "category">) {
       ]
     : [[categories[category], `${GALLERY}#all-${category}`]];
   return (
-    <nav aria-label="Where this is" className="flex flex-wrap gap-x-2">
+    <nav aria-label="Path" className="flex flex-wrap gap-x-2">
       {[["Templates", GALLERY] as const, ...steps].map(([title, href], index) => (
         <Fragment key={href}>
           {index > 0 ? <span aria-hidden="true">/</span> : null}
