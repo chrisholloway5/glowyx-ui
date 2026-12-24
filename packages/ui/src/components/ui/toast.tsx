@@ -70,6 +70,8 @@ const toastClasses = {
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",
+    // F6 puts focus on this box, which has no edge of its own to mark: its toasts show the ring.
+    "[&:focus-visible>[data-slot=toast]]:outline-hidden [&:focus-visible>[data-slot=toast]]:ring-[3px] [&:focus-visible>[data-slot=toast]]:ring-ring",
     thinScrollbar,
   ].join(" "),
   root: [

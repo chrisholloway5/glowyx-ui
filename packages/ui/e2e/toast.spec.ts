@@ -420,6 +420,35 @@ test("a toast that takes focus shows the library's ring", async ({ page }) => {
   expect(shadow).toContain(`${ring} 0px 0px 0px 3px`);
 });
 
+// F6 puts focus on the box round the toasts, which is as high as the screen and not drawn itself.
+for (const forcedColors of ["none", "active"] as const) {
+  test.describe(`forced colours: ${forcedColors}`, () => {
+    test.use({ forcedColors });
+
+    test("F6 marks every toast, and Tab only the one it moves to", async ({ page }) => {
+      await open(page);
+      await showErrors(page, 2);
+      /** Whether each toast has a mark that can be seen, newest first. */
+      const marked = () =>
+        toasts(page).evaluateAll((found) =>
+          found.map((el) => {
+            const { boxShadow, outlineStyle, outlineColor } = getComputedStyle(el);
+            return matchMedia("(forced-colors: active)").matches
+              ? outlineStyle === "solid" && !/^rgba\(.*, 0\)$/.test(outlineColor)
+              : / 0px 0px 0px 3px/.test(boxShadow);
+          }),
+        );
+      expect(await marked()).toEqual([false, false]);
+      await page.keyboard.press("F6");
+      await expect(page.locator("[data-slot=toast-viewport]")).toBeFocused();
+      expect(await marked()).toEqual([true, true]);
+      await page.keyboard.press("Tab");
+      await expect(toasts(page).first()).toBeFocused();
+      expect(await marked()).toEqual([true, false]);
+    });
+  });
+}
+
 for (const position of ["top-right", "bottom-right"] as const) {
   test(`a toast's shadow falls under the one below it: ${position}`, async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 800 });

@@ -2404,7 +2404,7 @@ export const componentDocs: ComponentDoc[] = [
       { component: "toast()", rows: toastOptionsProps },
     ],
     keyboard: [
-      { keys: "F6", action: "Moves focus to the toasts, and back." },
+      { keys: "F6", action: "Moves focus to the toasts, which all show the focus ring, and back." },
       { keys: "Tab", action: "Moves to each toast and its buttons, newest first." },
       { keys: "Arrow keys", action: "Scroll a long message, once Tab has moved to it." },
     ],
