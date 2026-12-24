@@ -202,6 +202,10 @@ export default {
   ],
   accessibility:
     "The preview is a group named by the file. Its head says the name, whole however short it is drawn, then the kind and the size in full words, then “Download report.pdf”. A picture has the file's name for its text, since nobody knows what it shows: where you do, say it beside it. While a file loads, when it can't be shown and when only the start of a text is there, that is said once.",
+  size: {
+    limit: 3600,
+    why: "One frame for seven kinds of files: it reads a text only as far as it is shown, keeps a false PDF from running as a page, and has words for each way in which a file can't be shown.",
+  },
   motion:
     "A small ring turns when a file takes longer than 200 milliseconds. With reduced motion it stands still.",
 } as const satisfies Item;

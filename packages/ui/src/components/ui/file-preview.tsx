@@ -221,6 +221,17 @@ const usePdfRefused = () =>
 
 const tall = "h-(--glowyx-file-preview-height)";
 
+/**
+ * A page that calls itself report.pdf would run in the viewer's place, as a page of yours. With this
+ * type the browser takes it for a PDF or for nothing.
+ */
+function useSafe(blob: File | undefined, isPdf: boolean): Blob | undefined {
+  return useMemo(
+    () => (blob && isPdf ? blob.slice(0, blob.size, "application/pdf") : blob),
+    [blob, isPdf],
+  );
+}
+
 /** Shows what is in a file: a picture, a film, a sound, a PDF or a text. Anything else can be saved. */
 export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function FilePreview(
   {
@@ -251,12 +262,7 @@ export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function
   const isRead = viewer === "text" && !renderer;
   const isEmpty = size === 0;
 
-  // A page that calls itself report.pdf would run in the viewer's place, as a page of yours. With this
-  // type the browser takes it for a PDF or for nothing.
-  const safe = useMemo(
-    () => (blob && viewer === "pdf" ? blob.slice(0, blob.size, "application/pdf") : blob),
-    [blob, viewer],
-  );
+  const safe = useSafe(blob, viewer === "pdf");
   const isShown = !isEmpty && !isRead && (viewer !== "other" || renderer !== undefined);
   const made = useObjectUrl(isShown ? safe : undefined);
   const url = blob ? made : given;
