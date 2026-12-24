@@ -47,7 +47,7 @@ export default {
   keywords: ["figcaption", "caption", "photo credit", "article image", "full bleed", "numbered"],
   imports: ["Figure", "FigureCaption", "FigureCredit"],
   usage:
-    '<Figure>\n  <Image src="/mill.jpg" alt="A brick windmill in a wheat field" ratio="video" />\n  <FigureCaption>\n    The mill at Ostrand, built in 1822.\n    <FigureCredit>Photo: Ida Holm</FigureCredit>\n  </FigureCaption>\n</Figure>',
+    '<Figure>\n  <img src="/mill.jpg" alt="A brick windmill in a wheat field" />\n  <FigureCaption>\n    The mill at Ostrand, built in 1822.\n    <FigureCredit>Photo: Ida Holm</FigureCredit>\n  </FigureCaption>\n</Figure>',
   examples: ["figure-basic", "figure-beside", "figure-overlay", "figure-numbered"],
   exampleTitles: {
     "figure-beside": "Wider than the text, with the caption beside it",

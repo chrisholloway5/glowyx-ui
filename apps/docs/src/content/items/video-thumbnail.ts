@@ -167,4 +167,8 @@ export default {
     "One link or button, whose name is the title, the length in words and the state: “The first cut, 4 minutes 7 seconds, 50% watched”. The clock, the line and the play sign are hidden from screen readers. The preview says nothing new, so nobody misses it without a pointer; it also comes with the focus.",
   motion:
     "The play sign fades in within 150 ms. The preview runs for at most 6 seconds and stops when the pointer or the focus leaves. With reduced motion there is none, and neither while Pause Motion holds the page still.",
+  size: {
+    limit: 3300,
+    why: "It plays two kinds of preview, a clip and stills cut from one large picture, and holds that only one runs on a page and none longer than six seconds.",
+  },
 } as const satisfies Item;
