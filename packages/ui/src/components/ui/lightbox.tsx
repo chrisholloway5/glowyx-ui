@@ -171,8 +171,8 @@ interface LightboxContextValue {
   label: string;
   loop: boolean;
   open: boolean;
-  /** Asks to be closed. The owner may refuse. */
-  close: () => void;
+  /** Asks to be closed, for a press beside the picture or a swipe. The owner may refuse. */
+  close: (event: Event) => void;
   openFrom: (index: number, trigger: HTMLElement, event: MouseEvent) => void;
   /** The triggers in the page, with the number of the item each opens. */
   triggers: Map<HTMLElement, number>;
@@ -195,7 +195,7 @@ function useLightbox(): LightboxContextValue {
 
 /** The details of a change that Base UI doesn't know of, in its own form. */
 function detailsOf(
-  reason: "trigger-press" | "none",
+  reason: "trigger-press" | "outside-press" | "none",
   event: Event,
   trigger?: Element,
 ): LightboxChangeDetails {
@@ -230,7 +230,10 @@ export interface LightboxProps {
   open?: boolean | undefined;
   /** Whether it is open at first. Default `false`. */
   defaultOpen?: boolean | undefined;
-  /** Called when it opens or closes, with the reason. `details.cancel()` leaves it as it is. */
+  /**
+   * Called when it opens or closes, with the reason: a press beside the picture and a swipe down are
+   * both `"outside-press"`. `details.cancel()` leaves it as it is.
+   */
   onOpenChange?: ((open: boolean, details: LightboxChangeDetails) => void) | undefined;
   /** The number of the item on view, from 0, when you keep it yourself. */
   index?: number | undefined;
@@ -295,7 +298,6 @@ export function Lightbox({
     if (moved) setIndex(index);
   }, [moved, index, setIndex]);
 
-  const actions = useRef<BaseDialog.Root.Actions | null>(null);
   const controls = useRef<SlideControls | null>(null);
   const [opener] = useState((): LightboxContextValue["opener"] => ({
     current: null,
@@ -325,7 +327,9 @@ export function Lightbox({
     setIndex(at);
     change(true, detailsOf("trigger-press", event, trigger));
   });
-  const close = useStableCallback(() => actions.current?.close());
+  const close = useStableCallback((event: Event) =>
+    change(false, detailsOf("outside-press", event)),
+  );
 
   // The last one was taken away while it was open: more that come later mustn't open it again.
   const wasOpen = useRef(false);
@@ -361,7 +365,7 @@ export function Lightbox({
         addContent,
       }}
     >
-      <Dialog open={open} onOpenChange={change} actionsRef={actions}>
+      <Dialog open={open} onOpenChange={change}>
         {children}
         {contents === 0 && <Content />}
       </Dialog>
@@ -441,7 +445,10 @@ export interface LightboxContentOwnProps extends Pick<BaseDialog.Portal.Props, "
     | undefined;
   /** Your words in place of the English ones. */
   labels?: Partial<LightboxLabels> | undefined;
-  /** What stands in the caption's place. A function gets the item on view. Default a LightboxCaption. */
+  /**
+   * What stands in the caption's place, `null` for nothing. A function gets the item on view. Default a
+   * LightboxCaption.
+   */
   children?: ReactNode | ((item: LightboxItem, index: number) => ReactNode) | undefined;
 }
 
@@ -692,10 +699,15 @@ function Viewer({
   const viewer = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
 
+  /** The flight that goes on, or that has ended in the thumbnail and holds the picture there. */
+  const flown = useRef<Animation | null>(null);
   // Out of the thumbnail, when one was pressed, and back into that of the picture shown last.
   const flight = useStableCallback((back: boolean) => {
     const trigger = triggerOf(index);
-    if (back) trigger?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    // Not as slowly as the page may like it: the thumbnail's place is measured right after.
+    if (back) {
+      trigger?.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "instant" });
+    }
     const thumbnail = pictureIn(trigger);
     const picture = pictureOn(viewer.current);
     const root = viewer.current;
@@ -704,13 +716,22 @@ function Viewer({
     if (!animation) return;
     // The stage may be smaller than the window, and would cut the picture off on its way.
     root.dataset.flying = "";
-    const land = () => delete root.dataset.flying;
+    flown.current = animation;
+    const land = () => {
+      if (flown.current === animation) delete root.dataset.flying;
+    };
     if (!back) animation.finished.then(land, land);
   });
   const wasOpen = useRef(false);
   useIsomorphicLayoutEffect(() => {
     if (open === wasOpen.current) return;
     wasOpen.current = open;
+    flown.current?.cancel();
+    flown.current = null;
+    const root = viewer.current;
+    delete root?.dataset.flying;
+    // Opened again before it had gone: a swipe down has left it where the finger was.
+    if (open) root?.removeAttribute("style");
     if (!open) flight(true);
     else if (opener.opens) flight(false);
     // Opened by the app: the one that was pressed last time has nothing to do with it.
@@ -902,7 +923,7 @@ function Viewer({
     };
     if (held.axis === "y" && !canceled && (y > DOWN || speed.y > FAST)) {
       // It goes on from where the finger left it.
-      close();
+      close(event.nativeEvent);
       setTimeout(() => {
         if (wasOpen.current) pull(0, 0);
       });
@@ -918,8 +939,9 @@ function Viewer({
 
   const content = typeof children === "function" ? children(item, index) : children;
   const hasCaption =
-    content !== undefined ||
-    items.some(({ caption }) => caption !== undefined && caption !== null && caption !== "");
+    content === undefined
+      ? items.some(({ caption }) => caption !== undefined && caption !== null && caption !== "")
+      : content !== null && typeof content !== "boolean" && content !== "";
   const text = hasCaption && (content ?? <LightboxCaption />);
   const offsets = [-1, 0, 1].filter((by) => by === 0 || has(index + by));
 
@@ -939,11 +961,11 @@ function Viewer({
           pressed.current = { x: event.clientX, y: event.clientY };
           stopFor(event.target);
         }}
-        onClick={({ target, currentTarget, clientX, clientY }) => {
+        onClick={({ target, currentTarget, clientX, clientY, nativeEvent }) => {
           const { x, y } = pressed.current;
           const element = target as HTMLElement;
           if (!element.hasAttribute("data-empty") || !currentTarget.contains(element)) return;
-          if (Math.hypot(clientX - x, clientY - y) < STILL) close();
+          if (Math.hypot(clientX - x, clientY - y) < STILL) close(nativeEvent);
         }}
       >
         <div
@@ -1527,8 +1549,8 @@ function VideoSlide({ item, current, labels, onZoomable }: SlideProps) {
       className="block h-auto max-h-full w-auto min-w-0 max-w-full object-contain"
       style={width && height ? { aspectRatio: `${width} / ${height}` } : undefined}
     >
-      {tracks?.map((track) => (
-        <track key={track.src} kind="captions" {...track} />
+      {tracks?.map(({ kind = "captions", ...track }) => (
+        <track key={track.src} kind={kind} {...track} />
       ))}
     </video>
   );

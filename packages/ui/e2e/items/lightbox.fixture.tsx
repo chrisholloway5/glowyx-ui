@@ -1,4 +1,5 @@
 import { Lightbox, LightboxContent, type LightboxItem, LightboxTrigger } from "glowyx-ui";
+import { useState } from "react";
 
 const draw = (name: string, color: string, width: number, height: number): LightboxItem => ({
   src: `data:image/svg+xml,${encodeURIComponent(
@@ -16,8 +17,12 @@ const items = [
 ];
 
 export function Gallery() {
+  const [open, setOpen] = useState(false);
   return (
-    <Lightbox items={items}>
+    <Lightbox items={items} open={open} onOpenChange={setOpen}>
+      <button type="button" onClick={() => setOpen(true)}>
+        Open again
+      </button>
       <div style={{ display: "flex", gap: 8, padding: 24 }}>
         {items.map(({ src, alt }, index) => (
           <LightboxTrigger key={alt} index={index}>

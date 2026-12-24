@@ -76,6 +76,22 @@ test("a picture grows out of the one that was pressed, and the focus comes back"
   await expect(trigger(page, "Red")).toBeFocused();
 });
 
+test("opened again on its way back, a picture is large again", async ({ page }) => {
+  await open(page, "Gallery");
+  await show(page, "Red");
+  const { width } = await box(picture(page));
+  await page.keyboard.press("Escape");
+  await page.evaluate(async () => {
+    const flyer = document.querySelector("[data-current] [data-lightbox-fly]");
+    while (!flyer?.getAnimations().length) await new Promise((done) => setTimeout(done));
+    // The page rests by now, but an app opens it by itself.
+    [...document.querySelectorAll("button")].find((el) => el.textContent === "Open again")?.click();
+  });
+  await rest(page);
+  await expect(popup(page)).toBeVisible();
+  expect((await box(picture(page))).width).toBeCloseTo(width, 0);
+});
+
 test("dragging moves on, and a short one springs back", async ({ page }) => {
   await open(page, "Gallery");
   await show(page, "Red");

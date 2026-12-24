@@ -267,6 +267,36 @@ describe("opening and closing", () => {
     expect(popup()).toBeInTheDocument();
   });
 
+  it("calls a press beside the picture and a swipe down a press outside", async () => {
+    const reasons: string[] = [];
+    render(
+      <Gallery
+        onOpenChange={(next, details) => {
+          if (next) return;
+          reasons.push(details.reason);
+          details.cancel();
+        }}
+      />,
+    );
+    await open();
+    const stage = slot("stage") as HTMLElement;
+    fireEvent.pointerDown(stage, { clientX: 300, clientY: 300 });
+    fireEvent.click(stage, { clientX: 300, clientY: 300 });
+    drag(stage, [200, 200], [205, 380]);
+    expect(reasons).toEqual(["outside-press", "outside-press"]);
+    expect(popup()).toBeInTheDocument();
+  });
+
+  it("goes back to a picture at once on a page that scrolls smoothly", async () => {
+    const scroll = vi.fn();
+    render(<Gallery />);
+    await open();
+    screen.getByRole("link", { name: "The harbour", hidden: true }).scrollIntoView = scroll;
+    key("Escape");
+    await closed();
+    expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ behavior: "instant" }));
+  });
+
   it("is run by its owner, and keeps the last picture while it closes", async () => {
     const asked: string[] = [];
     render(<Held asked={asked} />);
@@ -491,7 +521,7 @@ describe("what it shows", () => {
 
   it("pauses a video when it is left", async () => {
     const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
-    const track = { src: "/waves.vtt", srcLang: "en", label: "English" };
+    const track = { src: "/waves.vtt", kind: undefined, srcLang: "en", label: "English" };
     const waves: LightboxItem = {
       type: "video",
       src: "/waves.mp4",
@@ -533,6 +563,15 @@ describe("what it shows", () => {
     await open();
     expect(popup()).toHaveAccessibleDescription("By the sea");
     expect(screen.getByRole("button", { name: "Order 1, The harbour" })).toBeInTheDocument();
+  });
+
+  it.each([null, false])("has no caption where %s stands in its place", async (nothing) => {
+    const items = photos.map((photo) => ({ ...photo, caption: "By the sea" }));
+    render(<Gallery items={items} content={{ caption: "panel", children: () => nothing }} />);
+    await open();
+    expect(screen.queryByText("By the sea")).toBeNull();
+    // Nor an empty column.
+    expect(slot("viewer")?.className).not.toContain("22rem");
   });
 
   it("draws slides of the app's own beside the pictures", async () => {

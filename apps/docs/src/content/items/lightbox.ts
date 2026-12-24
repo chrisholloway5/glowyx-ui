@@ -26,7 +26,8 @@ const root: PropDocs<LightboxProps> = {
   },
   onOpenChange: {
     type: "(open: boolean, details: LightboxChangeDetails) => void",
-    description: "Called when it opens or closes. details.cancel() leaves it as it is.",
+    description:
+      "Called when it opens or closes, with the reason: a press beside the picture and a swipe down are both outside-press. details.cancel() leaves it as it is.",
   },
   index: {
     type: "number",
@@ -97,7 +98,7 @@ const content: PropDocs<LightboxContentOwnProps> = {
   },
   children: {
     type: "ReactNode | ((item: LightboxItem, index: number) => ReactNode)",
-    description: "What stands in the caption's place. Default a LightboxCaption.",
+    description: "What stands in the caption's place, null for nothing. Default a LightboxCaption.",
   },
   container: containerRow("the lightbox"),
 };
@@ -162,7 +163,7 @@ export function Gallery() {
     {
       id: "content",
       title: "Choosing what it has",
-      text: "Lightbox draws a LightboxContent by itself. Put one in to set its buttons, its thumbnails and its texts. Its children stand in the caption's place, for example to add a button under a LightboxCaption.",
+      text: "Lightbox draws a LightboxContent by itself. Put one in to set its buttons, its thumbnails and its texts. Its children stand in the caption's place, for example to add a button under a LightboxCaption. A LightboxThumbnails can stand there too, if you want the row beside a text.",
       code: '<LightboxContent thumbnails="below" actions={["share"]}>\n  {(item) => (\n    <>\n      <LightboxCaption />\n      <Button size="sm" variant="secondary" onClick={() => order(item)}>\n        Order a print\n      </Button>\n    </>\n  )}\n</LightboxContent>',
     },
     {
