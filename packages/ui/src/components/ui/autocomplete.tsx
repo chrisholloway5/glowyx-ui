@@ -312,8 +312,9 @@ function AutocompleteRoot({
           onOpenChange?.(next, details);
           if (details.isCanceled) return;
           setOwnOpen(next);
-          if (!next) setCompletion(null);
-          else if (details.reason !== "input-change") setSearch(value);
+          // Tab closes the list before the field loses the focus, and the word is kept only then.
+          if (details.reason === "escape-key") setCompletion(null);
+          if (next && details.reason !== "input-change") setSearch(value);
         }}
       >
         {children}
