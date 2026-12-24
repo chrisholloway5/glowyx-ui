@@ -1,0 +1,182 @@
+import { spawnSync } from "node:child_process";
+import { cpSync, rmdirSync, rmSync, symlinkSync } from "node:fs";
+import { join } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import type { Kind } from "../../apps/docs/src/content/item.ts";
+import { kinds } from "../../apps/docs/src/content/kinds.ts";
+import { type Library, loadLibrary } from "../items/library.ts";
+import { repo } from "../items/load.ts";
+import { entry, folderOf } from "../items/made-up.ts";
+import { parseTokens } from "../registry/lib.ts";
+import { newPiece, titleOf, toDos } from "./create.ts";
+
+const library = await loadLibrary();
+const { read } = library;
+
+/** One piece of each kind, and of each kind of effect. */
+const pieces: [Kind, string, string?][] = [
+  ["component", "sample-part", "layout"],
+  ["chart", "sample-chart"],
+  ["effect", "sample-text", "text-effects"],
+  ["effect", "sample-light", "background-effects"],
+  ["effect", "sample-pull", "interactive-effects"],
+  ["icon", "sample-icon"],
+  ["hook", "use-sample"],
+  ["block", "sample-page", "app-templates"],
+  ["theme", "sample-theme"],
+  ["font", "sample-font"],
+  ["lib", "sample-words"],
+  ["lib", "use-sample-words"],
+];
+const written = pieces.map(([kind, id, category]) => newPiece(library, kind, id, { category }));
+
+describe("newPiece", () => {
+  it("writes the files of each kind", () => {
+    const paths = Object.fromEntries(
+      pieces.map(([, id], i) => [id, written[i]?.map(([path]) => path).sort()]),
+    );
+    expect(new Set(pieces.map(([kind]) => kind)).size).toBe(Object.keys(kinds).length);
+    expect(paths["sample-part"]).toEqual([
+      ".changeset/sample-part.md",
+      "apps/docs/src/content/items/sample-part.ts",
+      "apps/docs/src/examples/sample-part-basic.tsx",
+      "apps/docs/src/variants/sample-part.tsx",
+      "packages/ui/src/components/ui/sample-part.test.tsx",
+      "packages/ui/src/components/ui/sample-part.tsx",
+    ]);
+    expect(paths["sample-page"]).toEqual([
+      ".changeset/sample-page.md",
+      "apps/docs/src/blocks/sample-page/sample-page.test.tsx",
+      "apps/docs/src/blocks/sample-page/sample-page.tsx",
+      "apps/docs/src/content/items/sample-page.ts",
+    ]);
+    expect(paths["sample-theme"]).toEqual([
+      ".changeset/sample-theme.md",
+      "apps/docs/src/content/items/sample-theme.ts",
+      "packages/ui/src/themes/sample-theme.css",
+    ]);
+    // Shared code is nobody's news.
+    expect(paths["sample-words"]).toEqual([
+      "apps/docs/src/content/items/sample-words.ts",
+      "packages/ui/src/lib/sample-words.test.ts",
+      "packages/ui/src/lib/sample-words.ts",
+    ]);
+    expect(paths["use-sample-words"]).toContain("packages/ui/src/hooks/use-sample-words.ts");
+  });
+
+  it("names what is left to write, with its line", () => {
+    for (const files of written) {
+      const all = toDos(files);
+      expect(all.length).toBeGreaterThan(0);
+      expect(all).toHaveLength(files.flatMap(([, text]) => text.match(/TODO:/g) ?? []).length);
+    }
+    const files: [string, string][] = [
+      [
+        "a.ts",
+        '// TODO: make it.\nconst a = {\n  b: "TODO: say it.",\n  c: ["TODO: name them"],\n};',
+      ],
+      ["b.css", "/* B: TODO: say it. */"],
+    ];
+    expect(toDos(files)).toEqual([
+      "a.ts:1 make it.",
+      "a.ts:3 say it.",
+      "a.ts:4 name them",
+      "b.css:1 say it.",
+    ]);
+  });
+
+  it("starts a theme with every token of the default one", () => {
+    const [, css = ""] = written.flat().find(([path]) => path.endsWith(".css")) ?? [];
+    expect(parseTokens(css)).toEqual(parseTokens(read("packages/ui/src/styles/tokens.css")));
+    expect(css).not.toContain("color-scheme");
+  });
+
+  it("writes nothing for a name or a kind that can't be", () => {
+    const make =
+      (kind: string, id: string, given = {}) =>
+      () =>
+        newPiece(library, kind, id, given);
+    expect(make("widget", "a")).toThrow(/^no kind is called "widget"\. There are component, chart/);
+    expect(make("chart", "Pie")).toThrow(/^"Pie" can't be an id/);
+    expect(make("hook", "open")).toThrow('the id of a hook starts with "use-": "use-open"');
+    expect(make("font", "button")).toThrow('"button" is taken: it is a component, "Button"');
+    expect(make("component", "date-picker")).toThrow(
+      /^a component needs --category, one of forms, dates, /,
+    );
+    expect(make("effect", "rain", { category: "forms" })).toThrow(/one of text-effects/);
+    expect(make("chart", "pie", { category: "charts" })).toThrow("a chart has one category");
+    expect(make("chart", "pie", { title: 'The "pie"' })).toThrow("a title has no quotes");
+  });
+
+  it("never writes over a file", async () => {
+    const example = "apps/docs/src/examples/pie-basic.tsx";
+    const made: Library = await loadLibrary(folderOf({ ...entry("lib", "a"), [example]: "" }));
+    expect(() => newPiece(made, "chart", "pie")).toThrow(`${example}: is there already`);
+  });
+});
+
+it("makes a title from an id, as each kind has them", () => {
+  expect(titleOf("component", "date-picker")).toBe("Date Picker");
+  expect(titleOf("hook", "use-in-view")).toBe("useInView");
+  expect(titleOf("block", "price-list")).toBe("Price list");
+});
+
+describe("a new piece of every kind", () => {
+  // A copy of the repository with all of them in it, on the packages that are installed here.
+  const tree = folderOf(Object.fromEntries(written.flat()));
+  const packages = join(tree, "node_modules");
+  symlinkSync(join(repo, "node_modules"), packages, "junction");
+  for (const path of [
+    ".gitignore",
+    "biome.json",
+    "package.json",
+    "registry.json",
+    "README.md",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "wiki",
+    "scripts/items",
+    "scripts/new",
+    "scripts/package",
+    "scripts/registry/lib.ts",
+    "scripts/sync",
+    "apps/docs/src",
+    "apps/docs/package.json",
+    "apps/docs/tsconfig.json",
+    "apps/docs/tsconfig.typecheck.json",
+    "packages/ui/src",
+    "packages/ui/test",
+    "packages/ui/package.json",
+    "packages/ui/README.md",
+    "packages/ui/tsconfig.json",
+  ]) {
+    cpSync(join(repo, path), join(tree, path), { recursive: true });
+  }
+  afterAll(() => {
+    // The link goes first and alone, so that nothing reaches what it leads to.
+    rmdirSync(packages);
+    rmSync(tree, { recursive: true, force: true });
+  });
+  const run = (script: string, ...args: string[]) => {
+    const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args], {
+      cwd: tree,
+      encoding: "utf8",
+      env: { ...process.env, NODE_OPTIONS: "", VITEST: undefined },
+    });
+    return status === 0 ? "" : `${stdout}${stderr}`;
+  };
+
+  it("passes sync, the linter, the types and its tests as it is", { timeout: 600_000 }, () => {
+    expect(run("scripts/sync/run.ts")).toBe("");
+    const files = written.flat().map(([path]) => path);
+    const code = files.filter((path) => !path.endsWith(".md"));
+    expect(run("node_modules/@biomejs/biome/bin/biome", "check", ...code)).toBe("");
+    const tsc = "node_modules/typescript/bin/tsc";
+    expect(run(tsc, "--noEmit", "-p", "packages/ui")).toBe("");
+    expect(run(tsc, "--noEmit", "-p", "apps/docs/tsconfig.typecheck.json")).toBe("");
+    const tests = files.filter((path) => path.includes(".test."));
+    expect(run("node_modules/vitest/vitest.mjs", "run", ...tests, "apps/docs/src/variants")).toBe(
+      "",
+    );
+  });
+});

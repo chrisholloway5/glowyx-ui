@@ -27,6 +27,9 @@ const TAKEN = ["index", "registry", "icons", "themes", "readme", "config", "styl
 /** The most a description may have, so that it fits on a line of the CLI and in a table. */
 const LONGEST = 160;
 
+/** Something is wrong with what somebody wrote: a line for each problem, and no more to say. */
+export class Problems extends Error {}
+
 /** What is wrong with an id, for whoever makes one up. */
 export function idProblem(id: string): string | undefined {
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) {

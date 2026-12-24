@@ -4,7 +4,9 @@
  * `git add $(npm run -s sync -- --list)`. docs/adding-a-piece.md says who runs it and when.
  */
 import { parseArgs } from "node:util";
-import { lists, Problems, write, written } from "./lists.ts";
+import { writeFiles } from "./files.ts";
+import { lists, written } from "./lists.ts";
+import { Problems } from "./problems.ts";
 
 const { values } = parseArgs({
   options: {
@@ -29,7 +31,7 @@ async function run(): Promise<number> {
     return 1;
   }
   console.log(`sync: ${pieces} pieces, ${looks.toLocaleString("en-US")} components and variants`);
-  write(outOfDate);
+  writeFiles(outOfDate);
   for (const path of outOfDate.keys()) console.log(`wrote ${path}`);
   if (outOfDate.size === 0) console.log("nothing to write");
   return 0;

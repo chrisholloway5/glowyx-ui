@@ -1,0 +1,76 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { Kind } from "../../apps/docs/src/content/item.ts";
+import { kinds } from "../../apps/docs/src/content/kinds.ts";
+import { type Library, sourcesOf } from "../items/library.ts";
+
+import { formatted } from "../sync/files.ts";
+import { idProblem, Problems } from "../sync/problems.ts";
+import { choices, skeletons } from "./skeletons.ts";
+
+/** "Date Picker" for `date-picker`. A hook is called as it is in code, shared code and a template as a sentence. */
+export function titleOf(kind: Kind, id: string): string {
+  if (kind === "hook") return id.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase());
+  const text = id.replaceAll("-", " ");
+  if (kind === "lib" || kind === "block") return text.charAt(0).toUpperCase() + text.slice(1);
+  return text.replace(/(^| )[a-z]/g, (first) => first.toUpperCase());
+}
+
+/**
+ * The files of a new piece, by path, as the linter wants them. Throws `Problems` when it can't be
+ * called that, when it needs a category, or when one of its files is there already.
+ */
+export function newPiece(
+  library: Library,
+  kind: string,
+  id: string,
+  given: { title?: string | undefined; category?: string | undefined } = {},
+): [string, string][] {
+  if (!isKind(kind)) {
+    throw new Problems(`no kind is called "${kind}". There are ${Object.keys(kinds).join(", ")}`);
+  }
+  const wrong = idProblem(id);
+  if (wrong) throw new Problems(wrong);
+  if (kind === "hook" && !id.startsWith("use-")) {
+    throw new Problems(`the id of a hook starts with "use-": "use-${id}"`);
+  }
+  const taken = library.byId.get(id);
+  if (taken) throw new Problems(`"${id}" is taken: it is a ${taken.kind}, "${taken.title}"`);
+  const [source] = sourcesOf(library, id);
+  if (source) throw new Problems(`"${id}" is taken: ${source}`);
+
+  const known: readonly string[] | undefined =
+    kind in choices ? choices[kind as keyof typeof choices] : undefined;
+  if (known && !known.includes(given.category ?? "")) {
+    throw new Problems(`a ${kind} needs --category, one of ${known.join(", ")}`);
+  }
+  if (!known && given.category) throw new Problems(`a ${kind} has one category: leave it out`);
+
+  const title = given.title ?? titleOf(kind, id);
+  if (/["\\`\n]/.test(title)) throw new Problems("a title has no quotes and no backslash");
+  const piece = { id, title, category: given.category };
+  const files = skeletons[kind](
+    kind === "theme"
+      ? { ...piece, tokens: library.read("packages/ui/src/styles/tokens.css") }
+      : piece,
+  );
+  const there = Object.keys(files).filter((path) => existsSync(join(library.root, path)));
+  if (there.length > 0)
+    throw new Problems(there.map((path) => `${path}: is there already`).join("\n"));
+
+  const texts = Object.entries(files);
+  const notes = texts.filter(([path]) => path.endsWith(".md"));
+  return [...formatted(texts.filter(([path]) => !path.endsWith(".md"))), ...notes];
+}
+
+const isKind = (kind: string): kind is Kind => Object.hasOwn(kinds, kind);
+
+/** What a person still has to write: "<path>:<line> <what>". */
+export function toDos(files: readonly (readonly [string, string])[]): string[] {
+  return files.flatMap(([path, text]) =>
+    text.split("\n").flatMap((line, index) => {
+      const [, what] = line.match(/TODO: (.+?)(?: \*\/)?$/) ?? [];
+      return what ? [`${path}:${index + 1} ${what.replace(/",?$|"\],?$|" \}\],?$/, "")}`] : [];
+    }),
+  );
+}

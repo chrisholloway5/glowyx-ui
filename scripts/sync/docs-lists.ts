@@ -8,7 +8,7 @@ import { byPath, type Library, neededFiles } from "../items/library.ts";
 export const pascal = (id: string) =>
   id.replace(/(?:^|-)([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());
 
-const camel = (id: string) =>
+export const camel = (id: string) =>
   id.replace(/-([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());
 
 /** An object with these keys. The formatter takes the quotes off where they aren't needed. */
