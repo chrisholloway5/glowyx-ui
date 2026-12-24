@@ -3,6 +3,7 @@ import { type ComponentProps, createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { cardClasses } from "../../lib/card-classes.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Card,
@@ -54,6 +55,11 @@ describe("Card", () => {
       "card-content",
       "card-footer",
     ]);
+  });
+
+  it("draws its root with the classes other cards share", () => {
+    render(<Card data-testid="card" />);
+    expect(screen.getByTestId("card").className).toBe(cardClasses);
   });
 
   it("lets CardTitle render as a heading of any level", () => {

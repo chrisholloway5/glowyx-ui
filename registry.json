@@ -796,6 +796,18 @@
       ]
     },
     {
+      "name": "card-classes",
+      "type": "registry:lib",
+      "title": "Card classes",
+      "description": "The look of a card's root, shared by Card and the effects that are cards.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",

@@ -1,22 +1,13 @@
 import { cn } from "cn";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
+import { cardClasses } from "../../lib/card-classes.js";
 
 export type CardProps = PartProps<"div">;
 
 /** A surface that holds related content. Its parts bring the space inside it. */
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(props, ref) {
-  return usePart(
-    "div",
-    "card",
-    cn(
-      holdHiddenInputs,
-      "flex min-w-0 flex-col gap-5 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-foreground/6 shadow-xs",
-    ),
-    props,
-    ref,
-  );
+  return usePart("div", "card", cardClasses, props, ref);
 });
 
 export type CardHeaderProps = PartProps<"div">;
