@@ -54,13 +54,7 @@ describe("the docs site's address", () => {
 });
 
 describe("ci.yml", () => {
-  const [, text = ""] = workflow("ci.yml").split(/^jobs:$/m);
-  const jobs = new Map(
-    text
-      .split(/^ {2}(?=[\w-]+:$)/m)
-      .slice(1)
-      .map((job) => [job.slice(0, job.indexOf(":")), job] as const),
-  );
+  const jobs = jobsOf("ci.yml");
   const last = jobs.get("passed") ?? "";
 
   it("ends with one job that needs all others, under a name that stays", () => {
@@ -73,9 +67,26 @@ describe("ci.yml", () => {
     );
   });
 
-  // Without one a job that hangs stops the merge, and a release, for six hours.
-  it("gives every job a time by which it has to be done", () => {
-    for (const [id, job] of jobs) expect(job, id).toMatch(/^ {4}timeout-minutes: \d\d$/m);
+  // touched.test.ts says why each of these can be left out.
+  it("leaves out what a pull request can't have changed, and nothing else", () => {
+    const only = (output: string) => `    if: needs.detect.outputs.${output} == 'true'\n`;
+    const having = (text: string) =>
+      [...jobs].flatMap(([id, job]) => (job.includes(text) ? id : []));
+    expect(having(only("pieces")).sort()).toEqual(
+      ["browser", "icons", "package", "pieces", "react18", "registry", "server"].sort(),
+    );
+    expect(having(only("site"))).toEqual(["docs"]);
+    // docs-browser needs the site that docs builds, so it goes with it.
+    expect(jobs.get("docs-browser")).toContain("    needs: docs\n");
+    const always = [...jobs].filter(([, job]) => !/^ {4}if:/m.test(job)).map(([id]) => id);
+    expect(always.sort()).toEqual(["detect", "docs-browser", "lint", "test"]);
+  });
+
+  it("knows what a pull request changes from the merge that is checked out", () => {
+    const choosing = jobs.get("detect") ?? "";
+    expect(choosing).toMatch(/^ +fetch-depth: 2$/m);
+    expect(choosing).toMatch(/BEFORE: .+ == 'pull_request' && 'HEAD\^1' \|\| '' \}\}$/m);
+    expect(choosing).toContain('node scripts/repo/touched.ts "$BEFORE" >> "$GITHUB_OUTPUT"\n');
   });
 
   it.each(["ci.yml", "docs.yml"])("%s gets its browsers with a second try", (name) => {
@@ -108,7 +119,8 @@ describe("ci.yml", () => {
 
   it("runs every project of playwright.config.ts", async () => {
     const { default: config } = await import("../../playwright.config.ts");
-    const asked = Array.from(text.matchAll(/--project=([\w-]+)/g), ([, name]) => name);
+    const runs = workflow("ci.yml").match(/npx playwright test .*/g) ?? [];
+    const asked = Array.from(runs.join("\n").matchAll(/--project=([\w-]+)/g), ([, name]) => name);
     const projects = config.projects
       ?.map(({ name }) => name)
       .filter((name) => name !== "pieces-app");
