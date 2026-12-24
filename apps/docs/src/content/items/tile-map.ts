@@ -242,7 +242,7 @@ export default {
     chartColoursNote,
   ],
   accessibility:
-    "The map is a figure named by label, and described by description or by its highest and lowest place. Its plot is one stop in the Tab order: a slider that says each place with its value and its rank, such as Vermont: 66%, 29th of 51. Touch users tap a tile. A table for screen readers lists every place by name, and codes that aren't on the map. Every tile has its code written on it. The legend is a list of the steps with their numbers. In forced colours tiles have an edge and their value, or their category's mark, instead of a colour.",
+    "The map is a figure named by label, and described by description or by its highest and lowest place. Its plot is one stop in the Tab order: a slider that says each place with its value and its rank, such as Vermont: 66%, 23rd of 51. Touch users tap a tile. A table for screen readers lists every place by name, and codes that aren't on the map. Every tile has its code written on it. The legend is a list of the steps with their numbers. In forced colours tiles have an edge and their value, or their category's mark, instead of a colour.",
   keyboard: [
     {
       keys: "Tab",

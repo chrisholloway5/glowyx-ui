@@ -373,6 +373,14 @@
       "types": "./dist/components/ui/code-frame.d.ts",
       "default": "./dist/components/ui/code-frame.js"
     },
+    "./cohort-chart": {
+      "types": "./dist/components/charts/cohort-chart.d.ts",
+      "default": "./dist/components/charts/cohort-chart.js"
+    },
+    "./cohort-chart-math": {
+      "types": "./dist/lib/cohort-chart-math.d.ts",
+      "default": "./dist/lib/cohort-chart-math.js"
+    },
     "./collapsible": {
       "types": "./dist/components/ui/collapsible.d.ts",
       "default": "./dist/components/ui/collapsible.js"
@@ -628,6 +636,10 @@
     "./donut-chart": {
       "types": "./dist/components/charts/donut-chart.d.ts",
       "default": "./dist/components/charts/donut-chart.js"
+    },
+    "./dot-map": {
+      "types": "./dist/components/charts/dot-map.d.ts",
+      "default": "./dist/components/charts/dot-map.js"
     },
     "./download-file": {
       "types": "./dist/lib/download-file.d.ts",
@@ -1828,6 +1840,14 @@
     "./tidy-text": {
       "types": "./dist/lib/tidy-text.d.ts",
       "default": "./dist/lib/tidy-text.js"
+    },
+    "./tile-map": {
+      "types": "./dist/components/charts/tile-map.d.ts",
+      "default": "./dist/components/charts/tile-map.js"
+    },
+    "./tile-map-layouts": {
+      "types": "./dist/lib/tile-map-layouts.d.ts",
+      "default": "./dist/lib/tile-map-layouts.js"
     },
     "./tilt-card": {
       "types": "./dist/components/effects/tilt-card.d.ts",

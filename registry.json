@@ -2999,6 +2999,18 @@
       ]
     },
     {
+      "name": "cohort-chart",
+      "type": "registry:ui",
+      "title": "Cohort Chart",
+      "description": "How many of each month's new customers are still there later.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/cohort-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "commit-graph",
       "type": "registry:ui",
       "title": "Commit Graph",
@@ -3054,6 +3066,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-map",
+      "type": "registry:ui",
+      "title": "Dot Map",
+      "description": "A light world of dots with places marked on it, and no map service behind it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/dot-map.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3318,6 +3342,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/stacked-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tile-map",
+      "type": "registry:ui",
+      "title": "Tile Map",
+      "description": "A country as equal tiles, so small states count as much as large ones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/tile-map.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9128,6 +9164,18 @@
       ]
     },
     {
+      "name": "cohort-chart-math",
+      "type": "registry:lib",
+      "title": "Cohort Chart Math",
+      "description": "The shares, the weighted average and the curves of cohorts, for a chart or on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cohort-chart-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "color-math",
       "type": "registry:lib",
       "title": "Color Math",
@@ -9567,6 +9615,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/document-viewer-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dot-map-drawing",
+      "type": "registry:component",
+      "title": "Dot Map Drawing",
+      "description": "The land, the arcs and the marked places of a Dot Map.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/dot-map-drawing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-map-math",
+      "type": "registry:lib",
+      "title": "Dot Map Math",
+      "description": "Arcs the short way round the world, and places moved apart, for a Dot Map.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dot-map-math.ts",
           "type": "registry:lib"
         }
       ]
@@ -11428,6 +11500,30 @@
         {
           "path": "packages/ui/src/lib/tidy-text.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tile-map-layouts",
+      "type": "registry:lib",
+      "title": "Tile Map Layouts",
+      "description": "Where the tiles of a Tile Map lie, for the United States, Europe or your own places.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tile-map-layouts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tile-map-tiles",
+      "type": "registry:component",
+      "title": "Tile Map Tiles",
+      "description": "The squares or hexagons of a Tile Map, with their codes and values.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/tile-map-tiles.tsx",
+          "type": "registry:ui"
         }
       ]
     },

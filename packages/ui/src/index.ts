@@ -178,6 +178,11 @@ export {
   type ChartZoomToolbarProps,
 } from "./components/charts/chart-zoom.js";
 export {
+  CohortChart,
+  type CohortChartOwnProps,
+  type CohortChartProps,
+} from "./components/charts/cohort-chart.js";
+export {
   CommitGraph,
   type CommitGraphColumn,
   type CommitGraphCommit,
@@ -211,6 +216,13 @@ export {
   type DonutChartOwnProps,
   type DonutChartProps,
 } from "./components/charts/donut-chart.js";
+export {
+  DotMap,
+  type DotMapLink,
+  type DotMapOwnProps,
+  type DotMapPoint,
+  type DotMapProps,
+} from "./components/charts/dot-map.js";
 export {
   DumbbellChart,
   type DumbbellChartOwnProps,
@@ -352,6 +364,12 @@ export {
   type StackedBarChartProps,
   type StackedBarChartSeries,
 } from "./components/charts/stacked-bar-chart.js";
+export {
+  TileMap,
+  type TileMapCategory,
+  type TileMapOwnProps,
+  type TileMapProps,
+} from "./components/charts/tile-map.js";
 export {
   TimelineChart,
   type TimelineChartEvent,
@@ -4817,6 +4835,12 @@ export type { ChartSeries, LabelKey, NumericKey } from "./lib/chart-utils.js";
 export { type ChipTone, chipClasses } from "./lib/chip-styles.js";
 export { choiceClasses } from "./lib/choice-styles.js";
 export {
+  type CohortCurve,
+  type CohortRow,
+  type CohortSeriesOptions,
+  cohortSeries,
+} from "./lib/cohort-chart-math.js";
+export {
   type AnyColor,
   type Color,
   type ColorFormat,
@@ -5392,6 +5416,7 @@ export {
 } from "./lib/theme-script.js";
 export { type ThemeSettings, themeClasses, themeSettings } from "./lib/theme-settings.js";
 export { noOrphan, type TidyTextOptions, tidyQuotes, tidyText } from "./lib/tidy-text.js";
+export { type TileLayoutName, type TilePlace, tileLayouts } from "./lib/tile-map-layouts.js";
 export {
   type ClockChange,
   dayBounds,

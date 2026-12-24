@@ -299,11 +299,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-table/) | The numbers behind a chart as a table that people can open, sort and copy. |
 | [Chart Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Chart Zoom](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
+| [Cohort Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/cohort-chart/) | How many of each month's new customers are still there later. |
 | [Commit Graph](https://chrisholloway5.github.io/glowyx-ui/docs/components/commit-graph/) | The history of a project as a list of changes, with its branches as lines beside it. |
 | [Control Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/control-chart/) | Watches a process against its usual limits and marks what is out of the ordinary. |
 | [Density Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/density-chart/) | Smooth curves of how values are spread, or of the share at or below each value. |
 | [Difference Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/difference-chart/) | Two lines with the space between them coloured by which one is ahead. |
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
+| [Dot Map](https://chrisholloway5.github.io/glowyx-ui/docs/components/dot-map/) | A light world of dots with places marked on it, and no map service behind it. |
 | [Dumbbell Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
 | [Editable Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
@@ -326,6 +328,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Small Multiples](https://chrisholloway5.github.io/glowyx-ui/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
+| [Tile Map](https://chrisholloway5.github.io/glowyx-ui/docs/components/tile-map/) | A country as equal tiles, so small states count as much as large ones. |
 | [Timeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 | [Tornado Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
 | [Trace Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/trace-chart/) | Nested steps of a request or a run on one time axis, to find where the time went. |

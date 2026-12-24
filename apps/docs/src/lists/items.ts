@@ -133,6 +133,8 @@ import codeBlockItem from "../content/items/code-block.ts";
 import codeBlockPartsItem from "../content/items/code-block-parts.ts";
 import codeFieldItem from "../content/items/code-field.ts";
 import codeFrameItem from "../content/items/code-frame.ts";
+import cohortChartItem from "../content/items/cohort-chart.ts";
+import cohortChartMathItem from "../content/items/cohort-chart-math.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
 import colorPickerItem from "../content/items/color-picker.ts";
@@ -215,6 +217,9 @@ import dockLensItem from "../content/items/dock-lens.ts";
 import documentViewerItem from "../content/items/document-viewer.ts";
 import documentViewerLayoutItem from "../content/items/document-viewer-layout.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
+import dotMapItem from "../content/items/dot-map.ts";
+import dotMapDrawingItem from "../content/items/dot-map-drawing.ts";
+import dotMapMathItem from "../content/items/dot-map-math.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
@@ -756,6 +761,9 @@ import themeScopeContextItem from "../content/items/theme-scope-context.ts";
 import themeScriptItem from "../content/items/theme-script.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
+import tileMapItem from "../content/items/tile-map.ts";
+import tileMapLayoutsItem from "../content/items/tile-map-layouts.ts";
+import tileMapTilesItem from "../content/items/tile-map-tiles.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
 import timeFieldItem from "../content/items/time-field.ts";
 import timePickerItem from "../content/items/time-picker.ts";
@@ -1205,11 +1213,13 @@ export const items: readonly Item[] = [
   chartTableItem,
   chartTooltipItem,
   chartZoomItem,
+  cohortChartItem,
   commitGraphItem,
   controlChartItem,
   densityChartItem,
   differenceChartItem,
   donutChartItem,
+  dotMapItem,
   dumbbellChartItem,
   editableChartItem,
   funnelChartItem,
@@ -1232,6 +1242,7 @@ export const items: readonly Item[] = [
   smallMultiplesItem,
   sparklineItem,
   stackedBarChartItem,
+  tileMapItem,
   timelineChartItem,
   tornadoChartItem,
   traceChartItem,
@@ -1664,6 +1675,7 @@ export const items: readonly Item[] = [
   clipWhileMovingItem,
   codeBlockPartsItem,
   codeFrameItem,
+  cohortChartMathItem,
   colorMathItem,
   colorScalesItem,
   columnMatchItem,
@@ -1702,6 +1714,8 @@ export const items: readonly Item[] = [
   directionProviderItem,
   dockLensItem,
   documentViewerLayoutItem,
+  dotMapDrawingItem,
+  dotMapMathItem,
   downloadFileItem,
   durationFormatItem,
   edgeInsetItem,
@@ -1857,6 +1871,8 @@ export const items: readonly Item[] = [
   themeScriptItem,
   themeSettingsItem,
   tidyTextItem,
+  tileMapLayoutsItem,
+  tileMapTilesItem,
   timeZoneItem,
   timeZoneSelectDataItem,
   timelineSpansItem,
