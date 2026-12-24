@@ -1,6 +1,6 @@
 "use client";
 
-import { WeekCalendar } from "glowyx-ui";
+import { LocalTime, WeekCalendar } from "glowyx-ui";
 import { useState } from "react";
 
 export default function WeekPickerAmerican() {
@@ -18,7 +18,13 @@ export default function WeekPickerAmerican() {
         onValueChange={setWeek}
       />
       <p className="px-2 text-muted-foreground text-sm">
-        {week ? `Pays for ${week.start} to ${week.end}` : "No week chosen"}
+        {week ? (
+          <>
+            Pays for <LocalTime start={week.start} end={week.end} locale="en-US" />
+          </>
+        ) : (
+          "No week chosen"
+        )}
       </p>
     </div>
   );

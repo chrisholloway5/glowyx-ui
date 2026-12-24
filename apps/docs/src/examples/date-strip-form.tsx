@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, DateStrip, Field, FieldError, FieldLabel, Form } from "glowyx-ui";
+import { Button, DateStrip, Field, FieldError, FieldLabel, Form, LocalTime } from "glowyx-ui";
 import { useState } from "react";
 
 export default function DateStripForm() {
@@ -22,7 +22,11 @@ export default function DateStripForm() {
         Book a table
       </Button>
       <p role="status" className="min-h-5 text-muted-foreground text-sm">
-        {visit && `Booked for ${visit}`}
+        {visit && (
+          <>
+            Booked for <LocalTime value={visit} dateStyle="full" />
+          </>
+        )}
       </p>
     </Form>
   );

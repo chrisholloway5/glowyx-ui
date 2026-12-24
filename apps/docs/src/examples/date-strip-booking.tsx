@@ -1,6 +1,6 @@
 "use client";
 
-import { DateStrip } from "glowyx-ui";
+import { DateStrip, LocalTime } from "glowyx-ui";
 import { useState } from "react";
 
 const today = "2026-12-24";
@@ -39,7 +39,13 @@ export default function DateStripBooking() {
         }
       />
       <p className="px-2.5 text-muted-foreground text-sm">
-        {day ? `Class on ${day}, 18:00` : "Choose a day for your class."}
+        {day ? (
+          <>
+            Your class: <LocalTime value={`${day}T18:00`} dateStyle="full" />
+          </>
+        ) : (
+          "Choose a day for your class."
+        )}
       </p>
     </div>
   );
