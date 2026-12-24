@@ -170,6 +170,8 @@ function withLength(store: MediaStore, known: number | undefined): MediaStore {
   }
 
   function onEvent({ type }: Event) {
+    // Loaded anew, as after an error, the same file doesn't know its length again.
+    if (type === "emptied") looked = null;
     if (!still) {
       if (known === undefined) look();
       return;
@@ -186,10 +188,17 @@ function withLength(store: MediaStore, known: number | undefined): MediaStore {
     ...store,
     attach(next) {
       for (const type of events) element?.removeEventListener(type, onEvent, true);
+      if (still && element) {
+        // Halfway there: back, and the next time from the start. In development React does it at once.
+        element.currentTime = place;
+        looked = null;
+      }
       element = next;
       still = null;
       // Before the store's own, which would tell of a live stream first.
       for (const type of events) element?.addEventListener(type, onEvent, true);
+      // In a page from a server it may be loaded before React comes.
+      if (known === undefined) look();
       store.attach(next);
     },
     getState() {
@@ -536,18 +545,21 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
 
   const tinted = tint && cover !== undefined && layout !== "bubble";
   const colors = useImageColors(tinted ? cover.src : undefined);
+  // Without its site's leave its colours can't be read. Where that isn't given, a picture that is asked
+  // for with it doesn't come at all, so then it is asked for once more without.
+  const asks = tinted && colors.status !== "blocked";
   const words = { ...defaultLabels, ...givenLabels };
 
   const picture = (className: string) =>
     cover && (
       <Image
+        key={asks ? "asks" : "plain"}
         src={cover.src}
         alt={cover.alt}
         ratio="square"
         shape="square"
         fallbackSrc={undefined}
-        // Without its site's leave its colours can't be read.
-        crossOrigin={tinted ? "anonymous" : undefined}
+        crossOrigin={asks ? "anonymous" : undefined}
         className={cn("shrink-0 rounded-md", className)}
       />
     );
@@ -559,12 +571,12 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
           <SkipBackIcon aria-hidden="true" className="glowyx rtl:-scale-x-100" />
         </MediaButton>
       )}
-      {skip && <MediaSeekBy seconds={-skip} className={less} />}
+      {skip ? <MediaSeekBy seconds={-skip} className={less} /> : null}
     </>
   );
   const forth = (
     <>
-      {skip && <MediaSeekBy seconds={skip} className={less} />}
+      {skip ? <MediaSeekBy seconds={skip} className={less} /> : null}
       {onNext && (
         <MediaButton label={words.next} onClick={onNext} className={less}>
           <SkipForwardIcon aria-hidden="true" className="glowyx rtl:-scale-x-100" />

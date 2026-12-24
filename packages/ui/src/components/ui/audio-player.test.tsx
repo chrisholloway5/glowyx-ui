@@ -166,6 +166,23 @@ describe("AudioPlayer", () => {
     expect(play).toHaveBeenCalledTimes(1);
   });
 
+  it("finds the end of a recording that was loaded before React came, and again after a retry", () => {
+    const infinite = { duration: Infinity, readyState: 4, seekable: ranges([0, Infinity]) };
+    vi.spyOn(HTMLMediaElement.prototype, "duration", "get").mockReturnValue(Infinity);
+    vi.spyOn(HTMLMediaElement.prototype, "readyState", "get").mockReturnValue(4);
+    vi.spyOn(HTMLMediaElement.prototype, "seekable", "get").mockReturnValue(infinite.seekable);
+    render(<Song />, { reactStrictMode: true });
+    expect(media().currentTime).toBeGreaterThan(1e9);
+    expect(root()).not.toHaveTextContent("Live");
+    tell(media(), { duration: 12, currentTime: 12, seekable: ranges([0, 12]) }, "seeked");
+    expect(media().currentTime).toBe(0);
+    expect(root()).toHaveTextContent("0:00 / 0:12");
+    // Loaded anew, it doesn't know its length any more.
+    tell(media(), { duration: Number.NaN, readyState: 0 }, "emptied");
+    tell(media(), infinite, "loadedmetadata");
+    expect(media().currentTime).toBeGreaterThan(1e9);
+  });
+
   it("shows that it waits only after a moment, on the button", () => {
     vi.useFakeTimers();
     render(<Song />);
@@ -233,6 +250,29 @@ describe("AudioPlayer", () => {
     expect(link).toHaveAttribute("href", "/walk.mp3");
     expect(link).toHaveAttribute("download", "walk.mp3");
     expect(button("Like")).toBeInTheDocument();
+  });
+
+  it("writes nothing for a skip of 0 seconds", () => {
+    const { rerender } = render(<Song />);
+    const before = root().textContent;
+    rerender(<Song skip={0} />);
+    expect(root().textContent).toBe(before);
+  });
+
+  it("shows a cover whose colours it may not read", async () => {
+    // Its site doesn't let this one read it, so asked for like that it doesn't come at all.
+    vi.stubGlobal(
+      "Image",
+      class {
+        decode = () => Promise.reject(new Error("No leave."));
+      },
+    );
+    const picture = () => document.querySelector("[data-slot=image-picture]") as HTMLImageElement;
+    render(<Song tint cover={{ src: "https://covers.test/walk.jpg", alt: "" }} />);
+    expect(picture()).toHaveAttribute("crossorigin", "anonymous");
+    await act(async () => {});
+    expect(picture()).not.toHaveAttribute("crossorigin");
+    expect(picture()).toHaveAttribute("src", "https://covers.test/walk.jpg");
   });
 
   it("keeps the whole of a title that is cut, and shows the chapter it is in", () => {

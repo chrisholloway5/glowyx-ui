@@ -154,7 +154,7 @@ export default {
     {
       id: "tint",
       title: "The cover's colour",
-      text: "`tint` has to read the picture. One from another host needs that host's leave, by its CORS headers. Without it the player keeps the theme's colours.",
+      text: "`tint` has to read the picture. One from another host needs that host's leave, by its CORS headers. Without it the cover shows all the same, and the player keeps the theme's colours.",
     },
     {
       id: "system-panel",
