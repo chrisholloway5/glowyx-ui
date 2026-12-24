@@ -147,12 +147,24 @@ function described(sentence: string, more: readonly string[]): string {
   return longer ?? sentence;
 }
 
-const drawnWord = { component: "component", chart: "component", effect: "effect", icon: "icon" };
+/** "React Button component", "React Aurora effect", "Theme Icon: animated React icon". */
+function drawnTitle({ kind, title }: DrawnItem): string {
+  if (kind === "icon") {
+    // Such a title says "icon" already.
+    const several = title.toLowerCase().endsWith("icons");
+    return fitting([
+      `${title}: animated React ${several ? "icons" : "icon"}`,
+      `${title} for React`,
+    ]);
+  }
+  const noun = kind === "effect" ? "effect" : "component";
+  return fitting([`React ${title} ${noun}`, `${title} for React`, title]);
+}
 
 const rules = {
-  drawn: ({ kind, title, description }: DrawnItem) => ({
-    searchTitle: fitting([`React ${title} ${drawnWord[kind]}`, `${title} for React`, title]),
-    description: described(description, [
+  drawn: (item: DrawnItem) => ({
+    searchTitle: drawnTitle(item),
+    description: described(item.description, [
       "Try it live, then install it from npm or copy its source.",
       "Accessible, typed and free to copy.",
       "For React and Tailwind.",
@@ -215,19 +227,24 @@ export function pageOf(item: PageItem): SitePage {
   };
 }
 
+/** "Alert, Badge, Card and 12 more", or all of them when there are no more than three. */
+function someOf(titles: readonly string[]): string {
+  const more = titles.length - 3;
+  if (more > 0) return `${titles.slice(0, 3).join(", ")} and ${more} more`;
+  return titles.join(", ").replace(/, ([^,]*)$/, " and $1");
+}
+
 /** The categories with drawn pieces, each with a page of its own. */
 function categoryPages(items: readonly PageItem[]): SitePage[] {
   return Object.entries(categories).flatMap(([id, title]) => {
     const pieces = items.filter((item) => item.category === id && isDrawn(item));
-    const [first, second, third] = pieces;
-    if (!first) return [];
-    const some = [first, second, third].flatMap((item) => (item ? [item.title] : []));
+    if (pieces.length === 0) return [];
     return [
       {
         path: `/docs/categories/${id}/` as const,
         title,
         searchTitle: fitting([`${title}: React components`, title]),
-        description: described(`${title} for React: ${some.join(", ")} and all others like them.`, [
+        description: described(`${title} for React: ${someOf(pieces.map((item) => item.title))}.`, [
           "Each with a live preview, its code and its props.",
           "Each with a live preview.",
         ]),
@@ -243,7 +260,7 @@ const iconPages = (): SitePage[] =>
   Object.entries(iconGroups).map(([id, { title }]) => ({
     path: `/docs/icons/${id}/`,
     title: `Icons: ${title.toLowerCase()}`,
-    searchTitle: `Free ${title === "AI" ? title : title.toLowerCase()} icons for React`,
+    searchTitle: `${title}: free SVG icons for React`,
     description: `All icons of the group “${title}”, each in five styles, to copy as a React component, as JSX or as SVG.`,
     names: [`${id} icons`],
     group: null,
