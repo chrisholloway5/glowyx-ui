@@ -126,7 +126,7 @@ export default {
     {
       id: "form",
       title: "Give each step a form of its own",
-      text: "Put a `Form` in `CheckoutSectionContent`, around the fields and the button. Continue, or Enter in a field, then checks the fields, moves the focus to the first wrong one, and calls `onContinue` with the data only when all are right. One form around the whole checkout works too: Continue checks the fields of its step and doesn't send that form.",
+      text: "Put a `Form` in `CheckoutSectionContent`, around the fields and the button. Continue, or Enter in a field, then checks the fields, moves the focus to the first wrong one, and calls `onContinue` with the data only when all are right. One form around the whole checkout works too: Continue checks the fields of its step and doesn't send that form. What is wrong then stands in the browser's own message, and in your `FieldError` once the form itself is sent.",
     },
     {
       id: "summary",

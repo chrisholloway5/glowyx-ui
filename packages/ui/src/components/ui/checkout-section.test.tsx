@@ -288,6 +288,18 @@ it("has every step open in free flow, without buttons to change or go on", () =>
   expect(document.querySelector("[aria-current]")).toBeNull();
 });
 
+it("keeps the name of a step whose title has an id of the page's", () => {
+  render(
+    <Checkout>
+      <CheckoutSection value="contact">
+        <CheckoutSectionTitle id="contact">Contact</CheckoutSectionTitle>
+      </CheckoutSection>
+    </Checkout>,
+  );
+  expect(screen.getByRole("heading")).toHaveAttribute("id", "contact");
+  expect(screen.getByRole("region", { name: "1, Contact" })).toBeInTheDocument();
+});
+
 it("goes without numbers", () => {
   render(<Shop numbered={false} defaultCompleted={["contact"]} />);
   expect(title("Contact")).toHaveAccessibleName("Contact, done");

@@ -253,7 +253,7 @@ export const Checkout = forwardRef<HTMLDivElement, CheckoutProps>(function Check
   return usePart(
     "div",
     "checkout",
-    "@container min-w-0",
+    "@container w-full min-w-0",
     {
       ...props,
       children: <CheckoutContext.Provider value={context}>{children}</CheckoutContext.Provider>,
@@ -267,7 +267,7 @@ interface SectionContextValue {
   step: string;
   status: CheckoutSectionStatus;
   isOpen: boolean;
-  /** Of the heading, and of the words in it. */
+  /** Of the words in the heading, whose own id is the page's to give. */
   titleId: string;
   /** The Continue button of the step, and what it does. */
   go: {
@@ -394,7 +394,11 @@ export const CheckoutSectionTitle = forwardRef<HTMLHeadingElement, CheckoutSecti
                 {Mark ? <Mark /> : number}
               </span>
             )}
-            <span data-slot="checkout-section-words" className="min-w-0 wrap-break-word">
+            <span
+              id={titleId}
+              data-slot="checkout-section-words"
+              className="min-w-0 wrap-break-word"
+            >
               {number && (
                 <>
                   <span data-slot="checkout-section-number" className="sr-only">
@@ -437,7 +441,7 @@ export const CheckoutSectionTitle = forwardRef<HTMLHeadingElement, CheckoutSecti
       },
       ref as ForwardedRef<HTMLElement>,
       // Only a script brings the focus here.
-      { id: titleId, tabIndex: -1 },
+      { tabIndex: -1 },
     );
   },
 );
