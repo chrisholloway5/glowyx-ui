@@ -11,6 +11,7 @@
  * where one is missing the site shows an empty plate: npm run docs:pictures takes them.
  */
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { Item } from "../../apps/docs/src/content/item.ts";
@@ -63,12 +64,19 @@ for (const folder of ["pictures", "share"]) {
   await rm(join(out, folder, "made.json"), { force: true });
 }
 
-const sourcesOf = (item: Item) =>
-  item.kind === "block"
-    ? blockFiles(library, item.id)
-    : ("examples" in item ? item.examples : []).map((id) => `apps/docs/src/examples/${id}.tsx`);
-const madeUp = madeUpLinks(library.items, (item) => sourcesOf(item).map(library.read));
-const problems = [...(await siteProblems(out, settings, madeUp)), ...(await foundProblems(out))];
+const examplesOf = (item: Item) => [
+  ...("examples" in item ? item.examples : []).map((id) => `apps/docs/src/examples/${id}.tsx`),
+  // The panel is made of the entry's usage as well (scripts/docs/panels.ts).
+  ...[`apps/docs/src/generated/panels/${item.id}.tsx`].filter((path) =>
+    existsSync(join(repo, path)),
+  ),
+];
+const madeUp = madeUpLinks(library.items, (item) =>
+  (item.kind === "block" ? blockFiles(library, item.id) : examplesOf(item)).map(library.read),
+);
+// The table of props leads to a control, and the panel unfolds the part that it stands in.
+const allowed = (page: string) => [...madeUp(page), /^#control-/];
+const problems = [...(await siteProblems(out, settings, allowed)), ...(await foundProblems(out))];
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   process.exit(1);
