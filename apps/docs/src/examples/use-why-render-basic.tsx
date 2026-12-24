@@ -23,7 +23,10 @@ export default function UseWhyRenderBasic() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-4">
       <Recipes log={log} />
-      <ol className="dark flex min-h-48 flex-col gap-2 rounded-lg border border-border bg-background p-4 font-mono text-foreground text-xs">
+      <ol
+        dir="ltr"
+        className="dark flex min-h-48 flex-col gap-2 rounded-lg border border-border bg-background p-4 font-mono text-foreground text-xs"
+      >
         {lines.map(({ text, changes }) => {
           const reasons = changes.length > 0;
           return (

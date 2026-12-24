@@ -14,6 +14,7 @@ import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
+import answerCallsItem from "../content/items/answer-calls.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
@@ -744,6 +745,7 @@ import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFileDropItem from "../content/items/use-file-drop.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
 import useFocusHandoverItem from "../content/items/use-focus-handover.ts";
+import useFocusTrapItem from "../content/items/use-focus-trap.ts";
 import useFocusWithinItem from "../content/items/use-focus-within.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
 import useFormSubmitItem from "../content/items/use-form-submit.ts";
@@ -752,6 +754,7 @@ import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useGridCellsItem from "../content/items/use-grid-cells.ts";
 import useHashItem from "../content/items/use-hash.ts";
+import useHeldKeyItem from "../content/items/use-held-key.ts";
 import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
@@ -760,6 +763,7 @@ import useIdleItem from "../content/items/use-idle.ts";
 import useImageColorsItem from "../content/items/use-image-colors.ts";
 import useImageStatusItem from "../content/items/use-image-status.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
+import useInputKindItem from "../content/items/use-input-kind.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
@@ -819,6 +823,7 @@ import useUndoItem from "../content/items/use-undo.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
+import useWhyRenderItem from "../content/items/use-why-render.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
@@ -1362,16 +1367,19 @@ export const items: readonly Item[] = [
   useFieldGroupItem,
   useFileDropItem,
   useFitScaleItem,
+  useFocusTrapItem,
   useFocusWithinItem,
   useFormSubmitItem,
   useFullscreenItem,
   useGridCellsItem,
   useHashItem,
+  useHeldKeyItem,
   useHotkeyItem,
   useHydratedItem,
   useIdleItem,
   useImageColorsItem,
   useImageStatusItem,
+  useInputKindItem,
   useIntervalItem,
   useInViewItem,
   useIsCutItem,
@@ -1421,10 +1429,12 @@ export const items: readonly Item[] = [
   useVirtualRowsItem,
   useVoiceRecorderItem,
   useWakeLockItem,
+  useWhyRenderItem,
   useWindowSizeItem,
   aboveKeyboardItem,
   addOnRulesItem,
   addressFormatsItem,
+  answerCallsItem,
   arcPathItem,
   articleDataItem,
   audioPeaksItem,

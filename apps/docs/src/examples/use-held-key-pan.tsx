@@ -20,6 +20,7 @@ const steps: Record<string, readonly [number, number]> = {
 export default function UseHeldKeyPan() {
   const board = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState({ x: 0, y: 0 });
+  const last = useRef({ x: 0, y: 0 });
   const [hand, setHand] = useState(false);
   // Only while the board has the focus, so that Space still presses the buttons.
   const pans = useHeldKey("space", { target: board }) || hand;
@@ -35,7 +36,10 @@ export default function UseHeldKeyPan() {
   }
 
   function onPointerMove(event: PointerEvent) {
-    if (pans && event.buttons === 1) moveBy(event.movementX, event.movementY);
+    const { clientX: x, clientY: y } = event;
+    // Not movementX, which Safari leaves at 0 for a finger.
+    if (pans && event.buttons === 1) moveBy(x - last.current.x, y - last.current.y);
+    last.current = { x, y };
   }
 
   return (
@@ -48,7 +52,10 @@ export default function UseHeldKeyPan() {
         // biome-ignore lint/a11y/noNoninteractiveTabindex: it is moved with the keyboard.
         tabIndex={0}
         onKeyDown={onKeyDown}
-        onPointerDown={(event) => pans && event.currentTarget.setPointerCapture(event.pointerId)}
+        onPointerDown={(event) => {
+          last.current = { x: event.clientX, y: event.clientY };
+          if (pans) event.currentTarget.setPointerCapture(event.pointerId);
+        }}
         onPointerMove={onPointerMove}
         className={`relative h-64 select-none overflow-hidden rounded-xl border border-border bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[20px_20px] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring ${
           pans ? "cursor-grab touch-none active:cursor-grabbing" : ""
@@ -58,7 +65,7 @@ export default function UseHeldKeyPan() {
           {notes.map(({ text, x, y }) => (
             <li
               key={text}
-              style={{ left: x, top: y }}
+              style={{ left: `${x / 16}rem`, top: `${y / 16}rem` }}
               className="absolute w-32 rounded-md border border-border bg-card p-3 text-card-foreground text-sm shadow-sm"
             >
               {text}

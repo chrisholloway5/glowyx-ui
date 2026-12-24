@@ -61,6 +61,10 @@
       "types": "./dist/components/effects/animated-list.d.ts",
       "default": "./dist/components/effects/animated-list.js"
     },
+    "./answer-calls": {
+      "types": "./dist/lib/answer-calls.d.ts",
+      "default": "./dist/lib/answer-calls.js"
+    },
     "./app-shell": {
       "types": "./dist/components/ui/app-shell.d.ts",
       "default": "./dist/components/ui/app-shell.js"
@@ -1829,6 +1833,10 @@
       "types": "./dist/hooks/use-fit-scale.d.ts",
       "default": "./dist/hooks/use-fit-scale.js"
     },
+    "./use-focus-trap": {
+      "types": "./dist/hooks/use-focus-trap.d.ts",
+      "default": "./dist/hooks/use-focus-trap.js"
+    },
     "./use-focus-within": {
       "types": "./dist/hooks/use-focus-within.d.ts",
       "default": "./dist/hooks/use-focus-within.js"
@@ -1848,6 +1856,10 @@
     "./use-hash": {
       "types": "./dist/hooks/use-hash.d.ts",
       "default": "./dist/hooks/use-hash.js"
+    },
+    "./use-held-key": {
+      "types": "./dist/hooks/use-held-key.d.ts",
+      "default": "./dist/hooks/use-held-key.js"
     },
     "./use-hotkey": {
       "types": "./dist/hooks/use-hotkey.d.ts",
@@ -1876,6 +1888,10 @@
     "./use-in-view": {
       "types": "./dist/hooks/use-in-view.d.ts",
       "default": "./dist/hooks/use-in-view.js"
+    },
+    "./use-input-kind": {
+      "types": "./dist/hooks/use-input-kind.d.ts",
+      "default": "./dist/hooks/use-input-kind.js"
     },
     "./use-interval": {
       "types": "./dist/hooks/use-interval.d.ts",
@@ -2076,6 +2092,10 @@
     "./use-wake-lock": {
       "types": "./dist/hooks/use-wake-lock.d.ts",
       "default": "./dist/hooks/use-wake-lock.js"
+    },
+    "./use-why-render": {
+      "types": "./dist/hooks/use-why-render.d.ts",
+      "default": "./dist/hooks/use-why-render.js"
     },
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",

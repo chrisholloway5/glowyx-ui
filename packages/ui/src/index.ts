@@ -3708,6 +3708,7 @@ export {
   useFileDrop,
 } from "./hooks/use-file-drop.js";
 export { type UseFitScaleOptions, useFitScale } from "./hooks/use-fit-scale.js";
+export { type UseFocusTrapOptions, useFocusTrap } from "./hooks/use-focus-trap.js";
 export { type UseFocusWithinOptions, useFocusWithin } from "./hooks/use-focus-within.js";
 export {
   type FormResult,
@@ -3732,6 +3733,7 @@ export {
   useGridCells,
 } from "./hooks/use-grid-cells.js";
 export { type UseHashOptions, useHash } from "./hooks/use-hash.js";
+export { type UseHeldKeyOptions, useHeldKey } from "./hooks/use-held-key.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
 export {
@@ -3753,6 +3755,7 @@ export {
   useImageStatus,
 } from "./hooks/use-image-status.js";
 export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
+export { getInputKind, type InputKind, useInputKind } from "./hooks/use-input-kind.js";
 export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
@@ -3943,7 +3946,13 @@ export {
   type VoiceRecording,
 } from "./hooks/use-voice-recorder.js";
 export { type UseWakeLockReturn, useWakeLock } from "./hooks/use-wake-lock.js";
+export {
+  type UseWhyRenderOptions,
+  useWhyRender,
+  type WhyRenderChange,
+} from "./hooks/use-why-render.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
+export { answerCalls } from "./lib/answer-calls.js";
 export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
 export {
   type AvailabilityRange,

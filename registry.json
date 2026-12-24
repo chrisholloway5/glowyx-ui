@@ -6834,6 +6834,18 @@
       ]
     },
     {
+      "name": "use-focus-trap",
+      "type": "registry:hook",
+      "title": "useFocusTrap",
+      "description": "Keeps focus in a part of the page and gives it back afterwards.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-focus-trap.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-focus-within",
       "type": "registry:hook",
       "title": "useFocusWithin",
@@ -6894,6 +6906,18 @@
       ]
     },
     {
+      "name": "use-held-key",
+      "type": "registry:hook",
+      "title": "useHeldKey",
+      "description": "Tells whether a key such as Shift or Alt is held down, and never gets stuck.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-held-key.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-hotkey",
       "type": "registry:hook",
       "title": "useHotkey",
@@ -6949,6 +6973,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-image-status.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-input-kind",
+      "type": "registry:hook",
+      "title": "useInputKind",
+      "description": "Tells whether somebody is using the keyboard, a mouse, a pen or a finger just now.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-input-kind.ts",
           "type": "registry:hook"
         }
       ]
@@ -7542,6 +7578,18 @@
       ]
     },
     {
+      "name": "use-why-render",
+      "type": "registry:hook",
+      "title": "useWhyRender",
+      "description": "Writes to the console which prop or state made a component render, in development.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-why-render.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-window-size",
       "type": "registry:hook",
       "title": "useWindowSize",
@@ -7585,6 +7633,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/address-formats.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "answer-calls",
+      "type": "registry:lib",
+      "title": "Answer Calls",
+      "description": "The worker's side of useWorker: takes a call, does the sum, sends the answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/answer-calls.ts",
           "type": "registry:lib"
         }
       ]

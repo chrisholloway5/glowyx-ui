@@ -41,7 +41,7 @@ interface Search {
   left: number;
   seen: Map<object, object>;
   /** The first difference: the way to it, and both sides. */
-  found?: { path: string[]; from: unknown; to: unknown };
+  found?: { path: string[]; from: unknown; to: unknown } | undefined;
 }
 
 type Parts = Readonly<Record<string, unknown>>;

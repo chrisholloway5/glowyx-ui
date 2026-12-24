@@ -23,7 +23,7 @@ export interface WorkerFailure {
 
 /** What is used of a worker's global scope: the DOM's types only know the page's. */
 interface WorkerScope {
-  DedicatedWorkerGlobalScope?: unknown;
+  DedicatedWorkerGlobalScope?: unknown | undefined;
   addEventListener(type: "message", listener: (event: MessageEvent<unknown>) => void): void;
   postMessage(message: unknown, transfer?: Transferable[]): void;
 }

@@ -30,7 +30,11 @@ export default function UseFocusTrapBasic() {
     <div
       className="flex w-full max-w-lg flex-col gap-3"
       onFocus={({ target }) =>
-        setFocused(target.ariaLabel ?? (target.closest("label") ?? target).textContent ?? "")
+        setFocused(
+          target === panel.current
+            ? "the panel"
+            : (target.ariaLabel ?? (target.closest("label") ?? target).textContent ?? ""),
+        )
       }
       onBlur={() => setFocused("nothing")}
     >

@@ -617,16 +617,19 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useFieldGroup](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-field-group/) | Lets a control made of several inputs act as one inside Field and Form. |
 | [useFileDrop](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-file-drop/) | Takes files that people drop on an element or paste, and nothing else. |
 | [useFitScale](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fit-scale/) | Gives the factor that fits a screen of a fixed width into the room it has. |
+| [useFocusTrap](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-focus-trap/) | Keeps focus in a part of the page and gives it back afterwards. |
 | [useFocusWithin](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-focus-within/) | Tells whether focus is anywhere inside an element, and when it has truly left. |
 | [useFormSubmit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-form-submit/) | Sends a form once, keeps its state and sorts the reply into field and form errors. |
 | [useFullscreen](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fullscreen/) | Shows one element over the whole screen, and says when that begins and ends. |
 | [useGridCells](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-grid-cells/) | Moves the focus between the cells of a grid and marks a range of them. |
 | [useHash](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hash/) | The part of the address after #, to open a tab or an answer from a link. |
+| [useHeldKey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-held-key/) | Tells whether a key such as Shift or Alt is held down, and never gets stuck. |
 | [useHotkey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hotkey/) | Runs something on a shortcut such as mod+k, on every keyboard layout. |
 | [useHydrated](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hydrated/) | Tells whether React has taken over the page, for what only a browser knows. |
 | [useIdle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-idle/) | Tells when nobody has touched the page for a while, in any of its tabs. |
 | [useImageColors](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-image-colors/) | Finds a picture's main colours, and tones of them that text can be read on. |
 | [useImageStatus](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-image-status/) | Says whether a picture is loading, loaded or broken, on server-rendered pages too. |
+| [useInputKind](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-input-kind/) | Tells whether somebody is using the keyboard, a mouse, a pen or a finger just now. |
 | [useInterval](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-interval/) | Repeats something at a steady pace, and rests when you want it to. |
 | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/) | Whether an element is on screen. |
 | [useIsCut](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-is-cut/) | Tells whether a text is cut off by its box, and keeps telling as either changes. |
@@ -676,6 +679,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useVirtualRows](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
 | [useVoiceRecorder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |
 | [useWakeLock](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-wake-lock/) | Keeps the screen from going dark while somebody cooks, presents or scans. |
+| [useWhyRender](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-why-render/) | Writes to the console which prop or state made a component render, in development. |
 | [useWindowSize](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-window-size/) | The width and height of the window, at most once a frame. |
 
 <!-- /sync:catalogue -->
