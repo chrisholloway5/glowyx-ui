@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import type { FontItem } from "../../content/item.ts";
 import { itemHref } from "../../content/kinds.ts";
 import { fontFiles } from "../../generated/font-files";
@@ -11,12 +12,13 @@ import { axesFamilyOf, stackOf } from "../fonts/family";
 import { FontInstall } from "../fonts/font-install";
 import { FontLicence, licences } from "../fonts/font-licence";
 import { FontTester } from "../fonts/font-tester";
+import { FontWeights } from "../fonts/font-weights";
 import { fontUses, italicSheet } from "../fonts/install";
 import { classTitles, type Family, isFamily, isLatin } from "../fonts/order";
-import { UseFonts } from "../fonts/pairing-card";
-import { PairingSpecimen } from "../fonts/pairing-specimen";
+import { PairingWords, UseFonts, YourWords } from "../fonts/pairing-card";
+import { headlineAt, PairingSpecimen } from "../fonts/pairing-specimen";
 import { missingSigns, readSigns } from "../fonts/signs";
-import { LINE, ownSpecimen, passages, specimens } from "../fonts/specimens";
+import { LINE, ownSpecimen, passages, type Specimen, specimens } from "../fonts/specimens";
 import { headingWeight, weightName, weightRange, weightsOf } from "../fonts/weights";
 import { PageFoot } from "../page-foot";
 import { InlineCode, P, SubHeading, TextLink } from "../prose";
@@ -37,6 +39,20 @@ function Path({ children, href }: { children: string; href: string }) {
   );
 }
 
+/** What its letters weigh: first those that it is made for. */
+function weightOf(item: Family): string[] {
+  const { font, about, id } = item;
+  const own = fontFiles[id]?.ownBytes;
+  // Uncut, it has everything in one file.
+  if (own && font.subsets.length === 0) return [`${kB(own)} kB`];
+  return [
+    ...(own
+      ? [`${kB(own)} kB for ${about.sliced ? "each part of its " : ""}${about.scripts[0]}`]
+      : []),
+    ...(about.latinKb ? [`${about.latinKb} kB for Latin letters`] : []),
+  ];
+}
+
 function factsOf(item: Family): string {
   const { font, about } = item;
   const range = weightRange(item);
@@ -44,11 +60,7 @@ function factsOf(item: Family): string {
   return [
     range ? `Variable, weight ${range.min} to ${range.max}` : weights.map(weightName).join(", "),
     ...(about.italic ? ["Italics"] : []),
-    ...(about.latinKb
-      ? [
-          `${about.latinKb} kB${isLatin(item) || font.subsets.length > 0 ? " for Latin letters" : ""}`,
-        ]
-      : []),
+    ...weightOf(item),
     licences[font.licence],
   ].join(" · ");
 }
@@ -74,32 +86,6 @@ function TextSizes({ item }: { item: Family }) {
         </div>
       ))}
     </dl>
-  );
-}
-
-function Weights({ item }: { item: Family }) {
-  const own = ownSpecimen(item);
-  return (
-    <ul className="border-border border-t">
-      {weightsOf(item).map((weight) => (
-        <li
-          key={weight}
-          className="grid grid-cols-[minmax(0,1fr)] items-baseline gap-x-6 border-border border-b py-2 sm:grid-cols-[9rem_minmax(0,1fr)]"
-        >
-          <span className="text-muted-foreground text-sm tabular-nums">
-            {weight} {weightName(weight)}
-          </span>
-          <span
-            lang={own?.lang}
-            dir={own?.rtl && "rtl"}
-            style={{ fontFamily: stackOf(item.font), fontWeight: weight }}
-            className="wrap-anywhere text-2xl leading-normal"
-          >
-            {own?.line ?? LINE}
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -156,35 +142,79 @@ function otherScripts(item: Family, writes: (text: string) => boolean) {
   });
 }
 
+/** One text in one font. */
+function Passage({
+  font,
+  text,
+  specimen,
+  className,
+}: {
+  font: FontItem;
+  text: string;
+  /** Where the text is from, when it isn't in Latin letters. */
+  specimen?: Specimen | undefined;
+  className: string;
+}) {
+  return (
+    <p
+      lang={specimen?.lang}
+      dir={specimen?.rtl && "rtl"}
+      style={{ fontFamily: stackOf(font.font) }}
+      className={className}
+    >
+      {text}
+    </p>
+  );
+}
+
 /** Two fonts as they would stand together. What the other is for says which has the heading, the text or the code. */
 function Beside({ item, other, use }: { item: Family; other: FontItem; use: string }) {
   const mono = item.about.class === "mono";
   const code = use === "code" ? other : mono ? item : undefined;
   const main = code === item ? other : item;
   const heading = use === "headings" || use === "titles" ? other : main;
+  const text = code || heading !== main ? main : other;
   const passage = passages[mono ? "sans" : item.about.class];
+  // A font for Thai is judged in Thai. Its partner is there for the Latin letters, or for the same script.
+  const own = ownSpecimen(item);
+  const partner = isFamily(other) ? ownSpecimen(other) : undefined;
+  const forLatin = own && !partner && !code;
   return (
     <Faced fonts={[other.id]} className="flex min-w-0 flex-col gap-3">
       <div className="flex grow flex-col gap-3 rounded-lg border border-border p-6">
         <p
+          lang={own?.lang}
+          dir={own?.rtl && "rtl"}
           style={{ fontFamily: stackOf(heading.font), fontWeight: headingWeight(heading) }}
-          className="text-balance text-2xl leading-tight"
+          className={cn(
+            "wrap-anywhere text-balance text-2xl",
+            own ? "leading-normal" : "leading-tight",
+          )}
         >
-          {passage.title}
+          {own?.line ?? passage.title}
         </p>
-        <p
-          style={{ fontFamily: stackOf(code || heading !== main ? main.font : other.font) }}
-          className="leading-7"
-        >
-          {passage.text}
-        </p>
+        <Passage
+          font={forLatin ? item : text}
+          text={own?.text ?? passage.text}
+          specimen={own}
+          className={cn("wrap-anywhere", own ? "leading-8" : "leading-7")}
+        />
+        {/* The other way round, as in "Cairo for Arabic", it has a text of its own too. */}
+        {forLatin ? <Passage font={other} text={passage.text} className="leading-7" /> : null}
+        {partner && !own ? (
+          <Passage
+            font={other}
+            text={partner.text}
+            specimen={partner}
+            className="wrap-anywhere leading-8"
+          />
+        ) : null}
         {code ? (
-          <p
-            style={{ fontFamily: stackOf(code.font) }}
+          <Passage
+            font={code}
+            text={passages.mono.title}
             className="wrap-anywhere mt-auto border-border border-t pt-3 text-sm"
-          >
-            {passages.mono.title}
-          </p>
+          />
         ) : null}
       </div>
       <p className="text-sm">
@@ -261,7 +291,19 @@ function FamilyPage({ item }: { item: Family }) {
   const sections: DocsSection[] = [
     { id: "text", title: "At text sizes", content: <TextSizes item={item} /> },
     ...(weightsOf(item).length > 1
-      ? [{ id: "weights", title: "Weights", content: <Weights item={item} /> }]
+      ? [
+          {
+            id: "weights",
+            title: "Weights",
+            content: (
+              <FontWeights
+                weights={weightsOf(item)}
+                stack={stackOf(font)}
+                own={own ? { text: own.line, lang: own.lang, rtl: own.rtl } : { text: LINE }}
+              />
+            ),
+          },
+        ]
       : []),
     ...(files
       ? [
@@ -345,6 +387,8 @@ function FamilyPage({ item }: { item: Family }) {
             id={item.id}
             title={item.title}
             stack={stackOf(font)}
+            variable={font.variable}
+            italicKb={files?.italicBytes && kB(files.italicBytes)}
             axesFamily={axesFamilyOf(font)}
             axesKb={files?.axesBytes && kB(files.axesBytes)}
             weights={font.weights?.map(Number)}
@@ -379,6 +423,7 @@ export function PairingPage({ item }: { item: FontItem }) {
     return font ? [{ job: job as keyof typeof jobs, font }] : [];
   });
   const parts = [...new Set(roles.map(({ font }) => font))];
+  const at = fonts.indexOf(item);
   return (
     <DocsPage
       path={<Path href="/docs/fonts/#pairings">Pairings</Path>}
@@ -387,8 +432,11 @@ export function PairingPage({ item }: { item: FontItem }) {
       facts={parts.map(({ title }) => title).join(" · ")}
       wide={
         <Faced fonts={parts.map(({ id }) => id)} className="flex flex-col gap-4">
-          <PairingSpecimen item={item} byId={byId} at={fonts.indexOf(item)} large />
-          <UseFonts id={item.id} title={item.title} />
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <PairingWords own={headlineAt(at)} />
+            <UseFonts id={item.id} title={item.title} />
+          </div>
+          <PairingSpecimen item={item} byId={byId} at={at} words={YourWords} large />
         </Faced>
       }
       sections={[

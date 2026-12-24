@@ -14,6 +14,10 @@ const lines = [
   "total: 1,284",
 ];
 
+const pageAt = (at: number) => pages[at % pages.length] as (typeof pages)[number];
+/** The headline of a pairing, by its place in the list. */
+export const headlineAt = (at: number): string => pageAt(at).title;
+
 /** A pairing as a small page: a heading, a text and a line of code. */
 export function PairingSpecimen({
   item: { pairing },
@@ -31,7 +35,7 @@ export function PairingSpecimen({
   /** For its own page, where it has the whole width. */
   large?: true;
 }) {
-  const page = pages[at % pages.length] as (typeof pages)[number];
+  const page = pageAt(at);
   const heading = byId.get(pairing?.heading ?? "");
   const family = (id = "") => {
     const found = byId.get(id);

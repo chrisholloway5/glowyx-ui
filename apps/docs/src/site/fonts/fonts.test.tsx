@@ -6,8 +6,8 @@ import { fontFiles } from "../../generated/font-files";
 import { items } from "../../lists/items.ts";
 import { FontsPage } from "../pages/fonts-page";
 import { charactersOf, countSigns } from "./characters";
+import { lettersIn, shrinkOf } from "./fit";
 import { FontLicence } from "./font-licence";
-import { shrinkOf } from "./font-line";
 import { fitOf } from "./fonts-gallery";
 import { cssSnippet, fontUses, nextSnippet, npmSnippet, rulesSnippet } from "./install";
 import { isFamily, isLatin, mixed } from "./order";
@@ -45,6 +45,12 @@ describe("the size of the visitor's words", () => {
   it("follows the browser's text size", () => {
     expect(fitOf(780, 10, 48, 32)).toEqual({ line: 96, rows: 1 });
   });
+});
+
+it("counts a sign of Chinese or Japanese as two letters, and an accent as none", () => {
+  expect(lettersIn("Quay 7")).toBe(6);
+  expect(lettersIn("人間")).toBeCloseTo(3.8);
+  expect(lettersIn("e\u0301")).toBe(1);
 });
 
 describe("a font that reaches beyond its line", () => {
@@ -190,6 +196,18 @@ html:root{--font-sans:"A Variable"}`;
     expect(load.mock.calls).toContainEqual(['1em "B"', "abc"]);
   });
 
+  it("asks for italics as italics, and for the file of a weight", async () => {
+    const italic = '@font-face{font-family:"A Variable";src:url("/a.woff2");font-style:italic}';
+    vi.stubGlobal("fetch", async () => new Response(italic));
+    const { loadFace } = await import("./load-face");
+    await loadFace("font-a/italic", "abc");
+    await loadFace("font-a/italic", "abc", 700);
+    expect(load.mock.calls).toEqual([
+      ['italic 1em "A Variable"', "abc"],
+      ['italic 700 1em "A Variable"', "abc"],
+    ]);
+  });
+
   it("fails when the file isn't there, and asks again the next time", async () => {
     const answers = [new Response("", { status: 404 }), new Response(css)];
     vi.stubGlobal("fetch", async () => answers.shift());
@@ -268,6 +286,45 @@ describe("the gallery", () => {
     await screen.findByText("No font here fits that.");
     fireEvent.click(screen.getByRole("button", { name: `show all ${families.length}` }));
     await waitFor(() => expect(lines()).toHaveLength(families.length));
+  });
+
+  it("says what the letters of another script weigh, and asks for a size with that", async () => {
+    history.replaceState(null, "", "/docs/fonts/?size=40");
+    render(<FontsPage />);
+    await waitFor(() => expect(lines().length).toBeLessThan(families.length));
+    const urdu = screen.getByRole("link", { name: "Noto Nastaliq Urdu", hidden: true });
+    // Its Latin letters have 20 kB.
+    expect(urdu.closest("li")?.textContent).toContain("Arabic, 233 kB");
+    expect(urdu.closest("li")?.hidden).toBe(true);
+    const parts = screen.getByRole("link", { name: "Noto Sans JP", hidden: true }).closest("li");
+    expect(parts?.textContent).toContain("Japanese, in parts");
+    expect(parts?.hidden).toBe(true);
+  });
+
+  it("leaves out the fonts that lack a sign, when asked, but none that it can't know of", async () => {
+    render(<FontsPage />);
+    const only = { name: "Only fonts with all your signs" };
+    expect(screen.queryByRole("button", only)).toBeNull();
+    fireEvent.change(screen.getByLabelText("Your words"), { target: { value: "Жук 7" } });
+    fireEvent.click(await screen.findByRole("button", only));
+    await waitFor(() => expect(lines().length).toBeLessThan(families.length));
+    const names = lines().map((each) => each.querySelector("a")?.textContent);
+    expect(names).toContain("Inter");
+    expect(names).toContain("Noto Sans JP");
+    expect(names).not.toContain("Anton");
+    await waitFor(() => expect(location.search).toContain("signs=all"));
+    fireEvent.change(screen.getByLabelText("Your words"), { target: { value: "" } });
+    await waitFor(() => expect(lines()).toHaveLength(families.length));
+  });
+
+  it("leads to what stands below the long list, while it is there", async () => {
+    render(<FontsPage />);
+    for (const link of [/other scripts$/, /pairings$/]) {
+      const href = screen.getByRole("link", { name: link }).getAttribute("href") ?? "";
+      expect(document.querySelector(href)?.tagName).toBe("H2");
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Slab" }));
+    await waitFor(() => expect(screen.queryByRole("link", { name: /pairings$/ })).toBeNull());
   });
 
   it("ignores a filter it doesn't know", async () => {
