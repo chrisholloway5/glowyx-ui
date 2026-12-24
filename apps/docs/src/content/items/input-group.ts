@@ -115,7 +115,7 @@ export default {
     {
       id: "select",
       title: "A select inside",
-      text: "A Select or a Native Select in an addon loses its border and takes the height of a button. It is a field of its own: give it its own `name` and `aria-label`. The Field's label, name and error stay with the input.",
+      text: "A Select or a Native Select in an addon loses its border and takes the height of a button. It is a field of its own: give it its own `name` and `aria-label`. The Field's label, name and error stay with the input. A read-only group doesn't lock a Select: give it `readOnly` too.",
     },
     {
       id: "button-group",
