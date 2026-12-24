@@ -446,11 +446,11 @@ export function PairingPage({ item }: { item: FontItem }) {
           id: "fonts",
           title: "Its fonts",
           content: (
-            <ul className="border-border border-t">
+            <ul className="@container border-border border-t">
               {roles.map(({ job, font }) => (
                 <li
                   key={job}
-                  className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 border-border border-b py-4 sm:grid-cols-[9rem_minmax(0,1fr)]"
+                  className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 border-border border-b py-4 @md:grid-cols-[9rem_minmax(0,1fr)]"
                 >
                   <span className="text-muted-foreground text-sm">{jobs[job]}</span>
                   <div className="flex min-w-0 flex-col gap-1">
