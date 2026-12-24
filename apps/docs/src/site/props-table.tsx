@@ -4,6 +4,17 @@ import type { Key } from "../content/item.ts";
 import type { PropRow, PropsTable as PropsTableDoc } from "../content/types.ts";
 import { TextLink } from "./prose";
 
+/** A long name breaks before a capital: "focusableWhen" over "Disabled". */
+function WithBreaks({ children }: { children: string }) {
+  return children.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
+    <Fragment key={i}>
+      {i > 0 ? <wbr /> : null}
+      {part}
+    </Fragment>
+  ));
+}
+
 /** What the component can't do without stands first. */
 const inOrder = (rows: PropsTableDoc["rows"]): [string, PropRow][] =>
   Object.entries(rows).sort(([, a], [, b]) => Number(b.required ?? 0) - Number(a.required ?? 0));
@@ -45,7 +56,9 @@ export function PropsTable({
             {inOrder(table.rows).map(([name, row]) => (
               <tr key={name} role="row">
                 <th role="rowheader" scope="row">
-                  <code dir="ltr">{name}</code>
+                  <code dir="ltr">
+                    <WithBreaks>{name}</WithBreaks>
+                  </code>
                 </th>
                 <td role="cell" data-label="Type">
                   <code dir="ltr">{row.type}</code>
