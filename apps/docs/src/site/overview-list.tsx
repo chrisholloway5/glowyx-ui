@@ -1,10 +1,40 @@
 "use client";
 
 import { Input, Label } from "glowyx-ui";
-import { useDeferredValue, useId, useState } from "react";
+import { useDeferredValue, useId, useMemo, useState } from "react";
 import { BlockThumbnail } from "./block-thumbnail";
-import { type EntryGroup, findPieces } from "./find-pieces";
+import { findPieces, type NameRow } from "./find-pieces";
 import { PartLink, TextLink } from "./prose";
+
+/** A piece in the list of a page such as All components. */
+export interface Entry {
+  id: string;
+  title: string;
+  href: string;
+  description: string;
+  keywords: readonly string[];
+}
+
+export interface EntryGroup {
+  id: string;
+  title: string;
+  entries: readonly Entry[];
+}
+
+const rowsOf = (groups: readonly EntryGroup[]): NameRow[] =>
+  groups.flatMap(({ title, entries }) =>
+    entries.map((entry): NameRow => [entry.id, entry.title, entry.keywords.join(", "), title, ""]),
+  );
+
+/** The groups with the pieces that fit. Those with nothing left are gone. */
+function filtered(groups: readonly EntryGroup[], rows: readonly NameRow[], query: string) {
+  const found = findPieces(rows, query);
+  if (found === rows) return groups;
+  const ids = new Set(found.map(([id]) => id));
+  return groups
+    .map((group) => ({ ...group, entries: group.entries.filter(({ id }) => ids.has(id)) }))
+    .filter(({ entries }) => entries.length > 0);
+}
 
 /** From this many pieces on, a filter helps more than it is in the way. */
 const FILTER_FROM = 12;
@@ -27,7 +57,8 @@ export function OverviewList({
   const inputId = useId();
   const [query, setQuery] = useState("");
   // Typing stays quick with hundreds of pieces: the list follows a moment later.
-  const shown = findPieces(groups, useDeferredValue(query));
+  const rows = useMemo(() => rowsOf(groups), [groups]);
+  const shown = filtered(groups, rows, useDeferredValue(query));
   const total = sum(groups);
   const count = sum(shown);
 
