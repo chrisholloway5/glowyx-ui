@@ -23,7 +23,9 @@ export default function OpinionScaleForm() {
           startLabel="Very hard"
           endLabel="Very easy"
         />
-        <FieldError match="valueMissing">Choose a number, or say that you didn't make one.</FieldError>
+        <FieldError match="valueMissing">
+          Choose a number, or say that you didn't make one.
+        </FieldError>
       </Field>
       <Button type="submit" className="self-start">
         Send

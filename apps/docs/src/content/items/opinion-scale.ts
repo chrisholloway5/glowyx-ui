@@ -126,6 +126,10 @@ export default {
       inherits: everyPropOf("radio-group", "Base UI Radio Group"),
     },
   ],
+  size: {
+    limit: 4_100,
+    why: "Numbers and words, two rows where eleven steps have no room, and the classes of every look in three sizes.",
+  },
   variants: {
     axes: {
       labels: ["numbers", "words"],
