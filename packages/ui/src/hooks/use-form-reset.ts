@@ -40,11 +40,15 @@ function focusableOf(element: Element | null, part: string | undefined): Element
     .pop();
 }
 
-/** Whether `active` is in the popup that `opener` opened, which is in a portal. */
+/**
+ * Whether `active` is in the popup that `opener` opened, which is in a portal. `opener` names a list,
+ * and the focus may be on the frame around it.
+ */
 function isInPopupOf(opener: Element, active: Element): boolean {
   const root = opener.getRootNode() as Document | ShadowRoot;
   const controlled = root.getElementById(opener.getAttribute("aria-controls") ?? "");
-  return controlled?.contains(active) ?? false;
+  if (!controlled) return false;
+  return controlled.contains(active) || (active.contains(controlled) && !active.contains(opener));
 }
 
 /**

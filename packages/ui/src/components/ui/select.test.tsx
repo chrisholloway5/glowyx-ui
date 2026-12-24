@@ -374,6 +374,23 @@ describe("Select", () => {
     }
   });
 
+  // Where Base UI puts the focus when a list without a chosen option is opened with the mouse.
+  it("takes the focus back from the list's own frame", async () => {
+    render(
+      <Form>
+        <Demo name="fruit" />
+      </Form>,
+    );
+    await userEvent.click(fruitTrigger());
+    const frame = (await screen.findByRole("listbox")).closest<HTMLElement>(
+      "[data-slot=select-content]",
+    );
+    act(() => frame?.focus());
+    expect(frame).toHaveFocus();
+    await act(async () => screen.getByRole<HTMLFormElement>("form", { name: "Order" }).reset());
+    expect(fruitTrigger()).toHaveFocus();
+  });
+
   it("closes an open list when its form resets, says so, and takes the focus back", async () => {
     const onOpenChange = vi.fn();
     render(

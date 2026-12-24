@@ -133,6 +133,29 @@ test.describe("Select", () => {
     await expect(apple).toBeFocused();
   });
 
+  // With nothing chosen, the list's frame gets the focus and not an option.
+  for (const how of ["click", "tap"] as const) {
+    test(`a reset gives the focus back when an empty Select was opened by ${how}`, async ({
+      browser,
+    }) => {
+      const page = await browser.newPage({ hasTouch: how === "tap" });
+      await open(page);
+      const empty = trigger(page, "Empty in a form");
+      const apple = page.getByRole("option", { name: "Apple" });
+      await empty[how]();
+      await expect(apple).toBeVisible();
+      // An option under the mouse would take the focus.
+      if (how === "click") await page.mouse.move(0, 0);
+      await expect(page.locator("[data-slot=select-content]")).toBeFocused();
+      await empty.evaluate((el) => (el as HTMLButtonElement).form?.reset());
+      await expect(apple).toHaveCount(0);
+      await expect(empty).toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await expect(apple).toBeFocused();
+      await page.close();
+    });
+  }
+
   test("Enter in the only text field submits its form, beside a Select without a name", async ({
     page,
   }) => {

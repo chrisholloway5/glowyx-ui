@@ -74,6 +74,9 @@ function App() {
       <form action={async () => {}} aria-label="Order">
         <Fruit label="In a form" name="fruit" defaultValue="apple" />
       </form>
+      <form>
+        <Fruit label="Empty in a form" name="fruit" />
+      </form>
       <Search />
       <Field disabled>
         <FieldLabel>Off input</FieldLabel>
