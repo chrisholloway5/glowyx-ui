@@ -1,3 +1,4 @@
+import { compile } from "@tailwindcss/node";
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
 import { defaultClasses } from "../../test/default-classes.js";
@@ -54,5 +55,30 @@ describe("buttonVariants", () => {
     const classes = defaultClasses(buttonVariants({ variant }));
     expect(classes).toContain("focus-visible:ring-offset-2");
     expect(classes).toContain("focus-visible:ring-offset-background");
+  });
+
+  // Nothing merges these on a link, so the later rule in the stylesheet wins: that has to be the caller's.
+  it("lets a class that stands beside it win", async () => {
+    const { build } = await compile('@import "tailwindcss";', {
+      base: process.cwd(),
+      onDependency: () => {},
+    });
+
+    for (const [own, property] of [
+      ["px-0", "padding-inline"],
+      ["h-9", "height"],
+      ["gap-1", "gap"],
+      ["rounded-none", "border-radius"],
+    ] as const) {
+      // The rules of single classes, not those for what is inside.
+      const saidBy = (classes: string) =>
+        [...build(classes.split(" ")).matchAll(/^ {2}\.\S+ \{\n((?: {4}[^{}\n]*\n)*) {2}\}/gm)]
+          .flatMap(([, rule = ""]) => rule.split("\n"))
+          .filter((line) => line.startsWith(`    ${property}: `))
+          .at(-1);
+      const wanted = saidBy(own);
+      expect(wanted, own).toBeDefined();
+      expect(saidBy(buttonVariants({ className: own })), own).toBe(wanted);
+    }
   });
 });
