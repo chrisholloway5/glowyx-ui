@@ -232,8 +232,8 @@ describe("the frosted surfaces", () => {
   const { classes } = sheetOf("effect-glass");
   /** What a pane becomes inside another. */
   const tintsInside = ["glass-thin-card", "glass-thin-primary"].map((name) => {
-    const nested = Object.entries(classes[name] ?? {}).findLast(([key]) => key.endsWith(") &"));
-    return text(nested?.[1] as Styles, "background-color");
+    const nested = Object.entries(classes[name] ?? {}).filter(([key]) => key.endsWith(") &"));
+    return text(nested.at(-1)?.[1] as Styles, "background-color");
   });
 
   it("are a tint inside another", () => {

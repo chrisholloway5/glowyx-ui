@@ -147,7 +147,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Chat and AI** (19): Agent Plan, Conversation List, Conversation Marker, Generated Image, Link Guard, Message, Message Editor, Microphone Picker, Model Mark, Prompt Commands, Prompt Input, Prompt Template [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#ai)
 - **Commerce** (22): Add to Cart Button, Add-on Picker, Address Display, Cart Button, Cart Line, Checkout Section, Coupon Field, Delivery Tracker, Order Summary, Pay Button, Payment Field Frame, Payment Mark [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#commerce)
 - **App templates** (1): Analytics dashboard
-- **Themes** (1): Glowyx theme
+- **Themes** (5): Frosted surfaces, Glowyx theme, Gradients, Lines and edges, Shadows
 - **Typography** (160): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/#typography), 10 under [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/#typography)
 - **Hooks** (98): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useAutoAdvance, useBreakpoint, useClickOutside, useConfirmPress, useConnection, useControllableState, useCopy [and 86 more](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/#hooks)
 

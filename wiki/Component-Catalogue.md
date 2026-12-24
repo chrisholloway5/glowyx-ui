@@ -447,7 +447,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Frosted surfaces](https://chrisholloway5.github.io/glowyx-ui/docs/themes/effect-glass/) | Twelve see-through surfaces as classes, on which words stay readable whatever is behind. |
 | [Glowyx theme](https://chrisholloway5.github.io/glowyx-ui/docs/themes/theme/) | The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens. |
+| [Gradients](https://chrisholloway5.github.io/glowyx-ui/docs/themes/effect-gradients/) | Seventy-two gradients as classes, each with the text colour that reads on it. |
+| [Lines and edges](https://chrisholloway5.github.io/glowyx-ui/docs/themes/effect-lines/) | Fourteen edges for boxes and six dividers as classes. |
+| [Shadows](https://chrisholloway5.github.io/glowyx-ui/docs/themes/effect-shadows/) | Forty-eight shadows as classes, in eight characters and six heights. |
 
 ## Typography
 

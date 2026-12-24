@@ -2349,6 +2349,38 @@
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"
     },
+    "./themes/effect-glass.css": {
+      "types": "./dist/themes/effect-glass.css.d.ts",
+      "default": "./dist/themes/effect-glass.css"
+    },
+    "./themes/plain/effect-glass.css": {
+      "types": "./dist/themes/plain/effect-glass.css.d.ts",
+      "default": "./dist/themes/plain/effect-glass.css"
+    },
+    "./themes/effect-gradients.css": {
+      "types": "./dist/themes/effect-gradients.css.d.ts",
+      "default": "./dist/themes/effect-gradients.css"
+    },
+    "./themes/plain/effect-gradients.css": {
+      "types": "./dist/themes/plain/effect-gradients.css.d.ts",
+      "default": "./dist/themes/plain/effect-gradients.css"
+    },
+    "./themes/effect-lines.css": {
+      "types": "./dist/themes/effect-lines.css.d.ts",
+      "default": "./dist/themes/effect-lines.css"
+    },
+    "./themes/plain/effect-lines.css": {
+      "types": "./dist/themes/plain/effect-lines.css.d.ts",
+      "default": "./dist/themes/plain/effect-lines.css"
+    },
+    "./themes/effect-shadows.css": {
+      "types": "./dist/themes/effect-shadows.css.d.ts",
+      "default": "./dist/themes/effect-shadows.css"
+    },
+    "./themes/plain/effect-shadows.css": {
+      "types": "./dist/themes/plain/effect-shadows.css.d.ts",
+      "default": "./dist/themes/plain/effect-shadows.css"
+    },
     "./colors.css": {
       "types": "./dist/colors.css.d.ts",
       "default": "./dist/colors.css"

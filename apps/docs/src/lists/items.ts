@@ -205,7 +205,11 @@ import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import editableChartItem from "../content/items/editable-chart.ts";
 import editableChartValuesItem from "../content/items/editable-chart-values.ts";
+import effectGlassItem from "../content/items/effect-glass.ts";
+import effectGradientsItem from "../content/items/effect-gradients.ts";
+import effectLinesItem from "../content/items/effect-lines.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
+import effectShadowsItem from "../content/items/effect-shadows.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
@@ -1266,7 +1270,11 @@ export const items: readonly Item[] = [
   subscriptionOptionsItem,
   wishlistButtonItem,
   analyticsDashboardItem,
+  effectGlassItem,
   themeItem,
+  effectGradientsItem,
+  effectLinesItem,
+  effectShadowsItem,
   fontAbrilFatfaceItem,
   fontPairingAcademicItem,
   fontAlfaSlabOneItem,

@@ -4297,11 +4297,59 @@
       ]
     },
     {
+      "name": "effect-glass",
+      "type": "registry:item",
+      "title": "Frosted surfaces",
+      "description": "Twelve see-through surfaces as classes, on which words stay readable whatever is behind.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/effect-glass.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
       "name": "theme",
       "type": "registry:theme",
       "title": "Glowyx theme",
       "description": "The default Glowyx UI colours and radius for light and dark mode, including the success, warning, info, glow and chart tokens.",
       "files": []
+    },
+    {
+      "name": "effect-gradients",
+      "type": "registry:item",
+      "title": "Gradients",
+      "description": "Seventy-two gradients as classes, each with the text colour that reads on it.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/effect-gradients.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "effect-lines",
+      "type": "registry:item",
+      "title": "Lines and edges",
+      "description": "Fourteen edges for boxes and six dividers as classes.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/effect-lines.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "effect-shadows",
+      "type": "registry:item",
+      "title": "Shadows",
+      "description": "Forty-eight shadows as classes, in eight characters and six heights.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/effect-shadows.css",
+          "type": "registry:file"
+        }
+      ]
     },
     {
       "name": "font-abril-fatface",
