@@ -117,7 +117,7 @@ function Bar({
   );
 }
 
-/** Vertical: the gridlines, the band behind the active category, and a group of bars for each row. */
+/** Vertical: the gridlines, the band behind the active category with a line on both sides, and a group of bars for each row. */
 function BarMarks({
   view,
   count,
@@ -166,7 +166,7 @@ function BarMarks({
           data-slot="bar-chart-band"
           aria-hidden="true"
           // Removed from under the mouse, it would hide from React that the mouse then left the plot.
-          className="pointer-events-none absolute inset-y-0 bg-foreground/2 [print-color-adjust:exact]"
+          className="pointer-events-none absolute inset-y-0 border-x border-foreground/20 bg-foreground/2 [print-color-adjust:exact] forced-colors:border-[CanvasText]"
           style={{ left: percent((view.active / count) * 100), width: percent(100 / count) }}
         />
       )}

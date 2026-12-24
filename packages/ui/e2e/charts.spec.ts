@@ -354,6 +354,19 @@ test.describe("forced colours", () => {
     }
   });
 
+  test("the active month has a line on both sides of its band", async ({ page }) => {
+    await open(page);
+    const root = page.getByTestId("bars");
+    await root.getByRole("slider").focus();
+    const band = root.locator("[data-slot=bar-chart-band]");
+    const ink = await systemColor(page, "CanvasText");
+    for (const side of ["left", "right"]) {
+      await expect(band).toHaveCSS(`border-${side}-width`, "1px");
+      await expect(band).toHaveCSS(`border-${side}-style`, "solid");
+      await expect(band).toHaveCSS(`border-${side}-color`, ink);
+    }
+  });
+
   for (const colorScheme of ["light", "dark"] as const) {
     test.describe(colorScheme, () => {
       test.use({ colorScheme });
