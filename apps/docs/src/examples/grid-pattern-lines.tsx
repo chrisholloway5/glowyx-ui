@@ -14,8 +14,9 @@ export default function GridPatternLines() {
           <CardDescription>Three steps from draft to release.</CardDescription>
         </CardHeader>
       </Card>
+      {/* Outlined, because it has a ground of its own: no line runs through its words. */}
       <Button
-        variant="ghost"
+        variant="outline"
         size="sm"
         className="motion-reduce:hidden"
         onClick={() => setPaused(!paused)}
