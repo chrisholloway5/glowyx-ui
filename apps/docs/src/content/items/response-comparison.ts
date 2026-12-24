@@ -176,4 +176,8 @@ export default {
     "Each answer is a region with its name and a heading, and in tabs it follows the tabs pattern. The buttons are a radio group that comes after the answers and is named by the question. The arrow keys only move in it, since choosing on the way would end a blind comparison. The states are in words. Screen readers hear when choosing becomes possible, and who is who after a blind choice. Scrolling together never moves the focus. The answers that weren't chosen turn to the quiet text colour, which has full contrast, and come back under the pointer and the focus.",
   motion:
     "Only the ring of an answer that is still coming turns. It stands still with reduced motion.",
+  size: {
+    limit: 4700,
+    why: "It is columns and tabs in one, scrolls them together, and holds the blind choice with its words.",
+  },
 } as const satisfies Item;

@@ -239,4 +239,8 @@ export default {
     "A group named by its title, its kind and its state in words. A state is also an icon and a word on the step, and a missing joint a sign in the dot, so colour is never the only one to say it. The chosen step has aria-current. An error is a button that opens the whole of it. Ports are hidden from screen readers unless the step stands in a canvas. There each is named by where it leads. The area of a port is 24px wide and high.",
   motion:
     "While it runs, a light goes round the edge. It stands still with reduced motion, out of view, in a hidden tab and under Pause Motion.",
+  size: {
+    limit: 4000,
+    why: "It draws the step, its joints and seven states, and opens the whole of an error.",
+  },
 } as const satisfies Item;
