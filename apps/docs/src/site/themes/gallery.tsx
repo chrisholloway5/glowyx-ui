@@ -61,6 +61,7 @@ function Presets({ presets }: { presets: readonly ClassCard[] }) {
                   still
                   name={first.name}
                   darkOnly={first.darkOnly}
+                  focused={preset.id === "preset-focus"}
                   className="bg-transparent"
                 />
               ) : null}

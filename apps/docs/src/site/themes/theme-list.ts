@@ -2,7 +2,7 @@
 import type { Item, ThemeItem } from "../../content/item.ts";
 import { type ThemeSort, themeSort } from "../../content/kinds.ts";
 import { tokensOf } from "../../theme/theme-file.ts";
-import { classesOf, forCard, type Sample } from "./class-file.ts";
+import { classesOf, forCard, type Sample, type ThemeClass } from "./class-file.ts";
 import { factsOf } from "./facts.ts";
 import type { Corner, Hue } from "./hues.ts";
 
@@ -36,13 +36,29 @@ export interface ThemeCards {
 /** How many classes stand on the card of a style. */
 const SIX = 6;
 
-/** What `sort` shows of its classes on a card: a preset the first that changes something, a style six. */
-export const shownOn = (sort: ThemeSort, css: string) => {
+/** What a preset's card shows where its first class is hard to tell from none. */
+const PLAINEST: Readonly<Record<string, string>> = {
+  "preset-gray": "grays-sand",
+  "preset-shadow": "depth-hard",
+  "preset-text": "letters-largest",
+};
+
+/** A class that only takes a part back to what every page has. */
+const isDefault = ({ name, sets }: ThemeClass) =>
+  /-(?:normal|default)$/.test(name) ||
+  (sets.length > 0 && sets.every(([, value]) => value === "initial"));
+
+/**
+ * What a card shows of the classes in the file of `id`: of a preset one that changes something, of a
+ * style six.
+ */
+export const shownOn = (id: string, css: string) => {
   const all = classesOf(css);
-  const first = all.find(({ name }) => !/-(?:normal|default)$/.test(name)) ?? all[0];
+  const one =
+    all.find(({ name }) => name === PLAINEST[id]) ?? all.find((each) => !isDefault(each)) ?? all[0];
   return {
     count: all.length,
-    shown: sort === "preset" ? (first ? [first] : []) : forCard(all, SIX),
+    shown: themeSort(id) === "preset" ? (one ? [one] : []) : forCard(all, SIX),
   };
 };
 
@@ -74,7 +90,7 @@ export function themeCards(items: readonly Item[], read: (id: string) => string)
   });
   const withClasses = (sort: "preset" | "style") =>
     of(sort).map((item): ClassCard => {
-      const { count, shown } = shownOn(sort, read(item.id));
+      const { count, shown } = shownOn(item.id, read(item.id));
       return {
         ...card(item),
         count,

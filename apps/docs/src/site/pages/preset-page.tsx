@@ -206,17 +206,23 @@ const endOf = ({ item, examples = {} }: FilePage): DocsSection[] =>
     ? [...moreExamples(item, examples, null), ...accessibilitySection(item.accessibility)]
     : [];
 
+/** What the forms of a preset don't show at first sight. */
+const hints: Readonly<Record<string, string>> = {
+  "preset-focus": " Each field is drawn as if you were typing in it.",
+  "preset-motion": " Press the switch in each form to see how it moves.",
+};
+
 /** The page of a preset: the same form in each of its classes. */
 export function PresetPage({ item, examples }: FilePage) {
   const css = readTheme(item.id);
   const all = classesOf(css);
-  const example = shownOn("preset", css).shown[0]?.name ?? "";
+  const example = shownOn(item.id, css).shown[0]?.name ?? "";
   return (
     <DocsPage
       title={item.title}
       lead={item.description}
       path={back}
-      facts={`${classes(all.length)}, for a page or a part of it, over any theme. A click on a name copies it.`}
+      facts={`${classes(all.length)}, for a page or a part of it, over any theme. A click on a name copies it.${hints[item.id] ?? ""}`}
       wide={
         <ul className="grid gap-x-5 gap-y-9 sm:grid-cols-[repeat(auto-fill,minmax(18rem,1fr))]">
           {all.map(({ name, darkOnly, sets }) => (
@@ -224,6 +230,7 @@ export function PresetPage({ item, examples }: FilePage) {
               <PresetScene
                 name={name}
                 darkOnly={darkOnly}
+                focused={item.id === "preset-focus"}
                 className="rounded-xl border border-border p-5"
               />
               <CopyName code={name}>{name}</CopyName>
