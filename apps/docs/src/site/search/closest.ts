@@ -1,9 +1,12 @@
+import type { Width } from "../picture-src";
 import { rank } from "./rank";
 import { folders, loadRows } from "./rows";
 
 export interface ClosestPage {
   title: string;
   href: string;
+  /** Its picture, for `pictureSrc`, when one has been taken. */
+  picture?: { id: string; width?: Width };
 }
 
 /** Parts of an address that name no page. */
@@ -25,14 +28,21 @@ export function closestIn(
   library: Parameters<typeof rank>[0],
   address: string,
 ): ClosestPage | undefined {
-  const names = readable(address)
-    .split("/")
+  const parts = readable(address).split("/");
+  // A drawing has no address of its own: "/blocks/sing-in/" doesn't mean a bird.
+  const { icons, ...others } = library.rows;
+  const rows = parts.includes("icons") ? { icons } : others;
+  const names = parts
     .filter((name) => name && !FRAME.test(name))
     .map((name) => name.replace(/\.\w+$/, "").replace(/([a-z])([A-Z])/g, "$1 $2"))
     .reverse();
   for (const name of names) {
-    const best = rank(library, name)[0]?.hits[0];
-    if (best && best.score >= NEAR) return { title: best.row[1], href: best.href };
+    const best = rank({ ...library, rows }, name)[0]?.hits[0];
+    if (!best || best.score < NEAR) continue;
+    const { row, folder, href } = best;
+    const [id, title, , , flags] = row;
+    const picture = folder === "blocks" ? { id, width: 1280 as const } : { id };
+    return { title, href, ...(flags.includes("p") && { picture }) };
   }
 }
 

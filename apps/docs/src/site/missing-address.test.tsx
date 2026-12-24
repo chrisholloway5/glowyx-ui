@@ -27,7 +27,7 @@ afterEach(() => {
 
 describe("the address that has no page", () => {
   it("is unknown to the server, which has one file for all of them", () => {
-    expect(renderToString(<MissingAddress />).replace(/<[^>]*>/g, "")).toBe("");
+    expect(renderToString(<MissingAddress />).replace(/<[^>]*>/g, "")).toBe("Nothing here");
   });
 
   it("is shown as people read it, without the site's own path", () => {
@@ -51,6 +51,40 @@ describe("the address that has no page", () => {
     expect(screen.getByRole("link", { name: "Menu" }).getAttribute("href")).toMatch(
       /^\/docs\/components\/menu/,
     );
+  });
+
+  it("says which page was meant before it offers the search", async () => {
+    answer.mockResolvedValue({ title: "Menu", href: "/docs/components/menu/" });
+    at("/docs/components/dropdown/");
+    const link = await screen.findByRole("link", { name: "Menu" });
+    const search = screen.getByRole("button", { name: /^Search for/ });
+    expect(link.compareDocumentPosition(search)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it("stands the piece that was meant in the light, for the mouse alone", async () => {
+    answer.mockResolvedValue({
+      title: "Menu",
+      href: "/docs/components/menu/",
+      picture: { id: "menu" },
+    });
+    const { container } = at("/docs/components/dropdown/");
+    expect(container.querySelector("img")).toBeNull();
+    await screen.findByRole("link", { name: "Menu" });
+    const sources = [...container.querySelectorAll("img")].map((image) =>
+      image.getAttribute("src"),
+    );
+    expect(sources).toEqual(["/pictures/menu-light.webp", "/pictures/menu-dark.webp"]);
+    // Its name stands below it: once is enough for a keyboard and for a screen reader.
+    expect(container.querySelector("[data-empty-stage] a")?.getAttribute("tabindex")).toBe("-1");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+  });
+
+  it("cuts long words for the button, and searches for all of them", async () => {
+    at(`/docs/${"a-page-that-somebody-linked-to-".repeat(3)}/`);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Search for “a page that somebody linked to…”" }),
+    );
+    expect(vi.mocked(openSearch).mock.lastCall?.[0]).toMatch(/linked to$/);
   });
 
   it("says nothing more when the names can't be fetched", async () => {

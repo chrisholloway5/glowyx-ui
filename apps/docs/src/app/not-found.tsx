@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { buttonVariants } from "glowyx-ui";
 import type { Metadata } from "next";
 import { MissingAddress } from "../site/missing-address";
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
   title: "Page not found",
   description: "There is no page at this address.",
 };
+
+/** On a small screen with large text a button is higher rather than wider than its place. */
+const WRAPS = "h-auto min-h-9 max-w-full whitespace-normal text-center py-1";
 
 /** The page for any address that isn't there: the export's 404.html, which GitHub Pages serves. */
 export default function NotFound() {
@@ -25,24 +29,18 @@ export default function NotFound() {
             The page may have moved, or the link may be mistyped.
           </PageHeader>
           <div className="flex flex-wrap gap-3">
-            <SiteLink href="/docs/components/" className={buttonVariants()}>
+            <SiteLink href="/docs/components/" className={cn(buttonVariants(), WRAPS)}>
               All components
             </SiteLink>
             <SiteLink
               href="/docs/getting-started/"
-              className={buttonVariants({ variant: "outline" })}
+              className={cn(buttonVariants({ variant: "outline" }), WRAPS)}
             >
               Getting started
             </SiteLink>
           </div>
         </div>
-        <div className="overflow-hidden rounded-xl border border-input border-dashed">
-          <div data-empty-stage="" aria-hidden="true" className="aspect-2/1" />
-          <div className="flex flex-col items-start gap-3 border-input border-t border-dashed p-5 sm:p-6">
-            <h2 className="font-medium text-lg">Nothing here</h2>
-            <MissingAddress />
-          </div>
-        </div>
+        <MissingAddress />
       </main>
     </>
   );

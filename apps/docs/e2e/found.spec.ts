@@ -35,6 +35,8 @@ test.describe("an address without a page", () => {
     const before = await main.boundingBox();
     send();
     await expect(main.getByRole("status")).toHaveText("Did you mean Menu?");
+    // The piece that was meant stands on the stage, which was as large without it.
+    await expect(main.locator("[data-found] img").first()).toBeVisible();
     expect(await main.boundingBox()).toEqual(before);
   });
 
@@ -72,6 +74,19 @@ test.describe("an address without a page", () => {
         document.documentElement.style.fontSize = "200%";
       }, dir);
       expect(await tooWide(page), dir).toBe(false);
+      // No button is cut, or wider than its place.
+      const cut = await page.getByRole("main").evaluate((main) =>
+        [...main.querySelectorAll("a, button")]
+          .filter((el) => {
+            const place = el.parentElement as HTMLElement;
+            return (
+              el.scrollWidth > el.clientWidth + 1 ||
+              el.getBoundingClientRect().width > place.getBoundingClientRect().width + 1
+            );
+          })
+          .map((el) => el.textContent),
+      );
+      expect(cut, dir).toEqual([]);
     }
   });
 });
