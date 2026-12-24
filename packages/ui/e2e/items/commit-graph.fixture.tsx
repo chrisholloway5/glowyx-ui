@@ -1,4 +1,4 @@
-// A long history in a box, and one with a picked change, for commit-graph.spec.ts.
+// A long history in a box, one that becomes long, and one with a picked change, for commit-graph.spec.ts.
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CommitGraph } from "../../src/components/charts/commit-graph.js";
@@ -30,6 +30,30 @@ function Long() {
   );
 }
 
+const steps = (from: number) =>
+  Array.from({ length: 150 }, (_, i) => ({
+    id: `s${from + i}`,
+    parents: [`s${from + i + 1}`],
+    message: `Step ${from + i}`,
+    refs:
+      from + i === 0 ? [{ name: "a-branch-with-a-very-long-name-indeed" }, { name: "wip" }] : [],
+  }));
+
+/** Drawn whole at first, and in part once it has grown. */
+function Growing() {
+  const [commits, setCommits] = useState(() => steps(0));
+  return (
+    <CommitGraph
+      commits={commits}
+      maxHeight={300}
+      hasMore={commits.length < 450}
+      onLoadMore={async () => setCommits((before) => [...before, ...steps(before.length)])}
+      moreLabels={{ load: "Earlier steps" }}
+      label="Growing"
+    />
+  );
+}
+
 const root = document.getElementById("root");
 if (root)
   createRoot(root).render(
@@ -52,5 +76,6 @@ if (root)
         label="Short"
       />
       <Long />
+      <Growing />
     </>,
   );

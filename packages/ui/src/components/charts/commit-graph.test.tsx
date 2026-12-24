@@ -148,6 +148,14 @@ describe("CommitGraph", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("says which link is the picked one", () => {
+    const { rerender } = render(graph({ value: "bb22222222" }));
+    const link = () => screen.getByRole("link", { name: "Mend the footer" });
+    expect(link()).toHaveAttribute("aria-current", "true");
+    rerender(graph({ value: null }));
+    expect(link()).not.toHaveAttribute("aria-current");
+  });
+
   it("draws a change that comes twice once", () => {
     render(graph({ commits: [...commits, commits[3] as CommitGraphCommit] }));
     expect(bodyRows()).toHaveLength(4);

@@ -32,12 +32,12 @@ const graphProps = {
   shortId: {
     type: "number",
     default: "7",
-    description: "How many signs of an id are written.",
+    description: "How many characters of an id are written.",
   },
   value: {
     type: "string | null",
     description:
-      "The picked change, by its id, when you hold it. With it, with defaultValue or with onValueChange, messages without a link are buttons.",
+      "The picked change, by its id, when you hold it, also one with a link, as when its page is open. With it, with defaultValue or with onValueChange, messages without a link are buttons.",
   },
   defaultValue: { type: "string | null", description: "The change that is picked to begin with." },
   onValueChange: {
@@ -106,7 +106,7 @@ const commitRows = {
     description:
       "The branches and tags that stand at it. Two show in a row, and all when it is picked.",
   },
-  href: { type: "string", description: "Makes the message a link." },
+  href: { type: "string", description: "Makes the message a link, in place of a button." },
 } satisfies PropDocs<CommitGraphCommit>;
 
 const refRows = {
@@ -190,7 +190,7 @@ export default {
     { keys: "Arrow keys", action: "Scroll the list, when it has a maxHeight and the focus." },
   ],
   accessibility:
-    "It is a real table in a figure named by label. The lines are hidden from screen readers, and what they mean is said in words after the message: Merge of 5d0a77e and e2b86c4, or First commit. Branches and tags have their kind before their name. Messages are native links or buttons, and the picked one says that it is pressed. A long list says how many rows it has. Lanes differ by their place, and colour is an extra. A column that is left out for lack of room is left out for everybody.",
+    "It is a real table in a figure named by label. The lines are hidden from screen readers, and what they mean is said in words after the message: Merge of 5d0a77e and e2b86c4, or First commit. Branches and tags have their kind before their name. Messages are native links or buttons. The picked button says that it is pressed, and the picked link that it is the current one. A long list says how many rows it has. Lanes differ by their place, and colour is an extra. A column that is left out for lack of room is left out for everybody.",
   motion: "Nothing moves by itself.",
   size: {
     limit: 3_300,

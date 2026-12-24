@@ -13,6 +13,7 @@ import {
 } from "react";
 import { useOwnState } from "../../hooks/chart-context.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { useVirtualRows } from "../../hooks/use-virtual-rows.js";
 import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
@@ -93,7 +94,7 @@ export interface CommitGraphOwnProps
   maxLanes?: number | undefined;
   /** How a line changes its lane. Default "curve". */
   line?: "curve" | "elbow" | undefined;
-  /** How many signs of an id are written. Default 7. */
+  /** How many characters of an id are written. Default 7. */
   shortId?: number | undefined;
   /** The picked change, by its id. With it, `defaultValue` or `onValueChange` messages without a link are buttons. */
   value?: string | null | undefined;
@@ -123,11 +124,14 @@ export type CommitGraphProps = CommitGraphOwnProps &
 const slot = "commit-graph";
 const allColumns = ["refs", "author", "date", "id"] as const;
 
-/** Rows and lanes in sixteenths of a rem, so that they grow with the text. */
+/**
+ * Rows and lanes in sixteenths of a rem, so that they grow with the text. `pad` puts the first line of a text that wraps
+ * where the only line of the others stands, beside the dot.
+ */
 const sizes = {
-  sm: { height: 28, gap: 14, row: "min-h-7", text: "text-xs" },
-  md: { height: 32, gap: 16, row: "min-h-8", text: "text-sm" },
-  lg: { height: 40, gap: 20, row: "min-h-10", text: "text-base" },
+  sm: { height: 28, gap: 14, row: "min-h-7", pad: "py-1.5", text: "text-xs" },
+  md: { height: 32, gap: 16, row: "min-h-8", pad: "py-1.5", text: "text-sm" },
+  lg: { height: 40, gap: 20, row: "min-h-10", pad: "py-2", text: "text-base" },
 } as const;
 type Look = (typeof sizes)[keyof typeof sizes];
 
@@ -224,10 +228,13 @@ function Lines({
 function Refs({
   refs,
   whole,
+  row,
   text,
 }: {
   refs: readonly CommitGraphRef[];
   whole: boolean;
+  /** The least height of a row. */
+  row: string;
   text: CommitGraphText;
 }) {
   const shown = whole ? refs : refs.slice(0, MOST_REFS);
@@ -237,7 +244,9 @@ function Refs({
       data-slot={`${slot}-refs`}
       className={cn(
         "relative flex min-w-0 items-center gap-1",
-        whole ? "max-w-full flex-wrap py-0.5 ps-1.5" : "max-w-[50%] shrink-0 justify-end",
+        whole
+          ? ["max-w-full flex-wrap self-start py-0.5 ps-1.5", row]
+          : "max-w-[50%] shrink-0 justify-end",
       )}
     >
       {shown.map(({ name, kind = "branch" }) => {
@@ -247,7 +256,9 @@ function Refs({
             key={`${kind} ${name}`}
             variant={variant}
             data-kind={kind}
-            className={cn(whole ? "max-w-full whitespace-normal" : "min-w-0 shrink")}
+            className={cn(whole ? "max-w-full whitespace-normal" : "min-w-0")}
+            // The longer name gives way first, or a short one beside it would lose its only letters.
+            style={{ flexShrink: whole ? undefined : name.length }}
           >
             <Icon aria-hidden="true" />
             <span data-slot={`${slot}-ref-kind`} className="sr-only">{`${text[kind]} `}</span>
@@ -338,10 +349,16 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
   }, []);
   const [focused, setFocused] = useState<number>();
   const isLong = commits.length > LONG;
+  // Rows grow with the browser's text size. Guessed too low, a list that becomes long would lose one's place.
+  const hydrated = useHydrated();
+  const zoom =
+    isLong && hydrated
+      ? Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1
+      : 1;
   const { items, before, after } = useVirtualRows({
     count: isLong ? commits.length : 0,
     getKey: (index) => commits[index]?.id ?? index,
-    estimate: look.height,
+    estimate: look.height * zoom,
     scroller: maxHeight === undefined ? "page" : box,
     keep: focused === undefined ? [] : [focused],
   });
@@ -364,7 +381,7 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
           : null;
     const control =
       "rounded-sm underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset";
-    const cut = isPicked ? "wrap-anywhere min-w-0 py-1" : "min-w-0 truncate";
+    const cut = isPicked ? cn("wrap-anywhere min-w-0", look.pad) : "min-w-0 truncate";
     const name = (
       <span
         data-slot={`${slot}-text`}
@@ -401,6 +418,7 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
               <a
                 data-slot={`${slot}-link`}
                 href={href}
+                aria-current={isPicked || undefined}
                 className={cn(fill, control, "hover:underline")}
               >
                 {name}
@@ -423,7 +441,9 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
             {words ? (
               <span data-slot={`${slot}-words`} className="sr-only">{`, ${words}`}</span>
             ) : null}
-            {hasRefs && refs.length > 0 ? <Refs refs={refs} whole={isPicked} text={text} /> : null}
+            {hasRefs && refs.length > 0 ? (
+              <Refs refs={refs} whole={isPicked} row={look.row} text={text} />
+            ) : null}
           </div>
         </TableCell>
         {beside.map((column) => (

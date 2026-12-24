@@ -40,6 +40,34 @@ for (const width of [1280, 320]) {
   });
 }
 
+test("the first line of a picked message stands beside its dot", async ({ page }) => {
+  await open(page);
+  const away = await table(page, "Short")
+    .locator("tbody tr")
+    .nth(1)
+    .evaluate((row) => {
+      const middle = ({ top, height }: DOMRect) => top + height / 2;
+      const text = document.createRange();
+      text.selectNodeContents(row.querySelector("[data-slot=commit-graph-text]") as Element);
+      const dot = row.querySelector("[data-slot=commit-graph-dot]") as Element;
+      return Math.abs(
+        middle(text.getClientRects()[0] as DOMRect) - middle(dot.getBoundingClientRect()),
+      );
+    });
+  expect(away).toBeLessThan(1);
+});
+
+test("a short name of a branch is whole beside a long one", async ({ page }) => {
+  await page.setViewportSize({ width: 500, height: 900 });
+  await open(page);
+  const cut = await table(page, "Growing")
+    .locator("[data-slot=commit-graph-ref-name]")
+    .evaluateAll((names) => names.map((name) => name.scrollWidth - name.clientWidth));
+  expect(cut).toHaveLength(2);
+  expect(cut[0]).toBeGreaterThan(20);
+  expect(cut[1]).toBeLessThanOrEqual(1);
+});
+
 test("a narrow graph keeps the message and leaves out what stands beside it", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await open(page);
@@ -66,7 +94,7 @@ test("a long list draws what one scrolls to, with its columns still and its head
   const before = await left();
   await box(page).evaluate((element) => element.scrollTo(0, 200 * 32));
   await expect(page.getByRole("button", { name: "Change 201", exact: true })).toBeInViewport();
-  expect(await page.locator("tr").count()).toBeLessThan(60);
+  expect(await table(page, "Long").locator("tr").count()).toBeLessThan(60);
   await expect(table(page, "Long").getByRole("columnheader", { name: "Author" })).toBeInViewport();
   expect(await left()).toBe(before);
 });
@@ -92,3 +120,23 @@ test("older ones come below, and nothing that one reads moves", async ({ page })
   expect(Math.abs((await top()) - before)).toBeLessThan(1);
   await expect(page.getByRole("button", { name: "Show older" })).toHaveCount(0);
 });
+
+for (const text of [100, 200]) {
+  test(`a list that becomes long stays where one reads, with text of ${text}%`, async ({
+    page,
+  }) => {
+    await open(page, { host: `html{font-size:${text}%}` });
+    await page
+      .getByRole("group", { name: "Growing" })
+      .evaluate((element) => element.scrollTo(0, 100_000));
+    const step = page.getByText("Step 148", { exact: true });
+    const top = () => step.evaluate((message) => message.getBoundingClientRect().top);
+    // Now, and not by the click, which would move the page after `before` was read.
+    await page.getByRole("button", { name: "Earlier steps" }).scrollIntoViewIfNeeded();
+    const before = await top();
+    await page.getByRole("button", { name: "Earlier steps" }).click();
+    await expect(table(page, "Growing")).toHaveAttribute("aria-rowcount", "301");
+    await expect(step).toBeInViewport();
+    expect(Math.abs((await top()) - before)).toBeLessThan(1);
+  });
+}
