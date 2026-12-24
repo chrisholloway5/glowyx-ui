@@ -25,11 +25,11 @@ export const overlayFrameClasses = {
    * for a body between head and foot, or when these two alone don't fit, as with large text.
    */
   window: "flex max-h-[100cqh] min-h-0 flex-col overflow-y-auto overscroll-contain",
-  head: "shrink-0 px-6 pt-6 pb-4 max-sm:px-4 max-sm:pt-4 max-sm:pb-3",
+  head: "shrink-0 px-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) pt-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) pb-4 max-sm:px-4 max-sm:pt-4 max-sm:pb-3",
   body: [
-    "min-h-0 flex-auto overflow-y-auto overscroll-contain px-6 py-1 max-sm:px-4",
+    "min-h-0 flex-auto overflow-y-auto overscroll-contain px-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) py-1 max-sm:px-4",
     // Without a head or a foot it keeps the window's padding. A close button at the end is neither.
-    "first:pt-6 max-sm:first:pt-4 [&:not(:has(~:not([data-slot$=-close])))]:pb-6 max-sm:[&:not(:has(~:not([data-slot$=-close])))]:pb-4",
+    "first:pt-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) max-sm:first:pt-4 [&:not(:has(~:not([data-slot$=-close])))]:pb-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) max-sm:[&:not(:has(~:not([data-slot$=-close])))]:pb-4",
     // A field that takes focus stops clear of the edges, with room above it for its label.
     "scroll-pt-10 scroll-pb-6",
     // Always there, so that nothing moves when they show. Forced colours draw a transparent border
@@ -37,12 +37,12 @@ export const overlayFrameClasses = {
     "border-y border-transparent transition-[border-color] duration-150 ease-out motion-reduce:transition-none",
     "data-more-above:border-t-border data-more-below:border-b-border",
     // It is a Tab stop while it scrolls with nothing focusable in it. Drawn inside, or it would be cut off.
-    "focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring",
+    "focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
     // 18rem hold a head, a field with its label and two stacked buttons. With less, as on a phone on
     // its side with the keyboard open, the whole window scrolls, or there would be buttons and no field.
     "[@container_overlay-room_(max-height:18rem)]:flex-none [@container_overlay-room_(max-height:18rem)]:overflow-visible",
   ].join(" "),
-  foot: "shrink-0 px-6 pt-4 pb-6 max-sm:px-4 max-sm:pt-3 max-sm:pb-4",
+  foot: "shrink-0 px-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) pt-4 pb-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) max-sm:px-4 max-sm:pt-3 max-sm:pb-4",
   /** Beside `head`, for a line that is always there. It lies on the body's own, so there are never two. */
   headDivided: "-mb-px border-b border-border",
   /** Beside `foot`, for a line that is always there. */

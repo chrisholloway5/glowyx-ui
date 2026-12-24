@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle } from "./alert-dialog.js";
 import {
   Dialog,
@@ -53,7 +54,9 @@ describe("DialogContent's layout", () => {
     expect(slot("dialog-viewport").className).toBe(
       "fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6",
     );
-    expect(slot("dialog-content")).toHaveClass("max-w-lg", "gap-5", "p-6", "rounded-xl");
+    expect(defaultClasses(slot("dialog-content"))).toEqual(
+      expect.arrayContaining(["max-w-lg", "gap-5", "p-6", "rounded-xl"]),
+    );
     expect(slot("dialog-content")).not.toHaveClass("overflow-y-auto");
     expect(slot("dialog-header").className).toBe("flex flex-col gap-1.5 pe-10");
     expect(slot("dialog-footer").className).toBe(
@@ -70,7 +73,7 @@ describe("DialogContent's layout", () => {
     ["full", "max-w-none"],
   ] as const)("is as wide as size %s says", (size, width) => {
     render(<Terms size={size} />);
-    expect(slot("dialog-content")).toHaveClass(width);
+    expect(defaultClasses(slot("dialog-content"))).toEqual(expect.arrayContaining([width]));
     expect(slot("dialog-content")).toHaveAttribute("data-size", size);
   });
 
@@ -154,7 +157,9 @@ describe("DialogBody", () => {
       </Dialog>,
     );
     expect(slot("dialog-body")).toHaveClass("overflow-y-auto");
-    expect(slot("dialog-footer")).toHaveClass("shrink-0", "pb-6");
+    expect(defaultClasses(slot("dialog-footer"))).toEqual(
+      expect.arrayContaining(["shrink-0", "pb-6"]),
+    );
   });
 
   it("keeps the lines of a divided head and foot", () => {
@@ -187,7 +192,7 @@ describe("DialogBody", () => {
         </DialogContent>
       </Dialog>,
     );
-    expect(screen.getByTestId("inner")).toHaveClass("p-6");
+    expect(defaultClasses(screen.getByTestId("inner"))).toEqual(expect.arrayContaining(["p-6"]));
     expect(screen.getByTestId("inner-body")).not.toHaveClass("overflow-y-auto");
   });
 

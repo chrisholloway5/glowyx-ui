@@ -1,6 +1,5 @@
 import { cn } from "cn";
 import { buttonVariants } from "./button-variants.js";
-import { popupClasses } from "./popup-styles.js";
 
 /**
  * The frame Dialog, Alert Dialog and Drawer share, by part. The close button's position and size
@@ -19,8 +18,8 @@ export const dialogClasses = {
     "fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6",
   popup: [
     // min-w-0: as the viewport's grid item, content wider than the screen would otherwise widen it.
-    "relative flex w-full min-w-0 max-w-lg flex-col gap-5 rounded-xl bg-popover p-6 text-popover-foreground outline-none",
-    popupClasses.shadow,
+    "relative flex w-full min-w-0 max-w-(--glowyx-dialog-width,var(--glowyx-width-dialog,--theme(--container-lg))) flex-col gap-(--glowyx-dialog-gap,--spacing(5)) rounded-(--glowyx-dialog-radius,var(--glowyx-radius-card,--theme(--radius-xl))) bg-popover p-(--glowyx-dialog-pad,var(--glowyx-pad-dialog,--spacing(6))) text-popover-foreground outline-none",
+    "shadow-[shadow:var(--glowyx-dialog-shadow,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
     // Forced colours draw no shadow, so the edge needs a line.
     "forced-colors:border",
     "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",

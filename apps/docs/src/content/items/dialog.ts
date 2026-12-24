@@ -83,4 +83,29 @@ export default {
     "The title names the dialog and the description describes it. Focus moves inside when it opens and stays there until it closes.",
   motion:
     "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+  variables: [
+    {
+      name: "--glowyx-dialog-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-dialog-width",
+      default: "var(--glowyx-width-dialog, 32rem)",
+      description: "The width of the middle size, which never gets wider than the screen.",
+    },
+    {
+      name: "--glowyx-dialog-pad",
+      default: "var(--glowyx-pad-dialog, 1.5rem)",
+      description: "The space inside, in the parts of a framed one too.",
+    },
+    { name: "--glowyx-dialog-gap", default: "1.25rem", description: "Between its parts." },
+    {
+      name: "--glowyx-dialog-shadow",
+      type: "shadow",
+      default: "0 12px 32px oklch(0.18 0.02 265 / 0.2)",
+      description: "The shadow.",
+    },
+  ],
 } as const satisfies Item;

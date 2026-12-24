@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import {
   Drawer,
   DrawerContent,
@@ -69,13 +70,15 @@ describe("DrawerContent's layout", () => {
   it("is that of 0.1.0 by default", () => {
     render(<Order />);
     expect(slot("drawer-viewport").className).toBe("fixed inset-0 z-50");
-    expect(slot("drawer-content")).toHaveClass(
-      "data-[swipe-direction=right]:w-[min(24rem,calc(100vw-3rem))]",
-      "data-[swipe-direction=right]:right-0",
-      "data-[swipe-direction=right]:rounded-l-xl",
+    expect(defaultClasses(slot("drawer-content"))).toEqual(
+      expect.arrayContaining([
+        "data-[swipe-direction=right]:w-[min(24rem,calc(100vw-3rem))]",
+        "data-[swipe-direction=right]:right-0",
+        "data-[swipe-direction=right]:rounded-l-xl",
+      ]),
     );
     expect(slot("drawer-content").className).not.toContain("nested-drawer-open");
-    expect(slot("drawer-inner").className).toBe(
+    expect(defaultClasses(slot("drawer-inner")).join(" ")).toBe(
       "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-6",
     );
     expect(slot("drawer-header").className).toBe("flex flex-col gap-1.5 pe-10");
@@ -99,9 +102,11 @@ describe("DrawerContent's layout", () => {
 
   it("floats with a gap to the edge and four round corners", () => {
     render(<Order variant="floating" />);
-    expect(slot("drawer-content")).toHaveClass(
-      "data-[swipe-direction=right]:right-2",
-      "data-[swipe-direction=right]:rounded-xl",
+    expect(defaultClasses(slot("drawer-content"))).toEqual(
+      expect.arrayContaining([
+        "data-[swipe-direction=right]:right-2",
+        "data-[swipe-direction=right]:rounded-xl",
+      ]),
     );
     expect(slot("drawer-content")).not.toHaveClass("data-[swipe-direction=right]:rounded-l-xl");
   });

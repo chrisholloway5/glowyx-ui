@@ -87,9 +87,9 @@ export interface DialogContentProps
     DialogContentOwnProps {}
 
 const sizeClasses = {
-  sm: "max-w-sm",
-  md: "max-w-lg",
-  lg: "max-w-3xl",
+  sm: "max-w-(--glowyx-width-dialog-sm,--theme(--container-sm))",
+  md: "max-w-(--glowyx-dialog-width,var(--glowyx-width-dialog,--theme(--container-lg)))",
+  lg: "max-w-(--glowyx-width-dialog-lg,--theme(--container-3xl))",
   xl: "max-w-5xl",
   // Its foot goes to the bottom, also when there is little between the two.
   full: "max-w-none self-stretch max-sm:rounded-none max-sm:forced-colors:border-0 [&>[data-slot=dialog-footer]]:mt-auto",
@@ -151,7 +151,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
             cn(
               dialogClasses.popup,
               sizeClasses[size],
-              framed && "gap-0 p-0",
+              framed && "gap-0 p-0 [--glowyx-overlay-pad:var(--glowyx-dialog-pad)]",
               framed && frame.window,
             ),
             className,

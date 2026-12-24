@@ -135,19 +135,20 @@ const drawerClasses = {
     "forced-colors:border",
     "transition-transform duration-150 ease-out motion-reduce:transition-none data-swiping:transition-none data-swiping:select-none",
     // right
-    "data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
+    "data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-[min(var(--glowyx-drawer-size,var(--glowyx-width-sheet,24rem)),calc(100vw-3rem))] data-[swipe-direction=right]:rounded-l-(--glowyx-drawer-radius,--theme(--radius-xl)) data-[swipe-direction=right]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
     "data-[swipe-direction=right]:data-ending-style:[transform:translateX(100%)] data-[swipe-direction=right]:data-starting-style:[transform:translateX(100%)]",
     // left
-    "data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-[min(24rem,calc(100vw-3rem))] data-[swipe-direction=left]:rounded-r-xl data-[swipe-direction=left]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
+    "data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-[min(var(--glowyx-drawer-size,var(--glowyx-width-sheet,24rem)),calc(100vw-3rem))] data-[swipe-direction=left]:rounded-r-(--glowyx-drawer-radius,--theme(--radius-xl)) data-[swipe-direction=left]:[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
     "data-[swipe-direction=left]:data-ending-style:[transform:translateX(-100%)] data-[swipe-direction=left]:data-starting-style:[transform:translateX(-100%)]",
     // down: the drawer sits at the bottom
-    "data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
+    "data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=down]:rounded-t-(--glowyx-drawer-radius,--theme(--radius-xl)) data-[swipe-direction=down]:[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
     "data-[swipe-direction=down]:data-ending-style:[transform:translateY(100%)] data-[swipe-direction=down]:data-starting-style:[transform:translateY(100%)]",
     // up: the drawer sits at the top
-    "data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=up]:[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
+    "data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:max-h-[calc(100dvh-3rem)] data-[swipe-direction=up]:rounded-b-(--glowyx-drawer-radius,--theme(--radius-xl)) data-[swipe-direction=up]:[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
     "data-[swipe-direction=up]:data-ending-style:[transform:translateY(-100%)] data-[swipe-direction=up]:data-starting-style:[transform:translateY(-100%)]",
   ].join(" "),
-  inner: "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-6",
+  inner:
+    "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-(--glowyx-drawer-pad,var(--glowyx-pad-dialog,--spacing(6)))",
 };
 
 /** Beside the popup's own classes. A drawer from above or below is as high as its content but for "full". */
@@ -168,8 +169,8 @@ const sizeClasses = {
 
 const floatingClasses = {
   base: [
-    "data-[swipe-direction=right]:inset-y-2 data-[swipe-direction=right]:right-2 data-[swipe-direction=right]:rounded-xl data-[swipe-direction=left]:inset-y-2 data-[swipe-direction=left]:left-2 data-[swipe-direction=left]:rounded-xl",
-    "data-[swipe-direction=down]:inset-x-2 data-[swipe-direction=down]:bottom-2 data-[swipe-direction=down]:rounded-xl data-[swipe-direction=up]:inset-x-2 data-[swipe-direction=up]:top-2 data-[swipe-direction=up]:rounded-xl",
+    "data-[swipe-direction=right]:inset-y-2 data-[swipe-direction=right]:right-2 data-[swipe-direction=right]:rounded-(--glowyx-drawer-radius,--theme(--radius-xl)) data-[swipe-direction=left]:inset-y-2 data-[swipe-direction=left]:left-2 data-[swipe-direction=left]:rounded-(--glowyx-drawer-radius,--theme(--radius-xl))",
+    "data-[swipe-direction=down]:inset-x-2 data-[swipe-direction=down]:bottom-2 data-[swipe-direction=down]:rounded-(--glowyx-drawer-radius,--theme(--radius-xl)) data-[swipe-direction=up]:inset-x-2 data-[swipe-direction=up]:top-2 data-[swipe-direction=up]:rounded-(--glowyx-drawer-radius,--theme(--radius-xl))",
     // Further, by the gap and most of the shadow.
     "data-[swipe-direction=right]:data-ending-style:[transform:translateX(calc(100%+1.5rem))] data-[swipe-direction=right]:data-starting-style:[transform:translateX(calc(100%+1.5rem))]",
     "data-[swipe-direction=left]:data-ending-style:[transform:translateX(calc(-100%-1.5rem))] data-[swipe-direction=left]:data-starting-style:[transform:translateX(calc(-100%-1.5rem))]",
@@ -177,7 +178,7 @@ const floatingClasses = {
     "data-[swipe-direction=up]:data-ending-style:[transform:translateY(calc(-100%-1.5rem))] data-[swipe-direction=up]:data-starting-style:[transform:translateY(calc(-100%-1.5rem))]",
   ].join(" "),
   // The two that take a whole phone leave the gap on both sides.
-  wide: "data-[swipe-direction=right]:max-w-[calc(100vw-1rem)] data-[swipe-direction=left]:max-w-[calc(100vw-1rem)] max-sm:data-[swipe-direction=right]:rounded-xl max-sm:data-[swipe-direction=left]:rounded-xl",
+  wide: "data-[swipe-direction=right]:max-w-[calc(100vw-1rem)] data-[swipe-direction=left]:max-w-[calc(100vw-1rem)] max-sm:data-[swipe-direction=right]:rounded-(--glowyx-drawer-radius,--theme(--radius-xl)) max-sm:data-[swipe-direction=left]:rounded-(--glowyx-drawer-radius,--theme(--radius-xl))",
   full: "data-[swipe-direction=down]:h-[calc(100dvh-1rem)] data-[swipe-direction=up]:h-[calc(100dvh-1rem)]",
 };
 
@@ -310,8 +311,8 @@ function DrawerEdge({ drawer, side, width, min, max, label, onDraft, onWidth }: 
       aria-label={label}
       className={cn(
         "absolute inset-y-0 z-10 flex w-6 items-center justify-center focus-visible:outline-hidden max-sm:hidden",
-        "after:h-10 after:w-1 after:rounded-full after:bg-input after:transition-[background-color,box-shadow] after:duration-150 after:content-[''] motion-reduce:after:transition-none forced-colors:after:bg-[CanvasText]",
-        "hover:after:bg-ring focus-visible:after:bg-ring focus-visible:after:ring-[3px] focus-visible:after:ring-ring data-dragging:after:bg-ring forced-colors:focus-visible:after:bg-[Highlight] forced-colors:focus-visible:after:outline-2 forced-colors:focus-visible:after:outline-[Highlight] forced-colors:focus-visible:after:outline-solid",
+        "after:h-10 after:w-(--glowyx-drawer-handle,--spacing(1)) after:rounded-full after:bg-input after:transition-[background-color,box-shadow] after:duration-150 after:content-[''] motion-reduce:after:transition-none forced-colors:after:bg-[CanvasText]",
+        "hover:after:bg-ring focus-visible:after:bg-ring focus-visible:after:ring-(length:--glowyx-ring-width,3px) focus-visible:after:ring-ring data-dragging:after:bg-ring forced-colors:focus-visible:after:bg-[Highlight] forced-colors:focus-visible:after:outline-2 forced-colors:focus-visible:after:outline-[Highlight] forced-colors:focus-visible:after:outline-solid",
         side === "right" ? "left-0 -translate-x-1/2" : "right-0 translate-x-1/2",
       )}
     />
@@ -416,7 +417,10 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(func
       >
         <BaseDrawer.Content
           data-slot="drawer-inner"
-          className={cn(drawerClasses.inner, framed && "gap-0 p-0")}
+          className={cn(
+            drawerClasses.inner,
+            framed && "gap-0 p-0 [--glowyx-overlay-pad:var(--glowyx-drawer-pad)]",
+          )}
         >
           <WindowLayoutContext.Provider value={layout}>{children}</WindowLayoutContext.Provider>
         </BaseDrawer.Content>
@@ -511,7 +515,7 @@ export const DrawerFooter = forwardRef<HTMLElement, DrawerFooterProps>(function 
       cn(
         frame.foot,
         // Clear of the bar at the bottom of a phone without a home button.
-        "pb-[max(1.5rem,env(safe-area-inset-bottom))] max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
+        "pb-[max(var(--glowyx-overlay-pad,var(--glowyx-pad-dialog,1.5rem)),env(safe-area-inset-bottom))] max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
         divided && frame.footDivided,
       ),
   );
