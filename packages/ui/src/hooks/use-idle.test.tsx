@@ -70,6 +70,16 @@ describe("useIdle", () => {
     expect(result.current).toBe(true);
   });
 
+  it("takes the first word of where the mouse lies for no sign", () => {
+    const { result } = start();
+    wait(5000);
+    // A dialog opened under it.
+    move(10);
+    expect(result.current).toBe(true);
+    move(11);
+    expect(result.current).toBe(false);
+  });
+
   it("is idle at once after sleep, before the first press counts", () => {
     const { result } = start();
     sleep(8 * 3_600_000);

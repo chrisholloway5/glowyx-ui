@@ -130,8 +130,10 @@ export function useIdle(
       const { screenX, screenY } = event as PointerEvent;
       const now = `${screenX} ${screenY}`;
       if (now === place) return;
+      // The first one only says where the mouse lies, as when a dialog opens under it.
+      const moved = place !== "";
       place = now;
-      live();
+      if (moved) live();
     });
     // A screen reader presses without a pointer. So does a script, but that isn't trusted.
     listen(window, "click", (event) => {

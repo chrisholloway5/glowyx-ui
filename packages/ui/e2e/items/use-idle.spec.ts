@@ -17,7 +17,7 @@ test("hears a mouse, but not a script that scrolls, and tells the other tab", as
   await other.evaluate(() => window.scrollTo(0, 500));
   await other.waitForTimeout(200);
   await there.toHaveText("away");
-  await other.mouse.move(50, 50);
+  await other.mouse.move(50, 50, { steps: 3 });
   await there.toHaveText("here");
   await here.toHaveText("here");
   await here.toHaveText("away");
