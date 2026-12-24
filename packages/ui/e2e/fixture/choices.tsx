@@ -12,7 +12,14 @@ import {
   RadioGroupItem,
   Switch,
 } from "glowyx-ui";
-import { type ComponentProps, useActionState, useEffect, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  useActionState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createRoot } from "react-dom/client";
 
 declare global {
@@ -117,11 +124,20 @@ function Settings() {
   );
 }
 
+/** Puts the focus on the control in `form` that its `data-next` names, if it names one. */
+const focusNext = (form: HTMLFormElement | null) =>
+  form?.querySelector<HTMLElement>(`[aria-label="${form.dataset.next}"]`)?.focus();
+
 /** A form as people write it: it saves, resets and says so above its fields, all in one step. */
 function Saved() {
   const [saved, setSaved] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  useLayoutEffect(() => {
+    if (saved) focusNext(form.current);
+  }, [saved]);
   return (
     <form
+      ref={form}
       id="saved"
       data-testid="saved"
       onSubmit={async (event) => {
@@ -186,10 +202,7 @@ function Next() {
   const [saves, action] = useActionState(async (count: number) => count + 1, 0);
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
-    if (saves === 0) return;
-    form.current
-      ?.querySelector<HTMLElement>(`[aria-label="${form.current.dataset.next}"]`)
-      ?.focus();
+    if (saves > 0) focusNext(form.current);
   }, [saves]);
   return (
     <form ref={form} data-testid="next" data-saves={saves} action={action}>

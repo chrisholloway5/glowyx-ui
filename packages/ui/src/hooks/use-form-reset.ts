@@ -112,6 +112,12 @@ export function useFormReset<E extends Element>(
         focused.current = focusFrom(element.current, undefined);
       }
       element.current = node;
+      // React has just seen to the new control's autoFocus, and the page's effects come later: if the
+      // control has the focus by now, it took it from what still is on the page.
+      const was = focused.current;
+      if (node && was && was.own !== node && focusFrom(node, undefined).path !== null) {
+        if (was.element?.isConnected) (was.element as HTMLElement).focus({ preventScroll: true });
+      }
       // A ref function may return its own clean-up (React 19), and then expects no call with null.
       if (node === null && cleanUp.current) {
         cleanUp.current();
@@ -153,22 +159,12 @@ export function useFormReset<E extends Element>(
   useEffect(() => {
     const was = focused.current;
     focused.current = null;
-    // A group stays, so it took nothing from anyone: the page has put the focus where it is now.
-    if (!was || was.own === focusableOf(element.current, part)) return;
-    if (was.element?.isConnected) {
-      // Nothing to do, unless the new control has an autoFocus and took it.
-      const own = focusableOf(element.current, part);
-      const { activeElement } = was.element.getRootNode() as Document | ShadowRoot;
-      if (was.path === null && own?.contains(activeElement)) {
-        (was.element as HTMLElement).focus({ preventScroll: true });
-      }
-      return;
-    }
-    if (was.path === null) return;
+    if (!was || was.path === null || was.element?.isConnected) return;
     // A slider hides its thumbs until it has measured them, in a microtask that it queued before this one.
     queueMicrotask(() => {
       const own = focusableOf(element.current, part);
-      if (!own) return;
+      // A group stays, so nothing went with it.
+      if (!own || own === was.own) return;
       const { activeElement, body } = own.ownerDocument;
       if (activeElement && activeElement !== body) return;
       const twin = was.path ? own.querySelector(was.path) : own;

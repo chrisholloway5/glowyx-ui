@@ -215,6 +215,21 @@ for (const next of ["Email", "Which plan", "News", "Weekly", "Pro"]) {
   });
 }
 
+test("a page that moves the focus in the same step as the reset keeps it there", async ({
+  page,
+}) => {
+  for (const next of ["Name", "News", "Weekly"]) {
+    await open(page);
+    const form = page.getByTestId("saved");
+    await form.evaluate((element, name) => element.setAttribute("data-next", name), next);
+    await form.getByRole("textbox", { name: "Email" }).press("Enter");
+    await expect(form.getByRole("status")).toHaveText("Saved");
+    // Long enough for a control that starts again to have moved the focus.
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
+    await expect(form.locator(`[aria-label="${next}"]`)).toBeFocused();
+  }
+});
+
 test("a server's errors stay on controls that nobody touched when the action's reset follows them", async ({
   page,
 }) => {
