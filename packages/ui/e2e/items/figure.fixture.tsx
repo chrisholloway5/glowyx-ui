@@ -45,6 +45,15 @@ function Places() {
           <FigureCaption>{`${words} `.repeat(6)}</FigureCaption>
         </Figure>
       </div>
+      <div style={{ width: 480 }} data-testid="flat-overlay">
+        <Figure caption="overlay">
+          <White height={206} />
+          <FigureCaption>
+            {`${words} ${words}`.slice(0, 120)}
+            <FigureCredit>Photo: Ida Holm</FigureCredit>
+          </FigureCaption>
+        </Figure>
+      </div>
       <div style={{ containerType: "inline-size" }} data-testid="page">
         <div
           style={

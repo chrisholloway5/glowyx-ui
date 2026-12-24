@@ -49,6 +49,21 @@ test("overlay lies on a wide picture only, and never with many words", { tag: "@
   expect(printed.caption.y).toBeGreaterThan(printed.picture.bottom);
 });
 
+test("the words of an overlay stay in the lower half of the flattest picture", async ({ page }) => {
+  await open(page);
+  const { picture, caption } = await places(page, "flat-overlay");
+  expect(caption.bottom).toBeCloseTo(picture.bottom, 0);
+  const top = await page
+    .getByTestId("flat-overlay")
+    .locator("figcaption")
+    .evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getBoundingClientRect().top;
+    });
+  expect(top).toBeGreaterThan(picture.y + picture.height / 2);
+});
+
 test("the words of an overlay keep 4.5:1 on a white picture", async ({ page }) => {
   await open(page);
   const caption = page.getByTestId("wide-overlay").locator("figcaption");

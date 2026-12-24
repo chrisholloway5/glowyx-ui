@@ -106,11 +106,16 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
-/** About four lines on the narrowest figure that has its caption over the picture. */
-const LONGEST_OVERLAY = 220;
+/**
+ * Two lines on the narrowest figure that has its caption over the picture: with a credit they stay in the
+ * lower half of a picture of 21 by 9, the flattest usual one.
+ */
+const LONGEST_OVERLAY = 140;
 
-/** Letters from Hangul and Kana on up are twice as wide as Latin ones. */
-const lengthOf = (text: string) => text.length + (text.match(/[\u1100-\uffff]/g)?.length ?? 0);
+/** Letters of Chinese, Japanese and Korean are twice as wide as Latin ones. */
+const lengthOf = (text: string) =>
+  text.length +
+  (text.match(/[\u1100-\u11ff\u2e80-\ud7ff\uf900-\ufaff\uff00-\uff60]/g)?.length ?? 0);
 
 export interface FigureCaptionOwnProps {
   /** Its number in a paper or a manual, such as `"Figure 3"`, before the text. */

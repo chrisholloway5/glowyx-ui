@@ -90,7 +90,7 @@ export default {
     {
       id: "overlay",
       title: "When a caption covers the picture",
-      text: "On the picture there is room for one or two sentences. A caption of more than about 220 letters, a figure under 30rem, paper and forced colours have it below. The picture has to fill the figure: give a smaller one its width on `Figure`, not on the picture.",
+      text: "On the picture there is room for one or two sentences. A caption of more than about 140 letters, a figure under 30rem, paper and forced colours have it below. The picture has to fill the figure: give a smaller one its width on `Figure`, not on the picture.",
     },
     {
       id: "order",

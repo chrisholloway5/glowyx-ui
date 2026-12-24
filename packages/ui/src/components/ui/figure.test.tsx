@@ -54,6 +54,13 @@ it("links the credit only when it knows where to", () => {
   expect(document.querySelector("small")).toContainElement(screen.getByRole("link"));
 });
 
+it("counts a letter of Chinese twice, and a curly quote once", () => {
+  const { rerender } = render(<FigureCaption>{"“’…".repeat(40)}</FigureCaption>);
+  expect(caption()).not.toHaveAttribute("data-long");
+  rerender(<FigureCaption>{"港の正午".repeat(20)}</FigureCaption>);
+  expect(caption()).toHaveAttribute("data-long");
+});
+
 it("says when a caption is too long to lie on the picture", () => {
   const { rerender } = render(<FigureCaption>The harbour at noon.</FigureCaption>);
   expect(caption()).not.toHaveAttribute("data-long");
