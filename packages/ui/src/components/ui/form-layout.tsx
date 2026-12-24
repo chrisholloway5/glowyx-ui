@@ -64,10 +64,12 @@ const bodyLayouts = {
     "@min-[40rem]/form-section:[&>:not([data-slot=form-section-header])]:col-start-2",
   ),
   card: cn(
-    "[&>*]:mx-6",
-    // Actions are the card's foot, from edge to edge. The fill is opaque, for actions that stick.
-    "[&>[data-slot=form-actions]]:mx-0 [&>[data-slot=form-actions]]:mt-1 [&>[data-slot=form-actions]]:-mb-6 [&>[data-slot=form-actions]]:px-6 [&>[data-slot=form-actions]]:pt-4 [&>[data-slot=form-actions]]:pb-4",
-    "[&>[data-slot=form-actions]]:rounded-b-[calc(var(--radius)*1.25-1px)] [&>[data-slot=form-actions]]:border-border [&>[data-slot=form-actions]]:border-t [&>[data-slot=form-actions]]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]",
+    "grow [&>*]:mx-6",
+    // Actions are the card's foot, from edge to edge, also of a card that is as high as the one beside
+    // it. The fill is opaque, for actions that stick.
+    "[&>:has(+[data-slot=form-actions])]:mb-1",
+    "[&>[data-slot=form-actions]]:mx-0 [&>[data-slot=form-actions]]:mt-auto [&>[data-slot=form-actions]]:-mb-6 [&>[data-slot=form-actions]]:px-6 [&>[data-slot=form-actions]]:pt-4 [&>[data-slot=form-actions]]:pb-4",
+    "[&>[data-slot=form-actions]]:rounded-b-[calc(var(--radius)*1.25-1px)] [&>[data-slot=form-actions]]:border-border [&>[data-slot=form-actions]]:border-t [&>[data-slot=form-actions]]:shadow-none [&>[data-slot=form-actions]]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]",
   ),
 };
 
@@ -226,29 +228,30 @@ const childSpans: Record<Columns, string> = {
 };
 
 const gaps = {
-  sm: { column: "0.75rem", classes: "-mb-4 [&>*]:mb-4 @min-[2em]/form-grid:gap-x-3" },
-  md: { column: "1rem", classes: "-mb-6 [&>*]:mb-6 @min-[2em]/form-grid:gap-x-4" },
-  lg: { column: "1.5rem", classes: "-mb-8 [&>*]:mb-8 @min-[2em]/form-grid:gap-x-6" },
+  sm: { column: "0.75rem", classes: "gap-y-4 @min-[2em]/form-grid:gap-x-3" },
+  md: { column: "1rem", classes: "gap-y-6 @min-[2em]/form-grid:gap-x-4" },
+  lg: { column: "1.5rem", classes: "gap-y-8 @min-[2em]/form-grid:gap-x-6" },
 };
 
 /*
- * Each child takes five rows of the grid: label, description above the control, control, description
- * below it, error. A Field lays its parts out on the same rows, so the controls beside each other
- * stand on one line, however high their labels are. The space between the parts is a margin: a gap
- * would count for the rows nobody uses, too. A browser without subgrid lines the fields up by their
- * tops. A Field with two things of its own between label and error keeps its own layout.
+ * How the controls of a row come to stand on one line, however high their labels are, while each
+ * description and error stays right under its own control, however high the control beside it is. The
+ * grid aligns its children by their baselines, and a grid's baseline is that of the first thing in
+ * its first row. So each Field is a grid whose first two rows are for the label and for a
+ * description above the control, and an empty box at the foot of these two gives the baseline.
+ * Whatever has no row of its own comes after them, since the box fills them.
  */
 const fieldRows = cn(
-  "[&>[data-slot=field]]:row-span-5 [&>[data-slot=field]]:grid [&>[data-slot=field]]:grid-cols-[minmax(0,1fr)] [&>[data-slot=field]]:grid-rows-subgrid [&>[data-slot=field]]:gap-0",
-  "[&>[data-slot=field]:has(>:not([data-slot^=field-],[aria-hidden],[type=hidden])~:not([data-slot^=field-],[aria-hidden],[type=hidden]),>[data-slot=field-item]~[data-slot=field-item])]:flex",
-  "[&>[data-slot=field]>:not([data-slot^=field-])~:not([data-slot^=field-],[aria-hidden])]:mt-1.5 [&>[data-slot=field]>[data-slot=field-item]~[data-slot=field-item]]:mt-1.5",
-  "[&>[data-slot=field]>*]:row-start-3",
-  "[&>[data-slot=field]>[data-slot=field-label]]:row-start-1 [&>[data-slot=field]>[data-slot=field-label]]:mb-1.5 [&>[data-slot=field]>[data-slot=field-label]]:self-end",
+  "[&>[data-slot=field]]:grid [&>[data-slot=field]]:grid-cols-[minmax(0,1fr)] [&>[data-slot=field]]:gap-0",
+  "[&>[data-slot=field]]:before:col-start-1 [&>[data-slot=field]]:before:row-span-2 [&>[data-slot=field]]:before:row-start-1 [&>[data-slot=field]]:before:self-end",
+  "[&>[data-slot=field]>*]:col-start-1 [&>[data-slot=field]>*]:mt-1.5",
   // The label of a checkbox holds its control, so it stands where the others have theirs.
-  "[&>[data-slot=field]>[data-slot=field-label]:has([role=checkbox],[role=switch])]:row-start-3 [&>[data-slot=field]>[data-slot=field-label]:has([role=checkbox],[role=switch])]:mb-0 [&>[data-slot=field]>[data-slot=field-label]:has([role=checkbox],[role=switch])]:self-center",
-  "[&>[data-slot=field]>[data-slot=field-description]]:row-start-4 [&>[data-slot=field]>[data-slot=field-description]]:mt-1.5",
-  "[&>[data-slot=field]>[data-slot=field-description]:has(~:not([data-slot^=field-],[aria-hidden],[type=hidden]))]:row-start-2 [&>[data-slot=field]>[data-slot=field-description]:has(~:not([data-slot^=field-],[aria-hidden],[type=hidden]))]:mt-0 [&>[data-slot=field]>[data-slot=field-description]:has(~:not([data-slot^=field-],[aria-hidden],[type=hidden]))]:mb-1.5",
-  "[&>[data-slot=field]>[data-slot=field-error]]:row-start-5 [&>[data-slot=field]>[data-slot=field-error]]:mt-1.5",
+  "[&>[data-slot=field]>[data-slot=field-label]:has([role=checkbox],[role=switch])]:py-[calc((2.5rem-1lh)/2)]",
+  "[&>[data-slot=field]>[data-slot=field-label]:not(:has([role=checkbox],[role=switch]))]:row-start-1 [&>[data-slot=field]>[data-slot=field-label]:not(:has([role=checkbox],[role=switch]))]:mt-0",
+  "[&>[data-slot=field]>[data-slot=field-description]:has(~:not([data-slot^=field-],[aria-hidden],[type=hidden]))]:row-start-2",
+  // A group's legend stands beside the labels: the baseline is under its first line.
+  "[&>[data-slot=field]:has(>[data-slot=fieldset])]:before:row-end-2 [&>[data-slot=field]:has(>[data-slot=fieldset])]:before:h-[1lh] [&>[data-slot=field]:has(>[data-slot=fieldset])]:before:self-start [&>[data-slot=field]:has(>[data-slot=fieldset])]:before:text-sm [&>[data-slot=field]:has(>[data-slot=fieldset])]:before:leading-snug",
+  "[&>[data-slot=field]>[data-slot=fieldset]]:row-start-1 [&>[data-slot=field]>[data-slot=fieldset]]:mt-0",
 );
 
 export interface FormGridOwnProps {
@@ -284,7 +287,7 @@ export const FormGrid = forwardRef<HTMLElement, FormGridProps>(function FormGrid
           "grid text-base",
           tracks[columns],
           classes,
-          "[&>:not([data-slot=form-grid-item])]:col-span-full [&>*]:row-span-5 [&>*]:min-w-0 [&>:not([data-slot=field],[data-slot=form-grid-item])]:self-start",
+          "[&>*]:min-w-0 [&>:is([data-slot=field],[data-slot=form-grid-item])]:self-baseline [&>:not([data-slot=field],[data-slot=form-grid-item])]:self-start [&>:not([data-slot=form-grid-item])]:col-span-full",
           childSpans[columns],
           fieldRows,
         )}
@@ -326,9 +329,10 @@ export const FormGridItem = forwardRef<HTMLElement, FormGridItemProps>(function 
     "div",
     "form-grid-item",
     cn(
-      "col-span-full grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-subgrid gap-0 [&>*]:row-start-3",
-      "[&>:is([data-slot=field],[data-slot=fieldset])]:row-start-1 [&>[data-slot=fieldset]]:row-span-5",
+      "col-span-full min-w-0",
       fieldRows,
+      // Without a label, what is in it begins where the controls beside it do.
+      "[&:not(:has(>:is([data-slot=field],[data-slot=fieldset])))]:before:mb-1.5 [&:not(:has(>:is([data-slot=field],[data-slot=fieldset])))]:before:block [&:not(:has(>:is([data-slot=field],[data-slot=fieldset])))]:grid",
       span === "full" ? undefined : spans[columns][span - 1],
     ),
     props,
@@ -350,8 +354,8 @@ function uncover(field: HTMLElement, bar: Element) {
 
 export interface FormActionsOwnProps {
   /**
-   * Where the buttons stand. `between` puts the first at the start and the others at the end.
-   * Default `"start"`.
+   * Where the buttons stand. `between` puts the first at the start and the others at the end, where
+   * one on its own stands as well. Default `"start"`.
    */
   align?: "start" | "end" | "between" | undefined;
   /** Keeps the buttons at the bottom of the screen while the form is longer. Default `false`. */

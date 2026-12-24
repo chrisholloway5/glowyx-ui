@@ -35,6 +35,29 @@ test("controls stand on one line under labels of different heights", async ({ pa
   expect((await box(input(page, /parcel/))).y).toBeCloseTo((await box(input(page, "Town"))).y, 0);
 });
 
+test("a message stays right under its control beside a high one", async ({ page }) => {
+  await open(page);
+  await makeWide(page, 600);
+  const [notes, phone] = [await box(input(page, "Notes")), await box(input(page, "Phone"))];
+  expect(phone.y).toBeCloseTo(notes.y, 0);
+  const error = await box(page.getByText("Enter a phone number."));
+  expect(error.y - phone.y - phone.height).toBeCloseTo(6, 0);
+});
+
+test("a legend stands beside the labels, a button and a checkbox beside the controls", async ({
+  page,
+}) => {
+  await open(page);
+  await makeWide(page, 600);
+  const legend = await box(page.getByText("Plan", { exact: true }));
+  const label = await box(page.getByText(/^Seats for/));
+  expect(label.height).toBeGreaterThan(legend.height * 1.5);
+  expect(legend.y + legend.height).toBeCloseTo(label.y + label.height, 0);
+  const button = await box(page.getByRole("button", { name: "Find" }));
+  const remember = await box(page.locator("label", { hasText: "Remember" }));
+  expect(remember.y + remember.height / 2).toBeCloseTo(button.y + button.height / 2, 0);
+});
+
 test("a field takes as many columns as its span says", async ({ page }) => {
   await open(page);
   await makeWide(page, 800);

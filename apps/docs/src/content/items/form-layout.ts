@@ -46,7 +46,7 @@ const actionsProps: PropDocs<FormActionsOwnProps> = {
     type: '"start" | "end" | "between"',
     default: '"start"',
     description:
-      "Where the buttons stand. between puts the first at the start and the others at the end.",
+      "Where the buttons stand. between puts the first at the start and the others at the end, where one on its own stands as well.",
   },
   sticky: {
     type: "boolean",
@@ -128,7 +128,7 @@ export default {
     {
       id: "lines",
       title: "Controls on one line",
-      text: "The controls of a row line up even when one label takes two lines or one field has a description above its control. This works for a Field that is a child of `FormGrid` or of a `FormGridItem`, with one control in it. Put a button that belongs beside a control in a `FormGridItem` as well.",
+      text: "The controls of a row line up even when one label takes two lines or one field has a description above its control, and a message stays right under its own control. This works for a `Field` that is a child of `FormGrid` or of a `FormGridItem`. Put a button that belongs beside a control in a `FormGridItem` as well.",
       code: '<FormGrid>\n  <Field name="postcode">\n    <FieldLabel>Postcode</FieldLabel>\n    <Input />\n  </Field>\n  <FormGridItem>\n    <Button variant="outline">Find address</Button>\n  </FormGridItem>\n</FormGrid>',
     },
     {

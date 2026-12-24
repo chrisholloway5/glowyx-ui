@@ -1,9 +1,14 @@
 // A grid in a box that form-layout.spec.ts makes wide and narrow, and a long form whose buttons stick.
 import {
   Button,
+  Checkbox,
   Field,
   FieldDescription,
+  FieldError,
+  FieldItem,
   FieldLabel,
+  Fieldset,
+  FieldsetLegend,
   Form,
   FormActions,
   FormGrid,
@@ -52,6 +57,41 @@ function App() {
               <Input />
             </Field>
           </FormGridItem>
+        </FormGrid>
+        <FormGrid minField="6rem">
+          <Field>
+            <FieldLabel>Notes</FieldLabel>
+            <Textarea style={{ height: 160 }} />
+          </Field>
+          <Field invalid>
+            <FieldLabel>Phone</FieldLabel>
+            <Input />
+            <FieldError>Enter a phone number.</FieldError>
+          </Field>
+          <Field>
+            <Fieldset render={<RadioGroup />}>
+              <FieldsetLegend>Plan</FieldsetLegend>
+              {["Starter", "Team"].map((plan) => (
+                <FieldItem key={plan}>
+                  <FieldLabel>
+                    <RadioGroupItem value={plan} /> {plan}
+                  </FieldLabel>
+                </FieldItem>
+              ))}
+            </Fieldset>
+          </Field>
+          <Field>
+            <FieldLabel>Seats for the people of your team who begin next month</FieldLabel>
+            <Input />
+          </Field>
+          <FormGridItem>
+            <Button>Find</Button>
+          </FormGridItem>
+          <Field>
+            <FieldLabel>
+              <Checkbox /> Remember
+            </FieldLabel>
+          </Field>
         </FormGrid>
       </div>
       <div style={{ display: "flex", justifyContent: "center" }}>
