@@ -182,7 +182,8 @@ function separate(bodies: Body[], gap: number, width?: number, height?: number):
       if (b.x - a.x >= a.r + widest + gap) break;
       let dx = b.x - a.x;
       let dy = b.y - a.y;
-      const least = a.r + b.r + gap;
+      // Two that were there may be as much closer as rounding their places brought them, or each update moved them.
+      const least = a.r + b.r + gap - (a.held && b.held ? 0.03 : 0);
       let square = dx * dx + dy * dy;
       if (square >= least * least) continue;
       close = true;
@@ -419,11 +420,16 @@ function join(
       x: beside.reduce((sum, one) => sum + one.x / beside.length, 0),
       y: beside.reduce((sum, one) => sum + one.y / beside.length, 0),
     };
+    // Links go from edge to edge, so a large node looks for its place further out.
+    const reach = beside.reduce((most, one) => Math.max(most, one.r), 0) + body.r;
+    // Where a node is so large that no place is free, it still stands with its own.
+    body.x = middle.x;
+    body.y = middle.y;
     let best = Number.NEGATIVE_INFINITY;
     for (let i = 0; i < 120; i++) {
       // Round the middle in a spiral of up to three links, like the seeds of a sunflower, or all over the box.
       const way = around((i * 0.381966) % 1);
-      const out = (Math.sqrt(i / 120) * 3 + 0.2) * length;
+      const out = (Math.sqrt(i / 120) * 3 + 0.2) * length + reach;
       const x = beside.length > 0 ? middle.x + way.x * out : ((i % 15) + 0.5) * (width / 15);
       const y = beside.length > 0 ? middle.y + way.y * out : ((i >> 3) + 0.5) * (height / 15);
       // Twice to the wall, so that a place between two nodes and one at the edge count the same.

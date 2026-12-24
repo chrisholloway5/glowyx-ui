@@ -240,6 +240,30 @@ describe("forceLayout", () => {
     expect(distance(placeOf("n41"), placeOf("n40"))).toBeLessThan(150);
   });
 
+  it("stands a large new node beside its own, however short the links", () => {
+    const from = [{ id: "n0", x: 634, y: 394 }];
+    const [old, added] = forceLayout(
+      { nodes: nodesOf(2), links: [{ source: 0, target: 1 }] },
+      { from, distance: 10, radius: (node) => (node.id === "n1" ? 40 : 6) },
+    );
+    expect(old).toEqual(from[0]);
+    expect(distance(old, added) - 46).toBeLessThan(40);
+  });
+
+  it("moves nothing when the same nodes come again", () => {
+    // In a box with little to spare, where many are just as near as they may be.
+    for (let count = 40; count < 56; count += 3) {
+      const graph = network(count, 2);
+      const options = {
+        width: 300,
+        height: 200,
+        radius: (node: ForceNode) => 3 + ((Number(node.id.slice(1)) * 7) % 11),
+      };
+      const from = forceLayout(graph, options);
+      expect(forceLayout(graph, { ...options, from }), `${count} nodes`).toEqual(from);
+    }
+  });
+
   it("puts a new node of a group among its group", () => {
     const nodes = nodesOf(20).map((node, i) => ({ ...node, group: i % 2 ? "a" : "b" }));
     const before = forceLayout({ nodes, links: [] }, { groups: true });
