@@ -171,7 +171,8 @@ describe("chart pages", () => {
       join(docsRoot, "..", "..", "packages", "ui", "src", "styles", "tokens.css"),
       "utf8",
     );
-    const theme = tokens.match(/--chart-\d: [^;]+;/g);
+    // The wireframe mode has greys of its own for them, further down.
+    const theme = tokens.split(":host(.wireframe)")[0]?.match(/--chart-\d: [^;]+;/g);
     expect(theme).toHaveLength(10);
     expect(chartColoursCode.match(/--chart-\d: [^;]+;/g)).toEqual(theme);
     expect(chartColoursCode).toMatch(

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { chartColoursCode } from "../../../content/components";
+import { chartColoursCode } from "../../../content/shared/charts.ts";
 import { CodeBlock } from "../../../site/code-block";
 import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
 import {

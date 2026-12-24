@@ -1,7 +1,7 @@
 import Image from "next/image";
 import dark from "../../../../.github/assets/components-dark.png";
 import light from "../../../../.github/assets/components-light.png";
-import { componentDocs } from "../content/components";
+import { counts } from "../lists/counts.ts";
 import { CodeBlock } from "../site/code-block";
 import { Hero } from "../site/hero";
 import { REGISTRY_URL } from "../site/install-tabs";
@@ -20,7 +20,7 @@ export default function Home() {
           id="components"
           className="font-extrabold font-stretch-expanded text-3xl tracking-tight sm:text-4xl"
         >
-          {componentDocs.length} components
+          {counts.components} components
         </h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Form controls, dialogs, menus, tables, charts and effects, in light and dark mode. Try

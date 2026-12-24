@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { componentDocs } from "./components";
+import { items as entries } from "../lists/items";
+import { isDrawn } from "./kinds";
 
 /** What people read before they reach the docs: the two READMEs, the contributor files and the wiki. */
 
@@ -24,7 +25,15 @@ const github = "https://github.com/chrisholloway5/glowyx-ui";
 const registry = (JSON.parse(read("registry.json")) as { items: { name: string; type: string }[] })
   .items;
 
-const components: { title: string; slug: string; category: string }[] = componentDocs;
+/** The groups that the READMEs have until `npm run sync` writes them. */
+const readmeGroup = (id: string, category: string) => {
+  if (["separator", "skeleton", "progress", "spinner"].includes(id)) return "data-display";
+  if (category === "feedback") return "overlays";
+  return category === "layout" ? "navigation" : category;
+};
+const components = entries
+  .filter(isDrawn)
+  .map(({ id, title, category }) => ({ title, slug: id, category: readmeGroup(id, category) }));
 const items = new Set(registry.map(({ name }) => name));
 const effects = components.filter(({ category }) => category.endsWith("-effects"));
 const charts = components.filter(({ category }) => category === "charts");

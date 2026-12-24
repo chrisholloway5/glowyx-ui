@@ -67,7 +67,6 @@ export default {
   description: "Links to the pages of a long list, with the current page marked.",
   category: "navigation",
   keywords: ["pager", "page numbers", "next page", "previous page", "paging"],
-  needs: ["pagination-range"],
   imports: [
     "Pagination",
     "PaginationEllipsis",

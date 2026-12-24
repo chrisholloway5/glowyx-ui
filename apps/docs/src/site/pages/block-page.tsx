@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { BlockItem } from "../../content/item.ts";
 import { BlockFiles, readBlockFiles } from "../block-files";
 import { BlockPreview } from "../block-preview";
@@ -30,7 +29,7 @@ function importedBy(files: readonly { code: string }[]): string[] {
 }
 
 /** The page of a section or a page to copy. */
-export function BlockPage({ item, children }: { item: BlockItem; children: ReactNode }) {
+export function BlockPage({ item }: { item: BlockItem }) {
   const files = readBlockFiles(item.id);
   return (
     <div className="flex flex-col gap-14">
@@ -41,9 +40,7 @@ export function BlockPage({ item, children }: { item: BlockItem; children: React
           id={item.id}
           label={`${item.title} preview`}
           code={<BlockFiles files={files} />}
-        >
-          {children}
-        </BlockPreview>
+        />
       </div>
 
       <Section id="installation" title="Installation">

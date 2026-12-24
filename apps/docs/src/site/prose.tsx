@@ -6,7 +6,16 @@ import { type ComponentPropsWithoutRef, Fragment, type ReactNode } from "react";
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
     <header className="flex max-w-3xl flex-col gap-3">
-      <h1 className="font-extrabold font-stretch-expanded text-4xl tracking-tight">{title}</h1>
+      <h1 className="wrap-break-word font-extrabold font-stretch-expanded text-4xl tracking-tight">
+        {/* The name of a hook is one long word: on a phone it breaks before a capital. */}
+        {title.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
+          <Fragment key={i}>
+            {i > 0 ? <wbr /> : null}
+            {part}
+          </Fragment>
+        ))}
+      </h1>
       <p className="text-lg text-muted-foreground">{children}</p>
     </header>
   );
