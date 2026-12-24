@@ -58,5 +58,8 @@ describe("Using templates", () => {
       ?.files.map(({ path }) => outputPathFor(path).split("/components/")[1]);
     expect(files).toEqual([`${id}/${id}.tsx`, `${id}/${id}-data.ts`]);
     expect(snippetWith("<main")).toContain(`from "@/components/${id}/${id}"`);
+    // The class for a card that takes two places is the template's own, so it knows its widths.
+    const wider = codes.find((code) => code?.includes("col-span")) ?? "";
+    expect(readRepo(`apps/docs/src/blocks/${id}/${id}.tsx`)).toContain(`className="${wider}"`);
   });
 });

@@ -84,8 +84,9 @@ export default function DashboardPage() {
 }`}
           />
           <P>
-            It needs no props to begin with, and takes a <InlineCode>className</InlineCode>. Its
-            width is that of the place you give it, so it also fits beside a sidebar.
+            In a Vite app, write the same in <InlineCode>src/App.tsx</InlineCode>. The template
+            needs no props to begin with, and takes a <InlineCode>className</InlineCode>. Its width
+            is that of the place you give it, so it also fits beside a sidebar.
           </P>
         </>
       ),
@@ -126,9 +127,10 @@ export default function DashboardPage() {
             <GuideLink to="theming">Theming by hand</GuideLink> changes them for everything at once.
           </P>
           <P>
-            To leave a part out, take its element out of the file and let your editor remove the
-            imports that nothing uses any more. Try the page at 320 pixels afterwards: what stood
-            beside the part takes its room.
+            To leave a part out, take out its element, its function and the imports that nothing
+            uses any more. On a wide screen its place stays empty until a neighbour gets the room,
+            here with <InlineCode>@2xl:col-span-2</InlineCode> on that one's Card. Look at the page
+            in every width afterwards.
           </P>
         </>
       ),
