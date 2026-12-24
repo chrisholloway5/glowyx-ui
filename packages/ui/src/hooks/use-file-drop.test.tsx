@@ -137,6 +137,16 @@ describe("useFileDrop", () => {
     expect(screen.getByTestId("area")).toHaveAttribute("data-over", "false");
   });
 
+  it("isn't put off by a drag whose end came after it was unmounted", () => {
+    const { unmount } = render(<Area name="first" />);
+    fireEvent.dragStart(document.body);
+    unmount();
+    fireEvent.dragEnd(document.body);
+    const area = draw();
+    expect(drag("dragOver", area)).toBe(true);
+    expect(area).toHaveAttribute("data-over", "true");
+  });
+
   it("lets text, links and the page's own pictures pass by", () => {
     const area = draw(
       <Area>

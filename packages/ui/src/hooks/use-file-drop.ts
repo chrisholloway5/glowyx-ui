@@ -230,7 +230,10 @@ function createDesk(view: Window) {
     return () => {
       areas.delete(area);
       if (over === area) show(null);
-      if (areas.size === 0) stop?.abort();
+      if (areas.size > 0) return;
+      stop?.abort();
+      // Nobody hears the end of this drag any more.
+      own = null;
     };
   };
 }
