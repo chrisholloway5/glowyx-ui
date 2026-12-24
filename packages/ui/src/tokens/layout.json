@@ -1,6 +1,6 @@
 {
   "title": "Space, size, corner and line",
-  "description": "What several components share: how high a control is, how round a field, how wide the ring of the focus. A component's own variable comes before these.",
+  "description": "What several components share: how high a control is, how round a field, how wide the ring of the focus. A component's own variable comes before these. Give a length its unit, also a zero: 0px.",
   "tokens": {
     "glowyx-gap-inline": {
       "type": "size",
@@ -224,7 +224,7 @@
     },
     "glowyx-line": {
       "type": "size",
-      "description": "The line around fields, cards, menus and the rest, and the one between rows.",
+      "description": "The line around buttons, fields, cards, tables and what opens over the page, and the one between rows; 0px takes it away. Other pieces keep theirs of 1px.",
       "derives": "1px"
     },
     "glowyx-line-strong": {

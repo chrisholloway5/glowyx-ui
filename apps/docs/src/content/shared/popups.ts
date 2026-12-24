@@ -6,7 +6,7 @@ import type { PropRow } from "../types.ts";
 export const containerRow = (what: string): PropRow => ({
   type: "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
   default: "document.body",
-  description: `The element ${what} is rendered into.`,
+  description: `The element ${what} is rendered into. The CSS variables that hold there are the ones it reads, not those set around what opens it.`,
 });
 
 /** The Positioner's `side`, for the popup `popup` that opens beside `anchor`. */
