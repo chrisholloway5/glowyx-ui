@@ -371,6 +371,11 @@ export {
   type ContextMenuTriggerProps,
 } from "./components/ui/context-menu.js";
 export {
+  DatePresets,
+  type DatePresetsOwnProps,
+  type DatePresetsProps,
+} from "./components/ui/date-presets.js";
+export {
   Dialog,
   DialogClose,
   type DialogCloseProps,
@@ -705,6 +710,11 @@ export {
   type RatingOwnProps,
   type RatingProps,
 } from "./components/ui/rating.js";
+export {
+  RelativeTime,
+  type RelativeTimeOwnProps,
+  type RelativeTimeProps,
+} from "./components/ui/relative-time.js";
 export {
   type PanelSize,
   type PanelSizes,
@@ -1145,6 +1155,23 @@ export {
 } from "./hooks/use-virtual-rows.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
 export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
+export {
+  type AvailabilityRange,
+  type AvailabilityResponse,
+  type AvailableSpan,
+  type AvailableSpansOptions,
+  availableSpans,
+  type CommonTime,
+  commonTimes,
+  type EqualDays,
+  groupEqualDays,
+  type HoursOverride,
+  type HoursSpan,
+  type OpeningState,
+  type OpeningStateOptions,
+  openingState,
+  type WeeklyHours,
+} from "./lib/availability-utils.js";
 export { initialsOf } from "./lib/avatar-initials.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export type { ChartSeries, LabelKey, NumericKey } from "./lib/chart-utils.js";
@@ -1267,6 +1294,21 @@ export {
   parseDuration,
 } from "./lib/duration-format.js";
 export { type Edge, edgeInsetStyle } from "./lib/edge-inset.js";
+export {
+  type CalendarEvent,
+  type DayEventBox,
+  type EventSpan,
+  eventSpan,
+  eventsOnDay,
+  type FittedLanes,
+  fitEventLanes,
+  type LayoutDayOptions,
+  type LayoutWeekOptions,
+  layoutDayEvents,
+  layoutWeekEvents,
+  type WeekEventBar,
+  type WeekLayout,
+} from "./lib/event-layout.js";
 export { type FieldVariant, fieldVariants } from "./lib/field-variants.js";
 export { type FileKind, fileKind } from "./lib/file-kind.js";
 export {
@@ -1393,6 +1435,17 @@ export {
   currencyName,
   sortByName,
 } from "./lib/region-data.js";
+export {
+  type DayGroup,
+  type DayLabelOptions,
+  dayLabel,
+  type FormatRelativeTimeOptions,
+  formatRelativeTime,
+  type GroupByDayOptions,
+  groupByDay,
+  nextRelativeChange,
+  type RelativeChangeOptions,
+} from "./lib/relative-format.js";
 export {
   type RememberedKey,
   type RememberedRules,

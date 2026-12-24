@@ -10,6 +10,7 @@ import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
+import availabilityUtilsItem from "../content/items/availability-utils.ts";
 import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
 import avatarInitialsItem from "../content/items/avatar-initials.ts";
@@ -50,6 +51,8 @@ import createIconItem from "../content/items/create-icon.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
+import datePresetsItem from "../content/items/date-presets.ts";
+import datePresetsLinkItem from "../content/items/date-presets-link.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import dialogItem from "../content/items/dialog.ts";
@@ -64,6 +67,7 @@ import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
+import eventLayoutItem from "../content/items/event-layout.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import fieldItem from "../content/items/field.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
@@ -294,6 +298,8 @@ import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import regionDataItem from "../content/items/region-data.ts";
+import relativeFormatItem from "../content/items/relative-format.ts";
+import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
@@ -460,6 +466,8 @@ export const items: readonly Item[] = [
   textareaItem,
   toggleItem,
   toggleGroupItem,
+  datePresetsItem,
+  relativeTimeItem,
   avatarItem,
   badgeItem,
   cardItem,
@@ -757,6 +765,7 @@ export const items: readonly Item[] = [
   addressFormatsItem,
   articleDataItem,
   audioPeaksItem,
+  availabilityUtilsItem,
   avatarInitialsItem,
   backgroundFrameItem,
   boxGeometryItem,
@@ -776,6 +785,7 @@ export const items: readonly Item[] = [
   dashboardMathItem,
   dateFormatItem,
   datePeriodsItem,
+  datePresetsLinkItem,
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
@@ -785,6 +795,7 @@ export const items: readonly Item[] = [
   durationFormatItem,
   edgeInsetItem,
   effectNumbersItem,
+  eventLayoutItem,
   fieldStylesItem,
   fieldVariantProviderItem,
   fieldVariantsItem,
@@ -824,6 +835,7 @@ export const items: readonly Item[] = [
   queryConditionsItem,
   readSpamTrapItem,
   regionDataItem,
+  relativeFormatItem,
   rememberedItem,
   retryItem,
   runStatusItem,

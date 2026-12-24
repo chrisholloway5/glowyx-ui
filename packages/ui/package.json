@@ -49,6 +49,10 @@
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
     },
+    "./availability-utils": {
+      "types": "./dist/lib/availability-utils.d.ts",
+      "default": "./dist/lib/availability-utils.js"
+    },
     "./avatar": {
       "types": "./dist/components/ui/avatar.d.ts",
       "default": "./dist/components/ui/avatar.js"
@@ -173,6 +177,10 @@
       "types": "./dist/lib/date-periods.d.ts",
       "default": "./dist/lib/date-periods.js"
     },
+    "./date-presets": {
+      "types": "./dist/components/ui/date-presets.d.ts",
+      "default": "./dist/components/ui/date-presets.js"
+    },
     "./date-utils": {
       "types": "./dist/lib/date-utils.d.ts",
       "default": "./dist/lib/date-utils.js"
@@ -216,6 +224,10 @@
     "./error-summary": {
       "types": "./dist/components/ui/error-summary.d.ts",
       "default": "./dist/components/ui/error-summary.js"
+    },
+    "./event-layout": {
+      "types": "./dist/lib/event-layout.d.ts",
+      "default": "./dist/lib/event-layout.js"
     },
     "./favorite-icons": {
       "types": "./dist/components/icons/favorite-icons.d.ts",
@@ -480,6 +492,14 @@
     "./region-data": {
       "types": "./dist/lib/region-data.d.ts",
       "default": "./dist/lib/region-data.js"
+    },
+    "./relative-format": {
+      "types": "./dist/lib/relative-format.d.ts",
+      "default": "./dist/lib/relative-format.js"
+    },
+    "./relative-time": {
+      "types": "./dist/components/ui/relative-time.d.ts",
+      "default": "./dist/components/ui/relative-time.js"
     },
     "./remembered": {
       "types": "./dist/lib/remembered.d.ts",

@@ -304,6 +304,30 @@
       ]
     },
     {
+      "name": "date-presets",
+      "type": "registry:ui",
+      "title": "Date Presets",
+      "description": "Ready periods such as the last 7 days, as a list or chips beside a calendar.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-presets.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:ui",
+      "title": "Relative Time",
+      "description": "How long ago or how soon, in the reader's language, kept up to date by itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/relative-time.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -4377,6 +4401,18 @@
       ]
     },
     {
+      "name": "availability-utils",
+      "type": "registry:lib",
+      "title": "Availability Utils",
+      "description": "Weekly hours as data: is it open at a moment, which times are free, which suit most.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/availability-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "avatar-initials",
       "type": "registry:lib",
       "title": "Avatar Initials",
@@ -4605,6 +4641,18 @@
       ]
     },
     {
+      "name": "date-presets-link",
+      "type": "registry:lib",
+      "title": "Date Presets Link",
+      "description": "How a date picker tells the presets inside its popup what is chosen.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-presets-link.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "date-utils",
       "type": "registry:lib",
       "title": "Date Utils",
@@ -4696,6 +4744,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/effect-numbers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-layout",
+      "type": "registry:lib",
+      "title": "Event Layout",
+      "description": "Places events that overlap side by side, and long ones over the weeks they span.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-layout.ts",
           "type": "registry:lib"
         }
       ]
@@ -5164,6 +5224,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/region-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "relative-format",
+      "type": "registry:lib",
+      "title": "Relative Format",
+      "description": "Says yesterday, 3 hours ago or in 2 weeks for a moment or a day, in any language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/relative-format.ts",
           "type": "registry:lib"
         }
       ]

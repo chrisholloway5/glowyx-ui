@@ -36,6 +36,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/) | A button that stays pressed until it is pressed again. |
 | [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/) | A row of toggles where one or several can be pressed. |
 
+## Dates and times
+
+| Name | What it is |
+|---|---|
+| [Date Presets](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-presets/) | Ready periods such as the last 7 days, as a list or chips beside a calendar. |
+| [Relative Time](https://chrisholloway5.github.io/glowyx-ui/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
+
 ## Data display
 
 | Name | What it is |

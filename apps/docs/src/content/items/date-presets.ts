@@ -104,7 +104,8 @@ export default {
   keywords: ["last 7 days", "date range", "quick ranges", "period", "shortcuts", "report filter"],
   imports: ["DatePresets"],
   usage:
-    "export function Report() {\n  return (\n    <DatePresets\n      onValueChange={(range, preset) => load(range.start, range.end)}\n    />\n  );\n}",
+    "export function Report() {\n  return <DatePresets onValueChange={({ start, end }) => loadReport(start, end)} />;\n}",
+  usageImports: [{ from: "./api", names: ["loadReport"] }],
   clientUsage: true,
   examples: [
     "date-presets-basic",

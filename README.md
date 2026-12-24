@@ -21,7 +21,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->108 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects, built on [Base UI](https://base-ui.com). Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->110 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects, built on [Base UI](https://base-ui.com). Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -36,13 +36,14 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, that makes <!-- sync:looks -->3,773 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state you can ask for with props, that makes <!-- sync:looks -->3,797 components and variants<!-- /sync:looks -->.
 
 <!-- sync:groups -->
 
 | Group | What is in it |
 |:---|:---|
 | Forms and inputs&nbsp;(25) | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/), [Button Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/button-group/), [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/), [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/), [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/), [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/), [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/), [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/), [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/), [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/), [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/), [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) [and 13 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms) |
+| Dates and times&nbsp;(2) | [Date Presets](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-presets/), [Relative Time](https://chrisholloway5.github.io/glowyx-ui/docs/components/relative-time/) |
 | Data display&nbsp;(8) | [Avatar](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar/), [Badge](https://chrisholloway5.github.io/glowyx-ui/docs/components/badge/), [Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/card/), [File Type Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-type-icon/), [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/), [Illustration](https://chrisholloway5.github.io/glowyx-ui/docs/components/illustration/), [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/), [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) |
 | Media&nbsp;(2) | [Avatar Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-extras/), [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) |
 | Navigation&nbsp;(8) | [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/), [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/), [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/), [Command](https://chrisholloway5.github.io/glowyx-ui/docs/components/command/), [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/), [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/), [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/), [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) |
