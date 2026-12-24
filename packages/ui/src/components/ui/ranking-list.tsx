@@ -667,9 +667,10 @@ function Lists({
                 isFresh.current = true;
                 event.currentTarget.select();
               }}
-              // In Safari the end of the press puts the caret there, and a number would be added to the old one.
-              onClick={({ currentTarget: input }) => {
-                if (isFresh.current && input.selectionStart === input.selectionEnd) input.select();
+              // In Safari the end of the press would put the caret there, and what is typed would be added
+              // to the old number.
+              onMouseUp={(event) => {
+                if (isFresh.current) event.preventDefault();
                 isFresh.current = false;
               }}
               onChange={(event) => setDraft({ value, text: event.currentTarget.value.trim() })}
