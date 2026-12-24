@@ -68,7 +68,7 @@ type ErasedProps = Omit<BarChartOwnProps<object>, "data" | "index" | "series"> &
   };
 
 const rootClasses = {
-  vertical: "relative @container flex h-64 min-w-0 flex-col gap-3 text-xs",
+  vertical: "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-xs",
   horizontal: "relative @container flex min-w-0 flex-col gap-3 text-xs",
 };
 
@@ -250,7 +250,7 @@ function BarRows({
           // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
           key={i}
           data-slot="bar-chart-row"
-          className="grid grid-cols-[minmax(0,1fr)_var(--chart-value-column)] items-center gap-x-3 gap-y-1 @md:grid-cols-[var(--chart-label-column)_minmax(0,1fr)_var(--chart-value-column)]"
+          className="grid break-inside-avoid grid-cols-[minmax(0,1fr)_var(--chart-value-column)] items-center gap-x-3 gap-y-1 @md:grid-cols-[var(--chart-label-column)_minmax(0,1fr)_var(--chart-value-column)]"
         >
           <span
             data-slot="bar-chart-row-label"

@@ -200,7 +200,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   return usePart(
     "figure",
     "donut-chart",
-    "relative @container min-w-0",
+    "relative @container min-w-0 break-inside-avoid",
     {
       ...props,
       children: hasData ? (
