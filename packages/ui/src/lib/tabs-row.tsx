@@ -543,6 +543,13 @@ interface MoreTabsProps {
   children: (Item: MenuParts["MenuItem"]) => ReactNode;
 }
 
+/** Whether the focus has gone on from a menu that closes, such as into a dialog that an entry opened. */
+function hasGoneOn(): boolean {
+  let element = document.activeElement;
+  while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
+  return element !== null && element !== document.body && !element.closest("[role=menu]");
+}
+
 /** The button for the tabs without room, and the menu that it opens. */
 function MoreTabs({ name, text, className, finalFocus, onLost, children }: MoreTabsProps) {
   const [parts, setParts] = useState(menuParts);
@@ -705,7 +712,8 @@ function MenuBox({
             finalFocus={() => {
               const tab = chosen.current;
               chosen.current = null;
-              // An owner may have refused it.
+              // An owner may have refused it, and may ask why in a dialog.
+              if (hasGoneOn()) return false;
               return tab?.getAttribute("aria-selected") === "true" ? tab : true;
             }}
             onLost={onLost}

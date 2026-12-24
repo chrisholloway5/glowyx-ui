@@ -1,4 +1,13 @@
-import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "glowyx-ui";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Tabs,
+  TabsContent,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -26,6 +35,35 @@ function Row({ overflow }: { overflow: "clip" | "arrows" | "menu" }) {
   );
 }
 
+/** The owner lets nobody go, and asks why. */
+function Asking() {
+  const [asks, setAsks] = useState(false);
+  return (
+    <section data-testid="asking" style={{ width: 200 }}>
+      <Tabs
+        defaultValue="Overview"
+        onValueChange={(_, details) => {
+          details.cancel();
+          setAsks(true);
+        }}
+      >
+        <TabsList aria-label="asking" overflow="menu">
+          {names.map((name) => (
+            <TabsTrigger key={name} value={name}>
+              {name}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+      <Dialog open={asks} onOpenChange={setAsks}>
+        <DialogContent>
+          <DialogTitle>Leave without saving?</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
 function Scene() {
   return (
     <>
@@ -40,6 +78,7 @@ function Scene() {
         </TabsList>
       </Tabs>
       <Narrow />
+      <Asking />
       <div style={{ height: 2000 }} />
     </>
   );
