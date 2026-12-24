@@ -10,6 +10,9 @@ import type { DrawnItem, HookItem } from "../content/item";
 import { isDrawn } from "../content/kinds";
 import { usageSnippet } from "../content/snippets";
 import { items } from "../lists/items";
+import { copiedCode } from "./code-files";
+import { codeHref } from "./code-page";
+import { copiedFiles } from "./copied-files";
 import { InstallTabs, REGISTRY_URL } from "./install-tabs";
 import { type RegistryItem, readItem } from "./registry-item";
 
@@ -22,13 +25,14 @@ vi.mock("./registry-item", () => ({
   hasItem: (name: string) => existsSync(join(out, "r", `${name}.json`)),
   readItem: (name: string) => JSON.parse(readFileSync(join(out, "r", `${name}.json`), "utf8")),
 }));
-// Highlighting splits the code into spans, and takes long for every file of every component.
+// Highlighting splits the code into spans.
 vi.mock("./code-block", () => ({
-  CodeBlock: ({ code, title }: { code: string; title?: string }) => (
-    <figure>
-      <figcaption>{title}</figcaption>
-      <pre>{code}</pre>
-    </figure>
+  CodeBlock: ({ code }: { code: string }) => <pre>{code}</pre>,
+}));
+// The page of a file's code comes from a build. What it holds, and where, is all that counts here.
+vi.mock("./code-file", () => ({
+  CodeFile: ({ path, title }: { path: string; title: string }) => (
+    <a href={codeHref(path)}>{title}</a>
   ),
 }));
 
@@ -40,6 +44,7 @@ beforeAll(() => {
   const { items } = JSON.parse(readFileSync(join(repo, "registry.json"), "utf8"));
   const barrel = parseBarrel(readFileSync(join(repo, "packages/ui/src/index.ts"), "utf8"), items);
   itemOf = (name) => barrel.get(name)?.item ?? `no item exports ${name}`;
+  for (const { name } of items) for (const file of copiedFiles(readItem(name))) copied.set(...file);
   vi.spyOn(process, "cwd").mockReturnValue(docsRoot); // where the docs are built from
 });
 
@@ -78,6 +83,9 @@ function withDependencies(name: string): RegistryItem[] {
   return [item, ...others.flatMap(withDependencies)];
 }
 
+/** Every file of the registry as the CLI writes it, by its path. */
+const copied = new Map<string, string>();
+
 /** What the page shows for one way to install its component. */
 function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual") {
   const page = new DOMParser().parseFromString(
@@ -86,12 +94,12 @@ function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual"
   );
   const titles = [...page.querySelectorAll("[role=tab]")].map((tab) => tab.textContent);
   const panel = page.querySelectorAll("[role=tabpanel]")[titles.indexOf(title)] as Element;
-  const blocks = [...panel.querySelectorAll("figure")].map((figure) => ({
-    title: figure.querySelector("figcaption")?.textContent ?? "",
-    code: figure.querySelector("pre")?.textContent ?? "",
-  }));
-  const files = blocks.filter((block) => block.title);
-  const commands = blocks.filter((block) => !block.title).flatMap(({ code }) => code.split("\n"));
+  const files = [...panel.querySelectorAll("a")].flatMap((link) => {
+    const title = link.textContent;
+    const code = copied.get(title);
+    return code && link.getAttribute("href") === codeHref(copiedCode(title)) ? { title, code } : [];
+  });
+  const commands = [...panel.querySelectorAll("pre")].flatMap((pre) => pre.textContent.split("\n"));
   const argumentsOf = (command: string) =>
     commands
       .filter((line) => line.startsWith(command))

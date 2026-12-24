@@ -3,11 +3,12 @@ import { hasPage } from "../content/kinds.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
-import { items } from "../lists/items.ts";
-import { BlockFiles, readBlockFiles } from "./block-files";
+import { BlockFiles, FileList } from "./block-files";
 import { CodeBlock } from "./code-block";
+import { CodeFile } from "./code-file";
+import { copiedCode, exampleCode, readCode } from "./code-files";
 import { ComponentLinks } from "./component-links";
-import { readExample } from "./preview";
+import { collect, copiedFiles, itemName, packageName } from "./copied-files";
 import { InlineCode, P, TextLink } from "./prose";
 import { importedNames, pieceWith } from "./public-names";
 import { readItem } from "./registry-item";
@@ -15,54 +16,14 @@ import { Tabs } from "./tabs";
 
 export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
 
-/** Where shadcn's default aliases put a registry file, e.g. registry/glowyx/ui/x.tsx → components/ui/x.tsx. */
-function targetPath(path: string): string {
-  return path
-    .replace(/^registry\/glowyx\/ui\//, "components/ui/")
-    .replace(/^registry\/glowyx\//, "");
-}
-
-/** The file as the CLI would write it with shadcn's default aliases. */
-function withDefaultAliases(content: string): string {
-  return content
-    .replaceAll("@/registry/glowyx/ui/", "@/components/ui/")
-    .replaceAll("@/registry/glowyx/", "@/");
-}
-
-/** "@base-ui/react@^1.10.0" → "@base-ui/react" */
-function packageName(dependency: string): string {
-  return dependency.replace(/(.)@[^@/]*$/, "$1");
-}
-
-/** "https://…/r/card.json" → "card" */
-function itemName(url: string): string {
-  return url.slice(url.lastIndexOf("/") + 1).replace(/\.json$/, "");
-}
-
-/** The files and npm packages of these items, each followed by those of every item it depends on. */
-function collect(...names: string[]) {
-  const files = new Map<string, string>();
-  const packages = new Set<string>();
-  const items = new Set<string>();
-  const visit = (visited: string) => {
-    const item = readItem(visited);
-    items.add(visited);
-    for (const file of item.files) {
-      const path = targetPath(file.path);
-      if (!files.has(path)) files.set(path, withDefaultAliases(file.content));
-    }
-    for (const dependency of item.dependencies ?? []) packages.add(packageName(dependency));
-    for (const url of item.registryDependencies ?? []) visit(itemName(url));
-  };
-  for (const name of names) visit(name);
-  return { files: [...files], packages: [...packages], items };
-}
-
 /** What a page's own code, its usage and its examples, imports: our pieces, and npm packages. */
 function importedOn(item: DrawnItem | HookItem) {
   const pieces = new Set<string>();
   const packages = new Set<string>();
-  for (const code of [usageSnippet(item), ...item.examples.map(readExample)]) {
+  for (const code of [
+    usageSnippet(item),
+    ...item.examples.map((name) => readCode(exampleCode(name))),
+  ]) {
     for (const name of importedNames(code, "glowyx-ui")) pieces.add(pieceWith(name).id);
     // "./api" is a file of the reader's own.
     for (const [, from = ""] of code.matchAll(/^import [^"]* from "([^"]+)";/gm))
@@ -178,8 +139,8 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                   Copy each from its own page.
                 </P>
               ) : null}
-              {files.map(([path, content]) => (
-                <CodeBlock key={path} title={path} lang="tsx" code={content} />
+              {files.map((path) => (
+                <CodeFile key={path} path={copiedCode(path)} title={path} />
               ))}
             </div>
           ),
@@ -191,7 +152,8 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
 
 /** Package / CLI / Manual install instructions for a block: its files are yours to copy each way. */
 export function BlockInstallTabs({ block }: { block: BlockItem }) {
-  const { files, dependencies = [], registryDependencies = [] } = readItem(block.id);
+  const item = readItem(block.id);
+  const { dependencies = [], registryDependencies = [] } = item;
   const packages = dependencies.map(packageName).join(" ");
   return (
     <Tabs
@@ -208,7 +170,7 @@ export function BlockInstallTabs({ block }: { block: BlockItem }) {
               </P>
               <CodeBlock lang="bash" code={`npm install glowyx-ui ${packages}`} />
               <P>Then copy these files into one folder of your project.</P>
-              <BlockFiles files={readBlockFiles(block.id)} />
+              <BlockFiles id={block.id} />
             </div>
           ),
         },
@@ -257,10 +219,10 @@ export function BlockInstallTabs({ block }: { block: BlockItem }) {
                 Then copy each file into your project. The imports assume shadcn&apos;s default{" "}
                 <InlineCode>@/</InlineCode> aliases.
               </P>
-              <BlockFiles
-                files={files.map(({ path, content }) => ({
-                  name: targetPath(path),
-                  code: withDefaultAliases(content),
+              <FileList
+                files={copiedFiles(item).map(([path]) => ({
+                  path: copiedCode(path),
+                  title: path,
                 }))}
               />
             </div>

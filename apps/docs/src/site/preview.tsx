@@ -1,13 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { ReactNode } from "react";
-import { CodeBlock } from "./code-block";
+import { CodeFile } from "./code-file";
+import { exampleCode } from "./code-files";
 import { Tabs } from "./tabs";
-
-/** An example's file, as it is. */
-export function readExample(key: string): string {
-  return readFileSync(join(process.cwd(), "src", "examples", `${key}.tsx`), "utf8");
-}
 
 /** An example running live, with a Code tab that shows its file exactly as it is. */
 export function Preview({
@@ -32,7 +26,10 @@ export function Preview({
             </div>
           ),
         },
-        { title: "Code", content: <CodeBlock lang="tsx" code={readExample(exampleKey)} /> },
+        {
+          title: "Code",
+          content: <CodeFile path={exampleCode(exampleKey)} title={`${exampleKey}.tsx`} />,
+        },
       ]}
     />
   );

@@ -1,7 +1,8 @@
 import type { BlockItem } from "../../content/item.ts";
-import { BlockFiles, readBlockFiles } from "../block-files";
+import { BlockFiles } from "../block-files";
 import { BlockPreview } from "../block-preview";
 import { CodeBlock } from "../code-block";
+import { blockCode, blockFiles, readCode } from "../code-files";
 import { ComponentLinks } from "../component-links";
 import { BlockInstallTabs } from "../install-tabs";
 import { InlineCode, P, PageHeader, Section, TextWithCode } from "../prose";
@@ -23,14 +24,14 @@ export default function Page() {
 }
 
 /** The pieces that a block's files import, by title. */
-function importedBy(files: readonly { code: string }[]): string[] {
-  const pieces = files.flatMap(({ code }) => importedNames(code, "glowyx-ui")).map(pieceWith);
+function importedBy(id: string): string[] {
+  const code = blockFiles(id).map((file) => readCode(blockCode(id, file)));
+  const pieces = code.flatMap((text) => importedNames(text, "glowyx-ui")).map(pieceWith);
   return [...new Set(pieces)].sort((a, b) => a.title.localeCompare(b.title)).map(({ id }) => id);
 }
 
 /** The page of a section or a page to copy. */
 export function BlockPage({ item }: { item: BlockItem }) {
-  const files = readBlockFiles(item.id);
   return (
     <div className="flex flex-col gap-14">
       {/* As wide as the page lets it, so the block's widest layout fits. */}
@@ -39,7 +40,7 @@ export function BlockPage({ item }: { item: BlockItem }) {
         <BlockPreview
           id={item.id}
           label={`${item.title} preview`}
-          code={<BlockFiles files={files} />}
+          code={<BlockFiles id={item.id} />}
         />
       </div>
 
@@ -66,7 +67,7 @@ export function BlockPage({ item }: { item: BlockItem }) {
           </ul>
         ) : (
           <P>
-            <ComponentLinks slugs={importedBy(files)} />.
+            <ComponentLinks slugs={importedBy(item.id)} />.
           </P>
         )}
       </Section>
