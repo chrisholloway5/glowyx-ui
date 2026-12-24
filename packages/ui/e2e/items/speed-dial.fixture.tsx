@@ -82,6 +82,18 @@ export function RightToLeft() {
   );
 }
 
+export function LongNames() {
+  return (
+    <SpeedDial defaultOpen>
+      <SpeedDialTrigger aria-label="Create" />
+      <SpeedDialContent>
+        <SpeedDialItem icon={square}>Donaudampfschifffahrtsgesellschaftskapitän</SpeedDialItem>
+        <SpeedDialItem icon={square}>Ordner</SpeedDialItem>
+      </SpeedDialContent>
+    </SpeedDial>
+  );
+}
+
 export function Hides() {
   return (
     <main>

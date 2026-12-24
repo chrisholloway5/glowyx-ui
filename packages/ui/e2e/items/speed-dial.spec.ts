@@ -97,3 +97,16 @@ test("hidden while scrolling down, the focus brings it back, and one Escape clos
   await expect(trigger(page)).toBeFocused();
   await expect(trigger(page)).toHaveCSS("opacity", "1");
 });
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`a long word takes more lines on a small phone, ${dir}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, "LongNames", { dir });
+    const name = await boxOf(page.locator("[data-slot=speed-dial-item-label]").first());
+    expect(name.x).toBeGreaterThanOrEqual(0);
+    expect(name.x + name.width).toBeLessThanOrEqual(320);
+    // Nothing of it is cut off by the list, which scrolls.
+    const list = page.getByRole("menu");
+    expect(await list.evaluate((menu) => menu.scrollWidth - menu.clientWidth)).toBe(0);
+  });
+}

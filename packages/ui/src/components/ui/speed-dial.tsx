@@ -136,12 +136,13 @@ export const FloatingButton = forwardRef<HTMLElement, FloatingButtonProps>(funct
     "data-position": position,
     "data-away": hideOnScroll && direction === "forward" && !atStart ? "" : undefined,
   };
-  const place: CSSProperties = {
+  const place = (state: { disabled: boolean }): CSSProperties => ({
     // Bars are at the window's edge, and a box of its own has none of them.
     ...(strategy === "fixed" ? edgeInsetStyle(edge) : { [edge]: 0 }),
     [edge === "bottom" ? "marginBottom" : "marginTop"]: room,
     [side === "end" ? "marginInlineEnd" : "marginInlineStart"]: room,
-  };
+    ...(typeof style === "function" ? style(state) : style),
+  });
   const classes = cn(
     "group/floating-button z-30 print:hidden",
     strategy === "fixed" ? "fixed" : "absolute",
@@ -168,7 +169,7 @@ export const FloatingButton = forwardRef<HTMLElement, FloatingButtonProps>(funct
         render={render}
         className={link({ disabled: false })}
         {...(props as PartProps<"a">)}
-        style={{ ...place, ...(style as CSSProperties) }}
+        style={place({ disabled: false })}
       />
     );
   }
@@ -180,11 +181,7 @@ export const FloatingButton = forwardRef<HTMLElement, FloatingButtonProps>(funct
       render={render}
       className={mergeClassName(classes, className)}
       {...props}
-      style={
-        typeof style === "function"
-          ? (state) => ({ ...place, ...style(state) })
-          : { ...place, ...style }
-      }
+      style={place}
     />
   );
 });
@@ -407,7 +404,7 @@ const steps = {
 
 const itemClasses = {
   base: [
-    "group/speed-dial-item flex shrink-0 cursor-pointer select-none items-center gap-2.5 text-sm no-underline outline-none data-disabled:cursor-not-allowed",
+    "group/speed-dial-item flex max-w-full shrink-0 cursor-pointer select-none items-center gap-2.5 text-sm no-underline outline-none data-disabled:cursor-not-allowed",
     "transition-[opacity,scale,translate] duration-150 ease-out group-data-starting-style/speed-dial:scale-75 group-data-starting-style/speed-dial:opacity-0 motion-reduce:transition-none",
   ].join(" "),
   circle: [

@@ -73,13 +73,18 @@ describe("FloatingButton", () => {
 
   it("is a link with an address", async () => {
     const { container } = render(
-      <FloatingButton shape="pill" render={<a href="#chat" />}>
+      <FloatingButton
+        shape="pill"
+        style={({ disabled }) => ({ color: disabled ? "grey" : "red" })}
+        render={<a href="#chat" />}
+      >
         Chat
       </FloatingButton>,
     );
     const link = screen.getByRole("link", { name: "Chat" });
     expect(link).toHaveAttribute("href", "#chat");
     expect(link).toHaveClass("fixed", "min-h-12");
+    expect(link.style.color).toBe("red");
     expect(link).not.toHaveAttribute("type");
     await expectNoA11yViolations(container);
   });
