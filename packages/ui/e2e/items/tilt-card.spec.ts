@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { contrastNextToText, effectPage, picture, testEffectPage } from "./page.js";
+import { contrastNextToText, itemPage, picture, testEffectPage } from "./page.js";
 
 // Firefox reads from the machine whether there is a mouse, and a test machine may have none.
 test.use({
@@ -8,7 +8,7 @@ test.use({
   },
 });
 
-const { open } = effectPage("tilt-card");
+const { open } = itemPage("tilt-card");
 testEffectPage("tilt-card", open, { scene: "Plan" });
 
 const boxOf = async (root: Locator) => {
@@ -72,7 +72,7 @@ const drawsDepth = (page: Page) =>
     return found;
   });
 
-test("holds on at every edge, and turns once", async ({ page }) => {
+test("holds on at every edge, and turns once", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Placed");
   const { x, y, width, height } = await boxOf(root);
   await root.evaluate((el) => {
@@ -117,7 +117,7 @@ test("holds on at every edge, and turns once", async ({ page }) => {
   }
 });
 
-test("a click near its corner lands on the button there", async ({ page }) => {
+test("a click near its corner lands on the button there", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Corner");
   const button = await boxOf(page.getByRole("button"));
   await page.mouse.move(button.x + button.width - 6, button.y + button.height / 2);
@@ -129,9 +129,9 @@ test("a click near its corner lands on the button there", async ({ page }) => {
 });
 
 for (const width of [384, 560]) {
-  test(`a click near the end of a small button lands on it, on a card of ${width} px`, async ({
-    page,
-  }) => {
+  test(`a click near the end of a small button lands on it, on a card of ${width} px`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Icons");
     await root.evaluate((el, width) => {
       (el as HTMLElement).style.width = `${width}px`;
@@ -163,7 +163,9 @@ for (const width of [384, 560]) {
   });
 }
 
-test("lies flat again under a dialog that was opened from it", async ({ page }) => {
+test("lies flat again under a dialog that was opened from it", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Under");
   await page.getByRole("button", { name: "Compare" }).click();
   await expect(root).toHaveAttribute("data-tilting");
@@ -181,7 +183,9 @@ test("lies flat again under a dialog that was opened from it", async ({ page }) 
   }
 });
 
-test("lies flat again when it is scrolled away from a still pointer", async ({ page }) => {
+test("lies flat again when it is scrolled away from a still pointer", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Placed");
   await restAt(page, root, 0.2, 0.3);
   await expect(root).toHaveAttribute("data-tilting");
@@ -189,7 +193,7 @@ test("lies flat again when it is scrolled away from a still pointer", async ({ p
   await expect(root).not.toHaveAttribute("data-tilting");
 });
 
-test("prints flat and plain, even while it is tilted", async ({ page }) => {
+test("prints flat and plain, even while it is tilted", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Placed");
   await restAt(page, root, 0.2, 0.3);
   expect(await transform(root)).toContain("matrix3d");
@@ -203,7 +207,7 @@ for (const [how, hydrate, reducedMotion] of [
   ["without script", "never", "no-preference"],
   ["under reduced motion", "now", "reduce"],
 ] as const) {
-  test(`${how} it stays flat and its light fades in`, async ({ page }) => {
+  test(`${how} it stays flat and its light fades in`, { tag: "@engines" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     const root = await open(page, "Placed", { hydrate });
     expect(await opacity(root, "glare")).toBe(0);
@@ -214,7 +218,9 @@ for (const [how, hydrate, reducedMotion] of [
 }
 
 for (const reducedMotion of ["reduce", "no-preference"] as const) {
-  test(`its bright edge rests at 78%, off the words, with ${reducedMotion}`, async ({ page }) => {
+  test(`its bright edge rests at 78%, off the words, with ${reducedMotion}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     const root = await open(page, "Placed");
     const box = await boxOf(root);
@@ -242,9 +248,9 @@ for (const dark of [false, true]) {
     ["Inks", "muted, link and error text", "[data-ink]"],
     ["Muted", "muted text on a muted background", "[data-slot=card-description]"],
   ] as const) {
-    test(`${what} stays readable wherever the light is, ${dark ? "dark" : "light"}`, async ({
-      page,
-    }) => {
+    test(`${what} stays readable wherever the light is, ${dark ? "dark" : "light"}`, {
+      tag: "@engines",
+    }, async ({ page }) => {
       const root = await open(page, scene, { dark });
       for (const across of [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95]) {
         await restAt(page, root, across, 0.5);
@@ -256,7 +262,7 @@ for (const dark of [false, true]) {
   }
 }
 
-test("its paper takes the card's own background", async ({ page }) => {
+test("its paper takes the card's own background", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Muted");
   const paint = (el: Element) => getComputedStyle(el).backgroundColor;
   const own = await root.evaluate(paint);
@@ -265,7 +271,7 @@ test("its paper takes the card's own background", async ({ page }) => {
   expect(own).not.toBe(await root.evaluate(paint));
 });
 
-test("as one link it has a focus ring", async ({ page, browserName }) => {
+test("as one link it has a focus ring", { tag: "@engines" }, async ({ page, browserName }) => {
   const root = await open(page, "Link");
   // WebKit's Tab leaves links out unless the reader asks for them.
   await page.keyboard.press(browserName === "webkit" ? "Shift" : "Tab");
@@ -279,7 +285,7 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "Safari has no forced colours");
 
-  test("turns without its pieces", async ({ page }) => {
+  test("turns without its pieces", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Placed");
     await restAt(page, root, 0.2, 0.3);
     expect(await transform(root)).toContain("matrix3d");
@@ -291,7 +297,7 @@ test.describe("in forced colours", () => {
 test.describe("on a touch screen", () => {
   test.use({ hasTouch: true });
 
-  test("a tap leaves it flat", async ({ page }) => {
+  test("a tap leaves it flat", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Placed");
     await root.tap();
     await page.waitForTimeout(300);
