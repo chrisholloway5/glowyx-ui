@@ -14,7 +14,7 @@ const inShadowRoot: Selector = [
 ];
 
 /** Classes that a variant looks for on another element. They are no utilities. */
-const marker = /^(dark|group|peer)(\/|$)/;
+const marker = /^(dark|wireframe|group|peer)(\/|$)/;
 
 function print(selector: Selector): string {
   const css = transform({
@@ -121,7 +121,11 @@ export function scopeStyles(css: string): string {
   return result.code.toString();
 }
 
-/** The selectors that could match an element that isn't ours. The tokens belong on the root. */
+/** The page's root, a shadow root's host, and what carries the class of a mode, one in another too. */
+const modes =
+  /^(:root|(:host(\((\.dark|\.wireframe)+\))?|(\.dark|\.wireframe)+)( (\.dark|\.wireframe)+)?)$/;
+
+/** The selectors that could match an element that isn't ours. The tokens belong on those with a mode. */
 export function unscopedSelectors(css: string): string[] {
   const found = new Set<string>();
   transform({
@@ -130,8 +134,7 @@ export function unscopedSelectors(css: string): string[] {
     visitor: {
       Selector(selector) {
         const text = print(selector);
-        const tokens = /^(:root|:host|\.dark|:host\(\.dark\))$/.test(text);
-        if (!tokens && !/\[data-slot[\]=]|\.glowyx\b/.test(text)) found.add(text);
+        if (!modes.test(text) && !/\[data-slot[\]=]|\.glowyx\b/.test(text)) found.add(text);
       },
     },
   });

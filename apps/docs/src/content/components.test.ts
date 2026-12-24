@@ -163,7 +163,8 @@ describe("chart pages", () => {
       join(docsRoot, "..", "..", "packages", "ui", "src", "styles", "tokens.css"),
       "utf8",
     );
-    const theme = tokens.match(/--chart-\d: [^;]+;/g);
+    const [mode = ""] = tokens.split(":host(.wireframe)");
+    const theme = mode.match(/--chart-\d: [^;]+;/g);
     expect(theme).toHaveLength(10);
     expect(chartColoursCode.match(/--chart-\d: [^;]+;/g)).toEqual(theme);
     expect(chartColoursCode).toMatch(
