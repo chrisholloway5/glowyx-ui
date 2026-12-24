@@ -32,6 +32,7 @@ import buttonVariantsItem from "../content/items/button-variants.ts";
 import calloutItem from "../content/items/callout.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
+import characterCountItem from "../content/items/character-count.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import checkboxItem from "../content/items/checkbox.ts";
@@ -264,6 +265,8 @@ import imageExportItem from "../content/items/image-export.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
+import inputGroupItem from "../content/items/input-group.ts";
+import inputGroupContextItem from "../content/items/input-group-context.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
 import labelItem from "../content/items/label.ts";
@@ -284,6 +287,7 @@ import menuItem from "../content/items/menu.ts";
 import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import moneyItem from "../content/items/money.ts";
+import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
 import navItemClassesItem from "../content/items/nav-item-classes.ts";
 import navListItem from "../content/items/nav-list.ts";
@@ -299,6 +303,7 @@ import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
+import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
@@ -356,6 +361,7 @@ import sliderItem from "../content/items/slider.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
 import spinnerItem from "../content/items/spinner.ts";
+import splitButtonItem from "../content/items/split-button.ts";
 import splitTextItem from "../content/items/split-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
 import stackItem from "../content/items/stack.ts";
@@ -484,6 +490,7 @@ export const items: readonly Item[] = [
   autocompleteItem,
   buttonItem,
   buttonGroupItem,
+  characterCountItem,
   checkboxItem,
   choiceCardItem,
   colorSwatchPickerItem,
@@ -496,9 +503,12 @@ export const items: readonly Item[] = [
   formLayoutItem,
   iconButtonItem,
   inputItem,
+  inputGroupItem,
   labelItem,
+  nativeSelectItem,
   numberFieldItem,
   otpFieldItem,
+  passwordFieldItem,
   preferenceMatrixItem,
   radioGroupItem,
   ratingItem,
@@ -508,6 +518,7 @@ export const items: readonly Item[] = [
   settingsListItem,
   sliderItem,
   spamTrapItem,
+  splitButtonItem,
   switchItem,
   textareaItem,
   toggleItem,
@@ -879,6 +890,7 @@ export const items: readonly Item[] = [
   hotkeyItem,
   iconPartsItem,
   imageExportItem,
+  inputGroupContextItem,
   keepOpenOnToastPressItem,
   labelClassesItem,
   languageStylesItem,

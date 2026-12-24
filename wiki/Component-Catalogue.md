@@ -13,6 +13,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Autocomplete](https://chrisholloway5.github.io/glowyx-ui/docs/components/autocomplete/) | A text input that suggests as you type, but accepts anything you write. |
 | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) | A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name. |
 | [Button Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
+| [Character Count](https://chrisholloway5.github.io/glowyx-ui/docs/components/character-count/) | Says how many characters or words are left in a field, and when it is too many. |
 | [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
 | [Choice Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
 | [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
@@ -25,9 +26,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
 | [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
+| [Input Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
+| [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
+| [Password Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
@@ -37,6 +41,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Settings List](https://chrisholloway5.github.io/glowyx-ui/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
 | [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
 | [Spam Trap](https://chrisholloway5.github.io/glowyx-ui/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |
+| [Split Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-button/) | A main action with a second button that opens the other ways to do it. |
 | [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/) | An on/off control for settings that take effect at once. |
 | [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/) | A multi-line text field that can grow with its content. |
 | [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/) | A button that stays pressed until it is pressed again. |

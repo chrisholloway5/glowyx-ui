@@ -40,6 +40,18 @@
       ]
     },
     {
+      "name": "character-count",
+      "type": "registry:ui",
+      "title": "Character Count",
+      "description": "Says how many characters or words are left in a field, and when it is too many.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/character-count.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -184,6 +196,18 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "One frame around an input with icons, text, buttons or a select at its sides.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -191,6 +215,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "The browser's own select in our look: light, and at its best on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/native-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -215,6 +251,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "A password input with a button that shows or hides what was typed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/password-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -324,6 +372,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/spam-trap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "A main action with a second button that opens the other ways to do it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/split-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5273,6 +5333,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/image-export.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "input-group-context",
+      "type": "registry:lib",
+      "title": "Input Group Context",
+      "description": "What an Input Group tells the parts in it: size, state and descriptions.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/input-group-context.ts",
           "type": "registry:lib"
         }
       ]

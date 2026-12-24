@@ -125,6 +125,10 @@
       "types": "./dist/components/ui/card.d.ts",
       "default": "./dist/components/ui/card.js"
     },
+    "./character-count": {
+      "types": "./dist/components/ui/character-count.d.ts",
+      "default": "./dist/components/ui/character-count.js"
+    },
     "./checkbox": {
       "types": "./dist/components/ui/checkbox.d.ts",
       "default": "./dist/components/ui/checkbox.js"
@@ -381,6 +385,10 @@
       "types": "./dist/components/ui/input.d.ts",
       "default": "./dist/components/ui/input.js"
     },
+    "./input-group": {
+      "types": "./dist/components/ui/input-group.d.ts",
+      "default": "./dist/components/ui/input-group.js"
+    },
     "./kbd": {
       "types": "./dist/components/ui/kbd.d.ts",
       "default": "./dist/components/ui/kbd.js"
@@ -445,6 +453,10 @@
       "types": "./dist/lib/money.d.ts",
       "default": "./dist/lib/money.js"
     },
+    "./native-select": {
+      "types": "./dist/components/ui/native-select.d.ts",
+      "default": "./dist/components/ui/native-select.js"
+    },
     "./nav-item-classes": {
       "types": "./dist/lib/nav-item-classes.d.ts",
       "default": "./dist/lib/nav-item-classes.js"
@@ -488,6 +500,10 @@
     "./particles": {
       "types": "./dist/components/effects/particles.d.ts",
       "default": "./dist/components/effects/particles.js"
+    },
+    "./password-field": {
+      "types": "./dist/components/ui/password-field.d.ts",
+      "default": "./dist/components/ui/password-field.js"
     },
     "./path-pulse": {
       "types": "./dist/lib/path-pulse.d.ts",
@@ -668,6 +684,10 @@
     "./spinner": {
       "types": "./dist/components/ui/spinner.d.ts",
       "default": "./dist/components/ui/spinner.js"
+    },
+    "./split-button": {
+      "types": "./dist/components/ui/split-button.d.ts",
+      "default": "./dist/components/ui/split-button.js"
     },
     "./split-text": {
       "types": "./dist/components/effects/split-text.d.ts",

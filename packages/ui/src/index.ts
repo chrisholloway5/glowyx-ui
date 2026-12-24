@@ -347,6 +347,12 @@ export {
   type CardTitleProps,
 } from "./components/ui/card.js";
 export {
+  CharacterCount,
+  type CharacterCountOwnProps,
+  type CharacterCountProps,
+  type CharacterCountValue,
+} from "./components/ui/character-count.js";
+export {
   Checkbox,
   CheckboxGroup,
   type CheckboxGroupProps,
@@ -663,6 +669,24 @@ export {
   type InlineMessageProps,
 } from "./components/ui/inline-message.js";
 export { Input, type InputOwnProps, type InputProps } from "./components/ui/input.js";
+export {
+  InputGroup,
+  InputGroupAddon,
+  type InputGroupAddonOwnProps,
+  type InputGroupAddonProps,
+  InputGroupButton,
+  type InputGroupButtonOwnProps,
+  type InputGroupButtonProps,
+  InputGroupInput,
+  type InputGroupInputProps,
+  type InputGroupOwnProps,
+  type InputGroupProps,
+  InputGroupText,
+  InputGroupTextarea,
+  type InputGroupTextareaProps,
+  type InputGroupTextOwnProps,
+  type InputGroupTextProps,
+} from "./components/ui/input-group.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
@@ -713,6 +737,17 @@ export {
   MenuTrigger,
   type MenuTriggerProps,
 } from "./components/ui/menu.js";
+export {
+  NativeSelect,
+  NativeSelectGroup,
+  type NativeSelectGroupProps,
+  type NativeSelectMultipleProps,
+  NativeSelectOption,
+  type NativeSelectOptionProps,
+  type NativeSelectOwnProps,
+  type NativeSelectProps,
+  type NativeSelectSingleProps,
+} from "./components/ui/native-select.js";
 export {
   NavList,
   NavListAction,
@@ -793,6 +828,13 @@ export {
   type PaginationProps,
   type PaginationStepOwnProps,
 } from "./components/ui/pagination.js";
+export {
+  PasswordField,
+  type PasswordFieldLabels,
+  type PasswordFieldOwnProps,
+  type PasswordFieldProps,
+  type PasswordFieldRevealedDetails,
+} from "./components/ui/password-field.js";
 export {
   Popover,
   PopoverClose,
@@ -1004,6 +1046,18 @@ export {
 } from "./components/ui/slider.js";
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
 export { Spinner, type SpinnerOwnProps, type SpinnerProps } from "./components/ui/spinner.js";
+export {
+  SplitButton,
+  SplitButtonAction,
+  type SplitButtonActionProps,
+  SplitButtonMenu,
+  type SplitButtonMenuOwnProps,
+  type SplitButtonMenuProps,
+  type SplitButtonOwnProps,
+  type SplitButtonProps,
+  SplitButtonTrigger,
+  type SplitButtonTriggerProps,
+} from "./components/ui/split-button.js";
 export { Stack, type StackOwnProps, type StackProps } from "./components/ui/stack.js";
 export {
   Stat,
