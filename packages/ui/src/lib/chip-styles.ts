@@ -50,6 +50,9 @@ export const chipClasses = {
     "disabled:pointer-events-none forced-colors:disabled:text-[GrayText]",
     "[&_svg]:pointer-events-none [&_svg]:size-3 [&_svg]:shrink-0",
   ].join(" "),
-  /** A value that can't stay as it is. Add it after `tone`. Dashed, so it doesn't rest on colour alone. */
-  invalid: "border-dashed border-destructive text-destructive",
+  /**
+   * A value that can't stay as it is. Add it after `tone`. Dashed, so it doesn't rest on colour
+   * alone, and with the page's fill, because the red text is too weak on a soft field's chip.
+   */
+  invalid: "border-dashed border-destructive bg-background text-destructive",
 };

@@ -37,6 +37,9 @@ describe("chipClasses", () => {
     expect(classes).toEqual(expect.arrayContaining(["border", ...invalid.split(" ")]));
     expect(classes).not.toContain("border-border");
     expect(classes).not.toContain("text-foreground");
+    // The red has 4.5:1 on the page, but not on the fill of a chip in a soft field.
+    expect(classes).toContain("bg-background");
+    expect(classes).not.toContain("bg-(--chip-bg,var(--muted))");
   });
 
   it("stands out from a soft field, whose fill is the chip's own", () => {
