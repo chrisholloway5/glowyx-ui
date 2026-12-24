@@ -31,41 +31,41 @@ const MB = 1_000_000;
 /**
  * What a page may weigh, by its kind: what the heaviest one weighs, and 5 to 10% of room. Script is
  * what a visitor waits for. Every page has 137 kB of Next.js and React and about 40 of our header,
- * and one in the docs 28 more for the sidebar. HTML travels gzipped, at a tenth of its size: about
+ * and one in the docs 12 more for the sidebar. HTML travels gzipped, at a tenth of its size: about
  * half of it is the class names of our components. As it is, it counts for the whole site, by its
  * average.
  */
 export const limits = {
   drawn: {
     title: "Component",
-    // Period Picker has calendars, a select, tabs and the charts of its examples. Button's page has 250 kB.
-    script: 450 * kB,
+    // Period Picker has calendars, a select, tabs and the charts of its examples. Button's page has 235 kB.
+    script: 430 * kB,
     // Year Calendar draws three years, and each of their days has its class names.
     html: 1_290 * kB,
     // The curves and the tables of four Ridgeline Charts: numbers that differ hardly shrink.
     gz: 110 * kB,
-    average: { script: 305 * kB, html: 500 * kB },
+    average: { script: 288 * kB, html: 500 * kB },
   },
   plain: {
     title: "Hook, theme, font",
     // Preset Field shows a form with a select, a number field and a segmented control.
-    script: 335 * kB,
+    script: 318 * kB,
     // Preset Brand shows each of its eighteen colours on the same card, field, switches and buttons.
     html: 715 * kB,
     // The code of all the files that Use Data Table brings along.
     gz: 43 * kB,
   },
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
-  template: { title: "Template", script: 255 * kB, html: 235 * kB, gz: 27 * kB },
-  alone: { title: "Template alone", script: 330 * kB, html: 180 * kB, gz: 23 * kB },
+  template: { title: "Template", script: 240 * kB, html: 235 * kB, gz: 27 * kB },
+  alone: { title: "Template alone", script: 314 * kB, html: 180 * kB, gz: 23 * kB },
   // The names of 1,245 icons, to find one as you type, and a select and a slider for their look.
-  list: { title: "List", script: 340 * kB, html: 455 * kB, gz: 46 * kB },
+  list: { title: "List", script: 323 * kB, html: 455 * kB, gz: 46 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
-  guide: { title: "Guide", script: 280 * kB, html: 335 * kB, gz: 37 * kB },
+  guide: { title: "Guide", script: 260 * kB, html: 365 * kB, gz: 39 * kB },
   // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
-  tool: { title: "Theme maker", script: 445 * kB, html: 280 * kB, gz: 31 * kB },
+  tool: { title: "Theme maker", script: 423 * kB, html: 280 * kB, gz: 31 * kB },
   // As it goes live, with all its pictures and with what npm has, it is heavier than in a pull request.
-  landing: { title: "Landing page", script: 250 * kB, html: 270 * kB, gz: 38 * kB },
+  landing: { title: "Landing page", script: 232 * kB, html: 270 * kB, gz: 38 * kB },
 } as const satisfies Readonly<Record<string, Limit>>;
 
 export type PageKind = keyof typeof limits;
