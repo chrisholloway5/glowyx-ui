@@ -71,7 +71,7 @@ gh pr create --base main --title "Release 0.2.0" --body "Sets the version and pu
 
 Merge it when CI is green, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
 
-**One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. Whatever is added to it after that brings no changeset, but a line in the 0.2.0 section of the changelog.
+**One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. If something with a changeset has to follow after all, undo that commit with `git revert`, add the rest, and run the commands again.
 
 **Now merge nothing else until the GitHub Release is out,** except a fix that this release needs. Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
 
