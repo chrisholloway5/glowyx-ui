@@ -1727,7 +1727,8 @@ const chartRows = {
   },
   format: {
     type: "Intl.NumberFormatOptions",
-    description: 'How values are written as text, such as { style: "currency", currency: "USD" }.',
+    description:
+      'How values are written as text, such as { style: "currency", currency: "USD" }. They are rounded as Intl.NumberFormat does by default, which writes 0.09% as 0%: for shares below 1%, pass { style: "percent", maximumFractionDigits: 2 }.',
   },
   locale: {
     type: "Intl.LocalesArgument",
@@ -3368,7 +3369,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass className to limit it, such as max-w-md. Without Tailwind, write style={{ maxWidth: "28rem" }} instead.`,
+        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass className to limit it, such as max-w-md. Without Tailwind, write style={{ maxWidth: "28rem" }} instead. To centre a donut, give it a width under 24rem, such as w-72: its ring then stands in the middle, above the legend.`,
       ),
       chartColoursNote,
     ],
