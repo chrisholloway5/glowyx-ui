@@ -270,7 +270,7 @@ function Fills({ kinds }: { kinds: readonly Kind[] }) {
   });
 }
 
-const chosenDay = [
+const chosenClasses = [
   "bg-primary text-primary-foreground [print-color-adjust:exact]",
   "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
@@ -282,7 +282,13 @@ const range = {
   end: "start-0 end-1/2",
 };
 
-function DayCell({ day, interactive }: { day: Day; interactive: boolean }) {
+interface DayCellProps {
+  day: Day;
+  interactive: boolean;
+  selectable: boolean;
+}
+
+function DayCell({ day, interactive, selectable }: DayCellProps) {
   const { date, text, name, hint, kinds, chosen, preview } = day;
   const isFilled = chosen !== undefined && chosen !== "middle" && !preview;
   const signed = kinds.filter((kind) => kind.signed).slice(0, 3);
@@ -299,7 +305,8 @@ function DayCell({ day, interactive }: { day: Day; interactive: boolean }) {
       {...(interactive && {
         role: "gridcell",
         tabIndex: day.tab ? 0 : -1,
-        "aria-selected": chosen !== undefined && !preview,
+        // "Not selected" would promise a choice where a press only opens something.
+        "aria-selected": selectable ? chosen !== undefined && !preview : undefined,
         "aria-disabled": day.unavailable || undefined,
       })}
       className={cn(
@@ -334,7 +341,7 @@ function DayCell({ day, interactive }: { day: Day; interactive: boolean }) {
           day.unavailable &&
             "text-muted-foreground opacity-50 forced-colors:text-[GrayText] forced-colors:opacity-100",
           day.unavailable && !day.beyond && "line-through",
-          isFilled && chosenDay,
+          isFilled && chosenClasses,
         )}
       >
         {text}
@@ -371,6 +378,7 @@ interface MonthProps {
   /** `null` is a place without a day. */
   weeks: readonly (readonly (Day | null)[])[];
   interactive: boolean;
+  selection: "none" | "single" | "range";
   disabled: boolean;
   busy: boolean;
   /** Its name is a button. The calendar listens to it. */
@@ -390,6 +398,7 @@ const Month = memo(
     heads,
     weeks,
     interactive,
+    selection,
     disabled,
     busy,
     pressable,
@@ -428,7 +437,11 @@ const Month = memo(
           data-slot="year-calendar-grid"
           aria-label={label}
           aria-busy={busy || undefined}
-          {...(interactive && { role: "grid", "aria-disabled": disabled || undefined })}
+          {...(interactive && {
+            role: "grid",
+            "aria-disabled": disabled || undefined,
+            "aria-multiselectable": selection === "range" || undefined,
+          })}
           className="w-full table-fixed border-collapse"
         >
           <thead data-slot="year-calendar-weekdays">
@@ -453,7 +466,12 @@ const Month = memo(
               <tr key={row} data-slot="year-calendar-week">
                 {week.map((day, column) =>
                   day ? (
-                    <DayCell key={day.date} day={day} interactive={interactive} />
+                    <DayCell
+                      key={day.date}
+                      day={day}
+                      interactive={interactive}
+                      selectable={selection !== "none"}
+                    />
                   ) : (
                     <td
                       // biome-ignore lint/suspicious/noArrayIndexKey: an empty place is only a place
@@ -513,6 +531,7 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
     now,
     labels,
     onBlur,
+    onMouseDown,
     className,
     ...props
   },
@@ -777,6 +796,7 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
       // Always six weeks, so that three rows of months stay in line.
       weeks: [...weeks, ...blank.slice(weeks.length)],
       interactive,
+      selection,
       disabled,
       busy: loading || !month,
       pressable: onMonthPress !== undefined && month !== null,
@@ -824,6 +844,15 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
         const { activeElement } = currentTarget.getRootNode() as Document | ShadowRoot;
         // Somebody who looks something up in another window comes back to a range that is half chosen.
         if (!currentTarget.contains(relatedTarget) && activeElement !== target) setAnchor(null);
+      }}
+      onMouseDown={(event) => {
+        onMouseDown?.(event);
+        const pressed = (event.target as Element).closest<HTMLElement>("button, [tabindex]");
+        if (anchor === null || event.defaultPrevented || pressed?.matches("[data-date]")) return;
+        // Safari gives a pressed button no focus, and a press between two days takes it from the
+        // calendar. Neither is leaving it, which would give up the first day.
+        event.preventDefault();
+        if (pressed && event.currentTarget.contains(pressed)) pressed.focus();
       }}
       {...props}
     >

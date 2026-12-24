@@ -349,6 +349,27 @@ describe("a range", () => {
     expect(selected()).toEqual([]);
   });
 
+  it("keeps its first day when somebody presses beside the days", async () => {
+    render(<Year year={undefined} selection="range" />);
+    await userEvent.click(cell("2026-12-30"));
+    await userEvent.click(document.querySelector("[data-slot=year-calendar-gap]") as Element);
+    expect(selected()).toEqual(["2026-12-30"]);
+    // Safari gives a pressed button no focus by itself.
+    const next = screen.getByRole("button", { name: "Next year" });
+    fireEvent.mouseDown(next.firstElementChild as Element);
+    expect(next).toHaveFocus();
+    expect(selected()).toEqual(["2026-12-30"]);
+  });
+
+  it("is a choice of several days, and days that are only pressed are none", () => {
+    const { rerender } = render(<Year selection="range" />);
+    expect(screen.getAllByRole("grid")[0]).toHaveAttribute("aria-multiselectable", "true");
+    expect(cell("2026-03-10")).toHaveAttribute("aria-selected", "false");
+    rerender(<Year onDayPress={() => {}} />);
+    expect(screen.getAllByRole("grid")[0]).not.toHaveAttribute("aria-multiselectable");
+    expect(cell("2026-03-10")).not.toHaveAttribute("aria-selected");
+  });
+
   it("says what comes next to screen readers", async () => {
     render(<Year selection="range" />);
     fireEvent.click(cell("2026-03-10"));
