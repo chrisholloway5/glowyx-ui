@@ -16,7 +16,7 @@ export function PageHeader({ title, children }: { title: string; children: React
           </Fragment>
         ))}
       </h1>
-      <p className="max-w-[40rem] text-lg text-muted-foreground">{children}</p>
+      <p className="max-w-[40rem] text-pretty text-lg text-muted-foreground">{children}</p>
     </header>
   );
 }
@@ -50,30 +50,31 @@ export function SubHeading({ id, children }: { id?: string; children: ReactNode 
 }
 
 export function P({ children }: { children: ReactNode }) {
-  return <p className="max-w-[36rem] leading-7">{children}</p>;
+  return <p className="max-w-[36rem] text-pretty leading-7">{children}</p>;
 }
 
-/** Text alone, and little enough of it to stand on one line of a phone. */
-function isShort(children: ReactNode): boolean {
+/** How long it is, for text alone. */
+function lengthOf(children: ReactNode): number {
   const parts = Children.toArray(children);
-  return (
-    parts.every((part) => typeof part === "string" || typeof part === "number") &&
-    parts.join("").length <= 24
-  );
+  return parts.every((part) => typeof part === "string" || typeof part === "number")
+    ? parts.join("").length
+    : Number.POSITIVE_INFINITY;
 }
 
-/** Short code moves to the next line whole, so that `--primary` never breaks after its dashes. */
+/**
+ * Short code moves to the next line whole, so that `--primary` never breaks after its dashes. It stays a
+ * part of its line: as a box of its own it would part from the full stop behind it. On a phone with
+ * large text only the shortest has room to be whole.
+ */
 export function InlineCode({ children }: { children: ReactNode }) {
+  const length = lengthOf(children);
   return (
     <code
       // Code runs from left to right in every language.
       dir="ltr"
       className={cn(
-        "wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]",
-        isShort(children)
-          ? // As a box of its own it would part from the full stop behind it, which only a phone needs.
-            "leading-snug max-sm:inline-block max-sm:max-w-full sm:whitespace-nowrap"
-          : "box-decoration-clone",
+        "box-decoration-clone wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]",
+        length <= 24 && (length <= 13 ? "whitespace-nowrap" : "sm:whitespace-nowrap"),
       )}
     >
       {children}

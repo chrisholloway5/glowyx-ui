@@ -22,17 +22,19 @@ describe("InlineCode", () => {
   const classes = (...children: ReactNode[]) =>
     renderToStaticMarkup(createElement(InlineCode, null, ...children));
 
-  it("moves short code to the next line whole, and draws its box round each piece of long code", () => {
-    expect(classes("--primary")).toMatch(/inline-block max-sm:max-w-full/);
-    expect(classes("x".repeat(24))).toContain("inline-block");
-    expect(classes("x".repeat(25))).toContain("box-decoration-clone");
-    expect(classes("x".repeat(25))).not.toContain("inline-block");
+  it("keeps short code whole, on a phone only the shortest, and never as a box of its own", () => {
+    expect(classes("--primary")).toMatch(/[" ]whitespace-nowrap/);
+    expect(classes("x".repeat(14))).toMatch(/[" ]sm:whitespace-nowrap/);
+    expect(classes("x".repeat(24))).toMatch(/[" ]sm:whitespace-nowrap/);
+    expect(classes("x".repeat(25))).not.toContain("whitespace-nowrap");
+    // A full stop behind such a box begins the next line.
+    expect(classes("--primary") + classes("x".repeat(25))).not.toContain("inline-block");
   });
 
   it("measures all of its text together, and takes anything else for long", () => {
-    expect(classes("@/components/ui/", "dialog")).toContain("inline-block");
-    expect(classes("@/components/ui/", "alert-dialog")).toContain("box-decoration-clone");
-    expect(classes(<b key="b">x</b>)).toContain("box-decoration-clone");
+    expect(classes("@/components/ui/", "dialog")).toContain("nowrap");
+    expect(classes("@/components/ui/", "alert-dialog")).not.toContain("nowrap");
+    expect(classes(<b key="b">x</b>)).not.toContain("nowrap");
   });
 });
 
