@@ -47,7 +47,7 @@ const endings: readonly (readonly [FileKind, string])[] = [
 
 /** Files that are known by their whole name. */
 const names: readonly (readonly [FileKind, RegExp])[] = [
-  ["text", /^(readme|licen[cs]e|copying|notice|authors|contributors|changelog|todo)$/],
+  ["text", /^(readme|licen[cs]e|copying|notice|authors|contributors|changelog|todo|\.env\..+)$/],
   ["code", /^(makefile|dockerfile|jenkinsfile|gemfile|rakefile)$/],
 ];
 
@@ -60,20 +60,22 @@ const types: readonly (readonly [FileKind, RegExp])[] = [
   ["font", /^font\/|\/(x-)?font-|fontobject$/],
   ["model", /^model\//],
   ["pdf", /\/(x-)?pdf$/],
-  ["sheet", /ms-excel|spreadsheet|\/(csv|tab-separated-values)$|iwork-numbers|apple\.numbers/],
+  ["sheet", /ms-excel|spreadsheet|\/((x-)?csv|tab-separated-values)$|iwork-numbers|apple\.numbers/],
   ["slides", /powerpoint|presentation|iwork-keynote|apple\.keynote/],
   [
     "document",
     /msword|ms-word|wordprocessing|opendocument\.text|google-apps\.document|\/rtf$|\/epub|iwork-pages|apple\.pages/,
   ],
+  ["code", /\/(html|css|xhtml\+xml|wasm|x-sh|x-httpd-php|x-ipynb\+json)$|(java|type|ecma)script/],
   [
-    "code",
-    /\/(html|css|xhtml\+xml|wasm|x-sh|x-httpd-php)$|(java|type|ecma)script|^text\/x-(?!log|markdown)/,
+    "data",
+    /[/+-](json|xml|yaml|toml|sql|sqlite3|ndjson|jsonlines)$|\/(calendar|(x-)?vcard|x-vcalendar)$|parquet/,
   ],
-  ["data", /[/+-](json|xml|yaml|toml|sql|sqlite3|ndjson|jsonlines)$|\/(calendar|vcard)$|parquet/],
+  // After the data, for text/x-yaml and text/x-sql: the rest of text/x-… are languages to program in.
+  ["code", /^text\/x-(?!log|markdown|rst|tex)/],
   [
     "archive",
-    /\/(x-)?(zip|gzip|tar|bzip2?|xz|zstd|7z|rar|zip-compressed)\b|\.rar$|java-archive|diskimage|iso9660/,
+    /\/(x-)?(zip|gzip|tar|bzip2?|xz|zstd|7z|rar|zip-compressed)\b|\.rar$|(java|package)-archive|diskimage|iso9660/,
   ],
   ["text", /^text\//],
 ];

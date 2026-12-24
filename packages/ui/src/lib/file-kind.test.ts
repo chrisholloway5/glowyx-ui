@@ -20,6 +20,7 @@ describe("fileKind", () => {
     ["chair.glb", "model"],
     // Names without an ending, or with nothing but one.
     [".gitignore", "text"],
+    [".env.local", "text"],
     ["README", "text"],
     ["Dockerfile", "code"],
     ["photo.", "other"],
@@ -70,6 +71,15 @@ describe("fileKind", () => {
     ["application/x-gzip", "archive"],
     ["application/font-woff", "font"],
     ["model/gltf-binary", "model"],
+    ["application/vnd.android.package-archive", "archive"],
+    // Older names of types, which some systems still give.
+    ["text/x-csv", "sheet"],
+    ["text/x-vcard", "data"],
+    ["text/x-yaml", "data"],
+    ["text/x-sql", "data"],
+    ["text/x-tex", "text"],
+    ["text/x-rst", "text"],
+    ["application/x-ipynb+json", "code"],
     ["inode/directory", "folder"],
   ])("the type %s is %s", (type, kind) => {
     expect(fileKind("", type)).toBe(kind);
