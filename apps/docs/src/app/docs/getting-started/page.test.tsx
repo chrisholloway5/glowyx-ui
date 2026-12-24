@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -13,22 +14,14 @@ const styles = join(import.meta.dirname, "../../../../../../packages/ui/src/styl
 const exported = new Set(Object.keys(glowyx));
 
 let html: string;
+let page: Document;
 let snippets: string[];
 
 beforeAll(async () => {
   const { prelude } = await prerender(<GettingStarted />);
   html = await new Response(prelude).text();
-  snippets = [...html.matchAll(/<pre[^>]*>(.*?)<\/pre>/gs)].map(([, code = ""]) =>
-    code
-      .replace(/<[^>]*>/g, "")
-      .replace(/&#x([\da-f]+);/gi, (_, hex: string) =>
-        String.fromCodePoint(Number.parseInt(hex, 16)),
-      )
-      .replaceAll("&lt;", "<")
-      .replaceAll("&gt;", ">")
-      .replaceAll("&quot;", '"')
-      .replaceAll("&amp;", "&"),
-  );
+  page = new DOMParser().parseFromString(html, "text/html");
+  snippets = [...page.querySelectorAll("pre")].map((pre) => pre.textContent);
 });
 
 /** The one snippet of the page that holds `text`. */
@@ -93,9 +86,8 @@ describe("Getting started", () => {
 
   it("names only variables that the theme sets", () => {
     const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
-    const named = [...html.replace(/<[^>]*>/g, "").matchAll(/(?<![\w-])--[a-z][\w-]*/g)].map(
-      ([name]) => name,
-    );
+    const text = page.body.textContent;
+    const named = [...text.matchAll(/(?<![\w-])--[a-z][\w-]*/g)].map(([name]) => name);
     expect(named).toContain("--popup-shadow");
     expect(named.filter((name) => !tokens.includes(`${name}: `))).toEqual([]);
   });
@@ -123,17 +115,16 @@ describe("Getting started", () => {
   });
 
   it("links to every section in order, and to nothing that isn't there", () => {
-    const text = (inner = "") => inner.replace(/<[^>]*>/g, "");
-    const nav = html.match(/<nav aria-label="On this page">(.*?)<\/nav>/s)?.[1] ?? "";
-    const links = [...nav.matchAll(/<a href="#([^"]+)"[^>]*>(.*?)<\/a>/gs)];
-    const headings = [...html.matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)];
+    const links = [...page.querySelectorAll('nav[aria-label="On this page"] a')];
+    const headings = [...page.querySelectorAll("h2[id]")];
     expect(headings.length).toBeGreaterThan(0);
-    expect(links.map(([, id, title]) => [id, text(title)])).toEqual(
-      headings.map(([, id, title]) => [id, text(title)]),
+    expect(links.map((link) => [link.getAttribute("href"), link.textContent])).toEqual(
+      headings.map((heading) => [`#${heading.id}`, heading.textContent]),
     );
-    const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
-    const targets = [...html.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
-    expect(targets.filter((id) => !ids.has(id))).toEqual([]);
+    const targets = [...page.querySelectorAll('a[href^="#"]')].map(
+      (link) => link.getAttribute("href")?.slice(1) ?? "",
+    );
+    expect(targets.filter((id) => !page.getElementById(id))).toEqual([]);
   });
 
   it("shows the three aliases that components.json needs", () => {
