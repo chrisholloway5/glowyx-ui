@@ -98,6 +98,52 @@ for (const [from, title] of [
   });
 }
 
+for (const mode of ["light", "dark"] as const) {
+  test(`a wrong address leads on to the docs, in the ${mode} theme chosen on the site`, async ({
+    page,
+    request,
+  }) => {
+    // GitHub Pages answers a wrong address with 404.html.
+    const body = await (await request.get("/404.html")).text();
+    await page.route("**/docs/components/buton/", (route) =>
+      route.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body }),
+    );
+    // The theme chosen on the site is the opposite of the system's.
+    await page.emulateMedia({ colorScheme: mode === "light" ? "dark" : "light" });
+    await page.addInitScript((theme) => localStorage.setItem("glowyx-theme", theme), mode);
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/docs/components/buton/");
+    await expect(page).toHaveTitle("Page not found | Glowyx UI");
+    const main = page.locator("main#content");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+    const colours = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.cssText = "background: var(--background); color: var(--foreground)";
+      document.body.append(probe);
+      const of = (el: Element) => [
+        getComputedStyle(el).backgroundColor,
+        getComputedStyle(el).color,
+      ];
+      return { body: of(document.body), theme: of(probe) };
+    });
+    expect(colours.body).toEqual(colours.theme);
+    await page.setViewportSize({ width: 320, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+    expect(errors).toEqual([]);
+
+    await expect(main.getByRole("link", { name: "Getting started" })).toHaveAttribute(
+      "href",
+      "/docs/getting-started/",
+    );
+    await main.getByRole("link", { name: "Components" }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/$/);
+    await expect(page.locator("main h1")).toHaveText("Components");
+  });
+}
+
 for (const width of [390, 1440]) {
   test(`a long command stops short of its Copy button at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
