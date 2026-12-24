@@ -54,7 +54,7 @@ describe("the mode for more contrast", () => {
   it.each(cases)("$name: words have 7:1 and lines 4.5:1, with every brand", ({ looks, mode }) => {
     for (const look of looks) {
       const values = lifted(look, mode);
-      expect(besideCharts(weak(values, { text: 6.95, edge: 4.5 }))).toEqual([]);
+      expect(besideCharts(weak(values, { text: 7, edge: 4.5 }))).toEqual([]);
       for (const surface of ["background", "card", "popover"]) {
         for (const line of ["border", "input", "ring"]) {
           const ratio = ratioOf(`var(--${line})`, `var(--${surface})`, values);

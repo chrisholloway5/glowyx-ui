@@ -19,13 +19,13 @@ export const fills = ["muted", "secondary", "accent"];
 
 /**
  * How much of its own colour a filled tone keeps by day and by night, in percent. The rest is the text
- * colour, and its label is the page. Yellow is light already, so it needs more by day and less by night.
+ * colour, and its label is the page. Yellow is light already, so it needs more by day and nothing by night.
  */
 export const tones: Readonly<Record<string, Shares>> = {
   primary: [50, 50],
   destructive: [50, 50],
   success: [50, 50],
-  warning: [30, 70],
+  warning: [30, 100],
   info: [50, 50],
 };
 /** Under the pointer and pressed, a tone goes on towards the text, so its label gets clearer. */

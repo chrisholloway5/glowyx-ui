@@ -91,7 +91,7 @@
     --warning: color-mix(
       in oklab,
       var(--glowyx-if-light, var(--glowyx-light-warning, oklch(0.84 0.16 85)) 30%)
-        var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)) 70%),
+        var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)) 100%),
       var(--foreground)
     );
     --warning-foreground: var(--background);
@@ -319,7 +319,7 @@
       --warning: color-mix(
         in oklab,
         var(--glowyx-if-light, var(--glowyx-light-warning, oklch(0.84 0.16 85)) 30%)
-          var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)) 70%),
+          var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)) 100%),
         var(--foreground)
       );
       --warning-foreground: var(--background);
