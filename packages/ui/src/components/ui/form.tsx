@@ -101,8 +101,9 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
       }}
       {...props}
     >
-      {children}
+      {/* First, because space-y-* and divide-y give every child but the last a margin or a line. */}
       <span ref={spokenRef} data-slot="form-live-error" aria-live="polite" className="sr-only" />
+      {children}
     </BaseForm>
   );
   // biome-ignore lint/suspicious/noExplicitAny: the same as FormProps

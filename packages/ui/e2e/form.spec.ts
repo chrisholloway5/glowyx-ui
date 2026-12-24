@@ -89,6 +89,24 @@ test("Enter in the first wrong field says its error, as the focus is there alrea
   await expect(taken).toBeFocused();
 });
 
+test("space and lines between a Form's children leave out the one after the last", async ({
+  page,
+}) => {
+  // What space-y-* and divide-y are in Tailwind 4.
+  await open(page, {
+    host: ".lines > :not(:last-child) { margin-block-end: 9px; border-block-end: 3px solid }",
+  });
+  const form = page.getByTestId("lines");
+  await expect(form.locator("[data-slot=field]")).toHaveCSS("margin-bottom", "9px");
+  await expect(form.getByRole("button")).toHaveCSS("margin-bottom", "0px");
+  // Nor does the live region take any room: the form ends where its button does.
+  const below = await form.evaluate((element) => {
+    const button = element.querySelector("button") as Element;
+    return element.getBoundingClientRect().bottom - button.getBoundingClientRect().bottom;
+  });
+  expect(below).toBe(0);
+});
+
 test("Form shows the error of every kind of control and focuses the first", async ({ page }) => {
   await open(page);
   const form = page.getByTestId("every");

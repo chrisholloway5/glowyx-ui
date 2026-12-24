@@ -275,6 +275,13 @@ if (root) {
       <Settings />
       <EveryControl />
       <Action />
+      <Form data-testid="lines" className="lines">
+        <Field>
+          <FieldLabel>Name</FieldLabel>
+          <Input />
+        </Field>
+        <Button type="submit">Send</Button>
+      </Form>
       <Options />
       <LongOptions />
       <LongText />
