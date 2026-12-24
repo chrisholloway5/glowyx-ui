@@ -82,6 +82,8 @@ describe("ImageMarks", () => {
       mark("box", { id: "bad", width: Number.NaN }),
       mark("pen", { id: "no points", points: undefined }),
       null as unknown as ImageMark,
+      mark("text", { id: "no words", text: { en: "Wrong" } as unknown as string }),
+      mark("number", { id: "a figure", text: 7 as unknown as string }),
       mark("box", { id: "good" }),
     ];
     const groups = [...svg(marks).querySelectorAll("g")].map((group) => group.dataset.mark);

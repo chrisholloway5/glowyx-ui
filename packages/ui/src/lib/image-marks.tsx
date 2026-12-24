@@ -168,6 +168,7 @@ const known = (marks: readonly ImageMark[]) =>
   marks.filter(
     (mark) =>
       types.includes(mark?.type) &&
+      typeof (mark.text ?? "") === "string" &&
       ((mark.type === "pen" && pointsOf(mark).length > 0) ||
         (mark.type !== "pen" && [mark.x, mark.y, mark.width, mark.height].every(isNumber))),
   );
