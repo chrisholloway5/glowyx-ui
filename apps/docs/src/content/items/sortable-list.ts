@@ -229,7 +229,7 @@ export default {
     {
       id: "group",
       title: "Several lists",
-      text: "Put them in a SortableGroup. The group has the `value`, `onValueChange`, `getItemLabel`, `orientation`, `handle`, `disabled`, `isItemDisabled`, `onReorder` and `labels` for all of them, and these do nothing on a list inside it. Each list has an `id`, which is its key in the value, and a `label`.",
+      text: "Put them in a SortableGroup. The group has the `value`, `onValueChange`, `getItemLabel`, `orientation`, `handle`, `disabled`, `isItemDisabled`, `onReorder` and `labels` for all of them, and these do nothing on a list inside it. Each list has an `id`, which is its key in the value, and a `label`. A list in the value that isn't on the page keeps its items and takes no others.",
     },
     {
       id: "tile-width",
@@ -248,7 +248,7 @@ export default {
       component: "SortableList",
       rows: list,
       inherits: {
-        text: "className, ref and any other attribute of a div go to the element around the list, aria-labelledby and aria-describedby to the list. In a Field, a list with a name takes the label and the description from there. See",
+        text: "className, ref and any other attribute of a div go to the element around the list, aria-labelledby and aria-describedby to the list. In a Field, a list with a name takes the label, the description and disabled from there. See",
         label: "Field",
         href: "/docs/components/field/",
       },
@@ -287,7 +287,7 @@ export default {
     {
       keys: "Alt + Arrow left, Alt + Arrow right",
       action:
-        "In a horizontal list or a grid: moves the item by one place. In a vertical list to the list before or after it in a SortableGroup.",
+        "In a horizontal list or a grid: moves the item by one place. In a vertical list to the list before or after it in a SortableGroup, but by one place where an item that stays put stands between others.",
     },
     { keys: "Escape", action: "During a drag: puts the item back." },
   ],

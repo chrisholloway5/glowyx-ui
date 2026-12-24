@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { StrictMode, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Field, FieldLabel } from "./field.js";
 import {
   SortableGroup,
   type SortableGroupProps,
@@ -251,6 +252,22 @@ describe("a fixed item", () => {
     expect(screen.getByText("Stays in place")).toBeInTheDocument();
   });
 
+  it("has the handle's className on its lock, so that both stand in the same place", () => {
+    render(
+      <SortableList label="Letters" defaultValue={["a", "b"]} isItemDisabled={first}>
+        {(id) => (
+          <SortableItem value={id}>
+            {id}
+            <SortableHandle className="ms-auto" />
+          </SortableItem>
+        )}
+      </SortableList>,
+    );
+    for (const handle of document.querySelectorAll("[data-slot=sortable-handle]")) {
+      expect(handle).toHaveClass("ms-auto");
+    }
+  });
+
   it("keeps the first place, and the others count with it", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const onReorder = vi.fn();
@@ -299,6 +316,43 @@ describe("in a form", () => {
       </form>,
     );
     expect([...new FormData(container.querySelector("form") as HTMLFormElement)]).toEqual([]);
+  });
+});
+
+describe("in a Field", () => {
+  it("takes its name from the label", () => {
+    render(
+      <Field>
+        <FieldLabel>Your letters</FieldLabel>
+        <List name="letters" />
+      </Field>,
+    );
+    expect(screen.getByRole("list", { name: "Your letters" })).toBeInTheDocument();
+  });
+
+  it("can't be moved while the Field is disabled", () => {
+    render(
+      <Field disabled>
+        <FieldLabel>Your letters</FieldLabel>
+        <List name="letters" handle="item" />
+      </Field>,
+    );
+    expect(handle("a")).toBeDisabled();
+    pointer("pointerdown", screen.getAllByRole("listitem")[0] as Element, 10, 20);
+    pointer("pointermove", window, 10, 100);
+    drop();
+    expect(orderOf("Your letters")).toBe("abcd");
+  });
+
+  it("tells the Field that somebody was in it", () => {
+    render(
+      <Field data-testid="field">
+        <List name="letters" />
+      </Field>,
+    );
+    act(() => handle("a").focus());
+    act(() => handle("a").blur());
+    expect(screen.getByTestId("field")).toHaveAttribute("data-touched");
   });
 });
 
@@ -361,6 +415,33 @@ describe("SortableGroup", () => {
       "Move down",
       "Move to done",
     ]);
+  });
+
+  it("offers no list that isn't in the page, and keeps what is in it", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <SortableGroup
+        defaultValue={{ ...start, archive: ["z"] }}
+        getItemLabel={upper}
+        onValueChange={onValueChange}
+      >
+        <SortableList id="today" label="Today">
+          {(id) => (
+            <SortableItem value={id}>
+              <SortableHandle />
+            </SortableItem>
+          )}
+        </SortableList>
+      </SortableGroup>,
+    );
+    await userEvent.click(handle("a"));
+    expect((await screen.findAllByRole("menuitem")).map((entry) => entry.textContent)).toEqual([
+      "Move down",
+    ]);
+    await userEvent.click(screen.getByRole("menuitem", { name: "Move down" }));
+    expect(onValueChange).toHaveBeenCalledWith({
+      ...{ today: ["b", "a"], later: ["c"], done: [], archive: ["z"] },
+    });
   });
 
   it("is controlled by its owner, and hands back every list", () => {

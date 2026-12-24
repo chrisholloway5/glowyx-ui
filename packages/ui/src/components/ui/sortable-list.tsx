@@ -34,7 +34,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { FormValue } from "./form-value.js";
+import { FormValue, type FormValueField } from "./form-value.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger, type MenuTriggerProps } from "./menu.js";
 
 /** All words that a Sortable List writes. */
@@ -171,7 +171,8 @@ function useSortable<Id extends string>(
       id,
       label: names[id],
       items: movable(id),
-      accepts: (item, from) => canMove?.(item, from, id) ?? true,
+      // One that isn't in the page has no name yet, and nobody would see where the item went.
+      accepts: (item, from) => Object.hasOwn(names, id) && (canMove?.(item, from, id) ?? true),
     })),
     orientation: asGrid ? "grid" : orientation,
     grab,
@@ -286,8 +287,12 @@ export type SortableListProps<Id extends string = string> = Omit<
   SortableListOwnProps<Id>;
 
 /** Shows where the dragged item would land: the sizes of what stands before it, added up. */
-function useGap(list: RefObject<HTMLElement | null>, id: string, look: ListLook) {
-  const { engine, variant } = look;
+function useGap(
+  list: RefObject<HTMLElement | null>,
+  id: string,
+  engine: Engine,
+  variant: ListLook["variant"],
+) {
   const { dragging } = engine.order;
   const isOver = dragging?.over.group === id;
 
@@ -366,16 +371,18 @@ const Frame = forwardRef<HTMLDivElement, FrameProps>(function Frame(
 ) {
   const { orientation, order } = engine;
   const ids = engine.lists[list] ?? [];
-  const look: ListLook = { engine, list, variant, size, numbered };
   const items = useRef<HTMLElement>(null);
   const { ref: groupRef, ...groupProps } = order.groupProps(list);
   const listRef = useMergedRefs<HTMLElement>(items, groupRef);
-  useGap(items, list, look);
+  useGap(items, list, engine, variant);
 
-  const draw = (field?: { labelledBy?: string | undefined; describedBy?: string | undefined }) => {
-    const names = labelledBy ?? field?.labelledBy;
+  const draw = (field?: FormValueField) => {
+    const names = labelledBy ?? field?.["aria-labelledby"];
     const List = numbered ? "ol" : "ul";
-    return (
+    // A disabled Field says so only here.
+    const disabled = engine.disabled || field?.disabled === true;
+    const look: ListLook = { engine: { ...engine, disabled }, list, variant, size, numbered };
+    const drawn = (
       <List
         ref={listRef}
         data-slot="sortable-list-items"
@@ -383,7 +390,9 @@ const Frame = forwardRef<HTMLDivElement, FrameProps>(function Frame(
         role="list"
         aria-label={names ? undefined : ariaLabel}
         aria-labelledby={names}
-        aria-describedby={describedBy ?? field?.describedBy}
+        aria-describedby={describedBy ?? field?.["aria-describedby"]}
+        onFocus={field?.onFocus}
+        onBlur={field?.onBlur}
         {...groupProps}
         className={cn(
           listClasses.base,
@@ -400,6 +409,7 @@ const Frame = forwardRef<HTMLDivElement, FrameProps>(function Frame(
         ))}
       </List>
     );
+    return <ListContext.Provider value={look}>{drawn}</ListContext.Provider>;
   };
   // A press on the label of a Field leads to the first handle.
   const focusRef = {
@@ -418,7 +428,7 @@ const Frame = forwardRef<HTMLDivElement, FrameProps>(function Frame(
     {
       ...props,
       children: (
-        <ListContext.Provider value={look}>
+        <>
           {name === undefined ? (
             draw()
           ) : (
@@ -429,12 +439,7 @@ const Frame = forwardRef<HTMLDivElement, FrameProps>(function Frame(
               disabled={engine.disabled}
               focusRef={focusRef}
             >
-              {(field) =>
-                draw({
-                  labelledBy: field["aria-labelledby"],
-                  describedBy: field["aria-describedby"],
-                })
-              }
+              {draw}
             </FormValue>
           )}
           {ids.length === 0 && empty !== undefined && (
@@ -446,7 +451,7 @@ const Frame = forwardRef<HTMLDivElement, FrameProps>(function Frame(
             </div>
           )}
           {regions}
-        </ListContext.Provider>
+        </>
       ),
     },
     ref as ForwardedRef<HTMLElement>,
@@ -659,7 +664,11 @@ export const SortableItem = forwardRef<HTMLLIElement, SortableItemProps>(functio
       ),
     },
     merged as unknown as ForwardedRef<HTMLElement>,
-    fixed ? { "data-fixed": "" } : { ...dragProps, style: style as CSSProperties | undefined },
+    fixed
+      ? { "data-fixed": "" }
+      : engine.disabled
+        ? undefined
+        : { ...dragProps, style: style as CSSProperties | undefined },
   );
 });
 
@@ -713,7 +722,12 @@ export const SortableHandle = forwardRef<HTMLButtonElement, SortableHandleProps>
         <span
           data-slot="sortable-handle"
           data-fixed=""
-          className={cn(classes, variant !== "tiles" && "relative")}
+          className={cn(
+            classes,
+            variant !== "tiles" && "relative",
+            // It stands where the handles of the others do. A lock has no state to call a function with.
+            typeof className === "string" && className,
+          )}
         >
           <LockIcon aria-hidden="true" data-slot="sortable-handle-lock" className="size-3.5" />
           <span data-slot="sortable-handle-text" className="sr-only">
@@ -736,6 +750,7 @@ export const SortableHandle = forwardRef<HTMLButtonElement, SortableHandleProps>
           {...mergeProps<"button">(
             {
               ...dragProps,
+              ...(engine.disabled && { disabled: true }),
               // An only item has nowhere to go. It keeps the focus all the same: it may have just come.
               ...(idle && { "aria-disabled": true, onPointerDown: undefined }),
             },
