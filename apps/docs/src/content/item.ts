@@ -1,0 +1,263 @@
+import type * as Library from "glowyx-ui";
+import type { PropRow, PropsTable } from "./types.ts";
+
+/**
+ * What a piece of the library says about itself, in a file of its own: content/items/<id>.ts. Its
+ * page, its registry item, its place in every list and what is checked about it come from there.
+ *
+ * Such a file is read by the site and by plain Node (scripts/items/load.ts). So it holds data only,
+ * imports values from content/shared/ alone, and names a file with its ending. It ends in
+ * `as const satisfies Item`: a field that is missing, misspelled or of another type doesn't compile.
+ */
+export type Item =
+  | ComponentItem
+  | ChartItem
+  | EffectItem
+  | IconItem
+  | HookItem
+  | BlockItem
+  | ThemeItem
+  | FontItem
+  | LibItem;
+
+export type Kind = Item["kind"];
+
+/** The pieces that draw something from props. Each has a table of all its variants. */
+export type DrawnItem = ComponentItem | ChartItem | EffectItem | IconItem;
+
+/** The pieces with a page: all but shared code. */
+export type PageItem = Exclude<Item, LibItem>;
+
+/** A list with something in it. */
+export type Filled<T> = readonly [T, ...T[]];
+
+/** A value that glowyx-ui exports. A type isn't one. */
+export type PublicName = keyof typeof Library;
+
+interface Common {
+  /** The name of its files, and of its address. No other piece has it. */
+  id: string;
+  title: string;
+  /** One plain sentence: what it is for. Shown on its page, in every list and by the shadcn CLI. */
+  description: string;
+  /**
+   * The ids of the pieces somebody needs beside it that its files don't import. What they import is
+   * found by itself.
+   */
+  needs?: readonly string[];
+}
+
+interface WithPage extends Common {
+  /** Other names for it, and the jobs people have for it, the most wanted first. For the search. */
+  keywords: readonly string[];
+  /** Sections shown after Usage, in order. */
+  notes?: readonly Note[];
+}
+
+/** What `text` has between backticks is shown as code. `code` goes below it, as TSX unless `lang` says CSS. */
+export interface Note {
+  /** The section's address on the page. */
+  id: string;
+  title: string;
+  text: string;
+  code?: string;
+  lang?: "css";
+}
+
+export interface Key {
+  keys: string;
+  action: string;
+}
+
+interface WithUsage {
+  /** The names from glowyx-ui that the usage code needs. */
+  imports: Filled<PublicName>;
+  /** What the usage code needs from other packages. Printed after the import from glowyx-ui. */
+  usageImports?: readonly { from: string; names: Filled<string> }[];
+  /** The usage code, after its imports. */
+  usage: string;
+  /** Set when a server component can't render the usage code: it then starts with "use client". */
+  clientUsage?: true;
+  /** Files in src/examples, without .tsx, each named "<id>-<name>". The first opens the page. */
+  examples: Filled<string>;
+  /** A heading for an example whose file name doesn't give a good one. */
+  exampleTitles?: Readonly<Record<string, string>>;
+}
+
+interface Drawn extends WithPage, WithUsage {
+  props: Filled<PropsTable>;
+  /** What its props can make of it, drawn by src/variants/<id>.tsx. `null` when it has one look. */
+  variants: Variants | null;
+  keyboard?: readonly Key[];
+  accessibility: string;
+  /** What moves, what happens to it with reduced motion, and what it costs. */
+  motion?: string;
+  exceptions?: readonly CheckException[];
+  /** For a piece over the limit of its kind: the most its own code may weigh, in gzipped bytes. */
+  size?: { limit: number; why: string };
+}
+
+/** Its file: components/ui/<id>.tsx. */
+export interface ComponentItem extends Drawn {
+  kind: "component";
+  category:
+    | "forms"
+    | "dates"
+    | "data-display"
+    | "media"
+    | "navigation"
+    | "layout"
+    | "overlays"
+    | "feedback"
+    | "ai"
+    | "commerce"
+    | "typography";
+}
+
+/** Its file: components/charts/<id>.tsx. */
+export interface ChartItem extends Drawn {
+  kind: "chart";
+  category: "charts";
+}
+
+/** Its file: components/effects/<id>.tsx. */
+export interface EffectItem extends Drawn {
+  kind: "effect";
+  category: "text-effects" | "background-effects" | "interactive-effects";
+  motion: string;
+}
+
+/** An icon that moves or changes. Its file: components/icons/<id>.tsx. */
+export interface IconItem extends Drawn {
+  kind: "icon";
+  category: "icons";
+  motion: string;
+}
+
+/** A hook people import. Its file: hooks/<id>.ts. One that only our own components use is a `lib`. */
+export interface HookItem extends WithPage, WithUsage {
+  kind: "hook";
+  category: "hooks";
+  /** As TypeScript writes it: "useInView(ref: RefObject<Element | null>, options?: UseInViewOptions): boolean". */
+  signature: string;
+  /** Its parameters, and the options of each as "options.once". */
+  parameters: Readonly<Record<string, PropRow>>;
+  /** What it returns, and the rows of an object. */
+  returns: PropRow & { rows?: Readonly<Record<string, PropRow>> };
+  accessibility?: string;
+  motion?: string;
+  exceptions?: readonly CheckException[];
+  size?: { limit: number; why: string };
+}
+
+/**
+ * A section or a page to copy, in src/blocks/<id>/. <id>.tsx holds the component, whose name is the
+ * id in capitals and which takes no required prop. The folder's other files ship beside it.
+ */
+export interface BlockItem extends WithPage {
+  kind: "block";
+  category: "website-templates" | "app-templates" | "shop-templates";
+  /** Each region, with the ids of the pieces in it. Without it the page lists what the files import. */
+  builtWith?: Filled<{ region: string; components: Filled<string> }>;
+  /** What to change, and where. What stands between backticks is shown as code. */
+  makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
+  keyboard?: readonly Key[];
+  accessibility: string;
+  motion?: string;
+  exceptions?: readonly CheckException[];
+}
+
+/** Its file: themes/<id>.css, in the form of styles/tokens.css. */
+export interface ThemeItem extends WithPage {
+  kind: "theme";
+  category: "themes";
+}
+
+/** An openly licensed family. It has no file: this is all there is. */
+export interface FontItem extends WithPage {
+  kind: "font";
+  category: "typography";
+  font: {
+    /** As CSS names it: "Inter". */
+    family: string;
+    /** Its name in next/font/google: "JetBrains_Mono". */
+    import: string;
+    /** The variable that carries it. */
+    variable: "--font-sans" | "--font-serif" | "--font-mono" | "--font-heading";
+    /** What stands in for it while it loads: "ui-sans-serif, system-ui, sans-serif". */
+    fallback: string;
+    /** The package with its files, for an app without next/font. */
+    dependency: `@fontsource/${string}` | `@fontsource-variable/${string}`;
+    /** Left out for a variable font, which has them all. */
+    weights?: Filled<`${number}`>;
+    subsets: Filled<string>;
+    licence: "OFL-1.1" | "Apache-2.0" | "UFL-1.0";
+    /** The page that states the licence. */
+    source: `https://${string}`;
+  };
+}
+
+/**
+ * Code that several pieces share: a file in lib/, hooks/ or components/ that has a registry item and
+ * no page.
+ */
+export interface LibItem extends Common {
+  kind: "lib";
+  /** The names people import from glowyx-ui, types too. Without it, all of the file is our own business. */
+  exports?: Filled<string>;
+  /** Set when it only passes on what a copied project has already: it then has no registry item. */
+  packageOnly?: true;
+}
+
+export type VariantValue = string | number | boolean;
+
+/**
+ * The axes people choose along with props, each with all its values: only real differences, and a
+ * value with two names once. "state" may stand for several props, such as disabled and loading.
+ */
+export interface Variants {
+  axes: Readonly<Record<string, readonly [VariantValue, VariantValue, ...VariantValue[]]>>;
+  /** Combinations that make no sense. Each names some axes with the values it leaves out. */
+  except?: readonly {
+    when: Readonly<Record<string, Filled<VariantValue>>>;
+    why: string;
+  }[];
+}
+
+/** The props of src/variants/<id>.tsx: one value of each axis. Pass it `typeof` the piece's entry. */
+export type CombinationOf<T extends { variants: Variants }> = {
+  [Axis in keyof T["variants"]["axes"]]: T["variants"]["axes"][Axis][number];
+};
+
+/** What is checked about every example, block and table of variants. */
+export type CheckName =
+  /** Nothing in the console, in StrictMode, mounted twice. */
+  | "console"
+  /** axe with WCAG 2.2 AA, light and dark. */
+  | "axe"
+  /** No sideways scrolling at 320px, or for a block at 768px and 1280px too. */
+  | "narrow"
+  /** No sideways scrolling and nothing cut off with 200% text. */
+  | "large-text"
+  /** No sideways scrolling from right to left. */
+  | "rtl"
+  /** Everything that takes focus shows it and has a name. */
+  | "focus"
+  /** Nothing keeps moving with reduced motion. */
+  | "reduced-motion"
+  /** Nothing vanishes in forced colours. */
+  | "forced-colors"
+  /** axe in the wireframe mode, light and dark. */
+  | "wireframe"
+  /** Every element of ours with a class is marked as ours. */
+  | "marked"
+  /** Renders on a server and hydrates without a word, on React 18 and 19. */
+  | "server";
+
+/** A check that a piece can't pass for a good reason. */
+export interface CheckException {
+  check: CheckName;
+  /** The one example it is about. Without it, all of them and the table of variants. */
+  example?: string;
+  why: string;
+}

@@ -6,7 +6,6 @@ import type {
   AlertDialogContentProps,
   AlertDialogProps,
   AlertOwnProps,
-  AuroraOwnProps,
   AvatarFallbackProps,
   AvatarGroupProps,
   AvatarImageProps,
@@ -16,8 +15,6 @@ import type {
   BreadcrumbsEllipsisOwnProps,
   BreadcrumbsOwnProps,
   BreadcrumbsSeparatorProps,
-  ButtonOwnProps,
-  ButtonProps,
   CardProps,
   ChartSeries,
   CheckboxGroupProps,
@@ -41,8 +38,6 @@ import type {
   InputProps,
   KbdProps,
   LabelProps,
-  LineChartOwnProps,
-  LineChartSeries,
   MenuCheckboxItemProps,
   MenuContentProps,
   MenuItemProps,
@@ -99,36 +94,31 @@ import type {
   TooltipProviderProps,
   TooltipTriggerProps,
 } from "glowyx-ui";
-import type { ComponentDoc, PropDocs, PropRow } from "./types";
+import type { ChartItem, ComponentItem, EffectItem } from "./item.ts";
+import aurora from "./items/aurora.ts";
+import button from "./items/button.ts";
+import lineChart from "./items/line-chart.ts";
+import {
+  chartColoursCode,
+  chartColoursNote,
+  chartMotionNote,
+  chartRows,
+  chartSeriesRows,
+  layoutNote,
+} from "./shared/charts.ts";
+import { pausesNote } from "./shared/effects.ts";
+import {
+  baseUi,
+  classNameRow,
+  everyPropOf,
+  partsNote,
+  renderNote,
+  renderRow,
+} from "./shared/parts.ts";
+import type { Category, ComponentDoc, PropDocs, PropRow } from "./types.ts";
 
-const baseUi = (part: string) => `https://base-ui.com/react/components/${part}`;
-/** The elements a useRender part renders, which the note under its props table names. */
-type PartElement = "button" | "div" | "figure" | "kbd" | "label" | "nav" | "ol" | "span" | "table";
-export const renderNote = (element: PartElement) => ({
-  text: `Also takes any ${element} attribute. More on render in`,
-  label: "Base UI's useRender",
-  href: "https://base-ui.com/react/utils/use-render",
-});
-/** The note under the one props table of a component whose parts render different elements. */
-export const partsNote = {
-  ...renderNote("div"),
-  text: "Every part also takes render, className and any attribute of its element. More on render in",
-};
-const everyPropOf = (part: string, label: string) => ({
-  text: "Also takes every prop of",
-  label,
-  href: baseUi(part),
-});
+export { chartColoursCode, chartColoursNote, partsNote, renderNote };
 
-const renderRow: PropRow = {
-  type: "ReactElement | ((props, state) => ReactElement)",
-  description:
-    "Renders the part as another element or component, keeping its behaviour and styles.",
-};
-const classNameRow: PropRow = {
-  type: "string",
-  description: "Classes added after the component's own, so yours win.",
-};
 /** The Portal's `container` prop, for the part that renders `what` into it. */
 const containerRow = (what: string): PropRow => ({
   type: "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
@@ -165,42 +155,6 @@ const collisionPaddingRow = (popup: string): PropRow => ({
   default: "5",
   description: `How close ${popup} may come to the edge of the screen before it moves, in pixels.`,
 });
-
-const buttonOwnProps: PropDocs<ButtonOwnProps> = {
-  variant: {
-    type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
-    default: '"default"',
-    description: "How much the button stands out.",
-  },
-  size: {
-    type: '"sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
-    default: '"md"',
-    description:
-      'The height: sm 32px, md 40px, lg 44px. The icon sizes are squares: icon-xs 24px, icon-sm 32px, icon 40px, icon-lg 44px. Name them with an aria-label. To resize an icon, put a class such as size-5 on the icon itself. "default" is another name for "md", there for code written for shadcn/ui.',
-  },
-  loading: {
-    type: "boolean",
-    default: "false",
-    description:
-      "Shows a spinner, in place of an icon if there is one, and ignores clicks. The button keeps focus and its name.",
-  },
-};
-
-const buttonProps = {
-  ...buttonOwnProps,
-  type: {
-    type: '"button" | "submit" | "reset"',
-    default: '"button"',
-    description:
-      'A plain HTML button in a form submits it; this one does only with type="submit". A form with several fields needs one for Enter to submit it, too.',
-  },
-  focusableWhenDisabled: {
-    type: "boolean",
-    default: "false",
-    description:
-      "Keeps a disabled button in the Tab order. Without it, a tooltip on a disabled button shows for a mouse but never for the keyboard.",
-  },
-} satisfies Partial<PropDocs<ButtonProps>>;
 
 const inputOwnProps: PropDocs<InputOwnProps> = {
   size: {
@@ -1734,66 +1688,12 @@ const gradientTextProps: PropDocs<GradientTextOwnProps> = {
   },
 };
 
-const auroraProps: PropDocs<AuroraOwnProps> = {
-  colors: {
-    type: "readonly [string, string, string]",
-    default: "the theme's glows",
-    description: "One colour per layer of light.",
-  },
-  speed: {
-    type: "number",
-    default: "1",
-    description:
-      "Drift speed: 2 is twice as fast, and 0 or less holds the light where it is. At 1 a cycle takes 20 seconds. Another speed while the light moves puts it in another place.",
-  },
-  paused: {
-    type: "boolean",
-    default: "false",
-    description: "Holds the light where it is; it goes on from there.",
-  },
-  blur: {
-    type: "number",
-    default: "80",
-    description: "Softness of the light, in pixels. Lower it if scrolling feels heavy.",
-  },
-};
-
 /** The note Dialog, Alert Dialog and Drawer share, about the description each has. */
 const descriptionNote = (part: string) => ({
   id: "description",
   title: "Lists in the description",
   text: `${part} is a paragraph, so a list or a second paragraph inside it is invalid HTML. For those, give it \`render={<div />}\`.`,
 });
-
-/** The theme's chart colours, for an app whose own are too faint. */
-export const chartColoursCode = `:root {
-  --chart-1: oklch(0.5 0.22 265);
-  --chart-2: oklch(0.59 0.17 38);
-  --chart-3: oklch(0.65 0.13 82);
-  --chart-4: oklch(0.6 0.09 195);
-  --chart-5: oklch(0.42 0.14 330);
-}
-
-.dark {
-  --chart-1: oklch(0.7 0.16 265);
-  --chart-2: oklch(0.72 0.15 38);
-  --chart-3: oklch(0.87 0.14 90);
-  --chart-4: oklch(0.8 0.1 190);
-  --chart-5: oklch(0.6 0.15 330);
-}`;
-
-/** The note every chart page ends its notes with. */
-export const chartColoursNote = {
-  id: "chart-colours",
-  title: "Chart colours",
-  text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours. shadcn/ui's default chart colours are greys, and some are too faint for charts: put the ones below in their place, or check each of yours at 3:1 against the surface your charts sit on. Charts need whole colours, such as `hsl(12 76% 61%)`, in these variables and in `--muted-foreground`. A theme that came from Tailwind CSS v3 may hold bare numbers, such as `12 76% 61%`, which leave the charts without colours: move `hsl()` from `@theme` into the variables.",
-  code: chartColoursCode,
-  lang: "css" as const,
-};
-
-/** The motion note Bar Chart and Donut Chart share, about the parts each draws. */
-const chartMotionNote = (parts: "Bars" | "Segments") =>
-  `${parts} change over 150 ms when the data changes, and at once with reduced motion.`;
 
 /** For Toggle and Toggle Group. */
 const pressedColourNote = {
@@ -1802,114 +1702,6 @@ const pressedColourNote = {
   text: "A pressed toggle takes its border and its fill from `--primary`. A light brand colour, such as yellow, hardly shows on a light page: use a darker `--primary` there, or add `data-pressed:border-foreground` to the toggles. A pressed fill of your own needs the same colour under the pointer and while it is held down: `data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700`.",
 };
 
-/** A chart page's "Size and layout" note: its own size, what charts share, and its own right-to-left. */
-const layoutNote = (size: string, rightToLeft: string) => ({
-  id: "layout",
-  title: "Size and layout",
-  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content, and shrinks to nothing where only the content would give it one: in a flex row, in a flex column with \`items-center\`, and in a grid with \`place-items-center\`. There, give it \`w-full\` or a width, or \`flex-1\` in a row. ${rightToLeft}`,
-});
-
-/** The rows charts share. A table that lists its rows in its props' own order names each one, rather than spreading them. */
-const chartRows = {
-  label: {
-    type: "string",
-    description:
-      "Accessible name of the chart, and of its keyboard slider and table where it has them.",
-  },
-  description: {
-    type: "string",
-    description: "What the chart shows, read after its name.",
-  },
-  format: {
-    type: "Intl.NumberFormatOptions",
-    description:
-      'How values are written as text, such as { style: "currency", currency: "USD" }. They are rounded as Intl.NumberFormat does by default, which writes 0.09% as 0%: for shares below 1%, pass { style: "percent", maximumFractionDigits: 2 }.',
-  },
-  locale: {
-    type: "Intl.LocalesArgument",
-    default: "the visitor's",
-    description:
-      "The language numbers are written in. Without it they are in US English until the page hydrates, then in the visitor's language. Pass it to keep numbers in one language from the first paint.",
-  },
-  indexLabel: {
-    type: "string",
-    default: "the index field's name",
-    description: "Header of the table's first column.",
-  },
-  emptyLabel: {
-    type: "string",
-    default: '"No data"',
-    description: "Text shown, and read, when there is no data.",
-  },
-  noValueLabel: {
-    type: "string",
-    default: '"No data"',
-    description: "Text shown, and read, for a missing value.",
-  },
-} satisfies Record<string, PropRow>;
-
-const lineChartProps = {
-  data: {
-    type: "readonly T[]",
-    description:
-      "One row per point, in the order they are drawn. The chart never sorts. It is built for up to a few hundred rows, so aggregate larger data first.",
-  },
-  index: {
-    type: "LabelKey<T>",
-    description:
-      "The text or number field that names each row: shown as written on the x axis, in the tooltip and in the table. Format dates yourself, because there is no time scale.",
-  },
-  series: {
-    type: "LineChartSeries[]",
-    description:
-      "The number fields to draw, one line each, up to five. Their order sets the legend, the colours and the line styles. Past five they repeat, and the chart gets hard to read. In TypeScript, write as const after a list you keep in a constant.",
-  },
-  label: chartRows.label,
-  description: chartRows.description,
-  curve: {
-    type: '"smooth" | "linear"',
-    default: '"smooth"',
-    description:
-      "smooth passes through every point without overshooting; linear joins them with straight lines.",
-  },
-  legend: {
-    type: "boolean",
-    default: "more than one series",
-    description: "Shows the series' names above the plot.",
-  },
-  format: chartRows.format,
-  axisFormat: {
-    type: "Intl.NumberFormatOptions",
-    default: "format, with the decimals the ticks need",
-    description:
-      "How the y axis writes its ticks. By default numbers and money are compact, such as $1.5K, and units and percentages are written out.",
-  },
-  locale: chartRows.locale,
-  indexLabel: chartRows.indexLabel,
-  noValueLabel: chartRows.noValueLabel,
-  emptyLabel: chartRows.emptyLabel,
-} satisfies PropDocs<LineChartOwnProps<object>>;
-
-const lineChartSeriesProps = {
-  key: { type: "string", description: "The number field this series draws." },
-  label: {
-    type: "string",
-    description:
-      "Its name in the legend, the tooltip and the table, and in what screen readers read for each value.",
-  },
-  color: {
-    type: "string",
-    default: "var(--chart-<n>)",
-    description:
-      "Any CSS colour. Keep it at a contrast of 3:1 against the surface the chart sits on.",
-  },
-  area: {
-    type: "boolean",
-    default: "false",
-    description: "Fills the area under the line, fading to its base.",
-  },
-} satisfies PropDocs<LineChartSeries>;
-
 const barChartProps = {
   data: {
     type: "readonly T[]",
@@ -1917,7 +1709,7 @@ const barChartProps = {
       "One row per category, drawn as one bar for each series, in the order given. The chart never sorts. Columns need room: about 3px a row for one series, 8px for two and 12px for three, which fits 80, 30 or 20 rows on a phone. With less, bars cover each other, so aggregate the data first or use Line Chart.",
   },
   index: {
-    ...lineChartProps.index,
+    ...chartRows.index,
     description:
       "The text or number field that names each row: shown as written on the x axis, in the tooltip and in the table, or beside its bars in a horizontal chart. Format dates yourself, because there is no time scale.",
   },
@@ -1934,11 +1726,11 @@ const barChartProps = {
     description:
       "Columns over categories or time, or horizontal rows for ranked items with long names.",
   },
-  legend: lineChartProps.legend,
+  legend: chartRows.legend,
   format: chartRows.format,
   axisFormat: {
-    ...lineChartProps.axisFormat,
-    description: `${lineChartProps.axisFormat.description} Vertical only.`,
+    ...chartRows.axisFormat,
+    description: `${chartRows.axisFormat.description} Vertical only.`,
   },
   locale: chartRows.locale,
   indexLabel: {
@@ -1950,9 +1742,7 @@ const barChartProps = {
 } satisfies PropDocs<BarChartOwnProps<object>>;
 
 const barChartSeriesProps = {
-  key: lineChartSeriesProps.key,
-  label: lineChartSeriesProps.label,
-  color: lineChartSeriesProps.color,
+  ...chartSeriesRows,
 } satisfies PropDocs<ChartSeries>;
 
 const donutChartProps = {
@@ -2038,53 +1828,16 @@ const sparklineProps: PropDocs<SparklineOwnProps> = {
   },
 };
 
-const pausesNote =
-  "It pauses while it is off-screen or the tab is hidden, and stays still when the visitor has asked their system for reduced motion. A button that sets paused lets people stop it themselves.";
+/** A piece with a file of its own in content/items/, as this list has it. */
+const asComponentDoc = ({ id, ...item }: ComponentItem | ChartItem | EffectItem): ComponentDoc => ({
+  ...item,
+  slug: id,
+  registryName: id,
+  category: item.category as Category,
+});
 
 export const componentDocs: ComponentDoc[] = [
-  {
-    slug: "button",
-    title: "Button",
-    description:
-      "A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name.",
-    category: "forms",
-    registryName: "button",
-    imports: ["Button"],
-    usage: "export function SaveButton() {\n  return <Button>Save changes</Button>;\n}",
-    examples: ["button-variants", "button-sizes", "button-in-a-form", "button-loading"],
-    notes: [
-      {
-        id: "links",
-        title: "A link that looks like a button",
-        text: "Put a Button's classes on the link instead of rendering a Button as one. `buttonVariants` takes `variant` and `size`, and its class `glowyx` is what lets `styles.css` style the link, so keep it.",
-        code: '<a href="/pricing" className={buttonVariants({ variant: "outline" })}>\n  See the prices\n</a>',
-      },
-      {
-        id: "server",
-        title: "In a server component",
-        text: "From the package, import `buttonVariants` from `glowyx-ui` anywhere. If you copied the source, a server component has to import it from `@/lib/button-variants`: your button file is a client module, and calling a function from one on the server fails.",
-      },
-      {
-        id: "long-labels",
-        title: "Long labels",
-        text: "A button stays on one line, so a long label can run past a narrow screen. Shorten it and put the rest in the text beside it. Where it has to be long, let it wrap:",
-        code: '<Button className="h-auto min-h-10 shrink whitespace-normal py-2">\n  Send the report to everyone in the team\n</Button>',
-      },
-      {
-        id: "colours",
-        title: "Your own colours",
-        text: "To recolour one button, set its hover fill as well, as below. Change only `bg-`, and it turns to the theme's colour under a pointer. `not-data-disabled:` keeps it still while it is disabled or loading. A press lays `--foreground` thinly over any fill, so it hardly shows on a fill of nearly that colour, such as the near-black primary of shadcn/ui's neutral theme: give that one a pressed fill too, such as `not-data-disabled:active:bg-primary/70`.",
-        code: '<Button className="bg-emerald-700 text-white not-data-disabled:hover:bg-emerald-800">\n  Approve\n</Button>',
-      },
-    ],
-    props: [
-      { component: "Button", rows: buttonProps, inherits: everyPropOf("button", "Base UI Button") },
-    ],
-    keyboard: [{ keys: "Enter or Space", action: "Activates the button." }],
-    accessibility:
-      'Renders a native button with type="button". While loading it stays focusable and sets aria-busy. Name an icon button with an aria-label, or with text in an sr-only span: both stay while it loads.',
-    motion: "The loading spinner stops turning when reduced motion is on.",
-  },
+  asComponentDoc(button),
   {
     slug: "input",
     title: "Input",
@@ -3439,62 +3192,8 @@ export const componentDocs: ComponentDoc[] = [
       "Screen readers read the words as usual, and people can select and copy them. The default colours keep 4.5:1 contrast in light and dark mode.",
     motion: `Only the background position moves, which is cheap to paint. ${pausesNote}`,
   },
-  {
-    slug: "aurora",
-    title: "Aurora",
-    description: "Soft, drifting light behind your content.",
-    category: "background-effects",
-    registryName: "aurora",
-    imports: ["Aurora"],
-    usage:
-      'export function Hero() {\n  return (\n    <section style={{ position: "relative", isolation: "isolate", overflow: "hidden" }}>\n      <Aurora />\n      <h1>Welcome</h1>\n    </section>\n  );\n}',
-    notes: [
-      {
-        id: "parent",
-        title: "The parent it fills",
-        text: 'Aurora fills its parent and sits behind the rest of its content. For that the parent needs `position: relative`, `isolation: isolate` and `overflow: hidden`. The code above sets them in `style`, which works in any project. With Tailwind, `className="relative isolate overflow-hidden"` does the same.',
-      },
-    ],
-    examples: ["aurora-hero"],
-    props: [{ component: "Aurora", rows: auroraProps, inherits: renderNote("div") }],
-    accessibility:
-      "Decorative: hidden from assistive tech, and clicks pass through it. Check your text's contrast over the brightest part of the light.",
-    motion: `Three blurred layers drift using transform only; the blur is the costly part. ${pausesNote}`,
-  },
-  {
-    slug: "line-chart",
-    title: "Line Chart",
-    description:
-      "A trend over an ordered axis, with up to five series, any of which can fill the area beneath it.",
-    category: "charts",
-    registryName: "line-chart",
-    imports: ["LineChart"],
-    usage:
-      'export function Visitors() {\n  const days = [\n    { day: "Mon", visitors: 120 },\n    { day: "Tue", visitors: 180 },\n    { day: "Wed", visitors: 150 },\n  ];\n\n  return (\n    <LineChart\n      data={days}\n      index="day"\n      series={[{ key: "visitors", label: "Visitors" }]}\n      label="Visitors per day"\n    />\n  );\n}',
-    examples: ["line-chart-basic", "line-chart-comparison", "line-chart-gaps"],
-    props: [
-      { component: "LineChart", rows: lineChartProps, inherits: renderNote("figure") },
-      { component: "LineChart series", rows: lineChartSeriesProps },
-    ],
-    notes: [
-      layoutNote(
-        'A Line Chart is 16rem tall. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead.',
-        "The plot doesn't mirror in a right-to-left page, so the lines, axes and arrow keys follow the screen, while the legend, tooltip and table follow the page.",
-      ),
-      chartColoursNote,
-    ],
-    keyboard: [
-      { keys: "Tab", action: "Moves to the plot, at the latest point, or at the one you left." },
-      { keys: "Arrow Right or Arrow Up", action: "Moves to the next point." },
-      { keys: "Arrow Left or Arrow Down", action: "Moves to the previous point." },
-      { keys: "Page Up or Page Down", action: "Jumps a tenth of the points." },
-      { keys: "Home or End", action: "Moves to the first or last point." },
-      { keys: "Escape", action: "Hides the tooltip." },
-    ],
-    accessibility:
-      "The chart is a figure named by label. Its plot is one stop in the Tab order: the arrow keys move from point to point, and screen readers read each point's label and values as they would a slider. Pointer users hover. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Use description to say what the chart shows. Series differ in colour, line style and legend order, never in colour alone. Without locale, numbers are in US English until the page hydrates, then in the visitor's language.",
-    motion: "Nothing animates in. The tooltip follows the pointer at once.",
-  },
+  asComponentDoc(aurora),
+  asComponentDoc(lineChart),
   {
     slug: "bar-chart",
     title: "Bar Chart",
