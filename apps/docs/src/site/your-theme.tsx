@@ -47,14 +47,14 @@ export function YourTheme({ className = "" }: { className?: string }) {
               aria-hidden="true"
               className="size-2.5 shrink-0 rounded-full bg-primary forced-colors:bg-[LinkText]"
             />
-            <span className="max-w-32 truncate">
+            <span className="max-w-32 truncate lg:max-w-44">
               <span className="sr-only">This site wears</span> {names}
             </span>
           </SiteLink>
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Back to the Glowyx theme"
+            className="w-auto min-w-10 px-2.5 lg:px-3"
             title="Back to the Glowyx theme"
             onClick={() => {
               setSaid("The site wears the Glowyx theme again.");
@@ -63,6 +63,7 @@ export function YourTheme({ className = "" }: { className?: string }) {
             }}
           >
             <Undo2 aria-hidden="true" />
+            <span className="max-lg:sr-only">Back to ours</span>
           </Button>
         </>
       )}

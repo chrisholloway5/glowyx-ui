@@ -191,7 +191,9 @@ export async function loadTheme(id: string): Promise<VisitTheme> {
 /** A font or a pairing, from /fonts/<id>.css. */
 export async function loadFonts(id: string): Promise<VisitTheme> {
   const css = await fetchText(`/fonts/${checked(id)}.css`);
-  return { id, title: titleOf(css) ?? titleFrom(id), css: wornFont(css) };
+  // "Bookish Pairing" is Bookish where it stands beside a theme.
+  const title = (titleOf(css) ?? titleFrom(id)).replace(/ pairing$/i, "");
+  return { id, title, css: wornFont(css) };
 }
 
 /**

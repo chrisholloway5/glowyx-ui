@@ -33,7 +33,7 @@ it("leads to the page of a theme, and to the maker for one of your own", () => {
 it("goes back to ours, says so and keeps the place", () => {
   render(<YourTheme />);
   wear("theme-volcano", "Volcano");
-  fireEvent.click(screen.getByRole("button", { name: "Back to the Glowyx theme" }));
+  fireEvent.click(screen.getByRole("button", { name: "Back to ours" }));
   expect(screen.queryByRole("link")).toBeNull();
   const said = screen.getByRole("status");
   expect(said.textContent).toBe("The site wears the Glowyx theme again.");
