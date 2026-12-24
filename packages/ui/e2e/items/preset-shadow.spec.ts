@@ -42,6 +42,8 @@ test(
 async function edgeOf(page: Page, slot: string) {
   const popup = page.locator(`[data-slot="${slot}"]`);
   await expect(popup).toBeVisible();
+  // In its first frame it is see-through, which counts as visible.
+  await expect(popup).toHaveCSS("opacity", "1");
   const box = await popup.boundingBox();
   if (!box) throw new Error("Not on the page");
   const shot = await page.screenshot({

@@ -112,7 +112,7 @@ describe("Every guide", () => {
     expect(paths.filter((path) => !known(path))).toEqual([]);
   });
 
-  it("names only variables that somebody sets", () => {
+  it("names only variables that somebody sets, or that our list has for others to set", () => {
     const sheets = ["tokens", "theme-only", "type-scale", "language-styles", "colors/teal"];
     const css = sheets.map((file) => readRepo(`packages/ui/src/styles/${file}.css`));
     const icon = readRepo("packages/ui/src/lib/create-icon.tsx");
@@ -130,7 +130,7 @@ describe("Every guide", () => {
         return [...body.textContent.matchAll(/(?<![\w-])--[a-z][\w-]*/g)]
           .map(([name]) => name.replace(/-$/, ""))
           .filter((name) => !css.join().includes(`${name}: `) && !icon.includes(`var(${name},`))
-          .filter((name) => !others.includes(name));
+          .filter((name) => ![...others, ...glowyx.tokenNames].includes(name));
       }),
     ).toEqual([]);
   });

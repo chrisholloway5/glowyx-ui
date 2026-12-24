@@ -77,8 +77,11 @@ async function shareOfALine(page: Page, target: Locator, frame: Locator) {
   return changed / (2 * around);
 }
 
-/** A little less than all of it: a line inside is shorter, and the pixels of a round corner are mixed. */
-const ENOUGH = 0.8;
+/**
+ * A little less than all of it: a line inside is shorter, and the pixels of a round corner are mixed. The
+ * narrower the button, the more that counts: with the letters of Linux, one has 0.797.
+ */
+const ENOUGH = 0.78;
 
 async function expectSeen(page: Page, what: string) {
   for (const [name, { focus, frame = focus }] of Object.entries(parts)) {

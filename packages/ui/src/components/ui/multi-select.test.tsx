@@ -114,6 +114,14 @@ describe("choosing", () => {
     expect(onValueChange.mock.lastCall?.[0]).toEqual(["Kansas"]);
   });
 
+  it("takes the option that has just come first when Enter follows without a pause", async () => {
+    const onValueChange = vi.fn();
+    render(<Cities items={["Arkansas", "Kansas"]} onValueChange={onValueChange} />);
+    await userEvent.type(field(), "kansa");
+    await userEvent.setup({ delay: null }).keyboard("s{Enter}");
+    expect(onValueChange.mock.lastCall?.[0]).toEqual(["Kansas"]);
+  });
+
   it("can be told no", async () => {
     render(<Cities onValueChange={(_, details) => details.cancel()} />);
     await userEvent.click(field());

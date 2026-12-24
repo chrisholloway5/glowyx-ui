@@ -47,6 +47,19 @@ describe("Theming by hand", () => {
     expect(links).toContain("/docs/getting-started/#prefix-or-v3");
   });
 
+  it("is right about the share of --radius that a field, a card and a button take", () => {
+    const { tokens: shared } = JSON.parse(readRepo("packages/ui/src/tokens/layout.json")) as {
+      tokens: Record<string, { derives?: string }>;
+    };
+    const share = (kind: string) => shared[`glowyx-radius-${kind}`]?.derives;
+    expect(guide.text).toContain(
+      "a field has a little less, a card a quarter more, and a button four times as much",
+    );
+    expect(share("field")).toBe("calc(var(--radius) * 0.875)");
+    expect(share("card")).toBe("calc(var(--radius) * 1.25)");
+    expect(share("control")).toBe("calc(var(--radius) * 4)");
+  });
+
   it("says that charts need whole colours, and which to put in place of shadcn/ui's greys", () => {
     expect(guide.text).toContain("shadcn/ui's default chart colours are greys");
     expect(guide.text).toContain("Charts need whole colours, such as hsl(12 76% 61%)");

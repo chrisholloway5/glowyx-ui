@@ -142,7 +142,8 @@ interface MultiSelectContextValue {
   createFailed: string | undefined;
   /** Says who hears of the row that is highlighted: a list that draws only those in view. */
   hearHighlight: (listener: HighlightListener | null) => void;
-  isTyping: boolean;
+  /** What was typed. */
+  typed: string;
   /** Whether a reset of the form has started it again. */
   restarted: boolean;
 }
@@ -414,7 +415,7 @@ function MultiSelectRoot({
         creating: create.pending ? attempt : undefined,
         createFailed: create.error && attempt === text ? attempt : undefined,
         hearHighlight,
-        isTyping: text !== "",
+        typed: text,
         restarted: key > 0,
       }}
     >
@@ -683,7 +684,7 @@ export const MultiSelectField = forwardRef<HTMLInputElement, MultiSelectFieldPro
         onKeyDown={onInputKeyDown}
         className={cn(
           // It only takes a new line below the chips when there is something to read in it.
-          select.isTyping || isRow || !showsChips ? "min-w-16" : "min-w-4",
+          select.typed || isRow || !showsChips ? "min-w-16" : "min-w-4",
           "flex-1 self-stretch text-ellipsis border-0 bg-transparent text-foreground",
           "outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
           fieldClasses.typing,
@@ -1047,9 +1048,18 @@ export type MultiSelectItemProps = Omit<BaseCombobox.Item.Props, "disabled" | "i
 /** An option with a checkbox. Without children it shows its label. */
 export const MultiSelectItem = forwardRef<HTMLElement, MultiSelectItemProps>(
   function MultiSelectItem({ value, className, style, children, ...props }, forwardedRef) {
-    const { isChosen, isItemDisabled, full, labelOf } = useMultiSelect("MultiSelectItem");
+    const { isChosen, isItemDisabled, full, labelOf, typed } = useMultiSelect("MultiSelectItem");
     const row = useContext(RowContext);
-    const ref = useMergedRefs(forwardedRef, row?.measure);
+    const shared = useMergedRefs(forwardedRef, row?.measure);
+    // A new one for each text, so that Enter finds the option that has just come first: ComboboxItem
+    // says why. A row that knows its place has no need of it.
+    const text = row ? "" : typed;
+    // biome-ignore lint/correctness/useExhaustiveDependencies: a new function for each text
+    const ref = useCallback(
+      (element: HTMLElement | null) => shared(element),
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
+      [shared, text],
+    );
     return (
       <BaseCombobox.Item
         ref={ref as Ref<HTMLDivElement>}

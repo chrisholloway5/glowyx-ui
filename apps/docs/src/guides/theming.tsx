@@ -1,4 +1,4 @@
-import { colorFamilies, systemFonts, typeScales } from "glowyx-ui";
+import { colorFamilies, systemFonts, tokenNames, typeScales } from "glowyx-ui";
 import { Fragment } from "react";
 import { type ThemeSort, themeSort } from "../content/kinds.ts";
 import { chartColoursCode } from "../content/shared/charts.ts";
@@ -16,6 +16,10 @@ const sheets = (...sorts: ThemeSort[]) =>
     kind === "theme" && id !== "theme" && sorts.includes(themeSort(id)) ? [id] : [],
   );
 const otherThemes = sheets("theme").length > 0;
+/** The corners of one kind of part each, besides the buttons', which the page sets. */
+const corners = tokenNames.filter(
+  (name) => name.startsWith("--glowyx-radius-") && name !== "--glowyx-radius-control",
+);
 
 /** What a Tailwind prefix asks for, wherever a theme or a mode has to win. */
 const NeedsLayer = ({ children }: { children: string }) => (
@@ -206,9 +210,21 @@ export const guide: Guide = {
       content: (
         <>
           <P>
-            One variable, <InlineCode>--radius</InlineCode>, sets them all. It is{" "}
-            <InlineCode>1rem</InlineCode>; smaller parts take three quarters of it, and cards a
-            quarter more. Set it to <InlineCode>0rem</InlineCode> for square corners.
+            One variable, <InlineCode>--radius</InlineCode>, sets them all, and each kind of part
+            takes its share. It is <InlineCode>1rem</InlineCode>: a field has a little less, a card
+            a quarter more, and a button four times as much, so its ends are round. Set it to{" "}
+            <InlineCode>0rem</InlineCode> for square corners.
+          </P>
+          <P>Each kind also has a variable of its own. This gives the buttons small corners:</P>
+          <CodeBlock
+            lang="css"
+            code={`:root {
+  --glowyx-radius-control: 0.5rem;
+}`}
+          />
+          <P>
+            The others are <Codes names={corners} />.{" "}
+            <A href="/docs/variables/#layout">Variables</A> says what each is for.
           </P>
         </>
       ),
