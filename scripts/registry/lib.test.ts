@@ -31,7 +31,7 @@ const packageItem = (name: string, ...files: string[]): ManifestItem => ({
 const barrelSource = `export {
   Card,
   CardContent,
-  type CardPartProps,
+  type CardProps,
   CardTitle,
 } from "./components/ui/card.js";
 export { LineChart, type LineChartProps } from "./components/charts/line-chart.js";
@@ -49,7 +49,7 @@ const chartUtils = { path: "lib/chart-utils.ts", item: "chart-utils" };
 const barrel = new Map([
   ["Card", card],
   ["CardContent", card],
-  ["CardPartProps", card],
+  ["CardProps", card],
   ["CardTitle", card],
   ["LineChart", lineChart],
   ["LineChartProps", lineChart],
