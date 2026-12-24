@@ -1,9 +1,10 @@
 "use client";
 
 import { Button } from "glowyx-ui";
+import { Check } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { TextLink } from "../prose";
-import { showFonts } from "../theme/apply";
+import { showFonts, useVisitFonts } from "../theme/apply";
 import { Faced } from "./faced";
 import { type Row, useGallery } from "./gallery-context";
 import { useTyped, useWords, WordsField, withWords } from "./words";
@@ -51,34 +52,39 @@ export function PairingItem({
   );
 }
 
-/** Sets the whole site in a pairing, and keeps it. */
+/** Sets the whole site in a font or a pairing, and keeps it. Pressed again it takes it off. */
 export function UseFonts({ id, title }: { id: string; title: string }) {
-  const [on, setOn] = useState(false);
+  const on = useVisitFonts()?.id === id;
   const [said, setSaid] = useState("");
   async function use() {
     try {
       await showFonts(on ? null : id);
-      setOn(!on);
-      setSaid(on ? "The site has its own fonts again." : `The site is now set in ${title}.`);
+      setSaid(
+        on
+          ? "The site has its own fonts again."
+          : `The site is now set in ${title}. Back to ours is at the top of the page.`,
+      );
     } catch {
       setSaid("These fonts couldn't be loaded. Try again in a moment.");
     }
   }
   return (
-    <div className="flex flex-col items-start gap-1">
+    <>
       <Button
         data-needs-script=""
         size="sm"
         variant="outline"
         aria-pressed={on}
-        aria-label={`Use ${title} on this site`}
+        aria-label={`Use on this site: ${title}`}
         onClick={use}
+        className="shrink-0 gap-1.5"
       >
-        {on ? "In use on this site" : "Use on this site"}
+        {on ? <Check aria-hidden="true" /> : null}
+        Use on this site
       </Button>
-      <p role="status" className="text-muted-foreground text-sm">
+      <p role="status" className="basis-full text-muted-foreground text-sm empty:hidden">
         {said}
       </p>
-    </div>
+    </>
   );
 }

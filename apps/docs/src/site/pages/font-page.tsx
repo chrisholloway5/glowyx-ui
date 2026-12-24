@@ -397,7 +397,9 @@ function FamilyPage({ item }: { item: Family }) {
             own={own ? { text: own.line, lang: own.lang, rtl: own.rtl } : { text: LINE }}
             signs={files?.signs}
             partial={about.sliced}
-          />
+          >
+            {latin && about.class !== "mono" ? <UseFonts id={item.id} title={item.title} /> : null}
+          </FontTester>
         </>
       }
       sections={sections}

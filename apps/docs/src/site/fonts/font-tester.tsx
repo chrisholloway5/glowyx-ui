@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { Slider, Toggle, ToggleGroup } from "glowyx-ui";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { chipClass } from "../chosen";
 import { CopyCommand } from "../command";
 import { lettersIn } from "./fit";
@@ -55,6 +55,8 @@ export interface FontTesterProps {
   own: { text: string; lang?: string | undefined; rtl?: true | undefined };
   signs?: string | undefined;
   partial?: true | undefined;
+  /** What else one can do with the font, beside copying its CSS. */
+  children?: ReactNode;
 }
 
 const stepOf = ({ min, max }: Axis) => (max - min <= 1 ? 0.01 : max - min <= 40 ? 0.5 : 1);
@@ -128,6 +130,7 @@ export function FontTester({
   own,
   signs,
   partial,
+  children,
 }: FontTesterProps) {
   const [typed, type] = useTyped();
   const text = typed.trim() || own.text;
@@ -346,12 +349,13 @@ export function FontTester({
 
       <div
         data-needs-script=""
-        className="flex min-h-10 min-w-0 items-center gap-3 border-border border-t pt-3"
+        className="flex min-h-10 min-w-0 flex-wrap items-center gap-3 border-border border-t pt-3"
       >
-        <code className="wrap-anywhere min-w-0 flex-1 font-mono text-code text-muted-foreground">
+        <code className="wrap-anywhere min-w-0 grow basis-56 font-mono text-code text-muted-foreground">
           {css}
         </code>
         <CopyCommand command={css} what="the CSS" />
+        {children}
       </div>
     </div>
   );

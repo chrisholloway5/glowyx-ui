@@ -212,7 +212,7 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
 
   return (
     <GalleryContext value={gallery}>
-      <div className="flex flex-col [--primary:var(--foreground)]">
+      <div className="@container flex flex-col [--primary:var(--foreground)]">
         <div
           data-needs-script=""
           data-words-bar=""
@@ -237,7 +237,7 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
             max={96}
             step={2}
             aria-label="Size of the words, in pixels"
-            className="mb-1 hidden w-40 sm:flex"
+            className="mb-1 hidden w-40 @lg:flex"
           >
             <span aria-hidden="true" className="font-medium text-sm">
               Size
@@ -366,6 +366,13 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
             </p>
           </div>
         ) : null}
+
+        <noscript>
+          <p className="pt-3 text-muted-foreground">
+            Without script these lines stand in the fonts of your own device. The page of each font
+            shows the font itself.
+          </p>
+        </noscript>
 
         <div ref={list} className="@container">
           <div

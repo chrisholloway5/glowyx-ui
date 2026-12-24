@@ -116,6 +116,9 @@ for (const path of [
     await page.addStyleTag({ content: "html { font-size: 200% }" });
     await page.setViewportSize({ width: 640, height: 640 });
     await expect.poll(() => sideways(page)).toBeLessThanOrEqual(0);
+    // What is typed can still be read in its field.
+    const field = await page.getByLabel("Your words").boundingBox();
+    expect(field?.width).toBeGreaterThan(300);
   });
 
   test(`${path} has nothing that axe finds, by day and by night`, async ({ page }) => {
@@ -175,6 +178,26 @@ test("a font's page and a pairing's say the visitor's words in every place for t
   await expect(page.locator("main p").filter({ hasText: /^Autumn menu$/ })).toBeVisible();
   await page.getByLabel("Your words").fill("Winter menu");
   await expect(page.locator("main p").filter({ hasText: /^Winter menu$/ })).toBeVisible();
+});
+
+test("a font or a pairing is put on the whole site, stays on, and is taken off again", async ({
+  page,
+}) => {
+  await page.goto("/docs/fonts/font-dm-sans/");
+  const button = page.getByRole("button", { name: "Use on this site: DM Sans" });
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveCSS("font-family", /^"DM Sans Variable"/);
+  await page.goto("/docs/fonts/font-pairing-bookish/");
+  await expect(title).toHaveCSS("font-family", /^"DM Sans Variable"/);
+  const pairing = page.getByRole("button", { name: "Use on this site: Bookish Pairing" });
+  await pairing.click();
+  await expect(title).toHaveCSS("font-family", /^"Fraunces Variable"/);
+  await expect(pairing).toHaveAttribute("aria-pressed", "true");
+  await pairing.click();
+  await expect(title).not.toHaveCSS("font-family", /Fraunces|DM Sans/);
 });
 
 test("a font for Thai stands in Thai beside its partner for Latin letters", async ({ page }) => {

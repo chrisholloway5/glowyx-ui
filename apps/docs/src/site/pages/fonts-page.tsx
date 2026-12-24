@@ -113,8 +113,8 @@ export function FontsPage() {
                   fonts={[...new Set(Object.values(item.pairing ?? {}))]}
                 >
                   <PairingSpecimen item={item} byId={byId} at={i} words={YourWords} />
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0">
+                  <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                    <div className="min-w-0 grow basis-52">
                       <h3 className="font-medium">
                         <PairingLink href={itemHref(item)}>{item.title}</PairingLink>
                       </h3>

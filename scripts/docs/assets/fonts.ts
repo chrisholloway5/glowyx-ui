@@ -13,6 +13,7 @@ import { axesFamilyOf, familyOf, stackOf } from "../../../apps/docs/src/site/fon
 import { italicFile } from "../../../apps/docs/src/site/fonts/install.ts";
 import { hasSign, signsOf, writeSigns } from "../../../apps/docs/src/site/fonts/signs.ts";
 import { ownTexts } from "../../../apps/docs/src/site/fonts/specimens.ts";
+import { titled } from "../../../apps/docs/src/theme/wear.ts";
 import { loadItems, repo } from "../../items/load.ts";
 import { type Face, faceRule, facesIn, isFor, withoutRange } from "../fonts/faces.ts";
 import { newest, openPackage, type Pinned } from "../fonts/package.ts";
@@ -235,14 +236,15 @@ export async function makeFonts(
     const { row, files: own, css: rules, axesCss, italicCss } = made[i] as Made;
     rows[item.font.dependency] = row;
     css.set(item.id, rules);
-    files.set(`fonts/${item.id}.css`, `${rules}\n`);
+    // The title is for whoever wears the font: the header names it.
+    files.set(`fonts/${item.id}.css`, `${titled(item.title, rules)}\n`);
     if (axesCss) files.set(`fonts/${item.id}/axes.css`, `${axesCss}\n`);
     if (italicCss) files.set(`fonts/${item.id}/italic.css`, `${italicCss}\n`);
     for (const [name, content] of own) files.set(`fonts/${item.id}/${name}`, content);
   }
   for (const item of wanted.filter(({ pairing }) => pairing)) {
     const rules = [...partsOf(item).map((id) => css.get(id)), pairingRules(item, byId)];
-    files.set(`fonts/${item.id}.css`, `${rules.join("\n")}\n`);
+    files.set(`fonts/${item.id}.css`, `${titled(item.title, rules.join("\n"))}\n`);
   }
 
   const known = { ...kept, ...rows };
