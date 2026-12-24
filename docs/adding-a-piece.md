@@ -79,7 +79,7 @@ Every CSS variable stands in one list: a file for each group in `packages/ui/src
 - **`derives` is the usual one.** It is a default, such as `color-mix(in oklab, var(--primary) 12%, transparent)`, that stands behind the comma where the variable is read: `var(--primary-soft, color-mix(…))`. Declare it nowhere. At the root it would be worked out there, and stay light in a dark part of the page.
 - **A colour names its partners**: `text` lists the surfaces it is read on, at 4.5:1 or more, and `edge` those it has to stand out from, at 3:1. A test measures them in every theme and mode.
 - **Names:** what a theme paints has a plain name, as in shadcn/ui. Every other begins with `--glowyx-`, and a component's own with `--glowyx-<id>-`.
-- **A theme** is `src/themes/theme-<name>.css` with the class `.theme-<name>`: `npm run new -- theme theme-<name>` writes it with the default theme's values, and you choose others. Each colour has a line for day and one for night, and a third that takes the right one. Leave the third alone.
+- **A theme** is `src/themes/theme-<name>.css` with the class `.theme-<name>`: `npm run new -- theme theme-<name>` writes it with the default theme's values, and you choose others. Each colour has a line for day and one for night, and a third that takes the right one. Leave the third alone. A theme states every variable that has `light` and `dark` in the list, and none that `derives`: such a one would stay light in a dark part of the theme.
 - **A test that needs a theme's values** takes them from `packages/ui/test/themes.ts`, not from `tokens.css`.
 
 ## The lists

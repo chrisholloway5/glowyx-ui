@@ -67,6 +67,14 @@ export function themeRule(
 ): string {
   const names = Object.keys(light);
   const selector = `theme-${name}`;
+  for (const [when, all, stated] of [
+    ["by night", light, dark],
+    ["by day", dark, light],
+  ] as const) {
+    const missing = Object.keys(all).filter((token) => stated[token] === undefined);
+    if (missing.length > 0)
+      throw new Error(`${selector} has no value ${when} for: ${missing.join(", ")}`);
+  }
   return rule(
     [`:host(.${selector})`, `.${selector}`],
     [
@@ -169,8 +177,8 @@ export function tokensCss(groups: readonly TokenGroup[]): string {
  * as well.
  *
  * :host is for styles.css inside a shadow root, where :root matches nothing. A \`dark\` class on
- * the host element, or on anything inside, turns it dark. A shadow root starts from this theme, not
- * from the page's: the page's CSS sets its own values on the host element too, and they win there.
+ * the host element, or on anything inside, turns it dark. A shadow root takes the page's theme, whose
+ * sources it inherits, but starts in light mode. Values that the page sets on the host element win there.
  */
 
 ${LAYER} {

@@ -31,6 +31,7 @@ const values = (of: (token: Token) => string | undefined): Tokens =>
       return value === undefined ? [] : [[name, value]];
     }),
   );
+
 /** What is the same in both modes is in `light` only. */
 export const defaultTheme = {
   light: values(({ light, value }) => light ?? value),
@@ -41,7 +42,7 @@ export const defaultTheme = {
 export const wireframeTheme = {
   light: values(({ wireframe }) => (Array.isArray(wireframe) ? wireframe[0] : wireframe)),
   dark: values(({ wireframe, dark }) =>
-    dark === undefined ? undefined : Array.isArray(wireframe) ? wireframe[1] : wireframe,
+    Array.isArray(wireframe) ? wireframe[1] : dark === undefined ? undefined : wireframe,
   ),
 };
 

@@ -442,12 +442,11 @@ describe.skipIf(ownThemes.length === 0).each(ownThemes)(
       expect(selectors.filter((each) => each !== "}" && !allowed.includes(each ?? ""))).toEqual([]);
     });
 
-    it("states every colour for both modes, and nothing that the default theme doesn't know", () => {
-      const known = new Set(Object.keys(modes.dark));
-      for (const own of [light, dark]) {
-        expect(colourTokens.filter((token) => !own[token])).toEqual([]);
-        expect(Object.keys(own).filter((token) => !known.has(token))).toEqual([]);
-      }
+    // What it left out, its backdrop too, would come from a theme round it. What is declared nowhere else
+    // would keep its value for day in a dark part.
+    it("states all that the default theme has for each mode, and nothing else", () => {
+      const all = Object.keys(modes.dark).filter((token) => token !== "glow-dark");
+      for (const own of [light, dark]) expect(Object.keys(own).sort()).toEqual(all.sort());
     });
 
     // Without this line the page has the source and shows the default's colour.

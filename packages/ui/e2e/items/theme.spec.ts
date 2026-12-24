@@ -116,6 +116,25 @@ test("does the same in a shadow root, on its host and inside", everywhere, async
   }
 });
 
+// A web component with styles.css inside, on a page that has a theme.
+test(
+  "a shadow root takes the page's theme, and the mode of its own host",
+  everywhere,
+  async ({ page }) => {
+    for (const [html, host, name] of [
+      ["theme-a", "", "a light"],
+      ["theme-a dark", "", "a light"],
+      ["theme-a dark", "dark", "a dark"],
+      ["theme-a", "theme-b dark", "b dark"],
+    ] as const) {
+      await page.setContent(
+        `<!doctype html><html class="${html}"><style>${source}${a}</style><body><div id="host" class="${host}"><template shadowrootmode="open"><style>${source}${b}</style>${last}</template></div></body></html>`,
+      );
+      expect(await seen(page, "#host"), `${html} round ${host}`).toEqual(expected(name));
+    }
+  },
+);
+
 test("an app's own colours win for the page, and a theme inside", everywhere, async ({ page }) => {
   const own = ":root { --primary: rgb(0, 0, 1) } .dark { --primary: rgb(0, 0, 2) }";
   for (const css of [`${source}${a}${own}`, `${source}${a}@layer base { ${own} }`]) {

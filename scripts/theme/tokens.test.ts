@@ -13,6 +13,7 @@ import {
   type Token,
   type TokenGroup,
   tokenProblems,
+  wireframeValues,
 } from "./tokens.ts";
 import { eitherWay, themeRule } from "./write-css.ts";
 import { themeCounts, tokenSource } from "./write-lists.ts";
@@ -88,6 +89,19 @@ describe("the list of variables", () => {
     expect(
       wrong(token("one", { type: "size", value: "calc(var(--one) * 2)", wireframe: "0" })),
     ).toEqual(['one reads another variable: say so under "derives"']);
+  });
+
+  it("lets a default read a font of the app", () => {
+    const font = { type: "font", derives: "var(--font-mono, monospace)" } as const;
+    expect(tokenProblems([group(token("one", font))])).toEqual([]);
+  });
+
+  it("keeps both greys of a colour that is the same by day and by night", () => {
+    const wireframe = ["oklch(0.2 0 0)", "oklch(0.8 0 0)"] as const;
+    expect(wireframeValues([group(token("one", { value: "oklch(0.5 0 0)", wireframe }))])).toEqual({
+      light: { one: "oklch(0.2 0 0)" },
+      dark: { one: "oklch(0.8 0 0)" },
+    });
   });
 
   it("takes a component's own from its entry", () => {
@@ -208,6 +222,13 @@ describe("the CSS", () => {
 --glowyx-base-primary: ${eitherWay("var(--glowyx-light-primary)", "var(--glowyx-dark-primary)")};
 --radius: 0.5rem;
 }`);
+    // Half a colour would leave a part of the page without any.
+    expect(() => themeRule("half", { light: { primary: "red", ring: "red" }, dark: {} })).toThrow(
+      "theme-half has no value by night for: primary, ring",
+    );
+    expect(() => themeRule("half", { light: {}, dark: { ring: "red" } })).toThrow(
+      "theme-half has no value by day for: ring",
+    );
     expect(() => formatted([["theme.css", `@layer theme {\n${rule}\n}\n`]])).not.toThrow();
   });
 });

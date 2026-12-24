@@ -8,7 +8,9 @@
  * - its value. `light` and `dark`, for what changes with the mode; `value`, for what doesn't; or
  *   `derives`, an expression that stands behind the comma wherever the variable is read. Only the first
  *   two are declared, in tokens.css. A default that was declared at the root would be worked out there
- *   and stay light inside a dark part.
+ *   and stay light inside a dark part. A theme states every declared variable and no other: one that
+ *   `derives` would keep the theme's value for day in a dark part, for nothing there reads it anew. So
+ *   whatever a theme paints by itself has `light` and `dark`.
  * - `wireframe`, for a declared one: its value in the wireframe mode, or both as [light, dark].
  * - `text`, the surfaces on which it is read as text (4.5:1), and `edge`, those from which it has to
  *   stand out as a line or a shape (3:1). The checks of every theme go by these.
@@ -154,7 +156,7 @@ export const defaultValues = (groups: readonly TokenGroup[]): Record<Mode, Value
 export const wireframeValues = (groups: readonly TokenGroup[]): Record<Mode, Values> => ({
   light: valuesOf(groups, ({ wireframe }) => [wireframe].flat()[0]),
   dark: valuesOf(groups, ({ wireframe, dark }) =>
-    dark === undefined ? undefined : [wireframe].flat().at(-1),
+    dark === undefined && typeof wireframe === "string" ? undefined : [wireframe].flat().at(-1),
   ),
 });
 
@@ -270,7 +272,9 @@ function checkToken(
     say('reads another variable: say so under "derives"');
   }
   for (const other of [...namesIn(derives ?? ""), ...(token.text ?? []), ...(token.edge ?? [])]) {
-    if (!known.has(other)) say(`names --${other}, which isn't in the list`);
+    // The fonts are the app's own: --font-mono.
+    if (!known.has(other) && !other.startsWith("font-"))
+      say(`names --${other}, which isn't in the list`);
   }
   if ((token.text || token.edge) && type !== "color") say("is no colour, and has partners");
 }
