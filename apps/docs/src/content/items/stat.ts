@@ -181,6 +181,8 @@ export default {
     { component: "StatChange", rows: changeProps, inherits: renderNote("div") },
     { component: "StatGroup", rows: groupProps, inherits: partsNote },
   ],
+  // The scene has no question mark. And Stat finds its label by its type, which a control would hide.
+  panel: { controls: { StatLabel: { helpLabel: false } } },
   variants: {
     axes: {
       surface: ["plain", "card", "tinted"],

@@ -17,7 +17,15 @@ const NEVER = new Set(
 
 /** What a control changes that the stage hardly shows. These come after the others. */
 const QUIET =
-  /.Label$|^(?:required|inputMode|largeStep|maxLength|hiddenUntilFound|keepMounted|focusableWhenDisabled|loopFocus|replay|respondTo)$/;
+  /.Label$|^(?:required|inputMode|largeStep|maxLength|hiddenUntilFound|keepMounted|focusableWhenDisabled|loopFocus|replay|respondTo|timeZone|serverZone)$/;
+
+/** Texts of which only a few mean something, by the end of the prop's name. */
+const OFFERED = [
+  [/^currency$/, ["EUR", "USD", "GBP", "CHF", "INR"]],
+  [/[zZ]one$/, ["UTC", "Europe/London", "America/New_York", "Asia/Tokyo"]],
+] as const;
+/** A date, a month, a time of the day, a key: half of one while somebody types it is none at all. */
+const FORMED = /^\d{4}-\d{2}|^\d{1,2}:\d{2}|^(?:mod|ctrl|alt|shift|meta)\+|^code:/;
 /** What somebody looks at first, whichever part it belongs to. */
 const LOOKS =
   /^(?:open|variant|loading|disabled|size|tone|shape|colors?|orientation|side|children)$/;
@@ -163,9 +171,8 @@ export function controlFor({ item, tag, prop, row, main }: Asked): Control | und
     if (prop !== "on") return undefined;
   }
   // Opening one of these moves the focus: the visitor does that on the stage.
-  if (prop === "defaultOpen" && ["overlays", "forms", "navigation"].includes(item.category)) {
-    return undefined;
-  }
+  const opens = ["overlays", "forms", "dates", "navigation"];
+  if (prop === "defaultOpen" && opens.includes(item.category)) return undefined;
 
   const said = defaultOf(row.default);
   const start = written?.literal ? written.literal.value : said.value;
@@ -203,7 +210,10 @@ export function controlFor({ item, tag, prop, row, main }: Asked): Control | und
     return { ...base, kind: "switch", start: start ?? false, default: said.value ?? false };
   }
   if (literals.length > 1) {
-    return chips({ ...base, options: optionsOf(item, tag, prop, literals, main) });
+    const options = optionsOf(item, tag, prop, literals, main);
+    // The way back to what it starts with, such as "auto", which is no look of its own.
+    const first = literals.find((value) => value === start && !options.includes(value));
+    return chips({ ...base, options: first === undefined ? options : [first, ...options] });
   }
   if (others.length === 1 && others[0] === "number") {
     if (start !== undefined && typeof start !== "number") return undefined;
@@ -219,7 +229,9 @@ export function controlFor({ item, tag, prop, row, main }: Asked): Control | und
     typeof start === "string" &&
     others.every((each) => each === "string" || each === "ReactNode")
   ) {
-    return { ...base, kind: "text" };
+    const [, few] = OFFERED.find(([name]) => name.test(prop)) ?? [];
+    if (few) return { ...base, kind: "select", options: [...new Set([start, ...few])] };
+    return FORMED.test(start) ? undefined : { ...base, kind: "text" };
   }
   return undefined;
 }
