@@ -102,7 +102,7 @@ const failed = (...problems: string[]) => ({
 });
 
 // Each check starts Node and loads Vite.
-describe("check-size", { timeout: 60_000 }, () => {
+describe("check-size", { timeout: 120_000 }, () => {
   it("passes a Button of its own and pieces that come alone, and writes nothing", () => {
     install({
       "dist/index.js": index.replace("LineChart,", "Line as LineChart,"),

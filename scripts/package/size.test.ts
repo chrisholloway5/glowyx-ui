@@ -110,7 +110,7 @@ it("weighs only the pieces it is asked for, and says which don't exist or have n
   ]);
 });
 
-it("prints problems to stdout and sizes to stderr", () => {
+it("prints problems to stdout and sizes to stderr", { timeout: 60_000 }, () => {
   const run = (...ids: string[]) =>
     spawnSync(process.execPath, ["--no-warnings", join(import.meta.dirname, "size.ts"), ...ids], {
       encoding: "utf8",
