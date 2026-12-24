@@ -2,24 +2,34 @@
 
 import { cn } from "cn";
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react";
-import { createContext, forwardRef, useContext, useEffect, useRef, useState } from "react";
+import { createContext, forwardRef, useContext, useEffect, useId, useRef, useState } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 export type TableProps = PartProps<"table">;
 
+/** The id a TableCaption takes when it has none of its own, so that it can name the table's box. */
+const CaptionContext = createContext<string | undefined>(undefined);
+
 /**
  * A semantic table in a box that scrolls sideways when the table is wider than it. `className`,
  * `ref`, `render` and the other props go to the `table`. While the box overflows it joins the Tab
- * order, so keyboard users can scroll it.
+ * order, so keyboard users can scroll it, as a group with the table's name.
  */
 export const Table = forwardRef<HTMLElement, TableProps>(function Table(props, ref) {
   const container = useRef<HTMLDivElement>(null);
   const [overflows, setOverflows] = useState(false);
+  const ownCaptionId = useId();
+  const [captionId, setCaptionId] = useState<string>();
+  const { "aria-label": label, "aria-labelledby": labelledBy } = props;
 
   useEffect(() => {
     const box = container.current;
     if (!box) return;
-    const measure = () => setOverflows(box.scrollWidth > box.clientWidth);
+    const measure = () => {
+      const wide = box.scrollWidth > box.clientWidth;
+      setOverflows(wide);
+      if (wide) setCaptionId(box.querySelector("table")?.caption?.id || undefined);
+    };
     measure();
     // Not every environment has ResizeObserver (jsdom, for one): the first measure still stands.
     if (typeof ResizeObserver === "undefined") return;
@@ -33,10 +43,18 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(props, r
     <div
       ref={container}
       data-slot="table-container"
-      tabIndex={overflows ? 0 : undefined}
+      // A screen reader that stops here has something to say.
+      {...(overflows && {
+        tabIndex: 0,
+        role: "group",
+        "aria-label": label,
+        "aria-labelledby": labelledBy ?? (label ? undefined : captionId),
+      })}
       className="relative w-full overflow-x-auto rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
     >
-      {usePart("table", "table", "w-full border-collapse text-start text-sm", props, ref)}
+      <CaptionContext.Provider value={ownCaptionId}>
+        {usePart("table", "table", "w-full border-collapse text-start text-sm", props, ref)}
+      </CaptionContext.Provider>
     </div>
   );
 });
@@ -141,7 +159,9 @@ export type TableCaptionProps = PartProps<"caption">;
 
 export const TableCaption = forwardRef<HTMLElement, TableCaptionProps>(
   function TableCaption(props, ref) {
-    return usePart("caption", "table-caption", "px-3 pb-3 text-start font-medium", props, ref);
+    return usePart("caption", "table-caption", "px-3 pb-3 text-start font-medium", props, ref, {
+      id: useContext(CaptionContext),
+    });
   },
 );
 

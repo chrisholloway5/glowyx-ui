@@ -134,6 +134,10 @@ describe("AnalyticsDashboard", () => {
     await press("Table");
     expect(screen.queryByRole("slider", { name: "Revenue" })).toBeNull();
     expect(columnsOf("Revenue")).toEqual(["Date", "This period", "Previous period"]);
+    // The box that scrolls is a stop in the Tab order, so it has a name too.
+    expect(screen.getByRole("region", { name: "Revenue" }).dataset.slot).toBe(
+      "scroll-area-viewport",
+    );
     const [, body] = within(screen.getByRole("table", { name: "Revenue" })).getAllByRole(
       "rowgroup",
     );

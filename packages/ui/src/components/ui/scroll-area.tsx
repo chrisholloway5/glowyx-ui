@@ -21,9 +21,20 @@ const thumbClasses =
  * A scrolling region with a slim scrollbar drawn in the theme. The caller sets its size, as in
  * `className="h-72"` or `max-h-72`. Its scrollbar shows whenever there is overflow. It cuts off what
  * reaches past its edge, focus rings included, so pad content that holds controls.
+ *
+ * `aria-label` and `aria-labelledby` name the scrolling element, which takes the focus, and make it a
+ * region. Every other prop goes to the root.
  */
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
-  { className, children, viewportRef, onScroll, ...props },
+  {
+    className,
+    children,
+    viewportRef,
+    onScroll,
+    "aria-label": label,
+    "aria-labelledby": labelledBy,
+    ...props
+  },
   ref,
 ) {
   return (
@@ -38,6 +49,9 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         // The viewport scrolls, not the root, and React's scroll event doesn't bubble.
         onScroll={onScroll}
         data-slot="scroll-area-viewport"
+        role={label || labelledBy ? "region" : undefined}
+        aria-label={label}
+        aria-labelledby={labelledBy}
         className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <BaseScrollArea.Content data-slot="scroll-area-content" className={holdHiddenInputs}>

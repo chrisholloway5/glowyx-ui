@@ -67,6 +67,23 @@ describe("ScrollArea", () => {
     );
   });
 
+  it("gives its name to the viewport, which takes the focus", () => {
+    const { container } = render(
+      <>
+        <h2 id="releases">All releases</h2>
+        <Example aria-label="Releases" />
+        <Example aria-labelledby="releases" />
+        <Example />
+      </>,
+    );
+    const viewports = container.querySelectorAll("[data-slot=scroll-area-viewport]");
+    expect(screen.getByRole("region", { name: "Releases" })).toBe(viewports[0]);
+    expect(screen.getByRole("region", { name: "All releases" })).toBe(viewports[1]);
+    expect(viewports[2]).not.toHaveAttribute("role");
+    const root = container.querySelector("[data-slot=scroll-area]");
+    expect(root).not.toHaveAttribute("aria-label");
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLDivElement>();
     // ScrollArea itself takes the ref: a function component gets no ref prop before React 19.

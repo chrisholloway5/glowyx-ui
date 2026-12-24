@@ -738,6 +738,11 @@ const paginationRangeProps: PropDocs<PaginationRangeOptions> = {
 };
 
 const scrollAreaProps = {
+  "aria-label": {
+    type: "string",
+    description:
+      "Names the scrolling element, which then is a region. Use aria-labelledby instead when a heading on the page names it.",
+  },
   viewportRef: {
     type: "React.Ref<HTMLDivElement>",
     description: "A ref to the scrolling element, for scrolling it from code.",
@@ -2713,7 +2718,7 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     accessibility:
-      'Name the table with TableCaption, and use TableHead for header cells. The cell that names a row, such as an order number, is a TableHead with scope="row": a screen reader then says whose value each cell holds. In a sortable column, sort on TableHead sets aria-sort, and TableSortButton is the button that changes it; its arrow is hidden from screen readers. In a table with rows to select, name each checkbox after its row: the checkbox tells a screen reader what is selected. aria-selected colours a row too, but is for a grid and says little in a plain table. A table wider than its container scrolls sideways, and joins the Tab order so keyboard users can scroll it.',
+      'Name the table with TableCaption, and use TableHead for header cells. The cell that names a row, such as an order number, is a TableHead with scope="row": a screen reader then says whose value each cell holds. In a sortable column, sort on TableHead sets aria-sort, and TableSortButton is the button that changes it; its arrow is hidden from screen readers. In a table with rows to select, name each checkbox after its row: the checkbox tells a screen reader what is selected. aria-selected colours a row too, but is for a grid and says little in a plain table. A table wider than its container scrolls sideways, and joins the Tab order so keyboard users can scroll it. A screen reader then reads its container as a group with the table\'s name.',
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
@@ -3370,7 +3375,7 @@ export const componentDocs: ComponentDoc[] = [
     registryName: "scroll-area",
     imports: ["ScrollArea"],
     usage:
-      'export function Tracking() {\n  const events = [\n    { status: "Out for delivery", when: "Today, 08:14", place: "Leeds" },\n    { status: "Arrived at the local depot", when: "Today, 05:40", place: "Leeds" },\n    { status: "Left the sorting centre", when: "Yesterday, 22:05", place: "Doncaster" },\n    { status: "Order received", when: "Monday, 09:47", place: "Bristol" },\n  ];\n\n  return (\n    <ScrollArea className="h-64 w-full max-w-sm rounded-md border border-border">\n      <div className="flex flex-col gap-4 p-4">\n        <p className="font-medium text-sm">Tracking for order #5306</p>\n        <ol className="flex flex-col gap-4">\n          {events.map((event) => (\n            <li key={event.when} className="flex flex-col gap-0.5">\n              <span className="font-medium text-sm">{event.status}</span>\n              <span className="text-muted-foreground text-xs">\n                {event.when}, {event.place}\n              </span>\n            </li>\n          ))}\n        </ol>\n      </div>\n    </ScrollArea>\n  );\n}',
+      'export function Tracking() {\n  const events = [\n    { status: "Out for delivery", when: "Today, 08:14", place: "Leeds" },\n    { status: "Arrived at the local depot", when: "Today, 05:40", place: "Leeds" },\n    { status: "Left the sorting centre", when: "Yesterday, 22:05", place: "Doncaster" },\n    { status: "Order received", when: "Monday, 09:47", place: "Bristol" },\n  ];\n\n  return (\n    <ScrollArea\n      aria-label="Tracking"\n      className="h-64 w-full max-w-sm rounded-md border border-border"\n    >\n      <div className="flex flex-col gap-4 p-4">\n        <p className="font-medium text-sm">Tracking for order #5306</p>\n        <ol className="flex flex-col gap-4">\n          {events.map((event) => (\n            <li key={event.when} className="flex flex-col gap-0.5">\n              <span className="font-medium text-sm">{event.status}</span>\n              <span className="text-muted-foreground text-xs">\n                {event.when}, {event.place}\n              </span>\n            </li>\n          ))}\n        </ol>\n      </div>\n    </ScrollArea>\n  );\n}',
     examples: ["scroll-area-basic", "scroll-area-horizontal"],
     props: [
       {
@@ -3392,7 +3397,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Home or End", action: "Scrolls to the start or the end." },
     ],
     accessibility:
-      "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. The scrollbar is for the pointer and is hidden from screen readers. The region cuts off what reaches past its edge, so give content that holds controls some padding, or their focus rings are cut off too.",
+      "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. Name it with aria-label or aria-labelledby, or a screen reader has nothing to say when it stops there. The scrollbar is for the pointer and is hidden from screen readers. The region cuts off what reaches past its edge, so give content that holds controls some padding, or their focus rings are cut off too.",
   },
   {
     slug: "gradient-text",

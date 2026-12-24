@@ -248,7 +248,7 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
             locale={locale}
           />
         ) : (
-          <ScrollArea className="h-56 grow @4xl:h-72">
+          <ScrollArea aria-label="Revenue" className="h-56 grow @4xl:h-72">
             <Table>
               <TableCaption className="sr-only">Revenue</TableCaption>
               <TableHeader>
