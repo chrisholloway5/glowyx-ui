@@ -90,6 +90,10 @@ describe("toCsv", () => {
     expect(written(value)).toBe(expected);
   });
 
+  it("leaves a sign alone, which is no formula: a dash often stands for nothing", () => {
+    for (const sign of ["-", "+", "=", "@"]) expect(written(sign)).toBe(sign);
+  });
+
   it("doesn't take a sum for a number", () => {
     expect(written("-5-3")).toBe("'-5-3");
     expect(written("+1.5*2")).toBe("'+1.5*2");
