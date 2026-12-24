@@ -103,6 +103,14 @@ test("lies on its parent's border, takes no room and lets clicks through", async
   await expect(page.locator("body")).toHaveAttribute("data-chosen", "");
 });
 
+test("reaches the edge over borders of four widths", async ({ page }) => {
+  await open(page, "Shapes");
+  const uneven = page.getByTestId("uneven");
+  const root = uneven.locator("[data-glowyx-border-beam]");
+  await expect.poll(async () => (await animations(root)).length).toBe(13);
+  expect(await root.boundingBox()).toEqual(await uneven.boundingBox());
+});
+
 test("comes on in a panel that was closed when the page loaded", async ({ page }) => {
   // Chromium and Firefox tell only the window about a ResizeObserver loop.
   await page.addInitScript(() =>

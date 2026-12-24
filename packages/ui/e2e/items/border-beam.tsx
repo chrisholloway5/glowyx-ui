@@ -33,6 +33,7 @@ const shapes: Record<string, CSSProperties> = {
   pill: { width: 100, height: 40, borderRadius: 9999 },
   corners: { width: 240, height: 160, borderRadius: "48px 0 24px 8px" },
   strip: { width: 640, height: 44 },
+  uneven: { width: 300, height: 120, borderWidth: "1px 6px 3px 12px" },
   clipped: { width: 300, height: 120, overflow: "hidden" },
 };
 export function Shapes() {

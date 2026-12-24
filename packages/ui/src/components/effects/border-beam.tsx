@@ -198,16 +198,7 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
         const edge = getComputedStyle(host);
         // On the border itself, unless the host would cut the light off there.
         root.style.inset =
-          edge.overflowX === "visible"
-            ? [
-                edge.borderTopWidth,
-                edge.borderRightWidth,
-                edge.borderBottomWidth,
-                edge.borderLeftWidth,
-              ]
-                .map((side) => `${-Number.parseFloat(side) || 0}px`)
-                .join(" ")
-            : "0px";
+          edge.overflowX === "visible" ? edge.borderWidth.replace(/[\d.]+/g, "-$&") : "0px";
         const [w, h] = [root.offsetWidth, root.offsetHeight];
         if (!w || !h) return;
         clear();
