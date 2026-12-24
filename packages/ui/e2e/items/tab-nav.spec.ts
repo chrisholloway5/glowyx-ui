@@ -66,3 +66,42 @@ test("a click with Ctrl opens the page in a new tab", async ({ page, context }) 
   await other;
   await expect(page.locator("a[aria-current=page]").first()).toHaveText("Settings");
 });
+
+test("a page narrower than the button stays in the menu until it has room", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const nav = page.getByRole("navigation", { name: "two" });
+  const box = page.getByTestId("box");
+  const setWidth = (width: number) =>
+    box.evaluate((el, width) => {
+      el.style.width = `${width}px`;
+    }, width);
+  for (const width of [240, 200, 160, 120, 180]) {
+    await setWidth(width);
+    await expect(nav.getByRole("button", { name: "More, 1 page" })).toBeVisible();
+    await expect(nav.getByRole("link")).toHaveText(["A page with quite a long name"]);
+  }
+  await setWidth(800);
+  await expect(nav.getByRole("link")).toHaveCount(2);
+});
+
+test("links that share the width come back from the menu", async ({ page }) => {
+  await open(page);
+  const nav = page.getByRole("navigation", { name: "full" });
+  const box = page.getByTestId("box");
+  await box.evaluate((el) => {
+    el.style.width = "400px";
+  });
+  await expect(nav.getByRole("button")).toBeVisible();
+  await box.evaluate((el) => {
+    el.style.width = "800px";
+  });
+  await expect(nav.getByRole("link")).toHaveCount(7);
+  const last = await nav.getByRole("link").last().boundingBox();
+  const around = await nav.boundingBox();
+  expect((last?.x ?? 0) + (last?.width ?? 0)).toBeCloseTo(
+    (around?.x ?? 0) + (around?.width ?? 0),
+    0,
+  );
+});

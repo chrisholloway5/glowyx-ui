@@ -27,6 +27,19 @@ function Scene() {
             ))}
           </TabNav>
         ))}
+        <TabNav label="full" overflow="menu" fullWidth>
+          {pages.map(({ name, href }) => (
+            <TabNavLink key={href} href={href}>
+              {name}
+            </TabNavLink>
+          ))}
+        </TabNav>
+        <TabNav label="two" overflow="menu">
+          <TabNavLink href="#/long" current>
+            A page with quite a long name
+          </TabNavLink>
+          <TabNavLink href="#/x">X</TabNavLink>
+        </TabNav>
       </div>
       <div style={{ height: 1200 }}>Below</div>
     </>
