@@ -59,7 +59,7 @@ function TextSizes({ item }: { item: Family }) {
   const { text } = own ?? passages[item.about.class];
   const code = item.about.class === "mono";
   return (
-    <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+    <dl className={`grid gap-x-10 gap-y-8 ${code ? "" : "sm:grid-cols-2"}`}>
       {[20, 16, 14, 12].map((size) => (
         <div key={size} className="flex min-w-0 flex-col gap-2">
           <dt className="text-muted-foreground text-sm tabular-nums">{size} px</dt>
@@ -156,12 +156,13 @@ function otherScripts(item: Family, writes: (text: string) => boolean) {
   });
 }
 
-/** Two fonts as they would stand together: which of them has the heading depends on what the other is for. */
+/** Two fonts as they would stand together. What the other is for says which has the heading, the text or the code. */
 function Beside({ item, other, use }: { item: Family; other: FontItem; use: string }) {
-  const code = use === "code";
-  const heads = use === "headings" || use === "titles";
-  const passage = passages[item.about.class === "mono" ? "sans" : item.about.class];
-  const [heading, text] = heads ? [other, item] : [item, other];
+  const mono = item.about.class === "mono";
+  const code = use === "code" ? other : mono ? item : undefined;
+  const main = code === item ? other : item;
+  const heading = use === "headings" || use === "titles" ? other : main;
+  const passage = passages[mono ? "sans" : item.about.class];
   return (
     <Faced fonts={[other.id]} className="flex min-w-0 flex-col gap-3">
       <div className="flex grow flex-col gap-3 rounded-lg border border-border p-6">
@@ -169,14 +170,22 @@ function Beside({ item, other, use }: { item: Family; other: FontItem; use: stri
           style={{ fontFamily: stackOf(heading.font), fontWeight: headingWeight(heading) }}
           className="text-balance text-2xl leading-tight"
         >
-          {code ? passages.sans.title : passage.title}
+          {passage.title}
         </p>
         <p
-          style={{ fontFamily: stackOf(text.font) }}
-          className={code ? "wrap-anywhere text-sm leading-6" : "leading-7"}
+          style={{ fontFamily: stackOf(code || heading !== main ? main.font : other.font) }}
+          className="leading-7"
         >
-          {code ? passages.mono.title : passage.text}
+          {passage.text}
         </p>
+        {code ? (
+          <p
+            style={{ fontFamily: stackOf(code.font) }}
+            className="wrap-anywhere mt-auto border-border border-t pt-3 text-sm"
+          >
+            {passages.mono.title}
+          </p>
+        ) : null}
       </div>
       <p className="text-sm">
         <TextLink href={itemHref(other)} className="font-medium">
