@@ -134,6 +134,7 @@ const inOneGroup = (a: HTMLInputElement, b: HTMLInputElement) =>
  *
  * It reads the page as it is, so call it in an event or an effect, never while rendering. A box that
  * scrolls is only in it with a `tabindex` of its own: browsers disagree on whether Tab stops there.
+ * Links are in it, though Safari's Tab passes them by unless its user has asked for them.
  */
 export function tabbableIn(root: Element): HTMLElement[] {
   const seen: HTMLInputElement[] = [];
