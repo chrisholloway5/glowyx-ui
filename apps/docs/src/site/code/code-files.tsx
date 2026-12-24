@@ -49,7 +49,7 @@ export function CodeFiles({ files, open }: { files: readonly ListedFile[]; open?
                 source={source}
                 lines={lines}
                 copy={false}
-                className="border-border border-t [&_.code]:rounded-none [&_.code]:border-0 [&_.late-room]:max-h-112 [&_.late-room]:rounded-none [&_.late-room]:border-0 [&_pre]:max-h-112"
+                className="border-border border-t [--most:--spacing(112)] [&_.code]:rounded-none [&_.code]:border-0 [&_.late-room]:rounded-none [&_.late-room]:border-0 [&_pre]:max-h-(--most)"
               />
             </details>
             <CopyButton
