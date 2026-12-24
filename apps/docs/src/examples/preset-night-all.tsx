@@ -10,7 +10,7 @@ export default function PresetNightAll() {
           night={night}
           className="flex flex-col gap-4 rounded-xl border border-border p-4"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-medium capitalize">{night}</p>
             <Badge variant="secondary">23:40</Badge>
           </div>
