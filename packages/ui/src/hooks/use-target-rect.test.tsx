@@ -1,5 +1,5 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { StrictMode, useRef } from "react";
+import { StrictMode, useLayoutEffect, useRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MockIntersectionObserver, MockResizeObserver } from "../../test/observers.js";
@@ -111,6 +111,17 @@ describe("useTargetRect", () => {
     await wait(5000);
     add([10, 20, 100, 40]);
     await wait();
+    expect(result.current.status).toBe("found");
+  });
+
+  it("still finds an element after the timeout when nothing announces it", async () => {
+    const element = add(null);
+    const { result } = follow(target, { timeout: 500 });
+    await wait(1000);
+    expect(result.current.status).toBe("missing");
+    // As at the end of an animation that grows from nothing.
+    vi.mocked(element.getBoundingClientRect).mockImplementation(() => new DOMRect(10, 5, 100, 40));
+    await wait(300);
     expect(result.current.status).toBe("found");
   });
 
@@ -331,6 +342,23 @@ describe("useTargetRect", () => {
     expect(MockResizeObserver.instances.size).toBe(0);
     expect(MockIntersectionObserver.instances.size).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("lets go of everything when finding the element ends the search", async () => {
+    const { result } = renderHook(() => {
+      const [done, setDone] = useState(false);
+      const { status } = useTargetRect(done ? null : target);
+      useLayoutEffect(() => {
+        if (status === "found") setDone(true);
+      }, [status]);
+      return status;
+    });
+    await wait();
+    add([10, 20, 100, 40]);
+    await wait();
+    expect(result.current).toBe("idle");
+    expect(MockResizeObserver.instances.size).toBe(0);
+    expect(MockIntersectionObserver.instances.size).toBe(0);
   });
 
   it("is waiting on the server", () => {

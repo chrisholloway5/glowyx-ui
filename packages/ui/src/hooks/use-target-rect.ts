@@ -173,7 +173,8 @@ function followTarget(
   let whole: Box | null = null;
   let box: Box | null = null;
   let frame = 0;
-  let left = 0;
+  let framesLeft = 0;
+  let stopped = false;
   let patience: ReturnType<typeof setTimeout> | undefined;
   let again: ReturnType<typeof setInterval> | undefined;
   let moves: IntersectionObserver | undefined;
@@ -187,16 +188,18 @@ function followTarget(
     whole.left < root.clientWidth;
 
   function wake(): void {
-    left = Math.max(left, 1);
+    framesLeft = Math.max(framesLeft, 1);
     frame ||= requestAnimationFrame(tick);
   }
 
   function tick(): void {
     frame = 0;
     const moved = look((sight) => flushSync(() => report(sight)));
+    // Whoever heard of it may have let go of the target, or be gone.
+    if (stopped) return;
     // What moves for ever off screen isn't worth a frame.
-    left = moved && isOnScreen() ? STILL : left - 1;
-    if (left > 0) wake();
+    framesLeft = moved && isOnScreen() ? STILL : framesLeft - 1;
+    if (framesLeft > 0) wake();
     else guard();
   }
 
@@ -211,9 +214,8 @@ function followTarget(
     if (timeout > LONGEST) return;
     patience = setTimeout(() => {
       // A hidden tab draws no frames, so the element may be there and not have been noticed.
-      if (look(report)) return;
-      clearInterval(again);
-      report({ element: null, box: null, missing: true });
+      // The looking goes on after this, since it may still come.
+      if (!look(report)) report({ element: null, box: null, missing: true });
     }, timeout);
   }
 
@@ -294,6 +296,7 @@ function followTarget(
       wake();
     },
     stop() {
+      stopped = true;
       cancelAnimationFrame(frame);
       settle();
       sizes?.disconnect();
