@@ -11,6 +11,7 @@ const page: SitePage = {
   title: "Menu",
   searchTitle: "React Menu component",
   description: "A list of actions that opens from a button.",
+  names: [],
   group: "overlays",
 };
 const url = `${SITE_URL}${page.path}`;
