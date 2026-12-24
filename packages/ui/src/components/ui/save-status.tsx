@@ -428,13 +428,13 @@ const FRESH = 2000;
 /** A save that is faster than this shows no spinner. */
 const QUICK = 400;
 
-function iconOf(status: AutosaveStatus, fresh: boolean): ReactNode {
+function iconOf(status: AutosaveStatus, fresh: boolean, size: string): ReactNode {
   if (status === "saving")
     return (
       <LoaderCircleIcon
         aria-hidden="true"
         data-slot="save-status-spinner"
-        className="animate-spin motion-reduce:animate-none"
+        className={cn("animate-spin motion-reduce:animate-none", size)}
       />
     );
   if (status === "error")
@@ -442,10 +442,11 @@ function iconOf(status: AutosaveStatus, fresh: boolean): ReactNode {
       <CircleAlertIcon
         aria-hidden="true"
         data-slot="save-status-alert"
-        className="text-destructive"
+        className={cn("text-destructive", size)}
       />
     );
-  if (status === "offline") return <CloudOffIcon aria-hidden="true" />;
+  if (status === "offline")
+    return <CloudOffIcon aria-hidden="true" data-slot="save-status-cloud" className={size} />;
   return (
     <svg
       aria-hidden="true"
@@ -456,7 +457,7 @@ function iconOf(status: AutosaveStatus, fresh: boolean): ReactNode {
       strokeWidth="2.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={status === "saved" ? "text-success" : undefined}
+      className={cn(status === "saved" && "text-success", size)}
     >
       {status === "saved" ? (
         <path
@@ -576,7 +577,7 @@ export const SaveStatus = forwardRef<HTMLSpanElement, SaveStatusProps>(function 
     },
   };
 
-  const icon = iconOf(shown, fresh);
+  const icon = iconOf(shown, fresh, size === "sm" ? "size-3.5" : "size-4");
   const iconOnly = variant === "icon";
   let content: ReactNode = null;
   if (iconOnly && hasButton) {
@@ -626,9 +627,8 @@ export const SaveStatus = forwardRef<HTMLSpanElement, SaveStatusProps>(function 
       // Holds the hidden text, which would escape a box that scrolls.
       "relative inline-flex min-w-0 max-w-full items-start rounded-sm text-muted-foreground tabular-nums",
       "outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-2",
-      size === "sm"
-        ? "gap-1.5 text-[0.8125rem]/5 [&_svg]:size-3.5"
-        : "gap-1.5 text-sm/6 [&_svg]:size-4",
+      "gap-1.5",
+      size === "sm" ? "text-[0.8125rem]/5" : "text-sm/6",
       // One place, whatever stands in it. The button is wider, and reaches over its sides.
       iconOnly && ["items-center justify-center", size === "sm" ? "h-5 w-3.5" : "h-6 w-4"],
       variant === "badge" &&
