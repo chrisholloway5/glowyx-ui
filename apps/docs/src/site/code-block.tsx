@@ -23,11 +23,7 @@ export async function CodeBlock({ code, lang, title }: CodeBlockProps) {
           {title}
         </figcaption>
       ) : null}
-      <CodeBox
-        html={htmlOf(await colorCode(code, lang))}
-        // On a phone the few lines wrap, so that nothing is hidden at their ends.
-        className="max-sm:[&_pre]:whitespace-pre-wrap max-sm:[&_pre]:wrap-anywhere"
-      />
+      <CodeBox html={htmlOf(await colorCode(code, lang))} />
     </figure>
   );
 }

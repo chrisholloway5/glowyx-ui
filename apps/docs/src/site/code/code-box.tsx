@@ -9,7 +9,7 @@ export function CodeBox({
   className,
 }: {
   html: string;
-  /** Something else in the place of the button. */
+  /** Something else in the place of the button, or `null` where one stands beside the box. */
   copy?: ReactNode;
   className?: string;
 }) {
@@ -18,14 +18,16 @@ export function CodeBox({
     <div
       dir="ltr"
       className={cn(
-        "code relative min-w-0 rounded-lg border border-border bg-muted pe-11 has-[pre:focus-visible]:ring-[3px] has-[pre:focus-visible]:ring-ring",
+        "code relative min-w-0 rounded-lg border border-border bg-muted has-[pre:focus-visible]:ring-[3px] has-[pre:focus-visible]:ring-ring",
+        copy && "pe-11",
         className,
       )}
     >
       <pre
         // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll long lines
         tabIndex={0}
-        className="overflow-x-auto rounded-s-lg py-3 ps-4 font-mono text-code leading-relaxed focus-visible:outline-hidden"
+        // On a phone lines wrap, so that nothing is hidden at their ends.
+        className="overflow-x-auto rounded-s-lg py-3 ps-4 font-mono text-code leading-relaxed focus-visible:outline-hidden max-sm:whitespace-pre-wrap max-sm:wrap-anywhere"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: htmlOf escapes the code; the source is this repo's own files
         dangerouslySetInnerHTML={{ __html: html }}
       />

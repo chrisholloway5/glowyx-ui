@@ -16,6 +16,8 @@ export interface LateCodeProps {
   source: string;
   /** How many lines it has: so much room is kept, and nothing moves when the code arrives. */
   lines?: number;
+  /** `false` where a Copy button stands beside the box already. */
+  copy?: boolean;
   className?: string;
 }
 
@@ -23,7 +25,7 @@ export interface LateCodeProps {
  * Code that is fetched when it first shows, and kept for the visit. In a tab or a list that is closed
  * it isn't shown, so nothing is fetched.
  */
-export function LateCode({ file, title, source, lines, className }: LateCodeProps) {
+export function LateCode({ file, title, source, lines, copy = true, className }: LateCodeProps) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [state, setState] = useState<{ file: CodeFile; html?: string }>();
@@ -71,7 +73,7 @@ export function LateCode({ file, title, source, lines, className }: LateCodeProp
       aria-busy={near && !now}
     >
       {now?.html !== undefined ? (
-        <CodeBox html={now.html} />
+        <CodeBox html={now.html} {...(!copy && { copy: null })} />
       ) : now ? (
         <div className="flex flex-col gap-3">
           <LoadFailed what="code" retry={() => setState(undefined)} />

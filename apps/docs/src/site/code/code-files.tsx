@@ -48,11 +48,13 @@ export function CodeFiles({ files, open }: { files: readonly ListedFile[]; open?
                 title={name}
                 source={source}
                 lines={lines}
+                copy={false}
                 className="border-border border-t [&_.code]:rounded-none [&_.code]:border-0 [&_.late-room]:max-h-112 [&_.late-room]:rounded-none [&_.late-room]:border-0 [&_pre]:max-h-112"
               />
             </details>
             <CopyButton
               label={`Copy ${name}`}
+              className="bg-transparent hover:bg-muted"
               code={async () => `${textOf(await loadCode(file))}\n`}
             />
           </li>

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -27,11 +28,13 @@ async function write(text: string | Promise<string>): Promise<void> {
 export function CopyButton({
   code,
   label = "Copy",
+  className,
 }: {
   /** Without it, the code of the `code` box that the button stands in. */
   code?: string | (() => string | Promise<string>);
   /** Names the button where several stand in one list. */
   label?: string;
+  className?: string;
 }) {
   const [status, setStatus] = useState<keyof typeof messages>("idle");
   const button = useRef<HTMLButtonElement>(null);
@@ -62,7 +65,10 @@ export function CopyButton({
         data-needs-script=""
         aria-label={label}
         onClick={copy}
-        className="absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground"
+        className={cn(
+          "absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground",
+          className,
+        )}
       >
         {status === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       </Button>
