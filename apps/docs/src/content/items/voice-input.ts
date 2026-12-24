@@ -219,6 +219,12 @@ export default {
       size: ["sm", "md", "lg"],
       state: ["idle", "asking", "recording", "paused", "transcribing", "error"],
     },
+    except: [
+      {
+        when: { variant: ["default"], state: ["asking", "recording", "paused"] },
+        why: "While it listens it is filled, whatever it was before.",
+      },
+    ],
   },
   keyboard: [
     { keys: "Enter or Space", action: "Begins on the button, and ends." },
