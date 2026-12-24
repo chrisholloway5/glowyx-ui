@@ -10,16 +10,41 @@ const messages = {
   failed: "Couldn't copy. Select the code and copy it instead.",
 };
 
-/** Copies `code` to the clipboard and says whether it worked, for screen readers too. */
-export function CopyButton({ code }: { code: string }) {
+/**
+ * Safari lets a page write only while a press is being handled, and waiting for a file would end that:
+ * so it gets the promise itself.
+ */
+async function write(text: string | Promise<string>): Promise<void> {
+  if (typeof text === "string" || typeof ClipboardItem === "undefined") {
+    await navigator.clipboard.writeText(await text);
+    return;
+  }
+  const blob = text.then((code) => new Blob([code], { type: "text/plain" }));
+  await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+}
+
+/** Copies code to the clipboard and says whether it worked, for screen readers too. */
+export function CopyButton({
+  code,
+  label = "Copy",
+}: {
+  /** Without it, the code of the `code` box that the button stands in. */
+  code?: string | (() => string | Promise<string>);
+  /** Names the button where several stand in one list. */
+  label?: string;
+}) {
   const [status, setStatus] = useState<keyof typeof messages>("idle");
+  const button = useRef<HTMLButtonElement>(null);
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(reset.current), []);
 
+  const shown = () => button.current?.closest(".code")?.querySelector("pre")?.textContent ?? "";
+
   async function copy() {
+    clearTimeout(reset.current);
     try {
-      await navigator.clipboard.writeText(code);
+      await write(typeof code === "string" ? code : (code ?? shown)());
       setStatus("copied");
     } catch {
       setStatus("failed");
@@ -31,9 +56,11 @@ export function CopyButton({ code }: { code: string }) {
   return (
     <>
       <Button
+        ref={button}
         variant="ghost"
         size="icon"
-        aria-label="Copy"
+        data-needs-script=""
+        aria-label={label}
         onClick={copy}
         className="absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground"
       >

@@ -3,7 +3,6 @@
 import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
-import { codeColorVars } from "./code-colors";
 
 const messages = {
   idle: "",
@@ -92,9 +91,8 @@ export function Command({
   const [program = "", ...rest] = command.split(" ");
   return (
     <div
-      style={codeColorVars}
       className={cn(
-        "flex min-w-0 items-center gap-2 rounded-lg border border-border bg-(--shiki-background) p-1.5 ps-4",
+        "code flex min-w-0 items-center gap-2 rounded-lg border border-border bg-muted p-1.5 ps-4",
         className,
       )}
     >
@@ -106,10 +104,8 @@ export function Command({
         {...(scrolls && { tabIndex: 0, role: "group", "aria-label": what })}
         className="min-w-0 flex-1 rounded-sm font-mono text-code leading-8 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring max-sm:py-1 max-sm:leading-5 max-sm:wrap-anywhere sm:overflow-x-auto sm:whitespace-nowrap"
       >
-        <span className="text-(--shiki-token-function)">{program}</span>
-        {rest.length > 0 ? (
-          <span className="text-(--shiki-token-string)"> {rest.join(" ")}</span>
-        ) : null}
+        {program}
+        {rest.length > 0 ? <span className="s"> {rest.join(" ")}</span> : null}
       </code>
       <CopyCommand command={command} what={what} />
     </div>

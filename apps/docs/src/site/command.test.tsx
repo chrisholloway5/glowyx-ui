@@ -34,7 +34,6 @@ describe("Command", () => {
     const line = document.querySelector("code");
     expect(line?.textContent).toBe("npm install glowyx-ui");
     expect([...(line?.children ?? [])].map((part) => part.textContent)).toEqual([
-      "npm",
       " install glowyx-ui",
     ]);
   });
