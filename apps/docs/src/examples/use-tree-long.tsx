@@ -16,7 +16,7 @@ const shelves: TreeNode[] = Array.from({ length: 40 }, (_, shelf) => ({
 
 export default function UseTreeLong() {
   const box = useRef<HTMLDivElement>(null);
-  const { rows, treeProps, rowProps } = useTree({
+  const { rows, treeProps, rowProps, toggleProps } = useTree({
     nodes: shelves,
     defaultExpanded: true,
     selectionMode: "multiple",
@@ -50,13 +50,14 @@ export default function UseTreeLong() {
                 ref={measure}
                 {...rowProps(row)}
                 style={{ marginTop: gap }}
-                className={`flex h-8 cursor-default items-center gap-2 rounded-md pe-2 hover:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset data-selected:bg-accent data-selected:text-accent-foreground ${row.hasChildren ? "ps-2 font-medium" : "ps-8"}`}
+                className={`flex h-8 cursor-default items-center gap-1 rounded-md pe-2 hover:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset data-selected:bg-accent data-selected:text-accent-foreground forced-colors:data-selected:outline-1 forced-colors:data-selected:-outline-offset-1 ${row.hasChildren ? "ps-1 font-medium" : "ps-8"}`}
               >
                 {row.hasChildren && (
-                  <ChevronRightIcon
-                    aria-hidden="true"
-                    className={`size-4 ${row.isOpen ? "rotate-90" : "rtl:rotate-180"}`}
-                  />
+                  <span {...toggleProps(row)} className="grid size-6 shrink-0 place-items-center">
+                    <ChevronRightIcon
+                      className={`size-4 ${row.isOpen ? "rotate-90" : "rtl:rotate-180"}`}
+                    />
+                  </span>
                 )}
                 {row.label}
               </li>
