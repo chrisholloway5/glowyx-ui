@@ -118,6 +118,10 @@ export default {
   title: "Radial Bar Chart",
   description: "A few values as concentric arcs, each on its own track.",
   category: "charts",
+  size: {
+    limit: 3_500,
+    why: "Names where the rings begin or in a legend, parts that stand behind each other on a ring, and a text in the middle are all its own.",
+  },
   keywords: [
     "radial bar",
     "activity rings",
