@@ -2,6 +2,7 @@ import { Toaster } from "glowyx-ui";
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
+import { codeColorVars } from "../site/code-colors";
 import { SiteHeader } from "../site/site-header";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-dvh font-sans antialiased">
+      <body className="min-h-dvh font-sans antialiased" style={codeColorVars}>
         <a
           href="#content"
           className="fixed start-3 top-3 z-50 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm focus-visible:outline-hidden focus-visible:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring motion-safe:transition-transform print:hidden"

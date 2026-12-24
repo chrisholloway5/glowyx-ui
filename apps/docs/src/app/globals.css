@@ -23,6 +23,24 @@ body {
   color: var(--foreground);
 }
 
+/* Highlighted code: keywords, values, and what recedes (site/code-colors.ts). */
+.code-box {
+  background-color: var(--code-background);
+  color: var(--code-foreground);
+
+  .k {
+    color: var(--code-keyword);
+  }
+
+  .v {
+    color: var(--code-value);
+  }
+
+  .q {
+    color: var(--code-quiet);
+  }
+}
+
 /* In a frame a template stands alone (site/theme-script.tsx sets the class). */
 .framed body > :is(header, [href="#content"]) {
   display: none;
