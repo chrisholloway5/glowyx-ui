@@ -1,0 +1,52 @@
+{
+  "id": "ferris-wheel",
+  "title": "Ferris wheel",
+  "category": "games",
+  "tags": ["amusement park", "fair", "attraction", "theme park"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 10.5, 6.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "circle": [12, 10.5, 6.75],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[7.5, 21.75], [12, 10.5], [16.5, 21.75]]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 3.75, 2],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [17.75, 7, 2],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [17.75, 14, 2],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [6.25, 14, 2],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [6.25, 7, 2],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "path": "M10.25 3.75a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0zM16 7a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0zM16 14a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0zM4.5 14a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0zM4.5 7a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0z",
+      "only": "solid"
+    }
+  ]
+}

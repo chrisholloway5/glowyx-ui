@@ -1,0 +1,37 @@
+{
+  "id": "kite",
+  "title": "Kite",
+  "category": "games",
+  "tags": ["toy", "wind", "play", "outdoor", "kids"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[20.75, 3.25, 1], [18.75, 13.5, 1], [7.5, 16.5], [10.5, 5.25, 1]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [20.25, 3.75, 7.5, 16.5],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [10.5, 5.25, 18.75, 13.5],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [18.25, 5.75, 10, 14],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [12, 6.75, 17.25, 12],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "path": "M7.5 16.5c-3 1.5-4 5.25-.75 5.25 3 0 3-2.25 6-2.25 2 0 2.5 1.5 4.5 1.5"
+    }
+  ]
+}
