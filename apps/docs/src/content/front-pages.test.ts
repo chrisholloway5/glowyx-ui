@@ -6,6 +6,7 @@ import { items } from "../lists/items.ts";
 import { guideHref, guideList } from "./guides.ts";
 import { categories, itemHref } from "./kinds.ts";
 import { movedSections } from "./moved.ts";
+import { allPages } from "./pages.ts";
 import { readSnippet } from "./recipes.ts";
 
 /** What people read before they reach the docs: the two READMEs, the guides for contributors and the wiki. */
@@ -70,11 +71,12 @@ const sections = (text: string) => [
 describe("the front pages", () => {
   // `npm run sync` writes the lists and the counts, and scripts/sync tests what it writes. These rules
   // are for what people write around them.
-  it.each(pages)("%s links to pieces that have a page", (page) => {
-    const known = new Set(pieces.map((item) => `${site}${itemHref(item)}`));
-    const linked = targets(read(page)).filter((to) =>
-      /\/docs\/(?:components|hooks|blocks|themes|fonts)\/[^#]/.test(to),
-    );
+  it.each(pages)("%s links to pages that the site has", (page) => {
+    const there = allPages(items).filter(({ soon }) => !soon);
+    const known = new Set(there.map(({ path }) => `${site}${path}`));
+    const linked = targets(read(page))
+      .filter((to) => to.startsWith(site))
+      .map((to) => to.replace(/#.*$/, ""));
     expect(linked.filter((to) => !known.has(to))).toEqual([]);
   });
 
@@ -86,8 +88,18 @@ describe("the front pages", () => {
 
   it.each(["README.md", "packages/ui/README.md"])("%s counts every group", (page) => {
     const text = read(page).replaceAll("&nbsp;", " ").replaceAll("**", "");
-    for (const [category, count] of Object.entries(counts.categories)) {
-      const group = `${categories[category as keyof typeof categories]} (${count})`;
+    const { typography, themes, ...others } = counts.categories;
+    const groups = [
+      ...Object.entries(others).map(
+        ([category, count]) => [categories[category as keyof typeof others], count] as const,
+      ),
+      ["Themes and styles", themes],
+      // Among so many fonts nobody would find the rest of Typography.
+      [categories.typography, typography - counts.kinds.font],
+      ["Fonts and pairings", counts.kinds.font],
+    ] as const;
+    for (const [title, count] of groups) {
+      const group = `${title} (${count})`;
       expect(text.includes(group), group).toBe(count > 0);
     }
   });

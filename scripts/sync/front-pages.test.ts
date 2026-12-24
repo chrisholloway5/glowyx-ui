@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadLibrary } from "../items/library.ts";
 import { entry, folderOf } from "../items/made-up.ts";
-import { fill, pageParts } from "./front-pages.ts";
+import { fill, groups, pageParts } from "./front-pages.ts";
+import { picks } from "./front-picks.ts";
 
 describe("fill", () => {
   const parts = { components: { words: "46 components" }, groups: { lines: "- a\n- b" } };
@@ -59,38 +60,45 @@ A library of <!-- sync:components -->46 components<!-- /sync:components -->, all
 });
 
 describe("pageParts", () => {
+  const site = "https://glowyx-ui.com/docs";
+  const partsOf = async (...files: object[]) =>
+    pageParts(await loadLibrary(folderOf(Object.assign({}, ...files))));
+
   it("lists every category that has pieces, and counts", async () => {
-    const { items } = await loadLibrary(
-      folderOf({
-        ...entry("component", "menu", { title: "Menu", category: "overlays" }),
-        ...entry("component", "field", {
-          title: "Field",
-          description: "One | two, or <b>.",
-          variants: { axes: { size: ["sm", "md"], state: ["on", "off"] } },
-        }),
-        ...entry("hook", "use-open", { title: "useOpen" }),
-        ...entry("lib", "round"),
+    const parts = await partsOf(
+      entry("component", "menu", { title: "Menu", category: "overlays" }),
+      entry("component", "field", {
+        title: "Field",
+        description: "One | two, or <b>.",
+        variants: { axes: { size: ["sm", "md"], state: ["on", "off"] } },
       }),
+      entry("hook", "use-open", { title: "useOpen" }),
+      entry("lib", "round"),
     );
-    const parts = pageParts({ items });
-    const site = "https://glowyx-ui.com/docs";
-    expect(parts["README.md"]).toEqual({
+    expect(parts["README.md"]).toMatchObject({
       components: { words: "2 components" },
       looks: { words: "5 components and variants" },
       groups: {
-        lines: `| Group | What is in it |
+        lines: `| Group | For example |
 |:---|:---|
-| Forms and inputs&nbsp;(1) | [Field](${site}/components/field/) |
-| Overlays&nbsp;(1) | [Menu](${site}/components/menu/) |
-| Hooks&nbsp;(1) | [useOpen](${site}/hooks/use-open/) |`,
+| [Forms&nbsp;and&nbsp;inputs&nbsp;(1)](${site}/categories/forms/) | [Field](${site}/components/field/) |
+| [Overlays&nbsp;(1)](${site}/categories/overlays/) | [Menu](${site}/components/menu/) |
+| [Hooks&nbsp;(1)](${site}/hooks/) | [useOpen](${site}/hooks/use-open/) |`,
       },
     });
     expect(parts["packages/ui/README.md"]?.groups).toEqual({
-      lines:
-        "- **Forms and inputs** (1): Field\n- **Overlays** (1): Menu\n- **Hooks** (1): useOpen",
+      lines: `- [**Forms and inputs** (1)](${site}/categories/forms/): Field
+- [**Overlays** (1)](${site}/categories/overlays/): Menu
+- [**Hooks** (1)](${site}/hooks/): useOpen`,
     });
-    expect(parts["wiki/Component-Catalogue.md"]?.catalogue).toEqual({
-      lines: expect.stringContaining(`## Forms and inputs
+    expect(parts["wiki/Component-Catalogue.md"]).toMatchObject({
+      contents: {
+        lines: `[Forms and inputs](#forms-and-inputs) (1) ·
+[Overlays](#overlays) (1) ·
+[Hooks](#hooks) (1)`,
+      },
+      catalogue: {
+        lines: expect.stringContaining(`## Forms and inputs
 
 | Name | What it is |
 |---|---|
@@ -98,51 +106,88 @@ describe("pageParts", () => {
 
 ## Overlays
 `),
+      },
     });
   });
 
-  it("names twelve of a category, and says how many more there are", async () => {
-    const pieces = Array.from({ length: 13 }, (_, i) =>
-      entry("component", `p${i + 10}`, { title: `P${i + 10}` }),
+  it("counts each kind, and the drawings", async () => {
+    const parts = await partsOf(
+      entry("component", "field"),
+      entry("chart", "line-chart"),
+      entry("effect", "aurora"),
+      entry("effect", "beams"),
+      entry("icon", "theme-icon"),
+      entry("hook", "use-open"),
+      entry("font", "font-inter"),
+      entry("font", "font-pairing-calm", { pairing: {} }),
+      {
+        "packages/ui/icons/bell.json": "{}",
+        "packages/ui/icons/house.json": "{}",
+        "packages/ui/icons/parts/roof.json": "{}",
+        "packages/ui/icons/README.md": "",
+      },
     );
-    const group = async (files: object[]) => {
-      const { items } = await loadLibrary(folderOf(Object.assign({}, ...files)));
-      return pageParts({ items })["packages/ui/README.md"]?.groups;
-    };
-    const twelve = "P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P20, P21";
-    expect(await group(pieces.slice(0, 12))).toEqual({
-      lines: `- **Forms and inputs** (12): ${twelve}`,
-    });
-    expect(await group(pieces)).toEqual({
-      lines: `- **Forms and inputs** (13): ${twelve} [and 1 more](https://glowyx-ui.com/docs/components/#forms)`,
+    expect(parts["wiki/Home.md"]).toEqual({
+      components: { words: "5 components" },
+      looks: { words: "5 components and variants" },
+      charts: { words: "1 charts" },
+      effects: { words: "2 effects" },
+      "animated-icons": { words: "1 animated icons" },
+      icons: { words: "2 icons" },
+      fonts: { words: "1 fonts" },
+      pairings: { words: "1 pairings" },
+      hooks: { words: "1 hooks" },
     });
   });
 
-  it("leads to each page that lists some of the rest", async () => {
-    const made = (kind: "component" | "font" | "hook", count: number) =>
-      Array.from({ length: count }, (_, at) =>
-        entry(kind, `${kind}-${at + 10}`, { category: "typography" }),
-      );
-    const library = await loadLibrary(
-      folderOf(Object.assign({}, ...made("component", 14), ...made("font", 3), ...made("hook", 1))),
+  it("names eight of a group: its picks, then the first of the list", async () => {
+    const pieces = Array.from({ length: 9 }, (_, i) =>
+      entry("component", `a${i + 1}`, { title: `A${i + 1}` }),
     );
-    const site = "https://glowyx-ui.com/docs";
-    const { groups } = pageParts(library)["packages/ui/README.md"] ?? {};
-    expect(groups).toEqual({
-      lines: expect.stringMatching(
-        /^- \*\*Typography\*\* \(18\): component-10, .*, component-21, and more: /,
-      ),
+    const picked = [
+      entry("component", "slider", { title: "Slider" }),
+      entry("component", "button", { title: "Button" }),
+    ];
+    const forms = async (...files: object[]) =>
+      (await partsOf(...files))["packages/ui/README.md"]?.groups;
+    const start = (count: number) =>
+      `- [**Forms and inputs** (${count})](${site}/categories/forms/): `;
+    expect(await forms(...pieces, ...picked)).toEqual({
+      lines: `${start(11)}Button, Slider, A1, A2, A3, A4, A5, A6`,
     });
-    expect(JSON.stringify(groups)).toContain(
-      `component-21, and more: 2 under [Components](${site}/components/#typography), 3 under [Fonts](${site}/fonts/#typography), 1 under [Hooks](${site}/hooks/#typography)"`,
-    );
+    // One left over takes less room than a word about it.
+    expect(await forms(...pieces.slice(0, 8), picked[0] ?? {})).toEqual({
+      lines: `${start(9)}Slider, A1, A2, A3, A4, A5, A6, A7, A8`,
+    });
   });
 
-  it("lead to the rest on the page that lists their kind", async () => {
-    const more = Array.from({ length: 13 }, (_, at) => `page-${at + 10}`);
-    const library = await loadLibrary(
-      folderOf(Object.assign({}, ...more.map((id) => entry("block", id)))),
+  it("gives the fonts a group of their own, and leads to the page of each kind", async () => {
+    const parts = await partsOf(
+      entry("font", "font-inter", { title: "Inter" }),
+      entry("component", "link", { title: "Link", category: "typography" }),
+      entry("theme", "theme", { title: "Our theme" }),
+      entry("block", "dashboard", { title: "Dashboard" }),
     );
-    expect(JSON.stringify(pageParts(library))).toContain("/docs/blocks/#app-templates)");
+    expect(parts["packages/ui/README.md"]?.groups).toEqual({
+      lines: `- [**App templates** (1)](${site}/blocks/): Dashboard
+- [**Themes and styles** (1)](${site}/themes/): Our theme
+- [**Typography** (1)](${site}/categories/typography/): Link
+- [**Fonts and pairings** (1)](${site}/fonts/): Inter`,
+    });
+  });
+});
+
+const all = groups((await loadLibrary()).items);
+
+describe("the picks", () => {
+  it.each(Object.entries(picks))("%s has them all", (group, ids) => {
+    const own = all.find(({ id }) => id === group)?.own.map(({ id }) => id) ?? [];
+    expect(ids.filter((id) => !own.includes(id))).toEqual([]);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("are enough for every group that a README doesn't name in full", () => {
+    const short = all.filter(({ id, own }) => own.length > 9 && picks[id]?.length !== 8);
+    expect(short.map(({ id }) => id)).toEqual([]);
   });
 });
