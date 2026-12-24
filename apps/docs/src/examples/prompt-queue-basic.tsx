@@ -35,10 +35,13 @@ export default function PromptQueueBasic() {
   return (
     <div className="w-full max-w-xl">
       <p className="wrap-anywhere mb-4 px-4 text-muted-foreground text-sm">
-        {running ? `Working on: ${running}` : "All done."}
+        {running ? `Working on: ${running}` : items.length > 0 ? "Stopped." : "All done."}
       </p>
       <PromptQueue
         items={items}
+        // After Stop nothing is sent until somebody says so.
+        paused={!running}
+        onResume={next}
         onItemsChange={setItems}
         onSendNow={(item) => setRunning(item.text)}
         onEdit={(item) => {
@@ -49,7 +52,7 @@ export default function PromptQueueBasic() {
       <PromptInput
         canQueue
         status={status}
-        onStop={next}
+        onStop={() => setRunning(null)}
         value={text}
         onValueChange={setText}
         onSubmit={(message) => {
