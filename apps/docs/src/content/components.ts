@@ -1389,7 +1389,7 @@ const popoverProps: PropDocs<
     type: 'boolean | "trap-focus"',
     default: "false",
     description:
-      "Whether the rest of the page is locked while it is open. Pass true to block outside presses and scrolling.",
+      'true blocks outside presses and scrolling while it is open; "trap-focus" leaves the page in use. Both keep Tab inside only when the popover has a PopoverClose: without one, Tab leaves and the popover closes.',
   },
 };
 
