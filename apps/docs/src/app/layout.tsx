@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SITE_URL } from "../content/site.ts";
 import { FocusOnNavigate } from "../site/focus-on-navigate";
 import { NoScriptStyle } from "../site/no-script-style";
+import { SiteHeader } from "../site/site-header";
 import { SiteToaster } from "../site/site-toaster";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
@@ -16,6 +17,12 @@ const archivo = localFont({
   variable: "--font-archivo",
   display: "swap",
 });
+
+/**
+ * The pages draw it themselves. Named here, its code is in the root layout's file, which all of them
+ * have. Every page also gets the code of not-found.tsx, which has a header too, and would bring it twice.
+ */
+void SiteHeader;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

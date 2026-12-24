@@ -45,7 +45,7 @@ test("on a phone, what a word finds is in sight below it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/docs/variables/");
   await page.getByRole("searchbox", { name: "Find a variable" }).fill("--radius");
-  await expect(page.getByRole("main").getByRole("rowheader")).toBeInViewport();
+  await expect(page.getByRole("main").getByRole("rowheader").first()).toBeInViewport();
 });
 
 withClipboard("a click on a name copies it", async ({ page, context }) => {

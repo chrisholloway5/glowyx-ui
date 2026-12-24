@@ -8,7 +8,7 @@
  */
 import { defaultValues, loadGroups } from "../tokens.ts";
 import { ladder } from "../write-css.ts";
-import { rule, sheet } from "./colour-css.ts";
+import { ofKind, rule, sheet } from "./colour-css.ts";
 
 const charts = Array.from({ length: 12 }, (_, index) => index + 1);
 
@@ -115,9 +115,7 @@ const names = Object.keys(nights).map((name) => `.night-${name}`);
 const any = `${'[class*="night-"]'.repeat(ladder.night - 1)}:is(${names.join(", ")})`;
 /** In the dark, and with no word of its own on the mode: `light` gives its colours itself. */
 const inDark = ":where(.dark, .dark *, :host(.dark) *):where(:not(.light))";
-const inside = `:where(.dark, ${["theme", "grays", "signals", "contrast"]
-  .map((kind) => `[class*="${kind}-"]`)
-  .join(", ")})${inDark}`;
+const inside = `:where(.dark, ${ofKind("theme", "grays", "signals", "contrast")})${inDark}`;
 
 export const nightCss = () =>
   sheet(about, [

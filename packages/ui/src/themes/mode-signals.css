@@ -8,8 +8,8 @@
 @layer theme {
   :host(.signals-clear.signals-clear),
   .signals-clear.signals-clear,
-  :host(.signals-clear.signals-clear) :where([class*="theme-"]),
-  .signals-clear.signals-clear :where([class*="theme-"]) {
+  :host(.signals-clear.signals-clear) :where([class^="theme-"], [class*=" theme-"]),
+  .signals-clear.signals-clear :where([class^="theme-"], [class*=" theme-"]) {
     --glowyx-light-success: oklch(0.52 0.13 245);
     --glowyx-dark-success: oklch(0.75 0.137 245);
     --glowyx-light-success-foreground: oklch(0.99 0.005 245);

@@ -1,4 +1,5 @@
 import { GuideLink, Recipe } from "../site/guide-parts";
+import { CommandWords } from "../site/install-command";
 import { InlineCode, P } from "../site/prose";
 import type { Guide } from "./types";
 
@@ -49,9 +50,9 @@ export const guide: Guide = {
         <>
           <P>
             An import from <InlineCode>glowyx-ui</InlineCode> makes Vite read every component the
-            first time you run <InlineCode>npm run dev</InlineCode>, which takes some seconds. From
-            a path of its own, such as <InlineCode>glowyx-ui/button</InlineCode>, it reads only what
-            that one needs. The build keeps what you use and no more, whichever you write.
+            first time you run <CommandWords command="npm run dev" />, which takes some seconds.
+            From a path of its own, such as <InlineCode>glowyx-ui/button</InlineCode>, it reads only
+            what that one needs. The build keeps what you use and no more, whichever you write.
           </P>
           <P>
             For a smaller stylesheet too, name the components you use:{" "}

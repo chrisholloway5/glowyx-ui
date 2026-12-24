@@ -190,7 +190,8 @@ test("says so when its code can't be fetched, and offers to load the page again"
   page,
 }) => {
   await page.goto("/docs/components/button/");
-  await page.waitForLoadState("networkidle");
+  // What says it is fetched too, once the page works.
+  await expect(page.locator("[data-slot=toast-viewport]")).toBeAttached();
   await page.route("**/_next/**", (route) => route.abort());
   await page.keyboard.press("Control+k");
   await expect(page.getByRole("heading", { name: "Search couldn’t load" })).toBeVisible();

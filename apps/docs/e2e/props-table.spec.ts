@@ -44,14 +44,16 @@ for (const item of items.filter(isDrawn)) {
       scrolls: false,
       cells: Object.entries(rows)
         .sort(([, a], [, b]) => Number(b.required ?? 0) - Number(a.required ?? 0))
-        .flatMap(([name, row]) => [
-          name,
-          row.type,
-          row.required ? "Required" : (row.default ?? ""),
-          controls.has(`${component}.${name}`)
-            ? `${row.description}Try it: ${name}`
-            : row.description,
-        ]),
+        .flatMap(([name, row]) => {
+          // What stands between backticks is shown as code, without them.
+          const words = row.description.replaceAll("`", "");
+          return [
+            name,
+            row.type,
+            row.required ? "Required" : (row.default ?? ""),
+            controls.has(`${component}.${name}`) ? `${words}Try it: ${name}` : words,
+          ];
+        }),
       outOfSight: [],
     }));
     for (const text of ["100%", "200%"]) {

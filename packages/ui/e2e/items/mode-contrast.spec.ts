@@ -190,3 +190,18 @@ test("components get frames and full words, and forced colours stay as they are"
   }
   expect(forced[1]).toEqual(forced[0]);
 });
+
+test("a class of the app's own that only has such a word in it changes no colour", async ({
+  page,
+}) => {
+  await page.emulateMedia({ contrast: "more" });
+  // As Tailwind writes a colour that the app calls brand, theme or night.
+  const own = ["bg-brand-500", "text-theme-900", "bg-night-800", "dark:from-brand-50"];
+  await page.setContent(
+    `<style>${styles}</style><style>${contrastCss}</style><style>.shop { --primary: ${day} }</style>
+    <div class="shop">${own.map((name) => `<p class="p-4 ${name}"><i style="color: var(--primary)">Buy</i></p>`).join("")}</div>`,
+  );
+  for (const name of own) {
+    await expect(page.locator(`[class="p-4 ${name}"] i`), name).toHaveCSS("color", day);
+  }
+});

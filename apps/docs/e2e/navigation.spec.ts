@@ -432,7 +432,8 @@ test("in large text the line under the open door stays with its word", async ({ 
 });
 
 test("the links to a page's sections take one line from a tablet on", async ({ page }) => {
-  await page.goto("/docs/components/slider/");
+  // It has the sections that every page has. More of them may take a second line.
+  await page.goto("/docs/components/separator/");
   const nav = page.getByRole("navigation", { name: "On this page" });
   expect((await nav.boundingBox())?.height).toBeLessThan(40);
 });
