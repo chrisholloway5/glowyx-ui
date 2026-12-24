@@ -21,9 +21,9 @@ export function SiteHeader({
   tools?: ReactNode;
 }) {
   return (
-    <header className="sticky top-0 z-20 border-border border-b bg-background/85 backdrop-blur [@media(max-height:26rem)]:static [@media(max-width:17rem)]:static">
+    <header className="@container sticky top-0 z-20 border-border border-b bg-background/85 backdrop-blur [@media(max-height:26rem)]:static [@media(max-width:17rem)]:static">
       <HeadHeight />
-      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-2 px-(--gutter) lg:gap-x-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-2 px-(--gutter) py-1 lg:gap-x-6">
         <SiteLink
           href="/"
           className="whitespace-nowrap rounded-md font-extrabold font-stretch-expanded text-lg tracking-tight focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring max-[22rem]:text-base"

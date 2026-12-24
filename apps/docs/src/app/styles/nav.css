@@ -25,6 +25,15 @@
     & a[aria-current] {
       @apply text-foreground after:absolute after:inset-x-2.5 after:-bottom-[0.8125rem] after:h-0.5 max-lg:after:bottom-0.5 after:bg-foreground forced-colors:after:bg-[CanvasText];
     }
+    /*
+     * Under the word itself where large text gives the header two lines. A window's width in rem knows
+     * nothing of the text's size on the page; a container's does.
+     */
+    @container (width < 60rem) {
+      & a[aria-current]::after {
+        bottom: 0.125rem;
+      }
+    }
   }
 
   .docs-nav {

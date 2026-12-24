@@ -408,6 +408,18 @@ test("the list of components has a landmark for each category, and none for each
   );
 });
 
+test("in large text the line under the open door stays with its word", async ({ page }) => {
+  await page.goto("/docs/components/");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  // Where the header takes two lines, its foot is behind the search.
+  const door = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Components" });
+  await expect
+    .poll(() => door.evaluate((el) => Number.parseFloat(getComputedStyle(el, "::after").bottom)))
+    .toBeGreaterThanOrEqual(0);
+});
+
 test("the links to a page's sections take one line from a tablet on", async ({ page }) => {
   await page.goto("/docs/components/slider/");
   const nav = page.getByRole("navigation", { name: "On this page" });
