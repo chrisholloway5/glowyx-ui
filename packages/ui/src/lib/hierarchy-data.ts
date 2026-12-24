@@ -54,7 +54,7 @@ export type HierarchyMark<T = HierarchyNode> = {
   level: number;
   /** The record it is a part of, of merged ones too: null at the root of the data. */
   parent: HierarchyRecord<T> | null;
-  /** Whether its children have marks too. One that is shut although its node has children holds more than is shown. */
+  /** Whether its children have marks too. One that is shut although its node has children may hold more than is shown. */
   open: boolean;
 } & (
   | { node: HierarchyRecord<T>; merged: null }
@@ -240,8 +240,11 @@ type TextKey<T> = {
 }[keyof T] &
   string;
 
+/** The fields of a flat row that a node can keep under their own names: all but those that a node has itself. */
+type OtherKey<T> = Exclude<keyof T & string, keyof HierarchyNode>;
+
 /** The fields of a flat row that say where it stands in the tree and what it shows. */
-export interface HierarchyKeys<T extends object> {
+export interface HierarchyKeys<T extends object, K extends OtherKey<T> = never> {
   id: LabelKey<T>;
   /** The field with the id of the row above. Empty, or null, at the top. */
   parent: LabelKey<T>;
@@ -249,12 +252,18 @@ export interface HierarchyKeys<T extends object> {
   value?: NumericKey<T> | undefined;
   change?: NumericKey<T> | undefined;
   color?: TextKey<T> | undefined;
+  /** More fields that the nodes keep as they are, under their own names, such as the words that a chart shows beside one. */
+  fields?: readonly K[] | undefined;
   /**
    * The name of a root to put around the rows at the top. Without it, a row that stands at the top alone is the root,
    * and several get one without a name.
    */
   root?: string | undefined;
 }
+
+/** A node made from a row, with the fields it was asked to keep. A root put around the rows has none of them. */
+export type HierarchyRowNode<T extends object, K extends OtherKey<T> = never> = HierarchyNode &
+  Partial<Pick<T, K>> & { children?: readonly HierarchyRowNode<T, K>[] | undefined };
 
 interface Branch extends HierarchyNode {
   children?: Branch[] | undefined;
@@ -265,10 +274,10 @@ interface Branch extends HierarchyNode {
  * row whose parent isn't among them stands below the root. Where rows go round in a circle, the link that closes it is
  * dropped. Of two rows with one id, the first gets the children.
  */
-export function fromRows<T extends object>(
+export function fromRows<T extends object, K extends OtherKey<T> = never>(
   rows: readonly T[],
-  keys: HierarchyKeys<T>,
-): HierarchyNode {
+  keys: HierarchyKeys<T, K>,
+): HierarchyRowNode<T, K> {
   const read = (row: T, key: string | undefined): unknown =>
     key === undefined ? undefined : (row as Record<string, unknown>)[key];
   // The numbers 0 and 7 are ids too, but an empty text is none.
@@ -282,7 +291,9 @@ export function fromRows<T extends object>(
     const value = finite(read(row, keys.value));
     const change = finite(read(row, keys.change));
     const color = text(read(row, keys.color));
+    const more = keys.fields?.map((key) => [key, row[key]]) ?? [];
     return {
+      ...Object.fromEntries(more),
       ...(id === null ? undefined : { id }),
       name: text(read(row, keys.name)) ?? "",
       ...(value === null ? undefined : { value }),
@@ -325,8 +336,12 @@ export function fromRows<T extends object>(
       if (lost.length > 0) {
         root.children = [...(root.children ?? []), ...lost.map((index) => nodes[index] as Branch)];
       }
-      return root;
+      return root as HierarchyRowNode<T, K>;
     }
   }
-  return { name: keys.root ?? "", children: tops.map((index) => nodes[index] as Branch) };
+  const around: Branch = {
+    name: keys.root ?? "",
+    children: tops.map((index) => nodes[index] as Branch),
+  };
+  return around as HierarchyRowNode<T, K>;
 }

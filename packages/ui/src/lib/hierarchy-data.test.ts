@@ -331,6 +331,34 @@ describe("fromRows", () => {
     expect(fromRows(two.slice(0, 1), keys)).toEqual({ id: "1", name: "a", value: 1 });
   });
 
+  it("keeps more fields of the rows, for the charts that show them", () => {
+    const rows = [
+      { id: "a", up: null, name: "Start", link: null, hours: 2 },
+      { id: "b", up: "a", name: "Paid", link: "yes", hours: 3 },
+    ];
+    const root = fromRows(rows, {
+      id: "id",
+      parent: "up",
+      name: "name",
+      fields: ["link", "hours"],
+    });
+    expect(root).toEqual({
+      id: "a",
+      name: "Start",
+      link: null,
+      hours: 2,
+      children: [{ id: "b", name: "Paid", link: "yes", hours: 3 }],
+    });
+    const [, paid] = hierarchy(root);
+    expect(paid?.node.link).toBe("yes");
+    expectTypeOf(root.children?.[0]?.hours).toEqualTypeOf<number | undefined>();
+    // Without them, the nodes are what every tree chart takes, and nothing more.
+    const plain = fromRows(rows, { id: "id", parent: "up", name: "name" });
+    expectTypeOf(plain).toExtend<HierarchyNode>();
+    // @ts-expect-error The hours weren't asked for.
+    expect(plain.hours).toBeUndefined();
+  });
+
   it("is a root alone when there are no rows", () => {
     expect(fromRows([] as Row[], keys)).toEqual({ name: "", children: [] });
     expect(hierarchy(fromRows([] as Row[], keys))).toMatchObject([{ value: 0 }]);
@@ -397,5 +425,11 @@ describe("fromRows", () => {
     fromRows(rows, { ...keys, value: "title" });
     // @ts-expect-error A number can't be a colour.
     fromRows(rows, { ...keys, color: "amount" });
+    // @ts-expect-error There is no such field to keep.
+    fromRows(rows, { ...keys, fields: ["amounts"] });
+    const own = [{ id: "a", up: null, name: "a", value: 1, link: "" }];
+    fromRows(own, { id: "id", parent: "up", name: "name", fields: ["link"] });
+    // @ts-expect-error A node has a value of its own, whose place this would take.
+    fromRows(own, { id: "id", parent: "up", name: "name", fields: ["value"] });
   });
 });
