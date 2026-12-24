@@ -67,7 +67,7 @@ import {
 } from "./chart-frame.js";
 import { ChartPath } from "./chart-lines.js";
 
-// Physical sides: left-full ml-(--chart-gutter-end) pl-3 text-left. A plot runs from left to right on every page, and the latest values stand at the ends of its lines.
+// Physical sides: right-auto left-1 left-full ml-(--chart-gutter-end) pl-3 text-left. A plot runs from left to right on every page, and the latest values stand at the ends of its lines.
 
 /** How long the value axis stays as wide as a value that has left the window needs it, or it would pump. */
 const REMEMBERED = 10_000;
@@ -124,7 +124,7 @@ export function useLiveRows<T extends object>({
       const fresh = waiting.current;
       if (fresh.length === 0) return;
       waiting.current = [];
-      setRows((before) => [...before, ...fresh].slice(-rules.current.maxRows));
+      setRows((before) => [...before, ...fresh].slice(-Math.max(1, rules.current.maxRows)));
       timer.current = setTimeout(flush, rules.current.every);
     };
     flush();
@@ -213,6 +213,7 @@ export type LiveChartSeries<K extends string = string> = Pick<
 export interface LiveChartOwnProps<T extends object = object>
   extends Omit<
     ChartBaseProps<T>,
+    | "animate"
     | "annotations"
     | "defaultRange"
     | "defaultValue"
@@ -274,6 +275,8 @@ export interface LiveChartOwnProps<T extends object = object>
   legendPlacement?: "top" | "bottom" | "end" | undefined;
   /** Limits and shaded stretches of the value axis. */
   annotations?: readonly LiveChartAnnotation[] | undefined;
+  /** Whether the window glides, or moves a step for each new row, as it does with reduced motion. Default "change". */
+  animate?: "change" | "none" | undefined;
   /** Default "Waiting for data". */
   emptyLabel?: string | undefined;
   text?: Partial<LiveChartText> | undefined;
@@ -323,13 +326,15 @@ function draw(scene: Scene): void {
   if (!layer || !heads) return;
   const shift = shiftOf(scene);
   const height = heads.clientHeight;
+  // As high as the reader's text makes them.
+  const line = (heads.children[1] as HTMLElement | undefined)?.offsetHeight || 16;
   const now = Date.now();
   const reads = Math.abs(now - scene.written) >= 250;
   if (reads) scene.written = now;
   const ends = lines.map((line) => headOf(line, edge + shift, curve));
   const tops = spreadLabels(
     ends.map((end) => ((end?.y ?? 0) / 100) * height),
-    16,
+    line,
     height,
   );
   const aside = `${round(-shift)}%`;
@@ -555,7 +560,7 @@ function Drawing({
               className={cn("absolute size-0", fades)}
               style={{ ...color, left: `${round(head?.x ?? 0)}%`, top }}
             >
-              {state === "live" ? (
+              {state === "live" && glides ? (
                 <span
                   data-slot="live-chart-pulse"
                   className="absolute -inset-1.25 animate-[glowyx-live-chart-pulse_2.4s_ease-out_infinite] rounded-full bg-(--chart-color) opacity-0 [--live-glow:2.6] [.dark_&]:[--live-glow:3.4] motion-reduce:animate-none print:hidden"
@@ -664,6 +669,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
     timeZone = "UTC",
     noValueLabel = "No data",
     animate = "change",
+    className,
     children,
     ...props
   },
@@ -767,13 +773,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
 
   const { announce, region } = useAnnounce();
   const said = useRef(false);
-  const silent = state === "stale";
+  // Held or emptied, a silent chart hasn't come back. Neither is news.
+  const heard = holds || newest === null ? null : state;
   // biome-ignore lint/correctness/useExhaustiveDependencies: said once, when it changes
   useEffect(() => {
-    if (silent === said.current) return;
-    said.current = silent;
-    announce(silent ? staleLabel : text.resumed);
-  }, [silent]);
+    if (heard === null || (heard === "stale") === said.current) return;
+    said.current = heard === "stale";
+    announce(said.current ? staleLabel : text.resumed);
+  }, [heard]);
 
   // The rows in the window, one before it for the line to come from, and what the value axis still remembers.
   const from = end - span;
@@ -826,6 +833,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
       ref={merged}
       slot="live-chart"
       data-state={state}
+      className={cn(
+        // The name of a limit stands over the oldest values, and not over the newest, which one watches.
+        "[&_[data-slot=live-chart-annotation-label]]:right-auto [&_[data-slot=live-chart-annotation-label]]:left-1",
+        className,
+      )}
       data={
         last === null
           ? []

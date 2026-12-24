@@ -6,6 +6,7 @@ import { everyPropOf, renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const {
+  animate: _animate,
   annotations: _annotations,
   defaultRange: _defaultRange,
   defaultValue: _defaultValue,
@@ -121,6 +122,12 @@ const liveChartProps = {
     default: '"UTC"',
     description:
       'Whose clock the tooltip shows, and the axis while the chart is held, such as "Europe/Paris".',
+  },
+  animate: {
+    type: '"change" | "none"',
+    default: '"change"',
+    description:
+      "With none nothing glides or pulses, and the window moves a step for each new row, as it does with reduced motion.",
   },
   emptyLabel: {
     type: "string",

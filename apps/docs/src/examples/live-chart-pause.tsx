@@ -23,7 +23,7 @@ export default function LiveChartPause() {
 
   return (
     <section className="flex w-full max-w-xl flex-col gap-3">
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-medium text-sm">Disk, MB a second</h3>
         <LiveChartToggle paused={paused} onPausedChange={setPaused} />
       </header>

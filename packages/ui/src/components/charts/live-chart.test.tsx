@@ -171,6 +171,31 @@ describe("LiveChart", () => {
     expect(slot("status")).toHaveTextContent(/^Live$/);
   });
 
+  it("doesn't say that it goes on when a silent chart is held or emptied", async () => {
+    const said = () => slot("bar")?.lastElementChild?.textContent;
+    const { rerender } = render(chart({ staleAfter: 1000 }));
+    await pass(2000);
+    expect(said()).toBe("No new data");
+    await pass(6000);
+    fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+    await pass(1000);
+    expect(said()).toBe("");
+    // Nothing new came meanwhile, so there is nothing to say either.
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    await pass(1000);
+    expect(said()).toBe("");
+    rerender(chart({ staleAfter: 1000, data: rowsTo(9) }));
+    await pass(700);
+    expect(said()).toBe("Live again");
+  });
+
+  it("has a pulse only where something moves", () => {
+    const { rerender } = render(chart());
+    expect(slot("pulse")).toBeInTheDocument();
+    rerender(chart({ animate: "none" }));
+    expect(slot("pulse")).toBeNull();
+  });
+
   it("is stale from the start for a feed that is known to be down", () => {
     const html = renderToString(chart({ staleAfter: 0 }));
     expect(html).toContain("No new data");
@@ -263,6 +288,43 @@ describe("LiveChart", () => {
     expect(screen.getByRole("row", { name: "Load 50 10 90" })).toBeInTheDocument();
     const stops = [...document.querySelectorAll("button, input")];
     expect(stops[0]).toHaveTextContent("Pause");
+  });
+
+  it("keeps the latest values apart by the height of the reader's text", () => {
+    const sizes = [
+      vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(200),
+      vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(32),
+    ];
+    render(
+      <LiveChart
+        data={rowsTo(0).map((one) => ({ ...one, again: one.load }))}
+        index="time"
+        series={[
+          { key: "load", label: "Load" },
+          { key: "again", label: "Again" },
+        ]}
+        label="Twins"
+      />,
+    );
+    const [a = 0, b = 0] = [
+      ...document.querySelectorAll<HTMLElement>("[data-slot=live-chart-value]"),
+    ].map((label) => Number.parseFloat(label.style.top));
+    expect(Math.abs(a - b)).toBeGreaterThanOrEqual(32);
+    for (const spy of sizes) spy.mockRestore();
+  });
+
+  it("names a limit over the oldest values, and keeps the caller's classes", () => {
+    render(
+      chart({
+        className: "w-72",
+        annotations: [{ type: "line", axis: "value", at: 80, label: "Limit" }],
+      }),
+    );
+    expect(slot("annotation-label")).toHaveTextContent("Limit");
+    expect(screen.getByRole("figure")).toHaveClass(
+      "w-72",
+      "[&_[data-slot=live-chart-annotation-label]]:left-1",
+    );
   });
 
   it("renders on a server", () => {
