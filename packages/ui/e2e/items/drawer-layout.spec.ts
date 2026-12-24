@@ -90,3 +90,28 @@ test("on a phone nothing can be resized, and a floating drawer keeps its gap", a
   const floating = await box(page.getByRole("dialog", { name: "Floating" }));
   expect([floating.y, 375 - floating.right, 600 - floating.bottom]).toEqual([8, 8, 8]);
 });
+
+test("the inner edge says the width that a new size gives", async ({ page }) => {
+  const drawer = await show(page, "Growing");
+  const edge = drawer.getByRole("separator", { name: "Change width" });
+  await expect(edge).toHaveAttribute("aria-valuenow", "320");
+  await drawer.getByRole("button", { name: "Larger" }).click();
+  await expect(edge).toHaveAttribute("aria-valuenow", "512");
+});
+
+test("in a bar with very large text nothing lies on anything else", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  const drawer = await show(page, "Growing");
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  const title = drawer.getByRole("heading", { name: "Growing" });
+  await expect.poll(async () => (await box(title)).width).toBeGreaterThan(100);
+  const parts = [title];
+  for (const name of ["Back", "Share", "Close"]) parts.push(drawer.getByRole("button", { name }));
+  const boxes = await Promise.all(parts.map(box));
+  boxes.forEach((a, at) => {
+    for (const b of boxes.slice(at + 1)) {
+      const apart = a.right <= b.x || b.right <= a.x || a.bottom <= b.y || b.bottom <= a.y;
+      expect(apart).toBe(true);
+    }
+  });
+});

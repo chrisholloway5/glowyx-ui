@@ -36,7 +36,7 @@ export default function DrawerLayoutDetail() {
                 setId(order.id);
                 setShown(order);
               }}
-              className="flex w-full items-center justify-between gap-4 border-s-[3px] border-transparent px-4 py-3 text-start text-sm outline-offset-[-2px] hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-muted aria-pressed:border-s-primary"
+              className="flex w-full items-center justify-between gap-4 border-s-[3px] border-transparent px-4 py-3 text-start text-sm outline-offset-[-2px] hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-muted aria-pressed:border-s-primary forced-colors:border-s-[Canvas] forced-colors:aria-pressed:border-s-[Highlight]"
             >
               <span className="min-w-0">
                 <span className="block font-medium">{order.what}</span>
@@ -63,13 +63,19 @@ export default function DrawerLayoutDetail() {
           <DrawerBar divided>{`Order ${shown?.id}`}</DrawerBar>
           <DrawerBody className="pt-5">
             <Badge variant="secondary">{shown?.state}</Badge>
-            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
-              <dt className="text-muted-foreground">For</dt>
-              <dd>{shown?.who}</dd>
-              <dt className="text-muted-foreground">Contents</dt>
-              <dd>{shown?.what}</dd>
-              <dt className="text-muted-foreground">Ordered</dt>
-              <dd>{shown?.day}</dd>
+            <dl className="mt-4 flex flex-col gap-3 text-sm">
+              <div className="flex flex-wrap gap-x-4">
+                <dt className="w-20 shrink-0 text-muted-foreground">For</dt>
+                <dd>{shown?.who}</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-4">
+                <dt className="w-20 shrink-0 text-muted-foreground">Contents</dt>
+                <dd>{shown?.what}</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-4">
+                <dt className="w-20 shrink-0 text-muted-foreground">Ordered</dt>
+                <dd>{shown?.day}</dd>
+              </div>
             </dl>
           </DrawerBody>
         </DrawerContent>

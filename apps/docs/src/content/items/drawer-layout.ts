@@ -180,7 +180,7 @@ export default {
       },
       {
         when: { size: ["full"], variant: ["floating"] },
-        why: "One that fills the screen has no gap.",
+        why: "It is the edge variant with a gap of 8px round it.",
       },
       {
         when: { size: ["sm", "lg", "xl", "full"], backdrop: ["none"] },

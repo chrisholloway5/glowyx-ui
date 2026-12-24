@@ -61,6 +61,8 @@ export const DrawerBar = forwardRef<HTMLElement, DrawerBarProps>(function Drawer
       closeButton ? "pe-12" : "pe-3",
       framed ? divided && frame.headDivided : "-mx-3 -mt-6",
       !framed && divided && "border-b border-border",
+      // A phone with very large text has no room for a line of all three: the title gets its own.
+      "[@container_overlay-room_(max-width:16rem)]:flex-wrap [@container_overlay-room_(max-width:16rem)]:py-3",
     ),
     {
       ...props,
@@ -74,7 +76,10 @@ export const DrawerBar = forwardRef<HTMLElement, DrawerBarProps>(function Drawer
           <DrawerTitle
             // Cut off, it can still be read.
             title={typeof children === "string" ? children : undefined}
-            className={cn("min-w-0 flex-auto truncate text-base", !start && "ps-3 max-sm:ps-1")}
+            className={cn(
+              "min-w-0 flex-auto truncate text-base [@container_overlay-room_(max-width:16rem)]:basis-full [@container_overlay-room_(max-width:16rem)]:whitespace-normal [@container_overlay-room_(max-width:16rem)]:ps-1",
+              !start && "ps-3 max-sm:ps-1",
+            )}
           >
             {children}
           </DrawerTitle>

@@ -269,11 +269,18 @@ function DrawerEdge({ drawer, side, width, min, max, label, onDraft, onWidth }: 
       const rem = Number.parseFloat(
         page.getComputedStyle(popup.ownerDocument.documentElement).fontSize,
       );
-      setMeasured({ width: popup.offsetWidth, room: page.innerWidth - 3 * (rem || 16) });
+      const now = { width: popup.offsetWidth, room: page.innerWidth - 3 * (rem || 16) };
+      setMeasured((last) => (last.width === now.width && last.room === now.room ? last : now));
     };
     measure();
     page.addEventListener("resize", measure);
-    return () => page.removeEventListener("resize", measure);
+    // Its width changes with `size` and with classes too.
+    const sizes = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    sizes?.observe(popup);
+    return () => {
+      page.removeEventListener("resize", measure);
+      sizes?.disconnect();
+    };
   }, [drawer]);
 
   const most = Math.max(min, Math.min(max, measured.room));

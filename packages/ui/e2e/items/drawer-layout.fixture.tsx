@@ -75,12 +75,36 @@ function Sized({ side }: { side: DrawerSide }) {
   );
 }
 
+/** A size that changes while it is open, and a bar with more in it than a small screen holds. */
+function Growing() {
+  const [size, setSize] = useState<"sm" | "lg">("sm");
+  return (
+    <Drawer>
+      <DrawerTrigger>Growing</DrawerTrigger>
+      <DrawerContent scroll="body" resizable size={size}>
+        <DrawerBar
+          start={<Button size="icon-sm" aria-label="Back" />}
+          end={<Button size="icon-sm" aria-label="Share" />}
+        >
+          Growing
+        </DrawerBar>
+        <DrawerBody>
+          <button type="button" onClick={() => setSize("lg")}>
+            Larger
+          </button>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
 function App() {
   return (
     <>
       <Records />
       <Sized side="right" />
       <Sized side="left" />
+      <Growing />
       <Drawer>
         <DrawerTrigger>Long</DrawerTrigger>
         <DrawerContent scroll="body">
