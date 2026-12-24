@@ -1,14 +1,14 @@
 import { expect, type Locator, test } from "@playwright/test";
 import {
   animations,
-  effectPage,
   expectGoesOnFromPause,
+  itemPage,
   states,
   testEffectPage,
   worstContrast,
 } from "./page.js";
 
-const { open } = effectPage("border-beam");
+const { open } = itemPage("border-beam");
 testEffectPage("border-beam", open, { scene: "Plan", continuous: true });
 
 /** The middle of each light, in pixels of the viewport, and its size. */
@@ -60,7 +60,9 @@ const lap = (host: Locator) =>
   });
 
 for (const shape of ["card", "tall", "circle", "pill", "corners", "strip", "clipped", "framed"]) {
-  test(`goes round at one pace, on the very edge: ${shape}`, async ({ page }) => {
+  test(`goes round at one pace, on the very edge: ${shape}`, { tag: "@engines" }, async ({
+    page,
+  }) => {
     await open(page, "Shapes");
     const host = page.getByTestId(shape);
     await host.scrollIntoViewIfNeeded();
@@ -71,7 +73,7 @@ for (const shape of ["card", "tall", "circle", "pill", "corners", "strip", "clip
   });
 }
 
-test("starts where the server drew it", async ({ page }) => {
+test("starts where the server drew it", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Shapes", { hydrate: "never" });
   const drawn = await middles(page.getByTestId("tall"));
@@ -85,11 +87,15 @@ test("starts where the server drew it", async ({ page }) => {
   });
 });
 
-test("paused holds the light where it is, and it goes on from there", async ({ page }) => {
+test("paused holds the light where it is, and it goes on from there", { tag: "@engines" }, async ({
+  page,
+}) => {
   await expectGoesOnFromPause(page, await open(page, "Plan"));
 });
 
-test("lies on its parent's border, takes no room and lets clicks through", async ({ page }) => {
+test("lies on its parent's border, takes no room and lets clicks through", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Plan");
   await expect.poll(async () => (await animations(root)).length).toBe(13);
   const host = root.locator("..");
@@ -106,7 +112,7 @@ test("lies on its parent's border, takes no room and lets clicks through", async
   await expect(page.locator("body")).toHaveAttribute("data-chosen", "");
 });
 
-test("reaches the edge over borders of four widths", async ({ page }) => {
+test("reaches the edge over borders of four widths", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Shapes");
   const uneven = page.getByTestId("uneven");
   const root = uneven.locator("[data-glowyx-border-beam]");
@@ -114,14 +120,18 @@ test("reaches the edge over borders of four widths", async ({ page }) => {
   expect(await root.boundingBox()).toEqual(await uneven.boundingBox());
 });
 
-test("is as round as the inner side of a thick border that clips", async ({ page }) => {
+test("is as round as the inner side of a thick border that clips", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Shapes");
   const ring = page.getByTestId("framed").locator("[data-border-beam-ring]");
   await expect(ring).toHaveCSS("border-top-left-radius", "22px 34px");
   await expect(ring).toHaveCSS("border-bottom-right-radius", "16px 28px");
 });
 
-test("comes on in a panel that was closed when the page loaded", async ({ page }) => {
+test("comes on in a panel that was closed when the page loaded", { tag: "@engines" }, async ({
+  page,
+}) => {
   // Chromium and Firefox tell only the window about a ResizeObserver loop.
   await page.addInitScript(() =>
     window.addEventListener("error", ({ message }) => console.error(message)),
@@ -135,9 +145,9 @@ test("comes on in a panel that was closed when the page loaded", async ({ page }
 });
 
 for (const dark of [false, true]) {
-  test(`muted text stays readable under it in ${dark ? "dark" : "light"} mode`, async ({
-    page,
-  }) => {
+  test(`muted text stays readable under it in ${dark ? "dark" : "light"} mode`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await expect(await open(page, "Lit", { dark })).toBeVisible();
     // A lap of this card takes 7.5 s.
     const moments = Array.from({ length: 16 }, (_, i) => i / 2);
@@ -147,9 +157,9 @@ for (const dark of [false, true]) {
     ).toBeGreaterThanOrEqual(4.5);
   });
 
-  test(`the longest light on a small tile leaves muted text readable in ${dark ? "dark" : "light"} mode`, async ({
-    page,
-  }) => {
+  test(`the longest light on a small tile leaves muted text readable in ${dark ? "dark" : "light"} mode`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await expect(await open(page, "Tile", { dark })).toBeVisible();
     // A lap of this tile takes 3.5 s.
     const moments = Array.from({ length: 18 }, (_, i) => i / 5);
@@ -160,7 +170,10 @@ for (const dark of [false, true]) {
   });
 }
 
-test("is gone in forced colours and on paper", async ({ page, browserName }) => {
+test("is gone in forced colours and on paper", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   const root = await open(page, "Plan");
   await expect(root).toBeVisible();
   await page.emulateMedia({ media: "print" });
