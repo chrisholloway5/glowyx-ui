@@ -159,7 +159,8 @@ function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) 
   const change = changeOf(metric, period.revenue);
 
   return (
-    <Card>
+    // Closer together than a card's parts, so that a number reads with its name and its change.
+    <Card className="gap-2">
       <CardContent render={<dt />} className="text-muted-foreground text-sm">
         {metric.label}
       </CardContent>
@@ -171,7 +172,7 @@ function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) 
         <Sparkline area className="grow" data={trendOf(metric, period.revenue)} />
       </CardContent>
       {/* Positioned, so its hidden text can't stretch the page around a scrolling layout. */}
-      <CardContent render={<dd />} className="relative flex">
+      <CardContent render={<dd />} className="relative mt-1 flex">
         {change === undefined ? (
           <Badge variant="secondary">No earlier sales</Badge>
         ) : (
