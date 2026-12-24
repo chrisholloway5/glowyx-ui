@@ -193,7 +193,7 @@ export const PrintArea = forwardRef<HTMLElement, PrintAreaProps>(function PrintA
       event.preventDefault();
       if (!event.repeat) void only.print();
     },
-    { inDialogs: true, preventDefault: false, repeat: true },
+    { enabled: !whole, inDialogs: true, preventDefault: false, repeat: true },
   );
 
   const small = paper === "label-a6" || paper === "receipt-80mm";

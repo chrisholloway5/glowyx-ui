@@ -4,6 +4,7 @@ import { createRef, type ReactNode, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { useHotkey } from "../../hooks/use-hotkey.js";
 import { PrintArea, type PrintAreaProps, PrintButton } from "./print-area.js";
 
 /** What the page is like while the dialog is open. */
@@ -226,6 +227,21 @@ describe("Ctrl+P", () => {
     const { unmount } = render(<Shop />);
     unmount();
     expect(await pressKeys()).toBe(true);
+  });
+});
+
+describe("Ctrl+P of the app", () => {
+  function App({ onKeys, whole }: { onKeys: () => void; whole: boolean }) {
+    useHotkey("mod+p", onKeys);
+    return <Shop whole={whole} />;
+  }
+
+  it("goes on working beside an area with whole", async () => {
+    const onKeys = vi.fn();
+    render(<App onKeys={onKeys} whole />);
+    expect(await pressKeys()).toBe(false);
+    expect(onKeys).toHaveBeenCalledTimes(1);
+    expect(printed).not.toHaveBeenCalled();
   });
 });
 
