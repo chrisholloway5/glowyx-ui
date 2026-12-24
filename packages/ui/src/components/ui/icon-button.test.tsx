@@ -5,6 +5,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { IconButton, IconToggle } from "./icon-button.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 import { ToggleGroup } from "./toggle-group.js";
@@ -159,7 +160,9 @@ describe("IconButton", () => {
     expect(ref.current).toBe(link);
     expect(link).toHaveAttribute("href", "https://example.com/code");
     expect(link).not.toHaveAttribute("type");
-    expect(link).toHaveClass("glowyx", "size-10", "rounded-full", "ms-4");
+    expect(defaultClasses(link)).toEqual(
+      expect.arrayContaining(["glowyx", "size-10", "rounded-full", "ms-4"]),
+    );
     expect(link.querySelector("svg")).toBeInTheDocument();
     await userEvent.tab();
     await waitFor(() => expect(tooltip()).toHaveTextContent("Our code"));
@@ -181,7 +184,9 @@ describe("IconButton", () => {
     const ref = createRef<HTMLElement>();
     render(<IconButton ref={ref} label="Copy" size="xs" shape="square" id="copy" name="copy" />);
     expect(ref.current).toBe(button());
-    expect(button()).toHaveClass("size-6", "rounded-[calc(var(--radius)*0.375)]");
+    expect(defaultClasses(button())).toEqual(
+      expect.arrayContaining(["size-6", "rounded-[calc(var(--radius)*0.375)]"]),
+    );
     expect(button()).toHaveAttribute("id", "copy");
     expect(button()).toHaveAttribute("name", "copy");
     expect(button()).toHaveAttribute("type", "button");
@@ -237,9 +242,9 @@ describe("IconToggle", () => {
     );
     expect(button("Bold")).toHaveAttribute("aria-pressed", "true");
     expect(button("Bold")).toHaveAttribute("data-variant", "outline");
-    expect(button("Bold")).toHaveClass("size-8");
+    expect(defaultClasses(button("Bold"))).toEqual(expect.arrayContaining(["size-8"]));
     expect(button("Italic")).toHaveAttribute("data-variant", "ghost");
-    expect(button("Italic")).toHaveClass("size-11");
+    expect(defaultClasses(button("Italic"))).toEqual(expect.arrayContaining(["size-11"]));
     await userEvent.tab();
     await userEvent.keyboard("{ArrowRight}");
     expect(button("Italic")).toHaveFocus();

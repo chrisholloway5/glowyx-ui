@@ -74,6 +74,12 @@ export default {
       text: "To recolour one button, set its hover fill as well, as below. Change only `bg-`, and it turns to the theme's colour under a pointer. `not-data-disabled:` keeps it still while it is disabled or loading. A press lays `--foreground` thinly over any fill, so it hardly shows on a fill of nearly that colour, such as the near-black primary of shadcn/ui's neutral theme: give that one a pressed fill too, such as `not-data-disabled:active:bg-primary/70`.",
       code: '<Button className="bg-emerald-700 text-white not-data-disabled:hover:bg-emerald-800">\n  Approve\n</Button>',
     },
+    {
+      id: "one-place",
+      title: "Other buttons in one place",
+      text: "The variables of this page hold for everything inside the element that sets them. This toolbar has lower, square buttons, and the rest of the page stays as it is. On `:root` they hold for the whole app:",
+      code: '<div className="flex gap-1 [--glowyx-button-height-sm:1.75rem] [--glowyx-button-radius:0.25rem]">\n  <Button size="sm" variant="outline">\n    Bold\n  </Button>\n  <Button size="sm" variant="outline">\n    Italic\n  </Button>\n</div>',
+    },
   ],
   props: [
     { component: "Button", rows: buttonProps, inherits: everyPropOf("button", "Base UI Button") },
@@ -90,4 +96,102 @@ export default {
   accessibility:
     'Renders a native button with type="button". While loading it stays focusable and sets aria-busy. Name an icon button with an aria-label, or with text in an sr-only span: both stay while it loads.',
   motion: "The loading spinner stops turning when reduced motion is on.",
+  variables: [
+    {
+      name: "--glowyx-button-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-button-height-xs",
+      default: "var(--glowyx-control-xs, 1.5rem)",
+      description: "The height and width of the smallest icon button.",
+    },
+    {
+      name: "--glowyx-button-height-sm",
+      default: "var(--glowyx-control-sm, 2rem)",
+      description: "The height of a small one.",
+    },
+    {
+      name: "--glowyx-button-height-md",
+      default: "var(--glowyx-control-md, 2.5rem)",
+      description: "The height of the middle one.",
+    },
+    {
+      name: "--glowyx-button-height-lg",
+      default: "var(--glowyx-control-lg, 2.75rem)",
+      description: "The height of a large one.",
+    },
+    {
+      name: "--glowyx-button-pad-sm",
+      default: "var(--glowyx-control-pad-sm, 0.875rem)",
+      description: "The space at the sides of a small one.",
+    },
+    {
+      name: "--glowyx-button-pad-md",
+      default: "var(--glowyx-control-pad-md, 1.25rem)",
+      description: "The space at the sides of the middle one.",
+    },
+    {
+      name: "--glowyx-button-pad-lg",
+      default: "var(--glowyx-control-pad-lg, 1.5rem)",
+      description: "The space at the sides of a large one.",
+    },
+    {
+      name: "--glowyx-button-text-sm",
+      default: "var(--glowyx-control-text-sm, 0.8125rem)",
+      description: "The text of a small one.",
+    },
+    {
+      name: "--glowyx-button-text-md",
+      default: "var(--glowyx-control-text-md, 0.875rem)",
+      description: "The text of the middle one.",
+    },
+    {
+      name: "--glowyx-button-text-lg",
+      default: "var(--glowyx-control-text-lg, 1rem)",
+      description: "The text of a large one.",
+    },
+    {
+      name: "--glowyx-button-gap",
+      default: "var(--glowyx-control-gap-md, 0.5rem)",
+      description: "Between icon and text, at every size.",
+    },
+    {
+      name: "--glowyx-button-weight",
+      type: "number",
+      default: "500",
+      description: "How bold the text is.",
+    },
+    {
+      name: "--glowyx-button-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around an outline button.",
+    },
+    {
+      name: "--glowyx-button-icon",
+      default: "var(--glowyx-icon-md, 1rem)",
+      description: "An icon without a size of its own.",
+    },
+    {
+      name: "--glowyx-button-danger-fill",
+      type: "color",
+      default: "var(--destructive)",
+      description: "The fill of a destructive button.",
+    },
+    {
+      name: "--glowyx-button-danger-text",
+      type: "color",
+      default: "var(--destructive-foreground)",
+      description: "The text of a destructive button; keep it 4.5:1 from the fill.",
+    },
+    {
+      name: "--glowyx-button-danger-line",
+      type: "shadow",
+      default: "0 0 #0000",
+      description:
+        "A line inside a destructive button, as a shadow: inset 0 0 0 1px var(--destructive).",
+    },
+  ],
 } as const satisfies Item;

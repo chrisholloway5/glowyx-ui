@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
+import { defaultClasses } from "../../test/default-classes.js";
 import { buttonVariants } from "./button-variants.js";
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
@@ -33,7 +34,7 @@ describe("buttonVariants", () => {
     ["icon", "size-10"],
     ["icon-lg", "size-11"],
   ] as const)("%s is a square of %s without padding", (size, square) => {
-    const classes = buttonVariants({ size }).split(" ");
+    const classes = defaultClasses(buttonVariants({ size }));
     expect(classes).toContain(square);
     expect(classes.filter((name) => /^(p|px|h)-/.test(name))).toEqual([]);
   });
@@ -43,14 +44,14 @@ describe("buttonVariants", () => {
   it.each(variants)(
     "%s reads its colours from the theme, not from the tokens behind it",
     (variant) => {
-      expect(buttonVariants({ variant })).not.toMatch(/var\(--(?!radius\))/);
+      expect(buttonVariants({ variant })).not.toMatch(/var\(--(?!radius\)|glowyx-|tw-leading)/);
     },
   );
 
   // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on
   // Destructive), so a gap in the page colour keeps it 3:1 against what sits next to it.
   it.each(variants)("%s draws its focus ring clear of its fill", (variant) => {
-    const classes = buttonVariants({ variant }).split(" ");
+    const classes = defaultClasses(buttonVariants({ variant }));
     expect(classes).toContain("focus-visible:ring-offset-2");
     expect(classes).toContain("focus-visible:ring-offset-background");
   });

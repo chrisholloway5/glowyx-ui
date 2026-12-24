@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 
-const middleSize = "h-10 gap-2 px-5 text-sm [&_svg:not([class*='size-'])]:size-4";
+const middleSize =
+  "h-(--glowyx-button-height-md,var(--glowyx-control-md,--spacing(10))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-md,--spacing(2))) px-(--glowyx-button-pad-md,var(--glowyx-control-pad-md,--spacing(5))) text-(length:--glowyx-button-text-md,var(--glowyx-control-text-md,--theme(--text-sm)))/[var(--tw-leading,--theme(--text-sm--line-height))] [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-md,--spacing(4)))";
 
 /**
  * Forced colours paint every fill away, and a filled button would look like plain text. A line
@@ -38,18 +39,18 @@ export const buttonVariants = cva(
     "glowyx",
     // relative holds hidden text, or it would escape a scrolling container. Only then, because it
     // also draws the button over a sticky header. In :where() it loses to the caller's sr-only.
-    "[:where(&:has(.sr-only))]:relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    "[:where(&:has(.sr-only))]:relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center whitespace-nowrap",
     // A no-op under Tailwind's preflight; keeps a plain <a> in step with <Button> without it.
     "box-border no-underline",
     // Pill at the default radius; follows --radius down to square at 0.
-    "rounded-[calc(var(--radius)*4)] font-medium",
+    "rounded-(--glowyx-button-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) font-(number:--glowyx-button-weight,--theme(--font-weight-medium))",
     "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
     // The ring colour is set per variant, so the raw class string never carries two. The offset
     // keeps the ring clear of a fill of nearly its colour.
-    "focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
     // disabled: is for a disabled fieldset, which sets no data-disabled on the buttons in it.
-    "disabled:not-aria-busy:cursor-not-allowed disabled:not-aria-busy:opacity-50",
-    "data-disabled:not-aria-busy:cursor-not-allowed data-disabled:not-aria-busy:opacity-50 aria-busy:cursor-progress",
+    "disabled:not-aria-busy:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:not-aria-busy:opacity-50",
+    "data-disabled:not-aria-busy:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:not-aria-busy:opacity-50 aria-busy:cursor-progress",
     // In forced colours grey says disabled, and half of it could not be read.
     "forced-colors:disabled:not-aria-busy:border-[GrayText] forced-colors:disabled:not-aria-busy:text-[GrayText] forced-colors:disabled:not-aria-busy:opacity-100",
     "forced-colors:data-disabled:not-aria-busy:border-[GrayText] forced-colors:data-disabled:not-aria-busy:text-[GrayText] forced-colors:data-disabled:not-aria-busy:opacity-100",
@@ -69,7 +70,7 @@ export const buttonVariants = cva(
           forcedEdge,
         ],
         outline: [
-          "border border-input bg-background text-foreground [:where(&:not(:disabled,[data-disabled]))]:hover:forced-colors:border-[Highlight] [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted focus-visible:ring-ring",
+          "border-(length:--glowyx-button-line,var(--glowyx-line,1px)) border-input bg-background text-foreground [:where(&:not(:disabled,[data-disabled]))]:hover:forced-colors:border-[Highlight] [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted focus-visible:ring-ring",
           press.soft,
         ],
         ghost: [
@@ -77,22 +78,25 @@ export const buttonVariants = cva(
           press.soft,
         ],
         destructive: [
-          "bg-destructive text-destructive-foreground shadow-xs [:where(&:not(:disabled,[data-disabled]))]:hover:bg-destructive/90 focus-visible:ring-destructive",
+          "bg-(--glowyx-button-danger-fill,--theme(--color-destructive)) text-(color:--glowyx-button-danger-text,--theme(--color-destructive-foreground)) shadow-xs [:where(&)]:[--tw-inset-ring-shadow:var(--glowyx-button-danger-line,0_0_#0000)] [:where(&:not(:disabled,[data-disabled]))]:hover:bg-(--glowyx-button-danger-fill,--theme(--color-destructive))/90 focus-visible:ring-destructive",
           press.strong,
           forcedEdge,
         ],
         link: "text-primary underline-offset-4 [:where(&:not(:disabled,[data-disabled]))]:hover:underline focus-visible:ring-ring",
       },
       size: {
-        sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-4",
+        sm: "h-(--glowyx-button-height-sm,var(--glowyx-control-sm,--spacing(8))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-sm,--spacing(1.5))) px-(--glowyx-button-pad-sm,var(--glowyx-control-pad-sm,--spacing(3.5))) text-(length:--glowyx-button-text-sm,var(--glowyx-control-text-sm,0.8125rem)) [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-md,--spacing(4)))",
         md: middleSize,
         // shadcn/ui's name for its middle size, which its own components pass to Button.
         default: middleSize,
-        lg: "h-11 gap-2 px-6 text-base [&_svg:not([class*='size-'])]:size-4",
-        "icon-xs": "size-6 gap-1 text-xs [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-sm": "size-8 gap-1.5 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-4",
-        icon: "size-10 gap-2 text-sm [&_svg:not([class*='size-'])]:size-4",
-        "icon-lg": "size-11 gap-2 text-base [&_svg:not([class*='size-'])]:size-4",
+        lg: "h-(--glowyx-button-height-lg,var(--glowyx-control-lg,--spacing(11))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-lg,--spacing(2))) px-(--glowyx-button-pad-lg,var(--glowyx-control-pad-lg,--spacing(6))) text-(length:--glowyx-button-text-lg,var(--glowyx-control-text-lg,--theme(--text-base)))/[var(--tw-leading,--theme(--text-base--line-height))] [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-md,--spacing(4)))",
+        "icon-xs":
+          "size-(--glowyx-button-height-xs,var(--glowyx-control-xs,--spacing(6))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-xs,--spacing(1))) text-(length:--glowyx-control-text-xs,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))] [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-sm,--spacing(3.5)))",
+        "icon-sm":
+          "size-(--glowyx-button-height-sm,var(--glowyx-control-sm,--spacing(8))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-sm,--spacing(1.5))) text-(length:--glowyx-button-text-sm,var(--glowyx-control-text-sm,0.8125rem)) [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-md,--spacing(4)))",
+        icon: "size-(--glowyx-button-height-md,var(--glowyx-control-md,--spacing(10))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-md,--spacing(2))) text-(length:--glowyx-button-text-md,var(--glowyx-control-text-md,--theme(--text-sm)))/[var(--tw-leading,--theme(--text-sm--line-height))] [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-md,--spacing(4)))",
+        "icon-lg":
+          "size-(--glowyx-button-height-lg,var(--glowyx-control-lg,--spacing(11))) gap-(--glowyx-button-gap,var(--glowyx-control-gap-lg,--spacing(2))) text-(length:--glowyx-button-text-lg,var(--glowyx-control-text-lg,--theme(--text-base)))/[var(--tw-leading,--theme(--text-base--line-height))] [&_svg:not([class*='size-'])]:size-(--glowyx-button-icon,var(--glowyx-icon-md,--spacing(4)))",
       },
     },
     compoundVariants: [
