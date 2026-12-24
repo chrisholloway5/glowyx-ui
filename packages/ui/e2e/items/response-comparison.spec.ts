@@ -78,3 +78,10 @@ test("four columns scroll sideways as a whole", async ({ page }) => {
   await expect.poll(() => row.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   expect(await row.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
 });
+
+test("a name of one long word stays in its button", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "LongName");
+  const button = page.getByRole("radio", { name: /^Donau/ });
+  expect(await button.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+});

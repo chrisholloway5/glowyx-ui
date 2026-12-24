@@ -403,7 +403,7 @@ export const ResponseComparisonChoice = forwardRef<HTMLElement, ResponseComparis
                   }}
                   className={cn(
                     buttonVariants({ variant: "outline", size }),
-                    "relative h-auto min-w-0 max-w-full whitespace-normal py-1.5 text-center",
+                    "relative h-auto min-w-0 max-w-full whitespace-normal wrap-anywhere py-1.5 text-center",
                     size === "sm" ? "min-h-8" : "min-h-10",
                     "data-checked:border-primary data-checked:bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))] data-checked:inset-ring data-checked:inset-ring-primary",
                     "forced-colors:data-checked:border-[Highlight]",

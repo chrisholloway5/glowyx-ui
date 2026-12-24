@@ -27,3 +27,14 @@ export const Four = () => (
     ))}
   </ResponseComparison>
 );
+
+export const LongName = () => (
+  <ResponseComparison>
+    <ResponseComparisonItem value="a" label="Donaudampfschifffahrtsgesellschaftskapitänsmütze">
+      Yes.
+    </ResponseComparisonItem>
+    <ResponseComparisonItem value="b" label="Nova 3">
+      No.
+    </ResponseComparisonItem>
+  </ResponseComparison>
+);
