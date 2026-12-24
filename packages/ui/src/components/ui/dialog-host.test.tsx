@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { lazy, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -173,6 +173,20 @@ describe("openDialog", () => {
     await waitFor(() => expect(screen.queryByText("Second")).toBeNull());
     expect(screen.getByRole("dialog", { name: "First" })).toBeInTheDocument();
     await press("Editor");
+    expect(await first).toBe("editor");
+    await gone();
+  });
+
+  it("doesn't close the dialog below when Escape comes before focus has moved to the one on top", async () => {
+    render(<DialogHost />);
+    const { answer: first } = await askNow("First");
+    const below = screen.getByRole("dialog", { name: "First" });
+    const { answer: second } = await askNow("Second");
+    fireEvent.keyDown(below, { key: "Escape" });
+    await userEvent.keyboard("{Escape}");
+    expect(await second).toBeUndefined();
+    await waitFor(() => expect(screen.queryByText("Second")).toBeNull());
+    await userEvent.click(within(below).getByText("Editor"));
     expect(await first).toBe("editor");
     await gone();
   });

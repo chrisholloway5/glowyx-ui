@@ -15,8 +15,11 @@ import {
 /** What a dialog opened by `openDialog` gets. Spread it on a Dialog, or on a component that does. */
 export interface HostedDialogProps<Answer = unknown> {
   open: boolean;
-  /** Closing it this way, as Escape, the backdrop and a close button do, answers `undefined`. */
-  onOpenChange: (open: boolean) => void;
+  /**
+   * Closing it this way, as Escape, the backdrop and a close button do, answers `undefined`. An Escape
+   * does nothing while a dialog opened later is still open.
+   */
+  onOpenChange: (open: boolean, details?: { reason: string }) => void;
   /**
    * Tells the host that the closing animation is over. Without it, the dialog is taken out half a
    * second after it closes.
@@ -175,8 +178,11 @@ export const openDialog: OpenDialog = <Answer,>(
     end,
     dialog: {
       close: (value) => end(value),
-      onOpenChange(open) {
-        if (!open) end();
+      onOpenChange(open, details) {
+        if (open) return;
+        // The dialog on top takes focus a moment after it opens. An Escape before that lands down here.
+        const above = shelf.entries.some((each) => each.key > key && each.open);
+        if (!(above && details?.reason === "escape-key")) end();
       },
       onOpenChangeComplete(open) {
         if (open) reports = true;

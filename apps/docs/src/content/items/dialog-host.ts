@@ -42,9 +42,9 @@ const openDialogRows: PropDocs<OpenDialogOptions> = {
 const dialogRows: PropDocs<HostedDialogProps> = {
   open: { type: "boolean", description: "Whether it is open." },
   onOpenChange: {
-    type: "(open: boolean) => void",
+    type: "(open: boolean, details?: { reason: string }) => void",
     description:
-      "For the dialog's own ways to close: Escape, the backdrop, a close button. The answer is then undefined.",
+      "For the dialog's own ways to close: Escape, the backdrop, a close button. The answer is then undefined. If you wrap it, pass on the details too: they keep an early Escape from closing a dialog below another.",
   },
   onOpenChangeComplete: {
     type: "(open: boolean) => void",

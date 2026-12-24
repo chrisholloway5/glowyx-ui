@@ -24,24 +24,28 @@ import {
 import { useState } from "react";
 
 const askToDiscard = () =>
-  openDialog<boolean>(({ close, ...dialog }) => (
-    <AlertDialog {...dialog}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Discard this note?</AlertDialogTitle>
-          <AlertDialogDescription>What you wrote isn't saved.</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogClose render={<Button variant="outline" />}>Keep writing</AlertDialogClose>
-          <Button variant="destructive" onClick={() => close(true)}>
-            Discard
-          </Button>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  ));
+  openDialog<boolean>(
+    ({ close, ...dialog }) => (
+      <AlertDialog {...dialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Discard this note?</AlertDialogTitle>
+            <AlertDialogDescription>What you wrote isn't saved.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogClose render={<Button variant="outline" />}>Keep writing</AlertDialogClose>
+            <Button variant="destructive" onClick={() => close(true)}>
+              Discard
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+    // Pressing Escape twice in a row asks once.
+    { id: "discard-note" },
+  );
 
-function WriteNote({ close, onOpenChange, ...dialog }: HostedDialogProps<string>) {
+function WriteNote({ close, ...dialog }: HostedDialogProps<string>) {
   const [note, setNote] = useState("");
 
   // Escape, the close button and Cancel all come by here.
@@ -50,7 +54,7 @@ function WriteNote({ close, onOpenChange, ...dialog }: HostedDialogProps<string>
   }
 
   return (
-    <Dialog {...dialog} onOpenChange={(open) => (open ? onOpenChange(open) : void leave())}>
+    <Dialog {...dialog} onOpenChange={(open) => !open && void leave()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>New note</DialogTitle>

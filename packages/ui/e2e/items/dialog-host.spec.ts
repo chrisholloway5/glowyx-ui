@@ -106,7 +106,8 @@ test("Escape and a press on the backdrop close the dialog on top alone", async (
   await button(page, "Ask").click();
   for (const dismiss of [() => page.keyboard.press("Escape"), () => page.mouse.click(5, 5)]) {
     await dialog(page, "First").getByRole("button", { name: "Another" }).click();
-    await expect(dialog(page, "Second")).toBeVisible();
+    // Escape goes to the dialog that has focus.
+    await expect(dialog(page, "Second").locator(":focus")).toHaveCount(1);
     await dismiss();
     await expect(dialogs(page)).toHaveCount(1);
     await expect(dialog(page, "First")).toBeVisible();
