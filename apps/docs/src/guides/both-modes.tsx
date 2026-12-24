@@ -31,31 +31,34 @@ function Half({ mode, tag }: { mode: "light" | "dark"; tag: string }) {
     <div
       data-mode={mode}
       style={valuesOf(mode)}
-      className="flex min-w-0 flex-1 flex-col gap-4 bg-background p-4 text-foreground sm:p-6"
+      className="@container min-w-0 flex-1 bg-background text-foreground"
     >
-      <code dir="ltr" className="font-mono text-code text-muted-foreground">
-        {tag}
-      </code>
-      <Card>
-        <CardContent className="flex flex-col gap-5">
-          <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarFallback>IS</AvatarFallback>
-            </Avatar>
-            <p className="min-w-0 flex-1 font-semibold">Ines Sousa</p>
-            <Badge>New</Badge>
-          </div>
-          <div className="flex items-center justify-between gap-4 text-sm">
-            <p>Weekly report</p>
-            <Switch defaultChecked />
-          </div>
-          <Progress value={64} />
-          <div className="flex flex-wrap gap-3">
-            <Button>Save</Button>
-            <Button variant="outline">Cancel</Button>
-          </div>
-        </CardContent>
-      </Card>
+      {/* With large text on a phone the card gives up its margins, so that its words stay whole. */}
+      <div className="flex flex-col gap-4 p-4 @max-[14rem]:p-2 sm:p-6">
+        <code dir="ltr" className="font-mono text-code text-muted-foreground">
+          {tag}
+        </code>
+        <Card>
+          <CardContent className="flex flex-col gap-5 @max-[14rem]:px-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <Avatar>
+                <AvatarFallback>IS</AvatarFallback>
+              </Avatar>
+              <p className="min-w-0 grow basis-20 font-semibold">Ines Sousa</p>
+              <Badge>New</Badge>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
+              <p>Weekly report</p>
+              <Switch defaultChecked />
+            </div>
+            <Progress value={64} />
+            <div className="flex flex-wrap gap-3">
+              <Button>Save</Button>
+              <Button variant="outline">Cancel</Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

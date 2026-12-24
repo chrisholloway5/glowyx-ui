@@ -36,7 +36,7 @@ export function DirectionPanel() {
           lang="ar"
           dir={page ? "rtl" : "ltr"}
           style={arabicFont}
-          className="flex min-h-64 flex-col items-stretch justify-center gap-6 bg-card p-6 sm:px-16"
+          className="flex min-h-64 flex-col items-stretch justify-center gap-6 bg-card p-4 sm:px-16 sm:py-6"
         >
           <Tabs defaultValue="week">
             <TabsList aria-label="المدة">
@@ -69,9 +69,9 @@ export function DirectionPanel() {
               ["DirectionProvider", keys, setKeys],
             ] as const
           ).map(([name, on, set]) => (
-            <span key={name} className="flex items-center gap-3">
-              <Switch aria-label={name} checked={on} onCheckedChange={set} />
-              <code aria-hidden="true" className="font-mono text-code">
+            <span key={name} className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              <Switch aria-label={name} className="shrink-0" checked={on} onCheckedChange={set} />
+              <code aria-hidden="true" className="min-w-0 wrap-anywhere font-mono text-code">
                 {name}
               </code>
             </span>
