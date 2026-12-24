@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "../clipboard.js";
 import { fixture } from "../support.js";
 
 const render = fixture("../items/copy-field.fixture");
@@ -21,11 +22,19 @@ async function paste(page: Page): Promise<string> {
 
 test("copies what is hidden without showing it", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: "Copy Key" }).click();
-  expect(await paste(page)).toBe(secret);
+  // The clipboard is written later than the click: the field says when it is there.
+  const copy = async (name: string) => {
+    const button = page.getByRole("button", { name });
+    await button.click();
+    await expect(page.locator("[data-slot=copy-field]", { has: button })).toHaveAttribute(
+      "data-copied",
+      "",
+    );
+    return paste(page);
+  };
+  expect(await copy("Copy Key")).toBe(secret);
   await expect(page.locator("main")).not.toContainText(secret);
-  await page.getByRole("button", { name: "Copy Link" }).click();
-  expect(await paste(page)).toBe("https://example.com/join/quiet-harbour-27");
+  expect(await copy("Copy Link")).toBe("https://example.com/join/quiet-harbour-27");
 });
 
 test("shows and marks the text where the browser refuses, so that the keys copy it", async ({
