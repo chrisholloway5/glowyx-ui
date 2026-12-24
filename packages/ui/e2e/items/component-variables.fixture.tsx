@@ -112,7 +112,7 @@ const sales = [
   { month: "July", sold: null },
   { month: "August", sold: 5 },
 ];
-const chart = { data: sales, index: "month", series: [{ key: "sold", label: "Sold" }] };
+const chart = { data: sales, index: "month", series: [{ key: "sold", label: "Sold" }] } as const;
 
 const onPage: Record<string, ReactNode> = {
   button: (
@@ -277,7 +277,7 @@ const onPage: Record<string, ReactNode> = {
     </Pagination>
   ),
   "scroll-area": (
-    <ScrollArea type="always" aria-label="Long" style={{ height: 80 }}>
+    <ScrollArea scrollbar="always" aria-label="Long" style={{ height: 80 }}>
       <div style={{ height: 400 }}>Long</div>
     </ScrollArea>
   ),
@@ -391,8 +391,8 @@ function App() {
   }, []);
   useEffect(() => {
     if (open !== "toast") return;
-    toast("Saved", { duration: Number.POSITIVE_INFINITY });
-    toast("Sent", { duration: Number.POSITIVE_INFINITY });
+    toast("Saved", { timeout: 0 });
+    toast("Sent", { timeout: 0 });
   }, [open]);
   return (
     <main style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
