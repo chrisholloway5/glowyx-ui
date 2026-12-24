@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { effectPage, testEffectPage, worstContrast } from "./page.js";
+import { itemPage, testEffectPage, worstContrast } from "./page.js";
 
 // Firefox asks the machine for its mouse, and one that runs tests may have none: 6 is a mouse that hovers.
 test.use({
@@ -8,7 +8,7 @@ test.use({
   },
 });
 
-const { open } = effectPage("spotlight-card");
+const { open } = itemPage("spotlight-card");
 testEffectPage("spotlight-card", open, { scene: "Feature" });
 
 const boxOf = async (root: Locator) => {
@@ -44,7 +44,9 @@ async function expectLampAt(root: Locator, x: number, y: number) {
     .toBe(true);
 }
 
-test("two cards share the light from the gap between them", async ({ page }) => {
+test("two cards share the light from the gap between them", { tag: "@engines" }, async ({
+  page,
+}) => {
   const first = await open(page, "Row");
   const second = page.locator("[data-glowyx-spotlight-card]").nth(1);
   const { x, y, width } = await boxOf(first);
@@ -53,9 +55,9 @@ test("two cards share the light from the gap between them", async ({ page }) => 
   await expectLampAt(second, -12, 50);
 });
 
-test("goes out once it is scrolled further than its reach from a still pointer", async ({
-  page,
-}) => {
+test("goes out once it is scrolled further than its reach from a still pointer", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Row");
   await root.hover();
   await expect.poll(async () => (await lamp(root)).light).toBeGreaterThan(0.99);
@@ -63,7 +65,7 @@ test("goes out once it is scrolled further than its reach from a still pointer",
   await expect.poll(async () => (await lamp(root)).light).toBe(0);
 });
 
-test("Tab brings the light to what has the focus", async ({ page }) => {
+test("Tab brings the light to what has the focus", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Row");
   const button = page.getByRole("button");
   await page.keyboard.press("Tab");
@@ -72,9 +74,9 @@ test("Tab brings the light to what has the focus", async ({ page }) => {
   await expectLampAt(root, x, y);
 });
 
-test("a click on a button leaves the light at the pointer, and one in a field moves it there", async ({
-  page,
-}) => {
+test("a click on a button leaves the light at the pointer, and one in a field moves it there", {
+  tag: "@engines",
+}, async ({ page }) => {
   const first = await open(page, "Row");
   const button = await boxOf(page.getByRole("button"));
   const card = await boxOf(first);
@@ -94,7 +96,9 @@ test("a click on a button leaves the light at the pointer, and one in a field mo
   await expectLampAt(second, 30, 30);
 });
 
-test("a card that its own button pushes down is lit under the pointer again", async ({ page }) => {
+test("a card that its own button pushes down is lit under the pointer again", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Changes");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();
@@ -106,7 +110,9 @@ test("a card that its own button pushes down is lit under the pointer again", as
   await expectLampAt(root, 110, 55);
 });
 
-test("goes out when the button that has the focus is taken away", async ({ page }) => {
+test("goes out when the button that has the focus is taken away", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Changes");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
@@ -118,7 +124,9 @@ test("goes out when the button that has the focus is taken away", async ({ page 
   await expect.poll(async () => (await lamp(root)).light).toBe(0);
 });
 
-test("finds what has the focus in a panel that has scrolled", async ({ page }) => {
+test("finds what has the focus in a panel that has scrolled", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Changes");
   const root = page.locator("[data-glowyx-spotlight-card]").nth(1);
   const button = page.getByRole("button", { name: "Six" });
@@ -130,7 +138,10 @@ test("finds what has the focus in a panel that has scrolled", async ({ page }) =
   await expectLampAt(root, x, y);
 });
 
-test("a card that is one link is lit from its middle", async ({ page, browserName }) => {
+test("a card that is one link is lit from its middle", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   const root = await open(page, "Link");
   // WebKit's Tab leaves links out unless the reader asks for them.
   await page.keyboard.press(browserName === "webkit" ? "Shift" : "Tab");
@@ -144,9 +155,9 @@ for (const [how, hydrate, reducedMotion] of [
   ["without script", "never", "no-preference"],
   ["under reduced motion", "now", "reduce"],
 ] as const) {
-  test(`${how} the light rests at the top, for the mouse and for the keyboard`, async ({
-    page,
-  }) => {
+  test(`${how} the light rests at the top, for the mouse and for the keyboard`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     const root = await open(page, "Row", { hydrate });
     const light = root.locator("[data-spotlight-card-light]");
@@ -163,9 +174,9 @@ for (const [how, hydrate, reducedMotion] of [
 }
 
 for (const dark of [false, true]) {
-  test(`its muted and error text stay readable under the light, ${dark ? "dark" : "light"}`, async ({
-    page,
-  }) => {
+  test(`its muted and error text stay readable under the light, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     const root = await open(page, "Row", { dark });
     const { x, y, width, height } = await boxOf(root);
     for (const across of [0.1, 0.5, 0.9]) {
@@ -185,7 +196,7 @@ for (const dark of [false, true]) {
   });
 }
 
-test("its paper takes the card's own background", async ({ page }) => {
+test("its paper takes the card's own background", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Muted");
   const paint = (el: Element) => getComputedStyle(el).backgroundColor;
   const own = await root.evaluate(paint);
@@ -194,7 +205,7 @@ test("its paper takes the card's own background", async ({ page }) => {
   expect(own).not.toBe(await root.evaluate(paint));
 });
 
-test("prints as a plain card", async ({ page }) => {
+test("prints as a plain card", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Row");
   await root.hover();
   await page.emulateMedia({ media: "print" });
@@ -206,7 +217,7 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "Safari has no forced colours");
 
-  test("is a plain card", async ({ page }) => {
+  test("is a plain card", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Row");
     for (const piece of ["light", "paper"])
       await expect(root.locator(`[data-spotlight-card-${piece}]`)).toBeHidden();
@@ -216,7 +227,9 @@ test.describe("in forced colours", () => {
 test.describe("on a touch screen", () => {
   test.use({ hasTouch: true });
 
-  test("a tap on a button lights nothing, and one in a field does", async ({ page }) => {
+  test("a tap on a button lights nothing, and one in a field does", { tag: "@engines" }, async ({
+    page,
+  }) => {
     const first = await open(page, "Row");
     await page.getByRole("button").tap();
     await page.waitForTimeout(400);
