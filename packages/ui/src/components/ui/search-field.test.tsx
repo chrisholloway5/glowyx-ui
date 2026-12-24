@@ -26,6 +26,24 @@ function Upper() {
   );
 }
 
+function Orders({ onSearch }: { onSearch: (query: string) => void }) {
+  const [text, setText] = useState("tea");
+  return (
+    <>
+      <SearchField
+        aria-label="Search orders"
+        value={text}
+        onValueChange={setText}
+        onSearch={onSearch}
+        delay={300}
+      />
+      <button type="button" onClick={() => setText("")}>
+        All orders
+      </button>
+    </>
+  );
+}
+
 describe("SearchField", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -90,6 +108,22 @@ describe("SearchField", () => {
     unmount();
     wait(1000);
     expect(onSearch).not.toHaveBeenCalled();
+  });
+
+  it("looks for a text that was there at the start, and again for one that its owner took away", async () => {
+    const onSearch = vi.fn();
+    render(<Orders onSearch={onSearch} />);
+    await user().type(input(), "{Enter}{Enter}");
+    expect(onSearch.mock.calls).toEqual([["tea"]]);
+    const all = screen.getByRole("button", { name: "All orders" });
+    await user().click(all);
+    await user().type(input(), "tea{Enter}");
+    expect(onSearch.mock.calls).toEqual([["tea"], ["tea"]]);
+    // One that waits isn't for a text that is gone.
+    await user().type(input(), "pot");
+    await user().click(all);
+    wait(1000);
+    expect(onSearch).toHaveBeenCalledTimes(2);
   });
 
   it("clears with its button, keeps the focus and searches for nothing", async () => {

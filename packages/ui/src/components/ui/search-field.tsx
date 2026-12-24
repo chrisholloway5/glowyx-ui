@@ -109,35 +109,46 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
   const ref = useMergedRefs(input, resetRef, forwardedRef);
   const [value, setValue] = useResetValue(key, valueProp, defaultValue);
 
-  /** What was last looked for. */
-  const last = useRef(value.trim());
+  /** What was last looked for, or `null` for a text that came from outside and never was. */
+  const last = useRef<string | null>("");
+  /** What people wrote last. */
+  const written = useRef<string | null>(null);
   const search = (text: string) => {
     const query = text.trim();
     if (query === last.current) return;
     last.current = query;
     onSearch?.(query);
   };
-  const searchLater = useDebouncedCallback(search, delay);
+  // What stands there when the pause is over: the owner may have changed or cleared it meanwhile.
+  const searchLater = useDebouncedCallback(() => search(input.current?.value ?? ""), delay);
   const searchNow = (text: string) => {
     searchLater.cancel();
     search(text);
   };
   // A reset takes the text away without a search, and a search that waits would bring its results.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each reset counts, and nothing else
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each reset counts
   useEffect(() => {
-    if (key === 0) return;
     searchLater.cancel();
-    last.current = defaultValue.trim();
+    written.current = null;
   }, [key, searchLater]);
+  // Nobody has looked for the text at the start, after a reset, or from the owner: Enter does. And
+  // what was looked for before may be asked again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a reset may bring the same text
+  useEffect(() => {
+    if (value === written.current) return;
+    written.current = null;
+    last.current = value.trim() ? null : "";
+  }, [key, value]);
 
   const change = (next: string, details: SearchFieldChangeDetails) => {
+    written.current = next;
     setValue(next);
     onValueChange?.(next, details);
   };
   /** After a key, or at the end of a word that an input method composed. */
   const searchAfter = (text: string) => {
     if (!text.trim()) searchNow(text);
-    else if (delay > 0) searchLater(text);
+    else if (delay > 0) searchLater();
   };
   const clear = (reason: "clear-press" | "escape-key", event: Event) => {
     change("", { reason, event });

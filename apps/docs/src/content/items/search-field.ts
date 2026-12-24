@@ -87,7 +87,7 @@ export default {
     {
       id: "which",
       title: "onValueChange or onSearch",
-      text: "Take `onValueChange` to filter what is on the page already, with each key. Take `onSearch` with a `delay` of about 300 to ask a server: it waits for a pause, runs at once on Enter, leaves out a text it has had, and says nothing while a Japanese or Chinese word is still being composed. An answer can still come late: keep only that of the last question, as the example does.",
+      text: "Take `onValueChange` to filter what is on the page already, with each key. Take `onSearch` with a `delay` of about 300 to ask a server: it waits for a pause, runs at once on Enter, leaves out a text it has just had, and says nothing while a Japanese or Chinese word is still being composed. An answer can still come late: keep only that of the last question, as the example does.",
     },
     {
       id: "landmark",
