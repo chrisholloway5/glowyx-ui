@@ -493,6 +493,10 @@
       "types": "./dist/components/ui/date-range-field.d.ts",
       "default": "./dist/components/ui/date-range-field.js"
     },
+    "./date-strip": {
+      "types": "./dist/components/ui/date-strip.d.ts",
+      "default": "./dist/components/ui/date-strip.js"
+    },
     "./date-utils": {
       "types": "./dist/lib/date-utils.d.ts",
       "default": "./dist/lib/date-utils.js"
@@ -881,6 +885,10 @@
       "types": "./dist/components/ui/loading-overlay.d.ts",
       "default": "./dist/components/ui/loading-overlay.js"
     },
+    "./local-time": {
+      "types": "./dist/components/ui/local-time.d.ts",
+      "default": "./dist/components/ui/local-time.js"
+    },
     "./lollipop-chart": {
       "types": "./dist/components/charts/lollipop-chart.d.ts",
       "default": "./dist/components/charts/lollipop-chart.js"
@@ -1220,6 +1228,10 @@
     "./read-spam-trap": {
       "types": "./dist/lib/read-spam-trap.d.ts",
       "default": "./dist/lib/read-spam-trap.js"
+    },
+    "./recurrence": {
+      "types": "./dist/lib/recurrence.d.ts",
+      "default": "./dist/lib/recurrence.js"
     },
     "./region-data": {
       "types": "./dist/lib/region-data.d.ts",
@@ -2072,6 +2084,10 @@
     "./webvtt": {
       "types": "./dist/lib/webvtt.d.ts",
       "default": "./dist/lib/webvtt.js"
+    },
+    "./week-picker": {
+      "types": "./dist/components/ui/week-picker.d.ts",
+      "default": "./dist/components/ui/week-picker.js"
     },
     "./wheel-picker": {
       "types": "./dist/components/ui/wheel-picker.d.ts",

@@ -169,6 +169,7 @@ import datePresetsLinkItem from "../content/items/date-presets-link.ts";
 import dateRangeFieldItem from "../content/items/date-range-field.ts";
 import dateRangeTextItem from "../content/items/date-range-text.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
+import dateStripItem from "../content/items/date-strip.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
@@ -442,6 +443,7 @@ import liveChartMathItem from "../content/items/live-chart-math.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
+import localTimeItem from "../content/items/local-time.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import markActionItem from "../content/items/mark-action.ts";
@@ -552,6 +554,7 @@ import ratingItem from "../content/items/rating.ts";
 import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
+import recurrenceItem from "../content/items/recurrence.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
 import regionSearchItem from "../content/items/region-search.ts";
@@ -819,6 +822,7 @@ import waterfallStepsItem from "../content/items/waterfall-steps.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
+import weekPickerItem from "../content/items/week-picker.ts";
 import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
@@ -891,6 +895,8 @@ export const items: readonly Item[] = [
   dateFieldItem,
   datePresetsItem,
   dateRangeFieldItem,
+  dateStripItem,
+  localTimeItem,
   monthPickerItem,
   openingHoursItem,
   rangeCalendarItem,
@@ -899,6 +905,7 @@ export const items: readonly Item[] = [
   timePickerItem,
   timeZoneSelectItem,
   timerItem,
+  weekPickerItem,
   wheelPickerItem,
   yearCalendarItem,
   avatarItem,
@@ -1564,6 +1571,7 @@ export const items: readonly Item[] = [
   queryConditionsItem,
   rangeBarMathItem,
   readSpamTrapItem,
+  recurrenceItem,
   regionDataItem,
   regionListItem,
   regionSearchItem,

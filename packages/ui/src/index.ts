@@ -1371,6 +1371,13 @@ export {
   type DateRangeSide,
 } from "./components/ui/date-range-field.js";
 export {
+  DateStrip,
+  type DateStripLabels,
+  type DateStripOwnProps,
+  type DateStripPage,
+  type DateStripProps,
+} from "./components/ui/date-strip.js";
+export {
   type DeliveryStepStatus,
   DeliveryTracker,
   DeliveryTrackerEvent,
@@ -1862,6 +1869,14 @@ export {
   type LoadingOverlayOwnProps,
   type LoadingOverlayProps,
 } from "./components/ui/loading-overlay.js";
+export {
+  LocalTime,
+  type LocalTimeLabels,
+  type LocalTimeOwnProps,
+  type LocalTimeProps,
+  type LocalTimeValue,
+  type LocalTimeZone,
+} from "./components/ui/local-time.js";
 export {
   MaskedInput,
   type MaskedInputDetails,
@@ -3390,6 +3405,24 @@ export {
   type WaveformRegion,
 } from "./components/ui/waveform.js";
 export {
+  WeekCalendar,
+  type WeekCalendarOwnProps,
+  type WeekCalendarProps,
+  type WeekIsoProps,
+  type WeekLocaleProps,
+  WeekPicker,
+  WeekPickerContent,
+  type WeekPickerContentProps,
+  type WeekPickerDates,
+  type WeekPickerLabels,
+  type WeekPickerOwnProps,
+  type WeekPickerProps,
+  WeekPickerTrigger,
+  type WeekPickerTriggerOwnProps,
+  type WeekPickerTriggerProps,
+  type WeekPickerWeek,
+} from "./components/ui/week-picker.js";
+export {
   DateWheel,
   type DateWheelOwnProps,
   type DateWheelProps,
@@ -4327,6 +4360,22 @@ export {
 } from "./lib/query-conditions.js";
 export { debounce, type RateLimited, throttle } from "./lib/rate-limit.js";
 export { type ReadSpamTrapOptions, readSpamTrap, type SpamVerdict } from "./lib/read-spam-trap.js";
+export {
+  type DescribeRecurrenceOptions,
+  describeRecurrence,
+  formatRecurrence,
+  type ListOccurrencesOptions,
+  listOccurrences,
+  type ParseRecurrenceOptions,
+  parseRecurrence,
+  type RecurrenceFrequency,
+  type RecurrenceLabels,
+  type RecurrenceNth,
+  type RecurrenceRule,
+  type RecurrenceSeries,
+  type RecurrenceTextOptions,
+  type UnsupportedRecurrence,
+} from "./lib/recurrence.js";
 export {
   type CountryCode,
   type CurrencyCode,

@@ -251,7 +251,9 @@ const Fallback = forwardRef<HTMLElement, InnerProps & { fallback: ReactNode }>(f
   { fallback, size = "md", ...rest },
   ref,
 ) {
+  // eslint-disable-next-line -- they are only kept out of the rest
   const { dateStyle, timeStyle, parts, timeZone, showZone, zones, zonesIn, ...others } = rest;
+  // eslint-disable-next-line -- they are only kept out of the rest
   const { serverZone, locale, hourCycle, labels, render: _, ...props } = others;
   return (
     <span

@@ -761,6 +761,30 @@
       ]
     },
     {
+      "name": "date-strip",
+      "type": "registry:ui",
+      "title": "Date Strip",
+      "description": "One row of days to pick from, a week at a time, for phones and narrow places.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "local-time",
+      "type": "registry:ui",
+      "title": "Local Time",
+      "description": "A moment shown as date and time in the reader's own zone, or in several at once.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/local-time.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "month-picker",
       "type": "registry:ui",
       "title": "Month Picker",
@@ -852,6 +876,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/timer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "week-picker",
+      "type": "registry:ui",
+      "title": "Week Picker",
+      "description": "Pick a whole week by any of its days, by ISO number or by the reader's own weeks.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/week-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9445,6 +9481,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/read-spam-trap.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recurrence",
+      "type": "registry:lib",
+      "title": "Recurrence",
+      "description": "Reads, writes, words and unrolls the everyday part of calendar repeat rules.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recurrence.ts",
           "type": "registry:lib"
         }
       ]

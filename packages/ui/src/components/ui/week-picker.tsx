@@ -748,12 +748,12 @@ export const WeekPicker = forwardRef<HTMLDivElement, WeekPickerProps>(function W
   const actions = useRef<PopoverRootActions | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   // The button is all there is, so what the Field says is the button's.
-  const {
-    role: _role,
-    "aria-labelledby": _labelledBy,
-    "aria-describedby": _describedBy,
-    ...rootProps
-  } = weeks.group.rootProps;
+  const rootProps = {
+    ...weeks.group.rootProps,
+    role: undefined,
+    "aria-labelledby": undefined,
+    "aria-describedby": undefined,
+  };
   return (
     <PickerContext.Provider
       value={{ weeks, options, trigger, close: () => actions.current?.close() }}
