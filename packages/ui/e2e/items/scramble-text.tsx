@@ -7,6 +7,9 @@ const lines = {
   korean: "대한민국임시정부수립기념일행사장안내 신호가 도착합니다",
   address: "https://example.com/a/very/long/path?query=string",
   hyphens: "Out-of-the-ordinary, state-of-the-art",
+  russian: "Социально-экономический обзор",
+  polish: "Województwo Warszawsko-Świętokrzyskie",
+  greek: "Ελληνο-γερμανική συνεργασία",
   arabic: "إِشَارَةٌ وَاضِحَةٌ مِنْ وَسَطِ الضَّجِيجِ",
   thai: "สัญญาณที่ชัดเจนจากความเงียบงันของคลื่นรบกวนมาถึงคุณแล้ววันนี้",
 };
@@ -86,6 +89,11 @@ export function Unspaced() {
   return <Pairs texts={[japanese, korean, address, hyphens]} />;
 }
 
+/** Words that fit a phone only when a line breaks after their hyphen. */
+export function Hyphens() {
+  return <Pairs texts={[lines.russian, lines.polish, lines.greek]} style={{ fontSize: 32 }} />;
+}
+
 /** Words with many marks above and below, up to the margins of a page that runs the other way. */
 export function RightToLeft() {
   return <Pairs texts={[lines.arabic]} style={{ direction: "rtl", margin: 0 }} />;
@@ -96,7 +104,7 @@ export function Kept() {
   return (
     <>
       <Pairs texts={["신호가 도착합니다 천천히"]} style={{ wordBreak: "keep-all" }} />
-      <Pairs texts={["신호가 도착합니다 천천히"]} style={{ whiteSpace: "nowrap" }} />
+      <Pairs texts={["신호가 도착합니다 천천히", lines.russian]} style={{ whiteSpace: "nowrap" }} />
     </>
   );
 }

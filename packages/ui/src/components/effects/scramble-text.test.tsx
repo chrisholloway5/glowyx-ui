@@ -149,6 +149,12 @@ describe("ScrambleText", () => {
     expect(visible()).not.toHaveAttribute("dir");
   });
 
+  it("marks a break after a hyphen that WebKit misses, and no other", () => {
+    render(<ScrambleText>да-нет α-β Kraków-Łódź Hà-ấm state-of e‐mail a—я か-か -я</ScrambleText>);
+    const marked = [...visible().querySelectorAll("wbr[data-scramble-text-hyphen]")];
+    expect(marked.map((wbr) => wbr.nextSibling?.textContent)).toEqual(["н", "β", "Ł", "ấ", "m"]);
+  });
+
   it.each([
     ["Japanese", "はっきり「届く」。ア", "はっ|き|り|「届|く」。|ア"],
     ["Chinese and Latin", "用React写（A）", "用|React|写|（A）"],

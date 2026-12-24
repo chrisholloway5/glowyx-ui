@@ -35,8 +35,11 @@ const hasUnspaced = new RegExp(
 const mayBreak = new RegExp(
   "^(?![\\s([{“”‘’\"'$€£¥￥+「『（【〔《〈［｛｢]" +
     "|.[!%),.:;?\\]}“”‘’\"'/…‥–‐\\-、。，．！？：；」』）】〕》〉］｝〜・ー々ゝゞヽヾヵヶ％｡｣､･ｧ-ｰぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ])" +
-    `(?:.[${unspaced}]|[${unspaced}].|[-‐–—?/][A-Za-z\\u00c0-\\u052f])$`,
+    `(?:.[${unspaced}]|[${unspaced}].|[-‐–—?/][A-Za-z\\u00c0-\\u052f\\u1e00-\\u1fff])$`,
 );
+
+/** WebKit needs it here as well: it breaks after a hyphen by itself only before the letters of Latin-1. */
+const afterHyphen = /^(?:-[\u0100-\u1fff]|‐.)$/;
 
 /** The same number for the same place, on the server and in every browser. */
 function scatter(i: number, k: number): number {
@@ -65,6 +68,8 @@ interface Cell {
   word?: boolean | undefined;
   /** A line may break before it. */
   breaks: boolean;
+  /** And WebKit has to be told so. */
+  hyphen: boolean;
   /** Seconds, so that the front is ragged. */
   jitter: number;
 }
@@ -76,9 +81,12 @@ function cellsOf(text: string, characters: string | undefined) {
   const parts = pieces.map((letter, k): string | Cell => {
     if (!letter.trim()) return letter;
     const i = count++;
+    const pair = (pieces[k - 1] ?? "").slice(-1) + letter.charAt(0);
     const cell = {
       letter,
-      breaks: mayBreak.test((pieces[k - 1] ?? "").slice(-1) + letter.charAt(0)),
+      breaks: mayBreak.test(pair),
+      // Not after a hyphen that begins its word.
+      hyphen: afterHyphen.test(pair) && !!pieces[k - 2]?.trim(),
       jitter: (scatter(i, 9) % 160) / 1000,
     };
     if (letter.length > (hasUnspaced.test(letter) ? 2 : 24)) return cell;
@@ -113,6 +121,8 @@ const styles = [
   "[data-glowyx-scramble-text] [data-scramble-text-cell]{position:relative}",
   // The other engines break these lines by themselves, and by the page's own word-break and white-space.
   "@supports not (-moz-appearance:none){[data-glowyx-scramble-text] wbr{display:none}}",
+  // Only WebKit knows this property, and only there does a word like Социально-экономический stay in one piece.
+  "@supports (hanging-punctuation:first){[data-glowyx-scramble-text] [data-scramble-text-hyphen]{display:inline}}",
   "[data-glowyx-scramble-text] [data-scramble-text-noise],[data-glowyx-scramble-text] [data-scramble-text-cell]::after{position:absolute;left:0;right:0;display:flex;justify-content:center;top:50%;height:1.2em;margin-top:-.6em;overflow-y:clip;line-height:1.2;white-space:pre;letter-spacing:0;text-align:center;text-indent:0;color:var(--glowyx-scramble-text-front);visibility:hidden}",
   "[data-glowyx-scramble-text] [data-scramble-text-cell]::after{content:attr(data-still);color:var(--glowyx-scramble-text-light)}",
   // A word with many accents is narrower than its marks, and they would make the page wider.
@@ -217,7 +227,7 @@ export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function 
             ) : (
               // biome-ignore lint/suspicious/noArrayIndexKey: a place in the text is what a cell is
               <Fragment key={k}>
-                {part.breaks && <wbr />}
+                {part.breaks && <wbr data-scramble-text-hyphen={part.hyphen ? "" : undefined} />}
                 <span
                   data-scramble-text-cell={part.still && ""}
                   data-scramble-text-word={part.word && ""}

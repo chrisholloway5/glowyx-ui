@@ -268,7 +268,7 @@ const widths = (page: Page) =>
     ),
   }));
 
-for (const scene of ["Unspaced", "RightToLeft", "Thai"]) {
+for (const scene of ["Unspaced", "Hyphens", "RightToLeft", "Thai"]) {
   test(`breaks its lines where plain text does, on a phone too: ${scene}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const root = await open(page, scene, { hydrate: "never" });
@@ -286,11 +286,16 @@ for (const scene of ["Unspaced", "RightToLeft", "Thai"]) {
 }
 
 test("keeps to where the page allows a line to break", async ({ page, browserName }) => {
-  // Firefox needs our own marks for it, and those know nothing of keep-all.
-  test.skip(browserName === "firefox", "Firefox breaks inside words under keep-all");
   await page.setViewportSize({ width: 320, height: 900 });
   await open(page, "Kept");
-  for (const [ours, plain] of await lines(page)) expect(ours).toBe(plain);
+  const [keepAll, ...nowrap] = await lines(page);
+  // Firefox needs our own marks for it, and those know nothing of keep-all. The docs say so.
+  if (browserName !== "firefox") expect(keepAll?.[0]).toBe(keepAll?.[1]);
+  expect(nowrap).toHaveLength(2);
+  for (const [ours, plain] of nowrap) {
+    expect(plain).not.toContain("|");
+    expect(ours).toBe(plain);
+  }
 });
 
 test("shows its marks on every line of a run without spaces", async ({ page }) => {
