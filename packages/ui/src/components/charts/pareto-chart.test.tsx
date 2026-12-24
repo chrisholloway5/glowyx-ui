@@ -99,6 +99,11 @@ describe("ParetoChart", () => {
     expect(names()).toHaveLength(6);
   });
 
+  it("doesn't count the data's own Other among the causes", () => {
+    render(chart({ data: [...reasons, { reason: "Other", returns: 2 }] }));
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription(/3 of 5 causes make up 83\.3%/);
+  });
+
   it("puts the data's own Other together with the rest", () => {
     render(chart({ data: [{ reason: "Other", returns: 90 }, ...reasons], maxBars: 4 }));
     expect(names()).toEqual(["Damaged", "Wrong size", "Colour", "Other (3)"]);
@@ -133,6 +138,12 @@ describe("ParetoChart", () => {
     render(chart({ data: reasons.slice(0, 1) }));
     expect(slots("bar")[0]).toHaveStyle({ height: "100%" });
     expect(slots("dot")).toHaveLength(1);
+  });
+
+  it("writes the threshold over a bar that is higher", () => {
+    render(chart({ data: reasons.slice(0, 1) }));
+    const [bar, pill] = [slots("bar")[0] as Node, slots("threshold")[0] as Node];
+    expect(bar.compareDocumentPosition(pill)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("runs down when horizontal, with the shares above", () => {

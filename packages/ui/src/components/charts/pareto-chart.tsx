@@ -262,7 +262,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ParetoChart(
     vital &&
       fillTemplate(thresholdText, {
         count: reached + 1,
-        total: known.length,
+        total: causes.length,
         share: percent.format(running[reached] ?? 0),
       }),
     known.length < data.length && fillTemplate(leftOutText, { count: data.length - known.length }),
@@ -310,9 +310,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ParetoChart(
       }}
     >
       <ChartPlot>
-        {limit === null ? null : (
-          <Threshold share={limit} reached={reached} vital={vital} text={percent.format(limit)} />
-        )}
         <ChartBars
           keys={[valueKey]}
           fill="solid"
@@ -321,6 +318,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ParetoChart(
           labels={labels === "values" ? "auto" : "none"}
           dim={vital ? (row) => row > reached : undefined}
         />
+        {/* Over the bars: a last one that is higher would hide the share. */}
+        {limit === null ? null : (
+          <Threshold share={limit} reached={reached} vital={vital} text={percent.format(limit)} />
+        )}
         <RunningShare />
       </ChartPlot>
       {valueAxis?.hidden ? null : <UpperAxis />}
