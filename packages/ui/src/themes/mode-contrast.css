@@ -113,30 +113,10 @@
         var(--foreground)
       );
       --info-foreground: var(--background);
-      --primary-hover: color-mix(
-        in oklab,
-        var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
-          var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 35%,
-        var(--foreground)
-      );
-      --primary-active: color-mix(
-        in oklab,
-        var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
-          var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 20%,
-        var(--foreground)
-      );
-      --destructive-hover: color-mix(
-        in oklab,
-        var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
-          var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 35%,
-        var(--foreground)
-      );
-      --destructive-active: color-mix(
-        in oklab,
-        var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
-          var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 20%,
-        var(--foreground)
-      );
+      --primary-hover: color-mix(in oklab, var(--primary) 70%, var(--foreground));
+      --primary-active: color-mix(in oklab, var(--primary) 40%, var(--foreground));
+      --destructive-hover: color-mix(in oklab, var(--destructive) 70%, var(--foreground));
+      --destructive-active: color-mix(in oklab, var(--destructive) 40%, var(--foreground));
       --code-string: color-mix(in oklab, var(--chart-2) 50%, var(--foreground));
       --code-number: color-mix(in oklab, var(--chart-3) 50%, var(--foreground));
       --code-type: color-mix(in oklab, var(--chart-4) 50%, var(--foreground));
@@ -353,30 +333,10 @@
           var(--foreground)
         );
         --info-foreground: var(--background);
-        --primary-hover: color-mix(
-          in oklab,
-          var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
-            var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 35%,
-          var(--foreground)
-        );
-        --primary-active: color-mix(
-          in oklab,
-          var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
-            var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 20%,
-          var(--foreground)
-        );
-        --destructive-hover: color-mix(
-          in oklab,
-          var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
-            var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 35%,
-          var(--foreground)
-        );
-        --destructive-active: color-mix(
-          in oklab,
-          var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
-            var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 20%,
-          var(--foreground)
-        );
+        --primary-hover: color-mix(in oklab, var(--primary) 70%, var(--foreground));
+        --primary-active: color-mix(in oklab, var(--primary) 40%, var(--foreground));
+        --destructive-hover: color-mix(in oklab, var(--destructive) 70%, var(--foreground));
+        --destructive-active: color-mix(in oklab, var(--destructive) 40%, var(--foreground));
         --code-string: color-mix(in oklab, var(--chart-2) 50%, var(--foreground));
         --code-number: color-mix(in oklab, var(--chart-3) 50%, var(--foreground));
         --code-type: color-mix(in oklab, var(--chart-4) 50%, var(--foreground));
