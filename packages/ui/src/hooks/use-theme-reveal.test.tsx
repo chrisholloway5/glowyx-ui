@@ -45,7 +45,6 @@ beforeEach(() => {
       finished,
       skipTransition: () => finish(),
       ready: Promise.reject(new DOMException("skipped", "AbortError")),
-      updateCallbackDone: Promise.resolve(),
     };
   }) as unknown as typeof document.startViewTransition;
 });
@@ -144,7 +143,7 @@ describe("useThemeReveal", () => {
     Reflect.deleteProperty(document, "elementFromPoint");
   });
 
-  it("reports an error in the change, and lets it end the run", () => {
+  it("reports an error in the change, and ends the run", async () => {
     render(<Page />);
     const report = vi.fn();
     vi.stubGlobal("reportError", report);
@@ -152,8 +151,10 @@ describe("useThemeReveal", () => {
     reveal(() => {
       throw error;
     });
-    expect(() => runs[0]?.next()).toThrow(error);
+    expect(styles()).toHaveLength(1);
+    expect(() => runs[0]?.next()).not.toThrow();
     expect(report).toHaveBeenCalledExactlyOnceWith(error);
+    await vi.waitFor(() => expect(styles()).toEqual([]));
     vi.unstubAllGlobals();
   });
 

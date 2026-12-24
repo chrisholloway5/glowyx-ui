@@ -85,9 +85,9 @@ export function useThemeReveal({
       try {
         flushSync(change);
       } catch (error) {
-        // Here, since Safari keeps to itself what goes wrong in a run. Thrown again, it ends the run.
+        // Not thrown again: Safari would keep it to itself, and Firefox would report it twice.
         reportError(error);
-        throw error;
+        run.skipTransition();
       }
     });
     // The browser gives every press during a run to the html element, since the page lies under its own
@@ -108,8 +108,7 @@ export function useThemeReveal({
       document.removeEventListener("click", press);
     };
     run.finished.then(restore, restore);
-    // Rejected when a run is cut short, which is no fault, and by an error that is reported already.
+    // Rejected when a run is cut short, which is no fault.
     run.ready.catch(() => {});
-    run.updateCallbackDone.catch(() => {});
   });
 }
