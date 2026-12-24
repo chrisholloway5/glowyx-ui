@@ -34,8 +34,8 @@ describe("ci.yml", () => {
     expect(jobs.size).toBeGreaterThan(5);
     expect(last).toContain("name: CI passed\n");
     expect(last).toContain("if: always()\n");
-    const [, needs = ""] = /needs: \[([^\]]*)\]/.exec(last) ?? [];
-    expect(needs.split(", ").sort()).toEqual(
+    const [, needs = ""] = /needs:\s*\[([^\]]*)\]/.exec(last) ?? [];
+    expect((needs.match(/[\w-]+/g) ?? []).sort()).toEqual(
       [...jobs.keys()].filter((id) => id !== "passed").sort(),
     );
   });

@@ -298,7 +298,21 @@ jobs:
   # The one check to ask for in the rules of a branch: its name stays, whatever the jobs above become.
   passed:
     name: CI passed
-    needs: [detect, lint, test, react18, package, registry, server, pieces, browser, docs, docs-browser, pages]
+    needs:
+      [
+        detect,
+        lint,
+        test,
+        react18,
+        package,
+        registry,
+        server,
+        pieces,
+        browser,
+        docs,
+        docs-browser,
+        pages,
+      ]
     if: always()
     runs-on: ubuntu-latest
     steps:
