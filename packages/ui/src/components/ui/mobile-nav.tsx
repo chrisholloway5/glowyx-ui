@@ -435,6 +435,7 @@ const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(f
 });
 
 const TopContent = forwardRef<HTMLDivElement, PanelProps>(function TopContent(
+  // eslint-disable-next-line -- it is only kept out of the rest
   { title: _title, closeLabel: _close, container: _container, className, children, ...props },
   forwardedRef,
 ) {

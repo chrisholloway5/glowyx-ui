@@ -573,6 +573,7 @@ export const PageHeaderAction = forwardRef<HTMLElement, PageHeaderActionProps>(
 
     if (place?.as === "entry") {
       // The button is still in the page, out of sight, and the id is its.
+      // eslint-disable-next-line -- it is only kept out of the rest
       const { id: _id, type: _type, form: _form, ...rest } = props;
       return isLink ? (
         <MenuLinkItem

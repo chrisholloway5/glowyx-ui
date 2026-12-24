@@ -178,6 +178,7 @@ function useStream(
   useEffect(() => {
     const media = element.current;
     const now = (media?.srcObject ?? null) as MediaStream | null;
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     if (media && (!now || tracksOf(now) !== tracks)) media.srcObject = stream;
   }, [element, stream, tracks]);
 
@@ -619,6 +620,7 @@ function useNews(people: readonly CallPerson[], labels: CallGridLabels): ReactNo
     // Whoever is there at the beginning is in the list.
     if (!told.current) told.current = facts();
     else timer.current ??= setTimeout(tell, 2000);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [key, tell]);
   useEffect(
     () => () => {

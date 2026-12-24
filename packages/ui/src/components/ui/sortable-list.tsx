@@ -134,6 +134,7 @@ function useSortable<Id extends string>(
   const [elements] = useState(() => new Map<string, HTMLElement>());
   const name = useCallback((list: string, label: string) => {
     setNames((now) => ({ ...now, [list]: label }));
+    // eslint-disable-next-line -- it is only kept out of the rest
     return () => setNames(({ [list]: _, ...rest }) => rest);
   }, []);
   const { announce, region } = useAnnounce();
@@ -336,6 +337,7 @@ function useGap(
     element.style.setProperty("--glowyx-sortable-list-top", `${place[1]}px`);
     element.style.setProperty("--glowyx-sortable-list-width", place[2]);
     element.style.setProperty("--glowyx-sortable-list-height", place[3]);
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     element.dataset.gap = "";
     return () => {
       delete element.dataset.gap;

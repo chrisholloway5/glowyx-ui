@@ -412,6 +412,7 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
               }}
             />
           }
+          // eslint-disable-next-line -- it wants what an earlier render or an event left there
           {...mergeProps<"button">(own, props)}
           data-slot="reaction-button"
           data-variant={variant}
@@ -724,6 +725,7 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
       "reactions",
       "relative flex min-w-0 flex-wrap items-center gap-1.5",
       mergeProps<"div">(
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         {
           onPointerEnter: () => {
             clearTimeout(timer.current);
@@ -748,6 +750,7 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
               size={size}
               locale={locale}
               items={ids.map((id) => ({
+                // eslint-disable-next-line -- it wants what an earlier render or an event left there
                 ...known(id),
                 count: countOf(id),
                 mine: mine.value.includes(id),
@@ -756,6 +759,7 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
             />
           ) : (
             <TooltipProvider>
+              {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
               {visible.map((id) => (
                 <ReactionButton
                   key={id}

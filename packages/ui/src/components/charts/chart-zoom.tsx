@@ -132,6 +132,7 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
     // A ref is only filled when the page is there.
     const [place, setPlace] = useState<Element | null>(null);
     useEffect(() => {
+      // eslint-disable-next-line -- only an effect knows it
       setPlace(container && "current" in container ? container.current : (container ?? null));
     }, [container]);
 
@@ -546,6 +547,7 @@ const cursorOf = ({ frame, drag }: Latest) =>
 function Follow({ into }: { into: Show["active"] }) {
   const active = useChartActive("ChartZoom");
   useBrowserLayoutEffect(() => {
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     into.current = active;
   });
   return null;

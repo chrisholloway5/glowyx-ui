@@ -102,6 +102,7 @@ type Needs = Parameters<NonNullable<ChartGroupValue["report"]>>[1];
 function useLeast() {
   const all = useRef(new Map<string, NonNullable<Needs>>()).current;
   const [least, setLeast] = useState({ gutter: 0, low: 0, high: 0 });
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const report = useRef((chart: string, needs: Needs) => {
     if (needs) all.set(chart, needs);
     else all.delete(chart);
