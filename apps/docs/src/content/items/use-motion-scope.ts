@@ -47,7 +47,7 @@ export default {
       id: "own-paused",
       title: "Beside a prop of your own",
       text: "Let `paused` on your component add to the scope, never lift it: somebody who stopped the page meant this too.",
-      code: "const still = paused || useMotionScope()?.paused === true;",
+      code: "const scope = useMotionScope();\nconst still = paused || scope?.paused === true;",
     },
     {
       id: "nested",
