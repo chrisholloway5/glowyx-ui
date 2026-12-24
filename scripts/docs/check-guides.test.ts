@@ -19,7 +19,7 @@ describe("Following the guides", () => {
 
   it("takes this checkout's package and registry, and nothing else of its own", () => {
     expect(localLine("npm install glowyx-ui tailwindcss", local)).toBe(
-      'npm install "C:/a b/$&.tgz" tailwindcss',
+      'npm install "glowyx-ui@file:C:/a b/$&.tgz" tailwindcss',
     );
     expect(localLine("npm install tailwindcss", local)).toBe("npm install tailwindcss");
     expect(
