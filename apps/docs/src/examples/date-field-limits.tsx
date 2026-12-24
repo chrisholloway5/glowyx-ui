@@ -40,7 +40,9 @@ export default function DateFieldLimits() {
             tooLate: (max) => `We keep your order until ${max}.`,
           }}
         />
-        <FieldDescription>From 21 December to 31 January, but for the holidays.</FieldDescription>
+        <FieldDescription>
+          From 21 December to 31 January, except 25 to 27 December.
+        </FieldDescription>
         <FieldError />
       </Field>
       <Button type="submit">Save</Button>
