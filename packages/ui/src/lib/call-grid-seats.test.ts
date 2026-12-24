@@ -71,6 +71,25 @@ describe("nextSeats", () => {
     expect(seats.large).toBe("e");
   });
 
+  it("shows who is pinned in a strip too, and beside a large screen", () => {
+    const strip = { layout: "strip", max: 4 } as const;
+    const seats = after([
+      [crowd("abcde"), strip],
+      [crowd("abcde"), { ...strip, pinned: "e" }],
+    ]);
+    expect(row(seats)).toBe("abe");
+    expect(seats.large).toBeNull();
+
+    const pinned = { max: 4, pinned: "e" };
+    const shared = after([
+      [crowd("abcde"), pinned],
+      [crowd("abcde", { b: { screen: {} }, ...speaks("c") }), pinned],
+      [crowd("abcde", { b: { screen: {} }, ...speaks("d") }), pinned],
+    ]);
+    expect(shared.large).toBe(screenKey("b"));
+    expect(shared.seats).toContain("e");
+  });
+
   it("fills the place of somebody who leaves, and moves up when nobody waits", () => {
     expect(
       row(
@@ -139,6 +158,33 @@ describe("nextSeats", () => {
     const own = crowd("ab", { a: { self: true, screen: {} } });
     expect(after([[own]])).toMatchObject({ large: null, screens: [screenKey("a")] });
     expect(after([[own, { pinned: screenKey("a") }]]).large).toBe(screenKey("a"));
+  });
+
+  it("is settled after one step, whatever happens", () => {
+    // The grid works its seats out while it renders: one that never settles would render for ever.
+    let seed = 7;
+    const dice = (sides: number) => {
+      seed = (seed * 48271) % 2147483647;
+      return seed % sides;
+    };
+    const steps = Array.from({ length: 400 }, (): [SeatPerson[], Partial<SeatOptions>] => [
+      [..."abcdefgh"]
+        .filter(() => dice(4) > 0)
+        .map((id) => ({
+          id,
+          self: id === "a",
+          speaking: dice(3) === 0,
+          muted: dice(4) === 0,
+          screen: dice(6) === 0 ? {} : null,
+        })),
+      {
+        layout: (["grid", "speaker", "strip"] as const)[dice(3)] ?? "grid",
+        pinned: [null, "c", "h", screenKey("a"), screenKey("d"), "gone"][dice(6)] ?? null,
+        max: 1 + dice(9),
+      },
+    ]);
+    const seats = after(steps);
+    expect(new Set(seats.seats).size).toBe(seats.seats.length);
   });
 
   it("holds with nobody, and with a max of one", () => {

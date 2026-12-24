@@ -112,9 +112,10 @@ export function nextSeats(
     ids.length + small > max ? Math.min(ids.length, Math.max(1, max - small - 1)) : ids.length;
 
   const silence = (id: string) => recent.indexOf(id);
-  /** How much somebody has to be seen: the large one, oneself, who speaks, the rest. */
+  /** How much somebody has to be seen: the large or pinned one, oneself, who speaks, the rest. */
   const weight = (id: string) => {
-    if (id === large) return 3;
+    // A pin counts in a strip too, and beside a shared screen that has the large place.
+    if (id === large || id === pinned) return 3;
     if (people.get(id)?.self) return 2;
     return talking.includes(id) ? 1 : 0;
   };
