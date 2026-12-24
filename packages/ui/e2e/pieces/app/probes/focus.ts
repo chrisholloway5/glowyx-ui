@@ -8,12 +8,16 @@ const focusable =
 /** Where Base UI catches the focus to send it on. Nobody stays there. */
 const guard = (el: Element) => el.matches("[data-base-ui-focus-guard], [data-base-ui-inert] *");
 
-/** A place that script moves the focus to, such as a dialog or the page's main part: it isn't pressed or typed in. */
-const container = (el: Element) =>
+const pressed =
+  "a[href], button, input, select, textarea, [role=button], [role=checkbox], [role=gridcell], [role=link], [role^=menuitem], [role=option], [role=radio], [role=slider], [role=spinbutton], [role=switch], [role=tab], [role=treeitem]";
+
+/**
+ * What no key leads to: a place that script moves the focus to, such as a dialog or the page's main
+ * part, or a field that is hidden from screen readers as well, such as a trap for robots.
+ */
+const offTheWay = (el: Element) =>
   el.getAttribute("tabindex") === "-1" &&
-  !el.matches(
-    "a[href], button, input, select, textarea, [role=button], [role=checkbox], [role=gridcell], [role=link], [role^=menuitem], [role=option], [role=radio], [role=slider], [role=spinbutton], [role=switch], [role=tab], [role=treeitem]",
-  );
+  (!el.matches(pressed) || el.closest("[aria-hidden=true]") !== null);
 
 /** The name a screen reader says for each of them. */
 async function namesOf(els: readonly Element[]): Promise<Map<Element, string>> {
@@ -71,7 +75,7 @@ export async function focusStops(): Promise<{ kinds: number[]; nameless: string[
   quiet.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}";
   document.head.append(quiet);
   stops = Array.from(document.querySelectorAll<HTMLElement>(focusable)).filter(
-    (el) => !guard(el) && !container(el),
+    (el) => !guard(el) && !offTheWay(el),
   );
   // All at first: a tab that takes the focus may take a panel away.
   const names = await namesOf(stops);

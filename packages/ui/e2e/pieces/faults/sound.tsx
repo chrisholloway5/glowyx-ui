@@ -16,6 +16,10 @@ export default function Sound() {
       </div>
       <Slider aria-label="Volume" defaultValue={40} />
       <span className="sr-only">Only read out</span>
+      {/* For robots that fill in every field. No key and no screen reader gets there. */}
+      <span aria-hidden="true" className="sr-only">
+        <input tabIndex={-1} />
+      </span>
     </div>
   );
 }
