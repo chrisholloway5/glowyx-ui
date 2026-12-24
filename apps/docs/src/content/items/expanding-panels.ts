@@ -79,6 +79,13 @@ const panelProps: PropDocs<ExpandingPanelOwnProps & Pick<ExpandingPanelProps, "c
   },
 };
 
+const contentProps = {
+  children: {
+    type: "ReactNode",
+    description: "What only the open panel shows: words, a link, a button.",
+  },
+};
+
 export default {
   kind: "effect",
   id: "expanding-panels",
@@ -132,7 +139,7 @@ export default {
   props: [
     { component: "ExpandingPanels", rows: panelsProps, inherits: renderNote("div") },
     { component: "ExpandingPanel", rows: panelProps, inherits: renderNote("div") },
-    { component: "ExpandingPanelContent", rows: {}, inherits: renderNote("div") },
+    { component: "ExpandingPanelContent", rows: contentProps, inherits: renderNote("div") },
   ],
   variants: {
     axes: {

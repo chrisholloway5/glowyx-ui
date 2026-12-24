@@ -177,13 +177,15 @@ export const ImageTrail = forwardRef<HTMLElement, ImageTrailProps>(function Imag
         layer.current?.setAttribute("data-following", "");
         const state = trail.current;
         const step = within(every, 16, 1000, 90);
-        const last = state.last ?? { x, y };
+        let last = state.last ?? { x, y };
         const busy = layer.current?.parentElement?.querySelector(controls);
         let left = Math.hypot(x - last.x, y - last.y);
         // A quick hand is heard at a few points only: what lies between them is filled in.
         while (!busy && left >= step) {
-          last.x += ((x - last.x) * step) / left;
-          last.y += ((y - last.y) * step) / left;
+          last = {
+            x: last.x + ((x - last.x) * step) / left,
+            y: last.y + ((y - last.y) * step) / left,
+          };
           left -= step;
           // Those that the newest ones would push out at once are left out.
           if (left < step * most) lay(last.x, last.y);

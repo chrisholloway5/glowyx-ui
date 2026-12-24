@@ -149,8 +149,8 @@ export const HoverFill = forwardRef<HTMLElement, HoverFillProps>(function HoverF
         if (now - turnedAt >= time * 1000) {
           front.style.transition = "none";
           front.style.clipPath = next ? ends.shut : ends.open;
+          // Asking for its box makes the browser take the place up before the transition is back.
           front.getBoundingClientRect();
-          getComputedStyle(front).clipPath;
           front.style.transition = "";
         }
         front.style.clipPath = next ? ends.open : ends.shut;
@@ -210,6 +210,8 @@ export const HoverFill = forwardRef<HTMLElement, HoverFillProps>(function HoverF
     "aria-hidden": "true",
     "data-glowyx-hover-fill": "",
     "data-current": current ? "" : undefined,
+    "data-from": from,
+    "data-shape": shape,
     className: cn(
       "glowyx pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]",
       "forced-colors:hidden print:hidden",
