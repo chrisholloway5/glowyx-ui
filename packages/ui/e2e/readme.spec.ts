@@ -83,7 +83,7 @@ const html = (styles: string) =>
   `<!doctype html><html lang="en"><head><title>Example</title><style>${styles}</style></head><body><div id="root"></div></body></html>`;
 
 for (const readme of ["README.md", "packages/ui/README.md"]) {
-  // "Then your theme values and the classes you pass with className win over ours."
+  // "Then the classes you pass with className win over ours." The reader's theme does in any order.
   test(`the reader's own theme and classes win, set up as ${readme} says`, async ({ page }) => {
     const { css, imports } = given(readme);
     const { script, styles } = await bundle({

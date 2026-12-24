@@ -176,7 +176,14 @@ export default function GettingStarted() {
         <P>
           The theme also sets <InlineCode>rounded-sm</InlineCode> to{" "}
           <InlineCode>rounded-xl</InlineCode> from its <InlineCode>--radius</InlineCode>, so your
-          own corners with those classes change too.
+          own corners with those classes change too, unless your <InlineCode>@theme</InlineCode>{" "}
+          sets them.
+        </P>
+        <P>
+          If you have shadcn/ui, your colours win over ours. Its themes from Tailwind CSS v3 may
+          hold bare numbers, such as <InlineCode>142 76% 36%</InlineCode>, which leave our charts
+          and some fills without a colour: move <InlineCode>hsl()</InlineCode> from{" "}
+          <InlineCode>@theme</InlineCode> into the variables.
         </P>
 
         <SubHeading>Without Tailwind</SubHeading>
@@ -192,8 +199,8 @@ export default function GettingStarted() {
           <InlineCode>max-w-sm</InlineCode>, are yours to write in your own CSS.
         </P>
         <P>
-          Put it above your own stylesheet. Then your own theme values, and the classes you pass
-          with <InlineCode>className</InlineCode>, win over ours.
+          Put it above your own stylesheet. Then the classes you pass with{" "}
+          <InlineCode>className</InlineCode> win over ours.
         </P>
         <P>
           If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it
@@ -227,13 +234,16 @@ export default function GettingStarted() {
           <CodeBlock lang="css" code={prefixStyles} />
           <P>
             In that layer, your own classes win over ours. So do shadcn/ui&apos;s components and the
-            colours of its theme, if you have them.
+            colours of its theme, if you have them. Colours inside{" "}
+            <InlineCode>@layer base</InlineCode>, where the upgrade from Tailwind CSS v3 leaves
+            them, don&apos;t: take them out of the layer.
           </P>
           <P>
-            With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> as in a project without
-            Tailwind. If yours has shadcn/ui, move it to Tailwind CSS v4 first. The stylesheet would
-            restyle its components, and its v3 theme and ours use the same token names for values in
-            different formats, so either your colours or ours would stop working.
+            With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> below your own stylesheet:
+            above it, Tailwind&apos;s reset takes the colour off our buttons. If yours has
+            shadcn/ui, move it to Tailwind CSS v4 first. The stylesheet would restyle its
+            components, and the bare numbers in its v3 theme would leave ours without most of their
+            colours.
           </P>
         </div>
       </Section>
@@ -330,10 +340,7 @@ export default function GettingStarted() {
       </Section>
 
       <Section id="change-the-theme" title="Change the theme">
-        <P>
-          The colours and corners are CSS variables. Set your own in your stylesheet, below the
-          import of ours:
-        </P>
+        <P>The colours and corners are CSS variables. Set your own in your stylesheet:</P>
         <CodeBlock lang="css" code={ownTheme} />
         <P>
           Give a colour its dark value too: one you set in <InlineCode>:root</InlineCode> alone also

@@ -92,7 +92,7 @@ body {
   (&:where(.dark, .dark *));
 ```
 
-**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then your theme values and the classes you pass with `className` win over ours.
+**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours.
 
 ```tsx
 import "glowyx-ui/styles.css";
