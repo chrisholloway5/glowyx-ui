@@ -15,7 +15,15 @@
       "light": "oklch(0.18 0.02 265)",
       "dark": "oklch(0.97 0.004 265)",
       "wireframe": ["oklch(0.2 0 0)", "oklch(0.96 0 0)"],
-      "text": ["background", "muted"]
+      "text": [
+        "background",
+        "muted",
+        "muted-hover",
+        "muted-active",
+        "accent-hover",
+        "accent-active",
+        "surface-sunken"
+      ]
     },
     "card": {
       "type": "color",
@@ -62,7 +70,7 @@
       "light": "oklch(0.99 0.004 265)",
       "dark": "oklch(0.15 0.03 265)",
       "wireframe": ["oklch(0.98 0 0)", "oklch(0.18 0 0)"],
-      "text": ["primary"]
+      "text": ["primary", "primary-hover", "primary-active"]
     },
     "secondary": {
       "type": "color",
@@ -77,7 +85,7 @@
       "light": "oklch(0.18 0.02 265)",
       "dark": "oklch(0.97 0.004 265)",
       "wireframe": ["oklch(0.2 0 0)", "oklch(0.96 0 0)"],
-      "text": ["secondary"]
+      "text": ["secondary", "secondary-hover", "secondary-active"]
     },
     "muted": {
       "type": "color",
@@ -124,7 +132,7 @@
       "light": "oklch(0.99 0.004 27)",
       "dark": "oklch(0.15 0.03 27)",
       "wireframe": ["oklch(0.98 0 0)", "oklch(0.16 0 0)"],
-      "text": ["destructive"]
+      "text": ["destructive", "destructive-hover", "destructive-active"]
     },
     "border": {
       "type": "color",
@@ -162,7 +170,7 @@
       "light": "oklch(0.99 0.004 150)",
       "dark": "oklch(0.18 0.04 150)",
       "wireframe": ["oklch(0.98 0 0)", "oklch(0.18 0 0)"],
-      "text": ["success"]
+      "text": ["success", "success-hover", "success-active"]
     },
     "warning": {
       "type": "color",
@@ -177,7 +185,7 @@
       "light": "oklch(0.26 0.05 70)",
       "dark": "oklch(0.24 0.05 70)",
       "wireframe": ["oklch(0.25 0 0)", "oklch(0.22 0 0)"],
-      "text": ["warning"]
+      "text": ["warning", "warning-hover", "warning-active"]
     },
     "info": {
       "type": "color",
@@ -192,7 +200,7 @@
       "light": "oklch(0.99 0.004 230)",
       "dark": "oklch(0.17 0.03 230)",
       "wireframe": ["oklch(0.98 0 0)", "oklch(0.16 0 0)"],
-      "text": ["info"]
+      "text": ["info", "info-hover", "info-active"]
     },
     "glow-1": {
       "type": "color",

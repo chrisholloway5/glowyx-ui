@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { defaultValues, loadGroups, wireframeValues } from "../theme/tokens.ts";
+import { defaultValues, loadGroups, roleDefaults, wireframeValues } from "../theme/tokens.ts";
 import { buildItem, type ManifestItem, outputPathFor, parseBarrel, SRC_ROOT } from "./lib.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
@@ -29,6 +29,7 @@ const pkg = JSON.parse(read("packages/ui/package.json")) as {
 const groups = loadGroups();
 const tokens = defaultValues(groups);
 const wireframe = wireframeValues(groups);
+const roles = roleDefaults(groups);
 const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
 
 mkdirSync(outDir, { recursive: true });
@@ -37,6 +38,7 @@ for (const item of manifest.items) {
     baseUrl,
     tokens,
     wireframe,
+    roles,
     pkgDeps: pkg.dependencies,
     barrel,
     read,

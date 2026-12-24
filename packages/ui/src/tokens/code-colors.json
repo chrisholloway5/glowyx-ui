@@ -1,0 +1,105 @@
+{
+  "title": "Code",
+  "description": "The colours of code, mixed from the theme's own so that they read in every theme.",
+  "tokens": {
+    "code": {
+      "type": "color",
+      "description": "The ground of a block of code.",
+      "derives": "var(--card)"
+    },
+    "code-foreground": {
+      "type": "color",
+      "description": "Code that has no colour of its own.",
+      "derives": "var(--foreground)",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-line": {
+      "type": "color",
+      "description": "The edge of a block of code.",
+      "derives": "var(--border)"
+    },
+    "code-line-number": {
+      "type": "color",
+      "description": "The numbers of the lines.",
+      "derives": "var(--muted-foreground)",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-mark": {
+      "type": "color",
+      "description": "Behind a line that is pointed out.",
+      "derives": "color-mix(in oklab, var(--primary) 8%, var(--card))"
+    },
+    "code-comment": {
+      "type": "color",
+      "description": "Comments.",
+      "derives": "var(--muted-foreground)",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-punctuation": {
+      "type": "color",
+      "description": "Brackets, commas and the like.",
+      "derives": "var(--muted-foreground)",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-keyword": {
+      "type": "color",
+      "description": "Words of the language: const, return.",
+      "derives": "color-mix(in oklab, var(--primary) 70%, var(--foreground))",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-string": {
+      "type": "color",
+      "description": "Texts in quotes.",
+      "derives": "color-mix(in oklab, var(--chart-2) 50%, var(--foreground))",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-number": {
+      "type": "color",
+      "description": "Numbers, true and false.",
+      "derives": "color-mix(in oklab, var(--chart-3) 50%, var(--foreground))",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-type": {
+      "type": "color",
+      "description": "Types and classes.",
+      "derives": "color-mix(in oklab, var(--chart-4) 50%, var(--foreground))",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-property": {
+      "type": "color",
+      "description": "Attributes and the keys of an object.",
+      "derives": "color-mix(in oklab, var(--chart-5) 50%, var(--foreground))",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-function": {
+      "type": "color",
+      "description": "Functions where they are named or called.",
+      "derives": "color-mix(in oklab, var(--info) 50%, var(--foreground))",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-tag": {
+      "type": "color",
+      "description": "Tags of HTML and JSX.",
+      "derives": "var(--code-keyword)",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-variable": {
+      "type": "color",
+      "description": "Names that somebody gave.",
+      "derives": "var(--foreground)",
+      "text": ["code", "muted", "code-mark"]
+    },
+    "code-inserted": {
+      "type": "color",
+      "description": "A line that came, in a comparison.",
+      "derives": "var(--success-text)",
+      "text": ["code", "muted", "success-soft"]
+    },
+    "code-deleted": {
+      "type": "color",
+      "description": "A line that went, in a comparison.",
+      "derives": "var(--destructive-text)",
+      "text": ["code", "muted", "destructive-soft"]
+    }
+  }
+}

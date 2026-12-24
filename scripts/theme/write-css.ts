@@ -2,9 +2,11 @@
  * The CSS that is written from the list of variables: tokens.css and theme-only.css whole, and the rule
  * of a theme. How the modes and themes nest is said in the first comment of tokens.css.
  */
+import { withChartText } from "./chart-text.ts";
 import {
   hasModes,
   isDeclared,
+  isThemed,
   type Mode,
   type ThemeValues,
   type Token,
@@ -26,7 +28,7 @@ export const switches: Readonly<Record<Mode, readonly string[]>> = {
 const base = ["primary", "primary-foreground"];
 
 /** The selectors of a mode, for the page and for a shadow root. */
-const selectors: Readonly<Record<Mode, readonly string[]>> = {
+export const selectors: Readonly<Record<Mode, readonly string[]>> = {
   light: [".dark .light", ":host(.dark) .light", ":host", ":root"],
   dark: [":host(.dark)", ".dark"],
 };
@@ -59,12 +61,14 @@ export const themed = (name: string) =>
 
 /**
  * The rule of a theme, `.theme-<name>`: a line for day and one for night for each colour, the one that
- * takes the right of the two, and then what has no mode, such as `radius`.
+ * takes the right of the two, and then what has no mode, such as `radius`. The text on the colours of a
+ * chart needn't be given.
  */
 export function themeRule(
   name: string,
-  { light, dark, plain = {} }: Pick<ThemeValues, Mode> & Partial<ThemeValues>,
+  { plain = {}, ...given }: Pick<ThemeValues, Mode> & Partial<ThemeValues>,
 ): string {
+  const [light, dark] = [withChartText(given.light), withChartText(given.dark)];
   const names = Object.keys(light);
   const selector = `theme-${name}`;
   for (const [when, all, stated] of [
@@ -128,6 +132,8 @@ function wireframeRule(tokens: readonly Token[]): string {
       `${WIREFRAME} :where(${CHANGERS})`,
     ],
     tokens.flatMap((token) => {
+      // Back to its default, which follows the grey: a theme's own would shine through.
+      if (isThemed(token)) return [declaration(token, "initial")];
       // The mode's own rules set the switches, here too.
       if (token.wireframe === undefined || token.switch) return [];
       if (typeof token.wireframe === "string") return [declaration(token, token.wireframe)];
@@ -138,7 +144,9 @@ function wireframeRule(tokens: readonly Token[]): string {
 
 /** packages/ui/src/styles/tokens.css. */
 export function tokensCss(groups: readonly TokenGroup[]): string {
-  const tokens = groups.flatMap((group) => group.tokens).filter(isDeclared);
+  const all = groups.flatMap((group) => group.tokens);
+  const tokens = all.filter(isDeclared);
+  const painted = all.filter(isThemed);
   const always = tokens.filter((token) => token.value !== undefined);
   const mode = (which: Mode) =>
     rule(selectors[which], [
@@ -191,6 +199,15 @@ ${rule(
   [":host", ":root"],
   always.map((token) => declaration(token, token.value ?? "")),
 )}
+
+/*
+ * What a theme paints by itself and the default theme works out from another colour. Without a theme there
+ * is no source, so these have no value, and whoever reads one takes what stands behind its own comma.
+ */
+${rule(
+  [...selectors.light, ...selectors.dark],
+  painted.map(({ name }) => `--${name}: ${themed(name)};`),
+)}
 }
 
 /* In no layer: once the class is on, a color-scheme that the app gives html must not win. */
@@ -205,7 +222,7 @@ ${rule(selectors.light.slice(0, 2), ["color-scheme: light;"])}
  * layer, its class counts five times, and it holds for what is inside with a class of its own too:
  * nothing in it can leave it.
  */
-${wireframeRule(tokens)}
+${wireframeRule([...tokens, ...painted])}
 `;
 }
 

@@ -1,23 +1,12 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { formatCss, parse } from "culori";
 import { describe, expect, it } from "vitest";
 import { checkPair } from "../../packages/ui/src/lib/contrast-check.ts";
-import { repo } from "../items/load.ts";
-import { looksOf, resolveColor } from "./resolve.ts";
+import { everyLook, resolveColor } from "./resolve.ts";
 import { loadGroups, type Token } from "./tokens.ts";
 
-const folder = join(repo, "packages/ui/src/themes");
 const groups = loadGroups();
 const tokens = groups.flatMap((group) => group.tokens);
-const looks = looksOf(
-  groups,
-  Object.fromEntries(
-    (existsSync(folder) ? readdirSync(folder) : [])
-      .filter((file) => /^theme-[\w-]+\.css$/.test(file))
-      .map((file) => [file, readFileSync(join(folder, file), "utf8")]),
-  ),
-);
+const looks = everyLook(groups);
 
 /** A see-through surface has the page, a card or a popup below it: each is a surface of its own. */
 function surfaces(name: string, values: Readonly<Record<string, string>>): string[] {

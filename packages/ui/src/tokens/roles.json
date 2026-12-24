@@ -1,0 +1,226 @@
+{
+  "title": "Surfaces, words and parts",
+  "description": "A name for each job, so that a theme can move one of them alone. Until then each follows a colour of the core.",
+  "tokens": {
+    "surface-sunken": {
+      "type": "color",
+      "description": "A surface that lies lower than the page: a well, the ground of a board.",
+      "derives": "color-mix(in oklab, var(--muted) 60%, var(--background))"
+    },
+    "surface-raised": {
+      "type": "color",
+      "description": "A surface that lies on the page.",
+      "derives": "var(--card)"
+    },
+    "surface-inverse": {
+      "type": "color",
+      "description": "A surface the other way round, such as a tooltip.",
+      "derives": "var(--foreground)"
+    },
+    "surface-inverse-foreground": {
+      "type": "color",
+      "description": "Text on the surface the other way round.",
+      "derives": "var(--background)",
+      "text": ["surface-inverse"]
+    },
+    "surface-hover": {
+      "type": "color",
+      "description": "A row or a card under the pointer.",
+      "derives": "color-mix(in oklab, var(--foreground) 5%, var(--card))"
+    },
+    "surface-selected": {
+      "type": "color",
+      "description": "A row or a card that is chosen.",
+      "derives": "color-mix(in oklab, var(--primary) 12%, var(--card))"
+    },
+    "surface-selected-foreground": {
+      "type": "color",
+      "description": "Text on what is chosen.",
+      "derives": "var(--foreground)",
+      "text": ["surface-selected", "surface-hover"]
+    },
+    "surface-disabled": {
+      "type": "color",
+      "description": "A surface that is out of use.",
+      "derives": "var(--muted)"
+    },
+    "link": {
+      "type": "color",
+      "description": "A link in a text.",
+      "derives": "var(--primary)",
+      "text": ["background", "card", "popover"]
+    },
+    "link-hover": {
+      "type": "color",
+      "description": "A link under the pointer.",
+      "derives": "var(--primary-text)",
+      "text": ["background", "card", "popover"]
+    },
+    "link-visited": {
+      "type": "color",
+      "description": "A link to a page that somebody has seen.",
+      "derives": "color-mix(in oklab, color-mix(in oklab, var(--primary) 60%, var(--destructive)) 70%, var(--foreground))",
+      "text": ["background", "card", "popover"]
+    },
+    "placeholder": {
+      "type": "color",
+      "description": "The example that stands in an empty field.",
+      "derives": "var(--muted-foreground)",
+      "text": ["background", "card", "popover", "field", "muted"]
+    },
+    "selection": {
+      "type": "color",
+      "description": "Behind text that somebody marks.",
+      "derives": "var(--primary)"
+    },
+    "selection-foreground": {
+      "type": "color",
+      "description": "Text that somebody marks.",
+      "derives": "var(--primary-foreground)",
+      "text": ["selection"]
+    },
+    "highlight": {
+      "type": "color",
+      "description": "Behind a word that a search found.",
+      "derives": "color-mix(in oklab, var(--warning) 35%, var(--background))"
+    },
+    "highlight-foreground": {
+      "type": "color",
+      "description": "A word that a search found.",
+      "derives": "var(--foreground)",
+      "text": ["highlight"]
+    },
+    "subtle-foreground": {
+      "type": "color",
+      "description": "The quietest text that still has to be read.",
+      "derives": "var(--muted-foreground)",
+      "text": ["background", "card", "popover", "muted"]
+    },
+    "disabled-foreground": {
+      "type": "color",
+      "description": "Text that is out of use. It has no contrast to keep.",
+      "derives": "color-mix(in oklab, var(--muted-foreground) 75%, var(--background))"
+    },
+    "icon": {
+      "type": "color",
+      "description": "An icon that says something.",
+      "derives": "var(--foreground)",
+      "edge": ["background", "card", "popover", "muted"]
+    },
+    "icon-muted": {
+      "type": "color",
+      "description": "An icon that only goes with a word.",
+      "derives": "var(--muted-foreground)",
+      "edge": ["background", "card", "popover", "muted"]
+    },
+    "border-strong": {
+      "type": "color",
+      "description": "A line that has to be seen: the edge of a control.",
+      "derives": "var(--input)",
+      "edge": ["background", "card", "popover"]
+    },
+    "border-subtle": {
+      "type": "color",
+      "description": "A line that hardly shows.",
+      "derives": "color-mix(in oklab, var(--border) 60%, var(--background))"
+    },
+    "border-hover": {
+      "type": "color",
+      "description": "The edge of a card under the pointer.",
+      "derives": "var(--input)",
+      "edge": ["background", "card", "popover"]
+    },
+    "divider": {
+      "type": "color",
+      "description": "The line between two things in a list.",
+      "derives": "var(--border)"
+    },
+    "field": {
+      "type": "color",
+      "description": "The fill of a field.",
+      "derives": "var(--background)"
+    },
+    "field-fill-hover": {
+      "type": "color",
+      "description": "The fill of a field under the pointer.",
+      "derives": "var(--background)"
+    },
+    "field-line-hover": {
+      "type": "color",
+      "description": "The edge of a field under the pointer.",
+      "derives": "var(--ring)",
+      "edge": ["background", "card", "popover"]
+    },
+    "field-disabled": {
+      "type": "color",
+      "description": "The fill of a field that is out of use.",
+      "derives": "var(--muted)"
+    },
+    "focus-gap": {
+      "type": "color",
+      "description": "The gap between a control and its focus ring.",
+      "derives": "var(--background)"
+    },
+    "track": {
+      "type": "color",
+      "description": "What a switch or a slider runs in.",
+      "derives": "var(--input)",
+      "edge": ["background", "card", "popover"]
+    },
+    "track-fill": {
+      "type": "color",
+      "description": "The part of a track that is on.",
+      "derives": "var(--primary)",
+      "edge": ["background", "card", "popover"]
+    },
+    "thumb": {
+      "type": "color",
+      "description": "What moves in a switch or a slider.",
+      "derives": "var(--background)",
+      "edge": ["track", "track-fill"]
+    },
+    "skeleton": {
+      "type": "color",
+      "description": "The shape that stands for what is still loading.",
+      "derives": "var(--muted)"
+    },
+    "skeleton-shine": {
+      "type": "color",
+      "description": "The light that runs over that shape.",
+      "derives": "var(--background)"
+    },
+    "scrollbar-track": {
+      "type": "color",
+      "description": "What the thumb of a scrollbar runs in.",
+      "derives": "transparent"
+    },
+    "scrollbar-thumb": {
+      "type": "color",
+      "description": "The thumb of a scrollbar.",
+      "derives": "var(--input)",
+      "edge": ["background", "card", "popover"]
+    },
+    "scrollbar-thumb-hover": {
+      "type": "color",
+      "description": "The thumb of a scrollbar under the pointer.",
+      "derives": "var(--muted-foreground)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chip": {
+      "type": "color",
+      "description": "The fill of a chip.",
+      "derives": "var(--secondary)"
+    },
+    "chip-foreground": {
+      "type": "color",
+      "description": "Text on a chip.",
+      "derives": "var(--secondary-foreground)",
+      "text": ["chip"]
+    },
+    "popup-line": {
+      "type": "color",
+      "description": "The line round a menu, a list or a dialog.",
+      "derives": "var(--border)"
+    }
+  }
+}

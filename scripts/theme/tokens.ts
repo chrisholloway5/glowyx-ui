@@ -11,6 +11,10 @@
  *   and stay light inside a dark part. A theme states every declared variable and no other: one that
  *   `derives` would keep the theme's value for day in a dark part, for nothing there reads it anew. So
  *   whatever a theme paints by itself has `light` and `dark`.
+ *   Such an expression may read another that `derives`: its default is put in where the list is read.
+ * - `theme`, [light, dark], beside `derives`: every theme paints it by itself, and these are the values a
+ *   new theme begins with. The default theme leaves it to the default, so that an app that only gives
+ *   --primary another value has the hover of its own colour.
  * - `wireframe`, for a declared one: its value in the wireframe mode, or both as [light, dark].
  * - `text`, the surfaces on which it is read as text (4.5:1), and `edge`, those from which it has to
  *   stand out as a line or a shape (3:1). The checks of every theme go by these.
@@ -56,6 +60,7 @@ export interface Token {
   dark?: string;
   value?: string;
   derives?: string;
+  theme?: readonly [light: string, dark: string];
   wireframe?: string | readonly [light: string, dark: string];
   text?: readonly string[];
   edge?: readonly string[];
@@ -78,6 +83,7 @@ const own = [
   "dark",
   "value",
   "derives",
+  "theme",
   "wireframe",
   "text",
   "edge",
@@ -86,7 +92,9 @@ const own = [
 ];
 
 /** The groups of the repository: the core first, for every theme states it, and the others by name. */
-export function loadGroups(root = repo): TokenGroup[] {
+export const loadGroups = (root = repo): TokenGroup[] => withDefaults(readGroups(root));
+
+function readGroups(root: string): TokenGroup[] {
   const folder = join(root, TOKENS);
   const files = existsSync(folder) ? readdirSync(folder) : [];
   return files
@@ -107,6 +115,31 @@ export function loadGroups(root = repo): TokenGroup[] {
         utilities: utilities ?? {},
       };
     });
+}
+
+/**
+ * The same with a default behind the comma wherever an expression reads a variable that is declared nowhere:
+ * `var(--primary-text)` alone would be no colour at all.
+ */
+export function withDefaults(groups: readonly TokenGroup[]): TokenGroup[] {
+  const defaults = new Map(
+    groups.flatMap(({ tokens }) => tokens.map(({ name, derives }) => [name, derives] as const)),
+  );
+  const full = (expression: string, path: readonly string[]): string =>
+    expression.replace(/var\(--([\w-]+)\)/g, (read, name: string) => {
+      const derives = defaults.get(name);
+      if (derives === undefined) return read;
+      if (path.includes(name)) throw new Error(`--${name} reads itself: ${path.join(", ")}`);
+      return `var(--${name}, ${full(derives, [...path, name])})`;
+    });
+  return groups.map((group) => ({
+    ...group,
+    tokens: group.tokens.map((token) =>
+      token.derives === undefined
+        ? token
+        : { ...token, derives: full(token.derives, [token.name]) },
+    ),
+  }));
 }
 
 /** The variables that the components name in their entries, a group for each component that has some. */
@@ -132,6 +165,9 @@ export const isDeclared = (token: Token) => token.derives === undefined;
 /** One that differs by day and by night, and that a theme therefore states twice. */
 export const hasModes = (token: Token) => token.light !== undefined && !token.switch;
 
+/** One that every theme states and the default theme leaves to its default. */
+export const isThemed = (token: Token) => token.theme !== undefined;
+
 /** The variables that people may set, each once. */
 export const counted = (groups: readonly TokenGroup[]) =>
   groups.flatMap(({ tokens }) => tokens).filter((token) => !token.switch);
@@ -152,6 +188,10 @@ export const defaultValues = (groups: readonly TokenGroup[]): Record<Mode, Value
   dark: valuesOf(groups, ({ dark }) => dark),
 });
 
+/** What stands in for each colour that is declared nowhere, by its name. */
+export const roleDefaults = (groups: readonly TokenGroup[]): Values =>
+  valuesOf(groups, ({ type, derives }) => (type === "color" ? derives : undefined));
+
 /** The wireframe mode in the same form. */
 export const wireframeValues = (groups: readonly TokenGroup[]): Record<Mode, Values> => ({
   light: valuesOf(groups, ({ wireframe }) => [wireframe].flat()[0]),
@@ -167,8 +207,8 @@ export interface ThemeValues extends Record<Mode, Readonly<Values>> {
 
 /** What a theme states, with the default theme's values: where a new theme begins. */
 export const startOfTheme = (groups: readonly TokenGroup[]): ThemeValues => ({
-  light: valuesOf(groups, (token) => (hasModes(token) ? token.light : undefined)),
-  dark: valuesOf(groups, (token) => (hasModes(token) ? token.dark : undefined)),
+  light: valuesOf(groups, (token) => (hasModes(token) ? token.light : token.theme?.[0])),
+  dark: valuesOf(groups, (token) => (hasModes(token) ? token.dark : token.theme?.[1])),
   plain: valuesOf(groups, ({ value }) => value),
 });
 
@@ -237,7 +277,7 @@ function checkToken(
   known: ReadonlyMap<string, string>,
   say: (what: string) => void,
 ) {
-  const { name, group, type, description, light, dark, value, derives, wireframe } = token;
+  const { name, group, type, description, light, dark, value, derives, theme, wireframe } = token;
   for (const key of Object.keys(token)) {
     if (!["name", "group", ...own].includes(key)) say(`has a "${key}", which nothing reads`);
   }
@@ -260,9 +300,12 @@ function checkToken(
   if (declared && wireframe === undefined) say('has no "wireframe" value');
   if (!declared && wireframe !== undefined)
     say("isn't declared, so the wireframe mode can't set it");
+  if (theme && (declared || theme.length !== 2)) {
+    say('has "theme", which is for one that derives: its value by day and by night');
+  }
   if (token.switch && !declared) say("is a switch without a value for each mode");
-  if (declared && type === "color") {
-    for (const colour of [light, dark, value, ...[wireframe ?? []].flat()]) {
+  if ((declared || theme) && type === "color") {
+    for (const colour of [light, dark, value, ...(theme ?? []), ...[wireframe ?? []].flat()]) {
       const problem = colour === undefined ? undefined : colourProblem(colour);
       if (problem) say(problem);
     }

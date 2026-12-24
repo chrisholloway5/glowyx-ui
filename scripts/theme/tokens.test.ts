@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Item } from "../../apps/docs/src/content/item.ts";
+import { colorFamilies } from "../../packages/ui/src/lib/color-scales.ts";
 import { tokenNames } from "../../packages/ui/src/lib/token-source.ts";
 import { loadLibrary, SOURCES } from "../items/library.ts";
 import { repo } from "../items/load.ts";
@@ -10,10 +11,12 @@ import {
   componentGroups,
   counted,
   loadGroups,
+  startOfTheme,
   type Token,
   type TokenGroup,
   tokenProblems,
   wireframeValues,
+  withDefaults,
 } from "./tokens.ts";
 import { eitherWay, themeRule } from "./write-css.ts";
 import { themeCounts, tokenSource } from "./write-lists.ts";
@@ -91,6 +94,40 @@ describe("the list of variables", () => {
     ).toEqual(['one reads another variable: say so under "derives"']);
   });
 
+  it("puts the default of what is declared nowhere into every expression that reads it", () => {
+    const [full] = withDefaults([
+      group(
+        token("base", { light: "oklch(1 0 0)", dark: "oklch(0 0 0)", wireframe: "oklch(1 0 0)" }),
+        token("words", { derives: "color-mix(in oklab, var(--base) 70%, black)" }),
+        token("link", { derives: "var(--words)" }),
+      ),
+    ]);
+    expect(full?.tokens.map(({ derives }) => derives)).toEqual([
+      undefined,
+      "color-mix(in oklab, var(--base) 70%, black)",
+      "var(--words, color-mix(in oklab, var(--base) 70%, black))",
+    ]);
+    expect(() =>
+      withDefaults([
+        group(token("a", { derives: "var(--b)" }), token("b", { derives: "var(--a)" })),
+      ]),
+    ).toThrow("--a reads itself");
+  });
+
+  it("takes values for a theme beside what the default theme works out, and beside nothing else", () => {
+    const theme = ["oklch(0.4 0 0)", "oklch(0.8 0 0)"] as const;
+    const wrong = (more: Partial<Token>) => tokenProblems([group(token("one", more))]);
+    expect(wrong({ derives: "red", theme })).toEqual([]);
+    expect(wrong({ value: "oklch(1 0 0)", wireframe: "oklch(1 0 0)", theme })[0]).toContain(
+      'has "theme", which is for one that derives',
+    );
+    expect(startOfTheme([group(token("one", { derives: "red", theme }))])).toEqual({
+      light: { one: theme[0] },
+      dark: { one: theme[1] },
+      plain: {},
+    });
+  });
+
   it("lets a default read a font of the app", () => {
     const font = { type: "font", derives: "var(--font-mono, monospace)" } as const;
     expect(tokenProblems([group(token("one", font))])).toEqual([]);
@@ -164,12 +201,8 @@ const beginnings = [
   ...["--tw-", "--font-", "--text-", "--animate-"],
 ];
 
-/**
- * For apps to set, and not in the list yet: a chart's further colours and the code colours each come with
- * their own group. Take a name out here when its group is there.
- */
-const awaited =
-  /^--(?:chart-(?:[6-9]|1[0-2]|(?:scale|diverging)-(?:on-)?\d|up|down|neutral)|code-[a-z]+)$|^--glowyx-(?:text-(?:tracking|leading-extra)|space)$/;
+/** For apps to set, and not in the list yet. Take a name out here when its group is there. */
+const awaited = /^--glowyx-(?:text-(?:tracking|leading-extra)|space)$/;
 
 /** Names that nobody has, so that what stands around them is as if it weren't there. */
 const nobodys = new Set(["--glowyx-none"]);
@@ -193,7 +226,12 @@ function unknownIn(path: string, known: ReadonlySet<string>): string[] {
 
 describe("the variables in the sources", () => {
   it("are in the list, or set by our own code, so that a typing mistake shows", () => {
-    const known = new Set([...tokenNames, "--glow-dark"]);
+    const scales = [...colorFamilies, "white", "black"].flatMap((family) => [
+      `--glowyx-${family}-on`,
+      ...Array.from({ length: 12 }, (_, i) => `--glowyx-${family}-${i + 1}`),
+      ...Array.from({ length: 12 }, (_, i) => `--glowyx-${family}-a${i + 1}`),
+    ]);
+    const known = new Set([...tokenNames, "--glow-dark", ...scales]);
     expect(library.sources.flatMap((path) => unknownIn(path, known))).toEqual([]);
   });
 });
@@ -203,8 +241,9 @@ describe("the CSS", () => {
     const root = /:root \{([^}]*)\}/.exec(css("styles/tokens.css"))?.[1] ?? "";
     const names = Array.from(root.matchAll(/(--[\w-]+):/g), ([, name]) => name);
     expect(new Set(names).size).toBe(names.length);
-    for (const { name, derives } of groups.flatMap(({ tokens }) => tokens)) {
-      expect(css("styles/tokens.css").includes(`  --${name}: `), name).toBe(derives === undefined);
+    for (const { name, derives, theme } of groups.flatMap(({ tokens }) => tokens)) {
+      const there = derives === undefined || theme !== undefined;
+      expect(css("styles/tokens.css").includes(`  --${name}: `), name).toBe(there);
     }
   });
 
@@ -222,6 +261,12 @@ describe("the CSS", () => {
 --glowyx-base-primary: ${eitherWay("var(--glowyx-light-primary)", "var(--glowyx-dark-primary)")};
 --radius: 0.5rem;
 }`);
+    // The text on a chart's colour is worked out, unless the theme has its own.
+    const chart = { "chart-1": "oklch(0.8 0.1 150)", "chart-scale-1": "oklch(0.3 0.1 150)" };
+    const texts = themeRule("charts", { light: chart, dark: { ...chart, "chart-on-1": "red" } });
+    expect(texts).toContain("--glowyx-light-chart-on-1: oklch(0 0 0);");
+    expect(texts).toContain("--glowyx-light-chart-scale-on-1: oklch(1 0 0);");
+    expect(texts).toContain("--glowyx-dark-chart-on-1: red;");
     // Half a colour would leave a part of the page without any.
     expect(() => themeRule("half", { light: { primary: "red", ring: "red" }, dark: {} })).toThrow(
       "theme-half has no value by night for: primary, ring",

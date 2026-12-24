@@ -399,6 +399,9 @@ export function usesToken(source: string, token: string): boolean {
   return new RegExp(`(?<![\\w-])(?:--|(?:${COLOURED})-)${token}(?![\\w-])`).test(source);
 }
 
+const numbered = (name: string, from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => `${name}-${from + i}`);
+
 /**
  * The tokens that shadcn's Tailwind 4 theme doesn't define, or not in the colours we need, by what
  * belongs together: a source that uses one gets its whole group. shadcn has `destructive`, but no
@@ -406,7 +409,11 @@ export function usesToken(source: string, token: string): boolean {
  */
 const TOKEN_GROUPS = [
   ["glow-1", "glow-2", "glow-3"],
-  ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"],
+  numbered("chart", 1, 5),
+  numbered("chart", 6, 12),
+  numbered("chart-on", 1, 12),
+  [...numbered("chart-scale", 1, 7), ...numbered("chart-scale-on", 1, 7)],
+  [...numbered("chart-diverging", 1, 7), ...numbered("chart-diverging-on", 1, 7)],
   ["success", "success-foreground"],
   ["warning", "warning-foreground"],
   ["info", "info-foreground"],
@@ -430,10 +437,26 @@ export function cssVarsFor(
   return { light: pick(tokens.light), dark: pick(tokens.dark) };
 }
 
+/**
+ * What Tailwind needs for the classes of role colours in a source, such as `bg-primary-soft`. Nobody declares
+ * a role, so the class itself has to know what stands in for it. `roles` holds that for each.
+ */
+export function roleColorsFor(source: string, roles: TokenMap): TokenMap | undefined {
+  const used = Object.entries(roles).filter(([name]) =>
+    new RegExp(`(?<![\\w-])(?:${COLOURED})-${name}(?![\\w-])`).test(source),
+  );
+  if (used.length === 0) return undefined;
+  return Object.fromEntries(
+    used.map(([name, instead]) => [`color-${name}`, `var(--${name}, ${instead})`]),
+  );
+}
+
 interface BuildContext {
   baseUrl: string;
   /** The default theme's. */
   tokens: Tokens;
+  /** What stands in for each colour that is declared nowhere, by its name. */
+  roles?: TokenMap;
   wireframe?: Tokens;
   pkgDeps: Record<string, string>;
   barrel: ReadonlyMap<string, BarrelEntry>;
@@ -521,6 +544,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>(item.registryDependencies);
   let usedVars: { light: TokenMap; dark: TokenMap } | undefined;
+  let usedRoles: TokenMap | undefined;
 
   const files = item.files.map((file) => {
     const path = outputPathFor(file.path);
@@ -542,6 +566,8 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
         dark: { ...usedVars?.dark, ...vars.dark },
       };
     }
+    const roles = roleColorsFor(source, ctx.roles ?? {});
+    if (roles) usedRoles = { ...usedRoles, ...roles };
     return { path, type: file.type, target: targetFor(file.path), content: served.content };
   });
 
@@ -566,8 +592,11 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
       built.dependencies.push(dependency);
       built.css = Object.fromEntries(more.map((w) => [`@import "${dependency}/${w}.css"`, {}]));
     }
-  } else if (usedVars) {
-    built.cssVars = usedVars;
+  } else if (usedVars || usedRoles) {
+    built.cssVars = {
+      ...(usedRoles && { theme: usedRoles }),
+      ...(usedVars ?? { light: {}, dark: {} }),
+    };
   }
   return built;
 }

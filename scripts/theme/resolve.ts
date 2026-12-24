@@ -1,7 +1,16 @@
 /** Works out what a browser would: every colour of a theme in one mode, those that are mixed as well. */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { type Color, formatCss, interpolateWithPremultipliedAlpha, oklch, parse } from "culori";
 import { readThemeCss, type ThemeValues } from "../../apps/docs/src/content/theme-css.ts";
-import { defaultValues, type Mode, type TokenGroup, wireframeValues } from "./tokens.ts";
+import { repo } from "../items/load.ts";
+import {
+  defaultValues,
+  loadGroups,
+  type Mode,
+  type TokenGroup,
+  wireframeValues,
+} from "./tokens.ts";
 
 type Values = Readonly<Record<string, string>>;
 
@@ -106,4 +115,16 @@ export function looksOf(
       },
     ];
   });
+}
+
+/** The same for the themes that are there: each `theme-<name>.css` in packages/ui/src/themes. */
+export function everyLook(groups: readonly TokenGroup[] = loadGroups()): Look[] {
+  const folder = join(repo, "packages/ui/src/themes");
+  const files = (existsSync(folder) ? readdirSync(folder) : []).filter((file) =>
+    /^theme-[\w-]+\.css$/.test(file),
+  );
+  return looksOf(
+    groups,
+    Object.fromEntries(files.map((file) => [file, readFileSync(join(folder, file), "utf8")])),
+  );
 }

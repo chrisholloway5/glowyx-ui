@@ -14,6 +14,7 @@ import {
   parseTokens,
   registryPathFor,
   rewriteImports,
+  roleColorsFor,
   splitBarrelImports,
   startsWithUseClient,
 } from "./lib.ts";
@@ -474,6 +475,42 @@ export const title = cn("text-lg");
     expect(Object.keys(vars?.dark ?? {})).toEqual(names);
     expect(vars?.light["chart-1"]).toBe("oklch(0.5 0.22 265)");
     expect(vars?.dark["chart-5"]).toBe("oklch(0.6 0.15 330)");
+  });
+
+  it("brings a scale with its text to a source that reads one of its steps", () => {
+    const names = ["chart-scale-1", "chart-scale-2", "chart-scale-on-1", "chart-scale-on-2"];
+    const block = names.map((name) => `--${name}: oklch(1 0 0);`).join("");
+    const own = parseTokens(`:root{${block}--chart-6: red;}.dark{${block}--chart-6: red;}`);
+    const vars = cssVarsFor('"var(--chart-scale-2, oklch(0.838 0.079 265))"', own);
+    expect(Object.keys(vars?.light ?? {})).toEqual(names);
+    expect(Object.keys(vars?.dark ?? {})).toEqual(names);
+    expect(cssVarsFor('"bg-chart-6"', own)).toEqual({
+      light: { "chart-6": "red" },
+      dark: { "chart-6": "red" },
+    });
+  });
+
+  it("brings the default of a role colour with a class that uses it", () => {
+    const soft = "color-mix(in oklab, var(--primary) 12%, var(--background))";
+    const roles = { "primary-soft": soft, link: "var(--primary)" };
+    expect(roleColorsFor('"hover:bg-primary-soft/50"', roles)).toEqual({
+      "color-primary-soft": `var(--primary-soft, ${soft})`,
+    });
+    // It has its default with it already, and a word is no class.
+    expect(roleColorsFor('"bg-(--primary-soft,red)"; const link = 1;', roles)).toBeUndefined();
+    const built = buildItem(packageItem("card", "components/ui/card.tsx"), {
+      baseUrl: "https://x.test",
+      tokens,
+      roles,
+      pkgDeps: {},
+      barrel: new Map(),
+      read: () => 'export const Card = () => <a className="text-link" />;\n',
+    });
+    expect(built.cssVars).toEqual({
+      theme: { "color-link": "var(--link, var(--primary))" },
+      light: {},
+      dark: {},
+    });
   });
 
   it("brings no chart tokens for another chart custom property", () => {

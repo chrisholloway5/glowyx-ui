@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { clampRgb, differenceCiede2000, formatCss, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
@@ -12,6 +12,14 @@ const themeCss = read("theme-only.css");
 
 const modes = defaultTheme;
 const greys = wireframeTheme;
+
+/** What every theme paints by itself, where the default theme takes a mix of another colour. */
+const painted = readdirSync(join(import.meta.dirname, "..", "tokens"))
+  .filter((file) => file.endsWith(".json"))
+  .flatMap((file) =>
+    Object.entries<{ theme?: unknown }>(JSON.parse(read(join("..", "tokens", file))).tokens),
+  )
+  .flatMap(([name, { theme }]) => (theme ? [name] : []));
 
 /** Every theme in both modes, and the greys of the wireframe mode. */
 const looks = [
@@ -350,7 +358,8 @@ describe("the default theme's file", () => {
     );
     for (const name of colourTokens) expect(mapped.get(name)).toBe(`var(--${name})`);
     // One that isn't declared has its default behind the comma.
-    for (const [name, value] of mapped) expect(value).toMatch(new RegExp(`^var\\(--${name}[,)]`));
+    for (const [name, value] of mapped)
+      expect(value).toMatch(new RegExp(`^var\\(\\s*--${name}[,)]`));
   });
 
   // In dark mode both are black: a near-white veil would light the page up behind a dialog. Light
@@ -445,7 +454,7 @@ describe.skipIf(ownThemes.length === 0).each(ownThemes)(
     // What it left out, its backdrop too, would come from a theme round it. What is declared nowhere else
     // would keep its value for day in a dark part.
     it("states all that the default theme has for each mode, and nothing else", () => {
-      const all = Object.keys(modes.dark).filter((token) => token !== "glow-dark");
+      const all = [...Object.keys(modes.dark), ...painted].filter((token) => token !== "glow-dark");
       for (const own of [light, dark]) expect(Object.keys(own).sort()).toEqual(all.sort());
     });
 
