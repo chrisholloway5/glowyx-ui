@@ -1,0 +1,102 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { showTheme } from "../theme/apply";
+import { ThemeGallery } from "./gallery";
+import type { ThemeCard, ThemeCards } from "./theme-list.ts";
+
+const theme = (id: string, title: string, more: Partial<ThemeCard> = {}): ThemeCard => ({
+  id,
+  title,
+  description: `The colours of ${title}.`,
+  words: "",
+  hues: ["blue"],
+  corner: "soft",
+  strict: false,
+  ...more,
+});
+const cards: ThemeCards = {
+  themes: [
+    theme("theme", "Glowyx theme"),
+    ...Array.from({ length: 11 }, (_, at) => theme(`theme-${at}`, `Shade ${at}`)),
+    theme("theme-lava", "Lava", {
+      hues: ["red"],
+      corner: "square",
+      strict: true,
+      words: "volcano",
+    }),
+  ],
+  presets: [
+    {
+      id: "preset-density",
+      title: "Density presets",
+      description: "Four densities.",
+      words: "compact",
+      count: 4,
+      shown: [{ name: "density-compact", sample: "box", darkOnly: false }],
+    },
+  ],
+  modes: [{ id: "mode-print", title: "Print mode", description: "On paper.", words: "" }],
+  styles: [],
+};
+const titles = () => screen.getAllByRole("heading", { level: 3 }).map((head) => head.textContent);
+
+beforeEach(() => {
+  window.history.replaceState(null, "", "/docs/themes/");
+  act(() => showTheme(null));
+});
+
+afterEach(cleanup);
+
+const pressed = (button: HTMLElement) => button.getAttribute("aria-pressed");
+
+describe("ThemeGallery", () => {
+  it("shows every piece in its part, each with a link to its page", () => {
+    render(<ThemeGallery {...cards} />);
+    expect(titles()).toHaveLength(15);
+    expect(screen.getByRole("link", { name: "Lava" }).getAttribute("href")).toMatch(
+      /\/docs\/themes\/theme-lava\/?$/,
+    );
+    const parts = screen.getByRole("navigation", { name: "On this page" });
+    expect(
+      within(parts)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["Themes", "Presets", "Modes"]);
+  });
+
+  it("finds by what people call a piece", async () => {
+    render(<ThemeGallery {...cards} />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "volcano" } });
+    await screen.findByText("1 of 15");
+    expect(titles()).toEqual(["Lava"]);
+  });
+
+  it("narrows down to a colour, and says when nothing is left", async () => {
+    render(<ThemeGallery {...cards} />);
+    fireEvent.click(screen.getByRole("button", { name: "Red" }));
+    expect(titles()).toEqual(["Lava"]);
+    fireEvent.click(screen.getByRole("button", { name: "Soft" }));
+    expect(screen.queryAllByRole("heading", { level: 3 })).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Show everything again" }));
+    expect(titles()).toHaveLength(15);
+  });
+
+  it("has no filter for a handful of pieces", () => {
+    render(<ThemeGallery {...cards} themes={cards.themes.slice(0, 1)} />);
+    expect(screen.queryByRole("search")).toBeNull();
+  });
+
+  it("puts a theme on, and takes it off with a second press", async () => {
+    render(<ThemeGallery {...cards} />);
+    const button = screen.getByRole("button", { name: "Use on this site: Lava" });
+    const ours = screen.getByRole("button", { name: "Use on this site: Glowyx theme" });
+    expect(pressed(ours)).toBe("true");
+    act(() => showTheme({ id: "theme-lava", title: "Lava", css: "" }));
+    expect(pressed(button)).toBe("true");
+    expect(pressed(ours)).toBe("false");
+    fireEvent.click(button);
+    await screen.findByText("The site is back in its own theme.");
+    expect(pressed(ours)).toBe("true");
+  });
+});
