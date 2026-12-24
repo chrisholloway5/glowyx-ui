@@ -67,8 +67,12 @@ function setVisibility(state: DocumentVisibilityState): void {
 }
 
 /** Which listeners on `window` and `document` were added since this call and not taken off again. */
-function countListeners(): () => string[] {
+export function countListeners(): () => string[] {
   const held: { target: string; type: string; listener: unknown; capture: boolean }[] = [];
+  const drop = (one: (typeof held)[number]) => {
+    const at = held.indexOf(one);
+    if (at >= 0) held.splice(at, 1);
+  };
   const captures = (options: unknown) =>
     typeof options === "object" && options !== null
       ? Boolean((options as AddEventListenerOptions).capture)
@@ -89,8 +93,13 @@ function countListeners(): () => string[] {
     vi.spyOn(target, "addEventListener").mockImplementation(
       (...args: Parameters<typeof addEventListener>) => {
         const [type, listener, options] = args;
-        if (listener && find(type, listener, options) < 0) {
-          held.push({ target: name, type, listener, capture: captures(options) });
+        const { once, signal } = Object(options) as AddEventListenerOptions;
+        if (listener && !signal?.aborted && find(type, listener, options) < 0) {
+          const one = { target: name, type, listener, capture: captures(options) };
+          held.push(one);
+          // These two the browser takes off by itself.
+          signal?.addEventListener("abort", () => drop(one));
+          if (once) addEventListener.call(target, type, () => drop(one), options);
         }
         addEventListener.apply(target, args);
       },
@@ -104,6 +113,15 @@ function countListeners(): () => string[] {
     );
   }
   return () => held.map(({ target, type }) => `${target}: ${type}`);
+}
+
+/** Whether the element holds words, and a screen reader is told none of them. */
+export function losesItsWords(root: Element): boolean {
+  const copy = root.cloneNode(true) as Element;
+  for (const style of copy.querySelectorAll("style")) style.remove();
+  if (!copy.textContent?.trim()) return false;
+  for (const hidden of copy.querySelectorAll("[aria-hidden=true]")) hidden.remove();
+  return copy.matches("[aria-hidden=true]") || !copy.textContent.trim();
 }
 
 /** How many MutationObservers were started since this call and not disconnected. */
@@ -162,6 +180,9 @@ export function testEffectContract({
     });
 
     it("puts the caller's className last, and passes style, id, handlers and ref to the root", () => {
+      const plain = show();
+      const own = [...plain.root().style];
+      plain.unmount();
       const ref = createRef<HTMLElement>();
       const onClick = vi.fn();
       const { root } = show({
@@ -175,6 +196,9 @@ export function testEffectContract({
       expect(root()).toHaveAttribute("id", "mine");
       expect([...root().classList].at(-1)).toBe("caller");
       expect(root().style.color).toBe("red");
+      expect([...root().style], "the effect's own style beside the caller's").toEqual(
+        expect.arrayContaining(own),
+      );
       fireEvent.click(root());
       expect(onClick).toHaveBeenCalledTimes(1);
     });
@@ -313,6 +337,12 @@ export function testEffectContract({
 
       it("takes an endless speed for 1", () => {
         expect(sent({ speed: Number.POSITIVE_INFINITY })).toBe(sent({ speed: 1 }));
+      });
+    }
+
+    if (!decorative) {
+      it("tells a screen reader its words", () => {
+        expect(losesItsWords(show().root())).toBe(false);
       });
     }
 

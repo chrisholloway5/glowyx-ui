@@ -1,11 +1,11 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { forwardRef, type ReactElement, useRef } from "react";
-import { describe, expect, it } from "vitest";
+import { type CSSProperties, forwardRef, type ReactElement, useRef } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useInView } from "../src/hooks/use-in-view.js";
 import { usePageVisible } from "../src/hooks/use-page-visible.js";
-import { readCss, testEffectContract } from "./effect-contract.js";
+import { countListeners, losesItsWords, readCss, testEffectContract } from "./effect-contract.js";
 
 describe("readCss", () => {
   it("finds the selectors and keyframes in nested rules", () => {
@@ -19,9 +19,48 @@ describe("readCss", () => {
   });
 });
 
+describe("countListeners", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("names what is left, and not what the browser takes off by itself", () => {
+    const left = countListeners();
+    const leaving = new AbortController();
+    const { signal } = leaving;
+    const listener = () => {};
+    window.addEventListener("pointerup", listener, { once: true });
+    window.addEventListener("resize", listener, { signal });
+    document.addEventListener("scroll", listener, true);
+    expect(left()).toEqual(["window: pointerup", "window: resize", "document: scroll"]);
+    window.dispatchEvent(new Event("pointerup"));
+    leaving.abort();
+    expect(left()).toEqual(["document: scroll"]);
+    document.removeEventListener("scroll", listener, true);
+    window.addEventListener("resize", listener, { signal });
+    expect(left()).toEqual([]);
+  });
+});
+
+it("losesItsWords finds words that only the eye gets", () => {
+  const holds = (html: string) => {
+    const root = document.createElement("span");
+    root.innerHTML = html;
+    return root;
+  };
+  const both = '<b class="sr-only">Hi</b><b aria-hidden="true">Hi</b><style>a{}</style>';
+  for (const html of ["Hi", both, "", "<style>a{}</style>"]) {
+    expect(losesItsWords(holds(html)), html).toBe(false);
+  }
+  expect(losesItsWords(holds('<b aria-hidden="true">Hi</b><style>a{}</style>'))).toBe(true);
+  const hidden = holds("Hi");
+  hidden.setAttribute("aria-hidden", "true");
+  expect(losesItsWords(hidden)).toBe(true);
+});
+
 // The smallest effect that keeps every rule: if the contract is wrong, this fails with it.
 const Lamp = forwardRef<HTMLElement, Record<string, unknown>>(function Lamp(
-  { render, className, speed, paused, ...props },
+  { render, className, style, speed, paused, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
@@ -33,6 +72,7 @@ const Lamp = forwardRef<HTMLElement, Record<string, unknown>>(function Lamp(
     "data-glowyx-lamp": "",
     "data-paused": stopped ? "asked" : inView && visible ? undefined : "",
     className: cn("glowyx", className as string),
+    style: { "--glowyx-lamp-1": "red", ...(style as CSSProperties) },
     children: (
       <style>
         {
