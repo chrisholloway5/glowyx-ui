@@ -183,11 +183,22 @@ const isSame = (a: ReadonlyMap<string, Element>, b: ReadonlyMap<string, Element>
   a.size === b.size && [...a].every(([key, element]) => b.get(key) === element);
 
 /** The elements by key, outside of React. */
-function createItems(changed: () => void) {
+function createItems(setRound: (next: (round: object) => object) => void) {
   const elements = new Map<string, HTMLElement>();
+  /** What the group's last effect saw, and in which round. */
+  let settled: { elements: ReadonlyMap<string, HTMLElement>; round: object } | undefined;
+  // Asked once all refs are set. One written in place is taken off and put on again with every
+  // render: nothing has changed then, and a render for it would lead to the next without end.
+  const nextRound = (round: object) => {
+    if (!settled) return round;
+    return isSame(elements, settled.elements) ? settled.round : {};
+  };
   const refs = new Map<string, RefCallback<HTMLElement>>();
   return {
     elements,
+    settle(round: object) {
+      settled = { elements: new Map(elements), round };
+    },
     order: () =>
       [...elements].sort(([, a], [, b]) => (a === b ? 0 : inPageOrder(a, b))).map(([key]) => key),
     refOf(key: string) {
@@ -197,7 +208,7 @@ function createItems(changed: () => void) {
           if (element) elements.set(key, element);
           else elements.delete(key);
           // The item may have come or gone without a render of the group.
-          changed();
+          setRound(nextRound);
         };
         refs.set(key, ref);
       }
@@ -242,21 +253,13 @@ export function useRovingFocus({
   });
   /** Another one makes the group render, and with it the effect below look at the items again. */
   const [round, setRound] = useState({});
-  const [items] = useState(() =>
-    createItems(() =>
-      // Asked once all refs are set. One written in place is taken off and put on again with every
-      // render: nothing has changed then, and a render for it would lead to the next without end.
-      setRound(() => (isSame(items.elements, seen.current.elements) ? seen.current.round : {})),
-    ),
-  );
+  const [items] = useState(() => createItems(setRound));
   /** The item that has the focus, or holds what has it. */
   const [focused, setFocused] = useState<string | null>(null);
   /** Where Tab comes in. `undefined` until the page was read: without a script Tab reaches all. */
   const [stop, setStop] = useState<string | null | undefined>(undefined);
   /** What the last effect saw, to know who stood beside an item that is gone. */
   const seen = useRef({
-    round,
-    elements: new Map<string, HTMLElement>(),
     order: [] as string[],
     lastUsed,
     used: lastUsed,
@@ -317,7 +320,8 @@ export function useRovingFocus({
       next = wanted.find(isUsable) ?? wanted.find(isAllowed) ?? null;
       setStop(next);
     }
-    seen.current = { round, elements: new Map(elements), order, lastUsed, used, stop: next };
+    items.settle(round);
+    seen.current = { order, lastUsed, used, stop: next };
   });
 
   const moveTo = (key: string | undefined, event: Event) => {
@@ -423,6 +427,7 @@ export function useRovingFocus({
   return {
     rootProps,
     itemProps(key, options = {}) {
+      // eslint-disable-next-line -- it is called while rendering, and all who read this come later
       said.set(key, options);
       const isOut = options.disabled === true;
       const isStop = stop === undefined ? !(isOut && skipDisabled) : key === active;

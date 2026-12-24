@@ -764,6 +764,7 @@ import useResizeHandleItem from "../content/items/use-resize-handle.ts";
 import useResizeObserverItem from "../content/items/use-resize-observer.ts";
 import useRevealItem from "../content/items/use-reveal.ts";
 import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
+import useRovingFocusItem from "../content/items/use-roving-focus.ts";
 import useRunningItem from "../content/items/use-running.ts";
 import useScrollLockItem from "../content/items/use-scroll-lock.ts";
 import useScrollProgressItem from "../content/items/use-scroll-progress.ts";
@@ -1344,6 +1345,7 @@ export const items: readonly Item[] = [
   useRememberedItem,
   useResizeHandleItem,
   useResizeObserverItem,
+  useRovingFocusItem,
   useScrollLockItem,
   useScrollProgressItem,
   useScrollRestoreItem,

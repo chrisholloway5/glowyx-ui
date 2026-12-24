@@ -3655,6 +3655,15 @@ export {
   useResizeHandle,
 } from "./hooks/use-resize-handle.js";
 export { type UseResizeObserverOptions, useResizeObserver } from "./hooks/use-resize-observer.js";
+export {
+  type RovingFocusDetails,
+  type RovingItemOptions,
+  type RovingItemProps,
+  type RovingRootProps,
+  type UseRovingFocusOptions,
+  type UseRovingFocusReturn,
+  useRovingFocus,
+} from "./hooks/use-roving-focus.js";
 export { type UseScrollLockOptions, useScrollLock } from "./hooks/use-scroll-lock.js";
 export { type ScrollProgressOptions, useScrollProgress } from "./hooks/use-scroll-progress.js";
 export { type UseScrollRestoreOptions, useScrollRestore } from "./hooks/use-scroll-restore.js";

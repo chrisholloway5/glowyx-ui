@@ -1881,6 +1881,10 @@
       "types": "./dist/hooks/use-resize-observer.d.ts",
       "default": "./dist/hooks/use-resize-observer.js"
     },
+    "./use-roving-focus": {
+      "types": "./dist/hooks/use-roving-focus.d.ts",
+      "default": "./dist/hooks/use-roving-focus.js"
+    },
     "./use-scroll-lock": {
       "types": "./dist/hooks/use-scroll-lock.d.ts",
       "default": "./dist/hooks/use-scroll-lock.js"

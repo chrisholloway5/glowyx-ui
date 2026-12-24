@@ -7002,6 +7002,18 @@
       ]
     },
     {
+      "name": "use-roving-focus",
+      "type": "registry:hook",
+      "title": "useRovingFocus",
+      "description": "One tab stop for a group of controls, and arrow keys to move inside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-roving-focus.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-scroll-lock",
       "type": "registry:hook",
       "title": "useScrollLock",

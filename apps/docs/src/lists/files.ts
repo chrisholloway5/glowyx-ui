@@ -4745,6 +4745,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-stable-callback",
     "lib/observe-size",
   ],
+  "use-roving-focus": [
+    "hooks/use-roving-focus",
+    "hooks/use-controllable-state",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-stable-callback",
+    "lib/tabbable",
+  ],
   "use-scroll-lock": [
     "hooks/use-scroll-lock",
     "hooks/use-attach",

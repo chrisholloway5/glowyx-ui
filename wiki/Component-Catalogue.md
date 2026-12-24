@@ -631,6 +631,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useRemembered](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-remembered/) | Remembers a small choice, such as a panel's width, over visits and tabs. |
 | [useResizeHandle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resize-handle/) | Makes a separator that people drag, or move with the keys, to change a size. |
 | [useResizeObserver](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
+| [useRovingFocus](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-roving-focus/) | One tab stop for a group of controls, and arrow keys to move inside it. |
 | [useScrollLock](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-lock/) | Keeps the page behind from scrolling, without a jump, until the last one lets go. |
 | [useScrollProgress](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-progress/) | Calls you with a number from 0 to 1 as an element travels through the view. |
 | [useScrollRestore](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-scroll-restore/) | Brings a scrolling area back to where it was when people return to a page. |
