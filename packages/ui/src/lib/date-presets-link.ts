@@ -17,7 +17,8 @@ export interface DatePresetsLink {
 }
 
 /**
- * How a picker wires the Date Presets in its popup. A prop of theirs wins over what is in it.
+ * How a picker wires the Date Presets in its popup. A prop of theirs wins over what is in it, but
+ * handlers of both run.
  * Kept free of "use client" so any module can import it.
  */
 export const DatePresetsLinkContext = createContext<DatePresetsLink | null>(null);

@@ -139,6 +139,19 @@ describe("DatePresets", () => {
     expect(marked()).toEqual(["Last 30 days"]);
   });
 
+  it("marks another saved one with the same dates, whatever was pressed before", async () => {
+    setTime(Date.parse("2026-06-30T12:00:00Z"));
+    const value = { start: "2026-06-01", end: "2026-06-30" };
+    const { rerender } = render(<Presets value={value} preset="last-30-days" />);
+    await userEvent.click(radio("This month"));
+    // The owner has the last word, as with any value that is controlled.
+    expect(marked()).toEqual(["Last 30 days"]);
+    rerender(<Presets value={value} preset="this-month" />);
+    expect(marked()).toEqual(["This month"]);
+    rerender(<Presets value={value} preset="last-30-days" />);
+    expect(marked()).toEqual(["Last 30 days"]);
+  });
+
   it("marks Custom while no preset fits, and when it is pressed", async () => {
     setTime();
     const onCustom = vi.fn();
@@ -273,6 +286,23 @@ describe("DatePresets", () => {
     );
     expect(marked()).toEqual([]);
     expect(radio("Last month")).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("still tells the picker around it when it has handlers of its own", async () => {
+    setTime();
+    const link = { value: null, onValueChange: vi.fn(), onCustom: vi.fn() };
+    const own = { onValueChange: vi.fn(), onCustom: vi.fn() };
+    render(
+      <DatePresetsLinkContext.Provider value={link}>
+        <Presets custom {...own} />
+      </DatePresetsLinkContext.Provider>,
+    );
+    await userEvent.click(radio("Today"));
+    await userEvent.click(radio("Custom"));
+    for (const { onValueChange, onCustom } of [link, own]) {
+      expect(onValueChange).toHaveBeenCalledTimes(1);
+      expect(onCustom).toHaveBeenCalledTimes(1);
+    }
   });
 });
 

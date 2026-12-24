@@ -203,7 +203,7 @@ export const DatePresets = forwardRef<HTMLDivElement, DatePresetsProps>(function
     custom &&
     pressed?.id === CUSTOM &&
     (isSame(pressed.value, value) || (!pressed.value && !value));
-  const first = [pressed?.id, preferred].find((id) => id && fitting.includes(id)) ?? fitting[0];
+  const first = [preferred, pressed?.id].find((id) => id && fitting.includes(id)) ?? fitting[0];
   const isCustom = wantsCustom || (custom && !first && today !== null && value !== null);
   const marked = isCustom ? CUSTOM : (first ?? null);
 
@@ -222,12 +222,15 @@ export const DatePresets = forwardRef<HTMLDivElement, DatePresetsProps>(function
   const choose = (id: string) => {
     setPressed({ id, value });
     if (id === CUSTOM) {
-      (onCustom ?? link?.onCustom)?.();
+      onCustom?.();
+      link?.onCustom?.();
       return;
     }
     const found = options.find(({ preset }) => preset.id === id);
     if (!found?.range) return;
-    (onValueChange ?? link?.onValueChange)?.(found.range, found.preset);
+    onValueChange?.(found.range, found.preset);
+    // Always: somebody who only listens mustn't cut the presets off from their calendar.
+    link?.onValueChange(found.range, found.preset);
     setValue(found.range);
   };
 
