@@ -184,9 +184,33 @@ describe("giving up", () => {
     rerender(stay({ value: before }));
     expect(ends()).toEqual(["12-14", "12-18"]);
   });
+
+  it.each([
+    ["another value", { value: before }],
+    ["being disabled", { value: null, disabled: true }],
+  ])("tells the owner that the draft is over after %s", async (_, props) => {
+    const onDraftChange = vi.fn();
+    const { rerender } = render(stay({ value: null, onDraftChange }));
+    await userEvent.click(date("2026-12-24"));
+    rerender(stay({ ...props, onDraftChange }));
+    expect(onDraftChange.mock.calls).toEqual([[{ start: "2026-12-24", end: null }], [null]]);
+    // And it doesn't come back.
+    rerender(stay({ value: null, onDraftChange }));
+    expect(ends()).toEqual([]);
+  });
 });
 
 describe("limits", () => {
+  it("don't have it count the days of centuries where none is off", async () => {
+    const { rerender } = render(stay({ month: "2026-12" }));
+    await userEvent.click(date("2026-12-24"));
+    const steps = vi.spyOn(Date.prototype, "getUTCDate");
+    rerender(stay({ month: "1500-01" }));
+    expect(steps.mock.calls.length).toBeLessThan(10_000);
+    steps.mockRestore();
+    expect(isOff("1500-01-10")).toBe(false);
+  });
+
   it("count minDays and maxDays with both ends, and say so", async () => {
     render(stay({ minDays: 3, maxDays: 5 }));
     expect(isOff("2026-12-17")).toBe(false);

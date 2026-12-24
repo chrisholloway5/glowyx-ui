@@ -214,6 +214,8 @@ export const CalendarControl = forwardRef<HTMLDivElement, CalendarControlProps>(
         }
         className={cn(
           "data-invalid:rounded-md data-invalid:outline data-invalid:outline-destructive data-invalid:outline-offset-4 forced-colors:data-invalid:outline-2 forced-colors:data-invalid:outline-dashed",
+          // Faint as a whole: a faint day alone would show where the band of a range ends behind it.
+          "data-disabled:[&_[data-slot=calendar-day-cell]]:opacity-50 data-disabled:[&_[data-slot=calendar-day]]:opacity-100 forced-colors:data-disabled:[&_[data-slot=calendar-day-cell]]:opacity-100",
           "data-readonly:[&_[data-slot=calendar-day]]:cursor-default",
           className,
         )}

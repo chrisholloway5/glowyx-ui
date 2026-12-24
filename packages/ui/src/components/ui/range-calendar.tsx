@@ -225,6 +225,8 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
   const key = `${group.resets} ${group.value}`;
   const [draft, setDraft] = useState<{ start: PlainDate; key: string } | null>(null);
   const first = draft?.key === key && !readOnly && !group.disabled ? draft.start : null;
+  // What ended it may pass, such as a calendar out of use, and the draft doesn't come back then.
+  if (draft && !first) setDraft(null);
   const anchor = first ?? (whole ? null : (valueStart ?? valueEnd));
   const [highlighted, setHighlighted] = useState<PlainDate | null>(null);
 
@@ -252,7 +254,8 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
     const length = lengthFrom(anchor, date);
     if (length < minDays) return "short";
     if (length > maxDays) return "long";
-    return !acrossDisabled && isBehindWall(anchor, date) ? "wall" : null;
+    // Without days that are off nothing is in the way, however far somebody goes.
+    return isDateDisabled && !acrossDisabled && isBehindWall(anchor, date) ? "wall" : null;
   };
   const isRuledOut = (date: PlainDate) => date !== anchor && isOut(date, anchor);
 
@@ -267,16 +270,29 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
       daysText(lengthFrom(start, end)),
     );
 
+  const hasToldDraft = useRef(false);
+  const tellDraft = (next: DateRange | null) => {
+    hasToldDraft.current = next !== null;
+    onDraftChange?.(next);
+  };
+  // Another value, a reset or `disabled` ends a draft without a press of anybody.
+  const tellOfEnd = useStableCallback(() => {
+    if (hasToldDraft.current) tellDraft(null);
+  });
+  useEffect(() => {
+    if (!first) tellOfEnd();
+  }, [first, tellOfEnd]);
+
   const giveUp = () => {
     setDraft(null);
-    onDraftChange?.(null);
+    tellDraft(null);
   };
 
   const press = (date: PlainDate) => {
     if (anchor === null) {
       setDraft({ start: date, key });
       announce(words.chooseEnd(long(date)));
-      onDraftChange?.({ start: date, end: null });
+      tellDraft({ start: date, end: null });
       return;
     }
     if (date === anchor && !isOneDayEnough) {
@@ -289,7 +305,7 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
     group.setValue(days);
     remember(days, date);
     announce(sentence(range));
-    if (first) onDraftChange?.(null);
+    if (first) tellDraft(null);
     onValueChange?.(range);
   };
 

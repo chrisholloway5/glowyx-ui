@@ -1,4 +1,4 @@
-// A range calendar in a box one can make narrow, and one in a popover.
+// A range calendar in a box one can make narrow, one in a popover, and one out of use.
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger, RangeCalendar } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -17,5 +17,12 @@ createRoot(document.getElementById("root") as HTMLElement).render(
         <RangeCalendar aria-label="In a popover" {...shared} />
       </PopoverContent>
     </Popover>
+    <RangeCalendar
+      aria-label="Out of use"
+      months={1}
+      disabled
+      defaultValue={{ start: "2026-12-15", end: "2026-12-18" }}
+      {...shared}
+    />
   </main>,
 );

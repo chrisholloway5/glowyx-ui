@@ -64,6 +64,13 @@ test("the first Escape gives up the first day, the second closes the popover", {
   await expect(calendar).toBeHidden();
 });
 
+test("out of use, a day and the band behind it are faint as one", async ({ page }) => {
+  await open(page);
+  const cell = page.getByRole("group", { name: "Out of use" }).locator("[data-range-start]");
+  await expect(cell).toHaveCSS("opacity", "0.5");
+  await expect(cell.getByRole("button")).toHaveCSS("opacity", "1");
+});
+
 test.describe("by touch", () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 700 } });
   test("there is one month and no preview", async ({ page }) => {
