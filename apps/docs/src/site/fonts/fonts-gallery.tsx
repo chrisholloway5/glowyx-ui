@@ -25,6 +25,7 @@ import {
 import { withBasePath } from "../base-path";
 import { chipClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
+import { focusFilter, type Press } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
 import { PartLink, TextLink } from "../prose";
 import { loadRows } from "../search/rows";
@@ -208,7 +209,10 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
   const someLack = missing !== null && families.some(lacks);
 
   const nothing = shown?.size === 0;
-  const clear = () => change({ q: "", values: { class: "", script: "", size: "", signs: "" } });
+  const clear = (press: Press) => {
+    change({ q: "", values: { class: "", script: "", size: "", signs: "" } });
+    focusFilter(press);
+  };
 
   return (
     <GalleryContext value={gallery}>

@@ -24,6 +24,7 @@ import { iconWord } from "../../content/icon-word.ts";
 import { icons } from "../../generated/icons";
 import { iconGroups } from "../../lists/groups";
 import { findPieces } from "../find-pieces";
+import { focusFilter, type Press } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
 import { LoadFailed } from "../load-failed";
 import { TextLink } from "../prose";
@@ -343,7 +344,12 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
             seek({ q: next, values: only ? {} : { category: "" } });
             input.current?.focus();
           }}
-          {...(!only && { onEverywhere: () => seek({ values: { category: "" } }) })}
+          {...(!only && {
+            onEverywhere: (press: Press) => {
+              seek({ values: { category: "" } });
+              focusFilter(press);
+            },
+          })}
         />
       ) : null}
       <IconGrid
@@ -433,7 +439,7 @@ function NothingFound({
   elsewhere: number;
   hints: readonly string[];
   onWords: (words: string) => void;
-  onEverywhere?: () => void;
+  onEverywhere?: (press: Press) => void;
 }) {
   const more = `Show ${elsewhere} ${elsewhere === 1 ? "icon" : "icons"} in other categories`;
   return (

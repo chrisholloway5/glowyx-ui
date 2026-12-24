@@ -28,6 +28,19 @@ export function focusPage(hash: string): void {
   if (target) focus(target);
 }
 
+/** A click, as far as it tells the keyboard from a pointer: Enter and Space give it the `detail` 0. */
+export type Press = Pick<UIEvent, "detail">;
+
+/**
+ * For a button that goes with its press, such as "Show all": from the keyboard the focus moves to the
+ * field of the list, and Tab goes on from there. A finger or a mouse leaves it, or a phone would bring
+ * up its keys.
+ */
+export function focusFilter({ detail }: Press): void {
+  if (detail > 0) return;
+  document.querySelector<HTMLInputElement>('main input[type="search"]')?.focus();
+}
+
 /** After Back: the link that led away, in the content or else in the sidebar. */
 function focusLinkTo(address: string): void {
   const links = ["main a[href]", "aside a[href]"].flatMap((links) => [

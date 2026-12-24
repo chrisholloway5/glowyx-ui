@@ -6,6 +6,7 @@ import { Palette, Shuffle } from "lucide-react";
 import { type ReactNode, useDeferredValue, useId, useMemo, useState } from "react";
 import { chipClass, swatchClass, swatchRingClass, swatchToggleClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
+import { focusFilter, type Press } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
 import { PartLink } from "../prose";
 import { SiteLink } from "../site-link";
@@ -188,7 +189,10 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
       ))}
     </ul>
   );
-  const clear = () => change({ q: "", values: { hue: "", corner: "", contrast: "" } });
+  const clear = (press: Press) => {
+    change({ q: "", values: { hue: "", corner: "", contrast: "" } });
+    focusFilter(press);
+  };
 
   const isPart = parts.filter(([, , number]) => number > 0).length > 1;
 
