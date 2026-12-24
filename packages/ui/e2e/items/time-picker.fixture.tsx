@@ -11,5 +11,9 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       <TimePickerTrigger aria-label="Alarm" />
       <TimePickerContent />
     </TimePicker>
+    <TimePicker locale="en-US" step={5} defaultValue="06:40">
+      <TimePickerTrigger aria-label="Medicine" />
+      <TimePickerContent />
+    </TimePicker>
   </div>,
 );

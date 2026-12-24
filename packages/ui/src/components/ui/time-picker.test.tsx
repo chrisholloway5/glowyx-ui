@@ -110,6 +110,26 @@ describe("the list", () => {
     expect(times()).toEqual(["23:10", "23:40", "00:10"]);
   });
 
+  it("begins at the first time allowed when the start lies before it", () => {
+    const list = (min: string, max?: string) => (
+      <Times step={30} min={min} max={max}>
+        <TimePickerList durationFrom="09:00" />
+      </Times>
+    );
+    const { rerender } = render(list("10:00", "11:00"));
+    expect(times()).toEqual(["10:00", "10:30", "11:00"]);
+    expect(option("10:00, 1 hr")).toBeVisible();
+    rerender(list("22:30", "00:00"));
+    expect(times()).toEqual(["22:30", "23:00", "23:30", "00:00"]);
+  });
+
+  it("opens at the next time that isn't ruled out", async () => {
+    const user = userEvent.setup();
+    render(<Picker isTimeDisabled={(time) => time < "11:00"} />);
+    await user.click(button("Choose a time"));
+    await waitFor(() => expect(option("11:00")).toHaveFocus());
+  });
+
   it("switches off what is ruled out, and says what is said of a time", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -255,6 +275,16 @@ describe("the columns", () => {
     expect(onValueChange).toHaveBeenLastCalledWith("10:10");
     await user.keyboard("{ArrowLeft}");
     expect(active()).toBe("10");
+  });
+
+  it("leave the browser's own keys alone, and hold nothing when they are read-only", async () => {
+    const user = userEvent.setup();
+    render(<Columns step={5} readOnly />);
+    act(() => column("hour").getByRole("option", { name: "09" }).focus());
+    await user.keyboard("{Alt>}{ArrowRight}{/Alt}");
+    expect(active()).toBe("09");
+    await user.click(column("minute").getByRole("option", { name: "40" }));
+    expect(screen.queryByRole("option", { selected: true })).toBeNull();
   });
 
   it("have AM and PM on a clock to 12", async () => {

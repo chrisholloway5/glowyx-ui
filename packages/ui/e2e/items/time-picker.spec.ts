@@ -66,3 +66,15 @@ test("the columns stand side by side, and the arrow keys cross them", async ({ p
   await expect(columns).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
+
+test("three columns fit on a small phone with large text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openPage(page);
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  await page.getByRole("combobox", { name: "Medicine" }).click();
+  const popup = page.getByRole("dialog", { name: "Choose a time" });
+  await expect(popup).toHaveCSS("opacity", "1");
+  const am = await popup.getByRole("option", { name: "AM" }).boundingBox();
+  const box = await popup.boundingBox();
+  expect((am?.x ?? 999) + (am?.width ?? 0)).toBeLessThanOrEqual((box?.x ?? 0) + (box?.width ?? 0));
+});

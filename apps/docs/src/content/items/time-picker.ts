@@ -105,7 +105,8 @@ const fieldRows: PropDocs<TimePickerFieldOwnProps> = {
   strictStep: {
     type: "boolean",
     default: "false",
-    description: "Refuses a time between two steps, which can otherwise be typed.",
+    description:
+      "Refuses a time between two steps, which can otherwise be typed. Steps count from midnight.",
   },
   onInvalid: {
     type: '(reason: "incomplete" | "too-early" | "too-late" | "step" | "unavailable") => void',

@@ -205,7 +205,7 @@ export interface TimePickerFieldLabels extends TimeFieldLabels {
 export type TimePickerProblem = Exclude<DateSegmentProblem, "impossible"> | "step" | "unavailable";
 
 export interface TimePickerFieldOwnProps {
-  /** Refuses a time between two steps, which can otherwise be typed. Default `false`. */
+  /** Refuses a time between two steps, counted from midnight. It can otherwise be typed. Default `false`. */
   strictStep?: boolean | undefined;
   /** Called when the focus leaves the field, or Enter is pressed, and what stands there can't be used. */
   onInvalid?: ((reason: TimePickerProblem) => void) | undefined;
@@ -582,8 +582,9 @@ function timesOf(
   for (let at = from ? first + step : first; at < first + DAY; at += step) {
     const time = minutesToTime(at);
     if (!isWithin(time, least, max)) {
-      // The first step may lie beyond a `min` with seconds.
-      if (times.length === 0 && at === first) continue;
+      // The first step may lie beyond a `min` with seconds, and a start before the first time allowed.
+      const isEarly = at === first || (from && min && at < DAY && whole(time) < whole(min));
+      if (times.length === 0 && isEarly) continue;
       break;
     }
     // Without a start, a day ends at midnight unless the limits go over it.
@@ -615,10 +616,16 @@ export const TimePickerList = forwardRef<HTMLDivElement, TimePickerListProps>(
     const minuteOfDay = useMinuteOfDay(settings);
     const times = timesOf(step, options.min, options.max, durationFrom);
 
-    /** The time in the list that is the fewest minutes away, by the way they are counted. */
-    const nearest = (away: (time: PlainTime) => number): PlainTime | undefined => {
+    // It opens at one that can be chosen, if there is any.
+    const free = times.filter(isFree);
+    const offered = free.length > 0 ? free : times;
+    /** The time that is the fewest minutes away, by the way they are counted. */
+    const nearest = (
+      among: readonly PlainTime[],
+      away: (time: PlainTime) => number,
+    ): PlainTime | undefined => {
       let best: PlainTime | undefined;
-      for (const time of times) if (best === undefined || away(time) < away(best)) best = time;
+      for (const time of among) if (best === undefined || away(time) < away(best)) best = time;
       return best;
     };
     const after = (from: number, to: number) => (((to - from) % DAY) + DAY) % DAY;
@@ -627,13 +634,13 @@ export const TimePickerList = forwardRef<HTMLDivElement, TimePickerListProps>(
     const next =
       minuteOfDay === null || durationFrom
         ? undefined
-        : nearest((time) => after(minuteOfDay, timeToMinutes(time)));
+        : nearest(offered, (time) => after(minuteOfDay, timeToMinutes(time)));
     const target = value
-      ? nearest((time) => {
+      ? nearest(times, (time) => {
           const [a, b] = [timeToMinutes(value), timeToMinutes(time)];
           return Math.min(after(a, b), after(b, a));
         })
-      : (next ?? (durationFrom ? times[0] : undefined));
+      : (next ?? (durationFrom ? offered[0] : undefined));
     const count = times.length;
     useEffect(() => {
       if (count > 300) warnOfRows(count);
@@ -763,6 +770,9 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
     const half = hour === null ? (isHalfFree(likely) ? likely : 1 - likely) : hour < 12 ? 0 : 1;
     const hours = wanted ? hoursOf(half) : range(24);
 
+    const hold = (part: typeof draft) => {
+      if (!options.readOnly) setDraft({ ...draft, ...part });
+    };
     /** Gives out the time, or the nearest one in this hour that is free. */
     const choose = (h: number, m: number, s: number) => {
       if (options.readOnly) return;
@@ -799,8 +809,7 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
         })),
         selected: minute,
         target: nearestTo(minute ?? 0, minutes) ?? null,
-        onChoose: (m) =>
-          hour === null ? setDraft({ ...draft, minute: m }) : choose(hour, m, second ?? 0),
+        onChoose: (m) => (hour === null ? hold({ minute: m }) : choose(hour, m, second ?? 0)),
       },
       second: {
         choices: range(60).map((s) => ({
@@ -822,7 +831,7 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
         target: half,
         onChoose: (one) => {
           const to = one as 0 | 1;
-          if (hour === null) return setDraft({ ...draft, half: to });
+          if (hour === null) return hold({ half: to });
           const nearest = nearestTo((hour % 12) + to * 12, hoursOf(to).filter(isHourFree));
           if (nearest !== undefined) choose(nearest, minute ?? 0, second ?? 0);
         },
@@ -844,6 +853,8 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
         onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
           onKeyDown?.(event);
           const { key, currentTarget, target } = event;
+          // Alt and an arrow leaf through the browser's pages.
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
           // The option has chosen itself by now.
           if (key === "Enter") close();
           if (key !== "ArrowLeft" && key !== "ArrowRight") return;
@@ -874,8 +885,8 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
                 disabled={options.disabled}
                 size={size}
                 fade={8}
-                className="max-h-[min(14rem,var(--available-height,14rem))] min-w-14 flex-1 [scrollbar-width:none]"
-                optionClassName="justify-center px-2"
+                className="max-h-[min(14rem,var(--available-height,14rem))] w-14 flex-1 [scrollbar-width:none]"
+                optionClassName="justify-center"
               />
             )
           );
