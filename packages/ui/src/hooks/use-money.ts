@@ -99,8 +99,11 @@ export function useMoney(overrides: MoneySettings = {}, component = "useMoney"):
       };
     }
     // A shop that is open shows a number rather than nothing.
-    const plain = (amount: MoneyAmount, { locale }: FormatMoneyOptions) =>
-      Number.isFinite(Number(amount)) ? new Intl.NumberFormat(locale).format(Number(amount)) : "";
+    function plain(amount: MoneyAmount, { locale }: FormatMoneyOptions): string {
+      // Number("") and Number(null) are 0, and a price that is missing isn't free.
+      const number = Number(String(amount).trim() || Number.NaN);
+      return Number.isFinite(number) ? new Intl.NumberFormat(locale).format(number) : "";
+    }
     return {
       currency,
       locale,
@@ -111,9 +114,9 @@ export function useMoney(overrides: MoneySettings = {}, component = "useMoney"):
       },
       formatRange(low, high, options) {
         const all = complete(options);
-        return all.currency
-          ? formatMoneyRange(low, high, all)
-          : `${plain(low, all)} – ${plain(high, all)}`;
+        if (all.currency) return formatMoneyRange(low, high, all);
+        const [from, to] = [plain(low, all), plain(high, all)];
+        return !from || !to ? "" : from === to ? from : `${from} – ${to}`;
       },
     };
   }, [currency, locale, tax, trimZeros, component]);

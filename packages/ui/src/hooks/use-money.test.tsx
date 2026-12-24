@@ -97,6 +97,10 @@ describe("useMoney", () => {
     vi.stubEnv("NODE_ENV", "production");
     expect(result.current.format("1234.5")).toBe("1,234.5");
     expect(result.current.format(Number.NaN)).toBe("");
+    expect(result.current.format("")).toBe("");
+    expect(result.current.formatRange(20, 35)).toBe("20 – 35");
+    expect(result.current.formatRange(20, "20.00")).toBe("20");
+    expect(result.current.formatRange(20, "")).toBe("");
   });
 
   it("makes one formatter for sixty prices with the same settings", () => {
