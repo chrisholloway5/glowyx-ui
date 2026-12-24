@@ -91,7 +91,7 @@ export function installedProblems(
 
 /** The declarations of every block with this selector, a later one over an earlier one. */
 function declared(css: string, selector: string): Map<string, string> {
-  const escaped = selector.replace(/[.()]/g, "\\$&").replaceAll(" ", "\\s+");
+  const escaped = selector.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&").replaceAll(" ", "\\s+");
   const blocks = css.matchAll(new RegExp(`(?:^|[\\s}{;])${escaped}\\s*\\{([^{}]*)\\}`, "g"));
   return new Map(
     Array.from(blocks, ([, block = ""]) =>

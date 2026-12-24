@@ -40,7 +40,7 @@ const seen = () => {
 /** Puts the caret at the bar of `text`, which has to be what is shown. */
 async function put(user: ReturnType<typeof userEvent.setup>, text: string) {
   const at = text.indexOf("|");
-  expect(field()).toHaveValue(text.replace("|", ""));
+  expect(field()).toHaveValue(text.replaceAll("|", ""));
   await user.pointer({ target: field(), offset: at, keys: "[MouseLeft]" });
   act(() => field().setSelectionRange(at, at));
 }

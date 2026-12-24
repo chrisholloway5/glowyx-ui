@@ -207,7 +207,7 @@ export function parsePhone(text: string, country?: CountryCode | undefined): Pho
   const home = country && callingCodes[country];
   const exit = (home && exits[home]?.exec(digits)) ?? /^00/.exec(digits);
   let code: string | undefined;
-  let rest = digits;
+  let rest: string;
   if (written.includes("+") || exit) {
     rest = written.includes("+") ? digits : digits.slice(exit?.[0].length);
     code = codeOf(rest);
@@ -355,7 +355,7 @@ function fill(pattern: string, digits: string): string {
   let at = 0;
   return pattern
     .replace(/#/g, () => digits[at++] as string)
-    .replace("*", () => inGroups(digits.slice(at)))
+    .replace(/\*/g, () => inGroups(digits.slice(at)))
     .trim();
 }
 

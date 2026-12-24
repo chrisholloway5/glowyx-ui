@@ -215,6 +215,15 @@ function filesIn(folder: string): string[] {
     .map((entry) => join(entry.parentPath, entry.name));
 }
 
+/** What the file holds, or nothing when it isn't there. */
+function textOf(path: string): string | undefined {
+  try {
+    return readFileSync(path, "utf8");
+  } catch {
+    return undefined;
+  }
+}
+
 /** Writes what changed and removes what no piece needs any more. Gives the number of each. */
 export function writePages(all: readonly Item[], src = join(repo, "apps", "docs", "src")) {
   const files = new Map([...generatedFiles(all)].map(([path, text]) => [join(src, path), text]));
@@ -222,7 +231,7 @@ export function writePages(all: readonly Item[], src = join(repo, "apps", "docs"
   let removed = 0;
   for (const [path, text] of files) {
     // A file that stays as it is keeps its date, so a running `next dev` doesn't compile it again.
-    if (existsSync(path) && readFileSync(path, "utf8") === text) continue;
+    if (textOf(path) === text) continue;
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, text);
     written += 1;

@@ -123,7 +123,7 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
     const html = drawn.map((element) => renderToStaticMarkup(element)).join("");
     const used = new Set(
       Array.from(html.matchAll(/class="([^"]*)"/g), ([, names = ""]) =>
-        names.replaceAll("&amp;", "&").replaceAll("&gt;", ">").replaceAll("&quot;", '"').split(" "),
+        names.replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&").split(" "),
       ).flat(),
     );
     // glowyx is a mark that other pieces' classes ask for, and no class with a style.

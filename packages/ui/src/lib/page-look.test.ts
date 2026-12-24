@@ -202,7 +202,9 @@ describe("checkPageLook", () => {
         "const usualDark",
       )[mode === "light" ? 0 : 1];
       for (const [name, value] of Object.entries(colors)) {
-        expect(source).toMatch(new RegExp(`"?\\b${name}"?: "${value?.replace(/[().]/g, "\\$&")}"`));
+        expect(source).toMatch(
+          new RegExp(`"?\\b${name}"?: "${value?.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")}"`),
+        );
       }
     }
   });

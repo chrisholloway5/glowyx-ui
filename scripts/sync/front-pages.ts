@@ -130,7 +130,8 @@ export function fill(
     if ("words" in part) {
       // Markdown takes a line that starts with a comment for HTML, and shows its links as they're typed.
       const before = text.slice(text.lastIndexOf("\n", mark.index) + 1, mark.index);
-      if (!/[\p{L}\p{N}]/u.test(before.replace(/<!--.*?-->/g, ""))) {
+      const outside = before.split("-->").map((piece) => piece.split("<!--", 1)[0]);
+      if (!/[\p{L}\p{N}]/u.test(outside.join(""))) {
         problems.push(`the mark sync:${name} starts its line: put a word before it`);
       }
     }

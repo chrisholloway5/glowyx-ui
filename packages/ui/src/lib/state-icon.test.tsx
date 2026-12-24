@@ -18,7 +18,7 @@ function isOn(icon: Element): boolean {
   if (icon.classList.contains("[--glowyx-icon-on:1]")) return true;
   for (const name of icon.classList) {
     const selector = /^\[(.+)\]:\[--glowyx-icon-on:1\]$/.exec(name)?.[1];
-    if (selector) return icon.matches(selector.replaceAll("_", " ").replace("&", "svg"));
+    if (selector) return icon.matches(selector.replaceAll("_", " ").replaceAll("&", "svg"));
   }
   return false;
 }

@@ -29,7 +29,9 @@ const entries = import.meta.glob<Item>("../../../../../apps/docs/src/content/ite
 const faults = import.meta.glob<ComponentType>("../faults/*.tsx", { import: "default" });
 
 async function load<T>(from: Loaders<T>, path: string, root = docs): Promise<T> {
-  const found = await from[`${root}/${path}`]?.();
+  const key = `${root}/${path}`;
+  const loader = Object.hasOwn(from, key) ? from[key] : undefined;
+  const found = typeof loader === "function" ? await loader() : undefined;
   if (!found) throw new Error(`${path} isn't there, or exports nothing to show`);
   return found;
 }
