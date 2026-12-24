@@ -75,12 +75,14 @@ describe("Getting started", () => {
     expect(sheets).toHaveLength(2);
     for (const sheet of sheets) {
       // Only their own lines: the package's stylesheets aren't built when this runs.
-      const css = sheet.replace(/@import "glowyx-ui\/[^;]*;/g, "");
+      const own = sheet.replace(/@import "glowyx-ui\/[^;]*;/g, "");
+      const css = `${own}\n@source inline("dark:underline tw:dark:underline");`;
       const { default: tailwind } = await import("@tailwindcss/postcss");
       const result = await postcss([tailwind({ base: styles, optimize: false })]).process(css, {
         from: join(import.meta.dirname, "app.css"),
       });
       expect(result.css).toContain("@layer theme");
+      expect(result.css).toContain("dark\\:underline:where(.dark, .dark *)");
     }
   });
 
@@ -95,12 +97,17 @@ describe("Getting started", () => {
             : readFileSync(createRequire(import.meta.url).resolve("tailwindcss/index.css"), "utf8"),
       }),
     });
-    const css = build(["tw:p-2"]);
+    const css = build(["tw:p-2", "tw:dark:underline", "tw:bg-primary"]);
     // Unlayered, ours would take padding and borders off shadcn/ui's parts. The layer is one of our
     // own, so that what an app puts in `components` wins over ours too.
     expect(css).toMatch(/@layer theme, base, glowyx,\s+components, utilities;/);
     expect(css).toMatch(/@layer glowyx \{\s*\.ours \{/);
     expect(css).toMatch(/@layer utilities \{\s*\.tw\\:p-2 \{/);
+    // Its own dark: classes follow .dark, as ours do.
+    expect(css).toMatch(/\.tw\\:dark\\:underline:where\(\.dark, \.dark \*\) \{/);
+    expect(css).not.toContain("prefers-color-scheme");
+    // "tw:bg-primary makes no CSS"
+    expect(css).not.toContain("bg-primary");
   });
 
   it("names only variables that the theme sets", () => {

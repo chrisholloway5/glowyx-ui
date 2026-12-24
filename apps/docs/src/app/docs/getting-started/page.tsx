@@ -76,7 +76,16 @@ const prefixStyles = `@layer theme, base, glowyx,
   components, utilities;
 @import "tailwindcss" prefix(tw);
 @import "glowyx-ui/styles.css"
-  layer(glowyx);`;
+  layer(glowyx);
+
+/* Your dark: classes follow .dark,
+   as the components do. Leave this
+   out if yours follow the system. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+}`;
 
 const aliases = `{
   "aliases": {
@@ -239,6 +248,10 @@ export default function GettingStarted() {
             stylesheet in its place:
           </P>
           <CodeBlock lang="css" code={prefixStyles} />
+          <P>
+            Theme classes of your own, such as <InlineCode>tw:bg-primary</InlineCode>, make no CSS
+            this way, unless your own <InlineCode>@theme</InlineCode> has the colour.
+          </P>
           <P>
             In that layer, your own classes win over ours. So do shadcn/ui&apos;s components and the
             colours of its theme, if you have them. Colours inside{" "}
