@@ -917,6 +917,10 @@
       "types": "./dist/components/ui/link.d.ts",
       "default": "./dist/components/ui/link.js"
     },
+    "./link-guard": {
+      "types": "./dist/components/ui/link-guard.d.ts",
+      "default": "./dist/components/ui/link-guard.js"
+    },
     "./link-overlay": {
       "types": "./dist/components/ui/link-overlay.d.ts",
       "default": "./dist/components/ui/link-overlay.js"
@@ -1008,6 +1012,10 @@
     "./message": {
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
+    },
+    "./message-editor": {
+      "types": "./dist/components/ui/message-editor.d.ts",
+      "default": "./dist/components/ui/message-editor.js"
     },
     "./meter": {
       "types": "./dist/components/ui/meter.d.ts",
@@ -1364,6 +1372,10 @@
     "./resizable-textarea": {
       "types": "./dist/components/ui/resizable-textarea.d.ts",
       "default": "./dist/components/ui/resizable-textarea.js"
+    },
+    "./response-comparison": {
+      "types": "./dist/components/ui/response-comparison.d.ts",
+      "default": "./dist/components/ui/response-comparison.js"
     },
     "./responsive-dialog": {
       "types": "./dist/components/ui/responsive-dialog.d.ts",
@@ -2292,6 +2304,14 @@
     "./wishlist-button": {
       "types": "./dist/components/ui/wishlist-button.d.ts",
       "default": "./dist/components/ui/wishlist-button.js"
+    },
+    "./workflow-graph": {
+      "types": "./dist/lib/workflow-graph.d.ts",
+      "default": "./dist/lib/workflow-graph.js"
+    },
+    "./workflow-node": {
+      "types": "./dist/components/ui/workflow-node.d.ts",
+      "default": "./dist/components/ui/workflow-node.js"
     },
     "./year-calendar": {
       "types": "./dist/components/ui/year-calendar.d.ts",

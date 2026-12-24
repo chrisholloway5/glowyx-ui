@@ -388,17 +388,21 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Conversation List](https://chrisholloway5.github.io/glowyx-ui/docs/components/conversation-list/) | The list of past chats: by day, with search, rename, pin and delete. |
 | [Conversation Marker](https://chrisholloway5.github.io/glowyx-ui/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
 | [Generated Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/generated-image/) | Keeps the place of a picture that a model is making, then shows it sharp. |
+| [Link Guard](https://chrisholloway5.github.io/glowyx-ui/docs/components/link-guard/) | Shows where a link in an answer really leads, before people leave your site. |
 | [Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |
+| [Message Editor](https://chrisholloway5.github.io/glowyx-ui/docs/components/message-editor/) | Edits a sent prompt in its place, and says what sending it again will do. |
 | [Microphone Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/microphone-picker/) | Lets people choose a microphone or a speaker by name, and test it. |
 | [Model Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
 | [Prompt Commands](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-commands/) | A list that opens as you type / or @ in a prompt, for commands, people and files. |
 | [Prompt Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
 | [Prompt Template](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-template/) | A ready-made prompt with gaps to fill in, so people needn't start from an empty box. |
+| [Response Comparison](https://chrisholloway5.github.io/glowyx-ui/docs/components/response-comparison/) | Two or more answers to one prompt side by side, to read together and choose the better. |
 | [Tool Approval](https://chrisholloway5.github.io/glowyx-ui/docs/components/tool-approval/) | Asks a person before the assistant does something, and shows exactly what it will do. |
 | [Tool Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/tool-picker/) | Switches on what the assistant may use in this chat: search, files, connected apps. |
 | [Voice Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-input/) | A microphone button for a prompt: speak, see that you are heard, and get text or sound. |
 | [Voice Orb](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-orb/) | Shows whether a voice assistant listens, thinks or speaks, and moves with the sound. |
 | [Voice Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-picker/) | Lets people hear voices and choose one, in a popup or as cards on the page. |
+| [Workflow Node](https://chrisholloway5.github.io/glowyx-ui/docs/components/workflow-node/) | One step of a workflow, with its name, its state and the points where others join on. |
 
 ## Commerce
 

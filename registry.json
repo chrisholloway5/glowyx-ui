@@ -3765,6 +3765,18 @@
       ]
     },
     {
+      "name": "link-guard",
+      "type": "registry:ui",
+      "title": "Link Guard",
+      "description": "Shows where a link in an answer really leads, before people leave your site.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link-guard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -3772,6 +3784,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-editor",
+      "type": "registry:ui",
+      "title": "Message Editor",
+      "description": "Edits a sent prompt in its place, and says what sending it again will do.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-editor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3837,6 +3861,18 @@
       ]
     },
     {
+      "name": "response-comparison",
+      "type": "registry:ui",
+      "title": "Response Comparison",
+      "description": "Two or more answers to one prompt side by side, to read together and choose the better.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/response-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tool-approval",
       "type": "registry:ui",
       "title": "Tool Approval",
@@ -3892,6 +3928,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/voice-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workflow-node",
+      "type": "registry:ui",
+      "title": "Workflow Node",
+      "description": "One step of a workflow, with its name, its state and the points where others join on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/workflow-node.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11245,6 +11293,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/work-hours.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "workflow-graph",
+      "type": "registry:lib",
+      "title": "Workflow graph",
+      "description": "The sums behind a workflow: placing steps, the path of a joint, the nearest step.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/workflow-graph.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "workflow-node-context",
+      "type": "registry:lib",
+      "title": "Workflow Node Context",
+      "description": "How a canvas and the steps on it speak to each other: drags, joints and menus.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/workflow-node-context.ts",
           "type": "registry:lib"
         }
       ]

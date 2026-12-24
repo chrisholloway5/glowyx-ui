@@ -1978,6 +1978,17 @@ export {
 } from "./components/ui/like-button.js";
 export { Link, type LinkOwnProps, type LinkProps } from "./components/ui/link.js";
 export {
+  LinkGuard,
+  LinkGuardDialog,
+  type LinkGuardDialogOwnProps,
+  type LinkGuardDialogProps,
+  type LinkGuardLabels,
+  type LinkGuardOwnProps,
+  type LinkGuardProps,
+  type UseLinkGuardReturn,
+  useLinkGuard,
+} from "./components/ui/link-guard.js";
+export {
   LinkArea,
   type LinkAreaOwnProps,
   type LinkAreaProps,
@@ -2218,6 +2229,11 @@ export {
   type MessageTimeOwnProps,
   type MessageTimeProps,
 } from "./components/ui/message.js";
+export {
+  MessageEditor,
+  type MessageEditorOwnProps,
+  type MessageEditorProps,
+} from "./components/ui/message-editor.js";
 export {
   Meter,
   MeterLabel,
@@ -2948,6 +2964,19 @@ export {
   type ResizableTextareaProps,
   type ResizableTextareaRowsDetails,
 } from "./components/ui/resizable-textarea.js";
+export {
+  ResponseComparison,
+  ResponseComparisonChoice,
+  type ResponseComparisonChoiceOwnProps,
+  type ResponseComparisonChoiceProps,
+  ResponseComparisonItem,
+  type ResponseComparisonItemOwnProps,
+  type ResponseComparisonItemProps,
+  type ResponseComparisonLabels,
+  type ResponseComparisonOption,
+  type ResponseComparisonOwnProps,
+  type ResponseComparisonProps,
+} from "./components/ui/response-comparison.js";
 export {
   ResponsiveDialog,
   ResponsiveDialogBody,
@@ -3787,6 +3816,22 @@ export {
   type WishlistMenuOwnProps,
   type WishlistMenuProps,
 } from "./components/ui/wishlist-button.js";
+export {
+  WorkflowNode,
+  WorkflowNodeContent,
+  type WorkflowNodeContentProps,
+  WorkflowNodeFooter,
+  type WorkflowNodeFooterOwnProps,
+  type WorkflowNodeFooterProps,
+  WorkflowNodeHeader,
+  type WorkflowNodeHeaderProps,
+  type WorkflowNodeLabels,
+  type WorkflowNodeOwnProps,
+  type WorkflowNodeProps,
+  WorkflowPort,
+  type WorkflowPortOwnProps,
+  type WorkflowPortProps,
+} from "./components/ui/workflow-node.js";
 export {
   YearCalendar,
   type YearCalendarLabels,
@@ -4973,3 +5018,17 @@ export {
   type ProductVariant,
 } from "./lib/variant-options.js";
 export { type MediaCue, type MediaThumbnail, parseVtt, thumbnailAt } from "./lib/webvtt.js";
+export {
+  type ArrangeWorkflowOptions,
+  arrangeWorkflow,
+  type EdgePath,
+  type EdgePathOptions,
+  edgePath,
+  type NearestStepOptions,
+  nearestStep,
+  type WorkflowBox,
+  type WorkflowJoint,
+  type WorkflowSide,
+  type WorkflowState,
+  type WorkflowStep,
+} from "./lib/workflow-graph.js";

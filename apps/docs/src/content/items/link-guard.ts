@@ -173,4 +173,8 @@ export default {
     "The links stay ordinary links. The dialog is an alert dialog named by its question. Its description says the host in words, then a warning if there is one, and then the address, which is hard to follow by ear. The focus starts on Cancel and goes back to the link. Open is a link itself. A warning is an icon and words, never only a colour. An address that is too long for its box can be scrolled with the keyboard.",
   motion:
     "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+  size: {
+    limit: 3300,
+    why: "It tells an address in the words of a link from the name of a file, and holds the dialog with its words.",
+  },
 } as const satisfies Item;

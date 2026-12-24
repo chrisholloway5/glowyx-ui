@@ -453,6 +453,7 @@ import linearGaugeItem from "../content/items/linear-gauge.ts";
 import linearGaugeLayoutItem from "../content/items/linear-gauge-layout.ts";
 import linearGaugeTextsItem from "../content/items/linear-gauge-texts.ts";
 import linkItem from "../content/items/link.ts";
+import linkGuardItem from "../content/items/link-guard.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import liquidGaugeItem from "../content/items/liquid-gauge.ts";
 import listItem from "../content/items/list.ts";
@@ -484,6 +485,7 @@ import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
+import messageEditorItem from "../content/items/message-editor.ts";
 import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
@@ -593,6 +595,7 @@ import rememberedItem from "../content/items/remembered.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resizableTextareaItem from "../content/items/resizable-textarea.ts";
+import responseComparisonItem from "../content/items/response-comparison.ts";
 import responsiveDialogItem from "../content/items/responsive-dialog.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
@@ -886,6 +889,9 @@ import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
 import workHoursItem from "../content/items/work-hours.ts";
+import workflowGraphItem from "../content/items/workflow-graph.ts";
+import workflowNodeItem from "../content/items/workflow-node.ts";
+import workflowNodeContextItem from "../content/items/workflow-node-context.ts";
 import worldOutlineItem from "../content/items/world-outline.ts";
 import yearCalendarItem from "../content/items/year-calendar.ts";
 
@@ -1204,17 +1210,21 @@ export const items: readonly Item[] = [
   conversationListItem,
   conversationMarkerItem,
   generatedImageItem,
+  linkGuardItem,
   messageItem,
+  messageEditorItem,
   microphonePickerItem,
   modelMarkItem,
   promptCommandsItem,
   promptInputItem,
   promptTemplateItem,
+  responseComparisonItem,
   toolApprovalItem,
   toolPickerItem,
   voiceInputItem,
   voiceOrbItem,
   voicePickerItem,
+  workflowNodeItem,
   addToCartButtonItem,
   addOnPickerItem,
   addressDisplayItem,
@@ -1777,5 +1787,7 @@ export const items: readonly Item[] = [
   webvttItem,
   windowLayoutItem,
   workHoursItem,
+  workflowGraphItem,
+  workflowNodeContextItem,
   worldOutlineItem,
 ];
