@@ -10,6 +10,8 @@ import {
   PromptTemplateActions,
   type PromptTemplateFields,
   PromptTemplateText,
+  Toggle,
+  ToggleGroup,
 } from "glowyx-ui";
 import { useRef, useState } from "react";
 
@@ -45,13 +47,27 @@ const library: { title: string; template: string; fields?: PromptTemplateFields 
 ];
 
 export default function PromptTemplateLibrary() {
-  const [chosen, setChosen] = useState<(typeof library)[number] | null>(null);
+  const [title, setTitle] = useState<string>();
   const [text, setText] = useState("");
   const prompt = useRef<HTMLTextAreaElement>(null);
+  const chosen = library.find((entry) => entry.title === title);
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
-      {chosen ? (
+      <ToggleGroup
+        aria-label="Ready-made prompts"
+        variant="outline"
+        size="sm"
+        value={title ? [title] : []}
+        onValueChange={([next]) => setTitle(next)}
+      >
+        {library.map((entry) => (
+          <Toggle key={entry.title} value={entry.title}>
+            {entry.title}
+          </Toggle>
+        ))}
+      </ToggleGroup>
+      {chosen && (
         <PromptTemplate
           key={chosen.title}
           template={chosen.template}
@@ -60,27 +76,17 @@ export default function PromptTemplateLibrary() {
           labels={{ use: "Put it in the prompt" }}
           onUse={(filled) => {
             setText(filled);
-            setChosen(null);
+            setTitle(undefined);
             prompt.current?.focus();
           }}
         >
           <PromptTemplateText />
           <PromptTemplateActions showPreview={false}>
-            <Button variant="ghost" onClick={() => setChosen(null)}>
-              Back
+            <Button type="reset" variant="ghost">
+              Start again
             </Button>
           </PromptTemplateActions>
         </PromptTemplate>
-      ) : (
-        <ul aria-label="Ready-made prompts" className="flex flex-wrap gap-2">
-          {library.map((entry) => (
-            <li key={entry.title}>
-              <Button variant="outline" size="sm" onClick={() => setChosen(entry)}>
-                {entry.title}
-              </Button>
-            </li>
-          ))}
-        </ul>
       )}
       <PromptInput value={text} onValueChange={setText} onSubmit={() => setText("")}>
         <PromptInputTextarea ref={prompt} placeholder="Ask anything, or take a ready-made prompt" />

@@ -33,8 +33,11 @@ export default function PromptTemplateForm() {
           }}
           onUse={setPrompt}
         />
-        <p role="status" className="sr-only">
-          {prompt && "The prompt is ready."}
+        <p
+          role="status"
+          className="wrap-anywhere mt-4 whitespace-pre-wrap text-muted-foreground text-sm empty:hidden"
+        >
+          {prompt && `Asked: ${prompt}`}
         </p>
       </CardContent>
     </Card>
