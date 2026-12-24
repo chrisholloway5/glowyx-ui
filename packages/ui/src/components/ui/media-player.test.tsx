@@ -212,6 +212,20 @@ describe("MediaPlayer", () => {
     expect(media().volume).toBe(0.5);
   });
 
+  it("says how much is left in words of its own", () => {
+    render(<Film parts={<MediaTime show="remaining" />} locale="en-US" />);
+    ready({ currentTime: 175 });
+    expect(root()).toHaveTextContent("-1:05");
+    expect(document.querySelector("[data-slot=media-time-spoken]")).toHaveTextContent(
+      /^1 minute 5 seconds left$/,
+    );
+  });
+
+  it("speaks of one second", () => {
+    render(<Film parts={<MediaSeekBy seconds={-1} />} />);
+    expect(button("Back 1 second")).toBeInTheDocument();
+  });
+
   it("draws nothing for a full screen that can't be had", () => {
     render(<Film parts={<MediaFullscreen />} />);
     expect(screen.queryByRole("button")).toBeNull();
@@ -234,6 +248,14 @@ describe("the keys", () => {
     expect(media().muted).toBe(true);
     fireEvent.keyDown(root(), { key: " ", code: "Space" });
     expect(button("Play")).toBeInTheDocument();
+  });
+
+  it("turn a sound of no volume on, as its button does", () => {
+    render(<Film />);
+    ready({ volume: 0, muted: false });
+    press(button("Unmute"), "m");
+    expect(media().muted).toBe(false);
+    expect(media().volume).toBe(0.5);
   });
 
   it("do nothing outside, while somebody types, in a menu, or when they are off", () => {
@@ -319,6 +341,25 @@ describe("storageKey", () => {
     expect(media().volume).toBe(0.3);
     expect(media().playbackRate).toBe(1.5);
     expect(media().muted).toBe(true);
+  });
+
+  it("takes up what another name holds, and doesn't write over it", () => {
+    for (const [key, volume, playbackRate] of [
+      ["player", 0.3, 1],
+      ["other", 0.8, 2],
+    ] as const) {
+      const { unmount } = render(<Song storageKey={key} />);
+      tell(media(), { volume, playbackRate }, "volumechange");
+      act(() => vi.advanceTimersByTime(300));
+      unmount();
+    }
+    const { rerender } = render(<Song storageKey="player" />);
+    expect(media().volume).toBe(0.3);
+    rerender(<Song storageKey="other" />);
+    act(() => vi.advanceTimersByTime(300));
+    expect(media().volume).toBe(0.8);
+    expect(media().playbackRate).toBe(2);
+    expect(localStorage.getItem("other")).toContain("0.8");
   });
 
   it("raises nothing when storage is blocked or holds something else", () => {

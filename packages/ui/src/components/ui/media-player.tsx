@@ -39,7 +39,7 @@ import {
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useRemembered } from "../../hooks/use-remembered.js";
-import { useSeekSlider } from "../../hooks/use-seek-slider.js";
+import { type UseSeekSliderReturn, useSeekSlider } from "../../hooks/use-seek-slider.js";
 import { hotkeyAria, hotkeyParts, isEditable, matchesHotkey } from "../../lib/hotkey.js";
 import { formatClock, spokenTime } from "../../lib/media-time.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -72,6 +72,8 @@ export interface MediaPlayerLabels {
   position: (time: string, duration: string, chapter: string | undefined) => string;
   back: (seconds: number) => string;
   forward: (seconds: number) => string;
+  /** What is left, for screen readers. The time is in words already. */
+  remaining: (time: string) => string;
   mute: string;
   unmute: string;
   /** The volume slider. */
@@ -84,6 +86,8 @@ export interface MediaPlayerLabels {
   retry: string;
 }
 
+const inSeconds = (count: number) => (count === 1 ? "1 second" : `${count} seconds`);
+
 const defaultLabels: MediaPlayerLabels = {
   play: "Play",
   pause: "Pause",
@@ -91,8 +95,9 @@ const defaultLabels: MediaPlayerLabels = {
   seek: "Seek",
   position: (time, duration, chapter) =>
     chapter ? `${time} of ${duration}, ${chapter}` : `${time} of ${duration}`,
-  back: (seconds) => `Back ${seconds} seconds`,
-  forward: (seconds) => `Forward ${seconds} seconds`,
+  back: (seconds) => `Back ${inSeconds(seconds)}`,
+  forward: (seconds) => `Forward ${inSeconds(seconds)}`,
+  remaining: (time) => `${time} left`,
   mute: "Mute",
   unmute: "Unmute",
   volume: "Volume",
@@ -244,31 +249,39 @@ function useHabits(
     parse: readHabits,
   });
   const { volume, rate } = useMediaState(store, ({ volume, rate }) => ({ volume, rate }));
-  /** The element that has what was stored. Before that, its own volume isn't anybody's choice. */
-  const [given, setGiven] = useState<HTMLMediaElement | null>(null);
+  /** The element that has what is stored under the key. Before that, its volume isn't anybody's choice. */
+  const [given, setGiven] = useState<{ element: HTMLMediaElement; key: string } | null>(null);
+  const has = given !== null && given.element === element && given.key === key;
   const stored = useRef(value);
   useEffect(() => {
     stored.current = value;
   });
 
   useEffect(() => {
-    if (!key || !known || !element || given === element) return;
+    if (!key || !known || !element || has) return;
     if (stored.current) {
       // Not by the store's action, which also lifts the mute that lets a video start by itself.
       element.volume = stored.current.volume;
       store.actions.setRate(stored.current.rate);
     }
-    setGiven(element);
-  }, [key, known, element, given, store]);
+    setGiven({ element, key });
+  }, [key, known, element, has, store]);
 
   useEffect(() => {
-    if (!key || !element || given !== element) return;
+    if (!element || !has) return;
     // Read now, and not from the render: what was just given to it may not have come round yet.
     const now = { volume: element.volume, rate: element.playbackRate };
     if (now.volume !== volume || now.rate !== rate) return;
     const last = stored.current ?? { volume: 1, rate: 1 };
     if (last.volume !== volume || last.rate !== rate) setValue(now);
-  }, [key, element, given, volume, rate, setValue]);
+  }, [element, has, volume, rate, setValue]);
+}
+
+/** Turns the sound off, or on so that it is heard: turned down to nothing it needs more than its mute lifted. */
+function toggleSound({ getState, actions }: MediaStore): void {
+  const { muted, volume } = getState();
+  actions.setMuted(!muted && volume > 0);
+  if (volume === 0) actions.setVolume(0.5);
 }
 
 export interface MediaPlayerOwnProps {
@@ -384,13 +397,13 @@ export const MediaPlayer = forwardRef<HTMLDivElement, MediaPlayerProps>(function
     const popup = target.closest("[role^=menu],[role=listbox],[role=dialog]");
     if (isEditable(target) || (popup && root !== popup && root.contains(popup))) return;
 
-    const { toggle, seekBy, setMuted } = store.actions;
+    const { toggle, seekBy } = store.actions;
     const actions: Record<string, (() => void) | false> = {
       k: toggle,
       space: !takesSpace(target) && toggle,
       j: () => seekBy(-10),
       l: () => seekBy(10),
-      m: () => setMuted(!store.getState().muted),
+      m: () => toggleSound(store),
       f: kind === "video" && fullscreen.supported && fullscreen.toggle,
     };
     for (const [key, act] of Object.entries(actions)) {
@@ -530,7 +543,13 @@ export const MediaElement = forwardRef<HTMLMediaElement, MediaElementProps>(func
     kind as "video",
     "media-element",
     video
-      ? "block aspect-video w-full rounded-[inherit] bg-black object-contain group-data-fullscreen/media:aspect-auto group-data-fullscreen/media:h-full group-data-fullscreen/media:min-h-0 group-data-fullscreen/media:flex-1 group-data-[surface=card]/media:rounded-b-none"
+      ? cn(
+          "block aspect-video w-full rounded-[inherit] bg-black object-contain group-data-fullscreen/media:aspect-auto group-data-fullscreen/media:h-full group-data-fullscreen/media:min-h-0 group-data-fullscreen/media:flex-1 group-data-[surface=card]/media:rounded-b-none",
+          "group-data-[controls=hidden]/media:cursor-none",
+          // Lifts the browser's own captions over the bar, in Chrome and Safari. Firefox has no name for
+          // them, and one that a file puts at the top is out of sight until the bar goes.
+          "group-data-[surface=over-video]/media:group-has-[[data-slot=media-controls]:not([data-hidden])]/media:[&::-webkit-media-text-track-container]:[transform:translateY(-5rem)]",
+        )
       : // Over the parts, which keep their room, so that nothing moves when they take over.
         "group-data-native/media:absolute group-data-native/media:inset-x-0 group-data-native/media:bottom-0 group-data-native/media:h-full group-data-native/media:max-h-14 group-data-native/media:w-full",
     {
@@ -654,7 +673,7 @@ export const MediaControls = forwardRef<HTMLDivElement, MediaControlsProps>(func
       size === "sm" ? "p-2" : "p-3",
       surface === "over-video" && [
         // The dark tokens in light mode too: a film has no light mode.
-        "dark absolute inset-x-0 bottom-0 max-h-full content-end rounded-[inherit] pt-12 text-foreground",
+        "dark absolute inset-x-0 bottom-0 max-h-full content-end rounded-[inherit] rounded-t-none pt-12 text-foreground",
         // There is nothing to control, and a small picture has no room for both.
         "group-has-[>[data-slot=media-error]]/media:invisible",
         "bg-linear-to-t from-background/90 via-60% via-background/65 to-transparent forced-colors:bg-[Canvas] forced-colors:pt-3",
@@ -833,10 +852,14 @@ export interface MediaSeekOwnProps {
   thumbnailsUrl?: string | undefined;
 }
 
-export type MediaSeekProps = MediaSeekOwnProps &
-  Omit<
+/** The player keeps the place, so what a slider is told of it, and what it tells, isn't taken here. */
+export type MediaSeekProps = MediaSeekOwnProps & { disabled?: boolean | undefined } & Omit<
     Slider.Root.Props<number>,
-    keyof MediaSeekOwnProps | "value" | "defaultValue" | "min" | "max" | "step" | "children"
+    | keyof MediaSeekOwnProps
+    | keyof UseSeekSliderReturn["rootProps"]
+    | "defaultValue"
+    | "orientation"
+    | "children"
   >;
 
 /** The bar that shows how far it is, and goes to another place. */
@@ -1052,7 +1075,7 @@ export const MediaTime = forwardRef<HTMLSpanElement, MediaTimeProps>(function Me
     ],
     current: [clock(time), spokenTime(time, locale)],
     duration: [clock(total), spokenTime(total, locale)],
-    remaining: [`-${clock(left)}`, `-${spokenTime(left, locale)}`],
+    remaining: [`-${clock(left)}`, labels.remaining(spokenTime(left, locale))],
   } as const;
   const isLive = live && show !== "current";
   const [written, spoken] = isLive ? [labels.live, ""] : texts[show];
@@ -1145,7 +1168,6 @@ export const MediaVolume = forwardRef<HTMLDivElement, MediaVolumeProps>(function
     store,
     ({ volume, muted, canSetVolume }) => ({ volume, muted, canSetVolume }),
   );
-  const { setMuted, setVolume } = store.actions;
   const silent = muted || volume === 0;
   const heard = silent ? 0 : volume;
   const Icon = silent ? VolumeXIcon : volume < 0.5 ? Volume1Icon : Volume2Icon;
@@ -1161,11 +1183,7 @@ export const MediaVolume = forwardRef<HTMLDivElement, MediaVolumeProps>(function
             data-slot="media-mute"
             label={silent ? labels.unmute : labels.mute}
             shortcut="m"
-            onClick={() => {
-              setMuted(!silent);
-              // Turned down to nothing, the sound needs more than its mute lifted.
-              if (volume === 0) setVolume(0.5);
-            }}
+            onClick={() => toggleSound(store)}
           >
             <Icon aria-hidden="true" />
           </MediaButton>
@@ -1179,7 +1197,7 @@ export const MediaVolume = forwardRef<HTMLDivElement, MediaVolumeProps>(function
               largeStep={0.2}
               format={{ style: "percent" }}
               locale={locale}
-              onValueChange={(next: number) => setVolume(next)}
+              onValueChange={(next: number) => store.actions.setVolume(next)}
             >
               <Slider.Control
                 data-slot="media-volume-control"

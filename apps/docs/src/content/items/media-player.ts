@@ -84,7 +84,8 @@ const element: PropDocs<MediaElementOwnProps> = {
   },
   tracks: {
     type: "{ src: string; kind?: string; srcLang?: string; label?: string; default?: boolean }[]",
-    description: "Captions and other texts that go with it, as WebVTT files.",
+    description:
+      "Captions and other texts that go with it, as WebVTT files. The one with default shows from the start.",
   },
 };
 
@@ -292,7 +293,7 @@ export default {
     },
   ],
   accessibility:
-    "A video is a region and a sound a group, both with your label. The seek bar says its place in words, “1 minute 5 seconds of 4 minutes” with the chapter, and stays silent while it plays. The letters work only while the focus is in the player, never in a field or a menu, and the buttons name them. The bar doesn't hide while the focus shows in it or a pointer rests on it. A video with speech needs captions: hand them to tracks.",
+    "A video is a region and a sound a group, both with your label. The seek bar says its place in words, “1 minute 5 seconds of 4 minutes” with the chapter, and stays silent while it plays. The letters work only while the focus is in the player, never in a field or a menu, and the buttons name them. The bar doesn't hide while the focus shows in it or a pointer rests on it. A video with speech needs captions: hand them to tracks, one of them with default: true. They stand above the bar while it shows, but not in Firefox.",
   motion:
     "The bar fades in 200 ms, and the lines grow by 2px under the pointer. With reduced motion both happen at once.",
   size: {

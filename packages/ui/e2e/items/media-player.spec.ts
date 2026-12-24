@@ -64,6 +64,7 @@ test("the bar goes while it plays and a movement brings it back", async ({ page 
   if (!box) throw new Error("There is no picture.");
   await page.mouse.click(box.x + 100, box.y + 60);
   await expect(bar).toHaveCSS("opacity", "0");
+  await expect(film(page).locator("video")).toHaveCSS("cursor", "none");
   await page.mouse.move(box.x + 140, box.y + 60);
   await expect(bar).toHaveCSS("opacity", "1");
 });
