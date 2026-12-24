@@ -6,20 +6,27 @@ const sources = [
   { source: "Search", visits: 4200 },
   { source: "Direct", visits: 2600 },
   { source: "Social", visits: 1500 },
-  { source: "Email", visits: 1100 },
-  { source: "Adverts", visits: 900 },
-  { source: "Partners", visits: 500 },
-  { source: "Print", visits: 300 },
+  { source: "Email", visits: 700 },
 ];
 
-export default function DonutChartVariant({ segments, rest }: CombinationOf<typeof item>) {
+export default function DonutChartVariant({
+  shape,
+  thickness,
+  size,
+  corner,
+  state,
+}: CombinationOf<typeof item>) {
   return (
     <DonutChart
-      data={sources.slice(0, rest ? segments + 2 : segments)}
+      data={state === "empty" ? [] : sources}
       index="source"
       series={{ key: "visits", label: "Visits" }}
       label="Traffic sources"
-      maxSegments={segments}
+      shape={shape}
+      thickness={thickness}
+      size={size}
+      corner={corner}
+      defaultValue={state === "selected" ? "Direct" : undefined}
       locale="en-US"
       className="w-64"
     />
