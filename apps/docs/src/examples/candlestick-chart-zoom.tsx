@@ -15,7 +15,7 @@ function pricesOf(days: number) {
   }[] = [];
   let close = 60;
   for (let i = 0; rows.length < days; i++) {
-    const date = new Date(Date.UTC(2023, 2, 1 + i));
+    const date = new Date(Date.UTC(2024, 2, 1 + i));
     if (date.getUTCDay() % 6 === 0) continue;
     const noise = (step: number) => ((i * i * step) % 97) / 97 - 0.5;
     const open = close + noise(7) * 0.6;
@@ -32,14 +32,14 @@ function pricesOf(days: number) {
   return rows;
 }
 
-const prices = pricesOf(780);
+const prices = pricesOf(520);
 const last = prices.length - 1;
 /** How many days each button shows, counted back from the latest. */
-const spans = { "1 month": 21, "6 months": 130, "1 year": 260, "3 years": prices.length };
+const spans = { "1 month": 21, "6 months": 130, "1 year": 260, "2 years": prices.length };
 type Span = keyof typeof spans;
 
 export default function CandlestickChartZoom() {
-  const [span, setSpan] = useState<Span>("3 years");
+  const [span, setSpan] = useState<Span>("2 years");
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3">
       <ToggleGroup

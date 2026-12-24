@@ -29,7 +29,7 @@ function pricesOf(days: number) {
   return rows;
 }
 
-const prices = pricesOf(90);
+const prices = pricesOf(60);
 
 export default function CandlestickChartVolume() {
   return (
