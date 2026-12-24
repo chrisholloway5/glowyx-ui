@@ -153,6 +153,9 @@ function onScreen(element: Element): boolean {
  * since a picture between different points would show data that never was. A change during a move sets
  * out from what is on screen. With reduced motion, in a hidden tab and above 1,000 marks nothing moves.
  *
+ * Values are whatever the marks are drawn from. Hand it their places in percent, and they also glide when
+ * only the axis changes; with the data's own numbers, a mark on its way can lie outside the new axis.
+ *
  * The server sends the finished chart. The entrance plays only in a chart that the browser made, or that
  * a server sent and nobody has seen yet, so nothing is hidden if the script never loads.
  */
