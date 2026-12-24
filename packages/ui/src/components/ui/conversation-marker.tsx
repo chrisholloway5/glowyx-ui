@@ -154,7 +154,9 @@ export const ConversationMarker = forwardRef<HTMLElement, ConversationMarkerProp
             <span
               data-slot="conversation-marker-content"
               className={cn(
-                "flex min-w-0 items-start gap-1.5",
+                "wrap-anywhere min-w-0",
+                // In the middle the icon is in the row of words, or it would stand far from them once they wrap.
+                variant === "note" ? "flex items-start gap-1.5" : "text-balance text-center",
                 isPill && [
                   // Round with one row, and with more no rounder than that.
                   "rounded-[min(calc(var(--radius)*4),0.875rem)] border border-transparent px-3 py-1",
@@ -171,15 +173,15 @@ export const ConversationMarker = forwardRef<HTMLElement, ConversationMarkerProp
                 <span
                   aria-hidden="true"
                   data-slot="conversation-marker-icon"
-                  className="flex h-lh shrink-0 items-center [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:shrink-0"
+                  className={cn(
+                    "inline-flex h-lh shrink-0 items-center [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:shrink-0",
+                    variant !== "note" && "me-1.5 align-top",
+                  )}
                 >
                   {icon}
                 </span>
               )}
-              <span
-                data-slot="conversation-marker-text"
-                className={cn("wrap-anywhere min-w-0", variant !== "note" && "text-center")}
-              >
+              <span data-slot="conversation-marker-text" className="min-w-0">
                 {words}
               </span>
             </span>
@@ -210,8 +212,9 @@ export const ConversationMarkerAction = forwardRef<HTMLElement, ConversationMark
         size="sm"
         className={mergeClassName(
           [
-            // 24px to hit in a row of 16, which it doesn't make higher.
-            "-my-1 ms-1 h-6 gap-1 px-2 align-top text-foreground text-xs [&_svg:not([class*='size-'])]:size-3.5",
+            // 24px to hit in a row of 16, which it doesn't make higher. At the end only its words count, so
+            // that both lines keep the same distance.
+            "last:-me-2 -my-1 ms-1.5 h-6 gap-1 px-2 align-top text-foreground text-xs [&_svg:not([class*='size-'])]:size-3.5",
             // Many checkpoints in a chat keep quiet until one is meant. A finger has no way to ask.
             "[:where([data-kind=checkpoint]:not(:hover,:focus-within))_&]:not-pointer-coarse:text-muted-foreground",
           ],
