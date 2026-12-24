@@ -108,6 +108,31 @@ describe("CountrySelect", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 
+  it("takes a whole name or code when somebody goes on with Tab, and nothing less", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <>
+        <CountrySelect
+          aria-label="Country"
+          locale="en"
+          countries={some}
+          onValueChange={onValueChange}
+        />
+        <input aria-label="Town" />
+      </>,
+    );
+    await userEvent.type(input(), "ireland");
+    await userEvent.tab();
+    await waitFor(() => expect(input()).toHaveValue("Ireland"));
+    expect(screen.getByLabelText("Town")).toHaveFocus();
+    expect(onValueChange.mock.calls).toEqual([["IE", expect.anything()]]);
+    await userEvent.clear(input());
+    await userEvent.type(input(), "germ");
+    await userEvent.tab();
+    await waitFor(() => expect(input()).toHaveValue(""));
+    expect(onValueChange).toHaveBeenLastCalledWith(null, expect.anything());
+  });
+
   it("shows the code alone when asked, and still finds names", async () => {
     render(
       <CountrySelect

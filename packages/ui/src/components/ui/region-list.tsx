@@ -22,7 +22,7 @@ export interface UseRegionListOptions<Code extends string> {
   first?: readonly Code[] | undefined;
   /** Names in place of the browser's. */
   names?: Readonly<Partial<Record<Code, string>>> | undefined;
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
 }
 
 export interface RegionGroup<Code> {

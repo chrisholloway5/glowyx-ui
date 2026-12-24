@@ -1,5 +1,6 @@
 "use client";
 
+import type { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import {
   type ForwardedRef,
   forwardRef,
@@ -8,6 +9,7 @@ import {
   type ReactNode,
   type Ref,
   type RefAttributes,
+  useRef,
 } from "react";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useMediaQuery } from "../../hooks/use-media-query.js";
@@ -20,7 +22,7 @@ import {
   currencyCodes,
 } from "../../lib/region-data.js";
 import type { RegionKind } from "../../lib/region-search.js";
-import { Combobox, ComboboxContent, type ComboboxContentProps, ComboboxInput } from "./combobox.js";
+import { Combobox, ComboboxContent, ComboboxInput } from "./combobox.js";
 import {
   NativeSelect,
   NativeSelectGroup,
@@ -52,7 +54,7 @@ export interface CountrySelectDetails {
   event: Event;
 }
 
-interface SharedProps<Code extends string> {
+interface SharedProps<Code extends string> extends Pick<BaseCombobox.Portal.Props, "container"> {
   /** Codes to leave out. */
   exclude?: readonly Code[] | undefined;
   /** The likely ones, on top of the list. They stand in their place below too. */
@@ -60,7 +62,7 @@ interface SharedProps<Code extends string> {
   /** What shows once one is chosen. The list always has the names. Default `"name"`. */
   display?: "name" | "code" | undefined;
   /** The language of the names and of their order. Default: the visitor's. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Names in place of the browser's, by code. */
   names?: Readonly<Partial<Record<Code, string>>> | undefined;
   /**
@@ -90,8 +92,6 @@ interface SharedProps<Code extends string> {
   readOnly?: boolean | undefined;
   /** What the browser may fill in. Default `"country-name"`, or `"transaction-currency"`. */
   autoComplete?: string | undefined;
-  /** Where the list goes in the page. Default: the end of the body. */
-  container?: ComboboxContentProps["container"];
   /** Styles the frame. */
   className?: string | undefined;
 }
@@ -226,6 +226,9 @@ const RegionSelect = forwardRef<HTMLElement, RegionSelectProps>(function RegionS
     );
   };
 
+  /** What was typed since the list opened. */
+  const typed = useRef("");
+
   const hasFinger = useMediaQuery("(hover: none) and (pointer: coarse)");
   // The browser's select can't be read-only, and its list of several is hard to use with a finger.
   const isNative = !readOnly && (native === "auto" ? hasFinger && !multiple : native);
@@ -289,7 +292,15 @@ const RegionSelect = forwardRef<HTMLElement, RegionSelectProps>(function RegionS
           if (found && found !== value) change(found, details);
           return;
         }
+        typed.current = details.reason === "input-change" ? text : "";
         list.root.onInputValueChange(text, details);
+      }}
+      onOpenChange={(open, details) => {
+        list.root.onOpenChange(open, details);
+        // Somebody who wrote "Germany" and goes on with Tab has said which one it is.
+        const isLeft = details.reason === "focus-out" || details.reason === "outside-press";
+        const found = !open && isLeft && !multiple && list.find(typed.current);
+        if (found && found !== value) change(found, details);
       }}
       itemToStringLabel={display === "code" ? String : list.nameOf}
       name={name}

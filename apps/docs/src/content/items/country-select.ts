@@ -221,6 +221,11 @@ export default {
     { keys: "Letters", action: "Open the list and find a country. The best match is marked." },
     { keys: "Down Arrow or Up Arrow", action: "Opens the list and moves between countries." },
     { keys: "Enter", action: "Chooses the marked country." },
+    {
+      keys: "Tab",
+      action:
+        "Leaves the field. A whole name or code that was typed is chosen, and any other text is cleared.",
+    },
     { keys: "Escape", action: "Closes the list. In a closed one it clears the choice." },
   ],
   accessibility:
