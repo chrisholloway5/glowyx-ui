@@ -32,12 +32,21 @@ function nested(part: SelectorComponent): Selector[] {
   return "selectors" in part && part.selectors ? part.selectors : [];
 }
 
-/** The names of the utilities in the selector, however deep. */
-function utilities(selector: Selector): string[] {
+/** The names of the classes in the selector, however deep, without the markers. */
+function classes(selector: Selector): string[] {
   return selector.flatMap((part) => {
     if (part.type === "class") return marker.test(part.name) ? [] : [part.name];
-    return nested(part).flatMap(utilities);
+    return nested(part).flatMap(classes);
   });
+}
+
+/**
+ * The names of the utilities in the selector. A class that another one names, as
+ * `[&.flex-col]:shrink-0` does, is only what that utility looks for.
+ */
+function utilities(selector: Selector): string[] {
+  const names = classes(selector);
+  return names.filter((name) => !names.some((other) => other.includes(`.${name}`)));
 }
 
 /** The selector with `ours` behind the class `name`. */

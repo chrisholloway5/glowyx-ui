@@ -64,6 +64,19 @@ describe("scopeStyles", () => {
     );
   });
 
+  it("takes a class that the utility itself names as it is", () => {
+    expect(
+      scoped(
+        ":where(.\\[\\:where\\(\\&\\.flex-col\\)\\>\\*\\]\\:shrink-0.flex-col)>*{flex-shrink:0}",
+      ),
+    ).toBe(
+      `:where(.\\[\\:where\\(\\&\\.flex-col\\)\\>\\*\\]\\:shrink-0${ours}.flex-col)>*{flex-shrink:0}`,
+    );
+    expect(scoped(".\\[\\&_\\.icon\\]\\:p-0 .icon{padding:0}")).toBe(
+      `.\\[\\&_\\.icon\\]\\:p-0${ours} .icon{padding:0}`,
+    );
+  });
+
   it("leaves the tokens, our own element rules and keyframes alone", () => {
     const css =
       ":root,:host{--primary:red}.dark,:host(.dark){--primary:blue}:where(a[data-slot]){color:inherit}" +
@@ -72,9 +85,7 @@ describe("scopeStyles", () => {
   });
 
   it("stops at a selector with two classes that could be the utility", () => {
-    expect(() => scoped(".\\[\\&_\\.icon\\]\\:p-0 .icon{padding:0}")).toThrow(
-      "can't tell which class is ours in",
-    );
+    expect(() => scoped(".icon .p-0{padding:0}")).toThrow("can't tell which class is ours in");
   });
 
   // A shadow root has no @property defaults, so our elements there need them from the sheet itself.
