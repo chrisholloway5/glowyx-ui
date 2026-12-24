@@ -1,0 +1,14 @@
+{
+  "id": "file-minus",
+  "title": "File with minus",
+  "category": "files",
+  "tags": ["remove file", "delete", "take out", "document"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "badge-minus"
+    }
+  ]
+}

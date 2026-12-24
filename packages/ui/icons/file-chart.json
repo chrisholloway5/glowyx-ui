@@ -1,0 +1,23 @@
+{
+  "id": "file-chart",
+  "title": "Report file",
+  "category": "files",
+  "tags": ["report", "analytics", "statistics", "results"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 15.75, 8.25, 18]
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 18]
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 13.5, 15.75, 18]
+    }
+  ]
+}

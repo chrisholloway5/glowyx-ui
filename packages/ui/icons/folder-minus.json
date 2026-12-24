@@ -1,0 +1,14 @@
+{
+  "id": "folder-minus",
+  "title": "Folder with minus",
+  "category": "files",
+  "tags": ["remove folder", "delete directory", "take out", "remove from folder"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-minus"
+    }
+  ]
+}

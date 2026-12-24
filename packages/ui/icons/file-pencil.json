@@ -1,0 +1,14 @@
+{
+  "id": "file-pencil",
+  "title": "File edit",
+  "category": "files",
+  "tags": ["edit document", "write", "draft", "rename"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "badge-pencil"
+    }
+  ]
+}

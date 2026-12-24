@@ -1,0 +1,14 @@
+{
+  "id": "folder-star",
+  "title": "Favorite folder",
+  "category": "files",
+  "tags": ["favorite", "favourite", "important folder", "starred"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-star"
+    }
+  ]
+}

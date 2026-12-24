@@ -1,0 +1,30 @@
+{
+  "id": "clipboard-paste",
+  "title": "Paste",
+  "category": "files",
+  "tags": ["paste", "insert", "from clipboard", "put"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 16.5, 18, 3.75]
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 2.25, 7.5, 3, 1.5],
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 11.25, 10.5, 10.5, 2.25],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 14.25, 18.75, 14.25]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 17.25, 17.25, 17.25]
+    }
+  ]
+}

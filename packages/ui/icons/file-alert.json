@@ -1,0 +1,19 @@
+{
+  "id": "file-alert",
+  "title": "File with alert",
+  "category": "files",
+  "tags": ["file error", "warning", "corrupt", "attention"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 15]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 18.25, 1]
+    }
+  ]
+}

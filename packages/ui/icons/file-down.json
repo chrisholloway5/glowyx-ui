@@ -1,0 +1,16 @@
+{
+  "id": "file-down",
+  "title": "File download",
+  "category": "files",
+  "tags": ["download document", "export", "save file", "get"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "arrow-mini",
+      "turn": 90,
+      "move": [0, 3]
+    }
+  ]
+}
