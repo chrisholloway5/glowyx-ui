@@ -218,6 +218,13 @@ export default {
     { component: "DeliveryTrackerEvents", rows: eventsProps },
     { component: "DeliveryTrackerLabels", rows: labels },
   ],
+  panel: {
+    controls: {
+      DeliveryTracker: {
+        current: { options: ["ordered", "packed", "travelling", "delivered"] },
+      },
+    },
+  },
   variants: {
     axes: {
       variant: ["line", "bar"],
