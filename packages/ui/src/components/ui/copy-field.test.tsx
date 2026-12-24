@@ -205,6 +205,22 @@ describe("CopyField", () => {
     expect(text()).toHaveValue("sk_new");
   });
 
+  it("never shows the secret of the last text under the next one", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    refuses = true;
+    let give = (_: string) => {};
+    const loadSecret = () =>
+      new Promise<string>((done) => {
+        give = done;
+      });
+    const { rerender } = render(<CopyField label="Key" value="sk_…4f2a" loadSecret={loadSecret} />);
+    await press("Copy Key");
+    rerender(<CopyField label="Key" value="sk_…new1" loadSecret={loadSecret} />);
+    await act(async () => give(key));
+    expect(text()).toHaveValue("sk_…new1");
+    expect(screen.queryByText("Press Ctrl+C to copy")).toBeNull();
+  });
+
   it("is a tab stop for the text and one for each button, your own too", async () => {
     const renew = vi.fn();
     const { container } = render(

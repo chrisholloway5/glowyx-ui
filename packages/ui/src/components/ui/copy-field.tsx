@@ -195,10 +195,10 @@ export const CopyField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Copy
       setLoaded(null);
       setProblem(null);
     }
-    const first = useRef(value);
+    const latest = useRef(value);
     useEffect(() => {
-      if (first.current === value) return;
-      first.current = value;
+      if (latest.current === value) return;
+      latest.current = value;
       reset();
     }, [value, reset]);
 
@@ -271,6 +271,8 @@ export const CopyField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Copy
       // The function goes to the clipboard as it is: after an await, Safari refuses.
       const fetched = loadSecret !== undefined && loaded === null;
       const done = await copy(fetched ? fetchText : text, { near });
+      // Another text has come while this one was fetched: a secret must not show under its name.
+      if (latest.current !== value) return;
       if (done) {
         announce(words.copied);
         onCopied?.(text);
