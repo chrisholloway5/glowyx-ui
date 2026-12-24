@@ -35,7 +35,7 @@ const root = createRoot(document.getElementById("root")!);
 flushSync(() => root.render(<p>No picture yet</p>));
 
 /** A picture with a colour in each quarter: red and lime above, blue and yellow below. */
-function paint(width: number, height: number, type = "image/png"): Promise<Blob> {
+function paintQuarters(width: number, height: number, type = "image/png"): Promise<Blob> {
   const canvas = Object.assign(document.createElement("canvas"), { width, height });
   const context = canvas.getContext("2d") as CanvasRenderingContext2D;
   ["red", "lime", "blue", "yellow"].forEach((color, at) => {
@@ -46,7 +46,7 @@ function paint(width: number, height: number, type = "image/png"): Promise<Blob>
 }
 
 Object.assign(window, {
-  paint,
+  paintQuarters,
   actions,
   show: (props: ImageCropperProps, isInDialog = false) =>
     root.render(

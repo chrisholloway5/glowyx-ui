@@ -629,6 +629,18 @@
       ]
     },
     {
+      "name": "device-frame",
+      "type": "registry:ui",
+      "title": "Device Frame",
+      "description": "Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/device-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image",
       "type": "registry:ui",
       "title": "Image",
@@ -636,6 +648,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Lets people choose the part of a picture to keep, and gives back the file.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-cropper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4499,6 +4523,18 @@
       ]
     },
     {
+      "name": "use-image-colors",
+      "type": "registry:hook",
+      "title": "useImageColors",
+      "description": "Finds a picture's main colours, and tones of them that text can be read on.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-image-colors.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-image-status",
       "type": "registry:hook",
       "title": "useImageStatus",
@@ -5207,6 +5243,18 @@
       ]
     },
     {
+      "name": "crop-geometry",
+      "type": "registry:lib",
+      "title": "Crop Geometry",
+      "description": "The sums of a crop on a picture that is flipped and turned.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/crop-geometry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dashboard-math",
       "type": "registry:lib",
       "title": "Dashboard Math",
@@ -5598,6 +5646,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/icon-parts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "image-colors",
+      "type": "registry:lib",
+      "title": "Image Colors",
+      "description": "Finds the main colours in a picture's pixels, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/image-colors.ts",
           "type": "registry:lib"
         }
       ]

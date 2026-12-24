@@ -253,6 +253,10 @@
       "types": "./dist/lib/decimal-text.d.ts",
       "default": "./dist/lib/decimal-text.js"
     },
+    "./device-frame": {
+      "types": "./dist/components/ui/device-frame.d.ts",
+      "default": "./dist/components/ui/device-frame.js"
+    },
     "./dialog": {
       "types": "./dist/components/ui/dialog.d.ts",
       "default": "./dist/components/ui/dialog.js"
@@ -392,6 +396,14 @@
     "./image": {
       "types": "./dist/components/ui/image.d.ts",
       "default": "./dist/components/ui/image.js"
+    },
+    "./image-colors": {
+      "types": "./dist/lib/image-colors.d.ts",
+      "default": "./dist/lib/image-colors.js"
+    },
+    "./image-cropper": {
+      "types": "./dist/components/ui/image-cropper.d.ts",
+      "default": "./dist/components/ui/image-cropper.js"
     },
     "./image-export": {
       "types": "./dist/lib/image-export.d.ts",
@@ -1008,6 +1020,10 @@
     "./use-icon-motion": {
       "types": "./dist/hooks/use-icon-motion.d.ts",
       "default": "./dist/hooks/use-icon-motion.js"
+    },
+    "./use-image-colors": {
+      "types": "./dist/hooks/use-image-colors.d.ts",
+      "default": "./dist/hooks/use-image-colors.js"
     },
     "./use-image-status": {
       "types": "./dist/hooks/use-image-status.d.ts",

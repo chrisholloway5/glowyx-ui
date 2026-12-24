@@ -63,6 +63,7 @@ import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
 import createIconItem from "../content/items/create-icon.ts";
+import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
@@ -73,6 +74,7 @@ import datePresetsLinkItem from "../content/items/date-presets-link.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
+import deviceFrameItem from "../content/items/device-frame.ts";
 import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
@@ -269,6 +271,8 @@ import iconSwapItem from "../content/items/icon-swap.ts";
 import iconTileItem from "../content/items/icon-tile.ts";
 import illustrationItem from "../content/items/illustration.ts";
 import imageItem from "../content/items/image.ts";
+import imageColorsItem from "../content/items/image-colors.ts";
+import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
@@ -460,6 +464,7 @@ import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
 import useIconMotionItem from "../content/items/use-icon-motion.ts";
+import useImageColorsItem from "../content/items/use-image-colors.ts";
 import useImageStatusItem from "../content/items/use-image-status.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
@@ -569,7 +574,9 @@ export const items: readonly Item[] = [
   tableItem,
   tagItem,
   avatarExtrasItem,
+  deviceFrameItem,
   imageItem,
+  imageCropperItem,
   imagePlaceholderItem,
   mediaPlayerItem,
   waveformItem,
@@ -849,6 +856,7 @@ export const items: readonly Item[] = [
   useFullscreenItem,
   useHotkeyItem,
   useHydratedItem,
+  useImageColorsItem,
   useImageStatusItem,
   useIntervalItem,
   useInViewItem,
@@ -908,6 +916,7 @@ export const items: readonly Item[] = [
   copyTextItem,
   countTextItem,
   createIconItem,
+  cropGeometryItem,
   dashboardMathItem,
   dateFieldPartsItem,
   dateFormatItem,
@@ -942,6 +951,7 @@ export const items: readonly Item[] = [
   holdHiddenInputsItem,
   hotkeyItem,
   iconPartsItem,
+  imageColorsItem,
   imageExportItem,
   inputGroupContextItem,
   keepOpenOnToastPressItem,

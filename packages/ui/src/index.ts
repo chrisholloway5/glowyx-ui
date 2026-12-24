@@ -557,6 +557,14 @@ export {
   type DatePresetsProps,
 } from "./components/ui/date-presets.js";
 export {
+  DeviceFrame,
+  type DeviceFrameOwnProps,
+  type DeviceFrameProps,
+  DeviceFrameScreen,
+  type DeviceFrameScreenOwnProps,
+  type DeviceFrameScreenProps,
+} from "./components/ui/device-frame.js";
+export {
   Dialog,
   DialogClose,
   type DialogCloseProps,
@@ -722,6 +730,29 @@ export {
   type IllustrationProps,
 } from "./components/ui/illustration.js";
 export { Image, type ImageOwnProps, type ImageProps } from "./components/ui/image.js";
+export {
+  type ImageCrop,
+  ImageCropper,
+  type ImageCropperActions,
+  ImageCropperArea,
+  type ImageCropperAreaOwnProps,
+  type ImageCropperAreaProps,
+  type ImageCropperFileOptions,
+  type ImageCropperLabels,
+  type ImageCropperOwnProps,
+  type ImageCropperProps,
+  type ImageCropperRatio,
+  ImageCropperRatios,
+  type ImageCropperRatiosOwnProps,
+  type ImageCropperRatiosProps,
+  ImageCropperRotation,
+  type ImageCropperRotationProps,
+  ImageCropperZoom,
+  type ImageCropperZoomProps,
+  type ImageFlip,
+  type UseImageCropperReturn,
+  useImageCropper,
+} from "./components/ui/image-cropper.js";
 export {
   ImagePlaceholder,
   type ImagePlaceholderOwnProps,
@@ -1569,6 +1600,12 @@ export {
   useIconMotion,
 } from "./hooks/use-icon-motion.js";
 export {
+  type ImageColorsStatus,
+  type UseImageColorsOptions,
+  type UseImageColorsReturn,
+  useImageColors,
+} from "./hooks/use-image-colors.js";
+export {
   type ImageStatus,
   type UseImageStatusOptions,
   type UseImageStatusReturn,
@@ -1913,6 +1950,7 @@ export {
   matchesHotkey,
   parseHotkey,
 } from "./lib/hotkey.js";
+export { type ImageColor, type ImageColors, imageColors } from "./lib/image-colors.js";
 export {
   adjustMatrix,
   type ColorMatrix,

@@ -9,7 +9,7 @@ const load = fixture("../items/image-cropper.fixture");
 
 declare global {
   interface Window {
-    paint: (width: number, height: number, type?: string) => Promise<Blob>;
+    paintQuarters: (width: number, height: number, type?: string) => Promise<Blob>;
     show: (props: ImageCropperProps, isInDialog?: boolean) => void;
     actions: { current: ImageCropperActions };
   }
@@ -28,7 +28,7 @@ async function open(page: Page, props: Partial<ImageCropperProps> = {}, isInDial
   await load(page);
   await page.evaluate(
     async ({ props, isInDialog }) =>
-      window.show({ src: await window.paint(1200, 800), ...props }, isInDialog),
+      window.show({ src: await window.paintQuarters(1200, 800), ...props }, isInDialog),
     { props, isInDialog },
   );
   await expect.poll(async () => (await state(page)).status).toBe("loaded");
@@ -189,7 +189,7 @@ test("the file has the pixels under the frame, of a photo taken on its side too"
 }, async ({ page }) => {
   await load(page);
   await page.evaluate(async () => {
-    const flat = await window.paint(80, 40, "image/jpeg");
+    const flat = await window.paintQuarters(80, 40, "image/jpeg");
     // An EXIF block that says "turn me a quarter clockwise", put in behind the file's first two bytes.
     const exif = [0xff, 0xe1, 0, 34, 69, 120, 105, 102, 0, 0, 77, 77, 0, 42, 0, 0, 0, 8, 0, 1];
     exif.push(1, 18, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0);

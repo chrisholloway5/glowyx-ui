@@ -77,7 +77,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Avatar Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-extras/) | Avatars in more sizes and shapes, with a corner mark or a name beside them. |
+| [Device Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
+| [Image Cropper](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
 | [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Media Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Waveform](https://chrisholloway5.github.io/glowyx-ui/docs/components/waveform/) | Draws a recording's loudness to seek in, or a voice while somebody speaks. |
@@ -427,6 +429,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useFullscreen](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fullscreen/) | Shows one element over the whole screen, and says when that begins and ends. |
 | [useHotkey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hotkey/) | Runs something on a shortcut such as mod+k, on every keyboard layout. |
 | [useHydrated](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hydrated/) | Tells whether React has taken over the page, for what only a browser knows. |
+| [useImageColors](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-image-colors/) | Finds a picture's main colours, and tones of them that text can be read on. |
 | [useImageStatus](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-image-status/) | Says whether a picture is loading, loaded or broken, on server-rendered pages too. |
 | [useInterval](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-interval/) | Repeats something at a steady pace, and rests when you want it to. |
 | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/) | Whether an element is on screen. |
