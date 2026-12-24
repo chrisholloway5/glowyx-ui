@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  type BarrelEntry,
   buildItem,
   collectDependencies,
   cssVarsFor,
@@ -227,23 +228,63 @@ describe("registry lib", () => {
   });
 
   it("maps every name the barrel exports to its file and item", () => {
-    expect(parseBarrel(barrelSource, barrelItems)).toEqual(barrel);
+    const missing = () => {
+      throw new Error("no such file");
+    };
+    expect(parseBarrel(barrelSource, barrelItems, missing)).toEqual(barrel);
     // The item is the one that lists the file, whatever the file is called.
     const button = packageItem("button", "components/ui/button.tsx", "lib/button-variants.ts");
     expect(
-      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button]),
+      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button], missing),
     ).toEqual(new Map([["buttonVariants", { path: "lib/button-variants.ts", item: "button" }]]));
     const kbd = 'export { Kbd } from "./components/ui/kbd.js";';
-    expect(() => parseBarrel(kbd, barrelItems)).toThrow(
+    expect(() => parseBarrel(kbd, barrelItems, missing)).toThrow(
       new Error("components/ui/kbd is exported from glowyx-ui, but no registry item ships it"),
     );
-    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems)).toEqual(barrel);
+    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems, missing)).toEqual(barrel);
   });
 
   // Whoever copies the source has @base-ui/react, and imports the provider from there.
-  it("leaves out what only the package needs", () => {
-    const provider = 'export { DirectionProvider } from "./lib/direction-provider.js";';
-    expect(parseBarrel(`${provider}\n${barrelSource}`, barrelItems)).toEqual(barrel);
+  it("takes what our file only passes on from the package that it is in", () => {
+    const index = `export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";\n${barrelSource}`;
+    const file = (text: string) => (path: string) => {
+      expect(path).toBe("packages/ui/src/lib/direction-provider.ts");
+      return text;
+    };
+    const names = parseBarrel(
+      index,
+      barrelItems,
+      file(
+        '/** Ours. */\nexport {\n  DirectionProvider,\n  type DirectionProviderProps,\n} from "@base-ui/react/direction-provider";\n',
+      ),
+    );
+    const from = "@base-ui/react/direction-provider";
+    expect(names).toEqual(
+      new Map<string, BarrelEntry>([
+        ...barrel,
+        ["DirectionProvider", { from }],
+        ["DirectionProviderProps", { from }],
+      ]),
+    );
+    expect(
+      splitBarrelImports(
+        'import { Card, DirectionProvider } from "glowyx-ui";',
+        "examples/a.tsx",
+        names,
+      ),
+    ).toEqual({
+      content: `import { Card } from "@/registry/glowyx/ui/card";\nimport { DirectionProvider } from "${from}";`,
+      registryNames: ["card"],
+    });
+
+    // A file with code of its own has to be in an item, and so has what passes on another of ours.
+    for (const text of [
+      `export { DirectionProvider } from "${from}";\nexport const own = 1;`,
+      'export { DirectionProvider } from "./own.js";',
+    ])
+      expect(() => parseBarrel(index, barrelItems, file(text))).toThrow(
+        "lib/direction-provider is exported from glowyx-ui, but no registry item ships it",
+      );
   });
 
   it("splits a glowyx-ui import into one import per source file", () => {

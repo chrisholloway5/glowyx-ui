@@ -36,7 +36,7 @@ const pkg = JSON.parse(read("packages/ui/package.json")) as {
 const tokensCss = read(`${SRC_ROOT}/styles/tokens.css`);
 const tokens = parseTokens(tokensCss);
 const wireframe = parseWireframe(tokensCss);
-const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
+const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items, read);
 
 mkdirSync(outDir, { recursive: true });
 for (const item of manifest.items) {

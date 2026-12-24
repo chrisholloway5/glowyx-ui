@@ -125,7 +125,7 @@ function writeMain(app: string, names: readonly string[]): { drawn: number; left
   const files = [...servedFiles(names, served, folders).keys()];
   const aliasOf = (path: string) => path.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
   const there = new Set(files.map(aliasOf));
-  const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
+  const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items, read);
   const examples = "apps/docs/src/examples";
   mkdirSync(join(app, "src/examples"), { recursive: true });
   const ours = readdirSync(join(repo, examples)).filter((file) => file.endsWith(".tsx"));

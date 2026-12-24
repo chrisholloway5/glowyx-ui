@@ -169,26 +169,48 @@ function namesIn(braces: string): string[] {
 }
 
 /** Where a name exported from glowyx-ui comes from. */
-export interface BarrelEntry {
-  /** Its source file, such as `"components/ui/card.tsx"`. */
-  path: string;
-  /** The registry item that ships that file, such as `"card"`. */
-  item: string;
-}
+export type BarrelEntry =
+  | {
+      /** Its source file, such as `"components/ui/card.tsx"`. */
+      path: string;
+      /** The registry item that ships that file, such as `"card"`. */
+      item: string;
+    }
+  /** The module of a package that ours only passes on, such as `"@base-ui/react/direction-provider"`. */
+  | { from: string };
 
 /** The barrel's one form of export: a name it renames, or exports another way, isn't read. */
 const BARREL_EXPORT = /^export\s+(?:type\s+)?\{([^}]*)\}\s*from\s*(["'])([^"']+)\2/gm;
 
 /**
- * What index.ts passes on from Base UI for people who install the package. Whoever copies the
- * source has @base-ui/react already, so no item ships these, and no block imports them from us.
+ * The names that a source file does nothing but pass on from a package, each with that package's
+ * module. No item ships such a file: whoever copies our source imports from the package itself.
  */
-const PACKAGE_ONLY = new Set(["lib/direction-provider"]);
+function passedOn(source: string): Map<string, BarrelEntry> | undefined {
+  const code = withoutComments(source);
+  if (code.replace(BARREL_EXPORT, "").replace(/;/g, "").trim() !== "") return undefined;
+  const statements = [...code.matchAll(BARREL_EXPORT)];
+  if (statements.some(({ 3: from = "" }) => from.startsWith("."))) return undefined;
+  return new Map(
+    statements.flatMap(({ 1: braces = "", 3: from = "" }) =>
+      namesIn(braces).map((name) => [name.replace(/^type /, ""), { from }] as const),
+    ),
+  );
+}
+
+function readOrNothing(read: (path: string) => string, path: string): string {
+  try {
+    return read(path);
+  } catch {
+    return "";
+  }
+}
 
 /** Every name packages/ui/src/index.ts exports, values and types, with where it comes from. */
 export function parseBarrel(
   indexSource: string,
   items: readonly ManifestItem[],
+  read: (path: string) => string,
 ): Map<string, BarrelEntry> {
   const shipped = new Map<string, BarrelEntry>();
   for (const item of items) {
@@ -201,11 +223,15 @@ export function parseBarrel(
   const code = withoutComments(indexSource);
   for (const [, braces = "", , specifier = ""] of code.matchAll(BARREL_EXPORT)) {
     const path = resolveRelative(specifier, "index.ts");
-    if (PACKAGE_ONLY.has(path)) continue;
     const entry = shipped.get(path);
-    if (!entry)
-      throw new Error(`${path} is exported from glowyx-ui, but no registry item ships it`);
-    for (const name of namesIn(braces)) barrel.set(name.replace(/^type /, ""), entry);
+    // Of a file with JSX there is no .ts, and then it does more than pass names on.
+    const others = entry ? undefined : passedOn(readOrNothing(read, `${SRC_ROOT}/${path}.ts`));
+    for (const name of namesIn(braces).map((each) => each.replace(/^type /, ""))) {
+      const from = entry ?? others?.get(name);
+      if (!from)
+        throw new Error(`${path} is exported from glowyx-ui, but no registry item ships it`);
+      barrel.set(name, from);
+    }
   }
   return barrel;
 }
@@ -231,7 +257,8 @@ const BARREL_IMPORT = /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glo
 
 /**
  * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so
- * a copied block uses the copied components. Any other string that names the library is refused.
+ * a copied block uses the copied components. A name that ours only passes on from a package comes from
+ * that package. Any other string that names the library is refused.
  * `registryNames` are the items those files are in.
  */
 export function splitBarrelImports(
@@ -253,7 +280,7 @@ export function splitBarrelImports(
       throw new Error(`${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`);
     }
     const [statement, type, braces = ""] = found;
-    const namesByPath = new Map<string, string[]>();
+    const namesByModule = new Map<string, string[]>();
     for (const name of namesIn(braces)) {
       const exported = name.replace(/^type /, "").replace(/ as .+$/, "");
       const entry = barrel.get(exported);
@@ -261,11 +288,12 @@ export function splitBarrelImports(
         throw new Error(
           `${repoPath} imports "${exported}" from glowyx-ui, which its barrel doesn't export`,
         );
-      registryNames.add(entry.item);
-      namesByPath.set(entry.path, [...(namesByPath.get(entry.path) ?? []), name]);
+      if ("item" in entry) registryNames.add(entry.item);
+      const from = "item" in entry ? aliasFor(entry.path) : entry.from;
+      namesByModule.set(from, [...(namesByModule.get(from) ?? []), name]);
     }
-    const imports = [...namesByPath].map(([path, names]) =>
-      importStatement(type ? "import type" : "import", names, aliasFor(path)),
+    const imports = [...namesByModule].map(([from, names]) =>
+      importStatement(type ? "import type" : "import", names, from),
     );
     content += source.slice(copied, start) + imports.join("\n");
     copied = start + statement.length;
