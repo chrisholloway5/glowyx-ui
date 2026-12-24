@@ -88,7 +88,7 @@ export interface TimeZoneGroupsOptions {
   /** The moment whose offsets count: an ISO text with its zone, milliseconds or a Date. Default: now. */
   at?: InstantLike | undefined;
   /** The language of countries and names. Default: the environment's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Your own words. */
   labels?: Partial<TimeZoneSelectLabels> | undefined;
 }
@@ -403,7 +403,7 @@ export interface TimeZoneSelectOwnProps {
   /** Other words to find a zone by, such as the names of your offices there. */
   getSearchTerms?: ((zone: TimeZoneId) => readonly string[]) | undefined;
   /** The language of countries, names and times. Default: the reader's own, or what a DateSettingsProvider says. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** 12 for AM and PM, or 24. Default: the locale's. */
   hourCycle?: HourCycle | undefined;
   /** Your own words for those that the browser doesn't know. */
@@ -427,7 +427,7 @@ export interface TimeZoneSelectOwnProps {
     | ((open: boolean, details: BaseCombobox.Root.ChangeEventDetails) => void)
     | undefined;
   /** The element the list is rendered into. Default: the page's body. */
-  container?: ComboboxContentProps["container"];
+  container?: ComboboxContentProps["container"] | undefined;
 }
 
 export type TimeZoneSelectProps = TimeZoneSelectOwnProps &

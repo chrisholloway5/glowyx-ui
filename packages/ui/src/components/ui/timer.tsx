@@ -534,11 +534,11 @@ export interface TimerOwnProps extends UseTimerOptions {
   /** How finely it is shown. With reduced motion tenths show only while it stands still. Default `"second"`. */
   interval?: "second" | "tenth" | undefined;
   /** The language of what screen readers say. Default: the reader's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Your own words for the buttons, the laps and what is announced. */
   labels?: Partial<TimerLabels> | undefined;
   /** The parts. Default: the time, and the buttons to start and to reset. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type TimerProps = TimerOwnProps & Omit<HTMLAttributes<HTMLDivElement>, keyof TimerOwnProps>;

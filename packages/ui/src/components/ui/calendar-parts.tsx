@@ -583,9 +583,9 @@ export interface CalendarFrameOwnProps {
   /** What stands under the number of a day, such as a price. It has one short line. */
   renderDay?: ((date: PlainDate, state: CalendarDayState) => ReactNode) | undefined;
   /** What stands below the months, such as a CalendarLegend. */
-  footer?: ReactNode;
+  footer?: ReactNode | undefined;
   /** Your own arrangement of the parts, in place of the header and the months. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type CalendarFrameProps = CalendarFrameOwnProps &
@@ -1080,7 +1080,7 @@ export interface CalendarLegendOwnProps {
   /** What the marks mean, each with its tone, and with how many there are if you like. */
   items: readonly CalendarMark[];
   /** The language of the numbers. Default: the reader's own, or what a DateSettingsProvider says. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
 }
 
 export type CalendarLegendProps = CalendarLegendOwnProps &
