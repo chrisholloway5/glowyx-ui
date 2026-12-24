@@ -1,20 +1,19 @@
 import { expect, type Page, test } from "@playwright/test";
 import {
   animations,
-  effectPage,
   expectGoesOnFromPause,
+  itemPage,
   states,
   testEffectPage,
   worstContrast,
 } from "./page.js";
 
-const { open } = effectPage("waves");
+const { open } = itemPage("waves");
 testEffectPage("waves", open, { scene: "Hero", continuous: true });
 
-test("fills its section, lets clicks through, and is gone on paper and in forced colours", async ({
-  page,
-  browserName,
-}) => {
+test("fills its section, lets clicks through, and is gone on paper and in forced colours", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Hero");
   const section = page.locator("section");
   expect(await root.boundingBox()).toEqual(await section.boundingBox());
@@ -31,9 +30,9 @@ test("fills its section, lets clicks through, and is gone on paper and in forced
   await expect(root).toBeHidden();
 });
 
-test("paints three colours from the crest down, and one more on each nearer swell", async ({
-  page,
-}) => {
+test("paints three colours from the crest down, and one more on each nearer swell", {
+  tag: "@engines",
+}, async ({ page }) => {
   for (const [scene, colours] of [
     ["Bare", ["var(--glow-1)", "var(--glow-2)", "var(--glow-3)"]],
     ["Coloured", ["red", "blue", "lime"]],
@@ -58,9 +57,9 @@ test("paints three colours from the crest down, and one more on each nearer swel
   }
 });
 
-test("each swell moves at its own pace, and speed 2 halves the time of all three", async ({
-  page,
-}) => {
+test("each swell moves at its own pace, and speed 2 halves the time of all three", {
+  tag: "@engines",
+}, async ({ page }) => {
   for (const [scene, seconds] of [
     ["Bare", [34, 27, 20]],
     ["Quick", [17, 13.5, 10]],
@@ -114,7 +113,9 @@ async function hold(page: Page, share: number): Promise<void> {
   }, share);
 }
 
-test("shows its first frame when it stands still, and without script", async ({ page }) => {
+test("shows its first frame when it stands still, and without script", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 960, height: 480 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Bare");
@@ -133,11 +134,13 @@ test("shows its first frame when it stands still, and without script", async ({ 
   expect(await difference(page, still, await page.screenshot())).toBeGreaterThan(20);
 });
 
-test("pausing holds the frame it is on, and playing goes on from there", async ({ page }) => {
+test("pausing holds the frame it is on, and playing goes on from there", {
+  tag: "@engines",
+}, async ({ page }) => {
   await expectGoesOnFromPause(page, await open(page, "Hero"));
 });
 
-test("the end of a period is its beginning again", async ({ page }) => {
+test("the end of a period is its beginning again", { tag: "@engines" }, async ({ page }) => {
   await page.setViewportSize({ width: 960, height: 480 });
   await open(page, "Bare");
   await hold(page, 0);
@@ -148,7 +151,9 @@ test("the end of a period is its beginning again", async ({ page }) => {
 });
 
 for (const dark of [false, true]) {
-  test(`muted text stays readable anywhere on it, ${dark ? "dark" : "light"}`, async ({ page }) => {
+  test(`muted text stays readable anywhere on it, ${dark ? "dark" : "light"}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     test.setTimeout(90_000);
     for (const [width, height] of [
       [640, 288],
@@ -169,7 +174,9 @@ for (const dark of [false, true]) {
   });
 }
 
-test("a style sinks the swells, or hangs them from the top", async ({ page }) => {
+test("a style sinks the swells, or hangs them from the top", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 960, height: 480 });
   const near = page.locator("[data-waves-swell]").nth(2);
   // The highest crest of the near swell is 96 px above the root's lower edge.
@@ -185,7 +192,9 @@ test("a style sinks the swells, or hangs them from the top", async ({ page }) =>
 test.describe("in a very wide window", () => {
   test.use({ viewport: { width: 5120, height: 480 }, deviceScaleFactor: 1 });
 
-  test("all three swells reach the edge, at the end of their periods too", async ({ page }) => {
+  test("all three swells reach the edge, at the end of their periods too", {
+    tag: "@engines",
+  }, async ({ page }) => {
     test.setTimeout(90_000);
     await open(page, "Bare");
     for (const share of [0, 0.5, 0.99999]) {
