@@ -255,7 +255,7 @@ export const CopyField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Copy
       element.current?.select();
     });
 
-    async function copyAll(near: Element, event: Event) {
+    const copyAll = useStableCallback(async (near: Element, event: Event) => {
       setProblem(null);
       let text = loaded ?? value;
       let thrown: { error: unknown } | undefined;
@@ -286,7 +286,7 @@ export const CopyField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Copy
         const hasKeys = !matchMedia("(pointer: coarse)").matches;
         tell(words.refused(hasKeys ? (isApple() ? "⌘C" : "Ctrl+C") : null));
       }
-    }
+    });
 
     const text = {
       autoComplete: "off",

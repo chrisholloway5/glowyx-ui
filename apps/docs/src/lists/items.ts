@@ -96,9 +96,11 @@ import chartTooltipLinesItem from "../content/items/chart-tooltip-lines.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import chartZoomItem from "../content/items/chart-zoom.ts";
 import checkboxItem from "../content/items/checkbox.ts";
+import checkboxListItem from "../content/items/checkbox-list.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
 import choiceCardItem from "../content/items/choice-card.ts";
+import choiceChipsItem from "../content/items/choice-chips.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
 import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
@@ -121,6 +123,7 @@ import contrastCheckItem from "../content/items/contrast-check.ts";
 import conversationMarkerItem from "../content/items/conversation-marker.ts";
 import copyButtonItem from "../content/items/copy-button.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
+import copyFieldItem from "../content/items/copy-field.ts";
 import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
@@ -410,6 +413,7 @@ import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
+import mentionTextItem from "../content/items/mention-text.ts";
 import menuItem from "../content/items/menu.ts";
 import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
@@ -434,6 +438,7 @@ import observeSizeItem from "../content/items/observe-size.ts";
 import offsetBoxItem from "../content/items/offset-box.ts";
 import openCloseIconsItem from "../content/items/open-close-icons.ts";
 import openingHoursItem from "../content/items/opening-hours.ts";
+import opinionScaleItem from "../content/items/opinion-scale.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -758,11 +763,14 @@ export const items: readonly Item[] = [
   buttonGroupItem,
   characterCountItem,
   checkboxItem,
+  checkboxListItem,
   choiceCardItem,
+  choiceChipsItem,
   colorPickerItem,
   colorSwatchPickerItem,
   comboboxItem,
   copyButtonItem,
+  copyFieldItem,
   countrySelectItem,
   emailFieldItem,
   errorSummaryItem,
@@ -775,9 +783,11 @@ export const items: readonly Item[] = [
   inputGroupItem,
   labelItem,
   likeButtonItem,
+  mentionTextItem,
   nativeSelectItem,
   numberFieldItem,
   numberPadItem,
+  opinionScaleItem,
   otpFieldItem,
   passwordFieldItem,
   phoneInputItem,

@@ -64,6 +64,18 @@
       ]
     },
     {
+      "name": "checkbox-list",
+      "type": "registry:ui",
+      "title": "Checkbox List",
+      "description": "Checkboxes with select all, none of these, a limit and more on demand.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/checkbox-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "choice-card",
       "type": "registry:ui",
       "title": "Choice Card",
@@ -71,6 +83,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "choice-chips",
+      "type": "registry:ui",
+      "title": "Choice Chips",
+      "description": "Short options as chips to pick one or several, with counts and icons.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/choice-chips.tsx",
           "type": "registry:ui"
         }
       ]
@@ -119,6 +143,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "Copy Field",
+      "description": "Shows a link, a key or a command to take away, with a button that copies it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/copy-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -268,6 +304,18 @@
       ]
     },
     {
+      "name": "mention-text",
+      "type": "registry:ui",
+      "title": "Mention Text",
+      "description": "Shows a stored text with its mentions as names or links, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mention-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "native-select",
       "type": "registry:ui",
       "title": "Native Select",
@@ -299,6 +347,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/number-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "opinion-scale",
+      "type": "registry:ui",
+      "title": "Opinion Scale",
+      "description": "Asks for an opinion from 0 to 10, or in words from never to always.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/opinion-scale.tsx",
           "type": "registry:ui"
         }
       ]

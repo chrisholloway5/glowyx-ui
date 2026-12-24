@@ -15,11 +15,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Button Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
 | [Character Count](https://chrisholloway5.github.io/glowyx-ui/docs/components/character-count/) | Says how many characters or words are left in a field, and when it is too many. |
 | [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
+| [Checkbox List](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox-list/) | Checkboxes with select all, none of these, a limit and more on demand. |
 | [Choice Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
+| [Choice Chips](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-chips/) | Short options as chips to pick one or several, with counts and icons. |
 | [Color Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-picker/) | Chooses any colour by area, sliders, number, swatch or from the screen. |
 | [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
+| [Copy Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
 | [Country Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
 | [Email Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/email-field/) | An e-mail input that notices a mistyped provider and offers the right one. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
@@ -32,9 +35,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Input Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Like Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
+| [Mention Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
 | [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [Number Pad](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-pad/) | Large number keys for an amount or a code, at a till, on a tablet or a phone. |
+| [Opinion Scale](https://chrisholloway5.github.io/glowyx-ui/docs/components/opinion-scale/) | Asks for an opinion from 0 to 10, or in words from never to always. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
 | [Password Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
 | [Phone Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |

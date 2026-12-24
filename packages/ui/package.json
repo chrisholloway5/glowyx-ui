@@ -277,6 +277,10 @@
       "types": "./dist/components/ui/checkbox.d.ts",
       "default": "./dist/components/ui/checkbox.js"
     },
+    "./checkbox-list": {
+      "types": "./dist/components/ui/checkbox-list.d.ts",
+      "default": "./dist/components/ui/checkbox-list.js"
+    },
     "./chevron-toggle-icon": {
       "types": "./dist/components/icons/chevron-toggle-icon.d.ts",
       "default": "./dist/components/icons/chevron-toggle-icon.js"
@@ -288,6 +292,10 @@
     "./choice-card": {
       "types": "./dist/components/ui/choice-card.d.ts",
       "default": "./dist/components/ui/choice-card.js"
+    },
+    "./choice-chips": {
+      "types": "./dist/components/ui/choice-chips.d.ts",
+      "default": "./dist/components/ui/choice-chips.js"
     },
     "./choice-styles": {
       "types": "./dist/lib/choice-styles.d.ts",
@@ -364,6 +372,10 @@
     "./copy-check-icon": {
       "types": "./dist/components/icons/copy-check-icon.d.ts",
       "default": "./dist/components/icons/copy-check-icon.js"
+    },
+    "./copy-field": {
+      "types": "./dist/components/ui/copy-field.d.ts",
+      "default": "./dist/components/ui/copy-field.js"
     },
     "./copy-text": {
       "types": "./dist/lib/copy-text.d.ts",
@@ -781,6 +793,10 @@
       "types": "./dist/lib/media-time.d.ts",
       "default": "./dist/lib/media-time.js"
     },
+    "./mention-text": {
+      "types": "./dist/components/ui/mention-text.d.ts",
+      "default": "./dist/components/ui/mention-text.js"
+    },
     "./menu": {
       "types": "./dist/components/ui/menu.d.ts",
       "default": "./dist/components/ui/menu.js"
@@ -864,6 +880,10 @@
     "./opening-hours": {
       "types": "./dist/components/ui/opening-hours.d.ts",
       "default": "./dist/components/ui/opening-hours.js"
+    },
+    "./opinion-scale": {
+      "types": "./dist/components/ui/opinion-scale.d.ts",
+      "default": "./dist/components/ui/opinion-scale.js"
     },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",

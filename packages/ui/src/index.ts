@@ -842,6 +842,26 @@ export {
   type CheckboxProps,
 } from "./components/ui/checkbox.js";
 export {
+  CheckboxList,
+  CheckboxListAll,
+  type CheckboxListAllOwnProps,
+  type CheckboxListAllProps,
+  type CheckboxListChangeDetails,
+  CheckboxListItem,
+  type CheckboxListItemOwnProps,
+  type CheckboxListItemProps,
+  type CheckboxListLabels,
+  CheckboxListNone,
+  type CheckboxListNoneOwnProps,
+  type CheckboxListNoneProps,
+  type CheckboxListOption,
+  CheckboxListOther,
+  type CheckboxListOtherOwnProps,
+  type CheckboxListOtherProps,
+  type CheckboxListOwnProps,
+  type CheckboxListProps,
+} from "./components/ui/checkbox-list.js";
+export {
   CheckboxCard,
   type CheckboxCardProps,
   ChoiceCardDescription,
@@ -863,6 +883,18 @@ export {
   SwitchCard,
   type SwitchCardProps,
 } from "./components/ui/choice-card.js";
+export {
+  ChoiceChip,
+  type ChoiceChipOwnProps,
+  type ChoiceChipProps,
+  ChoiceChips,
+  type ChoiceChipsChangeDetails,
+  type ChoiceChipsLabels,
+  type ChoiceChipsMultipleProps,
+  type ChoiceChipsOwnProps,
+  type ChoiceChipsProps,
+  type ChoiceChipsSingleProps,
+} from "./components/ui/choice-chips.js";
 export {
   CircularProgress,
   CircularProgressLabel,
@@ -1033,6 +1065,13 @@ export {
   type CopyButtonOwnProps,
   type CopyButtonProps,
 } from "./components/ui/copy-button.js";
+export {
+  CopyField,
+  type CopyFieldLabels,
+  type CopyFieldOwnProps,
+  type CopyFieldProps,
+  type CopyFieldRevealedDetails,
+} from "./components/ui/copy-field.js";
 export {
   CountrySelect,
   type CountrySelectDetails,
@@ -1585,6 +1624,15 @@ export {
   type MediaSpeedProps,
 } from "./components/ui/media-player-options.js";
 export {
+  formatMention,
+  type Mention,
+  MentionText,
+  type MentionTextOwnProps,
+  type MentionTextProps,
+  type ParseMentionsOptions,
+  parseMentions,
+} from "./components/ui/mention-text.js";
+export {
   Menu,
   MenuCheckboxItem,
   type MenuCheckboxItemProps,
@@ -1799,6 +1847,14 @@ export {
   type OpeningHoursTableOwnProps,
   type OpeningHoursTableProps,
 } from "./components/ui/opening-hours.js";
+export {
+  OpinionScale,
+  type OpinionScaleChangeDetails,
+  type OpinionScaleOwnProps,
+  type OpinionScalePoint,
+  type OpinionScaleProps,
+  type OpinionScaleValue,
+} from "./components/ui/opinion-scale.js";
 export {
   OrderSummary,
   OrderSummaryHeader,
