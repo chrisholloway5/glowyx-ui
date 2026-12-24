@@ -3,6 +3,9 @@
 import { useCallback, useInsertionEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isPlainDate, type PlainDate } from "../lib/date-utils.js";
 
+// TypeScript has it by itself since 5.4. The type check of an app with an older one reads this file too.
+type NoInfer<T> = [T][T extends unknown ? 0 : never];
+
 /** How one value stands in the address. Make it with `addressField`. */
 export interface AddressField<T> {
   /** The value while the address has none. It is never written. */

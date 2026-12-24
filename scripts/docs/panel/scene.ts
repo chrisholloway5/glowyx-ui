@@ -109,8 +109,9 @@ function movesOf(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): Mov
     return { ...(!own && { part }), how: "always", ...(rows.loop && !own && { loop: part }) };
   }
   if (item.kind !== "effect") return undefined;
+  // One with a `duration` alone, such as Flip Card, waits for the pointer or a press: nothing would play.
   const plays = item.props.some(
-    ({ component, rows }) => scene.tags.has(component) && ("duration" in rows || "replay" in rows),
+    ({ component, rows }) => scene.tags.has(component) && "replay" in rows,
   );
   return plays ? { how: "once" } : undefined;
 }

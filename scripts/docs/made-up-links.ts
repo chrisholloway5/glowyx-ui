@@ -8,13 +8,22 @@ import { hasPage, itemHref } from "../../apps/docs/src/content/kinds.ts";
 
 const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 
-/** The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/. */
+/**
+ * The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/, and
+ * `${pages[sign]}/${id}` every one under an address that the code names elsewhere.
+ */
 export function addressesIn(code: string): RegExp[] {
-  return [...code.matchAll(/"((?:#|\/(?!\/))[^"\n]*)"|`((?:#|\/(?!\/))[^`\n]*)`/g)].map(
-    ([, plain, made]) => {
-      const parts = plain === undefined ? (made ?? "").split(/\$\{[^}]*\}/) : [plain];
-      return new RegExp(`^${parts.map(literal).join(".+")}$`);
+  const plain = [...code.matchAll(/"((?:#|\/(?!\/))[^"\n]*)"/g)].map(([, address = ""]) => address);
+  const made = [...code.matchAll(/`((?:\$\{[^}`]*\})?(?:#|\/(?!\/))[^`\n]*)`/g)].flatMap(
+    ([, address = ""]) => {
+      const [first = "", ...rest] = address.split(/\$\{[^}]*\}/);
+      if (first) return [[first, ...rest]];
+      const [next = "", ...others] = rest;
+      return plain.map((start) => [start + next, ...others]);
     },
+  );
+  return [...plain.map((address) => [address]), ...made].map(
+    (parts) => new RegExp(`^${parts.map(literal).join(".+")}$`),
   );
 }
 

@@ -37,12 +37,12 @@ function library(files: Record<string, string>): string {
 const tokens = "packages/ui/src/tokens";
 
 describe("variableRows", () => {
-  it("gives each variable once, in one of the groups, with a sentence", () => {
+  it("gives each variable once, in one of the groups, with more than a word about it", () => {
     const names = rows.map(({ name }) => name);
     expect(new Set(names).size).toBe(names.length);
     for (const { name, group, what } of rows) {
       expect(Object.keys(variableGroups), name).toContain(group);
-      expect(what, name).toMatch(/^[A-Z].{8,}\.$/);
+      expect(what, name).toMatch(/^[A-Z]\S* .+\.$/);
     }
   });
 

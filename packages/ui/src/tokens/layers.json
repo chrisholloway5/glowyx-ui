@@ -44,7 +44,7 @@
     },
     "glowyx-layer-dialog": {
       "type": "number",
-      "description": "Dialogs.",
+      "description": "Dialogs, over what covers the page.",
       "derives": "50"
     },
     "glowyx-layer-popup": {

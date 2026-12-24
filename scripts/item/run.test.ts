@@ -6,10 +6,10 @@ const item = (...args: string[]) =>
   spawnSync(process.execPath, [join(import.meta.dirname, "run.ts"), ...args], { encoding: "utf8" });
 
 describe("npm run item", () => {
-  it("passes a piece that is complete, and ends with that", () => {
+  it("tells what the live panel of a piece shows, passes one that is complete, and ends with that", () => {
     const { status, stdout } = item("button", "--only", "files");
     expect(stdout).toMatch(
-      /^button \(component, forms\)\n {2}ok {4}files +\d\.\ds\nPASS button in \d+s\n$/,
+      /^button \(component, forms\)\n {2}live panel: usage, .+: switch, .+\n {2}ok {4}files +\d\.\ds\nPASS button in \d+s\n$/s,
     );
     expect(status).toBe(0);
   }, 60_000);

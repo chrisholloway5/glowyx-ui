@@ -145,7 +145,7 @@ const timer: PropDocs<UseTimerReturn> = {
 const button = {
   text: "Takes every prop of",
   label: "Button",
-  href: "/components/button",
+  href: "/docs/components/button/",
 };
 
 export default {

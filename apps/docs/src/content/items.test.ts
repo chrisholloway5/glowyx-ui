@@ -2,15 +2,19 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
+import { propsTableId } from "../site/props-table";
 import type { Item } from "./item";
-import { hasPage, isDrawn } from "./kinds";
+import { hasPage, isDrawn, itemHref } from "./kinds";
+import { allPages } from "./pages";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";
 import { partsNote, renderNote } from "./shared/parts";
+import { SITE_URL } from "./site";
 import { usageSnippet } from "./snippets";
 import { plainThemeCss, readThemeCss } from "./theme-css";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
 const drawn = items.filter(isDrawn);
+const paths: string[] = allPages(items).map(({ path }) => path);
 const withUsage = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
 /** Every name that people import, with the piece whose file it comes from. */
 const homes = new Map(
@@ -80,6 +84,20 @@ describe("every entry", () => {
   it.each(drawn)("$id: has rows in each of its props tables", ({ props }) => {
     for (const { component, rows } of props)
       expect(Object.keys(rows).length, component).toBeGreaterThan(0);
+  });
+
+  it.each(drawn)("$id: leads from its props tables to what is there", (item) => {
+    const { props, notes = [] } = item;
+    const tables = props.map(({ component }) => propsTableId(component));
+    const parts = ["props", ...tables, ...notes.map(({ id }) => id)];
+    // Two with one address, and a link would lead to the wrong one.
+    expect(new Set(parts).size).toBe(parts.length);
+    for (const href of props.flatMap(({ inherits }) => inherits?.href ?? [])) {
+      const { origin, pathname, hash } = new URL(href, `${SITE_URL}${itemHref(item)}`);
+      if (origin !== SITE_URL) continue;
+      expect(paths).toContain(pathname);
+      if (hash && pathname === itemHref(item)) expect(parts).toContain(hash.slice(1));
+    }
   });
 });
 

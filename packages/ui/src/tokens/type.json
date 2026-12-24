@@ -74,7 +74,7 @@
     },
     "glowyx-size-6xl": {
       "type": "size",
-      "description": "Displays.",
+      "description": "Displays: the words that open a page.",
       "derives": "3rem"
     },
     "glowyx-size-7xl": {
