@@ -68,6 +68,7 @@ const EDGE = 8;
 const KEY_ZOOM = 1.5;
 /** Longer than a glide, in ms. */
 const SOON = 500;
+const isSoonAfter = (time: number) => Date.now() - time < SOON;
 
 /** Two maps that put these places at the same points are the same map. */
 const placesOf = (map: GeoView) =>
@@ -101,7 +102,7 @@ export function useMapFrame({
     disabled: !zoom,
     // A step during another glide looked at a view that was on its way.
     onViewCommitted: (next) => {
-      if (Date.now() - stepped.current < SOON) bringIn(next);
+      if (isSoonAfter(stepped.current)) bringIn(next);
     },
   });
   const { view } = pan;
@@ -174,6 +175,7 @@ export function useMapFrame({
     if (reached === null) return;
     stepped.current = Date.now();
     bringIn(view);
+    // eslint-disable-next-line -- only a step brings a mark in; a drag may leave it behind
   }, [reached]);
 
   const onKeyDown = (event: KeyboardEvent) => {

@@ -11,7 +11,7 @@ import {
   Plus,
   Scan,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import type { PanZoomView, UsePanZoomReturn } from "../../hooks/use-pan-zoom.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { isApple } from "../../lib/hotkey.js";
@@ -166,7 +166,12 @@ export function ZoomControls({
     if (hint && around) return watchWheel(around, setHinted);
   }, [hint]);
 
-  const button = (name: string, Icon: LucideIcon, disabled: boolean, press: () => void) => (
+  const button = (
+    name: string,
+    Icon: LucideIcon,
+    disabled: boolean,
+    press: (event: MouseEvent<HTMLElement>) => void,
+  ) => (
     <Button
       key={name}
       variant="ghost"
@@ -186,8 +191,8 @@ export function ZoomControls({
   const half = { x: 0.5 / (view.zoom * fills.x), y: 0.5 / (view.zoom * fills.y) };
   const move = (name: string, Icon: LucideIcon, axis: "x" | "y", way: 1 | -1) => {
     const left = way < 0 ? view[axis] : 1 - view[axis];
-    return button(name, Icon, half[axis] > 0.5 - NEAR || left < half[axis] + NEAR, () => {
-      const around = ref.current?.parentElement;
+    return button(name, Icon, half[axis] > 0.5 - NEAR || left < half[axis] + NEAR, (event) => {
+      const around = event.currentTarget.closest('[data-slot="zoom-controls"]')?.parentElement;
       if (!around) return;
       if (axis === "x") panBy?.(way * around.clientWidth * MOVE, 0);
       else panBy?.(0, way * around.clientHeight * MOVE);
