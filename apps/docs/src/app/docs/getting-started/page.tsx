@@ -254,7 +254,7 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="json" code={aliases} />
 
-        <SubHeading>With a Tailwind prefix, or Tailwind CSS v3</SubHeading>
+        <SubHeading>If your Tailwind has a prefix, or is v3</SubHeading>
         <P>
           Copied components don&apos;t work there. The CLI leaves most of our classes without your
           prefix, and v3 doesn&apos;t know all of them.{" "}
