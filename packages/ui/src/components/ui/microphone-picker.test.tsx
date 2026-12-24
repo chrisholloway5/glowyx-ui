@@ -147,6 +147,30 @@ describe("MicrophonePicker", () => {
     );
   });
 
+  it("gives the form the chosen one also while the browser doesn't tell the names", async () => {
+    render(
+      <form data-testid="form">
+        <MicrophonePicker name="microphone" defaultValue="head" />
+      </form>,
+    );
+    await screen.findByRole("button", { name: "Allow microphone" });
+    const form = screen.getByTestId("form") as HTMLFormElement;
+    expect(new FormData(form).getAll("microphone")).toEqual(["head"]);
+  });
+
+  it("doesn't send back to a device that is gone when the last one goes too", async () => {
+    state = "granted";
+    const active = vi.fn();
+    render(<MicrophonePicker defaultValue="head" onActiveDeviceChange={active} />);
+    await picker();
+    await plug([webcam]);
+    expect(active.mock.calls).toEqual([[""]]);
+    await plug([]);
+    expect(active.mock.calls).toEqual([[""]]);
+    await plug([webcam, headset]);
+    expect(active.mock.calls).toEqual([[""], ["head"]]);
+  });
+
   it("listens to the chosen one only while the list is open", async () => {
     state = "granted";
     const change = vi.fn();

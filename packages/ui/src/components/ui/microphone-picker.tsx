@@ -18,6 +18,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { Button } from "./button.js";
+import { FormValue } from "./form-value.js";
 import { Select, SelectItem, SelectTrigger, SelectValue } from "./select.js";
 
 /** `"input"` for microphones, `"output"` for speakers and headphones. */
@@ -502,16 +503,18 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
     const [asked, setAsked] = useState(false);
     const chosenNow = useRef(false);
     const trigger = useRef<HTMLButtonElement>(null);
+    const allow = useRef<HTMLButtonElement>(null);
 
     const missing = value !== "" && devices.length > 0 && !devices.some((one) => one.id === value);
     const active = missing ? "" : value;
     const used = useRef(value);
     const tell = useStableCallback(onActiveDeviceChange);
     useEffect(() => {
-      if (used.current === active) return;
+      // Without any device it isn't there either.
+      if (devices.length === 0 || used.current === active) return;
       used.current = active;
       tell(active);
-    }, [active, tell]);
+    }, [active, devices, tell]);
 
     const chosenName = valueLabel ?? names.get(value);
     const textOf = (device: AudioDevice) =>
@@ -640,40 +643,53 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
             </BaseSelect.Portal>
           </Select>
         ) : (
-          <>
-            <Button
-              variant={variant}
-              size={size}
-              data-slot="microphone-picker-allow"
-              loading={pending}
-              disabled={disabled || hopeless}
-              focusableWhenDisabled={hopeless}
-              aria-describedby={`${id}-hint`}
-              className={cn("max-w-full justify-start", !quiet && "rounded-md px-3 font-normal")}
-              onClick={() => {
-                setAsked(true);
-                request();
-              }}
-            >
-              {error ? <OffIcon aria-hidden="true" /> : <Icon aria-hidden="true" />}
-              <span data-slot="microphone-picker-text" className="truncate">
-                {hopeless ? labels.none : error ? labels.tryAgain : labels.allow}
-              </span>
-            </Button>
-            <p
-              key={error}
-              id={`${id}-hint`}
-              data-slot="microphone-picker-hint"
-              // What a press brought is said at once. What was so from the start is found by reading.
-              role={asked && error ? "alert" : undefined}
-              className={cn(
-                "text-muted-foreground text-xs/relaxed wrap-break-word",
-                quiet && "max-w-64",
-              )}
-            >
-              {error ? labels.problems[error] : labels.allowHint}
-            </p>
-          </>
+          // The form gets what was chosen on the last visit also while nobody can choose.
+          <FormValue value={value} name={name} disabled={disabled} focusRef={allow}>
+            {(field) => (
+              <>
+                <Button
+                  ref={allow}
+                  variant={variant}
+                  size={size}
+                  data-slot="microphone-picker-allow"
+                  loading={pending}
+                  disabled={field.disabled || hopeless}
+                  focusableWhenDisabled={hopeless && !field.disabled}
+                  aria-describedby={[`${id}-hint`, field["aria-describedby"]]
+                    .filter(Boolean)
+                    .join(" ")}
+                  onFocus={field.onFocus}
+                  onBlur={field.onBlur}
+                  className={cn(
+                    "max-w-full justify-start",
+                    !quiet && "rounded-md px-3 font-normal",
+                  )}
+                  onClick={() => {
+                    setAsked(true);
+                    request();
+                  }}
+                >
+                  {error ? <OffIcon aria-hidden="true" /> : <Icon aria-hidden="true" />}
+                  <span data-slot="microphone-picker-text" className="truncate">
+                    {hopeless ? labels.none : error ? labels.tryAgain : labels.allow}
+                  </span>
+                </Button>
+                <p
+                  key={error}
+                  id={`${id}-hint`}
+                  data-slot="microphone-picker-hint"
+                  // What a press brought is said at once. What was so from the start is found by reading.
+                  role={asked && error ? "alert" : undefined}
+                  className={cn(
+                    "text-muted-foreground text-xs/relaxed wrap-break-word",
+                    quiet && "max-w-64",
+                  )}
+                >
+                  {error ? labels.problems[error] : labels.allowHint}
+                </p>
+              </>
+            )}
+          </FormValue>
         )}
       </div>
     );
