@@ -371,17 +371,22 @@ test("toast.promise settles when the function that makes its message throws", as
         throw new Error(`no ${outcome} message`);
       };
       const save = new Promise((resolve, reject) => {
-        setTimeout(outcome === "resolve" ? resolve : reject, 50);
+        Object.assign(window, { settle: outcome === "resolve" ? resolve : reject });
       });
       const messages = { loading: "Saving", success: message, error: message };
       window.show.promise(save, messages).catch(() => {});
     }, outcome);
+  // The test settles the promise itself: the loading toast has to be seen first, however slow the page is.
+  const settle = () => page.evaluate(() => (window as unknown as { settle: () => void }).settle());
   await start("reject");
+  await expect(toasts(page)).toHaveText("Saving");
+  await settle();
   await expect(toasts(page)).toHaveText("Error");
   await page.evaluate(() => window.show.dismiss());
   await expect(toasts(page)).toHaveCount(0);
   await start("resolve");
   await expect(toasts(page)).toHaveText("Saving");
+  await settle();
   await expect(toasts(page)).toHaveCount(0);
   expect(errors).toEqual(["no reject message", "no resolve message"]);
 });
