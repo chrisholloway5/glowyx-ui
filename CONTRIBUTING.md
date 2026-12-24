@@ -42,7 +42,7 @@ npm run verify      # what CI runs, except the tests on React 18 and the docs bu
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
-`npm run verify` also tests in a browser. Install it once with `npx playwright install chromium`.
+`npm run verify` also tests in browsers. Install them once with `npx playwright install chromium firefox webkit`.
 
 Requirements: Node.js 22.18 or newer and npm 10 or newer.
 
