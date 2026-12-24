@@ -235,6 +235,9 @@ export const ProductCardImage = forwardRef<HTMLImageElement, ProductCardImagePro
       // White behind a cut-out becomes the ground.
       imageClassName: cn(fit === "contain" && "p-[8%] mix-blend-multiply", imageClassName),
     } as const;
+    // These are the first picture's own, and a srcSet or a darkSrc would win over hoverSrc.
+    // eslint-disable-next-line -- they are only kept out of the rest
+    const { id: _, srcSet: __, darkSrc: ___, fallbackSrc: ____, ...secondProps } = shared;
     return (
       <span
         data-slot="product-card-image"
@@ -271,7 +274,7 @@ export const ProductCardImage = forwardRef<HTMLImageElement, ProductCardImagePro
             )}
           >
             <Image
-              {...shared}
+              {...secondProps}
               src={hoverSrc}
               alt=""
               loading="eager"
@@ -515,7 +518,7 @@ export const ProductCardSkeleton = forwardRef<HTMLDivElement, ProductCardSkeleto
     { orientation = "vertical", variant = "plain", size = "md", ratio, lines = 1, ...props },
     ref,
   ) {
-    const others = Array.from({ length: Math.max(0, lines - 1) }, (_, i) => i);
+    const others = Array.from({ length: lines - 1 }, (_, i) => i);
     const element = usePart(
       "div",
       "product-card-skeleton",

@@ -397,14 +397,17 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Address Display](https://chrisholloway5.github.io/glowyx-ui/docs/components/address-display/) | Writes a postal address the way its country does, as text or a card to choose. |
 | [Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
 | [Cart Line](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
+| [Checkout Section](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkout-section/) | One step of a checkout: open to fill in, then folded to what was entered. |
 | [Coupon Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/coupon-field/) | Takes a discount code, checks it, and lists the codes that count. |
 | [Delivery Tracker](https://chrisholloway5.github.io/glowyx-ui/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
 | [Order Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
 | [Pay Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
 | [Payment Field Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-field-frame/) | Makes a payment provider's own card fields look and behave like your other fields. |
 | [Payment Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-mark/) | A small neutral mark for a way to pay: card, bank, wallet, invoice or cash. |
+| [Pickup Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/pickup-picker/) | Finds a shop or a parcel station near by, with its hours, distance and stock. |
 | [Price](https://chrisholloway5.github.io/glowyx-ui/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://chrisholloway5.github.io/glowyx-ui/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
+| [Product Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/product-card/) | One product in a list: picture, name, price, stars, colours and a quick add. |
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
 | [Returns Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |

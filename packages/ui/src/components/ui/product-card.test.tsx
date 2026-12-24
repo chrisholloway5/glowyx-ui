@@ -111,6 +111,30 @@ describe("the second picture", () => {
     media.mockRestore();
   });
 
+  it("is its own, and not one of the first one's other sizes or modes", () => {
+    render(
+      <ProductCard>
+        <ProductCardMedia>
+          <ProductCardImage
+            id="first"
+            src="/shirt.jpg"
+            srcSet="/shirt-800.jpg 800w"
+            darkSrc="/shirt-dark.jpg"
+            fallbackSrc="/shirt-old.jpg"
+            hoverSrc="/shirt-back.jpg"
+          />
+        </ProductCardMedia>
+      </ProductCard>,
+    );
+    fireEvent.pointerEnter(screen.getByRole("article"), { pointerType: "mouse" });
+    const second = slot("product-card-second")?.querySelectorAll("img") ?? [];
+    expect([...second].map((img) => img.getAttribute("src"))).toEqual(["/shirt-back.jpg"]);
+    expect(second[0]).not.toHaveAttribute("srcset");
+    expect(document.querySelectorAll("#first")).toHaveLength(1);
+    fireEvent.error(second[0] as HTMLImageElement);
+    expect(pictures()).not.toContain("/shirt-old.jpg");
+  });
+
   it("shows only once it is there", () => {
     render(<Shirt />);
     fireEvent.pointerEnter(screen.getByRole("article"), { pointerType: "mouse" });
@@ -166,9 +190,11 @@ it("is a plain name without an address", () => {
 });
 
 it("has a skeleton with as many lines, which nobody hears", () => {
-  render(<ProductCardSkeleton lines={3} data-testid="wait" />);
+  const { rerender } = render(<ProductCardSkeleton lines={3} data-testid="wait" />);
   expect(screen.getByTestId("wait")).toHaveAttribute("aria-hidden", "true");
   expect(document.querySelectorAll("[data-slot=product-card-meta]")).toHaveLength(2);
+  rerender(<ProductCardSkeleton lines={0} />);
+  expect(slot("product-card-meta")).toBeNull();
 });
 
 it("draws the picture on a server", () => {

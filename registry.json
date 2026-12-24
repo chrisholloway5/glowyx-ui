@@ -3813,6 +3813,18 @@
       ]
     },
     {
+      "name": "checkout-section",
+      "type": "registry:ui",
+      "title": "Checkout Section",
+      "description": "One step of a checkout: open to fill in, then folded to what was entered.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/checkout-section.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "coupon-field",
       "type": "registry:ui",
       "title": "Coupon Field",
@@ -3885,6 +3897,18 @@
       ]
     },
     {
+      "name": "pickup-picker",
+      "type": "registry:ui",
+      "title": "Pickup Picker",
+      "description": "Finds a shop or a parcel station near by, with its hours, distance and stock.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pickup-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "price",
       "type": "registry:ui",
       "title": "Price",
@@ -3904,6 +3928,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/price-tiers.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "Product Card",
+      "description": "One product in a list: picture, name, price, stars, colours and a quick add.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-card.tsx",
           "type": "registry:ui"
         }
       ]

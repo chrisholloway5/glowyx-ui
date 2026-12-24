@@ -313,6 +313,10 @@
       "types": "./dist/components/ui/checkbox-list.d.ts",
       "default": "./dist/components/ui/checkbox-list.js"
     },
+    "./checkout-section": {
+      "types": "./dist/components/ui/checkout-section.d.ts",
+      "default": "./dist/components/ui/checkout-section.js"
+    },
     "./chevron-toggle-icon": {
       "types": "./dist/components/icons/chevron-toggle-icon.d.ts",
       "default": "./dist/components/icons/chevron-toggle-icon.js"
@@ -1141,6 +1145,10 @@
       "types": "./dist/components/ui/photo-collage.d.ts",
       "default": "./dist/components/ui/photo-collage.js"
     },
+    "./pickup-picker": {
+      "types": "./dist/components/ui/pickup-picker.d.ts",
+      "default": "./dist/components/ui/pickup-picker.js"
+    },
     "./pie-chart": {
       "types": "./dist/components/charts/pie-chart.d.ts",
       "default": "./dist/components/charts/pie-chart.js"
@@ -1196,6 +1204,10 @@
     "./process-steps": {
       "types": "./dist/components/ui/process-steps.d.ts",
       "default": "./dist/components/ui/process-steps.js"
+    },
+    "./product-card": {
+      "types": "./dist/components/ui/product-card.d.ts",
+      "default": "./dist/components/ui/product-card.js"
     },
     "./product-illustrations": {
       "types": "./dist/components/ui/product-illustrations.d.ts",

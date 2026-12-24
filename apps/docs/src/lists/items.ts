@@ -111,6 +111,7 @@ import chartUtilsItem from "../content/items/chart-utils.ts";
 import chartZoomItem from "../content/items/chart-zoom.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import checkboxListItem from "../content/items/checkbox-list.ts";
+import checkoutSectionItem from "../content/items/checkout-section.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
 import choiceCardItem from "../content/items/choice-card.ts";
@@ -527,6 +528,7 @@ import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import photoCollageItem from "../content/items/photo-collage.ts";
 import pickerPartsItem from "../content/items/picker-parts.ts";
+import pickupPickerItem from "../content/items/pickup-picker.ts";
 import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
@@ -547,6 +549,7 @@ import priceItem from "../content/items/price.ts";
 import priceTiersItem from "../content/items/price-tiers.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import processStepsItem from "../content/items/process-steps.ts";
+import productCardItem from "../content/items/product-card.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
@@ -1186,14 +1189,17 @@ export const items: readonly Item[] = [
   addressDisplayItem,
   cartButtonItem,
   cartLineItem,
+  checkoutSectionItem,
   couponFieldItem,
   deliveryTrackerItem,
   orderSummaryItem,
   payButtonItem,
   paymentFieldFrameItem,
   paymentMarkItem,
+  pickupPickerItem,
   priceItem,
   priceTiersItem,
+  productCardItem,
   quantityStepperItem,
   ratingSummaryItem,
   returnsPickerItem,

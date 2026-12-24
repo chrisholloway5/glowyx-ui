@@ -20,18 +20,18 @@ const top =
   '<path d="M290 182h44q18 0 18 18t-18 18h-44z"/><circle cx="200" cy="200" r="106"/><circle cx="200" cy="200" r="92" fill="#000" opacity=".25"/><circle cx="200" cy="200" r="86" fill="#5b3a29"/>';
 
 const products = [
-  { name: "Stoneware mug, moss", price: "16.00", color: "#75876a" },
-  { name: "Stoneware mug, clay", price: "16.00", color: "#b9785c" },
+  { id: "mug-moss", name: "Stoneware mug, moss", price: "16.00", color: "#75876a" },
+  { id: "mug-clay", name: "Stoneware mug, clay", price: "16.00", color: "#b9785c" },
 ];
 
 export default function ProductCardSecondPicture() {
   return (
     <MoneyProvider currency="EUR" locale="en-IE">
       <ul className="grid w-full max-w-xl grid-cols-2 gap-5">
-        {products.map(({ name, price, color }) => (
-          <ProductCard key={name} render={<li />} variant="elevated">
+        {products.map(({ id, name, price, color }) => (
+          <ProductCard key={id} render={<li />} variant="elevated">
             <ProductCardBody>
-              <ProductCardTitle href={`#${name.at(-1)}`}>{name}</ProductCardTitle>
+              <ProductCardTitle href={`#${id}`}>{name}</ProductCardTitle>
               <ProductCardMeta>Holds 300 ml</ProductCardMeta>
             </ProductCardBody>
             <ProductCardFooter>
