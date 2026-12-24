@@ -38,8 +38,9 @@
 
 /*
  * Words from comments, props and slot names that no component has as a class. Take a word off when
- * one does. isolate, h-72 and max-h-72 are words from comments too, and stay: the docs tell people to
- * put them on our components.
+ * one does. isolate, h-72 and max-h-72 are words from comments too, and stay, for a className on our
+ * own components: the docs give a ScrollArea a height with the last two, and a Card needs isolate to
+ * keep an Aurora inside it in front of its background.
  */
 @source not inline("blur container filter hidden inline outline ring shadow shrink sticky table table-caption table-cell table-row transform transition");
 
