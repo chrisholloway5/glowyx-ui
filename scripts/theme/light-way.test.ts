@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -154,6 +155,14 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
     expect([...utilities(css)].sort()).toEqual(["bg-primary", "p-8"]);
     expect(css).toMatch(/\.bg-primary \{\s*background-color: var\(--primary\);/);
     expect(css).toContain("--primary: var(--glowyx-light-primary, oklch(");
+  });
+
+  // In these numbers: Getting started, "With Tailwind, only what you use".
+  it("has under 10 kB with Button alone, and more than 150 kB with every piece's classes", () => {
+    const kilobytes = (css: string) => gzipSync(css).length / 1000;
+    const button = compiled(copied, themeOnly, rest, sourceLine(filesOf("button")));
+    expect(kilobytes(button)).toBeLessThan(10);
+    expect(kilobytes(compiled(copied, themeAndClasses))).toBeGreaterThan(150);
   });
 
   it("gets no more where the package is linked, with the line that leaves the rest out", () => {

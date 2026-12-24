@@ -148,8 +148,9 @@ export const guide: Guide = {
           <SubHeading id="only-what-you-use">With Tailwind, only what you use</SubHeading>
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
-            never use too. To keep them out, take <InlineCode>theme-only.css</InlineCode>, which has
-            the same theme, and add one line for each component:
+            never use too: more than 150 kB of CSS, gzipped. <InlineCode>theme-only.css</InlineCode>{" "}
+            has the same theme and leaves the classes to you. With Button alone, the whole
+            stylesheet is then under 10 kB. Add one line for each component:
           </P>
           <CodeBlock
             lang="css"
@@ -162,7 +163,8 @@ ${sourceLine(files.button ?? [])}`}
           />
           <P>
             The last line names the files that Button needs, itself first. Leave the others as they
-            are. The paths suit a stylesheet in a folder beside{" "}
+            are. Each component's page has its line, under Installation, in “For a smaller
+            stylesheet”. The paths suit a stylesheet in a folder beside{" "}
             <InlineCode>node_modules</InlineCode>, such as <InlineCode>src</InlineCode> or{" "}
             <InlineCode>app</InlineCode>.
           </P>
