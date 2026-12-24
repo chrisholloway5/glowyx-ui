@@ -27,7 +27,7 @@ function Columns() {
           }}
         />
         <span
-          className="absolute h-0.5 bg-foreground ring-1 ring-card"
+          className="absolute border-foreground border-t-2 ring-1 ring-card"
           style={{ left: `${x(row) - band / 3}%`, width: `${(band / 3) * 2}%`, top: `${y(goal)}%` }}
         />
       </div>

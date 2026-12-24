@@ -18,7 +18,7 @@ function Dots() {
       return (
         <span
           key={`${row} ${index}`}
-          className="absolute size-3 -translate-1/2 rounded-full"
+          className="absolute size-3 -translate-1/2 rounded-full forced-colors:bg-[CanvasText]!"
           style={{ left: `${x}%`, top: `${y}%`, background: color }}
         />
       );

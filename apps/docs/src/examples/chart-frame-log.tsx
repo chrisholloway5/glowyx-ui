@@ -17,7 +17,7 @@ function Pins() {
     return (
       <span
         key={row}
-        className="absolute bottom-0 w-px -translate-x-1/2 bg-foreground/30"
+        className="absolute bottom-0 w-px -translate-x-1/2 bg-foreground/30 forced-colors:bg-[CanvasText]"
         style={{ left: `${x}%`, top: `${y}%` }}
       >
         <span className="absolute -start-1.5 -top-1.5 size-3 rounded-full bg-chart-4 forced-colors:bg-[CanvasText]" />

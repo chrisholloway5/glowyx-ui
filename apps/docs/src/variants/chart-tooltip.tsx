@@ -14,7 +14,7 @@ export default function ChartTooltipVariant({
   return (
     <div className="@container relative h-40 w-88 max-w-[calc(100vw-3rem)] rounded-md border border-border">
       <span
-        className="absolute size-2.5 -translate-1/2 rounded-full bg-chart-1"
+        className="absolute size-2.5 -translate-1/2 rounded-full bg-chart-1 forced-colors:bg-[CanvasText]"
         style={{ left: "25%", top: "80%" }}
       />
       <ChartTooltip x={25} y={80} placement={placement} title="March">

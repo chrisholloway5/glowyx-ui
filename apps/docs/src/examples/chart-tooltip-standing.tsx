@@ -4,7 +4,7 @@ export default function ChartTooltipStanding() {
   return (
     <div className="@container relative h-48 w-full max-w-md rounded-lg border border-border">
       <span
-        className="absolute size-3 -translate-1/2 rounded-full bg-chart-1"
+        className="absolute size-3 -translate-1/2 rounded-full bg-chart-1 forced-colors:bg-[CanvasText]"
         style={{ left: "50%", top: "75%" }}
       />
       <ChartTooltip
