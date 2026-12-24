@@ -185,6 +185,12 @@ describe("chart pages", () => {
     expect(JSON.stringify(charts)).not.toMatch(/data cursor/i);
   });
 
+  it("gives a centred donut a width, which auto margins take away in a grid or a flex column", () => {
+    const text = charts.find((doc) => doc.slug === "donut-chart")?.notes?.[0]?.text;
+    expect(text).toContain('`className="mx-auto w-full max-w-sm"`');
+    expect(text).toContain('`style={{ width: "100%", maxWidth: "24rem", marginInline: "auto" }}`');
+  });
+
   it("says how to size a sparkline with and without Tailwind", () => {
     const sparkline = charts.find((doc) => doc.slug === "sparkline");
     // styles.css has no w-16, so without Tailwind that class would leave a sparkline no width.
