@@ -522,6 +522,39 @@ test("the block page previews the dashboard at phone width", async ({ page }) =>
   await expect(page.locator("main h1")).toHaveText("Overview");
 });
 
+test("nothing on the block page takes focus under the site header", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  await page.getByRole("tab", { name: "Preview" }).focus();
+  const stops: string[] = [];
+  const hidden: string[] = [];
+  // As far as the first link after the preview and the installation.
+  while (!stops.includes("Toggle Group") && stops.length < 40) {
+    await page.keyboard.press("Tab");
+    const stop = await page.evaluate(() => {
+      const header = document.querySelector("body > header") as HTMLElement;
+      const focused = document.activeElement as HTMLElement;
+      const name = focused.textContent.trim();
+      const covered =
+        focused.getBoundingClientRect().top < header.getBoundingClientRect().bottom - 0.5;
+      return { name, covered };
+    });
+    stops.push(stop.name);
+    if (stop.covered) hidden.push(stop.name.slice(0, 40));
+  }
+  expect(stops).toEqual(expect.arrayContaining(["Full", "Open full page", "Getting started"]));
+  expect(stops).toContain("Toggle Group");
+  expect(hidden).toEqual([]);
+});
+
+test("a link to a section leaves its heading just under the site header", async ({ page }) => {
+  await page.goto("/docs/blocks/analytics-dashboard/#make-it-yours");
+  const heading = page.getByRole("heading", { name: "Make it yours" });
+  const bottom = (await page.locator("body > header").boundingBox())?.height ?? 0;
+  await expect.poll(async () => (await heading.boundingBox())?.y).toBeGreaterThan(bottom);
+  expect((await heading.boundingBox())?.y).toBeLessThan(bottom + 60);
+});
+
 test("the block page shows the code and three ways to install it", async ({ page }) => {
   await page.goto("/docs/blocks/analytics-dashboard/");
   await page.getByRole("tab", { name: "Code" }).click();
