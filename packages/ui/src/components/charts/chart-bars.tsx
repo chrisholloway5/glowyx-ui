@@ -54,7 +54,7 @@ const plainFills: Partial<Record<NonNullable<ChartBarsProps["fill"]>, string>> =
 };
 
 /** Rounded at the end that says the value, and at both where the bar floats. */
-const corner = "calc(var(--radius)/4)";
+const corner = "var(--glowyx-chart-bar-radius, calc(var(--radius)/4))";
 function cornersOf(upright: boolean, down: boolean, outer: boolean, floats: boolean): string {
   const [end, start] = [outer ? corner : "0", floats ? corner : "0"];
   // From the top left, clockwise.

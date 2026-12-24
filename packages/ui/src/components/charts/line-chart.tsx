@@ -165,7 +165,7 @@ function LineMarks({
               className={
                 zero
                   ? "stroke-foreground/30 [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
-                  : "stroke-border [vector-effect:non-scaling-stroke]"
+                  : "stroke-border [vector-effect:non-scaling-stroke] [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)]"
               }
             />
           );
@@ -203,7 +203,7 @@ function LineMarks({
               .join("")}
             strokeDasharray={lineDashes[s % 5] || undefined}
             strokeLinecap={s % 5 === 2 ? "round" : undefined}
-            className="fill-none stroke-2 stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
+            className="fill-none stroke-(length:--glowyx-chart-line-width,2px) stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
             style={colorOf(item.color)}
           />
         ))}
@@ -219,7 +219,7 @@ function LineMarks({
                 data-slot="line-chart-point"
                 data-series={item.key}
                 aria-hidden="true"
-                className="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                className="pointer-events-none absolute size-(--glowyx-chart-dot-size,--spacing(1.5)) -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
                 style={{ ...colorOf(item.color), left: `${point.x}%`, top: `${point.y}%` }}
               />
             );
@@ -294,7 +294,7 @@ const PlainChart = forwardRef<HTMLElement, ErasedLineChartProps>(function LineCh
   return usePart(
     "figure",
     "line-chart",
-    "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-xs",
+    "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
     {
       // Without a frame there is nothing of the frame's among them.
       ...(props as Omit<PartProps<"figure">, "children">),

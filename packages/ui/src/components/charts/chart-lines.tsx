@@ -106,7 +106,7 @@ export function ChartLines({
   curve = "linear",
   gaps = "break",
   points = "none",
-  strokeWidth = 2,
+  strokeWidth,
 }: ChartLinesProps) {
   const frame = useChartFrame("ChartLines");
   const series = shownSeries(frame, keys, "ChartLines");
@@ -134,13 +134,16 @@ export function ChartLines({
               .filter((run) => run.length > 1)
               .map((run) => curvePath(run, curve))
               .join("")}
-            strokeWidth={item.muted ? 1 : strokeWidth}
+            strokeWidth={item.muted ? 1 : (strokeWidth ?? 2)}
             strokeDasharray={item.muted ? undefined : item.dash || undefined}
             strokeLinecap={item.cap === "round" && !item.muted ? "round" : undefined}
             strokeLinejoin="round"
             className={cn(
               thinLine,
               item.muted ? "stroke-muted-foreground/60" : "stroke-(--chart-color)",
+              !item.muted &&
+                strokeWidth === undefined &&
+                "[:where(&)]:[stroke-width:var(--glowyx-chart-line-width,revert-layer)]",
               faded(item),
             )}
             style={colorOf(item.color)}
@@ -164,7 +167,7 @@ export function ChartLines({
               data-series={item.key}
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]",
+                "pointer-events-none absolute size-(--glowyx-chart-dot-size,--spacing(1.5)) -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]",
                 item.muted && "bg-muted-foreground/60",
                 faded(item),
               )}
@@ -414,7 +417,7 @@ function Layers({ keys, curve = "linear", fill = "soft" }: ChartAreasProps) {
                 d={pathOf(s, "band")}
                 className={cn(
                   "fill-(--chart-color)",
-                  fill === "soft" && "[fill-opacity:0.25]",
+                  fill === "soft" && "[fill-opacity:var(--glowyx-chart-area-strength,0.25)]",
                   faded(item),
                 )}
                 style={colorOf(item.color)}

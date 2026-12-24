@@ -1674,8 +1674,8 @@ function PlotShell({ children }: { children: ReactNode }) {
             "pointer-events-none [position:sticky] inset-x-0 z-1 h-[calc(100%-var(--chart-foot))] w-[100cqi] self-start rounded-md [grid-area:1/1]",
             // A scroll box would cut one that lies outside.
             rowWidth
-              ? "peer-focus-visible:outline-[3px] peer-focus-visible:outline-ring peer-focus-visible:-outline-offset-[3px]"
-              : "peer-focus-visible:outline-hidden peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring",
+              ? "peer-focus-visible:outline-(length:--glowyx-ring-width,3px) peer-focus-visible:outline-ring peer-focus-visible:-outline-offset-[3px]"
+              : "peer-focus-visible:outline-hidden peer-focus-visible:ring-(length:--glowyx-ring-width,3px) peer-focus-visible:ring-ring",
           )}
         />
         <div

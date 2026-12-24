@@ -110,8 +110,10 @@ interface PlainProps extends Omit<PartProps<"figure">, "children" | "defaultValu
 }
 
 const rootClasses = {
-  vertical: "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-xs",
-  horizontal: "relative @container flex min-w-0 flex-col gap-3 text-xs",
+  vertical:
+    "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
+  horizontal:
+    "relative @container flex min-w-0 flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
 };
 
 const percent = (n: number) => `${round(n)}%`;
@@ -186,7 +188,7 @@ function BarMarks({
               className={
                 zero
                   ? "stroke-foreground/30 [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
-                  : "stroke-border [vector-effect:non-scaling-stroke]"
+                  : "stroke-border [vector-effect:non-scaling-stroke] [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)]"
               }
             />
           );
@@ -226,8 +228,8 @@ function BarMarks({
                 // The edge at zero holds it, because borders can make a small bar taller than its value.
                 className={
                   value < 0
-                    ? "relative self-start rounded-b-[calc(var(--radius)/4)] transition-[height,top]"
-                    : "relative rounded-t-[calc(var(--radius)/4)] transition-[height,bottom]"
+                    ? "relative self-start rounded-b-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[height,top]"
+                    : "relative rounded-t-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[height,bottom]"
                 }
                 style={{
                   ...(value < 0 ? { top: percent(baseline) } : { bottom: percent(100 - baseline) }),
@@ -313,8 +315,8 @@ function BarRows({
                     className={cn(
                       "col-start-1 h-4 @md:col-start-2",
                       value < 0
-                        ? "justify-self-end rounded-s-[calc(var(--radius)/4)] transition-[margin-inline-end,width]"
-                        : "rounded-e-[calc(var(--radius)/4)] transition-[margin-inline-start,width]",
+                        ? "justify-self-end rounded-s-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[margin-inline-end,width]"
+                        : "rounded-e-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[margin-inline-start,width]",
                     )}
                     style={{
                       ...(value < 0

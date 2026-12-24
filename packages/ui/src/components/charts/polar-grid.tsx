@@ -220,7 +220,7 @@ export function PolarGrid({
                   className: cn(
                     "[vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]",
                     fraction < 1
-                      ? "stroke-border forced-colors:opacity-40"
+                      ? "stroke-border [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)] forced-colors:opacity-40"
                       : "stroke-foreground/25",
                   ),
                 };
@@ -253,7 +253,7 @@ export function PolarGrid({
                       y1={from.y}
                       x2={to.x}
                       y2={to.y}
-                      className="stroke-border [vector-effect:non-scaling-stroke] data-active:stroke-foreground/30 forced-colors:stroke-[CanvasText] forced-colors:not-data-active:opacity-40"
+                      className="stroke-border [vector-effect:non-scaling-stroke] [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)] data-active:stroke-foreground/30 forced-colors:stroke-[CanvasText] forced-colors:not-data-active:opacity-40"
                     />
                   );
                 })}

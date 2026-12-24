@@ -502,7 +502,7 @@ export function ChartGrid({ lines = "value", dashed = false }: ChartGridProps) {
               data-slot={`${slot}-index-line`}
               {...ends(place, upright)}
               strokeDasharray={dash}
-              className="stroke-border [vector-effect:non-scaling-stroke]"
+              className="stroke-border [vector-effect:non-scaling-stroke] [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)]"
             />
           ))}
       {lines === "index"
@@ -518,7 +518,9 @@ export function ChartGrid({ lines = "value", dashed = false }: ChartGridProps) {
                 strokeDasharray={zero ? undefined : dash}
                 className={cn(
                   "[vector-effect:non-scaling-stroke]",
-                  zero ? "stroke-foreground/30 forced-colors:stroke-[CanvasText]" : "stroke-border",
+                  zero
+                    ? "stroke-foreground/30 forced-colors:stroke-[CanvasText]"
+                    : "stroke-border [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)]",
                 )}
               />
             );

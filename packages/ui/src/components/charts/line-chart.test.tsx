@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { LineChart, type LineChartProps, type LineChartSeries } from "./line-chart.js";
 
 interface Visit {
@@ -362,12 +363,14 @@ describe("LineChart", () => {
     expect(svg).toHaveAttribute("preserveAspectRatio", "none");
     expect(svg).toHaveAttribute("aria-hidden", "true");
     for (const line of all("line-chart-line")) {
-      expect(line).toHaveClass(
-        "fill-none",
-        "stroke-2",
-        "stroke-(--chart-color)",
-        "[vector-effect:non-scaling-stroke]",
-        "forced-colors:stroke-[CanvasText]",
+      expect(defaultClasses(line)).toEqual(
+        expect.arrayContaining([
+          "fill-none",
+          "stroke-2",
+          "stroke-(--chart-color)",
+          "[vector-effect:non-scaling-stroke]",
+          "forced-colors:stroke-[CanvasText]",
+        ]),
       );
     }
   });
@@ -507,15 +510,17 @@ describe("LineChart", () => {
       />,
     );
     const figure = screen.getByRole("figure", { name: "Revenue" });
-    expect(figure).toHaveClass(
-      "h-80",
-      "relative",
-      "@container",
-      "flex",
-      "min-w-0",
-      "flex-col",
-      "gap-3",
-      "text-xs",
+    expect(defaultClasses(figure)).toEqual(
+      expect.arrayContaining([
+        "h-80",
+        "relative",
+        "@container",
+        "flex",
+        "min-w-0",
+        "flex-col",
+        "gap-3",
+        "text-xs",
+      ]),
     );
     expect(figure).not.toHaveClass("h-64");
     expect(ref.current).toBe(figure);

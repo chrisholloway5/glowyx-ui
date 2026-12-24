@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import {
   barFills,
   type ChartSeries,
@@ -134,7 +135,7 @@ describe("BarChart", () => {
     expect(positive).toHaveAttribute("data-sign", "positive");
     expect(percent(positive, "bottom")).toBeCloseTo(100 - y(0), 2);
     expect(percent(positive, "height")).toBeCloseTo(y(0) - y(80), 2);
-    expect(positive).toHaveClass(roundedTop);
+    expect(defaultClasses(positive)).toEqual(expect.arrayContaining([roundedTop]));
     expect(positive).not.toHaveClass(roundedBottom);
 
     const negative = all("bar-chart-bar", groups[2])[0];
@@ -143,7 +144,7 @@ describe("BarChart", () => {
     expect(percent(negative, "top")).toBeCloseTo(y(0), 2);
     expect(negative?.style.bottom).toBe("");
     expect(percent(negative, "height")).toBeCloseTo(y(-30) - y(0), 2);
-    expect(negative).toHaveClass("self-start", roundedBottom);
+    expect(defaultClasses(negative)).toEqual(expect.arrayContaining(["self-start", roundedBottom]));
     expect(negative).not.toHaveClass(roundedTop);
   });
 
@@ -428,7 +429,7 @@ describe("BarChart", () => {
     expect(bars.map((bar) => percent(bar, "width"))).toEqual([100, 50, 25]);
     for (const bar of bars) {
       expect(bar).toHaveAttribute("data-sign", "positive");
-      expect(bar).toHaveClass(roundedEnd);
+      expect(defaultClasses(bar)).toEqual(expect.arrayContaining([roundedEnd]));
       expect(bar).not.toHaveClass(roundedStart);
     }
   });
@@ -451,7 +452,9 @@ describe("BarChart", () => {
     expect(percent(lost, "margin-inline-end")).toBe(75);
     expect(lost?.style.marginInlineStart).toBe("");
     expect(percent(lost, "width")).toBe(25);
-    expect(lost).toHaveClass("justify-self-end", roundedStart);
+    expect(defaultClasses(lost)).toEqual(
+      expect.arrayContaining(["justify-self-end", roundedStart]),
+    );
     expect(lost).not.toHaveClass(roundedEnd);
   });
 
@@ -616,7 +619,7 @@ describe("BarChart", () => {
     );
     const figure = screen.getByRole("figure", { name: "Customers" });
     const shared = ["relative", "@container", "flex", "min-w-0", "flex-col", "text-xs"];
-    expect(figure).toHaveClass("h-80", "gap-3", ...shared);
+    expect(defaultClasses(figure)).toEqual(expect.arrayContaining(["h-80", "gap-3", ...shared]));
     expect(figure).not.toHaveClass("h-64");
     expect(ref.current).toBe(figure);
 
@@ -633,7 +636,7 @@ describe("BarChart", () => {
         locale="en-US"
       />,
     );
-    expect(ref.current).toHaveClass("gap-6", ...shared);
+    expect(defaultClasses(ref.current)).toEqual(expect.arrayContaining(["gap-6", ...shared]));
     expect(ref.current).not.toHaveClass("h-64");
     expect(ref.current).not.toHaveClass("gap-3");
   });

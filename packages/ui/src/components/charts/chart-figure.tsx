@@ -217,7 +217,10 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
   return usePart(
     "figure",
     slot,
-    cn("relative @container flex min-w-0 break-inside-avoid flex-col gap-3 text-xs", classes),
+    cn(
+      "relative @container flex min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
+      classes,
+    ),
     {
       ...props,
       onFocus: (event: FocusEvent<HTMLElement>) => {
@@ -258,7 +261,7 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
               data-slot={`${slot}-empty`}
               tabIndex={-1}
               className={cn(
-                "wrap-anywhere relative flex min-h-16 flex-1 items-center justify-center rounded-md text-center text-muted-foreground text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                "wrap-anywhere relative flex min-h-16 flex-1 items-center justify-center rounded-md text-center text-muted-foreground text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                 loading && "animate-pulse bg-muted motion-reduce:animate-none forced-colors:border",
               )}
             >
@@ -355,7 +358,7 @@ export function ChartFigurePlot({
       <span
         data-slot={`${slot}-ring`}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-1 rounded-md peer-focus-visible:outline-hidden peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring"
+        className="pointer-events-none absolute inset-0 z-1 rounded-md peer-focus-visible:outline-hidden peer-focus-visible:ring-(length:--glowyx-ring-width,3px) peer-focus-visible:ring-ring"
       />
       {children}
     </div>

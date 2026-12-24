@@ -199,7 +199,7 @@ export type ChartLegendProps = ChartLegendOwnProps &
 const SHOWN = 8;
 
 const itemButton =
-  "-mx-1 flex min-h-6 min-w-6 cursor-pointer items-center gap-1.5 rounded-sm px-1 text-start transition-colors duration-150 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none";
+  "-mx-1 flex min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 rounded-sm px-1 text-start transition-colors duration-150 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none";
 
 export interface ChartLegendItemProps {
   item: ChartLegendSeries;
