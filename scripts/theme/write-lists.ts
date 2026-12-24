@@ -73,7 +73,7 @@ export function tokensList(library: Library): string {
   }));
   return `export interface TokenRow {
   name: string;
-  type: "color" | "size" | "radius" | "shadow" | "time" | "ease" | "font" | "number" | "keyword";
+  type: "color" | "size" | "radius" | "shadow" | "time" | "ease" | "font" | "number" | "gradient" | "keyword";
   description: string;
   /** The default theme's, for one that changes with the mode. */
   light?: string;
@@ -97,12 +97,14 @@ export const tokenGroups: readonly TokenRows[] = ${JSON.stringify(groups)};`;
 }
 
 /** A theme's source for a mode, a step of a colour scale or the text on it, and a named style. */
-const OWN_VALUE = /--glowyx-(?:(?:light|dark)-[\w-]+|[a-z]+-(?:a?\d+|on))\s*:|@utility\s/g;
+const OWN_VALUE =
+  /--glowyx-(?:(?:light|dark)-[\w-]+|[a-z]+-(?:a?\d+|on))\s*:|@utility\s(?!radial-|shadow-(?:step|role|inset)-)/g;
 
 /**
  * How many variables there are, each once however many modes it has, and how many ready values and styles
  * for them: each colour of a theme by day and by night, the wireframe mode's, each step of a colour scale,
- * and each `@utility`, which is how a file names a shadow or a gradient.
+ * and each `@utility`, which is how a file names a shadow or a gradient. A second class for the same style
+ * isn't counted: a gradient from a point, and the theme's own shadows, which are variables already.
  */
 export function themeCounts(library: Library) {
   const groups = groupsOf(library);

@@ -29,7 +29,10 @@ export function entryPointProblems(
   ]);
   const themes = Array.from(
     files,
-    (file) => file.match(/^\.\/dist\/(theme-only|colors|(?:themes|colors)\/[^/]+)\.css$/)?.[1],
+    (file) =>
+      file.match(
+        /^\.\/dist\/(theme-only|colors|(?:themes\/(?:plain\/)?|colors\/)[^/]+)\.css$/,
+      )?.[1],
   )
     .filter((name) => name !== undefined)
     .map((name) => `${name}.css`);

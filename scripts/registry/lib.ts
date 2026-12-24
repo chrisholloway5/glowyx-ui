@@ -73,6 +73,8 @@ function pathUnder(root: string, repoPath: string): string | undefined {
  */
 export function outputPathFor(repoPath: string): string {
   const srcRelPath = pathUnder(SRC_ROOT, repoPath);
+  if (srcRelPath?.endsWith(".css"))
+    return `registry/${NAMESPACE}/styles/${posix.basename(srcRelPath)}`;
   if (srcRelPath) return registryPathFor(srcRelPath);
   const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
   if (blockPath) return `registry/${NAMESPACE}/components/${blockPath}`;
@@ -82,9 +84,11 @@ export function outputPathFor(repoPath: string): string {
 /**
  * Where the CLI puts a block's file: in the block's own folder, under the user's components alias.
  * The path alone won't do. From that, shadcn 4.24.1 drops the block's folder on Windows, and
- * wherever the components folder has another name. A package file's type says where it goes.
+ * wherever the components folder has another name. A package file's type says where it goes. A stylesheet
+ * has no alias, so it goes into the folder `styles` beside package.json.
  */
 function targetFor(repoPath: string): string | undefined {
+  if (repoPath.endsWith(".css")) return `~/styles/${posix.basename(repoPath)}`;
   const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
   return blockPath && `@components/${blockPath}`;
 }
@@ -556,16 +560,6 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const files = item.files.map((file) => {
     const path = outputPathFor(file.path);
     const source = ctx.read(file.path);
-    // A lone one pairs with the next in the file, and an import between them would be missed. Write it as {"`"}.
-    if (source.replace(STRING_OR_COMMENT, "").includes("`")) {
-      throw new Error(`${file.path} has a backtick without a pair, so its imports can't be read`);
-    }
-    const srcRelPath = pathUnder(SRC_ROOT, file.path);
-    const served = srcRelPath
-      ? servePackageFile(source, srcRelPath, item, ctx)
-      : serveBlockFile(source, file.path, item, ctx);
-    for (const d of served.dependencies) dependencies.add(d);
-    for (const n of served.registryNames) registryNames.add(n);
     const roles = roleColorsFor(source, ctx.roles ?? {});
     if (roles) usedRoles = { ...usedRoles, ...roles };
     // What stands in for a role is mixed from colours that the project may lack too.
@@ -576,7 +570,19 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
         dark: { ...usedVars?.dark, ...vars.dark },
       };
     }
-    return { path, type: file.type, target: targetFor(file.path), content: served.content };
+    const place = { path, type: file.type, target: targetFor(file.path) };
+    if (path.endsWith(".css")) return { ...place, content: source };
+    // A lone one pairs with the next in the file, and an import between them would be missed. Write it as {"`"}.
+    if (source.replace(STRING_OR_COMMENT, "").includes("`")) {
+      throw new Error(`${file.path} has a backtick without a pair, so its imports can't be read`);
+    }
+    const srcRelPath = pathUnder(SRC_ROOT, file.path);
+    const served = srcRelPath
+      ? servePackageFile(source, srcRelPath, item, ctx)
+      : serveBlockFile(source, file.path, item, ctx);
+    for (const d of served.dependencies) dependencies.add(d);
+    for (const n of served.registryNames) registryNames.add(n);
+    return { ...place, content: served.content };
   });
 
   const built: RegistryItem = {

@@ -1,8 +1,8 @@
 /**
  * Finishes the CSS in packages/ui/dist after the Tailwind CLI: copies the hand-written entry points, the
- * themes and the colour scales, keeps the prebuilt stylesheet off everything on the page that isn't ours,
- * and writes the types that let TypeScript 7 accept `import "glowyx-ui/styles.css"`, and the tokens for
- * design tools.
+ * themes and the colour scales, writes the ready styles for apps without Tailwind, keeps the prebuilt
+ * stylesheet off everything on the page that isn't ours, and writes the types that let TypeScript 7 accept
+ * `import "glowyx-ui/styles.css"`, and the tokens for design tools.
  */
 import {
   copyFileSync,
@@ -14,6 +14,8 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { designResolver, designTokens } from "../theme/design-tokens.ts";
+import { plainCss } from "../theme/effects/sheet.ts";
+import { sheets } from "../theme/effects/sheets.ts";
 import { loadGroups } from "../theme/tokens.ts";
 import { scopeStyles } from "./scope-css.ts";
 
@@ -26,16 +28,21 @@ const themes = existsSync(themesFolder)
 
 const scales = readdirSync(join(ui, "src", "styles", "colors")).map((name) => `colors/${name}`);
 
-for (const folder of ["themes", "colors"]) mkdirSync(join(dist, folder), { recursive: true });
+for (const folder of ["themes/plain", "colors"]) mkdirSync(join(dist, folder), { recursive: true });
 for (const name of ["tokens.css", "theme-only.css", "theme.css", "colors.css", ...scales]) {
   copyFileSync(join(ui, "src", "styles", name), join(dist, name));
 }
 for (const name of themes) copyFileSync(join(themesFolder, name), join(dist, "themes", name));
 
+const plain = Object.entries(sheets).map(([id, make]) => {
+  writeFileSync(join(dist, "themes", "plain", `${id}.css`), plainCss(make()));
+  return `plain/${id}.css`;
+});
+
 const styles = join(dist, "styles.css");
 writeFileSync(styles, scopeStyles(readFileSync(styles, "utf8")));
 const imported = ["styles.css", "theme.css", "theme-only.css", "colors.css", ...scales];
-for (const name of [...imported, ...themes.map((theme) => `themes/${theme}`)]) {
+for (const name of [...imported, ...[...themes, ...plain].map((theme) => `themes/${theme}`)]) {
   writeFileSync(join(dist, `${name}.d.ts`), "export {};\n");
 }
 

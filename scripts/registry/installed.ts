@@ -29,6 +29,10 @@ export function servedFiles(
     const item = serve(name);
     for (const { path, content } of item.files) {
       const [, folder = "", rest = ""] = /^registry\/glowyx\/([^/]+)\/(.+)$/.exec(path) ?? [];
+      if (folder === "styles") {
+        files.set(`styles/${rest}`, { content, from });
+        continue;
+      }
       if (!(folder in folders)) throw new Error(`${name}: no folder for ${path}`);
       files.set(`${folders[folder as keyof Folders]}/${rest}`, { content, from });
     }

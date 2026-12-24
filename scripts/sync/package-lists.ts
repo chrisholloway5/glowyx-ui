@@ -4,6 +4,7 @@ import { join, posix } from "node:path";
 import { byPath, type Library, moduleOf, publicNames, SOURCES } from "../items/library.ts";
 import type { Exports } from "../package/entry-points.ts";
 import { startsWithUseClient } from "../registry/lib.ts";
+import { sheets as readyStyles } from "../theme/effects/sheets.ts";
 
 /** Each file that gives the barrel something, with its names. */
 function publicFiles(library: Library) {
@@ -45,7 +46,11 @@ export function packageExports(library: Library): Exports {
       .map((path) => `${name}/${posix.basename(path)}`);
   const scales = named(`${SOURCES}/styles/colors`, "colors");
   const sheets = [
-    ...named(`${SOURCES}/themes`, "themes"),
+    // Ready styles have a second file, for an app without Tailwind.
+    ...named(`${SOURCES}/themes`, "themes").flatMap((name) => {
+      const file = posix.basename(name);
+      return posix.basename(file, ".css") in readyStyles ? [name, `themes/plain/${file}`] : name;
+    }),
     ...(scales.length > 0 ? ["colors.css"] : []),
     ...scales,
   ];

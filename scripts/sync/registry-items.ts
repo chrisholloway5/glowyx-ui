@@ -10,7 +10,11 @@ function typeAndFiles(library: Library, item: Item): Pick<ManifestItem, "type" |
   const all = (type: string, paths: readonly string[]) => paths.map((path) => ({ path, type }));
   switch (item.kind) {
     case "theme":
-      return { type: "registry:theme", files: [] };
+      // Ready styles stay a file of their own in the project. The CLI can't write all of their CSS into
+      // a stylesheet: inside a media query it loses the class before a pseudo-element.
+      return "examples" in item
+        ? { type: "registry:item", files: all("registry:file", [sourceOf(item) ?? ""]) }
+        : { type: "registry:theme", files: [] };
     case "font":
       return { type: "registry:font", files: [] };
     case "block":
