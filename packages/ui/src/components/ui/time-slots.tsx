@@ -700,7 +700,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
     <Press
       size={size}
       data-slot="time-slots-confirm"
-      className="h-auto flex-1 rounded-md transition-[background-color,box-shadow,opacity] duration-150 starting:opacity-0 motion-reduce:transition-none"
+      className="h-auto flex-1 rounded-md px-3 transition-[background-color,box-shadow,opacity] duration-150 starting:opacity-0 motion-reduce:transition-none"
       disabled={disabled || readOnly}
       run={() => {
         const answer = onConfirm(picked ?? "");
@@ -738,6 +738,8 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
         };
   // A short note fits in one line, in its smaller letters. A long one wraps.
   const widest = Math.max(
+    // In a grid the button stands below its time, and has to fit too.
+    onConfirm ? words.confirm.length : 0,
     ...(isLoading ? grey.slots : shown).flatMap((slot) => [
       writeTime(slot.at, slot.end, clock).length,
       Math.min(writeNotes(slot, words).length, 14) * 0.85,
@@ -780,7 +782,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
       className={cn("relative flex w-full min-w-0 flex-col gap-3", className)}
       style={
         {
-          "--time-slot-width": Number.isFinite(widest) ? `calc(${widest}ch + 2rem)` : undefined,
+          "--time-slot-width": widest > 0 ? `calc(${widest}ch + 2rem)` : undefined,
           ...props.style,
         } as CSSProperties
       }
