@@ -170,6 +170,18 @@ describe("ConfirmPopover", () => {
     expect(button("Remove Mara")).toBeDisabled();
   });
 
+  it("asks anew each time that it is opened from outside", async () => {
+    const onConfirm = vi.fn().mockRejectedValue(new Error("No connection."));
+    const { rerender } = render(<Remove open onConfirm={onConfirm} />);
+    await screen.findByRole("dialog");
+    await userEvent.click(button("Remove"));
+    await screen.findByRole("alert");
+    rerender(<Remove open={false} onConfirm={onConfirm} />);
+    await gone();
+    rerender(<Remove open onConfirm={onConfirm} />);
+    expect(await screen.findByRole("dialog")).toHaveAccessibleDescription("They lose access.");
+  });
+
   it("doesn't let a press in it reach the row around its trigger", async () => {
     const onClick = vi.fn();
     render(

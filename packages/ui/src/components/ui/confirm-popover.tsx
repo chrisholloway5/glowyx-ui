@@ -147,6 +147,7 @@ export function ConfirmPopover({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
+  onOpenChangeComplete,
   onConfirm,
   skip = false,
   disabled = false,
@@ -256,6 +257,11 @@ export function ConfirmPopover({
           }
           onOpenChange?.(next, details);
           if (!details.isCanceled) setOwnOpen(next);
+        }}
+        onOpenChangeComplete={(next) => {
+          // Opened from outside, the next question doesn't begin with this answer either.
+          if (!next) setFailure(null);
+          onOpenChangeComplete?.(next);
         }}
         {...props}
       >
