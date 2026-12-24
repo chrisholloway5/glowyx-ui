@@ -44,7 +44,7 @@ export function LivePiece({ runs, children }: { runs: keyof typeof pieces; child
   }, [near, runs, Piece]);
 
   return (
-    <div ref={box} className="relative overflow-hidden">
+    <div ref={box} className="relative h-full overflow-hidden">
       {children}
       {Piece && width ? (
         <div

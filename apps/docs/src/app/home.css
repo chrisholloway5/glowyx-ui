@@ -334,6 +334,23 @@
   transition: border-color 150ms;
 }
 
+.home-plate {
+  aspect-ratio: 8 / 5;
+}
+.home-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wireframe .home-plate img {
+  filter: grayscale(1);
+}
+/* One for each mode. The other is never fetched. */
+.dark .home-plate img:first-of-type,
+html:not(.dark) .home-plate img:last-of-type {
+  display: none;
+}
+
 /* Below the wall: words on four columns, things on seven. */
 .home-section {
   display: grid;
@@ -535,6 +552,19 @@
       width: 14%;
       max-width: 0.875rem;
       border-radius: 3px 3px 0 0;
+      background: var(--chart-1, var(--primary));
+    }
+    & > i:nth-child(2) {
+      background: var(--chart-2, var(--primary));
+    }
+    & > i:nth-child(3) {
+      background: var(--chart-3, var(--primary));
+    }
+    & > i:nth-child(4) {
+      background: var(--chart-4, var(--primary));
+    }
+    & > i:nth-child(5) {
+      background: var(--chart-5, var(--primary));
     }
   }
 }

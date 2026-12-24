@@ -15,11 +15,8 @@ function Scene({ colors, mode }: { colors: ThemeTile["colors"]; mode: "light" | 
       <b>Aa</b>
       <i />
       <span className="home-bars">
-        {bars.map((height, at) => (
-          <i
-            key={height}
-            style={{ height: `${height}%`, background: `var(--chart-${at + 1}, var(--primary))` }}
-          />
+        {bars.map((height) => (
+          <i key={height} style={{ height: `${height}%` }} />
         ))}
       </span>
     </span>

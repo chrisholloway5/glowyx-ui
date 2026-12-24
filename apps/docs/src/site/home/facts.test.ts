@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasPage, isDrawn, kinds, themeSort } from "../../content/kinds.ts";
+import { hasPage, isDrawn, itemHref, kinds, themeSort } from "../../content/kinds.ts";
 import { allPages } from "../../content/pages.ts";
 import { items } from "../../lists/items.ts";
 import { ACROSS, categoryHref, facts, inDigits, isThere, npm, pick, wall } from "./facts.ts";
@@ -49,6 +49,11 @@ describe("the wall", () => {
     for (const { count, pieces } of wall) expect(pieces).toHaveLength(Math.min(count, ACROSS));
     const shown = wall.flatMap(({ pieces }) => pieces.map(({ id }) => id));
     expect(new Set(shown).size).toBe(shown.length);
+  });
+
+  it("holds pieces whose pages are where wall-pieces.tsx links to", () => {
+    for (const item of wall.flatMap(({ pieces }) => pieces))
+      expect(itemHref(item)).toBe(`/docs/components/${item.id}/`);
   });
 });
 

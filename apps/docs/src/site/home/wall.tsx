@@ -1,16 +1,11 @@
 import { categoryWords } from "../../content/category-words.ts";
 import type { DrawnItem } from "../../content/item.ts";
-import { itemHref } from "../../content/kinds.ts";
-import { Picture } from "../picture";
-import { SiteLink } from "../site-link";
+import { pictures } from "../../generated/pictures";
 import { ByName } from "./by-name";
 import { inDigits, type WallRow, wall } from "./facts";
 import { AllOf } from "./links";
-import { LivePiece } from "./live-piece";
 import { WallNote } from "./wall-note";
-
-/** These two are drawn on the page itself, in the visitor's colour, once they are near. */
-const live = { "line-chart": "chart", aurora: "light" } as const;
+import { type Tile, WallPieces } from "./wall-pieces";
 
 /** "All 95 charts", of which a phone shows "All 95": the name of the category stands beside it. */
 function All({ id, count }: WallRow) {
@@ -23,20 +18,8 @@ function All({ id, count }: WallRow) {
   );
 }
 
-function Piece({ item }: { item: DrawnItem }) {
-  const runs = live[item.id as keyof typeof live];
-  const picture = <Picture id={item.id} />;
-  return (
-    <li className="home-piece">
-      <SiteLink href={itemHref(item)}>
-        <div className="home-plate">
-          {runs ? <LivePiece runs={runs}>{picture}</LivePiece> : picture}
-        </div>
-        <span>{item.title}</span>
-      </SiteLink>
-    </li>
-  );
-}
+const tileOf = ({ id, title }: DrawnItem): Tile =>
+  pictures[id]?.includes(null) ? [id, title] : [id, title, true];
 
 /** One row for each category: what one can't name, one finds by eye. */
 export function Wall() {
@@ -57,13 +40,7 @@ export function Wall() {
               </AllOf>
             </p>
           </div>
-          {/* Safari drops a list's role with its bullets. */}
-          {/* biome-ignore lint/a11y/noRedundantRoles: for Safari */}
-          <ul role="list">
-            {row.pieces.map((item) => (
-              <Piece key={item.id} item={item} />
-            ))}
-          </ul>
+          <WallPieces tiles={row.pieces.map(tileOf)} />
         </section>
       ))}
     </section>
