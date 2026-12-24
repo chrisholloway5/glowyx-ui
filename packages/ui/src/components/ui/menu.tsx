@@ -154,8 +154,9 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
   },
 );
 
-// biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, for a group without a value.
-export type MenuRadioGroupProps<Value = any> = BaseMenu.RadioGroup.Props<Value>;
+// Base UI's own default for a group without a value: it can be anything.
+type AnyValue = BaseMenu.RadioGroup.Props["value"];
+export type MenuRadioGroupProps<Value = AnyValue> = BaseMenu.RadioGroup.Props<Value>;
 
 /** Holds the MenuRadioItems of one choice, and which of them is chosen. */
 export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
@@ -163,8 +164,7 @@ export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
     return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" {...props} />;
   },
   // forwardRef drops the type parameter, which ties `value` to what onValueChange is called with.
-  // biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, as above.
-) as <Value = any>(
+) as <Value = AnyValue>(
   props: MenuRadioGroupProps<Value> & RefAttributes<HTMLDivElement>,
 ) => ReactElement;
 
