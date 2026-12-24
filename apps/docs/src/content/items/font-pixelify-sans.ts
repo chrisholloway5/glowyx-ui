@@ -20,7 +20,7 @@ export default {
   },
   about: {
     class: "display",
-    scripts: ["Latin", "Cyrillic"],
+    scripts: ["Latin"],
     axes: [
       {
         tag: "wght",

@@ -19,7 +19,7 @@ export default {
   },
   about: {
     class: "sans",
-    scripts: ["Latin", "Cherokee", "Vietnamese"],
+    scripts: ["Latin", "Vietnamese"],
     axes: [
       {
         tag: "ROND",

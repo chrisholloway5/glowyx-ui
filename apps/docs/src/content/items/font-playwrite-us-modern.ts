@@ -20,7 +20,7 @@ export default {
   },
   about: {
     class: "handwriting",
-    scripts: ["Latin"],
+    scripts: ["Latin", "Vietnamese"],
     axes: [
       {
         tag: "wght",
@@ -29,6 +29,7 @@ export default {
         default: 400,
       },
     ],
+    latinKb: 45,
     suits: "learning to write and exercise sheets",
     goesWith: [
       {
