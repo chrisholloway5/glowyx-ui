@@ -5,13 +5,13 @@ import { fixture } from "../support.js";
 const open = fixture("../items/stack.fixture");
 
 const box = (page: Page, name: string) =>
-  page.getByTestId(name, { exact: true }).evaluate((el) => {
+  page.getByTestId(name).evaluate((el) => {
     const { x, y, right, bottom, width, height } = el.getBoundingClientRect();
     return { x, y, right, bottom, width, height };
   });
 const css = (page: Page, name: string, property: string) =>
   page
-    .getByTestId(name, { exact: true })
+    .getByTestId(name)
     .evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), property);
 
 test.describe("at 320 px", () => {

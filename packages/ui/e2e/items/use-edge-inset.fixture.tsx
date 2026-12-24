@@ -58,7 +58,7 @@ export function WithToast() {
       <button type="button" onClick={() => setOpen(!open)}>
         Bar
       </button>
-      <button type="button" onClick={() => toast("Address saved", { duration: 60_000 })}>
+      <button type="button" onClick={() => toast("Address saved", { timeout: 60_000 })}>
         Toast
       </button>
       {open ? (

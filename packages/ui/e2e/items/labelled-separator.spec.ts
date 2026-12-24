@@ -5,7 +5,7 @@ const open = fixture("../items/labelled-separator.fixture");
 
 /** A separator's box, those of its two lines, and the one of its words' text. */
 const measure = (page: Page, name: string) =>
-  page.getByTestId(name, { exact: true }).evaluate((el) => {
+  page.getByTestId(name).evaluate((el) => {
     const box = (of: Element | Range) => {
       const { left, right, top, bottom, width, height } = of.getBoundingClientRect();
       return { left, right, top, bottom, width, height };
@@ -19,7 +19,7 @@ const measure = (page: Page, name: string) =>
 
 const css = (page: Page, name: string, property: string) =>
   page
-    .getByTestId(name, { exact: true })
+    .getByTestId(name)
     .evaluate(
       (el, property) =>
         [el, ...el.querySelectorAll("[data-slot=separator-line]")].map((each) =>

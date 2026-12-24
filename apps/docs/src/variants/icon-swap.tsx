@@ -5,6 +5,10 @@ import type iconSwap from "../content/items/icon-swap.ts";
 
 export default function IconSwapVariant(props: CombinationOf<typeof iconSwap>) {
   return (
-    <IconSwap {...props} icons={{ list: <ListIcon />, grid: <LayoutGridIcon /> }} value="grid" />
+    <IconSwap<"list" | "grid">
+      {...props}
+      icons={{ list: <ListIcon />, grid: <LayoutGridIcon /> }}
+      value="grid"
+    />
   );
 }

@@ -14,6 +14,17 @@ const alertProps: PropDocs<AlertOwnProps> = {
     type: "ReactNode",
     description: "Replaces the status icon. Pass null to show no icon.",
   },
+  appearance: {
+    type: '"card" | "soft" | "solid"',
+    default: '"card"',
+    description:
+      "How much it stands out: a plain card with a coloured icon, a card tinted in the status's colour, or one filled with it.",
+  },
+  size: {
+    type: '"sm" | "md"',
+    default: '"md"',
+    description: "The padding, the text and the icon.",
+  },
 };
 
 export default {
@@ -38,7 +49,12 @@ export default {
     },
   ],
   variants: {
-    axes: { variant: ["default", "info", "success", "warning", "error"], icon: [true, false] },
+    axes: {
+      variant: ["default", "info", "success", "warning", "error"],
+      appearance: ["card", "soft", "solid"],
+      size: ["sm", "md"],
+      icon: [true, false],
+    },
   },
   accessibility:
     'An error or a warning has role alert: a screen reader reads it as soon as it appears, over what it was saying. The others have role status, which waits for a pause. Pass another role to change that, such as role="alert" for a calm message that must be heard at once. A message that is part of the page from the start needs neither: pass role="none", so it isn\'t announced when the page opens. The icon is decorative, so say what happened in AlertTitle.',

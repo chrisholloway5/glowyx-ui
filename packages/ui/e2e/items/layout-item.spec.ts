@@ -4,7 +4,7 @@ import { fixture } from "../support.js";
 const open = fixture("../items/layout-item.fixture");
 
 const box = (page: Page, name: string) =>
-  page.getByTestId(name, { exact: true }).evaluate((el) => {
+  page.getByTestId(name).evaluate((el) => {
     const { x, y, right, bottom, width, height } = el.getBoundingClientRect();
     return { x, y, right, bottom, width, height };
   });
