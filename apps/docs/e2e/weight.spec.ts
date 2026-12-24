@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, type Page, test } from "@playwright/test";
@@ -19,8 +19,14 @@ const words = items.filter(isDrawn).flatMap((item) => {
     .filter((word) => /^[\w ]*[a-z] [\w ]*$/.test(word));
   return texts.map((word) => ({ item, word }));
 });
+/** What the site itself says on every page, such as in its sidebar. */
+const siteWords = readdirSync(join(src, "site"), { recursive: true, encoding: "utf8" })
+  .filter((name) => name.endsWith(".tsx"))
+  .map((name) => readFileSync(join(src, "site", name), "utf8"))
+  .join("\n");
 const wordsOfOne = words.filter(
-  ({ item, word }) => !words.some((other) => other.word === word && other.item !== item),
+  ({ item, word }) =>
+    !siteWords.includes(word) && !words.some((other) => other.word === word && other.item !== item),
 );
 
 /** Every script the page brings at first. */
