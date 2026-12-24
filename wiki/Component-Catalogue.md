@@ -103,6 +103,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Data Table Filters](https://chrisholloway5.github.io/glowyx-ui/docs/components/data-table-filters/) | Filters for a table's columns: buttons with tick lists, ranges and what is active. |
 | [Data Table Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/data-table-pagination/) | The line below a table: rows selected, rows shown, rows per page and the page buttons. |
 | [Data Table Toolbar](https://chrisholloway5.github.io/glowyx-ui/docs/components/data-table-toolbar/) | The bar above a table: search, filters, view options and actions, folding on phones. |
+| [Data Table Views](https://chrisholloway5.github.io/glowyx-ui/docs/components/data-table-views/) | Named views of a table: a set of filters, sorting and columns to come back to. |
 | [Description List](https://chrisholloway5.github.io/glowyx-ui/docs/components/description-list/) | Names and values of one thing, such as an order's number, date and address. |
 | [File Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |
@@ -608,6 +609,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useFocusWithin](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-focus-within/) | Tells whether focus is anywhere inside an element, and when it has truly left. |
 | [useFormSubmit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-form-submit/) | Sends a form once, keeps its state and sorts the reply into field and form errors. |
 | [useFullscreen](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fullscreen/) | Shows one element over the whole screen, and says when that begins and ends. |
+| [useGridCells](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-grid-cells/) | Moves the focus between the cells of a grid and marks a range of them. |
 | [useHotkey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hotkey/) | Runs something on a shortcut such as mod+k, on every keyboard layout. |
 | [useHydrated](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hydrated/) | Tells whether React has taken over the page, for what only a browser knows. |
 | [useIdle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-idle/) | Tells when nobody has touched the page for a while, in any of its tabs. |

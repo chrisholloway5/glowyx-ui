@@ -483,7 +483,7 @@ export function diffLines(
   const hunks: DiffHunk[] = [];
   /** What the last hunk ended before, in the first text. */
   let shown = 0;
-  for (let from = 0, to = 0; from < changes.length; from = to) {
+  for (let from = 0; from < changes.length; ) {
     const { aStart, bStart } = changes[from] as Change;
     const lead = Math.min(room, aStart - shown);
     let [i, j] = [aStart - lead, bStart - lead];
@@ -493,7 +493,8 @@ export function diffLines(
     const goOn = (end: number) => {
       for (; i < end; i += 1, j += 1) lines.push(line("same", i, j));
     };
-    for (to = from; to < changes.length; to += 1) {
+    let to = from;
+    for (; to < changes.length; to += 1) {
       const change = changes[to] as Change;
       if (to > from && change.aStart - i > 2 * room) break;
       goOn(change.aStart);
@@ -502,6 +503,7 @@ export function diffLines(
     }
     goOn(Math.min(a.lines.length, i + room));
     shown = i;
+    from = to;
     pairUp(lines);
     hunks.push({
       beforeStart: i > firstA ? firstA + 1 : firstA,

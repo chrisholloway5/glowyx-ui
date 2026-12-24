@@ -1001,6 +1001,18 @@
       ]
     },
     {
+      "name": "data-table-views",
+      "type": "registry:ui",
+      "title": "Data Table Views",
+      "description": "Named views of a table: a set of filters, sorting and columns to come back to.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-views.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "description-list",
       "type": "registry:ui",
       "title": "Description List",
@@ -6726,6 +6738,18 @@
       ]
     },
     {
+      "name": "use-grid-cells",
+      "type": "registry:hook",
+      "title": "useGridCells",
+      "description": "Moves the focus between the cells of a grid and marks a range of them.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-grid-cells.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-hotkey",
       "type": "registry:hook",
       "title": "useHotkey",
@@ -8322,6 +8346,18 @@
       ]
     },
     {
+      "name": "diff-lines",
+      "type": "registry:lib",
+      "title": "Diff Lines",
+      "description": "Compares two texts and gives the lines and words that came, went or stayed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/diff-lines.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dock-lens",
       "type": "registry:lib",
       "title": "Dock lens",
@@ -9865,6 +9901,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tabbable.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-address",
+      "type": "registry:lib",
+      "title": "Table Address",
+      "description": "Writes a table's state into a web address and reads it back, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/table-address.ts",
           "type": "registry:lib"
         }
       ]

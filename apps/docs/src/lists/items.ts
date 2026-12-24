@@ -159,6 +159,7 @@ import dataTableFiltersItem from "../content/items/data-table-filters.ts";
 import dataTablePaginationItem from "../content/items/data-table-pagination.ts";
 import dataTablePartsItem from "../content/items/data-table-parts.ts";
 import dataTableToolbarItem from "../content/items/data-table-toolbar.ts";
+import dataTableViewsItem from "../content/items/data-table-views.ts";
 import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
 import dateFormatItem from "../content/items/date-format.ts";
@@ -178,6 +179,7 @@ import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
 import dialogLayoutItem from "../content/items/dialog-layout.ts";
+import diffLinesItem from "../content/items/diff-lines.ts";
 import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
@@ -644,6 +646,7 @@ import systemFontsItem from "../content/items/system-fonts.ts";
 import tabNavItem from "../content/items/tab-nav.ts";
 import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
+import tableAddressItem from "../content/items/table-address.ts";
 import tableFileItem from "../content/items/table-file.ts";
 import tableModelItem from "../content/items/table-model.ts";
 import tableOfContentsItem from "../content/items/table-of-contents.ts";
@@ -733,6 +736,7 @@ import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
 import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
+import useGridCellsItem from "../content/items/use-grid-cells.ts";
 import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
@@ -907,6 +911,7 @@ export const items: readonly Item[] = [
   dataTableFiltersItem,
   dataTablePaginationItem,
   dataTableToolbarItem,
+  dataTableViewsItem,
   descriptionListItem,
   fileItemItem,
   fileTypeIconItem,
@@ -1332,6 +1337,7 @@ export const items: readonly Item[] = [
   useFocusWithinItem,
   useFormSubmitItem,
   useFullscreenItem,
+  useGridCellsItem,
   useHotkeyItem,
   useHydratedItem,
   useIdleItem,
@@ -1465,6 +1471,7 @@ export const items: readonly Item[] = [
   diagramLinksItem,
   useDialogBodyItem,
   dialogFrameItem,
+  diffLinesItem,
   directionProviderItem,
   dockLensItem,
   downloadFileItem,
@@ -1595,6 +1602,7 @@ export const items: readonly Item[] = [
   submitKeyItem,
   systemFontsItem,
   tabbableItem,
+  tableAddressItem,
   tableFileItem,
   tableModelItem,
   taskPartsItem,

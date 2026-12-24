@@ -334,7 +334,8 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
     };
     const changed = current !== undefined && isChanged(current);
 
-    const dropDraft = (id: string) => setDrafts(({ [id]: _, ...others }) => others);
+    const dropDraft = (id: string) =>
+      setDrafts((last) => Object.fromEntries(Object.entries(last).filter(([each]) => each !== id)));
 
     /** Where the focus goes when what had it is gone. */
     const home = () =>

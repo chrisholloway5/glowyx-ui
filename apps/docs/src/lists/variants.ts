@@ -81,6 +81,7 @@ export const drawings = {
   "data-table-filters": () => import("../variants/data-table-filters.tsx"),
   "data-table-pagination": () => import("../variants/data-table-pagination.tsx"),
   "data-table-toolbar": () => import("../variants/data-table-toolbar.tsx"),
+  "data-table-views": () => import("../variants/data-table-views.tsx"),
   "date-field": () => import("../variants/date-field.tsx"),
   "date-presets": () => import("../variants/date-presets.tsx"),
   "date-range-field": () => import("../variants/date-range-field.tsx"),

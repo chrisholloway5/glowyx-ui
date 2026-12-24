@@ -1336,6 +1336,21 @@ export {
   type DataTableToolbarProps,
 } from "./components/ui/data-table-toolbar.js";
 export {
+  DataTableViews,
+  type DataTableViewsLabels,
+  type DataTableViewsOwnProps,
+  type DataTableViewsProps,
+  type TableView,
+  type TableViewSlice,
+  type UseSavedViewsOptions,
+  type UseSavedViewsReturn,
+  type UseStoredTableOptions,
+  type UseStoredTableReturn,
+  useSavedViews,
+  useStoredTable,
+  type ViewedTable,
+} from "./components/ui/data-table-views.js";
+export {
   DateField,
   type DateFieldLabels,
   type DateFieldOwnProps,
@@ -3615,6 +3630,16 @@ export {
   type UseFullscreenReturn,
   useFullscreen,
 } from "./hooks/use-fullscreen.js";
+export {
+  type CellPosition,
+  type CellRange,
+  type GridCellsCellProps,
+  type GridCellsGridProps,
+  type GridCellsHandleProps,
+  type UseGridCellsOptions,
+  type UseGridCellsReturn,
+  useGridCells,
+} from "./hooks/use-grid-cells.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
 export {
@@ -4045,6 +4070,16 @@ export {
   parseDecimal,
   roundDecimal,
 } from "./lib/decimal-text.js";
+export {
+  type DiffHunk,
+  type DiffLine,
+  type DiffLinesOptions,
+  type DiffPatchFile,
+  type DiffWord,
+  diffLines,
+  diffWords,
+  parsePatch,
+} from "./lib/diff-lines.js";
 export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
 export { type DownloadFileOptions, downloadFile } from "./lib/download-file.js";
 export {
@@ -4361,6 +4396,14 @@ export {
   systemFonts,
 } from "./lib/system-fonts.js";
 export { isFocusable, tabbableIn } from "./lib/tabbable.js";
+export {
+  type TableAddressOptions,
+  type TableAddressState,
+  type TableSearch,
+  type TableToSearchOptions,
+  tableFromSearch,
+  tableToSearch,
+} from "./lib/table-address.js";
 export {
   downloadText,
   type ParseCsvOptions,

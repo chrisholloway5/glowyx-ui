@@ -469,6 +469,10 @@
       "types": "./dist/components/ui/data-table-toolbar.d.ts",
       "default": "./dist/components/ui/data-table-toolbar.js"
     },
+    "./data-table-views": {
+      "types": "./dist/components/ui/data-table-views.d.ts",
+      "default": "./dist/components/ui/data-table-views.js"
+    },
     "./date-field": {
       "types": "./dist/components/ui/date-field.d.ts",
       "default": "./dist/components/ui/date-field.js"
@@ -520,6 +524,10 @@
     "./dialog-layout": {
       "types": "./dist/components/ui/dialog-layout.d.ts",
       "default": "./dist/components/ui/dialog-layout.js"
+    },
+    "./diff-lines": {
+      "types": "./dist/lib/diff-lines.d.ts",
+      "default": "./dist/lib/diff-lines.js"
     },
     "./difference-chart": {
       "types": "./dist/components/charts/difference-chart.d.ts",
@@ -1493,6 +1501,10 @@
       "types": "./dist/components/ui/table.d.ts",
       "default": "./dist/components/ui/table.js"
     },
+    "./table-address": {
+      "types": "./dist/lib/table-address.d.ts",
+      "default": "./dist/lib/table-address.js"
+    },
     "./table-file": {
       "types": "./dist/lib/table-file.d.ts",
       "default": "./dist/lib/table-file.js"
@@ -1776,6 +1788,10 @@
     "./use-fullscreen": {
       "types": "./dist/hooks/use-fullscreen.d.ts",
       "default": "./dist/hooks/use-fullscreen.js"
+    },
+    "./use-grid-cells": {
+      "types": "./dist/hooks/use-grid-cells.d.ts",
+      "default": "./dist/hooks/use-grid-cells.js"
     },
     "./use-hotkey": {
       "types": "./dist/hooks/use-hotkey.d.ts",
