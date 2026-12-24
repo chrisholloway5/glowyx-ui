@@ -1,7 +1,8 @@
+import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PropsTable } from "./props-table";
-import { TextLink, TextWithCode } from "./prose";
+import { InlineCode, SubHeading, TextLink, TextWithCode } from "./prose";
 
 const classesOf = (html: string) =>
   (html.match(/<a [^>]*class="([^"]*)"/)?.[1] ?? "").split(" ").sort();
@@ -14,6 +15,31 @@ describe("TextWithCode", () => {
     expect(html.replace(/<code [^>]*>/g, "<code>")).toBe(
       "Pass <code>size</code>, or <code>render={&lt;a /&gt;}</code>, not <code>size</code>.",
     );
+  });
+});
+
+describe("InlineCode", () => {
+  const classes = (...children: ReactNode[]) =>
+    renderToStaticMarkup(createElement(InlineCode, null, ...children));
+
+  it("moves short code to the next line whole, and draws its box round each piece of long code", () => {
+    expect(classes("--primary")).toMatch(/inline-block max-w-full/);
+    expect(classes("x".repeat(24))).toContain("inline-block");
+    expect(classes("x".repeat(25))).toContain("box-decoration-clone");
+    expect(classes("x".repeat(25))).not.toContain("inline-block");
+  });
+
+  it("measures all of its text together, and takes anything else for long", () => {
+    expect(classes("@/components/ui/", "dialog")).toContain("inline-block");
+    expect(classes("@/components/ui/", "alert-dialog")).toContain("box-decoration-clone");
+    expect(classes(<b key="b">x</b>)).toContain("box-decoration-clone");
+  });
+});
+
+describe("SubHeading", () => {
+  it("can be linked to", () => {
+    const html = renderToStaticMarkup(<SubHeading id="versions">Versions</SubHeading>);
+    expect(html).toContain('<h3 id="versions"');
   });
 });
 

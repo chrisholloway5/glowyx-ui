@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Fragment, type ReactNode } from "react";
+import { Children, Fragment, type ReactNode } from "react";
 import { SiteLink, type SiteLinkProps } from "./site-link";
 
 /** Page title and the sentence that says what the page is for. */
@@ -16,7 +16,7 @@ export function PageHeader({ title, children }: { title: string; children: React
           </Fragment>
         ))}
       </h1>
-      <p className="text-lg text-muted-foreground">{children}</p>
+      <p className="max-w-[40rem] text-lg text-muted-foreground">{children}</p>
     </header>
   );
 }
@@ -41,17 +41,36 @@ export function Section({
   );
 }
 
-export function SubHeading({ children }: { children: ReactNode }) {
-  return <h3 className="pt-2 font-semibold text-lg">{children}</h3>;
+export function SubHeading({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <h3 id={id} className="wrap-break-word pt-2 font-semibold text-lg">
+      {children}
+    </h3>
+  );
 }
 
 export function P({ children }: { children: ReactNode }) {
-  return <p className="leading-7">{children}</p>;
+  return <p className="max-w-[36rem] leading-7">{children}</p>;
 }
 
+/** Text alone, and little enough of it to stand on one line of a phone. */
+function isShort(children: ReactNode): boolean {
+  const parts = Children.toArray(children);
+  return (
+    parts.every((part) => typeof part === "string" || typeof part === "number") &&
+    parts.join("").length <= 24
+  );
+}
+
+/** Short code moves to the next line whole, so that `--primary` never breaks after its dashes. */
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
-    <code className="wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">
+    <code
+      className={cn(
+        "wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]",
+        isShort(children) ? "inline-block max-w-full leading-snug" : "box-decoration-clone",
+      )}
+    >
       {children}
     </code>
   );
