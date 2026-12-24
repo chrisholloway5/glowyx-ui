@@ -87,7 +87,7 @@ const partProps = { render: renderRow, className: classNameRow } satisfies PropD
 export default {
   kind: "component",
   id: "tooltip-extras",
-  title: "Tooltip: arrow, shortcut and reasons",
+  title: "Tooltip Extras",
   description: "An arrow, a shortcut, a second line, and the reason why a button is disabled.",
   category: "overlays",
   keywords: [
