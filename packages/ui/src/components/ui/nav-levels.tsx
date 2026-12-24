@@ -318,8 +318,11 @@ export const NavLevels = forwardRef<HTMLElement, NavLevelsProps>(function NavLev
       onKeyDown: (event) => {
         props.onKeyDown?.(event);
         if (event.key !== "Escape" || event.defaultPrevented || shown.length === 0) return;
+        // An input method takes back what it suggests by it, in a search for instance.
+        if (event.nativeEvent.isComposing) return;
         // In a popup it closes that.
-        if (event.currentTarget.closest("[role=dialog],[role=alertdialog],[popover]")) return;
+        if (event.currentTarget.closest("dialog,[role=dialog],[role=alertdialog],[popover]"))
+          return;
         event.preventDefault();
         back(event, "escape-key");
       },
@@ -547,7 +550,8 @@ function useRowClasses() {
     // Icon and arrow stay on the first line of a long name.
     "items-start",
     variant === "divided" &&
-      "rounded-none py-3 [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted/60",
+      // In forced colours the current row has a ::before, and in the row it would push the text in.
+      "forced-colors:before:absolute rounded-none py-3 [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted/60",
   );
 }
 

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { type ComponentProps, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -135,6 +135,22 @@ describe("NavLevels", () => {
     button("Back to Shop").focus();
     await userEvent.keyboard("{Escape}");
     expect(open()).toContain("Kitchen");
+  });
+
+  it("leaves Escape to a native dialog, and to an input method", () => {
+    const { unmount } = render(
+      <dialog open>
+        <Shop defaultValue={["/rooms"]} />
+      </dialog>,
+    );
+    fireEvent.keyDown(button("Back to Shop"), { key: "Escape" });
+    expect(open()).toContain("Kitchen");
+    unmount();
+    render(<Shop defaultValue={["/rooms"]} />);
+    fireEvent.keyDown(button("Back to Shop"), { key: "Escape", isComposing: true });
+    expect(open()).toContain("Kitchen");
+    fireEvent.keyDown(button("Back to Shop"), { key: "Escape" });
+    expect(open()).toContain("New");
   });
 
   it("does what its owner says, and leaves the focus alone when it is elsewhere", async () => {
