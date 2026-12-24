@@ -302,7 +302,8 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
         const other = links[link]?.[before ? "source" : "target"] as number;
         const at = (tops[other] as number) + ((before ? leaves : arrives)[link] as number);
         weight += width;
-        center += at * width;
+        // By where the other node stands, not the ribbon on it: ribbons there still lie in the order to be changed.
+        center += middle(other) * width;
         top += (at - ((before ? arrives : leaves)[link] as number)) * width;
       }
       wanted.set(

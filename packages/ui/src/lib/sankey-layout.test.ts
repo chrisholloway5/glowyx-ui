@@ -281,6 +281,12 @@ describe("the order", () => {
     expect(crossings(lay(links))).toBeLessThan(own * 0.6);
   });
 
+  it("lets a node with two targets pass one that is level with it", () => {
+    // Free of crossings only with p above q: q goes to both, p to the upper one alone.
+    const links = flow("q>x 13, q>y 8, r>y 25, p>x 11, s>y 22, y>n 19, x>m 20");
+    expect(crossings(lay(links))).toBe(0);
+  });
+
   it("is the nodes' own on request", () => {
     const { data, layout } = lay(stages(4, 8, 2), { ...box, order: "data" });
     const tops = new Map<number, number>();
