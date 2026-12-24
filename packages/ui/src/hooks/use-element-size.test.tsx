@@ -77,6 +77,15 @@ describe("useElementSize", () => {
     expect(text()).toBe("200.4 x 100.2");
   });
 
+  it("knows the exact size at once when parts of a pixel are asked for later", () => {
+    const { rerender } = render(<Box />);
+    resize(200.4, 100.2);
+    rerender(<Box round={false} />);
+    expect(text()).toBe("200.4 x 100.2");
+    rerender(<Box />);
+    expect(text()).toBe("200 x 100");
+  });
+
   it("is 0 by 0 while the element is hidden", () => {
     render(<Box />);
     resize(0, 0);

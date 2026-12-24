@@ -50,9 +50,12 @@ export function useElementSize(
   const [size, setSize] = useState<ElementSize>();
   // Beside the state, so that a size that says nothing new isn't even handed to React.
   const last = useRef<ElementSize | undefined>(undefined);
+  /** With its parts of a pixel, for a `round` that is turned off later. */
+  const exact = useRef<ElementSize | undefined>(undefined);
   const asked = useRef<{ element: Element | null; box: string; round: boolean } | null>(null);
 
   function update(next: ElementSize | undefined): void {
+    exact.current = next;
     const now =
       next && round ? { width: Math.round(next.width), height: Math.round(next.height) } : next;
     if (now?.width === last.current?.width && now?.height === last.current?.height) return;
@@ -66,9 +69,11 @@ export function useElementSize(
   useIsomorphicLayoutEffect(() => {
     const element = ref.current;
     const before = asked.current;
-    if (before?.element === element && before.box === box && before.round === round) return;
+    const isSame = before?.element === element && before.box === box;
+    if (isSame && before.round === round) return;
     asked.current = { element, box, round };
-    update(element ? measure(element, box) : undefined);
+    if (isSame) update(exact.current);
+    else update(element ? measure(element, box) : undefined);
   });
 
   return size;
