@@ -126,6 +126,10 @@
         var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 20%,
       var(--foreground)
     );
+    --code-string: color-mix(in oklab, var(--chart-2) 50%, var(--foreground));
+    --code-number: color-mix(in oklab, var(--chart-3) 50%, var(--foreground));
+    --code-type: color-mix(in oklab, var(--chart-4) 50%, var(--foreground));
+    --code-property: color-mix(in oklab, var(--chart-5) 50%, var(--foreground));
     --ring: var(--primary);
     --overlay: oklch(0 0 0 / 0.7);
     --popup-shadow: 0 0 0 1px var(--foreground);
@@ -212,6 +216,10 @@
       var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
     --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
       var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
+    --code-string: initial;
+    --code-number: initial;
+    --code-type: initial;
+    --code-property: initial;
     --ring: var(--glowyx-if-light, var(--glowyx-light-ring, oklch(0.55 0.22 265)))
       var(--glowyx-if-dark, var(--glowyx-dark-ring, oklch(0.7 0.16 265)));
     --overlay: var(--glowyx-if-light, var(--glowyx-light-overlay, oklch(0.18 0.02 265 / 0.22)))
@@ -346,6 +354,10 @@
           var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 20%,
         var(--foreground)
       );
+      --code-string: color-mix(in oklab, var(--chart-2) 50%, var(--foreground));
+      --code-number: color-mix(in oklab, var(--chart-3) 50%, var(--foreground));
+      --code-type: color-mix(in oklab, var(--chart-4) 50%, var(--foreground));
+      --code-property: color-mix(in oklab, var(--chart-5) 50%, var(--foreground));
       --ring: var(--primary);
       --overlay: oklch(0 0 0 / 0.7);
       --popup-shadow: 0 0 0 1px var(--foreground);
@@ -432,6 +444,10 @@
         var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
       --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
         var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
+      --code-string: initial;
+      --code-number: initial;
+      --code-type: initial;
+      --code-property: initial;
       --ring: var(--glowyx-if-light, var(--glowyx-light-ring, oklch(0.55 0.22 265)))
         var(--glowyx-if-dark, var(--glowyx-dark-ring, oklch(0.7 0.16 265)));
       --overlay: var(--glowyx-if-light, var(--glowyx-light-overlay, oklch(0.18 0.02 265 / 0.22)))

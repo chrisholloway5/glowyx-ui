@@ -34,6 +34,14 @@ const states = { hover: 0.7, active: 0.4 };
 /** The share of the text colour in a line. The edge of a field has more than the one between two parts. */
 export const lines = { border: 60, input: 75 };
 
+/** Code takes these from the series of a chart, with less of the text in them than 7:1 needs. */
+const code = {
+  "code-string": "chart-2",
+  "code-number": "chart-3",
+  "code-type": "chart-4",
+  "code-property": "chart-5",
+};
+
 const defaults = defaultValues(loadGroups());
 /** The theme's own, or else the default theme's. */
 const own = (token: string, mode: Mode) =>
@@ -63,6 +71,7 @@ function values(part: Part): Record<string, string> {
     ...["primary", "destructive"].flatMap((token) =>
       Object.entries(states).map(([state, share]) => [`${token}-${state}`, tone(token, share)]),
     ),
+    ...Object.entries(code).map(([token, chart]) => [token, mix(`var(--${chart}) 50%`, text)]),
     ["ring", "var(--primary)"],
     ["overlay", "oklch(0 0 0 / 0.7)"],
     ["popup-shadow", `0 0 0 1px ${text}`],
@@ -86,9 +95,11 @@ const plain = () =>
   Object.fromEntries(
     Object.keys(contrastValues("light")).map((token) => [
       token,
-      defaults.light[token] === undefined
-        ? themed(token)
-        : eitherWay(own(token, "light"), own(token, "dark")),
+      token in code
+        ? "initial"
+        : defaults.light[token] === undefined
+          ? themed(token)
+          : eitherWay(own(token, "light"), own(token, "dark")),
     ]),
   );
 
