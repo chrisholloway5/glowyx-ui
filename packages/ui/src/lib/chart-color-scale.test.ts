@@ -170,7 +170,7 @@ describe("colorSteps", () => {
       expect(edges).toEqual([-50, -30, -10, 10, 30, 50]);
       expect(picks(colors)).toEqual([2, 3, 4, 5, 6]);
       expect(colorSteps([90, 120], { type: "diverging", midpoint: 100, steps: 3 }).edges).toEqual([
-        80, 93.3333333333333, 106.666666666667, 120,
+        77.5, 92.5, 107.5, 122.5,
       ]);
     });
 
@@ -207,6 +207,42 @@ describe("colorSteps", () => {
       }
       expect(picks(colorSteps([0, 0], { type: "diverging" }).colors)).toEqual([4]);
     });
+  });
+
+  describe("without a domain", () => {
+    it("meets at round numbers, so that a legend can be read", () => {
+      expect(colorSteps([0, 98]).edges).toEqual([0, 20, 40, 60, 80, 100]);
+      expect(colorSteps([3.27, 97.81]).edges).toEqual([0, 20, 40, 60, 80, 100]);
+      expect(colorSteps([-3, -1]).edges).toEqual([-3, -2.5, -2, -1.5, -1, -0.5]);
+      expect(colorSteps([-10, 47], { type: "diverging" }).edges).toEqual([
+        -50, -30, -10, 10, 30, 50,
+      ]);
+    });
+
+    it("keeps the ends with sqrt, whose narrow steps they would swallow", () => {
+      expect(colorSteps([0, 1234], { method: "sqrt" }).edges).toEqual([0, 50, 200, 440, 790, 1234]);
+    });
+
+    it("keeps every step and every value in it, whatever the range", () => {
+      for (let i = 1; i < 300; i++) {
+        const values = [((i * 37.7) % 91) - 40, ((i * 37.7) % 91) - 40 + 1.1 ** (i % 150)];
+        for (const steps of [3, 5, 7] as const) {
+          for (const method of ["equal", "sqrt"] as const) {
+            const { edges, colors, stepOf } = colorSteps(values, { steps, method });
+            expect(colors).toHaveLength(steps);
+            for (const value of values) {
+              const step = stepOf(value) as number;
+              expect(value).toBeGreaterThanOrEqual(edges[step] as number);
+              expect(value).toBeLessThanOrEqual(edges[step + 1] as number);
+            }
+          }
+        }
+      }
+    });
+  });
+
+  it("keeps a domain as it is given", () => {
+    expect(colorSteps([5], { domain: [0, 98] }).edges).toEqual([0, 19.6, 39.2, 58.8, 78.4, 98]);
   });
 
   it("keeps its edges in order when the furthest value is a border itself", () => {

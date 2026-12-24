@@ -66,7 +66,7 @@ describe("ChartScaleLegend", () => {
     const { rerender } = render(<Legend values={[-70, 70]} options={options} />);
     expect(new Set(numbers())).toEqual(new Set(["-70", "-30", "30", "70"]));
     rerender(<Legend values={[0, 12_500_000]} options={{ steps: 7 }} />);
-    expect(numbers()).toEqual(["0", "12,500,000"]);
+    expect(numbers()).toEqual(["0", "14,000,000"]);
     expect(ranges()).toHaveLength(7);
   });
 

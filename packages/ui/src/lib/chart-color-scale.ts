@@ -7,12 +7,12 @@ export interface ColorScaleOptions {
   /**
    * Where one step ends and the next begins. "equal" gives each the same width. "quantile" gives each about as many
    * values, so that one outlier doesn't leave all others pale. "sqrt" makes the low steps narrow and the high ones
-   * wide, for counts. Default "equal".
+   * wide, for counts. Default "equal". Without a `domain`, "equal" and "sqrt" have round borders.
    */
   method?: "equal" | "quantile" | "sqrt" | undefined;
   /** The borders themselves, up to six, in place of steps and method. A value on one belongs to the step above it. */
   thresholds?: readonly number[] | undefined;
-  /** The least and the most the scale is for, such as [0, 1]. Default the least and the most of the values. */
+  /** The least and the most the scale is for, such as [0, 1], kept as they are. Default those of the values, rounded outwards. */
   domain?: readonly [number, number] | undefined;
   /** The middle of a diverging scale, such as 0 or an average. Default 0. */
   midpoint?: number | undefined;
@@ -85,6 +85,35 @@ const ascending = (a: number, b: number) => a - b;
 const tidy = (value: number, range: number) =>
   Math.abs(value) < range * 1e-13 ? 0 : Number(value.toPrecision(15));
 
+/** What a round width begins with. */
+const ROUND = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
+
+/** Read as text: a power of ten worked out differs in its last digit between browsers. */
+const powerOfTen = (exponent: number, figure = 1) => Number(`${figure}e${exponent}`);
+const exponentOf = (value: number) => Math.floor(Math.log10(value));
+
+/** The first round number that is at least `width` and `fits`, or null where float numbers are too coarse for one. */
+function roundWidth(width: number, fits: (round: number) => boolean = () => true): number | null {
+  const exponent = exponentOf(width);
+  for (const power of [exponent, exponent + 1]) {
+    for (const figure of ROUND) {
+      const round = powerOfTen(power, figure);
+      if (round >= width * (1 - 1e-9) && Number.isFinite(round * 7) && fits(round)) return round;
+    }
+  }
+  return null;
+}
+
+/** The range made a little wider, so that all steps meet at multiples of a round width: 0, 20, 40, not 0, 19.6, 39.2. */
+function roundRange(lo: number, hi: number, steps: number): [number, number] {
+  const first = (width: number) => Math.floor(lo / width + 1e-9);
+  const width = roundWidth(
+    hi / steps - lo / steps,
+    (round) => Math.abs(lo / round) < 1e12 && hi / round <= first(round) + steps + 1e-9,
+  );
+  return width === null ? [lo, hi] : [first(width) * width, (first(width) + steps) * width];
+}
+
 /**
  * The borders that give each of `count` steps about as many values. Equal values stay in one step, so every border is
  * the first value of the step above it, and few different values make few steps.
@@ -152,7 +181,9 @@ export function colorSteps(
     least = Math.min(least, value);
     most = Math.max(most, value);
   }
-  const [from, to] = domain?.every(isNumber) ? domain : [least, most];
+  /** Whether the borders may be round: ends that the caller gave are kept. */
+  const free = !domain?.every(isNumber);
+  const [from, to] = free ? [least, most] : domain;
   const lo = Math.min(from, to);
   const hi = Math.max(from, to);
   const measured = known.length > 0 || (Number.isFinite(lo) && lo < hi);
@@ -160,7 +191,16 @@ export function colorSteps(
   const middle = isNumber(midpoint) ? midpoint : 0;
   /** How far along each border is, when all steps are as wide. */
   const parts = Array.from({ length: steps - 1 }, (_, i) => (i + 1) / steps);
-  const bend = (part: number) => (method === "sqrt" ? part * part : part);
+  /** The borders of steps from `low` to `high`, narrow ones first with "sqrt". */
+  const spread = (low: number, high: number, at: readonly number[]) => {
+    if (method !== "sqrt") return at.map((part) => low * (1 - part) + high * part);
+    const plain = at.map((part) => low * (1 - part * part) + high * part * part);
+    // To the size of the first step's leading figure: no border moves by more than half of that step.
+    const unit = powerOfTen(exponentOf((plain[0] as number) - low));
+    return free && Number.isFinite(1 / unit)
+      ? plain.map((border) => Math.round(border / unit) * unit)
+      : plain;
+  };
 
   let borders = [...new Set(thresholds.filter(isNumber))].sort(ascending);
   const given = borders.length > 0;
@@ -177,12 +217,18 @@ export function colorSteps(
   } else if (given) {
     borders = borders.slice(0, 6);
   } else if (measured && diverging) {
-    const reach = Math.max(hi - middle, middle - lo);
+    const furthest = Math.max(hi - middle, middle - lo);
+    const width = free && method === "equal" ? roundWidth((furthest / steps) * 2) : null;
+    const reach = width === null ? furthest : (width * steps) / 2;
     const distances =
       method === "quantile"
         ? // With the middle itself: a value away from it never counts as neutral for want of others.
           quantiles([0, ...known.map((value) => Math.abs(value - middle))], (steps + 1) / 2)
-        : parts.filter((part) => part > 0.5).map((part) => reach * bend(2 * part - 1));
+        : spread(
+            0,
+            reach,
+            parts.filter((part) => part > 0.5).map((part) => 2 * part - 1),
+          );
     const away = distances.filter((distance) => distance > 0);
     borders = [
       ...away.map((distance) => tidy(middle - distance, reach)).reverse(),
@@ -194,11 +240,12 @@ export function colorSteps(
   } else if (measured && method === "quantile") {
     borders = quantiles(known, steps);
   } else if (lo < hi) {
-    borders = parts
-      .map(bend)
-      // Each end on its own, so that the widest range isn't Infinity.
-      .map((part) => tidy(lo * (1 - part) + hi * part, hi / 2 - lo / 2))
-      .filter((border, i, all) => border > lo && border < hi && border !== all[i - 1]);
+    const [low, high] = free && method === "equal" ? roundRange(lo, hi, steps) : [lo, hi];
+    borders = spread(low, high, parts)
+      .map((border) => tidy(border, hi / 2 - lo / 2))
+      .filter((border, i, all) => border > low && border < high && border !== all[i - 1]);
+    start = Math.min(start, tidy(low, hi / 2 - lo / 2));
+    end = Math.max(end, tidy(high, hi / 2 - lo / 2));
   }
 
   /** Whether a value belongs above a border. Float noise in either doesn't count. */
