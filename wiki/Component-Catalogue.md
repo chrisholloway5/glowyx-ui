@@ -337,7 +337,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
 | [Hover Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-highlight/) | A soft pane that glides to the item under the pointer or the focus. |
 | [Magnetic](https://chrisholloway5.github.io/glowyx-ui/docs/components/magnetic/) | Makes a button lean towards the pointer, with a little light on that side. |
-| [Marquee](https://chrisholloway5.github.io/glowyx-ui/docs/components/marquee/) | A row of logos, quotes or links that scrolls without end. |
+| [Marquee](https://chrisholloway5.github.io/glowyx-ui/docs/components/marquee/) | A row or a column of logos, quotes or links that scrolls without end. |
+| [Orbit](https://chrisholloway5.github.io/glowyx-ui/docs/components/orbit/) | Icons or pictures that circle round something in the middle. |
+| [Pulse Ring](https://chrisholloway5.github.io/glowyx-ui/docs/components/pulse-ring/) | Rings that spread from a small thing people should notice. |
 | [Spotlight Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
 | [Tilt Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
 
@@ -589,6 +591,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useAutoAdvance](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-auto-advance/) | Moves through a few panels by itself, and stops the moment somebody takes over. |
 | [useBreakpoint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-breakpoint/) | Tells which of Tailwind's widths the window has reached, or picks a value by width. |
 | [useClickOutside](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |
+| [useConfirmPress](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-confirm-press/) | One press arms, a second confirms: for buttons that must not act by accident. |
 | [useConnection](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-connection/) | Tells whether requests really get through, not only what the browser believes. |
 | [useControllableState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
 | [useCopy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
@@ -623,6 +626,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/) | Whether an element is on screen. |
 | [useIsCut](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-is-cut/) | Tells whether a text is cut off by its box, and keeps telling as either changes. |
 | [useIsomorphicLayoutEffect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-isomorphic-layout-effect/) | A layout effect that doesn't warn when a server renders it on React 18. |
+| [useLayoutMotion](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-layout-motion/) | Lets elements glide from where they were to where a render puts them. |
 | [useLeaveGuard](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-leave-guard/) | Asks before unsaved work is lost by a link, the back button or a closed tab. |
 | [useLongPress](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-long-press/) | Notices when somebody holds an element down, without a stray click after it. |
 | [useMediaQuery](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-media-query/) | Tells whether a CSS media query matches, and follows it while it changes. |

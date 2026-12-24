@@ -1029,6 +1029,10 @@
       "types": "./dist/lib/option-tree.d.ts",
       "default": "./dist/lib/option-tree.js"
     },
+    "./orbit": {
+      "types": "./dist/components/effects/orbit.d.ts",
+      "default": "./dist/components/effects/orbit.js"
+    },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",
       "default": "./dist/components/ui/order-summary.js"
@@ -1176,6 +1180,10 @@
     "./pull-quote": {
       "types": "./dist/components/ui/pull-quote.d.ts",
       "default": "./dist/components/ui/pull-quote.js"
+    },
+    "./pulse-ring": {
+      "types": "./dist/components/effects/pulse-ring.d.ts",
+      "default": "./dist/components/effects/pulse-ring.js"
     },
     "./qr-encode": {
       "types": "./dist/lib/qr-encode.d.ts",
@@ -1709,6 +1717,10 @@
       "types": "./dist/hooks/use-click-outside.d.ts",
       "default": "./dist/hooks/use-click-outside.js"
     },
+    "./use-confirm-press": {
+      "types": "./dist/hooks/use-confirm-press.d.ts",
+      "default": "./dist/hooks/use-confirm-press.js"
+    },
     "./use-connection": {
       "types": "./dist/hooks/use-connection.d.ts",
       "default": "./dist/hooks/use-connection.js"
@@ -1848,6 +1860,10 @@
     "./use-isomorphic-layout-effect": {
       "types": "./dist/hooks/use-isomorphic-layout-effect.d.ts",
       "default": "./dist/hooks/use-isomorphic-layout-effect.js"
+    },
+    "./use-layout-motion": {
+      "types": "./dist/hooks/use-layout-motion.d.ts",
+      "default": "./dist/hooks/use-layout-motion.js"
     },
     "./use-leave-guard": {
       "types": "./dist/hooks/use-leave-guard.d.ts",

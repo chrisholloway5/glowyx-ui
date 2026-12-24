@@ -3276,10 +3276,34 @@
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
-      "description": "A row of logos, quotes or links that scrolls without end.",
+      "description": "A row or a column of logos, quotes or links that scrolls without end.",
       "files": [
         {
           "path": "packages/ui/src/components/effects/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbit",
+      "type": "registry:ui",
+      "title": "Orbit",
+      "description": "Icons or pictures that circle round something in the middle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/orbit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pulse-ring",
+      "type": "registry:ui",
+      "title": "Pulse Ring",
+      "description": "Rings that spread from a small thing people should notice.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/pulse-ring.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6498,6 +6522,18 @@
       ]
     },
     {
+      "name": "use-confirm-press",
+      "type": "registry:hook",
+      "title": "useConfirmPress",
+      "description": "One press arms, a second confirms: for buttons that must not act by accident.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-confirm-press.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-connection",
       "type": "registry:hook",
       "title": "useConnection",
@@ -6901,6 +6937,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-isomorphic-layout-effect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-layout-motion",
+      "type": "registry:hook",
+      "title": "useLayoutMotion",
+      "description": "Lets elements glide from where they were to where a render puts them.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-layout-motion.ts",
           "type": "registry:hook"
         }
       ]

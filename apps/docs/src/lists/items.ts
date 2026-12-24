@@ -490,6 +490,7 @@ import openCloseIconsItem from "../content/items/open-close-icons.ts";
 import openingHoursItem from "../content/items/opening-hours.ts";
 import opinionScaleItem from "../content/items/opinion-scale.ts";
 import optionTreeItem from "../content/items/option-tree.ts";
+import orbitItem from "../content/items/orbit.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -541,6 +542,7 @@ import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
+import pulseRingItem from "../content/items/pulse-ring.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
@@ -711,6 +713,7 @@ import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
 import useClickOutsideItem from "../content/items/use-click-outside.ts";
+import useConfirmPressItem from "../content/items/use-confirm-press.ts";
 import useConnectionItem from "../content/items/use-connection.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
 import useCopyItem from "../content/items/use-copy.ts";
@@ -753,6 +756,7 @@ import useInViewItem from "../content/items/use-in-view.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
+import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
@@ -1107,6 +1111,8 @@ export const items: readonly Item[] = [
   hoverHighlightItem,
   magneticItem,
   marqueeItem,
+  orbitItem,
+  pulseRingItem,
   spotlightCardItem,
   tiltCardItem,
   animatedIconItem,
@@ -1323,6 +1329,7 @@ export const items: readonly Item[] = [
   useAutoAdvanceItem,
   useBreakpointItem,
   useClickOutsideItem,
+  useConfirmPressItem,
   useConnectionItem,
   useControllableStateItem,
   useCopyItem,
@@ -1357,6 +1364,7 @@ export const items: readonly Item[] = [
   useInViewItem,
   useIsCutItem,
   useIsomorphicLayoutEffectItem,
+  useLayoutMotionItem,
   useLeaveGuardItem,
   useLongPressItem,
   useMediaQueryItem,

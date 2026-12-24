@@ -385,10 +385,25 @@ export {
 } from "./components/effects/magnetic.js";
 export { Marquee, type MarqueeOwnProps, type MarqueeProps } from "./components/effects/marquee.js";
 export {
+  Orbit,
+  OrbitItem,
+  type OrbitItemProps,
+  type OrbitOwnProps,
+  type OrbitProps,
+  OrbitRing,
+  type OrbitRingOwnProps,
+  type OrbitRingProps,
+} from "./components/effects/orbit.js";
+export {
   Particles,
   type ParticlesOwnProps,
   type ParticlesProps,
 } from "./components/effects/particles.js";
+export {
+  PulseRing,
+  type PulseRingOwnProps,
+  type PulseRingProps,
+} from "./components/effects/pulse-ring.js";
 export {
   RotatingText,
   type RotatingTextOwnProps,
@@ -3541,6 +3556,11 @@ export type { ChartAnimate } from "./hooks/use-chart-motion.js";
 export type { ChartRange } from "./hooks/use-chart-range.js";
 export { type UseClickOutsideOptions, useClickOutside } from "./hooks/use-click-outside.js";
 export {
+  type UseConfirmPressOptions,
+  type UseConfirmPressReturn,
+  useConfirmPress,
+} from "./hooks/use-confirm-press.js";
+export {
   type ConnectionStatus,
   type UseConnectionOptions,
   type UseConnectionReturn,
@@ -3704,6 +3724,7 @@ export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
+export { type UseLayoutMotionOptions, useLayoutMotion } from "./hooks/use-layout-motion.js";
 export {
   type LeaveRouter,
   type UseLeaveGuardOptions,

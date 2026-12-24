@@ -197,6 +197,7 @@ export const Orbit = forwardRef<HTMLElement, OrbitProps>(function Orbit(
     defaultTagName: "div",
     render,
     ref: [forwardedRef, ref],
+    // eslint-disable-next-line -- only its handlers read a ref, and nothing calls them while it renders
     props: mergeProps<"div">(props, {
       "data-glowyx-orbit": "",
       "data-depth": depth ? "" : undefined,
