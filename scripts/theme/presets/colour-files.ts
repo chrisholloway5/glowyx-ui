@@ -2,10 +2,12 @@
 import { formatted, writeFiles } from "../../sync/files.ts";
 import { brandCss } from "./brand.ts";
 import { grayCss } from "./grays.ts";
+import { nightCss } from "./night.ts";
 
 const sheets: Readonly<Record<string, () => string>> = {
   "preset-brand": brandCss,
   "preset-gray": grayCss,
+  "preset-night": nightCss,
 };
 
 /** Each file as it has to be, by its path from the root of the repository. */
