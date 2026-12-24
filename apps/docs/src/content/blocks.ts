@@ -47,11 +47,16 @@ export const blockDocs: BlockDoc[] = [
         keys: "Arrow Left or Arrow Right",
         action: "Moves between a switch's options, or a chart's points.",
       },
+      {
+        keys: "Home or End",
+        action: "Moves to a switch's first or last option, or a chart's first or last point.",
+      },
+      { keys: "Page Up or Page Down", action: "Jumps a tenth of a chart's points." },
       { keys: "Enter or Space", action: "Chooses the focused option." },
       { keys: "Escape", action: "Hides a chart's tooltip." },
     ],
     accessibility:
-      "The dashboard has one h1, and an h2 for each card. The key numbers are a description list, so each reads as its name, value and change, such as \"Revenue: $48,920, +12.4% vs the previous 30 days\". The root adds no landmark of its own, so it sits inside your page's main. Each chart is named by its card's title and described from the data, and every status and change is stated in words. The subtitle is a live region, so a screen reader hears the new period. On a narrow screen the orders table scrolls inside its container, which then joins the Tab order.",
+      "The dashboard has one h1, and an h2 for each card. The key numbers are a description list, so each reads as its name, value and change, such as \"Revenue: $48,920, +12.4% vs the previous 30 days\". The root adds no landmark of its own, so it sits inside your page's main. Each chart is named by its card's title and described from the data, and every status and change is stated in words. The subtitle is a live region, so a screen reader hears the new period. When the orders table doesn't fit, as on a very small screen or with large text, it scrolls inside its container, which then joins the Tab order.",
     motion:
       "The bars, the donut and the target change over 150 ms when the period changes, and at once with reduced motion. The lines always change at once.",
   },
