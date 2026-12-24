@@ -16,7 +16,9 @@ const faults: Readonly<Record<string, RegExp>> = {
   "narrow-wide": /^at 320px, the page is \d+px wide in 320px: div "Wide" by \d+px$/,
   "narrow-cut": /^at 320px, div "Words that nobody gets to read" is cut off by div/,
   "large-text-height": /^div "Fits at first" is cut off by div/,
+  "large-text-wide": /^the page is \d+px wide in 640px: div "Wide when text is large" by \d+px$/,
   "rtl-wide": /^the page is \d+px wide in 320px: div "Moves out on the left" by/,
+  "rtl-carousel": /^p "Second story" is cut off by div/,
   "focus-hidden": /^button "Where am I\?" doesn't show its focus$/,
   "focus-nameless": /^button takes focus and has no name$/,
   "reduced-motion-css": /^spin runs on div$/,
@@ -32,7 +34,7 @@ const faults: Readonly<Record<string, RegExp>> = {
 };
 
 /** Pages with nothing wrong, so no check may say anything of them. */
-const soundPages = ["sound", "sound-countdown"];
+const soundPages = ["sound", "sound-carousel", "sound-countdown", "sound-marquee", "sound-ticker"];
 
 /** What server.ts says of the pages that a server and a browser don't agree on. */
 const serverFaults: Readonly<Record<string, RegExp>> = {

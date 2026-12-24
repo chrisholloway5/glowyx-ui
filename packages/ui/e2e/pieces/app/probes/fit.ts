@@ -1,5 +1,6 @@
 import { frames, settle } from "./calm.ts";
 import { describe, few } from "./describe.ts";
+import { movement } from "./motion.ts";
 import { shows } from "./sight.ts";
 
 /** Every text the page shows, with its boxes. */
@@ -18,6 +19,66 @@ function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
     if (boxes.length > 0) found.push({ node, parent, boxes });
   }
   return found;
+}
+
+/** Whether a box can move by a transform: it has one, or would get there smoothly. */
+function movable(el: Element): boolean {
+  const { transform, translate, transitionProperty } = getComputedStyle(el);
+  return (
+    transform !== "none" ||
+    translate !== "none" ||
+    /\b(transform|translate)\b/.test(transitionProperty)
+  );
+}
+
+const runsOn = (el: Element) =>
+  el
+    .getAnimations()
+    .some(
+      (animation) =>
+        animation.effect?.getComputedTiming().endTime === Infinity &&
+        movement(animation).length > 0,
+    );
+
+/** Whether a text can be read in full inside a box. */
+function within(el: Element, clip: DOMRect): boolean {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const box = range.getBoundingClientRect();
+  return (
+    Boolean(el.textContent?.trim()) &&
+    box.width > 1 &&
+    box.left >= clip.left - 1 &&
+    box.right <= clip.right + 1 &&
+    box.top >= clip.top - 1 &&
+    box.bottom <= clip.bottom + 1
+  );
+}
+
+/**
+ * Whether a text that a box cuts off only waits its turn there: a slide that can't be reached yet, a
+ * line of a marquee that runs, a part of a row that moves while another part shows. When nothing of the
+ * row shows, it was moved to the wrong place.
+ */
+function waits(text: Element, by: Element): boolean {
+  if (text.closest("[inert]")) return true;
+  const clip = by.getBoundingClientRect();
+  const box = text.getBoundingClientRect();
+  const outside =
+    box.right <= clip.left + 1 ||
+    box.left >= clip.right - 1 ||
+    box.bottom <= clip.top + 1 ||
+    box.top >= clip.bottom - 1;
+  // Letters that an effect hides from screen readers are still there to be read, so not when half shows.
+  if (outside && text.closest("[aria-hidden=true]")) return true;
+  let part = text;
+  for (let el: Element | null = text; el && el !== by; el = el.parentElement) {
+    if (runsOn(el)) return true;
+    const others = Array.from(el.children).filter((child) => child !== part);
+    if (el !== text && movable(el) && others.some((other) => within(other, clip))) return true;
+    part = el;
+  }
+  return false;
 }
 
 type Cut = { where: "side" | "box"; by: Element | null };
@@ -61,7 +122,7 @@ function cuts(): Map<Node, string> {
   const found = new Map<Node, string>();
   for (const { node, parent, boxes } of texts()) {
     const cut = cutOf(parent, boxes);
-    if (!cut) continue;
+    if (!cut || (cut.by && waits(parent, cut.by))) continue;
     const by = cut.by ? `cut off by ${describe(cut.by)}` : "reaches past the side of the page";
     found.set(node, `${describe(parent)} is ${by}`.replace("is reaches", "reaches"));
   }
@@ -80,8 +141,12 @@ export function sideways(): string[] {
     const box = el.getBoundingClientRect();
     return Math.max(box.right - width, -box.left);
   };
-  const out = Array.from(document.body.querySelectorAll("*"))
-    .filter((el) => shows(el) && past(el) > 0)
+  const all = Array.from(document.body.querySelectorAll("*")).filter(
+    (el) => shows(el) && past(el) > 0,
+  );
+  // Where toasts appear spans the page, so it is as wide as something else makes it.
+  const others = all.filter((el) => !el.closest("[data-slot=toast-viewport]"));
+  const out = (others.length > 0 ? others : all)
     // The one that starts it: what holds it and fits, or is only as wide as it, says less.
     .filter((el) => !Array.from(el.children).some((child) => past(child) >= past(el)))
     .sort((a, b) => past(b) - past(a))
