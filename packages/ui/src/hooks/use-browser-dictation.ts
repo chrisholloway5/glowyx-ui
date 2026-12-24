@@ -110,8 +110,10 @@ const idle: Answers = {
 /** Scripts that are written without spaces between the words. */
 const spaceless =
   "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Thai}\\p{Script=Lao}\\p{Script=Khmer}\\p{Script=Myanmar}";
+/** Marks that stand right after a word. Others that Unicode has in the same class begin one: ¿ @ & #. */
+const closing = "\\p{Pe}.,:;!?%…،؛؟।。、，．！？：；";
 const noSpaceBetween = new RegExp(
-  `[${spaceless}。、！？]\\n[${spaceless}]|\\n[\\p{Po}\\p{Pe}]`,
+  `[${spaceless}。、，！？：；]\\n[${spaceless}]|\\n[${closing}]`,
   "u",
 );
 

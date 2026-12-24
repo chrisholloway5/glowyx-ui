@@ -214,6 +214,18 @@ describe("useBrowserDictation", () => {
     expect(onComplete.mock.calls).toEqual([["今日は晴れです OK, bye"]]);
   });
 
+  it.each([
+    [["Hola", "¿qué tal?"], "Hola ¿qué tal?"],
+    [["Write to", "@ada", "& Bob"], "Write to @ada & Bob"],
+    [["你好，", "世界"], "你好，世界"],
+    [["مرحبا", "، كيف الحال"], "مرحبا، كيف الحال"],
+  ])("joins %j", (pieces, whole) => {
+    const { now, onComplete } = listening();
+    act(() => listener().say(...pieces.map((piece): Words => [piece, true])));
+    act(() => now().stop());
+    expect(onComplete.mock.calls).toEqual([[whole]]);
+  });
+
   it("says so where the browser can't, and doesn't throw", () => {
     vi.stubGlobal("webkitSpeechRecognition", undefined);
     const { now } = setup();
