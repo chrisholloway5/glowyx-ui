@@ -13,6 +13,7 @@ const themeHref = (id: string) =>
 /**
  * What the site wears for this visitor, and the way back to ours. It shows nothing while that is ours,
  * but stays in the page: whoever presses "Back to ours" keeps their place and hears that it worked.
+ * The header hides `[data-words]` where they don't fit.
  */
 export function YourTheme({ className = "" }: { className?: string }) {
   const theme = useVisitTheme();
@@ -47,7 +48,7 @@ export function YourTheme({ className = "" }: { className?: string }) {
               aria-hidden="true"
               className="size-2.5 shrink-0 rounded-full bg-primary forced-colors:bg-[LinkText]"
             />
-            <span className="max-w-32 truncate lg:max-w-44">
+            <span data-words="" className="max-w-32 truncate lg:max-w-44">
               <span className="sr-only">This site wears</span> {names}
             </span>
           </SiteLink>
@@ -63,7 +64,9 @@ export function YourTheme({ className = "" }: { className?: string }) {
             }}
           >
             <Undo2 aria-hidden="true" />
-            <span className="max-lg:sr-only">Back to ours</span>
+            <span data-words="" className="max-lg:sr-only">
+              Back to ours
+            </span>
           </Button>
         </>
       )}

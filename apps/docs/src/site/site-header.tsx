@@ -32,9 +32,9 @@ export function SiteHeader({
         </SiteLink>
         <MainNav links={mainLinks} />
         <div className="ms-auto flex flex-wrap items-center gap-1 print:hidden">
-          {/* Its dot alone where the names would break the line. */}
+          {/* Its dot and its sign alone where the words would break the line. */}
           <YourTheme
-            className={`max-sm:hidden sm:max-md:[&_a>span:last-child]:sr-only ${tools ? "md:max-[88rem]:[&_a>span:last-child]:sr-only" : "lg:max-xl:[&_a>span:last-child]:sr-only"}`}
+            className={`max-sm:hidden sm:max-md:[&_[data-words]]:sr-only ${tools ? "md:[&_[data-words]]:sr-only" : "lg:max-xl:[&_[data-words]]:sr-only xl:[&_a_[data-words]]:max-w-32"}`}
           />
           <SearchButton />
           {tools}
