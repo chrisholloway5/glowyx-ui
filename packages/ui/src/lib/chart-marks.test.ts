@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cn } from "cn";
-import { clampRgb, differenceCiede2000, interpolate, wcagContrast } from "culori";
+import { clampRgb, converter, differenceCiede2000, interpolate, wcagContrast } from "culori";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
   areaFills,
@@ -9,6 +9,7 @@ import {
   type PointShape,
   pointShapes,
   seriesStyle,
+  shadeOf,
   toneStyle,
 } from "./chart-marks.js";
 import { barFills, chartColors, lineDashes } from "./chart-utils.js";
@@ -129,6 +130,34 @@ describe("the colours", () => {
           expect(distance(a, b), `${i + 1} and ${i + k + 2}`).toBeGreaterThanOrEqual(7.5);
         });
       });
+    }
+  });
+});
+
+describe("shadeOf", () => {
+  it("goes from the colour itself towards the card, without a turn of its hue", () => {
+    expect(shadeOf("tomato", 0).fill).toBe("tomato");
+    expect(shadeOf("tomato", 2).fill).toBe("color-mix(in oklab, tomato 52%, var(--card, Canvas))");
+    expect(shadeOf("tomato", 9)).toEqual(shadeOf("tomato", 4));
+    expect(shadeOf("tomato", Number.NaN)).toEqual(shadeOf("tomato", 0));
+  });
+
+  it("has a text at 4.5:1 on every series' colour at every level", () => {
+    const luminance = converter("xyz65");
+    for (const theme of Object.values(modes)) {
+      for (const { color } of eight) {
+        for (let level = 0; level <= 4; level++) {
+          const { fill, text } = shadeOf(color, level);
+          const share = Number(/ (\d+)%, var\(--card/.exec(fill)?.[1] ?? 100) / 100;
+          const mixed = clampRgb(
+            interpolate([theme.card ?? "", resolve(color, theme)], "oklab")(share),
+          );
+          // What the browser works out of `text`.
+          expect(text).toContain("(0.179 - y) * 9999, 1)");
+          const reads = (luminance(mixed)?.y ?? 0) < 0.179 ? "white" : "black";
+          expect(wcagContrast(mixed ?? "", reads), `${color} ${level}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
     }
   });
 });

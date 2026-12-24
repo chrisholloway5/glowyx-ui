@@ -3,9 +3,10 @@ import { type CubicSegment, linePath, type Point, round, smoothSegments } from "
 
 /**
  * How a line gets from one value to the next: in a curve that never overshoots, straight, or in steps. "step" holds a
- * value until the next one, "step-before" takes the next at once, and "step-middle" changes halfway.
+ * value until the next one, "step-before" takes the next at once, and "step-middle" changes halfway. "level" is a curve
+ * that leaves and reaches each value without a slope, for places in a ranking and for ribbons.
  */
-export type ChartCurve = "smooth" | "linear" | "step" | "step-before" | "step-middle";
+export type ChartCurve = "smooth" | "level" | "linear" | "step" | "step-before" | "step-middle";
 export type StepCurve = Extract<ChartCurve, `step${string}`>;
 
 /** Where one value lies in a stack, in the data's own numbers. A missing value ends where it starts. */
@@ -187,11 +188,27 @@ export function stepPath(points: readonly Point[], curve: StepCurve = "step"): s
   return linePath(corners(placedPoints(points), curve), "linear");
 }
 
+/** A curve through every point that is level at each: the middle of its way is halfway between two. */
+function levelSegments(points: readonly Point[]): CubicSegment[] {
+  return points.slice(1).map((to, i) => {
+    const from = points[i] as Point;
+    const x = from.x + (to.x - from.x) / 2;
+    return { from, c1: { x, y: from.y }, c2: { x, y: to.y }, to };
+  });
+}
+
+const place = ({ x, y }: Point) => `${round(x)} ${round(y)}`;
+const curveTo = (a: Point, b: Point, to: Point) => `C${place(a)} ${place(b)} ${place(to)}`;
+
 /** One run of points as an SVG path: "M…", or "" without a point. */
 export function curvePath(points: readonly Point[], curve: ChartCurve): string {
-  return curve === "smooth" || curve === "linear"
-    ? linePath(placedPoints(points), curve)
-    : stepPath(points, curve);
+  if (curve === "smooth" || curve === "linear") return linePath(placedPoints(points), curve);
+  if (curve !== "level") return stepPath(points, curve);
+  const placed = placedPoints(points);
+  const start = placed[0];
+  if (!start) return "";
+  const pieces = levelSegments(placed).map(({ c1, c2, to }) => curveTo(c1, c2, to));
+  return `M${place(start)}${pieces.join("")}`;
 }
 
 /** Sets every one of `edges` to the same height at one control point. */
@@ -257,7 +274,11 @@ export function smoothEdges(edges: readonly (readonly Point[])[]): CubicSegment[
   return lines;
 }
 
-const place = ({ x, y }: Point) => `${round(x)} ${round(y)}`;
+/** The curves of several edges, or null for a line of straight pieces. Level ones can't cross where their values don't. */
+function bentEdges(edges: readonly Point[][], curve: ChartCurve): CubicSegment[][] | null {
+  if (curve === "smooth") return smoothEdges(edges);
+  return curve === "level" ? edges.map(levelSegments) : null;
+}
 
 /** What lies between two lines that run in the same direction. A flat edge, such as a baseline, needs only two points. */
 export interface Layer {
@@ -273,25 +294,23 @@ export interface LayerPaths {
   lower: string;
 }
 
-const curveTo = (a: Point, b: Point, to: Point) => `C${place(a)} ${place(b)} ${place(to)}`;
-
 /**
  * SVG paths for layers that touch or lie within each other: a stack, a stream, a fan of ranges. Drawn one by one with
  * `bandPath`, smooth neighbours can part between two rows, and the background shows through.
  */
 export function layerPaths(layers: readonly Layer[], curve: ChartCurve): LayerPaths[] {
   const edges = layers.flatMap(({ upper, lower }) => [placedPoints(upper), placedPoints(lower)]);
-  const smooth = curve === "smooth" ? smoothEdges(edges) : [];
+  const bent = bentEdges(edges, curve);
   return layers.map((_, i) => {
     const [upper, lower] = [2 * i, 2 * i + 1].map((e) => {
       const points = edges[e] as Point[];
       const start = points[0];
       if (!start) return { there: "", back: "" };
-      if (curve !== "smooth") {
-        const line = corners(points, curve);
+      if (!bent) {
+        const line = corners(points, curve as StepCurve | "linear");
         return { there: linePath(line, "linear"), back: line.reverse().map(place).join("L") };
       }
-      const segments = smooth[e] as CubicSegment[];
+      const segments = bent[e] as CubicSegment[];
       const there = segments.map(({ c1, c2, to }) => curveTo(c1, c2, to)).join("");
       const back = segments.map(({ from, c1, c2 }) => curveTo(c2, c1, from)).reverse();
       return {
@@ -363,11 +382,11 @@ function flattened(segments: readonly CubicSegment[], pieces: number): Point[] {
 export function layerPolygons(layers: readonly Layer[], curve: ChartCurve): string[] {
   const placed = layers.flatMap(({ upper, lower }) => [placedPoints(upper), placedPoints(lower)]);
   // A step has two corners for each value.
-  const edges = thinned(placed, curve === "smooth" || curve === "linear" ? EDGE : EDGE / 2);
-  const smooth = curve === "smooth" ? smoothEdges(edges) : [];
+  const edges = thinned(placed, curve.startsWith("step") ? EDGE / 2 : EDGE);
+  const bent = bentEdges(edges, curve);
   const lines = edges.map((edge, e) => {
-    if (curve !== "smooth") return corners(edge, curve);
-    const segments = smooth[e] as CubicSegment[];
+    if (!bent) return corners(edge, curve as StepCurve | "linear");
+    const segments = bent[e] as CubicSegment[];
     const pieces = Math.min(PIECES, Math.floor((EDGE - 1) / segments.length));
     return segments.length > 0 ? flattened(segments, pieces) : edge;
   });

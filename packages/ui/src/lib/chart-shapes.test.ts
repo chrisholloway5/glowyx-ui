@@ -27,7 +27,7 @@ function seeded(seed: number): () => number {
 }
 
 const offsets: StackOffset[] = ["none", "percent", "sign", "center", "wiggle"];
-const curves: ChartCurve[] = ["smooth", "linear", "step", "step-before", "step-middle"];
+const curves: ChartCurve[] = ["smooth", "level", "linear", "step", "step-before", "step-middle"];
 const spans = (...ends: [number, number][]): StackSpan[] =>
   ends.map(([from, to]) => ({ from, to }));
 const best = (run: () => void) =>
@@ -38,6 +38,23 @@ const best = (run: () => void) =>
       return performance.now() - start;
     }),
   );
+
+describe("a level curve", () => {
+  it("leaves and reaches each value without a slope, in a line and in a ribbon", () => {
+    const points = [
+      { x: 0, y: 10 },
+      { x: 50, y: 20 },
+      { x: 100, y: 30 },
+    ];
+    const line = "M0 10C25 10 25 20 50 20C75 20 75 30 100 30";
+    expect(curvePath(points, "level")).toBe(line);
+    const lower = points.map(({ x, y }) => ({ x, y: y + 5 }));
+    expect(bandPath(points, lower, "level")).toBe(
+      `${line}L100 35C75 35 75 25 50 25C25 25 25 15 0 15Z`,
+    );
+    expect(curvePath([], "level")).toBe("");
+  });
+});
 
 describe("stackValues", () => {
   it("lays each series on the one before", () => {

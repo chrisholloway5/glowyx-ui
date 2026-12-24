@@ -74,6 +74,11 @@ export interface SummarizeOptions {
   /** Writes a value as the chart does. `series` is the place of its series, for a chart with two formats. */
   formatValue: (value: number, series: number) => string;
   text?: { readonly [K in keyof ChartSummaryText]?: string | undefined } | undefined;
+  /**
+   * For an axis with small values on top, such as places in a ranking: the smallest is then the highest, and of many
+   * series it speaks about those with the smallest last value. Default false.
+   */
+  reverse?: boolean | undefined;
 }
 
 /**
@@ -85,7 +90,7 @@ export function summarizeSeries(
   rows: readonly string[],
   series: readonly { readonly label: string }[],
   values: readonly (readonly (number | null)[])[],
-  { formatValue, text }: SummarizeOptions,
+  { formatValue, text, reverse = false }: SummarizeOptions,
 ): string {
   const say = (sentence: keyof ChartSummaryText, places: Record<string, string | number>) =>
     fillTemplate(text?.[sentence] ?? english[sentence], places);
@@ -106,10 +111,12 @@ export function summarizeSeries(
     }
     // Not a subtraction: two series without a value would give NaN.
     const byEnd = [...all].sort((a, b) => (a.end === b.end ? a.s - b.s : a.end < b.end ? 1 : -1));
-    told = byEnd.slice(0, SOME).sort((a, b) => a.s - b.s);
+    const first = reverse ? byEnd.filter(({ present }) => present > 0).reverse() : byEnd;
+    told = first.slice(0, SOME).sort((a, b) => a.s - b.s);
   }
 
-  const sentences = told.flatMap(({ label, present, first, last, high, low, s, valueAt }) => {
+  const sentences = told.flatMap(({ label, present, first, last, s, valueAt, ...most }) => {
+    const [high, low] = reverse ? [most.low, most.high] : [most.high, most.low];
     if (present === 0) return say("none", { series: label });
     const gaps = rows.length - present;
     const missing =

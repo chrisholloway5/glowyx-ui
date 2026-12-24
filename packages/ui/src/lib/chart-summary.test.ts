@@ -5,6 +5,31 @@ const days = ["Mon", "Tue", "Wed", "Thu"];
 const plain = { formatValue: (value: number) => String(value) };
 const visitors = [{ label: "Visitors" }];
 
+describe("a summary of places in a ranking", () => {
+  it("takes the smallest for the highest, and speaks of those that end first", () => {
+    const say = (series: string[], values: (number | null)[][]) =>
+      summarizeSeries(
+        ["Jan", "Feb"],
+        series.map((label) => ({ label })),
+        values,
+        { formatValue: String, reverse: true },
+      );
+    expect(say(["Oak"], [[3, 1]])).toBe("Oak: from 3 to 1, highest 1 at Feb, lowest 3 at Jan.");
+    expect(
+      say(
+        ["Ash", "Oak", "Elm", "Yew", "Fir"],
+        [
+          [5, 5],
+          [4, 4],
+          [3, 3],
+          [null, null],
+          [1, 1],
+        ],
+      ),
+    ).toBe("Oak: 4 throughout. Elm: 3 throughout. Fir: 1 throughout. 2 more series.");
+  });
+});
+
 describe("summarizeSeries", () => {
   it("names first, last, highest and lowest with their labels", () => {
     expect(summarizeSeries(days, visitors, [[12, 30, 8, 20]], plain)).toBe(

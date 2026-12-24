@@ -37,6 +37,93 @@ function expectSound(scale: ChartScale, context: string) {
   });
 }
 
+describe("rows with a length of their own", () => {
+  const edges = [0, 5, 10, 20, 40, 80];
+  const extents = edges.slice(1).map((to, i) => [edges[i] as number, to] as const);
+  const bins = indexScale<"number">(
+    extents.map(() => null),
+    { kind: "number", mode: "band", extents, ticks: 4 },
+  );
+
+  it("runs from the first edge to the last, with each row on its own stretch", () => {
+    expect(bins.domain).toEqual([0, 80]);
+    expect(extents.map((_, row) => bins.extent(row))).toEqual([
+      { from: 0, to: 6.25 },
+      { from: 6.25, to: 12.5 },
+      { from: 12.5, to: 25 },
+      { from: 25, to: 50 },
+      { from: 50, to: 100 },
+    ]);
+    expect(bins.values[4]).toBe(60);
+    expect(bins.ticks).toEqual([0, 20, 40, 60, 80]);
+    expect(bins.band).toBe(6.25);
+  });
+
+  it("means the row that a place lies in, and in a hole the one whose edge is nearer", () => {
+    // 42.5 of 80 lies in the last bin, whose middle is further away than that of the one before.
+    expect(bins.nearest((42.5 / 80) * 100)).toBe(4);
+    expect(bins.nearest(50)).toBe(4);
+    expect(bins.nearest(0)).toBe(0);
+    expect(bins.nearest(140)).toBe(4);
+    const apart = indexScale<"number">([null, null, null], {
+      kind: "number",
+      mode: "band",
+      extents: [[0, 10], null, [30, 100]],
+    });
+    expect([15, 25].map((at) => apart.nearest(at))).toEqual([0, 2]);
+    expect(apart.values[1]).toBeNull();
+  });
+
+  it("shows part of them, and keeps to those in sight", () => {
+    const part = indexScale<"number">(
+      extents.map(() => null),
+      { kind: "number", mode: "band", extents, range: [20, 80] },
+    );
+    expect(part.extent(3)).toEqual({ from: 0, to: expect.closeTo(33.333, 2) });
+    expect(part.nearest(0)).toBe(3);
+  });
+
+  it("gives labels the room that each asks for", () => {
+    const lanes = indexScale(["a", "b", "c"], { mode: "band", sizes: [1, 2, 1] });
+    expect([0, 1, 2].map((row) => lanes.extent(row))).toEqual([
+      { from: 0, to: 25 },
+      { from: 25, to: 75 },
+      { from: 75, to: 100 },
+    ]);
+    expect([10, 26, 74, 76, 100].map((at) => lanes.nearest(at))).toEqual([0, 1, 1, 2, 2]);
+    expect(lanes.at(1)).toBe(50);
+    expect(lanes.invert(50)).toBe(1);
+    expect(lanes.band).toBe(25);
+    const even = indexScale(["a", "b", "c"], { mode: "band", sizes: [3, 3, 3], range: [1, 2] });
+    const plain = indexScale(["a", "b", "c"], { mode: "band", range: [1, 2] });
+    expect(even.at(1)).toBeCloseTo(plain.at(1), 9);
+    expect(even.band).toBeCloseTo(plain.band, 9);
+  });
+
+  it("begins and ends a row without a length at its band, or at its point", () => {
+    expect(indexScale(["a", "b"], { mode: "band" }).extent(1)).toEqual({ from: 50, to: 100 });
+    expect(indexScale(["a", "b"], { mode: "point" }).extent(1)).toEqual({ from: 100, to: 100 });
+  });
+});
+
+describe("a value axis of times", () => {
+  it("goes from the first to the last without a zero, with ticks on the calendar", () => {
+    const [from, to] = times("2026-03-02", "2026-03-30") as [number, number];
+    const scale = valueScale([from, null, to], { kind: "time", baseline: "zero" });
+    expect(scale.domain).toEqual([from, to]);
+    expect(scale.unit).toBe("week");
+    expect(scale.ticks.length).toBeGreaterThan(2);
+    expectSound(scale, "times");
+    const one = valueScale([from], { kind: "time" });
+    expect(one.at(from)).toBe(50);
+    expect(valueScale([from, to], { kind: "time", max: to + DAY }).domain).toEqual([
+      from,
+      to + DAY,
+    ]);
+    expectSound(valueScale([], { kind: "time" }), "none");
+  });
+});
+
 describe("valueScale", () => {
   it("is niceTicks and yPercent to the last bit for a thousand ranges that start at zero", () => {
     const random = seeded(3);

@@ -277,6 +277,40 @@ function stepDigits(step: number): number {
 }
 
 /**
+ * `format` with as many fraction digits as it takes to tell `values` apart, where the format itself has fewer: 0.0001 to
+ * 0.0003 would all read "0", and 0.0015 as a percentage "0%". Values that differ by more keep the format's own digits,
+ * and so does a format that names its digits or is compact.
+ */
+export function exactFormat(
+  values: readonly (number | null)[],
+  locale: Intl.LocalesArgument,
+  format?: Intl.NumberFormatOptions,
+): Intl.NumberFormat {
+  const plain = valueFormat(locale, format);
+  const chosen =
+    (format?.notation ?? "standard") !== "standard" ||
+    Object.keys(format ?? {}).some((key) => /digits$/i.test(key));
+  if (chosen) return plain;
+  let low = Number.POSITIVE_INFINITY;
+  let high = Number.NEGATIVE_INFINITY;
+  for (const value of values) {
+    if (value === null || !Number.isFinite(value)) continue;
+    if (value < low) low = value;
+    if (value > high) high = value;
+  }
+  const reach = high - low || Math.abs(high);
+  if (!(reach > 0) || !Number.isFinite(reach)) return plain;
+  // The step that an axis over them would have.
+  const raw = (reach / 4) * (format?.style === "percent" ? 100 : 1);
+  const power = Math.floor(Math.log10(raw));
+  const step = STEPS.map((size) => Number(`${size}e${power}`)).find((size) => size >= raw) ?? raw;
+  const digits = Math.min(20, stepDigits(step));
+  return digits > (plain.resolvedOptions().maximumFractionDigits ?? 0)
+    ? valueFormat(locale, { ...format, maximumFractionDigits: digits })
+    : plain;
+}
+
+/**
  * The format of an axis whose ticks are `step` apart: axisFormat as given, or else `format` with the
  * digits that `step` takes, so every tick is exact and no two read alike. Plain numbers and money are
  * compact; a unit or a percentage is written out ("1,500°C", not "1.5K°C"). One digit shows only where

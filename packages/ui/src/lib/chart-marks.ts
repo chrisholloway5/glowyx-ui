@@ -125,6 +125,33 @@ const tones: Readonly<Record<ChartTone, FillStyle>> = {
   },
 };
 
+/** Full colour, then lighter and lighter, in percent of the colour. */
+const shades = [100, 75, 52, 34, 20] as const;
+
+export interface ChartShade {
+  /** A CSS colour for the mark. */
+  fill: string;
+  /** Black or white, whichever reads on it, with 4.5:1 at least. */
+  text: string;
+}
+
+/**
+ * A tint of a series' colour that keeps its hue, for the inner parts of a branch: `level` 0 is the colour itself, and each
+ * further one lies nearer to the card, down to 4. Mixed in oklab, because a mix in oklch goes round the hues of the two
+ * and turns blue on white into purple.
+ */
+export function shadeOf(color: string, level: number): ChartShade {
+  const share = shades[Math.min(shades.length - 1, Math.max(0, Math.round(level) || 0))] as number;
+  const fill =
+    share === 100 ? color : `color-mix(in oklab, ${color} ${share}%, var(--card, Canvas))`;
+  // Its luminance decides: up to 0.179 white has the better contrast, and above it black.
+  const channel = (white: number) => `clamp(0, (0.179 - y) * 9999, ${white})`;
+  return {
+    fill,
+    text: `color(from ${fill} xyz-d65 ${channel(0.9505)} ${channel(1)} ${channel(1.089)})`,
+  };
+}
+
 /**
  * The look of a value that means something: "up" is tinted and "down" solid, so they differ without colour, too. A theme
  * for markets where red means up swaps --chart-up and --chart-down.
