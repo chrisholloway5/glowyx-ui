@@ -94,7 +94,8 @@ function warnAbout(key: string, value: unknown) {
 function classOf(key: string, value: unknown): string {
   if (value === undefined || value === null) return "";
   if (key === "theme" && typeof value === "string" && /^[a-z0-9-]+$/.test(value)) {
-    return `theme-${value}`;
+    // The file is called theme-forest.css, so somebody will give that.
+    return `theme-${value.replace(/^theme-/, "")}`;
   }
   const known = Object.hasOwn(themeSettings, key)
     ? (themeSettings[key as keyof Values] as readonly unknown[])

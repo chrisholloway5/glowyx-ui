@@ -29,6 +29,10 @@ describe("themeClasses", () => {
     );
   });
 
+  it("takes a theme by the name of its file too", () => {
+    expect(themeClasses({ theme: "theme-forest" })).toBe("theme-forest");
+  });
+
   it("gives nothing for what is left out, off, or as the system has it", () => {
     expect(themeClasses({})).toBe("");
     expect(
