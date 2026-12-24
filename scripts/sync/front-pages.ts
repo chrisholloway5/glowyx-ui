@@ -47,15 +47,14 @@ export function pageParts({ items }: Pick<Library, "items">): Record<string, Rec
   };
   const rows = groups(items);
   const table = rows.map(
-    (group) =>
-      `| ${group.title.replaceAll(" ", "&nbsp;")}&nbsp;(${group.own.length}) | ${named(group, link)} |`,
+    (group) => `| ${group.title}&nbsp;(${group.own.length}) | ${named(group, link)} |`,
   );
   const list = rows.map(
     (group) => `- **${group.title}** (${group.own.length}): ${named(group, ({ title }) => title)}`,
   );
   const sections = rows.map(({ title, own }) =>
     [
-      `### ${title}`,
+      `## ${title}`,
       "",
       "| Name | What it is |",
       "|---|---|",

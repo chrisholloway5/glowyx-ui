@@ -80,7 +80,7 @@ describe("pageParts", () => {
       groups: {
         lines: `| Group | What is in it |
 |:---|:---|
-| Forms&nbsp;and&nbsp;inputs&nbsp;(1) | [Field](${site}/components/field/) |
+| Forms and inputs&nbsp;(1) | [Field](${site}/components/field/) |
 | Overlays&nbsp;(1) | [Menu](${site}/components/menu/) |
 | Hooks&nbsp;(1) | [useOpen](${site}/hooks/use-open/) |`,
       },
@@ -90,13 +90,13 @@ describe("pageParts", () => {
         "- **Forms and inputs** (1): Field\n- **Overlays** (1): Menu\n- **Hooks** (1): useOpen",
     });
     expect(parts["wiki/Component-Catalogue.md"]?.catalogue).toEqual({
-      lines: expect.stringContaining(`### Forms and inputs
+      lines: expect.stringContaining(`## Forms and inputs
 
 | Name | What it is |
 |---|---|
 | [Field](${site}/components/field/) | One \\| two, or &lt;b>. |
 
-### Overlays
+## Overlays
 `),
     });
   });
