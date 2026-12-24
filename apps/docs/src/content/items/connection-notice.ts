@@ -178,6 +178,7 @@ export default {
       code: '<ConnectionNotice ping="/api/health">\n  {({ status, secondsLeft, retry }) => (\n    <MyNotice status={status} secondsLeft={secondsLeft} onRetry={retry} />\n  )}\n</ConnectionNotice>;',
     },
   ],
+  picture: { example: "connection-notice-socket", press: "Cut the socket", after: 900 },
   props: [
     {
       component: "ConnectionNotice",
