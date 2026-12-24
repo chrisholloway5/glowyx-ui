@@ -385,6 +385,10 @@
       "types": "./dist/components/ui/confirm-popover.d.ts",
       "default": "./dist/components/ui/confirm-popover.js"
     },
+    "./consent-record": {
+      "types": "./dist/lib/consent-record.d.ts",
+      "default": "./dist/lib/consent-record.js"
+    },
     "./container": {
       "types": "./dist/components/ui/container.d.ts",
       "default": "./dist/components/ui/container.js"
@@ -400,6 +404,10 @@
     "./conversation-marker": {
       "types": "./dist/components/ui/conversation-marker.d.ts",
       "default": "./dist/components/ui/conversation-marker.js"
+    },
+    "./cookie-consent": {
+      "types": "./dist/components/ui/cookie-consent.d.ts",
+      "default": "./dist/components/ui/cookie-consent.js"
     },
     "./copy-button": {
       "types": "./dist/components/ui/copy-button.d.ts",
@@ -1077,6 +1085,10 @@
       "types": "./dist/components/ui/preference-matrix.d.ts",
       "default": "./dist/components/ui/preference-matrix.js"
     },
+    "./presence": {
+      "types": "./dist/components/ui/presence.d.ts",
+      "default": "./dist/components/ui/presence.js"
+    },
     "./preview-card": {
       "types": "./dist/components/ui/preview-card.d.ts",
       "default": "./dist/components/ui/preview-card.js"
@@ -1196,6 +1208,10 @@
     "./resizable-panels": {
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"
+    },
+    "./responsive-dialog": {
+      "types": "./dist/components/ui/responsive-dialog.d.ts",
+      "default": "./dist/components/ui/responsive-dialog.js"
     },
     "./result": {
       "types": "./dist/components/ui/result.d.ts",

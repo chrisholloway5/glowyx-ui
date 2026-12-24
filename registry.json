@@ -2025,6 +2025,18 @@
       ]
     },
     {
+      "name": "responsive-dialog",
+      "type": "registry:ui",
+      "title": "Responsive Dialog",
+      "description": "A dialog on wide screens that is a bottom sheet on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/responsive-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "speed-dial",
       "type": "registry:ui",
       "title": "Speed Dial",
@@ -2121,6 +2133,18 @@
       ]
     },
     {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie Consent",
+      "description": "Asks which cookies may be set, keeps the answer and lets people change it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty State",
@@ -2188,6 +2212,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/permission-prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "presence",
+      "type": "registry:ui",
+      "title": "Presence",
+      "description": "Whether somebody is there: online, away, busy or gone, on an avatar or in text.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/presence.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7885,6 +7921,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/complete-markdown.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "consent-record",
+      "type": "registry:lib",
+      "title": "Consent record",
+      "description": "What Cookie Consent stores, how a server reads it, and what Google's tags are told.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/consent-record.ts",
           "type": "registry:lib"
         }
       ]

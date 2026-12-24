@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->312 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->315 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -137,8 +137,8 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Media** (17): Avatar Extras, Browser Frame, Call Grid, Camera Capture, Device Frame, Figure, Image, Image Cropper, Image Placeholder, Lightbox, Media Player, Media Player Options [and 5 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#media)
 - **Navigation** (24): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
 - **Layout** (15): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Scroll Row, Separator [and 3 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#layout)
-- **Overlays** (18): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 6 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#overlays)
-- **Feedback** (22): Alert, Alert Actions, Banner, Callout, Circular Progress, Empty State, Floating Card, Inline Message, Load State, Loading Overlay, Permission Prompt, Process Steps [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
+- **Overlays** (19): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#overlays)
+- **Feedback** (24): Alert, Alert Actions, Banner, Callout, Circular Progress, Cookie Consent, Empty State, Floating Card, Inline Message, Load State, Loading Overlay, Permission Prompt [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
 - **Charts** (40): Area Chart, Bar Chart, Bar List, Box Plot, Bump Chart, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame, Chart Group, Chart Legend [and 28 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#charts)
 - **Text effects** (8): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Typewriter
 - **Background effects** (6): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->15,275 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->15,339 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

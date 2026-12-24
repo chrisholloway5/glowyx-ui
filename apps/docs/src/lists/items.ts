@@ -132,10 +132,12 @@ import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
+import consentRecordItem from "../content/items/consent-record.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
 import conversationMarkerItem from "../content/items/conversation-marker.ts";
+import cookieConsentItem from "../content/items/cookie-consent.ts";
 import copyButtonItem from "../content/items/copy-button.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyFieldItem from "../content/items/copy-field.ts";
@@ -512,6 +514,7 @@ import popoverLayoutItem from "../content/items/popover-layout.ts";
 import popoverLayoutContextItem from "../content/items/popover-layout-context.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
+import presenceItem from "../content/items/presence.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
@@ -546,6 +549,7 @@ import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
+import responsiveDialogItem from "../content/items/responsive-dialog.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
@@ -975,6 +979,7 @@ export const items: readonly Item[] = [
   popoverItem,
   popoverLayoutItem,
   previewCardItem,
+  responsiveDialogItem,
   speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
@@ -983,12 +988,14 @@ export const items: readonly Item[] = [
   bannerItem,
   calloutItem,
   circularProgressItem,
+  cookieConsentItem,
   emptyStateItem,
   floatingCardItem,
   inlineMessageItem,
   loadStateItem,
   loadingOverlayItem,
   permissionPromptItem,
+  presenceItem,
   processStepsItem,
   progressItem,
   resultItem,
@@ -1412,6 +1419,7 @@ export const items: readonly Item[] = [
   colorMathItem,
   columnMatchItem,
   completeMarkdownItem,
+  consentRecordItem,
   contrastCheckItem,
   copyTextItem,
   countTextItem,

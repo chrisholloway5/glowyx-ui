@@ -1227,6 +1227,29 @@ export {
   type ConversationMarkerProps,
 } from "./components/ui/conversation-marker.js";
 export {
+  type ConsentCategory,
+  type ConsentChangeDetails,
+  ConsentGate,
+  type ConsentGateOwnProps,
+  type ConsentGateProps,
+  type ConsentService,
+  CookieConsent,
+  CookieConsentActions,
+  type CookieConsentActionsOwnProps,
+  type CookieConsentActionsProps,
+  type CookieConsentLabels,
+  type CookieConsentOwnProps,
+  type CookieConsentProps,
+  CookieConsentProvider,
+  type CookieConsentProviderProps,
+  CookiePreferences,
+  type CookiePreferencesProps,
+  CookiePreferencesTrigger,
+  type CookiePreferencesTriggerProps,
+  type UseConsentReturn,
+  useConsent,
+} from "./components/ui/cookie-consent.js";
+export {
   CopyButton,
   type CopyButtonOwnProps,
   type CopyButtonProps,
@@ -2324,6 +2347,16 @@ export {
   type PreferenceMatrixValue,
 } from "./components/ui/preference-matrix.js";
 export {
+  Presence,
+  PresenceDot,
+  type PresenceDotOwnProps,
+  type PresenceDotProps,
+  type PresenceLabels,
+  type PresenceOwnProps,
+  type PresenceProps,
+  type PresenceStatus,
+} from "./components/ui/presence.js";
+export {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
@@ -2555,6 +2588,31 @@ export {
   type UseResizablePanelsReturn,
   useResizablePanels,
 } from "./components/ui/resizable-panels.js";
+export {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  type ResponsiveDialogBodyProps,
+  ResponsiveDialogClose,
+  type ResponsiveDialogCloseProps,
+  ResponsiveDialogContent,
+  type ResponsiveDialogContentOwnProps,
+  type ResponsiveDialogContentProps,
+  ResponsiveDialogDescription,
+  type ResponsiveDialogDescriptionProps,
+  ResponsiveDialogFooter,
+  type ResponsiveDialogFooterProps,
+  ResponsiveDialogHeader,
+  type ResponsiveDialogHeaderProps,
+  type ResponsiveDialogMode,
+  type ResponsiveDialogOwnProps,
+  type ResponsiveDialogProps,
+  ResponsiveDialogTitle,
+  type ResponsiveDialogTitleProps,
+  ResponsiveDialogTrigger,
+  type ResponsiveDialogTriggerProps,
+  type UseResponsiveDialogReturn,
+  useResponsiveDialog,
+} from "./components/ui/responsive-dialog.js";
 export {
   Result,
   ResultActions,
@@ -3768,6 +3826,12 @@ export {
   type RgbColor,
 } from "./lib/color-math.js";
 export { completeMarkdown, splitMarkdownBlocks } from "./lib/complete-markdown.js";
+export {
+  type Consent,
+  type ConsentSignal,
+  type ReadConsentOptions,
+  readConsent,
+} from "./lib/consent-record.js";
 export {
   type CheckedTheme,
   type ContrastUse,

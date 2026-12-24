@@ -208,6 +208,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
 | [Popover: arrow, sizes and scrolling](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
+| [Responsive Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/responsive-dialog/) | A dialog on wide screens that is a bottom sheet on phones. |
 | [Speed Dial](https://chrisholloway5.github.io/glowyx-ui/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
 | [Tooltip: arrow, shortcut and reasons](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
@@ -221,12 +222,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Banner](https://chrisholloway5.github.io/glowyx-ui/docs/components/banner/) | A message for the whole app or page, across its full width. |
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
+| [Cookie Consent](https://chrisholloway5.github.io/glowyx-ui/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
 | [Empty State](https://chrisholloway5.github.io/glowyx-ui/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Floating Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/floating-card/) | A small card in a corner for news or a question, that leaves the page in use. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Load State](https://chrisholloway5.github.io/glowyx-ui/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://chrisholloway5.github.io/glowyx-ui/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Permission Prompt](https://chrisholloway5.github.io/glowyx-ui/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
+| [Presence](https://chrisholloway5.github.io/glowyx-ui/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
 | [Process Steps](https://chrisholloway5.github.io/glowyx-ui/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
 | [Result](https://chrisholloway5.github.io/glowyx-ui/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |

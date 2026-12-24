@@ -75,9 +75,9 @@ test("an answer in one tab closes the question in another", async ({ page, conte
   await expect(question(other)).toHaveCount(0);
 });
 
-test("in the center the preferences take the question's place, and it comes back", async ({
-  page,
-}) => {
+test("in the center the preferences take the question's place, and it comes back", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Center");
   const ask = page.getByRole("dialog", { name: "Cookies on this site" });
   const settings = page.getByRole("dialog", { name: "Cookie settings" });

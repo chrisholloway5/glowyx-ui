@@ -19,9 +19,9 @@ async function openBy(page: Page, size: typeof phone) {
   return { box, trigger, name: page.getByRole("textbox", { name: "Name" }) };
 }
 
-test("a wide window that gets narrow and wide again keeps the dialog and its text", async ({
-  page,
-}) => {
+test("a wide window that gets narrow and wide again keeps the dialog and its text", {
+  tag: "@engines",
+}, async ({ page }) => {
   const { box, name, trigger } = await openBy(page, desk);
   await expect(name).toBeFocused();
   await page.keyboard.type("Ana");
@@ -38,9 +38,9 @@ test("a wide window that gets narrow and wide again keeps the dialog and its tex
   await expect(box).toHaveAttribute("data-mode", "sheet");
 });
 
-test("on a phone it stands at the bottom, with the focus on itself and large buttons", async ({
-  page,
-}) => {
+test("on a phone it stands at the bottom, with the focus on itself and large buttons", {
+  tag: "@engines",
+}, async ({ page }) => {
   const { box, trigger } = await openBy(page, phone);
   await expect(box).toBeFocused();
   const sheet = await box.boundingBox();
