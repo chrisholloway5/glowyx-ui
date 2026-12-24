@@ -117,6 +117,8 @@ describe("Waveform", () => {
     expect(slot("waveform")).toHaveClass("h-24");
     expect(slot("waveform-picture")).toHaveClass("grow", "min-h-0");
     expect(slot("waveform")).toHaveAttribute("id", "mine");
+    expect(slot("waveform")).toHaveAttribute("data-size", "md");
+    expect(slot("waveform")).toHaveAttribute("data-variant", "bars");
   });
 });
 

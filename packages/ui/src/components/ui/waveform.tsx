@@ -311,7 +311,7 @@ export const Waveform = forwardRef<HTMLDivElement, WaveformProps>(function Wavef
                 <span
                   key={region.start}
                   data-slot="waveform-region-label"
-                  className="absolute inset-y-0 truncate"
+                  className="absolute inset-y-0 truncate pe-1.5"
                   style={{
                     insetInlineStart: share(region.start / length),
                     maxWidth: share((Math.min(region.end, length) - region.start) / length),
@@ -382,6 +382,7 @@ export const Waveform = forwardRef<HTMLDivElement, WaveformProps>(function Wavef
       ),
     },
     ref as ForwardedRef<HTMLElement>,
+    { "data-variant": variant, "data-size": size },
   );
 });
 
@@ -544,6 +545,11 @@ export const LiveWaveform = forwardRef<HTMLDivElement, LiveWaveformProps>(functi
       ),
     },
     useMergedRefs(box, ref) as unknown as ForwardedRef<HTMLElement>,
-    { "aria-hidden": true, "data-active": active ? "" : undefined },
+    {
+      "aria-hidden": true,
+      "data-active": active ? "" : undefined,
+      "data-variant": variant,
+      "data-size": size,
+    },
   );
 });
