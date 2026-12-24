@@ -1,4 +1,4 @@
-import { dataPictures, styleElements } from "../content/what-pieces-do.ts";
+import { dataPictures, frames, pageData, styleElements } from "../content/what-pieces-do.ts";
 import { CodeBlock } from "../site/code-block";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
 import { InstallCommand } from "../site/install-command";
@@ -10,8 +10,8 @@ const drawnWithData = dataPictures();
 export const guide: Guide = {
   lead: (
     <>
-      Allow inline styles, and give Slider's script your nonce. Nothing here needs eval or another
-      site.
+      Allow inline styles, and give Slider's script your nonce. Nothing here needs eval, or another
+      site that you haven't named yourself.
     </>
   ),
   sections: [
@@ -44,11 +44,13 @@ export const guide: Guide = {
           <SubHeading>Style elements</SubHeading>
           <List>
             <li>
-              Every effect, for its keyframes. React puts one copy of each in the page's head.
+              Nearly every effect, for its keyframes. React puts one copy of each in the page's
+              head.
             </li>
             <li>
-              <Names ids={styleElements()} />, for what moves in them. Progress has one only while
-              its value is unknown (<InlineCode>{"value={null}"}</InlineCode>).
+              <Names ids={styleElements()} />, for what moves in them, or what a class can't say.
+              Progress has one only while its value is unknown (
+              <InlineCode>{"value={null}"}</InlineCode>).
             </li>
             <li>Scroll Area, and Select while it is open, to hide the browser's scrollbar.</li>
           </List>
@@ -58,11 +60,24 @@ export const guide: Guide = {
             HTML that comes from a server or a static build. In the browser, React sets them in a
             way the policy allows.
           </P>
-          <SubHeading>A script</SubHeading>
+          <SubHeading>Scripts</SubHeading>
           <P>
             Slider's HTML from a server holds a short script that places the thumb before React
-            starts. If the policy blocks it, the thumb stays hidden until React does. No other
-            component has one of its own.
+            starts. If the policy blocks it, the thumb stays hidden until React does.
+          </P>
+          <P>
+            <InlineCode>ThemeScript</InlineCode>, which belongs to{" "}
+            <Names ids={["theme-provider"]} />, turns the page dark before it is drawn. Give it your
+            nonce: <InlineCode>{"<ThemeScript nonce={nonce} />"}</InlineCode>.
+          </P>
+          <P>
+            <Names ids={pageData()} /> and <InlineCode>StructuredData</InlineCode> write data for
+            search engines in a script element. It never runs, so no policy blocks it.
+          </P>
+          <SubHeading>Frames</SubHeading>
+          <P>
+            <Names ids={frames()} /> show a page or a player that you name. If it belongs to another
+            site, allow that site in <InlineCode>frame-src</InlineCode>.
           </P>
           <SubHeading>Pictures</SubHeading>
           {drawnWithData.length > 0 ? (
