@@ -32,7 +32,10 @@ export function vennNumbers(
   sets.forEach((size, i) => {
     given.set(1 << i, size ?? 0);
   });
-  for (const { mask, size } of overlaps) if (mask <= all) given.set(mask, size ?? 0);
+  for (const { mask, size } of overlaps) {
+    // One without a size only has a name. It counts as left out, and not as nothing in common.
+    if (mask <= all && size !== null && size !== undefined) given.set(mask, size);
+  }
 
   const sizes = Array<number>(all + 1).fill(0);
   for (let i = 0; i < count; i++) sizes[1 << i] = counted(given.get(1 << i));

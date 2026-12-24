@@ -52,6 +52,18 @@ describe("vennNumbers", () => {
     ]);
   });
 
+  it("takes an overlap without a size as one that wasn't given", () => {
+    const { parts, wrong } = vennNumbers(
+      [10, 10, 10],
+      [
+        { mask: 3, size: undefined },
+        { mask: 7, size: 4 },
+      ],
+    );
+    expect(parts).toEqual([0, 6, 6, 0, 6, 0, 0, 4]);
+    expect(wrong.size).toBe(0);
+  });
+
   it("knows one set, none, and one without a size", () => {
     expect(vennNumbers([7], []).parts).toEqual([0, 7]);
     expect(vennNumbers([], []).total).toBe(0);

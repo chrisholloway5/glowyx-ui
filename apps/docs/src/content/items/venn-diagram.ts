@@ -15,7 +15,7 @@ const vennDiagramProps = {
     type: "readonly VennOverlap[]",
     default: "[]",
     description:
-      "What sets have in common: { sets, size?, label? }. size counts everything that is in all of them, also what is in the third. A pair that is left out shares nothing but what all three share.",
+      "What sets have in common: { sets, size?, label? }. size counts everything that is in all of them, also what is in the third. A pair that is left out, or has no size, shares nothing but what all three share.",
   },
   proportional: {
     type: "boolean",
